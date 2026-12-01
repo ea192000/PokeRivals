@@ -1,4 +1,73 @@
-import{Nn as e}from"regiones-Cx0SmwiM.js";import{a as t,o as n,t as r}from"curvas-BnplgdOw.js";import{o as i,t as a,u as o}from"textures-wxjVGPkd.js";var plumaTex=a;import{a as s,jt as c}from"reglas-BWspsJum.js";import{n as l}from"azarDeVista-fzsAg90c.js";import{r as u,t as d}from"shaderMesh-IfYWiGQI.js";import{c as f,d as p,t as m}from"chargeShared-aibJOA0I.js";import{t as h}from"axisQuad-dL8Dhr-l.js";import{t as g}from"gleamTextures-0A1UCei2.js";import{t as _}from"visibleBody-B3bdoN3f.js";import{t as v}from"carga-9grF_tMK.js";var y={nariz:24,cola:15,ancho:13,alaRaiz:8,alaLargo:48,alaGrosor:17,colaLargo:44},b={adelante:12,atras:14,ancho:16},x=e=>`vec3(${((e>>16&255)/255).toFixed(3)}, ${((e>>8&255)/255).toFixed(3)}, ${((e&255)/255).toFixed(3)})`,S={deep:2047918,blue:4160496,sky:8370431,ice:13625087,core:16777215};function C(e){let t=Math.max(0,Math.min(1,e));return y.ancho+y.alaLargo*(.38+.5*t)+y.alaGrosor}var w=`#version 300 es
+import {
+  Nn as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  a as t,
+  o as n,
+  t as r
+} from "curvas-BnplgdOw.js";
+import {
+  o as i,
+  t as a,
+  u as o
+} from "textures-wxjVGPkd.js";
+var plumaTex = a;
+import {
+  a as s,
+  jt as c
+} from "reglas-BWspsJum.js";
+import {
+  n as l
+} from "azarDeVista-fzsAg90c.js";
+import {
+  r as u,
+  t as d
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  c as f,
+  d as p,
+  t as m
+} from "chargeShared-aibJOA0I.js";
+import {
+  t as h
+} from "axisQuad-dL8Dhr-l.js";
+import {
+  t as g
+} from "gleamTextures-0A1UCei2.js";
+import {
+  t as _
+} from "visibleBody-B3bdoN3f.js";
+import {
+  t as v
+} from "carga-9grF_tMK.js";
+var y = {
+    nariz: 24,
+    cola: 15,
+    ancho: 13,
+    alaRaiz: 8,
+    alaLargo: 48,
+    alaGrosor: 17,
+    colaLargo: 44
+  },
+  b = {
+    adelante: 12,
+    atras: 14,
+    ancho: 16
+  },
+  x = e => `vec3(${((e>>16&255)/255).toFixed(3)}, ${((e>>8&255)/255).toFixed(3)}, ${((e&255)/255).toFixed(3)})`,
+  S = {
+    deep: 2047918,
+    blue: 4160496,
+    sky: 8370431,
+    ice: 13625087,
+    core: 16777215
+  };
+
+function C(e) {
+  let t = Math.max(0, Math.min(1, e));
+  return y.ancho + y.alaLargo * (.38 + .5 * t) + y.alaGrosor
+}
+var w = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -110,4 +179,352 @@ void main() {
   float alpha = clamp(density + halo + nose * 0.25 * soft, 0.0, 1.0);
   finalColor = vec4(rgb, alpha) * uAlpha * uColor;
 }
-`,T=class extends d{constructor(e=Math.random()*50){super(h({cx:0,cy:0,axisX:1,axisY:0,unit:1,foreshorten:1},-1,1,1),w,`brave-bird`,`birdUniforms`,{uGrow:u(1),uSpread:u(0),uFlap:u(0),uHit:u(0),uTime:u(0),uSeed:u(e),uAlpha:u(1)})}draw(e){let t=e.alpha>.002&&e.grow>.01&&e.unit>0;if(this.mesh.visible=t,!t)return;let n=e.grow,r=-(y.cola+y.colaLargo+b.atras)*n,i=-(y.alaLargo-y.alaRaiz+b.atras)*n,a=h(e,Math.min(r,i),(y.nariz+b.adelante)*n,(C(e.spread)+b.ancho)*n);this.setQuad(a);let o=this.u;o.uGrow=n,o.uSpread=e.spread,o.uFlap=e.flap,o.uHit=e.hit,o.uTime=e.time,o.uAlpha=e.alpha}},E={flame:[S.blue,S.sky,S.ice],dust:14272680,flash:13624575,casterTint:12114175,hitTint:14478591,recoil:10274047},D={fade:.25,hitFade:.2,flap:2.6},O={gather:60,run:110},k=class extends m{bird=new T;acc={gather:0,run:0};time=0;grow=0;spread=0;flap=0;hitAt=-1;fadeFrom=-1;constructor(e,t){super(e,t),e.fx.world.addChild(this.bird.mesh),t.move.id!==`sky-attack`&&this.caster.flashTint(E.casterTint,c.carga)}get phase(){return this.regla.nombreDeFase}update(e){this.time+=e;let t=this.regla.fase;(t===`carrera`||t===`impacto`)&&this.caster.isAlive&&this.caster.applyProjection(this.ctx.fx.camX);for(let e of this.pendientes.splice(0))this.alFase(e.nombre,e.a,e.dano??0);if(this.ahogado)return!0;switch(this.phase){case`carga`:this.updateCharge(e);break;case`vuelo`:this.spread=Math.min(1,this.spread+e*6),this.flap+=e*Math.PI*2*1.2,this.grow=1,this.emitFlight(e),this.drawBird(),this.ctx.fx.shake(1.4,.08);break;case`impacto`:this.t>=c.parada&&this.fadeFrom<0&&(this.fadeFrom=this.time),this.drawBird();break;case`recupera`:this.drawBird();break;case`fin`:return this.soltarOyente(),!this.drawBird()}return!1}destroy(){this.soltarOyente(),this.bird.destroy()}alFase(e,t,n){switch(e){case`ahogo`:this.bird.hide(),this.soltar(),this.ahogado=!0;break;case`carrera`:this.caster.setSquash(1,1),this.ctx.fx.flash(E.flash,.08,.08),this.ctx.fx.shake(3.5,.12),f(this.ctx,this.caster,14,160,E.dust);break;case`golpe`:{if(!t)break;let e=this.regla.golpe;n>0&&t.flashTint(E.hitTint,.14),this.hitAt=this.time,this.ctx.fx.shake(e&&e.efectividad>1?13:11,.36),this.ctx.fx.flash(E.flash,.14,.14),this.emitImpact();break}case`retroceso`:this.recoilFx(n);break;case`fallo`:f(this.ctx,this.caster,16,140,E.dust),this.aterriza(),this.caster.setSquash(1.1,.88);break;case`cae`:this.aterriza();break;case`fin`:this.soltar()}}updateCharge(e){if(this.regla.move.id===`sky-attack`){let i=r(this.t/.5),o=Math.sin(this.time*30);this.flap+=e*Math.PI*2*D.flap*(1+1.5*i),this.caster.setSquash(1+.05*o,1-.05*o),Math.random()<e*14*i&&f(this.ctx,this.caster,1,70,E.dust),this.bird.hide();for(this.plumas=(this.plumas??0)+e*(10+20*i);this.plumas>=1;){--this.plumas;let p=_(this.caster),s=this.caster.depthScale,g=Math.random()*Math.PI*2;this.ctx.fx.particles.spawn({texture:plumaTex().glow,x:p.x+Math.cos(g)*14*s,y:p.y-4*s+Math.sin(g)*8*s,vx:Math.cos(g)*30*s,vy:-(20+Math.random()*30)*s,gravity:40*s,drag:2,life:.7+Math.random()*.5,scaleFrom:.09*s,scaleTo:.05*s,alphaFrom:.95,alphaTo:0,tint:Math.random()<.5?16777215:15790320,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*6,depthScale:s})}return}let i=r(this.t/c.carga),a=n(i);this.grow=Math.max(.02,t(i,1.4)),this.flap+=e*Math.PI*2*D.flap*(1+1.5*i),this.spread=.35+.5*a,this.caster.setSquash(1+.08*a,1-.1*a),this.emitGather(e,i),Math.random()<e*14*i&&f(this.ctx,this.caster,1,70,E.dust),this.drawBird()}aterriza(){this.caster.isAlive&&this.caster.reproject(),this.fadeFrom<0&&(this.fadeFrom=this.time)}soltar(){this.caster.isAlive&&this.caster.reproject(),this.caster.isRetired||this.caster.setSquash(1,1)}recoilFx(e){this.caster.reproject(),this.ctx.fx.floatingText(this.caster.bodyScreenPoint,`${e}`,E.recoil,this.caster.depthScale*.9);let t=a(),n=_(this.caster),r=this.caster.depthScale,i=this.axis();this.ctx.fx.particles.burst(12,()=>{let e=Math.atan2(-i.y,-i.x)+(Math.random()-.5)*2.2,a=(140+Math.random()*160)*r;return{texture:t.streak,x:n.x,y:n.y,vx:Math.cos(e)*a,vy:Math.sin(e)*a*.7-30*r,drag:4,life:.22+Math.random()*.12,scaleFrom:.36*r,scaleTo:.08*r,alphaFrom:1,alphaTo:0,tint:l(E.flame),blend:`normal`,faceVelocity:!0,stretch:2,depthScale:r}})}drawBird(){let e=this.fadeFrom<0?1:1-r((this.time-this.fadeFrom)/D.fade);if(e<=0||!this.caster.isAlive)return this.bird.hide(),!1;let t=this.axis(),n=_(this.caster),i=this.hitAt<0?0:Math.max(0,1-(this.time-this.hitAt)/D.hitFade);return this.bird.draw({cx:n.x,cy:n.y,axisX:t.x,axisY:t.y,unit:t.scale,foreshorten:t.foreshorten,grow:this.grow*(1+.12*i)*(.8+.2*e),spread:this.spread,flap:this.flap,hit:i,time:this.time,alpha:e}),!0}axis(){return p(this.caster,this.dir,this.ctx.fx.camX)}emitGather(e,t){let n=a(),r=this.caster.depthScale,i=_(this.caster);for(this.acc.gather+=e*O.gather*(.6+t);this.acc.gather>=1;){--this.acc.gather;let e=Math.random()*Math.PI*2,t=(30+Math.random()*20)*r,a=.16+Math.random()*.06;this.ctx.fx.particles.spawn({texture:n.streak,x:i.x+Math.cos(e)*t,y:i.y+Math.sin(e)*t*.7,vx:-Math.cos(e)*t/a,vy:-Math.sin(e)*t*.7/a,life:a,scaleFrom:.22*r,scaleTo:.06*r,alphaFrom:.5,alphaTo:1,tint:l(E.flame),blend:`normal`,faceVelocity:!0,stretch:1.8,depthScale:r})}}emitFlight(e){let t=a(),n=this.caster.depthScale,r=_(this.caster),i=this.axis(),o=-i.x,s=-i.y;for(this.acc.run+=e*O.run;this.acc.run>=1;){--this.acc.run;let e=(Math.random()-.5)*70*n,i=Math.random()<.25;this.ctx.fx.particles.spawn({texture:t.streak,x:r.x-s*e+o*10*n,y:r.y+o*e+s*10*n,vx:o*260*n,vy:s*260*n,drag:5,life:.14+Math.random()*.12,scaleFrom:.4*n,scaleTo:.06*n,alphaFrom:.9,alphaTo:0,tint:i?16777215:l(E.flame),blend:i?`add`:`normal`,faceVelocity:!0,stretch:2.4,depthScale:n})}Math.random()<e*24&&f(this.ctx,this.caster,1,80,E.dust)}emitImpact(){let e=a(),t=g(),n=_(this.caster),r=this.caster.depthScale,i=this.axis(),o=18*r,s=n.x+i.x*o,c=n.y+i.y*o;this.ctx.fx.particles.spawn({texture:t,x:s,y:c,vx:0,vy:0,life:.22,scaleFrom:1.6*r,scaleTo:.4*r,alphaFrom:1,alphaTo:0,tint:16777215,blend:`add`,rotation:Math.random()*.5-.25,depthScale:r}),this.ctx.fx.particles.spawn({texture:e.glow,x:s,y:c,vx:0,vy:0,life:.26,scaleFrom:.5*r,scaleTo:1.4*r,alphaFrom:.6,alphaTo:0,tint:S.sky,blend:`normal`,depthScale:r});let u=Math.atan2(i.y,i.x);this.ctx.fx.particles.burst(26,()=>{let t=u+(Math.random()-.5)*2.4,n=(240+Math.random()*320)*r,i=Math.random()<.3;return{texture:e.streak,x:s,y:c,vx:Math.cos(t)*n,vy:Math.sin(t)*n*.8,drag:5,life:.22+Math.random()*.16,scaleFrom:.5*r,scaleTo:.08*r,alphaFrom:1,alphaTo:0,tint:i?16777215:l(E.flame),blend:i?`add`:`normal`,faceVelocity:!0,stretch:2.6,depthScale:r}})}},A={...e,...s(c.carga,700)},j=v(A,k);export{j as default};
+`,
+  T = class extends d {
+    constructor(e = Math.random() * 50) {
+      super(h({
+        cx: 0,
+        cy: 0,
+        axisX: 1,
+        axisY: 0,
+        unit: 1,
+        foreshorten: 1
+      }, -1, 1, 1), w, `brave-bird`, `birdUniforms`, {
+        uGrow: u(1),
+        uSpread: u(0),
+        uFlap: u(0),
+        uHit: u(0),
+        uTime: u(0),
+        uSeed: u(e),
+        uAlpha: u(1)
+      })
+    }
+    draw(e) {
+      let t = e.alpha > .002 && e.grow > .01 && e.unit > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.grow,
+        r = -(y.cola + y.colaLargo + b.atras) * n,
+        i = -(y.alaLargo - y.alaRaiz + b.atras) * n,
+        a = h(e, Math.min(r, i), (y.nariz + b.adelante) * n, (C(e.spread) + b.ancho) * n);
+      this.setQuad(a);
+      let o = this.u;
+      o.uGrow = n, o.uSpread = e.spread, o.uFlap = e.flap, o.uHit = e.hit, o.uTime = e.time, o.uAlpha = e.alpha
+    }
+  },
+  E = {
+    flame: [S.blue, S.sky, S.ice],
+    dust: 14272680,
+    flash: 13624575,
+    casterTint: 12114175,
+    hitTint: 14478591,
+    recoil: 10274047
+  },
+  D = {
+    fade: .25,
+    hitFade: .2,
+    flap: 2.6
+  },
+  O = {
+    gather: 60,
+    run: 110
+  },
+  k = class extends m {
+    bird = new T;
+    acc = {
+      gather: 0,
+      run: 0
+    };
+    time = 0;
+    grow = 0;
+    spread = 0;
+    flap = 0;
+    hitAt = -1;
+    fadeFrom = -1;
+    constructor(e, t) {
+      super(e, t), e.fx.world.addChild(this.bird.mesh), t.move.id !== `sky-attack` && this.caster.flashTint(E.casterTint, c.carga)
+    }
+    get phase() {
+      return this.regla.nombreDeFase
+    }
+    update(e) {
+      this.time += e;
+      let t = this.regla.fase;
+      (t === `carrera` || t === `impacto`) && this.caster.isAlive && this.caster.applyProjection(this.ctx.fx.camX);
+      for (let e of this.pendientes.splice(0)) this.alFase(e.nombre, e.a, e.dano ?? 0);
+      if (this.ahogado) return !0;
+      switch (this.phase) {
+        case `carga`:
+          this.updateCharge(e);
+          break;
+        case `vuelo`:
+          this.spread = Math.min(1, this.spread + e * 6), this.flap += e * Math.PI * 2 * 1.2, this.grow = 1, this.emitFlight(e), this.drawBird(), this.ctx.fx.shake(1.4, .08);
+          break;
+        case `impacto`:
+          this.t >= c.parada && this.fadeFrom < 0 && (this.fadeFrom = this.time), this.drawBird();
+          break;
+        case `recupera`:
+          this.drawBird();
+          break;
+        case `fin`:
+          return this.soltarOyente(), !this.drawBird()
+      }
+      return !1
+    }
+    destroy() {
+      this.soltarOyente(), this.bird.destroy()
+    }
+    alFase(e, t, n) {
+      switch (e) {
+        case `ahogo`:
+          this.bird.hide(), this.soltar(), this.ahogado = !0;
+          break;
+        case `carrera`:
+          this.caster.setSquash(1, 1), this.ctx.fx.flash(E.flash, .08, .08), this.ctx.fx.shake(3.5, .12), f(this.ctx, this.caster, 14, 160, E.dust);
+          break;
+        case `golpe`: {
+          if (!t) break;
+          let e = this.regla.golpe;
+          n > 0 && t.flashTint(E.hitTint, .14), this.hitAt = this.time, this.ctx.fx.shake(e && e.efectividad > 1 ? 13 : 11, .36), this.ctx.fx.flash(E.flash, .14, .14), this.emitImpact();
+          break
+        }
+        case `retroceso`:
+          this.recoilFx(n);
+          break;
+        case `fallo`:
+          f(this.ctx, this.caster, 16, 140, E.dust), this.aterriza(), this.caster.setSquash(1.1, .88);
+          break;
+        case `cae`:
+          this.aterriza();
+          break;
+        case `fin`:
+          this.soltar()
+      }
+    }
+    updateCharge(e) {
+      if (this.regla.move.id === `sky-attack`) {
+        let i = r(this.t / .5),
+          o = Math.sin(this.time * 30);
+        this.flap += e * Math.PI * 2 * D.flap * (1 + 1.5 * i), this.caster.setSquash(1 + .05 * o, 1 - .05 * o), Math.random() < e * 14 * i && f(this.ctx, this.caster, 1, 70, E.dust), this.bird.hide();
+        for (this.plumas = (this.plumas ?? 0) + e * (10 + 20 * i); this.plumas >= 1;) {
+          --this.plumas;
+          let p = _(this.caster),
+            s = this.caster.depthScale,
+            g = Math.random() * Math.PI * 2;
+          this.ctx.fx.particles.spawn({
+            texture: plumaTex().glow,
+            x: p.x + Math.cos(g) * 14 * s,
+            y: p.y - 4 * s + Math.sin(g) * 8 * s,
+            vx: Math.cos(g) * 30 * s,
+            vy: -(20 + Math.random() * 30) * s,
+            gravity: 40 * s,
+            drag: 2,
+            life: .7 + Math.random() * .5,
+            scaleFrom: .09 * s,
+            scaleTo: .05 * s,
+            alphaFrom: .95,
+            alphaTo: 0,
+            tint: Math.random() < .5 ? 16777215 : 15790320,
+            rotation: Math.random() * 6.28,
+            rotationSpeed: (Math.random() - .5) * 6,
+            depthScale: s
+          })
+        }
+        return
+      }
+      let i = r(this.t / c.carga),
+        a = n(i);
+      this.grow = Math.max(.02, t(i, 1.4)), this.flap += e * Math.PI * 2 * D.flap * (1 + 1.5 * i), this.spread = .35 + .5 * a, this.caster.setSquash(1 + .08 * a, 1 - .1 * a), this.emitGather(e, i), Math.random() < e * 14 * i && f(this.ctx, this.caster, 1, 70, E.dust), this.drawBird()
+    }
+    aterriza() {
+      this.caster.isAlive && this.caster.reproject(), this.fadeFrom < 0 && (this.fadeFrom = this.time)
+    }
+    soltar() {
+      this.caster.isAlive && this.caster.reproject(), this.caster.isRetired || this.caster.setSquash(1, 1)
+    }
+    recoilFx(e) {
+      this.caster.reproject(), this.ctx.fx.floatingText(this.caster.bodyScreenPoint, `${e}`, E.recoil, this.caster.depthScale * .9);
+      let t = a(),
+        n = _(this.caster),
+        r = this.caster.depthScale,
+        i = this.axis();
+      this.ctx.fx.particles.burst(12, () => {
+        let e = Math.atan2(-i.y, -i.x) + (Math.random() - .5) * 2.2,
+          a = (140 + Math.random() * 160) * r;
+        return {
+          texture: t.streak,
+          x: n.x,
+          y: n.y,
+          vx: Math.cos(e) * a,
+          vy: Math.sin(e) * a * .7 - 30 * r,
+          drag: 4,
+          life: .22 + Math.random() * .12,
+          scaleFrom: .36 * r,
+          scaleTo: .08 * r,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: l(E.flame),
+          blend: `normal`,
+          faceVelocity: !0,
+          stretch: 2,
+          depthScale: r
+        }
+      })
+    }
+    drawBird() {
+      let e = this.fadeFrom < 0 ? 1 : 1 - r((this.time - this.fadeFrom) / D.fade);
+      if (e <= 0 || !this.caster.isAlive) return this.bird.hide(), !1;
+      let t = this.axis(),
+        n = _(this.caster),
+        i = this.hitAt < 0 ? 0 : Math.max(0, 1 - (this.time - this.hitAt) / D.hitFade);
+      return this.bird.draw({
+        cx: n.x,
+        cy: n.y,
+        axisX: t.x,
+        axisY: t.y,
+        unit: t.scale,
+        foreshorten: t.foreshorten,
+        grow: this.grow * (1 + .12 * i) * (.8 + .2 * e),
+        spread: this.spread,
+        flap: this.flap,
+        hit: i,
+        time: this.time,
+        alpha: e
+      }), !0
+    }
+    axis() {
+      return p(this.caster, this.dir, this.ctx.fx.camX)
+    }
+    emitGather(e, t) {
+      let n = a(),
+        r = this.caster.depthScale,
+        i = _(this.caster);
+      for (this.acc.gather += e * O.gather * (.6 + t); this.acc.gather >= 1;) {
+        --this.acc.gather;
+        let e = Math.random() * Math.PI * 2,
+          t = (30 + Math.random() * 20) * r,
+          a = .16 + Math.random() * .06;
+        this.ctx.fx.particles.spawn({
+          texture: n.streak,
+          x: i.x + Math.cos(e) * t,
+          y: i.y + Math.sin(e) * t * .7,
+          vx: -Math.cos(e) * t / a,
+          vy: -Math.sin(e) * t * .7 / a,
+          life: a,
+          scaleFrom: .22 * r,
+          scaleTo: .06 * r,
+          alphaFrom: .5,
+          alphaTo: 1,
+          tint: l(E.flame),
+          blend: `normal`,
+          faceVelocity: !0,
+          stretch: 1.8,
+          depthScale: r
+        })
+      }
+    }
+    emitFlight(e) {
+      let t = a(),
+        n = this.caster.depthScale,
+        r = _(this.caster),
+        i = this.axis(),
+        o = -i.x,
+        s = -i.y;
+      for (this.acc.run += e * O.run; this.acc.run >= 1;) {
+        --this.acc.run;
+        let e = (Math.random() - .5) * 70 * n,
+          i = Math.random() < .25;
+        this.ctx.fx.particles.spawn({
+          texture: t.streak,
+          x: r.x - s * e + o * 10 * n,
+          y: r.y + o * e + s * 10 * n,
+          vx: o * 260 * n,
+          vy: s * 260 * n,
+          drag: 5,
+          life: .14 + Math.random() * .12,
+          scaleFrom: .4 * n,
+          scaleTo: .06 * n,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: i ? 16777215 : l(E.flame),
+          blend: i ? `add` : `normal`,
+          faceVelocity: !0,
+          stretch: 2.4,
+          depthScale: n
+        })
+      }
+      Math.random() < e * 24 && f(this.ctx, this.caster, 1, 80, E.dust)
+    }
+    emitImpact() {
+      let e = a(),
+        t = g(),
+        n = _(this.caster),
+        r = this.caster.depthScale,
+        i = this.axis(),
+        o = 18 * r,
+        s = n.x + i.x * o,
+        c = n.y + i.y * o;
+      this.ctx.fx.particles.spawn({
+        texture: t,
+        x: s,
+        y: c,
+        vx: 0,
+        vy: 0,
+        life: .22,
+        scaleFrom: 1.6 * r,
+        scaleTo: .4 * r,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: 16777215,
+        blend: `add`,
+        rotation: Math.random() * .5 - .25,
+        depthScale: r
+      }), this.ctx.fx.particles.spawn({
+        texture: e.glow,
+        x: s,
+        y: c,
+        vx: 0,
+        vy: 0,
+        life: .26,
+        scaleFrom: .5 * r,
+        scaleTo: 1.4 * r,
+        alphaFrom: .6,
+        alphaTo: 0,
+        tint: S.sky,
+        blend: `normal`,
+        depthScale: r
+      });
+      let u = Math.atan2(i.y, i.x);
+      this.ctx.fx.particles.burst(26, () => {
+        let t = u + (Math.random() - .5) * 2.4,
+          n = (240 + Math.random() * 320) * r,
+          i = Math.random() < .3;
+        return {
+          texture: e.streak,
+          x: s,
+          y: c,
+          vx: Math.cos(t) * n,
+          vy: Math.sin(t) * n * .8,
+          drag: 5,
+          life: .22 + Math.random() * .16,
+          scaleFrom: .5 * r,
+          scaleTo: .08 * r,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: i ? 16777215 : l(E.flame),
+          blend: i ? `add` : `normal`,
+          faceVelocity: !0,
+          stretch: 2.6,
+          depthScale: r
+        }
+      })
+    }
+  },
+  A = {
+    ...e,
+    ...s(c.carga, 700)
+  },
+  j = v(A, k);
+export {
+  j as
+  default
+};

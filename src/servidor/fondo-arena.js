@@ -128,6 +128,7 @@
     poner: poner,
     gimnasio: function (etapa) { publico(true); poner(mapaDeEtapa(etapa)); },
     aplicar: aplicar,
+    repintar: repintar,
     publico: publico,
     conPublico: function () { return conPublico; },
   };

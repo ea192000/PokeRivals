@@ -1,4 +1,19 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import"curvas-BnplgdOw.js";import{_ as n,d as r,g as i,u as a}from"textures-wxjVGPkd.js";import{p as o}from"iceShapes-DgermMYV.js";var s=.52,c=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as n,
+  d as r,
+  g as i,
+  u as a
+} from "textures-wxjVGPkd.js";
+import {
+  p as o
+} from "iceShapes-DgermMYV.js";
+var s = .52,
+  c = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -155,4 +170,143 @@ void main() {
   float alpha = a * inside * uAlpha;
   finalColor = vec4(col * alpha, alpha) * uColor;
 }
-`,l=class{mesh;geometry;shader;uniforms;source=null;poly=[];constructor(a=Math.random()*50){let s=o([],{cx:0,cy:0,scaleX:1,scaleY:1},1,1);this.geometry=new n({positions:s.positions,uvs:s.uvs,indices:new Uint32Array([0,1,2,0,2,3])}),this.shader=e.from({gl:{vertex:r,fragment:c,name:`ice-block`},resources:{uTexture:t.EMPTY.source,uSampler:t.EMPTY.source.style,iceUniforms:{uFrame:{value:new Float32Array([0,0,1,1]),type:`vec4<f32>`},uSize:{value:new Float32Array([1,1]),type:`vec2<f32>`},uPoly:{value:new Float32Array(24),type:`vec2<f32>`,size:12},uCount:{value:0,type:`f32`},uCore:{value:new Float32Array([0,0]),type:`vec2<f32>`},uBox:{value:new Float32Array([0,0,1,1]),type:`vec4<f32>`},uCracks:{value:new Float32Array(96),type:`vec4<f32>`,size:24},uCrackT:{value:new Float32Array(24).fill(2),type:`vec4<f32>`,size:6},uTime:{value:0,type:`f32`},uGrow:{value:0,type:`f32`},uDamage:{value:0,type:`f32`},uFlash:{value:0,type:`f32`},uSeed:{value:a,type:`f32`},uAlpha:{value:1,type:`f32`},uSolid:{value:0,type:`f32`},uFrost:{value:1,type:`f32`}}}}),this.uniforms=this.shader.resources.iceUniforms.uniforms,this.mesh=new i({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}setShape(e,t,n){this.poly=e.slice(0,12);let r=this.uniforms;r.uPoly.fill(0),this.poly.forEach((e,t)=>r.uPoly.set([e.x,e.y],t*2)),r.uCount=this.poly.length,r.uCore.set([t.x,t.y]);let i=1/0,a=1/0,o=-1/0,s=-1/0;for(let e of this.poly)i=Math.min(i,e.x),a=Math.min(a,e.y),o=Math.max(o,e.x),s=Math.max(s,e.y);r.uBox.set(Number.isFinite(i)?[i,a,o,s]:[0,0,1,1]),r.uCracks.fill(0),r.uCrackT.fill(2),n.slice(0,24).forEach((e,t)=>{r.uCracks.set([e.a.x,e.a.y,e.b.x,e.b.y],t*4),r.uCrackT[t]=e.umbral})}draw(e){let t=e.alpha>0&&e.grow>0&&this.poly.length>=3;if(this.mesh.visible=t,!t)return;let n=this.uniforms,r=e.texture;if(r){let e=r.frame,t=r.source;t!==this.source&&(this.source=t,this.shader.resources.uTexture=t,this.shader.resources.uSampler=t.style),n.uFrame.set([e.x/t.width,e.y/t.height,e.width/t.width,e.height/t.height]),n.uSize.set([e.width,e.height])}else n.uSize.set([0,0]);let i=o(this.poly,e,r?.frame.width??0,r?.frame.height??0,2);this.geometry.positions=i.positions,this.geometry.uvs=i.uvs,n.uSolid=e.solid??0,n.uFrost=e.frost??1,n.uTime=e.time,n.uGrow=e.grow,n.uDamage=e.damage,n.uFlash=e.flash,n.uAlpha=e.alpha}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}};export{l as t};
+`,
+  l = class {
+    mesh;
+    geometry;
+    shader;
+    uniforms;
+    source = null;
+    poly = [];
+    constructor(a = Math.random() * 50) {
+      let s = o([], {
+        cx: 0,
+        cy: 0,
+        scaleX: 1,
+        scaleY: 1
+      }, 1, 1);
+      this.geometry = new n({
+        positions: s.positions,
+        uvs: s.uvs,
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), this.shader = e.from({
+        gl: {
+          vertex: r,
+          fragment: c,
+          name: `ice-block`
+        },
+        resources: {
+          uTexture: t.EMPTY.source,
+          uSampler: t.EMPTY.source.style,
+          iceUniforms: {
+            uFrame: {
+              value: new Float32Array([0, 0, 1, 1]),
+              type: `vec4<f32>`
+            },
+            uSize: {
+              value: new Float32Array([1, 1]),
+              type: `vec2<f32>`
+            },
+            uPoly: {
+              value: new Float32Array(24),
+              type: `vec2<f32>`,
+              size: 12
+            },
+            uCount: {
+              value: 0,
+              type: `f32`
+            },
+            uCore: {
+              value: new Float32Array([0, 0]),
+              type: `vec2<f32>`
+            },
+            uBox: {
+              value: new Float32Array([0, 0, 1, 1]),
+              type: `vec4<f32>`
+            },
+            uCracks: {
+              value: new Float32Array(96),
+              type: `vec4<f32>`,
+              size: 24
+            },
+            uCrackT: {
+              value: new Float32Array(24).fill(2),
+              type: `vec4<f32>`,
+              size: 6
+            },
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uGrow: {
+              value: 0,
+              type: `f32`
+            },
+            uDamage: {
+              value: 0,
+              type: `f32`
+            },
+            uFlash: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: a,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 1,
+              type: `f32`
+            },
+            uSolid: {
+              value: 0,
+              type: `f32`
+            },
+            uFrost: {
+              value: 1,
+              type: `f32`
+            }
+          }
+        }
+      }), this.uniforms = this.shader.resources.iceUniforms.uniforms, this.mesh = new i({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    setShape(e, t, n) {
+      this.poly = e.slice(0, 12);
+      let r = this.uniforms;
+      r.uPoly.fill(0), this.poly.forEach((e, t) => r.uPoly.set([e.x, e.y], t * 2)), r.uCount = this.poly.length, r.uCore.set([t.x, t.y]);
+      let i = 1 / 0,
+        a = 1 / 0,
+        o = -1 / 0,
+        s = -1 / 0;
+      for (let e of this.poly) i = Math.min(i, e.x), a = Math.min(a, e.y), o = Math.max(o, e.x), s = Math.max(s, e.y);
+      r.uBox.set(Number.isFinite(i) ? [i, a, o, s] : [0, 0, 1, 1]), r.uCracks.fill(0), r.uCrackT.fill(2), n.slice(0, 24).forEach((e, t) => {
+        r.uCracks.set([e.a.x, e.a.y, e.b.x, e.b.y], t * 4), r.uCrackT[t] = e.umbral
+      })
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.grow > 0 && this.poly.length >= 3;
+      if (this.mesh.visible = t, !t) return;
+      let n = this.uniforms,
+        r = e.texture;
+      if (r) {
+        let e = r.frame,
+          t = r.source;
+        t !== this.source && (this.source = t, this.shader.resources.uTexture = t, this.shader.resources.uSampler = t.style), n.uFrame.set([e.x / t.width, e.y / t.height, e.width / t.width, e.height / t.height]), n.uSize.set([e.width, e.height])
+      } else n.uSize.set([0, 0]);
+      let i = o(this.poly, e, r?.frame.width ?? 0, r?.frame.height ?? 0, 2);
+      this.geometry.positions = i.positions, this.geometry.uvs = i.uvs, n.uSolid = e.solid ?? 0, n.uFrost = e.frost ?? 1, n.uTime = e.time, n.uGrow = e.grow, n.uDamage = e.damage, n.uFlash = e.flash, n.uAlpha = e.alpha
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  };
+export {
+  l as t
+};

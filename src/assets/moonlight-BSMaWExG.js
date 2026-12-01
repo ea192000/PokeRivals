@@ -1,4 +1,51 @@
-import{v as e}from"regiones-Cx0SmwiM.js";import{D as t,l as n,o as r,vt as i,wn as a}from"curvas-BnplgdOw.js";import{_ as o,t as s,u as c}from"textures-wxjVGPkd.js";import{gt as l,s as u}from"reglas-BWspsJum.js";import{n as d}from"azarDeVista-fzsAg90c.js";import{n as f,r as p}from"shaderMesh-IfYWiGQI.js";import{t as m}from"curaPropia-D-bkY6q1.js";var h=9305962,g={lunaAlto:3.3,lunaMinAlto:66,lunaRadio:.62,velo:.85,noche:2.6,minNoche:70,oscuro:.34,asoma:.22,polvo:22},_={core:[1,.95,.98],halo:[.78,.8,1],frio:[.7,.86,1]},v=[16765678,14084351,16774395,13154559],y=`#version 300 es
+import {
+  v as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  D as t,
+  l as n,
+  o as r,
+  vt as i,
+  wn as a
+} from "curvas-BnplgdOw.js";
+import {
+  _ as o,
+  t as s,
+  u as c
+} from "textures-wxjVGPkd.js";
+import {
+  gt as l,
+  s as u
+} from "reglas-BWspsJum.js";
+import {
+  n as d
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as f,
+  r as p
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  t as m
+} from "curaPropia-D-bkY6q1.js";
+var h = 9305962,
+  g = {
+    lunaAlto: 3.3,
+    lunaMinAlto: 66,
+    lunaRadio: .62,
+    velo: .85,
+    noche: 2.6,
+    minNoche: 70,
+    oscuro: .34,
+    asoma: .22,
+    polvo: 22
+  },
+  _ = {
+    core: [1, .95, .98],
+    halo: [.78, .8, 1],
+    frio: [.7, .86, 1]
+  },
+  v = [16765678, 14084351, 16774395, 13154559],
+  y = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -63,7 +110,8 @@ void main() {
   float alpha = clamp(a, 0.0, 1.0) * uPower * uAlpha;
   finalColor = vec4(c * alpha, alpha) * uColor;
 }
-`,b=`#version 300 es
+`,
+  b = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -89,4 +137,190 @@ void main() {
   vec3 rgb = oscuro * max(aOsc, 0.0) + luna * aLuz;
   finalColor = vec4(rgb, alpha) * uColor;
 }
-`,x={lados:1.15,abajo:.08},S=class extends f{constructor(){super(new o({positions:new Float32Array(8),uvs:new Float32Array(8),indices:new Uint32Array([0,1,2,0,2,3])}),{fragment:y,name:`moonlight-moon`,uniforms:{uTime:p(0),uSeed:p(Math.random()*40),uRise:p(0),uPower:p(0),uAlpha:p(1),uMoonY:p(2),uMoonR:p(.35),uCore:{value:new Float32Array(_.core),type:`vec3<f32>`},uHalo:{value:new Float32Array(_.halo),type:`vec3<f32>`},uCold:{value:new Float32Array(_.frio),type:`vec3<f32>`}}})}draw(e,t,n,r,i){let{fx:a,fy:o,h:s,moonY:c,moonR:l}=e,u=i>.002&&r>.002;if(this.mesh.visible=u,!u)return;let d=c+l*2.2,{lados:f,abajo:p}=x;this.geometry.positions=new Float32Array([a-f*s,o-d*s,a+f*s,o-d*s,a+f*s,o+p*s,a-f*s,o+p*s]),this.geometry.uvs=new Float32Array([-f,d,f,d,f,-p,-f,-p]),Object.assign(this.u,{uTime:t,uRise:n,uPower:r,uAlpha:i,uMoonY:c,uMoonR:l})}},C=class extends f{constructor(){super(new o({positions:new Float32Array(8),uvs:new Float32Array([-1,-1,1,-1,1,1,-1,1]),indices:new Uint32Array([0,1,2,0,2,3])}),{fragment:b,name:`moonlight-night`,uniforms:{uTime:p(0),uSeed:p(Math.random()*40),uDark:p(0)}})}draw(e,t,n,r,i,a){let o=a>.002;this.mesh.visible=o,o&&(this.geometry.positions=new Float32Array([e-n,t-r,e+n,t-r,e+n,t+r,e-n,t+r]),this.u.uTime=i,this.u.uDark=a)}},w=class{ctx;regla;caster;veil=new S;night=new C;acc=0;soltarOyente;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,e.fx.floor.addChild(this.night.mesh),e.fx.behind.addChild(this.veil.mesh),this.soltarOyente=i(e).escuchar(e=>this.alFase(e))}update(e){if(!this.caster.isAlive||this.caster.isRetired)return!0;let t=this.regla.t,i=this.size(),o=r(n(t,0,g.asoma)),s=this.regla.curada?Math.exp(-(t-a.cura)*5)*.5:0,c=1-n(t,a.quieto-.3,a.quieto+l);return this.night.draw(i.fx,i.fy,i.noche,i.noche*.55,t,g.oscuro*o*c),this.veil.draw({...i,moonR:g.lunaRadio*(1+s*.25)},t,o,Math.min(1,.85+s),c),t<a.quieto&&this.emitPolvo(e,i),this.regla.terminada}destroy(){this.soltarOyente(),this.veil.destroy(),this.night.destroy()}alFase(e){if(e.tipo!==`fase`||e.proceso!==this.regla.id||e.nombre!==`cura`)return;let n=e.dano??0;this.caster.flashTint(14083327,.2),this.caster.reproject(),n>0&&this.ctx.fx.floatingText(t(this.caster),`+${n}`,h,this.caster.depthScale*1.15),this.destello()}size(){let e=this.caster.feetScreenPoint,t=this.caster.depthScale,n=Math.max(26*t,(this.caster.data.altoPx??24)*Math.abs(this.caster.renderScale.y)),r=Math.min(e.y-n*g.lunaRadio*1.4-4,Math.max(g.lunaMinAlto*t,n*g.lunaAlto));return{fx:e.x,fy:e.y,h:n,moonY:r/n,noche:Math.max(g.minNoche*t,n*g.noche),s:t}}emitPolvo(e,t){let n=s();for(this.acc+=e*g.polvo;this.acc>=1;){--this.acc;let e=t.fy-t.h*t.moonY*(.35+Math.random()*.55);this.ctx.fx.particles.spawn({texture:Math.random()<.35?n.spark:n.glow,x:t.fx+(Math.random()*2-1)*t.h*.75,y:e,vx:(Math.random()-.5)*16*t.s,vy:(14+Math.random()*16)*t.s,gravity:10*t.s,drag:.5,life:.6+Math.random()*.4,scaleFrom:(.06+Math.random()*.06)*t.s,scaleTo:.02*t.s,alphaFrom:1,alphaTo:0,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*4,tint:d(v),depthScale:t.s})}}destello(){let e=s(),t=this.size(),n=this.caster.bodyScreenPoint;this.ctx.fx.particles.burst(18,r=>{let i=r/18*Math.PI*2,a=(60+Math.random()*40)*t.s;return{texture:r%3==0?e.spark:e.glow,x:n.x,y:n.y,vx:Math.cos(i)*a,vy:Math.sin(i)*a*.45-20*t.s,gravity:40*t.s,drag:2,life:.55+Math.random()*.2,scaleFrom:.1*t.s,scaleTo:.03*t.s,alphaFrom:1,alphaTo:0,tint:d(v),depthScale:t.s}})}},T={...e,...u,...m(w)};export{T as default};
+`,
+  x = {
+    lados: 1.15,
+    abajo: .08
+  },
+  S = class extends f {
+    constructor() {
+      super(new o({
+        positions: new Float32Array(8),
+        uvs: new Float32Array(8),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), {
+        fragment: y,
+        name: `moonlight-moon`,
+        uniforms: {
+          uTime: p(0),
+          uSeed: p(Math.random() * 40),
+          uRise: p(0),
+          uPower: p(0),
+          uAlpha: p(1),
+          uMoonY: p(2),
+          uMoonR: p(.35),
+          uCore: {
+            value: new Float32Array(_.core),
+            type: `vec3<f32>`
+          },
+          uHalo: {
+            value: new Float32Array(_.halo),
+            type: `vec3<f32>`
+          },
+          uCold: {
+            value: new Float32Array(_.frio),
+            type: `vec3<f32>`
+          }
+        }
+      })
+    }
+    draw(e, t, n, r, i) {
+      let {
+        fx: a,
+        fy: o,
+        h: s,
+        moonY: c,
+        moonR: l
+      } = e, u = i > .002 && r > .002;
+      if (this.mesh.visible = u, !u) return;
+      let d = c + l * 2.2,
+        {
+          lados: f,
+          abajo: p
+        } = x;
+      this.geometry.positions = new Float32Array([a - f * s, o - d * s, a + f * s, o - d * s, a + f * s, o + p * s, a - f * s, o + p * s]), this.geometry.uvs = new Float32Array([-f, d, f, d, f, -p, -f, -p]), Object.assign(this.u, {
+        uTime: t,
+        uRise: n,
+        uPower: r,
+        uAlpha: i,
+        uMoonY: c,
+        uMoonR: l
+      })
+    }
+  },
+  C = class extends f {
+    constructor() {
+      super(new o({
+        positions: new Float32Array(8),
+        uvs: new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), {
+        fragment: b,
+        name: `moonlight-night`,
+        uniforms: {
+          uTime: p(0),
+          uSeed: p(Math.random() * 40),
+          uDark: p(0)
+        }
+      })
+    }
+    draw(e, t, n, r, i, a) {
+      let o = a > .002;
+      this.mesh.visible = o, o && (this.geometry.positions = new Float32Array([e - n, t - r, e + n, t - r, e + n, t + r, e - n, t + r]), this.u.uTime = i, this.u.uDark = a)
+    }
+  },
+  w = class {
+    ctx;
+    regla;
+    caster;
+    veil = new S;
+    night = new C;
+    acc = 0;
+    soltarOyente;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, e.fx.floor.addChild(this.night.mesh), e.fx.behind.addChild(this.veil.mesh), this.soltarOyente = i(e).escuchar(e => this.alFase(e))
+    }
+    update(e) {
+      if (!this.caster.isAlive || this.caster.isRetired) return !0;
+      let t = this.regla.t,
+        i = this.size(),
+        o = r(n(t, 0, g.asoma)),
+        s = this.regla.curada ? Math.exp(-(t - a.cura) * 5) * .5 : 0,
+        c = 1 - n(t, a.quieto - .3, a.quieto + l);
+      return this.night.draw(i.fx, i.fy, i.noche, i.noche * .55, t, g.oscuro * o * c), this.veil.draw({
+        ...i,
+        moonR: g.lunaRadio * (1 + s * .25)
+      }, t, o, Math.min(1, .85 + s), c), t < a.quieto && this.emitPolvo(e, i), this.regla.terminada
+    }
+    destroy() {
+      this.soltarOyente(), this.veil.destroy(), this.night.destroy()
+    }
+    alFase(e) {
+      if (e.tipo !== `fase` || e.proceso !== this.regla.id || e.nombre !== `cura`) return;
+      let n = e.dano ?? 0;
+      this.caster.flashTint(14083327, .2), this.caster.reproject(), n > 0 && this.ctx.fx.floatingText(t(this.caster), `+${n}`, h, this.caster.depthScale * 1.15), this.destello()
+    }
+    size() {
+      let e = this.caster.feetScreenPoint,
+        t = this.caster.depthScale,
+        n = Math.max(26 * t, (this.caster.data.altoPx ?? 24) * Math.abs(this.caster.renderScale.y)),
+        r = Math.min(e.y - n * g.lunaRadio * 1.4 - 4, Math.max(g.lunaMinAlto * t, n * g.lunaAlto));
+      return {
+        fx: e.x,
+        fy: e.y,
+        h: n,
+        moonY: r / n,
+        noche: Math.max(g.minNoche * t, n * g.noche),
+        s: t
+      }
+    }
+    emitPolvo(e, t) {
+      let n = s();
+      for (this.acc += e * g.polvo; this.acc >= 1;) {
+        --this.acc;
+        let e = t.fy - t.h * t.moonY * (.35 + Math.random() * .55);
+        this.ctx.fx.particles.spawn({
+          texture: Math.random() < .35 ? n.spark : n.glow,
+          x: t.fx + (Math.random() * 2 - 1) * t.h * .75,
+          y: e,
+          vx: (Math.random() - .5) * 16 * t.s,
+          vy: (14 + Math.random() * 16) * t.s,
+          gravity: 10 * t.s,
+          drag: .5,
+          life: .6 + Math.random() * .4,
+          scaleFrom: (.06 + Math.random() * .06) * t.s,
+          scaleTo: .02 * t.s,
+          alphaFrom: 1,
+          alphaTo: 0,
+          rotation: Math.random() * 6.28,
+          rotationSpeed: (Math.random() - .5) * 4,
+          tint: d(v),
+          depthScale: t.s
+        })
+      }
+    }
+    destello() {
+      let e = s(),
+        t = this.size(),
+        n = this.caster.bodyScreenPoint;
+      this.ctx.fx.particles.burst(18, r => {
+        let i = r / 18 * Math.PI * 2,
+          a = (60 + Math.random() * 40) * t.s;
+        return {
+          texture: r % 3 == 0 ? e.spark : e.glow,
+          x: n.x,
+          y: n.y,
+          vx: Math.cos(i) * a,
+          vy: Math.sin(i) * a * .45 - 20 * t.s,
+          gravity: 40 * t.s,
+          drag: 2,
+          life: .55 + Math.random() * .2,
+          scaleFrom: .1 * t.s,
+          scaleTo: .03 * t.s,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: d(v),
+          depthScale: t.s
+        }
+      })
+    }
+  },
+  T = {
+    ...e,
+    ...u,
+    ...m(w)
+  };
+export {
+  T as
+  default
+};

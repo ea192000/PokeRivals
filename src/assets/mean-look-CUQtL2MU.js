@@ -1,4 +1,32 @@
-import{Q as e}from"regiones-Cx0SmwiM.js";import{o as t,t as n,u as r}from"textures-wxjVGPkd.js";import{t as i}from"azarDeVista-fzsAg90c.js";import{n as a}from"paralysis-DouqhxQn.js";import{r as o}from"shaderMesh-IfYWiGQI.js";import{n as s,t as c}from"status-2slteVlc.js";import{n as l,t as u}from"mallasDeJohto-DAzVDVzu.js";import{t as d}from"traba-Df2qG_QJ.js";var f=`#version 300 es
+import {
+  Q as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  o as t,
+  t as n,
+  u as r
+} from "textures-wxjVGPkd.js";
+import {
+  t as i
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as a
+} from "paralysis-DouqhxQn.js";
+import {
+  r as o
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  n as s,
+  t as c
+} from "status-2slteVlc.js";
+import {
+  n as l,
+  t as u
+} from "mallasDeJohto-DAzVDVzu.js";
+import {
+  t as d
+} from "traba-Df2qG_QJ.js";
+var f = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -22,7 +50,8 @@ void main() {
   float a = clamp(halo * (0.45 + 0.4 * pulso) + nucleo, 0.0, 1.0) * extremos * uPower;
   finalColor = vec4(col * a, a);
 }
-`,p=`#version 300 es
+`,
+  p = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -64,4 +93,167 @@ void main() {
   alfa *= 1.0 - smoothstep(0.9, 1.0, max(e.x, e.y));
   finalColor = vec4(col * alfa, alfa);
 }
-`,m={radio:30,abre:.18,cierra:.35},h=7,g=.2,_=class extends s{haz=new l(f,`mal-de-ojo-haz`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0)});haz2=new l(f,`mal-de-ojo-haz`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0)});iris=new u(p,`mal-de-ojo-iris`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0),uOpen:o(0),uR:o(m.radio)});punta=null;flare=0;cierre=0;constructor(e,t){super(e,t),this.host.addChild(this.haz.mesh,this.haz2.mesh),e.fx.floor.addChild(this.iris.mesh)}destroy(){super.destroy(),this.haz.destroy(),this.haz2.destroy(),this.iris.destroy()}cruiseHeight(){return 24}onWindup(e,t){if(this.flare+=e,this.flare<.05)return;this.flare=0;let r=a(this.caster),i=this.caster.depthScale,o=n(),s=r.y-r.hh*.8;for(let e of[-1,1]){let n=r.x+e*r.hw*.28;this.ctx.fx.particles.spawn({texture:o.glow,x:n,y:s,life:.12,scaleFrom:(.08+.1*t)*i,scaleTo:.02*i,alphaFrom:1,alphaTo:0,tint:16742072,blend:`add`,depthScale:i}),this.ctx.fx.particles.spawn({texture:o.streak,x:n,y:s,life:.12,scaleFrom:(.14+.2*t)*i,scaleTo:.04*i,alphaFrom:.9,alphaTo:0,tint:13639802,blend:`normal`,stretch:4,depthScale:i})}}onFlight(e,t){this.punta=t,this.dibujarHaz(t,1)}onImpact(e,t){let n=this.target;return this.punta&&this.dibujarHaz(this.punta,1-Math.min(1,t/g)),t<.02&&n&&this.golpe(n),!n||!this.affected?t>=g&&this.apagar():this.mirar(n,t,e)&&t>=g?this.apagar():!1}onFizzle(e,t){return this.punta&&this.dibujarHaz(this.punta,1-Math.min(1,t/g)),t>=g&&this.apagar()}mirar(e,t,n){let r=e.isAlive&&!e.isRetired?e.menores.trabaRestante:0;r<=0&&(this.cierre+=n);let i=Math.min(1,t/m.abre),a=r>m.cierra?1:r>0?r/m.cierra:Math.max(0,1-this.cierre/m.cierra),o=Math.min(i,a);return o<=.001&&r<=0||(this.iris.apoyar(e.pos,m.radio*1.5,this.ctx.fx.camX),this.iris.uniforms.uTime=this.time,this.iris.uniforms.uPower=1,this.iris.uniforms.uOpen=o*o*(3-2*o),!1)}dibujarHaz(e,t){let d=[this.haz,this.haz2];if(t<=.001){d.forEach(e=>e.hide());return}let n=a(this.caster),i=n.y-n.hh*.8,l=Math.max(-this.caster.z,this.zOf(this.pos))+.003;[-1,1].forEach((u,f)=>{let p=d[f],r=n.x+u*n.hw*.28,o=e.x-r,s=e.y-i,c=Math.hypot(o,s);c<2||(p.ubicar((r+e.x)/2,(i+e.y)/2,c/2,h*e.scale,Math.atan2(s,o),l),p.uniforms.uTime=this.time,p.uniforms.uPower=t)})}golpe(e){let t=a(e),r=e.depthScale,o=n();for(let e=0;e<8;e++){let n=i(0,Math.PI*2);this.ctx.fx.smoke.spawn({texture:o.puff,x:t.x+Math.cos(n)*t.hw*.6,y:t.y+Math.sin(n)*t.hh*.5,vx:Math.cos(n)*30*r,vy:Math.sin(n)*16*r-10*r,drag:2,life:i(.4,.6),scaleFrom:.25*r,scaleTo:.6*r,alphaFrom:.5,alphaTo:0,tint:e%2?2755130:4853856,rotation:i(0,6.28),depthScale:r})}for(let e=0;e<10;e++)this.ctx.fx.particles.spawn({texture:o.spark,x:t.x+i(-t.hw,t.hw)*.7,y:t.y-t.hh*.6,vx:i(-40,40)*r,vy:i(-60,-10)*r,drag:2,life:i(.3,.5),scaleFrom:.14*r,scaleTo:.03*r,alphaFrom:1,alphaTo:0,tint:e%2?16742072:16777215,blend:`add`,depthScale:r})}apagar(){return this.haz.hide(),this.haz2.hide(),this.iris.hide(),!0}},v={...e,...d(`mean-look`),...c(_,`mean-look`)};export{v as default};
+`,
+  m = {
+    radio: 30,
+    abre: .18,
+    cierra: .35
+  },
+  h = 7,
+  g = .2,
+  _ = class extends s {
+    haz = new l(f, `mal-de-ojo-haz`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0)
+    });
+    haz2 = new l(f, `mal-de-ojo-haz`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0)
+    });
+    iris = new u(p, `mal-de-ojo-iris`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0),
+      uOpen: o(0),
+      uR: o(m.radio)
+    });
+    punta = null;
+    flare = 0;
+    cierre = 0;
+    constructor(e, t) {
+      super(e, t), this.host.addChild(this.haz.mesh, this.haz2.mesh), e.fx.floor.addChild(this.iris.mesh)
+    }
+    destroy() {
+      super.destroy(), this.haz.destroy(), this.haz2.destroy(), this.iris.destroy()
+    }
+    cruiseHeight() {
+      return 24
+    }
+    onWindup(e, t) {
+      if (this.flare += e, this.flare < .05) return;
+      this.flare = 0;
+      let r = a(this.caster),
+        i = this.caster.depthScale,
+        o = n(),
+        s = r.y - r.hh * .8;
+      for (let e of [-1, 1]) {
+        let n = r.x + e * r.hw * .28;
+        this.ctx.fx.particles.spawn({
+          texture: o.glow,
+          x: n,
+          y: s,
+          life: .12,
+          scaleFrom: (.08 + .1 * t) * i,
+          scaleTo: .02 * i,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: 16742072,
+          blend: `add`,
+          depthScale: i
+        }), this.ctx.fx.particles.spawn({
+          texture: o.streak,
+          x: n,
+          y: s,
+          life: .12,
+          scaleFrom: (.14 + .2 * t) * i,
+          scaleTo: .04 * i,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: 13639802,
+          blend: `normal`,
+          stretch: 4,
+          depthScale: i
+        })
+      }
+    }
+    onFlight(e, t) {
+      this.punta = t, this.dibujarHaz(t, 1)
+    }
+    onImpact(e, t) {
+      let n = this.target;
+      return this.punta && this.dibujarHaz(this.punta, 1 - Math.min(1, t / g)), t < .02 && n && this.golpe(n), !n || !this.affected ? t >= g && this.apagar() : this.mirar(n, t, e) && t >= g ? this.apagar() : !1
+    }
+    onFizzle(e, t) {
+      return this.punta && this.dibujarHaz(this.punta, 1 - Math.min(1, t / g)), t >= g && this.apagar()
+    }
+    mirar(e, t, n) {
+      let r = e.isAlive && !e.isRetired ? e.menores.trabaRestante : 0;
+      r <= 0 && (this.cierre += n);
+      let i = Math.min(1, t / m.abre),
+        a = r > m.cierra ? 1 : r > 0 ? r / m.cierra : Math.max(0, 1 - this.cierre / m.cierra),
+        o = Math.min(i, a);
+      return o <= .001 && r <= 0 || (this.iris.apoyar(e.pos, m.radio * 1.5, this.ctx.fx.camX), this.iris.uniforms.uTime = this.time, this.iris.uniforms.uPower = 1, this.iris.uniforms.uOpen = o * o * (3 - 2 * o), !1)
+    }
+    dibujarHaz(e, t) {
+      let d = [this.haz, this.haz2];
+      if (t <= .001) {
+        d.forEach(e => e.hide());
+        return
+      }
+      let n = a(this.caster),
+        i = n.y - n.hh * .8,
+        l = Math.max(-this.caster.z, this.zOf(this.pos)) + .003;
+      [-1, 1].forEach((u, f) => {
+        let p = d[f],
+          r = n.x + u * n.hw * .28,
+          o = e.x - r,
+          s = e.y - i,
+          c = Math.hypot(o, s);
+        c < 2 || (p.ubicar((r + e.x) / 2, (i + e.y) / 2, c / 2, h * e.scale, Math.atan2(s, o), l), p.uniforms.uTime = this.time, p.uniforms.uPower = t)
+      })
+    }
+    golpe(e) {
+      let t = a(e),
+        r = e.depthScale,
+        o = n();
+      for (let e = 0; e < 8; e++) {
+        let n = i(0, Math.PI * 2);
+        this.ctx.fx.smoke.spawn({
+          texture: o.puff,
+          x: t.x + Math.cos(n) * t.hw * .6,
+          y: t.y + Math.sin(n) * t.hh * .5,
+          vx: Math.cos(n) * 30 * r,
+          vy: Math.sin(n) * 16 * r - 10 * r,
+          drag: 2,
+          life: i(.4, .6),
+          scaleFrom: .25 * r,
+          scaleTo: .6 * r,
+          alphaFrom: .5,
+          alphaTo: 0,
+          tint: e % 2 ? 2755130 : 4853856,
+          rotation: i(0, 6.28),
+          depthScale: r
+        })
+      }
+      for (let e = 0; e < 10; e++) this.ctx.fx.particles.spawn({
+        texture: o.spark,
+        x: t.x + i(-t.hw, t.hw) * .7,
+        y: t.y - t.hh * .6,
+        vx: i(-40, 40) * r,
+        vy: i(-60, -10) * r,
+        drag: 2,
+        life: i(.3, .5),
+        scaleFrom: .14 * r,
+        scaleTo: .03 * r,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: e % 2 ? 16742072 : 16777215,
+        blend: `add`,
+        depthScale: r
+      })
+    }
+    apagar() {
+      return this.haz.hide(), this.haz2.hide(), this.iris.hide(), !0
+    }
+  },
+  v = {
+    ...e,
+    ...d(`mean-look`),
+    ...c(_, `mean-look`)
+  };
+export {
+  v as
+  default
+};

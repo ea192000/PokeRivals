@@ -1,7 +1,26 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{ja as n}from"regiones-Cx0SmwiM.js";import"curvas-BnplgdOw.js";import{_ as r,c as i,d as a,g as o,u as s}from"textures-wxjVGPkd.js";import{n as c}from"waterPuddle-DJkIS7aL.js";var l=`
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  ja as n
+} from "regiones-Cx0SmwiM.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as r,
+  c as i,
+  d as a,
+  g as o,
+  u as s
+} from "textures-wxjVGPkd.js";
+import {
+  n as c
+} from "waterPuddle-DJkIS7aL.js";
+var l = `
 ${s}
 ${i}
-`,u=`#version 300 es
+`,
+  u = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -46,7 +65,8 @@ void main() {
   float frame = 1.0 - smoothstep(0.86, 1.0, max(e.x, e.y));
   finalColor = vec4(col * a + uGlintC * g * 1.4, a) * frame * uColor;
 }
-`,d=`#version 300 es
+`,
+  d = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -85,4 +105,144 @@ void main() {
   float g = step(h.x, 0.25) * exp(-dot(f, f) * 40.0) * tw * body * uGlint;
   finalColor = vec4(col * a + uGlintC * g * 1.2, a) * uColor;
 }
-`,f=22,p=e=>new Float32Array([(e>>16&255)/255,(e>>8&255)/255,(e&255)/255]);function m(e){return e*1.35+8}var h=class{floor;puff;floorGeo;puffGeo;floorShader;puffShader;fu;pu;puffPos=new Float32Array(8);constructor(n,i,s=Math.random()*50){let l={uDeep:{value:p(n.deep),type:`vec3<f32>`},uBody:{value:p(n.body),type:`vec3<f32>`},uLight:{value:p(n.light),type:`vec3<f32>`},uGlintC:{value:p(n.glint),type:`vec3<f32>`}},m=c({x:0,z:0},1,0,f);this.floorGeo=new r({positions:m.positions,uvs:m.uvs,indices:m.indices}),this.floorShader=e.from({gl:{vertex:a,fragment:u,name:`${i}-floor`},resources:{mistFloorUniforms:{uGrid:{value:1,type:`f32`},uR:{value:1,type:`f32`},uTime:{value:0,type:`f32`},uSeed:{value:s,type:`f32`},uDensity:{value:0,type:`f32`},uGlint:{value:0,type:`f32`},...l}}}),this.fu=this.floorShader.resources.mistFloorUniforms.uniforms,this.floor=new o({geometry:this.floorGeo,shader:this.floorShader,texture:t.WHITE}),this.floor.visible=!1,this.puffGeo=new r({positions:this.puffPos,uvs:new Float32Array([-1,1,1,1,1,0,-1,0]),indices:new Uint32Array([0,1,2,0,2,3])}),this.puffShader=e.from({gl:{vertex:a,fragment:d,name:`${i}-puff`},resources:{mistPuffUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:s+13,type:`f32`},uDensity:{value:0,type:`f32`},uGlint:{value:0,type:`f32`},...l}}}),this.pu=this.puffShader.resources.mistPuffUniforms.uniforms,this.puff=new o({geometry:this.puffGeo,shader:this.puffShader,texture:t.WHITE}),this.puff.visible=!1}draw(e){let t=e.density>.003&&e.radio>.5;if(this.floor.visible=t,this.puff.visible=t&&e.alto>0,!t)return;let r=m(e.radio);if(this.floorGeo.positions=c(e.center,r,e.camX,f).positions,this.fu.uGrid=r,this.fu.uR=e.radio,this.fu.uTime=e.time,this.fu.uDensity=e.density,this.fu.uGlint=e.glint,!this.puff.visible)return;let i=n(e.center.x,e.center.z-e.radio*.85,e.camX),a=n(e.center.x,e.center.z+e.radio*.4,e.camX),o=e.radio*1.15*i.scale,s=a.sy-e.alto*a.scale;this.puffPos.set([i.sx-o,s,i.sx+o,s,i.sx+o,i.sy,i.sx-o,i.sy]),this.puffGeo.getBuffer(`aPosition`).update(),this.pu.uTime=e.time,this.pu.uDensity=e.density,this.pu.uGlint=e.glint}hide(){this.floor.visible=!1,this.puff.visible=!1}destroy(){this.floor.destroyed||this.floor.destroy(),this.puff.destroyed||this.puff.destroy(),this.floorGeo.destroy(!0),this.puffGeo.destroy(!0),this.floorShader.destroy(),this.puffShader.destroy()}};export{h as t};
+`,
+  f = 22,
+  p = e => new Float32Array([(e >> 16 & 255) / 255, (e >> 8 & 255) / 255, (e & 255) / 255]);
+
+function m(e) {
+  return e * 1.35 + 8
+}
+var h = class {
+  floor;
+  puff;
+  floorGeo;
+  puffGeo;
+  floorShader;
+  puffShader;
+  fu;
+  pu;
+  puffPos = new Float32Array(8);
+  constructor(n, i, s = Math.random() * 50) {
+    let l = {
+        uDeep: {
+          value: p(n.deep),
+          type: `vec3<f32>`
+        },
+        uBody: {
+          value: p(n.body),
+          type: `vec3<f32>`
+        },
+        uLight: {
+          value: p(n.light),
+          type: `vec3<f32>`
+        },
+        uGlintC: {
+          value: p(n.glint),
+          type: `vec3<f32>`
+        }
+      },
+      m = c({
+        x: 0,
+        z: 0
+      }, 1, 0, f);
+    this.floorGeo = new r({
+      positions: m.positions,
+      uvs: m.uvs,
+      indices: m.indices
+    }), this.floorShader = e.from({
+      gl: {
+        vertex: a,
+        fragment: u,
+        name: `${i}-floor`
+      },
+      resources: {
+        mistFloorUniforms: {
+          uGrid: {
+            value: 1,
+            type: `f32`
+          },
+          uR: {
+            value: 1,
+            type: `f32`
+          },
+          uTime: {
+            value: 0,
+            type: `f32`
+          },
+          uSeed: {
+            value: s,
+            type: `f32`
+          },
+          uDensity: {
+            value: 0,
+            type: `f32`
+          },
+          uGlint: {
+            value: 0,
+            type: `f32`
+          },
+          ...l
+        }
+      }
+    }), this.fu = this.floorShader.resources.mistFloorUniforms.uniforms, this.floor = new o({
+      geometry: this.floorGeo,
+      shader: this.floorShader,
+      texture: t.WHITE
+    }), this.floor.visible = !1, this.puffGeo = new r({
+      positions: this.puffPos,
+      uvs: new Float32Array([-1, 1, 1, 1, 1, 0, -1, 0]),
+      indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+    }), this.puffShader = e.from({
+      gl: {
+        vertex: a,
+        fragment: d,
+        name: `${i}-puff`
+      },
+      resources: {
+        mistPuffUniforms: {
+          uTime: {
+            value: 0,
+            type: `f32`
+          },
+          uSeed: {
+            value: s + 13,
+            type: `f32`
+          },
+          uDensity: {
+            value: 0,
+            type: `f32`
+          },
+          uGlint: {
+            value: 0,
+            type: `f32`
+          },
+          ...l
+        }
+      }
+    }), this.pu = this.puffShader.resources.mistPuffUniforms.uniforms, this.puff = new o({
+      geometry: this.puffGeo,
+      shader: this.puffShader,
+      texture: t.WHITE
+    }), this.puff.visible = !1
+  }
+  draw(e) {
+    let t = e.density > .003 && e.radio > .5;
+    if (this.floor.visible = t, this.puff.visible = t && e.alto > 0, !t) return;
+    let r = m(e.radio);
+    if (this.floorGeo.positions = c(e.center, r, e.camX, f).positions, this.fu.uGrid = r, this.fu.uR = e.radio, this.fu.uTime = e.time, this.fu.uDensity = e.density, this.fu.uGlint = e.glint, !this.puff.visible) return;
+    let i = n(e.center.x, e.center.z - e.radio * .85, e.camX),
+      a = n(e.center.x, e.center.z + e.radio * .4, e.camX),
+      o = e.radio * 1.15 * i.scale,
+      s = a.sy - e.alto * a.scale;
+    this.puffPos.set([i.sx - o, s, i.sx + o, s, i.sx + o, i.sy, i.sx - o, i.sy]), this.puffGeo.getBuffer(`aPosition`).update(), this.pu.uTime = e.time, this.pu.uDensity = e.density, this.pu.uGlint = e.glint
+  }
+  hide() {
+    this.floor.visible = !1, this.puff.visible = !1
+  }
+  destroy() {
+    this.floor.destroyed || this.floor.destroy(), this.puff.destroyed || this.puff.destroy(), this.floorGeo.destroy(!0), this.puffGeo.destroy(!0), this.floorShader.destroy(), this.puffShader.destroy()
+  }
+};
+export {
+  h as t
+};

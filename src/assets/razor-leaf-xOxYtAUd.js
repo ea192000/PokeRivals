@@ -1,4 +1,269 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{$a as n,Fa as r,Ia as i,Ui as a,Xi as o,Ya as s,ja as c,ui as l,uo as u}from"regiones-Cx0SmwiM.js";import{$ as d,J as ee,c as f,gt as p,hn as te,ht as ne,l as m,o as h,v as g,yt as _}from"curvas-BnplgdOw.js";import{s as v}from"Filter-DcApWjwm.js";import{_ as y,d as b,f as x,g as S,o as C,p as re,t as w,u as ie}from"textures-wxjVGPkd.js";import{o as T}from"soltar-C-BGb-xG.js";import{T as ae,d as oe,f as E,h as se,l as D,m as O,p as k,y as A}from"indicatorShapes-fElu6Hcj.js";import{O as j,k as M}from"reglas-BWspsJum.js";import{n as N}from"azarDeVista-fzsAg90c.js";import{n as P}from"drainArt-m8wGIvW4.js";import{i as F,o as I}from"airBladeShapes-CmaCmF23.js";import{n as L,t as R}from"grassPalette-MfUOMR1S.js";var z={parada:.05,corte:.26,disipa:.22},B=.04,V=class{caster;move;radio;velocidad;dir;hojas;id=ne();t=0;bloqueado=!0;ctx;soltarEn;hitsAtStart;golpes=new Map;constructor(e,t,n,r){this.ctx=e,this.caster=t,this.move=n,this.radio=n.radio??14,this.velocidad=n.velocidad??620,this.dir=re(t.pos,r,o(t.direction));let i=se(t.pos,this.dir,x(n)||210);this.soltarEn=O()+B,this.hitsAtStart=t.hitsTaken,this.hojas=i.map(e=>({plan:e,info:{owner:t,move:n,pos:e.origen,vel:{x:0,z:0},radio:this.radio},estado:`espera`,pos:e.origen,since:0,blanco:null})),t.faceTowardWorld(r),t.playOnce(`Shoot`,`Strike`,`Attack`),t.lockControl(!0)}update(e){this.t+=e;let t=!this.caster.isAlive||this.caster.hitsTaken>this.hitsAtStart;if(t&&this.bloqueado)for(let e of this.hojas)e.estado===`espera`&&this.dispersar(e);this.bloqueado&&(t||this.t>=this.soltarEn)&&this.desbloquear();for(let e of this.hojas)this.updateHoja(e);return!this.bloqueado&&this.hojas.every(e=>e.estado===`fin`)}destroy(){this.desbloquear();for(let e of this.hojas)T(this.ctx).delete(e.info)}updateHoja(e){switch(e.estado){case`espera`:if(this.t<e.plan.sale)return;this.lanzar(e),this.volar(e);return;case`vuelo`:this.volar(e);return;case`corte`:this.corteTerminado(e)&&(e.estado=`fin`);return;case`disipa`:m(this.t-e.since,0,z.disipa)>=1&&(e.estado=`fin`);return;case`fin`:return}}corteTerminado(e){let t=this.t-e.since;return(t<=z.parada?.05:m(t,z.parada,z.corte))>=1}lanzar(e){e.estado=`vuelo`,e.since=this.t,e.pos=e.plan.origen,e.info.vel={x:e.plan.dir.x*this.velocidad,z:e.plan.dir.z*this.velocidad},T(this.ctx).add(e.info),this.emitirHoja(e,`lanza`)}volar(e){let t=A(e.plan,this.t,this.velocidad),o=d(this.ctx,this.caster).filter(e=>!e.isInvulnerable&&a(`proyectil`,e.estado)>0).map(ee),c=s(n(this.ctx),e.pos,t.pos),l=ae(e.pos,c.pos,o,this.radio+u.bodyRadius,this.golpes,k.golpesMax);if(l){e.pos=l.pos,this.cortar(e,l.id,l.pos);return}e.pos=c.pos,e.info.pos=c.pos;let f=i(n(this.ctx),c.pos,r.tramo);c.choco&&te(`proyectilesEnMuro`),(t.agotada||f||c.choco)&&this.terminarVuelo(e,`disipa`)}cortar(e,t,n){this.terminarVuelo(e,`corte`),e.blanco=t;let r=g(this.ctx,this.caster,t,{moveId:this.move.id,poder:this.move.poder,clase:this.move.clase,tipo:this.move.tipo,contacto:`proyectil`,factor:k.factor,knockback:k.empuje,stun:k.aturdimiento},n);this.golpes.set(t,(this.golpes.get(t)??0)+1),this.emitirHoja(e,`corte`,{a:t,dano:r?.dano??0})}terminarVuelo(e,t){e.estado=t,e.since=this.t,T(this.ctx).delete(e.info),t===`disipa`&&this.emitirHoja(e,`disipa`)}dispersar(e){e.estado=`disipa`,e.since=this.t,e.pos=e.plan.origen,this.emitirHoja(e,`disipa`)}desbloquear(){this.bloqueado&&(this.bloqueado=!1,this.caster.isAlive&&this.caster.lockControl(!1))}emitirHoja(e,t,n={}){_(this.ctx,{tipo:`fase`,quien:this.caster,movimiento:this.move.id,proceso:this.id,nombre:t,t:this.t,en:e.pos,...n})}},H={ancho:.36,giro:15,estelaDeGiro:.3,escorzoMin:.5},U={front:1.5,side:1.5,back:3.2};function W(e=H.ancho){let t=(1-e*e)/(2*e);return{c:t,r:t+e}}function G(e,t=0,n=H.giro){return t+e*n}function K(e,t,n,r,i=H.escorzoMin){let a=F(e,t,n,r),o=Math.hypot(a.fx,a.fy),s=Math.hypot(a.ax,a.ay);if(o>=s*i||o<1e-9)return a;let c=s*i/o;return{fx:a.fx*c,fy:a.fy*c,ax:a.ax,ay:a.ay}}function q(e,t,n,r=1,i=1){let a=U.front*r,o=U.side*r,s=Math.max(a,U.back*i),c=(r,i)=>[e+n.fx*r+n.ax*i,t+n.fy*r+n.ay*i];return{positions:new Float32Array([...c(-s,-o),...c(a,-o),...c(a,o),...c(-s,o)]),uvs:new Float32Array([-s,-o,a,-o,a,o,-s,o])}}function ce(e,t,n,r=18){let i=r*(1-Math.min(1,Math.max(0,e))*.85),a=t+n*11;return{x:Math.cos(a)*i,y:Math.sin(a)*i*.45}}var J=e=>e.toFixed(4),Y=W(),le=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  $a as n,
+  Fa as r,
+  Ia as i,
+  Ui as a,
+  Xi as o,
+  Ya as s,
+  ja as c,
+  ui as l,
+  uo as u
+} from "regiones-Cx0SmwiM.js";
+import {
+  $ as d,
+  J as ee,
+  c as f,
+  gt as p,
+  hn as te,
+  ht as ne,
+  l as m,
+  o as h,
+  v as g,
+  yt as _
+} from "curvas-BnplgdOw.js";
+import {
+  s as v
+} from "Filter-DcApWjwm.js";
+import {
+  _ as y,
+  d as b,
+  f as x,
+  g as S,
+  o as C,
+  p as re,
+  t as w,
+  u as ie
+} from "textures-wxjVGPkd.js";
+import {
+  o as T
+} from "soltar-C-BGb-xG.js";
+import {
+  T as ae,
+  d as oe,
+  f as E,
+  h as se,
+  l as D,
+  m as O,
+  p as k,
+  y as A
+} from "indicatorShapes-fElu6Hcj.js";
+import {
+  O as j,
+  k as M
+} from "reglas-BWspsJum.js";
+import {
+  n as N
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as P
+} from "drainArt-m8wGIvW4.js";
+import {
+  i as F,
+  o as I
+} from "airBladeShapes-CmaCmF23.js";
+import {
+  n as L,
+  t as R
+} from "grassPalette-MfUOMR1S.js";
+var z = {
+    parada: .05,
+    corte: .26,
+    disipa: .22
+  },
+  B = .04,
+  V = class {
+    caster;
+    move;
+    radio;
+    velocidad;
+    dir;
+    hojas;
+    id = ne();
+    t = 0;
+    bloqueado = !0;
+    ctx;
+    soltarEn;
+    hitsAtStart;
+    golpes = new Map;
+    constructor(e, t, n, r) {
+      this.ctx = e, this.caster = t, this.move = n, this.radio = n.radio ?? 14, this.velocidad = n.velocidad ?? 620, this.dir = re(t.pos, r, o(t.direction));
+      let i = se(t.pos, this.dir, x(n) || 210);
+      this.soltarEn = O() + B, this.hitsAtStart = t.hitsTaken, this.hojas = i.map(e => ({
+        plan: e,
+        info: {
+          owner: t,
+          move: n,
+          pos: e.origen,
+          vel: {
+            x: 0,
+            z: 0
+          },
+          radio: this.radio
+        },
+        estado: `espera`,
+        pos: e.origen,
+        since: 0,
+        blanco: null
+      })), t.faceTowardWorld(r), t.playOnce(`Shoot`, `Strike`, `Attack`), t.lockControl(!0)
+    }
+    update(e) {
+      this.t += e;
+      let t = !this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart;
+      if (t && this.bloqueado)
+        for (let e of this.hojas) e.estado === `espera` && this.dispersar(e);
+      this.bloqueado && (t || this.t >= this.soltarEn) && this.desbloquear();
+      for (let e of this.hojas) this.updateHoja(e);
+      return !this.bloqueado && this.hojas.every(e => e.estado === `fin`)
+    }
+    destroy() {
+      this.desbloquear();
+      for (let e of this.hojas) T(this.ctx).delete(e.info)
+    }
+    updateHoja(e) {
+      switch (e.estado) {
+        case `espera`:
+          if (this.t < e.plan.sale) return;
+          this.lanzar(e), this.volar(e);
+          return;
+        case `vuelo`:
+          this.volar(e);
+          return;
+        case `corte`:
+          this.corteTerminado(e) && (e.estado = `fin`);
+          return;
+        case `disipa`:
+          m(this.t - e.since, 0, z.disipa) >= 1 && (e.estado = `fin`);
+          return;
+        case `fin`:
+          return
+      }
+    }
+    corteTerminado(e) {
+      let t = this.t - e.since;
+      return (t <= z.parada ? .05 : m(t, z.parada, z.corte)) >= 1
+    }
+    lanzar(e) {
+      e.estado = `vuelo`, e.since = this.t, e.pos = e.plan.origen, e.info.vel = {
+        x: e.plan.dir.x * this.velocidad,
+        z: e.plan.dir.z * this.velocidad
+      }, T(this.ctx).add(e.info), this.emitirHoja(e, `lanza`)
+    }
+    volar(e) {
+      let t = A(e.plan, this.t, this.velocidad),
+        o = d(this.ctx, this.caster).filter(e => !e.isInvulnerable && a(`proyectil`, e.estado) > 0).map(ee),
+        c = s(n(this.ctx), e.pos, t.pos),
+        l = ae(e.pos, c.pos, o, this.radio + u.bodyRadius, this.golpes, k.golpesMax);
+      if (l) {
+        e.pos = l.pos, this.cortar(e, l.id, l.pos);
+        return
+      }
+      e.pos = c.pos, e.info.pos = c.pos;
+      let f = i(n(this.ctx), c.pos, r.tramo);
+      c.choco && te(`proyectilesEnMuro`), (t.agotada || f || c.choco) && this.terminarVuelo(e, `disipa`)
+    }
+    cortar(e, t, n) {
+      this.terminarVuelo(e, `corte`), e.blanco = t;
+      let r = g(this.ctx, this.caster, t, {
+        moveId: this.move.id,
+        poder: this.move.poder,
+        clase: this.move.clase,
+        tipo: this.move.tipo,
+        contacto: `proyectil`,
+        factor: k.factor,
+        knockback: k.empuje,
+        stun: k.aturdimiento
+      }, n);
+      this.golpes.set(t, (this.golpes.get(t) ?? 0) + 1), this.emitirHoja(e, `corte`, {
+        a: t,
+        dano: r?.dano ?? 0
+      })
+    }
+    terminarVuelo(e, t) {
+      e.estado = t, e.since = this.t, T(this.ctx).delete(e.info), t === `disipa` && this.emitirHoja(e, `disipa`)
+    }
+    dispersar(e) {
+      e.estado = `disipa`, e.since = this.t, e.pos = e.plan.origen, this.emitirHoja(e, `disipa`)
+    }
+    desbloquear() {
+      this.bloqueado && (this.bloqueado = !1, this.caster.isAlive && this.caster.lockControl(!1))
+    }
+    emitirHoja(e, t, n = {}) {
+      _(this.ctx, {
+        tipo: `fase`,
+        quien: this.caster,
+        movimiento: this.move.id,
+        proceso: this.id,
+        nombre: t,
+        t: this.t,
+        en: e.pos,
+        ...n
+      })
+    }
+  },
+  H = {
+    ancho: .36,
+    giro: 15,
+    estelaDeGiro: .3,
+    escorzoMin: .5
+  },
+  U = {
+    front: 1.5,
+    side: 1.5,
+    back: 3.2
+  };
+
+function W(e = H.ancho) {
+  let t = (1 - e * e) / (2 * e);
+  return {
+    c: t,
+    r: t + e
+  }
+}
+
+function G(e, t = 0, n = H.giro) {
+  return t + e * n
+}
+
+function K(e, t, n, r, i = H.escorzoMin) {
+  let a = F(e, t, n, r),
+    o = Math.hypot(a.fx, a.fy),
+    s = Math.hypot(a.ax, a.ay);
+  if (o >= s * i || o < 1e-9) return a;
+  let c = s * i / o;
+  return {
+    fx: a.fx * c,
+    fy: a.fy * c,
+    ax: a.ax,
+    ay: a.ay
+  }
+}
+
+function q(e, t, n, r = 1, i = 1) {
+  let a = U.front * r,
+    o = U.side * r,
+    s = Math.max(a, U.back * i),
+    c = (r, i) => [e + n.fx * r + n.ax * i, t + n.fy * r + n.ay * i];
+  return {
+    positions: new Float32Array([...c(-s, -o), ...c(a, -o), ...c(a, o), ...c(-s, o)]),
+    uvs: new Float32Array([-s, -o, a, -o, a, o, -s, o])
+  }
+}
+
+function ce(e, t, n, r = 18) {
+  let i = r * (1 - Math.min(1, Math.max(0, e)) * .85),
+    a = t + n * 11;
+  return {
+    x: Math.cos(a) * i,
+    y: Math.sin(a) * i * .45
+  }
+}
+var J = e => e.toFixed(4),
+  Y = W(),
+  le = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -112,4 +377,460 @@ void main() {
   float k = mask * uAlpha * smoothstep(0.0, 0.25, uPower);
   finalColor = vec4(pc * k, clamp(a, 0.0, 1.0) * k) * uColor;
 }
-`,X=1.5,ue=class{mesh;geometry;shader;u;constructor(n=Math.random()*50){let r=q(0,0,{fx:1,fy:0,ax:0,ay:1});this.geometry=new y({positions:r.positions,uvs:r.uvs,indices:new Uint32Array([0,1,2,0,2,3])});let i=e=>({value:e,type:`f32`});this.shader=e.from({gl:{vertex:b,fragment:le,name:`razor-leaf`},resources:{leafUniforms:{uTime:i(0),uSeed:i(n),uAlpha:i(1),uPower:i(0),uBurst:i(0),uFade:i(0),uSpin:i(0),uWide:i(1),uTrail:i(1)}}}),this.u=this.shader.resources.leafUniforms.uniforms,this.mesh=new S({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.alpha>0&&e.power>0;if(this.mesh.visible=t,!t)return;let n=1+e.burst*X,r=Math.max(.05,e.trail),i=q(e.x,e.y,e.axes,n,r);this.geometry.positions=i.positions,this.geometry.uvs=i.uvs;let a=this.u;a.uTime=e.time,a.uAlpha=e.alpha,a.uPower=e.power,a.uBurst=e.burst,a.uFade=e.fade,a.uSpin=e.spin,a.uWide=n,a.uTrail=r}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},Z={altura:16,aparece:.1,estela:.12,orbita:20},Q={motes:34,wind:26,fleck:6,windup:80},de=class{ctx;regla;caster;glow;leaves;windupAcc=0;flashed=!1;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,this.leaves=t.hojas.map((e,n)=>({mesh:new ue,spin:0,axes:{fx:1,fy:0,ax:0,ay:1},cutScreen:{x:0,y:0,scale:1},acc:{motes:0,wind:0,fleck:0},visto:`espera`,phase:n/t.hojas.length*Math.PI*2})),this.glow=new v(w().glow),this.glow.anchor.set(.5),this.glow.tint=L.glow,this.glow.visible=!1,e.fx.world.addChild(this.glow);for(let t of this.leaves)e.fx.world.addChild(t.mesh.mesh)}update(e){return this.updateWindup(e),this.regla.hojas.forEach((t,n)=>{let r=this.leaves[n];r&&this.updateLeaf(t,r,e)}),!this.regla.bloqueado&&this.regla.hojas.every(e=>e.estado===`fin`)}destroy(){for(let e of this.leaves)e.mesh.destroy();this.glow.destroy()}launchPoint(){let e=this.regla.dir,t=c(this.caster.x+e.x*k.salida,this.caster.z+e.z*k.salida,this.ctx.fx.camX);return{x:t.sx,y:t.sy-Z.altura*t.scale,scale:t.scale}}updateWindup(e){let t=this.regla.bloqueado&&this.regla.hojas.some(e=>e.estado===`espera`);if(this.glow.visible=t,!t)return;let n=this.launchPoint(),r=m(this.regla.t,0,k.carga);this.glow.position.set(n.x,n.y),this.glow.scale.set((.2+.24*h(r))*n.scale*(.92+Math.random()*.16)),this.glow.alpha=.32;let i=w();for(this.windupAcc+=e*Q.windup;this.windupAcc>=1;){--this.windupAcc;let e=Math.random()*Math.PI*2,t=(26+Math.random()*18)*n.scale,r=.2+Math.random()*.08,a=-Math.cos(e)*t/r-Math.sin(e)*t*.8/r,o=(-Math.sin(e)*t/r+Math.cos(e)*t*.8/r)*.5;this.ctx.fx.particles.spawn({texture:i.disc,x:n.x+Math.cos(e)*t,y:n.y+Math.sin(e)*t*.5,vx:a,vy:o,life:r,scaleFrom:.035*n.scale,scaleTo:.012*n.scale,alphaFrom:.9,alphaTo:.1,tint:Math.random()<.5?L.lime:L.pale,depthScale:n.scale})}}updateLeaf(e,t,n){let r=t.visto;switch(t.visto=e.estado,r===`espera`&&e.estado!==`espera`&&e.estado!==`disipa`&&this.lanzamiento(e),e.estado===`corte`&&r!==`corte`&&this.corte(e,t),e.estado){case`espera`:this.drawOrbit(e,t);return;case`vuelo`:this.drawFly(e,t,n);return;case`corte`:this.drawCut(e,t);return;case`disipa`:this.drawFade(e,t);return;case`fin`:t.mesh.hide();return}}drawOrbit(e,t){let n=this.launchPoint(),r=this.regla.t,i=ce(m(r,0,e.plan.sale),t.phase,r,Z.orbita);t.spin=G(r,t.phase),t.axes=K(e.plan.origen,e.plan.dir,this.regla.radio,this.ctx.fx.camX),t.mesh.draw({x:n.x+i.x*n.scale,y:n.y+i.y*n.scale,axes:t.axes,power:h(r/Z.aparece)*.9,burst:0,fade:0,spin:t.spin,trail:.05,time:r+t.phase,alpha:1})}lanzamiento(e){this.ctx.fx.shake(.7,.05);let t=this.launchPoint(),n=I(K(e.plan.origen,e.plan.dir,this.regla.radio,this.ctx.fx.camX)),r=w();this.ctx.fx.particles.burst(4,()=>{let e=(Math.random()-.5)*1.2,i=(160+Math.random()*120)*t.scale;return{texture:r.streak,x:t.x,y:t.y,vx:(n.x-n.y*e)*i,vy:(n.y+n.x*e)*i,drag:5,life:.14+Math.random()*.06,scaleFrom:.18*t.scale,scaleTo:.05*t.scale,alphaFrom:.65,alphaTo:0,tint:L.pale,faceVelocity:!0,stretch:1.3,depthScale:t.scale}})}screenOf(e){let t=c(e.x,e.z,this.ctx.fx.camX);return{x:t.sx,y:t.sy-Z.altura*t.scale,scale:t.scale}}drawFly(e,t,n){let r=this.regla.t,i=this.screenOf(e.pos),a=r-e.since;t.axes=K(e.pos,e.plan.dir,this.regla.radio,this.ctx.fx.camX),t.spin=G(r,t.phase),t.mesh.draw({x:i.x,y:i.y,axes:t.axes,power:1,burst:0,fade:0,spin:t.spin,trail:f(.2,1,h(a/Z.estela)),time:r+t.phase,alpha:1}),this.emitFlight(t,n,i)}corte(e,t){let n=e.blanco;if(!n)return;let r=n.bodyScreenPoint,i=this.screenOf(e.pos);t.cutScreen={x:f(i.x,r.x,.65),y:f(i.y,r.y,.65),scale:n.depthScale},t.axes=K(n.pos,e.plan.dir,this.regla.radio,this.ctx.fx.camX),this.ctx.fx.shake(2.2,.08),this.flashed||(this.flashed=!0,this.ctx.fx.flash(L.pale,.06,.07)),this.burstParticles(t,n),this.drawCut(e,t)}drawCut(e,t){let n=this.regla.t-e.since,r=n<=z.parada?.05:m(n,z.parada,z.corte);t.mesh.draw({x:t.cutScreen.x,y:t.cutScreen.y,axes:t.axes,power:1,burst:Math.max(.05,h(r)),fade:Math.max(0,r*1.3-.35),spin:t.spin,trail:.05,time:this.regla.t+t.phase,alpha:1-Math.max(0,(r-.7)/.3)})}drawFade(e,t){let n=this.regla.t,r=m(n-e.since,0,z.disipa),i=this.regla.velocidad*z.disipa*.22*h(r),a={x:e.pos.x+e.plan.dir.x*i,z:e.pos.z+e.plan.dir.z*i},o=this.screenOf(a);t.mesh.draw({x:o.x,y:o.y,axes:K(a,e.plan.dir,this.regla.radio,this.ctx.fx.camX),power:1,burst:0,fade:r,spin:G(n,t.phase,15*(1-r*.6)),trail:1-r*.7,time:n+t.phase,alpha:1-r*r})}emitFlight(e,t,n){let r=w(),i=I(e.axes),a=this.regla.velocidad*n.scale,o=e.axes;for(e.acc.motes+=t*Q.motes;e.acc.motes>=1;){--e.acc.motes;let t=e.spin+Math.random()*Math.PI*2,s=.8+Math.random()*.3,c=n.x+(o.fx*Math.cos(t)+o.ax*Math.sin(t))*s,l=n.y+(o.fy*Math.cos(t)+o.ay*Math.sin(t))*s;this.ctx.fx.particles.spawn({texture:r.disc,x:c,y:l,vx:i.x*a*.1+(Math.random()-.5)*30*n.scale,vy:i.y*a*.1-(6+Math.random()*14)*n.scale,drag:3,life:.3+Math.random()*.2,scaleFrom:.03*n.scale,scaleTo:.01*n.scale,alphaFrom:.95,alphaTo:0,tint:Math.random()<.6?L.lime:L.pale,depthScale:n.scale})}for(e.acc.wind+=t*Q.wind;e.acc.wind>=1;){--e.acc.wind;let t=(Math.random()*2-1)*.8;this.ctx.fx.particles.spawn({texture:r.streak,x:n.x-i.x*6*n.scale+o.ax*t,y:n.y-i.y*6*n.scale+o.ay*t,vx:i.x*a*.22,vy:i.y*a*.22,drag:6,life:.13+Math.random()*.07,scaleFrom:(.14+Math.random()*.08)*n.scale,scaleTo:.04*n.scale,alphaFrom:.38,alphaTo:0,tint:L.pale,faceVelocity:!0,stretch:1.6,depthScale:n.scale})}e.acc.fleck+=t*Q.fleck;let s=P().leaf;for(;e.acc.fleck>=1;)--e.acc.fleck,this.ctx.fx.particles.spawn({texture:s,x:n.x,y:n.y,vx:i.x*a*.12+(Math.random()-.5)*50*n.scale,vy:i.y*a*.12-25*n.scale,gravity:55*n.scale,drag:2.4,life:.55+Math.random()*.3,scaleFrom:.22*n.scale,scaleTo:.16*n.scale,alphaFrom:.9,alphaTo:0,tint:Math.random()<.5?L.leaf:L.lime,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*16,depthScale:n.scale})}burstParticles(e,t){let n=w(),r=P().leaf,i=t.depthScale,a=e.cutScreen;this.ctx.fx.particles.burst(10,()=>{let e=Math.random()*Math.PI*2,t=(150+Math.random()*170)*i;return{texture:n.streak,x:a.x,y:a.y,vx:Math.cos(e)*t,vy:Math.sin(e)*t*.7,drag:5,life:.15+Math.random()*.1,scaleFrom:.24*i,scaleTo:.05*i,alphaFrom:.9,alphaTo:0,tint:N(L.sparks),faceVelocity:!0,stretch:1.5,depthScale:i}}),this.ctx.fx.particles.burst(7,()=>({texture:r,x:a.x+(Math.random()-.5)*8*i,y:a.y+(Math.random()-.5)*8*i,vx:(Math.random()-.5)*190*i,vy:-(50+Math.random()*90)*i,gravity:170*i,drag:1.6,life:.6+Math.random()*.35,scaleFrom:(.16+Math.random()*.12)*i,scaleTo:.08*i,alphaFrom:1,alphaTo:0,tint:[L.leaf,L.lime,L.deep][Math.floor(Math.random()*3)],rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*22,stretch:.6+Math.random()*.5,depthScale:i})),this.ctx.fx.particles.burst(6,()=>({texture:n.disc,x:a.x,y:a.y,vx:(Math.random()-.5)*160*i,vy:-(30+Math.random()*80)*i,gravity:260*i,drag:1,life:.4+Math.random()*.2,scaleFrom:.035*i,scaleTo:.02*i,alphaFrom:.95,alphaTo:0,tint:L.sap,depthScale:i}))}};function $(e,t,n,r,i){let a=new V(e,t,n,M(e,t,n,r));return i?.(a),p(e).add(a),!0}var fe={...l,cast:(e,t,n,r)=>$(e,t,n,r),bot:{wants:(e,{d:t})=>t<=x(e)*.85,alcanzaAire:!0},cast:(e,t,n,r)=>$(e,t,n,r,t=>e.fx.add(new de(e,t))),indicator:{draw(e,t){let n=j(t,t.facing);e.leafFan.draw(E(t.caster.pos,n,t.move),t.move,u.bodyRadius,e.cam,e.time,e.hitK),e.feetRing(t.caster,n)},wouldHit(e){let t=E(e.caster.pos,j(e,e.toCursor),e.move);return D(e,`proyectil`).some(n=>oe(t,e.move.radio??14,n.radioDeGolpe,n.pos))}}};export{fe as default};
+`,
+  X = 1.5,
+  ue = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(n = Math.random() * 50) {
+      let r = q(0, 0, {
+        fx: 1,
+        fy: 0,
+        ax: 0,
+        ay: 1
+      });
+      this.geometry = new y({
+        positions: r.positions,
+        uvs: r.uvs,
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      });
+      let i = e => ({
+        value: e,
+        type: `f32`
+      });
+      this.shader = e.from({
+        gl: {
+          vertex: b,
+          fragment: le,
+          name: `razor-leaf`
+        },
+        resources: {
+          leafUniforms: {
+            uTime: i(0),
+            uSeed: i(n),
+            uAlpha: i(1),
+            uPower: i(0),
+            uBurst: i(0),
+            uFade: i(0),
+            uSpin: i(0),
+            uWide: i(1),
+            uTrail: i(1)
+          }
+        }
+      }), this.u = this.shader.resources.leafUniforms.uniforms, this.mesh = new S({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.power > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = 1 + e.burst * X,
+        r = Math.max(.05, e.trail),
+        i = q(e.x, e.y, e.axes, n, r);
+      this.geometry.positions = i.positions, this.geometry.uvs = i.uvs;
+      let a = this.u;
+      a.uTime = e.time, a.uAlpha = e.alpha, a.uPower = e.power, a.uBurst = e.burst, a.uFade = e.fade, a.uSpin = e.spin, a.uWide = n, a.uTrail = r
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  Z = {
+    altura: 16,
+    aparece: .1,
+    estela: .12,
+    orbita: 20
+  },
+  Q = {
+    motes: 34,
+    wind: 26,
+    fleck: 6,
+    windup: 80
+  },
+  de = class {
+    ctx;
+    regla;
+    caster;
+    glow;
+    leaves;
+    windupAcc = 0;
+    flashed = !1;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, this.leaves = t.hojas.map((e, n) => ({
+        mesh: new ue,
+        spin: 0,
+        axes: {
+          fx: 1,
+          fy: 0,
+          ax: 0,
+          ay: 1
+        },
+        cutScreen: {
+          x: 0,
+          y: 0,
+          scale: 1
+        },
+        acc: {
+          motes: 0,
+          wind: 0,
+          fleck: 0
+        },
+        visto: `espera`,
+        phase: n / t.hojas.length * Math.PI * 2
+      })), this.glow = new v(w().glow), this.glow.anchor.set(.5), this.glow.tint = L.glow, this.glow.visible = !1, e.fx.world.addChild(this.glow);
+      for (let t of this.leaves) e.fx.world.addChild(t.mesh.mesh)
+    }
+    update(e) {
+      return this.updateWindup(e), this.regla.hojas.forEach((t, n) => {
+        let r = this.leaves[n];
+        r && this.updateLeaf(t, r, e)
+      }), !this.regla.bloqueado && this.regla.hojas.every(e => e.estado === `fin`)
+    }
+    destroy() {
+      for (let e of this.leaves) e.mesh.destroy();
+      this.glow.destroy()
+    }
+    launchPoint() {
+      let e = this.regla.dir,
+        t = c(this.caster.x + e.x * k.salida, this.caster.z + e.z * k.salida, this.ctx.fx.camX);
+      return {
+        x: t.sx,
+        y: t.sy - Z.altura * t.scale,
+        scale: t.scale
+      }
+    }
+    updateWindup(e) {
+      let t = this.regla.bloqueado && this.regla.hojas.some(e => e.estado === `espera`);
+      if (this.glow.visible = t, !t) return;
+      let n = this.launchPoint(),
+        r = m(this.regla.t, 0, k.carga);
+      this.glow.position.set(n.x, n.y), this.glow.scale.set((.2 + .24 * h(r)) * n.scale * (.92 + Math.random() * .16)), this.glow.alpha = .32;
+      let i = w();
+      for (this.windupAcc += e * Q.windup; this.windupAcc >= 1;) {
+        --this.windupAcc;
+        let e = Math.random() * Math.PI * 2,
+          t = (26 + Math.random() * 18) * n.scale,
+          r = .2 + Math.random() * .08,
+          a = -Math.cos(e) * t / r - Math.sin(e) * t * .8 / r,
+          o = (-Math.sin(e) * t / r + Math.cos(e) * t * .8 / r) * .5;
+        this.ctx.fx.particles.spawn({
+          texture: i.disc,
+          x: n.x + Math.cos(e) * t,
+          y: n.y + Math.sin(e) * t * .5,
+          vx: a,
+          vy: o,
+          life: r,
+          scaleFrom: .035 * n.scale,
+          scaleTo: .012 * n.scale,
+          alphaFrom: .9,
+          alphaTo: .1,
+          tint: Math.random() < .5 ? L.lime : L.pale,
+          depthScale: n.scale
+        })
+      }
+    }
+    updateLeaf(e, t, n) {
+      let r = t.visto;
+      switch (t.visto = e.estado, r === `espera` && e.estado !== `espera` && e.estado !== `disipa` && this.lanzamiento(e), e.estado === `corte` && r !== `corte` && this.corte(e, t), e.estado) {
+        case `espera`:
+          this.drawOrbit(e, t);
+          return;
+        case `vuelo`:
+          this.drawFly(e, t, n);
+          return;
+        case `corte`:
+          this.drawCut(e, t);
+          return;
+        case `disipa`:
+          this.drawFade(e, t);
+          return;
+        case `fin`:
+          t.mesh.hide();
+          return
+      }
+    }
+    drawOrbit(e, t) {
+      let n = this.launchPoint(),
+        r = this.regla.t,
+        i = ce(m(r, 0, e.plan.sale), t.phase, r, Z.orbita);
+      t.spin = G(r, t.phase), t.axes = K(e.plan.origen, e.plan.dir, this.regla.radio, this.ctx.fx.camX), t.mesh.draw({
+        x: n.x + i.x * n.scale,
+        y: n.y + i.y * n.scale,
+        axes: t.axes,
+        power: h(r / Z.aparece) * .9,
+        burst: 0,
+        fade: 0,
+        spin: t.spin,
+        trail: .05,
+        time: r + t.phase,
+        alpha: 1
+      })
+    }
+    lanzamiento(e) {
+      this.ctx.fx.shake(.7, .05);
+      let t = this.launchPoint(),
+        n = I(K(e.plan.origen, e.plan.dir, this.regla.radio, this.ctx.fx.camX)),
+        r = w();
+      this.ctx.fx.particles.burst(4, () => {
+        let e = (Math.random() - .5) * 1.2,
+          i = (160 + Math.random() * 120) * t.scale;
+        return {
+          texture: r.streak,
+          x: t.x,
+          y: t.y,
+          vx: (n.x - n.y * e) * i,
+          vy: (n.y + n.x * e) * i,
+          drag: 5,
+          life: .14 + Math.random() * .06,
+          scaleFrom: .18 * t.scale,
+          scaleTo: .05 * t.scale,
+          alphaFrom: .65,
+          alphaTo: 0,
+          tint: L.pale,
+          faceVelocity: !0,
+          stretch: 1.3,
+          depthScale: t.scale
+        }
+      })
+    }
+    screenOf(e) {
+      let t = c(e.x, e.z, this.ctx.fx.camX);
+      return {
+        x: t.sx,
+        y: t.sy - Z.altura * t.scale,
+        scale: t.scale
+      }
+    }
+    drawFly(e, t, n) {
+      let r = this.regla.t,
+        i = this.screenOf(e.pos),
+        a = r - e.since;
+      t.axes = K(e.pos, e.plan.dir, this.regla.radio, this.ctx.fx.camX), t.spin = G(r, t.phase), t.mesh.draw({
+        x: i.x,
+        y: i.y,
+        axes: t.axes,
+        power: 1,
+        burst: 0,
+        fade: 0,
+        spin: t.spin,
+        trail: f(.2, 1, h(a / Z.estela)),
+        time: r + t.phase,
+        alpha: 1
+      }), this.emitFlight(t, n, i)
+    }
+    corte(e, t) {
+      let n = e.blanco;
+      if (!n) return;
+      let r = n.bodyScreenPoint,
+        i = this.screenOf(e.pos);
+      t.cutScreen = {
+        x: f(i.x, r.x, .65),
+        y: f(i.y, r.y, .65),
+        scale: n.depthScale
+      }, t.axes = K(n.pos, e.plan.dir, this.regla.radio, this.ctx.fx.camX), this.ctx.fx.shake(2.2, .08), this.flashed || (this.flashed = !0, this.ctx.fx.flash(L.pale, .06, .07)), this.burstParticles(t, n), this.drawCut(e, t)
+    }
+    drawCut(e, t) {
+      let n = this.regla.t - e.since,
+        r = n <= z.parada ? .05 : m(n, z.parada, z.corte);
+      t.mesh.draw({
+        x: t.cutScreen.x,
+        y: t.cutScreen.y,
+        axes: t.axes,
+        power: 1,
+        burst: Math.max(.05, h(r)),
+        fade: Math.max(0, r * 1.3 - .35),
+        spin: t.spin,
+        trail: .05,
+        time: this.regla.t + t.phase,
+        alpha: 1 - Math.max(0, (r - .7) / .3)
+      })
+    }
+    drawFade(e, t) {
+      let n = this.regla.t,
+        r = m(n - e.since, 0, z.disipa),
+        i = this.regla.velocidad * z.disipa * .22 * h(r),
+        a = {
+          x: e.pos.x + e.plan.dir.x * i,
+          z: e.pos.z + e.plan.dir.z * i
+        },
+        o = this.screenOf(a);
+      t.mesh.draw({
+        x: o.x,
+        y: o.y,
+        axes: K(a, e.plan.dir, this.regla.radio, this.ctx.fx.camX),
+        power: 1,
+        burst: 0,
+        fade: r,
+        spin: G(n, t.phase, 15 * (1 - r * .6)),
+        trail: 1 - r * .7,
+        time: n + t.phase,
+        alpha: 1 - r * r
+      })
+    }
+    emitFlight(e, t, n) {
+      let r = w(),
+        i = I(e.axes),
+        a = this.regla.velocidad * n.scale,
+        o = e.axes;
+      for (e.acc.motes += t * Q.motes; e.acc.motes >= 1;) {
+        --e.acc.motes;
+        let t = e.spin + Math.random() * Math.PI * 2,
+          s = .8 + Math.random() * .3,
+          c = n.x + (o.fx * Math.cos(t) + o.ax * Math.sin(t)) * s,
+          l = n.y + (o.fy * Math.cos(t) + o.ay * Math.sin(t)) * s;
+        this.ctx.fx.particles.spawn({
+          texture: r.disc,
+          x: c,
+          y: l,
+          vx: i.x * a * .1 + (Math.random() - .5) * 30 * n.scale,
+          vy: i.y * a * .1 - (6 + Math.random() * 14) * n.scale,
+          drag: 3,
+          life: .3 + Math.random() * .2,
+          scaleFrom: .03 * n.scale,
+          scaleTo: .01 * n.scale,
+          alphaFrom: .95,
+          alphaTo: 0,
+          tint: Math.random() < .6 ? L.lime : L.pale,
+          depthScale: n.scale
+        })
+      }
+      for (e.acc.wind += t * Q.wind; e.acc.wind >= 1;) {
+        --e.acc.wind;
+        let t = (Math.random() * 2 - 1) * .8;
+        this.ctx.fx.particles.spawn({
+          texture: r.streak,
+          x: n.x - i.x * 6 * n.scale + o.ax * t,
+          y: n.y - i.y * 6 * n.scale + o.ay * t,
+          vx: i.x * a * .22,
+          vy: i.y * a * .22,
+          drag: 6,
+          life: .13 + Math.random() * .07,
+          scaleFrom: (.14 + Math.random() * .08) * n.scale,
+          scaleTo: .04 * n.scale,
+          alphaFrom: .38,
+          alphaTo: 0,
+          tint: L.pale,
+          faceVelocity: !0,
+          stretch: 1.6,
+          depthScale: n.scale
+        })
+      }
+      e.acc.fleck += t * Q.fleck;
+      let s = P().leaf;
+      for (; e.acc.fleck >= 1;) --e.acc.fleck, this.ctx.fx.particles.spawn({
+        texture: s,
+        x: n.x,
+        y: n.y,
+        vx: i.x * a * .12 + (Math.random() - .5) * 50 * n.scale,
+        vy: i.y * a * .12 - 25 * n.scale,
+        gravity: 55 * n.scale,
+        drag: 2.4,
+        life: .55 + Math.random() * .3,
+        scaleFrom: .22 * n.scale,
+        scaleTo: .16 * n.scale,
+        alphaFrom: .9,
+        alphaTo: 0,
+        tint: Math.random() < .5 ? L.leaf : L.lime,
+        rotation: Math.random() * 6.28,
+        rotationSpeed: (Math.random() - .5) * 16,
+        depthScale: n.scale
+      })
+    }
+    burstParticles(e, t) {
+      let n = w(),
+        r = P().leaf,
+        i = t.depthScale,
+        a = e.cutScreen;
+      this.ctx.fx.particles.burst(10, () => {
+        let e = Math.random() * Math.PI * 2,
+          t = (150 + Math.random() * 170) * i;
+        return {
+          texture: n.streak,
+          x: a.x,
+          y: a.y,
+          vx: Math.cos(e) * t,
+          vy: Math.sin(e) * t * .7,
+          drag: 5,
+          life: .15 + Math.random() * .1,
+          scaleFrom: .24 * i,
+          scaleTo: .05 * i,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: N(L.sparks),
+          faceVelocity: !0,
+          stretch: 1.5,
+          depthScale: i
+        }
+      }), this.ctx.fx.particles.burst(7, () => ({
+        texture: r,
+        x: a.x + (Math.random() - .5) * 8 * i,
+        y: a.y + (Math.random() - .5) * 8 * i,
+        vx: (Math.random() - .5) * 190 * i,
+        vy: -(50 + Math.random() * 90) * i,
+        gravity: 170 * i,
+        drag: 1.6,
+        life: .6 + Math.random() * .35,
+        scaleFrom: (.16 + Math.random() * .12) * i,
+        scaleTo: .08 * i,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: [L.leaf, L.lime, L.deep][Math.floor(Math.random() * 3)],
+        rotation: Math.random() * 6.28,
+        rotationSpeed: (Math.random() - .5) * 22,
+        stretch: .6 + Math.random() * .5,
+        depthScale: i
+      })), this.ctx.fx.particles.burst(6, () => ({
+        texture: n.disc,
+        x: a.x,
+        y: a.y,
+        vx: (Math.random() - .5) * 160 * i,
+        vy: -(30 + Math.random() * 80) * i,
+        gravity: 260 * i,
+        drag: 1,
+        life: .4 + Math.random() * .2,
+        scaleFrom: .035 * i,
+        scaleTo: .02 * i,
+        alphaFrom: .95,
+        alphaTo: 0,
+        tint: L.sap,
+        depthScale: i
+      }))
+    }
+  };
+
+function $(e, t, n, r, i) {
+  let a = new V(e, t, n, M(e, t, n, r));
+  return i?.(a), p(e).add(a), !0
+}
+var fe = {
+  ...l,
+  cast: (e, t, n, r) => $(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= x(e) * .85,
+    alcanzaAire: !0
+  },
+  cast: (e, t, n, r) => $(e, t, n, r, t => e.fx.add(new de(e, t))),
+  indicator: {
+    draw(e, t) {
+      let n = j(t, t.facing);
+      e.leafFan.draw(E(t.caster.pos, n, t.move), t.move, u.bodyRadius, e.cam, e.time, e.hitK), e.feetRing(t.caster, n)
+    },
+    wouldHit(e) {
+      let t = E(e.caster.pos, j(e, e.toCursor), e.move);
+      return D(e, `proyectil`).some(n => oe(t, e.move.radio ?? 14, n.radioDeGolpe, n.pos))
+    }
+  }
+};
+export {
+  fe as
+  default
+};

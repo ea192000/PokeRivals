@@ -1,4 +1,53 @@
-import{$a as e,q as t}from"regiones-Cx0SmwiM.js";import{D as n,a as r,l as i,o as a,vt as o}from"curvas-BnplgdOw.js";import{n as s,t as c,u as l}from"textures-wxjVGPkd.js";import{$ as u,E as d,Q as f,nt as p,tt as m}from"reglas-BWspsJum.js";import{t as h}from"combateEventos-BQBeQY6p.js";import{t as g}from"earthquakePalette-AIUZgvlX.js";import{d as _}from"chargeShared-aibJOA0I.js";import{n as v}from"headbuttShapes-BL9YY-I-.js";import{n as y}from"steelDiamond-DqAzDXyt.js";import{t as b}from"thrust-z5MV5IaR.js";import{r as x,t as S}from"zancadaJohto-CWtoBOjz.js";import{r as C,t as w}from"piezaOrientada-2uHDhOOU.js";var T=`#version 300 es
+import {
+  $a as e,
+  q as t
+} from "regiones-Cx0SmwiM.js";
+import {
+  D as n,
+  a as r,
+  l as i,
+  o as a,
+  vt as o
+} from "curvas-BnplgdOw.js";
+import {
+  n as s,
+  t as c,
+  u as l
+} from "textures-wxjVGPkd.js";
+import {
+  $ as u,
+  E as d,
+  Q as f,
+  nt as p,
+  tt as m
+} from "reglas-BWspsJum.js";
+import {
+  t as h
+} from "combateEventos-BQBeQY6p.js";
+import {
+  t as g
+} from "earthquakePalette-AIUZgvlX.js";
+import {
+  d as _
+} from "chargeShared-aibJOA0I.js";
+import {
+  n as v
+} from "headbuttShapes-BL9YY-I-.js";
+import {
+  n as y
+} from "steelDiamond-DqAzDXyt.js";
+import {
+  t as b
+} from "thrust-z5MV5IaR.js";
+import {
+  r as x,
+  t as S
+} from "zancadaJohto-CWtoBOjz.js";
+import {
+  r as C,
+  t as w
+} from "piezaOrientada-2uHDhOOU.js";
+var T = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -56,4 +105,294 @@ void main() {
   vec3 rgb = col * a + COLD * halo;
   finalColor = vec4(rgb, a + halo) * border * uAlpha;
 }
-`,E=class extends w{constructor(){super(T,`iron-head-shell`,{uPower:0,uFront:1,uUp:1,uGlint:0,uHit:0})}},D={headHeight:1.6,quad:1.6,fade:.18,shake:9},O=class{ctx;regla;caster;casco=new E;pendientes=[];soltarOyente;time=0;fadeFrom=-1;hitAt=-1;unsquashed=!1;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,e.fx.world.addChild(this.casco.mesh),this.soltarOyente=o(e).escuchar(e=>{e.tipo===`fase`&&e.proceso===t.id&&this.pendientes.push(e.nombre)})}update(e){this.time+=e;let t=this.regla;if(t.fin?.tipo===`ahogo`)return this.casco.hide(),this.unsquash(),this.soltarOyente(),!0;t.fase!==`charge`&&this.caster.isAlive&&this.caster.applyProjection(this.ctx.fx.camX);for(let e of this.pendientes.splice(0))this.alFase(e);switch(t.fase){case`charge`:{let e=i(t.tFase,0,x.carga);this.dibujar(r(e,1.6),1),this.caster.setSquash(1-.12*a(e),1+.07*a(e)),this.motasDeMetal(e);break}case`lunge`:this.dibujar(1,1),this.rayas();break;case`stuck`:this.dibujar(1,1);break;case`recover`:case`done`:{let e=this.fadeFrom<0?1:i(this.time,this.fadeFrom,this.fadeFrom+D.fade);e>=1?this.casco.hide():this.dibujar(1,(1-e)*(1-e));break}}t.fase===`done`&&(this.unsquash(),this.soltarOyente());let n=this.fadeFrom<0||this.time-this.fadeFrom>=D.fade;return t.fase===`done`&&n}destroy(){this.soltarOyente(),this.unsquash(),this.casco.destroy()}get origin(){return this.regla.fase===`charge`?this.caster.pos:this.regla.origen}unsquash(){this.unsquashed||(this.unsquashed=!0,this.caster.isRetired||this.caster.setSquash(1,1))}alFase(e){e===`lunge`?(this.caster.setSquash(1,1),this.polvo(this.caster,10,120)):e===`golpe`?this.clang():e===`fallo`?this.chispas(this.cabeza(),.3):e===`recover`&&(this.fadeFrom=this.time)}cabeza(){let e=this.regla,t=p(this.origin,e.dir,e.alcance,e.k).cabeza,n=Math.max(.001,this.caster.depthScale),r=(this.caster.feetScreenPoint.y-this.caster.spriteScreenCenter.y)/n*D.headHeight;return C(t,Math.max(8,r),this.ctx.fx.camX)}dibujar(e,t){if(!this.caster.isAlive){this.casco.hide();return}let n=this.cabeza(),r=_(this.caster.pos,this.regla.dir,this.ctx.fx.camX),i=this.regla.radio*n.s*D.quad;this.casco.dibujar({cx:n.x,cy:n.y,ax:r.x,ay:r.y,halfAlong:i,halfAcross:i,uv:D.quad},this.time,t);let a=this.casco.uni;a.uPower=Math.max(0,e),a.uFront=v(r.foreshorten),a.uUp=r.x>=0?-1:1,a.uGlint=this.time*2.2%3-1.5,a.uHit=this.hitAt<0?0:Math.max(0,1-(this.time-this.hitAt)/.22)}clang(){let e=this.regla.fin?.golpe;if(!e)return;this.hitAt=this.time;let t=e.a;e.out&&e.out.dano>0&&(t.flashTint(14674175,.18),e.retrocede&&(t.reproject(),this.ctx.fx.floatingText(n(t),h().retrocede,15002879,t.depthScale))),this.ctx.fx.shake(D.shake,.24),this.ctx.fx.flash(15266047,.14,.1),this.chispas(this.cabeza(),1),this.polvo(t,16,150)}chispas(e,t){let n=e.s,r=c(),i=_(this.caster.pos,this.regla.dir,this.ctx.fx.camX),a=Math.atan2(i.y,i.x),o=e.x+i.x*this.regla.radio*n*.8,s=e.y+i.y*this.regla.radio*n*.8;this.ctx.fx.particles.spawn({texture:r.glow,x:o,y:s,life:.2,scaleFrom:.7*n*t,scaleTo:1.7*n*t,alphaFrom:.85,alphaTo:0,tint:16054527,blend:`add`,depthScale:n});for(let e of[0,Math.PI/2])this.ctx.fx.particles.spawn({texture:r.streak,x:o,y:s,life:.16,scaleFrom:1.6*n*t,scaleTo:.4*n*t,alphaFrom:1,alphaTo:0,tint:16777215,blend:`add`,rotation:e+.4,stretch:4,depthScale:n});this.ctx.fx.particles.burst(Math.round(40*t),()=>{let e=a+(Math.random()-.5)*3.2,t=(220+Math.random()*360)*n;return{texture:r.streak,x:o,y:s,vx:Math.cos(e)*t,vy:Math.sin(e)*t*.8-110*n,gravity:560*n,drag:1.4,life:.25+Math.random()*.25,scaleFrom:.38*n,scaleTo:.06*n,alphaFrom:1,alphaTo:0,tint:Math.random()<.5?16777215:12900607,blend:Math.random()<.5?`add`:`normal`,faceVelocity:!0,stretch:2.6,depthScale:n}});let l=y();this.ctx.fx.particles.burst(Math.round(11*t),()=>{let e=a+(Math.random()-.5)*2.6,t=(130+Math.random()*190)*n;return{texture:l,x:o,y:s,vx:Math.cos(e)*t,vy:Math.sin(e)*t-170*n,gravity:620*n,drag:.7,life:.5+Math.random()*.3,scaleFrom:.26*n,scaleTo:.18*n,alphaFrom:1,alphaTo:0,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*20,depthScale:n}})}polvo(t,n,r){let i=c(),a=g(e(this.ctx)),o=t.feetScreenPoint,s=t.depthScale;this.ctx.fx.smoke.burst(n,e=>{let t=e/n*Math.PI*2+Math.random()*.3,c=r*(.6+Math.random()*.6)*s;return{texture:i.puff,x:o.x,y:o.y,vx:Math.cos(t)*c,vy:Math.sin(t)*c*.35-12*s,drag:3,life:.5+Math.random()*.3,scaleFrom:.15*s,scaleTo:.5*s,alphaFrom:.55,alphaTo:0,tint:Math.random()<.6?a.dust:a.dustDark,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*2,depthScale:s}})}motasDeMetal(e){if(!this.caster.isAlive||Math.random()>.8)return;let t=this.cabeza(),n=c(),r=t.s;for(let i=0;i<2;i++){let i=Math.random()*Math.PI*2,a=(30+Math.random()*16)*r,o=.12;this.ctx.fx.particles.spawn({texture:n.streak,x:t.x+Math.cos(i)*a,y:t.y+Math.sin(i)*a,vx:-Math.cos(i)*(a/o),vy:-Math.sin(i)*(a/o),life:o,scaleFrom:.22*r,scaleTo:.06*r,alphaFrom:.4,alphaTo:.5+.5*e,tint:11846362,faceVelocity:!0,stretch:2,depthScale:r})}}rayas(){let e=this.cabeza(),t=e.s,n=_(this.caster.pos,this.regla.dir,this.ctx.fx.camX),r=c(),i=this.regla.radio*t;for(let a=0;a<3;a++){let a=(Math.random()-.5)*3*i,o=(260+Math.random()*200)*t;this.ctx.fx.particles.spawn({texture:r.streak,x:e.x-n.y*a-n.x*i,y:e.y+n.x*a-n.y*i,vx:-n.x*o,vy:-n.y*o,drag:4,life:.15,scaleFrom:.42*t,scaleTo:.1*t,alphaFrom:.7,alphaTo:0,tint:14213872,faceVelocity:!0,stretch:3,depthScale:t})}}},k={alcancePorDefecto:x.alcance,radioPorDefecto:x.radio,frente:u,paso:f.paso,alcanza:m},A={...t,cast:(e,t,n,r)=>S(e,t,n,r),bot:d(k),cast:(e,t,n,r)=>S(e,t,n,r,t=>e.fx.add(new O(e,t))),indicator:b(k)};export{A as default};
+`,
+  E = class extends w {
+    constructor() {
+      super(T, `iron-head-shell`, {
+        uPower: 0,
+        uFront: 1,
+        uUp: 1,
+        uGlint: 0,
+        uHit: 0
+      })
+    }
+  },
+  D = {
+    headHeight: 1.6,
+    quad: 1.6,
+    fade: .18,
+    shake: 9
+  },
+  O = class {
+    ctx;
+    regla;
+    caster;
+    casco = new E;
+    pendientes = [];
+    soltarOyente;
+    time = 0;
+    fadeFrom = -1;
+    hitAt = -1;
+    unsquashed = !1;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, e.fx.world.addChild(this.casco.mesh), this.soltarOyente = o(e).escuchar(e => {
+        e.tipo === `fase` && e.proceso === t.id && this.pendientes.push(e.nombre)
+      })
+    }
+    update(e) {
+      this.time += e;
+      let t = this.regla;
+      if (t.fin?.tipo === `ahogo`) return this.casco.hide(), this.unsquash(), this.soltarOyente(), !0;
+      t.fase !== `charge` && this.caster.isAlive && this.caster.applyProjection(this.ctx.fx.camX);
+      for (let e of this.pendientes.splice(0)) this.alFase(e);
+      switch (t.fase) {
+        case `charge`: {
+          let e = i(t.tFase, 0, x.carga);
+          this.dibujar(r(e, 1.6), 1), this.caster.setSquash(1 - .12 * a(e), 1 + .07 * a(e)), this.motasDeMetal(e);
+          break
+        }
+        case `lunge`:
+          this.dibujar(1, 1), this.rayas();
+          break;
+        case `stuck`:
+          this.dibujar(1, 1);
+          break;
+        case `recover`:
+        case `done`: {
+          let e = this.fadeFrom < 0 ? 1 : i(this.time, this.fadeFrom, this.fadeFrom + D.fade);
+          e >= 1 ? this.casco.hide() : this.dibujar(1, (1 - e) * (1 - e));
+          break
+        }
+      }
+      t.fase === `done` && (this.unsquash(), this.soltarOyente());
+      let n = this.fadeFrom < 0 || this.time - this.fadeFrom >= D.fade;
+      return t.fase === `done` && n
+    }
+    destroy() {
+      this.soltarOyente(), this.unsquash(), this.casco.destroy()
+    }
+    get origin() {
+      return this.regla.fase === `charge` ? this.caster.pos : this.regla.origen
+    }
+    unsquash() {
+      this.unsquashed || (this.unsquashed = !0, this.caster.isRetired || this.caster.setSquash(1, 1))
+    }
+    alFase(e) {
+      e === `lunge` ? (this.caster.setSquash(1, 1), this.polvo(this.caster, 10, 120)) : e === `golpe` ? this.clang() : e === `fallo` ? this.chispas(this.cabeza(), .3) : e === `recover` && (this.fadeFrom = this.time)
+    }
+    cabeza() {
+      let e = this.regla,
+        t = p(this.origin, e.dir, e.alcance, e.k).cabeza,
+        n = Math.max(.001, this.caster.depthScale),
+        r = (this.caster.feetScreenPoint.y - this.caster.spriteScreenCenter.y) / n * D.headHeight;
+      return C(t, Math.max(8, r), this.ctx.fx.camX)
+    }
+    dibujar(e, t) {
+      if (!this.caster.isAlive) {
+        this.casco.hide();
+        return
+      }
+      let n = this.cabeza(),
+        r = _(this.caster.pos, this.regla.dir, this.ctx.fx.camX),
+        i = this.regla.radio * n.s * D.quad;
+      this.casco.dibujar({
+        cx: n.x,
+        cy: n.y,
+        ax: r.x,
+        ay: r.y,
+        halfAlong: i,
+        halfAcross: i,
+        uv: D.quad
+      }, this.time, t);
+      let a = this.casco.uni;
+      a.uPower = Math.max(0, e), a.uFront = v(r.foreshorten), a.uUp = r.x >= 0 ? -1 : 1, a.uGlint = this.time * 2.2 % 3 - 1.5, a.uHit = this.hitAt < 0 ? 0 : Math.max(0, 1 - (this.time - this.hitAt) / .22)
+    }
+    clang() {
+      let e = this.regla.fin?.golpe;
+      if (!e) return;
+      this.hitAt = this.time;
+      let t = e.a;
+      e.out && e.out.dano > 0 && (t.flashTint(14674175, .18), e.retrocede && (t.reproject(), this.ctx.fx.floatingText(n(t), h().retrocede, 15002879, t.depthScale))), this.ctx.fx.shake(D.shake, .24), this.ctx.fx.flash(15266047, .14, .1), this.chispas(this.cabeza(), 1), this.polvo(t, 16, 150)
+    }
+    chispas(e, t) {
+      let n = e.s,
+        r = c(),
+        i = _(this.caster.pos, this.regla.dir, this.ctx.fx.camX),
+        a = Math.atan2(i.y, i.x),
+        o = e.x + i.x * this.regla.radio * n * .8,
+        s = e.y + i.y * this.regla.radio * n * .8;
+      this.ctx.fx.particles.spawn({
+        texture: r.glow,
+        x: o,
+        y: s,
+        life: .2,
+        scaleFrom: .7 * n * t,
+        scaleTo: 1.7 * n * t,
+        alphaFrom: .85,
+        alphaTo: 0,
+        tint: 16054527,
+        blend: `add`,
+        depthScale: n
+      });
+      for (let e of [0, Math.PI / 2]) this.ctx.fx.particles.spawn({
+        texture: r.streak,
+        x: o,
+        y: s,
+        life: .16,
+        scaleFrom: 1.6 * n * t,
+        scaleTo: .4 * n * t,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: 16777215,
+        blend: `add`,
+        rotation: e + .4,
+        stretch: 4,
+        depthScale: n
+      });
+      this.ctx.fx.particles.burst(Math.round(40 * t), () => {
+        let e = a + (Math.random() - .5) * 3.2,
+          t = (220 + Math.random() * 360) * n;
+        return {
+          texture: r.streak,
+          x: o,
+          y: s,
+          vx: Math.cos(e) * t,
+          vy: Math.sin(e) * t * .8 - 110 * n,
+          gravity: 560 * n,
+          drag: 1.4,
+          life: .25 + Math.random() * .25,
+          scaleFrom: .38 * n,
+          scaleTo: .06 * n,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: Math.random() < .5 ? 16777215 : 12900607,
+          blend: Math.random() < .5 ? `add` : `normal`,
+          faceVelocity: !0,
+          stretch: 2.6,
+          depthScale: n
+        }
+      });
+      let l = y();
+      this.ctx.fx.particles.burst(Math.round(11 * t), () => {
+        let e = a + (Math.random() - .5) * 2.6,
+          t = (130 + Math.random() * 190) * n;
+        return {
+          texture: l,
+          x: o,
+          y: s,
+          vx: Math.cos(e) * t,
+          vy: Math.sin(e) * t - 170 * n,
+          gravity: 620 * n,
+          drag: .7,
+          life: .5 + Math.random() * .3,
+          scaleFrom: .26 * n,
+          scaleTo: .18 * n,
+          alphaFrom: 1,
+          alphaTo: 0,
+          rotation: Math.random() * 6.28,
+          rotationSpeed: (Math.random() - .5) * 20,
+          depthScale: n
+        }
+      })
+    }
+    polvo(t, n, r) {
+      let i = c(),
+        a = g(e(this.ctx)),
+        o = t.feetScreenPoint,
+        s = t.depthScale;
+      this.ctx.fx.smoke.burst(n, e => {
+        let t = e / n * Math.PI * 2 + Math.random() * .3,
+          c = r * (.6 + Math.random() * .6) * s;
+        return {
+          texture: i.puff,
+          x: o.x,
+          y: o.y,
+          vx: Math.cos(t) * c,
+          vy: Math.sin(t) * c * .35 - 12 * s,
+          drag: 3,
+          life: .5 + Math.random() * .3,
+          scaleFrom: .15 * s,
+          scaleTo: .5 * s,
+          alphaFrom: .55,
+          alphaTo: 0,
+          tint: Math.random() < .6 ? a.dust : a.dustDark,
+          rotation: Math.random() * 6.28,
+          rotationSpeed: (Math.random() - .5) * 2,
+          depthScale: s
+        }
+      })
+    }
+    motasDeMetal(e) {
+      if (!this.caster.isAlive || Math.random() > .8) return;
+      let t = this.cabeza(),
+        n = c(),
+        r = t.s;
+      for (let i = 0; i < 2; i++) {
+        let i = Math.random() * Math.PI * 2,
+          a = (30 + Math.random() * 16) * r,
+          o = .12;
+        this.ctx.fx.particles.spawn({
+          texture: n.streak,
+          x: t.x + Math.cos(i) * a,
+          y: t.y + Math.sin(i) * a,
+          vx: -Math.cos(i) * (a / o),
+          vy: -Math.sin(i) * (a / o),
+          life: o,
+          scaleFrom: .22 * r,
+          scaleTo: .06 * r,
+          alphaFrom: .4,
+          alphaTo: .5 + .5 * e,
+          tint: 11846362,
+          faceVelocity: !0,
+          stretch: 2,
+          depthScale: r
+        })
+      }
+    }
+    rayas() {
+      let e = this.cabeza(),
+        t = e.s,
+        n = _(this.caster.pos, this.regla.dir, this.ctx.fx.camX),
+        r = c(),
+        i = this.regla.radio * t;
+      for (let a = 0; a < 3; a++) {
+        let a = (Math.random() - .5) * 3 * i,
+          o = (260 + Math.random() * 200) * t;
+        this.ctx.fx.particles.spawn({
+          texture: r.streak,
+          x: e.x - n.y * a - n.x * i,
+          y: e.y + n.x * a - n.y * i,
+          vx: -n.x * o,
+          vy: -n.y * o,
+          drag: 4,
+          life: .15,
+          scaleFrom: .42 * t,
+          scaleTo: .1 * t,
+          alphaFrom: .7,
+          alphaTo: 0,
+          tint: 14213872,
+          faceVelocity: !0,
+          stretch: 3,
+          depthScale: t
+        })
+      }
+    }
+  },
+  k = {
+    alcancePorDefecto: x.alcance,
+    radioPorDefecto: x.radio,
+    frente: u,
+    paso: f.paso,
+    alcanza: m
+  },
+  A = {
+    ...t,
+    cast: (e, t, n, r) => S(e, t, n, r),
+    bot: d(k),
+    cast: (e, t, n, r) => S(e, t, n, r, t => e.fx.add(new O(e, t))),
+    indicator: b(k)
+  };
+export {
+  A as
+  default
+};

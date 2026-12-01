@@ -352,6 +352,7 @@
   // Trainer names by language (same ones the rest of the game uses). Anything missing falls back to the id.
   var NOMBRES_ENTRENADOR = {
     es: {
+      azar: "AL AZAR",
       rojo: "ROJO", azul: "AZUL", oak: "PROF. OAK",
       camper: "CAMPISTA", hiker: "MONTAÑERO", swimmer: "NADADOR", picnicker: "DOMINGUERA", sailor: "MARINERO",
       rocker: "ROCKER", ltsurge: "TTE. SURGE", beauty: "MODELO", lass: "CHICA", juggler: "MALABARISTA",
@@ -361,6 +362,7 @@
       scientist: "CIENTÍFICO", gentleman: "CABALLERO", pokemaniac: "POKÉMANÍACO", biker: "MOTERO", youngster: "JOVEN",
     },
     en: {
+      azar: "RANDOM",
       rojo: "RED", azul: "BLUE", oak: "PROF. OAK",
       camper: "CAMPER", hiker: "HIKER", swimmer: "SWIMMER", picnicker: "PICNICKER", sailor: "SAILOR",
       rocker: "ROCKER", ltsurge: "LT. SURGE", beauty: "BEAUTY", lass: "LASS", juggler: "JUGGLER",
@@ -374,6 +376,10 @@
     var tabla = NOMBRES_ENTRENADOR[document.documentElement.lang === "en" ? "en" : "es"];
     return tabla[id] || String(id || "").toUpperCase();
   }
+  // "azar" is a choice in the trainer selectors: it is shown with Red's picture and the real trainer is drawn
+  // by the host when the battle is built (armarPartida), so both PCs see the same one.
+  var AZAR = "azar";
+  function figuraDe(id) { return id === AZAR ? "rojo" : id; }
 
   function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
 
@@ -600,6 +606,11 @@
     return lista.length ? lista : ["rojo"];
   };
 
+  // What the selectors cycle through: RANDOM first, then every trainer
+  Pantalla.prototype.opcionesEntrenador = function () {
+    return [AZAR].concat(this.entrenadores());
+  };
+
   Pantalla.prototype.mapas = function () {
     var s = window.__PR_ENTRENO;
     return (s && s.mapas && s.mapas.length) ? s.mapas : ["azar"];
@@ -610,7 +621,7 @@
     var api = this.api;
     var t = textos();
 
-    if (this.entrenadores().indexOf(this.c.entrenador) < 0) this.c.entrenador = this.entrenadores()[0];
+    if (this.opcionesEntrenador().indexOf(this.c.entrenador) < 0) this.c.entrenador = this.entrenadores()[0];
     if (this.mapas().indexOf(this.c.arena) < 0) this.c.arena = this.mapas()[0];
     this.baneados();
 
@@ -675,6 +686,9 @@
       var b = api.boton(texto, function () {
         cfg.mover(paso);
         nombre.textContent = cfg.nombre();
+        // Changing the picture or the name repaints only part of the screen: with a non-whole scale (exe in
+        // fullscreen) that leaves 1px semi-transparent lines, so the whole background is repainted (fondo-arena.js)
+        if (window.__PR_FONDO && window.__PR_FONDO.repintar) window.__PR_FONDO.repintar();
         var nueva = caja.querySelector('[data-foco="' + foco + '"]');
         if (nueva && document.activeElement === document.body) nueva.focus({ focusVisible: true });
       }, { chico: true, clase: "flecha-online", etiqueta: etiqueta });
@@ -739,12 +753,12 @@
     var self = this;
     var api = this.api;
     var t = textos();
-    var lista = this.entrenadores();
+    var lista = this.opcionesEntrenador();
     var mapas = this.mapas();
 
     var vitrina = el("div", "vitrina-online");
     var pintarFigura = function () {
-      vitrina.replaceChildren(api.entrenador ? api.entrenador(self.c.entrenador, 2, false) : el("span"));
+      vitrina.replaceChildren(api.entrenador ? api.entrenador(figuraDe(self.c.entrenador), 2, false) : el("span"));
     };
     pintarFigura();
     var nombreDe = nombreEntrenador;
@@ -781,7 +795,7 @@
     });
 
     // Trainer 2: whoever controls this PC's P2 (or the CPU in their place) in 2 vs 2 rooms
-    if (lista.indexOf(this.c.entrenador2) < 0) this.c.entrenador2 = lista[1] || lista[0];
+    if (lista.indexOf(this.c.entrenador2) < 0) this.c.entrenador2 = lista[2] || lista[1];
     var selEntrenador2 = this.selector({
       clase: "selector-entrenador selector-entrenador2",
       foco: "entrenador2",
@@ -1694,14 +1708,17 @@
     };
     var h = partir(mio), g = partir(suyo);
     var equipos = {}, skins = {};
-    equipos[as.host[0]] = h[0]; skins[as.host[0]] = this.c.entrenador;
-    equipos[as.guest[0]] = g[0]; skins[as.guest[0]] = s.otro.entrenador;
+    // RANDOM trainers are drawn here, once, and travel inside the battle: both PCs get the same ones
+    var reales = this.entrenadores();
+    var sorteo = function (id) { return id === AZAR ? reales[Math.floor(Math.random() * reales.length)] : id; };
+    equipos[as.host[0]] = h[0]; skins[as.host[0]] = sorteo(this.c.entrenador);
+    equipos[as.guest[0]] = g[0]; skins[as.guest[0]] = sorteo(s.otro.entrenador);
     var p2 = { host: this.p2Local(), guest: !!s.otro.p2 };
     var humanos = [as.host[0], as.guest[0]];
     if (modo !== "1v1") {
       if (!h[1].length || !g[1].length) return null;
-      equipos[as.host[1]] = h[1]; skins[as.host[1]] = this.c.entrenador2;
-      equipos[as.guest[1]] = g[1]; skins[as.guest[1]] = s.otro.entrenador2 || s.otro.entrenador;
+      equipos[as.host[1]] = h[1]; skins[as.host[1]] = sorteo(this.c.entrenador2);
+      equipos[as.guest[1]] = g[1]; skins[as.guest[1]] = sorteo(s.otro.entrenador2 || s.otro.entrenador);
       if (p2.host) humanos.push(as.host[1]);
       if (p2.guest) humanos.push(as.guest[1]);
     }
@@ -1899,7 +1916,7 @@
     var api = this.api;
     var t = textos();
     var fig = el("span", "fig-sala");
-    if (perfil && api.entrenador) fig.appendChild(api.entrenador(perfil.entrenador, 1, espejo));
+    if (perfil && api.entrenador) fig.appendChild(api.entrenador(figuraDe(perfil.entrenador), 1, espejo));
     var nombre = perfil ? nombreEntrenador(perfil.entrenador) : "";
     var chip = el("span", "estado-sala " + (estado.ok ? "ok" : (estado.mal ? "mal" : "")), estado.texto);
     var carta = el("div", "tarjeta-sala" + (perfil ? "" : " vacia"), fig,

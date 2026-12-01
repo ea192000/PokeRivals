@@ -1,11 +1,50 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import"curvas-BnplgdOw.js";import{_ as n,d as r,g as i,n as a,u as o}from"textures-wxjVGPkd.js";import{n as s}from"waterPuddle-DJkIS7aL.js";import{t as c}from"stripIndices-DGnaN6Nm.js";var l={hondo:[.09,.02,.13],cuerpo:[.32,.07,.46],luz:[.64,.25,.88],borde:[.95,.38,1],brillo:[1,.88,1],halo:[.42,.1,.62]},u={hondo:[.1,.06,.03],cuerpo:[.33,.2,.09],luz:[.55,.38,.2],borde:[.74,.55,.32],brillo:[.96,.9,.78],halo:[.2,.12,.05]},d=e=>`vec3(${e.map(e=>e.toFixed(2)).join(`, `)})`;function f(e){return`
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as n,
+  d as r,
+  g as i,
+  n as a,
+  u as o
+} from "textures-wxjVGPkd.js";
+import {
+  n as s
+} from "waterPuddle-DJkIS7aL.js";
+import {
+  t as c
+} from "stripIndices-DGnaN6Nm.js";
+var l = {
+    hondo: [.09, .02, .13],
+    cuerpo: [.32, .07, .46],
+    luz: [.64, .25, .88],
+    borde: [.95, .38, 1],
+    brillo: [1, .88, 1],
+    halo: [.42, .1, .62]
+  },
+  u = {
+    hondo: [.1, .06, .03],
+    cuerpo: [.33, .2, .09],
+    luz: [.55, .38, .2],
+    borde: [.74, .55, .32],
+    brillo: [.96, .9, .78],
+    halo: [.2, .12, .05]
+  },
+  d = e => `vec3(${e.map(e=>e.toFixed(2)).join(`, `)})`;
+
+function f(e) {
+  return `
 const vec3 DEEP = ${d(e.hondo)};
 const vec3 BODY = ${d(e.cuerpo)};
 const vec3 LIGHTC = ${d(e.luz)};
 const vec3 RIM = ${d(e.borde)};
 const vec3 SPEC = ${d(e.brillo)};
 const vec3 HALOC = ${d(e.halo)};
-`}var p=`#version 300 es
+`
+}
+var p = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -123,7 +162,9 @@ void main() {
   float outA = body + halo * 0.25;
   finalColor = vec4(outCol, outA) * uAlpha * uColor;
 }
-`,m=e=>p.replace(`PALETA`,f(e)),h=`#version 300 es
+`,
+  m = e => p.replace(`PALETA`, f(e)),
+  h = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -253,7 +294,157 @@ void main() {
   float outA = (cover * 0.97 + stain) * frame * uAlpha;
   finalColor = vec4(outCol * frame * uAlpha, outA) * uColor;
 }
-`,g=new Float32Array([-1,-1,1,-1,1,1,-1,1]),_=new Uint32Array([0,1,2,0,2,3]),v=.56,y=class{mesh;geometry;shader;uniforms;dome;constructor(a=!1,o=Math.random()*50,s=l){this.dome=a,this.geometry=new n({positions:g.slice(),uvs:g.slice(),indices:_.slice()}),this.shader=e.from({gl:{vertex:r,fragment:m(s),name:`sludge-glob`},resources:{globUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:o,type:`f32`},uDome:{value:+!!a,type:`f32`},uAlpha:{value:1,type:`f32`},uDir:{value:new Float32Array([1,0]),type:`vec2<f32>`},uStretch:{value:1,type:`f32`},uBubble:{value:.6,type:`f32`}}}}),this.uniforms=this.shader.resources.globUniforms.uniforms,this.mesh=new i({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.radius>.2&&e.alpha>0;if(this.mesh.visible=t,!t)return;let n=e.radius/v;this.mesh.position.set(e.x,e.y),this.mesh.scale.set(n,this.dome?n*(e.domeHeight??1):n);let r=this.uniforms;r.uTime=e.time,r.uDir[0]=e.dirX,r.uDir[1]=e.dirY,r.uStretch=Math.min(1.25,Math.max(1,e.stretch)),r.uBubble=e.bubble,r.uAlpha=e.alpha}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},b=12,x=1.25,S=class{mesh;geometry;shader;uniforms;constructor(a=Math.random()*50){let o=s({x:0,z:0},1,0,b);this.geometry=new n({positions:o.positions,uvs:o.uvs,indices:o.indices}),this.shader=e.from({gl:{vertex:r,fragment:h,name:`sludge-puddle`},resources:{sludgeUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:a,type:`f32`},uSpread:{value:0,type:`f32`},uBubble:{value:1,type:`f32`},uAlpha:{value:1,type:`f32`},uRatio:{value:1/x,type:`f32`},uWorld:{value:40,type:`f32`},uWave:{value:0,type:`f32`}}}}),this.uniforms=this.shader.resources.sludgeUniforms.uniforms,this.mesh=new i({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.spread>0&&e.alpha>0;if(this.mesh.visible=t,!t)return;let n=e.radio*x;this.geometry.positions=s(e.center,n,e.camX,b).positions;let r=this.uniforms;r.uTime=e.time,r.uSpread=e.spread,r.uBubble=e.bubble,r.uAlpha=e.alpha,r.uWorld=n,r.uWave=e.wave??10}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},C=e=>`#version 300 es
+`,
+  g = new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
+  _ = new Uint32Array([0, 1, 2, 0, 2, 3]),
+  v = .56,
+  y = class {
+    mesh;
+    geometry;
+    shader;
+    uniforms;
+    dome;
+    constructor(a = !1, o = Math.random() * 50, s = l) {
+      this.dome = a, this.geometry = new n({
+        positions: g.slice(),
+        uvs: g.slice(),
+        indices: _.slice()
+      }), this.shader = e.from({
+        gl: {
+          vertex: r,
+          fragment: m(s),
+          name: `sludge-glob`
+        },
+        resources: {
+          globUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: o,
+              type: `f32`
+            },
+            uDome: {
+              value: +!!a,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 1,
+              type: `f32`
+            },
+            uDir: {
+              value: new Float32Array([1, 0]),
+              type: `vec2<f32>`
+            },
+            uStretch: {
+              value: 1,
+              type: `f32`
+            },
+            uBubble: {
+              value: .6,
+              type: `f32`
+            }
+          }
+        }
+      }), this.uniforms = this.shader.resources.globUniforms.uniforms, this.mesh = new i({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.radius > .2 && e.alpha > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.radius / v;
+      this.mesh.position.set(e.x, e.y), this.mesh.scale.set(n, this.dome ? n * (e.domeHeight ?? 1) : n);
+      let r = this.uniforms;
+      r.uTime = e.time, r.uDir[0] = e.dirX, r.uDir[1] = e.dirY, r.uStretch = Math.min(1.25, Math.max(1, e.stretch)), r.uBubble = e.bubble, r.uAlpha = e.alpha
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  b = 12,
+  x = 1.25,
+  S = class {
+    mesh;
+    geometry;
+    shader;
+    uniforms;
+    constructor(a = Math.random() * 50) {
+      let o = s({
+        x: 0,
+        z: 0
+      }, 1, 0, b);
+      this.geometry = new n({
+        positions: o.positions,
+        uvs: o.uvs,
+        indices: o.indices
+      }), this.shader = e.from({
+        gl: {
+          vertex: r,
+          fragment: h,
+          name: `sludge-puddle`
+        },
+        resources: {
+          sludgeUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: a,
+              type: `f32`
+            },
+            uSpread: {
+              value: 0,
+              type: `f32`
+            },
+            uBubble: {
+              value: 1,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 1,
+              type: `f32`
+            },
+            uRatio: {
+              value: 1 / x,
+              type: `f32`
+            },
+            uWorld: {
+              value: 40,
+              type: `f32`
+            },
+            uWave: {
+              value: 0,
+              type: `f32`
+            }
+          }
+        }
+      }), this.uniforms = this.shader.resources.sludgeUniforms.uniforms, this.mesh = new i({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.spread > 0 && e.alpha > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.radio * x;
+      this.geometry.positions = s(e.center, n, e.camX, b).positions;
+      let r = this.uniforms;
+      r.uTime = e.time, r.uSpread = e.spread, r.uBubble = e.bubble, r.uAlpha = e.alpha, r.uWorld = n, r.uWave = e.wave ?? 10
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  C = e => `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -325,4 +516,178 @@ void main() {
   float cov = wall * sheet;
   finalColor = vec4(col * cov, cov) * uAlpha * uColor;
 }
-`,w=class{mesh;geometry;shader;uniforms;constructor(a,o=Math.random()*50,s=l){this.geometry=new n({positions:new Float32Array(8),uvs:new Float32Array(8),indices:new Uint32Array([0,1,2,0,2,3])}),this.shader=e.from({gl:{vertex:r,fragment:C(s),name:`sludge-crown`},resources:{crownUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:o,type:`f32`},uRx:{value:1,type:`f32`},uRy:{value:1,type:`f32`},uH:{value:0,type:`f32`},uBreak:{value:0,type:`f32`},uFront:{value:+!!a,type:`f32`},uAlpha:{value:1,type:`f32`}}}}),this.uniforms=this.shader.resources.crownUniforms.uniforms,this.mesh=new i({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.h>.5&&e.alpha>0;if(this.mesh.visible=t,!t)return;let n=e.rx*1.3+2,r=e.ry+e.hMax*1.4+2,i=e.ry+2;this.geometry.positions=new Float32Array([e.x-n,e.y-r,e.x+n,e.y-r,e.x+n,e.y+i,e.x-n,e.y+i]),this.geometry.uvs=new Float32Array([-n,r,n,r,n,-i,-n,-i]);let a=this.uniforms;a.uTime=e.time,a.uRx=e.rx,a.uRy=e.ry,a.uH=e.h,a.uBreak=e.rotura,a.uAlpha=e.alpha}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}};function T(e,t=e.length){let n=Math.max(2,t),r=new Float32Array(n*4),i=new Float32Array(n*4),a=t=>e[Math.min(e.length-1,Math.max(0,t))]??{x:0,y:0,hw:0};for(let t=0;t<n;t++){let o=a(t),s=a(t-1),c=a(t+1),l=c.x-s.x,u=c.y-s.y,d=Math.hypot(l,u),f=e.length<2||d<1e-6?0:o.hw;d>=1e-6&&(l/=d,u/=d);let p=t*4;r[p]=o.x-u*f,r[p+1]=o.y+l*f,r[p+2]=o.x+u*f,r[p+3]=o.y-l*f;let m=t/(n-1);i[p]=m,i[p+1]=-1,i[p+2]=m,i[p+3]=1}return{positions:r,uvs:i,indices:c(n-1)}}var E={sube:.13,arriba:.1,cae:.42};function D(e){if(e<0)return{alto:0,rotura:0,alpha:0};let{sube:t,arriba:n,cae:r}=E;if(e<t){let n=e/t;return{alto:1-(1-n)*(1-n)*(1-n),rotura:0,alpha:1}}if(e<t+n)return{alto:1,rotura:.15*((e-t)/n),alpha:1};let i=Math.min(1,(e-t-n)/r);return{alto:Math.max(0,1-i*i),rotura:.15+.85*i,alpha:i>=1?0:1-i*i*i}}var O=E.sube+E.arriba+E.cae;function k(e,t,n){let r=e.vh-t*n,i=e.h+(e.vh+r)*.5*n;if(i>0)return{gota:{x:e.x+e.vx*n,z:e.z+e.vz*n,h:i,vx:e.vx,vz:e.vz,vh:r},toco:!1};let a=e.h>0?e.h/(e.h-i):0;return{gota:{x:e.x+e.vx*n*a,z:e.z+e.vz*n*a,h:0,vx:e.vx,vz:e.vz,vh:r},toco:!0}}export{w as a,y as c,T as i,S as l,D as n,u as o,k as r,l as s,O as t,f as u};
+`,
+  w = class {
+    mesh;
+    geometry;
+    shader;
+    uniforms;
+    constructor(a, o = Math.random() * 50, s = l) {
+      this.geometry = new n({
+        positions: new Float32Array(8),
+        uvs: new Float32Array(8),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), this.shader = e.from({
+        gl: {
+          vertex: r,
+          fragment: C(s),
+          name: `sludge-crown`
+        },
+        resources: {
+          crownUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: o,
+              type: `f32`
+            },
+            uRx: {
+              value: 1,
+              type: `f32`
+            },
+            uRy: {
+              value: 1,
+              type: `f32`
+            },
+            uH: {
+              value: 0,
+              type: `f32`
+            },
+            uBreak: {
+              value: 0,
+              type: `f32`
+            },
+            uFront: {
+              value: +!!a,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 1,
+              type: `f32`
+            }
+          }
+        }
+      }), this.uniforms = this.shader.resources.crownUniforms.uniforms, this.mesh = new i({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.h > .5 && e.alpha > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.rx * 1.3 + 2,
+        r = e.ry + e.hMax * 1.4 + 2,
+        i = e.ry + 2;
+      this.geometry.positions = new Float32Array([e.x - n, e.y - r, e.x + n, e.y - r, e.x + n, e.y + i, e.x - n, e.y + i]), this.geometry.uvs = new Float32Array([-n, r, n, r, n, -i, -n, -i]);
+      let a = this.uniforms;
+      a.uTime = e.time, a.uRx = e.rx, a.uRy = e.ry, a.uH = e.h, a.uBreak = e.rotura, a.uAlpha = e.alpha
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  };
+
+function T(e, t = e.length) {
+  let n = Math.max(2, t),
+    r = new Float32Array(n * 4),
+    i = new Float32Array(n * 4),
+    a = t => e[Math.min(e.length - 1, Math.max(0, t))] ?? {
+      x: 0,
+      y: 0,
+      hw: 0
+    };
+  for (let t = 0; t < n; t++) {
+    let o = a(t),
+      s = a(t - 1),
+      c = a(t + 1),
+      l = c.x - s.x,
+      u = c.y - s.y,
+      d = Math.hypot(l, u),
+      f = e.length < 2 || d < 1e-6 ? 0 : o.hw;
+    d >= 1e-6 && (l /= d, u /= d);
+    let p = t * 4;
+    r[p] = o.x - u * f, r[p + 1] = o.y + l * f, r[p + 2] = o.x + u * f, r[p + 3] = o.y - l * f;
+    let m = t / (n - 1);
+    i[p] = m, i[p + 1] = -1, i[p + 2] = m, i[p + 3] = 1
+  }
+  return {
+    positions: r,
+    uvs: i,
+    indices: c(n - 1)
+  }
+}
+var E = {
+  sube: .13,
+  arriba: .1,
+  cae: .42
+};
+
+function D(e) {
+  if (e < 0) return {
+    alto: 0,
+    rotura: 0,
+    alpha: 0
+  };
+  let {
+    sube: t,
+    arriba: n,
+    cae: r
+  } = E;
+  if (e < t) {
+    let n = e / t;
+    return {
+      alto: 1 - (1 - n) * (1 - n) * (1 - n),
+      rotura: 0,
+      alpha: 1
+    }
+  }
+  if (e < t + n) return {
+    alto: 1,
+    rotura: .15 * ((e - t) / n),
+    alpha: 1
+  };
+  let i = Math.min(1, (e - t - n) / r);
+  return {
+    alto: Math.max(0, 1 - i * i),
+    rotura: .15 + .85 * i,
+    alpha: i >= 1 ? 0 : 1 - i * i * i
+  }
+}
+var O = E.sube + E.arriba + E.cae;
+
+function k(e, t, n) {
+  let r = e.vh - t * n,
+    i = e.h + (e.vh + r) * .5 * n;
+  if (i > 0) return {
+    gota: {
+      x: e.x + e.vx * n,
+      z: e.z + e.vz * n,
+      h: i,
+      vx: e.vx,
+      vz: e.vz,
+      vh: r
+    },
+    toco: !1
+  };
+  let a = e.h > 0 ? e.h / (e.h - i) : 0;
+  return {
+    gota: {
+      x: e.x + e.vx * n * a,
+      z: e.z + e.vz * n * a,
+      h: 0,
+      vx: e.vx,
+      vz: e.vz,
+      vh: r
+    },
+    toco: !0
+  }
+}
+export {
+  w as a, y as c, T as i, S as l, D as n, u as o, k as r, l as s, O as t, f as u
+};

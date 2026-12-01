@@ -1,4 +1,48 @@
-import{y as e}from"regiones-Cx0SmwiM.js";import{D as t,l as n,o as r,vt as i,wn as a}from"curvas-BnplgdOw.js";import{_ as o,t as s,u as c}from"textures-wxjVGPkd.js";import{gt as l,s as u}from"reglas-BWspsJum.js";import{n as d}from"azarDeVista-fzsAg90c.js";import{n as f,r as p}from"shaderMesh-IfYWiGQI.js";import{t as m}from"curaPropia-D-bkY6q1.js";var h=9305962,g={solAlto:3.4,solMinAlto:72,solRadio:.46,asoma:.12,cae:.3,polvo:26},_={core:[1,.98,.88],oro:[1,.8,.36],corona:[1,.55,.2]},v=[16773576,16765562,16757575],y=`#version 300 es
+import {
+  y as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  D as t,
+  l as n,
+  o as r,
+  vt as i,
+  wn as a
+} from "curvas-BnplgdOw.js";
+import {
+  _ as o,
+  t as s,
+  u as c
+} from "textures-wxjVGPkd.js";
+import {
+  gt as l,
+  s as u
+} from "reglas-BWspsJum.js";
+import {
+  n as d
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as f,
+  r as p
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  t as m
+} from "curaPropia-D-bkY6q1.js";
+var h = 9305962,
+  g = {
+    solAlto: 3.4,
+    solMinAlto: 72,
+    solRadio: .46,
+    asoma: .12,
+    cae: .3,
+    polvo: 26
+  },
+  _ = {
+    core: [1, .98, .88],
+    oro: [1, .8, .36],
+    corona: [1, .55, .2]
+  },
+  v = [16773576, 16765562, 16757575],
+  y = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -62,4 +106,181 @@ void main() {
   float alpha = clamp(a, 0.0, 1.0) * uPower * uAlpha;
   finalColor = vec4(c * alpha, alpha) * uColor;
 }
-`,b={lados:1.45,abajo:.1},x=class extends f{constructor(){super(new o({positions:new Float32Array(8),uvs:new Float32Array(8),indices:new Uint32Array([0,1,2,0,2,3])}),{fragment:y,name:`morning-sun-aura`,uniforms:{uTime:p(0),uSeed:p(Math.random()*40),uRise:p(0),uReach:p(0),uPower:p(0),uAlpha:p(1),uSunY:p(2.6),uSunR:p(.36),uCore:{value:new Float32Array(_.core),type:`vec3<f32>`},uGold:{value:new Float32Array(_.oro),type:`vec3<f32>`},uCorona:{value:new Float32Array(_.corona),type:`vec3<f32>`}}})}draw(e){let t=e.alpha>.002&&e.power>.002;if(this.mesh.visible=t,!t)return;let{fx:n,fy:r,h:i,sunY:a,sunR:o}=e,s=a+o*3,{lados:c,abajo:l}=b;this.geometry.positions=new Float32Array([n-c*i,r-s*i,n+c*i,r-s*i,n+c*i,r+l*i,n-c*i,r+l*i]),this.geometry.uvs=new Float32Array([-c,s,c,s,c,-l,-c,-l]),Object.assign(this.u,{uTime:e.time,uRise:e.rise,uReach:e.reach,uPower:e.power,uAlpha:e.alpha,uSunY:a,uSunR:o})}},S=class{ctx;regla;caster;aura=new x;acc=0;soltarOyente;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,e.fx.behind.addChild(this.aura.mesh),this.soltarOyente=i(e).escuchar(e=>this.alFase(e))}update(e){if(!this.caster.isAlive||this.caster.isRetired)return!0;let t=this.regla.t,i=this.size(),{asoma:o,cae:s,solRadio:c}=g,u=r(n(t,0,o)),d=r(n(t,o*.5,o*.5+s)),f=this.regla.curada?Math.exp(-(t-a.cura)*5)*.5:0,p=1-n(t,a.quieto-.3,a.quieto+l);return this.aura.draw({...i,sunR:c*(1+f*.3),time:t,rise:u,reach:d,power:Math.min(1,.85+f),alpha:p}),t<a.quieto&&this.emitPolvo(e,i,d),this.regla.terminada}destroy(){this.soltarOyente(),this.aura.destroy()}alFase(e){if(e.tipo!==`fase`||e.proceso!==this.regla.id||e.nombre!==`cura`)return;let n=e.dano??0;this.caster.flashTint(16773312,.18),this.caster.reproject(),n>0&&this.ctx.fx.floatingText(t(this.caster),`+${n}`,h,this.caster.depthScale*1.15),this.remolino()}size(){let e=this.caster.feetScreenPoint,t=this.caster.depthScale,n=Math.max(26*t,(this.caster.data.altoPx??24)*Math.abs(this.caster.renderScale.y)),{solAlto:r,solMinAlto:i,solRadio:a}=g,o=Math.min(e.y-n*a*2.6-4,Math.max(i*t,n*r));return{fx:e.x,fy:e.y,h:n,sunY:o/n,s:t}}emitPolvo(e,t,n){let r=s();for(this.acc+=e*g.polvo;this.acc>=1;){--this.acc;let e=1-Math.random()*n*.9,i=1.15+(g.solRadio*.85-1.15)*e;this.ctx.fx.particles.spawn({texture:Math.random()<.3?r.spark:r.glow,x:t.fx+(Math.random()*2-1)*i*t.h*.6,y:t.fy-t.h*t.sunY*e,vx:(Math.random()-.5)*10*t.s,vy:(40+Math.random()*40)*t.s,drag:.4,life:.45+Math.random()*.3,scaleFrom:(.05+Math.random()*.05)*t.s,scaleTo:.02*t.s,alphaFrom:.95,alphaTo:0,rotation:Math.random()*6.28,tint:d(v),depthScale:t.s})}}remolino(){let e=s(),t=this.size();this.ctx.fx.particles.burst(16,n=>{let r=n/16*Math.PI*2,i=t.h*.55;return{texture:e.glow,x:t.fx+Math.cos(r)*i,y:t.fy-t.h*.2+Math.sin(r)*i*.3,vx:-Math.sin(r)*40*t.s,vy:-(70+Math.random()*50)*t.s,drag:1.4,life:.5+Math.random()*.2,scaleFrom:.11*t.s,scaleTo:.03*t.s,alphaFrom:1,alphaTo:0,tint:d(v),depthScale:t.s}})}},C={...e,...u,...m(S)};export{C as default};
+`,
+  b = {
+    lados: 1.45,
+    abajo: .1
+  },
+  x = class extends f {
+    constructor() {
+      super(new o({
+        positions: new Float32Array(8),
+        uvs: new Float32Array(8),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), {
+        fragment: y,
+        name: `morning-sun-aura`,
+        uniforms: {
+          uTime: p(0),
+          uSeed: p(Math.random() * 40),
+          uRise: p(0),
+          uReach: p(0),
+          uPower: p(0),
+          uAlpha: p(1),
+          uSunY: p(2.6),
+          uSunR: p(.36),
+          uCore: {
+            value: new Float32Array(_.core),
+            type: `vec3<f32>`
+          },
+          uGold: {
+            value: new Float32Array(_.oro),
+            type: `vec3<f32>`
+          },
+          uCorona: {
+            value: new Float32Array(_.corona),
+            type: `vec3<f32>`
+          }
+        }
+      })
+    }
+    draw(e) {
+      let t = e.alpha > .002 && e.power > .002;
+      if (this.mesh.visible = t, !t) return;
+      let {
+        fx: n,
+        fy: r,
+        h: i,
+        sunY: a,
+        sunR: o
+      } = e, s = a + o * 3, {
+        lados: c,
+        abajo: l
+      } = b;
+      this.geometry.positions = new Float32Array([n - c * i, r - s * i, n + c * i, r - s * i, n + c * i, r + l * i, n - c * i, r + l * i]), this.geometry.uvs = new Float32Array([-c, s, c, s, c, -l, -c, -l]), Object.assign(this.u, {
+        uTime: e.time,
+        uRise: e.rise,
+        uReach: e.reach,
+        uPower: e.power,
+        uAlpha: e.alpha,
+        uSunY: a,
+        uSunR: o
+      })
+    }
+  },
+  S = class {
+    ctx;
+    regla;
+    caster;
+    aura = new x;
+    acc = 0;
+    soltarOyente;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, e.fx.behind.addChild(this.aura.mesh), this.soltarOyente = i(e).escuchar(e => this.alFase(e))
+    }
+    update(e) {
+      if (!this.caster.isAlive || this.caster.isRetired) return !0;
+      let t = this.regla.t,
+        i = this.size(),
+        {
+          asoma: o,
+          cae: s,
+          solRadio: c
+        } = g,
+        u = r(n(t, 0, o)),
+        d = r(n(t, o * .5, o * .5 + s)),
+        f = this.regla.curada ? Math.exp(-(t - a.cura) * 5) * .5 : 0,
+        p = 1 - n(t, a.quieto - .3, a.quieto + l);
+      return this.aura.draw({
+        ...i,
+        sunR: c * (1 + f * .3),
+        time: t,
+        rise: u,
+        reach: d,
+        power: Math.min(1, .85 + f),
+        alpha: p
+      }), t < a.quieto && this.emitPolvo(e, i, d), this.regla.terminada
+    }
+    destroy() {
+      this.soltarOyente(), this.aura.destroy()
+    }
+    alFase(e) {
+      if (e.tipo !== `fase` || e.proceso !== this.regla.id || e.nombre !== `cura`) return;
+      let n = e.dano ?? 0;
+      this.caster.flashTint(16773312, .18), this.caster.reproject(), n > 0 && this.ctx.fx.floatingText(t(this.caster), `+${n}`, h, this.caster.depthScale * 1.15), this.remolino()
+    }
+    size() {
+      let e = this.caster.feetScreenPoint,
+        t = this.caster.depthScale,
+        n = Math.max(26 * t, (this.caster.data.altoPx ?? 24) * Math.abs(this.caster.renderScale.y)),
+        {
+          solAlto: r,
+          solMinAlto: i,
+          solRadio: a
+        } = g,
+        o = Math.min(e.y - n * a * 2.6 - 4, Math.max(i * t, n * r));
+      return {
+        fx: e.x,
+        fy: e.y,
+        h: n,
+        sunY: o / n,
+        s: t
+      }
+    }
+    emitPolvo(e, t, n) {
+      let r = s();
+      for (this.acc += e * g.polvo; this.acc >= 1;) {
+        --this.acc;
+        let e = 1 - Math.random() * n * .9,
+          i = 1.15 + (g.solRadio * .85 - 1.15) * e;
+        this.ctx.fx.particles.spawn({
+          texture: Math.random() < .3 ? r.spark : r.glow,
+          x: t.fx + (Math.random() * 2 - 1) * i * t.h * .6,
+          y: t.fy - t.h * t.sunY * e,
+          vx: (Math.random() - .5) * 10 * t.s,
+          vy: (40 + Math.random() * 40) * t.s,
+          drag: .4,
+          life: .45 + Math.random() * .3,
+          scaleFrom: (.05 + Math.random() * .05) * t.s,
+          scaleTo: .02 * t.s,
+          alphaFrom: .95,
+          alphaTo: 0,
+          rotation: Math.random() * 6.28,
+          tint: d(v),
+          depthScale: t.s
+        })
+      }
+    }
+    remolino() {
+      let e = s(),
+        t = this.size();
+      this.ctx.fx.particles.burst(16, n => {
+        let r = n / 16 * Math.PI * 2,
+          i = t.h * .55;
+        return {
+          texture: e.glow,
+          x: t.fx + Math.cos(r) * i,
+          y: t.fy - t.h * .2 + Math.sin(r) * i * .3,
+          vx: -Math.sin(r) * 40 * t.s,
+          vy: -(70 + Math.random() * 50) * t.s,
+          drag: 1.4,
+          life: .5 + Math.random() * .2,
+          scaleFrom: .11 * t.s,
+          scaleTo: .03 * t.s,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: d(v),
+          depthScale: t.s
+        }
+      })
+    }
+  },
+  C = {
+    ...e,
+    ...u,
+    ...m(S)
+  };
+export {
+  C as
+  default
+};

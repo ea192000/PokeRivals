@@ -767,7 +767,7 @@ var T = d({
       clima: e => `CLIMA · ${{sol:`SOL`,lluvia:`LLUVIA`,arena:`TORMENTA DE ARENA`,nieve:`NIEVE`}[e] ?? e}`,
       terreno: e => `TERRENO · ${{electrico:`CAMPO ELÉCTRICO`,templado:`CAMPO DE HIERBA`,psiquico:`CAMPO PSÍQUICO`,niebla:`CAMPO DE NIEBLA`}[e] ?? e}`,
       sala: e => `SALA · ${{raro:`ESPACIO RARO`,extrana:`ZONA EXTRAÑA`,magica:`ZONA MÁGICA`,gravedad:`GRAVEDAD`}[e] ?? e}`,
-      concentracionRota: `¡CONCENTRACIÓN ROTA!`,
+      concentracionRota: `¡Concentración rota!`,
       sinVer: `sin ver`
     },
     pokebola: {
@@ -882,7 +882,7 @@ var T = d({
       clima: e => `WEATHER · ${{sol:`SUN`,lluvia:`RAIN`,arena:`SANDSTORM`,nieve:`SNOW`}[e] ?? e}`,
       terreno: e => `TERRAIN · ${{electrico:`ELECTRIC TERRAIN`,templado:`GRASSY TERRAIN`,psiquico:`PSYCHIC TERRAIN`,niebla:`MISTY TERRAIN`}[e] ?? e}`,
       sala: e => `ROOM · ${{raro:`TRICK ROOM`,extrana:`WONDER ROOM`,magica:`MAGIC ROOM`,gravedad:`GRAVITY`}[e] ?? e}`,
-      concentracionRota: `FOCUS BROKEN!`,
+      concentracionRota: `Focus broken!`,
       sinVer: `unseen`
     },
     pokebola: {

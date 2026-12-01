@@ -1,4 +1,48 @@
-import{I as e,Vi as t,uo as n}from"regiones-Cx0SmwiM.js";import{a as r,cn as i,o as a,t as o}from"curvas-BnplgdOw.js";import{f as s,t as c,u as l}from"textures-wxjVGPkd.js";import{x as u}from"reglas-BWspsJum.js";import{t as d}from"afterimage-De0gTf-G.js";import{r as f}from"superpowerShapes-HZsvHs3l.js";import{i as p,n as m,r as h,t as g}from"fistShared-C6b_Q1j8.js";import{s as _}from"luchaJohto-B0-qjauI.js";import{t as v}from"elementalPunch-BlcQ8fk9.js";import{n as y,t as b}from"steelDiamond-DqAzDXyt.js";import{t as x}from"punch-RVFhe1eo.js";var S=`${m}
+import {
+  I as e,
+  Vi as t,
+  uo as n
+} from "regiones-Cx0SmwiM.js";
+import {
+  a as r,
+  cn as i,
+  o as a,
+  t as o
+} from "curvas-BnplgdOw.js";
+import {
+  f as s,
+  t as c,
+  u as l
+} from "textures-wxjVGPkd.js";
+import {
+  x as u
+} from "reglas-BWspsJum.js";
+import {
+  t as d
+} from "afterimage-De0gTf-G.js";
+import {
+  r as f
+} from "superpowerShapes-HZsvHs3l.js";
+import {
+  i as p,
+  n as m,
+  r as h,
+  t as g
+} from "fistShared-C6b_Q1j8.js";
+import {
+  s as _
+} from "luchaJohto-B0-qjauI.js";
+import {
+  t as v
+} from "elementalPunch-BlcQ8fk9.js";
+import {
+  n as y,
+  t as b
+} from "steelDiamond-DqAzDXyt.js";
+import {
+  t as x
+} from "punch-RVFhe1eo.js";
+var S = `${m}
 ${l}
 
 ${h}
@@ -64,4 +108,239 @@ void main() {
   float a = max(body, max(bow * 0.7, trail * 0.6)) * edge * uAlpha;
   finalColor = vec4(c * a, a) * uColor;
 }
-`,C=class extends g{constructor(e=Math.random()*50){super(S,`bullet-fist`,e)}},w={stop:.045,vanish:.13,clangRadius:22,clangTime:.16,sparks:30,glints:7,copiaCada:.012,copiaVida:.24},T=class extends v{fist=new C;copias;end=null;impact=null;lastDs=1;constructor(e,t){super(e,t,14082802),this.copias=new d(e,t.caster,{every:w.copiaCada,life:w.copiaVida,alpha:.75,maxGhosts:8,tint:e=>e%2?b.upper:b.lit,streak:b.lit,blend:`normal`}),this.host.addChild(this.fist.mesh),this.start()}onCharge(e,t,n){this.drawFist(t,r(n,2),0,0,.8*(1-n),1)}onLunge(e,t,n){let r=Math.sin(Math.min(1,n*2)*Math.PI*.5);this.drawFist(t,1,r,0,.2,1)}onStrike(e,t,n,r){t&&t.dano>0&&e.flashTint(15397631,.12),this.end={at:this.time,o:r,kind:`hit`},this.ctx.fx.shake(4,.08)}onMiss(e){this.end={at:this.time,o:e,kind:`miss`}}onChoke(e){this.end={at:this.time,o:e,kind:`choke`}}updateAfter(e){this.copias.update(e,this.regla.fase===`lunge`);let t=this.updateEnd(),n=this.updateImpact();return t||n||!this.copias.empty}dispose(){this.copias.destroy(),this.fist.destroy()}get ds(){return this.caster.isRetired||(this.lastDs=this.caster.depthScale),this.lastDs}updateEnd(){let e=this.end;if(!e)return!1;let t=w,n=this.time-e.at,r=e.o;if(e.kind===`hit`&&n<t.stop)return this.drawFist(r,1,0,0,1,1),!0;e.kind===`hit`&&!this.impact&&this.clang(r);let i=o((n-(e.kind===`hit`?t.stop:0))/t.vanish);if(i>=1)return this.fist.hide(),!1;let s=(e.kind===`hit`?.35:0)*a(i)*r.r;return this.drawFist({...r,x:r.x-r.dx*s,y:r.y-r.dy*s},1,0,.3*i,.4*(1-i),1-i),!0}clang(e){this.impact={at:this.time,x:e.x,y:e.y,s:e.s,dx:e.dx,dy:e.dy};let t=c(),n=this.ds,r=w;this.ctx.fx.flash(b.glint,.07,.04);for(let i=0;i<r.sparks;i++){let r=Math.atan2(e.dy,e.dx)+Math.PI+(Math.random()-.5)*3.4,i=(220+Math.random()*320)*n;this.ctx.fx.particles.spawn({texture:t.spark,x:e.x,y:e.y,vx:Math.cos(r)*i,vy:Math.sin(r)*i-40*n,gravity:420*n,drag:2,life:.16+Math.random()*.18,scaleFrom:.12*n,scaleTo:.02,alphaFrom:1,alphaTo:0,tint:Math.random()<.5?b.lit:Math.random()<.6?b.upper:16773832,blend:`add`,faceVelocity:!0,stretch:3,depthScale:n})}let i=y();for(let t=0;t<r.glints;t++){let t=Math.random()*Math.PI*2,r=(90+Math.random()*140)*n;this.ctx.fx.particles.spawn({texture:i,x:e.x,y:e.y,vx:Math.cos(t)*r,vy:Math.sin(t)*r-60*n,gravity:300*n,drag:1.5,life:.35+Math.random()*.2,scaleFrom:.22*n,scaleTo:.08*n,alphaFrom:1,alphaTo:0,rotation:t,rotationSpeed:(Math.random()-.5)*18,depthScale:n})}}updateImpact(){let e=this.impact;if(!e)return!1;let t=w,n=(this.time-e.at)/t.clangTime;if(n>=1)return!1;if(n<.05){let n=c(),r=e.s,i=t.clangRadius*r;this.ctx.fx.particles.spawn({texture:n.glow,x:e.x,y:e.y,life:t.clangTime,scaleFrom:i*2.2/128,scaleTo:i*.8/128,alphaFrom:.9,alphaTo:0,tint:b.glint,blend:`add`,depthScale:r}),this.ctx.fx.particles.spawn({texture:n.spark,x:e.x,y:e.y,life:t.clangTime*.8,scaleFrom:i*2.4/64,scaleTo:i*.4/64,alphaFrom:1,alphaTo:0,tint:16777215,blend:`add`,rotation:Math.atan2(e.dy,e.dx),depthScale:r}),this.ctx.fx.particles.spawn({texture:n.spark,x:e.x,y:e.y,life:t.clangTime*.7,scaleFrom:i*1.6/64,scaleTo:i*.3/64,alphaFrom:.9,alphaTo:0,tint:b.upper,blend:`add`,rotation:Math.atan2(e.dy,e.dx)+Math.PI/2,depthScale:r})}return!0}drawFist(e,t,n,r,i,a){this.fist.draw({x:e.x,y:e.y,radius:e.r,ejes:e.ejes,mirror:this.mirror,power:t,smear:n,burst:r,heat:i,time:this.time,alpha:a}),this.sortFist(this.fist.mesh,e)}},E={...e,...u({tiempos:_}),bot:{wants:(e,{d:r,player:a})=>r<=i(s(e),_.paso)+(e.radio??15)+n.bodyRadius+t(a)},...x(T,{tiempos:_})};export{E as default};
+`,
+  C = class extends g {
+    constructor(e = Math.random() * 50) {
+      super(S, `bullet-fist`, e)
+    }
+  },
+  w = {
+    stop: .045,
+    vanish: .13,
+    clangRadius: 22,
+    clangTime: .16,
+    sparks: 30,
+    glints: 7,
+    copiaCada: .012,
+    copiaVida: .24
+  },
+  T = class extends v {
+    fist = new C;
+    copias;
+    end = null;
+    impact = null;
+    lastDs = 1;
+    constructor(e, t) {
+      super(e, t, 14082802), this.copias = new d(e, t.caster, {
+        every: w.copiaCada,
+        life: w.copiaVida,
+        alpha: .75,
+        maxGhosts: 8,
+        tint: e => e % 2 ? b.upper : b.lit,
+        streak: b.lit,
+        blend: `normal`
+      }), this.host.addChild(this.fist.mesh), this.start()
+    }
+    onCharge(e, t, n) {
+      this.drawFist(t, r(n, 2), 0, 0, .8 * (1 - n), 1)
+    }
+    onLunge(e, t, n) {
+      let r = Math.sin(Math.min(1, n * 2) * Math.PI * .5);
+      this.drawFist(t, 1, r, 0, .2, 1)
+    }
+    onStrike(e, t, n, r) {
+      t && t.dano > 0 && e.flashTint(15397631, .12), this.end = {
+        at: this.time,
+        o: r,
+        kind: `hit`
+      }, this.ctx.fx.shake(4, .08)
+    }
+    onMiss(e) {
+      this.end = {
+        at: this.time,
+        o: e,
+        kind: `miss`
+      }
+    }
+    onChoke(e) {
+      this.end = {
+        at: this.time,
+        o: e,
+        kind: `choke`
+      }
+    }
+    updateAfter(e) {
+      this.copias.update(e, this.regla.fase === `lunge`);
+      let t = this.updateEnd(),
+        n = this.updateImpact();
+      return t || n || !this.copias.empty
+    }
+    dispose() {
+      this.copias.destroy(), this.fist.destroy()
+    }
+    get ds() {
+      return this.caster.isRetired || (this.lastDs = this.caster.depthScale), this.lastDs
+    }
+    updateEnd() {
+      let e = this.end;
+      if (!e) return !1;
+      let t = w,
+        n = this.time - e.at,
+        r = e.o;
+      if (e.kind === `hit` && n < t.stop) return this.drawFist(r, 1, 0, 0, 1, 1), !0;
+      e.kind === `hit` && !this.impact && this.clang(r);
+      let i = o((n - (e.kind === `hit` ? t.stop : 0)) / t.vanish);
+      if (i >= 1) return this.fist.hide(), !1;
+      let s = (e.kind === `hit` ? .35 : 0) * a(i) * r.r;
+      return this.drawFist({
+        ...r,
+        x: r.x - r.dx * s,
+        y: r.y - r.dy * s
+      }, 1, 0, .3 * i, .4 * (1 - i), 1 - i), !0
+    }
+    clang(e) {
+      this.impact = {
+        at: this.time,
+        x: e.x,
+        y: e.y,
+        s: e.s,
+        dx: e.dx,
+        dy: e.dy
+      };
+      let t = c(),
+        n = this.ds,
+        r = w;
+      this.ctx.fx.flash(b.glint, .07, .04);
+      for (let i = 0; i < r.sparks; i++) {
+        let r = Math.atan2(e.dy, e.dx) + Math.PI + (Math.random() - .5) * 3.4,
+          i = (220 + Math.random() * 320) * n;
+        this.ctx.fx.particles.spawn({
+          texture: t.spark,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(r) * i,
+          vy: Math.sin(r) * i - 40 * n,
+          gravity: 420 * n,
+          drag: 2,
+          life: .16 + Math.random() * .18,
+          scaleFrom: .12 * n,
+          scaleTo: .02,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: Math.random() < .5 ? b.lit : Math.random() < .6 ? b.upper : 16773832,
+          blend: `add`,
+          faceVelocity: !0,
+          stretch: 3,
+          depthScale: n
+        })
+      }
+      let i = y();
+      for (let t = 0; t < r.glints; t++) {
+        let t = Math.random() * Math.PI * 2,
+          r = (90 + Math.random() * 140) * n;
+        this.ctx.fx.particles.spawn({
+          texture: i,
+          x: e.x,
+          y: e.y,
+          vx: Math.cos(t) * r,
+          vy: Math.sin(t) * r - 60 * n,
+          gravity: 300 * n,
+          drag: 1.5,
+          life: .35 + Math.random() * .2,
+          scaleFrom: .22 * n,
+          scaleTo: .08 * n,
+          alphaFrom: 1,
+          alphaTo: 0,
+          rotation: t,
+          rotationSpeed: (Math.random() - .5) * 18,
+          depthScale: n
+        })
+      }
+    }
+    updateImpact() {
+      let e = this.impact;
+      if (!e) return !1;
+      let t = w,
+        n = (this.time - e.at) / t.clangTime;
+      if (n >= 1) return !1;
+      if (n < .05) {
+        let n = c(),
+          r = e.s,
+          i = t.clangRadius * r;
+        this.ctx.fx.particles.spawn({
+          texture: n.glow,
+          x: e.x,
+          y: e.y,
+          life: t.clangTime,
+          scaleFrom: i * 2.2 / 128,
+          scaleTo: i * .8 / 128,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: b.glint,
+          blend: `add`,
+          depthScale: r
+        }), this.ctx.fx.particles.spawn({
+          texture: n.spark,
+          x: e.x,
+          y: e.y,
+          life: t.clangTime * .8,
+          scaleFrom: i * 2.4 / 64,
+          scaleTo: i * .4 / 64,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: 16777215,
+          blend: `add`,
+          rotation: Math.atan2(e.dy, e.dx),
+          depthScale: r
+        }), this.ctx.fx.particles.spawn({
+          texture: n.spark,
+          x: e.x,
+          y: e.y,
+          life: t.clangTime * .7,
+          scaleFrom: i * 1.6 / 64,
+          scaleTo: i * .3 / 64,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: b.upper,
+          blend: `add`,
+          rotation: Math.atan2(e.dy, e.dx) + Math.PI / 2,
+          depthScale: r
+        })
+      }
+      return !0
+    }
+    drawFist(e, t, n, r, i, a) {
+      this.fist.draw({
+        x: e.x,
+        y: e.y,
+        radius: e.r,
+        ejes: e.ejes,
+        mirror: this.mirror,
+        power: t,
+        smear: n,
+        burst: r,
+        heat: i,
+        time: this.time,
+        alpha: a
+      }), this.sortFist(this.fist.mesh, e)
+    }
+  },
+  E = {
+    ...e,
+    ...u({
+      tiempos: _
+    }),
+    bot: {
+      wants: (e, {
+        d: r,
+        player: a
+      }) => r <= i(s(e), _.paso) + (e.radio ?? 15) + n.bodyRadius + t(a)
+    },
+    ...x(T, {
+      tiempos: _
+    })
+  };
+export {
+  E as
+  default
+};

@@ -1,4 +1,52 @@
-import{F as e,Pi as t,ja as n}from"regiones-Cx0SmwiM.js";import{gt as r}from"curvas-BnplgdOw.js";import{f as i,t as a,u as o}from"textures-wxjVGPkd.js";import{i as s}from"indicatorShapes-fElu6Hcj.js";import{n as c,t as l}from"azarDeVista-fzsAg90c.js";import{t as u}from"waterPuddle-DJkIS7aL.js";import{r as d}from"shaderMesh-IfYWiGQI.js";import{n as f,t as p}from"iceBeamShader-BEEF1NOb.js";import"beamShared-CI3QPuen.js";import{t as m}from"hazBasico-mhLWYHIs.js";import{t as h}from"hazRegla-I_oPFP5E.js";import{a as g,i as _,n as v}from"crabhammerShapes-6AT_6IW7.js";import{t as y}from"splashCrown-B_nsPnpf.js";import{n as b}from"waterJetShared-BsA2jco6.js";var x=`#version 300 es
+import {
+  F as e,
+  Pi as t,
+  ja as n
+} from "regiones-Cx0SmwiM.js";
+import {
+  gt as r
+} from "curvas-BnplgdOw.js";
+import {
+  f as i,
+  t as a,
+  u as o
+} from "textures-wxjVGPkd.js";
+import {
+  i as s
+} from "indicatorShapes-fElu6Hcj.js";
+import {
+  n as c,
+  t as l
+} from "azarDeVista-fzsAg90c.js";
+import {
+  t as u
+} from "waterPuddle-DJkIS7aL.js";
+import {
+  r as d
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  n as f,
+  t as p
+} from "iceBeamShader-BEEF1NOb.js";
+import "beamShared-CI3QPuen.js";
+import {
+  t as m
+} from "hazBasico-mhLWYHIs.js";
+import {
+  t as h
+} from "hazRegla-I_oPFP5E.js";
+import {
+  a as g,
+  i as _,
+  n as v
+} from "crabhammerShapes-6AT_6IW7.js";
+import {
+  t as y
+} from "splashCrown-B_nsPnpf.js";
+import {
+  n as b
+} from "waterJetShared-BsA2jco6.js";
+var x = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -118,4 +166,314 @@ void main() {
   float alpha = bodyA + mist * (1.0 - bodyA);
   finalColor = vec4(rgb, alpha) * uColor;
 }
-`,S=class extends f{boost=0;constructor(e=Math.random()*50){super(x,`hydro-pump`,`hydroPumpUniforms`,{uTime:d(0),uHead:d(1),uTail:d(0),uR:d(1),uExt:d(p),uUp:d(1),uFade:d(0),uSeed:d(e),uAlpha:d(1),uBoost:d(0)})}draw(e,t,n,r,i,a=1){let o=n>t&&i<1&&a>0&&e.radio>0,s=this.armarTira(e,t,n,o,e.radio,e.radio*(1+p));if(!s)return;let c=this.u;c.uTime=r,c.uHead=n,c.uTail=t,c.uR=e.radio,c.uUp=s.up,c.uFade=i,c.uAlpha=a,c.uBoost=this.boost}},C={hondo:2060226,agua:4169704,lamina:8374527,espuma:15399167,bruma:14085375},w=[16777215,14086911,12577023],T={radioVisual:13,alturaFin:14,apagado:.12,cola:.2,boca:10476799,destello:14677247,chispas:[16777215,12577023]},E={corona:24,flare:.5,charco:40,boost:.18,remolino:26,gotasCarga:70,gotas:60,rocio:90,lente:3},D=class extends m{torrente;coronaAtras=new y(-1);coronaFrente=new y(1);charco=new u;golpe=null;golpeT=-1;acc={carga:0,gotas:0,rocio:0};constructor(e,t){let n=new S;super(e,t,n,T),this.torrente=n,(t.caster.container.parent??e.fx.world).addChild(this.coronaAtras.mesh,this.coronaFrente.mesh),e.fx.floor.addChild(this.charco.mesh)}update(e){let t=super.update(e);this.torrente.boost=this.golpeT>=0?Math.max(0,1-(this.t-this.golpeT)/E.boost):0;let n=this.dibujarLoDelPiso();return t&&!n}destroy(){super.destroy(),this.coronaAtras.destroy(),this.coronaFrente.destroy(),this.charco.mesh.removeFromParent(),this.charco.destroy()}alCargar(e,t,n){let r=t.scale,i=a();for(this.acc.carga+=e*E.gotasCarga*(.4+.6*n);this.acc.carga>=1;){--this.acc.carga;let e=l(0,Math.PI*2),a=E.remolino*l(.7,1.1)*r*(1-.35*n),o=.22,s=a/o;this.ctx.fx.particles.spawn({texture:i.drop,x:t.x+Math.cos(e)*a,y:t.y+Math.sin(e)*a*.65,vx:-Math.cos(e)*s+-Math.sin(e)*s*.9,vy:(-Math.sin(e)*s+Math.cos(e)*s*.9)*.65,life:o,scaleFrom:l(.1,.17)*r,scaleTo:.05*r,alphaFrom:.95,alphaTo:.6,tint:c([16777215,14086911,10474751]),faceVelocity:!0,stretch:1.6,depthScale:r})}n>.4&&l(0,1)<.25&&this.ctx.fx.particles.spawn(b(t.x,t.y,l(-30,30)*r,l(-20,10)*r,r,.8,C.espuma)),n>.6&&this.ctx.fx.shake(.4*n,.04)}aLoLargo(e,t,n){let r=this.ctx.fx,i=a(),o=Math.hypot(n.x-t.x,n.y-t.y)||1,s=(n.x-t.x)/o,u=(n.y-t.y)/o;for(this.acc.gotas+=e*E.gotas;this.acc.gotas>=1;){--this.acc.gotas;let e=this.puntoDelHaz(t,n,.9),i=l(0,1)<.5?-1:1,a=l(80,200)*e.s;r.particles.spawn(b(e.x,e.y,s*a*1.4+e.nx*i*l(30,90)*e.s,u*a*1.4+e.ny*i*l(30,90)*e.s-40*e.s,e.s,1.1,C.espuma))}let d=this.regla.blanco!==null;this.acc.rocio+=e*E.rocio*(d?1.3:.7);let f=n.scale;for(;this.acc.rocio>=1;){--this.acc.rocio;let e=d?-1:1,t=Math.atan2(u*e,s*e)+l(-1.3,1.3),a=l(110,260)*f,o=l(0,1)<.35;r.particles.spawn({texture:o?i.streak:i.drop,x:n.x,y:n.y,vx:Math.cos(t)*a,vy:Math.sin(t)*a-60*f,gravity:560*f,drag:1.1,life:l(.28,.5),scaleFrom:(o?.24:l(.1,.2))*f,scaleTo:.04*f,alphaFrom:.95,alphaTo:0,tint:o?c(w):16777215,faceVelocity:o,stretch:o?1.5:1,depthScale:f})}l(0,1)<(d?.6:.35)&&r.smoke.spawn({texture:i.puff,x:n.x+l(-8,8)*f,y:n.y+l(-6,6)*f,vx:l(-30,30)*f,vy:-l(10,30)*f,drag:1.2,life:l(.5,.8),scaleFrom:.3*f,scaleTo:.75*f,alphaFrom:.38,alphaTo:0,tint:C.bruma,rotation:l(0,6.28),depthScale:f}),r.shake(.9,.05)}alGolpear(e,t){this.golpeT=this.t,this.golpe={en:{...e.pos},t:this.t},e.flashTint(12575999,.18);let r=this.ctx.fx,i=a(),o=e.depthScale,s=e.bodyScreenPoint,u=t?1.3:1;r.particles.burst(Math.round(26*u),()=>{let e=-Math.PI/2+l(-1.7,1.7),t=l(140,320)*o*u;return b(s.x+l(-8,8)*o,s.y+l(-6,6)*o,Math.cos(e)*t,Math.sin(e)*t,o,1.2,C.espuma)}),r.particles.burst(12,()=>{let e=l(0,Math.PI*2),t=l(120,220)*o;return{texture:i.streak,x:s.x,y:s.y,vx:Math.cos(e)*t,vy:Math.sin(e)*t*.7,drag:4,life:l(.18,.3),scaleFrom:.32*o,scaleTo:.06*o,alphaFrom:.9,alphaTo:0,tint:c(w),faceVelocity:!0,stretch:1.6,depthScale:o}});for(let e=0;e<8;e++){let t=e%2==0?r.smoke:r.particles,n=l(0,Math.PI*2);t.spawn({texture:i.puff,x:s.x+Math.cos(n)*10*o,y:s.y+Math.sin(n)*6*o,vx:Math.cos(n)*l(40,90)*o,vy:Math.sin(n)*l(20,50)*o-20*o,drag:2,life:l(.55,.85),scaleFrom:.4*o,scaleTo:1.05*o,alphaFrom:e%2==0?.5:.32,alphaTo:0,tint:C.bruma,rotation:l(0,6.28),depthScale:o})}let d=n(e.x,e.z,r.camX);for(let e=0;e<E.lente;e++)r.lens.add({x:d.sx+l(-160,160),y:Math.max(30,d.sy-l(40,140)),r:l(12,22),slide:l(0,1)<.4?l(10,30):0,life:l(1,1.8)})}alDeshacerse(e){let t=this.ctx.fx,n=e.scale;t.particles.burst(16,()=>b(e.x,e.y,l(-120,120)*n,l(-140,-20)*n,n,1,C.espuma));let r=this.geo.frente;this.golpe={en:{x:this.geo.boca.x+this.geo.dir.x*r,z:this.geo.boca.z+this.geo.dir.z*r},t:this.t}}dibujarLoDelPiso(){let e=this.golpe;if(!e)return this.coronaAtras.hide(),this.coronaFrente.hide(),!1;let t=this.t-e.t,r=this.ctx.fx.camX,i=g(t),a=n(e.en.x,e.en.z,r),o=n(e.en.x,e.en.z+E.corona,r),s=E.corona,c={x:a.sx,y:a.sy,radius:s*i.radius*a.scale,squash:Math.max(.2,(a.sy-o.sy)/Math.max(1,s*a.scale)),height:s*1.6*(i.height/Math.max(.01,O()))*a.scale,flare:E.flare,breakup:i.breakup,time:this.t,alpha:i.alpha};this.coronaAtras.draw(c),this.coronaFrente.draw(c),this.coronaAtras.mesh.zIndex=-e.en.z-s*.6,this.coronaFrente.mesh.zIndex=-e.en.z+s*.6;let l=_(t);return this.charco.draw({center:e.en,radio:E.charco,camX:r,time:this.t,spread:l.spread,dry:l.dry,foam:l.foam,alpha:l.alpha}),t<v}};function O(){return g(.16).height||1}var k={carga:t.largo,giroMax:2.4,sostiene:.5,empuje:46,aturde:.24,alcance:270,radio:13,velocidad:1500};function A(e,t,n,i,a){let o=new h(e,t,n,i,k);return a?.(o),r(e).add(o),!0}var j={...e,cast:(e,t,n,r)=>A(e,t,n,r),bot:{wants:(e,{d:t})=>t<=i(e)*.85},cast:(e,t,n,r)=>A(e,t,n,r,t=>e.fx.add(new D(e,t))),indicator:s(13)};export{j as default};
+`,
+  S = class extends f {
+    boost = 0;
+    constructor(e = Math.random() * 50) {
+      super(x, `hydro-pump`, `hydroPumpUniforms`, {
+        uTime: d(0),
+        uHead: d(1),
+        uTail: d(0),
+        uR: d(1),
+        uExt: d(p),
+        uUp: d(1),
+        uFade: d(0),
+        uSeed: d(e),
+        uAlpha: d(1),
+        uBoost: d(0)
+      })
+    }
+    draw(e, t, n, r, i, a = 1) {
+      let o = n > t && i < 1 && a > 0 && e.radio > 0,
+        s = this.armarTira(e, t, n, o, e.radio, e.radio * (1 + p));
+      if (!s) return;
+      let c = this.u;
+      c.uTime = r, c.uHead = n, c.uTail = t, c.uR = e.radio, c.uUp = s.up, c.uFade = i, c.uAlpha = a, c.uBoost = this.boost
+    }
+  },
+  C = {
+    hondo: 2060226,
+    agua: 4169704,
+    lamina: 8374527,
+    espuma: 15399167,
+    bruma: 14085375
+  },
+  w = [16777215, 14086911, 12577023],
+  T = {
+    radioVisual: 13,
+    alturaFin: 14,
+    apagado: .12,
+    cola: .2,
+    boca: 10476799,
+    destello: 14677247,
+    chispas: [16777215, 12577023]
+  },
+  E = {
+    corona: 24,
+    flare: .5,
+    charco: 40,
+    boost: .18,
+    remolino: 26,
+    gotasCarga: 70,
+    gotas: 60,
+    rocio: 90,
+    lente: 3
+  },
+  D = class extends m {
+    torrente;
+    coronaAtras = new y(-1);
+    coronaFrente = new y(1);
+    charco = new u;
+    golpe = null;
+    golpeT = -1;
+    acc = {
+      carga: 0,
+      gotas: 0,
+      rocio: 0
+    };
+    constructor(e, t) {
+      let n = new S;
+      super(e, t, n, T), this.torrente = n, (t.caster.container.parent ?? e.fx.world).addChild(this.coronaAtras.mesh, this.coronaFrente.mesh), e.fx.floor.addChild(this.charco.mesh)
+    }
+    update(e) {
+      let t = super.update(e);
+      this.torrente.boost = this.golpeT >= 0 ? Math.max(0, 1 - (this.t - this.golpeT) / E.boost) : 0;
+      let n = this.dibujarLoDelPiso();
+      return t && !n
+    }
+    destroy() {
+      super.destroy(), this.coronaAtras.destroy(), this.coronaFrente.destroy(), this.charco.mesh.removeFromParent(), this.charco.destroy()
+    }
+    alCargar(e, t, n) {
+      let r = t.scale,
+        i = a();
+      for (this.acc.carga += e * E.gotasCarga * (.4 + .6 * n); this.acc.carga >= 1;) {
+        --this.acc.carga;
+        let e = l(0, Math.PI * 2),
+          a = E.remolino * l(.7, 1.1) * r * (1 - .35 * n),
+          o = .22,
+          s = a / o;
+        this.ctx.fx.particles.spawn({
+          texture: i.drop,
+          x: t.x + Math.cos(e) * a,
+          y: t.y + Math.sin(e) * a * .65,
+          vx: -Math.cos(e) * s + -Math.sin(e) * s * .9,
+          vy: (-Math.sin(e) * s + Math.cos(e) * s * .9) * .65,
+          life: o,
+          scaleFrom: l(.1, .17) * r,
+          scaleTo: .05 * r,
+          alphaFrom: .95,
+          alphaTo: .6,
+          tint: c([16777215, 14086911, 10474751]),
+          faceVelocity: !0,
+          stretch: 1.6,
+          depthScale: r
+        })
+      }
+      n > .4 && l(0, 1) < .25 && this.ctx.fx.particles.spawn(b(t.x, t.y, l(-30, 30) * r, l(-20, 10) * r, r, .8, C.espuma)), n > .6 && this.ctx.fx.shake(.4 * n, .04)
+    }
+    aLoLargo(e, t, n) {
+      let r = this.ctx.fx,
+        i = a(),
+        o = Math.hypot(n.x - t.x, n.y - t.y) || 1,
+        s = (n.x - t.x) / o,
+        u = (n.y - t.y) / o;
+      for (this.acc.gotas += e * E.gotas; this.acc.gotas >= 1;) {
+        --this.acc.gotas;
+        let e = this.puntoDelHaz(t, n, .9),
+          i = l(0, 1) < .5 ? -1 : 1,
+          a = l(80, 200) * e.s;
+        r.particles.spawn(b(e.x, e.y, s * a * 1.4 + e.nx * i * l(30, 90) * e.s, u * a * 1.4 + e.ny * i * l(30, 90) * e.s - 40 * e.s, e.s, 1.1, C.espuma))
+      }
+      let d = this.regla.blanco !== null;
+      this.acc.rocio += e * E.rocio * (d ? 1.3 : .7);
+      let f = n.scale;
+      for (; this.acc.rocio >= 1;) {
+        --this.acc.rocio;
+        let e = d ? -1 : 1,
+          t = Math.atan2(u * e, s * e) + l(-1.3, 1.3),
+          a = l(110, 260) * f,
+          o = l(0, 1) < .35;
+        r.particles.spawn({
+          texture: o ? i.streak : i.drop,
+          x: n.x,
+          y: n.y,
+          vx: Math.cos(t) * a,
+          vy: Math.sin(t) * a - 60 * f,
+          gravity: 560 * f,
+          drag: 1.1,
+          life: l(.28, .5),
+          scaleFrom: (o ? .24 : l(.1, .2)) * f,
+          scaleTo: .04 * f,
+          alphaFrom: .95,
+          alphaTo: 0,
+          tint: o ? c(w) : 16777215,
+          faceVelocity: o,
+          stretch: o ? 1.5 : 1,
+          depthScale: f
+        })
+      }
+      l(0, 1) < (d ? .6 : .35) && r.smoke.spawn({
+        texture: i.puff,
+        x: n.x + l(-8, 8) * f,
+        y: n.y + l(-6, 6) * f,
+        vx: l(-30, 30) * f,
+        vy: -l(10, 30) * f,
+        drag: 1.2,
+        life: l(.5, .8),
+        scaleFrom: .3 * f,
+        scaleTo: .75 * f,
+        alphaFrom: .38,
+        alphaTo: 0,
+        tint: C.bruma,
+        rotation: l(0, 6.28),
+        depthScale: f
+      }), r.shake(.9, .05)
+    }
+    alGolpear(e, t) {
+      this.golpeT = this.t, this.golpe = {
+        en: {
+          ...e.pos
+        },
+        t: this.t
+      }, e.flashTint(12575999, .18);
+      let r = this.ctx.fx,
+        i = a(),
+        o = e.depthScale,
+        s = e.bodyScreenPoint,
+        u = t ? 1.3 : 1;
+      r.particles.burst(Math.round(26 * u), () => {
+        let e = -Math.PI / 2 + l(-1.7, 1.7),
+          t = l(140, 320) * o * u;
+        return b(s.x + l(-8, 8) * o, s.y + l(-6, 6) * o, Math.cos(e) * t, Math.sin(e) * t, o, 1.2, C.espuma)
+      }), r.particles.burst(12, () => {
+        let e = l(0, Math.PI * 2),
+          t = l(120, 220) * o;
+        return {
+          texture: i.streak,
+          x: s.x,
+          y: s.y,
+          vx: Math.cos(e) * t,
+          vy: Math.sin(e) * t * .7,
+          drag: 4,
+          life: l(.18, .3),
+          scaleFrom: .32 * o,
+          scaleTo: .06 * o,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: c(w),
+          faceVelocity: !0,
+          stretch: 1.6,
+          depthScale: o
+        }
+      });
+      for (let e = 0; e < 8; e++) {
+        let t = e % 2 == 0 ? r.smoke : r.particles,
+          n = l(0, Math.PI * 2);
+        t.spawn({
+          texture: i.puff,
+          x: s.x + Math.cos(n) * 10 * o,
+          y: s.y + Math.sin(n) * 6 * o,
+          vx: Math.cos(n) * l(40, 90) * o,
+          vy: Math.sin(n) * l(20, 50) * o - 20 * o,
+          drag: 2,
+          life: l(.55, .85),
+          scaleFrom: .4 * o,
+          scaleTo: 1.05 * o,
+          alphaFrom: e % 2 == 0 ? .5 : .32,
+          alphaTo: 0,
+          tint: C.bruma,
+          rotation: l(0, 6.28),
+          depthScale: o
+        })
+      }
+      let d = n(e.x, e.z, r.camX);
+      for (let e = 0; e < E.lente; e++) r.lens.add({
+        x: d.sx + l(-160, 160),
+        y: Math.max(30, d.sy - l(40, 140)),
+        r: l(12, 22),
+        slide: l(0, 1) < .4 ? l(10, 30) : 0,
+        life: l(1, 1.8)
+      })
+    }
+    alDeshacerse(e) {
+      let t = this.ctx.fx,
+        n = e.scale;
+      t.particles.burst(16, () => b(e.x, e.y, l(-120, 120) * n, l(-140, -20) * n, n, 1, C.espuma));
+      let r = this.geo.frente;
+      this.golpe = {
+        en: {
+          x: this.geo.boca.x + this.geo.dir.x * r,
+          z: this.geo.boca.z + this.geo.dir.z * r
+        },
+        t: this.t
+      }
+    }
+    dibujarLoDelPiso() {
+      let e = this.golpe;
+      if (!e) return this.coronaAtras.hide(), this.coronaFrente.hide(), !1;
+      let t = this.t - e.t,
+        r = this.ctx.fx.camX,
+        i = g(t),
+        a = n(e.en.x, e.en.z, r),
+        o = n(e.en.x, e.en.z + E.corona, r),
+        s = E.corona,
+        c = {
+          x: a.sx,
+          y: a.sy,
+          radius: s * i.radius * a.scale,
+          squash: Math.max(.2, (a.sy - o.sy) / Math.max(1, s * a.scale)),
+          height: s * 1.6 * (i.height / Math.max(.01, O())) * a.scale,
+          flare: E.flare,
+          breakup: i.breakup,
+          time: this.t,
+          alpha: i.alpha
+        };
+      this.coronaAtras.draw(c), this.coronaFrente.draw(c), this.coronaAtras.mesh.zIndex = -e.en.z - s * .6, this.coronaFrente.mesh.zIndex = -e.en.z + s * .6;
+      let l = _(t);
+      return this.charco.draw({
+        center: e.en,
+        radio: E.charco,
+        camX: r,
+        time: this.t,
+        spread: l.spread,
+        dry: l.dry,
+        foam: l.foam,
+        alpha: l.alpha
+      }), t < v
+    }
+  };
+
+function O() {
+  return g(.16).height || 1
+}
+var k = {
+  carga: t.largo,
+  giroMax: 2.4,
+  sostiene: .5,
+  empuje: 46,
+  aturde: .24,
+  alcance: 270,
+  radio: 13,
+  velocidad: 1500
+};
+
+function A(e, t, n, i, a) {
+  let o = new h(e, t, n, i, k);
+  return a?.(o), r(e).add(o), !0
+}
+var j = {
+  ...e,
+  cast: (e, t, n, r) => A(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= i(e) * .85
+  },
+  cast: (e, t, n, r) => A(e, t, n, r, t => e.fx.add(new D(e, t))),
+  indicator: s(13)
+};
+export {
+  j as
+  default
+};

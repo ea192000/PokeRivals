@@ -1,4 +1,295 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{qt as n}from"curvas-BnplgdOw.js";import{_ as r,d as i,g as a,n as o,t as s,u as c}from"textures-wxjVGPkd.js";import{n as l}from"azarDeVista-fzsAg90c.js";import{n as u}from"waterPuddle-DJkIS7aL.js";var d=4,f=null;function p(){return f||={glob:m(48,h),bubble:m(32,g),gas:Array.from({length:d},(e,t)=>m(96,(e,n)=>_(e,n,17+t*31)))},f}function m(e,n){let r=document.createElement(`canvas`);r.width=e,r.height=e;let i=r.getContext(`2d`);if(!i)throw Error(`Sin contexto 2D para generar las texturas del lodo`);n(i,e);let a=t.from(r);return a.source.scaleMode=`linear`,a}function h(e,t){let n=t/2,r=t*.44,i=e.createRadialGradient(n-r*.35,n-r*.4,r*.1,n,n,r);i.addColorStop(0,`#a24ad6`),i.addColorStop(.45,`#5b1a80`),i.addColorStop(1,`#22062e`),e.fillStyle=i,e.beginPath(),e.arc(n,n,r,0,Math.PI*2),e.fill(),e.strokeStyle=`rgba(230,110,255,0.85)`,e.lineWidth=t*.05,e.beginPath(),e.arc(n,n,r*.9,Math.PI*.05,Math.PI*.75),e.stroke();let a=e.createRadialGradient(n-r*.38,n-r*.42,0,n-r*.38,n-r*.42,r*.36);a.addColorStop(0,`rgba(255,235,255,1)`),a.addColorStop(.4,`rgba(255,190,255,0.7)`),a.addColorStop(1,`rgba(255,190,255,0)`),e.fillStyle=a,e.beginPath(),e.arc(n-r*.38,n-r*.42,r*.36,0,Math.PI*2),e.fill()}function g(e,t){let n=t/2,r=t*.4;e.fillStyle=`rgba(255,255,255,0.18)`,e.beginPath(),e.arc(n,n,r,0,Math.PI*2),e.fill(),e.strokeStyle=`rgba(255,255,255,0.95)`,e.lineWidth=t*.09,e.beginPath(),e.arc(n,n,r,0,Math.PI*2),e.stroke(),e.fillStyle=`rgba(255,255,255,1)`,e.beginPath(),e.arc(n-r*.4,n-r*.4,r*.22,0,Math.PI*2),e.fill()}function _(e,t,r){let i=n(r),a=t/2;for(let n=0;n<26;n++){let n=i()*Math.PI*2,r=i()**.8*t*.3,o=a+Math.cos(n)*r,s=a+Math.sin(n)*r*.85,c=t*(.08+.12*i())*(1-r/t*.9),l=Math.round(205+50*Math.min(1,Math.max(0,.5-(s-a)/t))),u=e.createRadialGradient(o,s,0,o,s,c),d=.18+.3*i();u.addColorStop(0,`rgba(${l},${l},${l},${d})`),u.addColorStop(.6,`rgba(${l},${l},${l},${d*.5})`),u.addColorStop(1,`rgba(255,255,255,0)`),e.fillStyle=u,e.fillRect(0,0,t,t)}}var v={deep:2754104,body:8002728,bright:11812095,magenta:14699775,hot:16169215,gas:11035366,gasDark:7089300,gasLight:14464759},y=null;function b(){return y||={gas:x(128,128,C),drop:x(48,32,w),bubble:x(32,32,T)},y}function x(e,n,r){let i=document.createElement(`canvas`);i.width=e,i.height=n;let a=i.getContext(`2d`);if(!a)throw Error(`Sin contexto 2D para generar las texturas de veneno`);r(a,e,n);let o=t.from(i);return o.source.scaleMode=`linear`,o}var S=[[0,.1,.46],[-.36,.2,.32],[.38,.16,.34],[-.18,-.2,.36],[.22,-.24,.32],[0,-.44,.24],[-.42,-.06,.24],[.44,-.08,.22]];function C(e,t){let n=t/2;for(let[r,i,a]of S){let o=n+r*n,s=n+i*n,c=Math.round(150+105*Math.min(1,Math.max(0,.45-i))),l=e.createRadialGradient(o-a*n*.25,s-a*n*.3,0,o,s,a*n);l.addColorStop(0,`rgba(255,255,255,0.85)`),l.addColorStop(.5,`rgba(${c},${c},${c},0.55)`),l.addColorStop(.82,`rgba(${c-20},${c-20},${c-20},0.2)`),l.addColorStop(1,`rgba(128,128,128,0)`),e.fillStyle=l,e.fillRect(0,0,t,t)}}function w(e,t,n){let r=n/2,i=()=>{e.beginPath(),e.moveTo(t-3,r),e.bezierCurveTo(t*.6,r-n*.18,t*.5,2,t*.3,2),e.arc(t*.3,r,r-2,-Math.PI/2,Math.PI/2,!0),e.bezierCurveTo(t*.5,n-2,t*.6,r+n*.18,t-3,r),e.closePath()},a=e.createRadialGradient(t*.26,r-n*.12,1,t*.32,r,n*.6);a.addColorStop(0,`#e9a0ff`),a.addColorStop(.45,`#8e24c4`),a.addColorStop(1,`#33063f`),i(),e.fillStyle=a,e.fill(),e.save(),i(),e.clip(),e.strokeStyle=`rgba(255,90,255,0.85)`,e.lineWidth=3,e.beginPath(),e.arc(t*.3,r+1,r-4,Math.PI*.15,Math.PI*.85),e.stroke(),e.restore(),e.fillStyle=`rgba(255,255,255,0.95)`,e.beginPath(),e.ellipse(t*.26,r-n*.18,t*.08,n*.09,-.3,0,Math.PI*2),e.fill()}function T(e,t){let n=t/2,r=e.createRadialGradient(n,n,n*.5,n,n,n*.95);r.addColorStop(0,`rgba(255,255,255,0.08)`),r.addColorStop(.75,`rgba(255,255,255,0.75)`),r.addColorStop(1,`rgba(255,255,255,0)`),e.fillStyle=r,e.beginPath(),e.arc(n,n,n*.95,0,Math.PI*2),e.fill(),e.fillStyle=`rgba(255,255,255,1)`,e.beginPath(),e.arc(n*.7,n*.66,n*.18,0,Math.PI*2),e.fill()}function E(e,t,n,r,i){let a=b().gas;for(let o=0;o<i.count;o++){let o=Math.random()*Math.PI*2,s=Math.random()*i.spread*r,c=Math.random()<(i.front??.3),u=i.life*(.75+Math.random()*.5),d=.8+Math.random()*.4;(c?e.particles:e.smoke).spawn({texture:a,x:t+Math.cos(o)*s,y:n+Math.sin(o)*s*.6,vx:((i.vx??0)+(Math.random()-.5)*i.rise*.6)*r,vy:((i.vy??0)-i.rise*(.6+Math.random()*.6))*r,drag:1.4,life:u,scaleFrom:i.sizeFrom*r*d,scaleTo:i.sizeTo*r*d,alphaFrom:(i.alpha??.7)*(c?.55:1),alphaTo:0,tint:l([v.gas,v.gasDark,v.gasLight,v.gas]),rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*1.2,depthScale:r})}}function D(e,t,n,r,i){let a=b().drop;for(let o=0;o<i.count;o++){let o=i.angle+(Math.random()-.5)*i.spread,s=(i.speedMin+Math.random()*(i.speedMax-i.speedMin))*r,c=(i.sizeMin+Math.random()*(i.sizeMax-i.sizeMin))*r,l=(i.stretch??1)>1&&Math.random()<.45;e.particles.spawn({texture:a,x:t,y:n,vx:Math.cos(o)*s,vy:Math.sin(o)*s-(i.lift??0)*r,gravity:(i.gravity??520)*r,drag:.8,life:(i.life??.6)*(.7+Math.random()*.6),scaleFrom:c,scaleTo:c*.55,alphaFrom:1,alphaTo:.5,faceVelocity:!0,stretch:l?i.stretch??1:1+Math.random()*.3,depthScale:r})}}function O(e,t,n,r,i,a,o=.32){let s=b().bubble;for(let c=0;c<i;c++){let i=Math.random()*Math.PI*2,c=Math.random()*a*r,u=o*(.4+Math.random()*.8)*r;e.particles.spawn({texture:s,x:t+Math.cos(i)*c,y:n+Math.sin(i)*c*.7,vx:(Math.random()-.5)*30*r,vy:-(30+Math.random()*60)*r,drag:2,life:.25+Math.random()*.3,scaleFrom:u*.4,scaleTo:u,alphaFrom:.95,alphaTo:0,tint:l([v.hot,v.magenta,v.bright]),blend:`add`,depthScale:r})}}var k={deep:4855408,mid:8073144,light:11759856,glow:11685375},A=[k.deep,k.mid,k.mid,k.light];function j(e,t){let n=p().gas,r=l(n)??s().puff;(t.front?e.particles:e.smoke).spawn({texture:r,x:t.x,y:t.y,vx:t.vx,vy:t.vy,drag:t.drag??1.1,gravity:t.lift??0,life:t.life,scaleFrom:t.from,scaleTo:t.to,alphaFrom:t.alpha,alphaTo:0,tint:t.tint??l(A),rotation:Math.random()*Math.PI*2,rotationSpeed:(Math.random()-.5)*1.4,depthScale:t.depth})}function M(e,t){e.particles.spawn({texture:s().glow,x:t.x,y:t.y,vx:t.vx??0,vy:t.vy??0,drag:1.2,life:t.vida,scaleFrom:t.tamano*.7,scaleTo:t.tamano,alphaFrom:t.alfa,alphaTo:0,tint:k.glow,blend:`add`,depthScale:t.profundidad})}function N(e,t){let n=t.depth;for(let r=0;r<t.count;r++){let i=Math.random()*Math.PI*2,a=(.4+Math.random()*.8)*t.radius,o=(.45+Math.random()*.4)*(t.radius/48);j(e,{x:t.x+Math.cos(i)*t.radius*.2,y:t.y-Math.random()*t.radius*.25,vx:Math.cos(i)*a*2.2,vy:Math.sin(i)*a*.9-(30+Math.random()*60)*n,from:o*.5,to:o*(1.6+Math.random()*.8),life:t.life*(.6+Math.random()*.5),alpha:t.alpha*(.7+Math.random()*.3),depth:n,drag:2.2,lift:-12*n,front:r%4==0})}}var P=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  qt as n
+} from "curvas-BnplgdOw.js";
+import {
+  _ as r,
+  d as i,
+  g as a,
+  n as o,
+  t as s,
+  u as c
+} from "textures-wxjVGPkd.js";
+import {
+  n as l
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as u
+} from "waterPuddle-DJkIS7aL.js";
+var d = 4,
+  f = null;
+
+function p() {
+  return f ||= {
+    glob: m(48, h),
+    bubble: m(32, g),
+    gas: Array.from({
+      length: d
+    }, (e, t) => m(96, (e, n) => _(e, n, 17 + t * 31)))
+  }, f
+}
+
+function m(e, n) {
+  let r = document.createElement(`canvas`);
+  r.width = e, r.height = e;
+  let i = r.getContext(`2d`);
+  if (!i) throw Error(`Sin contexto 2D para generar las texturas del lodo`);
+  n(i, e);
+  let a = t.from(r);
+  return a.source.scaleMode = `linear`, a
+}
+
+function h(e, t) {
+  let n = t / 2,
+    r = t * .44,
+    i = e.createRadialGradient(n - r * .35, n - r * .4, r * .1, n, n, r);
+  i.addColorStop(0, `#a24ad6`), i.addColorStop(.45, `#5b1a80`), i.addColorStop(1, `#22062e`), e.fillStyle = i, e.beginPath(), e.arc(n, n, r, 0, Math.PI * 2), e.fill(), e.strokeStyle = `rgba(230,110,255,0.85)`, e.lineWidth = t * .05, e.beginPath(), e.arc(n, n, r * .9, Math.PI * .05, Math.PI * .75), e.stroke();
+  let a = e.createRadialGradient(n - r * .38, n - r * .42, 0, n - r * .38, n - r * .42, r * .36);
+  a.addColorStop(0, `rgba(255,235,255,1)`), a.addColorStop(.4, `rgba(255,190,255,0.7)`), a.addColorStop(1, `rgba(255,190,255,0)`), e.fillStyle = a, e.beginPath(), e.arc(n - r * .38, n - r * .42, r * .36, 0, Math.PI * 2), e.fill()
+}
+
+function g(e, t) {
+  let n = t / 2,
+    r = t * .4;
+  e.fillStyle = `rgba(255,255,255,0.18)`, e.beginPath(), e.arc(n, n, r, 0, Math.PI * 2), e.fill(), e.strokeStyle = `rgba(255,255,255,0.95)`, e.lineWidth = t * .09, e.beginPath(), e.arc(n, n, r, 0, Math.PI * 2), e.stroke(), e.fillStyle = `rgba(255,255,255,1)`, e.beginPath(), e.arc(n - r * .4, n - r * .4, r * .22, 0, Math.PI * 2), e.fill()
+}
+
+function _(e, t, r) {
+  let i = n(r),
+    a = t / 2;
+  for (let n = 0; n < 26; n++) {
+    let n = i() * Math.PI * 2,
+      r = i() ** .8 * t * .3,
+      o = a + Math.cos(n) * r,
+      s = a + Math.sin(n) * r * .85,
+      c = t * (.08 + .12 * i()) * (1 - r / t * .9),
+      l = Math.round(205 + 50 * Math.min(1, Math.max(0, .5 - (s - a) / t))),
+      u = e.createRadialGradient(o, s, 0, o, s, c),
+      d = .18 + .3 * i();
+    u.addColorStop(0, `rgba(${l},${l},${l},${d})`), u.addColorStop(.6, `rgba(${l},${l},${l},${d*.5})`), u.addColorStop(1, `rgba(255,255,255,0)`), e.fillStyle = u, e.fillRect(0, 0, t, t)
+  }
+}
+var v = {
+    deep: 2754104,
+    body: 8002728,
+    bright: 11812095,
+    magenta: 14699775,
+    hot: 16169215,
+    gas: 11035366,
+    gasDark: 7089300,
+    gasLight: 14464759
+  },
+  y = null;
+
+function b() {
+  return y ||= {
+    gas: x(128, 128, C),
+    drop: x(48, 32, w),
+    bubble: x(32, 32, T)
+  }, y
+}
+
+function x(e, n, r) {
+  let i = document.createElement(`canvas`);
+  i.width = e, i.height = n;
+  let a = i.getContext(`2d`);
+  if (!a) throw Error(`Sin contexto 2D para generar las texturas de veneno`);
+  r(a, e, n);
+  let o = t.from(i);
+  return o.source.scaleMode = `linear`, o
+}
+var S = [
+  [0, .1, .46],
+  [-.36, .2, .32],
+  [.38, .16, .34],
+  [-.18, -.2, .36],
+  [.22, -.24, .32],
+  [0, -.44, .24],
+  [-.42, -.06, .24],
+  [.44, -.08, .22]
+];
+
+function C(e, t) {
+  let n = t / 2;
+  for (let [r, i, a] of S) {
+    let o = n + r * n,
+      s = n + i * n,
+      c = Math.round(150 + 105 * Math.min(1, Math.max(0, .45 - i))),
+      l = e.createRadialGradient(o - a * n * .25, s - a * n * .3, 0, o, s, a * n);
+    l.addColorStop(0, `rgba(255,255,255,0.85)`), l.addColorStop(.5, `rgba(${c},${c},${c},0.55)`), l.addColorStop(.82, `rgba(${c-20},${c-20},${c-20},0.2)`), l.addColorStop(1, `rgba(128,128,128,0)`), e.fillStyle = l, e.fillRect(0, 0, t, t)
+  }
+}
+
+function w(e, t, n) {
+  let r = n / 2,
+    i = () => {
+      e.beginPath(), e.moveTo(t - 3, r), e.bezierCurveTo(t * .6, r - n * .18, t * .5, 2, t * .3, 2), e.arc(t * .3, r, r - 2, -Math.PI / 2, Math.PI / 2, !0), e.bezierCurveTo(t * .5, n - 2, t * .6, r + n * .18, t - 3, r), e.closePath()
+    },
+    a = e.createRadialGradient(t * .26, r - n * .12, 1, t * .32, r, n * .6);
+  a.addColorStop(0, `#e9a0ff`), a.addColorStop(.45, `#8e24c4`), a.addColorStop(1, `#33063f`), i(), e.fillStyle = a, e.fill(), e.save(), i(), e.clip(), e.strokeStyle = `rgba(255,90,255,0.85)`, e.lineWidth = 3, e.beginPath(), e.arc(t * .3, r + 1, r - 4, Math.PI * .15, Math.PI * .85), e.stroke(), e.restore(), e.fillStyle = `rgba(255,255,255,0.95)`, e.beginPath(), e.ellipse(t * .26, r - n * .18, t * .08, n * .09, -.3, 0, Math.PI * 2), e.fill()
+}
+
+function T(e, t) {
+  let n = t / 2,
+    r = e.createRadialGradient(n, n, n * .5, n, n, n * .95);
+  r.addColorStop(0, `rgba(255,255,255,0.08)`), r.addColorStop(.75, `rgba(255,255,255,0.75)`), r.addColorStop(1, `rgba(255,255,255,0)`), e.fillStyle = r, e.beginPath(), e.arc(n, n, n * .95, 0, Math.PI * 2), e.fill(), e.fillStyle = `rgba(255,255,255,1)`, e.beginPath(), e.arc(n * .7, n * .66, n * .18, 0, Math.PI * 2), e.fill()
+}
+
+function E(e, t, n, r, i) {
+  let a = b().gas;
+  for (let o = 0; o < i.count; o++) {
+    let o = Math.random() * Math.PI * 2,
+      s = Math.random() * i.spread * r,
+      c = Math.random() < (i.front ?? .3),
+      u = i.life * (.75 + Math.random() * .5),
+      d = .8 + Math.random() * .4;
+    (c ? e.particles : e.smoke).spawn({
+      texture: a,
+      x: t + Math.cos(o) * s,
+      y: n + Math.sin(o) * s * .6,
+      vx: ((i.vx ?? 0) + (Math.random() - .5) * i.rise * .6) * r,
+      vy: ((i.vy ?? 0) - i.rise * (.6 + Math.random() * .6)) * r,
+      drag: 1.4,
+      life: u,
+      scaleFrom: i.sizeFrom * r * d,
+      scaleTo: i.sizeTo * r * d,
+      alphaFrom: (i.alpha ?? .7) * (c ? .55 : 1),
+      alphaTo: 0,
+      tint: l([v.gas, v.gasDark, v.gasLight, v.gas]),
+      rotation: Math.random() * 6.28,
+      rotationSpeed: (Math.random() - .5) * 1.2,
+      depthScale: r
+    })
+  }
+}
+
+function D(e, t, n, r, i) {
+  let a = b().drop;
+  for (let o = 0; o < i.count; o++) {
+    let o = i.angle + (Math.random() - .5) * i.spread,
+      s = (i.speedMin + Math.random() * (i.speedMax - i.speedMin)) * r,
+      c = (i.sizeMin + Math.random() * (i.sizeMax - i.sizeMin)) * r,
+      l = (i.stretch ?? 1) > 1 && Math.random() < .45;
+    e.particles.spawn({
+      texture: a,
+      x: t,
+      y: n,
+      vx: Math.cos(o) * s,
+      vy: Math.sin(o) * s - (i.lift ?? 0) * r,
+      gravity: (i.gravity ?? 520) * r,
+      drag: .8,
+      life: (i.life ?? .6) * (.7 + Math.random() * .6),
+      scaleFrom: c,
+      scaleTo: c * .55,
+      alphaFrom: 1,
+      alphaTo: .5,
+      faceVelocity: !0,
+      stretch: l ? i.stretch ?? 1 : 1 + Math.random() * .3,
+      depthScale: r
+    })
+  }
+}
+
+function O(e, t, n, r, i, a, o = .32) {
+  let s = b().bubble;
+  for (let c = 0; c < i; c++) {
+    let i = Math.random() * Math.PI * 2,
+      c = Math.random() * a * r,
+      u = o * (.4 + Math.random() * .8) * r;
+    e.particles.spawn({
+      texture: s,
+      x: t + Math.cos(i) * c,
+      y: n + Math.sin(i) * c * .7,
+      vx: (Math.random() - .5) * 30 * r,
+      vy: -(30 + Math.random() * 60) * r,
+      drag: 2,
+      life: .25 + Math.random() * .3,
+      scaleFrom: u * .4,
+      scaleTo: u,
+      alphaFrom: .95,
+      alphaTo: 0,
+      tint: l([v.hot, v.magenta, v.bright]),
+      blend: `add`,
+      depthScale: r
+    })
+  }
+}
+var k = {
+    deep: 4855408,
+    mid: 8073144,
+    light: 11759856,
+    glow: 11685375
+  },
+  A = [k.deep, k.mid, k.mid, k.light];
+
+function j(e, t) {
+  let n = p().gas,
+    r = l(n) ?? s().puff;
+  (t.front ? e.particles : e.smoke).spawn({
+    texture: r,
+    x: t.x,
+    y: t.y,
+    vx: t.vx,
+    vy: t.vy,
+    drag: t.drag ?? 1.1,
+    gravity: t.lift ?? 0,
+    life: t.life,
+    scaleFrom: t.from,
+    scaleTo: t.to,
+    alphaFrom: t.alpha,
+    alphaTo: 0,
+    tint: t.tint ?? l(A),
+    rotation: Math.random() * Math.PI * 2,
+    rotationSpeed: (Math.random() - .5) * 1.4,
+    depthScale: t.depth
+  })
+}
+
+function M(e, t) {
+  e.particles.spawn({
+    texture: s().glow,
+    x: t.x,
+    y: t.y,
+    vx: t.vx ?? 0,
+    vy: t.vy ?? 0,
+    drag: 1.2,
+    life: t.vida,
+    scaleFrom: t.tamano * .7,
+    scaleTo: t.tamano,
+    alphaFrom: t.alfa,
+    alphaTo: 0,
+    tint: k.glow,
+    blend: `add`,
+    depthScale: t.profundidad
+  })
+}
+
+function N(e, t) {
+  let n = t.depth;
+  for (let r = 0; r < t.count; r++) {
+    let i = Math.random() * Math.PI * 2,
+      a = (.4 + Math.random() * .8) * t.radius,
+      o = (.45 + Math.random() * .4) * (t.radius / 48);
+    j(e, {
+      x: t.x + Math.cos(i) * t.radius * .2,
+      y: t.y - Math.random() * t.radius * .25,
+      vx: Math.cos(i) * a * 2.2,
+      vy: Math.sin(i) * a * .9 - (30 + Math.random() * 60) * n,
+      from: o * .5,
+      to: o * (1.6 + Math.random() * .8),
+      life: t.life * (.6 + Math.random() * .5),
+      alpha: t.alpha * (.7 + Math.random() * .3),
+      depth: n,
+      drag: 2.2,
+      lift: -12 * n,
+      front: r % 4 == 0
+    })
+  }
+}
+var P = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -95,4 +386,77 @@ void main() {
   float outA = (cover * 0.96 + stain) * frame * uAlpha;
   finalColor = vec4(outCol * frame * uAlpha, outA) * uColor;
 }
-`,F=12,I=class{mesh;geometry;shader;uniforms;constructor(n=Math.random()*50){let o=u({x:0,z:0},1,0,F);this.geometry=new r({positions:o.positions,uvs:o.uvs,indices:o.indices}),this.shader=e.from({gl:{vertex:i,fragment:P,name:`venom-splatter`},resources:{splatUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:n,type:`f32`},uSpread:{value:0,type:`f32`},uAlpha:{value:1,type:`f32`},uWorld:{value:40,type:`f32`},uDir:{value:new Float32Array([1,0]),type:`vec2<f32>`}}}}),this.uniforms=this.shader.resources.splatUniforms.uniforms,this.mesh=new a({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.spread>0&&e.alpha>0;if(this.mesh.visible=t,!t)return;let n=e.radio/.55;this.geometry.positions=u(e.center,n,e.camX,F).positions;let r=this.uniforms;r.uTime=e.time,r.uSpread=e.spread,r.uAlpha=e.alpha,r.uWorld=n,r.uDir[0]=e.dir.x,r.uDir[1]=e.dir.z}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}};export{O as a,M as c,E as i,j as l,v as n,D as o,I as r,N as s,k as t,p as u};
+`,
+  F = 12,
+  I = class {
+    mesh;
+    geometry;
+    shader;
+    uniforms;
+    constructor(n = Math.random() * 50) {
+      let o = u({
+        x: 0,
+        z: 0
+      }, 1, 0, F);
+      this.geometry = new r({
+        positions: o.positions,
+        uvs: o.uvs,
+        indices: o.indices
+      }), this.shader = e.from({
+        gl: {
+          vertex: i,
+          fragment: P,
+          name: `venom-splatter`
+        },
+        resources: {
+          splatUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: n,
+              type: `f32`
+            },
+            uSpread: {
+              value: 0,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 1,
+              type: `f32`
+            },
+            uWorld: {
+              value: 40,
+              type: `f32`
+            },
+            uDir: {
+              value: new Float32Array([1, 0]),
+              type: `vec2<f32>`
+            }
+          }
+        }
+      }), this.uniforms = this.shader.resources.splatUniforms.uniforms, this.mesh = new a({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.spread > 0 && e.alpha > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.radio / .55;
+      this.geometry.positions = u(e.center, n, e.camX, F).positions;
+      let r = this.uniforms;
+      r.uTime = e.time, r.uSpread = e.spread, r.uAlpha = e.alpha, r.uWorld = n, r.uDir[0] = e.dir.x, r.uDir[1] = e.dir.z
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  };
+export {
+  O as a, M as c, E as i, j as l, v as n, D as o, I as r, N as s, k as t, p as u
+};

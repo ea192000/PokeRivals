@@ -1,4 +1,31 @@
-import{et as e}from"regiones-Cx0SmwiM.js";import{o as t,t as n,u as r}from"textures-wxjVGPkd.js";import{c as i}from"reglas-BWspsJum.js";import{t as a}from"azarDeVista-fzsAg90c.js";import{n as o}from"paralysis-DouqhxQn.js";import{r as s}from"shaderMesh-IfYWiGQI.js";import{n as c,t as l}from"status-2slteVlc.js";import{n as u}from"mallasDeJohto-DAzVDVzu.js";var d=`#version 300 es
+import {
+  et as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  o as t,
+  t as n,
+  u as r
+} from "textures-wxjVGPkd.js";
+import {
+  c as i
+} from "reglas-BWspsJum.js";
+import {
+  t as a
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as o
+} from "paralysis-DouqhxQn.js";
+import {
+  r as s
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  n as c,
+  t as l
+} from "status-2slteVlc.js";
+import {
+  n as u
+} from "mallasDeJohto-DAzVDVzu.js";
+var d = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -38,4 +65,179 @@ void main() {
   col = mix(rose, col, body);
   finalColor = vec4(col * a, a);
 }
-`,f=class extends u{constructor(){super(d,`beso-dulce`,{uTime:s(0),uSeed:s(Math.random()*40),uPower:s(0),uDis:s(-1)})}pintar(e,t,n=-1){this.u.uTime=e,this.u.uPower=t,this.u.uDis=n}},p={n:5,vida:1.1},m=.22,h=.35,g=2.2,_={hz:1.6,px:7},v=[16748480,16765412,16777215,15755942],y=class extends c{grande=new f;chicos=[];acc=0;ultimo=null;cara=null;constructor(e,t){super(e,t),this.host.addChild(this.grande.mesh);for(let e=0;e<p.n;e++){let e=new f;this.chicos.push(e),this.host.addChild(e.mesh)}}destroy(){super.destroy();for(let e of[this.grande,...this.chicos])e.destroy()}cruiseHeight(){return 22}onWindup(e,t){let n=this.mouthScreen();this.motas(e,26,n.x,n.y,n.scale,!0),this.dibujar(n.x,n.y,n.scale,.35+.65*t,.5+.5*t,0,1),this.grande.mesh.zIndex=-this.caster.z+.003}onFlight(e,t){this.ultimo=t;let n=Math.sin(this.time*Math.PI*2*_.hz)*_.px*t.scale,r=t.x-t.dy*n,i=t.y+t.dx*n*.5;this.motas(e,30,r,i,t.scale,!1);let a=Math.max(0,Math.sin(this.time*Math.PI*2*g))**6,o=Math.max(-1,Math.min(1,t.dx))*.32+Math.cos(this.time*Math.PI*2*_.hz)*.16;this.dibujar(r,i,t.scale,1+.16*a,1,o,Math.max(.55,Math.min(1,t.acorte))),this.grande.mesh.zIndex=this.zOf(this.pos)}onImpact(e,t){let n=this.target;if(n&&!this.cara){let e=o(n);this.cara={x:e.x,y:e.y-e.hh*.55,hw:e.hw,s:n.depthScale},this.estallido(this.cara.x,this.cara.y,this.cara.s)}let r=this.cara;if(!r)return this.apagar();let i=Math.min(1,t/m);if(i<1?this.dibujar(r.x,r.y,r.s,1.1-.35*i,1-i*.4,0,1+.4*i,-.6+1.5*i):this.grande.hide(),!this.affected||!n)return i>=1&&this.apagar();let a=Math.min(1,t/p.vida),s=n.isAlive&&!n.isRetired,c=o(n),l=c.x,u=c.y-c.hh*.95;return this.chicos.forEach((e,i)=>{if(!s)return e.hide();let o=i/p.n*Math.PI*2+t*4.2,d=c.hw*.9+9*r.s,f=5.5*r.s*(.6+.4*Math.min(1,t/.2));e.ubicar(l+Math.cos(o)*d,u+Math.sin(o)*d*.34,f,f,Math.cos(o)*.3,-n.z+(Math.sin(o)>0?.004:-.004)),e.pintar(this.time,(1-a*a)*.95)}),a>=1||!s?this.apagar():!1}onFizzle(e,t){let n=this.ultimo;if(!n)return this.apagar();let r=Math.min(1,t/h);return r>=1?this.apagar():(this.motas(e,40,n.x,n.y,n.scale,!1),this.dibujar(n.x,n.y,n.scale,1+.25*r,1-r*.5,0,1,-.6+1.6*r),!1)}dibujar(e,t,n,r,i,a,o,s=-1){let c=this.radio*n*1.3*r;this.grande.ubicar(e,t,c*o,c,a),this.grande.pintar(this.time,i,s)}apagar(){for(let e of[this.grande,...this.chicos])e.hide();return!0}motas(e,t,r,i,o,s){this.acc+=e*t;let c=n();for(;this.acc>=1;){--this.acc;let e=a(0,Math.PI*2),t=(s?18:5)*o;this.ctx.fx.particles.spawn({texture:c.spark,x:r+Math.cos(e)*t,y:i+Math.sin(e)*t*.7,vx:s?-Math.cos(e)*60*o:a(-14,14)*o,vy:s?-Math.sin(e)*40*o:a(8,26)*o,drag:2.2,life:a(.35,.6),scaleFrom:.14*o,scaleTo:.03*o,alphaFrom:.95,alphaTo:0,tint:v[Math.floor(a(0,v.length))]??16777215,blend:`normal`,rotation:a(0,6.28),rotationSpeed:a(-6,6),depthScale:o})}}estallido(e,t,r){let i=n();this.ctx.fx.particles.spawn({texture:i.glow,x:e,y:t,life:.3,scaleFrom:.3*r,scaleTo:.9*r,alphaFrom:.7,alphaTo:0,tint:16761564,blend:`normal`,depthScale:r});for(let n=0;n<14;n++){let o=a(0,Math.PI*2),s=a(50,110)*r;this.ctx.fx.particles.spawn({texture:i.spark,x:e,y:t,vx:Math.cos(o)*s,vy:Math.sin(o)*s*.6-20*r,drag:3,gravity:40*r,life:a(.4,.7),scaleFrom:.16*r,scaleTo:.03*r,alphaFrom:1,alphaTo:0,tint:v[n%v.length]??16777215,blend:`normal`,depthScale:r})}}},b={...e,...i(`sweet-kiss`),...l(y,`sweet-kiss`)};export{b as default};
+`,
+  f = class extends u {
+    constructor() {
+      super(d, `beso-dulce`, {
+        uTime: s(0),
+        uSeed: s(Math.random() * 40),
+        uPower: s(0),
+        uDis: s(-1)
+      })
+    }
+    pintar(e, t, n = -1) {
+      this.u.uTime = e, this.u.uPower = t, this.u.uDis = n
+    }
+  },
+  p = {
+    n: 5,
+    vida: 1.1
+  },
+  m = .22,
+  h = .35,
+  g = 2.2,
+  _ = {
+    hz: 1.6,
+    px: 7
+  },
+  v = [16748480, 16765412, 16777215, 15755942],
+  y = class extends c {
+    grande = new f;
+    chicos = [];
+    acc = 0;
+    ultimo = null;
+    cara = null;
+    constructor(e, t) {
+      super(e, t), this.host.addChild(this.grande.mesh);
+      for (let e = 0; e < p.n; e++) {
+        let e = new f;
+        this.chicos.push(e), this.host.addChild(e.mesh)
+      }
+    }
+    destroy() {
+      super.destroy();
+      for (let e of [this.grande, ...this.chicos]) e.destroy()
+    }
+    cruiseHeight() {
+      return 22
+    }
+    onWindup(e, t) {
+      let n = this.mouthScreen();
+      this.motas(e, 26, n.x, n.y, n.scale, !0), this.dibujar(n.x, n.y, n.scale, .35 + .65 * t, .5 + .5 * t, 0, 1), this.grande.mesh.zIndex = -this.caster.z + .003
+    }
+    onFlight(e, t) {
+      this.ultimo = t;
+      let n = Math.sin(this.time * Math.PI * 2 * _.hz) * _.px * t.scale,
+        r = t.x - t.dy * n,
+        i = t.y + t.dx * n * .5;
+      this.motas(e, 30, r, i, t.scale, !1);
+      let a = Math.max(0, Math.sin(this.time * Math.PI * 2 * g)) ** 6,
+        o = Math.max(-1, Math.min(1, t.dx)) * .32 + Math.cos(this.time * Math.PI * 2 * _.hz) * .16;
+      this.dibujar(r, i, t.scale, 1 + .16 * a, 1, o, Math.max(.55, Math.min(1, t.acorte))), this.grande.mesh.zIndex = this.zOf(this.pos)
+    }
+    onImpact(e, t) {
+      let n = this.target;
+      if (n && !this.cara) {
+        let e = o(n);
+        this.cara = {
+          x: e.x,
+          y: e.y - e.hh * .55,
+          hw: e.hw,
+          s: n.depthScale
+        }, this.estallido(this.cara.x, this.cara.y, this.cara.s)
+      }
+      let r = this.cara;
+      if (!r) return this.apagar();
+      let i = Math.min(1, t / m);
+      if (i < 1 ? this.dibujar(r.x, r.y, r.s, 1.1 - .35 * i, 1 - i * .4, 0, 1 + .4 * i, -.6 + 1.5 * i) : this.grande.hide(), !this.affected || !n) return i >= 1 && this.apagar();
+      let a = Math.min(1, t / p.vida),
+        s = n.isAlive && !n.isRetired,
+        c = o(n),
+        l = c.x,
+        u = c.y - c.hh * .95;
+      return this.chicos.forEach((e, i) => {
+        if (!s) return e.hide();
+        let o = i / p.n * Math.PI * 2 + t * 4.2,
+          d = c.hw * .9 + 9 * r.s,
+          f = 5.5 * r.s * (.6 + .4 * Math.min(1, t / .2));
+        e.ubicar(l + Math.cos(o) * d, u + Math.sin(o) * d * .34, f, f, Math.cos(o) * .3, -n.z + (Math.sin(o) > 0 ? .004 : -.004)), e.pintar(this.time, (1 - a * a) * .95)
+      }), a >= 1 || !s ? this.apagar() : !1
+    }
+    onFizzle(e, t) {
+      let n = this.ultimo;
+      if (!n) return this.apagar();
+      let r = Math.min(1, t / h);
+      return r >= 1 ? this.apagar() : (this.motas(e, 40, n.x, n.y, n.scale, !1), this.dibujar(n.x, n.y, n.scale, 1 + .25 * r, 1 - r * .5, 0, 1, -.6 + 1.6 * r), !1)
+    }
+    dibujar(e, t, n, r, i, a, o, s = -1) {
+      let c = this.radio * n * 1.3 * r;
+      this.grande.ubicar(e, t, c * o, c, a), this.grande.pintar(this.time, i, s)
+    }
+    apagar() {
+      for (let e of [this.grande, ...this.chicos]) e.hide();
+      return !0
+    }
+    motas(e, t, r, i, o, s) {
+      this.acc += e * t;
+      let c = n();
+      for (; this.acc >= 1;) {
+        --this.acc;
+        let e = a(0, Math.PI * 2),
+          t = (s ? 18 : 5) * o;
+        this.ctx.fx.particles.spawn({
+          texture: c.spark,
+          x: r + Math.cos(e) * t,
+          y: i + Math.sin(e) * t * .7,
+          vx: s ? -Math.cos(e) * 60 * o : a(-14, 14) * o,
+          vy: s ? -Math.sin(e) * 40 * o : a(8, 26) * o,
+          drag: 2.2,
+          life: a(.35, .6),
+          scaleFrom: .14 * o,
+          scaleTo: .03 * o,
+          alphaFrom: .95,
+          alphaTo: 0,
+          tint: v[Math.floor(a(0, v.length))] ?? 16777215,
+          blend: `normal`,
+          rotation: a(0, 6.28),
+          rotationSpeed: a(-6, 6),
+          depthScale: o
+        })
+      }
+    }
+    estallido(e, t, r) {
+      let i = n();
+      this.ctx.fx.particles.spawn({
+        texture: i.glow,
+        x: e,
+        y: t,
+        life: .3,
+        scaleFrom: .3 * r,
+        scaleTo: .9 * r,
+        alphaFrom: .7,
+        alphaTo: 0,
+        tint: 16761564,
+        blend: `normal`,
+        depthScale: r
+      });
+      for (let n = 0; n < 14; n++) {
+        let o = a(0, Math.PI * 2),
+          s = a(50, 110) * r;
+        this.ctx.fx.particles.spawn({
+          texture: i.spark,
+          x: e,
+          y: t,
+          vx: Math.cos(o) * s,
+          vy: Math.sin(o) * s * .6 - 20 * r,
+          drag: 3,
+          gravity: 40 * r,
+          life: a(.4, .7),
+          scaleFrom: .16 * r,
+          scaleTo: .03 * r,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: v[n % v.length] ?? 16777215,
+          blend: `normal`,
+          depthScale: r
+        })
+      }
+    }
+  },
+  b = {
+    ...e,
+    ...i(`sweet-kiss`),
+    ...l(y, `sweet-kiss`)
+  };
+export {
+  b as
+  default
+};

@@ -962,7 +962,7 @@ var Me = {
       burglar: `Ladrón`,
       blaine: `Blaine`,
       rocketgrunt: `Recluta Rocket`,
-      teamrocket: `Team Rocket`,
+      teamrocket: `Equipo Rocket`,
       giovanni: `Giovanni`,
       lorelei: `Lorelei`,
       bruno: `Bruno`,
@@ -2067,7 +2067,7 @@ function Zt(e) {
 }
 var Qt = e => e !== null && e.sinPago !== `base` && e.caramelos + e.oro + e.boletos > 0,
   q = t({
-    enlace: `☕ INVITAME UN CAFECITO`,
+    enlace: `☕ INVÍTAME UN CAFECITO`,
     honesto: `Gratis y sin anuncios: los cafecitos ayudan a mantener el servidor.`,
     gratis: `PokeRivals es gratis y sin anuncios; los cafecitos ayudan a mantener el servidor.`,
     servidor: `Mantener el servidor cuesta; si quieres ayudar:`,

@@ -1,14 +1,36 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import"curvas-BnplgdOw.js";import{_ as n,a as r,d as i,g as a,u as o}from"textures-wxjVGPkd.js";import{n as s,r as c,t as l}from"headbuttShapes-BL9YY-I-.js";var u={normal:`
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as n,
+  a as r,
+  d as i,
+  g as a,
+  u as o
+} from "textures-wxjVGPkd.js";
+import {
+  n as s,
+  r as c,
+  t as l
+} from "headbuttShapes-BL9YY-I-.js";
+var u = {
+    normal: `
 const vec3 CORE = vec3(1.00, 1.00, 1.00);
 const vec3 HOT = vec3(1.00, 0.97, 0.86);
 const vec3 GOLD = vec3(1.00, 0.83, 0.45);
 const vec3 AMBER = vec3(1.00, 0.62, 0.24);
-`,psiquica:`
+`,
+    psiquica: `
 const vec3 CORE = vec3(1.00, 1.00, 1.00);
 const vec3 HOT = vec3(0.90, 0.82, 1.00);
 const vec3 GOLD = vec3(0.72, 0.44, 1.00);
 const vec3 AMBER = vec3(0.46, 0.18, 0.95);
-`},d=1.9,f=e=>`#version 300 es
+`
+  },
+  d = 1.9,
+  f = e => `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -58,7 +80,9 @@ void main() {
   vec3 rgb = col * a + mix(AMBER, GOLD, 0.6) * halo;
   finalColor = vec4(rgb, a * 0.85) * uAlpha * uColor;
 }
-`,p=1.15,m=e=>`#version 300 es
+`,
+  p = 1.15,
+  m = e => `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -92,4 +116,126 @@ void main() {
   col = mix(GOLD, col, smoothstep(0.0, 0.5, band + flash));
   finalColor = vec4(col * a, a * 0.8) * uColor;
 }
-`;function h(r,o,s){let l=c(0,0,1,0,1,1,1),u=new n({positions:l.positions,uvs:l.uvs,indices:new Uint32Array([0,1,2,0,2,3])}),d=e.from({gl:{vertex:i,fragment:r,name:o},resources:{u:s}}),f=new a({geometry:u,shader:d,texture:t.WHITE});return f.visible=!1,{geometry:u,shader:d,mesh:f}}var g=class{mesh;geometry;shader;u;constructor(e=Math.random()*50,t=`normal`){let n=h(f(t),t===`normal`?`headbutt-shell`:`headbutt-shell-${t}`,{uTime:{value:0,type:`f32`},uSeed:{value:e,type:`f32`},uPower:{value:0,type:`f32`},uFront:{value:1,type:`f32`},uBoost:{value:0,type:`f32`},uAlpha:{value:1,type:`f32`}});this.geometry=n.geometry,this.shader=n.shader,this.mesh=n.mesh,this.u=this.shader.resources.u.uniforms}draw(e){let t=e.alpha>0&&e.power>0&&e.radius>.5;if(this.mesh.visible=t,!t)return;let n=e.radius*d,r=c(e.cx,e.cy,e.axisX,e.axisY,n,n,d);this.geometry.positions=r.positions,this.geometry.uvs=r.uvs,this.u.uTime=e.time,this.u.uPower=e.power,this.u.uFront=s(e.foreshorten),this.u.uBoost=e.boost,this.u.uAlpha=e.alpha}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},_=class{mesh;geometry;shader;u;constructor(e=Math.random()*50,t=`normal`){let n=h(m(t),t===`normal`?`headbutt-bonk`:`headbutt-bonk-${t}`,{uTime:{value:0,type:`f32`},uSeed:{value:e,type:`f32`},uR:{value:0,type:`f32`},uFade:{value:0,type:`f32`}});this.geometry=n.geometry,this.shader=n.shader,this.mesh=n.mesh,this.u=this.shader.resources.u.uniforms}draw(e){let t=e.progress>=0&&e.progress<1&&e.radius>.5;if(this.mesh.visible=t,!t)return;let n=e.radius*p,r=e.floor===void 0?c(e.cx,e.cy,e.axisX,e.axisY,n*l(e.foreshorten),n,p):c(e.cx,e.cy,1,0,n,n*e.floor,p);this.geometry.positions=r.positions,this.geometry.uvs=r.uvs;let i=Math.max(0,Math.min(1,e.progress));this.u.uTime=e.time,this.u.uR=1-(1-i)*(1-i)*(1-i),this.u.uFade=Math.max(0,(i-.35)/.65)}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}};export{g as n,_ as t};
+`;
+
+function h(r, o, s) {
+  let l = c(0, 0, 1, 0, 1, 1, 1),
+    u = new n({
+      positions: l.positions,
+      uvs: l.uvs,
+      indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+    }),
+    d = e.from({
+      gl: {
+        vertex: i,
+        fragment: r,
+        name: o
+      },
+      resources: {
+        u: s
+      }
+    }),
+    f = new a({
+      geometry: u,
+      shader: d,
+      texture: t.WHITE
+    });
+  return f.visible = !1, {
+    geometry: u,
+    shader: d,
+    mesh: f
+  }
+}
+var g = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(e = Math.random() * 50, t = `normal`) {
+      let n = h(f(t), t === `normal` ? `headbutt-shell` : `headbutt-shell-${t}`, {
+        uTime: {
+          value: 0,
+          type: `f32`
+        },
+        uSeed: {
+          value: e,
+          type: `f32`
+        },
+        uPower: {
+          value: 0,
+          type: `f32`
+        },
+        uFront: {
+          value: 1,
+          type: `f32`
+        },
+        uBoost: {
+          value: 0,
+          type: `f32`
+        },
+        uAlpha: {
+          value: 1,
+          type: `f32`
+        }
+      });
+      this.geometry = n.geometry, this.shader = n.shader, this.mesh = n.mesh, this.u = this.shader.resources.u.uniforms
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.power > 0 && e.radius > .5;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.radius * d,
+        r = c(e.cx, e.cy, e.axisX, e.axisY, n, n, d);
+      this.geometry.positions = r.positions, this.geometry.uvs = r.uvs, this.u.uTime = e.time, this.u.uPower = e.power, this.u.uFront = s(e.foreshorten), this.u.uBoost = e.boost, this.u.uAlpha = e.alpha
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  _ = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(e = Math.random() * 50, t = `normal`) {
+      let n = h(m(t), t === `normal` ? `headbutt-bonk` : `headbutt-bonk-${t}`, {
+        uTime: {
+          value: 0,
+          type: `f32`
+        },
+        uSeed: {
+          value: e,
+          type: `f32`
+        },
+        uR: {
+          value: 0,
+          type: `f32`
+        },
+        uFade: {
+          value: 0,
+          type: `f32`
+        }
+      });
+      this.geometry = n.geometry, this.shader = n.shader, this.mesh = n.mesh, this.u = this.shader.resources.u.uniforms
+    }
+    draw(e) {
+      let t = e.progress >= 0 && e.progress < 1 && e.radius > .5;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.radius * p,
+        r = e.floor === void 0 ? c(e.cx, e.cy, e.axisX, e.axisY, n * l(e.foreshorten), n, p) : c(e.cx, e.cy, 1, 0, n, n * e.floor, p);
+      this.geometry.positions = r.positions, this.geometry.uvs = r.uvs;
+      let i = Math.max(0, Math.min(1, e.progress));
+      this.u.uTime = e.time, this.u.uR = 1 - (1 - i) * (1 - i) * (1 - i), this.u.uFade = Math.max(0, (i - .35) / .65)
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  };
+export {
+  g as n, _ as t
+};

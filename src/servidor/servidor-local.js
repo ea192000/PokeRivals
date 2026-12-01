@@ -402,7 +402,6 @@
   // in the random rolls (champion route, tournament, title defense, "azar") and in the online selector (front-end).
   var MAPAS_NUEVOS = (window.__PR_ARENAS_NUEVAS && window.__PR_ARENAS_NUEVAS.ids) ? window.__PR_ARENAS_NUEVAS.ids.slice() : [];
   var MAPAS_ENTRENAMIENTO = ["estadio", "roca", "agua", "electrica", "planta", "veneno", "psiquica", "fuego", "tierra", "hielo", "dojo", "cementerio", "nido"].concat(MAPAS_NUEVOS, ["azar"]);
-  var VIDA_SIN_DANO = 1000;
   var RECOMPENSA = {
     oro: { perdido: 5, ganado: 45, factorLider: 2 },
     boletos: { primeraVictoria: 1, lider: 2, elite: 3, campeon: 5, llegarAlLider: 3 },
@@ -415,7 +414,7 @@
   // until beating Blue again.
   var DEFENSA = {
     retadores: ["camper", "hiker", "swimmer", "picnicker", "sailor", "rocker", "beauty", "lass", "juggler",
-      "tamer", "psychic", "channeler", "supernerd", "burglar", "rocketgrunt", "teamrocket",
+      "tamer", "psychic", "channeler", "supernerd", "burglar", "rocketgrunt", "jessie", "james",
       "bugcatcher", "fisherman", "engineer", "birdkeeper", "scientist", "gentleman", "pokemaniac", "biker", "youngster"],
     pesos: [1, 3, 6],
     chanceMega: 0.5,
@@ -2264,9 +2263,7 @@
   ServidorLocal.prototype.equipoDeEntrenamiento = function (nivel) {
     var c = this.configEntrenamiento();
     var equipo = this.titularesDelRival(this.rivalEntrenamiento(nivel));
-    // No damage: the rival's HP is multiplied (hits show their real damage but do not
-    // faint it) and it hits as always
-    if (!c.dano) equipo.forEach(function (m) { m.refuerzo = { ps: VIDA_SIN_DANO, dano: 1 }; });
+    // No damage: nobody loses HP (window.__PR_SIN_DANO, set in abrirPelea); the hits still show their damage
     // No pocket: in training stolen or eaten berries are not stored (no prizes)
     // The training rival is Blue. In doubles, the first half stays with Blue and the
     // rest enters as Brock (same side). Your ally of the double TEAM is Misty: they are not repeated.

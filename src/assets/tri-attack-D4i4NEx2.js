@@ -1,4 +1,181 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{$a as n,$r as r,Gr as i,Pi as a,Ta as o,Ua as s,Ui as c,Xi as l,Ya as u,ja as d,uo as f}from"regiones-Cx0SmwiM.js";import{$ as ee,Gt as p,J as m,_ as h,a as g,f as _,gt as v,hn as y,ht as b,l as x,o as S,v as te,vt as ne,y as re,yt as ie}from"curvas-BnplgdOw.js";import{_ as ae,a as C,d as w,f as T,g as E,p as D,t as O,u as k}from"textures-wxjVGPkd.js";import{o as A,r as j}from"soltar-C-BGb-xG.js";import{a as M}from"stream-697BeKah.js";import{c as N,l as P,o as F}from"indicatorShapes-fElu6Hcj.js";import{n as I}from"azarDeVista-fzsAg90c.js";import{r as L}from"flameStream-DXvb-5K5.js";var R={carga:a.corto,entreOrbes:.08,giroMax:4,salida:22,radioTriangulo:18,radioOrbe:11,giroCarga:.8,giroVuelo:2.2,empuje:24,probEstado:.2};function z(e,t){if(!(t>0))return 0;let n=Math.min(1,Math.max(0,e/t));return R.radioTriangulo*(1-n)}function B(e,t,n){return z(e,t)+R.radioOrbe+n}function V(e,t,n,i,a,o,s,c){let l=Math.min(o,n+Math.max(0,i*a)),u={x:e.x+t.x*n,z:e.z+t.z*n},d={x:e.x+t.x*l,z:e.z+t.z*l},f=r(u,d,s,B(n,o,c));return f?{d:n+Math.hypot(f.at.x-u.x,f.at.z-u.z),centro:f.at,choque:f,agotado:!1}:{d:l,centro:d,choque:null,agotado:l>=o}}var H=[`quemar`,`paralizar`,`congelar`];function U(e,t,n){return t<e?H[Math.min(2,Math.max(0,Math.floor(n*3)))]??null:null}function W(e,t,n,r,i){let a={x:e.x+t.x*R.salida,z:e.z+t.z*R.salida},o=i.x-a.x,s=i.z-a.z,c=o*t.x+s*t.z,l=-o*t.z+s*t.x,u=Math.max(0,Math.min(n,c));return Math.hypot(c-u,l)<=B(u,n,r)}var G=.6;function K(e,t){let n=Math.hypot(t.x,t.y),r=G*(n<1e-6?1:Math.abs(t.y)/n),i={x:t.x+e.x*r,y:t.y+e.y*r},a=Math.hypot(i.x,i.y)||1;return{up:{x:0,y:-1},side:{x:i.x/a,y:i.y/a}}}function q(e,t,n,r){let i=i=>{let a=n+i*Math.PI*2/3,o=Math.sin(a),s=Math.cos(a);return{x:e.x+(r.up.x*o+r.side.x*s)*t,y:e.y+(r.up.y*o+r.side.y*s)*t}};return[i(0),i(1),i(2)]}function J(e,t){let n=e.map(e=>e.x),r=e.map(e=>e.y),i=Math.min(...n)-t,a=Math.max(...n)+t,o=Math.min(...r)-t,s=Math.max(...r)+t;return{cx:(i+a)/2,cy:(o+s)/2,hw:(a-i)/2,hh:(s-o)/2}}var oe=2.6,se=5.6,ce=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  $a as n,
+  $r as r,
+  Gr as i,
+  Pi as a,
+  Ta as o,
+  Ua as s,
+  Ui as c,
+  Xi as l,
+  Ya as u,
+  ja as d,
+  uo as f
+} from "regiones-Cx0SmwiM.js";
+import {
+  $ as ee,
+  Gt as p,
+  J as m,
+  _ as h,
+  a as g,
+  f as _,
+  gt as v,
+  hn as y,
+  ht as b,
+  l as x,
+  o as S,
+  v as te,
+  vt as ne,
+  y as re,
+  yt as ie
+} from "curvas-BnplgdOw.js";
+import {
+  _ as ae,
+  a as C,
+  d as w,
+  f as T,
+  g as E,
+  p as D,
+  t as O,
+  u as k
+} from "textures-wxjVGPkd.js";
+import {
+  o as A,
+  r as j
+} from "soltar-C-BGb-xG.js";
+import {
+  a as M
+} from "stream-697BeKah.js";
+import {
+  c as N,
+  l as P,
+  o as F
+} from "indicatorShapes-fElu6Hcj.js";
+import {
+  n as I
+} from "azarDeVista-fzsAg90c.js";
+import {
+  r as L
+} from "flameStream-DXvb-5K5.js";
+var R = {
+  carga: a.corto,
+  entreOrbes: .08,
+  giroMax: 4,
+  salida: 22,
+  radioTriangulo: 18,
+  radioOrbe: 11,
+  giroCarga: .8,
+  giroVuelo: 2.2,
+  empuje: 24,
+  probEstado: .2
+};
+
+function z(e, t) {
+  if (!(t > 0)) return 0;
+  let n = Math.min(1, Math.max(0, e / t));
+  return R.radioTriangulo * (1 - n)
+}
+
+function B(e, t, n) {
+  return z(e, t) + R.radioOrbe + n
+}
+
+function V(e, t, n, i, a, o, s, c) {
+  let l = Math.min(o, n + Math.max(0, i * a)),
+    u = {
+      x: e.x + t.x * n,
+      z: e.z + t.z * n
+    },
+    d = {
+      x: e.x + t.x * l,
+      z: e.z + t.z * l
+    },
+    f = r(u, d, s, B(n, o, c));
+  return f ? {
+    d: n + Math.hypot(f.at.x - u.x, f.at.z - u.z),
+    centro: f.at,
+    choque: f,
+    agotado: !1
+  } : {
+    d: l,
+    centro: d,
+    choque: null,
+    agotado: l >= o
+  }
+}
+var H = [`quemar`, `paralizar`, `congelar`];
+
+function U(e, t, n) {
+  return t < e ? H[Math.min(2, Math.max(0, Math.floor(n * 3)))] ?? null : null
+}
+
+function W(e, t, n, r, i) {
+  let a = {
+      x: e.x + t.x * R.salida,
+      z: e.z + t.z * R.salida
+    },
+    o = i.x - a.x,
+    s = i.z - a.z,
+    c = o * t.x + s * t.z,
+    l = -o * t.z + s * t.x,
+    u = Math.max(0, Math.min(n, c));
+  return Math.hypot(c - u, l) <= B(u, n, r)
+}
+var G = .6;
+
+function K(e, t) {
+  let n = Math.hypot(t.x, t.y),
+    r = G * (n < 1e-6 ? 1 : Math.abs(t.y) / n),
+    i = {
+      x: t.x + e.x * r,
+      y: t.y + e.y * r
+    },
+    a = Math.hypot(i.x, i.y) || 1;
+  return {
+    up: {
+      x: 0,
+      y: -1
+    },
+    side: {
+      x: i.x / a,
+      y: i.y / a
+    }
+  }
+}
+
+function q(e, t, n, r) {
+  let i = i => {
+    let a = n + i * Math.PI * 2 / 3,
+      o = Math.sin(a),
+      s = Math.cos(a);
+    return {
+      x: e.x + (r.up.x * o + r.side.x * s) * t,
+      y: e.y + (r.up.y * o + r.side.y * s) * t
+    }
+  };
+  return [i(0), i(1), i(2)]
+}
+
+function J(e, t) {
+  let n = e.map(e => e.x),
+    r = e.map(e => e.y),
+    i = Math.min(...n) - t,
+    a = Math.max(...n) + t,
+    o = Math.min(...r) - t,
+    s = Math.max(...r) + t;
+  return {
+    cx: (i + a) / 2,
+    cy: (o + s) / 2,
+    hw: (a - i) / 2,
+    hh: (s - o) / 2
+  }
+}
+var oe = 2.6,
+  se = 5.6,
+  ce = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -181,4 +358,482 @@ void main() {
   }
   finalColor = vec4(rgb, clamp(a, 0.0, 1.0) * 0.9) * uAlpha * uColor;
 }
-`,le=class{mesh;geometry;shader;positions=new Float32Array(8);uvs=new Float32Array(8);u;constructor(n=Math.random()*50){this.geometry=new ae({positions:this.positions,uvs:this.uvs,indices:new Uint32Array([0,1,2,0,2,3])});let r=e=>({value:e,type:`f32`});this.shader=e.from({gl:{vertex:w,fragment:ce,name:`tri-attack-orbs`},resources:{triUniforms:{uTime:r(0),uSeed:r(n),uR:r(1),uO0x:r(0),uO0y:r(0),uO1x:r(0),uO1y:r(0),uO2x:r(0),uO2y:r(0),uG0:r(0),uG1:r(0),uG2:r(0),uLink:r(0),uBurst:r(0),uAlpha:r(1)}}}),this.u=this.shader.resources.triUniforms.uniforms,this.mesh=new E({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.alpha>0&&e.radius>.5&&(e.grow.some(e=>e>0)||e.burst>0);if(this.mesh.visible=t,!t)return;let{cx:n,cy:r,hw:i,hh:a}=J(e.orbes,e.radius*(e.burst>0?se:oe));this.positions.set([n-i,r-a,n+i,r-a,n+i,r+a,n-i,r+a]),this.uvs.set([-i,-a,i,-a,i,a,-i,a]),this.geometry.positions=this.positions,this.geometry.uvs=this.uvs;let o=this.u;o.uTime=e.time,o.uR=e.radius,o.uO0x=e.orbes[0].x-n,o.uO0y=e.orbes[0].y-r,o.uO1x=e.orbes[1].x-n,o.uO1y=e.orbes[1].y-r,o.uO2x=e.orbes[2].x-n,o.uO2y=e.orbes[2].y-r,o.uG0=e.grow[0],o.uG1=e.grow[1],o.uG2=e.grow[2],o.uLink=e.link,o.uBurst=e.burst,o.uAlpha=e.alpha}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},Y={fire:[16765503,16754219,16742938],elec:[16775088,16769354,16762394],ice:[15400191,10479871,6080767],flash:16776168},X={heightOfBody:1.05,orbScale:1.35,collapse:.06,burst:.5,fizzle:.22},Z={fire:40,elec:30,ice:26},ue=class{ctx;regla;caster;orbs=new le;acc={fire:0,elec:0,ice:0};soltarOyente;spin=0;time=0;altura=20;ahogado=!1;cierre=null;tCierre=0;finAt={x:0,z:0};lastOrbs=null;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,e.fx.world.addChild(this.orbs.mesh),this.soltarOyente=ne(e).escuchar(e=>{e.tipo===`fase`&&e.proceso===t.id&&(e.nombre===`ahogo`?(this.ahogado=!0,this.orbs.hide()):e.nombre===`golpe`?(this.abrirCierre(`burst`,e.en),this.ctx.fx.shake(6,.2),this.ctx.fx.flash(Y.flash,.16,.12),this.emitBurst(!0)):e.nombre===`disipa`&&(this.abrirCierre(`fizzle`,e.en),this.emitBurst(!1)))})}update(e){return this.time+=e,this.ahogado?!0:this.cierre===null?(this.regla.fase===`charge`?this.updateCharge(e):this.regla.fase===`flight`&&this.updateFlight(e),!1):(this.tCierre+=e,this.cierre===`burst`?this.updateBurst():this.updateFizzle())}destroy(){this.soltarOyente(),this.orbs.destroy()}abrirCierre(e,t){this.cierre=e,this.tCierre=0,t&&(this.finAt=t)}updateCharge(e){let t=x(this.regla.t,0,R.carga);this.spin+=e*Math.PI*2*R.giroCarga*(.4+1.2*t),this.altura=this.bodyAltura();let n=[0,1,2].map(e=>g(x(this.regla.t,e*R.entreOrbes,e*R.entreOrbes+.16),2)),r=x(this.regla.t,.2,R.carga);this.drawOrbs(0,n,r,0,1)}updateFlight(e){this.spin+=e*Math.PI*2*R.giroVuelo,this.drawOrbs(this.regla.d,[1,1,1],1,0,1),this.emitTrails(e)}updateBurst(){let e=x(this.tCierre,0,X.collapse),t=x(this.tCierre,X.collapse,X.collapse+X.burst),n=1-S(t);return this.drawOrbs(this.regla.d,[n,n,n],1-e,t>0?t:.001,1,1-.7*S(e)),t>=1&&(this.orbs.hide(),!0)}updateFizzle(){let e=x(this.tCierre,0,X.fizzle);return this.drawOrbs(this.regla.d,[1-e,1-e,1-e],1-e,0,1-e),e>=1&&(this.orbs.hide(),!0)}salidaDesde(){return this.regla.salida}bodyAltura(){let e=d(this.caster.x,this.caster.z,this.ctx.fx.camX).scale;return Math.max(10,(this.caster.feetScreenPoint.y-this.caster.spriteScreenCenter.y)/e*X.heightOfBody)}centerScreen(e){let t=this.salidaDesde(),n=this.regla.dir,r=this.cierre===null?{x:t.x+n.x*e,z:t.z+n.z*e}:this.finAt,i=d(r.x,r.z,this.ctx.fx.camX);return{x:i.sx,y:i.sy-this.altura*i.scale,scale:i.scale}}bases(e){let t=this.ctx.fx.camX,n=this.regla.dir,r=d(e.x,e.z,t),i=d(e.x+n.x*10,e.z+n.z*10,t),a=d(e.x-n.z*10,e.z+n.x*10,t),o=Math.hypot(i.sx-r.sx,i.sy-r.sy)||1;return K({x:(i.sx-r.sx)/o,y:(i.sy-r.sy)/o},{x:(a.sx-r.sx)/(10*r.scale),y:(a.sy-r.sy)/(10*r.scale)})}drawOrbs(e,t,n,r,i,a=1){let o=this.centerScreen(e),s=z(e,this.regla.alcance)*o.scale*a,c=this.salidaDesde(),l=this.regla.dir,u={x:c.x+l.x*e,z:c.z+l.z*e},d=q(o,s,this.spin,this.bases(u));this.lastOrbs=d,this.orbs.draw({orbes:d,radius:R.radioOrbe*o.scale*X.orbScale,grow:t,link:n,burst:r,time:this.time,alpha:i})}emitTrails(e){let t=this.lastOrbs;if(!t)return;let n=O(),r=this.centerScreen(this.regla.d).scale,[i,a,o]=t;for(this.acc.fire+=e*Z.fire;this.acc.fire>=1;)--this.acc.fire,this.ctx.fx.particles.spawn({texture:n.disc,x:i.x+(Math.random()-.5)*8*r,y:i.y+(Math.random()-.5)*8*r,vx:(Math.random()-.5)*30*r,vy:-(40+Math.random()*60)*r,gravity:-40*r,drag:1.2,life:.3+Math.random()*.25,scaleFrom:.05*r,scaleTo:.012*r,alphaFrom:1,alphaTo:0,tint:I(Y.fire),blend:`add`,depthScale:r});for(this.acc.elec+=e*Z.elec;this.acc.elec>=1;){--this.acc.elec;let e=Math.random()*Math.PI*2,t=(120+Math.random()*160)*r;this.ctx.fx.particles.spawn({texture:n.streak,x:a.x,y:a.y,vx:Math.cos(e)*t,vy:Math.sin(e)*t,drag:7,life:.08+Math.random()*.08,scaleFrom:.22*r,scaleTo:.06*r,alphaFrom:1,alphaTo:0,tint:I(Y.elec),blend:`add`,faceVelocity:!0,stretch:2.5,depthScale:r})}for(this.acc.ice+=e*Z.ice;this.acc.ice>=1;)--this.acc.ice,this.ctx.fx.particles.spawn({texture:n.spark,x:o.x+(Math.random()-.5)*10*r,y:o.y+(Math.random()-.5)*10*r,vx:(Math.random()-.5)*20*r,vy:(10+Math.random()*30)*r,gravity:50*r,drag:1,life:.35+Math.random()*.3,scaleFrom:.12*r,scaleTo:.03*r,alphaFrom:1,alphaTo:0,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*6,tint:I(Y.ice),blend:`add`,depthScale:r})}emitBurst(e){let t=O(),n=this.centerScreen(this.regla.d),r=n.scale,i=e?1:.3,a=[{tint:Y.fire,a0:-Math.PI/2,tex:t.disc,grav:-60},{tint:Y.elec,a0:Math.PI/6,tex:t.streak,grav:0},{tint:Y.ice,a0:5*Math.PI/6,tex:t.spark,grav:160}];for(let e of a)this.ctx.fx.particles.burst(Math.round(18*i),()=>{let i=e.a0+(Math.random()-.5)*2.4,a=(140+Math.random()*260)*r;return{texture:e.tex,x:n.x,y:n.y,vx:Math.cos(i)*a,vy:Math.sin(i)*a,gravity:e.grav*r,drag:3,life:.3+Math.random()*.3,scaleFrom:(e.tex===t.disc?.06:e.tex===t.spark?.18:.4)*r,scaleTo:.02*r,alphaFrom:1,alphaTo:0,tint:I(e.tint),blend:`add`,faceVelocity:e.tex===t.streak,stretch:e.tex===t.streak?2.2:1,rotation:Math.random()*6.28,rotationSpeed:e.tex===t.spark?8:0,depthScale:r}});e&&this.ctx.fx.particles.spawn({texture:t.glow,x:n.x,y:n.y,life:.25,scaleFrom:.4*r,scaleTo:1.1*r,alphaFrom:.6,alphaTo:0,tint:Y.flash,blend:`add`,depthScale:r})}},Q=class{caster;move;alcance;velocidad;id=b();info;fase=`charge`;t=0;dir;salida;d=0;fin=null;blanco=null;ctx;hitsAtStart;lastAim;released=!1;constructor(e,t,n,r){this.ctx=e,this.caster=t,this.move=n,this.alcance=T(n)||230,this.velocidad=n.velocidad??760,this.dir=D(t.pos,r,l(t.direction)),this.lastAim=r,this.salida=this.salidaDesde(t.pos),this.hitsAtStart=t.hitsTaken,this.info={owner:t,move:n,pos:this.salida,vel:{x:0,z:0},radio:R.radioTriangulo+R.radioOrbe},t.lockControl(!0),t.faceTowardWorld(r),t.playHold(`Shoot`,.3)||t.playHold(`Attack`,.3)}update(e){switch(this.t+=e,this.fase){case`charge`:return!this.caster.isAlive||this.caster.hitsTaken>this.hitsAtStart?(this.fase=`done`,this.release(),this.emitirFase(`ahogo`),!0):(this.updateCharge(e),!1);case`flight`:return this.updateFlight(e),!1;case`burst`:case`fizzle`:case`done`:return!0}}destroy(){this.release(),A(this.ctx).delete(this.info)}updateCharge(e){let t=x(this.t,0,R.carga);this.steer(e),this.salida=this.salidaDesde(this.caster.pos),t>=1&&this.startFlight()}startFlight(){this.fase=`flight`,this.t=0,this.d=0,this.caster.releaseHold(),this.release(),A(this.ctx).add(this.info),this.emitirFase(`travel`)}updateFlight(e){let t=ee(this.ctx,this.caster).filter(e=>c(`proyectil`,e.estado)>0&&!e.isInvulnerable).map(m),r=V(this.salida,this.dir,this.d,this.velocidad,e,this.alcance,t,f.bodyRadius);this.d=r.d;let i=s(n(this.ctx),r.centro),a=u(n(this.ctx),this.info.pos,r.centro),o=i.x!==r.centro.x||i.z!==r.centro.z||a.choco;this.info.pos=a.pos,this.info.vel={x:this.dir.x*this.velocidad,z:this.dir.z*this.velocidad},r.choque?this.strike(r.choque.id,r.centro):(r.agotado||o)&&(a.choco&&y(`proyectilesEnMuro`),this.fizzle(a.pos))}strike(e,t){this.fase=`burst`,this.t=0,this.fin=t,this.blanco=e,A(this.ctx).delete(this.info);let n=te(this.ctx,this.caster,e,{moveId:this.move.id,poder:this.move.poder,clase:this.move.clase,tipo:this.move.tipo,contacto:`proyectil`,knockback:R.empuje},t);n&&n.dano>0&&this.estadoDelGolpe(e),this.emitirFase(`golpe`,{a:e,en:t,dano:n?.dano??0})}estadoDelGolpe(e){let t=o(R.probEstado,p(this.ctx).siguiente)?U(1,0,p(this.ctx).siguiente()):null;t===`quemar`?_(this.ctx,e):t===`paralizar`?re(this.ctx,e):t===`congelar`&&h(this.ctx,e)}fizzle(e){this.fase=`fizzle`,this.t=0,this.fin=e,A(this.ctx).delete(this.info),this.emitirFase(`disipa`,{en:e})}steer(e){let t=this.ctx.aimOf?.(this.caster)??this.lastAim;this.lastAim=t,this.dir=M(this.dir,D(this.caster.pos,t,this.dir),R.giroMax*e),this.caster.faceTowardWorld({x:this.caster.x+this.dir.x*50,z:this.caster.z+this.dir.z*50})}salidaDesde(e){return{x:e.x+this.dir.x*R.salida,z:e.z+this.dir.z*R.salida}}emitirFase(e,t={}){ie(this.ctx,{tipo:`fase`,quien:this.caster,movimiento:this.move.id,proceso:this.id,nombre:e,t:this.t,...t})}release(){this.released||(this.released=!0,j(this.caster))}};function $(e,t,n,r,i){let a=new Q(e,t,n,r);return i?.(a),v(e).add(a),!0}var de={...i,cast:(e,t,n,r)=>$(e,t,n,r),bot:{wants:(e,{d:t})=>t<=T(e)*.85,alcanzaAire:!0},cast:(e,t,n,r)=>$(e,t,n,r,t=>e.fx.add(new ue(e,t))),indicator:{draw(e,{caster:t,move:n,toCursor:r}){let i=T(n),a={x:t.x+r.x*R.salida,z:t.z+r.z*R.salida},o=F(R.radioOrbe);e.lane(N(a,r,i,z(0,i)+o,o,1)),e.feetRing(t,r)},wouldHit:e=>P(e,`proyectil`).some(t=>W(e.caster.pos,e.toCursor,T(e.move),t.radioDeGolpe,t.pos))}};export{de as default};
+`,
+  le = class {
+    mesh;
+    geometry;
+    shader;
+    positions = new Float32Array(8);
+    uvs = new Float32Array(8);
+    u;
+    constructor(n = Math.random() * 50) {
+      this.geometry = new ae({
+        positions: this.positions,
+        uvs: this.uvs,
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      });
+      let r = e => ({
+        value: e,
+        type: `f32`
+      });
+      this.shader = e.from({
+        gl: {
+          vertex: w,
+          fragment: ce,
+          name: `tri-attack-orbs`
+        },
+        resources: {
+          triUniforms: {
+            uTime: r(0),
+            uSeed: r(n),
+            uR: r(1),
+            uO0x: r(0),
+            uO0y: r(0),
+            uO1x: r(0),
+            uO1y: r(0),
+            uO2x: r(0),
+            uO2y: r(0),
+            uG0: r(0),
+            uG1: r(0),
+            uG2: r(0),
+            uLink: r(0),
+            uBurst: r(0),
+            uAlpha: r(1)
+          }
+        }
+      }), this.u = this.shader.resources.triUniforms.uniforms, this.mesh = new E({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.radius > .5 && (e.grow.some(e => e > 0) || e.burst > 0);
+      if (this.mesh.visible = t, !t) return;
+      let {
+        cx: n,
+        cy: r,
+        hw: i,
+        hh: a
+      } = J(e.orbes, e.radius * (e.burst > 0 ? se : oe));
+      this.positions.set([n - i, r - a, n + i, r - a, n + i, r + a, n - i, r + a]), this.uvs.set([-i, -a, i, -a, i, a, -i, a]), this.geometry.positions = this.positions, this.geometry.uvs = this.uvs;
+      let o = this.u;
+      o.uTime = e.time, o.uR = e.radius, o.uO0x = e.orbes[0].x - n, o.uO0y = e.orbes[0].y - r, o.uO1x = e.orbes[1].x - n, o.uO1y = e.orbes[1].y - r, o.uO2x = e.orbes[2].x - n, o.uO2y = e.orbes[2].y - r, o.uG0 = e.grow[0], o.uG1 = e.grow[1], o.uG2 = e.grow[2], o.uLink = e.link, o.uBurst = e.burst, o.uAlpha = e.alpha
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  Y = {
+    fire: [16765503, 16754219, 16742938],
+    elec: [16775088, 16769354, 16762394],
+    ice: [15400191, 10479871, 6080767],
+    flash: 16776168
+  },
+  X = {
+    heightOfBody: 1.05,
+    orbScale: 1.35,
+    collapse: .06,
+    burst: .5,
+    fizzle: .22
+  },
+  Z = {
+    fire: 40,
+    elec: 30,
+    ice: 26
+  },
+  ue = class {
+    ctx;
+    regla;
+    caster;
+    orbs = new le;
+    acc = {
+      fire: 0,
+      elec: 0,
+      ice: 0
+    };
+    soltarOyente;
+    spin = 0;
+    time = 0;
+    altura = 20;
+    ahogado = !1;
+    cierre = null;
+    tCierre = 0;
+    finAt = {
+      x: 0,
+      z: 0
+    };
+    lastOrbs = null;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, e.fx.world.addChild(this.orbs.mesh), this.soltarOyente = ne(e).escuchar(e => {
+        e.tipo === `fase` && e.proceso === t.id && (e.nombre === `ahogo` ? (this.ahogado = !0, this.orbs.hide()) : e.nombre === `golpe` ? (this.abrirCierre(`burst`, e.en), this.ctx.fx.shake(6, .2), this.ctx.fx.flash(Y.flash, .16, .12), this.emitBurst(!0)) : e.nombre === `disipa` && (this.abrirCierre(`fizzle`, e.en), this.emitBurst(!1)))
+      })
+    }
+    update(e) {
+      return this.time += e, this.ahogado ? !0 : this.cierre === null ? (this.regla.fase === `charge` ? this.updateCharge(e) : this.regla.fase === `flight` && this.updateFlight(e), !1) : (this.tCierre += e, this.cierre === `burst` ? this.updateBurst() : this.updateFizzle())
+    }
+    destroy() {
+      this.soltarOyente(), this.orbs.destroy()
+    }
+    abrirCierre(e, t) {
+      this.cierre = e, this.tCierre = 0, t && (this.finAt = t)
+    }
+    updateCharge(e) {
+      let t = x(this.regla.t, 0, R.carga);
+      this.spin += e * Math.PI * 2 * R.giroCarga * (.4 + 1.2 * t), this.altura = this.bodyAltura();
+      let n = [0, 1, 2].map(e => g(x(this.regla.t, e * R.entreOrbes, e * R.entreOrbes + .16), 2)),
+        r = x(this.regla.t, .2, R.carga);
+      this.drawOrbs(0, n, r, 0, 1)
+    }
+    updateFlight(e) {
+      this.spin += e * Math.PI * 2 * R.giroVuelo, this.drawOrbs(this.regla.d, [1, 1, 1], 1, 0, 1), this.emitTrails(e)
+    }
+    updateBurst() {
+      let e = x(this.tCierre, 0, X.collapse),
+        t = x(this.tCierre, X.collapse, X.collapse + X.burst),
+        n = 1 - S(t);
+      return this.drawOrbs(this.regla.d, [n, n, n], 1 - e, t > 0 ? t : .001, 1, 1 - .7 * S(e)), t >= 1 && (this.orbs.hide(), !0)
+    }
+    updateFizzle() {
+      let e = x(this.tCierre, 0, X.fizzle);
+      return this.drawOrbs(this.regla.d, [1 - e, 1 - e, 1 - e], 1 - e, 0, 1 - e), e >= 1 && (this.orbs.hide(), !0)
+    }
+    salidaDesde() {
+      return this.regla.salida
+    }
+    bodyAltura() {
+      let e = d(this.caster.x, this.caster.z, this.ctx.fx.camX).scale;
+      return Math.max(10, (this.caster.feetScreenPoint.y - this.caster.spriteScreenCenter.y) / e * X.heightOfBody)
+    }
+    centerScreen(e) {
+      let t = this.salidaDesde(),
+        n = this.regla.dir,
+        r = this.cierre === null ? {
+          x: t.x + n.x * e,
+          z: t.z + n.z * e
+        } : this.finAt,
+        i = d(r.x, r.z, this.ctx.fx.camX);
+      return {
+        x: i.sx,
+        y: i.sy - this.altura * i.scale,
+        scale: i.scale
+      }
+    }
+    bases(e) {
+      let t = this.ctx.fx.camX,
+        n = this.regla.dir,
+        r = d(e.x, e.z, t),
+        i = d(e.x + n.x * 10, e.z + n.z * 10, t),
+        a = d(e.x - n.z * 10, e.z + n.x * 10, t),
+        o = Math.hypot(i.sx - r.sx, i.sy - r.sy) || 1;
+      return K({
+        x: (i.sx - r.sx) / o,
+        y: (i.sy - r.sy) / o
+      }, {
+        x: (a.sx - r.sx) / (10 * r.scale),
+        y: (a.sy - r.sy) / (10 * r.scale)
+      })
+    }
+    drawOrbs(e, t, n, r, i, a = 1) {
+      let o = this.centerScreen(e),
+        s = z(e, this.regla.alcance) * o.scale * a,
+        c = this.salidaDesde(),
+        l = this.regla.dir,
+        u = {
+          x: c.x + l.x * e,
+          z: c.z + l.z * e
+        },
+        d = q(o, s, this.spin, this.bases(u));
+      this.lastOrbs = d, this.orbs.draw({
+        orbes: d,
+        radius: R.radioOrbe * o.scale * X.orbScale,
+        grow: t,
+        link: n,
+        burst: r,
+        time: this.time,
+        alpha: i
+      })
+    }
+    emitTrails(e) {
+      let t = this.lastOrbs;
+      if (!t) return;
+      let n = O(),
+        r = this.centerScreen(this.regla.d).scale,
+        [i, a, o] = t;
+      for (this.acc.fire += e * Z.fire; this.acc.fire >= 1;) --this.acc.fire, this.ctx.fx.particles.spawn({
+        texture: n.disc,
+        x: i.x + (Math.random() - .5) * 8 * r,
+        y: i.y + (Math.random() - .5) * 8 * r,
+        vx: (Math.random() - .5) * 30 * r,
+        vy: -(40 + Math.random() * 60) * r,
+        gravity: -40 * r,
+        drag: 1.2,
+        life: .3 + Math.random() * .25,
+        scaleFrom: .05 * r,
+        scaleTo: .012 * r,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: I(Y.fire),
+        blend: `add`,
+        depthScale: r
+      });
+      for (this.acc.elec += e * Z.elec; this.acc.elec >= 1;) {
+        --this.acc.elec;
+        let e = Math.random() * Math.PI * 2,
+          t = (120 + Math.random() * 160) * r;
+        this.ctx.fx.particles.spawn({
+          texture: n.streak,
+          x: a.x,
+          y: a.y,
+          vx: Math.cos(e) * t,
+          vy: Math.sin(e) * t,
+          drag: 7,
+          life: .08 + Math.random() * .08,
+          scaleFrom: .22 * r,
+          scaleTo: .06 * r,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: I(Y.elec),
+          blend: `add`,
+          faceVelocity: !0,
+          stretch: 2.5,
+          depthScale: r
+        })
+      }
+      for (this.acc.ice += e * Z.ice; this.acc.ice >= 1;) --this.acc.ice, this.ctx.fx.particles.spawn({
+        texture: n.spark,
+        x: o.x + (Math.random() - .5) * 10 * r,
+        y: o.y + (Math.random() - .5) * 10 * r,
+        vx: (Math.random() - .5) * 20 * r,
+        vy: (10 + Math.random() * 30) * r,
+        gravity: 50 * r,
+        drag: 1,
+        life: .35 + Math.random() * .3,
+        scaleFrom: .12 * r,
+        scaleTo: .03 * r,
+        alphaFrom: 1,
+        alphaTo: 0,
+        rotation: Math.random() * 6.28,
+        rotationSpeed: (Math.random() - .5) * 6,
+        tint: I(Y.ice),
+        blend: `add`,
+        depthScale: r
+      })
+    }
+    emitBurst(e) {
+      let t = O(),
+        n = this.centerScreen(this.regla.d),
+        r = n.scale,
+        i = e ? 1 : .3,
+        a = [{
+          tint: Y.fire,
+          a0: -Math.PI / 2,
+          tex: t.disc,
+          grav: -60
+        }, {
+          tint: Y.elec,
+          a0: Math.PI / 6,
+          tex: t.streak,
+          grav: 0
+        }, {
+          tint: Y.ice,
+          a0: 5 * Math.PI / 6,
+          tex: t.spark,
+          grav: 160
+        }];
+      for (let e of a) this.ctx.fx.particles.burst(Math.round(18 * i), () => {
+        let i = e.a0 + (Math.random() - .5) * 2.4,
+          a = (140 + Math.random() * 260) * r;
+        return {
+          texture: e.tex,
+          x: n.x,
+          y: n.y,
+          vx: Math.cos(i) * a,
+          vy: Math.sin(i) * a,
+          gravity: e.grav * r,
+          drag: 3,
+          life: .3 + Math.random() * .3,
+          scaleFrom: (e.tex === t.disc ? .06 : e.tex === t.spark ? .18 : .4) * r,
+          scaleTo: .02 * r,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: I(e.tint),
+          blend: `add`,
+          faceVelocity: e.tex === t.streak,
+          stretch: e.tex === t.streak ? 2.2 : 1,
+          rotation: Math.random() * 6.28,
+          rotationSpeed: e.tex === t.spark ? 8 : 0,
+          depthScale: r
+        }
+      });
+      e && this.ctx.fx.particles.spawn({
+        texture: t.glow,
+        x: n.x,
+        y: n.y,
+        life: .25,
+        scaleFrom: .4 * r,
+        scaleTo: 1.1 * r,
+        alphaFrom: .6,
+        alphaTo: 0,
+        tint: Y.flash,
+        blend: `add`,
+        depthScale: r
+      })
+    }
+  },
+  Q = class {
+    caster;
+    move;
+    alcance;
+    velocidad;
+    id = b();
+    info;
+    fase = `charge`;
+    t = 0;
+    dir;
+    salida;
+    d = 0;
+    fin = null;
+    blanco = null;
+    ctx;
+    hitsAtStart;
+    lastAim;
+    released = !1;
+    constructor(e, t, n, r) {
+      this.ctx = e, this.caster = t, this.move = n, this.alcance = T(n) || 230, this.velocidad = n.velocidad ?? 760, this.dir = D(t.pos, r, l(t.direction)), this.lastAim = r, this.salida = this.salidaDesde(t.pos), this.hitsAtStart = t.hitsTaken, this.info = {
+        owner: t,
+        move: n,
+        pos: this.salida,
+        vel: {
+          x: 0,
+          z: 0
+        },
+        radio: R.radioTriangulo + R.radioOrbe
+      }, t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Shoot`, .3) || t.playHold(`Attack`, .3)
+    }
+    update(e) {
+      switch (this.t += e, this.fase) {
+        case `charge`:
+          return !this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart ? (this.fase = `done`, this.release(), this.emitirFase(`ahogo`), !0) : (this.updateCharge(e), !1);
+        case `flight`:
+          return this.updateFlight(e), !1;
+        case `burst`:
+        case `fizzle`:
+        case `done`:
+          return !0
+      }
+    }
+    destroy() {
+      this.release(), A(this.ctx).delete(this.info)
+    }
+    updateCharge(e) {
+      let t = x(this.t, 0, R.carga);
+      this.steer(e), this.salida = this.salidaDesde(this.caster.pos), t >= 1 && this.startFlight()
+    }
+    startFlight() {
+      this.fase = `flight`, this.t = 0, this.d = 0, this.caster.releaseHold(), this.release(), A(this.ctx).add(this.info), this.emitirFase(`travel`)
+    }
+    updateFlight(e) {
+      let t = ee(this.ctx, this.caster).filter(e => c(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(m),
+        r = V(this.salida, this.dir, this.d, this.velocidad, e, this.alcance, t, f.bodyRadius);
+      this.d = r.d;
+      let i = s(n(this.ctx), r.centro),
+        a = u(n(this.ctx), this.info.pos, r.centro),
+        o = i.x !== r.centro.x || i.z !== r.centro.z || a.choco;
+      this.info.pos = a.pos, this.info.vel = {
+        x: this.dir.x * this.velocidad,
+        z: this.dir.z * this.velocidad
+      }, r.choque ? this.strike(r.choque.id, r.centro) : (r.agotado || o) && (a.choco && y(`proyectilesEnMuro`), this.fizzle(a.pos))
+    }
+    strike(e, t) {
+      this.fase = `burst`, this.t = 0, this.fin = t, this.blanco = e, A(this.ctx).delete(this.info);
+      let n = te(this.ctx, this.caster, e, {
+        moveId: this.move.id,
+        poder: this.move.poder,
+        clase: this.move.clase,
+        tipo: this.move.tipo,
+        contacto: `proyectil`,
+        knockback: R.empuje
+      }, t);
+      n && n.dano > 0 && this.estadoDelGolpe(e), this.emitirFase(`golpe`, {
+        a: e,
+        en: t,
+        dano: n?.dano ?? 0
+      })
+    }
+    estadoDelGolpe(e) {
+      let t = o(R.probEstado, p(this.ctx).siguiente) ? U(1, 0, p(this.ctx).siguiente()) : null;
+      t === `quemar` ? _(this.ctx, e) : t === `paralizar` ? re(this.ctx, e) : t === `congelar` && h(this.ctx, e)
+    }
+    fizzle(e) {
+      this.fase = `fizzle`, this.t = 0, this.fin = e, A(this.ctx).delete(this.info), this.emitirFase(`disipa`, {
+        en: e
+      })
+    }
+    steer(e) {
+      let t = this.ctx.aimOf?.(this.caster) ?? this.lastAim;
+      this.lastAim = t, this.dir = M(this.dir, D(this.caster.pos, t, this.dir), R.giroMax * e), this.caster.faceTowardWorld({
+        x: this.caster.x + this.dir.x * 50,
+        z: this.caster.z + this.dir.z * 50
+      })
+    }
+    salidaDesde(e) {
+      return {
+        x: e.x + this.dir.x * R.salida,
+        z: e.z + this.dir.z * R.salida
+      }
+    }
+    emitirFase(e, t = {}) {
+      ie(this.ctx, {
+        tipo: `fase`,
+        quien: this.caster,
+        movimiento: this.move.id,
+        proceso: this.id,
+        nombre: e,
+        t: this.t,
+        ...t
+      })
+    }
+    release() {
+      this.released || (this.released = !0, j(this.caster))
+    }
+  };
+
+function $(e, t, n, r, i) {
+  let a = new Q(e, t, n, r);
+  return i?.(a), v(e).add(a), !0
+}
+var de = {
+  ...i,
+  cast: (e, t, n, r) => $(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= T(e) * .85,
+    alcanzaAire: !0
+  },
+  cast: (e, t, n, r) => $(e, t, n, r, t => e.fx.add(new ue(e, t))),
+  indicator: {
+    draw(e, {
+      caster: t,
+      move: n,
+      toCursor: r
+    }) {
+      let i = T(n),
+        a = {
+          x: t.x + r.x * R.salida,
+          z: t.z + r.z * R.salida
+        },
+        o = F(R.radioOrbe);
+      e.lane(N(a, r, i, z(0, i) + o, o, 1)), e.feetRing(t, r)
+    },
+    wouldHit: e => P(e, `proyectil`).some(t => W(e.caster.pos, e.toCursor, T(e.move), t.radioDeGolpe, t.pos))
+  }
+};
+export {
+  de as
+  default
+};

@@ -1,10 +1,69 @@
-import{ja as e}from"regiones-Cx0SmwiM.js";import{a as t,c as n,l as r,o as i,vt as a}from"curvas-BnplgdOw.js";import{o,t as s,u as c}from"textures-wxjVGPkd.js";import{a as l,c as u,l as d,n as f,o as p,r as m,s as h}from"fireTorpedo-Clm3rlOE.js";import{a as g}from"crabhammerShapes-6AT_6IW7.js";import{i as _}from"chargeShared-aibJOA0I.js";import{a as v,i as y,o as b}from"idaYVuelta-DmJ-FBzX.js";import{t as x}from"splashCrown-B_nsPnpf.js";var S=`
+import {
+  ja as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  a as t,
+  c as n,
+  l as r,
+  o as i,
+  vt as a
+} from "curvas-BnplgdOw.js";
+import {
+  o,
+  t as s,
+  u as c
+} from "textures-wxjVGPkd.js";
+import {
+  a as l,
+  c as u,
+  l as d,
+  n as f,
+  o as p,
+  r as m,
+  s as h
+} from "fireTorpedo-Clm3rlOE.js";
+import {
+  a as g
+} from "crabhammerShapes-6AT_6IW7.js";
+import {
+  i as _
+} from "chargeShared-aibJOA0I.js";
+import {
+  a as v,
+  i as y,
+  o as b
+} from "idaYVuelta-DmJ-FBzX.js";
+import {
+  t as x
+} from "splashCrown-B_nsPnpf.js";
+var S = `
 const vec3 DEEP  = vec3(0.05, 0.25, 0.52);
 const vec3 WATER = vec3(0.20, 0.56, 0.90);
 const vec3 FOAM  = vec3(0.90, 0.96, 1.00);
 const vec3 SKY   = vec3(0.80, 0.91, 1.00);
 ${o}
-`,C=2.4;function w(e){return 1.08+1.3199999999999998*(Number.isFinite(e)?Math.max(0,Math.min(1,e)):0)}function T(e){let t=Math.hypot(e.axisX,e.axisY)||1,n=e.axisX/t,r=e.axisY/t,i=Math.max(.3,Math.min(1,e.foreshorten)),a=-(m(e.tail,e.stretch)+f.cola),o=w(e.stretch)+f.nariz,s=f.ancho,c=(t,a)=>[e.cx+n*t*e.radius*i-r*a*e.radius,e.cy+r*t*e.radius*i+n*a*e.radius];return{positions:new Float32Array([...c(a,-s),...c(o,-s),...c(o,s),...c(a,s)]),uvs:new Float32Array([a,-s,o,-s,o,s,a,s])}}var E=`${p}
+`,
+  C = 2.4;
+
+function w(e) {
+  return 1.08 + 1.3199999999999998 * (Number.isFinite(e) ? Math.max(0, Math.min(1, e)) : 0)
+}
+
+function T(e) {
+  let t = Math.hypot(e.axisX, e.axisY) || 1,
+    n = e.axisX / t,
+    r = e.axisY / t,
+    i = Math.max(.3, Math.min(1, e.foreshorten)),
+    a = -(m(e.tail, e.stretch) + f.cola),
+    o = w(e.stretch) + f.nariz,
+    s = f.ancho,
+    c = (t, a) => [e.cx + n * t * e.radius * i - r * a * e.radius, e.cy + r * t * e.radius * i + n * a * e.radius];
+  return {
+    positions: new Float32Array([...c(a, -s), ...c(o, -s), ...c(o, s), ...c(a, s)]),
+    uvs: new Float32Array([a, -s, o, -s, o, s, a, s])
+  }
+}
+var E = `${p}
 ${c}
 ${S}
 
@@ -86,7 +145,13 @@ void main() {
   a = clamp(a, 0.0, 0.95) * uAlpha;
   finalColor = vec4(min(col, vec3(1.0)) * a, a) * uColor;
 }
-`,D=class extends l{constructor(e=Math.random()*50){super(E,`water-comet`,T,e)}},O=`${h}
+`,
+  D = class extends l {
+    constructor(e = Math.random() * 50) {
+      super(E, `water-comet`, T, e)
+    }
+  },
+  O = `${h}
 ${c}
 ${S}
 
@@ -127,4 +192,399 @@ void main() {
   float a = m * (0.62 + 0.3 * foam) * (1.0 - f * f) * uAlpha;
   finalColor = vec4(min(col, vec3(1.0)) * a, a * 0.9) * uColor;
 }
-`,k=class extends u{constructor(e,t=Math.random()*50){super(e,O,`water-trail`,t)}},A={deep:2060226,water:4169704,sheet:8374527,foam:15399167,mist:13231871,flash:14677247},j={radiusOfFrame:.56,tailMin:1,tailMax:3.2,tailGrowth:60,stretchIn:.06,trailLife:.8,trailHalf:22,floorHalf:30,fade:.18,splash:22,viraje:.66},M={aire:j.trailHalf,piso:j.floorHalf,vida:j.trailLife,vidaPiso:j.trailLife*1.6},N={gather:80,spray:150,drops:26},P=class{ctx;regla;tam;estelas;caster;comet=new D;trail=new k(!1);floorTrail=new k(!0);crownBack=new x(-1);crownFront=new x(1);samples=[];acc={gather:0,spray:0,drops:0};pendientes=[];soltarOyente;time=0;outStart=-1;stretch=0;fadeFrom=-1;splash=null;ahogado=!1;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,this.tam=t.move.id===`flip-turn`?j.viraje:1,this.estelas={...M,aire:M.aire*this.tam,piso:M.piso*this.tam};let n=this.caster.container.parent??e.fx.world;e.fx.floor.addChild(this.floorTrail.mesh),e.fx.behind.addChild(this.trail.mesh),n.addChild(this.crownBack.mesh,this.crownFront.mesh),e.fx.world.addChild(this.comet.mesh),this.soltarOyente=a(e).escuchar(e=>{e.tipo===`fase`&&e.proceso===t.id&&this.pendientes.push({nombre:e.nombre,a:e.a})})}update(e){this.time+=e;let a=this.regla.fase;(a===`out`||a===`stop`||a===`back`)&&this.caster.isAlive&&this.caster.applyProjection(this.ctx.fx.camX);for(let e of this.pendientes.splice(0))this.alFase(e.nombre,e.a);if(this.ahogado)return!0;switch(a){case`charge`:{let n=r(this.regla.tFase,0,this.regla.perfil.aviso);this.stretch=.3*i(n),this.drawComet(.55+.45*t(n,1.8),Math.min(1,n*2.5)),this.emitGather(e);break}case`out`:{let t=i(r(this.time-this.outStart,0,j.stretchIn));this.stretch=n(.3,1,t),this.pushSample(),this.drawComet(1,1),this.emitPath(e);break}case`stop`:this.drawComet(1,1);break;case`back`:this.pushSample(),this.drawComet(1,1),this.emitPath(e);break;case`recover`:case`linger`:this.drawCometFade()}return this.drawTrail(),this.drawSplash(),a===`linger`&&this.soltarOyente(),a===`linger`&&this.isFaded()}destroy(){this.soltarOyente(),this.comet.destroy(),this.trail.destroy(),this.floorTrail.destroy(),this.crownBack.destroy(),this.crownFront.destroy()}alFase(e,t){switch(e){case`ahogo`:this.comet.hide(),this.ahogado=!0;break;case`out`:this.outStart=this.time,this.splash={at:this.regla.origen,start:this.time,size:.8},this.emitLaunch();break;case`golpe`:if(!t)break;this.pushSample(),this.ctx.fx.shake(this.regla.perfil.vuelta?6:7,.22),this.ctx.fx.flash(A.flash,.1,.1),this.emitImpact(t);break;case`fallo`:this.pushSample();break;case`aterriza`:this.pushSample(),this.splash={at:this.caster.pos,start:this.time,size:.7},this.emitLaunch();break;case`recover`:this.fadeFrom=this.time}}isFaded(){let e=this.samples[this.samples.length-1],t=!e||this.time-e.t>=j.trailLife,n=this.fadeFrom>=0&&this.time-this.fadeFrom>=j.fade,r=!this.splash||g(this.time-this.splash.start).alpha<=0;return t&&n&&r}pushSample(){y(this.samples,this.caster,this.ctx.fx.camX,this.time)}groundScale(){return v(this.caster,this.ctx.fx.camX)}screenAxis(e){return b(this.caster,this.ctx.fx.camX,e)}bodyRadiusOnScreen(){return _(this.caster,j.radiusOfFrame*this.tam)}drawComet(e,t){if(!this.caster.isAlive){this.comet.hide();return}let r=this.caster.spriteScreenCenter,i=this.screenAxis(this.regla.heading),a=this.bodyRadiusOnScreen()*e,o=this.regla.fase===`back`?60+this.regla.tFase*300:this.regla.recorrido,s=n(j.tailMin,j.tailMax,Math.min(1,o/j.tailGrowth));this.comet.draw({cx:r.x+i.x*a*.1*this.stretch,cy:r.y-a*.15,axisX:i.x,axisY:i.y,radius:a,foreshorten:i.foreshorten,tail:s,stretch:this.stretch,time:this.time,alpha:t})}drawCometFade(){if(this.fadeFrom<0)return;let e=r(this.time,this.fadeFrom,this.fadeFrom+j.fade);e>=1||!this.caster.isAlive?this.comet.hide():(this.stretch=Math.min(this.stretch,1-e),this.drawComet(1+.3*e,(1-e)*(1-e)))}drawTrail(){d(this.trail,this.floorTrail,this.samples,this.ctx.fx.camX,this.time,this.estelas)}drawSplash(){let t=this.splash;if(!t)return;let n=g(this.time-t.start);if(n.alpha<=0){this.crownBack.hide(),this.crownFront.hide();return}let r=this.ctx.fx.camX,i=j.splash*t.size,a=e(t.at.x,t.at.z,r),o=e(t.at.x,t.at.z+i,r),s=a.scale,c={x:a.sx,y:a.sy,radius:i*n.radius*s,squash:Math.max(.2,(a.sy-o.sy)/Math.max(1,i*s)),height:i*n.height*s,flare:.42,breakup:n.breakup,time:this.time,alpha:n.alpha};this.crownBack.draw(c),this.crownFront.draw(c),this.crownBack.mesh.zIndex=-t.at.z-i*.6,this.crownFront.mesh.zIndex=-t.at.z+i*.6}emitGather(e){if(!this.caster.isAlive)return;let t=s(),n=this.groundScale(),r=this.caster.spriteScreenCenter;for(this.acc.gather+=e*N.gather;this.acc.gather>=1;){--this.acc.gather;let e=Math.random()*Math.PI*2,i=(24+Math.random()*16)*n,a=.08+Math.random()*.04;this.ctx.fx.particles.spawn({texture:t.drop,x:r.x+Math.cos(e)*i,y:r.y+Math.sin(e)*i*.8,vx:-Math.cos(e)*i/a,vy:-Math.sin(e)*i*.8/a,life:a,scaleFrom:.09*n,scaleTo:.05*n,alphaFrom:.6,alphaTo:1,tint:Math.random()<.5?A.sheet:A.foam,faceVelocity:!0,depthScale:n})}}emitLaunch(){if(!this.caster.isAlive)return;let e=s(),t=this.groundScale(),n=this.caster.feetScreenPoint,r=this.screenAxis(this.regla.heading);this.ctx.fx.particles.burst(12,()=>{let i=-Math.PI/2+(Math.random()-.5)*2.4,a=(120+Math.random()*160)*t;return{texture:e.drop,x:n.x+(Math.random()-.5)*16*t,y:n.y-2*t,vx:Math.cos(i)*a-r.x*60*t,vy:Math.sin(i)*a,gravity:900*t,drag:.6,life:.35+Math.random()*.2,scaleFrom:(.05+Math.random()*.05)*t,scaleTo:.03*t,alphaFrom:1,alphaTo:.3,tint:Math.random()<.3?A.sheet:A.foam,faceVelocity:!0,depthScale:t}})}emitPath(e){if(!this.caster.isAlive)return;let t=s(),n=this.groundScale(),r=this.caster.spriteScreenCenter,i=this.screenAxis(this.regla.heading);for(this.acc.spray+=e*N.spray;this.acc.spray>=1;){--this.acc.spray;let e=(Math.random()-.5)*30*n,a=(160+Math.random()*160)*n;this.ctx.fx.particles.spawn({texture:t.streak,x:r.x-i.y*e-i.x*10*n,y:r.y+i.x*e-i.y*10*n,vx:-i.x*a,vy:-i.y*a+20*n,drag:4,life:.16+Math.random()*.1,scaleFrom:.34*n,scaleTo:.1*n,alphaFrom:.6,alphaTo:0,tint:Math.random()<.5?A.foam:A.sheet,faceVelocity:!0,stretch:2.4,depthScale:n})}for(this.acc.drops+=e*N.drops;this.acc.drops>=1;){--this.acc.drops;let e=(Math.random()-.5)*26*n,a=Math.random()*Math.PI*2,o=(30+Math.random()*70)*n;this.ctx.fx.particles.spawn({texture:t.drop,x:r.x-i.y*e,y:r.y+i.x*e,vx:Math.cos(a)*o-i.x*50*n,vy:Math.sin(a)*o-60*n,gravity:800*n,life:.3+Math.random()*.2,scaleFrom:(.06+Math.random()*.05)*n,scaleTo:.03*n,alphaFrom:.9,alphaTo:.2,tint:Math.random()<.6?A.sheet:A.foam,faceVelocity:!0,depthScale:n})}}emitImpact(e){let t=s(),r=this.caster.spriteScreenCenter,i=e.bodyScreenPoint,a=n(r.x,i.x,.6),o=n(r.y,i.y,.6),c=this.groundScale(),l=this.screenAxis(this.regla.dir),u=Math.atan2(l.y,l.x);this.ctx.fx.particles.burst(30,e=>{let n=u+(Math.random()-.5)*(e%3==0?3.4:1.8),r=(180+Math.random()*260)*c;return{texture:t.drop,x:a,y:o,vx:Math.cos(n)*r,vy:Math.sin(n)*r*.7-120*c,gravity:900*c,drag:.8,life:.45+Math.random()*.3,scaleFrom:(.09+Math.random()*.08)*c,scaleTo:.04*c,alphaFrom:1,alphaTo:.25,tint:e%4==0?A.foam:e%2?A.water:A.sheet,faceVelocity:!0,depthScale:c}}),this.ctx.fx.particles.burst(14,e=>{let n=u+(e/13-.5)*2.2+(Math.random()-.5)*.2,r=(300+Math.random()*160)*c;return{texture:t.streak,x:a-l.x*6*c,y:o-l.y*6*c,vx:Math.cos(n)*r,vy:Math.sin(n)*r*.7,drag:5,life:.24+Math.random()*.08,scaleFrom:.5*c,scaleTo:.16*c,alphaFrom:.75,alphaTo:0,tint:A.foam,faceVelocity:!0,stretch:2.4,depthScale:c}}),this.ctx.fx.smoke.burst(10,e=>{let n=u+(e/9-.5)*2+(Math.random()-.5)*.3,r=(90+Math.random()*90)*c;return{texture:t.puff,x:a,y:o,vx:Math.cos(n)*r,vy:Math.sin(n)*r*.6-14*c,drag:2.6,life:.45+Math.random()*.25,scaleFrom:.2*c,scaleTo:.6*c,alphaFrom:.6,alphaTo:0,tint:e%2?A.mist:A.foam,rotation:Math.random()*6.28,rotationSpeed:(Math.random()-.5)*2,depthScale:c}})}};export{P as t};
+`,
+  k = class extends u {
+    constructor(e, t = Math.random() * 50) {
+      super(e, O, `water-trail`, t)
+    }
+  },
+  A = {
+    deep: 2060226,
+    water: 4169704,
+    sheet: 8374527,
+    foam: 15399167,
+    mist: 13231871,
+    flash: 14677247
+  },
+  j = {
+    radiusOfFrame: .56,
+    tailMin: 1,
+    tailMax: 3.2,
+    tailGrowth: 60,
+    stretchIn: .06,
+    trailLife: .8,
+    trailHalf: 22,
+    floorHalf: 30,
+    fade: .18,
+    splash: 22,
+    viraje: .66
+  },
+  M = {
+    aire: j.trailHalf,
+    piso: j.floorHalf,
+    vida: j.trailLife,
+    vidaPiso: j.trailLife * 1.6
+  },
+  N = {
+    gather: 80,
+    spray: 150,
+    drops: 26
+  },
+  P = class {
+    ctx;
+    regla;
+    tam;
+    estelas;
+    caster;
+    comet = new D;
+    trail = new k(!1);
+    floorTrail = new k(!0);
+    crownBack = new x(-1);
+    crownFront = new x(1);
+    samples = [];
+    acc = {
+      gather: 0,
+      spray: 0,
+      drops: 0
+    };
+    pendientes = [];
+    soltarOyente;
+    time = 0;
+    outStart = -1;
+    stretch = 0;
+    fadeFrom = -1;
+    splash = null;
+    ahogado = !1;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, this.tam = t.move.id === `flip-turn` ? j.viraje : 1, this.estelas = {
+        ...M,
+        aire: M.aire * this.tam,
+        piso: M.piso * this.tam
+      };
+      let n = this.caster.container.parent ?? e.fx.world;
+      e.fx.floor.addChild(this.floorTrail.mesh), e.fx.behind.addChild(this.trail.mesh), n.addChild(this.crownBack.mesh, this.crownFront.mesh), e.fx.world.addChild(this.comet.mesh), this.soltarOyente = a(e).escuchar(e => {
+        e.tipo === `fase` && e.proceso === t.id && this.pendientes.push({
+          nombre: e.nombre,
+          a: e.a
+        })
+      })
+    }
+    update(e) {
+      this.time += e;
+      let a = this.regla.fase;
+      (a === `out` || a === `stop` || a === `back`) && this.caster.isAlive && this.caster.applyProjection(this.ctx.fx.camX);
+      for (let e of this.pendientes.splice(0)) this.alFase(e.nombre, e.a);
+      if (this.ahogado) return !0;
+      switch (a) {
+        case `charge`: {
+          let n = r(this.regla.tFase, 0, this.regla.perfil.aviso);
+          this.stretch = .3 * i(n), this.drawComet(.55 + .45 * t(n, 1.8), Math.min(1, n * 2.5)), this.emitGather(e);
+          break
+        }
+        case `out`: {
+          let t = i(r(this.time - this.outStart, 0, j.stretchIn));
+          this.stretch = n(.3, 1, t), this.pushSample(), this.drawComet(1, 1), this.emitPath(e);
+          break
+        }
+        case `stop`:
+          this.drawComet(1, 1);
+          break;
+        case `back`:
+          this.pushSample(), this.drawComet(1, 1), this.emitPath(e);
+          break;
+        case `recover`:
+        case `linger`:
+          this.drawCometFade()
+      }
+      return this.drawTrail(), this.drawSplash(), a === `linger` && this.soltarOyente(), a === `linger` && this.isFaded()
+    }
+    destroy() {
+      this.soltarOyente(), this.comet.destroy(), this.trail.destroy(), this.floorTrail.destroy(), this.crownBack.destroy(), this.crownFront.destroy()
+    }
+    alFase(e, t) {
+      switch (e) {
+        case `ahogo`:
+          this.comet.hide(), this.ahogado = !0;
+          break;
+        case `out`:
+          this.outStart = this.time, this.splash = {
+            at: this.regla.origen,
+            start: this.time,
+            size: .8
+          }, this.emitLaunch();
+          break;
+        case `golpe`:
+          if (!t) break;
+          this.pushSample(), this.ctx.fx.shake(this.regla.perfil.vuelta ? 6 : 7, .22), this.ctx.fx.flash(A.flash, .1, .1), this.emitImpact(t);
+          break;
+        case `fallo`:
+          this.pushSample();
+          break;
+        case `aterriza`:
+          this.pushSample(), this.splash = {
+            at: this.caster.pos,
+            start: this.time,
+            size: .7
+          }, this.emitLaunch();
+          break;
+        case `recover`:
+          this.fadeFrom = this.time
+      }
+    }
+    isFaded() {
+      let e = this.samples[this.samples.length - 1],
+        t = !e || this.time - e.t >= j.trailLife,
+        n = this.fadeFrom >= 0 && this.time - this.fadeFrom >= j.fade,
+        r = !this.splash || g(this.time - this.splash.start).alpha <= 0;
+      return t && n && r
+    }
+    pushSample() {
+      y(this.samples, this.caster, this.ctx.fx.camX, this.time)
+    }
+    groundScale() {
+      return v(this.caster, this.ctx.fx.camX)
+    }
+    screenAxis(e) {
+      return b(this.caster, this.ctx.fx.camX, e)
+    }
+    bodyRadiusOnScreen() {
+      return _(this.caster, j.radiusOfFrame * this.tam)
+    }
+    drawComet(e, t) {
+      if (!this.caster.isAlive) {
+        this.comet.hide();
+        return
+      }
+      let r = this.caster.spriteScreenCenter,
+        i = this.screenAxis(this.regla.heading),
+        a = this.bodyRadiusOnScreen() * e,
+        o = this.regla.fase === `back` ? 60 + this.regla.tFase * 300 : this.regla.recorrido,
+        s = n(j.tailMin, j.tailMax, Math.min(1, o / j.tailGrowth));
+      this.comet.draw({
+        cx: r.x + i.x * a * .1 * this.stretch,
+        cy: r.y - a * .15,
+        axisX: i.x,
+        axisY: i.y,
+        radius: a,
+        foreshorten: i.foreshorten,
+        tail: s,
+        stretch: this.stretch,
+        time: this.time,
+        alpha: t
+      })
+    }
+    drawCometFade() {
+      if (this.fadeFrom < 0) return;
+      let e = r(this.time, this.fadeFrom, this.fadeFrom + j.fade);
+      e >= 1 || !this.caster.isAlive ? this.comet.hide() : (this.stretch = Math.min(this.stretch, 1 - e), this.drawComet(1 + .3 * e, (1 - e) * (1 - e)))
+    }
+    drawTrail() {
+      d(this.trail, this.floorTrail, this.samples, this.ctx.fx.camX, this.time, this.estelas)
+    }
+    drawSplash() {
+      let t = this.splash;
+      if (!t) return;
+      let n = g(this.time - t.start);
+      if (n.alpha <= 0) {
+        this.crownBack.hide(), this.crownFront.hide();
+        return
+      }
+      let r = this.ctx.fx.camX,
+        i = j.splash * t.size,
+        a = e(t.at.x, t.at.z, r),
+        o = e(t.at.x, t.at.z + i, r),
+        s = a.scale,
+        c = {
+          x: a.sx,
+          y: a.sy,
+          radius: i * n.radius * s,
+          squash: Math.max(.2, (a.sy - o.sy) / Math.max(1, i * s)),
+          height: i * n.height * s,
+          flare: .42,
+          breakup: n.breakup,
+          time: this.time,
+          alpha: n.alpha
+        };
+      this.crownBack.draw(c), this.crownFront.draw(c), this.crownBack.mesh.zIndex = -t.at.z - i * .6, this.crownFront.mesh.zIndex = -t.at.z + i * .6
+    }
+    emitGather(e) {
+      if (!this.caster.isAlive) return;
+      let t = s(),
+        n = this.groundScale(),
+        r = this.caster.spriteScreenCenter;
+      for (this.acc.gather += e * N.gather; this.acc.gather >= 1;) {
+        --this.acc.gather;
+        let e = Math.random() * Math.PI * 2,
+          i = (24 + Math.random() * 16) * n,
+          a = .08 + Math.random() * .04;
+        this.ctx.fx.particles.spawn({
+          texture: t.drop,
+          x: r.x + Math.cos(e) * i,
+          y: r.y + Math.sin(e) * i * .8,
+          vx: -Math.cos(e) * i / a,
+          vy: -Math.sin(e) * i * .8 / a,
+          life: a,
+          scaleFrom: .09 * n,
+          scaleTo: .05 * n,
+          alphaFrom: .6,
+          alphaTo: 1,
+          tint: Math.random() < .5 ? A.sheet : A.foam,
+          faceVelocity: !0,
+          depthScale: n
+        })
+      }
+    }
+    emitLaunch() {
+      if (!this.caster.isAlive) return;
+      let e = s(),
+        t = this.groundScale(),
+        n = this.caster.feetScreenPoint,
+        r = this.screenAxis(this.regla.heading);
+      this.ctx.fx.particles.burst(12, () => {
+        let i = -Math.PI / 2 + (Math.random() - .5) * 2.4,
+          a = (120 + Math.random() * 160) * t;
+        return {
+          texture: e.drop,
+          x: n.x + (Math.random() - .5) * 16 * t,
+          y: n.y - 2 * t,
+          vx: Math.cos(i) * a - r.x * 60 * t,
+          vy: Math.sin(i) * a,
+          gravity: 900 * t,
+          drag: .6,
+          life: .35 + Math.random() * .2,
+          scaleFrom: (.05 + Math.random() * .05) * t,
+          scaleTo: .03 * t,
+          alphaFrom: 1,
+          alphaTo: .3,
+          tint: Math.random() < .3 ? A.sheet : A.foam,
+          faceVelocity: !0,
+          depthScale: t
+        }
+      })
+    }
+    emitPath(e) {
+      if (!this.caster.isAlive) return;
+      let t = s(),
+        n = this.groundScale(),
+        r = this.caster.spriteScreenCenter,
+        i = this.screenAxis(this.regla.heading);
+      for (this.acc.spray += e * N.spray; this.acc.spray >= 1;) {
+        --this.acc.spray;
+        let e = (Math.random() - .5) * 30 * n,
+          a = (160 + Math.random() * 160) * n;
+        this.ctx.fx.particles.spawn({
+          texture: t.streak,
+          x: r.x - i.y * e - i.x * 10 * n,
+          y: r.y + i.x * e - i.y * 10 * n,
+          vx: -i.x * a,
+          vy: -i.y * a + 20 * n,
+          drag: 4,
+          life: .16 + Math.random() * .1,
+          scaleFrom: .34 * n,
+          scaleTo: .1 * n,
+          alphaFrom: .6,
+          alphaTo: 0,
+          tint: Math.random() < .5 ? A.foam : A.sheet,
+          faceVelocity: !0,
+          stretch: 2.4,
+          depthScale: n
+        })
+      }
+      for (this.acc.drops += e * N.drops; this.acc.drops >= 1;) {
+        --this.acc.drops;
+        let e = (Math.random() - .5) * 26 * n,
+          a = Math.random() * Math.PI * 2,
+          o = (30 + Math.random() * 70) * n;
+        this.ctx.fx.particles.spawn({
+          texture: t.drop,
+          x: r.x - i.y * e,
+          y: r.y + i.x * e,
+          vx: Math.cos(a) * o - i.x * 50 * n,
+          vy: Math.sin(a) * o - 60 * n,
+          gravity: 800 * n,
+          life: .3 + Math.random() * .2,
+          scaleFrom: (.06 + Math.random() * .05) * n,
+          scaleTo: .03 * n,
+          alphaFrom: .9,
+          alphaTo: .2,
+          tint: Math.random() < .6 ? A.sheet : A.foam,
+          faceVelocity: !0,
+          depthScale: n
+        })
+      }
+    }
+    emitImpact(e) {
+      let t = s(),
+        r = this.caster.spriteScreenCenter,
+        i = e.bodyScreenPoint,
+        a = n(r.x, i.x, .6),
+        o = n(r.y, i.y, .6),
+        c = this.groundScale(),
+        l = this.screenAxis(this.regla.dir),
+        u = Math.atan2(l.y, l.x);
+      this.ctx.fx.particles.burst(30, e => {
+        let n = u + (Math.random() - .5) * (e % 3 == 0 ? 3.4 : 1.8),
+          r = (180 + Math.random() * 260) * c;
+        return {
+          texture: t.drop,
+          x: a,
+          y: o,
+          vx: Math.cos(n) * r,
+          vy: Math.sin(n) * r * .7 - 120 * c,
+          gravity: 900 * c,
+          drag: .8,
+          life: .45 + Math.random() * .3,
+          scaleFrom: (.09 + Math.random() * .08) * c,
+          scaleTo: .04 * c,
+          alphaFrom: 1,
+          alphaTo: .25,
+          tint: e % 4 == 0 ? A.foam : e % 2 ? A.water : A.sheet,
+          faceVelocity: !0,
+          depthScale: c
+        }
+      }), this.ctx.fx.particles.burst(14, e => {
+        let n = u + (e / 13 - .5) * 2.2 + (Math.random() - .5) * .2,
+          r = (300 + Math.random() * 160) * c;
+        return {
+          texture: t.streak,
+          x: a - l.x * 6 * c,
+          y: o - l.y * 6 * c,
+          vx: Math.cos(n) * r,
+          vy: Math.sin(n) * r * .7,
+          drag: 5,
+          life: .24 + Math.random() * .08,
+          scaleFrom: .5 * c,
+          scaleTo: .16 * c,
+          alphaFrom: .75,
+          alphaTo: 0,
+          tint: A.foam,
+          faceVelocity: !0,
+          stretch: 2.4,
+          depthScale: c
+        }
+      }), this.ctx.fx.smoke.burst(10, e => {
+        let n = u + (e / 9 - .5) * 2 + (Math.random() - .5) * .3,
+          r = (90 + Math.random() * 90) * c;
+        return {
+          texture: t.puff,
+          x: a,
+          y: o,
+          vx: Math.cos(n) * r,
+          vy: Math.sin(n) * r * .6 - 14 * c,
+          drag: 2.6,
+          life: .45 + Math.random() * .25,
+          scaleFrom: .2 * c,
+          scaleTo: .6 * c,
+          alphaFrom: .6,
+          alphaTo: 0,
+          tint: e % 2 ? A.mist : A.foam,
+          rotation: Math.random() * 6.28,
+          rotationSpeed: (Math.random() - .5) * 2,
+          depthScale: c
+        }
+      })
+    }
+  };
+export {
+  P as t
+};

@@ -1,4 +1,139 @@
-import{ja as e}from"regiones-Cx0SmwiM.js";import"curvas-BnplgdOw.js";import{_ as t,r as n,u as r}from"textures-wxjVGPkd.js";import{t as i}from"easing-DXhG7q08.js";import{n as a}from"shaderMesh-IfYWiGQI.js";import{t as o}from"stripIndices-DGnaN6Nm.js";import{r as s}from"flameStream-DXvb-5K5.js";function c(e,t=48){let n=e[0];if(!n)return[];let r=[0];for(let t=1;t<e.length;t++){let n=e[t-1],i=e[t];r.push(r[t-1]+Math.hypot(i.p.x-n.p.x,i.p.z-n.p.z))}let i=r[r.length-1],a=[],o=1;for(let s=0;s<=t;s++){if(i<=1e-9||e.length<2){let r=e[e.length-1];a.push({p:n.p,t:n.t+(r.t-n.t)*s/t,h:n.h});continue}let c=i*s/t;for(;o<e.length-1&&r[o]<c;)o++;let l=e[o-1],u=e[o],d=r[o-1],f=r[o],p=f-d>1e-9?Math.min(1,Math.max(0,(c-d)/(f-d))):1;a.push({p:{x:l.p.x+(u.p.x-l.p.x)*p,z:l.p.z+(u.p.z-l.p.z)*p},t:l.t+(u.t-l.t)*p,h:l.h+(u.h-l.h)*p})}return a}var l=2,u=3,d=.85;function f(e,t){let n=e[Math.max(0,t-u)],r=e[t],i=e[Math.min(e.length-1,t+u)];if(!n||!r||!i||n===r||r===i)return 1/0;let a=Math.hypot(r.x-n.x,r.y-n.y),o=Math.hypot(i.x-r.x,i.y-r.y),s=Math.hypot(n.x-i.x,n.y-i.y),c=Math.abs((r.x-n.x)*(i.y-n.y)-(r.y-n.y)*(i.x-n.x));return c<1e-9?1/0:a*o*s/(2*c)}function p(t){let n=t.puntos.length,r=new Float32Array(n*4),i=new Float32Array(n*4),a=1+t.ext,o=t.medioAncho*(1+t.ext);if(t.piso){let s=t.puntos.map(e=>({x:e.p.x,y:e.p.z}));for(let c=0;c<n;c++){let u=t.puntos[c],p=t.puntos[Math.max(0,c-l)]??u,m=t.puntos[Math.min(n-1,c+l)]??u,h=m.p.x-p.p.x,g=m.p.z-p.p.z,_=Math.hypot(h,g),v=_>1e-9?{x:-g/_,z:h/_}:{x:0,z:1},y=Math.min(o,f(s,c)*d),b=e(u.p.x-v.x*y,u.p.z-v.z*y,t.camX),x=e(u.p.x+v.x*y,u.p.z+v.z*y,t.camX);r.set([b.sx,b.sy,x.sx,x.sy],c*4),i.set([u.t,-a,u.t,a],c*4)}return{positions:r,uvs:i}}let s=t.puntos.map(n=>{let r=e(n.p.x,n.p.z,t.camX);return{x:r.sx,y:r.sy-n.h*r.scale,hw:o*r.scale,t:n.t}});return s.forEach((e,t)=>{let o=s[Math.max(0,t-l)]??e,c=s[Math.min(n-1,t+l)]??e,u=Math.min(e.hw,f(s,t)*d),p=c.x-o.x,m=c.y-o.y,h=Math.hypot(p,m);h<1e-6?(p=1,m=0):(p/=h,m/=h),r.set([e.x+m*u,e.y-p*u,e.x-m*u,e.y+p*u],t*4),i.set([e.t,-a,e.t,a],t*4)}),{positions:r,uvs:i}}var m=`#version 300 es
+import {
+  ja as e
+} from "regiones-Cx0SmwiM.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as t,
+  r as n,
+  u as r
+} from "textures-wxjVGPkd.js";
+import {
+  t as i
+} from "easing-DXhG7q08.js";
+import {
+  n as a
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  t as o
+} from "stripIndices-DGnaN6Nm.js";
+import {
+  r as s
+} from "flameStream-DXvb-5K5.js";
+
+function c(e, t = 48) {
+  let n = e[0];
+  if (!n) return [];
+  let r = [0];
+  for (let t = 1; t < e.length; t++) {
+    let n = e[t - 1],
+      i = e[t];
+    r.push(r[t - 1] + Math.hypot(i.p.x - n.p.x, i.p.z - n.p.z))
+  }
+  let i = r[r.length - 1],
+    a = [],
+    o = 1;
+  for (let s = 0; s <= t; s++) {
+    if (i <= 1e-9 || e.length < 2) {
+      let r = e[e.length - 1];
+      a.push({
+        p: n.p,
+        t: n.t + (r.t - n.t) * s / t,
+        h: n.h
+      });
+      continue
+    }
+    let c = i * s / t;
+    for (; o < e.length - 1 && r[o] < c;) o++;
+    let l = e[o - 1],
+      u = e[o],
+      d = r[o - 1],
+      f = r[o],
+      p = f - d > 1e-9 ? Math.min(1, Math.max(0, (c - d) / (f - d))) : 1;
+    a.push({
+      p: {
+        x: l.p.x + (u.p.x - l.p.x) * p,
+        z: l.p.z + (u.p.z - l.p.z) * p
+      },
+      t: l.t + (u.t - l.t) * p,
+      h: l.h + (u.h - l.h) * p
+    })
+  }
+  return a
+}
+var l = 2,
+  u = 3,
+  d = .85;
+
+function f(e, t) {
+  let n = e[Math.max(0, t - u)],
+    r = e[t],
+    i = e[Math.min(e.length - 1, t + u)];
+  if (!n || !r || !i || n === r || r === i) return 1 / 0;
+  let a = Math.hypot(r.x - n.x, r.y - n.y),
+    o = Math.hypot(i.x - r.x, i.y - r.y),
+    s = Math.hypot(n.x - i.x, n.y - i.y),
+    c = Math.abs((r.x - n.x) * (i.y - n.y) - (r.y - n.y) * (i.x - n.x));
+  return c < 1e-9 ? 1 / 0 : a * o * s / (2 * c)
+}
+
+function p(t) {
+  let n = t.puntos.length,
+    r = new Float32Array(n * 4),
+    i = new Float32Array(n * 4),
+    a = 1 + t.ext,
+    o = t.medioAncho * (1 + t.ext);
+  if (t.piso) {
+    let s = t.puntos.map(e => ({
+      x: e.p.x,
+      y: e.p.z
+    }));
+    for (let c = 0; c < n; c++) {
+      let u = t.puntos[c],
+        p = t.puntos[Math.max(0, c - l)] ?? u,
+        m = t.puntos[Math.min(n - 1, c + l)] ?? u,
+        h = m.p.x - p.p.x,
+        g = m.p.z - p.p.z,
+        _ = Math.hypot(h, g),
+        v = _ > 1e-9 ? {
+          x: -g / _,
+          z: h / _
+        } : {
+          x: 0,
+          z: 1
+        },
+        y = Math.min(o, f(s, c) * d),
+        b = e(u.p.x - v.x * y, u.p.z - v.z * y, t.camX),
+        x = e(u.p.x + v.x * y, u.p.z + v.z * y, t.camX);
+      r.set([b.sx, b.sy, x.sx, x.sy], c * 4), i.set([u.t, -a, u.t, a], c * 4)
+    }
+    return {
+      positions: r,
+      uvs: i
+    }
+  }
+  let s = t.puntos.map(n => {
+    let r = e(n.p.x, n.p.z, t.camX);
+    return {
+      x: r.sx,
+      y: r.sy - n.h * r.scale,
+      hw: o * r.scale,
+      t: n.t
+    }
+  });
+  return s.forEach((e, t) => {
+    let o = s[Math.max(0, t - l)] ?? e,
+      c = s[Math.min(n - 1, t + l)] ?? e,
+      u = Math.min(e.hw, f(s, t) * d),
+      p = c.x - o.x,
+      m = c.y - o.y,
+      h = Math.hypot(p, m);
+    h < 1e-6 ? (p = 1, m = 0) : (p /= h, m /= h), r.set([e.x + m * u, e.y - p * u, e.x - m * u, e.y + p * u], t * 4), i.set([e.t, -a, e.t, a], t * 4)
+  }), {
+    positions: r,
+    uvs: i
+  }
+}
+var m = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -8,7 +143,64 @@ uniform float uStretch;
 uniform float uSeed;
 uniform float uAlpha;
 uniform vec4 uColor;
-`,h=[0,1,2,0,2,3],g=class extends a{quadOf;constructor(e,n,r,i){let a=r({cx:0,cy:0,axisX:1,axisY:0,radius:1,foreshorten:1,tail:1,stretch:0}),o=new t({positions:a.positions,uvs:a.uvs,indices:new Uint32Array(h)});super(o,{fragment:e,name:n,uniforms:{uTime:{value:0,type:`f32`},uTail:{value:1,type:`f32`},uStretch:{value:0,type:`f32`},uSeed:{value:i,type:`f32`},uAlpha:{value:1,type:`f32`}}}),this.quadOf=r}draw(e){let t=e.alpha>0&&e.radius>0;if(this.mesh.visible=t,!t)return;let n=this.quadOf(e);this.geometry.positions=n.positions,this.geometry.uvs=n.uvs;let r=this.u;r.uTime=e.time,r.uTail=e.tail,r.uStretch=e.stretch,r.uAlpha=e.alpha}},_=.6,v=`#version 300 es
+`,
+  h = [0, 1, 2, 0, 2, 3],
+  g = class extends a {
+    quadOf;
+    constructor(e, n, r, i) {
+      let a = r({
+          cx: 0,
+          cy: 0,
+          axisX: 1,
+          axisY: 0,
+          radius: 1,
+          foreshorten: 1,
+          tail: 1,
+          stretch: 0
+        }),
+        o = new t({
+          positions: a.positions,
+          uvs: a.uvs,
+          indices: new Uint32Array(h)
+        });
+      super(o, {
+        fragment: e,
+        name: n,
+        uniforms: {
+          uTime: {
+            value: 0,
+            type: `f32`
+          },
+          uTail: {
+            value: 1,
+            type: `f32`
+          },
+          uStretch: {
+            value: 0,
+            type: `f32`
+          },
+          uSeed: {
+            value: i,
+            type: `f32`
+          },
+          uAlpha: {
+            value: 1,
+            type: `f32`
+          }
+        }
+      }), this.quadOf = r
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.radius > 0;
+      if (this.mesh.visible = t, !t) return;
+      let n = this.quadOf(e);
+      this.geometry.positions = n.positions, this.geometry.uvs = n.uvs;
+      let r = this.u;
+      r.uTime = e.time, r.uTail = e.tail, r.uStretch = e.stretch, r.uAlpha = e.alpha
+    }
+  },
+  _ = .6,
+  v = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -20,7 +212,130 @@ uniform float uSeed;
 uniform float uFloor;
 uniform float uAlpha;
 uniform vec4 uColor;
-`,y=class extends a{floor;constructor(e,n,r,i){let a=p({puntos:Array.from({length:49},(e,t)=>({p:{x:t,z:0},t,h:0})),camX:0,medioAncho:1,ext:_,piso:e}),s=new t({positions:a.positions,uvs:a.uvs,indices:o(48)});super(s,{fragment:n,name:r,uniforms:{uTime:{value:0,type:`f32`},uLife:{value:.6,type:`f32`},uBirth0:{value:0,type:`f32`},uBirth1:{value:1,type:`f32`},uSeed:{value:i,type:`f32`},uFloor:{value:+!!e,type:`f32`},uAlpha:{value:1,type:`f32`}}}),this.floor=e}draw(e,t,n,r=1){let i=e.puntos[0],a=e.puntos[e.puntos.length-1],o=e.puntos.length===49&&r>0&&i!==void 0&&a!==void 0&&t-a.t<n;if(this.mesh.visible=o,!o||!i||!a)return;let s=p({...e,ext:_,piso:this.floor});this.geometry.positions=s.positions,this.geometry.uvs=s.uvs;let c=this.u;c.uTime=t,c.uLife=n,c.uBirth0=i.t,c.uBirth1=a.t,c.uAlpha=r}};function b(e,t,n,r,i,a){if(n.length<2){e.hide(),t.hide();return}let o=c(n);e.draw({puntos:o,camX:r,medioAncho:a.aire},i,a.vida),t.draw({puntos:o,camX:r,medioAncho:a.piso},i,a.vidaPiso,.9)}var x={ancho:1.5,nariz:.4,cola:.4};function S(e){return 1.08+.14*i(e)}function C(e,t){let n=i(t);return 1.08+(Math.max(1.08,e)-1.08)*n}function w(e){let t=Math.hypot(e.axisX,e.axisY)||1,n=e.axisX/t,r=e.axisY/t,i=-r,a=n,o=Math.max(.3,Math.min(1,e.foreshorten)),s=-(C(e.tail,e.stretch)+x.cola),c=S(e.stretch)+x.nariz,l=x.ancho,u=(t,s)=>[e.cx+n*t*e.radius*o+i*s*e.radius,e.cy+r*t*e.radius*o+a*s*e.radius];return{positions:new Float32Array([...u(s,-l),...u(c,-l),...u(c,l),...u(s,l)]),uvs:new Float32Array([s,-l,c,-l,c,l,s,l])}}var T=`${m}
+`,
+  y = class extends a {
+    floor;
+    constructor(e, n, r, i) {
+      let a = p({
+          puntos: Array.from({
+            length: 49
+          }, (e, t) => ({
+            p: {
+              x: t,
+              z: 0
+            },
+            t,
+            h: 0
+          })),
+          camX: 0,
+          medioAncho: 1,
+          ext: _,
+          piso: e
+        }),
+        s = new t({
+          positions: a.positions,
+          uvs: a.uvs,
+          indices: o(48)
+        });
+      super(s, {
+        fragment: n,
+        name: r,
+        uniforms: {
+          uTime: {
+            value: 0,
+            type: `f32`
+          },
+          uLife: {
+            value: .6,
+            type: `f32`
+          },
+          uBirth0: {
+            value: 0,
+            type: `f32`
+          },
+          uBirth1: {
+            value: 1,
+            type: `f32`
+          },
+          uSeed: {
+            value: i,
+            type: `f32`
+          },
+          uFloor: {
+            value: +!!e,
+            type: `f32`
+          },
+          uAlpha: {
+            value: 1,
+            type: `f32`
+          }
+        }
+      }), this.floor = e
+    }
+    draw(e, t, n, r = 1) {
+      let i = e.puntos[0],
+        a = e.puntos[e.puntos.length - 1],
+        o = e.puntos.length === 49 && r > 0 && i !== void 0 && a !== void 0 && t - a.t < n;
+      if (this.mesh.visible = o, !o || !i || !a) return;
+      let s = p({
+        ...e,
+        ext: _,
+        piso: this.floor
+      });
+      this.geometry.positions = s.positions, this.geometry.uvs = s.uvs;
+      let c = this.u;
+      c.uTime = t, c.uLife = n, c.uBirth0 = i.t, c.uBirth1 = a.t, c.uAlpha = r
+    }
+  };
+
+function b(e, t, n, r, i, a) {
+  if (n.length < 2) {
+    e.hide(), t.hide();
+    return
+  }
+  let o = c(n);
+  e.draw({
+    puntos: o,
+    camX: r,
+    medioAncho: a.aire
+  }, i, a.vida), t.draw({
+    puntos: o,
+    camX: r,
+    medioAncho: a.piso
+  }, i, a.vidaPiso, .9)
+}
+var x = {
+  ancho: 1.5,
+  nariz: .4,
+  cola: .4
+};
+
+function S(e) {
+  return 1.08 + .14 * i(e)
+}
+
+function C(e, t) {
+  let n = i(t);
+  return 1.08 + (Math.max(1.08, e) - 1.08) * n
+}
+
+function w(e) {
+  let t = Math.hypot(e.axisX, e.axisY) || 1,
+    n = e.axisX / t,
+    r = e.axisY / t,
+    i = -r,
+    a = n,
+    o = Math.max(.3, Math.min(1, e.foreshorten)),
+    s = -(C(e.tail, e.stretch) + x.cola),
+    c = S(e.stretch) + x.nariz,
+    l = x.ancho,
+    u = (t, s) => [e.cx + n * t * e.radius * o + i * s * e.radius, e.cy + r * t * e.radius * o + a * s * e.radius];
+  return {
+    positions: new Float32Array([...u(s, -l), ...u(c, -l), ...u(c, l), ...u(s, l)]),
+    uvs: new Float32Array([s, -l, c, -l, c, l, s, l])
+  }
+}
+var T = `${m}
 const vec3 RIM = vec3(0.95, 0.30, 0.80);
 const vec3 HALO = vec3(1.00, 0.45, 0.10);
 const float PI = 3.14159265;
@@ -90,4 +405,12 @@ void main() {
   vec3 rgb = col * a + HALO * halo;
   finalColor = vec4(rgb, a * 0.7) * uAlpha * uColor;
 }
-`,E=class extends g{constructor(e=Math.random()*50){super(T,`fire-torpedo`,w,e)}};export{g as a,y as c,w as i,b as l,x as n,m as o,C as r,v as s,E as t};
+`,
+  E = class extends g {
+    constructor(e = Math.random() * 50) {
+      super(T, `fire-torpedo`, w, e)
+    }
+  };
+export {
+  g as a, y as c, w as i, b as l, x as n, m as o, C as r, v as s, E as t
+};

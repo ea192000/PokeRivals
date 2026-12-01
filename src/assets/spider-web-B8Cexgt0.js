@@ -1,4 +1,32 @@
-import{Z as e}from"regiones-Cx0SmwiM.js";import{n as t,t as n,u as r}from"textures-wxjVGPkd.js";import{t as i}from"azarDeVista-fzsAg90c.js";import{n as a}from"paralysis-DouqhxQn.js";import{r as o}from"shaderMesh-IfYWiGQI.js";import{n as s,t as c}from"status-2slteVlc.js";import{n as l,t as u}from"mallasDeJohto-DAzVDVzu.js";import{t as d}from"traba-Df2qG_QJ.js";var f=`#version 300 es
+import {
+  Z as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  n as t,
+  t as n,
+  u as r
+} from "textures-wxjVGPkd.js";
+import {
+  t as i
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as a
+} from "paralysis-DouqhxQn.js";
+import {
+  r as o
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  n as s,
+  t as c
+} from "status-2slteVlc.js";
+import {
+  n as l,
+  t as u
+} from "mallasDeJohto-DAzVDVzu.js";
+import {
+  t as d
+} from "traba-Df2qG_QJ.js";
+var f = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -20,7 +48,8 @@ void main() {
   float a = hilo * smoothstep(0.0, 0.12, u) * (1.0 - smoothstep(0.96, 1.0, u)) * uPower;
   finalColor = vec4(col * a, a);
 }
-`,p=`#version 300 es
+`,
+  p = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -73,7 +102,8 @@ void main() {
   alfa *= 1.0 - smoothstep(0.9, 1.0, max(e.x, e.y));
   finalColor = vec4(c * alfa, alfa);
 }
-`,m=`#version 300 es
+`,
+  m = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -98,4 +128,136 @@ void main() {
   float al = a * 0.8 * uPower;
   finalColor = vec4(col * al, al);
 }
-`,h={radio:36,abre:.2,rasga:.45},g=.16,_=class extends s{hilo=new l(f,`telarana-hilo`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0),uTenso:o(0)});tela=new u(p,`telarana-tela`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0),uR:o(h.radio),uRasga:o(-1)},32);hebras=new l(m,`telarana-hebras`,{uTime:o(0),uSeed:o(Math.random()*30),uPower:o(0)});punta=null;acc=0;rasgando=0;constructor(e,t){super(e,t),this.host.addChild(this.hilo.mesh),this.host.addChild(this.hebras.mesh),e.fx.floor.addChild(this.tela.mesh)}destroy(){super.destroy();for(let e of[this.hilo,this.tela,this.hebras])e.destroy()}cruiseHeight(){return 14}onWindup(e,t){let n=this.mouthScreen();this.motas(e,22,n,14*(1-t)+3)}onFlight(e,t){this.punta=t,this.dibujarHilo(t,1,0),this.motas(e,16,t,3),this.ctx.fx.particles.spawn({texture:n().glow,x:t.x,y:t.y,life:.06,scaleFrom:.22*t.scale,scaleTo:.16*t.scale,alphaFrom:.85,alphaTo:.5,tint:16054510,blend:`normal`,depthScale:t.scale})}onImpact(e,t){let n=this.target;return this.punta&&this.dibujarHilo(this.punta,1-Math.min(1,t/g),1),!n||!this.affected?t>=g&&this.apagar():this.envolver(n,t,e)&&t>=g?this.apagar():!1}onFizzle(e,t){return this.punta&&this.dibujarHilo(this.punta,1-Math.min(1,t/g),.5),t>=g&&this.apagar()}envolver(e,t,n){let r=e.isAlive&&!e.isRetired,i=r?e.menores.trabaRestante:0;i<=0&&(this.rasgando+=n);let o=this.rasgando/h.rasga;if(o>=1)return!0;let s=Math.min(1,t/h.abre),c=this.tela.uniforms;if(c.uR=h.radio*(s<1?s*(1.12-.12*s):1),c.uTime=this.time,c.uPower=1,c.uRasga=i>0?-1:-.6+1.8*o,this.tela.apoyar(e.pos,h.radio*1.3,this.ctx.fx.camX),!r)return this.hebras.hide(),!1;let l=a(e),u=e.feetScreenPoint,d=l.hh*.75;this.hebras.ubicar(l.x,u.y-d,l.hw*.95,d,0,-e.z+.004);let f=this.hebras.uniforms;return f.uTime=this.time,f.uPower=Math.min(1,t/.25)*(i>0?1:1-o),!1}dibujarHilo(e,t,n){if(t<=.001){this.hilo.hide();return}let r=this.mouthScreen(),i=e.x-r.x,a=e.y-r.y,o=Math.hypot(i,a);if(o<2)return;this.hilo.ubicar((r.x+e.x)/2,(r.y+e.y)/2,o/2,4*e.scale,Math.atan2(a,i),Math.max(-this.caster.z,this.zOf(this.pos))+.003);let s=this.hilo.uniforms;s.uTime=this.time,s.uPower=t,s.uTenso=n}motas(e,t,r,a){this.acc+=e*t;let o=n();for(;this.acc>=1;){--this.acc;let e=i(0,Math.PI*2);this.ctx.fx.particles.spawn({texture:o.spark,x:r.x+Math.cos(e)*a*r.scale,y:r.y+Math.sin(e)*a*r.scale,vx:-Math.cos(e)*30*r.scale,vy:-Math.sin(e)*30*r.scale,drag:3,life:i(.25,.4),scaleFrom:.1*r.scale,scaleTo:.02*r.scale,alphaFrom:.9,alphaTo:0,tint:i(0,1)<.7?15922924:13167754,blend:`normal`,depthScale:r.scale})}}apagar(){for(let e of[this.hilo,this.tela,this.hebras])e.hide();return!0}},v={...e,...d(`spider-web`),...c(_,`spider-web`)};export{v as default};
+`,
+  h = {
+    radio: 36,
+    abre: .2,
+    rasga: .45
+  },
+  g = .16,
+  _ = class extends s {
+    hilo = new l(f, `telarana-hilo`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0),
+      uTenso: o(0)
+    });
+    tela = new u(p, `telarana-tela`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0),
+      uR: o(h.radio),
+      uRasga: o(-1)
+    }, 32);
+    hebras = new l(m, `telarana-hebras`, {
+      uTime: o(0),
+      uSeed: o(Math.random() * 30),
+      uPower: o(0)
+    });
+    punta = null;
+    acc = 0;
+    rasgando = 0;
+    constructor(e, t) {
+      super(e, t), this.host.addChild(this.hilo.mesh), this.host.addChild(this.hebras.mesh), e.fx.floor.addChild(this.tela.mesh)
+    }
+    destroy() {
+      super.destroy();
+      for (let e of [this.hilo, this.tela, this.hebras]) e.destroy()
+    }
+    cruiseHeight() {
+      return 14
+    }
+    onWindup(e, t) {
+      let n = this.mouthScreen();
+      this.motas(e, 22, n, 14 * (1 - t) + 3)
+    }
+    onFlight(e, t) {
+      this.punta = t, this.dibujarHilo(t, 1, 0), this.motas(e, 16, t, 3), this.ctx.fx.particles.spawn({
+        texture: n().glow,
+        x: t.x,
+        y: t.y,
+        life: .06,
+        scaleFrom: .22 * t.scale,
+        scaleTo: .16 * t.scale,
+        alphaFrom: .85,
+        alphaTo: .5,
+        tint: 16054510,
+        blend: `normal`,
+        depthScale: t.scale
+      })
+    }
+    onImpact(e, t) {
+      let n = this.target;
+      return this.punta && this.dibujarHilo(this.punta, 1 - Math.min(1, t / g), 1), !n || !this.affected ? t >= g && this.apagar() : this.envolver(n, t, e) && t >= g ? this.apagar() : !1
+    }
+    onFizzle(e, t) {
+      return this.punta && this.dibujarHilo(this.punta, 1 - Math.min(1, t / g), .5), t >= g && this.apagar()
+    }
+    envolver(e, t, n) {
+      let r = e.isAlive && !e.isRetired,
+        i = r ? e.menores.trabaRestante : 0;
+      i <= 0 && (this.rasgando += n);
+      let o = this.rasgando / h.rasga;
+      if (o >= 1) return !0;
+      let s = Math.min(1, t / h.abre),
+        c = this.tela.uniforms;
+      if (c.uR = h.radio * (s < 1 ? s * (1.12 - .12 * s) : 1), c.uTime = this.time, c.uPower = 1, c.uRasga = i > 0 ? -1 : -.6 + 1.8 * o, this.tela.apoyar(e.pos, h.radio * 1.3, this.ctx.fx.camX), !r) return this.hebras.hide(), !1;
+      let l = a(e),
+        u = e.feetScreenPoint,
+        d = l.hh * .75;
+      this.hebras.ubicar(l.x, u.y - d, l.hw * .95, d, 0, -e.z + .004);
+      let f = this.hebras.uniforms;
+      return f.uTime = this.time, f.uPower = Math.min(1, t / .25) * (i > 0 ? 1 : 1 - o), !1
+    }
+    dibujarHilo(e, t, n) {
+      if (t <= .001) {
+        this.hilo.hide();
+        return
+      }
+      let r = this.mouthScreen(),
+        i = e.x - r.x,
+        a = e.y - r.y,
+        o = Math.hypot(i, a);
+      if (o < 2) return;
+      this.hilo.ubicar((r.x + e.x) / 2, (r.y + e.y) / 2, o / 2, 4 * e.scale, Math.atan2(a, i), Math.max(-this.caster.z, this.zOf(this.pos)) + .003);
+      let s = this.hilo.uniforms;
+      s.uTime = this.time, s.uPower = t, s.uTenso = n
+    }
+    motas(e, t, r, a) {
+      this.acc += e * t;
+      let o = n();
+      for (; this.acc >= 1;) {
+        --this.acc;
+        let e = i(0, Math.PI * 2);
+        this.ctx.fx.particles.spawn({
+          texture: o.spark,
+          x: r.x + Math.cos(e) * a * r.scale,
+          y: r.y + Math.sin(e) * a * r.scale,
+          vx: -Math.cos(e) * 30 * r.scale,
+          vy: -Math.sin(e) * 30 * r.scale,
+          drag: 3,
+          life: i(.25, .4),
+          scaleFrom: .1 * r.scale,
+          scaleTo: .02 * r.scale,
+          alphaFrom: .9,
+          alphaTo: 0,
+          tint: i(0, 1) < .7 ? 15922924 : 13167754,
+          blend: `normal`,
+          depthScale: r.scale
+        })
+      }
+    }
+    apagar() {
+      for (let e of [this.hilo, this.tela, this.hebras]) e.hide();
+      return !0
+    }
+  },
+  v = {
+    ...e,
+    ...d(`spider-web`),
+    ...c(_, `spider-web`)
+  };
+export {
+  v as
+  default
+};

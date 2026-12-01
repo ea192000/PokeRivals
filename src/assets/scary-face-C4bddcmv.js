@@ -1,11 +1,68 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{Bn as n,Xi as r,ja as i}from"regiones-Cx0SmwiM.js";import{$ as a,gt as o,l as s,o as c,t as l}from"curvas-BnplgdOw.js";import{_ as u,c as d,d as f,g as p,p as m,t as h,u as g}from"textures-wxjVGPkd.js";import{l as _}from"indicatorShapes-fElu6Hcj.js";import{n as v}from"azarDeVista-fzsAg90c.js";import{n as y}from"paralysis-DouqhxQn.js";import{n as b}from"waterPuddle-DJkIS7aL.js";import{t as x}from"vistaDeRegla-DL6Iibsz.js";import{t as S}from"reglaPorFases-ZUVsn6_W.js";import{a as C,i as w,n as T,o as E,r as D,s as O,t as k}from"scaryFace-DPDt8HWf.js";import{n as A,t as j}from"ralentizar-DSL9nXD4.js";var M=`
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  Bn as n,
+  Xi as r,
+  ja as i
+} from "regiones-Cx0SmwiM.js";
+import {
+  $ as a,
+  gt as o,
+  l as s,
+  o as c,
+  t as l
+} from "curvas-BnplgdOw.js";
+import {
+  _ as u,
+  c as d,
+  d as f,
+  g as p,
+  p as m,
+  t as h,
+  u as g
+} from "textures-wxjVGPkd.js";
+import {
+  l as _
+} from "indicatorShapes-fElu6Hcj.js";
+import {
+  n as v
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as y
+} from "paralysis-DouqhxQn.js";
+import {
+  n as b
+} from "waterPuddle-DJkIS7aL.js";
+import {
+  t as x
+} from "vistaDeRegla-DL6Iibsz.js";
+import {
+  t as S
+} from "reglaPorFases-ZUVsn6_W.js";
+import {
+  a as C,
+  i as w,
+  n as T,
+  o as E,
+  r as D,
+  s as O,
+  t as k
+} from "scaryFace-DPDt8HWf.js";
+import {
+  n as A,
+  t as j
+} from "ralentizar-DSL9nXD4.js";
+var M = `
 ${g}
 ${d}
 const vec3 INK = vec3(0.035, 0.03, 0.04);
 const vec3 SMOKE = vec3(0.16, 0.15, 0.17);
 const vec3 EMBER = vec3(1.0, 0.36, 0.12);
 const vec3 HOT = vec3(1.0, 0.93, 0.72);
-`,N=`#version 300 es
+`,
+  N = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -88,7 +145,99 @@ void main() {
   float k = uAlpha;
   finalColor = vec4(pc * k, clamp(a, 0.0, 1.0) * k) * uColor;
 }
-`,P=class{mesh;geometry;shader;u;constructor(n){this.geometry=new u({positions:new Float32Array(8),uvs:new Float32Array([-1,-1,1,-1,1,1,-1,1]),indices:new Uint32Array([0,1,2,0,2,3])}),this.shader=e.from({gl:{vertex:f,fragment:N,name:`scary-face-shade`},resources:{shadeUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:n,type:`f32`},uGrow:{value:0,type:`f32`},uAlpha:{value:0,type:`f32`},uFade:{value:0,type:`f32`},uHead:{value:new Float32Array([0,-.4,.8,.5]),type:`vec4<f32>`},uEyes:{value:new Float32Array([-.3,-.2,.3,-.2]),type:`vec4<f32>`},uEyeSize:{value:new Float32Array([.25,.05]),type:`vec2<f32>`},uEyeVis:{value:new Float32Array([1,1]),type:`vec2<f32>`},uEyeOpen:{value:0,type:`f32`},uEyeTilt:{value:.3,type:`f32`},uColor:{value:new Float32Array([1,1,1,1]),type:`vec4<f32>`}}}}),this.u=this.shader.resources.shadeUniforms.uniforms,this.mesh=new p({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){this.geometry.positions.set([e.cx-e.hw,e.cy-e.hh,e.cx+e.hw,e.cy-e.hh,e.cx+e.hw,e.cy+e.hh,e.cx-e.hw,e.cy+e.hh]),this.geometry.getBuffer(`aPosition`).update();let t=this.u;t.uTime=e.time,t.uGrow=e.grow,t.uAlpha=e.alpha,t.uFade=e.fade;let n=t.uHead;n[0]=(e.head.x-e.cx)/e.hw,n[1]=(e.head.y-e.cy)/e.hh,n[2]=e.head.rx/e.hw,n[3]=e.head.ry/e.hh;let r=t.uEyeSize;r[0]=e.eyeSize.w/e.hw,r[1]=e.eyeSize.h/e.hh;let i=t.uEyes;i[0]=(e.eyeA.x-e.cx)/e.hw,i[1]=(e.eyeA.y-e.cy)/e.hh,i[2]=(e.eyeB.x-e.cx)/e.hw,i[3]=(e.eyeB.y-e.cy)/e.hh;let a=t.uEyeVis;a[0]=e.eyeA.vis,a[1]=e.eyeB.vis,t.uEyeOpen=e.eyeOpen,t.uEyeTilt=e.tilt,this.mesh.visible=e.alpha>.002}destroy(){this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},F=`#version 300 es
+`,
+  P = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(n) {
+      this.geometry = new u({
+        positions: new Float32Array(8),
+        uvs: new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), this.shader = e.from({
+        gl: {
+          vertex: f,
+          fragment: N,
+          name: `scary-face-shade`
+        },
+        resources: {
+          shadeUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: n,
+              type: `f32`
+            },
+            uGrow: {
+              value: 0,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 0,
+              type: `f32`
+            },
+            uFade: {
+              value: 0,
+              type: `f32`
+            },
+            uHead: {
+              value: new Float32Array([0, -.4, .8, .5]),
+              type: `vec4<f32>`
+            },
+            uEyes: {
+              value: new Float32Array([-.3, -.2, .3, -.2]),
+              type: `vec4<f32>`
+            },
+            uEyeSize: {
+              value: new Float32Array([.25, .05]),
+              type: `vec2<f32>`
+            },
+            uEyeVis: {
+              value: new Float32Array([1, 1]),
+              type: `vec2<f32>`
+            },
+            uEyeOpen: {
+              value: 0,
+              type: `f32`
+            },
+            uEyeTilt: {
+              value: .3,
+              type: `f32`
+            },
+            uColor: {
+              value: new Float32Array([1, 1, 1, 1]),
+              type: `vec4<f32>`
+            }
+          }
+        }
+      }), this.u = this.shader.resources.shadeUniforms.uniforms, this.mesh = new p({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      this.geometry.positions.set([e.cx - e.hw, e.cy - e.hh, e.cx + e.hw, e.cy - e.hh, e.cx + e.hw, e.cy + e.hh, e.cx - e.hw, e.cy + e.hh]), this.geometry.getBuffer(`aPosition`).update();
+      let t = this.u;
+      t.uTime = e.time, t.uGrow = e.grow, t.uAlpha = e.alpha, t.uFade = e.fade;
+      let n = t.uHead;
+      n[0] = (e.head.x - e.cx) / e.hw, n[1] = (e.head.y - e.cy) / e.hh, n[2] = e.head.rx / e.hw, n[3] = e.head.ry / e.hh;
+      let r = t.uEyeSize;
+      r[0] = e.eyeSize.w / e.hw, r[1] = e.eyeSize.h / e.hh;
+      let i = t.uEyes;
+      i[0] = (e.eyeA.x - e.cx) / e.hw, i[1] = (e.eyeA.y - e.cy) / e.hh, i[2] = (e.eyeB.x - e.cx) / e.hw, i[3] = (e.eyeB.y - e.cy) / e.hh;
+      let a = t.uEyeVis;
+      a[0] = e.eyeA.vis, a[1] = e.eyeB.vis, t.uEyeOpen = e.eyeOpen, t.uEyeTilt = e.tilt, this.mesh.visible = e.alpha > .002
+    }
+    destroy() {
+      this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  F = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -134,4 +283,454 @@ void main() {
   float k = uAlpha;
   finalColor = vec4(pc * k, clamp(a, 0.0, 1.0) * k) * uColor;
 }
-`,I=26,L=class{mesh;geometry;shader;u;constructor(n){let r=b({x:0,z:0},1,0,I);this.geometry=new u({positions:r.positions,uvs:r.uvs,indices:r.indices}),this.shader=e.from({gl:{vertex:f,fragment:F,name:`scary-face-floor`},resources:{floorUniforms:{uGrid:{value:1,type:`f32`},uR:{value:90,type:`f32`},uDir:{value:new Float32Array([1,0]),type:`vec2<f32>`},uHalf:{value:1,type:`f32`},uTime:{value:0,type:`f32`},uSeed:{value:n,type:`f32`},uWarn:{value:0,type:`f32`},uFront:{value:0,type:`f32`},uDark:{value:0,type:`f32`},uAlpha:{value:0,type:`f32`},uColor:{value:new Float32Array([1,1,1,1]),type:`vec4<f32>`}}}}),this.u=this.shader.resources.floorUniforms.uniforms,this.mesh=new p({geometry:this.geometry,shader:this.shader,texture:t.WHITE})}draw(e,t){let n=e.radius*1.15,r=b(e.center,n,t,I);this.geometry.positions.set(r.positions),this.geometry.getBuffer(`aPosition`).update();let i=this.u;i.uGrid=n,i.uR=e.radius;let a=i.uDir;a[0]=e.dir.x,a[1]=e.dir.z,i.uHalf=e.half,i.uTime=e.time,i.uWarn=e.warn,i.uFront=e.front,i.uDark=e.dark,i.uAlpha=e.alpha,this.mesh.visible=e.alpha>.002}destroy(){this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},R={smoke:[1315350,1907232,2499370],ember:16738858,flash:1707016},z={cabeza:1.6,cabezaMin:40,ancho:.92,ceno:.5,abreOjos:.08,seVa:.45,penumbra:.7,tiembla:.4,humoPorSegundo:9,shake:3},B=class extends x{origen;dir;radio;seed=Math.random()*50;shade;floor;asustados=[];body=null;constructor(e,t){super(e,t),this.origen=t.origen,this.dir=t.dir,this.radio=t.radio,this.shade=this.pieza(new P(this.seed)),this.floor=this.pieza(new L(this.seed)),e.fx.floor.addChild(this.floor.mesh),e.fx.behind.addChild(this.shade.mesh)}get t(){return this.time}alFase(e){e.nombre===`destello`?this.destello():e.nombre===`asusta`&&e.a&&this.asusta(e.a,e.t)}dibujar(e){return this.regla.fizzledAt>=0?this.updateFizzled():(this.drawShade(),this.drawFloor(),this.publishHaze(),this.updateScared(e),this.t>=T+z.seVa&&this.asustados.every(e=>this.t>=e.hasta||!e.r.isAlive))}destroy(){super.destroy(),this.ctx.fx.heat.set(this,null);for(let e of this.asustados)e.r.isAlive&&e.r.setSquash(1)}drawShade(){let e=this.t,t=this.caster.depthScale,n=z,r=Math.min(1,c(e/k.carga)*.85+(e>=k.carga?.15*c((e-k.carga)/.12):0)),i=s(e,k.carga+k.expansion,T+n.seVa),a=l(e/.08)*(1-i*i);this.caster.isAlive&&(this.body=y(this.caster));let o=this.body;if(!o)return;let u=o.y+o.hh*1.05,d=Math.max(o.hh*n.cabeza,n.cabezaMin*t)*(1+i*.15),f=d*n.ancho,p=this.screenAxes(),m={x:o.x-p.dx*f*.3,y:o.y-o.hh-d*.4-i*d*.35,rx:f,ry:d},h=m.y-d*1.3,g=f*1.45+Math.abs(m.x-o.x),_=(u-h)/2,v=o.x,b=h+_,x=m.y+d*.04,S=f*.42,C=l((-this.dir.z+.6)/.75),w={x:m.x+p.px*S+p.dx*f*.3,y:x,vis:C*(1-.8*Math.max(0,this.dir.x))},E={x:m.x-p.px*S+p.dx*f*.3,y:x,vis:C*(1-.8*Math.max(0,-this.dir.x))},D=e<k.carga-n.abreOjos?.12*l((e-.08)/.08):c((e-(k.carga-n.abreOjos))/n.abreOjos);this.shade.draw({cx:v,cy:b,hw:g,hh:_,time:e,grow:r,alpha:a,fade:i,head:m,eyeSize:{w:f*.36,h:f*.1},eyeA:w,eyeB:E,eyeOpen:D*(1-i),tilt:(w.x<=E.x?1:-1)*n.ceno})}screenAxes(){let e=this.ctx.fx.camX,t=i(this.origen.x,this.origen.z,e),n=Math.abs(i(this.origen.x+10,this.origen.z,e).sx-t.sx)/10||1,r=i(this.origen.x+this.dir.x*10,this.origen.z+this.dir.z*10,e),a=i(this.origen.x-this.dir.z*10,this.origen.z+this.dir.x*10,e);return{dx:(r.sx-t.sx)/(10*n),px:(a.sx-t.sx)/(10*n)}}destello(){this.ctx.fx.shake(z.shake,.22),this.ctx.fx.flash(R.flash,.22,.2),this.caster.isAlive&&this.smokeBurst(this.caster.bodyScreenPoint,this.caster.depthScale,18)}asusta(e,t){this.asustados.push({r:e,t,hasta:t+k.segundos,acc:0}),this.smokeBurst(e.bodyScreenPoint,e.depthScale,14)}drawFloor(){let e=this.t,t=e-k.carga,n=t>0?E(Math.min(t,k.expansion),this.radio):0,r=t>0?1-s(e,k.carga+k.expansion,k.carga+k.expansion+z.penumbra):0,i=t>k.expansion?1-l((t-k.expansion)/.25):1,a=t<=0?1:Math.max(r,i);this.floor.draw({center:this.origen,dir:this.dir,radius:this.radio,half:k.arco/2,time:e,warn:c(e/k.carga)*(t>0?0:1),front:n*(t>k.expansion?i:1),dark:r,alpha:a},this.ctx.fx.camX)}publishHaze(){let e=this.t-k.carga;if(e<=0||e>k.expansion+.15||!this.caster.isAlive){this.ctx.fx.heat.set(this,null);return}let t=E(Math.min(e,k.expansion),this.radio),n=this.caster.bodyScreenPoint,r=i(this.origen.x+this.dir.x*t,this.origen.z+this.dir.z*t,this.ctx.fx.camX),a=this.floor.mesh,o=a.toGlobal({x:n.x,y:n.y}),s=a.toGlobal({x:r.sx,y:r.sy-12*r.scale}),c=a.toGlobal({x:n.x+100,y:n.y}),u=Math.hypot(c.x-o.x,c.y-o.y)/100||1,d=t*Math.sin(k.arco/2)*.6*r.scale,f=1-l((e-k.expansion)/.15);this.ctx.fx.heat.set(this,{ax:o.x,ay:o.y,bx:s.x,by:s.y,ra:10*u,rb:Math.max(10,d)*u,strength:f*.6})}updateScared(e){let t=h();for(let n of this.asustados){let r=n.r;if(!r.isAlive)continue;let i=this.t-n.t;if(i<z.tiembla){let e=Math.sin(i*90)*.05*(1-i/z.tiembla);r.setSquash(1+e,1-Math.abs(e)*.6)}else i-e<z.tiembla&&r.setSquash(1);if(this.t>=n.hasta||r.stageOf(`velocidad`)>=0)continue;n.acc+=e*z.humoPorSegundo;let a=r.feetScreenPoint,o=r.depthScale;for(;n.acc>=1;)--n.acc,this.ctx.fx.smoke.spawn({texture:t.puff,x:a.x+(Math.random()-.5)*26*o,y:a.y-Math.random()*6*o,vx:(Math.random()-.5)*8*o,vy:-(6+Math.random()*10)*o,drag:.8,life:.7+Math.random()*.5,scaleFrom:.16*o,scaleTo:.3*o,alphaFrom:.45,alphaTo:0,tint:v(R.smoke),blend:`normal`,depthScale:o})}}smokeBurst(e,t,n){let r=h();for(let i=0;i<n;i++){let n=Math.random()*Math.PI*2,i=(20+Math.random()*40)*t;this.ctx.fx.smoke.spawn({texture:r.puff,x:e.x+Math.cos(n)*8*t,y:e.y+Math.sin(n)*8*t,vx:Math.cos(n)*i,vy:Math.sin(n)*i*.6-12*t,drag:2.2,life:.5+Math.random()*.4,scaleFrom:.14*t,scaleTo:.34*t,alphaFrom:.6,alphaTo:0,tint:v(R.smoke),blend:`normal`,depthScale:t})}for(let n=0;n<4;n++)this.ctx.fx.particles.spawn({texture:r.spark,x:e.x+(Math.random()-.5)*18*t,y:e.y+(Math.random()-.5)*14*t,vx:(Math.random()-.5)*30*t,vy:-(10+Math.random()*20)*t,drag:2,life:.25+Math.random()*.15,scaleFrom:.08*t,scaleTo:.02*t,alphaFrom:.9,alphaTo:0,tint:R.ember,blend:`add`,depthScale:t})}updateFizzled(){let e=(this.t-this.regla.fizzledAt)/.25;return this.ctx.fx.heat.set(this,null),this.shade.draw({cx:0,cy:0,hw:1,hh:1,time:this.t,grow:0,alpha:0,fade:1,head:{x:0,y:0,rx:1,ry:1},eyeSize:{w:1,h:1},eyeA:{x:0,y:0,vis:0},eyeB:{x:0,y:0,vis:0},eyeOpen:0,tilt:0}),this.floor.draw({center:this.origen,dir:this.dir,radius:this.radio,half:k.arco/2,time:this.t,warn:0,front:0,dark:0,alpha:0},this.ctx.fx.camX),e<.05&&this.caster.isAlive&&this.smokeBurst(this.caster.bodyScreenPoint,this.caster.depthScale,10),e>=1}},V=class extends S{origen;dir;radio;fase=`carga`;fizzledAt=-1;afectados=new Set;destelló=!1;constructor(e,t,n,i){super(e,t,n),this.origen=t.pos,this.dir=m(t.pos,i,r(t.direction)),this.radio=n.radio??90,t.lockControl(!0),t.faceTowardWorld(i),t.playOnce(`Charge`,`Emit`,`Idle`)}update(e){this.t+=e;let t=C(this.t);return this.fase=t,t===`carga`&&this.fizzledAt<0&&this.cortadoEnElAviso?(this.fizzledAt=this.t,this.liberar(),!0):(t!==`carga`&&!this.destelló&&this.destellar(),(t===`onda`||t!==`carga`&&this.t-k.carga<k.expansion+e)&&this.asustar(),this.t>=T&&this.liberar(),this.t>=T)}destellar(){this.destelló=!0,this.caster.isAlive&&this.caster.playOnce(`Attack`,`Strike`,`Idle`),this.emitirFase(`destello`,{en:this.origen})}asustar(){let e=Math.min(this.t-k.carga,k.expansion),t=E(e,this.radio);for(let e of a(this.ctx,this.caster))e.isInvulnerable||this.afectados.has(e)||D(this.origen,this.dir,e.pos,e.estado,t)&&(A(this.ctx,e,k.factor,k.segundos),this.afectados.add(e),this.emitirFase(`asusta`,{a:e,en:e.pos}))}};function H(e,t,n,r,i){let a=new V(e,t,n,r);return i?.(a),o(e).add(a),!0}var U={...n,cast:(e,t,n,r)=>H(e,t,n,r),bot:{wants:(e,{d:t,player:n,acercamiento:r})=>{let i=e.radio??90;return(r<0?O(t,-r,i):t<=i*.8)&&n.stageOf(`velocidad`)>j(k.factor)}},cast:(e,t,n,r)=>H(e,t,n,r,t=>e.fx.add(new B(e,t))),indicator:{draw(e,{caster:t,move:n,toCursor:r}){e.ring(t.pos,r,n.radio??90,{gap:0,fill:.22,sector:k.arco/2})},wouldHit:e=>_(e,k.contacto).some(t=>w(e.caster.pos,e.toCursor,t.pos,e.move.radio??90))}};export{U as default};
+`,
+  I = 26,
+  L = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(n) {
+      let r = b({
+        x: 0,
+        z: 0
+      }, 1, 0, I);
+      this.geometry = new u({
+        positions: r.positions,
+        uvs: r.uvs,
+        indices: r.indices
+      }), this.shader = e.from({
+        gl: {
+          vertex: f,
+          fragment: F,
+          name: `scary-face-floor`
+        },
+        resources: {
+          floorUniforms: {
+            uGrid: {
+              value: 1,
+              type: `f32`
+            },
+            uR: {
+              value: 90,
+              type: `f32`
+            },
+            uDir: {
+              value: new Float32Array([1, 0]),
+              type: `vec2<f32>`
+            },
+            uHalf: {
+              value: 1,
+              type: `f32`
+            },
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: n,
+              type: `f32`
+            },
+            uWarn: {
+              value: 0,
+              type: `f32`
+            },
+            uFront: {
+              value: 0,
+              type: `f32`
+            },
+            uDark: {
+              value: 0,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 0,
+              type: `f32`
+            },
+            uColor: {
+              value: new Float32Array([1, 1, 1, 1]),
+              type: `vec4<f32>`
+            }
+          }
+        }
+      }), this.u = this.shader.resources.floorUniforms.uniforms, this.mesh = new p({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      })
+    }
+    draw(e, t) {
+      let n = e.radius * 1.15,
+        r = b(e.center, n, t, I);
+      this.geometry.positions.set(r.positions), this.geometry.getBuffer(`aPosition`).update();
+      let i = this.u;
+      i.uGrid = n, i.uR = e.radius;
+      let a = i.uDir;
+      a[0] = e.dir.x, a[1] = e.dir.z, i.uHalf = e.half, i.uTime = e.time, i.uWarn = e.warn, i.uFront = e.front, i.uDark = e.dark, i.uAlpha = e.alpha, this.mesh.visible = e.alpha > .002
+    }
+    destroy() {
+      this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  R = {
+    smoke: [1315350, 1907232, 2499370],
+    ember: 16738858,
+    flash: 1707016
+  },
+  z = {
+    cabeza: 1.6,
+    cabezaMin: 40,
+    ancho: .92,
+    ceno: .5,
+    abreOjos: .08,
+    seVa: .45,
+    penumbra: .7,
+    tiembla: .4,
+    humoPorSegundo: 9,
+    shake: 3
+  },
+  B = class extends x {
+    origen;
+    dir;
+    radio;
+    seed = Math.random() * 50;
+    shade;
+    floor;
+    asustados = [];
+    body = null;
+    constructor(e, t) {
+      super(e, t), this.origen = t.origen, this.dir = t.dir, this.radio = t.radio, this.shade = this.pieza(new P(this.seed)), this.floor = this.pieza(new L(this.seed)), e.fx.floor.addChild(this.floor.mesh), e.fx.behind.addChild(this.shade.mesh)
+    }
+    get t() {
+      return this.time
+    }
+    alFase(e) {
+      e.nombre === `destello` ? this.destello() : e.nombre === `asusta` && e.a && this.asusta(e.a, e.t)
+    }
+    dibujar(e) {
+      return this.regla.fizzledAt >= 0 ? this.updateFizzled() : (this.drawShade(), this.drawFloor(), this.publishHaze(), this.updateScared(e), this.t >= T + z.seVa && this.asustados.every(e => this.t >= e.hasta || !e.r.isAlive))
+    }
+    destroy() {
+      super.destroy(), this.ctx.fx.heat.set(this, null);
+      for (let e of this.asustados) e.r.isAlive && e.r.setSquash(1)
+    }
+    drawShade() {
+      let e = this.t,
+        t = this.caster.depthScale,
+        n = z,
+        r = Math.min(1, c(e / k.carga) * .85 + (e >= k.carga ? .15 * c((e - k.carga) / .12) : 0)),
+        i = s(e, k.carga + k.expansion, T + n.seVa),
+        a = l(e / .08) * (1 - i * i);
+      this.caster.isAlive && (this.body = y(this.caster));
+      let o = this.body;
+      if (!o) return;
+      let u = o.y + o.hh * 1.05,
+        d = Math.max(o.hh * n.cabeza, n.cabezaMin * t) * (1 + i * .15),
+        f = d * n.ancho,
+        p = this.screenAxes(),
+        m = {
+          x: o.x - p.dx * f * .3,
+          y: o.y - o.hh - d * .4 - i * d * .35,
+          rx: f,
+          ry: d
+        },
+        h = m.y - d * 1.3,
+        g = f * 1.45 + Math.abs(m.x - o.x),
+        _ = (u - h) / 2,
+        v = o.x,
+        b = h + _,
+        x = m.y + d * .04,
+        S = f * .42,
+        C = l((-this.dir.z + .6) / .75),
+        w = {
+          x: m.x + p.px * S + p.dx * f * .3,
+          y: x,
+          vis: C * (1 - .8 * Math.max(0, this.dir.x))
+        },
+        E = {
+          x: m.x - p.px * S + p.dx * f * .3,
+          y: x,
+          vis: C * (1 - .8 * Math.max(0, -this.dir.x))
+        },
+        D = e < k.carga - n.abreOjos ? .12 * l((e - .08) / .08) : c((e - (k.carga - n.abreOjos)) / n.abreOjos);
+      this.shade.draw({
+        cx: v,
+        cy: b,
+        hw: g,
+        hh: _,
+        time: e,
+        grow: r,
+        alpha: a,
+        fade: i,
+        head: m,
+        eyeSize: {
+          w: f * .36,
+          h: f * .1
+        },
+        eyeA: w,
+        eyeB: E,
+        eyeOpen: D * (1 - i),
+        tilt: (w.x <= E.x ? 1 : -1) * n.ceno
+      })
+    }
+    screenAxes() {
+      let e = this.ctx.fx.camX,
+        t = i(this.origen.x, this.origen.z, e),
+        n = Math.abs(i(this.origen.x + 10, this.origen.z, e).sx - t.sx) / 10 || 1,
+        r = i(this.origen.x + this.dir.x * 10, this.origen.z + this.dir.z * 10, e),
+        a = i(this.origen.x - this.dir.z * 10, this.origen.z + this.dir.x * 10, e);
+      return {
+        dx: (r.sx - t.sx) / (10 * n),
+        px: (a.sx - t.sx) / (10 * n)
+      }
+    }
+    destello() {
+      this.ctx.fx.shake(z.shake, .22), this.ctx.fx.flash(R.flash, .22, .2), this.caster.isAlive && this.smokeBurst(this.caster.bodyScreenPoint, this.caster.depthScale, 18)
+    }
+    asusta(e, t) {
+      this.asustados.push({
+        r: e,
+        t,
+        hasta: t + k.segundos,
+        acc: 0
+      }), this.smokeBurst(e.bodyScreenPoint, e.depthScale, 14)
+    }
+    drawFloor() {
+      let e = this.t,
+        t = e - k.carga,
+        n = t > 0 ? E(Math.min(t, k.expansion), this.radio) : 0,
+        r = t > 0 ? 1 - s(e, k.carga + k.expansion, k.carga + k.expansion + z.penumbra) : 0,
+        i = t > k.expansion ? 1 - l((t - k.expansion) / .25) : 1,
+        a = t <= 0 ? 1 : Math.max(r, i);
+      this.floor.draw({
+        center: this.origen,
+        dir: this.dir,
+        radius: this.radio,
+        half: k.arco / 2,
+        time: e,
+        warn: c(e / k.carga) * (t > 0 ? 0 : 1),
+        front: n * (t > k.expansion ? i : 1),
+        dark: r,
+        alpha: a
+      }, this.ctx.fx.camX)
+    }
+    publishHaze() {
+      let e = this.t - k.carga;
+      if (e <= 0 || e > k.expansion + .15 || !this.caster.isAlive) {
+        this.ctx.fx.heat.set(this, null);
+        return
+      }
+      let t = E(Math.min(e, k.expansion), this.radio),
+        n = this.caster.bodyScreenPoint,
+        r = i(this.origen.x + this.dir.x * t, this.origen.z + this.dir.z * t, this.ctx.fx.camX),
+        a = this.floor.mesh,
+        o = a.toGlobal({
+          x: n.x,
+          y: n.y
+        }),
+        s = a.toGlobal({
+          x: r.sx,
+          y: r.sy - 12 * r.scale
+        }),
+        c = a.toGlobal({
+          x: n.x + 100,
+          y: n.y
+        }),
+        u = Math.hypot(c.x - o.x, c.y - o.y) / 100 || 1,
+        d = t * Math.sin(k.arco / 2) * .6 * r.scale,
+        f = 1 - l((e - k.expansion) / .15);
+      this.ctx.fx.heat.set(this, {
+        ax: o.x,
+        ay: o.y,
+        bx: s.x,
+        by: s.y,
+        ra: 10 * u,
+        rb: Math.max(10, d) * u,
+        strength: f * .6
+      })
+    }
+    updateScared(e) {
+      let t = h();
+      for (let n of this.asustados) {
+        let r = n.r;
+        if (!r.isAlive) continue;
+        let i = this.t - n.t;
+        if (i < z.tiembla) {
+          let e = Math.sin(i * 90) * .05 * (1 - i / z.tiembla);
+          r.setSquash(1 + e, 1 - Math.abs(e) * .6)
+        } else i - e < z.tiembla && r.setSquash(1);
+        if (this.t >= n.hasta || r.stageOf(`velocidad`) >= 0) continue;
+        n.acc += e * z.humoPorSegundo;
+        let a = r.feetScreenPoint,
+          o = r.depthScale;
+        for (; n.acc >= 1;) --n.acc, this.ctx.fx.smoke.spawn({
+          texture: t.puff,
+          x: a.x + (Math.random() - .5) * 26 * o,
+          y: a.y - Math.random() * 6 * o,
+          vx: (Math.random() - .5) * 8 * o,
+          vy: -(6 + Math.random() * 10) * o,
+          drag: .8,
+          life: .7 + Math.random() * .5,
+          scaleFrom: .16 * o,
+          scaleTo: .3 * o,
+          alphaFrom: .45,
+          alphaTo: 0,
+          tint: v(R.smoke),
+          blend: `normal`,
+          depthScale: o
+        })
+      }
+    }
+    smokeBurst(e, t, n) {
+      let r = h();
+      for (let i = 0; i < n; i++) {
+        let n = Math.random() * Math.PI * 2,
+          i = (20 + Math.random() * 40) * t;
+        this.ctx.fx.smoke.spawn({
+          texture: r.puff,
+          x: e.x + Math.cos(n) * 8 * t,
+          y: e.y + Math.sin(n) * 8 * t,
+          vx: Math.cos(n) * i,
+          vy: Math.sin(n) * i * .6 - 12 * t,
+          drag: 2.2,
+          life: .5 + Math.random() * .4,
+          scaleFrom: .14 * t,
+          scaleTo: .34 * t,
+          alphaFrom: .6,
+          alphaTo: 0,
+          tint: v(R.smoke),
+          blend: `normal`,
+          depthScale: t
+        })
+      }
+      for (let n = 0; n < 4; n++) this.ctx.fx.particles.spawn({
+        texture: r.spark,
+        x: e.x + (Math.random() - .5) * 18 * t,
+        y: e.y + (Math.random() - .5) * 14 * t,
+        vx: (Math.random() - .5) * 30 * t,
+        vy: -(10 + Math.random() * 20) * t,
+        drag: 2,
+        life: .25 + Math.random() * .15,
+        scaleFrom: .08 * t,
+        scaleTo: .02 * t,
+        alphaFrom: .9,
+        alphaTo: 0,
+        tint: R.ember,
+        blend: `add`,
+        depthScale: t
+      })
+    }
+    updateFizzled() {
+      let e = (this.t - this.regla.fizzledAt) / .25;
+      return this.ctx.fx.heat.set(this, null), this.shade.draw({
+        cx: 0,
+        cy: 0,
+        hw: 1,
+        hh: 1,
+        time: this.t,
+        grow: 0,
+        alpha: 0,
+        fade: 1,
+        head: {
+          x: 0,
+          y: 0,
+          rx: 1,
+          ry: 1
+        },
+        eyeSize: {
+          w: 1,
+          h: 1
+        },
+        eyeA: {
+          x: 0,
+          y: 0,
+          vis: 0
+        },
+        eyeB: {
+          x: 0,
+          y: 0,
+          vis: 0
+        },
+        eyeOpen: 0,
+        tilt: 0
+      }), this.floor.draw({
+        center: this.origen,
+        dir: this.dir,
+        radius: this.radio,
+        half: k.arco / 2,
+        time: this.t,
+        warn: 0,
+        front: 0,
+        dark: 0,
+        alpha: 0
+      }, this.ctx.fx.camX), e < .05 && this.caster.isAlive && this.smokeBurst(this.caster.bodyScreenPoint, this.caster.depthScale, 10), e >= 1
+    }
+  },
+  V = class extends S {
+    origen;
+    dir;
+    radio;
+    fase = `carga`;
+    fizzledAt = -1;
+    afectados = new Set;
+    destelló = !1;
+    constructor(e, t, n, i) {
+      super(e, t, n), this.origen = t.pos, this.dir = m(t.pos, i, r(t.direction)), this.radio = n.radio ?? 90, t.lockControl(!0), t.faceTowardWorld(i), t.playOnce(`Charge`, `Emit`, `Idle`)
+    }
+    update(e) {
+      this.t += e;
+      let t = C(this.t);
+      return this.fase = t, t === `carga` && this.fizzledAt < 0 && this.cortadoEnElAviso ? (this.fizzledAt = this.t, this.liberar(), !0) : (t !== `carga` && !this.destelló && this.destellar(), (t === `onda` || t !== `carga` && this.t - k.carga < k.expansion + e) && this.asustar(), this.t >= T && this.liberar(), this.t >= T)
+    }
+    destellar() {
+      this.destelló = !0, this.caster.isAlive && this.caster.playOnce(`Attack`, `Strike`, `Idle`), this.emitirFase(`destello`, {
+        en: this.origen
+      })
+    }
+    asustar() {
+      let e = Math.min(this.t - k.carga, k.expansion),
+        t = E(e, this.radio);
+      for (let e of a(this.ctx, this.caster)) e.isInvulnerable || this.afectados.has(e) || D(this.origen, this.dir, e.pos, e.estado, t) && (A(this.ctx, e, k.factor, k.segundos), this.afectados.add(e), this.emitirFase(`asusta`, {
+        a: e,
+        en: e.pos
+      }))
+    }
+  };
+
+function H(e, t, n, r, i) {
+  let a = new V(e, t, n, r);
+  return i?.(a), o(e).add(a), !0
+}
+var U = {
+  ...n,
+  cast: (e, t, n, r) => H(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t,
+      player: n,
+      acercamiento: r
+    }) => {
+      let i = e.radio ?? 90;
+      return (r < 0 ? O(t, -r, i) : t <= i * .8) && n.stageOf(`velocidad`) > j(k.factor)
+    }
+  },
+  cast: (e, t, n, r) => H(e, t, n, r, t => e.fx.add(new B(e, t))),
+  indicator: {
+    draw(e, {
+      caster: t,
+      move: n,
+      toCursor: r
+    }) {
+      e.ring(t.pos, r, n.radio ?? 90, {
+        gap: 0,
+        fill: .22,
+        sector: k.arco / 2
+      })
+    },
+    wouldHit: e => _(e, k.contacto).some(t => w(e.caster.pos, e.toCursor, t.pos, e.move.radio ?? 90))
+  }
+};
+export {
+  U as
+  default
+};

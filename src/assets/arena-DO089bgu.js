@@ -337,6 +337,11 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
   return {
     propio: u,
     equipo: g,
+    // HUD strip order: the same on every screen (seat 1 team first, then seat 2); `equipo` keeps own + ally for the touch layer
+    equipoVista: (V.local === `aliado2` || V.local === `bot2`) && g.length > t.equipo.length ? g.slice(t.equipo.length).concat(g.slice(0, t.equipo.length)) : g,
+    // Same for the two big cards: the seat-1 player's card goes first on every screen
+    propioVista: (V.local === `aliado2` || V.local === `bot2`) && aliado ? aliado.propio : u,
+    aliadoVista: (V.local === `aliado2` || V.local === `bot2`) && aliado ? { propio: u } : aliado,
     aliado: aliado,
     rival: _,
     bancoRival: v,
@@ -1485,6 +1490,8 @@ var $ = 1 / 60,
         aliadoId: V.aliado2,
         // A single human on the right team: their HUD goes on the right (my HP and my Pokémon on that side)
         espejo: !yo2 && mio === 1,
+        // HUD side: whoever plays on the right (even with two humans on this PC) sees their side on the right
+        espejoHud: mio === 1,
         controlesVista: yo2 ? {
           local: disp[yo] ?? `teclado`,
           [rol]: disp[yo2] ?? `mando`
@@ -1623,7 +1630,7 @@ var $ = 1 / 60,
       let jugHud = combate.jugador(yo) ?? jug,
         actHud = actor() ?? act,
         ficha = q(combate, jugHud, actHud, u, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V);
-      red.espejo && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u)), this.prHud(ficha, dt), red.espectador || this.pintarTactil(ficha, jugHud, combate)
+      red.espejoHud && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u)), this.prHud(ficha, dt), red.espectador || this.pintarTactil(ficha, jugHud, combate)
     }
     cuadroDeHistoria(e, t) {
       let n = this.combate,

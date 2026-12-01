@@ -152,7 +152,7 @@ window.__PR_EVENTOS_DATOS = {
         },
         {
           id: "entrenamiento-emboscada",
-          titulo: { es: "Una emboscada del Team Rocket", en: "A Team Rocket ambush" },
+          titulo: { es: "Una emboscada del Equipo Rocket", en: "A Team Rocket ambush" },
           descripcion: { es: "Te cortan el paso de golpe. No hay forma de esquivarlos.", en: "They suddenly block your way. There's no getting around them." },
           rival: { entrenador: "jessie", nombre: { es: "Jessie y James", en: "Jessie & James" }, habilidad: 5, personalidad: "agresivo", mapa: "emboscada",
             equipo: [

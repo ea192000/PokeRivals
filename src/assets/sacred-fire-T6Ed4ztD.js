@@ -1,4 +1,163 @@
-import{Pi as e,Ri as t,Ta as n,j as r,ja as i,zi as a}from"regiones-Cx0SmwiM.js";import{$ as o,Gt as s,f as c,gt as l,ht as u,l as d,o as f,t as p,v as m,vt as h,yt as g}from"curvas-BnplgdOw.js";import{_,f as v,t as y,u as b}from"textures-wxjVGPkd.js";import{n as x}from"CanvasRenderer-B5AZ2MSg.js";import{m as S,v as C,y as w}from"index-BQ8Az2p1.js";import{t as T}from"floorShapes-BarPmDNN.js";import{l as E}from"reglas-BWspsJum.js";import{n as D,t as O}from"azarDeVista-fzsAg90c.js";import{n as k}from"waterPuddle-DJkIS7aL.js";import{n as A,r as j}from"shaderMesh-IfYWiGQI.js";import{i as M}from"beamShared-CI3QPuen.js";import{n as N}from"landing-BpaePkTJ.js";var P={carga:e.corto,corre:.2,brota:.08,arde:.62,alcance:220,empuje:28,aturde:.22};P.carga+P.corre+P.brota;var F=class{id=u();caster;move;target;radio;origen;fase=`carga`;t=0;golpesAlBrotar=0;golpeados=new Set;cortada=!1;ctx;hitsAtStart;soltado=!1;constructor(e,t,n,r){this.ctx=e,this.caster=t,this.move=n,this.target=r,this.origen={...t.pos},this.radio=n.radio??46,this.hitsAtStart=t.hitsTaken,t.lockControl(!0),t.faceTowardWorld(r),t.playOnce(`Charge`,`Shoot`,`Attack`),w(e).add(this)}get faltaParaBrotar(){return this.fase===`carga`?P.carga-this.t+P.corre+P.brota:this.fase===`corre`?P.corre-this.t+P.brota:this.fase===`brota`?P.brota-this.t:0}amenazaPara(e,n=0){if(this.fase===`fin`||this.golpeados.has(e)||!o(this.ctx,this.caster).includes(e))return null;let r=C(this.target,this.radio+n,e.pos,t(this.origen,this.target));return r?{salidas:r,falta:Math.max(0,this.faltaParaBrotar)}:null}update(e){if(!this.caster.isAlive&&this.fase===`carga`)return this.cortada=!0,this.terminar();switch(this.t+=e,this.fase){case`carga`:return S(this.caster,this.hitsAtStart,this.t-e,P.carga)?(this.cortada=!0,this.terminar()):(d(this.t,0,P.carga)>=1&&(this.origen={...this.caster.pos},this.entrar(`corre`),this.caster.playOnce(`Shoot`,`Attack`),g(this.ctx,this.evento(`corre`))),!1);case`corre`:return d(this.t,0,P.corre)>=1&&this.entrar(`brota`),!1;case`brota`:return d(this.t,0,P.brota)>=1&&this.brotar(),!1;case`arde`:return this.pegarALosQueEntran(),d(this.t,0,P.arde)>=1&&(g(this.ctx,this.evento(`fin`)),this.terminar());case`fin`:return!0}}destroy(){w(this.ctx).delete(this),this.soltar()}entrar(e){this.fase=e,this.t=0}brotar(){this.entrar(`arde`),this.soltar();let e=this.golpeados.size;this.pegarALosQueEntran(),this.golpesAlBrotar=this.golpeados.size-e,g(this.ctx,this.evento(`golpe`))}pegarALosQueEntran(){for(let e of o(this.ctx,this.caster)){if(this.golpeados.has(e)||a(this.target,e.pos)>this.radio)continue;let t=m(this.ctx,this.caster,e,{moveId:this.move.id,poder:this.move.poder,clase:this.move.clase,tipo:this.move.tipo,contacto:`emerger`,knockback:P.empuje,stun:P.aturde},this.target);t&&(this.golpeados.add(e),t.dano>0&&n(this.move.quemar??0,s(this.ctx).siguiente)&&c(this.ctx,e))}}evento(e){return{tipo:`fase`,quien:this.caster,movimiento:this.move.id,proceso:this.id,nombre:e,t:this.t}}terminar(){return this.fase=`fin`,this.soltar(),!0}soltar(){this.soltado||(this.soltado=!0,this.caster.isAlive&&this.caster.lockControl(!1))}},I=`#version 300 es
+import {
+  Pi as e,
+  Ri as t,
+  Ta as n,
+  j as r,
+  ja as i,
+  zi as a
+} from "regiones-Cx0SmwiM.js";
+import {
+  $ as o,
+  Gt as s,
+  f as c,
+  gt as l,
+  ht as u,
+  l as d,
+  o as f,
+  t as p,
+  v as m,
+  vt as h,
+  yt as g
+} from "curvas-BnplgdOw.js";
+import {
+  _,
+  f as v,
+  t as y,
+  u as b
+} from "textures-wxjVGPkd.js";
+import {
+  n as x
+} from "CanvasRenderer-B5AZ2MSg.js";
+import {
+  m as S,
+  v as C,
+  y as w
+} from "index-BQ8Az2p1.js";
+import {
+  t as T
+} from "floorShapes-BarPmDNN.js";
+import {
+  l as E
+} from "reglas-BWspsJum.js";
+import {
+  n as D,
+  t as O
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as k
+} from "waterPuddle-DJkIS7aL.js";
+import {
+  n as A,
+  r as j
+} from "shaderMesh-IfYWiGQI.js";
+import {
+  i as M
+} from "beamShared-CI3QPuen.js";
+import {
+  n as N
+} from "landing-BpaePkTJ.js";
+var P = {
+  carga: e.corto,
+  corre: .2,
+  brota: .08,
+  arde: .62,
+  alcance: 220,
+  empuje: 28,
+  aturde: .22
+};
+P.carga + P.corre + P.brota;
+var F = class {
+    id = u();
+    caster;
+    move;
+    target;
+    radio;
+    origen;
+    fase = `carga`;
+    t = 0;
+    golpesAlBrotar = 0;
+    golpeados = new Set;
+    cortada = !1;
+    ctx;
+    hitsAtStart;
+    soltado = !1;
+    constructor(e, t, n, r) {
+      this.ctx = e, this.caster = t, this.move = n, this.target = r, this.origen = {
+        ...t.pos
+      }, this.radio = n.radio ?? 46, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Shoot`, `Attack`), w(e).add(this)
+    }
+    get faltaParaBrotar() {
+      return this.fase === `carga` ? P.carga - this.t + P.corre + P.brota : this.fase === `corre` ? P.corre - this.t + P.brota : this.fase === `brota` ? P.brota - this.t : 0
+    }
+    amenazaPara(e, n = 0) {
+      if (this.fase === `fin` || this.golpeados.has(e) || !o(this.ctx, this.caster).includes(e)) return null;
+      let r = C(this.target, this.radio + n, e.pos, t(this.origen, this.target));
+      return r ? {
+        salidas: r,
+        falta: Math.max(0, this.faltaParaBrotar)
+      } : null
+    }
+    update(e) {
+      if (!this.caster.isAlive && this.fase === `carga`) return this.cortada = !0, this.terminar();
+      switch (this.t += e, this.fase) {
+        case `carga`:
+          return S(this.caster, this.hitsAtStart, this.t - e, P.carga) ? (this.cortada = !0, this.terminar()) : (d(this.t, 0, P.carga) >= 1 && (this.origen = {
+            ...this.caster.pos
+          }, this.entrar(`corre`), this.caster.playOnce(`Shoot`, `Attack`), g(this.ctx, this.evento(`corre`))), !1);
+        case `corre`:
+          return d(this.t, 0, P.corre) >= 1 && this.entrar(`brota`), !1;
+        case `brota`:
+          return d(this.t, 0, P.brota) >= 1 && this.brotar(), !1;
+        case `arde`:
+          return this.pegarALosQueEntran(), d(this.t, 0, P.arde) >= 1 && (g(this.ctx, this.evento(`fin`)), this.terminar());
+        case `fin`:
+          return !0
+      }
+    }
+    destroy() {
+      w(this.ctx).delete(this), this.soltar()
+    }
+    entrar(e) {
+      this.fase = e, this.t = 0
+    }
+    brotar() {
+      this.entrar(`arde`), this.soltar();
+      let e = this.golpeados.size;
+      this.pegarALosQueEntran(), this.golpesAlBrotar = this.golpeados.size - e, g(this.ctx, this.evento(`golpe`))
+    }
+    pegarALosQueEntran() {
+      for (let e of o(this.ctx, this.caster)) {
+        if (this.golpeados.has(e) || a(this.target, e.pos) > this.radio) continue;
+        let t = m(this.ctx, this.caster, e, {
+          moveId: this.move.id,
+          poder: this.move.poder,
+          clase: this.move.clase,
+          tipo: this.move.tipo,
+          contacto: `emerger`,
+          knockback: P.empuje,
+          stun: P.aturde
+        }, this.target);
+        t && (this.golpeados.add(e), t.dano > 0 && n(this.move.quemar ?? 0, s(this.ctx).siguiente) && c(this.ctx, e))
+      }
+    }
+    evento(e) {
+      return {
+        tipo: `fase`,
+        quien: this.caster,
+        movimiento: this.move.id,
+        proceso: this.id,
+        nombre: e,
+        t: this.t
+      }
+    }
+    terminar() {
+      return this.fase = `fin`, this.soltar(), !0
+    }
+    soltar() {
+      this.soltado || (this.soltado = !0, this.caster.isAlive && this.caster.lockControl(!1))
+    }
+  },
+  I = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -68,7 +227,8 @@ void main() {
   a *= uAlpha * (1.0 - 0.5 * fade);
   finalColor = vec4(col * a, a) * uColor;
 }
-`,L=`#version 300 es
+`,
+  L = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -140,4 +300,529 @@ void main() {
   a = clamp(a, 0.0, 1.0);
   finalColor = vec4(rgb, a) * uColor;
 }
-`,R=1.18,z=class extends A{constructor(e,t){super(new _({positions:new Float32Array(8),uvs:new Float32Array([-1,1,1,1,1,0,-1,0]),indices:new Uint32Array([0,1,2,0,2,3])}),{fragment:I,name:`sacred-fire-column`,grupo:`sacredColumnUniforms`,uniforms:{uTime:j(0),uSeed:j(t),uRise:j(0),uFade:j(0),uFront:j(+!!e),uAlpha:j(1),uPie:j(0),uWide:j(R)}})}draw(e){let t=e.alpha>0&&e.rise>0&&e.alto>1;if(this.mesh.visible=t,!t)return;let n=e.ancho*R,r=e.y+e.pie;this.geometry.positions=new Float32Array([e.x-n,e.y-e.alto,e.x+n,e.y-e.alto,e.x+n,r,e.x-n,r]);let i=this.u;i.uPie=e.pie/e.alto,i.uTime=e.time,i.uRise=e.rise,i.uFade=e.fade,i.uAlpha=e.alpha}},B=1.35,V=14,H=class extends A{constructor(e){let t=k({x:0,z:0},1,0,V);super(new _({positions:t.positions,uvs:t.uvs,indices:t.indices}),{fragment:L,name:`sacred-fire-floor`,grupo:`sacredFloorUniforms`,uniforms:{uTime:j(0),uSeed:j(e),uR:j(1/B),uWarn:j(0),uBurn:j(0),uChar:j(0),uHeat:j(0),uFade:j(0)}})}draw(e,t,n,r,i){let a=i.warn>0||i.burn>0||i.char>0&&i.fade<1;if(this.mesh.visible=a,!a)return;let o=k(e,t*B,n,V);this.geometry.positions=o.positions;let s=this.u;s.uTime=r,s.uWarn=i.warn,s.uBurn=i.burn,s.uChar=i.char,s.uHeat=i.heat,s.uFade=i.fade}},U={nucleo:14478591,blanco:15923199,azul:5941503,indigo:7628543,violeta:11555061,hollin:1841689,humo:3814192,humoOscuro:2235675},W={altoEnCuerpos:3.6,altoMin:150,margenArriba:16,sube:.12,apaga:.28,enfria:.6,quieto:.9,seVa:1.4,huella:5,cadaHuella:9,huellaSeVa:1.6,brasasCarga:46,brasasArde:90,brasasCarbon:26,chispas:22,humo:14,estallido:90,aro:28,calor:.6},G=class{ctx;regla;semilla=Math.random()*50;atras=new z(!1,this.semilla);adelante=new z(!0,this.semilla);piso=new H(this.semilla);huellas=new x;marcas=[];soltarOyente;time=0;corrioEn=-1;brotoEn=-1;finEn=-1;recorrido=0;acc=0;accBrasas=0;accChispas=0;accHumo=0;cortada=!1;constructor(e,t){this.ctx=e,this.regla=t,e.fx.floor.addChild(this.piso.mesh,this.huellas),e.fx.behind.addChild(this.atras.mesh),e.fx.world.addChild(this.adelante.mesh),this.soltarOyente=h(e).escuchar(e=>this.alEvento(e))}update(e){if(this.time+=e,this.cortada||this.regla.cortada&&this.brotoEn<0)return this.apagarCortada();let t=this.regla.fase;return t===`carga`?this.cargando(e):t===`corre`&&this.corriendo(e),this.dibujarColumna(e),this.dibujarPiso(),this.dibujarHuellas(),this.brasasDelCarbon(e),this.finEn<0?!1:this.time-this.finEn>=Math.max(W.apaga,W.quieto+W.seVa)&&this.time-this.corrioEn>=W.huellaSeVa}destroy(){this.ctx.fx.heat.set(this,null),this.soltarOyente(),this.atras.destroy(),this.adelante.destroy(),this.piso.destroy(),this.huellas.destroy()}alEvento(e){e.tipo===`fase`&&e.proceso===this.regla.id&&(e.nombre===`corre`?this.corrioEn=this.time:e.nombre===`golpe`?this.alBrotar():e.nombre===`fin`&&(this.finEn=this.time))}cargando(e){let t=this.regla.caster,n=t.depthScale||1,r=t.feetScreenPoint,i=M(t)*n,a=p(this.regla.t/P.carga),o=y();for(this.acc+=e*60;this.acc>=1;)--this.acc,this.lengua(r.x+O(-.45,.45)*i,r.y-O(0,.4)*i,n,.8+.4*a);for(this.accBrasas+=e*W.brasasCarga*(.5+a);this.accBrasas>=1;){--this.accBrasas;let e=O(0,Math.PI*2),t=O(.7,1.2)*i,a=O(.22,.32),s=r.y-i*.45;this.ctx.fx.particles.spawn({texture:o.disc,x:r.x+Math.cos(e)*t,y:s+Math.sin(e)*t*.7,vx:-Math.cos(e)*t/a,vy:-Math.sin(e)*t*.7/a,life:a,scaleFrom:.035*n,scaleTo:.015*n,alphaFrom:.4,alphaTo:1,tint:D([U.nucleo,U.azul,U.azul]),blend:`add`,depthScale:n}),this.brasa(r.x+O(-.5,.5)*i,r.y-O(0,.6)*i,n,.8)}this.chispa(e,r.x,r.y-i*.5,i*.7,i*.6,n,.5+a)}corriendo(e){let t=this.regla.origen,n=this.regla.target,r=f(p(this.regla.t/P.corre)),a=Math.hypot(n.x-t.x,n.z-t.z),o={x:t.x+(n.x-t.x)*r,z:t.z+(n.z-t.z)*r},s=i(o.x,o.z,this.ctx.fx.camX);for(this.acc+=e*140;this.acc>=1;)--this.acc,this.lengua(s.sx+O(-6,6)*s.scale,s.sy-O(0,4)*s.scale,s.scale,1.1),O(0,1)<.5&&this.brasa(s.sx+O(-8,8)*s.scale,s.sy-O(0,6)*s.scale,s.scale,1);let c=a*r;for(;this.recorrido+W.cadaHuella<=c;){this.recorrido+=W.cadaHuella;let e=a>0?this.recorrido/a:1;this.marcas.push({en:{x:t.x+(n.x-t.x)*e+O(-3,3),z:t.z+(n.z-t.z)*e+O(-3,3)},r:W.huella*O(.7,1.3),t:this.time})}}alBrotar(){this.brotoEn=this.time;let e=this.ctx.fx;e.shake(7,.28),e.flash(14083327,.2,.16);let t=i(this.regla.target.x,this.regla.target.z,e.camX),n=t.scale,r=this.regla.radio,a=y();e.particles.spawn({texture:a.glow,x:t.sx,y:t.sy-130*n,vy:-260*n,life:.22,scaleFrom:.8*n,scaleTo:.5*n,alphaFrom:.8,alphaTo:0,tint:U.nucleo,blend:`add`,stretch:3.2,rotation:-Math.PI/2,depthScale:n}),e.particles.burst(W.estallido,()=>{let e=-Math.PI/2+O(-1.1,1.1),i=O(160,460)*n;return{texture:a.disc,x:t.sx+O(-r,r)*.8*n,y:t.sy-O(0,30)*n,vx:Math.cos(e)*i*.55,vy:Math.sin(e)*i,gravity:-70*n,drag:1.3,life:O(.6,1.2),scaleFrom:O(.025,.05)*n,scaleTo:.008*n,alphaFrom:1,alphaTo:0,tint:D([U.blanco,U.nucleo,U.azul,U.azul,U.indigo]),blend:`add`,depthScale:n}});for(let i=0;i<W.aro;i++){let o=i/W.aro*Math.PI*2+O(-.08,.08),s=O(90,150)*n;e.particles.spawn({texture:a.glow,x:t.sx+Math.cos(o)*r*.9*n,y:t.sy+Math.sin(o)*r*.45*n,vx:Math.cos(o)*s,vy:Math.sin(o)*s*.5-O(40,90)*n,gravity:-50*n,drag:2.2,life:O(.3,.45),scaleFrom:O(.2,.28)*n,scaleTo:.05*n,alphaFrom:.95,alphaTo:0,tint:D([U.azul,U.indigo,U.azul]),blend:`normal`,stretch:1.7,rotation:-Math.PI/2,depthScale:n})}for(let i=0;i<14;i++){let o=i/14*Math.PI*2;e.smoke.spawn({texture:a.puff,x:t.sx+Math.cos(o)*r*.9*n,y:t.sy+Math.sin(o)*r*.45*n,vx:Math.cos(o)*60*n,vy:-O(40,80)*n,drag:1.3,life:O(.9,1.4),scaleFrom:.45*n,scaleTo:1.3*n,alphaFrom:.4,alphaTo:0,tint:D([U.humo,U.humoOscuro]),rotation:O(0,6.28),rotationSpeed:O(-.8,.8),depthScale:n})}}apagarCortada(){if(!this.cortada){this.cortada=!0;let e=this.regla.caster,t=e.depthScale||1,n=e.bodyScreenPoint;for(let e=0;e<10;e++)this.lengua(n.x+O(-10,10)*t,n.y+O(-8,8)*t,t,.6)}return this.atras.hide(),this.adelante.hide(),this.piso.hide(),!0}dibujarColumna(e){if(this.brotoEn<0){this.atras.hide(),this.adelante.hide();return}let t=this.time-this.brotoEn,n=this.finEn<0?0:p((this.time-this.finEn)/W.apaga);if(n>=1){this.atras.hide(),this.adelante.hide(),this.ctx.fx.heat.set(this,null);return}let r=this.ctx.fx,a=i(this.regla.target.x,this.regla.target.z,r.camX),o=a.scale,s=[...this.regla.golpeados][0],c=s?M(s)*(s.depthScale||1):0,l=Math.min(Math.max(W.altoMin*o,c*W.altoEnCuerpos),a.sy-W.margenArriba),u=f(p(t/W.sube)),d=Math.max(0,i(this.regla.target.x,this.regla.target.z-this.regla.radio,r.camX).sy-a.sy),m={x:a.sx,y:a.sy+4*o,ancho:this.regla.radio*o,alto:l,pie:d,time:this.time,rise:u,fade:n,alpha:1};for(this.atras.draw(m),this.adelante.draw(m),this.acc+=e*50*(1-n);this.acc>=1;){--this.acc;let e=O(0,1)<.5?-1:1;this.lengua(a.sx+e*O(.5,1)*this.regla.radio*o,a.sy-O(0,.85)*l*u,o,1)}let h=1-n,g=this.regla.radio*o;for(this.accBrasas+=e*W.brasasArde*h;this.accBrasas>=1;){--this.accBrasas;let e=O(0,1)<.5?-1:1;this.brasa(a.sx+e*O(.4,1.05)*g,a.sy-O(0,.9)*l*u,o,1.3)}this.chispa(e*h,a.sx,a.sy-l*.5*u,g*1.2,l*.5*u,o,1),this.humoDeLaPunta(e*h,a.sx,a.sy-l*u,g,o),this.publicarCalor(a.sx,a.sy,a.sy-l*u,g,W.calor*h),n===0&&r.shake(1,.05)}dibujarPiso(){let e=this.regla.fase,t=e===`carga`?p(this.regla.t/P.carga)*.75:e===`corre`||e===`brota`?.8+.2*Math.sin(this.time*30):0,n=this.brotoEn>=0&&this.finEn<0,r=this.finEn>=0?this.time-this.finEn:-1,i=n?1:r>=0?p(1-r/W.apaga):0,a=+(this.brotoEn>=0),o=r<0?1:Math.exp(-r/W.enfria),s=r<W.quieto?0:p((r-W.quieto)/W.seVa);this.piso.draw(this.regla.target,this.regla.radio,this.ctx.fx.camX,this.time,{warn:t,burn:i,char:a,heat:o,fade:s})}dibujarHuellas(){let e=this.huellas;e.clear();let t=this.ctx.fx.camX;for(let n of this.marcas){let r=(this.time-n.t)/W.huellaSeVa;r>=1||(T(e,n.en,n.r,t,U.hollin,.55*(1-r*r)),r<.3&&T(e,n.en,n.r*.45,t,U.indigo,.6*(1-r/.3)))}}brasasDelCarbon(e){if(this.finEn<0)return;let t=Math.exp(-(this.time-this.finEn)/W.enfria);if(t<.05)return;let n=i(this.regla.target.x,this.regla.target.z,this.ctx.fx.camX),r=n.scale;for(this.accBrasas+=e*W.brasasCarbon*t;this.accBrasas>=1;){--this.accBrasas;let e=O(0,Math.PI*2),t=Math.sqrt(O(0,1))*this.regla.radio*r;this.brasa(n.sx+Math.cos(e)*t,n.sy+Math.sin(e)*t*.5,r,.8)}}humoDeLaPunta(e,t,n,r,i){for(this.accHumo+=e*W.humo;this.accHumo>=1;)--this.accHumo,this.ctx.fx.smoke.spawn({texture:y().puff,x:t+O(-.8,.8)*r,y:n+O(0,.2)*r,vx:O(-20,20)*i,vy:-O(50,90)*i,drag:.8,life:O(1,1.5),scaleFrom:.4*i,scaleTo:1.2*i,alphaFrom:.32,alphaTo:0,tint:D([U.humo,U.humoOscuro]),rotation:O(0,6.28),rotationSpeed:O(-.6,.6),depthScale:i})}publicarCalor(e,t,n,r,i){if(i<=0){this.ctx.fx.heat.set(this,null);return}let a=this.adelante.mesh,o=a.toGlobal({x:e,y:t}),s=a.toGlobal({x:e,y:n}),c=a.toGlobal({x:e+100,y:t}),l=Math.hypot(c.x-o.x,c.y-o.y)/100||1;this.ctx.fx.heat.set(this,{ax:o.x,ay:o.y,bx:s.x,by:s.y,ra:r*l,rb:r*1.3*l,strength:i})}brasa(e,t,n,r){this.ctx.fx.particles.spawn({texture:y().disc,x:e,y:t,vx:O(-30,30)*n,vy:-O(60,150)*n*r,gravity:-50*n,drag:.9,life:O(.6,1.1),scaleFrom:O(.018,.034)*n,scaleTo:.006*n,alphaFrom:1,alphaTo:0,tint:D([U.blanco,U.nucleo,U.azul,U.azul,U.indigo]),blend:`add`,depthScale:n})}chispa(e,t,n,r,i,a,o){for(this.accChispas+=e*W.chispas*o;this.accChispas>=1;){--this.accChispas;let e=O(0,Math.PI*2),o=Math.sqrt(O(.2,1));this.ctx.fx.particles.spawn({texture:y().spark,x:t+Math.cos(e)*o*r,y:n+Math.sin(e)*o*i,vy:-O(10,40)*a,life:O(.25,.45),scaleFrom:O(.12,.2)*a,scaleTo:.02*a,alphaFrom:1,alphaTo:0,tint:D([U.blanco,U.nucleo]),blend:`add`,rotation:O(0,.8),rotationSpeed:O(-3,3),depthScale:a})}}lengua(e,t,n,r){let i=this.ctx.fx,a=y(),o=O(.3,.5);i.particles.spawn({texture:a.glow,x:e,y:t,vx:O(-15,15)*n,vy:-O(60,130)*n,gravity:-40*n,drag:1.2,life:o,scaleFrom:O(.16,.24)*n*r,scaleTo:.04*n,alphaFrom:.9,alphaTo:0,tint:D([U.azul,U.indigo,U.violeta,U.violeta]),blend:`normal`,stretch:1.8,rotation:-Math.PI/2,depthScale:n}),O(0,1)<.4&&i.particles.spawn({texture:a.glow,x:e,y:t,vx:0,vy:-O(80,140)*n,drag:1,life:o*.7,scaleFrom:.07*n*r,scaleTo:.02*n,alphaFrom:.9,alphaTo:0,tint:U.nucleo,blend:`add`,stretch:1.6,rotation:-Math.PI/2,depthScale:n})}};function K(e,t,n,r,i){let a=new F(e,t,n,E(e,t,r,n.alcance??P.alcance));return i?.(a),l(e).add(a),!0}var q={...r,cast:(e,t,n,r)=>K(e,t,n,r),bot:{wants:(e,{d:t})=>t<=v(e)*.85},cast:(e,t,n,r)=>K(e,t,n,r,t=>e.fx.add(new G(e,t))),indicator:N(`emerger`,46,v)};export{q as default};
+`,
+  R = 1.18,
+  z = class extends A {
+    constructor(e, t) {
+      super(new _({
+        positions: new Float32Array(8),
+        uvs: new Float32Array([-1, 1, 1, 1, 1, 0, -1, 0]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), {
+        fragment: I,
+        name: `sacred-fire-column`,
+        grupo: `sacredColumnUniforms`,
+        uniforms: {
+          uTime: j(0),
+          uSeed: j(t),
+          uRise: j(0),
+          uFade: j(0),
+          uFront: j(+!!e),
+          uAlpha: j(1),
+          uPie: j(0),
+          uWide: j(R)
+        }
+      })
+    }
+    draw(e) {
+      let t = e.alpha > 0 && e.rise > 0 && e.alto > 1;
+      if (this.mesh.visible = t, !t) return;
+      let n = e.ancho * R,
+        r = e.y + e.pie;
+      this.geometry.positions = new Float32Array([e.x - n, e.y - e.alto, e.x + n, e.y - e.alto, e.x + n, r, e.x - n, r]);
+      let i = this.u;
+      i.uPie = e.pie / e.alto, i.uTime = e.time, i.uRise = e.rise, i.uFade = e.fade, i.uAlpha = e.alpha
+    }
+  },
+  B = 1.35,
+  V = 14,
+  H = class extends A {
+    constructor(e) {
+      let t = k({
+        x: 0,
+        z: 0
+      }, 1, 0, V);
+      super(new _({
+        positions: t.positions,
+        uvs: t.uvs,
+        indices: t.indices
+      }), {
+        fragment: L,
+        name: `sacred-fire-floor`,
+        grupo: `sacredFloorUniforms`,
+        uniforms: {
+          uTime: j(0),
+          uSeed: j(e),
+          uR: j(1 / B),
+          uWarn: j(0),
+          uBurn: j(0),
+          uChar: j(0),
+          uHeat: j(0),
+          uFade: j(0)
+        }
+      })
+    }
+    draw(e, t, n, r, i) {
+      let a = i.warn > 0 || i.burn > 0 || i.char > 0 && i.fade < 1;
+      if (this.mesh.visible = a, !a) return;
+      let o = k(e, t * B, n, V);
+      this.geometry.positions = o.positions;
+      let s = this.u;
+      s.uTime = r, s.uWarn = i.warn, s.uBurn = i.burn, s.uChar = i.char, s.uHeat = i.heat, s.uFade = i.fade
+    }
+  },
+  U = {
+    nucleo: 14478591,
+    blanco: 15923199,
+    azul: 5941503,
+    indigo: 7628543,
+    violeta: 11555061,
+    hollin: 1841689,
+    humo: 3814192,
+    humoOscuro: 2235675
+  },
+  W = {
+    altoEnCuerpos: 3.6,
+    altoMin: 150,
+    margenArriba: 16,
+    sube: .12,
+    apaga: .28,
+    enfria: .6,
+    quieto: .9,
+    seVa: 1.4,
+    huella: 5,
+    cadaHuella: 9,
+    huellaSeVa: 1.6,
+    brasasCarga: 46,
+    brasasArde: 90,
+    brasasCarbon: 26,
+    chispas: 22,
+    humo: 14,
+    estallido: 90,
+    aro: 28,
+    calor: .6
+  },
+  G = class {
+    ctx;
+    regla;
+    semilla = Math.random() * 50;
+    atras = new z(!1, this.semilla);
+    adelante = new z(!0, this.semilla);
+    piso = new H(this.semilla);
+    huellas = new x;
+    marcas = [];
+    soltarOyente;
+    time = 0;
+    corrioEn = -1;
+    brotoEn = -1;
+    finEn = -1;
+    recorrido = 0;
+    acc = 0;
+    accBrasas = 0;
+    accChispas = 0;
+    accHumo = 0;
+    cortada = !1;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, e.fx.floor.addChild(this.piso.mesh, this.huellas), e.fx.behind.addChild(this.atras.mesh), e.fx.world.addChild(this.adelante.mesh), this.soltarOyente = h(e).escuchar(e => this.alEvento(e))
+    }
+    update(e) {
+      if (this.time += e, this.cortada || this.regla.cortada && this.brotoEn < 0) return this.apagarCortada();
+      let t = this.regla.fase;
+      return t === `carga` ? this.cargando(e) : t === `corre` && this.corriendo(e), this.dibujarColumna(e), this.dibujarPiso(), this.dibujarHuellas(), this.brasasDelCarbon(e), this.finEn < 0 ? !1 : this.time - this.finEn >= Math.max(W.apaga, W.quieto + W.seVa) && this.time - this.corrioEn >= W.huellaSeVa
+    }
+    destroy() {
+      this.ctx.fx.heat.set(this, null), this.soltarOyente(), this.atras.destroy(), this.adelante.destroy(), this.piso.destroy(), this.huellas.destroy()
+    }
+    alEvento(e) {
+      e.tipo === `fase` && e.proceso === this.regla.id && (e.nombre === `corre` ? this.corrioEn = this.time : e.nombre === `golpe` ? this.alBrotar() : e.nombre === `fin` && (this.finEn = this.time))
+    }
+    cargando(e) {
+      let t = this.regla.caster,
+        n = t.depthScale || 1,
+        r = t.feetScreenPoint,
+        i = M(t) * n,
+        a = p(this.regla.t / P.carga),
+        o = y();
+      for (this.acc += e * 60; this.acc >= 1;) --this.acc, this.lengua(r.x + O(-.45, .45) * i, r.y - O(0, .4) * i, n, .8 + .4 * a);
+      for (this.accBrasas += e * W.brasasCarga * (.5 + a); this.accBrasas >= 1;) {
+        --this.accBrasas;
+        let e = O(0, Math.PI * 2),
+          t = O(.7, 1.2) * i,
+          a = O(.22, .32),
+          s = r.y - i * .45;
+        this.ctx.fx.particles.spawn({
+          texture: o.disc,
+          x: r.x + Math.cos(e) * t,
+          y: s + Math.sin(e) * t * .7,
+          vx: -Math.cos(e) * t / a,
+          vy: -Math.sin(e) * t * .7 / a,
+          life: a,
+          scaleFrom: .035 * n,
+          scaleTo: .015 * n,
+          alphaFrom: .4,
+          alphaTo: 1,
+          tint: D([U.nucleo, U.azul, U.azul]),
+          blend: `add`,
+          depthScale: n
+        }), this.brasa(r.x + O(-.5, .5) * i, r.y - O(0, .6) * i, n, .8)
+      }
+      this.chispa(e, r.x, r.y - i * .5, i * .7, i * .6, n, .5 + a)
+    }
+    corriendo(e) {
+      let t = this.regla.origen,
+        n = this.regla.target,
+        r = f(p(this.regla.t / P.corre)),
+        a = Math.hypot(n.x - t.x, n.z - t.z),
+        o = {
+          x: t.x + (n.x - t.x) * r,
+          z: t.z + (n.z - t.z) * r
+        },
+        s = i(o.x, o.z, this.ctx.fx.camX);
+      for (this.acc += e * 140; this.acc >= 1;) --this.acc, this.lengua(s.sx + O(-6, 6) * s.scale, s.sy - O(0, 4) * s.scale, s.scale, 1.1), O(0, 1) < .5 && this.brasa(s.sx + O(-8, 8) * s.scale, s.sy - O(0, 6) * s.scale, s.scale, 1);
+      let c = a * r;
+      for (; this.recorrido + W.cadaHuella <= c;) {
+        this.recorrido += W.cadaHuella;
+        let e = a > 0 ? this.recorrido / a : 1;
+        this.marcas.push({
+          en: {
+            x: t.x + (n.x - t.x) * e + O(-3, 3),
+            z: t.z + (n.z - t.z) * e + O(-3, 3)
+          },
+          r: W.huella * O(.7, 1.3),
+          t: this.time
+        })
+      }
+    }
+    alBrotar() {
+      this.brotoEn = this.time;
+      let e = this.ctx.fx;
+      e.shake(7, .28), e.flash(14083327, .2, .16);
+      let t = i(this.regla.target.x, this.regla.target.z, e.camX),
+        n = t.scale,
+        r = this.regla.radio,
+        a = y();
+      e.particles.spawn({
+        texture: a.glow,
+        x: t.sx,
+        y: t.sy - 130 * n,
+        vy: -260 * n,
+        life: .22,
+        scaleFrom: .8 * n,
+        scaleTo: .5 * n,
+        alphaFrom: .8,
+        alphaTo: 0,
+        tint: U.nucleo,
+        blend: `add`,
+        stretch: 3.2,
+        rotation: -Math.PI / 2,
+        depthScale: n
+      }), e.particles.burst(W.estallido, () => {
+        let e = -Math.PI / 2 + O(-1.1, 1.1),
+          i = O(160, 460) * n;
+        return {
+          texture: a.disc,
+          x: t.sx + O(-r, r) * .8 * n,
+          y: t.sy - O(0, 30) * n,
+          vx: Math.cos(e) * i * .55,
+          vy: Math.sin(e) * i,
+          gravity: -70 * n,
+          drag: 1.3,
+          life: O(.6, 1.2),
+          scaleFrom: O(.025, .05) * n,
+          scaleTo: .008 * n,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: D([U.blanco, U.nucleo, U.azul, U.azul, U.indigo]),
+          blend: `add`,
+          depthScale: n
+        }
+      });
+      for (let i = 0; i < W.aro; i++) {
+        let o = i / W.aro * Math.PI * 2 + O(-.08, .08),
+          s = O(90, 150) * n;
+        e.particles.spawn({
+          texture: a.glow,
+          x: t.sx + Math.cos(o) * r * .9 * n,
+          y: t.sy + Math.sin(o) * r * .45 * n,
+          vx: Math.cos(o) * s,
+          vy: Math.sin(o) * s * .5 - O(40, 90) * n,
+          gravity: -50 * n,
+          drag: 2.2,
+          life: O(.3, .45),
+          scaleFrom: O(.2, .28) * n,
+          scaleTo: .05 * n,
+          alphaFrom: .95,
+          alphaTo: 0,
+          tint: D([U.azul, U.indigo, U.azul]),
+          blend: `normal`,
+          stretch: 1.7,
+          rotation: -Math.PI / 2,
+          depthScale: n
+        })
+      }
+      for (let i = 0; i < 14; i++) {
+        let o = i / 14 * Math.PI * 2;
+        e.smoke.spawn({
+          texture: a.puff,
+          x: t.sx + Math.cos(o) * r * .9 * n,
+          y: t.sy + Math.sin(o) * r * .45 * n,
+          vx: Math.cos(o) * 60 * n,
+          vy: -O(40, 80) * n,
+          drag: 1.3,
+          life: O(.9, 1.4),
+          scaleFrom: .45 * n,
+          scaleTo: 1.3 * n,
+          alphaFrom: .4,
+          alphaTo: 0,
+          tint: D([U.humo, U.humoOscuro]),
+          rotation: O(0, 6.28),
+          rotationSpeed: O(-.8, .8),
+          depthScale: n
+        })
+      }
+    }
+    apagarCortada() {
+      if (!this.cortada) {
+        this.cortada = !0;
+        let e = this.regla.caster,
+          t = e.depthScale || 1,
+          n = e.bodyScreenPoint;
+        for (let e = 0; e < 10; e++) this.lengua(n.x + O(-10, 10) * t, n.y + O(-8, 8) * t, t, .6)
+      }
+      return this.atras.hide(), this.adelante.hide(), this.piso.hide(), !0
+    }
+    dibujarColumna(e) {
+      if (this.brotoEn < 0) {
+        this.atras.hide(), this.adelante.hide();
+        return
+      }
+      let t = this.time - this.brotoEn,
+        n = this.finEn < 0 ? 0 : p((this.time - this.finEn) / W.apaga);
+      if (n >= 1) {
+        this.atras.hide(), this.adelante.hide(), this.ctx.fx.heat.set(this, null);
+        return
+      }
+      let r = this.ctx.fx,
+        a = i(this.regla.target.x, this.regla.target.z, r.camX),
+        o = a.scale,
+        s = [...this.regla.golpeados][0],
+        c = s ? M(s) * (s.depthScale || 1) : 0,
+        l = Math.min(Math.max(W.altoMin * o, c * W.altoEnCuerpos), a.sy - W.margenArriba),
+        u = f(p(t / W.sube)),
+        d = Math.max(0, i(this.regla.target.x, this.regla.target.z - this.regla.radio, r.camX).sy - a.sy),
+        m = {
+          x: a.sx,
+          y: a.sy + 4 * o,
+          ancho: this.regla.radio * o,
+          alto: l,
+          pie: d,
+          time: this.time,
+          rise: u,
+          fade: n,
+          alpha: 1
+        };
+      for (this.atras.draw(m), this.adelante.draw(m), this.acc += e * 50 * (1 - n); this.acc >= 1;) {
+        --this.acc;
+        let e = O(0, 1) < .5 ? -1 : 1;
+        this.lengua(a.sx + e * O(.5, 1) * this.regla.radio * o, a.sy - O(0, .85) * l * u, o, 1)
+      }
+      let h = 1 - n,
+        g = this.regla.radio * o;
+      for (this.accBrasas += e * W.brasasArde * h; this.accBrasas >= 1;) {
+        --this.accBrasas;
+        let e = O(0, 1) < .5 ? -1 : 1;
+        this.brasa(a.sx + e * O(.4, 1.05) * g, a.sy - O(0, .9) * l * u, o, 1.3)
+      }
+      this.chispa(e * h, a.sx, a.sy - l * .5 * u, g * 1.2, l * .5 * u, o, 1), this.humoDeLaPunta(e * h, a.sx, a.sy - l * u, g, o), this.publicarCalor(a.sx, a.sy, a.sy - l * u, g, W.calor * h), n === 0 && r.shake(1, .05)
+    }
+    dibujarPiso() {
+      let e = this.regla.fase,
+        t = e === `carga` ? p(this.regla.t / P.carga) * .75 : e === `corre` || e === `brota` ? .8 + .2 * Math.sin(this.time * 30) : 0,
+        n = this.brotoEn >= 0 && this.finEn < 0,
+        r = this.finEn >= 0 ? this.time - this.finEn : -1,
+        i = n ? 1 : r >= 0 ? p(1 - r / W.apaga) : 0,
+        a = +(this.brotoEn >= 0),
+        o = r < 0 ? 1 : Math.exp(-r / W.enfria),
+        s = r < W.quieto ? 0 : p((r - W.quieto) / W.seVa);
+      this.piso.draw(this.regla.target, this.regla.radio, this.ctx.fx.camX, this.time, {
+        warn: t,
+        burn: i,
+        char: a,
+        heat: o,
+        fade: s
+      })
+    }
+    dibujarHuellas() {
+      let e = this.huellas;
+      e.clear();
+      let t = this.ctx.fx.camX;
+      for (let n of this.marcas) {
+        let r = (this.time - n.t) / W.huellaSeVa;
+        r >= 1 || (T(e, n.en, n.r, t, U.hollin, .55 * (1 - r * r)), r < .3 && T(e, n.en, n.r * .45, t, U.indigo, .6 * (1 - r / .3)))
+      }
+    }
+    brasasDelCarbon(e) {
+      if (this.finEn < 0) return;
+      let t = Math.exp(-(this.time - this.finEn) / W.enfria);
+      if (t < .05) return;
+      let n = i(this.regla.target.x, this.regla.target.z, this.ctx.fx.camX),
+        r = n.scale;
+      for (this.accBrasas += e * W.brasasCarbon * t; this.accBrasas >= 1;) {
+        --this.accBrasas;
+        let e = O(0, Math.PI * 2),
+          t = Math.sqrt(O(0, 1)) * this.regla.radio * r;
+        this.brasa(n.sx + Math.cos(e) * t, n.sy + Math.sin(e) * t * .5, r, .8)
+      }
+    }
+    humoDeLaPunta(e, t, n, r, i) {
+      for (this.accHumo += e * W.humo; this.accHumo >= 1;) --this.accHumo, this.ctx.fx.smoke.spawn({
+        texture: y().puff,
+        x: t + O(-.8, .8) * r,
+        y: n + O(0, .2) * r,
+        vx: O(-20, 20) * i,
+        vy: -O(50, 90) * i,
+        drag: .8,
+        life: O(1, 1.5),
+        scaleFrom: .4 * i,
+        scaleTo: 1.2 * i,
+        alphaFrom: .32,
+        alphaTo: 0,
+        tint: D([U.humo, U.humoOscuro]),
+        rotation: O(0, 6.28),
+        rotationSpeed: O(-.6, .6),
+        depthScale: i
+      })
+    }
+    publicarCalor(e, t, n, r, i) {
+      if (i <= 0) {
+        this.ctx.fx.heat.set(this, null);
+        return
+      }
+      let a = this.adelante.mesh,
+        o = a.toGlobal({
+          x: e,
+          y: t
+        }),
+        s = a.toGlobal({
+          x: e,
+          y: n
+        }),
+        c = a.toGlobal({
+          x: e + 100,
+          y: t
+        }),
+        l = Math.hypot(c.x - o.x, c.y - o.y) / 100 || 1;
+      this.ctx.fx.heat.set(this, {
+        ax: o.x,
+        ay: o.y,
+        bx: s.x,
+        by: s.y,
+        ra: r * l,
+        rb: r * 1.3 * l,
+        strength: i
+      })
+    }
+    brasa(e, t, n, r) {
+      this.ctx.fx.particles.spawn({
+        texture: y().disc,
+        x: e,
+        y: t,
+        vx: O(-30, 30) * n,
+        vy: -O(60, 150) * n * r,
+        gravity: -50 * n,
+        drag: .9,
+        life: O(.6, 1.1),
+        scaleFrom: O(.018, .034) * n,
+        scaleTo: .006 * n,
+        alphaFrom: 1,
+        alphaTo: 0,
+        tint: D([U.blanco, U.nucleo, U.azul, U.azul, U.indigo]),
+        blend: `add`,
+        depthScale: n
+      })
+    }
+    chispa(e, t, n, r, i, a, o) {
+      for (this.accChispas += e * W.chispas * o; this.accChispas >= 1;) {
+        --this.accChispas;
+        let e = O(0, Math.PI * 2),
+          o = Math.sqrt(O(.2, 1));
+        this.ctx.fx.particles.spawn({
+          texture: y().spark,
+          x: t + Math.cos(e) * o * r,
+          y: n + Math.sin(e) * o * i,
+          vy: -O(10, 40) * a,
+          life: O(.25, .45),
+          scaleFrom: O(.12, .2) * a,
+          scaleTo: .02 * a,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: D([U.blanco, U.nucleo]),
+          blend: `add`,
+          rotation: O(0, .8),
+          rotationSpeed: O(-3, 3),
+          depthScale: a
+        })
+      }
+    }
+    lengua(e, t, n, r) {
+      let i = this.ctx.fx,
+        a = y(),
+        o = O(.3, .5);
+      i.particles.spawn({
+        texture: a.glow,
+        x: e,
+        y: t,
+        vx: O(-15, 15) * n,
+        vy: -O(60, 130) * n,
+        gravity: -40 * n,
+        drag: 1.2,
+        life: o,
+        scaleFrom: O(.16, .24) * n * r,
+        scaleTo: .04 * n,
+        alphaFrom: .9,
+        alphaTo: 0,
+        tint: D([U.azul, U.indigo, U.violeta, U.violeta]),
+        blend: `normal`,
+        stretch: 1.8,
+        rotation: -Math.PI / 2,
+        depthScale: n
+      }), O(0, 1) < .4 && i.particles.spawn({
+        texture: a.glow,
+        x: e,
+        y: t,
+        vx: 0,
+        vy: -O(80, 140) * n,
+        drag: 1,
+        life: o * .7,
+        scaleFrom: .07 * n * r,
+        scaleTo: .02 * n,
+        alphaFrom: .9,
+        alphaTo: 0,
+        tint: U.nucleo,
+        blend: `add`,
+        stretch: 1.6,
+        rotation: -Math.PI / 2,
+        depthScale: n
+      })
+    }
+  };
+
+function K(e, t, n, r, i) {
+  let a = new F(e, t, n, E(e, t, r, n.alcance ?? P.alcance));
+  return i?.(a), l(e).add(a), !0
+}
+var q = {
+  ...r,
+  cast: (e, t, n, r) => K(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= v(e) * .85
+  },
+  cast: (e, t, n, r) => K(e, t, n, r, t => e.fx.add(new G(e, t))),
+  indicator: N(`emerger`, 46, v)
+};
+export {
+  q as
+  default
+};

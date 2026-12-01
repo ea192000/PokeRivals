@@ -1,4 +1,46 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import{ja as n,zn as r}from"regiones-Cx0SmwiM.js";import{gt as i,o as a,t as o}from"curvas-BnplgdOw.js";import{s}from"Filter-DcApWjwm.js";import{_ as c,d as l,f as u,g as d,t as f,u as p}from"textures-wxjVGPkd.js";import{n as m}from"azarDeVista-fzsAg90c.js";import{n as h}from"waterPuddle-DJkIS7aL.js";import{_ as g,a as _,g as v,h as y,r as b,v as x,y as S}from"arcoRegla-Du_wlGRs.js";import{t as C}from"thrown-BY7xQKSS.js";var w=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import {
+  ja as n,
+  zn as r
+} from "regiones-Cx0SmwiM.js";
+import {
+  gt as i,
+  o as a,
+  t as o
+} from "curvas-BnplgdOw.js";
+import {
+  s
+} from "Filter-DcApWjwm.js";
+import {
+  _ as c,
+  d as l,
+  f as u,
+  g as d,
+  t as f,
+  u as p
+} from "textures-wxjVGPkd.js";
+import {
+  n as m
+} from "azarDeVista-fzsAg90c.js";
+import {
+  n as h
+} from "waterPuddle-DJkIS7aL.js";
+import {
+  _ as g,
+  a as _,
+  g as v,
+  h as y,
+  r as b,
+  v as x,
+  y as S
+} from "arcoRegla-Du_wlGRs.js";
+import {
+  t as C
+} from "thrown-BY7xQKSS.js";
+var w = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -107,4 +149,283 @@ void main() {
   float k = uAlpha;
   finalColor = vec4(col * k, a * k) * uColor;
 }
-`,T=22,E=class{mesh;geometry;shader;u;constructor(n){let r=h({x:0,z:0},1,0,T);this.geometry=new c({positions:r.positions,uvs:r.uvs,indices:r.indices}),this.shader=e.from({gl:{vertex:l,fragment:w,name:`electroweb`},resources:{webUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:n,type:`f32`},uSpin:{value:0,type:`f32`},uGrid:{value:1,type:`f32`},uR:{value:40,type:`f32`},uHole:{value:0,type:`f32`},uHeat:{value:0,type:`f32`},uAlpha:{value:0,type:`f32`},uColor:{value:new Float32Array([1,1,1,1]),type:`vec4<f32>`}}}}),this.u=this.shader.resources.webUniforms.uniforms,this.mesh=new d({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e,t){let r=Math.max(2,e.radio*1.12),i=this.geometry.positions;for(let a=0;a<23;a++)for(let o=0;o<23;o++){let s=n(e.center.x+(o/T*2-1)*r,e.center.z+(a/T*2-1)*r,t),c=(a*23+o)*2;i[c]=s.sx,i[c+1]=s.sy-e.altura*s.scale}this.geometry.getBuffer(`aPosition`).update();let a=this.u;a.uTime=e.time,a.uSpin=e.spin,a.uGrid=r,a.uR=e.radio,a.uHole=e.hole??0,a.uHeat=e.heat??0,a.uAlpha=e.alpha,this.mesh.visible=e.alpha>.002&&e.radio>.5}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},D={glow:16765503,core:16776160,flash:16770688,spark:[16777215,16770688,16765503,16757274]},O={giro:2.2,chispazo:.22,shake:3.5,envolturaRadio:22,envolturaAltura:14,envolturaHueco:.42,chispasVuelo:70,chispasAtrapado:14},k=class{ctx;regla;caster;target;origin;radio;flight;dist;seed=Math.random()*40;web;orb;atrapados=[];phase=`charge`;t=0;landedAt=0;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,this.target=t.target,this.radio=t.radio,this.origin=t.origin,this.dist=t.dist,this.flight=t.flight,this.web=new E(this.seed),this.orb=new s(f().glow),this.orb.anchor.set(.5),this.orb.tint=D.glow,this.orb.blendMode=`add`,this.orb.visible=!1,e.fx.world.addChild(this.web.mesh,this.orb)}update(e){return this.t+=e,this.phase===`charge`&&this.updateCharge(e),this.phase===`flight`&&this.updateFlight(e),this.phase===`landed`?this.updateLanded(e):this.phase===`cancelled`}destroy(){this.web.destroy();for(let e of this.atrapados)e.web.destroy();this.orb.destroy()}updateCharge(e){if(this.regla.cancelada){this.phase=`cancelled`,this.orb.visible=!1;return}let t=o(this.t/v.carga),n=this.handPoint(),r=this.caster.depthScale;this.orb.visible=!0,this.orb.position.set(n.x,n.y),this.orb.scale.set((.12+.18*t)*r*(.9+.2*Math.random())),this.orb.alpha=.6+.4*t,this.sparks(n,r,e*60,24),this.regla.fase!==`carga`&&(this.phase=`flight`)}handPoint(){let e=n(this.origin.x,this.origin.z,this.ctx.fx.camX);return{x:e.sx,y:e.sy-v.alturaSalida*e.scale}}updateFlight(e){let t=o((this.t-v.carga)/this.flight),r={x:this.origin.x+(this.target.x-this.origin.x)*t,z:this.origin.z+(this.target.z-this.origin.z)*t},i=g(this.dist,t),a=x(t);this.web.draw({center:r,altura:i,radio:this.radio*a,spin:this.t*O.giro*Math.PI*2,time:this.t,heat:.3*(1-t),alpha:1},this.ctx.fx.camX);let s=n(r.x,r.z,this.ctx.fx.camX),c={x:s.sx,y:s.sy-i*s.scale};this.orb.position.set(c.x,c.y),this.orb.scale.set(.3*s.scale*(1-t*.6)),this.orb.alpha=.7*(1-t),this.sparks(c,s.scale,e*O.chispasVuelo,this.radio*a*.8),(this.regla.fase===`piso`||this.regla.fase===`fin`)&&this.land()}land(){this.phase=`landed`,this.landedAt=this.regla.landedAt,this.orb.visible=!1;for(let{r:e,hasta:t}of this.regla.atrapados){let n=new E(this.seed+this.atrapados.length*7.3);this.ctx.fx.world.addChild(n.mesh),this.atrapados.push({r:e,web:n,hasta:t,acc:0})}let e=n(this.target.x,this.target.z,this.ctx.fx.camX);this.ctx.fx.shake(O.shake,.22),this.ctx.fx.flash(D.flash,.12,.14),this.sparks({x:e.sx,y:e.sy-4*e.scale},e.scale,40,this.radio*.9)}updateLanded(e){let t=this.t-this.landedAt,n=v.segundos+v.apaga,r=Math.max(0,1-t/O.chispazo),i=t<v.segundos?1-.45*o(t/v.segundos):.55*(1-o((t-v.segundos)/v.apaga));return this.web.draw({center:this.target,altura:.5,radio:this.radio*(1+.06*a(o(t/.15))),spin:this.landedAt*O.giro*Math.PI*2,time:this.t,heat:r,alpha:i},this.ctx.fx.camX),this.updateTrapped(e),t>=n&&this.atrapados.every(e=>this.t>=e.hasta+v.apaga||!e.r.isAlive)}updateTrapped(e){let t=O;for(let n of this.atrapados){let r=n.r,i=n.hasta-this.t;if(!r.isAlive||i<-v.apaga){n.web.hide();continue}let a=i>0?Math.min(1,(v.segundos-i)/.1):1+i/v.apaga;if(n.web.draw({center:r.pos,altura:t.envolturaAltura,radio:t.envolturaRadio,spin:this.t*.8,time:this.t,hole:t.envolturaHueco,heat:.2,alpha:a*.9},this.ctx.fx.camX),i<=0)continue;n.acc+=e*t.chispasAtrapado;let o=r.bodyScreenPoint;for(;n.acc>=1;)--n.acc,this.sparks(o,r.depthScale,1,18)}}sparks(e,t,n,r){let i=f(),a=Math.floor(n)+ +(Math.random()<n%1);for(;a-->0;){let n=Math.random()*Math.PI*2,a=Math.random()*r*t,o=(30+Math.random()*70)*t;this.ctx.fx.particles.spawn({texture:i.spark,x:e.x+Math.cos(n)*a,y:e.y+Math.sin(n)*a*.55,vx:Math.cos(n)*o,vy:Math.sin(n)*o*.6-10*t,drag:3,life:.12+Math.random()*.18,scaleFrom:(.06+Math.random()*.06)*t,scaleTo:.01*t,alphaFrom:1,alphaTo:0,tint:m(D.spark),blend:`add`,depthScale:t})}}};function A(e,t,n,r,a){let o=new b(e,t,n,_(e,t,n,r));return a?.(o),i(e).add(o),!0}var j={...r,cast:(e,t,n,r)=>A(e,t,n,r),bot:{wants:(e,{d:t})=>t<=u(e)+(e.radio??44)*.5,lead:(e,t)=>S(t)},cast:(e,t,n,r)=>A(e,t,n,r,t=>e.fx.add(new k(e,t))),indicator:C(_,e=>e.radio??44,.22,y)};export{j as default};
+`,
+  T = 22,
+  E = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(n) {
+      let r = h({
+        x: 0,
+        z: 0
+      }, 1, 0, T);
+      this.geometry = new c({
+        positions: r.positions,
+        uvs: r.uvs,
+        indices: r.indices
+      }), this.shader = e.from({
+        gl: {
+          vertex: l,
+          fragment: w,
+          name: `electroweb`
+        },
+        resources: {
+          webUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: n,
+              type: `f32`
+            },
+            uSpin: {
+              value: 0,
+              type: `f32`
+            },
+            uGrid: {
+              value: 1,
+              type: `f32`
+            },
+            uR: {
+              value: 40,
+              type: `f32`
+            },
+            uHole: {
+              value: 0,
+              type: `f32`
+            },
+            uHeat: {
+              value: 0,
+              type: `f32`
+            },
+            uAlpha: {
+              value: 0,
+              type: `f32`
+            },
+            uColor: {
+              value: new Float32Array([1, 1, 1, 1]),
+              type: `vec4<f32>`
+            }
+          }
+        }
+      }), this.u = this.shader.resources.webUniforms.uniforms, this.mesh = new d({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e, t) {
+      let r = Math.max(2, e.radio * 1.12),
+        i = this.geometry.positions;
+      for (let a = 0; a < 23; a++)
+        for (let o = 0; o < 23; o++) {
+          let s = n(e.center.x + (o / T * 2 - 1) * r, e.center.z + (a / T * 2 - 1) * r, t),
+            c = (a * 23 + o) * 2;
+          i[c] = s.sx, i[c + 1] = s.sy - e.altura * s.scale
+        }
+      this.geometry.getBuffer(`aPosition`).update();
+      let a = this.u;
+      a.uTime = e.time, a.uSpin = e.spin, a.uGrid = r, a.uR = e.radio, a.uHole = e.hole ?? 0, a.uHeat = e.heat ?? 0, a.uAlpha = e.alpha, this.mesh.visible = e.alpha > .002 && e.radio > .5
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  D = {
+    glow: 16765503,
+    core: 16776160,
+    flash: 16770688,
+    spark: [16777215, 16770688, 16765503, 16757274]
+  },
+  O = {
+    giro: 2.2,
+    chispazo: .22,
+    shake: 3.5,
+    envolturaRadio: 22,
+    envolturaAltura: 14,
+    envolturaHueco: .42,
+    chispasVuelo: 70,
+    chispasAtrapado: 14
+  },
+  k = class {
+    ctx;
+    regla;
+    caster;
+    target;
+    origin;
+    radio;
+    flight;
+    dist;
+    seed = Math.random() * 40;
+    web;
+    orb;
+    atrapados = [];
+    phase = `charge`;
+    t = 0;
+    landedAt = 0;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, this.target = t.target, this.radio = t.radio, this.origin = t.origin, this.dist = t.dist, this.flight = t.flight, this.web = new E(this.seed), this.orb = new s(f().glow), this.orb.anchor.set(.5), this.orb.tint = D.glow, this.orb.blendMode = `add`, this.orb.visible = !1, e.fx.world.addChild(this.web.mesh, this.orb)
+    }
+    update(e) {
+      return this.t += e, this.phase === `charge` && this.updateCharge(e), this.phase === `flight` && this.updateFlight(e), this.phase === `landed` ? this.updateLanded(e) : this.phase === `cancelled`
+    }
+    destroy() {
+      this.web.destroy();
+      for (let e of this.atrapados) e.web.destroy();
+      this.orb.destroy()
+    }
+    updateCharge(e) {
+      if (this.regla.cancelada) {
+        this.phase = `cancelled`, this.orb.visible = !1;
+        return
+      }
+      let t = o(this.t / v.carga),
+        n = this.handPoint(),
+        r = this.caster.depthScale;
+      this.orb.visible = !0, this.orb.position.set(n.x, n.y), this.orb.scale.set((.12 + .18 * t) * r * (.9 + .2 * Math.random())), this.orb.alpha = .6 + .4 * t, this.sparks(n, r, e * 60, 24), this.regla.fase !== `carga` && (this.phase = `flight`)
+    }
+    handPoint() {
+      let e = n(this.origin.x, this.origin.z, this.ctx.fx.camX);
+      return {
+        x: e.sx,
+        y: e.sy - v.alturaSalida * e.scale
+      }
+    }
+    updateFlight(e) {
+      let t = o((this.t - v.carga) / this.flight),
+        r = {
+          x: this.origin.x + (this.target.x - this.origin.x) * t,
+          z: this.origin.z + (this.target.z - this.origin.z) * t
+        },
+        i = g(this.dist, t),
+        a = x(t);
+      this.web.draw({
+        center: r,
+        altura: i,
+        radio: this.radio * a,
+        spin: this.t * O.giro * Math.PI * 2,
+        time: this.t,
+        heat: .3 * (1 - t),
+        alpha: 1
+      }, this.ctx.fx.camX);
+      let s = n(r.x, r.z, this.ctx.fx.camX),
+        c = {
+          x: s.sx,
+          y: s.sy - i * s.scale
+        };
+      this.orb.position.set(c.x, c.y), this.orb.scale.set(.3 * s.scale * (1 - t * .6)), this.orb.alpha = .7 * (1 - t), this.sparks(c, s.scale, e * O.chispasVuelo, this.radio * a * .8), (this.regla.fase === `piso` || this.regla.fase === `fin`) && this.land()
+    }
+    land() {
+      this.phase = `landed`, this.landedAt = this.regla.landedAt, this.orb.visible = !1;
+      for (let {
+          r: e,
+          hasta: t
+        }
+        of this.regla.atrapados) {
+        let n = new E(this.seed + this.atrapados.length * 7.3);
+        this.ctx.fx.world.addChild(n.mesh), this.atrapados.push({
+          r: e,
+          web: n,
+          hasta: t,
+          acc: 0
+        })
+      }
+      let e = n(this.target.x, this.target.z, this.ctx.fx.camX);
+      this.ctx.fx.shake(O.shake, .22), this.ctx.fx.flash(D.flash, .12, .14), this.sparks({
+        x: e.sx,
+        y: e.sy - 4 * e.scale
+      }, e.scale, 40, this.radio * .9)
+    }
+    updateLanded(e) {
+      let t = this.t - this.landedAt,
+        n = v.segundos + v.apaga,
+        r = Math.max(0, 1 - t / O.chispazo),
+        i = t < v.segundos ? 1 - .45 * o(t / v.segundos) : .55 * (1 - o((t - v.segundos) / v.apaga));
+      return this.web.draw({
+        center: this.target,
+        altura: .5,
+        radio: this.radio * (1 + .06 * a(o(t / .15))),
+        spin: this.landedAt * O.giro * Math.PI * 2,
+        time: this.t,
+        heat: r,
+        alpha: i
+      }, this.ctx.fx.camX), this.updateTrapped(e), t >= n && this.atrapados.every(e => this.t >= e.hasta + v.apaga || !e.r.isAlive)
+    }
+    updateTrapped(e) {
+      let t = O;
+      for (let n of this.atrapados) {
+        let r = n.r,
+          i = n.hasta - this.t;
+        if (!r.isAlive || i < -v.apaga) {
+          n.web.hide();
+          continue
+        }
+        let a = i > 0 ? Math.min(1, (v.segundos - i) / .1) : 1 + i / v.apaga;
+        if (n.web.draw({
+            center: r.pos,
+            altura: t.envolturaAltura,
+            radio: t.envolturaRadio,
+            spin: this.t * .8,
+            time: this.t,
+            hole: t.envolturaHueco,
+            heat: .2,
+            alpha: a * .9
+          }, this.ctx.fx.camX), i <= 0) continue;
+        n.acc += e * t.chispasAtrapado;
+        let o = r.bodyScreenPoint;
+        for (; n.acc >= 1;) --n.acc, this.sparks(o, r.depthScale, 1, 18)
+      }
+    }
+    sparks(e, t, n, r) {
+      let i = f(),
+        a = Math.floor(n) + +(Math.random() < n % 1);
+      for (; a-- > 0;) {
+        let n = Math.random() * Math.PI * 2,
+          a = Math.random() * r * t,
+          o = (30 + Math.random() * 70) * t;
+        this.ctx.fx.particles.spawn({
+          texture: i.spark,
+          x: e.x + Math.cos(n) * a,
+          y: e.y + Math.sin(n) * a * .55,
+          vx: Math.cos(n) * o,
+          vy: Math.sin(n) * o * .6 - 10 * t,
+          drag: 3,
+          life: .12 + Math.random() * .18,
+          scaleFrom: (.06 + Math.random() * .06) * t,
+          scaleTo: .01 * t,
+          alphaFrom: 1,
+          alphaTo: 0,
+          tint: m(D.spark),
+          blend: `add`,
+          depthScale: t
+        })
+      }
+    }
+  };
+
+function A(e, t, n, r, a) {
+  let o = new b(e, t, n, _(e, t, n, r));
+  return a?.(o), i(e).add(o), !0
+}
+var j = {
+  ...r,
+  cast: (e, t, n, r) => A(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= u(e) + (e.radio ?? 44) * .5,
+    lead: (e, t) => S(t)
+  },
+  cast: (e, t, n, r) => A(e, t, n, r, t => e.fx.add(new k(e, t))),
+  indicator: C(_, e => e.radio ?? 44, .22, y)
+};
+export {
+  j as
+  default
+};

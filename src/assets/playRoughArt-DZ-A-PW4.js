@@ -1,4 +1,17 @@
-import{a as e,w as t}from"CanvasPool-CTz6W2rm.js";import"curvas-BnplgdOw.js";import{_ as n,d as r,g as i,n as a,u as o}from"textures-wxjVGPkd.js";var s=1.7,c=`#version 300 es
+import {
+  a as e,
+  w as t
+} from "CanvasPool-CTz6W2rm.js";
+import "curvas-BnplgdOw.js";
+import {
+  _ as n,
+  d as r,
+  g as i,
+  n as a,
+  u as o
+} from "textures-wxjVGPkd.js";
+var s = 1.7,
+  c = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -61,4 +74,101 @@ void main() {
   vec3 rgb = mix(PINK, col, body / max(body + halo, 1e-3));
   finalColor = vec4(rgb * a, a * mix(1.0, 0.75, 1.0 - body)) * uColor;
 }
-`,l=class{mesh;geometry;shader;u;constructor(a=Math.random()*50){let o=s;this.geometry=new n({positions:new Float32Array([-1.7,-1.7,o,-1.7,o,o,-1.7,o]),uvs:new Float32Array([-1.7,-1.7,o,-1.7,o,o,-1.7,o]),indices:new Uint32Array([0,1,2,0,2,3])}),this.shader=e.from({gl:{vertex:r,fragment:c,name:`fight-cloud`},resources:{fightCloudUniforms:{uTime:{value:0,type:`f32`},uSeed:{value:a,type:`f32`},uPuff:{value:0,type:`f32`},uPop:{value:0,type:`f32`},uHit:{value:0,type:`f32`}}}}),this.u=this.shader.resources.fightCloudUniforms.uniforms,this.mesh=new i({geometry:this.geometry,shader:this.shader,texture:t.WHITE}),this.mesh.visible=!1}draw(e){let t=e.puff>.002&&e.pop<1&&e.radius>0;this.mesh.visible=t,t&&(this.mesh.position.set(e.x,e.y),this.mesh.scale.set(e.radius,e.radius*e.squash),this.u.uTime=e.time,this.u.uPuff=e.puff,this.u.uPop=e.pop,this.u.uHit=e.hit)}hide(){this.mesh.visible=!1}destroy(){this.mesh.destroyed||this.mesh.destroy(),this.geometry.destroy(!0),this.shader.destroy()}},u=96,d=null,f=null;function p(e,n){let r=document.createElement(`canvas`);r.width=u,r.height=u;let i=r.getContext(`2d`);if(!i)throw Error(`Sin contexto 2D para generar ${n} de Carantoña`);i.fillStyle=`#ffffff`,i.filter=`blur(9px)`,i.globalAlpha=.55,e(i),i.fill(),i.filter=`blur(2px)`,i.globalAlpha=.85,e(i),i.fill(),i.filter=`blur(4px)`,i.globalAlpha=1,i.save(),i.translate(u/2,u/2),i.scale(.55,.55),i.translate(-48,-48),e(i),i.fill(),i.restore();let a=t.from(r);return a.source.scaleMode=`linear`,a}function m(){return d||(d=p(e=>{let t=u/2,n=u*.3;e.beginPath(),e.moveTo(t,75.36),e.bezierCurveTo(t-n*1.45,49.44,t-n*.85,t-n*1.05,t,t-n*.42),e.bezierCurveTo(72.47999999999999,t-n*1.05,89.75999999999999,49.44,t,75.36),e.closePath()},`el corazón`),d)}function h(){return f||(f=p(e=>{let t=u/2,n=u*.32,r=n*.48;e.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,o=i%2==0?n:r;i===0?e.moveTo(t+Math.cos(a)*o,t+Math.sin(a)*o):e.lineTo(t+Math.cos(a)*o,t+Math.sin(a)*o)}e.closePath()},`la estrella`),f)}export{m as n,h as r,l as t};
+`,
+  l = class {
+    mesh;
+    geometry;
+    shader;
+    u;
+    constructor(a = Math.random() * 50) {
+      let o = s;
+      this.geometry = new n({
+        positions: new Float32Array([-1.7, -1.7, o, -1.7, o, o, -1.7, o]),
+        uvs: new Float32Array([-1.7, -1.7, o, -1.7, o, o, -1.7, o]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3])
+      }), this.shader = e.from({
+        gl: {
+          vertex: r,
+          fragment: c,
+          name: `fight-cloud`
+        },
+        resources: {
+          fightCloudUniforms: {
+            uTime: {
+              value: 0,
+              type: `f32`
+            },
+            uSeed: {
+              value: a,
+              type: `f32`
+            },
+            uPuff: {
+              value: 0,
+              type: `f32`
+            },
+            uPop: {
+              value: 0,
+              type: `f32`
+            },
+            uHit: {
+              value: 0,
+              type: `f32`
+            }
+          }
+        }
+      }), this.u = this.shader.resources.fightCloudUniforms.uniforms, this.mesh = new i({
+        geometry: this.geometry,
+        shader: this.shader,
+        texture: t.WHITE
+      }), this.mesh.visible = !1
+    }
+    draw(e) {
+      let t = e.puff > .002 && e.pop < 1 && e.radius > 0;
+      this.mesh.visible = t, t && (this.mesh.position.set(e.x, e.y), this.mesh.scale.set(e.radius, e.radius * e.squash), this.u.uTime = e.time, this.u.uPuff = e.puff, this.u.uPop = e.pop, this.u.uHit = e.hit)
+    }
+    hide() {
+      this.mesh.visible = !1
+    }
+    destroy() {
+      this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
+    }
+  },
+  u = 96,
+  d = null,
+  f = null;
+
+function p(e, n) {
+  let r = document.createElement(`canvas`);
+  r.width = u, r.height = u;
+  let i = r.getContext(`2d`);
+  if (!i) throw Error(`Sin contexto 2D para generar ${n} de Carantoña`);
+  i.fillStyle = `#ffffff`, i.filter = `blur(9px)`, i.globalAlpha = .55, e(i), i.fill(), i.filter = `blur(2px)`, i.globalAlpha = .85, e(i), i.fill(), i.filter = `blur(4px)`, i.globalAlpha = 1, i.save(), i.translate(u / 2, u / 2), i.scale(.55, .55), i.translate(-48, -48), e(i), i.fill(), i.restore();
+  let a = t.from(r);
+  return a.source.scaleMode = `linear`, a
+}
+
+function m() {
+  return d || (d = p(e => {
+    let t = u / 2,
+      n = u * .3;
+    e.beginPath(), e.moveTo(t, 75.36), e.bezierCurveTo(t - n * 1.45, 49.44, t - n * .85, t - n * 1.05, t, t - n * .42), e.bezierCurveTo(72.47999999999999, t - n * 1.05, 89.75999999999999, 49.44, t, 75.36), e.closePath()
+  }, `el corazón`), d)
+}
+
+function h() {
+  return f || (f = p(e => {
+    let t = u / 2,
+      n = u * .32,
+      r = n * .48;
+    e.beginPath();
+    for (let i = 0; i < 10; i++) {
+      let a = -Math.PI / 2 + i * Math.PI / 5,
+        o = i % 2 == 0 ? n : r;
+      i === 0 ? e.moveTo(t + Math.cos(a) * o, t + Math.sin(a) * o) : e.lineTo(t + Math.cos(a) * o, t + Math.sin(a) * o)
+    }
+    e.closePath()
+  }, `la estrella`), f)
+}
+export {
+  m as n, h as r, l as t
+};

@@ -5805,7 +5805,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
         cuadro: e,
         pies: t
       } = this.arte;
-      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.scale.set(this.arte.altura / 44)
+      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.scale.set(this.arte.altura / 44 * (this.arte.sombra ?? 1), this.arte.altura / 44)
     }
     cambiarDeArte() {
       if (this.arteFinal || this.tiro || this.accion.cuadros !== this.seq.quieto) return;

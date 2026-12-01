@@ -1,4 +1,45 @@
-import{K as e}from"regiones-Cx0SmwiM.js";import{l as t,t as n,vt as r}from"curvas-BnplgdOw.js";import{n as i,u as a}from"textures-wxjVGPkd.js";import{B as o,E as s,H as c,U as l,V as u}from"reglas-BWspsJum.js";import{a as d,c as f,i as p,o as m}from"toxicFx-B0PI1aNA.js";import{d as h}from"chargeShared-aibJOA0I.js";import{t as g}from"thrust-z5MV5IaR.js";import{i as _,t as v}from"zancadaJohto-CWtoBOjz.js";import{i as y,n as b,r as x,t as S}from"piezaOrientada-2uHDhOOU.js";var C=`#version 300 es
+import {
+  K as e
+} from "regiones-Cx0SmwiM.js";
+import {
+  l as t,
+  t as n,
+  vt as r
+} from "curvas-BnplgdOw.js";
+import {
+  n as i,
+  u as a
+} from "textures-wxjVGPkd.js";
+import {
+  B as o,
+  E as s,
+  H as c,
+  U as l,
+  V as u
+} from "reglas-BWspsJum.js";
+import {
+  a as d,
+  c as f,
+  i as p,
+  o as m
+} from "toxicFx-B0PI1aNA.js";
+import {
+  d as h
+} from "chargeShared-aibJOA0I.js";
+import {
+  t as g
+} from "thrust-z5MV5IaR.js";
+import {
+  i as _,
+  t as v
+} from "zancadaJohto-CWtoBOjz.js";
+import {
+  i as y,
+  n as b,
+  r as x,
+  t as S
+} from "piezaOrientada-2uHDhOOU.js";
+var C = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -72,4 +113,214 @@ void main() {
   float border = 1.0 - smoothstep(1.15, 1.25, max(abs(vUV.x), abs(vUV.y)));
   finalColor = vec4(rgb, a) * border * uAlpha;
 }
-`,w=class extends S{constructor(){super(C,`cross-poison-x`,{uG1:0,uG2:0,uUp:1,uDrip:0,uHit:0})}},T={quad:1,uv:1.25,outTime:.26,outDrift:14},E=class{ctx;regla;caster;x=new w;pendientes=[];soltarOyente;time=0;drip=0;outFrom=null;hitAt=-1;constructor(e,t){this.ctx=e,this.regla=t,this.caster=t.caster,(this.caster.container.parent??e.fx.world).addChild(this.x.mesh),this.soltarOyente=r(e).escuchar(e=>{e.tipo===`fase`&&e.proceso===t.id&&this.pendientes.push(e.nombre)})}update(e){this.time+=e,this.drip=Math.min(1,this.drip+e*2.4);let r=this.regla;if(r.fin?.tipo===`ahogo`)return this.x.hide(),this.soltarOyente(),!0;this.caster.isAlive&&(r.fase===`charge`?this.caster.reproject():this.caster.applyProjection(this.ctx.fx.camX));for(let e of this.pendientes.splice(0))this.alFase(e);switch(r.fase){case`charge`:{let i=t(r.tFase,0,_.carga);this.dibujar(c(this.caster.pos,r.dir,r.alcance,0).cruce,.7+.3*i,n(i*1.3),0,1),this.gotear(e);break}case`lunge`:this.dibujar(this.cruce(),1,1,n(r.k*1.6),1),this.gotear(e);break;case`stuck`:this.dibujar(this.cruce(),1,1,1,1);break;case`recover`:case`done`:{let e=this.outFrom;if(!e){this.x.hide();break}let t=n((this.time-e.start)/T.outTime);if(t>=1)this.x.hide();else{let n={x:e.at.x+r.dir.x*T.outDrift*t,z:e.at.z+r.dir.z*T.outDrift*t};this.dibujar(n,1+.2*t,1,1,(1-t)*(1-t))}break}}r.fase===`done`&&this.soltarOyente();let i=this.outFrom===null||this.time-this.outFrom.start>=T.outTime;return r.fase===`done`&&i}destroy(){this.soltarOyente(),this.x.destroy()}cruce(){let e=this.regla;return c(e.origen,e.dir,e.alcance,e.k).cruce}alFase(e){e===`golpe`?this.revienta():e===`fallo`?this.alPiso():e===`recover`&&(this.outFrom={at:this.cruce(),start:this.time})}pantalla(e){return x(e,b(this.caster),this.ctx.fx.camX)}dibujar(e,t,n,r,i){if(!this.caster.isAlive&&!this.outFrom){this.x.hide();return}let a=this.pantalla(e),o=h(e,this.regla.dir,this.ctx.fx.camX),s=this.regla.radio*a.s*T.quad*t;this.x.dibujar({cx:a.x,cy:a.y,ax:o.x,ay:o.y,halfAlong:s*y(o.foreshorten),halfAcross:s,uv:T.uv},this.time,i);let c=this.x.uni;c.uG1=n,c.uG2=r,c.uUp=o.x>=0?-1:1,c.uDrip=this.drip,c.uHit=this.hitAt<0?0:Math.max(0,1-(this.time-this.hitAt)/.2),this.x.mesh.zIndex=Math.max(this.caster.container.zIndex,-e.z)+.002}gotear(e){if(!this.caster.isAlive||Math.random()>e*14)return;let t=this.pantalla(this.regla.fase===`charge`?c(this.caster.pos,this.regla.dir,this.regla.alcance,0).cruce:this.cruce()),n=this.regla.radio*t.s*.7;m(this.ctx.fx,t.x+(Math.random()-.5)*2*n,t.y+Math.random()*n*.6,t.s,{count:1,angle:Math.PI/2,spread:.3,speedMin:20,speedMax:60,sizeMin:.16,sizeMax:.26,gravity:560,life:.45,stretch:2.2})}revienta(){let e=this.regla.fin?.golpe;if(!e)return;this.hitAt=this.time;let t=e.a;e.out&&e.out.dano>0&&t.flashTint(14192895,.24);let n=this.pantalla(this.cruce()),r=n.s,i=h(this.caster.pos,this.regla.dir,this.ctx.fx.camX);this.ctx.fx.shake(5,.16),m(this.ctx.fx,n.x,n.y,r,{count:26,angle:Math.atan2(i.y,i.x)-.4,spread:2.6,speedMin:120,speedMax:320,sizeMin:.18,sizeMax:.34,gravity:620,lift:120,life:.7,stretch:2.4});let a=t.feetScreenPoint,o=t.depthScale;p(this.ctx.fx,n.x,n.y,r,{count:12,spread:16,rise:40,vx:i.x*40,sizeFrom:.22,sizeTo:.6,life:.9,alpha:.6}),f(this.ctx.fx,{x:n.x,y:n.y,tamano:1.1*r,vida:.32,alfa:.55,profundidad:r}),d(this.ctx.fx,a.x,a.y-4*o,o,6,14)}alPiso(){let e=this.pantalla(this.cruce());m(this.ctx.fx,e.x,e.y,e.s,{count:10,angle:Math.PI/2,spread:1.4,speedMin:40,speedMax:120,sizeMin:.16,sizeMax:.26,gravity:560,life:.6}),p(this.ctx.fx,e.x,e.y,e.s,{count:5,spread:12,rise:30,sizeFrom:.18,sizeTo:.45,life:.7,alpha:.45})}},D={alcancePorDefecto:_.alcance,radioPorDefecto:_.radio,frente:u,paso:o.paso,alcanza:l},O={...e,cast:(e,t,n,r)=>v(e,t,n,r),bot:s(D),cast:(e,t,n,r)=>v(e,t,n,r,t=>e.fx.add(new E(e,t))),indicator:g(D)};export{O as default};
+`,
+  w = class extends S {
+    constructor() {
+      super(C, `cross-poison-x`, {
+        uG1: 0,
+        uG2: 0,
+        uUp: 1,
+        uDrip: 0,
+        uHit: 0
+      })
+    }
+  },
+  T = {
+    quad: 1,
+    uv: 1.25,
+    outTime: .26,
+    outDrift: 14
+  },
+  E = class {
+    ctx;
+    regla;
+    caster;
+    x = new w;
+    pendientes = [];
+    soltarOyente;
+    time = 0;
+    drip = 0;
+    outFrom = null;
+    hitAt = -1;
+    constructor(e, t) {
+      this.ctx = e, this.regla = t, this.caster = t.caster, (this.caster.container.parent ?? e.fx.world).addChild(this.x.mesh), this.soltarOyente = r(e).escuchar(e => {
+        e.tipo === `fase` && e.proceso === t.id && this.pendientes.push(e.nombre)
+      })
+    }
+    update(e) {
+      this.time += e, this.drip = Math.min(1, this.drip + e * 2.4);
+      let r = this.regla;
+      if (r.fin?.tipo === `ahogo`) return this.x.hide(), this.soltarOyente(), !0;
+      this.caster.isAlive && (r.fase === `charge` ? this.caster.reproject() : this.caster.applyProjection(this.ctx.fx.camX));
+      for (let e of this.pendientes.splice(0)) this.alFase(e);
+      switch (r.fase) {
+        case `charge`: {
+          let i = t(r.tFase, 0, _.carga);
+          this.dibujar(c(this.caster.pos, r.dir, r.alcance, 0).cruce, .7 + .3 * i, n(i * 1.3), 0, 1), this.gotear(e);
+          break
+        }
+        case `lunge`:
+          this.dibujar(this.cruce(), 1, 1, n(r.k * 1.6), 1), this.gotear(e);
+          break;
+        case `stuck`:
+          this.dibujar(this.cruce(), 1, 1, 1, 1);
+          break;
+        case `recover`:
+        case `done`: {
+          let e = this.outFrom;
+          if (!e) {
+            this.x.hide();
+            break
+          }
+          let t = n((this.time - e.start) / T.outTime);
+          if (t >= 1) this.x.hide();
+          else {
+            let n = {
+              x: e.at.x + r.dir.x * T.outDrift * t,
+              z: e.at.z + r.dir.z * T.outDrift * t
+            };
+            this.dibujar(n, 1 + .2 * t, 1, 1, (1 - t) * (1 - t))
+          }
+          break
+        }
+      }
+      r.fase === `done` && this.soltarOyente();
+      let i = this.outFrom === null || this.time - this.outFrom.start >= T.outTime;
+      return r.fase === `done` && i
+    }
+    destroy() {
+      this.soltarOyente(), this.x.destroy()
+    }
+    cruce() {
+      let e = this.regla;
+      return c(e.origen, e.dir, e.alcance, e.k).cruce
+    }
+    alFase(e) {
+      e === `golpe` ? this.revienta() : e === `fallo` ? this.alPiso() : e === `recover` && (this.outFrom = {
+        at: this.cruce(),
+        start: this.time
+      })
+    }
+    pantalla(e) {
+      return x(e, b(this.caster), this.ctx.fx.camX)
+    }
+    dibujar(e, t, n, r, i) {
+      if (!this.caster.isAlive && !this.outFrom) {
+        this.x.hide();
+        return
+      }
+      let a = this.pantalla(e),
+        o = h(e, this.regla.dir, this.ctx.fx.camX),
+        s = this.regla.radio * a.s * T.quad * t;
+      this.x.dibujar({
+        cx: a.x,
+        cy: a.y,
+        ax: o.x,
+        ay: o.y,
+        halfAlong: s * y(o.foreshorten),
+        halfAcross: s,
+        uv: T.uv
+      }, this.time, i);
+      let c = this.x.uni;
+      c.uG1 = n, c.uG2 = r, c.uUp = o.x >= 0 ? -1 : 1, c.uDrip = this.drip, c.uHit = this.hitAt < 0 ? 0 : Math.max(0, 1 - (this.time - this.hitAt) / .2), this.x.mesh.zIndex = Math.max(this.caster.container.zIndex, -e.z) + .002
+    }
+    gotear(e) {
+      if (!this.caster.isAlive || Math.random() > e * 14) return;
+      let t = this.pantalla(this.regla.fase === `charge` ? c(this.caster.pos, this.regla.dir, this.regla.alcance, 0).cruce : this.cruce()),
+        n = this.regla.radio * t.s * .7;
+      m(this.ctx.fx, t.x + (Math.random() - .5) * 2 * n, t.y + Math.random() * n * .6, t.s, {
+        count: 1,
+        angle: Math.PI / 2,
+        spread: .3,
+        speedMin: 20,
+        speedMax: 60,
+        sizeMin: .16,
+        sizeMax: .26,
+        gravity: 560,
+        life: .45,
+        stretch: 2.2
+      })
+    }
+    revienta() {
+      let e = this.regla.fin?.golpe;
+      if (!e) return;
+      this.hitAt = this.time;
+      let t = e.a;
+      e.out && e.out.dano > 0 && t.flashTint(14192895, .24);
+      let n = this.pantalla(this.cruce()),
+        r = n.s,
+        i = h(this.caster.pos, this.regla.dir, this.ctx.fx.camX);
+      this.ctx.fx.shake(5, .16), m(this.ctx.fx, n.x, n.y, r, {
+        count: 26,
+        angle: Math.atan2(i.y, i.x) - .4,
+        spread: 2.6,
+        speedMin: 120,
+        speedMax: 320,
+        sizeMin: .18,
+        sizeMax: .34,
+        gravity: 620,
+        lift: 120,
+        life: .7,
+        stretch: 2.4
+      });
+      let a = t.feetScreenPoint,
+        o = t.depthScale;
+      p(this.ctx.fx, n.x, n.y, r, {
+        count: 12,
+        spread: 16,
+        rise: 40,
+        vx: i.x * 40,
+        sizeFrom: .22,
+        sizeTo: .6,
+        life: .9,
+        alpha: .6
+      }), f(this.ctx.fx, {
+        x: n.x,
+        y: n.y,
+        tamano: 1.1 * r,
+        vida: .32,
+        alfa: .55,
+        profundidad: r
+      }), d(this.ctx.fx, a.x, a.y - 4 * o, o, 6, 14)
+    }
+    alPiso() {
+      let e = this.pantalla(this.cruce());
+      m(this.ctx.fx, e.x, e.y, e.s, {
+        count: 10,
+        angle: Math.PI / 2,
+        spread: 1.4,
+        speedMin: 40,
+        speedMax: 120,
+        sizeMin: .16,
+        sizeMax: .26,
+        gravity: 560,
+        life: .6
+      }), p(this.ctx.fx, e.x, e.y, e.s, {
+        count: 5,
+        spread: 12,
+        rise: 30,
+        sizeFrom: .18,
+        sizeTo: .45,
+        life: .7,
+        alpha: .45
+      })
+    }
+  },
+  D = {
+    alcancePorDefecto: _.alcance,
+    radioPorDefecto: _.radio,
+    frente: u,
+    paso: o.paso,
+    alcanza: l
+  },
+  O = {
+    ...e,
+    cast: (e, t, n, r) => v(e, t, n, r),
+    bot: s(D),
+    cast: (e, t, n, r) => v(e, t, n, r, t => e.fx.add(new E(e, t))),
+    indicator: g(D)
+  };
+export {
+  O as
+  default
+};
