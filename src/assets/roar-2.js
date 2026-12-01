@@ -1,0 +1,1 @@
+import{Or as e}from"regiones.js";import{C as t}from"reglas.js";import{t as n}from"roar.js";var r={...e,...t,...n};export{r as default};

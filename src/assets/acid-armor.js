@@ -1,9 +1,9 @@
-import { e1_acid as reglas } from "regiones-Cx0SmwiM.js";
-import { w as subida } from "reglas-BWspsJum.js";
-import { n as armar } from "boost-B00QRbZF.js";
-import { t as Base } from "boost-BOZRmRYv.js";
-import { l as avance, o as curva } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { e1_acid as reglas } from "regiones.js";
+import { w as subida } from "reglas.js";
+import { n as armar } from "boost-2.js";
+import { t as Base } from "boost-3.js";
+import { l as avance, o as curva } from "curvas.js";
+import { t as texturas } from "textures-2.js";
 import { sprite } from "./subidaPiezas.js";
 
 var Acido = class extends Base {

@@ -1,5 +1,5 @@
-import { vt as eventos } from "curvas-BnplgdOw.js";
-import { t as cura } from "heal-D--McZkD.js";
+import { vt as eventos } from "curvas.js";
+import { t as cura } from "heal.js";
 
 // Recover's heal (column of light and all), and something more as soon as it heals (`cura` phase):
 // Slack Off slows down, Rest clears the statuses and falls asleep.

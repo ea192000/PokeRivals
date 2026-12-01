@@ -1,0 +1,1 @@
+import{Sr as e}from"regiones.js";import{w as t}from"reglas.js";import{t as n}from"boost-2.js";var r={...e,...t,...n};export{r as default};

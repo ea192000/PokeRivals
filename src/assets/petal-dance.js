@@ -1,10 +1,10 @@
-import { e5_petal as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo, ja as pantalla } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, gt as lista, v as golpear, p as confundir } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { l as tocables } from "indicatorShapes-fElu6Hcj.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
-import { t as VistaDeRegla } from "vistaDeRegla-DL6Iibsz.js";
+import { e5_petal as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo, ja as pantalla } from "regiones.js";
+import { $ as rivales, gt as lista, v as golpear, p as confundir } from "curvas.js";
+import { t as texturas } from "textures-2.js";
+import { l as tocables } from "indicatorShapes-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
+import { t as VistaDeRegla } from "vistaDeRegla.js";
 
 // Petal Dance: it stays still dancing and 3 petals spin around it (one and a half turns).
 // Each petal hits the first one it touches once. At the end it is left confused for 1.5 s.

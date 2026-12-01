@@ -1,7 +1,7 @@
 // Defend your title (client part). After beating Blue, the start screen and the end-of-route
 // screen change FIGHT to DEFEND YOUR TITLE: the battle is a route battle against
 // the challenger chosen by the server (servidor-local.js: window.__PR_TITULO, equipoDeDefensa).
-// index-*.js calls this from the start screen (hv/gv/_v) and the end of the route (Ay).
+// index.css calls this from the start screen (hv/gv/_v) and the end of the route (Ay).
 (function () {
   "use strict";
 

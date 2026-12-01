@@ -1,6 +1,6 @@
 // TRAINING screen: your team on top, the arena in the middle and the rival team below,
 // with SETUP (enable damage and AI) and START. All with the game's pieces that
-// assets/index-*.js (PRe) passes in when opening it: header, buttons, team strips, modal and editor.
+// assets/index.css (PRe) passes in when opening it: header, buttons, team strips, modal and editor.
 // The data (rival, arena, rules) are kept by servidor-local.js: window.__PR_ENTRENO.
 // Styles: pantalla-entrenamiento.css
 (function () {

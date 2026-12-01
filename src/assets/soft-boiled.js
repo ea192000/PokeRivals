@@ -1,13 +1,13 @@
-import { s as base } from "./reglas-BWspsJum.js";
-import { t as cura } from "./curaPropia-D-bkY6q1.js";
+import { s as base } from "./reglas.js";
+import { t as cura } from "./curaPropia.js";
 import {
   D as punto,
   vt as eventos,
   wn as tiempos
-} from "./curvas-BnplgdOw.js";
-import { t as texturas } from "./textures-wxjVGPkd.js";
-import { w as texturaDe } from "./CanvasPool-CTz6W2rm.js";
-import { s as Sprite } from "./Filter-DcApWjwm.js";
+} from "./curvas.js";
+import { t as texturas } from "./textures-2.js";
+import { w as texturaDe } from "./CanvasPool.js";
+import { s as Sprite } from "./Filter.js";
 
 // Egg split into two halves. It does not use a shader: the black box was
 // that drawing when the shader failed to compile.

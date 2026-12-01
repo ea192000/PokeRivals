@@ -1,13 +1,13 @@
-import { e5_pstrike as reglas, Mi as hastaPared, ja as aPantalla, uo as medidas, zi as distancia } from "regiones-Cx0SmwiM.js";
-import { c as mezclar, gt as procesos, l as avance, vt as eventos } from "curvas-BnplgdOw.js";
-import { f as alcanceDe, p as direccion, t as texturas } from "textures-wxjVGPkd.js";
-import { o as flechaAncho, r as tocaZona, s as tocaRecorrido } from "indicatorShapes-fElu6Hcj.js";
-import { n as fraccion, r as enPantalla } from "orbShared-DV7_uL_L.js";
-import { a as apuntar, o as bola, r as perfilCertera, t as OrbeAlPunto } from "orbeAlPuntoRegla-C79ACkJ8.js";
-import { s as Sprite } from "Filter-DcApWjwm.js";
-import { n as Nube, t as cortes } from "blotchDissolve-DdRGyHnP.js";
-import { a as fatuo, i as humo, n as brillo, o as poner, t as aro } from "particulasDeDisparo-CsrVZRlD.js";
-import { n as unoDe, t as azar } from "azarDeVista-fzsAg90c.js";
+import { e5_pstrike as reglas, Mi as hastaPared, ja as aPantalla, uo as medidas, zi as distancia } from "regiones.js";
+import { c as mezclar, gt as procesos, l as avance, vt as eventos } from "curvas.js";
+import { f as alcanceDe, p as direccion, t as texturas } from "textures-2.js";
+import { o as flechaAncho, r as tocaZona, s as tocaRecorrido } from "indicatorShapes-2.js";
+import { n as fraccion, r as enPantalla } from "orbShared.js";
+import { a as apuntar, o as bola, r as perfilCertera, t as OrbeAlPunto } from "orbeAlPuntoRegla.js";
+import { s as Sprite } from "Filter.js";
+import { n as Nube, t as cortes } from "blotchDissolve.js";
+import { a as fatuo, i as humo, n as brillo, o as poner, t as aro } from "particulasDeDisparo.js";
+import { n as unoDe, t as azar } from "azarDeVista.js";
 
 // Psystrike: a black hole that advances towards the aimed point and, on arrival or on hitting
 // someone, contracts and bursts in an area (the rule of Aura Sphere, orbeAlPuntoRegla-*.js, with

@@ -1,10 +1,10 @@
 // Spin in place and hit the area around (Night Slash and Rolling Kick), with the
 // wind ribbons of Rapid Spin. `area` mode = black wind, `giro` = white.
-import { ja as proyectar } from "regiones-Cx0SmwiM.js";
-import { Y as rivales, v as pegar, gt as lista, Gt as azar } from "curvas-BnplgdOw.js";
-import { t as texturas, n as ruidoA, u as ruidoB } from "textures-wxjVGPkd.js";
-import { n as alturaDe, t as Pieza } from "piezaOrientada-2uHDhOOU.js";
-import { alzar } from "reglas-BWspsJum.js";
+import { ja as proyectar } from "regiones.js";
+import { Y as rivales, v as pegar, gt as lista, Gt as azar } from "curvas.js";
+import { t as texturas, n as ruidoA, u as ruidoB } from "textures-2.js";
+import { n as alturaDe, t as Pieza } from "piezaOrientada.js";
+import { alzar } from "reglas.js";
 
 // Rapid Spin's ribbons (rapid-spin-*.js), with each attack's wind colors
 function cintas(c) {

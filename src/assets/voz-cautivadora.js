@@ -1,50 +1,50 @@
 import {
   dt as e,
   ja as t
-} from "regiones-Cx0SmwiM.js";
+} from "regiones.js";
 import {
   o as n,
   t as r
-} from "curvas-BnplgdOw.js";
+} from "curvas.js";
 import {
   _ as i,
   o as a,
   t as o,
   u as s
-} from "textures-wxjVGPkd.js";
+} from "textures-2.js";
 import {
   l as c
-} from "indicatorShapes-fElu6Hcj.js";
+} from "indicatorShapes-2.js";
 import {
   n as l,
   t as u
-} from "azarDeVista-fzsAg90c.js";
+} from "azarDeVista.js";
 import {
   n as d,
   r as f
-} from "shaderMesh-IfYWiGQI.js";
+} from "shaderMesh.js";
 import {
   i as p
-} from "beamShared-CI3QPuen.js";
+} from "beamShared.js";
 import {
   t as m
-} from "vistaDeRegla-DL6Iibsz.js";
+} from "vistaDeRegla.js";
 import {
   i as h,
   n as g,
   o as _
-} from "particulasDeDisparo-CsrVZRlD.js";
+} from "particulasDeDisparo.js";
 import {
   r as v
-} from "orbShared-DV7_uL_L.js";
+} from "orbShared.js";
 import {
   a as y,
   i as b,
   n as x
-} from "bugBuzz-DoOrhIxp.js";
+} from "bugBuzz.js";
 import {
   t as S
-} from "regla-CUketwyZ.js";
+} from "regla-3.js";
 var C = 20,
   w = 6,
   T = `#version 300 es

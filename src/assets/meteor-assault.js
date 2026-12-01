@@ -1,7 +1,7 @@
-import { e5_meteor as reglas } from "regiones-Cx0SmwiM.js";
-import { vt as eventos } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import derribo from "./take-down-C6iBkkL1.js";
+import { e5_meteor as reglas } from "regiones.js";
+import { vt as eventos } from "curvas.js";
+import { t as texturas } from "textures-2.js";
+import derribo from "./take-down.js";
 
 // Meteor Assault: Take Down's charge without recoil, leaving stars behind. On impact it
 // stays still for a moment and confused (`meteor-assault` profile in reglas-*.js).

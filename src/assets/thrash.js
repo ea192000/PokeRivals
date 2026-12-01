@@ -1,7 +1,7 @@
-import { e5_thrash as reglas } from "regiones-Cx0SmwiM.js";
-import { vt as eventos } from "curvas-BnplgdOw.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import enfado from "./outrage-CfIhDAk3.js";
+import { e5_thrash as reglas } from "regiones.js";
+import { vt as eventos } from "curvas.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import enfado from "./outrage.js";
 
 // Thrash: Outrage's engine (chases, 3 hits and 1 s of confusion at the end), with less reach.
 // Without the dragon-ray aura: a red glow (condition in outrage-*.js) and the anger

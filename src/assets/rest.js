@@ -1,6 +1,6 @@
-import { e4_rest as reglas } from "regiones-Cx0SmwiM.js";
-import { yt as emitir, E as sinEfecto } from "curvas-BnplgdOw.js";
-import { s as curaPropia } from "reglas-BWspsJum.js";
+import { e4_rest as reglas } from "regiones.js";
+import { yt as emitir, E as sinEfecto } from "curvas.js";
+import { s as curaPropia } from "reglas.js";
 import { curaYDespues } from "./curaYDespues.js";
 
 // Rest: heals all HP, removes the other statuses (also blindness) and falls asleep.

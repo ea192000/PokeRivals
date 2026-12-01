@@ -1,10 +1,10 @@
-import { e1_barr as reglas } from "regiones-Cx0SmwiM.js";
-import { w as subida } from "reglas-BWspsJum.js";
-import { n as armar } from "boost-B00QRbZF.js";
-import { t as Base } from "boost-BOZRmRYv.js";
-import { ja as proyectar, uo as cuerpo } from "regiones-Cx0SmwiM.js";
-import { l as avance, o as curva } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { e1_barr as reglas } from "regiones.js";
+import { w as subida } from "reglas.js";
+import { n as armar } from "boost-2.js";
+import { t as Base } from "boost-3.js";
+import { ja as proyectar, uo as cuerpo } from "regiones.js";
+import { l as avance, o as curva } from "curvas.js";
+import { t as texturas } from "textures-2.js";
 import { ANILLO, sprite } from "./subidaPiezas.js";
 
 var Barrera = class extends Base {

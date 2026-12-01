@@ -1,5 +1,5 @@
 // Music of the screens and of each battle (TODO point 14).
-// The game's player (PRMusica in assets/entrenadores-*.js) asks for the list of files of
+// The game's player (PRMusica in assets/entrenadores.js) asks for the list of files of
 // a song with window.__PR_MUSICA.archivos(cancion) and plays the first that exists
 // (musica/<nombre>.ogg). If none exists, the generated music plays.
 // Songs of the game: "lobby" (menus and result) and "arena" (battle).

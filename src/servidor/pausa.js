@@ -1,8 +1,8 @@
 // Pause of all battles (story, route, training, tutorial and free against the CPU):
 // ESC opens a box with CONTINUE or QUIT. While there is a battle the floating button at the top
 // is hidden (class con-pausa, retoques-interfaz.css) and, with the box open, the simulation
-// is frozen: arena-*.js (pausarPorGiro) checks window.__PR_PAUSA.activa.
-// peleaLocal-*.js (story) and index-*.js (tutorial and free) report when there is a battle in
+// is frozen: arena.js (pausarPorGiro) checks window.__PR_PAUSA.activa.
+// peleaLocal.css (story) and index.css (tutorial and free) report when there is a battle in
 // progress with enCombate(jugando, salir, tipo) and when it ends with fuera().
 // It also brings SETTINGS shortcuts: sound, slow motion, keyboard and gamepad (via __PR_UI).
 (function () {

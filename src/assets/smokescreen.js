@@ -1,6 +1,6 @@
-import { e4_smoke as reglas } from "regiones-Cx0SmwiM.js";
-import { c as estado } from "reglas-BWspsJum.js";
-import { t as conVista } from "status-2slteVlc.js";
+import { e4_smoke as reglas } from "regiones.js";
+import { c as estado } from "reglas.js";
+import { t as conVista } from "status.js";
 import { vistaNube } from "./nubeDeEstado.js";
 
 var Vista = vistaNube({ colores: [3816258, 5263440, 2763306], centro: 4342338, opaca: .62, bocanadas: 90, beso: !1 }),

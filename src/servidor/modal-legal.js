@@ -1,5 +1,5 @@
 // Legal notice and privacy inside the game, in the same modal that SETTINGS uses.
-// The "Legal notice" link in the footer (assets/index-*.js, BC) calls
+// The "Legal notice" link in the footer (assets/index.css, BC) calls
 //   window.__PR_LEGAL(modal, contenedor, cual)
 //   modal:      the game's modal function (title, class, body -> {el, cerrar})
 //   contenedor: where the modal is mounted (the current screen)

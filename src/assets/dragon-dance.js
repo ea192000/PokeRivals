@@ -1,11 +1,11 @@
-import { e1_drag as reglas } from "regiones-Cx0SmwiM.js";
-import { w as subida } from "reglas-BWspsJum.js";
-import { n as armar } from "boost-B00QRbZF.js";
-import { t as Base } from "boost-BOZRmRYv.js";
-import { uo as cuerpo } from "regiones-Cx0SmwiM.js";
-import { l as avance } from "curvas-BnplgdOw.js";
-import { s as Sprite } from "Filter-DcApWjwm.js";
-import { w as Textura } from "CanvasPool-CTz6W2rm.js";
+import { e1_drag as reglas } from "regiones.js";
+import { w as subida } from "reglas.js";
+import { n as armar } from "boost-2.js";
+import { t as Base } from "boost-3.js";
+import { uo as cuerpo } from "regiones.js";
+import { l as avance } from "curvas.js";
+import { s as Sprite } from "Filter.js";
+import { w as Textura } from "CanvasPool.js";
 
 // The pieces are drawn in white and gray with a dark outline: the tint gives each dragon its color
 var BORDE = `#262626`;

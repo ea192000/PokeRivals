@@ -1,15 +1,15 @@
-import { e2_leaf as e, prEstocada as t, Pi as n } from "./regiones-Cx0SmwiM.js";
-import { Q as r } from "./index-BQ8Az2p1.js";
-import { ja as a, uo as o } from "./regiones-Cx0SmwiM.js";
-import { a as s, o as c, t as l } from "./curvas-BnplgdOw.js";
-import { n as u, t as d, u as f } from "./textures-B2S6_JIH.js";
-import { v as p } from "./curvas-BnplgdOw.js";
-import { i as m, n as h, r as g } from "./shaderMesh-IfYWiGQI.js";
-import { i as _ } from "./beamShared-CI3QPuen.js";
-import { t as v } from "./vistaDeRegla-DL6Iibsz.js";
-import { a as y, i as b, r as x } from "./plantaBichoHoenn-l_4zJCQ4.js";
-import { h as S } from "./luchaJohto-B0-qjauI.js";
-import { n as C, t as w } from "./zancadaPropia-hU2WpK4W.js";
+import { e2_leaf as e, prEstocada as t, Pi as n } from "./regiones.js";
+import { Q as r } from "./index.js";
+import { ja as a, uo as o } from "./regiones.js";
+import { a as s, o as c, t as l } from "./curvas.js";
+import { n as u, t as d, u as f } from "./textures.js";
+import { v as p } from "./curvas.js";
+import { i as m, n as h, r as g } from "./shaderMesh.js";
+import { i as _ } from "./beamShared.js";
+import { t as v } from "./vistaDeRegla.js";
+import { a as y, i as b, r as x } from "./plantaBichoHoenn.js";
+import { h as S } from "./luchaJohto.js";
+import { n as C, t as w } from "./zancadaPropia.js";
 // Leaf Blade crit chance: 1 in 2 (what its text says). It goes through the common crit roll
 // (curvas-*.js, Oi), so Scope Lens, Leek, Sniper, Battle Armor, Shell Armor and Anger Point apply.
 var i = {

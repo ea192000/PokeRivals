@@ -2,9 +2,9 @@
 // the gym's field in the gym (and in its battles, results and editor) and the chosen
 // arena's in training (with "random", the usual one).
 // Also the stands: with an audience (gym / tournament / league) or empty (route / training /
-// events / legendaries). resumenDeFin-*.js reads conPublico() when building the stadium.
-// - The background is built by resumenDeFin-*.js (stadium), which asks piso() for the floor.
-// - index-*.js exposes window.__PR_PISO(mapa) (the floor image of each arena, also the
+// events / legendaries). resumenDeFin.css reads conPublico() when building the stadium.
+// - The background is built by resumenDeFin.css (stadium), which asks piso() for the floor.
+// - index.css exposes window.__PR_PISO(mapa) (the floor image of each arena, also the
 //   ones the game draws in code), goes back to the usual one on the start screen and on other screens
 //   and reports the gym stage when painting it.
 // - servidor-local.js sets it when opening each battle; pantalla-entrenamiento.js when choosing the arena.
@@ -14,7 +14,7 @@
   var actual = null;
   var conPublico = true;
 
-  // Same marks as versionPublica-*.js (to refresh stands without Vite's helper)
+  // Same marks as versionPublica.js (to refresh stands without Vite's helper)
   var VERSION = {
     "gradas-altas.png": "facc527f",
     "gradas-altas-vacias.png": "5eb39d5e",

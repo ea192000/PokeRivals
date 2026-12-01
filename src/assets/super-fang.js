@@ -1,9 +1,9 @@
-import { e5_sfang as reglas, uo as cuerpo } from "regiones-Cx0SmwiM.js";
-import { f as texturasDe, t as texturas } from "textures-wxjVGPkd.js";
-import { o as n, s as r } from "indicatorShapes-fElu6Hcj.js";
-import { r as alcance } from "mordidaRegla-CiwpTCQ8.js";
-import { t as Boca } from "./crunch-YeEN7xh4.js";
-import { n as mordisco, t as lanzar } from "regla-CAOOIiJg.js";
+import { e5_sfang as reglas, uo as cuerpo } from "regiones.js";
+import { f as texturasDe, t as texturas } from "textures-2.js";
+import { o as n, s as r } from "indicatorShapes-2.js";
+import { r as alcance } from "mordidaRegla.js";
+import { t as Boca } from "./crunch.js";
+import { n as mordisco, t as lanzar } from "regla-2.js";
 
 // Super Fang: Hyper Fang's mouth, bigger and with a long warning (cargaMordida in the
 // rules). Right before biting its eyes glow. Takes half of the rival's remaining

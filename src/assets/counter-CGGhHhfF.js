@@ -1,1 +1,0 @@
-import{Ar as e}from"regiones-Cx0SmwiM.js";import{o as t}from"reglas-BWspsJum.js";import{t as n}from"counter-CSLosLvW.js";var r={...e,...t,...n};export{r as default};

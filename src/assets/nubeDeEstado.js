@@ -1,6 +1,6 @@
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { n as VistaEstado } from "status-2slteVlc.js";
+import { t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { n as VistaEstado } from "status.js";
 
 // The slow cloud that travels like Toxic's, in other colors. Lovely Kiss puts a drawn kiss
 // in the middle. The rule is that of traveling statuses (dr in reglas-*.js).

@@ -1,0 +1,1 @@
+import{t as e}from"thrust.js";import{n as t,r as n,t as r}from"regla-5.js";import{t as i}from"zancada.js";var a={...t,cast:i(n),indicator:e(r)};export{a as default};

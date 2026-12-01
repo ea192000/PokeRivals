@@ -1,12 +1,12 @@
 // SETTINGS in five tabs: INTERFACE, SOUND, CONTROLS, RULES and MULTIPLAYER.
-// - RULES: DIFFICULTY and REDUCE DAMAGE (reglas-juego.js) and SLOW MOTION, which index-*.js builds and which is taken out of
+// - RULES: DIFFICULTY and REDUCE DAMAGE (reglas-juego.js) and SLOW MOTION, which index.css builds and which is taken out of
 //   CONTROLS (recognized by its title).
 // - MULTIPLAYER: options of __PR_MULTIJUGADOR (multijugador.js).
-// - The modal is built by index-*.js (cw) with one row per option; here they are distributed when it appears
+// - The modal is built by index.css (cw) with one row per option; here they are distributed when it appears
 //   (recognized by the keyboard row). If the rows are not the expected ones, nothing is touched.
 // - QUIT GAME (only in the exe, tauri\src\escritorio.js) moves to the footer, next to CLOSE,
 //   outside the tabs.
-// - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena-*.js, prMarca); it is stored
+// - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena.js, prMarca); it is stored
 //   in pr.marcaMouse ("0" = off).
 (function () {
   "use strict";

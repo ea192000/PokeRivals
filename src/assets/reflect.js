@@ -1,0 +1,1 @@
+import{ur as e}from"regiones.js";import{b as t}from"reglas.js";import{t as n}from"screen.js";var r={...e,...t,...n};export{r as default};

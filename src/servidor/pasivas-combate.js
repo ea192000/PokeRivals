@@ -155,7 +155,7 @@
     return true;
   }
 
-  // sim: the fight's simulation (ensayo-*.js): players (def.ladoId, def.actores),
+  // sim: the fight's simulation (ensayo.js): players (def.ladoId, def.actores),
   // ladoDeActor and arena (those on the field). null = wait for it to enter.
   function rivalDirecto(sim, actor) {
     if (!sim || !sim.arena) return null;
@@ -199,7 +199,7 @@
   function cartel(ctx, actor, es, ingles, color) {
     if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, en() ? ingles : es, color);
   }
-  // Name of the passive, the boost sound and the gray little box. Drawn by ensayo-*.js.
+  // Name of the passive, the boost sound and the gray little box. Drawn by ensayo.js.
   var GRIS = 11184810;
   // Colors of the banners, one per effect class. GRAY: information or "nothing happened".
   // CARTEL_STAT (gold, further below): a stat goes up or down.
@@ -218,7 +218,7 @@
     } catch (err) {}
   }
 
-  // What transformarEn (index-*.js) needs to return to its own form (like megas.js).
+  // What transformarEn (index.css) needs to return to its own form (like megas.js).
   // The moves are cloned: otherwise, on restoring, already mutated objects would be reused
   // (Sheer Force / Serene Grace) or shared with the rival.
   function forma(actor) {
@@ -288,7 +288,7 @@
     return l;
   }
 
-  // ---- Negative statuses (PRbloq / PRtras / duration in curvas-*.js)
+  // ---- Negative statuses (PRbloq / PRtras / duration in curvas.js)
   // Limber, Immunity, Insomnia, Vital Spirit, Water Veil, Own Tempo
   var INMUNE = {
     limber: { paralisis: 1 }, immunity: { veneno: 1 }, insomnia: { sueno: 1 },
@@ -337,7 +337,7 @@
     estadosDe(a).forEach(function (e) { a.curarEstado(e); });
   }
 
-  // ---- Absorb by type (absorbe, in Ti of curvas-*.js): the hit does not land
+  // ---- Absorb by type (absorbe, in Ti of curvas.js): the hit does not land
   // tipo: the one that does nothing to it; cura: fraction of HP; sube: stat +1 (Ji)
   var ABSORBE = {
     levitate: { tipo: "ground" },
@@ -396,14 +396,14 @@
   };
   // Aerilate, Pixilate, Galvanize: Normal attacks become this type and hit ×1.2
   var PIEL = { aerilate: "flying", pixilate: "fairy", galvanize: "electric" };
-  // Sheer Force: an attack's extra effects (rules of regiones-*.js, copied into each
+  // Sheer Force: an attack's extra effects (rules of regiones.js, copied into each
   // of the actor's attacks). "prob" is the chance of lowering a stat of the rival.
   // "alzarProb": the chance of throwing it through the air (Hyper Fang, Rolling Kick)
   var EXTRAS = ["quemar", "paralizar", "envenenar", "congelar", "confundir", "amedrentar", "prob", "subirPropio", "alzarProb"];
   var matrizIntrepido = new WeakMap();
   var matrizGravedad = new WeakMap();
 
-  // bajar / subirPropio usually come shared from regiones-*.js. Before mutating
+  // bajar / subirPropio usually come shared from regiones.js. Before mutating
   // or wrapping them, each of the actor's moves keeps its own copy.
   function asegurarExtrasPropios(m) {
     if (!m || m.__extrasPropios) return;
@@ -512,7 +512,7 @@
     return !!(a.isBurned || a.isPoisoned || a.isParalyzed || a.isAsleep || a.isFrozen);
   }
 
-  // Raise or lower a stat with its banner (Ji, in curvas-*.js). Without the bridge, the change
+  // Raise or lower a stat with its banner (Ji, in curvas.js). Without the bridge, the change
   // still applies, but without the banner.
   var CARTEL_STAT = 16766720;
   function etapa(ctx, actor, stat, delta) {
@@ -1029,7 +1029,7 @@
     var t = tipoTera(actor);
     return t ? [t] : ((actor && actor.tipos) || []);
   }
-  // The same calculation as the formula (dr in regiones-*.js): ctx.matriz[type][defender's type]
+  // The same calculation as the formula (dr in regiones.js): ctx.matriz[type][defender's type]
   function efectividad(ctx, tipo, defensor) {
     var fila = ctx && ctx.matriz && ctx.matriz[tipo];
     if (!fila || !defensor) return 1;
@@ -1356,7 +1356,7 @@
       cartel(ctx, actor, "¡" + nombreDe(actor) + " copió " + nom + "!", nombreDe(actor) + " traced " + nom + "!", COLOR_COPIA);
       this.efectoAlEntrar(actor, ctx);
     },
-    // Every time it enters the field (copiarForma in ensayo-*.js, after the mega). ctx is the
+    // Every time it enters the field (copiarForma in ensayo.js, after the mega). ctx is the
     // battle's (the same one the attacks receive); sim, the simulation.
     alEntrar: function (actor, ctx, sim) {
       var self = this;
@@ -1408,7 +1408,7 @@
       return si;
     },
     transformado: function (actor) { return !!(actor && actor.__formaAntesDeTransformar); },
-    // Imposter on entry and the Transform attack. The HUD portrait (arena-*.js) becomes
+    // Imposter on entry and the Transform attack. The HUD portrait (arena.js) becomes
     // the rival's (its mega, if mega); the name stays its own.
     transformar: function (actor, rival, ctx) {
       if (!actor || !rival || !actor.transformarEn) return false;
@@ -1466,7 +1466,7 @@
       }
     },
     clonarMovimientos: clonarMovimientos,
-    // Speed (getter speed in curvas-*.js)
+    // Speed (getter speed in curvas.js)
     factorVelocidad: function (actor) {
       var f = 1;
       // Unburden: already activated (the berry was used up or taken). It continues even if Neutralizing Gas enters later.
@@ -1488,8 +1488,8 @@
       if (D && D.factorVelocidad) f *= D.factorVelocidad(actor);
       return f;
     },
-    // Damage (Di in curvas-*.js): hit, attacker, defender and whether the hit is contact.
-    // Multiplies the formula's factor (pr in regiones-*.js, which already applies the ×1.5 for same
+    // Damage (Di in curvas.js): hit, attacker, defender and whether the hit is contact.
+    // Multiplies the formula's factor (pr in regiones.js, which already applies the ×1.5 for same
     // type and the ×0.5 of the burn to physical moves).
     factorDano: function (ctx, golpe, atacante, defensor, contacto) {
       if (!golpe) return 1;
@@ -1539,10 +1539,10 @@
       }
       return f;
     },
-    // Tera Orb: mono-type defense of the boosted type (Di in curvas-*.js)
+    // Tera Orb: mono-type defense of the boosted type (Di in curvas.js)
     tiposDefensa: tiposDefensa,
     tipoTera: tipoTera,
-    // Type of the hit (at the start of Ti in curvas-*.js): Aerilate / Pixilate / Galvanize
+    // Type of the hit (at the start of Ti in curvas.js): Aerilate / Pixilate / Galvanize
     tipoDelGolpe: function (atacante, golpe) {
       var nuevo = atacante && golpe && golpe.tipo === "normal" ? PIEL[pas(atacante)] : null;
       if (!nuevo) return golpe;
@@ -1583,7 +1583,7 @@
     sinEfectoExtra: function (atacante, golpe, defensor) {
       return conPotenciaBruta(atacante, golpe) || !!(defensor && defensor.__polvoEscudo);
     },
-    // Attacks that do not hit (Ti in curvas-*.js). Dry Skin: Water heals a quarter
+    // Attacks that do not hit (Ti in curvas.js). Dry Skin: Water heals a quarter
     // Returns false (hits), true or { stat, etapas } for Ti to raise it
     absorbe: function (ctx, defensor, golpe, atacante) {
       if (!defensor || !golpe) return false;
@@ -1615,7 +1615,7 @@
       }
       return null;
     },
-    // On casting an attack (ensayo-*.js): Soundproof records the sound ones
+    // On casting an attack (ensayo.js): Soundproof records the sound ones
     alLanzar: function (ctx, caster, move) {
       // In case the attacks arrived after creating the actor (Ditto copies the rival's)
       envolverMedidas(caster);
@@ -1629,7 +1629,7 @@
       }
       if (ctx && move && SONIDO[move.id]) ctx.__sonido = { quien: caster, hasta: ahora(ctx) + SONIDO_SEG };
     },
-    // Statuses that do not land on it (PRbloq in curvas-*.js)
+    // Statuses that do not land on it (PRbloq in curvas.js)
     // Rest: with Insomnia or Vital Spirit it cannot fall asleep on its own and fails entirely
     // Pay Day: each time one of the player's uses it, 1 more gold to the reward
     diaDePago: function (ctx, actor) {
@@ -1699,7 +1699,7 @@
       }
       return false;
     },
-    // Early Bird: sleep lasts half as long (Xi in curvas-*.js)
+    // Early Bird: sleep lasts half as long (Xi in curvas.js)
     duracionEstado: function (ctx, actor, cual, duracion) {
       return actor && pas(actor) === "early-bird" && cual === "sueno" ? duracion / 2 : duracion;
     },
@@ -1720,7 +1720,7 @@
       cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", COLOR_DEVUELVE);
       return r;
     },
-    // Received a damaging hit (Ti in curvas-*.js): marks that last until the next frame
+    // Received a damaging hit (Ti in curvas.js): marks that last until the next frame
     // (cleared by tick). Shield Dust: that hit's extras do not land on it.
     alRecibirGolpe: function (ctx, atacante, defensor, golpe) {
       if (!defensor) return;
@@ -1783,7 +1783,7 @@
       actor.__amorAviso = ahora;
       cartel(ctx, actor, "¡Enamorado!", "In love!", COLOR_AMOR);
     },
-    // Stat drops (Ji in curvas-*.js): Clear Body, Big Pecks and Hyper Cutter always
+    // Stat drops (Ji in curvas.js): Clear Body, Big Pecks and Hyper Cutter always
     // negate them. Shield Dust, and Miracle Skin if there was no hit, silently.
     bloqueaBajada: function (ctx, actor, stat) {
       if (!actor) return false;
@@ -1804,7 +1804,7 @@
       }
       return false;
     },
-    // Defiant and Competitive: the drop was in fact applied (Ji, in curvas-*.js)
+    // Defiant and Competitive: the drop was in fact applied (Ji, in curvas.js)
     alBajarStat: function (ctx, actor) {
       var p = pas(actor);
       if (p === "defiant") {
@@ -1815,7 +1815,7 @@
         cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       }
     },
-    // Battle Armor and Shell Armor (Oi, in curvas-*.js)
+    // Battle Armor and Shell Armor (Oi, in curvas.js)
     sinCritico: function (defensor, atacante) {
       var id = pas(defensor);
       if (id !== "battle-armor" && id !== "shell-armor") return false;
@@ -1869,7 +1869,7 @@
         cartel(ctx, atacante, "¡" + nombrePasiva("innards-out") + "!", nombrePasiva("innards-out") + "!", COLOR_DEVUELVE);
       }
     },
-    // Power of Alchemy: any faint of an ally (called from faint() in curvas-*.js)
+    // Power of Alchemy: any faint of an ally (called from faint() in curvas.js)
     alCaer: function (caido) { reaccionQuimica(ultimoCtx, caido); },
     // Rock Head: the attack's own recoil does not take its HP
     sinRetroceso: function (actor) { return pas(actor) === "rock-head"; },
@@ -1906,9 +1906,9 @@
       mon.__robustez = true;
       return true;
     },
-    // Overcoat and Magic Guard: the arena's damage does not take its HP (curvas-*.js): lava, the electric fence and
+    // Overcoat and Magic Guard: the arena's damage does not take its HP (curvas.js): lava, the electric fence and
     // the timed hits (geysers of Geiseres, falling rocks of Cascada Meteoro: pasoDeHorario)
-    // By cause (second argument, curvas-*.js): "lava" (Fuego, Guarida del dragón), "geiser" (Geiseres),
+    // By cause (second argument, curvas.js): "lava" (Fuego, Guarida del dragón), "geiser" (Geiseres),
     // "cerco" (electric fence, Electrica), "roca" (falling rocks of Cascada Meteoro: hit everyone).
     // Types: Fire and who flies/levitates do not take the lava (grounded = like Sand Tomb: with Gravity they do),
     // Water does not take the geysers, Electric does not take the fence.
@@ -1925,7 +1925,7 @@
       if (causa === "cerco") return tipos.indexOf("electric") !== -1;
       return false;
     },
-    // On switching, before the game stores how it comes back (ensayo-*.js): Natural Cure
+    // On switching, before the game stores how it comes back (ensayo.js): Natural Cure
     antesDelBanco: function (actor) {
       if (!actor) return;
       // Dynamax: revert HP/size before the bench snapshot (entrarDesdeBanco uses that HP)
@@ -1957,7 +1957,7 @@
       if (actor.pedirSalida) actor.pedirSalida();
       if (actor.setInvulnerable) actor.setInvulnerable(segundos > 0 ? segundos : 0.4);
     },
-    // Magic Guard: only loses HP from hits (takeStatusDamage in curvas-*.js: poison,
+    // Magic Guard: only loses HP from hits (takeStatusDamage in curvas.js: poison,
     // burn, recoil, Leech Seed, Stealth Rock, Rocky Helmet, Life Orb, lava, fence)
     sinDanoIndirecto: function (actor) { return !!actor && pas(actor) === "magic-guard"; },
     // Overcoat: poison puddles do not poison it
@@ -2141,7 +2141,7 @@
     factorCarga: function (actor, moveId) {
       return actor && CARGA_LENTA[moveId] && pas(actor) === "quick-draw" ? QUICK_DRAW_FACTOR : 1;
     },
-    // Light Metal: the dodge goes 100% farther. Read by Ti in ensayo-*.js.
+    // Light Metal: the dodge goes 100% farther. Read by Ti in ensayo.js.
     factorEsquiva: function (actor) {
       return actor && pas(actor) === "light-metal" ? 2 : 1;
     },

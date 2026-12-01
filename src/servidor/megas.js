@@ -1,11 +1,11 @@
 // Mega Evolution in battle. Megas are separate species in the manifest (7xxx; Mega Y 8xxx) that
 // never go into the collection: they are only used here and in the Pokédex.
-// - alCrear: when building the teams (seguimiento-*.js), if the Pokémon carries its species'
+// - alCrear: when building the teams (seguimiento.css), if the Pokémon carries its species'
 //   mega stone, the mega's actor is also created (hidden) to have its sheets ready.
-// - alEntrar: the FIRST time it enters the field (copiarForma in ensayo-*.js) it takes the mega's
+// - alEntrar: the FIRST time it enters the field (copiarForma in ensayo.js) it takes the mega's
 //   form, like Ditto with transformarEn, plus its stats, types and name. It is registered in the
 //   Pokédex (window.__PR_MEGAS, servidor-local.js) if it is yours.
-// - alSalir: on returning to the bench or fainting (guardarEnBanco in curvas-*.js) it goes back to its form.
+// - alSalir: on returning to the bench or fainting (guardarEnBanco in curvas.js) it goes back to its form.
 //   If it enters again it no longer mega evolves.
 (function () {
   "use strict";

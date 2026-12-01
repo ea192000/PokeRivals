@@ -1,8 +1,8 @@
-import { e4_slack as reglas } from "regiones-Cx0SmwiM.js";
-import { wn as tiemposCura } from "curvas-BnplgdOw.js";
-import { s as curaPropia } from "reglas-BWspsJum.js";
-import { n as ralentizar } from "ralentizar-DSL9nXD4.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { e4_slack as reglas } from "regiones.js";
+import { wn as tiemposCura } from "curvas.js";
+import { s as curaPropia } from "reglas.js";
+import { n as ralentizar } from "ralentizar.js";
+import { t as texturas } from "textures-2.js";
 import { curaYDespues } from "./curaYDespues.js";
 
 // Slack Off: heals like Recover and, when released, continues for 8 s at half speed

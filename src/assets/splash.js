@@ -1,6 +1,6 @@
-import { e2_splash as reglas } from "regiones-Cx0SmwiM.js";
-import { gt as lista } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { e2_splash as reglas } from "regiones.js";
+import { gt as lista } from "curvas.js";
+import { t as texturas } from "textures-2.js";
 
 // A little hop in place with drops at the sides. It does not hit.
 class Salto {

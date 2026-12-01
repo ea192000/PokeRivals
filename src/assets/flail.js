@@ -1,5 +1,5 @@
-import { e5_flail as reglas } from "regiones-Cx0SmwiM.js";
-import { a as zarpazo, u as rafagaDeGolpes } from "basicos-BDjRIbS5.js";
+import { e5_flail as reglas } from "regiones.js";
+import { a as zarpazo, u as rafagaDeGolpes } from "basicos.js";
 
 // Flail: a slap (Double Slap's hand). The power comes from the HP it has left,
 // using the original's table: from 20 with nearly full HP to 200 with almost none.

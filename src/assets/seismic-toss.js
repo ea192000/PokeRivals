@@ -1,5 +1,5 @@
-import { e5_seismic as reglas } from "regiones-Cx0SmwiM.js";
-import terremoto from "./earthquake-VUFesarR.js";
+import { e5_seismic as reglas } from "regiones.js";
+import terremoto from "./earthquake.js";
 
 // Seismic Toss: Earthquake's tremor in a radius of 80. The damage equals the level
 // (danoFijo `nivel` in the earthquake-*.js rule); it does nothing to whoever flies.

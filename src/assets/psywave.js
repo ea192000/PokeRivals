@@ -1,7 +1,7 @@
-import { e5_pwave as reglas } from "regiones-Cx0SmwiM.js";
-import { n as conVista, s as disparo } from "basicos-BDjRIbS5.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as VistaDisparo } from "disparoConCuerpo-Cq3-TuRF.js";
+import { e5_pwave as reglas } from "regiones.js";
+import { n as conVista, s as disparo } from "basicos.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as VistaDisparo } from "disparoConCuerpo.js";
 
 // Psywave: five psychic rings, one for each pulse of the sound, leaving the Pokémon one
 // after another (every CADA seconds) and traveling like a train. The first one is the one that hits; the

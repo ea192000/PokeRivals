@@ -1,12 +1,12 @@
 // Rules of SETTINGS › RULES (ajustes-pestanas.js).
 // REDUCE DAMAGE: how much each hit is reduced.
-// - escala(): the factor used by catalogo-*.js (a) for every hit. Stored in pr.reducirDano.
+// - escala(): the factor used by catalogo.js (a) for every hit. Stored in pr.reducirDano.
 // - compensaFijo(): fixed damage (Sonic Boom, Seismic Toss, Psywave, Super Fang,
 //   Bide) comes divided by BASE and always hits for what its text says, with any
-//   reduction (curvas-*.js, Di).
-// DIFFICULTY: shifts the AI skill of all rivals (perfilDeIa-*.js, m), between 1 and 6.
+//   reduction (curvas.js, Di).
+// DIFFICULTY: shifts the AI skill of all rivals (perfilDeIa.js, m), between 1 and 6.
 // Stored in pr.dificultad.
-// SPEED: the time step of each battle frame (arena-*.js, cuadro) is multiplied by
+// SPEED: the time step of each battle frame (arena.js, cuadro) is multiplied by
 // this factor, so everything slows down evenly. Stored in pr.ritmo.
 (function () {
   "use strict";

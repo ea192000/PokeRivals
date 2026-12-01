@@ -1,8 +1,8 @@
-import { Fi as avisoSegundos, Qr as retroceso, Ta as probabilidad } from "regiones-Cx0SmwiM.js";
-import { Gt as azar, S as cambiarEtapa } from "curvas-BnplgdOw.js";
-import { _t as tiemposEnvite, ht as tiempos, m as lanzar, r as anticipar } from "reglas-BWspsJum.js";
-import { t as Agua } from "waterJet-Dln5exkI.js";
-import acuaJet from "./aqua-jet-WWR2nIfc.js";
+import { Fi as avisoSegundos, Qr as retroceso, Ta as probabilidad } from "regiones.js";
+import { Gt as azar, S as cambiarEtapa } from "curvas.js";
+import { _t as tiemposEnvite, ht as tiempos, m as lanzar, r as anticipar } from "reglas.js";
+import { t as Agua } from "waterJet.js";
+import acuaJet from "./aqua-jet.js";
 
 class AguaConSalpicadura extends Agua {
   alFase(nombre, objetivo) {

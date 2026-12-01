@@ -1,4 +1,4 @@
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { t as texturas } from "textures-2.js";
 
 // Mega evolution notice (called by servidor/megas.js on the first tick with the mega on the field):
 // Pokémon flash, expanding colored rings, sparks, sound and banner.

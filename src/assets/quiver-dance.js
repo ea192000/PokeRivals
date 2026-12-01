@@ -1,11 +1,11 @@
-import { e1_quiv as reglas } from "regiones-Cx0SmwiM.js";
-import { w as subida } from "reglas-BWspsJum.js";
-import { n as armar } from "boost-B00QRbZF.js";
-import { t as Base } from "boost-BOZRmRYv.js";
-import { l as avance } from "curvas-BnplgdOw.js";
-import { s as Sprite } from "Filter-DcApWjwm.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { w as Textura } from "CanvasPool-CTz6W2rm.js";
+import { e1_quiv as reglas } from "regiones.js";
+import { w as subida } from "reglas.js";
+import { n as armar } from "boost-2.js";
+import { t as Base } from "boost-3.js";
+import { l as avance } from "curvas.js";
+import { s as Sprite } from "Filter.js";
+import { t as texturas } from "textures-2.js";
+import { w as Textura } from "CanvasPool.js";
 import { sprite } from "./subidaPiezas.js";
 
 function texturaPluma() {

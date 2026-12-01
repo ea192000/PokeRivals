@@ -1,6 +1,6 @@
-import { Er as reglas, Wa as sobreHoyo } from "regiones-Cx0SmwiM.js";
-import { s as curaPropia } from "reglas-BWspsJum.js";
-import { t as curaVista } from "heal-D--McZkD.js";
+import { Er as reglas, Wa as sobreHoyo } from "regiones.js";
+import { s as curaPropia } from "reglas.js";
+import { t as curaVista } from "heal.js";
 
 // Roost: heals 50%. While standing still it loses Flying (Ground hits it).
 // If it is activated over a hole in the nest, it falls into the void (as with Gravity).

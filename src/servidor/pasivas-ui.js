@@ -1,4 +1,4 @@
-// Passives interface (pasivas.js). Separate from the attacks; index-*.js only calls it:
+// Passives interface (pasivas.js). Separate from the attacks; index.css only calls it:
 // - Team card: gold button with the passive set, between the types and the attacks. It ends
 //   before the level-up button (which changes width), so it is measured when painted.
 // - Editor panel (mark { k: "pasiva", hueco }): the unlocked ones, and below, if any are missing,
@@ -240,7 +240,7 @@
 
   // ---------- Market: Ability Patch ----------
   // Consumables card before the Rainbow Dust; it is bought and used on a Pokémon, like the Dust.
-  // The market (FS in index-*.js) calls here when the card is the patch's (id PARCHE).
+  // The market (FS in index.css) calls here when the card is the patch's (id PARCHE).
 
   var PARCHE = -3;
   var TEXTOS_PARCHE = {

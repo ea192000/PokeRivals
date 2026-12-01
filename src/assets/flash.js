@@ -1,5 +1,5 @@
-import { $ as rivales, D as punto } from "./curvas-BnplgdOw.js";
-import { a as porIdioma } from "./idioma-DokvrDOo.js";
+import { $ as rivales, D as punto } from "./curvas.js";
+import { a as porIdioma } from "./idioma.js";
 
 // Seconds that a hidden rival stays in view. The cooldown is the same,
 // so it can be used again when the effect ends.

@@ -3,37 +3,37 @@ import {
   Pi as t,
   Vi as n,
   uo as r
-} from "regiones-Cx0SmwiM.js";
+} from "regiones.js";
 import {
   a as i,
   cn as a,
   o,
   t as s
-} from "curvas-BnplgdOw.js";
+} from "curvas.js";
 import {
   s as c
-} from "Filter-DcApWjwm.js";
+} from "Filter.js";
 import {
   f as l,
   t as u
-} from "textures-wxjVGPkd.js";
+} from "textures-2.js";
 import {
   x as d
-} from "reglas-BWspsJum.js";
+} from "reglas.js";
 import {
   t as f
-} from "superpowerShapes-HZsvHs3l.js";
+} from "superpowerShapes.js";
 import {
   a as p,
   i as m,
   r as h
-} from "superpowerArt-eBUS8z3i.js";
+} from "superpowerArt.js";
 import {
   t as g
-} from "elementalPunch-BlcQ8fk9.js";
+} from "elementalPunch.js";
 import {
   t as _
-} from "punch-RVFhe1eo.js";
+} from "punch.js";
 var v = {
     carga: t.largo,
     zancada: .1,

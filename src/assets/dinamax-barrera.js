@@ -1,5 +1,5 @@
-import { a as fromGl, w as pool } from "CanvasPool-CTz6W2rm.js";
-import { ja as aPantalla } from "regiones-Cx0SmwiM.js";
+import { a as fromGl, w as pool } from "CanvasPool.js";
+import { ja as aPantalla } from "regiones.js";
 import {
   D as anclaTexto,
   a as suavizar,
@@ -10,9 +10,9 @@ import {
   st as registrar,
   vt as eventos,
   yt as emitir
-} from "curvas-BnplgdOw.js";
-import { _ as Geo, d as vert, g as Mesh, t as texturas, u as noiseSrc } from "textures-wxjVGPkd.js";
-import { t as textosCombate } from "combateEventos-BQBeQY6p.js";
+} from "curvas.js";
+import { _ as Geo, d as vert, g as Mesh, t as texturas, u as noiseSrc } from "textures-2.js";
+import { t as textosCombate } from "combateEventos.js";
 
 // Dynamax Barrier while you cast a status attack: same shell as Protect
 // (blocks via Sr/Cr, with VFX and the "blocked" banner), but without locking the control

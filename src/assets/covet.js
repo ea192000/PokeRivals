@@ -1,10 +1,10 @@
 import {
   ant as e
-} from "regiones-Cx0SmwiM.js";
+} from "regiones.js";
 import {
   c as t,
   i as n
-} from "basicos-BDjRIbS5.js";
+} from "basicos.js";
 var r = {
   ...e,
   ...t,

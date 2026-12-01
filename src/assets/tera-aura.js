@@ -1,7 +1,7 @@
 import {
   a as Shader,
   w as Texture
-} from "CanvasPool-CTz6W2rm.js";
+} from "CanvasPool.js";
 import {
   _ as MeshGeometry,
   d as vertexSrc,
@@ -9,7 +9,7 @@ import {
   o as fbmSrc,
   t as texturas,
   u as noiseSrc
-} from "textures-wxjVGPkd.js";
+} from "textures-2.js";
 
 // Tera (Tera Shard / Orb): crystals in the type's color stuck to the silhouette
 // (child of the actor's container, no trail) + sparks. No aura/halo.

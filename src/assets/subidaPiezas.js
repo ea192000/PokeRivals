@@ -1,12 +1,12 @@
 // Pieces shared by several boosts: the ring on the ground, a ready sprite and the pulse with aura
 // (Rock Polish and Sharpen).
-import { t as Base } from "boost-BOZRmRYv.js";
-import { ja as proyectar, uo as cuerpo } from "regiones-Cx0SmwiM.js";
-import { l as avance, o as curva } from "curvas-BnplgdOw.js";
-import { s as Sprite } from "Filter-DcApWjwm.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { t as Aura } from "psychicAura-CFzpUB4A.js";
-import { c as aroDe } from "beamShared-CI3QPuen.js";
+import { t as Base } from "boost-3.js";
+import { ja as proyectar, uo as cuerpo } from "regiones.js";
+import { l as avance, o as curva } from "curvas.js";
+import { s as Sprite } from "Filter.js";
+import { t as texturas } from "textures-2.js";
+import { t as Aura } from "psychicAura.js";
+import { c as aroDe } from "beamShared.js";
 
 var ANILLO = 27.52;
 

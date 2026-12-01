@@ -1,7 +1,7 @@
-import { si as dobleFilo } from "regiones-Cx0SmwiM.js";
-import { Mt as tiempos, a as anticipar } from "reglas-BWspsJum.js";
-import { t as crearCarga } from "carga-9grF_tMK.js";
-import { t as DobleFilo } from "doubleEdge-IJLyPoHE.js";
+import { si as dobleFilo } from "regiones.js";
+import { Mt as tiempos, a as anticipar } from "reglas.js";
+import { t as crearCarga } from "carga.js";
+import { t as DobleFilo } from "doubleEdge.js";
 
 const COLORES = {
   normal: 0xffffff,

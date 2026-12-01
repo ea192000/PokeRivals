@@ -1,6 +1,6 @@
-import { a as idioma } from "./idioma-DokvrDOo.js";
-import { t as texturas } from "./textures-wxjVGPkd.js";
-import { ja as pantalla, bo as arenaMundo } from "regiones-Cx0SmwiM.js";
+import { a as idioma } from "./idioma.js";
+import { t as texturas } from "./textures-2.js";
+import { ja as pantalla, bo as arenaMundo } from "regiones.js";
 
 // Size of the current battle floor (dojo narrower than the stadium, etc.).
 // If it has not yet arrived from arena-*.js, uses the ctx map or the standard one (380×480).

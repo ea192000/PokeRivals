@@ -4,7 +4,7 @@
 //
 // How it works: the game asks for a "session" (token) and a websocket "client".
 // This piece makes a local token per profile (window.__PR_TOKEN) and a fake
-// client (window.__PR_NUEVO, used by the patch in assets/index-*.js) that
+// client (window.__PR_NUEVO, used by the patch in assets/index.css) that
 // answers the game's messages (historiaEstado, historiaEmpezar,
 // historiaPelear, safari, market, misiones...) with the profile's state,
 // just as the official server would.
@@ -308,7 +308,7 @@
   var NIVELES_HUECO = [1,1,10,16];
   // Cap of Pokémon in the team: 2 at the start and one more every 2 badges (2nd, 4th, 6th, 8th)
   var EQUIPO = { inicial: 2, medallasPorLugar: 2, maximo: 6 };
-  // Route battles that pay gold per day (client: combatesQuePaganPorDia in resumenDeFin-*.js)
+  // Route battles that pay gold per day (client: combatesQuePaganPorDia in resumenDeFin.css)
   var PAGOS_POR_DIA = 100;
   var POOLS_SAFARI = [[16,19,21,10,13,29,32,25,56,39,23,27],[41,74,46,35,138,140],[1,4,43,69,63,48,52,132],[7,50,96,54,60,118,129,98],[58,37,66,92,104,133,81,100],[111,102,84,79,147,72,116,88,109,115,123,127,128,113,83,95,108,114,143],[86,90,120,131,106,107,122,124,137],[77,125,126,142]];
   // Ditto appears from 2 badges (before, with 7): it is needed for the daycare
@@ -322,7 +322,7 @@
   }
   var ULTIMO_DE_KANTO = 151;
   // With all 151 of Kanto in the Pokédex, the Safari adds the legendaries and MissingNo. (#1000, shown as #000 and
-  // counted by the game as Kanto: assets/regiones-*.js), after Ditto
+  // counted by the game as Kanto: assets/regiones.js), after Ditto
   var SAFARI_COMPLETO = [144, 145, 146, 150, 151, 1000];
   // Training: the rival can be any Kanto species except the legendaries
   // (MissingNo. neither: it is #1000)
@@ -467,7 +467,7 @@
     MISIONES[d.id] = d;
     ORDEN_MISIONES.push(d.id);
   });
-  // Market catalog (same as assets/catalogo-*.js): id -> class, base price, badges required
+  // Market catalog (same as assets/catalogo.js): id -> class, base price, badges required
   var OBJETOS = {};
   var MEGAPIEDRA_DE = {};
   (function () {
@@ -566,7 +566,7 @@
     return Math.round(o.precio * Math.min(p.tope, 1 + p.paso * Math.max(0, compras)) / 5) * 5;
   }
 
-  // Game clock (index-*.js, Hb): the day starts at 9 UTC and the week is floor((day + 3) / 7)
+  // Game clock (index.css, Hb): the day starts at 9 UTC and the week is floor((day + 3) / 7)
   var BASE_RELOJ = Date.UTC(2026, 0, 1, 9);
 
   function diaActual() { return Math.max(0, Math.floor((Date.now() - BASE_RELOJ) / 864e5)); }
@@ -1479,7 +1479,7 @@
     this.guardar();
   };
 
-  // Dynamax and Tera (missions): arena-*.js sends in `usos` how many of your Pokémon dynamaxed or
+  // Dynamax and Tera (missions): arena.js sends in `usos` how many of your Pokémon dynamaxed or
   // terastallized in the battle. WATCH BATTLE, spectators and single-player TRAINING do not count
   // (two-player battles do, which are VS).
   ServidorLocal.prototype.contarUsosParaMisiones = function (pedido, usos) {
@@ -1566,7 +1566,7 @@
     var msg = {
       t: "estadoSafari",
       pool: { basicos: basicos, intermedias: intermedias },
-      // What comes out enters at half the level cap (resumenDeFin-*.js: divisorDelTope 2, nivelMinimo 5)
+      // What comes out enters at half the level cap (resumenDeFin.css: divisorDelTope 2, nivelMinimo 5)
       nivel: Math.max(SAFARI.nivelMinimo, Math.floor(topeActual(e.progreso) / 2)),
       tasaIntermedia: SAFARI.tasaIntermedia * 100,
       costo: SAFARI.costoPorTirada,
@@ -2497,7 +2497,7 @@
   ServidorLocal.prototype.abrirPelea = function (n, pedido, rival, mapa, entrenamiento, musica, opciones) {
     vaciarBayasGanadas();
     window.__PR_ILUMINACION = false;
-    // Training without damage: hits are seen and push, but nobody loses HP (curvas-*.js)
+    // Training without damage: hits are seen and push, but nobody loses HP (curvas.js)
     window.__PR_SIN_DANO = !!(entrenamiento && entrenamiento.sinDano);
     window.__PR_DIA_DE_PAGO = 0;
     var e = this.estado;
@@ -4085,7 +4085,7 @@
   window.__PR_LAB = {
     estado: function () { return servidorActivo ? servidorActivo.estadoLab() : null; },
     enCrianza: function (slot) { return !!servidorActivo && servidorActivo.enCrianza(slot); },
-    // Pokédex (server: estado.pokedex + the collection): used by the game (Cu in index-*.js)
+    // Pokédex (server: estado.pokedex + the collection): used by the game (Cu in index.css)
     pokedex: function () { return servidorActivo ? Object.keys(servidorActivo.tenidos()).map(Number) : []; },
     // The start screen shows EGG READY in LABORATORY when it can already hatch
     huevoListo: function () {
@@ -4197,7 +4197,7 @@
     if (!sinGuardar) servidorActivo.guardar();
   }
 
-  // Tournaments for the ladder (resumenDeFin-*.js and index-*.js): the 8 steps and what is seen of
+  // Tournaments for the ladder (resumenDeFin.css and index.css): the 8 steps and what is seen of
   // each rival. Those you have not beaten yet come out with "?" and without a trainer.
   function runDeTorneo(modo) {
     var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);

@@ -1,8 +1,8 @@
-import { $ as rivales, v as golpear, gt as reglasDe, ht as nuevoId, yt as emitir } from "./curvas-BnplgdOw.js";
-import { r as alcanza } from "./indicatorShapes-fElu6Hcj.js";
-import { t as texturas } from "./textures-wxjVGPkd.js";
+import { $ as rivales, v as golpear, gt as reglasDe, ht as nuevoId, yt as emitir } from "./curvas.js";
+import { r as alcanza } from "./indicatorShapes-2.js";
+import { t as texturas } from "./textures-2.js";
 import { dibujarEstallido } from "./estallido-vista.js";
-import { a as idioma } from "./idioma-DokvrDOo.js";
+import { a as idioma } from "./idioma.js";
 
 // Explosion and Self-Destruct: like Discharge (discharge-*.js), charges for a moment standing still and hits
 // all rivals within a radius around, including those that fly. Afterwards the user is left

@@ -1,0 +1,1 @@
+import{Lt as e}from"regiones.js";import{w as t}from"reglas.js";import{n}from"boost-2.js";import{i as r,n as i}from"subidaConAura.js";var a={...e,...t,...n((e,t,n,a)=>new r(e,t,n,a,i))};export{a as default};

@@ -1,9 +1,9 @@
-import { prWish as reglas, ja as pantalla } from "regiones-Cx0SmwiM.js";
-import { D as punto, On as puntos, gt as lista, yt as emitir } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as discoPiso } from "floorShapes-BarPmDNN.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
+import { prWish as reglas, ja as pantalla } from "regiones.js";
+import { D as punto, On as puntos, gt as lista, yt as emitir } from "curvas.js";
+import { t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as discoPiso } from "floorShapes.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
 
 // You stand still for a moment. If you are hit, the wish is cancelled.
 // Two seconds later a star falls on that spot and heals the closest ally

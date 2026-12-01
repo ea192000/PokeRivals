@@ -1,4 +1,4 @@
-import { t as texturas } from "./textures-wxjVGPkd.js";
+import { t as texturas } from "./textures-2.js";
 
 // The Self-Destruct drawing, without damage. Used by the attack and Explosion.
 export function dibujarEstallido(ctx, actor, radio) {

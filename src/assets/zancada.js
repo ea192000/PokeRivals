@@ -1,0 +1,1 @@
+import{y as e}from"reglas.js";function t(t){return(n,r,i,a)=>e(n,r,i,a,e=>n.fx.add(new t(n,e)))}export{t};

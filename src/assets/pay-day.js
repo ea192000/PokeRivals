@@ -1,7 +1,7 @@
-import { e5_payday as reglas } from "regiones-Cx0SmwiM.js";
-import { n as conVista, s as disparo } from "basicos-BDjRIbS5.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as VistaDisparo } from "disparoConCuerpo-Cq3-TuRF.js";
+import { e5_payday as reglas } from "regiones.js";
+import { n as conVista, s as disparo } from "basicos.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as VistaDisparo } from "disparoConCuerpo.js";
 
 // Pay Day: a spinning coin. On hitting it bounces off the rival's head, rises and falls to the floor.
 // Each time it is used it adds 1 gold to the reward (diaDePago in pasivas-combate.js).

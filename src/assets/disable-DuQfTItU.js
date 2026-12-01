@@ -1,1 +1,0 @@
-import{Ht as e}from"regiones-Cx0SmwiM.js";import{c as t}from"reglas-BWspsJum.js";import{t as n}from"status-2slteVlc.js";import{a as r,i}from"ondaDeEstado-B0_1t2IP.js";var a={...e,...t(`disable`),...n(r(i),`disable`)};export{a as default};

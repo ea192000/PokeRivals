@@ -1,4 +1,4 @@
-// Filters and order of the team editor's lists (index-*.js calls them):
+// Filters and order of the team editor's lists (index.css calls them):
 // - Pokémon (bm): TYPE and ORDER (number, level, type, name) with ↑/↓ direction, above the
 //   grid. The text search is the game's own.
 // - Attacks (Wh): text search, CATEGORY (ALL or the usual ones: melee, ranged…)

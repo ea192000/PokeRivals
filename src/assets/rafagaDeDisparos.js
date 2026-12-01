@@ -1,5 +1,5 @@
-import { yt as emitir, vt as eventos, ht as nuevoId, gt as lista, Gt as azar } from "curvas-BnplgdOw.js";
-import { N as tablaFuria, J as sortear } from "index-BQ8Az2p1.js";
+import { yt as emitir, vt as eventos, ht as nuevoId, gt as lista, Gt as azar } from "curvas.js";
+import { N as tablaFuria, J as sortear } from "index.js";
 
 // Several shots in a row using the engine of an attack that fires only one (base.cast): Pin Missile,
 // Icicle Spear, Rock Throw… For the straight ones it stays still facing the same point until the last:

@@ -1,6 +1,6 @@
 // NETWORK BATTLE screen (#en-red): the network battle lobby. Entered from the NETWORK
 // BATTLE button on the main screen (top, next to the badges). Same shape as TRAINING: 960x540 canvas,
-// band, the game's buttons and modals, with the pieces that assets/index-*.js (PRe) passes in.
+// band, the game's buttons and modals, with the pieces that assets/index.css (PRe) passes in.
 //
 // Choose HOST or JOIN, port / IP + port, optional key, your trainer, the arena and, as
 // host, Pokémon banlist, banned mechanics and room rules (mode, speed, reduce
@@ -390,11 +390,11 @@
   // included: it is interface only, and if it were, any design tweak would invalidate the replays.
   var ARCHIVOS_HUELLA = [
     "servidor/servidor-local.js",
-    "assets/arena-DO089bgu.js", "assets/peleaLocal-DwEmU-D4.js", "assets/seguimiento-CG71Ghb3.js",
-    "assets/catalogo-DkFXwXF5.js", "assets/reglas-BWspsJum.js",
+    "assets/arena.js", "assets/peleaLocal.js", "assets/seguimiento.js",
+    "assets/catalogo.js", "assets/reglas.js",
     // The rest of the engine and the data that decide how a fight turns out
-    "assets/ensayo-Wy_DvDnW.js", "assets/curvas-BnplgdOw.js", "assets/regiones-Cx0SmwiM.js",
-    "assets/perfilDeIa-CB7sbYK3.js", "assets/clima.js", "assets/arenasNuevas-recetas.js",
+    "assets/ensayo.js", "assets/curvas.js", "assets/regiones.js",
+    "assets/perfilDeIa.js", "assets/clima.js", "assets/arenasNuevas-recetas.js",
     "servidor/pasivas-combate.js", "servidor/datos-pasivas.js", "servidor/datos-movimientos.js",
     "servidor/megas.js", "servidor/dinamax.js", "servidor/arenas-nuevas.js",
     "assets/rafagaDeDisparos.js", "assets/giroEnElSitio.js",

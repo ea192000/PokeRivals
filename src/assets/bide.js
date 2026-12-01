@@ -1,9 +1,9 @@
-import { e5_bide as reglas, $a as mapaDe, no as dentroDelMapa, Ui as tocaPor, uo as cuerpo, Xi as dirDe } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, gt as lista, v as golpear, yt as emitir } from "curvas-BnplgdOw.js";
-import { p as direccion, f as alcanceDe, t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
-import { t as VistaDeRegla } from "vistaDeRegla-DL6Iibsz.js";
+import { e5_bide as reglas, $a as mapaDe, no as dentroDelMapa, Ui as tocaPor, uo as cuerpo, Xi as dirDe } from "regiones.js";
+import { $ as rivales, gt as lista, v as golpear, yt as emitir } from "curvas.js";
+import { p as direccion, f as alcanceDe, t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
+import { t as VistaDeRegla } from "vistaDeRegla.js";
 
 // Bide: when cast you choose a direction. It holds for 1.2 s inside a red sphere: it takes the
 // damage, but is neither interrupted nor pushed. Then it shoots off towards where it aimed and returns

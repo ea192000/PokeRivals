@@ -1,6 +1,6 @@
-import { e1_rock as reglas } from "regiones-Cx0SmwiM.js";
-import { w as subida } from "reglas-BWspsJum.js";
-import { n as armar } from "boost-B00QRbZF.js";
+import { e1_rock as reglas } from "regiones.js";
+import { w as subida } from "reglas.js";
+import { n as armar } from "boost-2.js";
 import { Latidos } from "./subidaPiezas.js";
 
 function pulimento(e, t, n, r) {

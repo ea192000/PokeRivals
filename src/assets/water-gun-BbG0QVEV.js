@@ -1,1 +1,0 @@
-import{Cn as e}from"regiones-Cx0SmwiM.js";import{r as t,s as n}from"basicos-BDjRIbS5.js";var r={...e,...n,...t};export{r as default};

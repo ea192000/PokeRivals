@@ -1,6 +1,6 @@
-import { e6_endure as reglas } from "regiones-Cx0SmwiM.js";
-import { yt as emitir } from "curvas-BnplgdOw.js";
-import { u as indicadorPropio } from "indicatorShapes-fElu6Hcj.js";
+import { e6_endure as reglas } from "regiones.js";
+import { yt as emitir } from "curvas.js";
+import { u as indicadorPropio } from "indicatorShapes-2.js";
 
 // Endure: for DURA seconds no hit faints it, it is left at 1 HP
 // (pasivas-combate.js: aguantar, and it resists in takeHit). While it lasts, the Pokémon glows orange.

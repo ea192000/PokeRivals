@@ -1,7 +1,7 @@
-import { yt as emitir } from "curvas-BnplgdOw.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as VistaDisparo } from "disparoConCuerpo-Cq3-TuRF.js";
+import { yt as emitir } from "curvas.js";
+import { t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as VistaDisparo } from "disparoConCuerpo.js";
 
 // The bone of Bone Club, Bonemerang and Shadow Bone: a stick with two little balls at each end,
 // that spins. Each turn it makes sounds (`sonido-pieza` phase, in ensayo-*.js).

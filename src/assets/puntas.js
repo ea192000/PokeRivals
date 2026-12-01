@@ -1,6 +1,6 @@
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as VistaDisparo } from "disparoConCuerpo-Cq3-TuRF.js";
+import { t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as VistaDisparo } from "disparoConCuerpo.js";
 
 // Spikes that fly straight: needles (Pin Missile, Twineedle), icicles and spines (Spike Cannon).
 var ESTILOS = {

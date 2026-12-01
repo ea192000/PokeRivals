@@ -1,6 +1,6 @@
 // LABORATORY (below MARKET on the start screen): WONDER TRADE, DAYCARE and,
 // at the bottom across the full width, BERRY GARDEN.
-// Uses the game's pieces that assets/index-*.js (PRe) passes in when opening it: header, buttons,
+// Uses the game's pieces that assets/index.css (PRe) passes in when opening it: header, buttons,
 // Pokémon cards (cromo), sprites and the modal. The logic and the data are on the server
 // (servidor-local.js: window.__PR_LAB). The animations reuse those of the safari ball
 // (.bola-safari, .safari-ball, .rayos-safari, .destello-safari) with a Poké Ball or an egg.

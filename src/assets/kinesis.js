@@ -1,12 +1,12 @@
-import { e4_kin as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, gt as lista } from "curvas-BnplgdOw.js";
-import { f as alcanceDe } from "textures-wxjVGPkd.js";
-import { l as alAlcance, Pt as cegar } from "reglas-BWspsJum.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { n as aroPiso, t as discoPiso } from "floorShapes-BarPmDNN.js";
-import { n as marcaEnPunto } from "landing-BpaePkTJ.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
-import { t as VistaDeRegla } from "vistaDeRegla-DL6Iibsz.js";
+import { e4_kin as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo } from "regiones.js";
+import { $ as rivales, gt as lista } from "curvas.js";
+import { f as alcanceDe } from "textures-2.js";
+import { l as alAlcance, Pt as cegar } from "reglas.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { n as aroPiso, t as discoPiso } from "floorShapes.js";
+import { n as marcaEnPunto } from "landing.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
+import { t as VistaDeRegla } from "vistaDeRegla.js";
 
 // Kinesis: Psychic's circle, with the same long warning, but without damage: on closing it lowers
 // the accuracy (Sand Attack's blindness) of everyone inside.

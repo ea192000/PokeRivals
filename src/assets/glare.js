@@ -1,11 +1,11 @@
-import { e4_glare as reglas, Xi as dirDe, ja as pantalla } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, gt as lista, y as paralizar } from "curvas-BnplgdOw.js";
-import { p as direccion, t as texturas } from "textures-wxjVGPkd.js";
-import { l as tocables } from "indicatorShapes-fElu6Hcj.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
-import { t as VistaDeRegla } from "vistaDeRegla-DL6Iibsz.js";
-import { a as faseDe, i as enCono, n as TOTAL, o as frente, r as alcanza, t as CONO } from "scaryFace-DPDt8HWf.js";
+import { e4_glare as reglas, Xi as dirDe, ja as pantalla } from "regiones.js";
+import { $ as rivales, gt as lista, y as paralizar } from "curvas.js";
+import { p as direccion, t as texturas } from "textures-2.js";
+import { l as tocables } from "indicatorShapes-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
+import { t as VistaDeRegla } from "vistaDeRegla.js";
+import { a as faseDe, i as enCono, n as TOTAL, o as frente, r as alcanza, t as CONO } from "scaryFace.js";
 
 // Glare: Scary Face's cone and timings, but it paralyzes (Electric types cannot be paralyzed)
 var COLOR = { cono: 16774604, borde: 16247416, ojo: 15325763, ojoBorde: 6045974, pupila: 1315860, brillo: 16777215 },

@@ -1,7 +1,7 @@
-import { e4_dteam as reglas } from "regiones-Cx0SmwiM.js";
-import { yt as emitir } from "curvas-BnplgdOw.js";
-import { s as Sprite } from "Filter-DcApWjwm.js";
-import { u as indicadorPropio } from "indicatorShapes-fElu6Hcj.js";
+import { e4_dteam as reglas } from "regiones.js";
+import { yt as emitir } from "curvas.js";
+import { s as Sprite } from "Filter.js";
+import { u as indicadorPropio } from "indicatorShapes-2.js";
 
 // Double Team: the dodge is ready again instantly. Two afterimages split apart and are erased.
 var DURA = .45,

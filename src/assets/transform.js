@@ -1,4 +1,4 @@
-import { $ as rivales } from "./curvas-BnplgdOw.js";
+import { $ as rivales } from "./curvas.js";
 
 // Transform: the same as Imposter (pasivas-combate.js), but manual. It copies the rival
 // directly and lasts until it returns to the Poké Ball. Once transformed, the attacks are the

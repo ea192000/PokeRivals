@@ -1,1 +1,47 @@
-export { default } from "./mist-ball-lvSVtSOA.js";
+import { prMistBall as e, Pi as t } from "./regiones.js";
+import { uo as n } from "./regiones.js";
+import { gt as r } from "./curvas.js";
+import { t as i } from "./range.js";
+import { c as a, s as o } from "./indicatorShapes.js";
+import { O as s } from "./reglas.js";
+import { t as c } from "./proyectilesHoenn.js";
+import { t as l } from "./proyectilConBaja.js";
+var u = {
+  carga: t.corto,
+  giroMax: 3,
+  radio: 12,
+  velocidad: 600,
+  alcance: 240,
+  mano: 16,
+  empuje: 30,
+  aturdimiento: .24,
+  bajasPropias: []
+};
+
+function d(e, t, n, i, a) {
+  let o = new l(e, t, n, i, u);
+  return a?.(o), r(e).add(o), !0
+}
+var f = {
+  ...e,
+  cast: (e, t, n, r) => d(e, t, n, r),
+  bot: {
+    wants: (e, {
+      d: t
+    }) => t <= i(e) * .85,
+    alcanzaAire: !0
+  },
+  cast: (e, t, n, r) => d(e, t, n, r, t => e.fx.add(new c(e, t))),
+  indicator: {
+    draw(e, t) {
+      e.arrow(t.caster.pos, s(t, t.facing), i(t.move), o(u.radio))
+    },
+    wouldHit(e) {
+      return a(e, `proyectil`, e.caster.pos, s(e, e.toCursor), i(e.move), () => u.radio + n.bodyRadius)
+    }
+  }
+};
+export {
+  f as
+  default
+};

@@ -1,16 +1,16 @@
-import { e5_focus as e } from "./regiones-Cx0SmwiM.js";
-import { Ht as n } from "./etapasDeHud-DOJqBo0E.js";
-import { n as r, o as i, t as a } from "./curvas-BnplgdOw.js";
-import { t as o } from "./textures-B2S6_JIH.js";
-import { D as s } from "./curvas-BnplgdOw.js";
-import { t as c, x as l } from "./reglas-BWspsJum.js";
-import { i as u } from "./beamShared-CI3QPuen.js";
-import { t as d } from "./superpowerShapes-HZsvHs3l.js";
-import { r as f } from "./superpowerArt-eBUS8z3i.js";
-import { n as p } from "./luzDePoder-Sr8SuYyU.js";
-import { t as m } from "./elementalPunch-BlcQ8fk9.js";
-import { t as h } from "./punch-RVFhe1eo.js";
-import { a as g, t as _ } from "./punosHoennBursts-DqKHFcic.js";
+import { e5_focus as e } from "./regiones.js";
+import { Ht as n } from "./etapasDeHud.js";
+import { n as r, o as i, t as a } from "./curvas.js";
+import { t as o } from "./textures.js";
+import { D as s } from "./curvas.js";
+import { t as c, x as l } from "./reglas.js";
+import { i as u } from "./beamShared.js";
+import { t as d } from "./superpowerShapes.js";
+import { r as f } from "./superpowerArt.js";
+import { n as p } from "./luzDePoder.js";
+import { t as m } from "./elementalPunch.js";
+import { t as h } from "./punch.js";
+import { a as g, t as _ } from "./punosHoennBursts.js";
 // Online (28/11) Focus Punch timings: charge 0.9 s, lunge 0.13 s.
 var t = {
   carga: .9,

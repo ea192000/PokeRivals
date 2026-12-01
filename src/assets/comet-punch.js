@@ -1,10 +1,10 @@
-import { e3_comet as reglas } from "regiones-Cx0SmwiM.js";
-import { ja as pantalla } from "regiones-Cx0SmwiM.js";
-import { vt as eventos } from "curvas-BnplgdOw.js";
-import { a as zarpazo, u as rafagaDeGolpes } from "basicos-BDjRIbS5.js";
-import { a as Puno, i as Cupula } from "superpowerArt-eBUS8z3i.js";
-import { s as ejesDe, t as colores } from "superpowerShapes-HZsvHs3l.js";
-import { t as texturas } from "textures-wxjVGPkd.js";
+import { e3_comet as reglas } from "regiones.js";
+import { ja as pantalla } from "regiones.js";
+import { vt as eventos } from "curvas.js";
+import { a as zarpazo, u as rafagaDeGolpes } from "basicos.js";
+import { a as Puno, i as Cupula } from "superpowerArt.js";
+import { s as ejesDe, t as colores } from "superpowerShapes.js";
+import { t as texturas } from "textures-2.js";
 
 // The punch of the other hits, at half size: they are quick hits, not so strong
 var RADIO = 7,

@@ -1,10 +1,10 @@
-import { e4_sing as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo, ja as pantalla } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, gt as lista, x as dormir } from "curvas-BnplgdOw.js";
-import { l as tocables } from "indicatorShapes-fElu6Hcj.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { n as aroPiso } from "floorShapes-BarPmDNN.js";
-import { t as ReglaPorFases } from "reglaPorFases-ZUVsn6_W.js";
-import { t as VistaDeRegla } from "vistaDeRegla-DL6Iibsz.js";
+import { e4_sing as reglas, Pi as aviso, Ui as tocaPor, uo as cuerpo, ja as pantalla } from "regiones.js";
+import { $ as rivales, gt as lista, x as dormir } from "curvas.js";
+import { l as tocables } from "indicatorShapes-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { n as aroPiso } from "floorShapes.js";
+import { t as ReglaPorFases } from "reglaPorFases.js";
+import { t as VistaDeRegla } from "vistaDeRegla.js";
 
 // Sing: sings for a while and puts to sleep those who are or enter within the radius (once each).
 // If hit while singing, it is cut off. Soundproof stops it (SONIDO in pasivas-combate.js).

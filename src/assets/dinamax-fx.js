@@ -1,6 +1,6 @@
-import { t as texturas } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { gt as lista } from "curvas-BnplgdOw.js";
+import { t as texturas } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { gt as lista } from "curvas.js";
 
 // Dynamax notice: flash + expanding rings (growth) + sparks + mega sound.
 // Countdown over the HP bar, same style as Perish Song.

@@ -1,0 +1,1 @@
+import{f as e}from"textures-2.js";import{n as t}from"landing.js";import{n,t as r}from"regla.js";import{n as i,t as a}from"waterfall.js";var o={...n,cast:(e,t,n,a)=>r(e,t,n,a,t=>e.fx.add(new i(e,t))),indicator:t(`picado`,38,t=>e(t)||a.alcance)};export{o as default};

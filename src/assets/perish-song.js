@@ -1,7 +1,7 @@
-import { e5_perish as reglas } from "regiones-Cx0SmwiM.js";
-import { gt as lista, yt as emitir } from "curvas-BnplgdOw.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { u as indicadorPropio } from "indicatorShapes-fElu6Hcj.js";
+import { e5_perish as reglas } from "regiones.js";
+import { gt as lista, yt as emitir } from "curvas.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { u as indicadorPropio } from "indicatorShapes-2.js";
 import { Canto, VistaCanto } from "./sing.js";
 
 // Perish Song: Sing's song, in dark and without sleep. If it ends without being interrupted, it starts

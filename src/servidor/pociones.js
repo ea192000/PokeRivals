@@ -1,4 +1,4 @@
-// Potions in the gym: in the SEND-OUT ORDER (the screen between battles, Sy in index-*.js)
+// Potions in the gym: in the SEND-OUT ORDER (the screen between battles, Sy in index.css)
 // each Pokémon with lost HP has HEAL, with the list of the potions you have. The server
 // (window.__PR_POCIONES) heals and deducts; this only builds the button and the list.
 (function () {

@@ -1,8 +1,8 @@
-import { e3_bmer as reglas, ja as proyectar, uo as cuerpo, Xi as frente, Ui as alcanza } from "regiones-Cx0SmwiM.js";
-import { $ as rivales, v as pegar, gt as lista, ht as nuevoId } from "curvas-BnplgdOw.js";
-import { p as direccion } from "textures-wxjVGPkd.js";
-import { n as Lienzo } from "CanvasRenderer-B5AZ2MSg.js";
-import { n as conVista, s as disparo } from "basicos-BDjRIbS5.js";
+import { e3_bmer as reglas, ja as proyectar, uo as cuerpo, Xi as frente, Ui as alcanza } from "regiones.js";
+import { $ as rivales, v as pegar, gt as lista, ht as nuevoId } from "curvas.js";
+import { p as direccion } from "textures-2.js";
+import { n as Lienzo } from "CanvasRenderer.js";
+import { n as conVista, s as disparo } from "basicos.js";
 import { HUESO, dibujarHueso, Giro, polvo } from "./huesos.js";
 
 // Bonemerang: the bone slows down on the way out and speeds up when coming back to whoever threw it. It hits once on the way out

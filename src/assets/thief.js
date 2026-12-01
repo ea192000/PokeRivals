@@ -1,10 +1,10 @@
 import {
   ldn as e
-} from "regiones-Cx0SmwiM.js";
+} from "regiones.js";
 import {
   a as t,
   u as n
-} from "basicos-BDjRIbS5.js";
+} from "basicos.js";
 var r = {
   ...e,
   ...n,

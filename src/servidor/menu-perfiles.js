@@ -1,5 +1,5 @@
 // Local profiles menu of the login screen.
-// The game's login screen (assets/index-*.js) calls window.__PR_MENU_INGRESO
+// The game's login screen (assets/index.css) calls window.__PR_MENU_INGRESO
 // instead of building the Google/Discord buttons, and passes it its own pieces:
 //   error:  the screen's error banner
 //   boton:  the game's button builder (same styles and shapes)

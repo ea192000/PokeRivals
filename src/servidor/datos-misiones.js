@@ -1,5 +1,5 @@
 // Missions and achievements (a single list of each, no daily or weekly ones): used by the server
-// (servidor-local.js: progress, claiming) and by the missions screen (index-*.js: texts, ribbon and
+// (servidor-local.js: progress, claiming) and by the missions screen (index.css: texts, ribbon and
 // prize). Each is claimed only once and pays gold OR tickets, more the harder it is, but
 // without breaking the economy (an evolution item costs 400 gold).
 // "cuenta" says which server counter measures the progress (see progresoMision).
