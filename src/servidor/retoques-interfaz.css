@@ -1,0 +1,568 @@
+/* Game interface tweaks (positions and effects that have nothing to do with a
+   new screen). */
+
+/* ---- Hub: the two trainers standing at the same height and the same distance from the VS
+   (VS from 441 to 505 px: each figure sticks to its side with 6 px of air, whether narrow or wide) ---- */
+.hub .vs-propio {
+  top: 206px;
+  left: 325px;
+  justify-content: flex-end;
+}
+.hub .vs-jefe {
+  left: 511px;
+  justify-content: flex-start;
+}
+.hub .vs-heroe {
+  left: 441px;
+}
+
+/* ---- Level bar (hub, gym, end of battle): "READY N" beside the rival's level,
+   above their name, instead of hanging from the bar's marker ---- */
+.nivel-heroe .lado.rival {
+  align-items: center;
+}
+.nivel-heroe .pila-listo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.nivel-heroe .listo-txt {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1px;
+  color: var(--claro);
+  white-space: nowrap;
+}
+
+/* ---- Guide notices on the strip ("EQUIP BERRY"...) inside the card ---- */
+/* Mini strip: centered. The fila-tira starts 44px after the left edge and ends 4px
+   before the right: hence the -20px. */
+.tu-equipo:not(.con-movimientos) .fila-tira .marca-guia {
+  left: 50%;
+  max-width: calc(100% + 36px);
+  transform: translateX(calc(-50% - 20px));
+}
+/* The level-up button (▲ candies) goes in the same place, instead of inside the
+   ITEM/BERRY row, where it pushed them out of the card */
+.tu-equipo:not(.con-movimientos) .fila-tira .subir-tira {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  height: 14px;
+  transform: translateX(calc(-50% - 20px));
+}
+/* The candy icon (24px sprite with -6px margins) was taller than this 14px button and spilled out of it */
+.tira-equipo .subir-tira .sprite-recurso {
+  margin-block: 0;
+}
+.tira-equipo .subir-tira .sprite-recurso img {
+  width: 12px;
+  height: 12px;
+}
+/* Same in the edit screen: the level-up button (18px tall) on each card */
+.tj .subir .sprite-recurso {
+  margin-block: 0;
+}
+.tj .subir .sprite-recurso img {
+  width: 14px;
+  height: 14px;
+}
+/* Strip with attacks: in the gap between the sprite and ITEM/BERRY (the game put it above the
+   card, where with 2 rows it overlaps the one above) */
+.tu-equipo.con-movimientos .titular .fila-tira .marca-guia {
+  top: 1px;
+  left: 0;
+  right: auto;
+  max-width: calc(100% - 80px);
+  padding: 0 5px;
+  letter-spacing: 0.2px;
+}
+/* ---- Battles with pause (pausa.js): without the floating button at the top, pause goes with ESC ---- */
+.con-pausa #arena-salir {
+  display: none;
+}
+
+/* ---- Team strip: without the light-blue box on hovering or touching the portrait ---- */
+.tira-equipo button.retrato-tira:hover,
+.tira-equipo button.retrato-tira:focus-visible {
+  outline: none;
+}
+
+/* Market, Rainbow Dust: the Pokémon list with the same thin bar as the safari and without horizontal scroll */
+.ficha-market .brillo-market {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+  scrollbar-gutter: stable;
+}
+
+/* Market, YOUR INVENTORY: takes what is left of the panel (what is above changes depending on the item) and
+   scrolls with the same bar */
+.ficha-market .inventario-market {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  column-gap: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+  scrollbar-gutter: stable;
+}
+
+/* Team editor: the breadcrumb at the top comes back (the game hid it so it would not overlap the
+   sound controls, which are no longer there) */
+.equipo-unico .cabecera > .miga {
+  display: flex;
+}
+
+/* Team editor: the team selector and +NEW with the height and spacing of the cards
+   on the right (PENDING, candies, BACK: 22px and 8px; the header separates 18px) */
+.equipo-unico .selector,
+.equipo-unico .nuevo-eq {
+  height: 22px;
+}
+.equipo-unico .cabecera > .nuevo-eq,
+.equipo-unico .cabecera > .der {
+  margin-left: -10px;
+}
+.equipo-unico .panel {
+  top: 247px;
+}
+
+/* Missions and achievements: a single scrolling list (the game's thin bar) inside the box */
+.misiones-pantalla .lista-misiones {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-height: 0;
+  margin-right: -10px;
+  padding-right: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+.misiones-pantalla .lista-misiones > .fila-mision {
+  flex: none;
+}
+/* Missions and achievements with the same rows: 51px so that 7 whole ones fit (list of 398px) */
+.misiones-pantalla .fila-mision,
+.misiones-pantalla.logros .fila-mision {
+  height: 51px;
+}
+/* Prize: gold or tickets (only one); a bit more width for amounts like +10000 */
+.misiones-pantalla .fila-mision .paga {
+  justify-content: flex-start;
+  width: 64px;
+}
+
+/* Market: 8 cards of 71 px + 7 gaps of 4 = 596 px, the same width as 4 compact ones of 146 */
+.historia-market .cartas-market {
+  grid-template-columns: repeat(8, 71px);
+}
+
+.historia-market .carta-objeto:not(.compacta) {
+  width: 71px;
+  height: 71px;
+}
+
+.historia-market .carta-objeto .nom {
+  max-width: 67px;
+}
+/* Hub: the list of steps (DEFEAT THE LEADERS...) with 5 px less above and below, so the menu
+   (now with LABORATORY) is not stuck to ROUTE BATTLE */
+.hub .pasos-hub ol {
+  padding-top: 3px;
+  padding-bottom: 5px;
+}
+/* Safari: the ball's box with the boxes' gray background at 25 %, like the LABORATORY
+   panels (laboratorio.css), so the scenery behind shows */
+.safari-pantalla .escena-safari {
+  background: color-mix(in srgb, var(--bloque) 25%, transparent);
+}
+/* "?" help button at the top right of the safari and laboratory boxes, at the
+   height of the title label and with the same margin as it (padding 14px 18px) */
+.escena-safari > .ayuda-recuadro,
+.historia-lab .panel-lab > .ayuda-recuadro {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 4;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+/* Safari: THROW 1 and THROW 10 of the same height, centered and without the dark background strip */
+.escena-safari .acciones-safari {
+  background: transparent;
+}
+.escena-safari .acciones-safari .btn {
+  height: 30px;
+  font-size: 10px;
+}
+/* ROUTE help ("?"): on the start screen it goes below the guide ("DO ROUTE BATTLES…"), aligned
+   with its arrow, so the balloon does not cover the row or the right panel. In the gym it is not
+   there (the ROUTE card already says the same and the balloon covered the rival's card). While the balloon
+   is open, the block comes to the front. */
+.hub .fila-ruta > .con-ayuda {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+}
+.hub .textos-heroe:has(.con-ayuda:hover, .con-ayuda.abierta, .con-ayuda:focus-within) {
+  z-index: 7;
+}
+.escalera > .escalon-ruta > .ayuda-escalon {
+  display: none;
+}
+
+/* Start: the buttons (FIGHT · ROUTE BATTLE · event) always measure a third of the YOUR
+   TEAM bar; with the event button they go edge to edge */
+.hub .acciones-heroe {
+  right: 24px;
+}
+/* Always a third of the width, whether or not there is an event button (with 2 they do not stretch) */
+.hub .acciones-heroe > * {
+  flex: 0 0 calc((100% - 20px) / 3);
+  width: auto;
+  min-width: 0;
+}
+/* Event button (CHAMPION CHALLENGES): the same as FIGHT but gold */
+.hub .btn-principal.eventos-heroe {
+  background: var(--vida-media);
+  --acento: #ffe58a;
+}
+
+/* EVENTS box over the start screen: rows of the same height as the ACHIEVEMENTS ones */
+.cuadro.cuadro-eventos {
+  width: 820px;
+}
+.cuadro-eventos .lista-modos {
+  gap: 6px;
+}
+.cuadro-eventos .fila-modo {
+  height: 52px;
+  gap: 12px;
+}
+/* The event's name is already the box's title. PLAY and its key, side by side (like
+   FIGHT · ENTER) and taller: stacked, the button's diagonal cut covered half a word */
+.cuadro-eventos .cab-modos .ti {
+  display: none;
+}
+.cuadro-eventos .cab-modos {
+  justify-content: flex-end;
+}
+.cuadro-eventos .fila-modo .btn-principal.chico {
+  height: 26px;
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 6px;
+  width: 104px;
+  padding: 0 14px 0 16px;
+}
+/* In the box the chosen row is highlighted (mouse, keyboard or joystick). The fixed gold border of the
+   FULL LAP looked as if it were always selected */
+.cuadro-eventos .fila-modo.vuelta {
+  --acento: var(--linea);
+}
+.cuadro-eventos .fila-modo:has(button:focus),
+.cuadro-eventos .fila-modo:hover {
+  --acento: var(--cian);
+}
+/* End screen against two rivals (1 vs 2): their figures side by side */
+.figura-final:has(> :nth-child(2)) {
+  gap: 12px;
+}
+/* Events box: the list shows 6 whole rows and then scrolls (CHAMPION CHALLENGES
+   adds the events' missions below). The bar goes in its own lane and does not cover the rows */
+.cuadro-eventos .lista-modos {
+  max-height: 342px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+.cuadro-eventos .titulo-misiones {
+  flex: none;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1px;
+  color: var(--gris);
+  padding: 8px 0 2px;
+}
+
+/* Rows of buttons with a main button and secondary ones (end screens, battle loading
+   and boxes like GYM CLOSED): all of the main one's height and font and of the same width (that
+   of the longest), centered. Before, the secondary one was lower and smaller. */
+.acciones-final,
+.carga .acciones-carga,
+.cuadro .acciones-cuadro:has(.btn-principal) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: fit-content;
+}
+.acciones-final {
+  align-self: center;
+  margin-inline: auto;
+}
+.cuadro .acciones-cuadro:has(.btn-principal) {
+  margin-left: auto;
+}
+.acciones-final > .btn,
+.acciones-final > .btn-principal,
+.carga .acciones-carga > .btn,
+.carga .acciones-carga > .btn-principal,
+.cuadro .acciones-cuadro:has(.btn-principal) > .btn,
+.cuadro .acciones-cuadro:has(.btn-principal) > .btn-principal {
+  height: 30px;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  padding: 0 14px 0 18px;
+  justify-content: center;
+}
+/* End screens: a little wider (still centered) so that 3 buttons of the same
+   size fit without cutting ROUTE BATTLE */
+.panel-final {
+  width: 680px;
+  left: 140px;
+}
+/* On victory and defeat the team is not changed: without the strip's arrows (they were taller than
+   the cards on that screen). Hidden like .flecha-eq.vacia, without releasing their space: with more
+   width the strip switches to cards with name and items and the buttons shift. */
+.escenario:has(.panel-final) .tu-equipo .flecha-eq {
+  visibility: hidden;
+}
+/* LOCKED SHOP / LABORATORY / TRAINING (badges or encounter): they open nothing, so the
+   cursor is the locked one and not the game's help one */
+.cinta-menu.bloqueada[data-foco="market"],
+.cinta-menu.bloqueada[data-foco="laboratorio"],
+.cinta-menu.bloqueada[data-foco="entrenamiento"] {
+  cursor: not-allowed;
+}
+/* WATCH BATTLE: the Poké Balls on your side with the same spacing as the rival's (the game's
+   rule for your side is designed for your team's thumbnails, not for the balls) */
+.hud-a .propio .equipo:has(> :not(.hueco-miembro)) {
+  align-items: center;
+  gap: 6px;
+  left: 4px;
+}
+/* Pokémon card: EVOLVE WITH … and EVOLVES WITH … on one line; if the item has a
+   long name it is cut with an ellipsis (the full text stays as a tooltip) */
+.tj .evolucionar {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.tj .evolucionar .pr-texto-evolucion,
+.tj-pie .nota {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tj .evolucionar .pr-texto-evolucion {
+  flex: 0 1 auto;
+}
+.tj .evolucionar > :not(.pr-texto-evolucion) {
+  flex: none;
+}
+/* Team strip (start): the item and the berry fit in their box, centered (the icon is
+   24 px and the box lower) */
+.tira-equipo .obj-tira {
+  overflow: hidden;
+}
+.tira-equipo .obj-tira .icono-objeto img {
+  width: auto;
+  height: calc(var(--toque-min) - 4px);
+}
+
+/* Shiny: instead of the star, pixelated sparks that twinkle over the portrait.
+   The Pokédex detail does not sparkle: it keeps the star beside the name. The big
+   Safari banner (.cartel-shiny) also keeps its star. */
+.celda-retrato > .brillo-shiny {
+  display: none;
+}
+.celda-retrato:has(> .brillo-shiny)::before,
+.celda-retrato:has(> .brillo-shiny)::after {
+  --px: 2px;
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: var(--px);
+  height: var(--px);
+  background: #fff;
+  box-shadow:
+    0 calc(-1 * var(--px)) #d6ecff, 0 var(--px) #d6ecff,
+    calc(-1 * var(--px)) 0 #d6ecff, var(--px) 0 #d6ecff,
+    0 calc(-2 * var(--px)) #6fb0ff, 0 calc(2 * var(--px)) #6fb0ff,
+    calc(-2 * var(--px)) 0 #6fb0ff, calc(2 * var(--px)) 0 #6fb0ff;
+  pointer-events: none;
+  transform: scale(0);
+  animation: pr-chispa-a 2.4s steps(2, end) infinite;
+}
+.celda-retrato:has(> .brillo-shiny)::after {
+  animation-name: pr-chispa-b;
+  animation-delay: -1.2s;
+}
+@keyframes pr-chispa-a {
+  0% { left: 22%; top: 24%; transform: scale(0); }
+  6% { left: 22%; top: 24%; transform: scale(1); }
+  12%, 33% { left: 22%; top: 24%; transform: scale(0); }
+  33.01% { left: 76%; top: 52%; transform: scale(0); }
+  39% { left: 76%; top: 52%; transform: scale(1); }
+  45%, 66% { left: 76%; top: 52%; transform: scale(0); }
+  66.01% { left: 38%; top: 78%; transform: scale(0); }
+  72% { left: 38%; top: 78%; transform: scale(1); }
+  78%, 100% { left: 38%; top: 78%; transform: scale(0); }
+}
+@keyframes pr-chispa-b {
+  0% { left: 70%; top: 18%; transform: scale(0); }
+  6% { left: 70%; top: 18%; transform: scale(1); }
+  12%, 33% { left: 70%; top: 18%; transform: scale(0); }
+  33.01% { left: 18%; top: 60%; transform: scale(0); }
+  39% { left: 18%; top: 60%; transform: scale(1); }
+  45%, 66% { left: 18%; top: 60%; transform: scale(0); }
+  66.01% { left: 58%; top: 40%; transform: scale(0); }
+  72% { left: 58%; top: 40%; transform: scale(1); }
+  78%, 100% { left: 58%; top: 40%; transform: scale(0); }
+}
+
+/* Between battles ("NEXT · BATTLE N OF M"): the rival's team of 4 to 6 in rows of 3 instead of
+   crowded in one row; the card grows downward by what the second row takes */
+.sigue-transicion .ficha-rival:has(> .equipo-rival[data-n]) {
+  height: 356px;
+}
+.sigue-transicion .equipo-rival[data-n] {
+  grid-template-columns: repeat(3, 58px);
+  gap: 4px;
+}
+
+/* Hub list in a run: a single line, long up to near the menu; the rest is cut */
+.heroe-hub .escalera-sigue {
+  max-width: 680px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+/* LEAVE CHALLENGE: same proportions as ROUTE BATTLE (class ruta-gimnasio);
+   only the gamepad focus, because our sheets override the game's --acento */
+html.modo-mando .acciones-gimnasio .salir-desafio:focus {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+/* Between battles: TO THE GYM the same size as FIGHT (same height and same width).
+   The clock that used to start the battle by itself is no longer in the footer. */
+.encuentro-transicion .pie-transicion {
+  left: auto;
+  right: 24px;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+}
+.encuentro-transicion .pie-transicion > .btn,
+.encuentro-transicion .pie-transicion > .btn-principal {
+  width: 100%;
+  height: 30px;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.encuentro-transicion .pie-transicion > .btn {
+  padding: 0 20px 0 24px;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  letter-spacing: .4px;
+}
+.modo-tactil .encuentro-transicion .pie-transicion > .btn {
+  height: var(--toque-tactil);
+  padding: 0 24px 0 30px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.detalle-dex .acciones-dex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.detalle-dex .acciones-dex .subir-dex {
+  margin-top: 0;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* SETUP gamepad / keyboard: taller list, low footer and buttons of the same size.
+   The original 360px was too flat; the wide footer ate the last rows. */
+.cuadro-mando > .marco-bloque > .cuerpo-bloque {
+  gap: 6px;
+  padding: 10px 28px 8px;
+}
+.cuadro-mando .cuerpo-mando {
+  max-height: min(455px, calc(540px - 85px));
+}
+.cuadro-mando .fila-mando .opciones,
+.cuadro-mando .fila-mando [role=radiogroup],
+.cuadro-mando .fila-mando .seg {
+  flex: none;
+}
+.cuadro-mando .nota-mando {
+  min-height: 0;
+}
+.cuadro-mando .nota-mando:empty {
+  display: none;
+}
+.cuadro-mando .acciones-cuadro {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: fit-content;
+  margin-top: 0;
+  margin-left: auto;
+  gap: 6px;
+  align-items: stretch;
+}
+.cuadro-mando .acciones-cuadro > .btn {
+  height: 30px;
+  min-height: 30px;
+  box-sizing: border-box;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  padding: 0 14px 0 18px;
+  justify-content: center;
+}
+
+/* Network battle: always on the bar. Dimmed when this PC cannot host one. */
+.escenario button.chip-cab.online:disabled,
+.escenario button.chip-cab.online:disabled:hover,
+.escenario button.chip-cab.online:disabled:focus-visible {
+  opacity: .45;
+  cursor: not-allowed;
+  color: var(--claro);
+  --acento: var(--linea);
+}
+
+/* Hub tips: one line per pending thing, kept on the left of the trainers. */
+.hub .consejos-guia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 460px;
+}
+.hub .consejos-guia .consejo-guia {
+  flex-wrap: wrap;
+  max-width: 460px;
+}

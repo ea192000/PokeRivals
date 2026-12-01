@@ -1,0 +1,702 @@
+.hud-a {
+  pointer-events: none;
+  z-index: 2
+}
+
+.hud-a .lado {
+  width: 306px;
+  height: 104px;
+  position: absolute;
+  top: 6px
+}
+
+/* 2v2: strip of 6 the same as always (top 66); ally's bar below */
+.hud-a .lado.con-aliado {
+  height: 168px
+}
+
+.hud-a .panel-aliado {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0
+}
+
+/* The ally's sprite must not cover the leader's strip / pokéballs */
+.hud-a .panel-aliado .sprite-lado {
+  z-index: 0
+}
+
+.hud-a .lado > .ficha,
+.hud-a .lado > .sprite-lado,
+.hud-a .equipo {
+  z-index: 1
+}
+
+.hud-a .ficha.aliado {
+  top: 106px
+}
+
+.hud-a .propio .ficha.aliado {
+  left: 0
+}
+
+.hud-a .rival .ficha.aliado {
+  right: 0
+}
+
+.hud-a .panel-aliado .sprite-lado {
+  top: 160px
+}
+
+.hud-a .lado.propio {
+  left: 6px
+}
+
+.hud-a .lado.rival {
+  right: 6px
+}
+
+.hud-a .lado.rival.en-niebla {
+  opacity: .55;
+  filter: grayscale(.7)
+}
+
+.hud-a .ficha {
+  width: 306px;
+  height: 56px;
+  position: absolute;
+  top: 4px
+}
+
+.hud-a .propio .ficha {
+  left: 0
+}
+
+.hud-a .rival .ficha {
+  right: 0
+}
+
+.hud-a .placa {
+  background: var(--acento);
+  height: 18px;
+  color: var(--fondo);
+  z-index: 1;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  position: absolute;
+  top: 0
+}
+
+.hud-a .propio .placa {
+  padding: 0 22px 0 72px;
+  left: 0;
+  right: 0
+}
+
+.hud-a .rival .placa {
+  flex-direction: row-reverse;
+  padding: 0 72px 0 22px;
+  left: 0;
+  right: 0
+}
+
+.hud-a .propio .ficha.aliado .placa,
+.hud-a .propio.con-aliado > .ficha .placa {
+  padding-right: 32px
+}
+
+.hud-a .rival .ficha.aliado .placa,
+.hud-a .rival.con-aliado > .ficha .placa {
+  padding-left: 32px
+}
+
+.hud-a .placa .nombre {
+  min-width: 0;
+  font-family: var(--dato);
+  white-space: nowrap;
+  text-overflow: clip;
+  font-weight: 900;
+  font-size: var(--tx-cuerpo);
+  letter-spacing: .2px;
+  overflow: hidden
+}
+
+.hud-a .placa .nivel {
+  white-space: nowrap;
+  align-items: baseline;
+  gap: 3px;
+  margin-left: auto;
+  display: flex
+}
+
+.hud-a .rival .placa .nivel {
+  margin-left: 0;
+  margin-right: auto
+}
+
+.hud-a .placa .nivel small {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: .5px
+}
+
+.hud-a .fila-vida {
+  z-index: 1;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+  position: absolute;
+  top: 24px
+}
+
+.hud-a .propio .fila-vida {
+  left: 74px
+}
+
+.hud-a .rival .fila-vida {
+  flex-direction: row-reverse;
+  right: 74px
+}
+
+.hud-a .ps {
+  color: var(--claro);
+  text-shadow: 1px 1px 0 var(--fondo);
+  white-space: nowrap
+}
+
+.hud-a .ps small {
+  font-size: var(--dato-10);
+  color: var(--gris)
+}
+
+.hud-a .abajo {
+  z-index: 1;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  display: flex;
+  position: absolute;
+  top: 40px
+}
+
+.hud-a .propio .abajo {
+  left: 74px
+}
+
+.hud-a .rival .abajo {
+  flex-direction: row-reverse;
+  right: 74px
+}
+
+.hud-a .etapas {
+  gap: 6px;
+  margin-left: 4px;
+  display: flex
+}
+
+.hud-a .abajo .chip-tipo,
+.hud-a .abajo .estado {
+  height: 12px
+}
+
+/* Tera: the non-boosted type stays at 50% so you can tell at a glance which one rules */
+.hud-a .abajo .chip-tipo.tera-tenue {
+  opacity: .15
+}
+
+.hud-a .sprite-lado {
+  z-index: 4;
+  justify-content: center;
+  width: 68px;
+  display: flex;
+  position: absolute;
+  top: 58px;
+  transform: translateY(-100%)
+}
+
+.hud-a .propio .sprite-lado {
+  left: 2px
+}
+
+.hud-a .rival .sprite-lado {
+  right: 2px
+}
+
+.hud-a .equipo {
+  align-items: flex-end;
+  gap: 3px;
+  display: flex;
+  position: absolute;
+  top: 66px
+}
+
+.hud-a .propio .equipo {
+  left: 2px
+}
+
+.hud-a .rival .equipo {
+  align-items: center;
+  gap: 6px;
+  top: 66px;
+  right: 4px
+}
+
+.hud-a .hueco-miembro {
+  position: relative
+}
+
+.hud-a .miembro {
+  --acento: var(--gris);
+  place-items: end center;
+  width: 50px;
+  height: 34px;
+  padding-bottom: 5px;
+  display: grid;
+  position: relative
+}
+
+.hud-a .miembro canvas {
+  z-index: 1;
+  position: relative
+}
+
+.hud-a .miembro .mini {
+  background: var(--fondo);
+  z-index: 2;
+  height: 2px;
+  position: absolute;
+  bottom: 4px;
+  left: 10px;
+  right: 10px
+}
+
+.hud-a .mini i {
+  background: var(--cian);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0
+}
+
+.hud-a .mini i.t-media {
+  background: var(--vida-media)
+}
+
+.hud-a .mini i.t-baja {
+  background: var(--vida-baja)
+}
+
+.hud-a .miembro.activo {
+  --acento: var(--claro)
+}
+
+.hud-a .miembro.elegido {
+  --acento: var(--cian)
+}
+
+.hud-a .miembro.ko canvas {
+  filter: grayscale()brightness(.4)
+}
+
+.hud-a .miembro .x {
+  z-index: 4;
+  color: var(--magenta);
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-20);
+  line-height: var(--dato-20);
+  place-items: center;
+  display: grid;
+  position: absolute;
+  inset: 0
+}
+
+.hud-a .sobre {
+  z-index: 5;
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translate(-50%)
+}
+
+.hud-a .movs {
+  align-items: flex-end;
+  gap: 2px;
+  display: flex;
+  position: absolute;
+  bottom: 6px;
+  left: 6px
+}
+
+.hud-a .movs.movs-p2 {
+  left: auto;
+  right: 6px;
+  flex-direction: row-reverse
+}
+
+.hud-a .movs .hueco-mov {
+  height: 30px
+}
+
+.hud-a .movs .hueco-mov.sel {
+  height: 46px
+}
+
+/* Local multiplayer: unselected = key only; selected + dodge in full */
+.hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .mov-txt,
+.hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .cargas {
+  display: none
+}
+
+.hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .mov-in {
+  padding: 0 8px;
+  gap: 0
+}
+
+.hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) {
+  min-width: 0
+}
+
+/* P2: mirror of the per-button bevel (without taking the bar off screen) */
+.hud-a .movs.movs-p2 .hueco-mov {
+  transform: scaleX(-1)
+}
+
+.hud-a .movs.movs-p2 .hueco-mov .mov-in,
+.hud-a .movs.movs-p2 .hueco-mov .cd-seg {
+  transform: scaleX(-1)
+}
+
+/* Number tab: the bevel stays mirrored (parent); the label is un-mirrored */
+.hud-a .movs.movs-p2 .hueco-mov .pestana > * {
+  display: inline-block;
+  transform: scaleX(-1)
+}
+
+.hud-a .rival .equipo.con-minis {
+  align-items: flex-end;
+  gap: 0
+}
+
+.hud-a.multi .zona-cambio {
+  display: none
+}
+
+.hud-a .cambio {
+  width: 196px;
+  height: 56px;
+  position: absolute;
+  bottom: 6px;
+  right: 6px
+}
+
+.hud-a .cambio .titulo {
+  font-family: var(--dato);
+  color: var(--gris);
+  font-weight: 700;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: .8px;
+  position: absolute;
+  top: 7px;
+  left: 70px
+}
+
+.hud-a .cambio .teclas {
+  gap: 3px;
+  display: flex;
+  position: absolute;
+  top: 6px;
+  right: 8px
+}
+
+.hud-a .cambio .nom {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-cuerpo);
+  position: absolute;
+  top: 19px;
+  left: 70px
+}
+
+.hud-a .cambio .pie {
+  font-size: var(--tx-dato);
+  align-items: center;
+  gap: 5px;
+  display: flex;
+  position: absolute;
+  bottom: 7px;
+  left: 62px
+}
+
+.hud-a .cambio .mini {
+  background: var(--fondo);
+  width: 28px;
+  height: 2px;
+  position: absolute;
+  bottom: 6px;
+  left: 34px
+}
+
+.hud-a .cambio-sprite {
+  z-index: 4;
+  position: absolute;
+  bottom: 9px;
+  right: 148px
+}
+
+.hud-a .aviso-hud {
+  background: var(--magenta);
+  color: var(--fondo);
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  white-space: nowrap;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translate(-50%)
+}
+
+.hud-a .aviso-hud[hidden] {
+  display: none
+}
+
+.hud-a .aviso-hud.fuerte {
+  font-family: var(--px);
+  font-weight: 400;
+  font-size: var(--px-16);
+  line-height: var(--px-16);
+  padding: 8px 16px;
+  bottom: 150px
+}
+
+.hud-a .objeto-hud {
+  background: var(--fondo);
+  margin: -4px 0;
+  padding: 1px;
+  display: inline-flex
+}
+
+.hud-a .objeto-activado {
+  font-family: var(--dato);
+  background: var(--panel-solido);
+  box-shadow: inset 2px 0 0 var(--cian);
+  color: var(--claro);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: .5px;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 5px;
+  display: flex;
+  position: absolute;
+  top: 128px;
+  left: 12px
+}
+
+.hud-a .objeto-activado[hidden] {
+  display: none
+}
+
+.hud-a .chips-campo {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+  pointer-events: none
+}
+
+.hud-a .chip-arena,
+.hud-a .chip-clima,
+.hud-a .chip-terreno,
+.hud-a .chip-sala {
+  font-family: var(--dato);
+  background: var(--panel-solido);
+  color: var(--gris);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  position: static;
+  left: auto;
+  top: auto;
+  transform: none
+}
+
+.hud-a .chip-arena[hidden],
+.hud-a .chip-clima[hidden],
+.hud-a .chip-terreno[hidden],
+.hud-a .chip-sala[hidden] {
+  display: none
+}
+
+.hud-a .movs .hueco-mov.esquiva {
+  --tipo: var(--cian);
+  margin-left: 8px
+}
+
+.hud-a .movs .hueco-mov.esquiva .mov-in {
+  gap: 7px;
+  padding-left: 12px
+}
+
+.hud-a .movs .hueco-mov.esquiva .mov-txt small {
+  color: var(--cian)
+}
+
+.hud-a .movs .hueco-mov.esquiva.cd .mov-txt small {
+  color: var(--gris)
+}
+
+.hud-a .dueno-lado {
+  white-space: nowrap;
+  align-items: center;
+  gap: 4px;
+  display: flex;
+  position: absolute;
+  top: 110px
+}
+
+.hud-a .dueno-lado.propio {
+  left: 8px
+}
+
+.hud-a .dueno-lado.rival {
+  flex-direction: row-reverse;
+  right: 8px
+}
+
+.hud-a .dueno-lado[hidden] {
+  display: none
+}
+
+.hud-a .dueno-lado .apodo {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-cuerpo);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--acento)
+}
+
+.hud-a .chip-bot,
+.hud-equipos .chip-bot {
+  font-family: var(--dato);
+  background: var(--panel-solido);
+  color: var(--gris);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  line-height: var(--tx-dato);
+  letter-spacing: .6px;
+  padding: 1px 4px
+}
+
+.hud-a .tecla-mov {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-20);
+  line-height: var(--dato-20)
+}
+
+.hud-a .pestana {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: 16px
+}
+
+.hud-a .cd-seg {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: 13px
+}
+
+.hud-a .hueco-mov.sel .mov-txt b {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-subtitulo);
+  line-height: var(--tx-subtitulo);
+  text-transform: uppercase;
+  text-shadow: none;
+  color: var(--tipo-tinta)
+}
+
+.hud-a .hueco-mov.sel .mov-txt small {
+  color: var(--tipo-tinta)
+}
+
+.hud-a .hueco-mov.sel .mov-txt {
+  gap: 5px
+}
+
+.hud-a .hueco-mov.sel.cd .mov-txt b,
+.hud-a .hueco-mov.sel.cd .mov-txt small {
+  color: var(--claro);
+  text-shadow: 1px 0 var(--fondo), -1px 0 var(--fondo), 0 1px var(--fondo), 0 -1px var(--fondo)
+}
+
+
+/* Local multiplayer: each attack bar fixes its labels according to ITS device
+   (keyboard: 1 2 3 4 / SHIFT; gamepad: LB RB LT RT / A), without depending on the
+   last input (the global class modo-mando follows whoever touched something last). */
+.hud-a .movs[data-disp="teclado"] [data-accion-mando]>.rotulo-tecla {
+  display: inline
+}
+
+.hud-a .movs[data-disp="teclado"] [data-accion-mando]>.rotulo-mando {
+  display: none
+}
+
+.hud-a .movs[data-disp="mando"] [data-accion-mando]>.rotulo-tecla {
+  display: none
+}
+
+.hud-a .movs[data-disp="mando"] [data-accion-mando]>.rotulo-mando {
+  display: inline
+}
+
+.hud-a .movs[data-disp="mando"] .rotulo-mando:before {
+  content: attr(data-mando)
+}
+
+.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="0"]>.rotulo-mando {
+  color: #6ee36e
+}
+
+.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="1"]>.rotulo-mando {
+  color: #ff6b6b
+}
+
+.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="2"]>.rotulo-mando {
+  color: #5cb2ff
+}
+
+.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="3"]>.rotulo-mando {
+  color: #ffd84a
+}
+
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="0"]>.rotulo-mando {
+  color: #8fb4ff
+}
+
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="2"]>.rotulo-mando {
+  color: #ff9ae0
+}
+
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="3"]>.rotulo-mando {
+  color: #5fe0aa
+}

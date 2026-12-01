@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fuente": "elite/bruno-gen3.png",
+ "altura": 56,
+ "escala": 1.3333,
+ "cuadro": {
+  "ancho": 59,
+  "alto": 58
+ },
+ "pies": {
+  "x": 29,
+  "y": 56
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "mano": {
+    "x": 14.25,
+    "y": 30.8
+   },
+   "salida": {
+    "x": 14.25,
+    "y": 30.8
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0
+  ],
+  "tira": [
+   0
+  ],
+  "levanta": [
+   0
+  ],
+  "festeja": [
+   0
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 0,
+ "faltan": [
+  "tira",
+  "levanta",
+  "festeja",
+  "lamenta"
+ ]
+}

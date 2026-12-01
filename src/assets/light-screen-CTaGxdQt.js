@@ -1,0 +1,1 @@
+import{lr as e}from"regiones-Cx0SmwiM.js";import{b as t}from"reglas-BWspsJum.js";import{t as n}from"screen-D8-LzwIk.js";var r={...e,...t,...n};export{r as default};

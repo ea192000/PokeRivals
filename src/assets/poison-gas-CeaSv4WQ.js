@@ -1,0 +1,1 @@
+import{Vt as e}from"regiones-Cx0SmwiM.js";import{c as t}from"reglas-BWspsJum.js";import{t as n}from"status-2slteVlc.js";import{a as r,t as i}from"ondaDeEstado-B0_1t2IP.js";var a={...e,...t(`poison-gas`),...n(r(i),`poison-gas`)};export{a as default};

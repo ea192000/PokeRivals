@@ -1,0 +1,1 @@
+import{si as e}from"regiones-Cx0SmwiM.js";import{Mt as t,a as n}from"reglas-BWspsJum.js";import{t as r}from"carga-9grF_tMK.js";import{t as i}from"doubleEdge-IJLyPoHE.js";var a={...e,...n(t.carga,720)},o=r(a,i);export{o as default};

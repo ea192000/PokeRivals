@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fuente": "previos/misty/swimmer.png",
+ "altura": 47,
+ "escala": 1.3333,
+ "cuadro": {
+  "ancho": 62,
+  "alto": 49
+ },
+ "pies": {
+  "x": 30,
+  "y": 47
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "mano": {
+    "x": 15.0,
+    "y": 25.85
+   },
+   "salida": {
+    "x": 15.0,
+    "y": 25.85
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0
+  ],
+  "tira": [
+   0
+  ],
+  "levanta": [
+   0
+  ],
+  "festeja": [
+   0
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 0,
+ "faltan": [
+  "tira",
+  "levanta",
+  "festeja",
+  "lamenta"
+ ]
+}

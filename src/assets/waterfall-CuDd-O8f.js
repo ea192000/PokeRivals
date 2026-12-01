@@ -1,0 +1,1 @@
+import{f as e}from"textures-wxjVGPkd.js";import{n as t}from"landing-BpaePkTJ.js";import{n,t as r}from"regla-BSeVEQag.js";import{n as i,t as a}from"waterfall-BlrTG-Ba.js";var o={...n,cast:(e,t,n,a)=>r(e,t,n,a,t=>e.fx.add(new i(e,t))),indicator:t(`picado`,38,t=>e(t)||a.alcance)};export{o as default};

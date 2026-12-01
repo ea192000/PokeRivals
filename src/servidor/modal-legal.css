@@ -1,0 +1,57 @@
+/* Legal notice and privacy inside the game (modal-legal.js).
+   The frame, the title and the CLOSE button are the game's modal ones (.cuadro); here only
+   the width and the scrolling text, with the same typography as the SETTINGS rows. */
+.cuadro-legal {
+  width: 640px;
+}
+
+.cuadro-legal .texto-legal {
+  max-height: 330px;
+  overflow-y: auto;
+  padding-right: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris) transparent;
+}
+
+.cuadro-legal .texto-legal h2 {
+  margin: 14px 0 4px;
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--claro);
+}
+
+.cuadro-legal .texto-legal p,
+.cuadro-legal .texto-legal li {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: var(--tx-dato);
+  line-height: 1.45;
+  color: var(--gris);
+}
+
+.cuadro-legal .texto-legal .meta {
+  color: var(--apagado, var(--gris));
+}
+
+.cuadro-legal .texto-legal b {
+  color: var(--claro);
+}
+
+.cuadro-legal .texto-legal a {
+  color: var(--cian);
+  cursor: pointer;
+}
+
+.cuadro-legal .texto-legal ul.creditos {
+  margin: 0;
+  padding-left: 16px;
+  columns: 2;
+  column-gap: 24px;
+}
+
+.cuadro-legal .texto-legal ul.creditos li {
+  margin: 0 0 2px;
+  break-inside: avoid;
+}

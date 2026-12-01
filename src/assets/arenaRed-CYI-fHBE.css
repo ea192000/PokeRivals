@@ -1,0 +1,600 @@
+.arena-red {
+  z-index: 20;
+  background: var(--fondo, #0b0d12);
+  position: fixed;
+  inset: 0;
+  overflow: hidden
+}
+
+.arena-red .lienzo-red {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0
+}
+
+.arena-red .lienzo-red canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair
+}
+
+.arena-red .hud-red {
+  pointer-events: none;
+  position: absolute;
+  inset: 0
+}
+
+.arena-red .velo-red {
+  z-index: 4;
+  background: #0b0d12aa;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0
+}
+
+.arena-red .velo-red[hidden] {
+  display: none
+}
+
+.arena-red .reconectando-red .cartel-red {
+  width: 420px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%)
+}
+
+.arena-red .velo-red.cargando {
+  background: var(--fondo)
+}
+
+.arena-red .carga-red {
+  overflow: hidden
+}
+
+.arena-red .carga-red .banda-carga {
+  z-index: 1;
+  width: 820px;
+  height: 250px;
+  top: 130px;
+  left: 0
+}
+
+.arena-red .carga-red .cabeza-carga {
+  z-index: 3;
+  flex-direction: column;
+  gap: 10px;
+  display: flex;
+  position: absolute;
+  top: 64px;
+  left: 48px
+}
+
+.arena-red .carga-red .cabeza-carga h2 {
+  color: var(--claro);
+  margin: 0
+}
+
+.arena-red .carga-red .arena-de-la-partida {
+  background: var(--fondo);
+  color: var(--ctx-texto);
+  font: 800 var(--tx-dato)/1 var(--dato);
+  letter-spacing: 1.5px;
+  align-self: flex-start;
+  padding: 3px 12px 3px 10px
+}
+
+.arena-red .carga-red .lado-carga {
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 300px;
+  display: flex;
+  position: absolute;
+  top: 196px
+}
+
+.arena-red .carga-red .lado-carga.propio {
+  left: 110px
+}
+
+.arena-red .carga-red .lado-carga.rival {
+  right: 110px
+}
+
+.arena-red .carga-red .figuras-carga {
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  height: 140px;
+  display: flex
+}
+
+.arena-red .carga-red .figuras-carga>.figura-entrenador+.figura-entrenador {
+  order: -1;
+  margin-bottom: 10px;
+  margin-left: -36px
+}
+
+.arena-red .carga-red .lado-carga.rival .figuras-carga>.figura-entrenador+.figura-entrenador {
+  order: 1;
+  margin-left: -36px
+}
+
+.arena-red .carga-red .apodos-carga {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 300px;
+  overflow: hidden
+}
+
+.arena-red .carga-red .propio .apodos-carga {
+  color: var(--cian)
+}
+
+.arena-red .carga-red .rival .apodos-carga {
+  color: var(--magenta)
+}
+
+.arena-red .carga-red .vs-carga {
+  z-index: 4;
+  color: var(--claro);
+  position: absolute;
+  top: 262px;
+  left: 448px
+}
+
+.arena-red .carga-red .pie-carga {
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 480px;
+  display: flex;
+  position: absolute;
+  top: 430px;
+  left: 240px
+}
+
+.arena-red .carga-red .barra-carga {
+  appearance: none;
+  border: 2px solid var(--linea);
+  background: var(--fondo);
+  width: 100%;
+  height: 12px
+}
+
+.arena-red .carga-red .barra-carga::-webkit-progress-bar {
+  background: var(--fondo)
+}
+
+.arena-red .carga-red .barra-carga::-webkit-progress-value {
+  background: var(--cian)
+}
+
+.arena-red .carga-red .barra-carga::-moz-progress-bar {
+  background: var(--cian)
+}
+
+.arena-red .carga-red .texto-carga {
+  background: var(--fondo);
+  font: 700 var(--tx-dato)/1.2 var(--sans);
+  color: var(--claro);
+  padding: 3px 10px
+}
+
+.arena-red .red-medidas {
+  z-index: 3;
+  color: #8a93a6;
+  font: 600 10px/1 var(--dato);
+  letter-spacing: 1px;
+  pointer-events: none;
+  position: absolute;
+  bottom: 6px;
+  right: 8px
+}
+
+.arena-red .barra-red {
+  z-index: 5;
+  pointer-events: none
+}
+
+.arena-red .barra-red .arriba-red {
+  pointer-events: auto;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translate(-50%)
+}
+
+.arena-red .barra-red .confirmar {
+  margin-right: 28px
+}
+
+.arena-red .red-calidad {
+  background: var(--panel);
+  height: 18px;
+  color: var(--gris);
+  font: 800 var(--tx-dato)/18px var(--dato);
+  letter-spacing: .6px;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0 6px;
+  display: flex
+}
+
+.arena-red .red-calidad .barras {
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+  margin-bottom: 5px;
+  display: flex
+}
+
+.arena-red .red-calidad .barras i {
+  background: #3a4152;
+  width: 3px
+}
+
+.arena-red .red-calidad .barras i:first-child {
+  height: 3px
+}
+
+.arena-red .red-calidad .barras i:nth-child(2) {
+  height: 6px
+}
+
+.arena-red .red-calidad .barras i:nth-child(3) {
+  height: 9px
+}
+
+.arena-red .red-calidad[data-calidad=buena] .barras i.on {
+  background: #4ade80
+}
+
+.arena-red .red-calidad[data-calidad=regular] .barras i.on {
+  background: #ffd23f
+}
+
+.arena-red .red-calidad[data-calidad=mala] .barras i.on {
+  background: #ff4f6d
+}
+
+.arena-red .red-calidad[data-calidad=mala] {
+  color: #ff4f6d
+}
+
+.arena-red .espectador-red {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--gris);
+  color: var(--claro);
+  font: 800 var(--tx-dato)/1.2 var(--dato);
+  letter-spacing: 2px;
+  padding: 2px 8px;
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translate(-50%)
+}
+
+.arena-red.mirando .lienzo-red canvas {
+  cursor: default
+}
+
+.arena-red.tactil,
+.arena-red.tactil .lienzo-red canvas {
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent
+}
+
+.arena-red.tactil .lienzo-red canvas {
+  cursor: default
+}
+
+.arena-red.tactil .barra-red .arriba-red {
+  gap: 8px
+}
+
+.arena-red.tactil .barra-red .btn.chico {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 13px
+}
+
+.arena-red.tactil .red-calidad {
+  height: 24px;
+  font-size: 13px;
+  line-height: 24px
+}
+
+.arena-red.tactil .red-calidad .barras {
+  margin-bottom: 7px
+}
+
+.arena-red.tactil .espectador-red {
+  font-size: 13px;
+  top: 52px
+}
+
+.arena-red.tactil .cartel-red .acciones {
+  gap: 16px
+}
+
+.arena-red.tactil .cartel-red .acciones .btn,
+.arena-red.tactil .cartel-red .acciones .btn-principal {
+  height: 52px;
+  font-size: var(--dato-20);
+  line-height: var(--dato-20);
+  padding: 0 26px 0 30px
+}
+
+.arena-red.tactil .velo-red .kbd {
+  display: none
+}
+
+.arena-red.tactil .fin-red .linea-fin {
+  font-size: 13px
+}
+
+.arena-red.tactil .fin-red .cartel-red .premio-red .chip-premio {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px
+}
+
+.arena-red.tactil .fin-red .cartel-red .premio-red .chip-premio b {
+  font-size: 16px
+}
+
+.arena-red.tactil .fin-red .cartel-red .porque-fin {
+  font-size: 15px
+}
+
+.arena-red.tactil.mirando .red-calidad {
+  display: none
+}
+
+.arena-red.tactil .barra-red .confirmar {
+  margin-right: 0
+}
+
+.arena-red.tactil .barra-red .confirmar .pregunta-confirmar {
+  background: var(--fondo);
+  padding: 5px 8px;
+  font-size: 13px;
+  line-height: 13px;
+  top: calc(100% + 6px)
+}
+
+.arena-red.tactil .barra-red .confirmar .no-confirmar {
+  background: var(--fondo);
+  height: 40px;
+  box-shadow: inset 0 0 0 2px var(--gris);
+  color: var(--claro);
+  padding: 0 18px;
+  font-size: 13px;
+  top: calc(100% + 36px);
+  left: 0;
+  transform: none
+}
+
+.arena-red.tactil .reconectando-red .cartel-red {
+  width: 480px
+}
+
+.arena-red.tactil .reconectando-red .cartel-red .titulo-bloque {
+  font-size: 16px;
+  line-height: 16px
+}
+
+.arena-red.tactil .reconectando-red .cartel-red .texto-reconexion {
+  font-size: 20px;
+  line-height: 26px
+}
+
+.hud-equipos {
+  pointer-events: none;
+  position: absolute;
+  inset: 0
+}
+
+.hud-equipos .bloque-equipo {
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  display: flex;
+  position: absolute
+}
+
+.hud-equipos .bloque-equipo.propio {
+  padding: 0 12px 0 4px;
+  left: 6px
+}
+
+.hud-equipos .bloque-equipo.rival {
+  flex-direction: row-reverse;
+  padding: 0 4px 0 12px;
+  right: 6px
+}
+
+.hud-equipos .companero,
+.hud-equipos .segundo {
+  top: 112px
+}
+
+.hud-equipos .principal {
+  top: 70px
+}
+
+.hud-equipos .busto {
+  z-index: 1;
+  flex: none;
+  justify-content: center;
+  align-items: flex-start;
+  width: 24px;
+  height: 22px;
+  display: flex;
+  position: relative;
+  overflow: hidden
+}
+
+.hud-equipos .busto.rival canvas {
+  transform: scaleX(-1)
+}
+
+.hud-equipos .datos {
+  z-index: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  display: flex;
+  position: relative
+}
+
+.hud-equipos .rival .datos {
+  align-items: flex-end
+}
+
+.hud-equipos .apodo {
+  font-family: var(--dato);
+  text-overflow: clip;
+  white-space: nowrap;
+  max-width: 92px;
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  line-height: var(--tx-dato);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--acento);
+  overflow: hidden
+}
+
+.hud-equipos .fila-apodo {
+  align-items: center;
+  gap: 3px;
+  display: flex
+}
+
+.hud-equipos .rival .fila-apodo {
+  flex-direction: row-reverse
+}
+
+.hud-equipos .fila-activo {
+  align-items: baseline;
+  gap: 4px;
+  height: 9px;
+  display: flex
+}
+
+.hud-equipos .rival .fila-activo {
+  flex-direction: row-reverse
+}
+
+.hud-equipos .fila-activo .nom {
+  font-family: var(--dato);
+  white-space: nowrap;
+  max-width: 70px;
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  line-height: var(--tx-dato);
+  overflow: hidden
+}
+
+.hud-equipos .num-activo {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  color: var(--claro)
+}
+
+.hud-equipos .huecos {
+  z-index: 1;
+  align-items: flex-end;
+  gap: 2px;
+  display: flex;
+  position: relative
+}
+
+.hud-equipos .rival .huecos {
+  flex-direction: row-reverse
+}
+
+.hud-equipos .hueco-equipo {
+  --acento: var(--gris);
+  place-items: end center;
+  width: 26px;
+  height: 24px;
+  display: grid;
+  position: relative;
+  overflow: hidden
+}
+
+.hud-equipos .hueco-equipo canvas {
+  z-index: 1;
+  margin-bottom: 2px;
+  position: relative
+}
+
+.hud-equipos .hueco-equipo.activo {
+  --acento: var(--claro)
+}
+
+.hud-equipos .hueco-equipo.ko canvas {
+  filter: grayscale()brightness(.4)
+}
+
+.hud-equipos .hueco-equipo .incognita {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  color: var(--gris);
+  place-self: center
+}
+
+.hud-equipos .hueco-equipo .x {
+  z-index: 4;
+  color: var(--magenta);
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-20);
+  line-height: var(--dato-20);
+  place-items: center;
+  display: grid;
+  position: absolute;
+  inset: 0
+}
+
+.marcas-equipo {
+  pointer-events: none;
+  z-index: 1
+}
+
+.marcas-equipo .apodo-equipo {
+  font-family: var(--dato);
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  line-height: var(--tx-dato);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--acento);
+  position: absolute;
+  top: 0;
+  left: 0
+}
+
+.marcas-equipo .apodo-equipo[hidden] {
+  display: none
+}

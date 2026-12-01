@@ -1,0 +1,73 @@
+/* Filters and order of the team editor's lists (filtros-editor.js). They go in the place of
+   the usual tabs (.pestanas: top left of the panel) */
+
+.equipo-unico .pr-filtros {
+  z-index: 8;
+  gap: 6px;
+}
+
+.equipo-unico .pr-desplegable {
+  position: relative;
+}
+
+.equipo-unico .pr-select small {
+  color: var(--gris);
+}
+
+.equipo-unico .pr-select b {
+  color: var(--claro);
+}
+
+.equipo-unico .pr-select .pr-flecha {
+  font-style: normal;
+  color: var(--gris);
+}
+
+.equipo-unico .pr-desplegable.abierta .pr-select,
+.equipo-unico .pr-select:hover,
+.equipo-unico .pr-sentido:hover {
+  --acento: var(--cian);
+}
+
+.equipo-unico .pr-sentido {
+  justify-content: center;
+  min-width: 26px;
+  padding: 0 8px;
+  color: var(--claro);
+}
+
+.equipo-unico .pr-opciones {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  min-width: 100%;
+  width: max-content;
+  max-height: 200px;
+  padding: 6px;
+  overflow-y: auto;
+  background: var(--bloque);
+  box-shadow: 0 0 0 1px var(--cian);
+  filter: var(--sombra-chica);
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+
+.equipo-unico .pr-opciones[hidden] {
+  display: none;
+}
+
+.equipo-unico .pr-opciones.columnas-3 {
+  grid-template-columns: repeat(3, max-content);
+}
+
+.equipo-unico .pr-opcion {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.equipo-unico .pr-opcion .chip-tipo {
+  pointer-events: none;
+}

@@ -1,0 +1,86 @@
+/* Passives (pasivas-ui.js). They have no type: the color does not change. */
+
+/* Card button: in the gap between the types (top 35) and the attacks (top 64), with the
+   style of the empty item slot. It stays below the attacks (z-index 4 < 5) so that the
+   SWITCHING / NEW SLOT banner above an attack shows in full. The width is set by
+   pasivas-ui.js so that it ends before the level-up button. */
+.tj .pr-pasiva {
+  z-index: 4;
+  position: absolute;
+  top: 49px;
+  left: 80px;
+  height: 13px;
+  max-width: 200px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  line-height: 13px;
+  letter-spacing: .4px;
+  white-space: nowrap;
+  background: #0b0d12b3;
+  --acento: #4a5263;
+  color: #c3c8d4;
+}
+/* Oxanium reserves 6 px above and 2 below the baseline: without letters with tails the text looks ~1.5 px
+   high. It is lowered 1 px so that it looks centered. */
+.tj .pr-pasiva .pr-pasiva-txt {
+  position: relative;
+  top: 1px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.tj .pr-pasiva:hover,
+.tj .pr-pasiva.marcado {
+  --acento: var(--cian);
+}
+.tj .pr-pasiva.marcado {
+  filter: drop-shadow(0 0 1px var(--cian));
+}
+.tj .pr-pasiva:disabled {
+  cursor: progress;
+}
+
+/* Pokédex: takes the two columns of the move set, with the name centered. Colors of the stat
+   bars (dark background, gray little bars) so it is not confused with an attack. */
+.detalle-dex .pr-hab-pk {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  background: #0b0d12e6;
+}
+.detalle-dex .pr-hab-pk .tipo-punto {
+  background: var(--gris);
+}
+.detalle-dex .pr-hab-pk span {
+  flex: 1;
+  text-align: center;
+}
+
+/* Editor list: same row as the attacks one, always gold */
+.equipo-unico .pr-cand-pasiva {
+  --tipo: #ffd23f;
+}
+.equipo-unico .panel-pasivas .detalle .pr-cmp-fila {
+  grid-template-columns: 40px 1fr;
+}
+.equipo-unico .panel-pasivas .pr-candado {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  position: relative;
+}
+.equipo-unico .panel-pasivas .pr-candado i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+}
+.equipo-unico .panel-pasivas .cand.bloqueado {
+  cursor: default;
+}

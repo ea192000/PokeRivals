@@ -1,0 +1,224 @@
+/* Teams of 2 to 6 Pokémon (the cap rises with badges: servidor-local.js, topeEquipo).
+   The game's strips were designed for 3 fixed cards of 218px. */
+
+/* ---- Mini strip (hub): the cards share the width and shrink from the 4th on ---- */
+.tu-equipo:not(.con-movimientos) {
+  padding-left: 14px;
+  padding-right: 10px;
+}
+.tu-equipo:not(.con-movimientos) .cuerpo-tu-equipo {
+  gap: 6px;
+}
+.tu-equipo:not(.con-movimientos) .tira-equipo {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+.tu-equipo:not(.con-movimientos) .tira-equipo .titular {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 218px;
+}
+
+/* ---- Team editor: same cards, with horizontal scroll when they do not fit ---- */
+/* The scroll clips what sticks out: the top padding leaves room for the sprite and the mark */
+.equipo-unico .tarjetas {
+  top: 38px;
+  right: 24px;
+  /* slightly smaller gap and borders: with 3 cards they fit without a scroll bar */
+  gap: 10px;
+  padding: 20px 1px 1px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cian) var(--bloque);
+}
+.equipo-unico .tarjetas > .tj {
+  flex: none;
+}
+
+/* ---- End of battle (victory and defeat, same layout): your team in ONE row with the compact
+   cards from the start (no attacks), however many you have. This way the top panel always stays
+   the same and does not overlap the strip. Placed after the 2-row rules to override them. ---- */
+
+/* ---- Battle: your team's portraits closer together (the game left a lot of stand between one and
+   the next). The slanted shape overlaps without covering. ---- */
+.hud-a .propio .equipo {
+  gap: 0;
+}
+.hud-a .propio .hueco-miembro + .hueco-miembro {
+  margin-left: -6px;
+}
+
+/* Local multiplayer: rival bench with thumbnails, same spacing as side 1 */
+.hud-a .rival .equipo.con-minis {
+  gap: 0;
+}
+.hud-a .rival .equipo.con-minis .hueco-miembro + .hueco-miembro {
+  margin-left: -6px;
+}
+
+/* REMOVE button of the Pokémon selector (next to MORE POKÉMON): same format, in magenta */
+.equipo-unico .ficha.mas.quitar {
+  color: var(--magenta);
+}
+
+/* ---- Strips with attacks (gym, training): from 4 on, 2 rows of 3 ---- */
+.tu-equipo.con-movimientos:has(.titular:nth-child(4)) {
+  height: auto;
+}
+.tu-equipo.con-movimientos:has(.titular:nth-child(4)) .tira-equipo {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* With fewer than 3 cards the strip took only its content and the arrows stuck to the cards:
+   it always takes the whole width between the arrows (the cards keep their size, left-aligned). */
+.tu-equipo.con-movimientos .tira-equipo {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Victory/defeat: strip without with-moves (same as the hub). Side padding slightly
+   smaller because the arrows still take up space even when hidden. Does not apply to
+   training (it keeps with-moves). */
+.escenario.con-tira .tu-equipo:not(.con-movimientos) {
+  padding: 10px 10px 8px 14px;
+}
+
+/* Gym: always the same composition (whether you have 1 or 6 Pokémon): the strip, the buttons and the bar
+   move up and the rival ladder takes less height (it rises to just below the title). */
+.gimnasio-pantalla {
+  --sube-tira: 84px;
+}
+.gimnasio-pantalla .tu-equipo.con-movimientos {
+  top: calc(432px - var(--sube-tira));
+}
+.gimnasio-pantalla .acciones-gimnasio {
+  top: calc(390px - var(--sube-tira));
+}
+/* Notices ("You left the match: it counts as a defeat."): in the free gap between the header medal and
+   the rivals' cards, right-aligned with the leader's card */
+.gimnasio-pantalla .aviso-gimnasio {
+  top: 126px;
+  left: auto;
+  right: 24px;
+  width: auto;
+  max-width: 388px;
+}
+.gimnasio-pantalla .escalera {
+  top: 120px;
+  height: calc(260px - var(--sube-tira));
+}
+.gimnasio-pantalla .escalera.con-ruta > .escalon-ruta {
+  height: auto;
+}
+
+/* Gym rivals' cards, always the same (whatever team you have and in any
+   gym): no steps and of just the right height, resting at the bottom. Name and seal on top; below,
+   on the left the team in a 3 x 2 grid (room for 6, left-aligned) and on the
+   right the trainer at their size; at the very bottom the prize, full width. */
+.gimnasio-pantalla .escalera > .ficha-rival:nth-child(n) {
+  height: auto;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: 14px auto auto;
+  grid-template-areas: "cab cab" "equipo figura" "premio premio";
+  column-gap: 10px;
+  row-gap: 6px;
+  padding: 8px 10px 9px;
+}
+.gimnasio-pantalla .escalera > .ficha-rival > .cab-rival {
+  grid-area: cab;
+}
+.gimnasio-pantalla .escalera > .ficha-rival > .equipo-rival {
+  grid-area: equipo;
+  margin: 0;
+  justify-content: start;
+}
+.gimnasio-pantalla .escalera > .ficha-rival > .figura-rival {
+  grid-area: figura;
+  margin: 0;
+  align-self: end;
+  justify-content: center;
+}
+.gimnasio-pantalla .escalera > .ficha-rival > .premio-rival {
+  grid-area: premio;
+  margin: 0;
+}
+
+/* Rival cards: the team in rows of 3. They always take the height of 2 rows, whatever number
+   they have, so that all end up at the same height. */
+.ficha-rival.chica .equipo-rival {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(2, 42px);
+  align-content: start;
+  justify-content: center;
+}
+
+/* ---- Between gym battles ("Send-out order"): with 4 to 6 Pokémon the rows and
+   cards shrink so the list, the note and the buttons still fit in the same
+   height (with 3: 70px rows, as in the game). The list's children are counted: each slot goes
+   inside a .fila-lugar (pociones.js). ---- */
+.orden-transicion:has(> :nth-child(4)) {
+  gap: 4px;
+}
+.orden-transicion:has(> :nth-child(4)) .lugar-transicion {
+  height: 58px;
+}
+.orden-transicion:has(> :nth-child(4)) .cromo[data-tam=fila] {
+  zoom: 0.85;
+}
+.orden-transicion:has(> :nth-child(5)) .lugar-transicion {
+  height: 50px;
+}
+.orden-transicion:has(> :nth-child(5)) .cromo[data-tam=fila] {
+  zoom: 0.72;
+}
+.orden-transicion:has(> :nth-child(6)) .lugar-transicion {
+  height: 41px;
+}
+.orden-transicion:has(> :nth-child(6)) .cromo[data-tam=fila] {
+  zoom: 0.6;
+}
+
+/* Gym, bottom row: with a long name (LT. SURGE) the level bar shrinks instead of
+   cutting off ROUTE BATTLE. */
+.acciones-gimnasio .ruta-gimnasio {
+  flex: none;
+}
+.acciones-gimnasio .lado-acciones,
+.acciones-gimnasio .nivel-heroe {
+  min-width: 0;
+}
+.acciones-gimnasio .nivel-heroe > .lado {
+  flex: none;
+}
+.acciones-gimnasio .nivel-heroe > .barra-nivel {
+  flex: 0 1 200px;
+  min-width: 60px;
+}
+
+/* Gym ROUTE card: the same height as the rivals' cards and with the title at the
+   same height as theirs; the header (ROUTE · READY/NEXT) separated from the rest and one "FIELD: value" row per line */
+/* The row of cards becomes a grid (same widths: ROUTE 180 and the rivals shared out) so that
+   the ROUTE one takes the height of the tallest card; the rivals' ones keep their height, resting at the bottom */
+.gimnasio-pantalla .escalera.con-ruta {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 180px;
+  grid-auto-columns: minmax(0, 1fr);
+  align-content: end;
+  align-items: end;
+}
+.gimnasio-pantalla .escalera.con-ruta > .escalon-ruta {
+  height: auto;
+  align-self: stretch;
+  justify-content: flex-start;
+  padding-top: 8px;
+  gap: 6px;
+}
+.gimnasio-pantalla .escalon-ruta > .cab-rival {
+  margin-bottom: 6px;
+}

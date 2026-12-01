@@ -1,0 +1,62 @@
+/* PAUSE box of the battles (pausa.js). Uses the game's box; only changes what is
+   its own: the notice in gray and without the CLOSE button (CONTINUE already closes with ESC). */
+
+/* The HUD (.hud-a / #arena-hud) has pointer-events: none to let clicks through
+   to the canvas. Any box on top (pause, keyboard, gamepad) must receive them
+   again: otherwise the click goes through and hits CONTINUE / the battle behind. */
+#arena-hud .velo-cuadro,
+#arena-hud .velo-cuadro * {
+  pointer-events: auto;
+}
+
+.cuadro-pausa {
+  width: 480px;
+}
+
+.cuadro-pausa .cerrar-cuadro {
+  display: none;
+}
+
+.cuadro-pausa .aviso-pausa {
+  color: var(--gris);
+}
+
+/* Same rows as SETTINGS (sound, slow motion, keyboard/gamepad setup) */
+.cuadro-pausa .opciones-pausa {
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+  display: flex;
+}
+
+.cuadro-pausa .fila-ajuste {
+  align-items: center;
+  gap: 16px;
+  display: flex;
+}
+
+.cuadro-pausa .texto-ajuste {
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  display: flex;
+}
+
+.cuadro-pausa .texto-ajuste b {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+}
+
+.cuadro-pausa .texto-ajuste span {
+  color: var(--gris);
+  font-size: var(--tx-dato);
+  line-height: 1.35;
+}
+
+.cuadro-pausa .interruptor.prendido {
+  --acento: var(--cian);
+  color: var(--cian);
+}

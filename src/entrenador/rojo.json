@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "fuente": "spriteplayer.jpg",
+ "altura": 68,
+ "escala": 1.3333,
+ "factor": 1.0,
+ "cuadro": {
+  "ancho": 97,
+  "alto": 74
+ },
+ "pies": {
+  "x": 43,
+  "y": 72
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": true,
+   "paso": [
+    4.817,
+    4.855
+   ],
+   "mano": {
+    "x": 15.99,
+    "y": 48.13
+   }
+  },
+  {
+   "columna": 1,
+   "hoja": 2,
+   "bola": false,
+   "paso": [
+    5.041,
+    4.843
+   ],
+   "mano": {
+    "x": 15.35,
+    "y": 48.13
+   }
+  },
+  {
+   "columna": 2,
+   "hoja": 3,
+   "bola": false,
+   "paso": [
+    5.081,
+    4.945
+   ],
+   "mano": {
+    "x": 15.23,
+    "y": 48.37
+   }
+  },
+  {
+   "columna": 3,
+   "hoja": 4,
+   "bola": true,
+   "paso": [
+    4.837,
+    4.855
+   ],
+   "mano": {
+    "x": 16.03,
+    "y": 48.37
+   }
+  },
+  {
+   "columna": 4,
+   "hoja": 5,
+   "bola": true,
+   "paso": [
+    4.295,
+    4.321
+   ],
+   "mano": {
+    "x": -22.19,
+    "y": 52.34
+   }
+  },
+  {
+   "columna": 5,
+   "hoja": 6,
+   "bola": true,
+   "paso": [
+    4.279,
+    4.321
+   ],
+   "mano": {
+    "x": -15.98,
+    "y": 54.29
+   }
+  },
+  {
+   "columna": 6,
+   "hoja": 7,
+   "bola": false,
+   "paso": [
+    4.293,
+    4.327
+   ],
+   "mano": {
+    "x": 34.22,
+    "y": 39.57
+   },
+   "salida": {
+    "x": 42.49,
+    "y": 41.65
+   }
+  },
+  {
+   "columna": 7,
+   "hoja": 8,
+   "bola": false,
+   "paso": [
+    4.307,
+    4.313
+   ],
+   "mano": {
+    "x": 33.3,
+    "y": 48.75
+   }
+  },
+  {
+   "columna": 8,
+   "hoja": 9,
+   "bola": false,
+   "paso": [
+    4.297,
+    4.313
+   ],
+   "mano": {
+    "x": 38.24,
+    "y": 53.08
+   },
+   "salida": {
+    "x": 51.97,
+    "y": 53.78
+   }
+  },
+  {
+   "columna": 9,
+   "hoja": 10,
+   "bola": true,
+   "paso": [
+    4.805,
+    4.665
+   ],
+   "mano": {
+    "x": 15.86,
+    "y": 48.68
+   }
+  },
+  {
+   "columna": 10,
+   "hoja": 7,
+   "bola": true,
+   "paso": [
+    4.295,
+    4.327
+   ],
+   "mano": {
+    "x": 36.3,
+    "y": 40.67
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0,
+   3
+  ],
+  "tira": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "levanta": [
+   10
+  ],
+  "festeja": [
+   8
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 2
+}

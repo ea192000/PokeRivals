@@ -1,0 +1,630 @@
+/* LABORATORY (laboratorio.js): two panels like the market card, with the Pokémon slots
+   (the game's cards), the egg with its bar, the berry garden below and the safari
+   animation in the center of the screen. 960x540 screen like the others. */
+
+.historia-lab .cuerpo-lab {
+  position: absolute;
+  top: 58px;
+  bottom: 30px;
+  left: 24px;
+  right: 24px;
+  z-index: 3;
+  display: grid;
+  /* Fixed width: slots always have the same size, whether or not something is chosen */
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.historia-lab .panel-lab {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px;
+  /* Like the safari ball's box: the boxes' gray at 25 %, marked border and
+     no shadow (does not affect what is inside) */
+  background: color-mix(in srgb, var(--bloque) 25%, transparent);
+  --acento: #4a5d7a;
+  position: relative;
+}
+
+/* Titles of each section: the safari's blue label (marca-ctx) */
+.historia-lab {
+  --ctx: #4f86ff;
+  --ctx-tinta: #07080c;
+}
+
+.historia-lab .panel-lab-x {
+}
+
+.historia-lab .panel-lab > * {
+  position: relative;
+  z-index: 1;
+}
+
+.historia-lab .panel-lab .nota {
+  margin: 0;
+  color: var(--gris);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.historia-lab .linea-lab {
+  position: absolute;
+  z-index: 3;
+  left: 24px;
+  bottom: 12px;
+  margin: 0;
+  color: var(--cian);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.historia-lab .linea-lab.falta {
+  color: var(--magenta);
+}
+
+.historia-lab .cuerpo-lab.bloqueado .panel-lab {
+  opacity: 0.6;
+}
+
+/* ---- slots ---- */
+.historia-lab .fila-slots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.historia-lab .slot-lab {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--fondo);
+  --acento: var(--linea);
+  position: relative;
+}
+
+.historia-lab .slot-lab > * {
+  position: relative;
+  z-index: 4;
+}
+
+.historia-lab .slot-lab:hover,
+.historia-lab .slot-lab:focus-within {
+  --acento: var(--cian);
+}
+
+.historia-lab .slot-lab.fijo:hover {
+  --acento: var(--linea);
+}
+
+.historia-lab .cab-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 14px;
+}
+
+/* The rest of the slot: the card (or the empty text) centered */
+.historia-lab .elegir-slot {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--claro);
+  font-family: var(--sans);
+  cursor: pointer;
+  outline: none;
+}
+
+.historia-lab .elegir-slot:disabled {
+  cursor: default;
+}
+
+.historia-lab .quitar-slot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1.2px;
+  color: var(--gris);
+  cursor: pointer;
+  outline: none;
+}
+
+.historia-lab .quitar-slot i {
+  font-style: normal;
+  color: var(--magenta);
+}
+
+.historia-lab .quitar-slot:hover,
+.historia-lab .quitar-slot:focus-visible,
+html.modo-mando .historia-lab .quitar-slot:focus {
+  color: var(--claro);
+}
+
+/* The game's card at 90 %: fits entirely in the slot */
+.historia-lab .slot-lab .cromo[data-tam=fila] {
+  zoom: 0.9;
+}
+.historia-lab .ti-slot {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1.2px;
+  color: var(--gris);
+}
+
+.historia-lab .vacio-slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.6px;
+  color: var(--gris);
+}
+
+.historia-lab .vacio-slot b {
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--cian);
+}
+
+/* The Poké Ball beside the trade slot (the same as in the animation, smaller) */
+.historia-lab .bola-lab {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+
+.historia-lab .bola-lab .safari-ball {
+  zoom: 0.5;
+}
+
+.historia-lab .info-lab {
+  margin: 0;
+  min-height: 12px;
+  color: var(--cian);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.historia-lab .acciones-lab {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.historia-lab .acciones-lab button[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- egg (no background of its own, like the garden's bar) ---- */
+.historia-lab .huevo-lab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.historia-lab .img-huevo {
+  image-rendering: pixelated;
+  flex: none;
+  opacity: 0.35;
+}
+
+/* The egg in a black box like the garden berry's */
+.historia-lab .caja-huevo {
+  flex: none;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--fondo);
+  --acento: var(--linea);
+  position: relative;
+}
+
+.historia-lab .caja-huevo > * {
+  position: relative;
+  z-index: 4;
+}
+
+.historia-lab .huevo-lab.listo .caja-huevo {
+  --acento: var(--cian);
+}
+
+.historia-lab .huevo-lab.puesto .img-huevo {
+  opacity: 1;
+  animation: 1.6s steps(2, end) infinite flota-safari;
+}
+
+.historia-lab .huevo-lab.listo .img-huevo {
+  animation: 0.36s steps(3, end) infinite sacude-safari;
+}
+
+.historia-lab .datos-huevo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.historia-lab .barra-huevo {
+  display: block;
+  height: 4px;
+  background: var(--bloque);
+  position: relative;
+}
+
+.historia-lab .barra-huevo i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--cian);
+}
+
+.historia-lab .estado-huevo {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.6px;
+  color: var(--claro);
+}
+
+.historia-lab .huevo-lab.listo .estado-huevo {
+  color: var(--cian);
+}
+
+/* ---- list to choose from (modal) ---- */
+.cuadro-lab .lista-lab {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px;
+  /* 4 whole rows: 4 x 64 px + 3 gaps of 6 (+ 2 px top and bottom for the focus border) */
+  max-height: 278px;
+  box-sizing: border-box;
+  /* Like the berry list: the bar's place is reserved separately so it does not cover the column */
+  width: max-content;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 8px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+
+.cuadro-lab .opcion-lab .cromo[data-tam=fila] {
+  zoom: 0.68;
+}
+
+.cuadro-lab .opcion-lab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.cuadro-lab .opcion-lab:hover,
+.cuadro-lab .opcion-lab:focus-visible,
+html.modo-mando .cuadro-lab .opcion-lab:focus {
+  background: color-mix(in srgb, var(--cian) 14%, transparent);
+  box-shadow: 0 0 0 1px var(--cian);
+}
+
+.cuadro-lab .extra-op {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1px;
+  color: var(--cian);
+  padding-left: 4px;
+}
+
+/* ---- animation (like the safari and the evolution) ---- */
+.historia-lab .capa-lab {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #0b0d12f0;
+}
+
+.historia-lab .centro-lab {
+  flex: none;
+  width: 100%;
+  height: 300px;
+}
+
+.historia-lab .bola-safari.ida {
+  animation: 0.3s steps(3, end) both ida-lab;
+}
+
+@keyframes ida-lab {
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.historia-lab .pokemon-lab {
+  z-index: 3;
+  animation: 0.6s steps(6, end) both aparece-safari;
+}
+
+.historia-lab .texto-lab {
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.historia-lab .texto-lab h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--tx-titulo);
+  line-height: 26px;
+  color: var(--claro);
+}
+
+.historia-lab .texto-lab .evo-dos {
+  display: flex;
+  gap: 10px;
+}
+
+.historia-lab .texto-lab .nuevo-dex,
+.historia-lab .texto-lab .nv-lab {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1px;
+  padding: 2px 8px;
+}
+
+.historia-lab .texto-lab .nuevo-dex {
+  background: var(--cian);
+  color: var(--fondo);
+}
+
+.historia-lab .texto-lab .nv-lab {
+  background: var(--bloque);
+  color: var(--claro);
+}
+
+/* ---- Background (laboratorio.js, fondoLab): 240x135 canvas enlarged like the safari's ---- */
+.historia-lab .fondo-lab {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #26344a;
+}
+
+.historia-lab .fondo-lab canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 540px;
+  image-rendering: pixelated;
+}
+
+.historia-lab .fondo-lab .luces {
+  animation: 1.6s step-end infinite luces-lab;
+}
+
+@keyframes luces-lab {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.historia-lab .velo-lab {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b0d12b3 0, #0b0d1240 64px 470px, #0b0d12d9 520px);
+}
+/* Like the safari box: the panels take the whole height, the content stays in the middle
+   (between the title and the buttons) and the action buttons are centered */
+.historia-lab .cuerpo-lab {
+  align-items: stretch;
+}
+.historia-lab .panel-lab > .fila-slots {
+  margin-top: auto;
+}
+.historia-lab .panel-lab > .acciones-lab {
+  margin-top: auto;
+  justify-content: center;
+}/* ---- Berry garden: horizontal panel at the bottom, full width. The planted berry, the bar (the
+   egg's), the harvest (off until it fills) and GROW on the right ---- */
+.historia-lab .cuerpo-lab {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.historia-lab .panel-huerto {
+  grid-column: 1 / -1;
+  padding-bottom: 12px;
+}
+
+.historia-lab .fila-huerto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.historia-lab .caja-baya {
+  flex: none;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--fondo);
+  --acento: var(--linea);
+  position: relative;
+  cursor: pointer;
+  outline: none;
+}
+
+.historia-lab .caja-baya > * {
+  position: relative;
+  z-index: 4;
+}
+
+.historia-lab .caja-baya:hover:not(:disabled),
+.historia-lab .caja-baya:focus-visible,
+html.modo-mando .historia-lab .caja-baya:focus {
+  --acento: var(--cian);
+}
+
+.historia-lab .caja-baya:disabled {
+  cursor: default;
+}
+
+.historia-lab .caja-baya.cosecha > *,
+.historia-lab .caja-baya.elegida > * {
+  opacity: 0.35;
+}
+
+.historia-lab .caja-baya.cosecha.lista {
+  --acento: var(--cian);
+}
+
+.historia-lab .caja-baya.cosecha.lista > * {
+  opacity: 1;
+  animation: 0.36s steps(3, end) infinite sacude-safari;
+}
+
+.historia-lab .datos-huerto {
+  min-width: 0;
+}
+
+.historia-lab .estado-huevo.listo {
+  color: var(--cian);
+}
+
+.historia-lab .fila-huerto > .acciones-lab {
+  margin: 0 0 0 6px;
+}
+
+/* Berry list (modal): the options in the game's style (.pest of the editor's drop-downs:
+   slanted shape, data text, the chosen one in cyan). 8 whole rows of 30 px +
+   7 gaps of 4 = 268 px (+ 2 top and bottom for the focus border); the scroll stops at rows */
+.cuadro-lab .lista-bayas {
+  display: grid;
+  grid-template-columns: repeat(2, 176px);
+  grid-auto-rows: 30px;
+  gap: 4px 8px;
+  max-height: 272px;
+  box-sizing: border-box;
+  /* The width comes from the content and the bar's place is reserved separately: this way the bar does not cover
+     the slanted tip of the second column */
+  width: max-content;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2px 8px 2px 2px;
+  scroll-snap-type: y mandatory;
+  scroll-padding: 2px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+
+.cuadro-lab .opcion-baya {
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  background: #0b0d12cc;
+  --acento: #2f3544;
+  color: var(--claro);
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.cuadro-lab .opcion-baya > * {
+  position: relative;
+  z-index: 4;
+}
+
+.cuadro-lab .opcion-baya:hover,
+.cuadro-lab .opcion-baya:focus-visible,
+html.modo-mando .cuadro-lab .opcion-baya:focus {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+.cuadro-lab .opcion-baya.activa {
+  background: var(--cian);
+  --acento: var(--cian);
+  color: var(--fondo);
+}
+
+.cuadro-lab .opcion-baya .nom-baya {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cuadro-lab .opcion-baya small {
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+}
+
+.cuadro-lab .opcion-baya.activa small {
+  color: var(--fondo);
+}
+
+/* The berry at 48 px, like the egg */
+.historia-lab .caja-baya .sprite-objeto img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}

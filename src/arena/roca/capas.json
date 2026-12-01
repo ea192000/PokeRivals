@@ -1,0 +1,107 @@
+{
+  "piso": {
+    "archivo": "arena-roca.jpg",
+    "tipo": "piso",
+    "celda": 5.12,
+    "calidadGrilla": 2.41,
+    "empalme": "espejada a lo alto",
+    "costos": {
+      "ancho": 0.444,
+      "alto": 4.577,
+      "anchoFinal": 0.444,
+      "altoFinal": 0.0
+    },
+    "oscuro": "#3f4347",
+    "ancho": 200,
+    "alto": 400
+  },
+  "penasco1": {
+    "archivo": "peñasco1.jpg",
+    "tipo": "sprite",
+    "celda": 8.535,
+    "calidadGrilla": 2.16,
+    "baseAncho": 68,
+    "pieX": 38,
+    "pieY": 56,
+    "huella": {
+      "radio": 23.5,
+      "medioLargo": 10.5
+    },
+    "ancho": 78,
+    "alto": 56
+  },
+  "penasco2": {
+    "archivo": "peñasco2.jpg",
+    "tipo": "sprite",
+    "celda": 8.535,
+    "calidadGrilla": 4.34,
+    "baseAncho": 58,
+    "pieX": 39,
+    "pieY": 60,
+    "huella": {
+      "radio": 25.2,
+      "medioLargo": 3.8
+    },
+    "ancho": 81,
+    "alto": 60
+  },
+  "penasco3": {
+    "archivo": "peñasco3.jpg",
+    "tipo": "sprite",
+    "celda": 6.875,
+    "calidadGrilla": 3.15,
+    "baseAncho": 113,
+    "pieX": 64,
+    "pieY": 70,
+    "huella": {
+      "radio": 29.4,
+      "medioLargo": 27.1
+    },
+    "ancho": 130,
+    "alto": 70
+  },
+  "piedras": {
+    "archivo": "piedra-suelta.jpg",
+    "tipo": "decal",
+    "celda": 8.56,
+    "calidadGrilla": 3.29,
+    "ancho": 26,
+    "alto": 21
+  },
+  "piedras2": {
+    "archivo": "piedra-suelta2.jpg",
+    "tipo": "decal",
+    "celda": 8.54,
+    "calidadGrilla": 3.63,
+    "ancho": 34,
+    "alto": 23
+  },
+  "piedras3": {
+    "archivo": "piedra-suelta3.jpg",
+    "tipo": "decal",
+    "celda": 10.24,
+    "calidadGrilla": 4.71,
+    "ancho": 30,
+    "alto": 22
+  },
+  "piedras4": {
+    "archivo": "piedra-suelta4.jpg",
+    "tipo": "decal",
+    "celda": 12.802,
+    "calidadGrilla": 2.15,
+    "ancho": 55,
+    "alto": 36
+  },
+  "cancha": {
+    "tipo": "calco",
+    "ancho": 202,
+    "alto": 202,
+    "x0": -101,
+    "zMax": 341
+  },
+  "linea": {
+    "tipo": "tira",
+    "ancho": 2,
+    "alto": 20
+  }
+}

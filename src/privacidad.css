@@ -1,0 +1,16 @@
+/* Styles for privacidad.html: kept out of the HTML because the CSP does not allow inline <style> (docs/SEGURIDAD.md § CSP). */
+:root { color-scheme: dark; }
+body { margin: 0; background: #0f1218; color: #e8ecf1; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 32px 0 8px; color: #5fe0ff; }
+p, li { margin: 0 0 10px; }
+ul { padding-left: 20px; }
+a { color: #5fe0ff; }
+.meta { color: #9aa4b2; font-size: .9rem; margin-bottom: 24px; }
+
+.creditos { columns: 2; column-gap: 24px; font-size: .9rem; }
+.creditos li { break-inside: avoid; }
+
+/* The "cafecito" (tip jar) line at the bottom of the legal notice */
+.cafecito { margin-top: 32px; color: #9aa4b2; font-size: .9rem; }

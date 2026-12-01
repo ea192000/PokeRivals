@@ -1,0 +1,44 @@
+{
+  "luces": {
+    "archivo": "Gemini_Generated_Image_w4dvqvw4dvqvw4dv.jpg",
+    "celda": 4,
+    "ancho": 828,
+    "alto": 64,
+    "costura": 0.0
+  },
+  "gradas-altas": {
+    "archivo": "Gemini_Generated_Image_w4dvqvw4dvqvw4dv.jpg",
+    "celda": 4,
+    "ancho": 863,
+    "alto": 52,
+    "costura": 0.6535947712418301
+  },
+  "gradas-bajas": {
+    "archivo": "Gemini_Generated_Image_w4dvqvw4dvqvw4dv.jpg",
+    "celda": 4,
+    "ancho": 861,
+    "alto": 53,
+    "costura": 0.5786163522012578
+  },
+  "muro": {
+    "archivo": "Gemini_Generated_Image_w4dvqvw4dvqvw4dv.jpg",
+    "celda": 4,
+    "ancho": 856,
+    "alto": 14,
+    "costura": 0.0
+  },
+  "primer-plano": {
+    "archivo": "Gemini_Generated_Image_4gk6a74gk6a74gk6.jpg",
+    "celda": 5,
+    "ancho": 402,
+    "alto": 16,
+    "costura": 0.0
+  },
+  "piso-arena": {
+    "archivo": "Gemini_Generated_Image_iy6hsgiy6hsgiy6h.jpg",
+    "celda": 10,
+    "ancho": 200,
+    "alto": 200,
+    "costura": null
+  }
+}

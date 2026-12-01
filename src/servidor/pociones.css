@@ -1,0 +1,78 @@
+/* Potions in the gym's send-out order (pociones.js): HEAL to the right of each slot,
+   with the potion list below. Same colors as the rest of the screen */
+
+.fila-lugar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.fila-lugar.con-curar .lugar-transicion {
+  padding-right: 112px;
+}
+
+.pr-curar-caja {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  z-index: 6;
+  transform: translateY(-50%);
+}
+
+.pr-curar-caja.abierta {
+  z-index: 30;
+}
+
+.pr-curar {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pr-curar .pr-flecha {
+  font-style: normal;
+  color: var(--gris);
+}
+
+.pr-curar-caja.abierta .pr-curar,
+.pr-curar:hover {
+  --acento: var(--cian);
+}
+
+.pr-pociones {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 6px;
+  background: var(--bloque);
+  box-shadow: 0 0 0 1px var(--cian);
+  filter: var(--sombra-chica);
+}
+
+.pr-pociones[hidden] {
+  display: none;
+}
+
+.pr-pocion {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  text-align: left;
+}
+
+.pr-pocion .nom {
+  justify-self: start;
+}
+
+.pr-pocion .cura {
+  color: var(--cian);
+}
+
+.pr-pocion .cuantas {
+  color: var(--gris);
+}

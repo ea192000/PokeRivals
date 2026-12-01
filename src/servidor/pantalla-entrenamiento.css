@@ -1,0 +1,160 @@
+/* TRAINING screen (pantalla-entrenamiento.js). Same 960x540 canvas and the
+   same pieces as "Watch gym": band, team strips and action row. */
+
+.entrenamiento-pantalla .banda-ctx {
+  z-index: 1;
+  width: 960px;
+  height: 84px;
+  top: 44px;
+  left: 0;
+}
+
+.entrenamiento-pantalla .banda-entrenamiento {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: absolute;
+  top: 66px;
+  left: 24px;
+}
+
+.entrenamiento-pantalla .banda-entrenamiento h2 {
+  margin: 0;
+  color: var(--claro);
+  white-space: nowrap;
+}
+
+.entrenamiento-pantalla .sub-entrenamiento {
+  margin: 0;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.5px;
+  line-height: 11px;
+  color: var(--claro);
+  text-shadow: 1px 1px #000;
+}
+
+/* With 4 or more Pokémon a strip becomes 2 rows (equipos-grandes.css) and grows 84px: what
+   is below drops by the same amount. If both grow, the band is left with only the subtitle. */
+.entrenamiento-pantalla {
+  --crece-tu: 0px;
+  --crece-rival: 0px;
+  --sube: 0px;
+  --aprieta: 0px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento:not(.rival) .titular:nth-child(4)) {
+  --crece-tu: 84px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento.rival .titular:nth-child(4)) {
+  --crece-rival: 84px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento:not(.rival) .titular:nth-child(4)):has(.zona-entrenamiento.rival .titular:nth-child(4)) {
+  --sube: 64px;
+  --aprieta: 20px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento:not(.rival) .titular:nth-child(4)):has(.zona-entrenamiento.rival .titular:nth-child(4)) .banda-ctx {
+  height: 26px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento:not(.rival) .titular:nth-child(4)):has(.zona-entrenamiento.rival .titular:nth-child(4)) .banda-entrenamiento {
+  top: 52px;
+}
+.entrenamiento-pantalla:has(.zona-entrenamiento:not(.rival) .titular:nth-child(4)):has(.zona-entrenamiento.rival .titular:nth-child(4)) .banda-entrenamiento h2 {
+  display: none;
+}
+
+/* The two strips: your team on top, the rival below */
+.entrenamiento-pantalla .zona-entrenamiento .tu-equipo {
+  z-index: 6;
+  position: absolute;
+  top: calc(140px - var(--sube));
+  left: 24px;
+  right: 24px;
+}
+
+.entrenamiento-pantalla .zona-entrenamiento.rival .tu-equipo {
+  top: calc(300px + var(--crece-tu) - var(--sube) - var(--aprieta));
+  --acento: color-mix(in srgb, var(--rosa, #ff2e88) 55%, var(--fondo));
+}
+
+/* Arena selector: name in the middle, an arrow on each side */
+.entrenamiento-pantalla .arena-entrenamiento {
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: absolute;
+  top: calc(250px + var(--crece-tu) - var(--sube) - var(--aprieta) / 2);
+  left: 24px;
+  right: 24px;
+  height: 34px;
+}
+
+.entrenamiento-pantalla .arena-entrenamiento .ti {
+  margin-right: 6px;
+}
+
+.entrenamiento-pantalla .nombre-arena-entrenamiento {
+  min-width: 180px;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--claro);
+  text-shadow: 1px 1px #000;
+}
+
+.entrenamiento-pantalla .flecha-arena {
+  min-width: 34px;
+  justify-content: center;
+}
+
+/* Action row: like the gym's (big START, SETUP beside it) */
+.entrenamiento-pantalla .acciones-entrenamiento {
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: calc(412px + var(--crece-tu) + var(--crece-rival) - var(--sube) - var(--aprieta));
+  left: 24px;
+  width: 912px;
+  height: 34px;
+}
+
+.entrenamiento-pantalla .acciones-entrenamiento .btn-principal {
+  justify-content: center;
+  width: 252px;
+}
+
+.entrenamiento-pantalla .acciones-entrenamiento .config-entrenamiento {
+  --acento: var(--linea);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 16px 0 20px;
+  background: var(--bloque-2);
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+}
+
+.entrenamiento-pantalla .acciones-entrenamiento .multi-entrenamiento:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* SETUP modal: the SETTINGS rows, with the options together */
+.cuadro-ajustes.cuadro-entrenamiento {
+  width: 560px;
+}
+
+.cuadro-entrenamiento .opciones-ia {
+  display: flex;
+  gap: 6px;
+}

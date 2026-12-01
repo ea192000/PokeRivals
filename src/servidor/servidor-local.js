@@ -1,0 +1,4421 @@
+// PokeRivals local server: emulates the official server without a network.
+// Each profile has its progress (starters, badges, collection, teams,
+// resources) stored in this browser's localStorage. Nothing leaves the computer.
+//
+// How it works: the game asks for a "session" (token) and a websocket "client".
+// This piece makes a local token per profile (window.__PR_TOKEN) and a fake
+// client (window.__PR_NUEVO, used by the patch in assets/index-*.js) that
+// answers the game's messages (historiaEstado, historiaEmpezar,
+// historiaPelear, safari, market, misiones...) with the profile's state,
+// just as the official server would.
+(function () {
+  "use strict";
+
+  var CLAVE_ACTUAL = "pokerivals.cuentaLocal";
+  var CLAVE_SERVIDOR = "pr.servidor";
+  var PREFIJO = "pr-local:";
+  var real = window.localStorage;
+
+  // ---------- Per-profile storage layer ----------
+
+  var g0 = Storage.prototype.getItem;
+  var s0 = Storage.prototype.setItem;
+  var r0 = Storage.prototype.removeItem;
+  var k0 = Storage.prototype.key;
+  var c0 = Storage.prototype.clear;
+  var l0 = Object.getOwnPropertyDescriptor(Storage.prototype, "length").get;
+
+  function activo() {
+    try { return g0.call(real, CLAVE_ACTUAL) || null; } catch (e) { return null; }
+  }
+  function prefijo() {
+    var u = activo();
+    return u ? PREFIJO + u + ":" : "";
+  }
+
+  // Keys shared by all profiles and the login screen: sound (volumes and
+  // mutes), so the login does not play at a different volume
+  var GLOBALES = { "poketournament.sonido": true };
+  var CLAVE_SONIDO_GLOBAL = "pr.sonidoGlobal";
+  function claveReal(clave) {
+    return GLOBALES[clave] ? clave : prefijo() + clave;
+  }
+
+  // The first time, the global sound starts with that of the profile that was open
+  (function () {
+    var u = activo();
+    try {
+      if (!u || g0.call(real, CLAVE_SONIDO_GLOBAL)) return;
+      var viejo = g0.call(real, PREFIJO + u + ":poketournament.sonido");
+      if (viejo !== null) s0.call(real, "poketournament.sonido", viejo);
+      s0.call(real, CLAVE_SONIDO_GLOBAL, "1");
+    } catch (e) { /* no storage */ }
+  })();
+
+  Storage.prototype.getItem = function (clave) {
+    return g0.call(this, this === real ? claveReal(clave) : clave);
+  };
+  Storage.prototype.setItem = function (clave, valor) {
+    s0.call(this, this === real ? claveReal(clave) : clave, valor);
+  };
+  Storage.prototype.removeItem = function (clave) {
+    r0.call(this, this === real ? claveReal(clave) : clave);
+  };
+  Storage.prototype.key = function (n) {
+    if (this !== real) return k0.call(this, n);
+    var p = prefijo();
+    var vistos = 0;
+    for (var i = 0; i < l0.call(real); i++) {
+      var clave = k0.call(real, i);
+      if (p ? clave.indexOf(p) !== 0 : clave.indexOf(PREFIJO) === 0) continue;
+      if (vistos++ === n) return p ? clave.slice(p.length) : clave;
+    }
+    return null;
+  };
+  Storage.prototype.clear = function () {
+    if (this !== real) return c0.call(this);
+    var p = prefijo();
+    var borrar = [];
+    for (var i = 0; i < l0.call(real); i++) {
+      var clave = k0.call(real, i);
+      if (p ? clave.indexOf(p) === 0 : clave.indexOf(PREFIJO) !== 0) borrar.push(clave);
+    }
+    for (var j = 0; j < borrar.length; j++) r0.call(real, borrar[j]);
+  };
+  Object.defineProperty(Storage.prototype, "length", {
+    configurable: true,
+    get: function () {
+      if (this !== real) return l0.call(this);
+      var p = prefijo();
+      var n = 0;
+      for (var i = 0; i < l0.call(real); i++) {
+        var clave = k0.call(real, i);
+        if (p ? clave.indexOf(p) === 0 : clave.indexOf(PREFIJO) !== 0) n++;
+      }
+      return n;
+    },
+  });
+
+  // Telemetry opt-out through the game's own mechanism
+  try {
+    if (g0.call(real, "poketournament.telemetria") === null) {
+      s0.call(real, "poketournament.telemetria", "0");
+    }
+  } catch (e) { /* no storage */ }
+
+  // No outbound WebSocket in local mode (online stays disabled)
+  var WS0 = window.WebSocket;
+  // NETWORK BATTLE (red-cliente.js) uses the real WebSocket; the rest of the game, the blocked one
+  window.__PR_WS_REAL = WS0;
+  window.WebSocket = function (url, protocolos) {
+    var u = String(url || "");
+    if (u.indexOf("127.0.0.1") !== -1 || u.indexOf("localhost") !== -1) {
+      return protocolos ? new WS0(u, protocolos) : new WS0(u);
+    }
+    var falso = {
+      readyState: 3, bufferedAmount: 0, extensions: "", protocol: "",
+      url: u, binaryType: "blob",
+      onopen: null, onmessage: null, onerror: null, onclose: null,
+      send: function () {}, close: function () {},
+      addEventListener: function (t, f) { this["on" + t] = f; },
+      removeEventListener: function () {},
+      dispatchEvent: function () { return false; },
+    };
+    setTimeout(function () {
+      if (falso.onerror) falso.onerror(new Event("error"));
+      if (falso.onclose) falso.onclose({ code: 1006, reason: "modo local", wasClean: false });
+    }, 50);
+    return falso;
+  };
+  window.WebSocket.prototype = WS0.prototype;
+  window.WebSocket.CONNECTING = WS0.CONNECTING;
+  window.WebSocket.OPEN = WS0.OPEN;
+  window.WebSocket.CLOSING = WS0.CLOSING;
+  window.WebSocket.CLOSED = WS0.CLOSED;
+
+  // ---------- Static game data (extracted from the bundle) ----------
+
+  var ENTRENADORES = window.__PR_ENTRENADORES || {};
+  var MOV_ID = window.__PR_MOVIMIENTOS || {};
+  var EVOLUCIONA = window.__PR_EVOLUCIONA || {};
+  var NIVELMIN = window.__PR_NIVELMIN || {};
+  var ID_MOV = {};
+  for (var mn in MOV_ID) ID_MOV[MOV_ID[mn]] = mn;
+
+  var ORDEN_KANTO = ["camper","hiker","brock","swimmer","picnicker","misty","sailor","rocker","ltsurge","beauty","lass","erika","juggler","tamer","koga","psychic","channeler","sabrina","supernerd","burglar","blaine","rocketgrunt","teamrocket","giovanni","lorelei","bruno","agatha","lance","azul"];
+  var POR_ETAPA = {};
+  ORDEN_KANTO.forEach(function (id) {
+    var e = ENTRENADORES[id];
+    if (!e) return;
+    (POR_ETAPA[e.etapa] = POR_ETAPA[e.etapa] || []).push(id);
+  });
+  var INDICE_ENTRENADOR = {};
+  ORDEN_KANTO.forEach(function (id, i) { INDICE_ENTRENADOR[id] = i; });
+
+  // The run is saved as stage + step within the stage (as the game reads it): past the
+  // last one of a stage it continues at the first of the next
+  // Tournaments (Champion Challenges): 9 doubles, 10 single. They are built on entry with the teams
+  // of Last Stand: 10 battles, rivals, order and arena random, all at your level, with AI 6
+  // and with item and berry. They always pay. run.torneo stores the 10 steps and run.paso the next one.
+  var TORNEO = {
+    dobles: 9,
+    individual: 10,
+    combates: 8,
+    premio: 1000,
+    habilidad: 6,
+    // Tournament and defense: chance that a rival without a mega carries a Band/Tera if the player does
+    chanceDinamaxTera: 0.5,
+    // Chance that a rival comes out in a regional form (if it has one)
+    regional: 0.35,
+    lideres: ["brock", "misty", "ltsurge", "erika", "koga", "sabrina", "blaine", "giovanni", "lorelei", "bruno", "agatha", "lance"],
+    // Before rolling, the game needs 8 steps with different trainers
+    provisorio: ["brock", "misty", "ltsurge", "erika", "koga", "sabrina", "blaine", "giovanni"],
+    // Final forms that do not come out of Last Stand (2v2): they enter via reemplazoDe
+    // Pidgeot, Pinsir, Omastar, Snorlax, Articuno, Perrserker, Galarian Articuno
+    extras: [18, 127, 139, 143, 144, 863, 2144],
+    // Tournaments only: they do not go to Last Stand or the gym. Jessie/James (2v2) and
+    // the karate master (1v1) bring the event's team; teamrocket (together) is left out.
+    excluirCompaneros: ["teamrocket"],
+    invitados: {
+      jessie: { etapa: 2, personalidad: "agresivo", mapa: "estadio", mision: "ladrones-jessie", rol: "compa" },
+      james: { etapa: 2, personalidad: "balanceado", mapa: "estadio", mision: "ladrones-james", rol: "compa" },
+      karateka: { etapa: 6, personalidad: "agresivo", mapa: "dojo", mision: "entrenamiento-dojo", rol: "lider1v1" }
+    }
+  };
+  function esTorneo(modo) { return modo === TORNEO.dobles || modo === TORNEO.individual; }
+  function barajar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = (Math.random() * (i + 1)) | 0;
+      var x = a[i]; a[i] = a[j]; a[j] = x;
+    }
+    return a;
+  }
+  function indicesDe(lista) { return lista.map(function (_, i) { return i; }); }
+  // Last Stand teams per trainer (new copies on every call)
+  function equiposDeUltima() {
+    var U = window.__PR_ULTIMA;
+    if (!U) return null;
+    var lideres = {}, entrenadores = {};
+    U.pasos().forEach(function (p) {
+      var r = U.rival({ etapa: p.etapa, paso: p.paso });
+      [{ entrenador: r.entrenador, equipo: r.equipo }].concat(r.extra || []).forEach(function (l) {
+        if (l.entrenador === "azul" || TORNEO.lideres.indexOf(l.entrenador) !== -1) lideres[l.entrenador] = l.equipo;
+        else entrenadores[l.entrenador] = l.equipo;
+      });
+    });
+    return { lideres: lideres, entrenadores: entrenadores };
+  }
+  // Meta of a tournament rival: gym/LS or guest (event), without touching ENTRENADORES
+  function metaTorneo(id) {
+    return ENTRENADORES[id] || (TORNEO.invitados && TORNEO.invitados[id]) || {};
+  }
+  function esRivalTorneo(id) {
+    return !!(ENTRENADORES[id] || (TORNEO.invitados && TORNEO.invitados[id]));
+  }
+  // Team of an event mission in the tournament's format ({ key, nivel, movimientos, pasiva? })
+  function equipoDeMisionTorneo(idMision) {
+    var bm = buscarMision(idMision);
+    var lista = bm && bm.mision && bm.mision.rival && bm.mision.rival.equipo;
+    if (!lista) return null;
+    return lista.map(function (p) {
+      var m = { key: p[0], nivel: p[1], movimientos: Array.isArray(p[2]) ? p[2].slice() : [] };
+      if (typeof p[3] === "string") m.pasiva = p[3];
+      return m;
+    });
+  }
+  // Like equiposDeUltima, but for tournaments only: removes Team Rocket (Jessie and James together)
+  // and adds Jessie, James (2v2) and the karate master (1v1) with their event teams.
+  // If a 1v1 leader comes with fewer than 6 (the dojo has 5), it is filled up here for tournaments only.
+  function equiposDeTorneo() {
+    var U = equiposDeUltima();
+    if (!U) return null;
+    var excluir = TORNEO.excluirCompaneros || [];
+    var lideres = {}, entrenadores = {}, id;
+    for (id in U.lideres) if (Object.prototype.hasOwnProperty.call(U.lideres, id)) lideres[id] = U.lideres[id];
+    for (id in U.entrenadores) {
+      if (!Object.prototype.hasOwnProperty.call(U.entrenadores, id)) continue;
+      if (excluir.indexOf(id) !== -1) continue;
+      entrenadores[id] = U.entrenadores[id];
+    }
+    var invitados = TORNEO.invitados || {};
+    Object.keys(invitados).forEach(function (tid) {
+      var inv = invitados[tid];
+      var eq = equipoDeMisionTorneo(inv.mision);
+      if (!eq) return;
+      if (inv.rol === "compa") entrenadores[tid] = eq;
+      else if (inv.rol === "lider1v1") {
+        // Fill up to 6 by cloning a team template; combateDeTorneo varies the species
+        var completo = eq.slice();
+        while (completo.length < 6 && eq.length) {
+          var base = eq[(Math.random() * eq.length) | 0];
+          completo.push({
+            key: base.key,
+            nivel: base.nivel,
+            movimientos: Array.isArray(base.movimientos) ? base.movimientos.slice() : [],
+            pasiva: base.pasiva
+          });
+        }
+        lideres[tid] = completo;
+      }
+    });
+    return { lideres: lideres, entrenadores: entrenadores };
+  }
+  function sortearTorneo(modo) {
+    var U = equiposDeTorneo();
+    if (!U) return null;
+    var mapas = MAPAS_ENTRENAMIENTO.filter(function (m) { return m !== "azar"; });
+    var mapa = function () { return mapas[(Math.random() * mapas.length) | 0]; };
+    var lideres = TORNEO.lideres.filter(function (id) { return U.lideres[id] && ENTRENADORES[id]; });
+    var pasos;
+    if (modo === TORNEO.dobles) {
+      var companeros = barajar(Object.keys(U.entrenadores).filter(esRivalTorneo));
+      pasos = barajar(lideres).slice(0, TORNEO.combates).map(function (id, i) {
+        return { lider: id, etapa: metaTorneo(id).etapa || 1, compa: companeros[i % companeros.length],
+          elegidos: barajar(indicesDe(U.lideres[id])).slice(0, 3), mapa: mapa() };
+      });
+    } else {
+      if (U.lideres.azul && ENTRENADORES.azul) lideres = lideres.concat(["azul"]);
+      // Karate master: 1v1 only, with their event team
+      if (U.lideres.karateka && TORNEO.invitados && TORNEO.invitados.karateka) lideres = lideres.concat(["karateka"]);
+      pasos = barajar(lideres).slice(0, TORNEO.combates).map(function (id) {
+        return { lider: id, etapa: metaTorneo(id).etapa || 1, mapa: mapa() };
+      });
+    }
+    var torneo = { pasos: pasos };
+    if (modo === TORNEO.dobles && U.lideres.azul) torneo.blue = barajar(indicesDe(U.lideres.azul)).slice(0, 3);
+    return torneo;
+  }
+  // The roll is done as soon as the game asks for the steps (before entering) and the first battle uses
+  // that same one: otherwise the game recorded a provisional rival and the defeat screen named it
+  var torneoPendiente = {};
+  function torneoPara(modo) {
+    if (!torneoPendiente[modo]) torneoPendiente[modo] = sortearTorneo(modo);
+    return torneoPendiente[modo];
+  }
+  function acomodarRun(run) {
+    if (esTorneo(run.modo)) return;
+    // Last Stand (mode 8) has its own ladder: pair + leader, not the usual 3
+    var tabla = run.modo === 8 && window.__PR_ULTIMA ? window.__PR_ULTIMA.porEtapa : POR_ETAPA;
+    while (tabla[run.etapa] && run.paso >= tabla[run.etapa].length && tabla[run.etapa + 1]) {
+      run.paso -= tabla[run.etapa].length;
+      run.etapa++;
+    }
+  }
+
+  var POOL_STARTERS = ["bulbasaur","charmander","squirtle","pikachu","pidgey","nidoran-f","machop","abra","geodude","gastly","sandshrew","eevee"];
+  var TOPES = [14,21,26,31,37,42,47,50,54,56,58,60,63];
+  var NIVELES_HUECO = [1,1,10,16];
+  // Cap of Pokémon in the team: 2 at the start and one more every 2 badges (2nd, 4th, 6th, 8th)
+  var EQUIPO = { inicial: 2, medallasPorLugar: 2, maximo: 6 };
+  // Route battles that pay gold per day (client: combatesQuePaganPorDia in resumenDeFin-*.js)
+  var PAGOS_POR_DIA = 100;
+  var POOLS_SAFARI = [[16,19,21,10,13,29,32,25,56,39,23,27],[41,74,46,35,138,140],[1,4,43,69,63,48,52,132],[7,50,96,54,60,118,129,98],[58,37,66,92,104,133,81,100],[111,102,84,79,147,72,116,88,109,115,123,127,128,113,83,95,108,114,143],[86,90,120,131,106,107,122,124,137],[77,125,126,142]];
+  // Ditto appears from 2 badges (before, with 7): it is needed for the daycare
+  // pesoFaltante: those you do not have come out a bit more (x1.5), to recover the ones you traded away
+  var SAFARI = { costoPorTirada: 1, tasaIntermedia: 0.1, medallasParaIntermedias: 2, oroPorRepetido: 20, nivelMinimo: 5, pesoFaltante: 1.5 };
+  function sacarDelSafari(fuente, tenidos) {
+    var pesos = fuente.map(function (d) { return tenidos[d] ? 1 : SAFARI.pesoFaltante; });
+    var r = Math.random() * pesos.reduce(function (s, x) { return s + x; }, 0);
+    for (var i = 0; i < fuente.length - 1 && r >= pesos[i]; i++) r -= pesos[i];
+    return fuente[i];
+  }
+  var ULTIMO_DE_KANTO = 151;
+  // With all 151 of Kanto in the Pokédex, the Safari adds the legendaries and MissingNo. (#1000, shown as #000 and
+  // counted by the game as Kanto: assets/regiones-*.js), after Ditto
+  var SAFARI_COMPLETO = [144, 145, 146, 150, 151, 1000];
+  // Training: the rival can be any Kanto species except the legendaries
+  // (MissingNo. neither: it is #1000)
+  var NO_ENTRENAN = { 144: true, 145: true, 146: true, 150: true, 151: true };
+  // Route battles: types of each trainer class (legendaries do not come out either)
+  var TIPOS_DE_RUTA = {
+    camper: ["bug", "ground"],
+    hiker: ["rock", "ground", "fighting"],
+    swimmer: ["water", "fighting", "ice"],
+    picnicker: ["water", "flying"],
+    sailor: ["water", "electric"],
+    rocker: ["electric", "dragon", "steel"],
+    beauty: ["grass", "normal"],
+    lass: ["grass", "fairy"],
+    juggler: ["psychic", "poison"],
+    tamer: ["poison", "fighting", "bug"],
+    psychic: ["ghost", "psychic", "dark"],
+    channeler: ["ghost", "psychic", "fairy"],
+    supernerd: ["fire", "electric", "water"],
+    burglar: ["fire", "ghost", "normal"],
+    rocketgrunt: ["poison", "flying"],
+    teamrocket: ["poison", "normal"],
+  };
+  // Route trainers added later, one per badge (stage). They are NOT gym trainers: they are not in ENTRENADORES nor in
+  // ORDEN_KANTO, so no gym, tournament, event or Last Stand uses them. They only come out in route battles (once their
+  // stage is open, and they stay) and as title-defense challengers. tipos: null = Pokémon of any type.
+  // Oak is not here: he is only the rival of the tutorial fight and a trainer to pick in network battles.
+  var RUTA_NUEVOS = {
+    bugcatcher: { etapa: 1, tipos: ["bug"], habilidad: 1, personalidad: "balanceado" },
+    fisherman: { etapa: 2, tipos: ["water"], habilidad: 1.5, personalidad: "balanceado" },
+    engineer: { etapa: 3, tipos: ["electric"], habilidad: 2, personalidad: "balanceado" },
+    birdkeeper: { etapa: 4, tipos: ["flying"], habilidad: 3, personalidad: "balanceado" },
+    scientist: { etapa: 5, tipos: ["poison"], habilidad: 3.5, personalidad: "balanceado" },
+    gentleman: { etapa: 6, tipos: ["psychic", "ghost"], habilidad: 3.833, personalidad: "balanceado" },
+    pokemaniac: { etapa: 7, tipos: ["fire"], habilidad: 4.25, personalidad: "balanceado" },
+    biker: { etapa: 8, tipos: ["rock", "ground"], habilidad: 4.75, personalidad: "balanceado" },
+    youngster: { etapa: 9, tipos: null, habilidad: 5, personalidad: "balanceado" }
+  };
+  // AI skill and personality of a route or defense trainer (the gym ones or the added ones)
+  function metaRuta(id) { return ENTRENADORES[id] || RUTA_NUEVOS[id] || {}; }
+  // Weight of each evolutionary stage [base, 2nd, 3rd or no evolution] according to badges: with 0 a
+  // stage does not come out; pre-evolutions keep coming out, but less and less
+  var PESOS_DE_RUTA = [
+    { desde: 0, pesos: [1, 0, 0] },
+    { desde: 3, pesos: [1, 2, 0] },
+    { desde: 6, pesos: [1, 2, 3] },
+    { desde: 8, pesos: [1, 3, 5] },
+  ];
+  // Chance that each route Pokémon carries an item and, separately, a berry
+  var OBJETOS_DE_RUTA = { chance: 0.15 };
+  // Route battle against two trainers. Only once the team reaches 4 (4th badge).
+  // 5% with 4, 10% with 5, 15% with 6, and 20% if champion. Title defense does not enter here.
+  var DOBLE_RUTA = { desde: 4, con4: 0.05, con5: 0.10, con6: 0.15, campeon: 0.20 };
+  // The other trainer of the same stretch. Camper with Hiker, Swimmer with Picnicker, and so on.
+  var COMPANERO_DE_RUTA = {
+    camper: "hiker", hiker: "camper",
+    swimmer: "picnicker", picnicker: "swimmer",
+    sailor: "rocker", rocker: "sailor",
+    beauty: "lass", lass: "beauty",
+    juggler: "tamer", tamer: "juggler",
+    psychic: "channeler", channeler: "psychic",
+    supernerd: "burglar", burglar: "supernerd",
+    rocketgrunt: "teamrocket", teamrocket: "rocketgrunt",
+  };
+  function chanceDobleRuta(progreso) {
+    if (campeonVigente(progreso)) return DOBLE_RUTA.campeon;
+    var n = topeEquipo(progreso);
+    if (n >= 6) return DOBLE_RUTA.con6;
+    if (n === 5) return DOBLE_RUTA.con5;
+    if (n === 4) return DOBLE_RUTA.con4;
+    return 0;
+  }
+  var RIVAL_POR_DEFECTO = [25, 143, 94];
+  var IAS_ENTRENAMIENTO = ["ninguna", "moverse", "atacar"];
+  var OPONENTES_ENTRENAMIENTO = ["individual", "doble"];
+  // The 12 arenas taken from the online (servidor/arenas-nuevas.js) are normal arenas: they go in the training selector,
+  // in the random rolls (champion route, tournament, title defense, "azar") and in the online selector (front-end).
+  var MAPAS_NUEVOS = (window.__PR_ARENAS_NUEVAS && window.__PR_ARENAS_NUEVAS.ids) ? window.__PR_ARENAS_NUEVAS.ids.slice() : [];
+  var MAPAS_ENTRENAMIENTO = ["estadio", "roca", "agua", "electrica", "planta", "veneno", "psiquica", "fuego", "tierra", "hielo", "dojo", "cementerio", "nido"].concat(MAPAS_NUEVOS, ["azar"]);
+  var VIDA_SIN_DANO = 1000;
+  var RECOMPENSA = {
+    oro: { perdido: 5, ganado: 45, factorLider: 2 },
+    boletos: { primeraVictoria: 1, lider: 2, elite: 3, campeon: 5, llegarAlLider: 3 },
+    caramelosPorMedalla: 5,
+    ruta: { oroGanado: 25, oroPerdido: 10, boletosGanado: 2, boletosPerdido: 1 },
+  };
+  // Defend your title: after beating Blue (stage 13), FIGHT becomes defending the title
+  // against a random challenger (common trainers) with any Pokémon, legendaries
+  // included, with more weight on the final evolution. Losing the defense leaves the title vacant
+  // until beating Blue again.
+  var DEFENSA = {
+    retadores: ["camper", "hiker", "swimmer", "picnicker", "sailor", "rocker", "beauty", "lass", "juggler",
+      "tamer", "psychic", "channeler", "supernerd", "burglar", "rocketgrunt", "teamrocket",
+      "bugcatcher", "fisherman", "engineer", "birdkeeper", "scientist", "gentleman", "pokemaniac", "biker", "youngster"],
+    pesos: [1, 3, 6],
+    chanceMega: 0.5,
+    chanceObjeto: 0.5,
+    factorOro: 2,
+    habilidad: 6,
+    bitCampeon: 1 << 12,
+  };
+  function campeonVigente(progreso) {
+    return !!progreso && !!(progreso.medallas & DEFENSA.bitCampeon) && !progreso.tituloPerdido;
+  }
+  // Story events (datos-eventos.js): the one for your badges locks the next gym
+  // until all its missions are won. A won mission can be replayed without a prize.
+  var EVENTOS = (window.__PR_EVENTOS_DATOS && window.__PR_EVENTOS_DATOS.eventos) || [];
+  var BOLETOS_EVENTO = (window.__PR_EVENTOS_DATOS && window.__PR_EVENTOS_DATOS.boletos) || 5;
+  function misionesHechas(estado) {
+    if (!estado.eventos) estado.eventos = { hechas: [] };
+    return estado.eventos.hechas;
+  }
+  function eventoPendiente(estado) {
+    if (!estado || !estado.progreso || estado.run) return null;
+    var m = medallasDe(estado.progreso), hechas = misionesHechas(estado);
+    for (var i = 0; i < EVENTOS.length; i++) {
+      var ev = EVENTOS[i];
+      if (ev.medallas !== m) continue;
+      if (ev.misiones.some(function (mi) { return hechas.indexOf(mi.id) === -1; })) return ev;
+    }
+    return null;
+  }
+  function buscarMision(id) {
+    for (var i = 0; i < EVENTOS.length; i++) {
+      for (var j = 0; j < EVENTOS[i].misiones.length; j++) {
+        if (EVENTOS[i].misiones[j].id === id) return { evento: EVENTOS[i], mision: EVENTOS[i].misiones[j] };
+      }
+    }
+    return null;
+  }
+  var LEGENDARIOS = {
+    articuno: { dex: 144, nombre: "Articuno", mapa: "hielo", nivel: 50, movimientos: ["ice-beam", "hurricane", "roost", "agility"], pasiva: "pressure" },
+    zapdos: { dex: 145, nombre: "Zapdos", mapa: "electrica", nivel: 50, movimientos: ["thunderbolt", "drill-peck", "thunder-wave", "roost"], pasiva: "pressure" },
+    moltres: { dex: 146, nombre: "Moltres", mapa: "fuego", nivel: 50, movimientos: ["fire-blast", "sky-attack", "will-o-wisp", "roost"], pasiva: "pressure" },
+    mewtwo: { dex: 150, nombre: "Mewtwo", mapa: "psiquica", nivel: 70, movimientos: ["psychic", "shadow-ball", "aura-sphere", "recover"], pasiva: "pressure" },
+    mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "ancient-power", "teleport", "calm-mind"], pasiva: "synchronize" },
+  };
+  var TIPOS = ["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
+  // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
+  var MISIONES = {};
+  var ORDEN_MISIONES = [];
+  ((window.__PR_MISIONES && window.__PR_MISIONES.lista) || []).forEach(function (d) {
+    MISIONES[d.id] = d;
+    ORDEN_MISIONES.push(d.id);
+  });
+  // Market catalog (same as assets/catalogo-*.js): id -> class, base price, badges required
+  var OBJETOS = {};
+  var MEGAPIEDRA_DE = {};
+  (function () {
+    function agregar(desde, hasta, clase, precio, medallas) {
+      for (var id = desde; id <= hasta; id++) OBJETOS[id] = { clase: clase, precio: precio, desde: medallas };
+    }
+    agregar(1, 2, "baya", 60, 0);
+    agregar(3, 3, "baya", 80, 0);
+    agregar(4, 20, "baya", 50, 0);
+    agregar(21, 21, "baya", 50, 0);
+    agregar(22, 22, "baya", 70, 0);
+    agregar(23, 23, "baya", 70, 0);
+    agregar(24, 24, "baya", 50, 0);
+    agregar(25, 26, "baya", 70, 0);
+    // Berries: cap 99 (the rest of the items stay at MAX_POR_OBJETO = 20, exclusives/megas at 1)
+    Object.keys(OBJETOS).forEach(function (id) {
+      if (OBJETOS[id].clase === "baya") OBJETOS[id].max = 99;
+    });
+    agregar(40, 40, "equipable", 200, 1);
+    agregar(41, 42, "equipable", 250, 2);
+    agregar(43, 43, "equipable", 300, 2);
+    agregar(44, 44, "equipable", 300, 3);
+    agregar(45, 45, "equipable", 350, 5);
+    agregar(46, 46, "equipable", 350, 6);
+    agregar(47, 47, "equipable", 450, 7);
+    agregar(50, 66, "equipable", 250, 4);
+    agregar(67, 67, "equipable", 250, 4);
+    // King's Rock (equippable; the evolution one is 89), Scope Lens, Wide Lens, Shell Bell,
+    // Weakness Policy and the three "Choice" items
+    agregar(48, 49, "equipable", 300, 3);
+    agregar(69, 69, "equipable", 300, 3);
+    agregar(68, 68, "equipable", 350, 5);
+    agregar(70, 70, "equipable", 350, 5);
+    agregar(71, 73, "equipable", 450, 7);
+    // Species exclusives (Bone / Ball / Leek / Lucky Punch / Ditto powders): stock 1, fixed price
+    agregar(118, 123, "equipable", 500, 4);
+    for (var ex = 118; ex <= 123; ex++) {
+      OBJETOS[ex].exclusivo = true;
+      OBJETOS[ex].max = 1;
+    }
+    agregar(80, 83, "evolucion", 400, 4);
+    agregar(84, 84, "evolucion", 400, 2);
+    agregar(85, 85, "evolucion", 400, 4);
+    agregar(86, 98, "evolucion", 400, 4);
+    agregar(99, 99, "pocion", 25, 0);
+    agregar(100, 100, "pocion", 50, 0);
+    agregar(101, 101, "pocion", 75, 0);
+    agregar(102, 102, "pocion", 100, 0);
+    // Mega stones: stock 1, fixed price 1000, after winning the League (megas.js)
+    agregar(103, 117, "equipable", 1000, 13);
+    agregar(126, 133, "equipable", 1000, 13);
+    for (var mp = 103; mp <= 117; mp++) { OBJETOS[mp].mega = true; OBJETOS[mp].max = 1; }
+    for (var mp2 = 126; mp2 <= 133; mp2++) { OBJETOS[mp2].mega = true; OBJETOS[mp2].max = 1; }
+    // Dynamax Band (134) + Astral Tera Shard (135) + Tera Orb (136): stock 1, fixed price
+    agregar(134, 136, "equipable", 2000, 13);
+    OBJETOS[134].exclusivo = true; OBJETOS[134].max = 1;
+    OBJETOS[135].exclusivo = true; OBJETOS[135].max = 1;
+    OBJETOS[136].exclusivo = true; OBJETOS[136].max = 1;
+    // Mega stone -> species (118-120 are exclusives; the new ones go in 126-133)
+    MEGAPIEDRA_DE = {
+      103: 3, 104: 6, 105: 6, 106: 9, 107: 15, 108: 18, 109: 65, 110: 80, 111: 94, 112: 115,
+      113: 127, 114: 130, 115: 142, 116: 150, 117: 150,
+      126: 208, 127: 212, 128: 26, 129: 26, 130: 36, 131: 71, 132: 121, 133: 149
+    };
+  })();
+  // Fixed ids of Dynamax / Tera (catalog)
+  var ID_BANDA_DINAMAX = 134;
+  var ID_TERALITO = 135; // first type (teraNatural)
+  var ID_ORBE_TERA = 136; // second type (teraAstral)
+  // Mega stones of a species (only the Kanto one: regional forms do not mega evolve)
+  function piedrasDeMega(dex) {
+    return Object.keys(MEGAPIEDRA_DE).filter(function (id) { return MEGAPIEDRA_DE[id] === dex; });
+  }
+  function esMegapiedra(id) {
+    return !!(id && OBJETOS[id] && OBJETOS[id].mega);
+  }
+  var PASO_PRECIO = { baya: { paso: 0.1, tope: 1.5 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
+  // Potions: how much of the lost HP they heal (in %), between gym battles
+  var CURA_POCION = { 99: 25, 100: 50, 101: 75, 102: 100 };
+  var MAX_POR_OBJETO = 20;
+  var MAX_POR_BAYA = 99;
+  function topeInventario(id) {
+    var o = OBJETOS[id];
+    if (o && o.max != null) return o.max;
+    return o && o.clase === "baya" ? MAX_POR_BAYA : MAX_POR_OBJETO;
+  }
+  var PRECIO_SHINY = 1000;
+  var PRECIO_BOLETO = 150;
+  var PIEDRA_DE = { 80: "fuego", 81: "agua", 82: "trueno", 83: "hoja", 84: "luna", 86: "sol", 87: "alba", 88: "hielo", 89: "rey", 90: "metal", 91: "escama", 92: "mejora", 93: "cascabel", 94: "protector", 95: "electrizador", 96: "magmatizador", 97: "disco", 98: "negro" };
+  var ID_CABLE = 85;
+  function precioObjeto(id, compras) {
+    var o = OBJETOS[id];
+    // Stock 1 (species exclusives + Tera…): fixed price, it does not rise with purchases
+    if (o.max === 1) return o.precio;
+    var p = PASO_PRECIO[o.clase];
+    return Math.round(o.precio * Math.min(p.tope, 1 + p.paso * Math.max(0, compras)) / 5) * 5;
+  }
+
+  // Game clock (index-*.js, Hb): the day starts at 9 UTC and the week is floor((day + 3) / 7)
+  var BASE_RELOJ = Date.UTC(2026, 0, 1, 9);
+
+  function diaActual() { return Math.max(0, Math.floor((Date.now() - BASE_RELOJ) / 864e5)); }
+  function semanaDe(dia) { return Math.floor((dia + 3) / 7); }
+  function tipoDelDia(dia) { return TIPOS[dia % TIPOS.length]; }
+  function renuevaEn() {
+    var t = Math.max(0, Date.now() - BASE_RELOJ);
+    var d = Math.floor(t / 864e5);
+    return Math.ceil(((d + 1) * 864e5 - t) / 1e3);
+  }
+  // Ditto only learns Transform and Tackle (the Pokédex shows 4, index fO). Those from
+  // older profiles had Charm, Sweet Kiss and Substitute: they are changed on load.
+  function movsDitto() {
+    return ["transform", "tackle"].filter(function (m) { return MOV_ID[m]; });
+  }
+  function arreglarDittos(coleccion) {
+    var ids = movsDitto().map(function (m) { return MOV_ID[m]; });
+    var cambio = false;
+    (coleccion || []).forEach(function (m) {
+      if (!m || m.dex !== 132 || !Array.isArray(m.movimientos)) return;
+      if (m.movimientos.length && m.movimientos.every(function (id) { return ids.indexOf(id) !== -1; })) return;
+      m.movimientos = ids.slice();
+      cambio = true;
+    });
+    return cambio;
+  }
+
+  function huecosAbiertos(nivel) {
+    var n = 0;
+    for (var i = 0; i < NIVELES_HUECO.length; i++) if (NIVELES_HUECO[i] <= nivel) n++;
+    return Math.min(4, n);
+  }
+  function medallasDe(progreso) {
+    var n = 0, m = progreso ? progreso.medallas : 0;
+    while (n < 13 && (m & (1 << n))) n++;
+    return n;
+  }
+  // Evolutionary stage: 1 base, 2 second, 3 third. Species with no evolution (Snorlax, Lapras,
+  // Ditto...) count as 3 because of their power level. Kanto only: Johto pre-evolutions
+  // (Pichu, Elekid...) do not count
+  var DE_QUIEN_EVOLUCIONA = {};
+  var EVOLUCIONAN = {};
+  for (var de in EVOLUCIONA) {
+    if (Number(de) > ULTIMO_DE_KANTO) continue;
+    EVOLUCIONA[de].forEach(function (ev) {
+      if (ev.a > ULTIMO_DE_KANTO) return;
+      DE_QUIEN_EVOLUCIONA[ev.a] = Number(de);
+      EVOLUCIONAN[de] = true;
+    });
+  }
+  // Evolutions from other regions of Kanto Pokémon (Steelix, Magnezone, Sylveon...): they enter
+  // route and defense rivals. Their stage comes from the pre-evolution, so the weight of
+  // the Kanto ones does not change (Onix still counts as 3). Babies only come from the daycare
+  var EVOLUCIONES_EXTRA = ((window.__PR_MISIONES && window.__PR_MISIONES.especies.evolucionesNuevas) || []).slice();
+  var PREVIA_EXTRA = {};
+  for (var dd in EVOLUCIONA) EVOLUCIONA[dd].forEach(function (ev) {
+    if (EVOLUCIONES_EXTRA.indexOf(ev.a) !== -1) PREVIA_EXTRA[ev.a] = Number(dd);
+  });
+  function especiesDeRival() {
+    var lista = [];
+    for (var d = 1; d <= ULTIMO_DE_KANTO; d++) lista.push(d);
+    return lista.concat(EVOLUCIONES_EXTRA);
+  }
+  // Minimum level at which a rival can have that species: its evolution's (Magneton 30) or,
+  // if it evolves by stone or trade, 10 more than the previous stage with a floor of 20 (Raichu 20,
+  // Gengar 35, Magnezone 40). This way a level-7 Magneton does not appear. Applies to regional forms.
+  // Babies (Pichu, Elekid…) do not count as a previous stage: Pikachu and Electabuzz are base in Kanto
+  var BEBES_RIVAL = (window.__PR_MISIONES && window.__PR_MISIONES.especies.bebes) || [];
+  var PREVIA_DE = {};
+  for (var pd in EVOLUCIONA) EVOLUCIONA[pd].forEach(function (ev) {
+    if (BEBES_RIVAL.indexOf(Number(pd)) !== -1) return;
+    if (PREVIA_DE[ev.a] === undefined) PREVIA_DE[ev.a] = { de: Number(pd), nivel: ev.nivel };
+  });
+  var NIVEL_MIN_ESPECIE = {};
+  function nivelMinimoDeEspecie(dex, profundidad) {
+    if (NIVEL_MIN_ESPECIE[dex] !== undefined) return NIVEL_MIN_ESPECIE[dex];
+    var p = PREVIA_DE[dex];
+    var n = 1;
+    if (p && (profundidad || 0) < 4) {
+      var antes = nivelMinimoDeEspecie(p.de, (profundidad || 0) + 1);
+      n = p.nivel ? Math.max(p.nivel, antes) : Math.max(antes + 10, 20);
+    } else if (!p && dex > 1000 && dex < 7000) {
+      // Regional form without its own rule (Galarian Weezing): its Kanto species'
+      n = nivelMinimoDeEspecie(dex % 1000, (profundidad || 0) + 1);
+    }
+    return (NIVEL_MIN_ESPECIE[dex] = n);
+  }
+  function etapaEvolutiva(dex) {
+    // Regional forms (1xxx-6xxx): the stage of their Kanto species (Alolan Raichu = 2)
+    if (dex > 1000 && dex < 7000) return etapaEvolutiva(dex % 1000);
+    if (dex > ULTIMO_DE_KANTO) {
+      var previa = PREVIA_EXTRA[dex];
+      if (!previa || (previa > ULTIMO_DE_KANTO && !PREVIA_EXTRA[previa])) return 3;
+      return Math.min(3, etapaEvolutiva(previa) + 1);
+    }
+    if (!DE_QUIEN_EVOLUCIONA[dex] && !EVOLUCIONAN[dex]) return 3;
+    var n = 1;
+    while (DE_QUIEN_EVOLUCIONA[dex]) { dex = DE_QUIEN_EVOLUCIONA[dex]; n++; }
+    return Math.min(3, n);
+  }
+  // Item or berry that suits the Pokémon (more or less): resist berries only for types that
+  // hit it super effectively, type items only for the types of its attacks, Band or Specs depending on
+  // whether it hits physical or special, Mineral if it still evolves, Choice only with a single attack.
+  // General ones always come out, with less weight. medallas: only the already unlocked ones (null, all).
+  var TIPOS_ORDEN = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground",
+    "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+  var DE_CRITICO = { slash: 1, "night-slash": 1, "stone-edge": 1, "cross-chop": 1, crabhammer: 1, "karate-chop": 1,
+    "razor-leaf": 1, "leaf-blade": 1, "air-cutter": 1, "psycho-cut": 1, "shadow-claw": 1, "cross-poison": 1,
+    "drill-run": 1, "aeroblast": 1, "sky-attack": 1, "poison-tail": 1, "blaze-kick": 1, "spacial-rend": 1 };
+  function objetoAcorde(manifest, clase, dex, key, movimientos, medallas) {
+    var p = key && manifest && manifest.pokemon[key];
+    var fichas = (manifest && manifest.movimientos) || {};
+    var ef = (manifest && manifest.efectividad) || {};
+    var tipos = (p && p.tipos) || [];
+    var movs = (movimientos || []).map(function (m) { return fichas[m] || {}; });
+    var danos = movs.filter(function (f) { return f.clase !== "estado" && f.poder > 0; });
+    var fis = danos.filter(function (f) { return f.clase === "fisico"; }).length;
+    var esp = danos.length - fis;
+    var pesos = {};
+    function sumar(id, peso) {
+      var o = OBJETOS[id];
+      if (!o || o.clase !== clase || o.mega || o.exclusivo || !(peso > 0)) return;
+      if (medallas != null && (o.desde || 0) > medallas) return;
+      pesos[id] = (pesos[id] || 0) + peso;
+    }
+    function contra(t) {
+      var x = 1;
+      tipos.forEach(function (d) { x *= ((ef[t] || {})[d] != null ? ef[t][d] : 1); });
+      return x;
+    }
+    if (clase === "baya") {
+      for (var i = 1; i < TIPOS_ORDEN.length; i++) {
+        var x = contra(TIPOS_ORDEN[i]);
+        if (x > 1) sumar(3 + i, x >= 4 ? 8 : 4);
+      }
+      if (contra("normal") > 0) sumar(24, 0.6);
+      sumar(1, 2); sumar(21, 1); sumar(2, 1.5);
+      sumar(3, danos.length >= 2 ? 1.5 : 0.5);
+      sumar(22, 1); sumar(23, danos.length >= 2 ? 1 : 0.5);
+      sumar(25, 1); sumar(26, 1);
+    } else {
+      danos.forEach(function (f) {
+        var t = TIPOS_ORDEN.indexOf(f.tipo);
+        if (t >= 0) sumar(50 + t, tipos.indexOf(f.tipo) !== -1 ? 3 : 1.5);
+      });
+      if (fis >= 2 && fis >= esp) sumar(41, 3);
+      if (esp >= 2 && esp >= fis) sumar(42, 3);
+      if (danos.length >= 2) { sumar(46, 1.5); sumar(47, 2); }
+      if ((EVOLUCIONA[dex] || []).length) sumar(40, 5);
+      if ((movimientos || []).some(function (m) { return DE_CRITICO[m]; })) sumar(49, 2);
+      if (fis >= 1) sumar(68, 1.5);
+      if ((movimientos || []).length === 1) {
+        sumar(71, 2);
+        if (fis) sumar(72, 3);
+        if (esp) sumar(73, 3);
+      }
+      sumar(43, 2); sumar(45, 1.5); sumar(44, 1.5); sumar(48, 1); sumar(69, 1); sumar(70, 1);
+    }
+    var ids = Object.keys(pesos);
+    if (!ids.length) return null;
+    var total = ids.reduce(function (s, id) { return s + pesos[id]; }, 0);
+    var r = Math.random() * total;
+    for (var k = 0; k < ids.length; k++) {
+      r -= pesos[ids[k]];
+      if (r <= 0) return Number(ids[k]);
+    }
+    return Number(ids[ids.length - 1]);
+  }
+  // Species-exclusive item (Light Ball, Thick Club, Leek): like the mega stone,
+  // half of the time it carries it instead of the one it got. medallas: null in the defense
+  var EXCLUSIVO_DE = { 25: 119, 104: 118, 105: 118, 1105: 118, 83: 120, 2083: 120, 865: 120, 113: 121, 132: [122, 123] };
+  function conExclusivo(m, dex, medallas) {
+    var id = EXCLUSIVO_DE[dex];
+    if (Array.isArray(id)) id = id[(Math.random() * id.length) | 0];
+    var o = id && OBJETOS[id];
+    if (!o || (medallas != null && (o.desde || 0) > medallas)) return;
+    if (Math.random() < DEFENSA.chanceMega) m.equipable = id;
+  }
+  function azarDeClase(clase) {
+    var ids = Object.keys(OBJETOS).filter(function (id) { return OBJETOS[id].clase === clase && !OBJETOS[id].mega && !OBJETOS[id].exclusivo; });
+    return ids.length ? Number(ids[(Math.random() * ids.length) | 0]) : null;
+  }
+  // Floor / stands of the background of the screens that follow the battle (fondo-arena.js)
+  // publico: false = empty stands (route, training, events, legendaries)
+  function fondoDePantalla(como, valor, publico) {
+    if (!window.__PR_FONDO) return;
+    if (publico !== undefined) window.__PR_FONDO.publico(publico);
+    window.__PR_FONDO[como](valor);
+  }
+  function topeActual(progreso) { return TOPES[medallasDe(progreso)] || 100; }
+  function topeEquipo(progreso) {
+    return Math.min(EQUIPO.maximo, EQUIPO.inicial + Math.floor(medallasDe(progreso) / EQUIPO.medallasPorLugar));
+  }
+  // How many a trainer brings out. The roster in datos is not touched: only those that come out are trimmed
+  // (the first N). Leaders (last of their stage): your cap, +1 on even stages (Misty, Erika,
+  // Sabrina, Giovanni) and 6 from the league on. Gym trainers: never more than your cap (they have
+  // 3 on purpose for post-league modes; without badges they cannot get a numerical advantage on you).
+  function cuantosSaca(id, progreso) {
+    var t = ENTRENADORES[id];
+    if (!t) return 0;
+    var etapa = POR_ETAPA[t.etapa] || [];
+    var total = t.equipo.length;
+    var tope = topeEquipo(progreso);
+    if (etapa[etapa.length - 1] !== id) return Math.min(total, tope);
+    if (t.etapa > 8) return Math.min(total, EQUIPO.maximo);
+    return Math.min(total, tope + (t.etapa % 2 === 0 ? 1 : 0));
+  }
+  function azarId(largo) {
+    var abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    var bytes = new Uint8Array(largo);
+    crypto.getRandomValues(bytes);
+    var s = "";
+    for (var i = 0; i < largo; i++) s += abc[bytes[i] % 64];
+    return s;
+  }
+  function codigoDe(nombre) {
+    var abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    var h = 2166136261;
+    for (var i = 0; i < nombre.length; i++) { h ^= nombre.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var s = "";
+    for (var j = 0; j < 8; j++) { s += abc[h % abc.length]; h = Math.imul(h ^ (h >>> 5), 16777619) >>> 0; }
+    return s;
+  }
+  function tokenDe(nombre) {
+    var payload = btoa(JSON.stringify({ sub: nombre })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return "e30." + payload + ".local";
+  }
+
+  // ---------- Profile state (the "server") ----------
+
+  var CLAVE_HARDCORE = "pr.hardcore";
+
+  function estadoInicial(apodo, hardcore) {
+    return {
+      v: 1,
+      apodo: apodo,
+      hardcore: !!hardcore,
+      marcas: [],
+      progreso: null,
+      coleccion: [],
+      equipos: null,
+      misEquipos: null,
+      inventario: [],
+      combates: 0,
+      evoluciones: 0,
+      legendarios: {},
+      market: { boleto: 0, caramelo: 0, objetos: {} },
+      dia: diaActual(),
+      combatesHoy: 0,
+      hoy: { ganadas: 0, superEficaces: 0, tipo: 0 },
+      semana: semanaDe(diaActual()),
+      semanales: { lider: 0 },
+      reclamadasDiarias: [],
+      reclamadasSemanales: [],
+      reclamadas: [],
+      // Accumulated mission counters (datos-misiones.js)
+      stats: { victorias: 0, eficaces: 0, liderSinEvolucionar: 0, tiradas: 0, intercambios: 0, crianzas: 0 },
+    };
+  }
+
+  function ServidorLocal(nombre) {
+    this.nombre = nombre;
+    this.clave = PREFIJO + nombre + ":" + CLAVE_SERVIDOR;
+    this.estado = this.cargar();
+    // Each team gets its own set (attacks + items) for each Pokémon: a copy of the one it has now
+    // Passives (pasivas.js): Pokémon from older profiles get a random one
+    if (window.__PR_PASIVAS && window.__PR_PASIVAS.completarTodos(this.estado.coleccion)) this.guardar();
+    // (after the passives, so the sets also copy them) and the active team's set is loaded
+    // (saved always: it may have created sets / rolled Unowns that must not change on the next load)
+    if (this.estado.progreso) { activarEquipo(this.estado); this.guardar(); }
+    var rivalEntreno = this.estado.entrenamiento && this.estado.entrenamiento.rival;
+    if (arreglarDittos(this.estado.coleccion) | arreglarDittos(rivalEntreno && rivalEntreno.coleccion)) this.guardar();
+    this.arranques = {};
+    this.manifest = null;
+    this.cargandoManifest = null;
+  }
+
+  ServidorLocal.prototype.cargar = function () {
+    try {
+      var crudo = g0.call(real, this.clave);
+      var e = crudo ? this.leer(crudo) : null;
+      if (e) {
+        // The encounter in progress (gym or League) is kept when closing the game: it is only cut on
+        // losing or abandoning a battle (cerrarPelea / historiaAbandono)
+        this.crudo = crudo;
+        // Hardcore: immutable flag (separate key on creation + copy in the save)
+        if (!e.hardcore) {
+          try {
+            if (g0.call(real, PREFIJO + this.nombre + ":" + CLAVE_HARDCORE) === "1") e.hardcore = true;
+          } catch (err) { /* no storage */ }
+        }
+        return e;
+      }
+    } catch (e) { /* corrupt: it is recreated */ }
+    var hc = false;
+    try { hc = g0.call(real, PREFIJO + this.nombre + ":" + CLAVE_HARDCORE) === "1"; } catch (err) { /* no storage */ }
+    return estadoInicial(this.nombre, hc);
+  };
+
+  ServidorLocal.prototype.leer = function (crudo) {
+    var e = JSON.parse(crudo);
+    if (!e || e.v !== 1) return null;
+    if (!e.market) e.market = { boleto: 0, caramelo: 0 };
+    if (!e.market.objetos) e.market.objetos = {};
+    if (!Array.isArray(e.inventario)) e.inventario = [];
+    // Mission counters (older profiles did not have them)
+    if (!e.hoy) e.hoy = { ganadas: 0, superEficaces: 0, tipo: 0 };
+    if (!e.semanales) e.semanales = { lider: 0 };
+    if (!e.stats) e.stats = {};
+    ["victorias", "eficaces", "liderSinEvolucionar", "tiradas", "intercambios", "crianzas", "pociones", "evolucionesForma",
+      "cosechas", "ganarForma", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
+      "combatesMulti", "victoriasMulti", "combatesRed", "victoriasRed",
+      "repeticiones", "dinamaxUsos", "teraUsos"].forEach(function (k) {
+      if (typeof e.stats[k] !== "number") e.stats[k] = 0;
+    });
+    // The League with the title lost: without ligaPaso it starts from Lorelei. A League encounter
+    // saved beyond Lorelei (run.etapa 10 to 13) is released and becomes ligaPaso
+    if (e.progreso && e.progreso.tituloPerdido && typeof e.progreso.ligaPaso !== "number") e.progreso.ligaPaso = 0;
+    if (e.run && e.run.modo) acomodarRun(e.run);
+    if (e.run && !e.run.modo && e.run.etapa >= 10 && e.run.etapa <= 13) {
+      if (e.progreso) e.progreso.ligaPaso = e.run.etapa - 9;
+      e.run = null;
+    }
+    // Pokédex: list of species that were ever in your collection (noted on saving and
+    // never erased). Older games did not have it: it is built once from what could be
+    // deduced (the collection, the earlier stages of those that evolved, without babies, and the
+    // Kanto species of each regional form, which came from handing it over in the trade)
+    if (!Array.isArray(e.pokedex)) {
+      var dex = {};
+      var bebesL = (window.__PR_MISIONES && window.__PR_MISIONES.especies.bebes) || [];
+      var esF = function (x) { return x > 1000 && x < 7000; };
+      (e.coleccion || []).forEach(function (m) {
+        dex[m.dex] = true;
+        if (m.evoluciono) {
+          for (var p = PREVIA_DE[m.dex], i = 0; p && i < 4; p = PREVIA_DE[p.de], i++) dex[p.de] = true;
+        }
+        // Regional form: the Kanto species that was handed over (the first form of its line)
+        var d = m.dex;
+        for (var j = 0; j < 4 && PREVIA_DE[d] && esF(PREVIA_DE[d].de); j++) d = PREVIA_DE[d].de;
+        if (esF(d) && !PREVIA_DE[d]) dex[d % 1000] = true;
+      });
+      // What the previous version recorded (without babies if you never bred)
+      (e.registrados || []).forEach(function (d) {
+        if (e.stats.crianzas || bebesL.indexOf(d) === -1) dex[d] = true;
+      });
+      e.pokedex = Object.keys(dex).map(Number).sort(function (a, b) { return a - b; });
+      delete e.registrados;
+    }
+    if (!Array.isArray(e.reclamadas)) e.reclamadas = [];
+    if (e.semana === undefined) e.semana = semanaDe(e.dia || diaActual());
+    if (!Array.isArray(e.reclamadasSemanales)) {
+      // Weeklies used to be saved together with the achievements and were never renewed
+      e.reclamadasSemanales = [];
+      e.reclamadas = (e.reclamadas || []).filter(function (id) { return !MISIONES[id] || MISIONES[id].clase !== "semanal"; });
+    }
+    // Previous versions taught moves on their own when leveling up, going past the
+    // open slots: the game rejects those lists and did not save any change. They are trimmed
+    // to the slots (in the order they are seen) and without duplicates.
+    (e.coleccion || []).forEach(function (m) {
+      // MissingNo. was #999 before moving to #1000 (shown as #000)
+      if (m.dex === 999) m.dex = 1000;
+      if (!Array.isArray(m.movimientos)) return;
+      var unicos = m.movimientos.filter(function (id, i) { return m.movimientos.indexOf(id) === i; });
+      m.movimientos = unicos.slice(0, Math.max(1, huecosAbiertos(m.nivel)));
+    });
+    return e;
+  };
+
+  // If the saved profile changed outside this instance (another tab or window of the
+  // game), what was saved is adopted before touching anything: otherwise guardar() would overwrite those
+  // changes with the old in-memory copy. The battle in progress in this tab is kept.
+  ServidorLocal.prototype.refrescar = function () {
+    // When editing the training rival's team the active state is the virtual one: it is not reloaded
+    if (this.real) return false;
+    try {
+      var crudo = g0.call(real, this.clave);
+      if (!crudo || crudo === this.crudo) return false;
+      var e = this.leer(crudo);
+      if (!e) return false;
+      e.run = this.estado.run || null;
+      this.estado = e;
+      this.crudo = crudo;
+      return true;
+    } catch (err) { return false; }
+  };
+
+  ServidorLocal.prototype.guardar = function () {
+    try {
+      // When editing the training rival, what is saved is the real profile with the rival inside
+      var base = this.real || this.estado;
+      if (this.real) base.entrenamiento.rival = this.estado;
+      anotarPokedex(base);
+      // Passives: new ones come with a random one; if it evolved, they carry over by slot
+      if (window.__PR_PASIVAS) window.__PR_PASIVAS.completarTodos(base.coleccion);
+      var crudo = JSON.stringify(base);
+      s0.call(real, this.clave, crudo);
+      this.crudo = crudo;
+    } catch (e) { /* no space */ }
+  };
+
+  ServidorLocal.prototype.conManifest = function () {
+    if (this.manifest) return Promise.resolve(this.manifest);
+    if (!this.cargandoManifest) {
+      this.cargandoManifest = fetch("/sprites/manifest.json").then(function (r) { return r.json(); });
+    }
+    var self = this;
+    return this.cargandoManifest.then(function (m) {
+      self.manifest = m;
+      self.dexAKey = {};
+      for (var k in m.pokemon) self.dexAKey[m.pokemon[k].dex] = k;
+      // The starters screen shows these same moves (index KS)
+      window.__PR_MOVS_INICIALES = function (dex, key, nivel) { return self.movimientosAlNivel(dex, key, nivel); };
+      return m;
+    });
+  };
+
+  ServidorLocal.prototype.keyDe = function (dex) { return this.dexAKey[dex] || null; };
+  ServidorLocal.prototype.dexDe = function (key) {
+    var p = this.manifest.pokemon[key];
+    return p ? p.dex : 0;
+  };
+
+  // Moves a new Pokémon arrives with (starters, Safari, legendaries).
+  // Route rivals and the title defense use movimientosDeRuta. Only those it
+  // learns by level up to its level, first the ones that hit and among equals the most recent,
+  // as many as it has open slots (huecosAbiertos). If it does not reach 2 (or one that hits),
+  // it is completed with those it learns soonest after its level, never with high-level
+  // attacks (Abra lv 5: Teleport + Confusion from 10, not Shadow Ball). On leveling up they are not
+  // learned on their own: the game shows "NEW ATTACKS" and the player decides.
+  ServidorLocal.prototype.movimientosAlNivel = function (dex, key, nivel) {
+    if (dex === LAB.ditto) return movsDitto();
+    var tabla = NIVELMIN[String(dex)] || {};
+    var fichas = (this.manifest && this.manifest.movimientos) || {};
+    var pega = function (mov) { return !!(fichas[mov] && fichas[mov].poder > 0); };
+    var poder = function (mov) { return fichas[mov] ? fichas[mov].poder : 0; };
+    var huecos = Math.max(1, huecosAbiertos(nivel));
+    // Without a level table (MissingNo., which has all of Kanto's attacks): the strongest from
+    // its arena list, one per type and first those of its own type
+    var p = key && this.manifest && this.manifest.pokemon[key];
+    if (!Object.keys(tabla).length && p && (p.movimientosArena || []).length) {
+      var propios = p.tipos || [];
+      var porFuerza = p.movimientosArena.filter(function (mov) { return MOV_ID[mov] && pega(mov); }).sort(function (a, b) {
+        return ((propios.indexOf(fichas[b].tipo) !== -1) - (propios.indexOf(fichas[a].tipo) !== -1)) || (poder(b) - poder(a));
+      });
+      var vistos = {};
+      var elegidos = porFuerza.filter(function (mov) {
+        if (vistos[fichas[mov].tipo]) return false;
+        vistos[fichas[mov].tipo] = true;
+        return true;
+      }).slice(0, huecos);
+      if (elegidos.length) return elegidos;
+    }
+    var aprendidos = Object.keys(tabla).filter(function (mov) { return MOV_ID[mov] && tabla[mov] <= nivel; });
+    var lista = aprendidos.sort(function (a, b) {
+      return (pega(b) - pega(a)) || (tabla[b] - tabla[a]) || (poder(b) - poder(a));
+    }).slice(0, huecos);
+    var proximos = Object.keys(tabla)
+      .filter(function (mov) { return MOV_ID[mov] && tabla[mov] > nivel; })
+      .sort(function (a, b) { return (tabla[a] - tabla[b]) || (poder(b) - poder(a)); });
+    if (!lista.some(pega)) {
+      var golpe = proximos.filter(pega)[0];
+      if (golpe) {
+        if (lista.length >= huecos) lista.pop();
+        lista.push(golpe);
+        proximos.splice(proximos.indexOf(golpe), 1);
+      }
+    }
+    var minimo = Math.min(2, huecos);
+    while (lista.length < minimo && proximos.length) lista.push(proximos.shift());
+    // In the order they are learned (as the game shows them): defines keys 1, 2, 3, 4
+    lista.sort(function (a, b) { return tabla[a] - tabla[b]; });
+    return lista.length ? lista : (MOV_ID.tackle ? ["tackle"] : []);
+  };
+
+  // The same in ids, as they are stored in the collection
+  ServidorLocal.prototype.movimientosNuevos = function (dex, nivel) {
+    return this.movimientosAlNivel(dex, this.keyDe(dex), nivel).map(function (mov) { return MOV_ID[mov]; }).filter(Boolean);
+  };
+
+  // How many species learn each attack. An attack of few species is the personality
+  // of that Pokémon; Hyper Beam and company, which half the game learns, weigh little.
+  var CUENTA_MOV = null;
+  function cuentasDeMovimiento() {
+    if (CUENTA_MOV) return CUENTA_MOV;
+    CUENTA_MOV = {};
+    for (var d in NIVELMIN) {
+      var tabla = NIVELMIN[d];
+      for (var m in tabla) CUENTA_MOV[m] = (CUENTA_MOV[m] || 0) + 1;
+    }
+    return CUENTA_MOV;
+  }
+  // Statuses that say nothing about the Pokémon: only used if there is nothing else.
+  var RELLENO_ESTADO = {
+    growl: 1, leer: 1, "tail-whip": 1, "sand-attack": 1, "defense-curl": 1,
+    harden: 1, withdraw: 1, "string-shot": 1, "focus-energy": 1, supersonic: 1, flash: 1
+  };
+  // They do not enter as an attack of its type nor as coverage. If the Pokémon learns them,
+  // they sneak into the status roll so that they come out now and then.
+  var EXCEPCION_RUTA = { "extreme-speed": 1, "rapid-spin": 1, moonlight: 1, "mean-look": 1 };
+  // Recoil or crashes if it misses: they weigh much less (×0.05) in the rivals' roll.
+  // With ×0.2 High Jump Kick was still ~27% on Hitmonlee; this way it stays at ~8% and does not dominate the set.
+  var RIESGO_RUTA = {
+    "double-edge": 1, "brave-bird": 1, "flare-blitz": 1, "wild-charge": 1, "take-down": 1,
+    "high-jump-kick": 1, "supercell-slam": 1, "volt-tackle": 1, "jump-kick": 1, "wave-crash": 1,
+    "wood-hammer": 1,
+  };
+  // Weather / terrain / room: useful, but they must not crush the rest of the support slot
+  // (pesoFirma by level/rarity left them at ~100 %: Squirtle→Rain, Pikachu→Electric Terrain).
+  var CAMPO_ESTADO = {
+    "sunny-day": 1, "rain-dance": 1, sandstorm: 1, snowscape: 1,
+    "electric-terrain": 1, "grassy-terrain": 1, "psychic-terrain": 1,
+    mist: 1,
+    "trick-room": 1, "wonder-room": 1, "magic-room": 1, gravity: 1
+  };
+  // Shared with the passives' slot reservation when creating the actor.
+  var DEPENDE_DE = window.__PR_DEPENDENCIAS_MOVIMIENTOS;
+
+  // Attacks of a route rival. With 4 slots: two of its type (one of each if it has
+  // two), a status or defensive move, and another of a type that covers what its types do not hit.
+  // A dependent pair may take two slots. With fewer slots, coverage drops first and
+  // then the second of its type. It does not touch what a player's Pokémon learns.
+  ServidorLocal.prototype.movimientosDeRuta = function (dex, key, nivel) {
+    if (dex === LAB.ditto) return movsDitto();
+    var tabla = NIVELMIN[String(dex)] || {};
+    // Never Explosion / Self-Destruct on a drawn rival: the AI throws them and loses a Pokémon.
+    if (tabla.explosion || tabla["self-destruct"]) {
+      tabla = Object.assign({}, tabla);
+      delete tabla.explosion;
+      delete tabla["self-destruct"];
+    }
+    if (!Object.keys(tabla).length) return this.movimientosAlNivel(dex, key, nivel);
+    var fichas = (this.manifest && this.manifest.movimientos) || {};
+    var ef = (this.manifest && this.manifest.efectividad) || {};
+    var p = key && this.manifest && this.manifest.pokemon[key];
+    var tipos = (p && p.tipos) || [];
+    var huecos = Math.max(1, huecosAbiertos(nivel));
+    var cuentas = cuentasDeMovimiento();
+    function ficha(m) { return fichas[m] || {}; }
+    function tipoMovimiento(m) {
+      return m === "raging-bull" ? (window.__PR_TIPOS_FURIA_TAURINA[key] || ficha(m).tipo) : ficha(m).tipo;
+    }
+    function pega(m) { return ficha(m).poder > 0; }
+    function apoyo(m) { var f = ficha(m); return f.clase === "estado" || !(f.poder > 0); }
+    function factorCategoria(m) {
+      var stats = (p && p.stats) || {};
+      var fisico = stats.ataque, especial = stats.ataqueEspecial;
+      var clase = ficha(m).clase;
+      if (!(fisico > 0 && especial > 0) || (clase !== "fisico" && clase !== "especial")) return 1;
+      var proporcion = clase === "fisico" ? fisico / especial : especial / fisico;
+      return Math.max(0.7, Math.min(1.4, Math.sqrt(proporcion)));
+    }
+    function factorVariedad(m) {
+      var f = ficha(m);
+      return elegidos.some(function (otro) {
+        return pega(otro) && tipoMovimiento(otro) === tipoMovimiento(m) && ficha(otro).clase === f.clase;
+      }) ? 0.7 : 1;
+    }
+    function factorPotencia(m) {
+      return Math.max(0.75, Math.min(1.25, Math.sqrt(ficha(m).poder / 60)));
+    }
+    function dependenciaCumplida(m) {
+      var deps = DEPENDE_DE[m];
+      return !deps || deps.some(function (d) { return elegidos.indexOf(d) !== -1; });
+    }
+    function puedeElegir(m, antesDeApoyo) {
+      var deps = DEPENDE_DE[m];
+      if (!deps || dependenciaCumplida(m)) return true;
+      return antesDeApoyo && elegidos.length + 1 < huecos && estados.some(function (d) {
+        return deps.indexOf(d) !== -1;
+      });
+    }
+    function factorDependencia(m) {
+      return dependenciaCumplida(m) ? 1 : 0.3;
+    }
+    function pesoFirma(m) {
+      var nv = tabla[m] || 1;
+      var w = Math.pow(nv, 0.85) / Math.pow(cuentas[m] || 1, 0.3);
+      if (RIESGO_RUTA[m]) w *= 0.05;
+      w *= factorCategoria(m) * factorVariedad(m) * factorPotencia(m) * factorDependencia(m);
+      return w;
+    }
+    function azarPeso(lista, peso) {
+      peso = peso || pesoFirma;
+      var total = 0, i, r;
+      for (i = 0; i < lista.length; i++) total += peso(lista[i]);
+      if (!(total > 0)) return lista[(Math.random() * lista.length) | 0];
+      r = Math.random() * total;
+      for (i = 0; i < lista.length; i++) {
+        r -= peso(lista[i]);
+        if (r <= 0) return lista[i];
+      }
+      return lista[lista.length - 1];
+    }
+    function cubre(tipoMov) {
+      var defs = Object.keys(ef), i, t, mejor, of;
+      for (i = 0; i < defs.length; i++) {
+        mejor = 0;
+        for (t = 0; t < tipos.length; t++) {
+          var x = (ef[tipos[t]] || {})[defs[i]];
+          if (x == null) x = 1;
+          if (x > mejor) mejor = x;
+        }
+        if (mejor >= 1) continue;
+        of = (ef[tipoMov] || {})[defs[i]];
+        if ((of == null ? 1 : of) > 1) return true;
+      }
+      return false;
+    }
+    var aprendidos = Object.keys(tabla).filter(function (m) { return MOV_ID[m] && tabla[m] <= nivel && fichas[m]; });
+    var danio = aprendidos.filter(pega);
+    var estados = aprendidos.filter(apoyo);
+    var elegidos = [];
+    if (!danio.some(function (m) { return tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, true); })) {
+      var futuro = Object.keys(tabla).filter(function (m) {
+        return MOV_ID[m] && tabla[m] > nivel && fichas[m] && pega(m) &&
+          tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, true);
+      }).sort(function (a, b) { return tabla[a] - tabla[b]; })[0];
+      if (futuro) danio.push(futuro);
+    }
+    function tomar(m) {
+      if (!m || elegidos.indexOf(m) !== -1) return false;
+      elegidos.push(m);
+      var i = danio.indexOf(m); if (i !== -1) danio.splice(i, 1);
+      i = estados.indexOf(m); if (i !== -1) estados.splice(i, 1);
+      return true;
+    }
+    var stab = huecos >= 3 ? 2 : 1;
+    if (tipos.length >= 2 && stab >= 2) {
+      tipos.slice(0, 2).forEach(function (t) {
+        var pool = danio.filter(function (m) { return tipoMovimiento(m) === t && puedeElegir(m, true); });
+        if (pool.length) tomar(azarPeso(pool));
+      });
+      while (elegidos.length < stab) {
+        var rest = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, true); });
+        if (!rest.length) break;
+        tomar(azarPeso(rest));
+      }
+    } else {
+      while (elegidos.length < stab) {
+        var propios = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, true); });
+        if (!propios.length) break;
+        tomar(azarPeso(propios));
+      }
+    }
+    var excepciones = aprendidos.filter(function (m) { return EXCEPCION_RUTA[m] && elegidos.indexOf(m) === -1; });
+    if (elegidos.length < huecos && (estados.length || excepciones.length)) {
+      var pendientes = elegidos.filter(function (m) { return !dependenciaCumplida(m); });
+      var necesarios = estados.filter(function (m) {
+        return pendientes.some(function (dependiente) { return DEPENDE_DE[dependiente].indexOf(m) !== -1; });
+      });
+      var buenos = estados.filter(function (m) { return !RELLENO_ESTADO[m] && puedeElegir(m, true); });
+      // Semi-random among useful support moves: it does not lock itself to its own type if there are other good ones.
+      // If there is only one viable option (e.g. a single non-filler), the roll is still that one.
+      var disponibles = estados.filter(function (m) { return puedeElegir(m, true); });
+      var poolE = necesarios.length ? necesarios : (buenos.length ? buenos : disponibles);
+      var colados = excepciones.filter(function (m) { return poolE.indexOf(m) === -1; });
+      if (necesarios.length) colados = [];
+      // The exception group takes one in five. The rest is still the Pokémon's status.
+      function pesoEstado(m) {
+        var w, suma, i, mismoTipo;
+        if (poolE.indexOf(m) === -1) {
+          suma = 0;
+          for (i = 0; i < poolE.length; i++) suma += pesoEstado(poolE[i]);
+          return colados.length ? (suma * 0.25) / colados.length : 1;
+        }
+        // Support is also weighted by level and rarity without the latest one dominating.
+        w = Math.pow(tabla[m] || 1, 0.85) / Math.sqrt(cuentas[m] || 1);
+        if (RIESGO_RUTA[m]) w *= 0.05;
+        mismoTipo = tipos.indexOf(tipoMovimiento(m)) !== -1;
+        if (mismoTipo) w *= 2.2;
+        // Weather/terrain/room: preferable if of its type, but they do not dominate the slot.
+        if (CAMPO_ESTADO[m]) w *= mismoTipo ? 0.45 : 0.3;
+        w *= factorDependencia(m);
+        return w;
+      }
+      tomar(azarPeso(poolE.concat(colados), pesoEstado));
+      var faltaDormir = elegidos.filter(function (m) { return !dependenciaCumplida(m); });
+      if (faltaDormir.length && elegidos.length < huecos) {
+        var dormir = estados.filter(function (m) {
+          return faltaDormir.some(function (dependiente) { return DEPENDE_DE[dependiente].indexOf(m) !== -1; });
+        });
+        if (dormir.length) tomar(azarPeso(dormir, pesoEstado));
+      }
+    }
+    if (elegidos.length < huecos) {
+      var fuera = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) === -1 && puedeElegir(m, false); });
+      var queCubren = fuera.filter(function (m) { return cubre(tipoMovimiento(m)); });
+      var base = queCubren.length ? queCubren : fuera;
+      var fuertes = base.filter(function (m) { return ficha(m).poder >= 40; });
+      if (fuertes.length) base = fuertes;
+      if (base.length) {
+        tomar(azarPeso(base, function (m) {
+          return Math.sqrt(tabla[m] || 1) * factorCategoria(m) * factorVariedad(m) * factorPotencia(m) *
+            (RIESGO_RUTA[m] ? 0.05 : 1);
+        }));
+      }
+    }
+    while (elegidos.length < huecos) {
+      var mas = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, false); });
+      if (!mas.length) mas = danio.filter(function (m) { return puedeElegir(m, false); });
+      if (mas.length) { tomar(azarPeso(mas)); continue; }
+      var estado = estados.filter(function (m) { return puedeElegir(m, false); })[0];
+      if (estado && tomar(estado)) continue;
+      break;
+    }
+    // Complete with the species' moves, bringing forward the closest-level ones first.
+    while (elegidos.length < huecos) {
+      var restantes = Object.keys(tabla).filter(function (m) {
+        return MOV_ID[m] && fichas[m] && elegidos.indexOf(m) === -1;
+      });
+      if (!restantes.length) break;
+      var viables = restantes.filter(function (m) { return puedeElegir(m, false); });
+      var candidatos = viables.length ? viables : restantes;
+      var nivelProximo = Math.min.apply(null, candidatos.map(function (m) { return tabla[m]; }));
+      var proximos = candidatos.filter(function (m) { return tabla[m] === nivelProximo; });
+      tomar(azarPeso(proximos, function (m) { return RIESGO_RUTA[m] ? 0.05 : 1; }));
+    }
+    if (!elegidos.length) return this.movimientosAlNivel(dex, key, nivel);
+    elegidos.sort(function (a, b) { return (tabla[a] || 0) - (tabla[b] || 0); });
+    return elegidos;
+  };
+
+  // Pokédex = everything that was ever in your collection (estado.pokedex, noted on saving)
+  // plus what is there now. What you have today comes from the collection (especiesEnColeccion)
+  function anotarPokedex(estado) {
+    if (!estado || !Array.isArray(estado.coleccion)) return;
+    if (!Array.isArray(estado.pokedex)) estado.pokedex = [];
+    estado.coleccion.forEach(function (m) { if (estado.pokedex.indexOf(m.dex) === -1) estado.pokedex.push(m.dex); });
+  }
+  ServidorLocal.prototype.tenidos = function (estado) {
+    var e = estado || this.estado;
+    var set = {};
+    (e.pokedex || []).forEach(function (d) { set[d] = true; });
+    (e.coleccion || []).forEach(function (m) { set[m.dex] = true; });
+    return set;
+  };
+
+  // What counts for the Pokédex and the achievements: what you had, without MissingNo. nor species that are
+  // no longer in the game (the Johto ones removed on Nov 20 may remain in old saves)
+  ServidorLocal.prototype.especiesEnPokedex = function () {
+    var self = this;
+    return Object.keys(this.tenidos()).map(Number).filter(function (d) { return d !== 1000 && !!self.keyDe(d); });
+  };
+
+  ServidorLocal.prototype.tieneKantoCompleto = function () {
+    var tenidos = this.tenidos();
+    for (var d = 1; d <= ULTIMO_DE_KANTO; d++) if (!tenidos[d]) return false;
+    return true;
+  };
+
+  // ----- protocol responses -----
+
+  ServidorLocal.prototype.mensajeHistoria = function (n, rechazo) {
+    var e = this.estado;
+    var msg = {
+      t: "historia",
+      progreso: e.progreso,
+      coleccion: e.coleccion,
+      run: e.run || null,
+      equipos: equiposParaCliente(e.equipos),
+      inventario: e.inventario,
+      rival: null,
+      shinyOculto: e.shinyOculto || [],
+      megasShiny: e.megasShiny || [],
+    };
+    if (n !== undefined) msg.n = n;
+    if (rechazo) msg.rechazo = rechazo;
+    return msg;
+  };
+
+  // Regional forms: 1000 x region + Kanto number (megas go from 7000 on)
+  function esForma(dex) { return dex > 1000 && dex < 7000; }
+
+  // Current value of each datos-misiones.js counter ("cuenta" field)
+  ServidorLocal.prototype.progresoMision = function (cuenta) {
+    var e = this.estado;
+    var p = e.progreso || {};
+    var s = e.stats || {};
+    var bits = function (n) { var c = 0; while (n) { c += n & 1; n >>>= 1; } return c; };
+    switch (cuenta) {
+      case "victorias": case "eficaces": case "liderSinEvolucionar": case "tiradas":
+      case "intercambios": case "crianzas": case "pociones": case "evolucionesForma":
+      case "combatesMulti": case "victoriasMulti": case "combatesRed": case "victoriasRed":
+      case "repeticiones": case "dinamaxUsos": case "teraUsos":
+      case "cosechas": case "ganarForma": case "ganarBebe": case "rutasVs2":
+      case "torneosIndividual": case "torneosDobles":
+        return s[cuenta] || 0;
+      case "torneos":
+        return (s.torneosIndividual || 0) + (s.torneosDobles || 0);
+      // The two finals (datos-misiones.js): how many missions / achievements you already claimed. ALL ACHIEVEMENTS
+      // counts ALL MISSIONS but not itself.
+      case "misionesCobradas": case "logrosCobrados":
+        var claseFinal = cuenta === "misionesCobradas" ? "mision" : "logro";
+        return (e.reclamadas || []).filter(function (id) {
+          var d = MISIONES[id];
+          return !!d && d.clase === claseFinal && id !== "todosLogros";
+        }).length;
+      // The same as the Pokédex shows: species owned that are still in the game plus
+      // mega evolutions seen. MissingNo. (1000) is not in the Pokédex
+      case "pokedex": case "pokedexTotal": return this.especiesEnPokedex().length + (e.megas || []).length;
+      case "evoluciones": return e.evoluciones || 0;
+      case "combates": return e.combates || 0;
+      case "rutas": return p.rutas || 0;
+      case "caramelos": return (e.market && e.market.caramelo) || 0;
+      case "objetos":
+        var o = (e.market && e.market.objetos) || {};
+        return Object.keys(o).reduce(function (t, k) { return t + (o[k] || 0); }, 0);
+      case "medallas": return bits((p.medallas || 0) & 0xff);
+      case "campeon": return (p.medallas || 0) & DEFENSA.bitCampeon ? 1 : 0;
+      case "defensas": return p.defensasTotal || 0;
+      case "defensasSeguidas": return p.defensasMax || 0;
+      case "legendarios":
+        return Object.keys(LEGENDARIOS).filter(function (id) { return e.legendarios[id] === "vencido"; }).length;
+      case "pokedexKanto":
+        return this.especiesEnPokedex().filter(function (d) { return d <= ULTIMO_DE_KANTO; }).length;
+      case "nivelMaximo": return e.coleccion.reduce(function (t, m) { return Math.max(t, m.nivel || 0); }, 0);
+      case "nivel100": return e.coleccion.filter(function (m) { return m.nivel >= 100; }).length;
+      case "shinies": return e.coleccion.filter(function (m) { return m.shiny; }).length;
+      // Laboratory collection and new evolutions (datos-misiones.js: especies): everything you
+      // had, even if it has already evolved (a bred Pichu that is now Pikachu still counts)
+      case "bebes": case "evolucionesNuevas":
+        var lista = window.__PR_MISIONES.especies[cuenta];
+        var tuviste = this.tenidos();
+        return lista.filter(function (dx) { return !!tuviste[dx]; }).length;
+      case "megas":
+        return (e.megas || []).length;
+      case "formas":
+        return this.especiesEnPokedex().filter(esForma).length;
+      case "equipoMasGrande":
+        return ((e.equipos && e.equipos.equipos) || []).reduce(function (t, q) { return Math.max(t, (q.lugares || []).length); }, 0);
+      default:
+        // "tipo:fire": battles with a starter of that type
+        if (cuenta.indexOf("tipo:") === 0) return (s.tipos && s.tipos[cuenta.slice(5)]) || 0;
+        return 0;
+    }
+  };
+
+  ServidorLocal.prototype.estadoMisiones = function (n) {
+    var e = this.estado;
+    var self = this;
+    // First those that can be claimed, then those still missing and finally those already claimed
+    var lista = function (clase) {
+      var filas = ORDEN_MISIONES.filter(function (id) { return MISIONES[id].clase === clase; })
+        .map(function (id, i) {
+          var def = MISIONES[id];
+          var progreso = Math.min(1e6, self.progresoMision(def.cuenta));
+          var reclamada = e.reclamadas.indexOf(id) !== -1;
+          var orden = reclamada ? 2 : progreso >= def.meta ? 0 : 1;
+          return { fila: { id: id, progreso: progreso, meta: def.meta, boletos: def.boletos, oro: def.oro, reclamada: reclamada }, orden: orden, i: i };
+        });
+      return filas.sort(function (a, b) { return a.orden - b.orden || a.i - b.i; }).map(function (x) { return x.fila; });
+    };
+    var legendarios = Object.keys(LEGENDARIOS).map(function (id) {
+      var estado = e.legendarios[id] === "vencido" ? "vencido" : (this.legendarioAbierto(id) ? "disponible" : "bloqueado");
+      return { id: id, estado: estado, nivel: LEGENDARIOS[id].nivel };
+    }, this);
+    var msg = {
+      t: "estadoMisiones",
+      misiones: lista("mision"),
+      logros: lista("logro"),
+      legendarios: legendarios,
+      renueva: renuevaEn(),
+      tipo: tipoDelDia(diaActual()),
+    };
+    if (n !== undefined) msg.n = n;
+    return msg;
+  };
+
+  function listaDeReclamadas(e) {
+    return e.reclamadas;
+  }
+
+  // Renews the daily ones on the day change and the weekly ones on the week change
+  ServidorLocal.prototype.ponerAlDia = function () {
+    var e = this.estado;
+    var dia = diaActual();
+    if (e.dia !== dia) {
+      e.dia = dia;
+      e.combatesHoy = 0;
+      e.hoy = { ganadas: 0, superEficaces: 0, tipo: 0 };
+      e.reclamadasDiarias = [];
+      if (e.progreso) e.progreso.pagadosHoy = 0;
+    }
+    var semana = semanaDe(dia);
+    if (e.semana !== semana) {
+      e.semana = semana;
+      e.semanales = { lider: 0 };
+      e.reclamadasSemanales = [];
+    }
+  };
+
+  // Two-player battles (MULTIPLAYER BATTLE and NETWORK BATTLE). They do not touch gold, tickets or the counters
+  // of gym/route (so combates100, rutas500, etc. do not change).
+  //  - Network: counts as played always; as a win only if I won and the rival did not leave (motivo
+  //    "abandono" = disconnected or was kicked). Spectators do not count.
+  //  - Local multiplayer: what player 1 (side 0) wins counts as a win.
+  ServidorLocal.prototype.contarVsParaMisiones = function (pedido, ganador, motivo) {
+    var s = this.estado.stats;
+    if (pedido.ver) return; // WATCH BATTLE: watches an automatic fight, it is not played
+    if (pedido.red) {
+      if (pedido.red.espectador === true) return;
+      s.combatesRed = (s.combatesRed || 0) + 1;
+      if (ganador === 0 && motivo !== "abandono") s.victoriasRed = (s.victoriasRed || 0) + 1;
+    } else if (pedido.multi) {
+      s.combatesMulti = (s.combatesMulti || 0) + 1;
+      if (ganador === 0) s.victoriasMulti = (s.victoriasMulti || 0) + 1;
+    } else {
+      return;
+    }
+    this.guardar();
+  };
+
+  // Dynamax and Tera (missions): arena-*.js sends in `usos` how many of your Pokémon dynamaxed or
+  // terastallized in the battle. WATCH BATTLE, spectators and single-player TRAINING do not count
+  // (two-player battles do, which are VS).
+  ServidorLocal.prototype.contarUsosParaMisiones = function (pedido, usos) {
+    if (!usos || pedido.ver || (pedido.red && pedido.red.espectador === true)) return;
+    if (pedido.entrenamiento && !pedido.multi && !pedido.red) return;
+    var d = Math.min(Math.max(0, usos.dinamax | 0), 6), t = Math.min(Math.max(0, usos.tera | 0), 6);
+    if (!d && !t) return;
+    var s = this.estado.stats;
+    s.dinamaxUsos = (s.dinamaxUsos || 0) + d;
+    s.teraUsos = (s.teraUsos || 0) + t;
+    this.guardar();
+  };
+
+  // Missions that advance with a finished battle (gym, route or legendary)
+  ServidorLocal.prototype.contarParaMisiones = function (pedido, gane, lider, eficaces) {
+    var e = this.estado;
+    var self = this;
+    var titulares = (pedido.titulares || []).map(function (slot) { return self.buscarSlot(slot); }).filter(Boolean);
+    if (gane) e.hoy.ganadas++;
+    e.hoy.superEficaces += Math.max(0, Math.min(999, eficaces | 0));
+    if (gane) e.stats.victorias++;
+    if (gane && titulares.some(function (m) { return esForma(m.dex); })) e.stats.ganarForma++;
+    var bebes = (window.__PR_MISIONES && window.__PR_MISIONES.especies.bebes) || [];
+    if (gane && titulares.some(function (m) { return bebes.indexOf(m.dex) !== -1; })) e.stats.ganarBebe++;
+    e.stats.eficaces += Math.max(0, Math.min(999, eficaces | 0));
+    // Missions by type: a battle counts for each type among the starters
+    if (!e.stats.tipos) e.stats.tipos = {};
+    var tiposJugados = {};
+    titulares.forEach(function (m) {
+      var p = self.manifest && self.manifest.pokemon[self.keyDe(m.dex)];
+      (p && p.tipos || []).forEach(function (tp) { tiposJugados[tp] = true; });
+    });
+    Object.keys(tiposJugados).forEach(function (tp) { e.stats.tipos[tp] = (e.stats.tipos[tp] || 0) + 1; });
+    var tipoHoy = tipoDelDia(diaActual());
+    var conTipo = titulares.some(function (m) {
+      var p = self.manifest && self.manifest.pokemon[self.keyDe(m.dex)];
+      return !!(p && p.tipos && p.tipos.indexOf(tipoHoy) !== -1);
+    });
+    if (conTipo) e.hoy.tipo++;
+    // "A leader without evolving": beat a leader, Elite or Blue only with starters in their base form
+    if (gane && lider && titulares.length) {
+      var evolucionados = {};
+      for (var d in EVOLUCIONA) EVOLUCIONA[d].forEach(function (ev) { evolucionados[ev.a] = true; });
+      if (titulares.every(function (m) { return !evolucionados[m.dex]; })) {
+        e.semanales.lider++;
+        e.stats.liderSinEvolucionar++;
+      }
+    }
+  };
+
+  ServidorLocal.prototype.legendarioAbierto = function (id) {
+    var m = this.estado.progreso ? this.estado.progreso.medallas : 0;
+    switch (id) {
+      case "articuno": return !!(m & (1 << 6));
+      case "zapdos": return !!(m & (1 << 5));
+      case "moltres": return !!(m & (1 << 7));
+      case "mewtwo": return !!(m & (1 << 12));
+      case "mew":
+        var tenidos = this.tenidos();
+        for (var d = 1; d <= 150; d++) if (!tenidos[d]) return false;
+        return true;
+    }
+    return false;
+  };
+
+  ServidorLocal.prototype.estadoSafari = function (n, tirada) {
+    var e = this.estado;
+    var medallas = medallasDe(e.progreso);
+    var basicos = [];
+    for (var i = 0; i <= medallas && i < POOLS_SAFARI.length; i++) basicos = basicos.concat(POOLS_SAFARI[i]);
+    if (this.tieneKantoCompleto()) basicos = basicos.concat(SAFARI_COMPLETO);
+    var intermedias = [];
+    if (medallas >= SAFARI.medallasParaIntermedias) {
+      // Only Kanto intermediates (Ivysaur, Charmeleon...): the data also brings Johto
+      // chains (Bayleef, Pupitar...) that story mode does not use
+      var alReves = {};
+      for (var d in EVOLUCIONA) EVOLUCIONA[d].forEach(function (ev) { alReves[ev.a] = Number(d); });
+      for (var dex in alReves) {
+        var deKanto = Number(dex) <= ULTIMO_DE_KANTO && alReves[dex] <= ULTIMO_DE_KANTO;
+        var sigue = (EVOLUCIONA[dex] || []).some(function (ev) { return ev.a <= ULTIMO_DE_KANTO; });
+        if (deKanto && sigue) intermedias.push(Number(dex));
+      }
+    }
+    var msg = {
+      t: "estadoSafari",
+      pool: { basicos: basicos, intermedias: intermedias },
+      // What comes out enters at half the level cap (resumenDeFin-*.js: divisorDelTope 2, nivelMinimo 5)
+      nivel: Math.max(SAFARI.nivelMinimo, Math.floor(topeActual(e.progreso) / 2)),
+      tasaIntermedia: SAFARI.tasaIntermedia * 100,
+      costo: SAFARI.costoPorTirada,
+      canje: { oroPorRepetido: SAFARI.oroPorRepetido },
+    };
+    if (tirada) msg.tirada = tirada;
+    if (n !== undefined) msg.n = n;
+    return msg;
+  };
+
+  ServidorLocal.prototype.estadoMarket = function (n) {
+    var e = this.estado;
+    var precioBoleto = PRECIO_BOLETO;
+    var objetos = Object.keys(OBJETOS).map(function (id) {
+      id = Number(id);
+      return { objeto: id, precio: precioObjeto(id, e.market.objetos[id] || 0), desde: OBJETOS[id].desde };
+    });
+    var msg = {
+      t: "marketCatalogo",
+      objetos: objetos,
+      boleto: { precio: precioBoleto, compras: e.market.boleto },
+      caramelo: { precio: 10, compras: e.market.caramelo },
+      shiny: { precio: PRECIO_SHINY },
+    };
+    if (n !== undefined) msg.n = n;
+    return msg;
+  };
+
+  ServidorLocal.prototype.cantidadEnInventario = function (id) {
+    var inv = this.estado.inventario;
+    for (var i = 0; i < inv.length; i++) if (inv[i].objeto === id) return inv[i].cantidad;
+    return 0;
+  };
+
+  // Shop only: units owned = inventory + the ones equipped (item / berry) on any Pokémon
+  ServidorLocal.prototype.cantidadTotal = function (id) {
+    var total = this.cantidadEnInventario(id);
+    var o = OBJETOS[id];
+    var campo = o && o.clase === "baya" ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
+    if (campo) {
+      var col = this.estado.coleccion;
+      for (var i = 0; i < col.length; i++) if (col[i][campo] === id) total++;
+    }
+    return total;
+  };
+
+  // Shop only: units that can be SOLD. The ones in the inventory, minus the ones any team still needs.
+  // Teams are used one at a time, so what a team needs is counted per team and the largest one is kept
+  // (not the sum). Without this, the amount you could sell changed with the team that happened to be active:
+  // a berry equipped in team A came back to the inventory when team B was loaded, and selling it left A short.
+  ServidorLocal.prototype.cantidadVendible = function (id) {
+    var e = this.estado;
+    var o = OBJETOS[id];
+    var campo = o && o.clase === "baya" ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
+    var enInv = this.cantidadEnInventario(id);
+    if (!campo) return enInv;
+    var activo = equipoActivoDe(e);
+    var necesarias = 0;
+    ((e.equipos && e.equipos.equipos) || []).forEach(function (eq) {
+      var n = 0;
+      (eq.lugares || []).forEach(function (s) {
+        var m = miembroPorSlot(e, s);
+        if (!m) return;
+        var set = eq.sets && eq.sets[s];
+        var quiere = set && set[campo] !== undefined ? set[campo] : (eq === activo ? m[campo] : null);
+        if (quiere === id) n++;
+      });
+      if (n > necesarias) necesarias = n;
+    });
+    return Math.max(0, Math.min(enInv, this.cantidadTotal(id) - necesarias));
+  };
+
+  ServidorLocal.prototype.sumarAlInventario = function (id, delta) {
+    var e = this.estado;
+    var cantidad = this.cantidadEnInventario(id) + delta;
+    e.inventario = e.inventario.filter(function (x) { return x.objeto !== id; });
+    if (cantidad > 0) e.inventario.push({ objeto: id, cantidad: cantidad });
+    e.inventario.sort(function (a, b) { return a.objeto - b.objeto; });
+  };
+
+  // ----- Sets per team: attacks + item + berry of each Pokémon IN that team -----
+  // eq.sets[slot] = { movimientos: [id], objeto: id|null, baya: id|null }.
+  // The collection keeps the "global" set exactly as before (m.movimientos / m.objeto / m.baya): it
+  // is the one LOADED for the active team (activarEquipo) and it is what everything else in the game
+  // reads (battles, shop, missions). Editing a Pokémon in a team writes the global one as always and
+  // ALSO that team's set (espejarSet). A set is created the first time the team sees the Pokémon, as
+  // a copy of the global one at that moment (sembrarSets): from then on, editing it in another team
+  // does not move it. Items are real units: loading a team takes them from the inventory, or from
+  // a Pokémon that is outside the team (its other team's set remembers it and takes it back when loaded).
+  function invCant(e, id) {
+    var inv = e.inventario || [];
+    for (var i = 0; i < inv.length; i++) if (inv[i].objeto === id) return inv[i].cantidad;
+    return 0;
+  }
+  function invSumar(e, id, delta) {
+    var cantidad = invCant(e, id) + delta;
+    e.inventario = (e.inventario || []).filter(function (x) { return x.objeto !== id; });
+    if (cantidad > 0) e.inventario.push({ objeto: id, cantidad: cantidad });
+    e.inventario.sort(function (a, b) { return a.objeto - b.objeto; });
+  }
+  function miembroPorSlot(e, slot) {
+    var col = e.coleccion || [];
+    for (var i = 0; i < col.length; i++) if (col[i].slot === slot) return col[i];
+    return null;
+  }
+  function equipoActivoDe(e) {
+    var lista = e && e.equipos && e.equipos.equipos;
+    if (!Array.isArray(lista) || !lista.length) return null;
+    var i = Math.min(Math.max(0, e.equipos.activo | 0), lista.length - 1);
+    return lista[i] || null;
+  }
+  // MissingNo. (dex 1000) wears a random Unown: A (the default sheets, folder 1000), B-Z, !, ?
+  // It is only the picture: the type comes from the party slot. Each team keeps its own.
+  var UNOWN = "abcdefghijklmnopqrstuvwxyz".split("").concat(["exclamacion", "pregunta"]);
+  function azarUnown() { return UNOWN[(Math.random() * UNOWN.length) | 0]; }
+  function fotoDeSet(m) {
+    var f = { movimientos: (m.movimientos || []).slice(), objeto: m.objeto || null, baya: m.baya || null };
+    if (m.pasiva) f.pasiva = m.pasiva;
+    if (m.dex === 1000 && UNOWN.indexOf(m.unown) !== -1) f.unown = m.unown;
+    return f;
+  }
+  // The passive is also per team. A team's passive is only valid if the Pokémon has it unlocked
+  // (the training rival has all of its species')
+  function pasivaValida(m, id, todas) {
+    if (!id) return false;
+    if ((m.pasivas || []).indexOf(id) !== -1) return true;
+    var P = window.__PR_PASIVAS;
+    return !!(todas && P && P.deEspecie && P.deEspecie(m.dex).indexOf(id) !== -1);
+  }
+  // Another Pokémon (trade / form change): its old sets in every team no longer apply
+  function olvidarSets(e, slot) {
+    ((e && e.equipos && e.equipos.equipos) || []).forEach(function (eq) { if (eq.sets) delete eq.sets[slot]; });
+  }
+  // Every team gets its own set for each Pokémon it has (copy of the global one if it had none)
+  function sembrarSets(e) {
+    if (!e || !e.progreso || !e.equipos || !Array.isArray(e.equipos.equipos)) return;
+    var porSlot = {};
+    (e.coleccion || []).forEach(function (m) { porSlot[m.slot] = m; });
+    e.equipos.equipos.forEach(function (eq) {
+      if (!eq.sets || typeof eq.sets !== "object") eq.sets = {};
+      (eq.lugares || []).forEach(function (s) {
+        if (!eq.sets[s] && porSlot[s]) {
+          eq.sets[s] = fotoDeSet(porSlot[s]);
+          // Only the active team shares the global Unown; another team rolls its own
+          if (eq !== equipoActivoDe(e)) delete eq.sets[s].unown;
+        }
+        // Sets made before passives were per team: they take the global one at that moment
+        else if (eq.sets[s] && !eq.sets[s].pasiva && porSlot[s] && porSlot[s].pasiva) eq.sets[s].pasiva = porSlot[s].pasiva;
+        // MissingNo.: each team rolls its own Unown when it gets it (not the global one)
+        if (eq.sets[s] && porSlot[s] && porSlot[s].dex === 1000 && UNOWN.indexOf(eq.sets[s].unown) === -1) eq.sets[s].unown = azarUnown();
+      });
+      Object.keys(eq.sets).forEach(function (k) { if (!porSlot[k]) delete eq.sets[k]; });
+    });
+  }
+  // The set of the active team follows what the global Pokémon now has (after editing it)
+  function espejarSet(e, slot) {
+    var eq = equipoActivoDe(e);
+    var m = miembroPorSlot(e, slot);
+    if (!eq || !m || (eq.lugares || []).indexOf(slot) === -1) return;
+    if (!eq.sets || typeof eq.sets !== "object") eq.sets = {};
+    // The Unown of MissingNo. is the team's: if the global one is not loaded yet, the set's is kept
+    if (m.dex === 1000 && UNOWN.indexOf(m.unown) === -1) m.unown = (eq.sets[slot] && eq.sets[slot].unown) || azarUnown();
+    eq.sets[slot] = fotoDeSet(m);
+  }
+  // Loads the active team's sets into the global ones: attacks and the items of each Pokémon in the team.
+  // Returns true if anything changed. It can be called any number of times (it does nothing if all is loaded).
+  function activarEquipo(e, todasLasPasivas) {
+    var eq = equipoActivoDe(e);
+    if (!eq || !e.progreso) return false;
+    sembrarSets(e);
+    var cambio = false;
+    var lugares = (eq.lugares || []).filter(function (s) { return !!miembroPorSlot(e, s) && !!(eq.sets && eq.sets[s]); });
+    var enEquipo = {};
+    lugares.forEach(function (s) { enEquipo[s] = true; });
+    lugares.forEach(function (s) {
+      var m = miembroPorSlot(e, s), set = eq.sets[s];
+      var ids = (set.movimientos || []).filter(function (id, i, a) { return ID_MOV[id] && a.indexOf(id) === i; })
+        .slice(0, Math.max(1, huecosAbiertos(m.nivel)));
+      if (ids.length) {
+        var igual = ids.length === (m.movimientos || []).length && ids.every(function (id, i) { return m.movimientos[i] === id; });
+        if (!igual) { m.movimientos = ids; cambio = true; }
+      }
+      // MissingNo.: the Unown this team got
+      if (m.dex === 1000 && UNOWN.indexOf(set.unown) !== -1 && m.unown !== set.unown) { m.unown = set.unown; cambio = true; }
+      // The team's passive; if it no longer applies (it evolved, or it is not unlocked) the set takes the global one
+      if (set.pasiva && set.pasiva !== m.pasiva) {
+        if (pasivaValida(m, set.pasiva, todasLasPasivas)) { m.pasiva = set.pasiva; cambio = true; }
+        else if (m.pasiva) set.pasiva = m.pasiva;
+      }
+    });
+    [["objeto", "equipable"], ["baya", "baya"]].forEach(function (par) {
+      var campo = par[0], clase = par[1];
+      var quiere = function (s) {
+        var set = eq.sets[s], m = miembroPorSlot(e, s);
+        return set[campo] === undefined ? (m[campo] || null) : set[campo];
+      };
+      // 1) what does not match goes back to the inventory (so swaps inside the team work)
+      lugares.forEach(function (s) {
+        var m = miembroPorSlot(e, s);
+        if (!m[campo] || m[campo] === quiere(s)) return;
+        invSumar(e, m[campo], 1); delete m[campo]; cambio = true;
+      });
+      // 2) what it wants comes from the inventory or from a Pokémon outside the team
+      lugares.forEach(function (s) {
+        var m = miembroPorSlot(e, s), id = quiere(s);
+        if (!id || m[campo] === id || !OBJETOS[id] || OBJETOS[id].clase !== clase) return;
+        if (invCant(e, id) > 0) { invSumar(e, id, -1); m[campo] = id; cambio = true; return; }
+        var otro = (e.coleccion || []).filter(function (x) { return !enEquipo[x.slot] && x[campo] === id; })[0];
+        if (otro) { delete otro[campo]; m[campo] = id; cambio = true; }
+      });
+    });
+    return cambio;
+  }
+  // The new team list keeps the sets of the team it comes from (by name; if it was renamed, by position)
+  function traspasarSets(viejos, nuevos) {
+    var usado = {};
+    var nombresNuevos = {};
+    nuevos.forEach(function (eq) { nombresNuevos[eq.nombre] = true; });
+    var origen = nuevos.map(function (eq) {
+      for (var i = 0; i < viejos.length; i++) if (!usado[i] && viejos[i].nombre === eq.nombre) { usado[i] = true; return viejos[i]; }
+      return null;
+    });
+    nuevos.forEach(function (eq, i) {
+      if (origen[i]) return;
+      var v = viejos[i];
+      if (v && !usado[i] && !nombresNuevos[v.nombre]) { usado[i] = true; origen[i] = v; }
+    });
+    nuevos.forEach(function (eq, i) {
+      if (origen[i] && origen[i].sets) eq.sets = JSON.parse(JSON.stringify(origen[i].sets));
+      // MissingNo. that enters a team now (it was not in it) rolls its Unown again
+      if (eq.sets) (eq.lugares || []).forEach(function (s) {
+        if (eq.sets[s] && eq.sets[s].unown && !(origen[i] && (origen[i].lugares || []).indexOf(s) !== -1)) delete eq.sets[s].unown;
+      });
+    });
+  }
+  // The client sees the global sets (collection) and, per team, only what the strip needs to show the attacks, item,
+  // berry and Unown of a team BEFORE the server answers a team change (arrows): the team strip paints at once
+  // with these instead of waiting for the answer. Passives and the rest of the set stay on the server.
+  function equiposParaCliente(eqs) {
+    if (!eqs || !Array.isArray(eqs.equipos)) return eqs;
+    return Object.assign({}, eqs, {
+      equipos: eqs.equipos.map(function (eq) {
+        var o = { nombre: eq.nombre, lugares: eq.lugares };
+        if (eq.sets && typeof eq.sets === "object") {
+          o.sets = {};
+          Object.keys(eq.sets).forEach(function (k) {
+            var s = eq.sets[k];
+            o.sets[k] = { movimientos: (s.movimientos || []).slice(), objeto: s.objeto, baya: s.baya, unown: s.unown };
+          });
+        }
+        return o;
+      }),
+    });
+  }
+
+  // equip / berry: the item it had returns to the inventory and the new one comes from there.
+  // If none is left, it is taken from a Pokémon that is outside the active team (it belongs to its other team).
+  ServidorLocal.prototype.ponerObjeto = function (n, slot, campo, clase, id) {
+    var e = this.estado;
+    var m = this.buscarSlot(slot);
+    if (!m || !e.progreso) return this.mensajeHistoria(n, "slot");
+    sembrarSets(e);
+    var prestado = null;
+    if (id !== undefined) {
+      if (!OBJETOS[id] || OBJETOS[id].clase !== clase) return this.mensajeHistoria(n, "objeto");
+      if (this.cantidadEnInventario(id) <= 0) {
+        var eq = equipoActivoDe(e);
+        if (eq && (eq.lugares || []).indexOf(slot) !== -1) {
+          prestado = (e.coleccion || []).filter(function (x) {
+            return x.slot !== slot && (eq.lugares || []).indexOf(x.slot) === -1 && x[campo] === id;
+          })[0] || null;
+        }
+        if (!prestado) return this.mensajeHistoria(n, "objeto");
+      }
+    }
+    if (m[campo] === id) return this.mensajeHistoria(n, "nada");
+    if (m[campo] !== undefined) this.sumarAlInventario(m[campo], 1);
+    if (id === undefined) delete m[campo];
+    else {
+      if (prestado) delete prestado[campo]; else this.sumarAlInventario(id, -1);
+      m[campo] = id;
+    }
+    espejarSet(e, slot);
+    this.guardar();
+    return this.mensajeHistoria(n);
+  };
+
+  // ----- battles -----
+
+  ServidorLocal.prototype.miembroParaPelea = function (slot) {
+    // The active team's attacks and items are what goes into the fight
+    if (!this.real && activarEquipo(this.estado)) this.guardar();
+    var m = null;
+    for (var i = 0; i < this.estado.coleccion.length; i++) {
+      if (this.estado.coleccion[i].slot === slot) { m = this.estado.coleccion[i]; break; }
+    }
+    var out = m ? this.miembroDe(m) : null;
+    if (out && out.shiny && this.shinyOculto(m.dex)) delete out.shiny;
+    return out;
+  };
+
+  // The shiny obtained is stored in the Pokémon. shinyOculto is the list of species
+  // whose shine the player turned off in the Pokédex. It can be turned back on.
+  ServidorLocal.prototype.shinyOculto = function (dex) {
+    var lista = this.estado.shinyOculto;
+    return Array.isArray(lista) && lista.indexOf(dex) !== -1;
+  };
+  ServidorLocal.prototype.alternarShinyVisto = function (dex) {
+    var e = this.estado;
+    var enColeccion = e.coleccion.some(function (m) { return m.dex === dex && m.shiny; });
+    var mega = Array.isArray(e.megasShiny) && e.megasShiny.indexOf(dex) !== -1;
+    if (!enColeccion && !mega) return null;
+    if (!Array.isArray(e.shinyOculto)) e.shinyOculto = [];
+    var i = e.shinyOculto.indexOf(dex);
+    if (i === -1) e.shinyOculto.push(dex);
+    else e.shinyOculto.splice(i, 1);
+    this.guardar();
+    if (this.emitir) this.emitir(this.mensajeHistoria());
+    window.__PR_SHINY_OCULTO = new Set(e.shinyOculto);
+    return e.shinyOculto.indexOf(dex) !== -1;
+  };
+
+  // A Pokémon from a collection, as the fight receives it (key, level, attacks and items)
+  ServidorLocal.prototype.miembroDe = function (m) {
+    var key = this.keyDe(m.dex);
+    if (!key) return null;
+    var out = {
+      key: key,
+      nivel: m.nivel,
+      movimientos: m.movimientos.map(function (id) { return ID_MOV[id]; }).filter(Boolean),
+    };
+    if (m.shiny) out.shiny = true;
+    if (m.objeto) out.equipable = m.objeto;
+    if (m.baya) out.baya = m.baya;
+    if (m.pasiva) out.pasiva = m.pasiva;
+    if (m.dex === 1000 && UNOWN.indexOf(m.unown) !== -1) out.unown = m.unown;
+    if (m.slot != null) out.slot = m.slot;
+    return out;
+  };
+
+  // Rival of an event mission: fixed team from datos-eventos.js. If the Pokémon brings
+  // written attacks, those are used. If not (Ditto), they are built by level.
+  // Lone Pokémon fight without a trainer; the ambush brings a second trainer (extra).
+  // nivelEquipo: if the mission was already won, all (the extra too) come out at that level.
+  ServidorLocal.prototype.equipoDeEvento = function (mision, nivelEquipo) {
+    var self = this, rv = mision.rival, lang = document.documentElement.lang === "en" ? "en" : "es";
+    var nivelDe = function (escrito) { return nivelEquipo > 0 ? nivelEquipo : escrito; };
+    var armar = function (lista) {
+      return lista.map(function (p) {
+        var key = p[0], pk = self.manifest && self.manifest.pokemon[key];
+        var dex = pk ? pk.dex : 0;
+        var nivel = nivelDe(p[1]);
+        var escritos = Array.isArray(p[2]) ? p[2].filter(function (id) { return MOV_ID[id]; }) : [];
+        var ev = { key: key, nivel: nivel, movimientos: escritos.length ? escritos : self.movimientosAlNivel(dex, key, nivel) };
+        // Hand-written passive (4th field); if there is none, the battle sets a random one
+        if (typeof p[3] === "string") ev.pasiva = p[3];
+        // Item and berry (5th and 6th fields, catalog ids)
+        if (p[4]) ev.equipable = p[4];
+        if (p[5]) ev.baya = p[5];
+        return ev;
+      });
+    };
+    var r = {
+      entrenador: rv.pokemon ? "evento" : rv.entrenador,
+      nombre: rv.nombre[lang],
+      equipo: armar(rv.equipo),
+      ia: { habilidad: rv.habilidad, personalidad: rv.personalidad },
+    };
+    if (rv.pokemon) r.sinEntrenador = true;
+    if (rv.extra) r.extra = rv.extra.map(function (x) {
+      return { entrenador: x.entrenador, equipo: armar(x.equipo), ia: { habilidad: x.habilidad, personalidad: x.personalidad } };
+    });
+    return r;
+  };
+
+  ServidorLocal.prototype.equipoRival = function (entrenadorId) {
+    var t = ENTRENADORES[entrenadorId];
+    if (!t) return null;
+    var lista = t.equipo.slice(0, cuantosSaca(entrenadorId, this.estado.progreso));
+    return {
+      entrenador: entrenadorId,
+      nombre: entrenadorId,
+      equipo: lista.map(function (p) {
+        var m = { key: p.especie, nivel: p.nivel, movimientos: p.movimientos.slice() };
+        // Leaders' item and berry (datos-entrenadores.js)
+        if (p.equipable) m.equipable = p.equipable;
+        if (p.baya) m.baya = p.baya;
+        // Hand-written passive; if there is none, the battle sets a random one
+        if (p.pasiva) m.pasiva = p.pasiva;
+        return m;
+      }),
+      ia: { habilidad: t.habilidad, personalidad: t.personalidad || "balanceado" },
+    };
+  };
+
+  // Route battle: "a random rival" to gather gold and tickets, not the gym ladder.
+  // Common trainer (not leader, elite or champion) of the already open stages. Their Pokémon come out
+  // at random from the types of their class (TIPOS_DE_RUTA), without repeating species, at the average level of
+  // your starters. Evolutions open with badges and weigh more the further you advance
+  // (PESOS_DE_RUTA); pre-evolutions never come out of the group. From the 4th badge, sometimes
+  // that team is split with their route partner (DOBLE_RUTA).
+  ServidorLocal.prototype.equipoDeRuta = function (titulares) {
+    var e = this.estado;
+    var self = this;
+    var medallas = medallasDe(e.progreso);
+
+    var comunes = [];
+    for (var etapa = 1; etapa <= Math.min(medallas + 1, 8); etapa++) {
+      var lista = POR_ETAPA[etapa] || [];
+      comunes = comunes.concat(lista.slice(0, -1));
+    }
+    // The added trainer of each stage joins the route pool when that stage opens (the youngster: with the league)
+    Object.keys(RUTA_NUEVOS).forEach(function (nid) {
+      if (RUTA_NUEVOS[nid].etapa <= medallas + 1) comunes.push(nid);
+    });
+    if (comunes.length === 0) comunes = ["camper"];
+    var id = comunes[(Math.random() * comunes.length) | 0];
+    var t = metaRuta(id);
+
+    var niveles = (titulares || []).map(function (slot) { var m = self.buscarSlot(slot); return m ? m.nivel : 5; });
+    var nivel = niveles.length ? Math.round(niveles.reduce(function (a, b) { return a + b; }, 0) / niveles.length) : 5;
+    nivel = Math.max(2, Math.min(100, nivel));
+
+    var pool = this.poolDeRuta(id, medallas, nivel);
+    var equipo = [];
+    // The first route battle is against a single one (you start with a single starter)
+    var cuantos = e.progreso && e.progreso.rutas > 0 ? topeEquipo(e.progreso) : 1;
+    while (equipo.length < cuantos && pool.length) {
+      var total = pool.reduce(function (s, x) { return s + x.peso; }, 0);
+      var r = Math.random() * total;
+      var i = 0;
+      while (i < pool.length - 1 && r >= pool[i].peso) { r -= pool[i].peso; i++; }
+      var dex = pool.splice(i, 1)[0].dex;
+      var key = this.keyDe(dex);
+      if (!key) continue;
+      var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dex, key, nivel), movsSorteados: true };
+      var objeto = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
+      var baya = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas) : null;
+      if (objeto) m.equipable = objeto;
+      if (baya) m.baya = baya;
+      conExclusivo(m, dex, medallas);
+      equipo.push(m);
+    }
+    if (equipo.length === 0) return this.equipoRival(id) || this.equipoRival("camper");
+
+    var salida = {
+      entrenador: id,
+      nombre: id,
+      equipo: equipo,
+      ia: { habilidad: t.habilidad, personalidad: t.personalidad || "balanceado" },
+    };
+    // Sometimes the team is split with the route partner. Same Pokémon list:
+    // the first half (if there are 5, 3) stays with this one and the rest enters with the other.
+    var lugares = topeEquipo(e.progreso);
+    if (lugares >= DOBLE_RUTA.desde && equipo.length > 1 && Math.random() < chanceDobleRuta(e.progreso)) {
+      var otro = COMPANERO_DE_RUTA[id];
+      if (comunes.indexOf(otro) === -1) {
+        var otros = comunes.filter(function (x) { return x !== id; });
+        otro = otros.length ? otros[(Math.random() * otros.length) | 0] : null;
+      }
+      if (otro && otro !== id) {
+        var corte = Math.ceil(equipo.length / 2);
+        var t2 = metaRuta(otro);
+        salida.equipo = equipo.slice(0, corte);
+        salida.extra = [{
+          entrenador: otro,
+          equipo: equipo.slice(corte),
+          ia: { habilidad: t2.habilidad, personalidad: t2.personalidad || "balanceado" },
+        }];
+      }
+    }
+    return salida;
+  };
+
+  // Kanto species (without legendaries) of the trainer's types, with their weight according to
+  // evolutionary stage and badges
+  ServidorLocal.prototype.poolDeRuta = function (id, medallas, nivel) {
+    var nuevo = RUTA_NUEVOS[id];
+    var cualquierTipo = !!nuevo && !nuevo.tipos;
+    var tipos = TIPOS_DE_RUTA[id] || (nuevo && nuevo.tipos) || ["normal"];
+    var pesos = PESOS_DE_RUTA.filter(function (p) { return medallas >= p.desde; }).pop().pesos;
+    var pool = [];
+    var especies = especiesDeRival();
+    for (var k = 0; k < especies.length; k++) {
+      var dex = especies[k];
+      if (NO_ENTRENAN[dex]) continue;
+      if (nivel !== undefined && nivelMinimoDeEspecie(dex) > nivel) continue;
+      var key = this.keyDe(dex);
+      var p = key && this.manifest && this.manifest.pokemon[key];
+      if (!p || (!cualquierTipo && !p.tipos.some(function (tp) { return tipos.indexOf(tp) !== -1; }))) continue;
+      var peso = pesos[etapaEvolutiva(dex) - 1];
+      if (peso > 0) pool.push({ dex: dex, peso: peso });
+    }
+    return pool;
+  };
+
+  // Route arena: common trainers fight in the normal arena (stadium, without a gym
+  // theme). Gyms always use their own: ENTRENADORES[id].mapa.
+  // As champion, each route battle rolls a real arena, stadium included.
+  ServidorLocal.prototype.arenaDeRuta = function () {
+    return "estadio";
+  };
+  ServidorLocal.prototype.arenaDeRutaCampeon = function (progreso) {
+    if (!campeonVigente(progreso)) return this.arenaDeRuta();
+    var arenas = MAPAS_ENTRENAMIENTO.filter(function (id) { return id !== "azar"; });
+    return arenas[(Math.random() * arenas.length) | 0];
+  };
+
+  // ----- defend your title -----
+
+  // The challenger is chosen in advance (the start screen shows it) and changes after each defense
+  ServidorLocal.prototype.retador = function () {
+    var p = (this.real || this.estado).progreso;
+    if (!p) return null;
+    if (DEFENSA.retadores.indexOf(p.retador) === -1) {
+      p.retador = DEFENSA.retadores[(Math.random() * DEFENSA.retadores.length) | 0];
+      this.guardar();
+    }
+    return p.retador;
+  };
+
+  // As many as your allowed starters, at the level of your highest Pokémon. Only the final
+  // evolution (Snorlax and the legendaries enter: they do not evolve further). More weight on the
+  // third stage, half with item and berry.
+  ServidorLocal.prototype.equipoDeDefensa = function (titulares) {
+    var e = this.estado;
+    var self = this;
+    var id = this.retador();
+    var t = metaRuta(id);
+    var niveles = (titulares || []).map(function (slot) { var m = self.buscarSlot(slot); return m ? m.nivel : 5; });
+    var nivel = Math.max(5, Math.min(100, Math.max.apply(null, [5].concat(niveles))));
+    var pool = [];
+    // Kanto, new evolutions and regional forms (not the megas): same weight per stage
+    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return d > 1000 && d < 7000; });
+    especiesDeRival().concat(formas).forEach(function (dex) {
+      if (!self.keyDe(dex) || nivelMinimoDeEspecie(dex) > nivel) return;
+      // Metapod, Onix, Rhydon: they still evolve. Butterfree, Steelix, Snorlax: they do not.
+      if ((EVOLUCIONA[dex] || []).length) return;
+      pool.push({ dex: dex, peso: DEFENSA.pesos[etapaEvolutiva(dex) - 1] });
+    });
+    var equipo = [];
+    while (equipo.length < topeEquipo(e.progreso) && pool.length) {
+      var total = pool.reduce(function (s, x) { return s + x.peso; }, 0);
+      var r = Math.random() * total;
+      var i = 0;
+      while (i < pool.length - 1 && r >= pool[i].peso) { r -= pool[i].peso; i++; }
+      var dx = pool.splice(i, 1)[0].dex;
+      var key = this.keyDe(dx);
+      var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel), movsSorteados: true };
+      if (Math.random() < DEFENSA.chanceObjeto) m.equipable = objetoAcorde(self.manifest, "equipable", dx, key, m.movimientos, null);
+      if (Math.random() < DEFENSA.chanceObjeto) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null);
+      if (!m.equipable) delete m.equipable;
+      if (!m.baya) delete m.baya;
+      // If it can mega evolve, half of the time it carries its mega stone (Charizard and
+      // Mewtwo: X or Y at random)
+      var piedras = piedrasDeMega(dx);
+      if (piedras.length && Math.random() < DEFENSA.chanceMega) m.equipable = Number(piedras[(Math.random() * piedras.length) | 0]);
+      conExclusivo(m, dx, null);
+      equipo.push(m);
+    }
+    // Dynamax/Tera mirror as in the tournament (does not override megas; LS does not enter here)
+    this.aplicarEspecialesDinamaxTera(
+      [equipo],
+      this.especialesDinamaxTeraDelJugador(titulares)
+    );
+    return {
+      entrenador: id,
+      nombre: id,
+      equipo: equipo,
+      ia: { habilidad: DEFENSA.habilidad, personalidad: t.personalidad || "balanceado" },
+    };
+  };
+
+  // ----- training -----
+  // Config in estado.entrenamiento: { mapa, dano, ia, oponentes, rival }. The rival is a virtual
+  // collection (all species that can be trained) with its own team and inventory,
+  // edited with the game's same team editor (editarRival).
+
+  ServidorLocal.prototype.configEntrenamiento = function () {
+    var base = this.real || this.estado;
+    var c = base.entrenamiento;
+    if (!c || typeof c !== "object") c = base.entrenamiento = {};
+    if (MAPAS_ENTRENAMIENTO.indexOf(c.mapa) === -1 && MAPAS_NUEVOS.indexOf(c.mapa) === -1) c.mapa = "estadio";
+    if (typeof c.dano !== "boolean") c.dano = false;
+    if (IAS_ENTRENAMIENTO.indexOf(c.ia) === -1) c.ia = "ninguna";
+    if (OPONENTES_ENTRENAMIENTO.indexOf(c.oponentes) === -1) c.oponentes = "individual";
+    if (OPONENTES_ENTRENAMIENTO.indexOf(c.equipo) === -1) c.equipo = "individual";
+    return c;
+  };
+
+  // With level, all end up at that level (that of your highest-level Pokémon) and the
+  // attacks they do not yet learn are removed
+  ServidorLocal.prototype.rivalEntrenamiento = function (nivel) {
+    var c = this.configEntrenamiento();
+    var real = this.real || this.estado;
+    var self = this;
+    var r = c.rival;
+    if (!r || !Array.isArray(r.coleccion) || !r.equipos) {
+      r = estadoInicial(real.apodo);
+      r.coleccion = [];
+      for (var d = 1; d <= ULTIMO_DE_KANTO; d++) {
+        if (NO_ENTRENAN[d] || !this.keyDe(d)) continue;
+        r.coleccion.push({ slot: r.coleccion.length, dex: d, nivel: 0, movimientos: [] });
+      }
+      var lugares = RIVAL_POR_DEFECTO.map(function (dex) {
+        var m = r.coleccion.filter(function (x) { return x.dex === dex; })[0];
+        return m ? m.slot : 0;
+      });
+      r.equipos = { equipos: [{ nombre: "RIVAL", lugares: lugares }], activo: 0, favoritos: [] };
+      r.inventario = [];
+      c.rival = r;
+    }
+    if (!Array.isArray(r.inventario)) r.inventario = [];
+    // Only the species you had (those in your Pokédex): new ones are added and the
+    // others removed, without touching those already there (they keep their place, attacks and items)
+    var vistos = this.tenidos(real);
+    if (!Object.keys(vistos).length) RIVAL_POR_DEFECTO.forEach(function (dx) { vistos[dx] = true; });
+    var porDex = {};
+    var ultimo = -1;
+    r.coleccion.forEach(function (m) { porDex[m.dex] = m; ultimo = Math.max(ultimo, m.slot); });
+    var coleccion = [];
+    // Everyone you had, also legendaries and MissingNo. (dex 1000)
+    Object.keys(vistos).map(Number).sort(function (a, b) { return a - b; }).forEach(function (dv) {
+      if (!this.keyDe(dv)) return;
+      coleccion.push(porDex[dv] || { slot: ++ultimo, dex: dv, nivel: 0, movimientos: [] });
+    }, this);
+    r.coleccion = coleccion;
+    // AI inventory: 1 of each item × available Pokémon (to equip everyone when testing)
+    var nMons = Math.max(1, coleccion.length);
+    var tiene = {};
+    r.inventario.forEach(function (it) {
+      tiene[it.objeto] = true;
+      if (OBJETOS[it.objeto] && OBJETOS[it.objeto].clase !== "pocion") it.cantidad = nMons;
+    });
+    Object.keys(OBJETOS).forEach(function (id) {
+      if (OBJETOS[id].clase === "pocion" || tiene[Number(id)]) return;
+      r.inventario.push({ objeto: Number(id), cantidad: nMons });
+    });
+    var slots = {};
+    coleccion.forEach(function (m) { slots[m.slot] = true; });
+    r.equipos.equipos.forEach(function (eq) {
+      eq.lugares = eq.lugares.filter(function (s) { return slots[s]; });
+      if (eq.lugares.length) return;
+      var preferidos = coleccion.filter(function (m) { return RIVAL_POR_DEFECTO.indexOf(m.dex) !== -1; });
+      eq.lugares = preferidos.concat(coleccion.filter(function (m) { return preferidos.indexOf(m) === -1; }))
+        .slice(0, 3).map(function (m) { return m.slot; });
+    });
+    r.progreso = Object.assign({}, real.progreso || {}, { caramelos: 0 });
+    r.run = null;
+    if (nivel) {
+      nivel = Math.max(1, Math.min(100, nivel | 0));
+      r.coleccion.forEach(function (m) {
+        if (m.nivel === nivel && m.movimientos.length) return;
+        m.nivel = nivel;
+        var tabla = NIVELMIN[String(m.dex)] || {};
+        var filtrar = function (lista) {
+          return (lista || []).filter(function (id) {
+            var mov = ID_MOV[id];
+            return mov && (tabla[mov] === undefined || tabla[mov] <= nivel);
+          }).slice(0, Math.max(1, huecosAbiertos(nivel)));
+        };
+        var validos = filtrar(m.movimientos);
+        m.movimientos = validos.length ? validos : self.movimientosNuevos(m.dex, nivel);
+        // The attacks each rival team has for it (its sets) are cut to the same level
+        r.equipos.equipos.forEach(function (eq) {
+          var set = eq.sets && eq.sets[m.slot];
+          if (!set) return;
+          var propios = filtrar(set.movimientos);
+          set.movimientos = propios.length ? propios : m.movimientos.slice();
+        });
+      });
+    }
+    return r;
+  };
+
+  ServidorLocal.prototype.titularesDelRival = function (r) {
+    // Same as yours: the rival team's own attacks and items (its sets) are loaded
+    activarEquipo(r, true);
+    var eq = r.equipos.equipos[r.equipos.activo || 0] || r.equipos.equipos[0];
+    var self = this;
+    return (eq ? eq.lugares : []).map(function (slot) {
+      var m = r.coleccion.filter(function (x) { return x.slot === slot; })[0];
+      return m ? self.miembroDe(m) : null;
+    }).filter(Boolean);
+  };
+
+  // Training level: that of your highest-level starter
+  ServidorLocal.prototype.nivelDeEntrenamiento = function (titulares) {
+    var self = this;
+    var niveles = (titulares || []).map(function (slot) { var m = self.buscarSlot(slot); return m ? m.nivel : 0; });
+    return Math.max.apply(null, [5].concat(niveles));
+  };
+
+  ServidorLocal.prototype.equipoDeEntrenamiento = function (nivel) {
+    var c = this.configEntrenamiento();
+    var equipo = this.titularesDelRival(this.rivalEntrenamiento(nivel));
+    // No damage: the rival's HP is multiplied (hits show their real damage but do not
+    // faint it) and it hits as always
+    if (!c.dano) equipo.forEach(function (m) { m.refuerzo = { ps: VIDA_SIN_DANO, dano: 1 }; });
+    // No pocket: in training stolen or eaten berries are not stored (no prizes)
+    // The training rival is Blue. In doubles, the first half stays with Blue and the
+    // rest enters as Brock (same side). Your ally of the double TEAM is Misty: they are not repeated.
+    // With a single Pokémon there is nobody to split: it is still one rival.
+    var ia = { habilidad: 5, personalidad: "balanceado" };
+    var salida = {
+      entrenador: "azul",
+      nombre: "Blue",
+      equipo: equipo,
+      ia: ia,
+    };
+    if (c.oponentes === "doble" && equipo.length > 1) {
+      var corte = Math.ceil(equipo.length / 2);
+      salida.equipo = equipo.slice(0, corte);
+      salida.extra = [{ entrenador: "brock", equipo: equipo.slice(corte), ia: ia }];
+    }
+    return salida;
+  };
+
+  // Switches the active state to the rival's (to edit it with the game's editor) or returns it
+  ServidorLocal.prototype.editarRival = function (activo, nivel) {
+    if (activo && !this.real) {
+      var r = this.rivalEntrenamiento(nivel);
+      activarEquipo(r, true);
+      this.real = this.estado;
+      this.estado = r;
+    } else if (!activo && this.real) {
+      this.estado = this.real;
+      this.real = null;
+    } else {
+      return;
+    }
+    this.guardar();
+    if (this.emitir) this.emitir(this.mensajeHistoria());
+  };
+
+  // Final evolutions of a species (all branches: Eevee, Poliwhirl, Slowpoke…)
+  function finalesDe(dex, prof) {
+    var ev = EVOLUCIONA[dex] || [];
+    if (!ev.length || (prof || 0) > 6) return [dex];
+    var out = [];
+    ev.forEach(function (x) { out = out.concat(finalesDe(x.a, (prof || 0) + 1)); });
+    return out.length ? out : [dex];
+  }
+  // Tournaments: their final evolution, Kanto or from a regional form (forms share the
+  // last 3 digits: 110 Weezing, 2110 Galarian; megas, from 7000, do not). If the form
+  // evolves differently (Galarian Farfetch'd → Sirfetch'd), it is followed to the end.
+  ServidorLocal.prototype.variarEspecie = function (dex) {
+    var self = this;
+    var unoDe = function (l) { return l[(Math.random() * l.length) | 0]; };
+    var fin = unoDe(finalesDe(dex));
+    var base = fin % 1000;
+    var variantes = Object.keys(this.dexAKey).map(Number).filter(function (d) {
+      return d < 7000 && d % 1000 === base && self.keyDe(d);
+    });
+    // The Kanto one most of the time; a regional one, with TORNEO.regional (all together)
+    var deKanto = variantes.filter(function (d) { return d < 1000; });
+    var regionales = variantes.filter(function (d) { return d >= 1000; });
+    var elegido = !variantes.length ? fin
+      : !regionales.length ? unoDe(deKanto)
+      : !deKanto.length || Math.random() < TORNEO.regional ? unoDe(regionales)
+      : unoDe(deKanto);
+    var ultimo = unoDe(finalesDe(elegido));
+    return self.keyDe(ultimo) ? ultimo : fin;
+  };
+  // If its final evolution is already in the team (Lance: Dragonair → Dragonite, and there is one already), another
+  // final species that shares a type with the original and is not in the team, or one from
+  // TORNEO.extras (the finals that do not come out of Last Stand). No legendaries except
+  // the extras; only Kanto, new evolutions and regional forms.
+  ServidorLocal.prototype.reemplazoDe = function (dex, usados) {
+    var self = this;
+    var p = this.manifest && this.manifest.pokemon[this.keyDe(dex)];
+    var tipos = (p && p.tipos) || [];
+    var extras = TORNEO.extras || [];
+    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return d > 1000 && d < 7000; });
+    var lista = especiesDeRival().concat(formas).filter(function (d) {
+      if (!self.keyDe(d) || usados[d] || d === 132 || (EVOLUCIONA[d] || []).length) return false;
+      var esExtra = extras.indexOf(d) !== -1;
+      if (NO_ENTRENAN[d % 1000] && !esExtra) return false;
+      if (esExtra) return true;
+      var q = self.manifest.pokemon[self.keyDe(d)];
+      return q && q.tipos.some(function (t) { return tipos.indexOf(t) !== -1; });
+    });
+    return lista.length ? lista[(Math.random() * lista.length) | 0] : 0;
+  };
+
+  // What the player carries in the fighting team (tournament/defense): Band / Tera Shard / Orb.
+  // `equipo` = roster `[{slot}]` or list of slots (defense starters).
+  ServidorLocal.prototype.especialesDinamaxTeraDelJugador = function (equipo) {
+    var out = { dinamax: false, teraNatural: false, teraAstral: false };
+    var slots = {};
+    (equipo || []).forEach(function (r) {
+      var s = r && typeof r === "object" ? r.slot : r;
+      if (s != null) slots[s] = true;
+    });
+    (this.estado.coleccion || []).forEach(function (m) {
+      if (!slots[m.slot] || !m.objeto) return;
+      if (m.objeto === ID_BANDA_DINAMAX) out.dinamax = true;
+      else if (m.objeto === ID_TERALITO) out.teraNatural = true;
+      else if (m.objeto === ID_ORBE_TERA) out.teraAstral = true;
+    });
+    return out;
+  };
+  // Alias in case an old call remained
+  ServidorLocal.prototype.especialesTorneoDelJugador = function (roster) {
+    return this.especialesDinamaxTeraDelJugador(roster);
+  };
+
+  // Tournament and title defense: if the player carries Dynamax/Tera, a rival without a mega stone
+  // may carry the same. Tera: Tera Shard and/or Orb (the Orb already works on mono-types).
+  // Last Stand does not use this (items by hand).
+  ServidorLocal.prototype.aplicarEspecialesDinamaxTera = function (equipos, especiales) {
+    if (!especiales || (!especiales.dinamax && !especiales.teraNatural && !especiales.teraAstral)) return;
+    var pool = [];
+    (equipos || []).forEach(function (lista) {
+      (lista || []).forEach(function (m) {
+        if (m && !esMegapiedra(m.equipable)) pool.push(m);
+      });
+    });
+    if (!pool.length) return;
+    var chance = TORNEO.chanceDinamaxTera;
+    var sacar = function (lista) {
+      if (!lista.length) return null;
+      var i = (Math.random() * lista.length) | 0;
+      return lista.splice(i, 1)[0];
+    };
+    if (especiales.dinamax && Math.random() < chance) {
+      var conBanda = sacar(pool);
+      if (conBanda) conBanda.equipable = ID_BANDA_DINAMAX;
+    }
+    if ((especiales.teraNatural || especiales.teraAstral) && Math.random() < chance && pool.length) {
+      var conTera = sacar(pool);
+      if (conTera) {
+        var opts = [];
+        if (especiales.teraNatural) opts.push(ID_TERALITO);
+        if (especiales.teraAstral) opts.push(ID_ORBE_TERA);
+        conTera.equipable = opts[(Math.random() * opts.length) | 0];
+      }
+    }
+  };
+  ServidorLocal.prototype.aplicarEspecialesTorneo = function (equipos, especiales) {
+    return this.aplicarEspecialesDinamaxTera(equipos, especiales);
+  };
+
+  // Rival (and Blue, in doubles) of the next tournament battle, at your level, with item and berry
+  ServidorLocal.prototype.combateDeTorneo = function (run, nivel) {
+    var U = equiposDeTorneo();
+    var paso = run.torneo && run.torneo.pasos[run.paso];
+    if (!U || !paso || !U.lideres[paso.lider]) return null;
+    var manifest = this.manifest;
+    var self = this;
+    // Rivals (random): the same Pokémon, but new attacks, passive, item and berry in every battle,
+    // and the mega stone or exclusive as in the title defense. Blue (partner) does not: his
+    // team stays fixed so it can be learned; only what is missing is filled in.
+    var preparar = function (lista, azar) {
+      var usados = {};
+      return lista.filter(Boolean).map(function (m) {
+        m.nivel = nivel;
+        var p = manifest && manifest.pokemon[m.key];
+        var dex = p ? p.dex : 0;
+        // Tournaments: their final evolution, Kanto or regional, without repeating species in the team
+        if (azar && dex && m.key !== "ditto") {
+          var nuevo = 0;
+          for (var intento = 0; intento < 6 && !nuevo; intento++) {
+            var d = self.variarEspecie(dex);
+            if (!usados[d]) nuevo = d;
+          }
+          if (!nuevo) nuevo = self.reemplazoDe(dex, usados);
+          if (nuevo && self.keyDe(nuevo)) {
+            m.key = self.keyDe(nuevo);
+            dex = nuevo;
+          }
+          usados[dex] = true;
+        }
+        if (azar) {
+          var movs = self.movimientosDeRuta(dex, m.key, nivel);
+          if (movs && movs.length) { m.movimientos = movs; m.movsSorteados = true; }
+          delete m.equipable;
+          delete m.baya;
+          // Without a written passive, the battle rolls one of its species' (Ditto keeps Imposter)
+          if (m.key !== "ditto") delete m.pasiva;
+        }
+        if (!m.equipable) m.equipable = objetoAcorde(manifest, "equipable", dex, m.key, m.movimientos, null) || undefined;
+        if (!m.baya) m.baya = objetoAcorde(manifest, "baya", dex, m.key, m.movimientos, null) || undefined;
+        if (azar) {
+          var piedras = piedrasDeMega(dex);
+          if (piedras.length && Math.random() < DEFENSA.chanceMega) m.equipable = Number(piedras[(Math.random() * piedras.length) | 0]);
+          conExclusivo(m, dex, null);
+        }
+        if (!m.equipable) delete m.equipable;
+        if (!m.baya) delete m.baya;
+        return m;
+      });
+    };
+    var ia = function (id) { return { habilidad: TORNEO.habilidad, personalidad: metaTorneo(id).personalidad || "balanceado" }; };
+    var equipo = U.lideres[paso.lider];
+    if (paso.elegidos) equipo = paso.elegidos.map(function (i) { return equipo[i]; });
+    var rival = { entrenador: paso.lider, nombre: paso.lider, equipo: preparar(equipo, true), ia: ia(paso.lider) };
+    var opciones = null;
+    if (run.modo === TORNEO.dobles) {
+      if (paso.compa && U.entrenadores[paso.compa]) rival.extra = [{ entrenador: paso.compa, equipo: preparar(U.entrenadores[paso.compa], true), ia: ia(paso.compa) }];
+      // Blue handles your starters from the 4th on (like Misty in training). If you have 3
+      // or fewer, he enters with 3 from his Last Stand team
+      var blue = (run.torneo.blue || []).map(function (i) { return (U.lideres.azul || [])[i]; });
+      opciones = {
+        soloPrimeros: 3,
+        aliadoPropio: { entrenador: "azul", ia: { habilidad: TORNEO.habilidad, personalidad: "balanceado" } },
+        aliados: [{ entrenador: "azul", equipo: preparar(blue, false), ia: { habilidad: TORNEO.habilidad, personalidad: "balanceado" } }]
+      };
+      // Local multiplayer: only if SETTINGS › MULTIPLAYER is on and P2's side
+      // is ALLY. If it is off or the side is RIVAL, Blue is still a CPU.
+      var M = window.__PR_MULTIJUGADOR;
+      if (M && M.activo() && M.bandoP2() === "aliado") {
+        var ctrl = M.controlesDePartida({ tieneAliado: true, forzarBando: "aliado" });
+        if (ctrl) opciones.controles = ctrl;
+      }
+    }
+    // Dynamax/Tera mirror: rivals only (not Blue). It does not override mega stones.
+    var especiales = this.especialesDinamaxTeraDelJugador(run.roster);
+    var equiposRival = [rival.equipo];
+    if (rival.extra) rival.extra.forEach(function (x) { equiposRival.push(x.equipo); });
+    this.aplicarEspecialesDinamaxTera(equiposRival, especiales);
+    paso.nivel = nivel;
+    // What was really faced, to show it on the ladder after winning
+    paso.vistos = rival.equipo.concat(rival.extra ? rival.extra[0].equipo : []).map(function (m) { return m.key; });
+    return { rival: rival, mapa: paso.mapa, opciones: opciones };
+  };
+
+  // musica: the one requested by the battle (musica.js); without it, the trainer's or the arena's
+  // opciones (tournaments): soloPrimeros (how many of your starters fight), CPU allies on your side
+  ServidorLocal.prototype.abrirPelea = function (n, pedido, rival, mapa, entrenamiento, musica, opciones) {
+    vaciarBayasGanadas();
+    window.__PR_ILUMINACION = false;
+    // Training without damage: hits are seen and push, but nobody loses HP (curvas-*.js)
+    window.__PR_SIN_DANO = !!(entrenamiento && entrenamiento.sinDano);
+    window.__PR_DIA_DE_PAGO = 0;
+    var e = this.estado;
+    var propio = [];
+    var tope = topeEquipo(e.progreso);
+    if (pedido.titulares.length > tope) pedido.titulares = pedido.titulares.slice(0, tope);
+    // NETWORK BATTLE: both teams are built by the host (red.local = theirs, red.bot = the one who
+    // joins) and are the same on both PCs. Here 'propio' is always the host's side.
+    var red = pedido.red || null;
+    if (red) propio = (red.local || []).map(function (m) { return JSON.parse(JSON.stringify(m)); });
+    for (var i = 0; !red && i < pedido.titulares.length; i++) {
+      var m = this.miembroParaPelea(pedido.titulares[i]);
+      if (!m) { this.cola.push(this.mensajeHistoria(n, "equipoInvalido")); return; }
+      // On the gym ladder each one starts with the HP they had left (run.roster)
+      if (pedido.t === "historiaPelear" && e.run) {
+        var r = e.run.roster.filter(function (x) { return x.slot === pedido.titulares[i]; })[0];
+        if (r && r.ps < 100) m.hp = Math.max(0.01, r.ps / 100);
+      }
+      if (!entrenamiento) m.bolsillo = "propio";
+      propio.push(m);
+    }
+    // MissingNo. only (dex 1000): the slot in the original roster, before any
+    // doubles split, picks Ghost / Flying / Rock. Other species ignore `puesto`.
+    var marcarPuesto = function (lista) {
+      (lista || []).forEach(function (m, i) {
+        if (!m || typeof m !== "object") return;
+        m.puesto = i;
+        m.puestoFijo = true;
+        // The Unown it wears (cosmetic): decided here so both PCs of a network battle see the same one
+        if (m.key === "missingno" && UNOWN.indexOf(m.unown) === -1) m.unown = azarUnown();
+      });
+    };
+    var cerrarPuesto = function (lista) {
+      (lista || []).forEach(function (m, i) {
+        if (!m || typeof m !== "object") return;
+        if (!m.puestoFijo) m.puesto = i;
+        delete m.puestoFijo;
+        if (m.key === "missingno" && UNOWN.indexOf(m.unown) === -1) m.unown = azarUnown();
+      });
+    };
+    marcarPuesto(propio);
+    // Training with a double TEAM: you handle the first half and the rest enters with a
+    // CPU ally (Misty) on your side. With a single Pokémon there is nobody to split.
+    var aliados = [];
+    if (entrenamiento && entrenamiento.equipo === "doble" && propio.length > 1) {
+      var corteAliado = Math.ceil(propio.length / 2);
+      aliados.push({ entrenador: "misty", equipo: propio.slice(corteAliado), ia: { habilidad: 5, personalidad: "balanceado" } });
+      propio = propio.slice(0, corteAliado);
+    }
+    // Doubles tournament: your leftover starters go to the ally; if none are left, theirs
+    var conLosTuyos = !!(opciones && opciones.aliadoPropio && opciones.soloPrimeros && propio.length > opciones.soloPrimeros);
+    if (conLosTuyos) aliados.push({ entrenador: opciones.aliadoPropio.entrenador, equipo: propio.slice(opciones.soloPrimeros), ia: opciones.aliadoPropio.ia });
+    if (opciones && opciones.soloPrimeros) propio = propio.slice(0, opciones.soloPrimeros);
+    if (opciones && opciones.aliados && !conLosTuyos) aliados = aliados.concat(opciones.aliados);
+    // Challenges (mode > 0, except Last Stand / mode 8): your Pokémon fight at the cap
+    // of the rival (the highest of their team). Cap −5 (mode 2): 5 below. It is not saved:
+    // the collection stays at its level. Last Stand uses each one's real level.
+    if (pedido.t === "historiaPelear" && e.run && e.run.modo > 0 && e.run.modo !== 8 && !esTorneo(e.run.modo) && rival && rival.equipo) {
+      var topeRival = 0;
+      rival.equipo.forEach(function (p) { if (p.nivel > topeRival) topeRival = p.nivel; });
+      if (topeRival > 0) {
+        var forzado = e.run.modo === 2 ? Math.max(1, topeRival - 5) : topeRival;
+        propio.forEach(function (m) { m.nivel = forzado; });
+      }
+    }
+    // Gravity in the nest: the AI kills itself (Flying/Levitating fall into the void). We take it away
+    // from rivals and CPU allies; the player can carry it if they want to test.
+    // (also in every arena that behaves like the nest: void with holes, e.g. Derrumbe)
+    // Not in a network battle: both sides are people and the room's rules are the same as offline.
+    var mapaConAbismo = window.__PR_ARENAS_NUEVAS && window.__PR_ARENAS_NUEVAS.mapas && window.__PR_ARENAS_NUEVAS.mapas[mapa] &&
+      window.__PR_ARENAS_NUEVAS.mapas[mapa].abismo === true;
+    if (!red && (mapa === "nido" || mapaConAbismo)) {
+      var idGravedad = MOV_ID.gravity || MOV_ID["gravity"];
+      // Only on drawn Pokémon (movsSorteados): sets written by hand and people's teams keep every attack
+      var sinGravedad = function (lista) {
+        (lista || []).forEach(function (m) {
+          if (!m || !m.movsSorteados || !Array.isArray(m.movimientos)) return;
+          m.movimientos = m.movimientos.filter(function (id) {
+            return id !== "gravity" && id !== idGravedad;
+          });
+        });
+      };
+      sinGravedad(rival && rival.equipo);
+      if (rival && rival.extra) rival.extra.forEach(function (x) { sinGravedad(x.equipo); });
+      aliados.forEach(function (x) { sinGravedad(x.equipo); });
+    }
+    var pelea = azarId(22);
+    this.arranques[pelea] = { pedido: pedido, rival: rival };
+    if (window.__PR_MUSICA) {
+      // Training: the chosen arena's, not the rival's (Blue has the league final's)
+      // NETWORK BATTLE, same on BOTH sides: each one hears the music of the trainer it is facing (the main one of the
+      // opposing team) if that trainer has its own (leaders, Elite Four, Blue, Team Rocket...); if not, the arena's.
+      // Each PC decides from its own side (red.yo), so there is no roll and no sync needed.
+      var skinRivalRed = red ? ((red.yo === "bot" || red.yo === "bot2") ? red.skinLocal : red.skinBot) : null;
+      var entrenadorRed = red ? skinRivalRed : (entrenamiento ? null : rival.entrenador);
+      window.__PR_MUSICA.paraPelea({ musica: musica, entrenador: entrenadorRed, sinEntrenador: !entrenamiento && !!rival.sinEntrenador, mapa: mapa });
+    }
+    // First the state (resolves the request), then the fight's start
+    this.cola.push(this.mensajeHistoria(n));
+    cerrarPuesto(propio);
+    if (rival) {
+      cerrarPuesto(rival.equipo);
+      if (rival.extra) rival.extra.forEach(function (x) { cerrarPuesto(x.equipo); });
+    }
+    aliados.forEach(function (x) { cerrarPuesto(x.equipo); });
+    // Local controls per player (keyboard/gamepad). Can be sent by opciones.controles
+    // (tournament) or built from MULTIPLAYER if the request asks for multi.
+    var controles = opciones && opciones.controles || null;
+    if (!controles && pedido && pedido.multi && window.__PR_MULTIJUGADOR) {
+      controles = window.__PR_MULTIJUGADOR.controlesDePartida({
+        tieneAliado: aliados.length > 0,
+      }) || null;
+    }
+    this.cola.push({
+      t: "historiaArranque",
+      pelea: pelea,
+      propio: propio,
+      rival: rival,
+      aliados: aliados.length ? aliados : undefined,
+      mapa: mapa,
+      // Stands with people by default; false = empty (route / training / events / legendaries)
+      publico: !(opciones && opciones.publico === false),
+      // Training rules applied by the client (rival AI)
+      entrenamiento: entrenamiento || undefined,
+      // Who controls each side with which device (null = everything as usual)
+      controles: controles || undefined,
+      // NETWORK BATTLE: which side I am on (local = host, bot = the one who joins) and how they look
+      red: red ? { yo: red.yo || "local", yo2: red.yo2 || null, humanos: red.humanos, disp: red.disp, skinLocal: red.skinLocal, reglas: red.reglas, quien: red.quien, espectador: red.espectador === true, espectadores: red.espectadores, rivalId: red.rivalId, nombresLados: red.nombresLados } : undefined,
+      semilla: red && red.semilla ? red.semilla : ((Math.random() * 0x7ffffffe) | 0) + 1,
+      // Tick cap of the fight (60/s). With 0 the simulation never advances;
+      // 36000 is the protocol maximum (10 minutes).
+      ticks: 36000,
+      plazoS: 900,
+    });
+  };
+
+  ServidorLocal.prototype.cerrarPelea = function (msg) {
+    var e = this.estado;
+    var arranque = this.arranques[msg.pelea];
+    delete this.arranques[msg.pelea];
+    var ganador = msg.dice && typeof msg.dice.ganador === "number" ? msg.dice.ganador : null;
+    var motivo = msg.dice && msg.dice.motivo || "ko";
+    if (!arranque) {
+      // Unknown fight (page reloaded halfway): discarded without verifying
+      this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: ganador, motivo: motivo, noVerificada: true } });
+      return;
+    }
+    var pedido = arranque.pedido;
+    guardarBayasGanadas();
+    var gane = ganador === 0;
+    var premio = null;
+    if (!pedido.entrenamiento && (msg.iluminacion || window.__PR_ILUMINACION)) msg.iluminacion = true;
+    window.__PR_ILUMINACION = false;
+    window.__PR_SIN_DANO = false;
+    // Pay Day: the coins are added before doubling, so Illuminate also doubles them
+    var monedas = window.__PR_DIA_DE_PAGO || 0;
+    window.__PR_DIA_DE_PAGO = 0;
+    this.contarUsosParaMisiones(pedido, msg.usos);
+    // Training: it does not pay, does not count for missions or achievements (nor hardcore). The exception is
+    // two-player battles (multiplayer and network): they only add their own missions and achievements.
+    if (pedido.entrenamiento) {
+      this.contarVsParaMisiones(pedido, ganador, motivo);
+      this.cola.push({
+        t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: ganador, motivo: motivo },
+        historia: { caramelos: 0, oro: 0, boletos: 0, medalla: false, primeraVictoria: false, llegoAlLider: false, sinPago: null },
+      });
+      this.cola.push(this.mensajeHistoria());
+      return;
+    }
+    // Berries that were eaten are used up (msg.bayas comes in the order of pedido.titulares)
+    if (Array.isArray(msg.bayas)) {
+      pedido.titulares.forEach(function (slot, i) {
+        if (msg.bayas[i] !== true) return;
+        var m = e.coleccion.filter(function (x) { return x.slot === slot; })[0];
+        if (m) { delete m.baya; espejarSet(e, slot); }
+      });
+    }
+    // Hardcore: KOs are lost (item/berry already return in soltarMiembro)
+    this.hardcoreBorrarKOs(pedido, msg.vida);
+    e.combates++;
+    e.combatesHoy++;
+    if (e.crianza && e.crianza.combates < LAB.combatesHuevo) e.crianza.combates++;
+    if (e.huerto && e.huerto.cultivando && e.huerto.combates < LAB.combatesBaya) e.huerto.combates++;
+
+    if (pedido.evento) {
+      var hechasEv = misionesHechas(e);
+      var primeraEv = gane && hechasEv.indexOf(pedido.evento) === -1;
+      if (primeraEv) hechasEv.push(pedido.evento);
+      var bolEv = primeraEv ? BOLETOS_EVENTO : 0;
+      if (msg.iluminacion) bolEv *= 2;
+      e.progreso.boletos += bolEv;
+      this.ultimaDefensa = null;
+      premio = { caramelos: 0, oro: 0, boletos: bolEv, medalla: false, primeraVictoria: primeraEv, llegoAlLider: false, sinPago: null };
+    } else if (pedido.t === "historiaRuta") {
+      var pagaRuta = e.progreso.pagadosHoy < PAGOS_POR_DIA;
+      var oroR = pagaRuta ? (gane ? RECOMPENSA.ruta.oroGanado : RECOMPENSA.ruta.oroPerdido) : 0;
+      if (pedido.defensa) oroR *= DEFENSA.factorOro;
+      var bolR = gane ? RECOMPENSA.ruta.boletosGanado : RECOMPENSA.ruta.boletosPerdido;
+      oroR += monedas;
+      if (msg.iluminacion) { oroR *= 2; bolR *= 2; }
+      e.progreso.oro += oroR;
+      e.progreso.boletos += bolR;
+      if (pagaRuta) e.progreso.pagadosHoy++;
+      if (gane) e.progreso.rutas = (e.progreso.rutas || 0) + 1;
+      // Route 1 vs 2 trainers (not title defense): rutasVs2 missions
+      if (gane && !pedido.defensa && arranque.rival && arranque.rival.extra && arranque.rival.extra.length) {
+        if (!e.stats) e.stats = {};
+        e.stats.rutasVs2 = (e.stats.rutasVs2 || 0) + 1;
+      }
+      if (pedido.defensa) {
+        var pr = e.progreso;
+        if (gane) {
+          pr.defensas = (pr.defensas || 0) + 1;
+          pr.defensasMax = Math.max(pr.defensasMax || 0, pr.defensas);
+          pr.defensasTotal = (pr.defensasTotal || 0) + 1;
+        } else {
+          pr.tituloPerdido = true;
+          pr.ligaPaso = 0;
+          pr.defensas = 0;
+        }
+        delete pr.retador;
+        this.ultimaDefensa = { gane: gane, racha: pr.defensas };
+      } else {
+        this.ultimaDefensa = null;
+      }
+      premio = { caramelos: 0, oro: oroR, boletos: bolR, medalla: false, primeraVictoria: false, llegoAlLider: false, sinPago: pagaRuta ? null : "tope" };
+    } else if (pedido.t === "historiaLegendario") {
+      if (gane) {
+        var leg = LEGENDARIOS[pedido.legendario];
+        if (leg && e.legendarios[pedido.legendario] !== "vencido") {
+          e.legendarios[pedido.legendario] = "vencido";
+          var slot = e.coleccion.length;
+          e.coleccion.push({
+            slot: slot, dex: leg.dex, nivel: leg.nivel,
+            movimientos: (leg.movimientos || []).map(function (id) { return MOV_ID[id]; }).filter(Boolean),
+          });
+        }
+      }
+      premio = { caramelos: 0, oro: 0, boletos: 0, medalla: false, primeraVictoria: false, llegoAlLider: false, sinPago: null };
+    } else {
+      // historiaPelear: gym battle
+      var entrenador = ENTRENADORES[pedido.entrenador];
+      var etapa = entrenador ? entrenador.etapa : 1;
+      var listaEtapa = POR_ETAPA[etapa] || [];
+      var lider = listaEtapa[listaEtapa.length - 1] === pedido.entrenador;
+      var idx = INDICE_ENTRENADOR[pedido.entrenador] || 0;
+      var yaLeGano = !!(e.progreso.primerasVictorias & (1 << idx));
+      var yaTeniaMedalla = !!(e.progreso.medallas & (1 << (etapa - 1)));
+      // A tournament is not a gym: its fights pay nothing by themselves (only the final prize, below)
+      var enTorneo = !!(e.run && esTorneo(e.run.modo) && e.run.torneo);
+      var pagaHoy = !enTorneo && e.progreso.pagadosHoy < PAGOS_POR_DIA;
+
+      var caramelos = 0, boletos = 0, medalla = false, primeraVictoria = false, llegoAlLider = false;
+      if (gane && !enTorneo) {
+        if (!yaLeGano) {
+          primeraVictoria = true;
+          e.progreso.primerasVictorias |= (1 << idx);
+          boletos += lider ? (etapa >= 13 ? RECOMPENSA.boletos.campeon : etapa >= 9 ? RECOMPENSA.boletos.elite : RECOMPENSA.boletos.lider) : RECOMPENSA.boletos.primeraVictoria;
+        }
+        if (lider && !yaTeniaMedalla) {
+          medalla = true;
+          caramelos += RECOMPENSA.caramelosPorMedalla;
+          e.progreso.medallas |= (1 << (etapa - 1));
+        }
+        if (lider && !yaTeniaMedalla && etapa <= 8) {
+          llegoAlLider = true;
+          boletos += RECOMPENSA.boletos.llegarAlLider;
+        }
+        // Beating Blue (again) recovers the title
+        if (lider && etapa === 13 && !enTorneo) { e.progreso.tituloPerdido = false; delete e.progreso.ligaPaso; }
+        // With the title lost, the League is walked again in order (progreso.ligaPaso)
+        if (lider && etapa >= 9 && etapa <= 12 && !enTorneo && e.progreso.ligaPaso === etapa - 9) e.progreso.ligaPaso++;
+      }
+      var oro = pagaHoy ? (gane ? RECOMPENSA.oro.ganado : RECOMPENSA.oro.perdido) * (lider ? RECOMPENSA.oro.factorLider : 1) : 0;
+      oro += monedas;
+      if (enTorneo) oro = 0;
+      if (msg.iluminacion) { oro *= 2; boletos *= 2; }
+      // First time a challenge is won (on beating Blue): the ribbon is marked and what the
+      // row says is paid. Full lap 100 tickets, the others 50, Last Stand 5000 gold.
+      if (gane && e.run && e.run.modo > 0 && lider && etapa === 13 && !enTorneo) {
+        var bitDesafio = 1 << (e.run.modo - 1);
+        if (!(e.progreso.desafios & bitDesafio)) {
+          e.progreso.desafios = (e.progreso.desafios || 0) | bitDesafio;
+          if (e.run.modo === 8) oro += (window.__PR_ULTIMA && window.__PR_ULTIMA.premio) || 5000;
+          else boletos += e.run.modo === 1 ? 100 : 50;
+        }
+      }
+      // Tournament: continues with the next (full heal) or, with all 10 won, pays and ends. It always pays.
+      if (enTorneo) {
+        if (gane) {
+          e.run.paso++;
+          if (e.run.paso >= e.run.torneo.pasos.length) {
+            oro += TORNEO.premio;
+            e.progreso.desafios = (e.progreso.desafios || 0) | (1 << (e.run.modo - 1));
+            // Tournament achievements (single / doubles / total)
+            if (!e.stats) e.stats = {};
+            if (e.run.modo === TORNEO.dobles) e.stats.torneosDobles = (e.stats.torneosDobles || 0) + 1;
+            else if (e.run.modo === TORNEO.individual) e.stats.torneosIndividual = (e.stats.torneosIndividual || 0) + 1;
+            e.run = null;
+          } else {
+            e.run.etapa = e.run.torneo.pasos[e.run.paso].etapa;
+            e.run.roster.forEach(function (r) { r.ps = 100; });
+          }
+        } else {
+          e.run = null;
+        }
+      }
+      e.progreso.oro += oro;
+      e.progreso.caramelos += caramelos;
+      e.progreso.boletos += boletos;
+      if (pagaHoy) e.progreso.pagadosHoy++;
+
+      // Challenges (mode > 0: the Lap from Brock, the others from the Elite Four) continue
+      // after each leader until Blue (stage 13); the story ends at the leader
+      if (enTorneo) {
+        // already resolved above
+      } else if (gane && e.run && (!lider || (e.run.modo > 0 && etapa < 13))) {
+        e.run.paso++;
+        acomodarRun(e.run);
+        // HP between battles (what the gym says): each one recovers half of what they
+        // lost and the fainted come back with a third. In the "No recovery" challenge
+        // (mode 7) they stay as they ended. vida arrives in the order of pedido.titulares.
+        if (Array.isArray(msg.vida)) {
+          var sinRecuperar = e.run.modo === 7;
+          var curaTotal = e.run.modo === 8;
+          pedido.titulares.forEach(function (slot, i) {
+            var v = Number(msg.vida[i]);
+            if (!(v >= 0 && v <= 1)) return;
+            var r = e.run.roster.filter(function (x) { return x.slot === slot; })[0];
+            if (!r) return;
+            var ps = curaTotal ? 1 : sinRecuperar ? v : v === 0 ? 1 / 3 : v + (1 - v) / 2;
+            r.ps = Math.round(ps * 100);
+          });
+        }
+      } else {
+        e.run = null;
+      }
+      premio = { caramelos: caramelos, oro: oro, boletos: boletos, medalla: medalla, primeraVictoria: primeraVictoria, llegoAlLider: llegoAlLider, sinPago: (pagaHoy || enTorneo) ? null : "tope" };
+    }
+
+    this.contarParaMisiones(pedido, gane, pedido.t === "historiaPelear" && !!lider && !enTorneo, msg.eficaces);
+    this.guardar();
+    this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: ganador, motivo: motivo }, historia: premio });
+    this.cola.push(this.mensajeHistoria());
+  };
+
+  // ----- message input -----
+
+  ServidorLocal.prototype.procesar = function (msg) {
+    this.refrescar();
+    var e = this.estado;
+    var n = msg.n;
+    var self = this;
+
+    // Day or week change: missions and counters are renewed
+    this.ponerAlDia();
+
+    switch (msg.t) {
+      case "historiaEstado":
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+
+      // LEAVE CHALLENGE: requested by the same client that paints the gym. The story (mode 0) is not released.
+      case "historiaSalir":
+        if (e.run && e.run.modo) e.run = null;
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+
+      case "historiaEmpezar": {
+        if (e.progreso) { this.cola.push(this.mensajeHistoria(n, "yaEmpezo")); return true; }
+        // You start with a single starter; the second comes from the Safari
+        var dexes = msg.starters;
+        if (!Array.isArray(dexes) || dexes.length !== 1) { this.cola.push(this.mensajeHistoria(n, "starters")); return true; }
+        var keys = dexes.map(function (d) { return self.keyDe(d); });
+        var valido = keys.every(function (k) { return k && POOL_STARTERS.indexOf(k) !== -1; });
+        if (!valido) { this.cola.push(this.mensajeHistoria(n, "starters")); return true; }
+        e.progreso = { medallas: 0, caramelos: 0, oro: 0, boletos: 0, rutas: 0, caramelosComprados: 0, pagadosHoy: 0, primerasVictorias: 0 };
+        e.coleccion = dexes.map(function (d, i) {
+          return { slot: i, dex: d, nivel: 5, movimientos: self.movimientosNuevos(d, 5) };
+        });
+        e.equipos = { equipos: [{ nombre: "Starters", lugares: [0] }], activo: 0, favoritos: [] };
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "historiaEquipos":
+        if (e.progreso && msg.guardados) {
+          var self2 = this;
+          // Those in the daycare cannot go in any team
+          // Each team keeps its sets (attacks + items per Pokémon): the client only sends names and places
+          sembrarSets(e);
+          var equiposViejos = (e.equipos && e.equipos.equipos) || [];
+          var equiposNuevos = (msg.guardados.equipos || []).map(function (eq) {
+            return { nombre: eq.nombre, lugares: eq.lugares.filter(function (s) { return !self2.enCrianza(s); }) };
+          });
+          traspasarSets(equiposViejos, equiposNuevos);
+          e.equipos = {
+            equipos: equiposNuevos,
+            activo: msg.guardados.activo,
+            favoritos: (msg.guardados.favoritos || []).slice(),
+          };
+          // The team now active loads its attacks and items (the new ones are copies of the global ones)
+          activarEquipo(e, !!this.real);
+          this.guardar();
+        }
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+
+      case "historiaMovimientos": {
+        var mm = this.buscarSlot(msg.slot);
+        if (!mm || !Array.isArray(msg.movimientos)) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
+        var ids = msg.movimientos.map(function (m) { return typeof m === "number" ? m : MOV_ID[m]; }).filter(function (id) { return ID_MOV[id]; });
+        var unicos = ids.filter(function (id, i) { return ids.indexOf(id) === i; });
+        if (ids.length < 1 || ids.length > huecosAbiertos(mm.nivel) || unicos.length !== ids.length) {
+          this.cola.push(this.mensajeHistoria(n, "movimientos"));
+          return true;
+        }
+        // The other teams that have it keep their own set (they are created before changing the global one)
+        sembrarSets(e);
+        mm.movimientos = ids;
+        espejarSet(e, mm.slot);
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "historiaSubir": {
+        // During an encounter the team is fixed: no leveling up or evolving.
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var sub = this.buscarSlot(msg.slot);
+        if (!sub || !e.progreso) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
+        if (msg.evolucionar) {
+          var yaTiene = this.especiesEnColeccion(sub);
+          var evs = (EVOLUCIONA[String(sub.dex)] || []).filter(function (ev) { return ev.nivel !== undefined && ev.nivel <= sub.nivel; });
+          if (evs.length === 0) { this.cola.push(this.mensajeHistoria(n, "especie")); return true; }
+          evs = evs.filter(function (ev) { return !yaTiene[ev.a]; });
+          if (evs.length === 0) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+          // Tyrogue has three at the same level: the one you chose is used. With no destination, a random one.
+          var elegido = evs.filter(function (ev) { return ev.a === (msg.destino | 0); })[0];
+          sub.dex = (elegido || evs[(Math.random() * evs.length) | 0]).a;
+          sub.evoluciono = true;
+          e.evoluciones++;
+          if (esForma(sub.dex)) e.stats.evolucionesForma++;
+        } else {
+          var tope = topeActual(e.progreso);
+          var puede = Math.max(0, Math.min(msg.niveles | 0, tope - sub.nivel, e.progreso.caramelos));
+          if (puede <= 0) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+          sub.nivel += puede;
+          e.progreso.caramelos -= puede;
+        }
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "equipar":
+        this.cola.push(this.ponerObjeto(n, msg.slot, "objeto", "equipable", msg.objeto));
+        return true;
+
+      case "baya":
+        this.cola.push(this.ponerObjeto(n, msg.slot, "baya", "baya", msg.baya));
+        return true;
+
+      case "usarPiedra": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var ev = this.buscarSlot(msg.slot);
+        var obj = OBJETOS[msg.objeto];
+        if (!ev || !e.progreso) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
+        if (!obj || obj.clase !== "evolucion" || this.cantidadEnInventario(msg.objeto) <= 0) {
+          this.cola.push(this.mensajeHistoria(n, "objeto"));
+          return true;
+        }
+        var destino = (EVOLUCIONA[String(ev.dex)] || []).filter(function (x) {
+          return msg.objeto === ID_CABLE ? x.intercambio === true : x.piedra !== undefined && x.piedra === PIEDRA_DE[msg.objeto];
+        })[0];
+        if (!destino) { this.cola.push(this.mensajeHistoria(n, "especie")); return true; }
+        // You cannot evolve into a species you already have (it would be a duplicate)
+        if (this.especiesEnColeccion(ev)[destino.a]) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        this.sumarAlInventario(msg.objeto, -1);
+        ev.dex = destino.a;
+        ev.evoluciono = true;
+        e.evoluciones++;
+        if (esForma(ev.dex)) e.stats.evolucionesForma++;
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "historiaPelear": {
+        if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "sinEmpezar")); return true; }
+        // Tournaments: rolled on entry; afterwards each battle comes from run.torneo
+        if (esTorneo(msg.modo) || (e.run && esTorneo(e.run.modo))) {
+          if (msg.roster && !e.run) {
+            var torneoNuevo = torneoPara(msg.modo);
+            delete torneoPendiente[msg.modo];
+            if (torneoNuevo && torneoNuevo.pasos.length) {
+              e.run = {
+                modo: msg.modo,
+                etapa: torneoNuevo.pasos[0].etapa,
+                paso: 0,
+                roster: msg.roster.map(function (slot) { return { slot: slot, ps: 100 }; }),
+                torneo: torneoNuevo,
+              };
+              this.guardar();
+            }
+          }
+          var armado = e.run && esTorneo(e.run.modo) ? this.combateDeTorneo(e.run, this.nivelDeEntrenamiento(msg.titulares)) : null;
+          if (!armado) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
+          fondoDePantalla("poner", armado.mapa, true);
+          this.abrirPelea(n, msg, armado.rival, armado.mapa, undefined, undefined, armado.opciones);
+          return true;
+        }
+        // Last Stand: own teams (ultima-resistencia.js), 1 vs 2 in the pairs
+        if ((msg.modo === 8 || (e.run && e.run.modo === 8)) && window.__PR_ULTIMA) {
+          if (msg.roster && !e.run) {
+            e.run = {
+              modo: 8,
+              etapa: 1,
+              paso: 0,
+              roster: msg.roster.map(function (slot) { return { slot: slot, ps: 100 }; }),
+            };
+            this.guardar();
+          }
+          if (!e.run || e.run.modo !== 8) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
+          var rivalU = window.__PR_ULTIMA.rival(e.run);
+          var entU = ENTRENADORES[rivalU.entrenador];
+          fondoDePantalla("gimnasio", entU ? entU.etapa : e.run.etapa);
+          this.abrirPelea(n, msg, rivalU, entU ? entU.mapa : "estadio");
+          return true;
+        }
+        var entrenador = ENTRENADORES[msg.entrenador];
+        if (!entrenador) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
+        if (!msg.modo && !e.run && eventoPendiente(e)) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        if (msg.roster && !e.run) {
+          e.run = {
+            modo: msg.modo || 0,
+            etapa: entrenador.etapa,
+            paso: (POR_ETAPA[entrenador.etapa] || []).indexOf(msg.entrenador),
+            roster: msg.roster.map(function (slot) { return { slot: slot, ps: 100 }; }),
+          };
+          this.guardar();
+        }
+        var rival = this.equipoRival(msg.entrenador);
+        fondoDePantalla("gimnasio", entrenador.etapa);
+        this.abrirPelea(n, msg, rival, entrenador.mapa);
+        return true;
+      }
+
+      case "historiaRuta": {
+        if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "sinEmpezar")); return true; }
+        // NETWORK BATTLE (pantalla-online.js): battle between two players, no prizes or hardcore
+        // (it is a training). The two teams, the arena and the seed come in msg.red.
+        if (msg.red && msg.entrenamiento) {
+          var rd = msg.red;
+          var iaRed = { habilidad: 5, personalidad: "balanceado" };
+          var copiaRed = function (lista) { return (lista || []).map(function (m) { return JSON.parse(JSON.stringify(m)); }); };
+          // Sides: local (host) + aliado2 against bot + bot2. Those who are not human are played by the CPU.
+          var rivalRed = {
+            entrenador: rd.skinBot || "azul",
+            // Each PC sees the other as the rival: the name is sent by the room according to the point of view
+            nombre: rd.nombreRival || (rd.yo === "bot" ? rd.nombreLocal : rd.nombreBot) || (rd.yo === "bot" ? rd.skinLocal : rd.skinBot) || "Rival",
+            equipo: copiaRed(rd.bot),
+            ia: iaRed,
+          };
+          if (rd.bot2 && rd.bot2.equipo && rd.bot2.equipo.length) rivalRed.extra = [{ entrenador: rd.bot2.entrenador || "azul", equipo: copiaRed(rd.bot2.equipo), ia: iaRed }];
+          var opcionesRed = { publico: true };
+          if (rd.aliado2 && rd.aliado2.equipo && rd.aliado2.equipo.length) opcionesRed.aliados = [{ entrenador: rd.aliado2.entrenador || "misty", equipo: copiaRed(rd.aliado2.equipo), ia: iaRed }];
+          fondoDePantalla("poner", rd.mapa, true);
+          this.abrirPelea(n, msg, rivalRed, rd.mapa, undefined, undefined, opcionesRed);
+          return true;
+        }
+        if (msg.entrenamiento) {
+          // With a gym/challenge in progress you cannot train (the roster should not change context).
+          if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+          var conf = this.configEntrenamiento();
+          var mapaE = conf.mapa === "azar"
+            ? MAPAS_ENTRENAMIENTO[(Math.random() * (MAPAS_ENTRENAMIENTO.length - 1)) | 0]
+            : conf.mapa;
+          fondoDePantalla("poner", mapaE, false);
+          this.abrirPelea(n, msg, this.equipoDeEntrenamiento(this.nivelDeEntrenamiento(msg.titulares)), mapaE, msg.ver ? { ia: "atacar", ver: true, equipo: conf.equipo } : { ia: conf.ia, sinDano: !conf.dano, equipo: conf.equipo }, undefined, { publico: false });
+          return true;
+        }
+        // Mission of an event: its fixed rival. The pending event's is played, one already won or, as
+        // champion, any (CHAMPION CHALLENGES)
+        if (msg.evento) {
+          var bm = buscarMision(msg.evento), pend = eventoPendiente(e);
+          var puede = bm && (pend === bm.evento || misionesHechas(e).indexOf(bm.mision.id) !== -1 || !!(e.progreso.medallas & DEFENSA.bitCampeon));
+          if (!puede) { this.cola.push(this.mensajeHistoria(n, bm ? "bloqueado" : "noEncontrado")); return true; }
+          // The loading screen shows the arena of the event (its own or the usual one)
+          var mapaEv = bm.mision.rival.mapa || this.arenaDeRuta();
+          fondoDePantalla("poner", mapaEv, false);
+          // The first time the level stays written. Once won, the rival comes out at the
+          // average level of the team you carry, so the replay is not too short.
+          var nivelEv = 0;
+          if (misionesHechas(e).indexOf(bm.mision.id) !== -1) {
+            var nvs = (msg.titulares || []).map(function (slot) {
+              var tm = this.buscarSlot(slot);
+              return tm ? tm.nivel : 0;
+            }, this).filter(function (n) { return n > 0; });
+            if (nvs.length) {
+              var suma = 0;
+              for (var ni = 0; ni < nvs.length; ni++) suma += nvs[ni];
+              nivelEv = Math.max(1, Math.min(100, Math.round(suma / nvs.length)));
+            }
+          }
+          this.abrirPelea(n, msg, this.equipoDeEvento(bm.mision, nivelEv), mapaEv, undefined, bm.mision.rival.musica, { publico: false });
+          return true;
+        }
+        // Title defense: requested by the DEFEND YOUR TITLE button (window.__PR_TITULO.pedir)
+        var pidioDefensa = this.defensaPedida && Date.now() - this.defensaPedida < 15000;
+        this.defensaPedida = 0;
+        if (pidioDefensa && campeonVigente(e.progreso)) {
+          msg.defensa = true;
+          // Title defense: always in the new stadium ("futbol"), not in the default arena ("estadio")
+          var mapaD = "futbol";
+          // Title defense: with an audience (it is an "official" battle)
+          fondoDePantalla("poner", mapaD, true);
+          this.abrirPelea(n, msg, this.equipoDeDefensa(msg.titulares), mapaD, undefined, "defensa");
+          return true;
+        }
+        // Route: the loading screen shows the arena that was rolled (as champion it is a random one)
+        var mapaRuta = this.arenaDeRutaCampeon(e.progreso);
+        fondoDePantalla("poner", mapaRuta, false);
+        this.abrirPelea(n, msg, this.equipoDeRuta(msg.titulares), mapaRuta, undefined, undefined, { publico: false });
+        return true;
+      }
+
+      case "historiaLegendario": {
+        var leg = LEGENDARIOS[msg.legendario];
+        if (!leg || !e.progreso) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
+        if (e.legendarios[msg.legendario] === "vencido" || !this.legendarioAbierto(msg.legendario)) {
+          this.cola.push(this.mensajeHistoria(n, "bloqueado"));
+          return true;
+        }
+        var keyLeg = this.keyDe(leg.dex);
+        var rivalLeg = {
+          entrenador: msg.legendario,
+          nombre: leg.nombre || msg.legendario,
+          equipo: [Object.assign({ key: keyLeg, nivel: leg.nivel, movimientos: (leg.movimientos || []).slice() }, leg.pasiva ? { pasiva: leg.pasiva } : {})],
+          ia: { habilidad: 5, personalidad: "balanceado" },
+        };
+        fondoDePantalla("poner", leg.mapa, false);
+        this.abrirPelea(n, msg, rivalLeg, leg.mapa, undefined, "legendario", { publico: false });
+        return true;
+      }
+
+      case "historiaTramo": case "historiaRetomar":
+        return true;
+
+      case "historiaEntrega":
+        this.cerrarPelea(msg);
+        return true;
+
+      case "historiaAbandono": {
+        vaciarBayasGanadas();
+        var arranque = this.arranques[msg.pelea];
+        delete this.arranques[msg.pelea];
+        // Hardcore: only those that had already fallen are lost (msg.vida); abandoning does not kill the rest
+        if (arranque && arranque.pedido && !msg.sinCortarRun) {
+          this.hardcoreBorrarKOs(arranque.pedido, msg.vida);
+        }
+        // If the abandoned fight was a gym one and a run was left hanging, it is cut.
+        // sinCortarRun: loading failed before playing; the start-up is cleaned and the run goes on
+        // (tournament/gym are not lost because of an arena loading error).
+        if (arranque && e.run && !msg.sinCortarRun) {
+          e.run = null;
+          this.guardar();
+        } else if (arranque && e.hardcore && !msg.sinCortarRun) {
+          this.guardar();
+        }
+        // Abandoning a title defense counts as losing it
+        this.ultimaDefensa = null;
+        if (arranque && arranque.pedido.defensa && e.progreso) {
+          e.progreso.tituloPerdido = true;
+          e.progreso.ligaPaso = 0;
+          e.progreso.defensas = 0;
+          delete e.progreso.retador;
+          this.ultimaDefensa = { gane: false, racha: 0 };
+          this.guardar();
+        }
+        // The game waits for a response to unlock the fight's flow
+        this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: true } });
+        this.cola.push(this.mensajeHistoria());
+        return true;
+      }
+
+      case "misiones":
+        this.cola.push(this.estadoMisiones(n));
+        return true;
+
+      case "reclamar": {
+        var def = MISIONES[msg.id];
+        var lista = this.estadoMisiones().misiones.concat(this.estadoMisiones().logros);
+        var m = null;
+        for (var i = 0; i < lista.length; i++) if (lista[i].id === msg.id) m = lista[i];
+        if (!def || !m || m.reclamada || m.progreso < m.meta) {
+          var rechazoMision = this.estadoMisiones(n);
+          rechazoMision.rechazo = m && m.reclamada ? "nada" : "incompleta";
+          this.cola.push(rechazoMision);
+          return true;
+        }
+        listaDeReclamadas(e).push(msg.id);
+        if (e.progreso) {
+          e.progreso.boletos += def.boletos;
+          e.progreso.oro += def.oro || 0;
+        }
+        this.guardar();
+        this.cola.push(this.estadoMisiones(n));
+        this.cola.push(this.mensajeHistoria());
+        return true;
+      }
+
+      case "verSafari":
+        this.cola.push(this.estadoSafari(n));
+        return true;
+
+      case "safari": {
+        if (!e.progreso) { this.cola.push(this.estadoSafari(n)); return true; }
+        var tiradas = msg.tiradas === 10 ? 10 : 1;
+        var costo = tiradas * SAFARI.costoPorTirada;
+        if (e.progreso.boletos < costo) { this.cola.push(this.estadoSafari(n)); return true; }
+        e.progreso.boletos -= costo;
+        e.stats.tiradas += tiradas;
+        var estadoS = this.estadoSafari();
+        var pool = estadoS.pool.basicos.slice();
+        var conInter = estadoS.pool.intermedias.length > 0;
+        // Duplicate = you already have that same species. Having its evolution does not count: this way an Eevee
+        // comes out even if you have a Vaporeon and you can evolve it into the other forms
+        var tenidos = this.especiesEnColeccion();
+        var sacados = [];
+        for (var t2 = 0; t2 < tiradas; t2++) {
+          var esInter = conInter && Math.random() < SAFARI.tasaIntermedia;
+          var fuente = esInter ? estadoS.pool.intermedias : pool;
+          var dex = sacarDelSafari(fuente, tenidos);
+          var shiny = Math.random() < 1 / 256;
+          var repetido = !!tenidos[dex];
+          var sacado = { dex: dex, nivel: estadoS.nivel, shiny: shiny, repetido: repetido, intermedia: esInter };
+          if (repetido) {
+            sacado.oro = SAFARI.oroPorRepetido;
+            e.progreso.oro += SAFARI.oroPorRepetido;
+          } else {
+            var slotN = e.coleccion.length;
+            e.coleccion.push({
+              slot: slotN, dex: dex, nivel: estadoS.nivel,
+              movimientos: this.movimientosNuevos(dex, estadoS.nivel),
+              shiny: shiny || undefined,
+            });
+            sacado.slot = slotN;
+            tenidos[dex] = true;
+          }
+          sacados.push(sacado);
+        }
+        this.guardar();
+        this.cola.push(this.estadoSafari(n, { id: msg.id, sacados: sacados }));
+        this.cola.push(this.mensajeHistoria());
+        return true;
+      }
+
+      case "market":
+        // With a gym/challenge in progress the shop is not used (the hub leaves it locked).
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        // The client only considers the request answered with a "historia" of the same n
+        this.cola.push(this.estadoMarket());
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+
+      case "comprarBoleto": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        if ((msg.compras | 0) !== e.market.boleto) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        var precioB = PRECIO_BOLETO;
+        if (e.progreso.oro < precioB) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= precioB;
+        e.progreso.boletos += 1;
+        e.market.boleto += 1;
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        this.cola.push(this.estadoMarket());
+        return true;
+      }
+
+      case "comprarCaramelo": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        if ((msg.compras | 0) !== e.market.caramelo) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        var cant = Math.max(1, Math.min(10, msg.cantidad | 0));
+        var precioC = 10 * cant;
+        if (e.progreso.oro < precioC) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= precioC;
+        e.progreso.caramelos += cant;
+        e.progreso.caramelosComprados = (e.progreso.caramelosComprados || 0) + cant;
+        e.market.caramelo += cant;
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        this.cola.push(this.estadoMarket());
+        return true;
+      }
+
+      case "comprar": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var item = OBJETOS[msg.objeto];
+        if (!e.progreso || !item) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
+        if (item.desde > 0 && !(e.progreso.medallas & (1 << (item.desde - 1)))) {
+          this.cola.push(this.mensajeHistoria(n, "bloqueado"));
+          return true;
+        }
+        var maxO = topeInventario(msg.objeto);
+        if (this.cantidadTotal(msg.objeto) >= maxO) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
+        var compradas = e.market.objetos[msg.objeto] || 0;
+        var precioO = precioObjeto(msg.objeto, compradas);
+        if (e.progreso.oro < precioO) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= precioO;
+        e.market.objetos[msg.objeto] = compradas + 1;
+        this.sumarAlInventario(msg.objeto, 1);
+        this.guardar();
+        this.cola.push(this.estadoMarket());
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "vender": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var ventaItem = OBJETOS[msg.objeto];
+        if (!e.progreso || !ventaItem) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
+        if (this.cantidadVendible(msg.objeto) <= 0) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
+        var precioV = Math.max(5, Math.round(precioObjeto(msg.objeto, e.market.objetos[msg.objeto] || 0) / 2 / 5) * 5);
+        this.sumarAlInventario(msg.objeto, -1);
+        e.progreso.oro += precioV;
+        this.guardar();
+        this.cola.push(this.estadoMarket());
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "volverShiny": {
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var brillo = this.buscarSlot(msg.slot);
+        if (!e.progreso || !brillo) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
+        if (brillo.shiny) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        if (e.progreso.oro < PRECIO_SHINY) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= PRECIO_SHINY;
+        brillo.shiny = true;
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "usarParche": {
+        // Ability Patch (pasivas.js): bought and used on the spot; unlocks another passive at random
+        var PP = window.__PR_PASIVAS;
+        if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        var parchado = this.buscarSlot(msg.slot);
+        if (!PP || !e.progreso || !parchado) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
+        PP.completar(parchado);
+        if (!PP.bloqueadas(parchado).length) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
+        if (e.progreso.oro < PP.PRECIO_PARCHE) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= PP.PRECIO_PARCHE;
+        this.ultimoParche = { slot: parchado.slot, pasiva: PP.desbloquear(parchado) };
+        this.guardar();
+        this.cola.push(this.mensajeHistoria(n));
+        return true;
+      }
+
+      case "ping":
+        // Connection probe of the deliveries: the server answers pong
+        this.cola.push({ t: "pong", n: n || 0, tick: 0 });
+        return true;
+
+      case "hola": case "renovar":
+        // Greeting and token renewal of the real socket: not needed locally
+        return true;
+
+      default:
+        noImplementado("mensaje '" + msg.t + "'", msg);
+        return true;
+    }
+  };
+
+  // Notice in the browser console when the game uses something the local mode does not have
+  function noImplementado(que, detalle) {
+    try {
+      console.warn("%c[PokeRivals local]%c No implementado: " + que, "color:#19e3ff;font-weight:bold", "color:inherit", detalle === undefined ? "" : detalle);
+    } catch (e) { /* no console */ }
+  }
+
+  ServidorLocal.prototype.buscarSlot = function (slot) {
+    for (var i = 0; i < this.estado.coleccion.length; i++) {
+      if (this.estado.coleccion[i].slot === slot) return this.estado.coleccion[i];
+    }
+    return null;
+  };
+
+  // Species that are in the collection today (dex -> true), not counting the "excepto" member
+  ServidorLocal.prototype.especiesEnColeccion = function (excepto) {
+    var set = {};
+    this.estado.coleccion.forEach(function (m) { if (m !== excepto) set[m.dex] = true; });
+    return set;
+  };
+
+  // ----- laboratory: wonder trade and daycare (laboratorio.js) -----
+  // Regional forms: 1000 × region + Kanto number (Alola 1xxx, Galar 2xxx, Hisui 3xxx,
+  // Paldea 4xxx–6xxx). The Kanto form is sent and a form you do not have comes back, with the
+  // same level. Breeding leaves a Pokémon of a line with a baby
+  // and a Ditto; after LAB.combatesHuevo battles (not training) the egg hatches.
+  // The egg and the berry are also ready LAB.msListo after leaving them (field "desde").
+  var LAB = { combatesHuevo: 10, nivelBebe: 5, ditto: 132, regiones: 6, combatesBaya: 5, msListo: 24 * 60 * 60 * 1000 };
+  var BEBE_DE = (function () {
+    var out = {};
+    var bebes = (window.__PR_MISIONES && window.__PR_MISIONES.especies.bebes) || [];
+    bebes.forEach(function (b) {
+      var pila = [b];
+      while (pila.length) {
+        (EVOLUCIONA[pila.pop()] || []).forEach(function (ev) {
+          if (out[ev.a] === undefined) { out[ev.a] = b; pila.push(ev.a); }
+        });
+      }
+    });
+    // Tyrogue: also Hitmonlee and Hitmonchan (in the data it only evolves into Hitmontop)
+    out[106] = out[107] = 236;
+    return out;
+  })();
+  function bebeDe(dex) {
+    return BEBE_DE[dex] || (dex > 1000 ? BEBE_DE[dex % 1000] : undefined);
+  }
+
+  ServidorLocal.prototype.formasDe = function (base) {
+    var out = [];
+    for (var r = 1; r <= LAB.regiones; r++) if (this.keyDe(r * 1000 + base)) out.push(r * 1000 + base);
+    return out;
+  };
+  ServidorLocal.prototype.enCrianza = function (slot) {
+    var c = this.estado.crianza;
+    return !!c && c.padres.indexOf(slot) !== -1;
+  };
+  ServidorLocal.prototype.sacarDeEquipos = function (slot) {
+    var limpia = function (eqs) {
+      if (!eqs || !eqs.equipos) return;
+      eqs.equipos.forEach(function (eq) {
+        eq.lugares = (eq.lugares || []).filter(function (s) { return s !== slot; });
+      });
+    };
+    limpia(this.estado.equipos);
+    limpia(this.estado.misEquipos);
+    // Its sets in the teams go away too
+    if (this.estado.equipos && Array.isArray(this.estado.equipos.equipos)) {
+      this.estado.equipos.equipos.forEach(function (eq) { if (eq.sets) delete eq.sets[slot]; });
+    }
+  };
+
+  // Hardcore: deletes from the collection (and teams/run) the starters with 0 HP.
+  // `vida` arrives in the order of pedido.titulares (local + own ally in 2v2).
+  ServidorLocal.prototype.hardcoreBorrarKOs = function (pedido, vida) {
+    var e = this.estado;
+    if (!e || !e.hardcore || !pedido || pedido.entrenamiento) return;
+    if (!Array.isArray(vida) || !Array.isArray(pedido.titulares)) return;
+    var self = this;
+    var muertos = [];
+    var dexMuertos = {};
+    pedido.titulares.forEach(function (slot, i) {
+      if (Number(vida[i]) !== 0) return;
+      var m = self.buscarSlot(slot);
+      if (!m) return;
+      dexMuertos[m.dex] = true;
+      self.soltarMiembro(m);
+      muertos.push(slot);
+    });
+    if (!muertos.length) return;
+    var esMuerto = function (slot) { return muertos.indexOf(slot) !== -1; };
+    e.coleccion = (e.coleccion || []).filter(function (m) { return !esMuerto(m.slot); });
+    if (e.run && Array.isArray(e.run.roster)) {
+      e.run.roster = e.run.roster.filter(function (r) { return !esMuerto(r.slot); });
+    }
+    // Free teams (misEquipos) store members by dex/key, not by slot
+    if (e.misEquipos && Array.isArray(e.misEquipos.equipos)) {
+      e.misEquipos.equipos.forEach(function (eq) {
+        if (!Array.isArray(eq.miembros)) return;
+        eq.miembros = eq.miembros.filter(function (m) { return !dexMuertos[m.dex]; });
+      });
+    }
+  };
+  // Egg and berry by time: once LAB.msListo has passed since they were left, the battle counter is
+  // completed. Those left before "desde" existed count from the first time they are looked at.
+  ServidorLocal.prototype.madurarPorTiempo = function () {
+    var e = this.real || this.estado;
+    var ahora = Date.now();
+    var cambio = false;
+    var madurar = function (x, necesarios) {
+      if (typeof x.desde !== "number") { x.desde = ahora; cambio = true; return; }
+      if (x.combates < necesarios && ahora - x.desde >= LAB.msListo) { x.combates = necesarios; cambio = true; }
+    };
+    if (e.crianza) madurar(e.crianza, LAB.combatesHuevo);
+    if (e.huerto && e.huerto.cultivando) madurar(e.huerto, LAB.combatesBaya);
+    if (cambio) this.guardar();
+  };
+  ServidorLocal.prototype.estadoLab = function () {
+    this.madurarPorTiempo();
+    var e = this.estado;
+    var self = this;
+    var tenidas = this.especiesEnColeccion();
+    var libre = function (m) { return !self.enCrianza(m.slot); };
+    var faltan = function (dex) { return self.formasDe(dex).filter(function (f) { return !tenidas[f]; }); };
+    var c = e.crianza || null;
+    return {
+      enGimnasio: !!e.run,
+      combatesHuevo: LAB.combatesHuevo,
+      combatesBaya: LAB.combatesBaya,
+      intercambio: e.coleccion.filter(function (m) {
+        return libre(m) && m.dex <= ULTIMO_DE_KANTO && faltan(m.dex).length > 0;
+      }).map(function (m) { return { slot: m.slot, dex: m.dex, nivel: m.nivel, faltan: faltan(m.dex).length }; }),
+      padres: e.coleccion.filter(function (m) {
+        var b = bebeDe(m.dex);
+        return libre(m) && b && !tenidas[b];
+      }).map(function (m) { return { slot: m.slot, dex: m.dex, nivel: m.nivel, bebe: bebeDe(m.dex) }; }),
+      dittos: e.coleccion.filter(function (m) { return libre(m) && m.dex === LAB.ditto; })
+        .map(function (m) { return { slot: m.slot, dex: m.dex, nivel: m.nivel }; }),
+      crianza: c && { padres: c.padres.slice(), huevo: c.huevo, combates: c.combates, necesarios: LAB.combatesHuevo },
+      huerto: e.huerto ? { baya: e.huerto.baya, combates: e.huerto.combates, necesarios: LAB.combatesBaya, cultivando: !!e.huerto.cultivando } : null,
+      // Unequipped berries (equipped ones are not in the inventory)
+      bayas: e.inventario.filter(function (x) { return OBJETOS[x.objeto] && OBJETOS[x.objeto].clase === "baya" && x.cantidad > 0; })
+        .map(function (x) { return { id: x.objeto, cantidad: x.cantidad }; }),
+      maxObjeto: MAX_POR_OBJETO,
+      maxBaya: MAX_POR_BAYA,
+    };
+  };
+  // Berry garden: the planted berry leaves the inventory and is not used up; every LAB.combatesBaya
+  // battles (the same battles that count for the egg, different threshold) it gives an equal one.
+  // After harvesting you have to grow again. On harvesting, taking it out or on growing
+  // again, the berry cap is checked
+  ServidorLocal.prototype.cultivar = function (id) {
+    var e = this.estado;
+    if (!e.progreso || e.run) return { error: "gimnasio" };
+    var h = e.huerto;
+    if (h) {
+      if (h.cultivando) return { error: "nada" };
+      if (this.cantidadEnInventario(h.baya) >= topeInventario(h.baya)) return { error: "lleno", baya: h.baya };
+      h.cultivando = true;
+      h.combates = 0;
+      h.desde = Date.now();
+    } else {
+      if (!OBJETOS[id] || OBJETOS[id].clase !== "baya" || this.cantidadEnInventario(id) <= 0) return { error: "objeto" };
+      this.sumarAlInventario(id, -1);
+      e.huerto = { baya: id, combates: 0, cultivando: true, desde: Date.now() };
+    }
+    this.guardar();
+    return { baya: e.huerto.baya };
+  };
+  ServidorLocal.prototype.cosechar = function () {
+    var e = this.estado;
+    var h = e.huerto;
+    if (!h || !h.cultivando || h.combates < LAB.combatesBaya) return { error: "nada" };
+    if (this.cantidadEnInventario(h.baya) >= topeInventario(h.baya)) return { error: "lleno", baya: h.baya };
+    this.sumarAlInventario(h.baya, 1);
+    h.cultivando = false;
+    h.combates = 0;
+    e.stats.cosechas = (e.stats.cosechas || 0) + 1;
+    this.guardar();
+    return { baya: h.baya };
+  };
+  ServidorLocal.prototype.retirarBaya = function () {
+    var e = this.estado;
+    var h = e.huerto;
+    if (!h || e.run) return { error: "nada" };
+    if (this.cantidadEnInventario(h.baya) >= topeInventario(h.baya)) return { error: "lleno", baya: h.baya };
+    this.sumarAlInventario(h.baya, 1);
+    e.huerto = null;
+    this.guardar();
+    return { baya: h.baya };
+  };
+  // Takes what is equipped back to the inventory and the Pokémon out of all teams
+  ServidorLocal.prototype.soltarMiembro = function (m) {
+    if (m.objeto) { this.sumarAlInventario(m.objeto, 1); delete m.objeto; }
+    if (m.baya) { this.sumarAlInventario(m.baya, 1); delete m.baya; }
+    this.sacarDeEquipos(m.slot);
+  };
+  // Returns { antes, dex, slot, nivel } or { error }
+  ServidorLocal.prototype.intercambiar = function (slot) {
+    var e = this.estado;
+    if (!e.progreso || e.run) return { error: "gimnasio" };
+    var m = this.buscarSlot(slot);
+    if (!m || this.enCrianza(slot) || m.dex > ULTIMO_DE_KANTO) return { error: "slot" };
+    var tenidas = this.especiesEnColeccion();
+    var opciones = this.formasDe(m.dex).filter(function (f) { return !tenidas[f]; });
+    if (!opciones.length) return { error: "nada" };
+    var nuevo = opciones[(Math.random() * opciones.length) | 0];
+    var antes = m.dex;
+    var nivel = m.nivel;
+    this.soltarMiembro(m);
+    // It is another Pokémon: its passives are rolled again on saving
+    delete m.pasiva; delete m.pasivas; delete m.pasivaDex;
+    m.dex = nuevo;
+    m.nivel = nivel;
+    m.movimientos = this.movimientosNuevos(nuevo, nivel);
+    // It is another Pokémon: the sets that the teams had for this slot no longer apply
+    olvidarSets(e, slot);
+    // If you send a shiny, a shiny comes back
+    delete m.evoluciono;
+    e.stats.intercambios = (e.stats.intercambios || 0) + 1;
+    this.guardar();
+    return { antes: antes, dex: nuevo, slot: slot, nivel: m.nivel, shiny: !!m.shiny };
+  };
+  ServidorLocal.prototype.dejarEnCrianza = function (slotPadre, slotDitto) {
+    var e = this.estado;
+    if (!e.progreso || e.run) return { error: "gimnasio" };
+    if (e.crianza) return { error: "ocupado" };
+    var p = this.buscarSlot(slotPadre);
+    var d = this.buscarSlot(slotDitto);
+    var b = p && bebeDe(p.dex);
+    // The partner: a Ditto or another Pokémon of the same line (Pikachu with Raichu)
+    var pareja = d && d !== p && (d.dex === LAB.ditto || bebeDe(d.dex) === b);
+    if (!p || !pareja || !b || this.enCrianza(d.slot) || this.especiesEnColeccion()[b]) return { error: "slot" };
+    // Someone must remain to fight: the egg hatches after 10 battles
+    if (!e.coleccion.some(function (m) { return m.slot !== p.slot && m.slot !== d.slot; })) return { error: "ultimos" };
+    this.sacarDeEquipos(p.slot);
+    this.sacarDeEquipos(d.slot);
+    e.crianza = { padres: [p.slot, d.slot], huevo: b, combates: 0, desde: Date.now() };
+    this.guardar();
+    return { huevo: b };
+  };
+  ServidorLocal.prototype.eclosionar = function () {
+    var e = this.estado;
+    var c = e.crianza;
+    if (!c || c.combates < LAB.combatesHuevo) return { error: "nada" };
+    var slot = e.coleccion.reduce(function (mx, m) { return Math.max(mx, m.slot); }, -1) + 1;
+    var nivel = Math.min(LAB.nivelBebe, topeActual(e.progreso));
+    // Shiny according to parents: none 0 %, one 50 %, both 100 %
+    var self = this;
+    var brillan = c.padres.filter(function (s) { var p = self.buscarSlot(s); return p && p.shiny; }).length;
+    var shiny = Math.random() < brillan / 2;
+    e.coleccion.push({ slot: slot, dex: c.huevo, nivel: nivel, movimientos: this.movimientosNuevos(c.huevo, nivel), shiny: shiny || undefined });
+    e.crianza = null;
+    e.stats.crianzas = (e.stats.crianzas || 0) + 1;
+    this.guardar();
+    return { dex: c.huevo, slot: slot, nivel: nivel, shiny: shiny };
+  };
+
+  // ---------- Fake client (the game's connection to the local server) ----------
+
+  function ClienteLocal(url, tokenFn) {
+    this.oyentesCambio = new Set();
+    this.oyentesMensaje = new Set();
+    this.oyentesCanal = new Set();
+    this.actual = { fase: "desconectado", jugadorId: null, social: null, sala: null };
+    this.abierto = false;
+    this.conexion = 0;
+    this.saludando = false;
+    this.servidor = new ServidorLocal(activo() || "invitado");
+    servidorActivo = this.servidor;
+    this.servidor.cola = [];
+    this.servidor.emitir = this.emitir.bind(this);
+    var self = this;
+    // Another tab saved this profile: the new data is taken and this one is repainted
+    window.addEventListener("storage", function (ev) {
+      if (!self.abierto || ev.key !== self.servidor.clave) return;
+      if (self.servidor.refrescar()) self.emitir(self.servidor.mensajeHistoria());
+    });
+  }
+
+  ClienteLocal.prototype.alCambiar = function (cb) {
+    var s = this.oyentesCambio;
+    s.add(cb);
+    return function () { s.delete(cb); };
+  };
+  ClienteLocal.prototype.alMensaje = function (cb) {
+    var s = this.oyentesMensaje;
+    s.add(cb);
+    return function () { s.delete(cb); };
+  };
+  // Full copy: the client cannot keep objects from the server's state, because the
+  // server changes them in place and the client's prediction would be added twice (+1 → +2)
+  function copiaDeMensaje(msg) {
+    try { return structuredClone(msg); } catch (e) { return Object.assign({}, msg); }
+  }
+  ClienteLocal.prototype.emitir = function (msg) {
+    var nm = copiaDeMensaje(msg);
+    this.oyentesMensaje.forEach(function (cb) { cb(nm); });
+    this.oyentesCanal.forEach(function (cb) { cb(nm); });
+  };
+  ClienteLocal.prototype.emitirCambio = function () {
+    var actual = this.actual;
+    this.oyentesCambio.forEach(function (cb) { cb(actual); });
+  };
+  ClienteLocal.prototype.conectar = function () {
+    if (this.abierto) return;
+    this.abierto = true;
+    this.conexion++;
+    var self = this;
+    var e = this.servidor.estado;
+    this.actual = { fase: "conectando", jugadorId: null, social: null, sala: null };
+    this.emitirCambio();
+    this.servidor.conManifest().then(function () {
+      if (!self.abierto) return;
+      self.actual = {
+        fase: "lista",
+        jugadorId: 1,
+        social: {
+          cuenta: { codigo: codigoDe(self.servidor.nombre), apodo: e.apodo, marcas: e.marcas.slice() },
+          amigos: [], entrantes: [], salientes: [], bloqueados: [],
+          listas: true, invitaciones: [], aviso: null, borrada: null,
+        },
+        sala: null,
+      };
+      self.emitirCambio();
+      self.emitir({ t: "bienvenida" });
+    }).catch(function () {
+      self.actual = { fase: "desconectado", jugadorId: null, social: null, sala: null };
+      self.emitirCambio();
+    });
+  };
+  var TIPOS_EQUIPOS = ["listarEquipos", "guardarEquipo", "borrarEquipo", "activarEquipo", "importarEquipos", "favoritosEquipos"];
+  var TIPOS_ONLINE = ["crearSala", "entrarSala", "asiento", "esperar", "equipo", "listo", "empezar", "arena", "verSala", "echar", "intencion", "salir", "visibilidad", "listarSalas"];
+  var TIPOS_SOCIALES = ["agregarAmigo", "responderAmistad", "quitarAmigo", "bloquear", "desbloquear", "invitar"];
+
+  // Single entry point for the game's messages (same as the real client's mandar())
+  ClienteLocal.prototype.mandar = function (msg) {
+    var self = this;
+    var t = msg && msg.t;
+    if (TIPOS_EQUIPOS.indexOf(t) !== -1) return this.mandarEquipos(msg);
+    if (t === "marcar") return this.marcar(msg.marca);
+    if (t === "elegirApodo") return this.elegirApodo(msg.apodo);
+    if (t === "borrarCuenta") return this.borrarCuenta();
+    if (TIPOS_ONLINE.indexOf(t) !== -1) { noImplementado("online '" + t + "'", msg); return false; }
+    if (TIPOS_SOCIALES.indexOf(t) !== -1) { noImplementado("amigos '" + t + "'", msg); return true; }
+    var servidor = this.servidor;
+    servidor.cola = [];
+    try {
+      servidor.procesar(msg);
+    } catch (err) {
+      console.error("[PokeRivals local] Error procesando '" + t + "'", msg, err);
+      servidor.cola = [];
+      return true;
+    }
+    // The snapshot of this request's state: the next one may change it before it is delivered
+    var cola = servidor.cola.map(copiaDeMensaje);
+    servidor.cola = [];
+    if (cola.length) {
+      setTimeout(function () { cola.forEach(function (m) { self.emitir(m); }); }, 0);
+    }
+    return true;
+  };
+  ClienteLocal.prototype.accion = function (msg) { return this.mandar(msg); };
+  ClienteLocal.prototype.canalDeHistoria = function () {
+    var self = this;
+    return {
+      mandar: function (msg) { return self.mandar(msg); },
+      alMensaje: function (cb) {
+        var s = self.oyentesCanal;
+        s.add(cb);
+        return function () { s.delete(cb); };
+      },
+    };
+  };
+  ClienteLocal.prototype.canalDePartida = function () {
+    return { mandar: function (msg) { noImplementado("online (partida) '" + (msg && msg.t) + "'", msg); return false; } };
+  };
+  ClienteLocal.prototype.poner = function (estado) {
+    this.actual = estado;
+    this.emitirCambio();
+  };
+  // The local connection never drops nor resumes
+  ClienteLocal.prototype.sostener = function () { return function () {}; };
+  ClienteLocal.prototype.reanudar = function () { return false; };
+  ClienteLocal.prototype.darPorCaida = function () {};
+  ClienteLocal.prototype.soltarSocket = function () {};
+  // Online rooms: they do not exist locally
+  [
+    ["crearSala", "crearSala"], ["listarSalas", "listarSalas"], ["ponerVisibilidad", "visibilidad"], ["verSala", "verSala"],
+    ["entrarSala", "entrarSala"], ["mandarEquipo", "equipo"], ["listo", "listo"], ["empezar", "empezar"], ["echar", "echar"],
+    ["elegirArena", "arena"], ["pasarseDeLado", "asiento"], ["pasarAEspera", "esperar"], ["salirDeLaSala", "salir"],
+  ].forEach(function (par) {
+    ClienteLocal.prototype[par[0]] = function () { noImplementado("online '" + par[1] + "'", [].slice.call(arguments)); return false; };
+  });
+  ClienteLocal.prototype.marcar = function (marca) {
+    this.servidor.refrescar();
+    var e = this.servidor.estado;
+    if (e.marcas.indexOf(marca) === -1) {
+      e.marcas.push(marca);
+      this.servidor.guardar();
+      if (this.actual.social && this.actual.social.cuenta) {
+        this.actual.social.cuenta.marcas = e.marcas.slice();
+      }
+      this.emitirCambio();
+    }
+    return true;
+  };
+  ClienteLocal.prototype.elegirApodo = function (apodo) {
+    this.servidor.refrescar();
+    this.servidor.estado.apodo = apodo;
+    this.servidor.guardar();
+    if (this.actual.social && this.actual.social.cuenta) {
+      this.actual.social.cuenta.apodo = apodo;
+    }
+    this.emitirCambio();
+    return true;
+  };
+  ClienteLocal.prototype.mandarEquipos = function (msg) {
+    var self = this;
+    setTimeout(function () {
+      self.servidor.refrescar();
+      var e = self.servidor.estado;
+      if (!e.misEquipos) e.misEquipos = { equipos: [], activo: null, favoritos: [] };
+      if (msg.t === "guardarEquipo" && Number.isInteger(msg.slot) && msg.equipo) {
+        e.misEquipos.equipos[msg.slot] = msg.equipo;
+        if (e.misEquipos.activo === null) e.misEquipos.activo = 0;
+      } else if (msg.t === "borrarEquipo" && Number.isInteger(msg.slot)) {
+        e.misEquipos.equipos.splice(msg.slot, 1);
+        if (e.misEquipos.activo !== null && e.misEquipos.activo >= e.misEquipos.equipos.length) {
+          e.misEquipos.activo = Math.max(0, e.misEquipos.equipos.length - 1);
+        }
+      } else if (msg.t === "favoritosEquipos" && Array.isArray(msg.favoritos)) {
+        e.misEquipos.favoritos = msg.favoritos.slice();
+      } else if (msg.t === "activarEquipo") {
+        if (Number.isInteger(msg.slot) && msg.slot < e.misEquipos.equipos.length) e.misEquipos.activo = msg.slot;
+      } else if (msg.t === "importarEquipos") {
+        if (Array.isArray(msg.equipos)) {
+          e.misEquipos = {
+            equipos: msg.equipos.slice(),
+            activo: Number.isInteger(msg.activo) ? msg.activo : 0,
+            favoritos: Array.isArray(msg.favoritos) ? msg.favoritos.slice() : [],
+          };
+        }
+      } else if (TIPOS_EQUIPOS.indexOf(msg.t) === -1) {
+        noImplementado("equipos '" + msg.t + "'", msg);
+      }
+      self.servidor.guardar();
+      self.emitir({
+        t: "equipos",
+        n: msg.n,
+        equipos: e.misEquipos.equipos,
+        activo: e.misEquipos.activo,
+        favoritos: e.misEquipos.favoritos,
+      });
+    }, 0);
+    return true;
+  };
+  ClienteLocal.prototype.renovar = function () {};
+  // DELETE ACCOUNT in the account panel: deletes the local profile and returns to the start menu
+  ClienteLocal.prototype.borrarCuenta = function () {
+    this.abierto = false;
+    borrar(this.servidor.nombre);
+    return true;
+  };
+  // No friends in local mode: social actions do nothing (reported in the console)
+  ["agregarAmigo", "responderAmistad", "quitarAmigo", "bloquear", "desbloquear", "invitar"].forEach(function (m) {
+    ClienteLocal.prototype[m] = function () { noImplementado("amigos '" + m + "'", [].slice.call(arguments)); return true; };
+  });
+  ClienteLocal.prototype.accionSocial = function (msg) { return this.mandar(msg); };
+  ClienteLocal.prototype.descartarInvitacion = function () {};
+  ClienteLocal.prototype.cerrar = function () { this.abierto = false; };
+  ClienteLocal.prototype.desconectar = function () { this.abierto = false; };
+
+  // ---------- Activation ----------
+
+  var perfilActivo = activo();
+  if (perfilActivo) {
+    window.__PR_TOKEN = tokenDe(perfilActivo);
+    window.__PR_NUEVO = function (url, tokenFn) { return vigilado(new ClienteLocal(url, tokenFn)); };
+  }
+
+  // If the game asks the client for something that does not exist in ClienteLocal, it is reported (once per name)
+  function vigilado(cliente) {
+    if (typeof Proxy !== "function") return cliente;
+    var avisados = {};
+    var ignorar = { then: 1, toJSON: 1, constructor: 1, valueOf: 1, toString: 1 };
+    return new Proxy(cliente, {
+      get: function (obj, prop, receptor) {
+        if (typeof prop === "string" && !(prop in obj) && !ignorar[prop] && !avisados[prop]) {
+          avisados[prop] = true;
+          noImplementado("cliente." + prop);
+        }
+        return Reflect.get(obj, prop, receptor);
+      },
+    });
+  }
+  // The LOG OUT button of the game's account panel closes the local session
+  window.__PR_SALIR = function () {
+    try { r0.call(real, CLAVE_ACTUAL); } catch (e) { /* no storage */ }
+    // While reloading, the game disconnects and the ACCOUNT box is redrawn halfway
+    // ("CONNECTING…"): the class hides it (menu-perfiles.css)
+    document.documentElement.classList.add("pr-saliendo");
+    location.reload();
+  };
+
+
+  // ---------- Training (API for pantalla-entrenamiento.js) ----------
+
+  var servidorActivo = null;
+
+  // NETWORK BATTLE (pantalla-online.js): your team as a fight receives it (key, level, attacks,
+  // items, passive), to send it to the other player. The forced level and banned items
+  // are applied by the host when building the room.
+  window.__PR_RED_SERVIDOR = {
+    miembros: function (slots) {
+      var s = servidorActivo;
+      if (!s) return [];
+      return (slots || []).map(function (slot) { return s.miembroParaPelea(slot); }).filter(Boolean);
+    },
+  };
+
+  // Tests / tools: the same function the route rivals are built with.
+  window.__PR_MOVS_RUTA = function (dex, key, nivel) {
+    if (!servidorActivo || typeof servidorActivo.movimientosDeRuta !== "function") return null;
+    var p = servidorActivo.manifest && servidorActivo.manifest.pokemon;
+    var k = key;
+    if (!k && p) {
+      for (var id in p) if (p[id] && p[id].dex === dex) { k = id; break; }
+    }
+    return servidorActivo.movimientosDeRuta(dex, k, nivel);
+  };
+
+  // Team size for the client (editor, strips and rivals' cards)
+  // extraTutorial: +1 only during the tutorial fight (the story's cap stays at 2).
+  var extraTutorial = 0;
+  window.__PR_EQUIPO = {
+    // While the training rival is being edited, full teams can be built
+    tope: function () {
+      var n = !servidorActivo ? topeEquipo(null) : (servidorActivo.real ? EQUIPO.maximo : topeEquipo(servidorActivo.estado.progreso));
+      return Math.min(EQUIPO.maximo, n + extraTutorial);
+    },
+    maximo: EQUIPO.maximo,
+    paraTutorial: function (on) {
+      extraTutorial = on ? 1 : 0;
+    },
+    saca: function (id) {
+      return cuantosSaca(id, servidorActivo ? (servidorActivo.real || servidorActivo.estado).progreso : null);
+    },
+  };
+
+  // Next League rival (0 Lorelei … 4 Blue) when there is no encounter in progress: with
+  // the title lost, progreso.ligaPaso; otherwise, the Elite Four members who already gave a badge
+  window.__PR_LIGA = {
+    paso: function () {
+      var p = servidorActivo && (servidorActivo.real || servidorActivo.estado).progreso;
+      if (!p) return 0;
+      if (typeof p.ligaPaso === "number") return p.ligaPaso;
+      var n = 0;
+      for (var b = 8; b <= 11; b++) if (p.medallas & (1 << b)) n++;
+      return n;
+    },
+  };
+
+  // Leaving a challenge in progress (LEAVE CHALLENGE button of the gym): the run is released without
+  // touching what was collected; the story (mode 0) cannot be released this way
+  window.__PR_DESAFIO = {
+    salir: function () {
+      var s = servidorActivo;
+      if (!s || s.real) return false;
+      // The story (mode 0) is not released. If the challenge is no longer in memory, the screen is still
+      // notified: otherwise the button confirms and the encounter stays drawn.
+      if (s.estado.run && !s.estado.run.modo) return false;
+      s.estado.run = null;
+      s.guardar();
+      if (s.emitir) s.emitir(s.mensajeHistoria());
+      return true;
+    },
+  };
+
+  // Defend your title (defensa-titulo.js uses it for the start and the end of the battle)
+  window.__PR_TITULO = {
+    vigente: function () {
+      return !!servidorActivo && campeonVigente((servidorActivo.real || servidorActivo.estado).progreso);
+    },
+    retador: function () { return servidorActivo ? servidorActivo.retador() : null; },
+    racha: function () {
+      var p = servidorActivo && (servidorActivo.real || servidorActivo.estado).progreso;
+      return { actual: (p && p.defensas) || 0, mejor: (p && p.defensasMax) || 0, total: (p && p.defensasTotal) || 0 };
+    },
+    // The next route battle (historiaRuta) is the defense
+    pedir: function () { if (servidorActivo) servidorActivo.defensaPedida = Date.now(); },
+    // { gane, racha } of the last route battle if it was a defense; null if not
+    ultima: function () { return servidorActivo ? servidorActivo.ultimaDefensa || null : null; },
+  };
+
+  // Shop: how many of an item can be sold (see cantidadVendible); null if there is no local server
+  window.__PR_VENTA = {
+    vendibles: function (id) { return servidorActivo ? servidorActivo.cantidadVendible(id) : null; },
+  };
+
+  // Potions between gym battles (pociones.js offers them in the send-out order). In the
+  // "No recovery" challenge (mode 7) they are not used
+  window.__PR_POCIONES = {
+    puedeCurar: function () {
+      var e = servidorActivo && servidorActivo.estado;
+      return !!(e && e.run && e.run.modo !== 7);
+    },
+    // [{ id, cura, cantidad }] of the ones you have
+    tengo: function () {
+      if (!servidorActivo) return [];
+      return Object.keys(CURA_POCION).map(Number).map(function (id) {
+        return { id: id, cura: CURA_POCION[id], cantidad: servidorActivo.cantidadEnInventario(id) };
+      }).filter(function (x) { return x.cantidad > 0; });
+    },
+    // Heals the one in the slot with that potion: returns the new HP (in %) or null if it could not be done
+    usar: function (slot, id) {
+      var s = servidorActivo;
+      if (!s || !window.__PR_POCIONES.puedeCurar() || !CURA_POCION[id] || s.cantidadEnInventario(id) <= 0) return null;
+      var r = s.estado.run.roster.filter(function (x) { return x.slot === slot; })[0];
+      if (!r || r.ps >= 100) return null;
+      r.ps = Math.min(100, r.ps + Math.ceil((100 - r.ps) * CURA_POCION[id] / 100));
+      s.sumarAlInventario(id, -1);
+      s.estado.stats.pociones = (s.estado.stats.pociones || 0) + 1;
+      s.guardar();
+      s.emitir(s.mensajeHistoria());
+      return r.ps;
+    },
+  };
+
+  // Mega evolutions seen (estado.megas: numbers 7xxx/8xxx). They are not collection Pokémon:
+  // the Pokédex shows them when a Pokémon mega evolves for the first time in battle.
+  // If that entry was shiny, it stays in estado.megasShiny. The Pokédex switch
+  // (shinyOculto) turns off the drawing, it does not delete the record.
+  window.__PR_MEGAS = {
+    vistas: function () {
+      var e = servidorActivo && servidorActivo.estado;
+      return (e && e.megas) || [];
+    },
+    shiny: function () {
+      var e = servidorActivo && servidorActivo.estado;
+      return (e && e.megasShiny) || [];
+    },
+    registrar: function (dex, shiny) {
+      var s = servidorActivo;
+      if (!s || !(dex >= 7000) || !s.keyDe(dex)) return;
+      var e = s.estado, cambio = false;
+      e.megas = e.megas || [];
+      if (e.megas.indexOf(dex) === -1) { e.megas.push(dex); cambio = true; }
+      if (shiny) {
+        e.megasShiny = e.megasShiny || [];
+        if (e.megasShiny.indexOf(dex) === -1) { e.megasShiny.push(dex); cambio = true; }
+      }
+      if (cambio) s.guardar();
+    },
+  };
+
+  // Replays (NETWORK › REPLAYS): pantalla-online.js reports when one reaches the end.
+  // Those closed halfway do not arrive here.
+  window.__PR_MISIONES_SRV = {
+    repeticionVista: function () {
+      var s = servidorActivo;
+      if (!s || !s.estado) return;
+      s.estado.stats.repeticiones = (s.estado.stats.repeticiones || 0) + 1;
+      s.guardar();
+    },
+  };
+
+  // Events (index: gold button on the start screen, missions box, closed gym)
+  function vistaMision(ev, mi, hechas, lang) {
+    var rv = mi.rival;
+    return {
+      id: mi.id, titulo: mi.titulo[lang], descripcion: mi.descripcion[lang], evento: ev.titulo[lang],
+      completada: hechas.indexOf(mi.id) !== -1, boletos: BOLETOS_EVENTO,
+      rival: rv.nombre[lang], figura: rv.pokemon ? null : rv.entrenador,
+      pokemon: rv.pokemon ? rv.equipo[0][0] : null,
+      figuraExtra: (rv.extra || []).map(function (x) { return x.entrenador; }),
+    };
+  }
+  function vistaEvento(ev, estado) {
+    var lang = document.documentElement.lang === "en" ? "en" : "es", hechas = misionesHechas(estado);
+    return {
+      id: ev.id, titulo: ev.titulo[lang], descripcion: ev.descripcion[lang],
+      misiones: ev.misiones.map(function (mi) { return vistaMision(ev, mi, hechas, lang); }),
+    };
+  }
+  window.__PR_EVENTOS = {
+    // The event for your badges with unwon missions (or null)
+    pendiente: function () {
+      var s = servidorActivo, ev = s && eventoPendiente(s.estado);
+      return ev ? vistaEvento(ev, s.estado) : null;
+    },
+    // All the events, for CHAMPION CHALLENGES
+    todos: function () {
+      var s = servidorActivo;
+      return s && s.estado.progreso ? EVENTOS.map(function (ev) { return vistaEvento(ev, s.estado); }) : [];
+    },
+    mision: function (id) {
+      var s = servidorActivo, bm = buscarMision(id);
+      if (!s || !bm) return null;
+      var lang = document.documentElement.lang === "en" ? "en" : "es";
+      return vistaMision(bm.evento, bm.mision, misionesHechas(s.estado), lang);
+    },
+  };
+
+  // Laboratory (laboratorio.js): state and actions; each action saves and notifies the game
+  window.__PR_LAB = {
+    estado: function () { return servidorActivo ? servidorActivo.estadoLab() : null; },
+    enCrianza: function (slot) { return !!servidorActivo && servidorActivo.enCrianza(slot); },
+    // Pokédex (server: estado.pokedex + the collection): used by the game (Cu in index-*.js)
+    pokedex: function () { return servidorActivo ? Object.keys(servidorActivo.tenidos()).map(Number) : []; },
+    // The start screen shows EGG READY in LABORATORY when it can already hatch
+    huevoListo: function () {
+      if (servidorActivo) servidorActivo.madurarPorTiempo();
+      var c = servidorActivo && servidorActivo.estado.crianza;
+      return !!c && c.combates >= LAB.combatesHuevo;
+    },
+    bayaLista: function () {
+      if (servidorActivo) servidorActivo.madurarPorTiempo();
+      var h = servidorActivo && servidorActivo.estado.huerto;
+      return !!h && h.cultivando && h.combates >= LAB.combatesBaya;
+    },
+    // LABORATORY banner on the start screen: the egg first, then the berry
+    marca: function () {
+      var en = document.documentElement.lang === "en";
+      if (this.huevoListo()) return en ? "EGG READY" : "HUEVO LISTO";
+      if (this.bayaLista()) return en ? "BERRY READY" : "BAYA LISTA";
+      return null;
+    },
+    // Pokédex numbers of those in the daycare (the editor does not offer them)
+    dexEnCrianza: function () {
+      var s = servidorActivo;
+      var c = s && s.estado.crianza;
+      return c ? c.padres.map(function (slot) { var m = s.buscarSlot(slot); return m ? m.dex : 0; }) : [];
+    },
+    intercambiar: function (slot) { return accionLab(function (s) { return s.intercambiar(slot); }); },
+    dejar: function (padre, ditto) { return accionLab(function (s) { return s.dejarEnCrianza(padre, ditto); }); },
+    eclosionar: function () { return accionLab(function (s) { return s.eclosionar(); }); },
+    cultivar: function (id) { return accionLab(function (s) { return s.cultivar(id); }); },
+    cosechar: function () { return accionLab(function (s) { return s.cosechar(); }); },
+    retirarBaya: function () { return accionLab(function (s) { return s.retirarBaya(); }); },
+  };
+  // Passives (pasivas.js) for the editor and the market: what each Pokémon has and changing the set one
+  window.__PR_PASIVAS_SRV = {
+    de: function (slot) {
+      var s = servidorActivo, P = window.__PR_PASIVAS, m = s && s.buscarSlot(slot);
+      if (!m || !P) return null;
+      // Editing the training rival (s.real): it has all of its species'
+      if (s.real) P.abrirTodas(m); else P.completar(m);
+      return { slot: m.slot, dex: m.dex, pasiva: m.pasiva, pasivas: m.pasivas.slice(), bloqueadas: P.bloqueadas(m) };
+    },
+    equipar: function (slot, id) {
+      var s = servidorActivo, P = window.__PR_PASIVAS;
+      if (!s || !P) return false;
+      s.refrescar();
+      var m = s.buscarSlot(slot);
+      if (m && s.real) P.abrirTodas(m);
+      // The passive is per team: the other teams that have it keep theirs (their sets are created first)
+      if (m) sembrarSets(s.estado);
+      if (!m || !P.equipar(m, id)) return false;
+      espejarSet(s.estado, slot);
+      s.guardar();
+      s.emitir(s.mensajeHistoria());
+      return true;
+    },
+    ultimoParche: function () { return servidorActivo ? servidorActivo.ultimoParche || null : null; },
+    // The Unown (sprite) that team `indice` gave to the MissingNo. in `slot` (the client only sees the active team's)
+    unownDe: function (indice, slot) {
+      var s = servidorActivo, q = s && s.estado && s.estado.equipos, eq = q && q.equipos && q.equipos[indice];
+      var set = eq && eq.sets && eq.sets[slot];
+      return set && typeof set.unown === "string" ? set.unown : null;
+    },
+  };
+  function accionLab(f) {
+    var s = servidorActivo;
+    if (!s) return { error: "nada" };
+    s.refrescar();
+    var r = f(s);
+    if (!r.error) s.emitir(s.mensajeHistoria());
+    return r;
+  }
+
+  // The berry that is lost (eaten or stolen) is erased on the spot, so that reloading does not
+  // bring it back. The one that is won (stolen from the rival) waits until the end of the fight: if abandoned, it does not
+  // stay (otherwise, stealing and leaving gave infinite berries). The expensive item does not go through here.
+  var bayasGanadas = {};
+  function vaciarBayasGanadas() { bayasGanadas = {}; }
+  function guardarBayasGanadas() {
+    var hay = false;
+    for (var slot in bayasGanadas) {
+      escribirBaya("propio", Number(slot), bayasGanadas[slot], true);
+      hay = true;
+    }
+    bayasGanadas = {};
+    if (hay && servidorActivo) servidorActivo.guardar();
+  }
+  window.__PR_BAYA = function (bolsillo, slot, id) {
+    if (slot == null) return;
+    if (bolsillo === "propio") {
+      if (id) { bayasGanadas[slot] = id; return; }
+      delete bayasGanadas[slot];
+    }
+    escribirBaya(bolsillo, slot, id);
+  };
+  function escribirBaya(bolsillo, slot, id, sinGuardar) {
+    if (!servidorActivo || slot == null) return;
+    var jugador = servidorActivo.real || servidorActivo.estado;
+    var col = bolsillo === "rival"
+      ? jugador.entrenamiento && jugador.entrenamiento.rival && jugador.entrenamiento.rival.coleccion
+      : jugador.coleccion;
+    if (!col) return;
+    var m = null;
+    for (var i = 0; i < col.length; i++) if (col[i].slot === slot) { m = col[i]; break; }
+    if (!m) return;
+    if (id) m.baya = id; else delete m.baya;
+    // The rival team's or your team's set follows the berry (or reloading the team would bring it back)
+    var dueno = bolsillo === "rival" ? jugador.entrenamiento && jugador.entrenamiento.rival : jugador;
+    if (dueno) espejarSet(dueno, slot);
+    if (!sinGuardar) servidorActivo.guardar();
+  }
+
+  // Tournaments for the ladder (resumenDeFin-*.js and index-*.js): the 8 steps and what is seen of
+  // each rival. Those you have not beaten yet come out with "?" and without a trainer.
+  function runDeTorneo(modo) {
+    var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);
+    var run = e && e.run;
+    return run && run.modo === modo && run.torneo ? run : null;
+  }
+  window.__PR_TORNEO = {
+    es: esTorneo,
+    pasos: function (modo) {
+      var run = runDeTorneo(modo);
+      if (run) return run.torneo.pasos.map(function (p, i) { return { entrenador: p.lider, etapa: p.etapa, paso: i }; });
+      var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);
+      var proximo = !(e && e.run) ? torneoPara(modo) : null;
+      if (proximo && proximo.pasos.length) return proximo.pasos.map(function (p, i) { return { entrenador: p.lider, etapa: p.etapa, paso: i }; });
+      return TORNEO.provisorio.map(function (id, i) { return { entrenador: id, etapa: (ENTRENADORES[id] || {}).etapa || 1, paso: i }; });
+    },
+    oculto: function (modo, i) {
+      var run = runDeTorneo(modo);
+      return !run || i >= run.paso;
+    },
+    carta: function (modo, i) {
+      var vacio = [null, null, null, null, null, null];
+      var run = runDeTorneo(modo);
+      if (!run || i >= run.paso) return vacio;
+      var U = equiposDeTorneo();
+      var p = run.torneo.pasos[i];
+      if (p && p.vistos && p.vistos.length) return p.vistos.map(function (k) { return { especie: k, nivel: p.nivel || 100 }; });
+      if (!U || !p || !U.lideres[p.lider]) return vacio;
+      var lista = U.lideres[p.lider];
+      if (p.elegidos) lista = p.elegidos.map(function (k) { return lista[k]; });
+      if (p.compa && U.entrenadores[p.compa]) lista = lista.concat(U.entrenadores[p.compa]);
+      return lista.filter(Boolean).map(function (m) { return { especie: m.key, nivel: p.nivel || m.nivel }; });
+    },
+    premio: TORNEO.premio,
+  };
+
+  // Pokédex: with Mew beaten it shows in silhouette all the game's species, not just Kanto
+  window.__PR_POKEDEX = {
+    completa: function () {
+      var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);
+      return !!(e && e.legendarios && e.legendarios.mew === "vencido");
+    },
+  };
+
+  window.__PR_SHINY = {
+    alternar: function (dex) {
+      if (!servidorActivo) return null;
+      return servidorActivo.alternarShinyVisto(dex);
+    },
+  };
+  window.__PR_ENTRENO = {
+    // Las 13 de siempre, despues las 12 nuevas y "azar" al final
+    mapas: MAPAS_ENTRENAMIENTO.slice(),
+    ias: IAS_ENTRENAMIENTO.slice(),
+    oponentes: OPONENTES_ENTRENAMIENTO.slice(),
+    equipos: OPONENTES_ENTRENAMIENTO.slice(),
+    config: function () {
+      if (!servidorActivo) return null;
+      var c = servidorActivo.configEntrenamiento();
+      return { mapa: c.mapa, dano: c.dano, ia: c.ia, oponentes: c.oponentes, equipo: c.equipo };
+    },
+    guardarConfig: function (cambios) {
+      if (!servidorActivo) return;
+      var c = servidorActivo.configEntrenamiento();
+      if (cambios && (MAPAS_ENTRENAMIENTO.indexOf(cambios.mapa) !== -1 || MAPAS_NUEVOS.indexOf(cambios.mapa) !== -1)) c.mapa = cambios.mapa;
+      if (cambios && typeof cambios.dano === "boolean") c.dano = cambios.dano;
+      if (cambios && IAS_ENTRENAMIENTO.indexOf(cambios.ia) !== -1) c.ia = cambios.ia;
+      if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.oponentes) !== -1) c.oponentes = cambios.oponentes;
+      if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.equipo) !== -1) c.equipo = cambios.equipo;
+      servidorActivo.guardar();
+    },
+    // Rival team at the given level: [{ key, nivel, movimientos, equipable?, baya? }]
+    rival: function (nivel) {
+      if (!servidorActivo) return [];
+      var s = servidorActivo;
+      var lista = s.titularesDelRival(s.rivalEntrenamiento(nivel));
+      s.guardar();
+      return lista;
+    },
+    editarRival: function (activo, nivel) {
+      if (servidorActivo) servidorActivo.editarRival(!!activo, nivel);
+    },
+    // Reorders the rival team (drag on the strip)
+    ordenarRival: function (de, a) {
+      if (!servidorActivo) return;
+      var r = servidorActivo.rivalEntrenamiento();
+      var eq = r.equipos.equipos[r.equipos.activo || 0];
+      if (!eq || !(de >= 0 && de < eq.lugares.length) || !(a >= 0 && a < eq.lugares.length)) return;
+      var x = eq.lugares.splice(de, 1)[0];
+      eq.lugares.splice(a, 0, x);
+      servidorActivo.guardar();
+    },
+    cuantosRivales: function () {
+      if (!servidorActivo) return 1;
+      var r = servidorActivo.rivalEntrenamiento();
+      return (r.equipos.equipos || []).length || 1;
+    },
+    rivalActivo: function () {
+      if (!servidorActivo) return 0;
+      return servidorActivo.rivalEntrenamiento().equipos.activo || 0;
+    },
+    nombreRival: function () {
+      if (!servidorActivo) return "RIVAL";
+      var r = servidorActivo.rivalEntrenamiento();
+      var eq = r.equipos.equipos[r.equipos.activo || 0];
+      return eq && eq.nombre ? eq.nombre : "RIVAL";
+    },
+    pasarRival: function (paso) {
+      if (!servidorActivo) return;
+      var r = servidorActivo.rivalEntrenamiento();
+      var lista = r.equipos.equipos || [];
+      if (lista.length < 2) return;
+      var i = r.equipos.activo || 0;
+      r.equipos.activo = (i + paso + lista.length) % lista.length;
+      activarEquipo(r, true);
+      servidorActivo.guardar();
+    },
+  };
+
+  // ---------- Profiles (API for menu-perfiles.js) ----------
+
+  var CLAVE_ULTIMO = "pokerivals.cuentaLocal.ultimo";
+  var MAX_PERFILES = 5;
+
+  function perfiles() {
+    var nombres = {};
+    for (var i = 0; i < l0.call(real); i++) {
+      var clave = k0.call(real, i);
+      if (clave.indexOf(PREFIJO) === 0) {
+        var resto = clave.slice(PREFIJO.length);
+        var corte = resto.indexOf(":");
+        if (corte > 0) nombres[resto.slice(0, corte)] = true;
+      }
+    }
+    return Object.keys(nombres).sort();
+  }
+
+  function normalizar(nombre) {
+    return String(nombre || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+  }
+
+  function ultimo() {
+    try { return g0.call(real, CLAVE_ULTIMO); } catch (e) { return null; }
+  }
+
+  // Language of the login screen (without a profile prefix). If there is none, the DOM's.
+  function idiomaDeIngreso() {
+    try {
+      var v = g0.call(real, "poketournament.idioma");
+      if (v === "es" || v === "en") return v;
+    } catch (e) { /* no storage */ }
+    return document.documentElement.lang === "en" ? "en" : "es";
+  }
+
+  function esHardcore(nombre) {
+    var u = normalizar(nombre);
+    if (!u) return false;
+    try {
+      if (g0.call(real, PREFIJO + u + ":" + CLAVE_HARDCORE) === "1") return true;
+      var crudo = g0.call(real, PREFIJO + u + ":" + CLAVE_SERVIDOR);
+      if (!crudo) return false;
+      var e = JSON.parse(crudo);
+      return !!(e && e.hardcore);
+    } catch (err) { return false; }
+  }
+
+  // Enters with a profile (creates it if it does not exist) and reloads. false if it could not.
+  // opts.hardcore only applies on creation (immutable afterwards).
+  function entrar(nombre, opts) {
+    var u = normalizar(nombre);
+    if (!u) return false;
+    var nuevo = perfiles().indexOf(u) === -1;
+    if (nuevo) {
+      if (perfiles().length >= MAX_PERFILES) return false;
+      s0.call(real, PREFIJO + u + ":poketournament.apodo", u);
+      if (opts && opts.hardcore) s0.call(real, PREFIJO + u + ":" + CLAVE_HARDCORE, "1");
+    }
+    // New profile (or old without a language): inherits the login screen's, not the browser's.
+    var claveIdioma = PREFIJO + u + ":poketournament.idioma";
+    try {
+      if (g0.call(real, claveIdioma) === null) s0.call(real, claveIdioma, idiomaDeIngreso());
+    } catch (e) { /* no storage */ }
+    s0.call(real, CLAVE_ULTIMO, u);
+    s0.call(real, CLAVE_ACTUAL, u);
+    location.reload();
+    return true;
+  }
+
+  function salir() {
+    document.documentElement.classList.add("pr-saliendo");
+    r0.call(real, CLAVE_ACTUAL);
+    location.reload();
+  }
+
+  // Deletes everything stored for a profile; if it was the active one, closes the session
+  function borrar(nombre) {
+    var p = PREFIJO + nombre + ":";
+    var borrarEstas = [];
+    for (var i = 0; i < l0.call(real); i++) {
+      var clave = k0.call(real, i);
+      if (clave.indexOf(p) === 0) borrarEstas.push(clave);
+    }
+    for (var j = 0; j < borrarEstas.length; j++) r0.call(real, borrarEstas[j]);
+    if (ultimo() === nombre) r0.call(real, CLAVE_ULTIMO);
+    if (activo() === nombre) salir();
+  }
+
+  window.__PR_PERFILES = {
+    max: MAX_PERFILES,
+    lista: perfiles,
+    ultimo: ultimo,
+    normalizar: normalizar,
+    activo: activo,
+    entrar: entrar,
+    borrar: borrar,
+    hardcore: esHardcore,
+  };
+})();

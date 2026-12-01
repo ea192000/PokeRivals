@@ -1,0 +1,1 @@
+import{It as e}from"regiones-Cx0SmwiM.js";import{w as t}from"reglas-BWspsJum.js";import{n}from"boost-B00QRbZF.js";import{i as r,r as i}from"subidaConAura-DgoRdhkw.js";var a={...e,...t,...n((e,t,n,a)=>new r(e,t,n,a,i))};export{a as default};

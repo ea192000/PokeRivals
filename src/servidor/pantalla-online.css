@@ -1,0 +1,818 @@
+/* ONLINE screen (pantalla-online.js). Same 960x540 canvas and the same pieces as
+   TRAINING: band on top, slanted blocks, the game's buttons and modals. */
+
+/* ONLINE chip of the main screen, next to the badges */
+.escenario.hub .chip-cab.online {
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.online-pantalla .banda-ctx {
+  z-index: 1;
+  width: 960px;
+  height: 84px;
+  top: 44px;
+  left: 0;
+}
+
+.online-pantalla .banda-online {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: absolute;
+  top: 66px;
+  left: 24px;
+}
+
+.online-pantalla .banda-online h2 {
+  margin: 0;
+  color: var(--claro);
+  white-space: nowrap;
+}
+
+.online-pantalla .sub-online {
+  margin: 0;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.5px;
+  line-height: 11px;
+  color: var(--claro);
+  text-shadow: 1px 1px #000;
+}
+
+/* The two blocks: your trainer on the left, HOST / JOIN on the right */
+.online-pantalla .bloque-online {
+  z-index: 6;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--bloque);
+  --acento: var(--cian);
+  /* No filter here: the block already has its own clip-path (data-forma), which cuts the drop-shadow
+     anyway, and the filter made WebView2 (Tauri) paint the block and its clipped children on separate
+     surfaces, leaving a 1px transparent seam at the edges of the content when switching tabs. */
+  position: absolute;
+  top: 140px;
+  height: 372px;
+}
+
+.online-pantalla .bloque-entrenador {
+  left: 24px;
+  width: 268px;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px 14px;
+}
+
+.online-pantalla .bloque-modo {
+  left: 308px;
+  width: 628px;
+  gap: 14px;
+  padding: 14px 24px 18px;
+}
+
+.online-pantalla .ti {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1.5px;
+  color: var(--cian);
+}
+
+/* Your trainer: large figure on the floor of the chosen arena */
+.online-pantalla .vitrina-online {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: none;
+  width: 100%;
+  height: 150px;
+}
+
+.online-pantalla .ti-arena {
+  margin-top: 6px;
+}
+
+/* Title + arena: always stuck to the bottom of the block, in the same position
+   in HOST, JOIN and SPECTATE */
+.online-pantalla .grupo-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.online-pantalla .grupo-arena .ti-arena {
+  margin-top: 0;
+}
+
+/* Spectator help (takes the arena's place in SPECTATE and REPLAYS) */
+.online-pantalla .grupo-arena .nota-espectador {
+  text-align: center;
+  line-height: 1.35;
+}
+
+.online-pantalla .selector-online {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.online-pantalla .nombre-selector-online {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--claro);
+  text-shadow: 1px 1px #000;
+}
+
+.online-pantalla .flecha-online {
+  min-width: 34px;
+  justify-content: center;
+}
+
+/* HOST / JOIN tabs (the chosen one in cyan, like SETTINGS') */
+.online-pantalla .pestanas-online {
+  display: flex;
+  gap: 2px;
+}
+
+.online-pantalla .modo-online {
+  --acento: #2f3544;
+  height: 28px;
+  min-width: 136px;
+  justify-content: center;
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+  background: #0b0d12cc;
+}
+
+.online-pantalla .modo-online.activo {
+  background: var(--cian);
+  --acento: var(--cian);
+  color: var(--fondo);
+}
+
+.online-pantalla .cuerpo-modo-online {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* REPLAYS tab: the list takes what is left and scrolls (up to 20 fit) */
+.online-pantalla .cuerpo-rep {
+  gap: 8px;
+}
+
+.online-pantalla .cuerpo-rep .fila-online .ti {
+  min-width: 0;
+}
+
+.online-pantalla .interruptor {
+  min-width: 96px;
+  justify-content: center;
+}
+
+.online-pantalla .interruptor.prendido {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+.online-pantalla .lista-rep {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+  scrollbar-gutter: stable;
+}
+
+.online-pantalla .fila-rep {
+  --acento: var(--linea);
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 22px 0 18px;
+  box-sizing: border-box;
+  background: var(--fondo);
+}
+
+.online-pantalla .fila-rep.otra {
+  opacity: .65;
+}
+
+.online-pantalla .datos-rep {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.online-pantalla .cabeza-rep {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.online-pantalla .nombres-rep {
+  min-width: 0;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+  color: var(--claro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-pantalla .res-rep {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 1px;
+  color: var(--cian);
+}
+
+.online-pantalla .fila-rep.otra .res-rep {
+  color: var(--magenta);
+}
+
+.online-pantalla .info-rep {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-pantalla .botones-rep {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.online-pantalla .que-online {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--tx-dato);
+  line-height: 1.45;
+  color: var(--gris);
+}
+
+.online-pantalla .fila-online {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.online-pantalla .fila-online .ti {
+  min-width: 150px;
+}
+
+.online-pantalla .campo-online {
+  --acento: var(--cian);
+  height: 30px;
+  padding: 0 14px;
+}
+
+.online-pantalla .campo-online input {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+}
+
+.online-pantalla .campo-puerto {
+  width: 200px;
+}
+
+.online-pantalla .campo-ip {
+  width: 200px;
+}
+
+.online-pantalla .campo-clave {
+  width: 200px;
+}
+
+.online-pantalla .tarjeta-sala .expulsar-online {
+  flex: none;
+  margin-left: auto;
+  margin-right: 22px; /* the card has a slanted right border: without this the button ends up stuck to it */
+}
+
+.online-pantalla .espectadores-sala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.online-pantalla .espectadores-sala .nombre-espectador {
+  color: var(--cian);
+}
+
+.online-pantalla .info-sala .clave-sala {
+  color: var(--cian);
+}
+
+.online-pantalla .nota-online {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+}
+
+.online-pantalla .fila-online .nota-online {
+  padding-left: 164px;
+  margin-top: -2px;
+}
+
+/* Room summary (what the host chose) */
+.online-pantalla .resumen-online {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1.05fr .85fr .95fr;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: var(--fondo);
+}
+
+.online-pantalla .dato-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-family: var(--dato);
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+}
+
+.online-pantalla .dato-resumen:nth-child(n+6) {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.online-pantalla .dato-resumen .etq {
+  flex: none;
+  font-weight: 800;
+  color: var(--gris);
+}
+
+.online-pantalla .dato-resumen:nth-child(n+6) .etq {
+  min-width: 96px;
+}
+
+.online-pantalla .dato-resumen b {
+  font-weight: 900;
+  color: var(--claro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-pantalla .dato-resumen:nth-child(n+6) {
+  grid-column: 1 / -1;
+}
+
+/* Actions: big main button and the setup ones beside it, like in TRAINING */
+.online-pantalla .acciones-online {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  height: 34px;
+  flex: none;
+}
+
+.online-pantalla .acciones-online .btn-principal {
+  justify-content: center;
+  flex: none;
+  width: 190px; /* same in HOST, JOIN and SPECTATE: switching tabs does not move the button bar */
+  min-width: 0;
+}
+
+.online-pantalla .acciones-online .config-online {
+  flex: none;
+}
+
+.online-pantalla .botones-config-online {
+  display: flex;
+  gap: 10px;
+}
+
+.online-pantalla .config-online {
+  --acento: var(--linea);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 16px 0 20px;
+  background: var(--bloque-2);
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+}
+
+.online-pantalla .aviso-online {
+  min-height: 12px;
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: .3px;
+  color: var(--cian);
+}
+
+.online-pantalla .aviso-online.error {
+  color: var(--magenta);
+}
+
+/* Modals: the SETTINGS rows, with the options together */
+.cuadro-ajustes.cuadro-online {
+  width: 560px;
+}
+
+.cuadro-online .opciones-ia {
+  display: flex;
+  gap: 6px;
+}
+
+.cuadro-online .interruptor {
+  min-width: 96px;
+  justify-content: center;
+}
+
+.cuadro-online .interruptor.prendido {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+.cuadro-online .barra-banlist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cuadro-online .barra-banlist .campo {
+  flex: 1;
+  height: 26px;
+}
+
+.cuadro-online .lista-banlist {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-height: 210px;
+  padding: 2px;
+  overflow-y: auto;
+}
+
+.cuadro-online .ficha-ban {
+  min-width: 0;
+  justify-content: flex-start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cuadro-online .ficha-ban.prendido {
+  --acento: var(--magenta);
+  color: var(--magenta);
+}
+
+.cuadro-online .campo-busqueda input {
+  font-size: var(--tx-dato);
+}
+
+/* Room: you and the other player, already connected */
+.online-pantalla .nota-arena-host {
+  flex-basis: auto;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: .8px;
+  color: var(--claro);
+}
+
+.online-pantalla .cartas-sala {
+  display: flex;
+  gap: 12px;
+}
+
+.online-pantalla .tarjeta-sala {
+  --acento: var(--linea);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 6px 14px 6px 34px;
+  box-sizing: border-box;
+  background: var(--fondo);
+}
+
+.online-pantalla .tarjeta-sala.vacia {
+  opacity: .7;
+}
+
+.online-pantalla .fig-sala {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 44px;
+  height: 66px;
+}
+
+.online-pantalla .datos-sala {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.online-pantalla .apodo-sala {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-subtitulo);
+  letter-spacing: 1px;
+  color: var(--claro);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-pantalla .entr-sala {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+}
+
+.online-pantalla .estado-sala {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: 1px;
+  color: var(--gris);
+}
+
+.online-pantalla .estado-sala.ok { color: var(--cian); }
+.online-pantalla .estado-sala.mal { color: var(--magenta); }
+
+.online-pantalla .info-sala .ip-copiable {
+  color: var(--cian);
+  cursor: pointer;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.online-pantalla .info-sala .ip-copiable:hover {
+  text-decoration: underline;
+}
+
+.online-pantalla .info-sala {
+  margin: 0;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: .5px;
+  color: var(--claro);
+}
+
+.online-pantalla .acciones-sala .btn-principal { min-width: 150px; width: auto; }
+.online-pantalla .acciones-sala .config-online { padding: 0 10px 0 14px; gap: 6px; }
+
+/* The 6 of the team, small, under the trainer */
+.online-pantalla .equipo-mini-online {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  flex: none;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.online-pantalla .equipo-mini-online .cromo[data-tam=mini] {
+  width: auto;
+  height: 46px;
+}
+
+.online-pantalla .equipo-mini-online .cromo>.cabeza-cromo {
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  height: 5px;
+  background: var(--tipo);
+}
+
+.online-pantalla .equipo-mini-online .cromo[data-tam=mini] .sprite-cromo {
+  top: 7px;
+  left: 2px;
+}
+
+.online-pantalla .equipo-mini-online .cromo[data-tam=mini] .nv-cromo {
+  bottom: 3px;
+}
+
+.online-pantalla .equipo-mini-online .cromo .nv-cromo b {
+  font-size: var(--tx-etiqueta);
+  line-height: 8px;
+}
+
+.online-pantalla .equipo-mini-online .cromo.vacio>.fondo-cromo {
+  --acento: var(--linea);
+  opacity: .55;
+}
+
+.online-pantalla .equipo-mini-online .hueco-mini {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dato);
+  font-weight: 900;
+  color: var(--gris);
+  opacity: .6;
+}
+
+/* Room: narrow summary (left) + chat (right) */
+.online-pantalla .zona-sala {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  height: 134px;
+  min-height: 0;
+}
+
+.online-pantalla .zona-sala .resumen-online.compacto {
+  flex: 0 0 238px;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(n+6) {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(7) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(7) .etq {
+  min-width: 0;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-pantalla .chat-online {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  background: var(--fondo);
+}
+
+.online-pantalla .chat-msgs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: var(--dato);
+  font-weight: 700;
+  font-size: var(--tx-dato);
+  line-height: 1.35;
+  color: var(--claro);
+  overflow-wrap: anywhere;
+  padding-right: 4px;
+}
+
+/* Bar with the game's look (square, cyan on dark background, no arrows) */
+.online-pantalla .chat-msgs::-webkit-scrollbar {
+  width: 6px;
+}
+
+.online-pantalla .chat-msgs::-webkit-scrollbar-track {
+  background: var(--bloque-2);
+}
+
+.online-pantalla .chat-msgs::-webkit-scrollbar-thumb {
+  background: var(--cian);
+  border-radius: 0;
+}
+
+.online-pantalla .chat-msgs::-webkit-scrollbar-thumb:hover {
+  background: var(--claro);
+}
+
+.online-pantalla .chat-msgs::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+.online-pantalla .nick-chat {
+  font-weight: 900;
+  letter-spacing: .5px;
+  color: var(--cian);
+}
+
+.online-pantalla .nick-chat.rol-guest { color: var(--magenta); }
+.online-pantalla .nick-chat.rol-esp { color: var(--gris); }
+
+.online-pantalla .chat-fila {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+/* Field and button of the same height: the game's small version (18 px) */
+.online-pantalla .chat-fila .campo-online {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  padding: 0 8px;
+}
+
+.online-pantalla .chat-fila .campo-online input {
+  font-size: var(--tx-dato);
+  letter-spacing: .3px;
+}
+
+.online-pantalla .chat-fila .chat-enviar {
+  flex: none;
+  height: 18px;
+}
+
+/* Clicking a team Pokémon opens the editor with that Pokémon marked */
+.online-pantalla .equipo-mini-online button.cromo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.online-pantalla .equipo-mini-online button.cromo[aria-disabled=true] {
+  cursor: not-allowed;
+}
+
+.online-pantalla .equipo-mini-online button.cromo:hover,
+.online-pantalla .equipo-mini-online button.cromo:focus-visible {
+  filter: drop-shadow(0 0 2px var(--cian));
+  outline: none;
+}
+
+.online-pantalla .equipo-mini-online button.cromo[aria-disabled=true]:hover {
+  filter: none;
+}

@@ -1,0 +1,335 @@
+# PokeRivals (local version)
+
+PokeRivals is a fan-made Pokémon game with real-time battles in arenas. This
+repository is a local, offline version of it: it runs entirely on your own
+computer, with no server, no accounts and no internet connection needed. You
+can play it in a browser or as a Windows executable, alone, with a friend on the
+same computer, or against other players on the same network.
+
+The original game was played online at [pokerivals.xyz](https://pokerivals.xyz/).
+At the time of writing its server is offline and may not come back, which is one
+more reason this local version exists. This project is not affiliated with it;
+see [Credits](#credits).
+
+## What this project is
+
+The original PokeRivals is a browser game that needs its own server, accounts
+and an internet connection. This project takes a copy of that game and turns it
+into a version that works without any of that:
+
+- **No server.** The logic the official server used to run is reimplemented in
+  JavaScript and runs inside the game (`src/servidor/servidor-local.js`). Each
+  profile has its own progress, saved on your computer: in the browser's local
+  storage, or in the `save` folder next to the executable.
+- **Two ways to run it.** In a browser, through a small local file server
+  (`serve.bat`), or as a Windows executable built with Tauri that contains the
+  whole game.
+- **More features.** On top of the original battles and content, this version
+  adds local multiplayer, network battles, missions and achievements,
+  replays, and other systems described below.
+
+The goal was to keep everything that made the original fun to play, make it
+work offline, and turn it into a complete game that can be played alone or with
+friends.
+
+### How it differs from the original
+
+| | Original ([pokerivals.xyz](https://pokerivals.xyz/)) | This version |
+|---|---|---|
+| Where it runs | Online, on the author's server | On your computer, offline |
+| Accounts and saves | Online accounts | Local profiles, saved on your computer |
+| Playing with others | Online | Local multiplayer on one computer, and network battles over a local network |
+| Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax and Terastallization, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
+| Market, rankings, matchmaking | Shared with other players | None: everything is local |
+
+### Scope and goals
+
+**What the game includes.** This is a Kanto game. Everything in it belongs to
+the Kanto Pokémon and their families:
+
+- **The 151 Kanto Pokémon**, plus the Pokémon that are part of their evolution
+  lines even though they come from later generations: the **baby Pokémon** (10),
+  the **new evolutions** of Kanto Pokémon (27) and the **regional forms** of
+  Kanto Pokémon (37), plus the **Mega Evolutions** (23). MissingNo. is a special
+  extra. A Pokémon that is not part of a Kanto family is not in the game.
+- **Passives (abilities).** Every Pokémon has up to three passives, and some are
+  hidden. There are 144, and each one has its own effect in battle.
+- **The items that matter for battle:** the held items, the berries, the Mega
+  Stones, the evolution items and the potions, plus the Dynamax and Tera items
+  that go with those two mechanics.
+- **The moves that matter:** the moves each Pokémon needs to play its role, its
+  signature moves, and the moves that set weather, terrains and rooms. Moves
+  that no Pokémon in the game can use are not counted or worked on.
+- **30 arenas**, each with its own look and, in many of them, its own hazards
+  (timed obstacles, geysers, whirlpools, falling rocks, and so on). The rooms
+  (Trick, Wonder and Magic Room) and Gravity are drawn as a cage around the
+  field.
+- **Kanto's world:** the eight gyms, the Elite Four and the Champion, the
+  tournaments and the Champion's challenges. Route battles bring one extra
+  trainer type per badge, and Professor Oak appears in the first-account
+  tutorial and as a trainer you can pick in network battles.
+
+**What the goal is.** The aim is to make this Kanto game better, not bigger:
+
+- Improve **weather, rooms and terrains**, and add the **game mechanics that are
+  still missing**, so that moves, passives and items behave as they should.
+- **Debugging comes first.** The priority is to find and fix problems and to make
+  sure everything that already exists works correctly before the game grows.
+- **More content may come later** (other regions, new arenas or trainers, for
+  example), but that is not the primary goal.
+
+## What is in the game
+
+| Content | Amount |
+|---|---|
+| Pokémon species | 225 (151 from Kanto, 27 new evolutions, 10 baby Pokémon, 37 regional forms), plus MissingNo. |
+| Mega Evolutions | 23 |
+| Pokédex entries | 248 |
+| Moves | 340 |
+| Abilities | 144, each with its own effect |
+| Types | 18 |
+| Items | 115: 26 berries, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
+| Missions and achievements | 60 missions and 40 achievements |
+| Arenas | 30, plus a random option |
+| Gyms | The eight Kanto gyms, with their leaders and trainers |
+
+Resources such as gold, tickets, candy and dust are used to buy and unlock
+things; they are not counted as items above.
+
+## Mechanics
+
+- **Real-time battles** in an arena: move, attack, dodge and switch Pokémon as
+  the fight goes on.
+- **1 vs 1 and 2 vs 2** battles. In 2 vs 2 your ally is a CPU in Training, the
+  story and the tournaments; in local multiplayer and network battles the ally
+  or rival can be another player.
+- **Mega Evolution, Dynamax and Terastallization**, each with its own items.
+- **Held items, berries and abilities.** Each species has up to three abilities,
+  and some abilities are hidden.
+- **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
+  (electric, grassy, psychic and misty).
+- **Hardcore mode** (chosen when a profile is created): at the end of a battle
+  (except in Training), Pokémon that fainted are removed from the collection and
+  the teams.
+- **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught.
+- **Safari zone**, the **market**, the **laboratory** (trades, a day-care with
+  eggs) and a **berry garden** where you grow berries.
+- **Gyms, tournaments and the Champion's challenges**, including defending your
+  title.
+- **Training** against a configurable AI, or watching a battle between AI teams.
+- **Missions and achievements** with gold and ticket rewards.
+
+Added in this version:
+
+- **Local multiplayer:** two players on the same computer, as allies or rivals.
+- **Network battles:** one player hosts and others join by IP address and port;
+  up to two more players can spectate, and battles can be saved as replays.
+  See [Network battle](#network-battle).
+- **Replays** of network battles, stored on your computer.
+- Profiles, training, pause menu, controller support, regional forms, new
+  evolutions, Mega Evolutions, potions, berries and the berry garden.
+
+Controls can be used with the keyboard and mouse or with a controller. The game
+is available in Spanish and English.
+
+## Status
+
+What has been built and played during development:
+
+- The single-player game: story, gyms, tournaments, Safari, market, laboratory,
+  missions and achievements, in the browser.
+- Local multiplayer (two players on one computer) and network battles (1 vs 1,
+  2 vs 2 as allies or rivals, and spectators), tested between several browser
+  windows on one computer.
+- Replays of network battles, saved on your computer.
+
+What is still open:
+
+- Network battles still need testing with the Windows executable and between
+  two different computers, including the firewall prompt. Every computer must
+  run the same version of the game, and a replay only plays back in the version
+  that recorded it.
+- Replays still need a full playback test from start to finish.
+- Balance is still being tuned: moves, abilities and items may change in future
+  versions.
+- Some Pokémon, mostly Mega Evolutions, still use an incomplete animation sheet.
+  They can be played. The list, and a note for anyone who has those sheets, is
+  in [Missing sprites](#missing-sprites).
+- Network battles are not encrypted and only work on the same network or
+  computer. Playing over the internet would need the host's router to open the
+  port, which this game does not set up.
+- There are no accounts, no shared market and no central server, so there is
+  no matchmaking and no leaderboard.
+
+## Play in a browser
+
+Python 3.7 or later, including its standard library, and a modern browser are
+required. On Windows:
+
+1. Run `serve.bat` from the project folder.
+2. Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+3. Keep the server window open while playing. To stop it, press **Ctrl+C** in
+   that window.
+
+The game server listens only on the local computer and does not require
+additional libraries. `serve.bat` also starts the relay for network battles
+(port 47800; see [Network battle](#network-battle)), which is the only part
+reachable from other computers on your network. To use another port, for
+example, run `serve.bat 8001` and open `http://127.0.0.1:8001/`; to serve the
+game without the relay, run `serve.bat --no-network`. You can also start it
+directly with `python -B serve.py`.
+
+Profiles and preferences are saved in the browser's local storage. They are
+independent for each browser and address, including the port. Clearing site
+data also deletes those profiles.
+
+## Network battle
+
+Network battles work over a local network or on the same computer, with no
+central server. One player hosts (**HOST** in the NETWORK BATTLE screen), and
+the others join with the host's IP address and port (47800 by default).
+Everyone must run the same version of the game.
+
+- **Windows executable:** the relay that connects the players is built in.
+  The host only needs to click HOST. The first time, Windows Firewall may ask
+  for permission: allow access on private networks.
+- **Browser:** the browser cannot open a port, so `serve.bat` also starts the
+  relay that connects the players (port 47800 by default). Run `serve.bat`
+  and keep the window open; it prints the IP addresses to share. Then everyone,
+  host included, opens the game and uses the NETWORK BATTLE screen. The first
+  time, Windows Firewall may ask for permission: allow access on private
+  networks. To serve the game without the relay, run
+  `python -B serve.py --no-network` (or `serve.bat --no-network`); to change the ports,
+  `python -B serve.py [web port] --network-port [relay port]`.
+  The relay only passes messages along; each computer runs the battle itself.
+
+## Build for Windows
+
+The `tauri` folder in this repository already contains the project that wraps the
+game in a Windows executable (the Rust code and its configuration). Nothing else
+has to be downloaded or created by hand: `build.bat` does the rest.
+
+Install these once (all free):
+
+1. **Python 3.8 or later** from [python.org](https://www.python.org/downloads/),
+   with "Add python.exe to PATH" ticked. The `py` launcher also works.
+2. **Rust** from [rustup.rs](https://rustup.rs/) (installs `cargo` and `rustc`).
+   On Windows it asks for the C++ build tools in the next step.
+3. **Microsoft C++ Build Tools** ([download](https://visualstudio.microsoft.com/visual-cpp-build-tools/)):
+   in the installer, tick **Desktop development with C++**.
+4. **WebView2 runtime.** It already comes with Windows 11 and up-to-date Windows
+   10; otherwise get it from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+You do not need Node.js or the Tauri command-line tool.
+
+Then run `build.bat` from the project root (double-click it). The first time it
+needs an internet connection: it installs `jsbeautifier` and `rcssmin` with pip
+if they are missing, and Cargo downloads and compiles the Rust dependencies. That
+first build takes several minutes and leaves a few GB in `tauri\target`; later
+builds are much faster. If Python or Rust is missing, the script says so; if the
+build itself fails, check that the C++ build tools are installed.
+
+The executable is created at `tauri\dist\PokeRivals.exe`. To create an
+unminified copy, run `build.bat --no-minify`; the result is
+`tauri\dist\PokeRivals-unminified.exe`.
+
+The build never modifies `src`: it works on a copy in `tauri\prebuild`. The
+folders `tauri\target`, `tauri\dist`, `tauri\prebuild` and `tauri\gen` are
+generated and are not in Git.
+
+You can always play and develop in the browser with `serve.bat`, without any of
+the above.
+
+The executable saves its data in the `save` folder next to the `.exe` file.
+Its profiles are independent of browser profiles: keep that folder to preserve
+saved games when moving or backing up the game.
+
+## Structure
+
+```text
+pokerivals/
+├── src/                 Game served in the browser
+│   ├── assets/          Engine and web assets
+│   ├── servidor/        Local logic, screens, and styles
+│   ├── sprites/         Pokémon sprites and data
+│   ├── arena/           Arena assets
+│   ├── entrenador/      Trainer images
+│   ├── objetos/         Item and berry images
+│   ├── musica/          Music
+│   ├── gritos/          Pokémon sounds
+│   ├── fonts/           Fonts
+│   ├── index.html       Game entry point
+│   ├── arranque.*       First-frame loading screen
+│   ├── aviso-legal.html, legal-notice.html   Legal notice (ES / EN)
+│   ├── privacidad.html, privacy.html         Privacy policy (ES / EN)
+│   └── catalogo.json    Catalog text and data
+├── serve.bat            Start the server on Windows
+├── serve.py             Local file server + relay for network battles from a browser
+├── build.bat            Build the executable
+├── tauri/               Windows executable project (Rust + config); build output is not in Git
+├── README.md
+└── LICENSE
+```
+
+## Missing sprites
+
+These Pokémon can be used, but they do not have a complete, official animation
+sheet. Some actions are borrowed from another form or reuse the walking
+animation, so they can look off when they attack. Several of the Mega
+Evolutions were rebuilt from partial sheets. If you have the missing sheets
+and want to contribute them, that would be appreciated, especially if
+someone starts working on this project.
+
+A sheet needs to match the ones already in the game: eight directions, in the
+[SpriteCollab](https://sprites.pmdcollab.org/) style, under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) or terms that
+allow the same use. A pull request with the sheets is the simplest way to
+send them.
+
+- **Mr. Rime.** Only the walking animation. Every other action uses it.
+- **Sirfetch'd.** Hand-made sheet with walking, idle, swing, double and rotate.
+  Attack, hurt, shoot, charge and strike borrow those.
+- **Mega Evolutions with only a walking animation:** Mega Scizor, Mega Raichu X,
+  Mega Raichu Y, Mega Clefable, Mega Victreebel, Mega Starmie and Mega
+  Dragonite.
+- **Mega Evolutions rebuilt from partial sheets** (a walking or overworld
+  sheet, with the rest borrowed from the normal form): Mega Venusaur, Mega
+  Charizard Y, Mega Blastoise, Mega Beedrill, Mega Pidgeot, Mega Pinsir, Mega
+  Gyarados, Mega Slowbro and Mega Mewtwo X.
+
+A few shinies are recolors made for this version. An official shiny sheet
+would replace them: Mega Beedrill, Mega Pidgeot, Galarian Meowth, Sirfetch'd
+and Mega Scizor.
+
+## Credits
+
+PokeRivals was created as a fan project. The original game is
+[PokeRivals](https://pokerivals.xyz/), which was free and ad-free and, at the
+time of writing, is offline. This version is an adaptation. If you
+enjoy it, you can support its author on
+[Ko-fi](https://ko-fi.com/ea192000) or
+[Cafecito](https://cafecito.app/ea192000).
+
+- **Sprites:** the animated Pokémon sprites come from
+  [SpriteCollab](https://sprites.pmdcollab.org/) (PMDCollab), under
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The original
+  Pokémon Mystery Dungeon sprites are by Spike Chunsoft. Trainer sprites come
+  from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
+- **Game data:** types, stats and moves come from
+  [PokéAPI](https://pokeapi.co/).
+- **Fonts:** Press Start 2P, Oxanium and Atkinson Hyperlegible Next, under the
+  SIL Open Font License 1.1.
+- **Trademarks:** Pokémon and its characters belong to Nintendo, Creatures Inc.,
+  GAME FREAK inc. and The Pokémon Company. This fan project is not affiliated
+  with or endorsed by them.
+
+Sprites, fonts and other assets keep their own credits and terms, which are in
+the [legal notice](src/legal-notice.html) and the
+[privacy policy](src/privacy.html).
+
+## License
+
+Original code is offered under the
+[PolyForm Noncommercial License 1.0.0](LICENSE): it permits noncommercial use,
+but is not an open-source license under the OSI definition. It grants no rights
+to third-party code, trademarks, or assets.

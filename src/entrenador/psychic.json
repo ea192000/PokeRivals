@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fuente": "previos/sabrina/psychic-gen3.png",
+ "altura": 68,
+ "escala": 1.3333,
+ "cuadro": {
+  "ancho": 56,
+  "alto": 70
+ },
+ "pies": {
+  "x": 36,
+  "y": 68
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "mano": {
+    "x": 13.5,
+    "y": 37.4
+   },
+   "salida": {
+    "x": 13.5,
+    "y": 37.4
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0
+  ],
+  "tira": [
+   0
+  ],
+  "levanta": [
+   0
+  ],
+  "festeja": [
+   0
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 0,
+ "faltan": [
+  "tira",
+  "levanta",
+  "festeja",
+  "lamenta"
+ ]
+}

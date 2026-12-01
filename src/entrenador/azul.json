@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "fuente": "spriteblue.jpg",
+ "altura": 68,
+ "escala": 1.3333,
+ "factor": 1.5735,
+ "cuadro": {
+  "ancho": 81,
+  "alto": 70
+ },
+ "pies": {
+  "x": 42,
+  "y": 68
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "paso": [
+    5.035,
+    5.038
+   ],
+   "mano": {
+    "x": 0.19,
+    "y": 40.8
+   }
+  },
+  {
+   "columna": 1,
+   "hoja": 2,
+   "bola": false,
+   "paso": [
+    5.032,
+    5.038
+   ],
+   "mano": {
+    "x": -0.17,
+    "y": 40.8
+   }
+  },
+  {
+   "columna": 2,
+   "hoja": 3,
+   "bola": false,
+   "paso": [
+    5.032,
+    5.038
+   ],
+   "mano": {
+    "x": 0.31,
+    "y": 40.8
+   }
+  },
+  {
+   "columna": 3,
+   "hoja": 4,
+   "bola": false,
+   "paso": [
+    5.041,
+    5.038
+   ],
+   "mano": {
+    "x": 0.02,
+    "y": 40.8
+   }
+  },
+  {
+   "columna": 4,
+   "hoja": 5,
+   "bola": true,
+   "paso": [
+    5.041,
+    5.035
+   ],
+   "mano": {
+    "x": -16.36,
+    "y": 31.07
+   }
+  },
+  {
+   "columna": 5,
+   "hoja": 6,
+   "bola": true,
+   "paso": [
+    5.038,
+    5.035
+   ],
+   "mano": {
+    "x": -19.23,
+    "y": 42.91
+   }
+  },
+  {
+   "columna": 6,
+   "hoja": 7,
+   "bola": true,
+   "paso": [
+    5.044,
+    5.035
+   ],
+   "mano": {
+    "x": -22.61,
+    "y": 42.5
+   }
+  },
+  {
+   "columna": 7,
+   "hoja": 8,
+   "bola": false,
+   "paso": [
+    5.038,
+    5.035
+   ],
+   "mano": {
+    "x": 25.34,
+    "y": 39.93
+   },
+   "salida": {
+    "x": 34.96,
+    "y": 39.73
+   }
+  },
+  {
+   "columna": 8,
+   "hoja": 9,
+   "bola": false,
+   "paso": [
+    5.038,
+    5.038
+   ],
+   "mano": {
+    "x": 27.32,
+    "y": 37.13
+   }
+  },
+  {
+   "columna": 9,
+   "hoja": 10,
+   "bola": false,
+   "paso": [
+    5.041,
+    5.035
+   ],
+   "mano": {
+    "x": -22.16,
+    "y": 42.5
+   }
+  },
+  {
+   "columna": 10,
+   "hoja": 8,
+   "bola": true,
+   "paso": [
+    5.044,
+    5.035
+   ],
+   "mano": {
+    "x": 26.85,
+    "y": 40.71
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "tira": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "levanta": [
+   10
+  ],
+  "festeja": [
+   8
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 3
+}

@@ -1,0 +1,53 @@
+/* SETTINGS tabs (ajustes-pestanas.js): the same .pest as the team editor
+   (.equipo-unico .pest in index-*.css), slanted shape and the chosen one in cyan */
+
+.cuadro-ajustes .pestanas-ajustes {
+  gap: 2px;
+  display: flex;
+}
+
+.cuadro-ajustes .pest {
+  font-family: var(--dato);
+  --acento: #2f3544;
+  height: 20px;
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+  white-space: nowrap;
+  background: #0b0d12cc;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  display: flex;
+}
+
+.cuadro-ajustes .pest.activa {
+  background: var(--cian);
+  --acento: var(--cian);
+  color: var(--fondo);
+}
+
+.cuadro-ajustes .paneles-ajustes,
+.cuadro-ajustes .panel-ajustes {
+  gap: inherit;
+  flex-direction: column;
+  display: flex;
+}
+
+.cuadro-ajustes .panel-ajustes[hidden] {
+  display: none;
+}
+
+/* REDUCE DAMAGE: three buttons together, like the SETUP ones in Training */
+.cuadro-ajustes .opciones-reglas {
+  gap: 6px;
+  display: flex;
+}
+
+/* MULTIPLAYER: dependent options turned off if it is not active */
+.cuadro-ajustes .fila-ajuste.multi-apagado {
+  opacity: .45;
+}
+.cuadro-ajustes .fila-ajuste.multi-apagado .interruptor:disabled {
+  pointer-events: none;
+}

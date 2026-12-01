@@ -1,0 +1,11 @@
+/.cursor/
+/private/
+/tauri/target/
+/tauri/dist/
+/tauri/prebuild/
+/tauri/gen/
+/tauri/tauri.conf.json.antes-copia
+*.md
+!/README.md
+__pycache__/
+*.pyc

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fuente": "showdown/birdkeeper-gen3.png",
+ "altura": 68,
+ "escala": 1.3333,
+ "cuadro": {
+  "ancho": 62,
+  "alto": 70
+ },
+ "pies": {
+  "x": 31,
+  "y": 68
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "mano": {
+    "x": 14.88,
+    "y": 37.4
+   },
+   "salida": {
+    "x": 14.88,
+    "y": 37.4
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0
+  ],
+  "tira": [
+   0
+  ],
+  "levanta": [
+   0
+  ],
+  "festeja": [
+   0
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 0,
+ "faltan": [
+  "tira",
+  "levanta",
+  "festeja",
+  "lamenta"
+ ]
+}

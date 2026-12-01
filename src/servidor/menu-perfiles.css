@@ -1,0 +1,256 @@
+/* Local profiles menu of the login screen (menu-perfiles.js).
+   Uses the game's classes and variables; this only arranges the list and the rows. */
+
+.ingreso .menu-perfiles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 280px;
+  margin-top: 18px;
+}
+
+.ingreso .lista-perfiles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ingreso .fila-perfil {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.ingreso .fila-perfil .perfil {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+/* Chosen profile: the same accent as the focus of the game's buttons */
+.ingreso .fila-perfil .perfil.elegida {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+.ingreso .fila-perfil .pregunta-perfil {
+  flex: 1;
+  align-self: center;
+  text-align: left;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.8px;
+  color: var(--magenta);
+}
+
+.ingreso .menu-perfiles .campo-ingreso {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Row of two half-width buttons */
+.ingreso .acciones-perfiles {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.ingreso .acciones-perfiles .btn-principal {
+  flex: 1;
+  width: auto;
+  height: 32px;
+  margin: 0;
+  padding: 0 10px;
+}
+
+/* Secondary (NEW / BACK): look of the game's disabled primary button */
+.ingreso .acciones-perfiles .btn-principal.secundario-perfiles {
+  background: var(--bloque-2);
+  --acento: var(--gris-osc);
+  color: var(--gris);
+}
+
+.ingreso .acciones-perfiles .btn-principal.secundario-perfiles:hover:not(:disabled),
+.ingreso .acciones-perfiles .btn-principal.secundario-perfiles:focus-visible {
+  color: var(--claro);
+  filter: none;
+}
+
+.ingreso .acciones-perfiles .btn-principal.secundario-perfiles:disabled {
+  opacity: 0.5;
+}
+
+/* ACCOUNT modal, like the SETTINGS rows: one item per row (title and below the value, with the same
+   font) and the buttons on the right, in one same grid so they line up.
+   The original rows become display: contents and each piece is placed in the grid:
+   USERNAME → CHANGE USERNAME; YOUR FRIEND CODE → COPY; ACCOUNT → LOG OUT and DELETE ACCOUNT.
+   Changing the name and confirming the deletion happen in their own row, without changing the height. */
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: center;
+}
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > * {
+  grid-column: 1 / -1;
+}
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > .fila-usuario,
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > .pie-amigos:not(:has(.campo, .alerta)) {
+  display: contents;
+}
+/* Confirming the deletion: the notice, YES, DELETE and NO go in the ACCOUNT row instead of LOG OUT.
+   The modal cannot change height: its frame is drawn once with the initial size. */
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > .pie-amigos:has(.alerta) {
+  grid-column: 2 / 4;
+  grid-row: 5 / 7;
+  justify-self: end;
+  padding: 0;
+}
+.contenido-usuario .pie-amigos > .nota-cuenta.alerta {
+  flex: none;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.contenido-usuario:has(.pie-amigos .alerta) .fila-usuario > .salir-cuenta {
+  display: none;
+}
+/* Changing the name: the field, SAVE and NO go in the USERNAME row, instead of the button */
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > .pie-amigos:has(.campo) {
+  grid-column: 2 / 4;
+  grid-row: 1 / 3;
+  justify-self: end;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+/* Titles and values with the SETTINGS font */
+.contenido-usuario .fila-usuario > .etiqueta,
+.contenido-usuario .codigo-amigo::before {
+  width: auto;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  line-height: normal;
+  letter-spacing: 1px;
+  color: var(--claro);
+  text-transform: uppercase;
+}
+.contenido-usuario .apodo-cuenta,
+.contenido-usuario .codigo-amigo,
+.contenido-usuario .fila-usuario > .nota-cuenta:not(.alerta) {
+  min-width: 0;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: var(--tx-dato);
+  line-height: 1.45;
+  letter-spacing: normal;
+  color: var(--gris);
+  text-transform: none;
+}
+.contenido-usuario .codigo-amigo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  letter-spacing: 1px;
+}
+.contenido-usuario .codigo-amigo::before {
+  content: attr(title);
+  user-select: none;
+}
+
+/* Placement in the grid */
+.contenido-usuario .fila-apodo-cuenta > .etiqueta { grid-column: 1; grid-row: 1; }
+.contenido-usuario .fila-apodo-cuenta > .apodo-cuenta { grid-column: 1; grid-row: 2; margin-bottom: 12px; }
+.contenido-usuario .pie-amigos:not(:has(.campo, .alerta)) > .btn:first-child { grid-column: 2 / 4; grid-row: 1 / 3; justify-self: end; margin-bottom: 12px; }
+.contenido-usuario .fila-apodo-cuenta > .codigo-amigo { grid-column: 1; grid-row: 3 / 5; margin-bottom: 12px; }
+.contenido-usuario .fila-apodo-cuenta > .btn { grid-column: 2 / 4; grid-row: 3 / 5; justify-self: end; margin-bottom: 12px; }
+.contenido-usuario .fila-usuario:not(.fila-apodo-cuenta) > .etiqueta { grid-column: 1; grid-row: 5; }
+.contenido-usuario .fila-usuario:not(.fila-apodo-cuenta) > .nota-cuenta { grid-column: 1; grid-row: 6; }
+.contenido-usuario .fila-usuario:not(.fila-apodo-cuenta) > .salir-cuenta { grid-column: 2; grid-row: 5 / 7; margin: 0; }
+.contenido-usuario .pie-amigos:not(:has(.campo, .alerta)) > .btn.peligro { grid-column: 3; grid-row: 5 / 7; }
+/* Without DELETE ACCOUNT beside it (changing the name), LOG OUT goes to the right */
+.contenido-usuario:has(.pie-amigos .campo) .fila-usuario > .salir-cuenta {
+  grid-column: 2 / 4;
+  justify-self: end;
+}
+/* All the modal's buttons the same height as CLOSE (the footer ones were lower), and the new
+   name field too */
+.contenido-usuario .btn.chico,
+.contenido-usuario .btn-principal.chico {
+  height: 22px;
+  padding: 0 12px;
+}
+.contenido-usuario .pie-amigos .campo {
+  height: 22px;
+}
+/* COPY turns into COPIED when pressed: with a fixed width for both words, the button does not shift
+   or get cut off (its shape is drawn once, with the initial width) */
+.contenido-usuario .fila-apodo-cuenta > .btn {
+  min-width: 78px;
+  justify-content: center;
+}
+
+/* When LOG OUT is pressed the page reloads; meanwhile half-redrawn frames are not shown */
+html.pr-saliendo .velo-cuadro {
+  display: none;
+}
+
+/* Hardcore checkbox when creating a profile (NEW view).
+   The ? uses con-ayuda / signo-ayuda / globo-ayuda from the game (resumenDeFin.css);
+   signo-ayuda lives under .escenario in the game, here we repeat it for the login. */
+.ingreso .fila-hardcore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  width: 100%;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: 0.8px;
+  color: var(--claro);
+  user-select: none;
+}
+.ingreso .fila-hardcore .texto-hardcore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ingreso .fila-hardcore input[type="checkbox"] {
+  width: var(--toque-min);
+  height: var(--toque-min);
+  accent-color: var(--magenta, #c44);
+  cursor: pointer;
+  margin: 0;
+}
+.ingreso .signo-ayuda {
+  width: var(--toque-min);
+  height: var(--toque-min);
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 1px var(--gris-osc);
+  font-weight: 900;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  display: inline-grid;
+  cursor: help;
+}
+.ingreso .signo-ayuda:hover,
+.ingreso .con-ayuda.abierta > .signo-ayuda {
+  color: var(--claro);
+  box-shadow: inset 0 0 0 1px var(--claro);
+}
+.ingreso .globo-ayuda {
+  max-width: min(220px, 70vw);
+  z-index: 40;
+}

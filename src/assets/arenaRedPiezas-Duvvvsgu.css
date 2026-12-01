@@ -1,0 +1,128 @@
+.arena-red .cartel-red>.marco-bloque>.cuerpo-bloque,
+#arena-fin .cartel-red>.marco-bloque>.cuerpo-bloque {
+  color: var(--claro);
+  font: 700 var(--tx-cuerpo)/1.3 var(--sans);
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 28px 20px;
+  display: flex
+}
+
+.arena-red .cartel-red h2,
+#arena-fin .cartel-red h2 {
+  margin: 0
+}
+
+.arena-red .cartel-red .acciones,
+#arena-fin .cartel-red .acciones {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  display: flex
+}
+
+.arena-red .cartel-red h2.fin-ganaste,
+#arena-fin .cartel-red h2.fin-ganaste {
+  color: var(--oro, #ffd23f)
+}
+
+.arena-red .cartel-red h2.fin-perdiste,
+#arena-fin .cartel-red h2.fin-perdiste {
+  color: var(--rojo, #ff4d6d)
+}
+
+.arena-red .cartel-red h2.fin-empate,
+.arena-red .cartel-red h2.fin-mirado,
+#arena-fin .cartel-red h2.fin-empate {
+  color: var(--texto, #f2f4f8)
+}
+
+.arena-red .cartel-red .premio-red,
+#arena-fin .cartel-red .premio-red {
+  letter-spacing: 1px;
+  color: var(--oro, #ffd23f);
+  text-align: center;
+  font-weight: 800
+}
+
+.arena-red .cartel-red .premio-red .premio-encuentro,
+#arena-fin .cartel-red .premio-red .premio-encuentro {
+  gap: 8px
+}
+
+.arena-red .fin-red,
+#arena-fin .fin-red {
+  justify-content: center;
+  align-items: center;
+  display: flex
+}
+
+.arena-red .fin-red .cartel-fin,
+#arena-fin .fin-red .cartel-fin {
+  min-width: 360px;
+  max-width: 640px
+}
+
+.arena-red .fin-red .cartel-fin>.marco-bloque>.cuerpo-bloque,
+#arena-fin .fin-red .cartel-fin>.marco-bloque>.cuerpo-bloque {
+  gap: 12px;
+  padding: 22px 32px
+}
+
+.arena-red .fin-red .cartel-red .porque-fin,
+#arena-fin .fin-red .cartel-red .porque-fin {
+  font-size: var(--tx-cuerpo);
+  color: var(--claro)
+}
+
+.arena-red .fin-red .resumen-fin,
+#arena-fin .fin-red .resumen-fin {
+  align-items: center;
+  gap: 12px;
+  display: flex
+}
+
+.arena-red .fin-red .bolas-fin,
+#arena-fin .fin-red .bolas-fin {
+  gap: 3px;
+  display: flex
+}
+
+.arena-red .fin-red .linea-fin,
+#arena-fin .fin-red .linea-fin {
+  font: 800 var(--tx-dato)/1 var(--dato);
+  letter-spacing: .8px;
+  color: var(--claro);
+  white-space: nowrap
+}
+
+.arena-red .fin-red .cartel-red .acciones,
+#arena-fin .fin-red .cartel-red .acciones {
+  margin-top: 4px
+}
+
+.arena-red .fin-red .cartel-red .premio-red,
+#arena-fin .fin-red .cartel-red .premio-red {
+  font-size: var(--tx-dato);
+  max-width: 380px
+}
+
+.arena-red .fin-red .cartel-red .premio-red .chip-premio,
+#arena-fin .fin-red .cartel-red .premio-red .chip-premio {
+  height: 20px;
+  font-size: var(--tx-dato);
+  gap: 4px;
+  padding: 0 9px
+}
+
+.arena-red .fin-red .cartel-red .premio-red .chip-premio b,
+#arena-fin .fin-red .cartel-red .premio-red .chip-premio b {
+  font-size: var(--tx-cuerpo)
+}
+
+.arena-red .fin-red .cartel-red .premio-red .sin-premio,
+#arena-fin .fin-red .cartel-red .premio-red .sin-premio {
+  font-size: var(--tx-dato)
+}
