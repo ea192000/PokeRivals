@@ -7134,7 +7134,10 @@ function ip(e = window) {
 }
 var ap = `camper.hiker.brock.swimmer.picnicker.misty.sailor.rocker.ltsurge.beauty.lass.erika.juggler.tamer.koga.psychic.channeler.sabrina.supernerd.burglar.blaine.rocketgrunt.teamrocket.lorelei.bruno.agatha.lance.jessie.james.karateka.bugcatcher.fisherman.engineer.birdkeeper.scientist.gentleman.pokemaniac.biker.youngster.oak`.split(`.`),
   op = {
+    // Blue's title fight is in the new stadium (futbol). Keep estadio too so anything
+    // that still looks up the old arena id finds him.
     estadio: [`azul`],
+    futbol: [`azul`],
     roca: [`camper`, `hiker`, `brock`],
     agua: [`swimmer`, `picnicker`, `misty`],
     electrica: [`sailor`, `rocker`, `ltsurge`],

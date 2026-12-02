@@ -3826,25 +3826,27 @@ var Pi = ki(`counter`),
     rules: {
       familia: `doble-filo`,
       aviso: `corto`,
+      familiaCd: `carga`,
       cooldown: 3.5,
       ppArena: 10,
       velocidad: 680,
       alcance: 180,
       retroceso: 1 / 4
     },
-    roles: [`contacto`]
+    roles: [`contacto`, `carga`]
   },
   Bo = {
     id: `rollout`,
     rules: {
       familia: `carga`,
       aviso: `corto`,
+      familiaCd: `carga`,
       cooldown: 1.4,
       ppArena: 20,
       velocidad: 560,
       alcance: 150
     },
-    roles: [`contacto`]
+    roles: [`contacto`, `carga`]
   },
   Vo = {
     id: `pound`,
@@ -3958,26 +3960,28 @@ var Pi = ki(`counter`),
     rules: {
       familia: `carga`,
       aviso: `corto`,
+      familiaCd: `carga`,
       cooldown: 1.6,
       ppArena: 25,
       velocidad: 600,
       alcance: 140,
       quemar: .1
     },
-    roles: [`contacto`]
+    roles: [`contacto`, `carga`]
   },
   Zo = {
     id: `spark`,
     rules: {
       familia: `voltio`,
       aviso: `corto`,
+      familiaCd: `carga`,
       cooldown: 1.8,
       ppArena: 20,
       velocidad: 640,
       alcance: 140,
       paralizar: .3
     },
-    roles: [`contacto`]
+    roles: [`contacto`, `carga`]
   },
   Qo = {
     id: `fire-fang`,
@@ -5811,12 +5815,13 @@ familia: `zumbido`,
     rules: {
       familia: `doble-filo`,
       aviso: `corto`,
+      familiaCd: `carga`,
       cooldown: 6,
       ppArena: 5,
       velocidad: 680,
       alcance: 220
     },
-    roles: [`contacto`]
+    roles: [`contacto`, `carga`]
   },
   e5_pstrike = {
     id: `psystrike`,
