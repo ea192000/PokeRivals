@@ -51,9 +51,12 @@ the Kanto Pokémon and their families:
   lines even though they come from later generations: the **baby Pokémon** (10),
   the **new evolutions** of Kanto Pokémon (27) and the **regional forms** of
   Kanto Pokémon (37), plus the **Mega Evolutions** (23). MissingNo. is a special
-  extra. A Pokémon that is not part of a Kanto family is not in the game.
+  extra: it can learn any move that another Pokémon can, and its only ability,
+  Error, becomes a random one each time it enters battle. A Pokémon that is not
+  part of a Kanto family is not in the game.
 - **Passives (abilities).** Every Pokémon has up to three passives, and some are
-  hidden. There are 144, and each one has its own effect in battle.
+  hidden. There are 144, and each one has its own effect in battle (plus Error,
+  which only MissingNo. has).
 - **The items that matter for battle:** the held items, the berries, the Mega
   Stones, the evolution items and the potions, plus the Dynamax and Tera items
   that go with those two mechanics.
@@ -85,8 +88,8 @@ the Kanto Pokémon and their families:
 | Pokémon species | 225 (151 from Kanto, 27 new evolutions, 10 baby Pokémon, 37 regional forms), plus MissingNo. |
 | Mega Evolutions | 23 |
 | Pokédex entries | 248 |
-| Moves | 340 |
-| Abilities | 144, each with its own effect |
+| Moves | 361 |
+| Abilities | 144, each with its own effect, plus Error (MissingNo.'s own) |
 | Types | 18 |
 | Items | 115: 26 berries, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
 | Missions and achievements | 60 missions and 40 achievements |
@@ -99,7 +102,8 @@ things; they are not counted as items above.
 ## Mechanics
 
 - **Real-time battles** in an arena: move, attack, dodge and switch Pokémon as
-  the fight goes on.
+  the fight goes on. Similar moves (punches, kicks, charges...) share a
+  cooldown.
 - **1 vs 1 and 2 vs 2** battles. In 2 vs 2 your ally is a CPU in Training, the
   story and the tournaments; in local multiplayer and network battles the ally
   or rival can be another player.
@@ -111,7 +115,10 @@ things; they are not counted as items above.
 - **Hardcore mode** (chosen when a profile is created): at the end of a battle
   (except in Training), Pokémon that fainted are removed from the collection and
   the teams.
-- **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught.
+- **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught. Its
+  **Atlas** lists every move and ability in the game, with filters, details and
+  which Pokémon you have seen learn them; it can be searched by name or by
+  Pokémon number.
 - **Safari zone**, the **market**, the **laboratory** (trades, a day-care with
   eggs) and a **berry garden** where you grow berries.
 - **Gyms, tournaments and the Champion's challenges**, including defending your
@@ -128,9 +135,12 @@ Added in this version:
 - **Replays** of network battles, stored on your computer.
 - Profiles, training, pause menu, controller support, regional forms, new
   evolutions, Mega Evolutions, potions, berries and the berry garden.
+- A **How to Play** guide with cards for the main mechanics (route, gyms,
+  safari, shop and laboratory).
 
-Controls can be used with the keyboard and mouse or with a controller. The game
-is available in Spanish and English.
+Controls can be used with the keyboard and mouse or with a controller; the mouse
+aim and cancel buttons can be remapped from Settings and the pause menu. The
+game is available in Spanish and English.
 
 ## Status
 
