@@ -1,7 +1,8 @@
-// Moves that exist and work but that no Pokémon learns and no trainer or legendary uses (kept in case they are used in
-// the future; each one has the same note in its module in js/attacks/): arm-thrust, attack-order, dark-void,
-// doom-desire, dragon-ascent, eruption, judgment, luster-purge, magma-storm, mist-ball, needle-arm, psycho-boost,
-// roar-of-time, seed-flare, shadow-force, spacial-rend. Do not give them to anyone unless they are meant to be learned.
+// RESERVADOS / sinAprendiz en manifest.json: funcionan, pero nadie del roster actual los aprende
+// (ni MissingNo.). Existen por si se agregan esas especies. NO volcarlos a MissingNo.
+// aeroblast, arm-thrust, attack-order, cotton-spore, dark-void, doom-desire, dragon-ascent, eruption,
+// judgment, luster-purge, magma-storm, milk-drink, mist-ball, needle-arm, psycho-boost, roar-of-time,
+// sacred-fire, seed-flare, shadow-force, spacial-rend, spider-web.
 window.__PR_MOVIMIENTOS = {
   "haze": 45,
   "mach-punch": 59,
@@ -314,7 +315,7 @@ window.__PR_MOVIMIENTOS = {
   "trick-room": 309,
   "wonder-room": 310,
   "magic-room": 311,
-  gravity: 312,
+  "gravity": 312,
   "liquidation": 313,
   "wave-crash": 314,
   "raging-bull": 315,
@@ -380,6 +381,11 @@ window.__PR_MOVIMIENTOS = {
   "final-gambit": 375,
   "mind-reader": 376,
   "lock-on": 377,
+  "alluring-voice": 378,
+  "scale-shot": 379,
+  "gyro-ball": 380,
+  "smart-strike": 381,
+  "shadow-claw": 382,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

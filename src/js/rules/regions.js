@@ -6218,6 +6218,79 @@ familia: `zumbido`,
     rules: {familia:`haz`,avisoSegundos:.55,cooldown:6,ppArena:5,velocidad:2600,alcance:260,radio:12},
     roles: [`rayo`]
   },
+
+  // Alluring Voice / Canto Encantador: Fairy sound cone (like hyper-voice / fairy-wind). Confuses if the foe has a raised stat.
+  prAlluringVoice = {
+    id: `alluring-voice`,
+    rules: {
+      familia: `zumbido`,
+      aviso: `corto`,
+      cooldown: 2.8,
+      ppArena: 10,
+      radio: 118,
+      confundirSiBoost: !0
+    },
+    roles: [`area`]
+  },
+
+  // Scale Shot / Ráfaga Escamas: 2–5 glass crystals (like Icicle Spear). +Spe / −Def after hits land.
+  prScaleShot = {
+    id: `scale-shot`,
+    rules: {
+      familia: `disparo`,
+      aviso: `corto`,
+      cooldown: 4.8,
+      ppArena: 15,
+      velocidad: 680,
+      alcance: 200,
+      radio: 8
+    },
+    roles: [`proyectil`]
+  },
+
+  // Gyro Ball / Giro Bola: spin-in-place like Night Slash (Giro Vil), metallic wind; power scales with relative Speed.
+  prGyroBall = {
+    id: `gyro-ball`,
+    rules: {
+      familia: `tijera`,
+      aviso: `corto`,
+      radio: 50,
+      cooldown: 4.5,
+      ppArena: 5
+    },
+    roles: [`area`, `contacto`]
+  },
+
+  // Smart Strike / Cuerno Certero: horn thrust (Megahorn art, steel palette). Never misses (sinFallo).
+  prSmartStrike = {
+    id: `smart-strike`,
+    rules: {
+      familia: `megacuerno`,
+      aviso: `corto`,
+      familiaCd: `carga`,
+      cooldown: 3.2,
+      ppArena: 8,
+      velocidad: 620,
+      alcance: 100,
+      radio: 12,
+      sinFallo: !0
+    },
+    roles: [`contacto`, `carga`]
+  },
+
+  // Shadow Claw / Garra Umbría: claw fan like Dragon Claw; high crit (25%).
+  prShadowClaw = {
+    id: `shadow-claw`,
+    rules: {
+      familia: `zarpazo`,
+      aviso: `corto`,
+      cooldown: 2.2,
+      ppArena: 12,
+      critico: .25
+    },
+    roles: [`contacto`]
+  },
+
   // The instant-kill attacks and their companions (effects/instant-kill.js, effects/aim-lock.js). Recharge of at least 30 s (cooldown ×1.2).
   // Fissure: a crack that travels slowly along the ground; Guillotine and Horn Drill reuse the rules of Crunch and Megahorn.
   prFissure = {
@@ -6280,7 +6353,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6478,5 +6551,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

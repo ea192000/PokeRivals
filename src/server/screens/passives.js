@@ -9,18 +9,15 @@
   var D = window.__PR_PASIVAS_DATOS || { pasivas: {}, especies: {}, megas: {} };
   var MISSINGNO = 1000;
   var PRECIO_PARCHE = 500;
-  var TODAS = Object.keys(D.pasivas);
+  // MissingNo. only has "Error" (which becomes a random one on entering battle, see battle-passives.js)
+  var PASIVA_MISSINGNO = "error";
 
   function idioma() { return document.documentElement.lang === "en" ? "en" : "es"; }
   function azar(lista) { return lista[(Math.random() * lista.length) | 0]; }
 
-  // Slot -> id (1 common, 2 second common, 3 hidden). MissingNo. has them all.
+  // Slot -> id (1 common, 2 second common, 3 hidden). MissingNo. only has Error.
   function lugares(dex) {
-    if (dex === MISSINGNO) {
-      var o = {};
-      TODAS.forEach(function (id, i) { o["m" + i] = id; });
-      return o;
-    }
+    if (dex === MISSINGNO) return D.pasivas[PASIVA_MISSINGNO] ? { "1": PASIVA_MISSINGNO } : null;
     return D.especies[String(dex)] || null;
   }
   function idsDe(dex) {
@@ -37,7 +34,6 @@
   function deEspecie(dex) {
     var l = lugares(dex);
     if (!l) return [];
-    if (dex === MISSINGNO) return TODAS.slice();
     return ["3", "1", "2"].filter(function (k) { return l[k]; }).map(function (k) { return l[k]; });
   }
 

@@ -350,6 +350,18 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Pick it if your team runs many Electric moves."
    }
   },
+  "error": {
+   "es": "Error",
+   "en": "Error",
+   "que": {
+    "es": "Puede usar cualquier ataque. Su forma cambia al azar y sus tipos, según su posición en el equipo. Al entrar en combate, esta habilidad cambia por otra al azar.",
+    "en": "Can use any attack. Its form changes at random and its types change with its position in the team. On entering battle, this ability changes to a random one."
+   },
+   "cuando": {
+    "es": "Un error del programa: no se puede predecir lo que pueda ocurrir.",
+    "en": "A program error: there's no predicting what might happen."
+   }
+  },
   "filter": {
    "es": "Filtro",
    "en": "Filter",

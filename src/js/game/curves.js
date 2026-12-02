@@ -2856,6 +2856,7 @@ function prEleccionPerdida(e, cosa) {
   m.__eleccionPerdida = !0, e.recursos?.sincronizarEleccion?.(e.moves)
 }
 if (typeof window < `u`) window.__PR_ELECCION_PERDIDA = prEleccionPerdida;
+if (typeof window < `u`) window.__PR_POLVO_VELOZ = e => prExclusivoSinTransformar(e, `polvoVeloz`) ? Y.polvoVeloz : 1;
 
 function ni(e, t, n) {
   let r = t ? new ti(t, n) : null;

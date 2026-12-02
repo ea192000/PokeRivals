@@ -84,8 +84,8 @@
     },
     {
      "id": "bug-bite",
-     "que": "Una mordida de bicho de aviso corto que alcanza al rival más cercano.",
-     "cuando": "Golpe temprano de bicho: de cerca y de frente."
+     "que": "Una mordida de bicho de aviso corto que alcanza al rival más cercano. Si no llevas baya, te quedas con la del rival.",
+     "cuando": "Golpe temprano de bicho de cerca; también sirve para quitarle la baya."
     },
     {
      "id": "metal-claw",
@@ -386,6 +386,26 @@
      "id": "sky-uppercut",
      "que": "Das un gancho de abajo hacia arriba con un paso corto. También golpea a quien está en el aire (saltando o volando) y levanta medio segundo a quien está en el suelo.",
      "cuando": "Utilízalo contra quien salta para esquivar. De cerca, te da tiempo para el siguiente golpe."
+    },
+    {
+     "id": "scale-shot",
+     "que": "Lanzas de 2 a 5 escamas seguidas con 200 de alcance, cada una desde un punto un poco distinto. Lo más habitual es conectar 2 o 3. Si conectas, aumenta tu Velocidad en 1 nivel y disminuye tu Defensa en 1 nivel.",
+     "cuando": "Más cerca, más escamas entran."
+    },
+    {
+     "id": "gyro-ball",
+     "que": "Golpeas a todos en un radio de 50 a tu alrededor. El poder es 25 veces la Velocidad del rival dividida por la tuya, más 1, de 1 a 150: cuanto más lento seas, más daño hace.",
+     "cuando": "Utilízalo si eres más lento que el rival: contra los rápidos duele mucho. Si eres más rápido, casi no hace daño."
+    },
+    {
+     "id": "smart-strike",
+     "que": "Te lanzas en una embestida de cuerno de 100 de alcance que no falla por la precisión.",
+     "cuando": "Utilízalo a media distancia: las barreras de protección y la esquiva del rival siguen valiendo."
+    },
+    {
+     "id": "shadow-claw",
+     "que": "Das tres zarpazos fantasma en un abanico ancho (46 de alcance, 122°) con zancada y aviso cortos. 1 de cada 4 es crítico (+50%).",
+     "cuando": "El golpe físico de Fantasma de uso habitual: cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
     }
    ]
   },
@@ -742,6 +762,11 @@
      "cuando": "El ataque tipo Hada de cerca: alcanza a todos los que tengas enfrente."
     },
     {
+     "id": "alluring-voice",
+     "que": "Atacas con un cono de sonido de un radio de 118 delante de ti. Si el rival tiene alguna estadística subida, lo confunde.",
+     "cuando": "Contra el que se potenció: daño de Hada y confusión."
+    },
+    {
      "id": "dragon-pulse",
      "que": "Lanzas una onda ancha de 240 de alcance, fácil de conectar. Empuja 42 de distancia.",
      "cuando": "Cuando no confías en la puntería fina: haz recto y fiable."
@@ -916,8 +941,8 @@
     },
     {
      "id": "incinerate",
-     "que": "Lanzas una ráfaga de fuego ancha: es muy fácil acertar.",
-     "cuando": "Disparo de Fuego seguro contra el que se mueve mucho."
+     "que": "Lanzas una ráfaga de fuego ancha: es muy fácil acertar. Si el rival lleva baya, se quema y se pierde.",
+     "cuando": "Disparo de Fuego seguro; además le saca la baya para que no se salve con ella."
     },
     {
      "id": "mystical-fire",

@@ -5975,6 +5975,9 @@ var bdSonidosMudos = {
     "sonic-boom": "sonic-boom",
     "glare": "glare",
     "sing": "sing",
+    "alluring-voice": "sing",
+    "scale-shot": "icicle-spear",
+    "gyro-ball": "night-slash",
     "lovely-kiss": "lovely-kiss",
     "smokescreen": "smokescreen",
     "kinesis": "kinesis",
@@ -6012,7 +6015,7 @@ var conCuracion = new Set([`slack-off`, `rest`]);
 // Bide sounds like Protect when cast and its own at the end of the wait.
 var sonidoTarde = { bide: .85 },
   sonidoAntes = { bide: `protect` };
-var porPieza = new Set([`bone-club`, `twineedle`, `bonemerang`, `pin-missile`, `icicle-spear`, `spike-cannon`, `rock-blast`, `barrage`, `shadow-bone`, `bone-rush`]);
+var porPieza = new Set([`bone-club`, `twineedle`, `bonemerang`, `pin-missile`, `icicle-spear`, `scale-shot`, `spike-cannon`, `rock-blast`, `barrage`, `shadow-bone`, `bone-rush`]);
 function tc(e) {
   if (bdSonidosMudos[e.id]) return bdSonidosMudos[e.id];
   return ec.has(e.familia) ? null : e.familia === `curacion` ? `curacion` : Xs[e.tipo] || (Zs.has(e.familia) ? `proyectil` : Qs.has(e.familia) || tieneFamiliaCd(e, `carga`) || e.clase === `fisico` ? `esquiva` : e.clase === `especial` ? `viento` : null)
@@ -6056,7 +6059,7 @@ function lc(e, t, n) {
       return e.salida.sonar(`curacion`, 0, oc);
     case `fase`:
       n.movimiento === `egg-bomb` && n.nombre === `cae` && e.salida.sonar(`egg-bomb`);
-      n.nombre === `sonido-pieza` && porPieza.has(n.movimiento) && e.salida.sonar(n.movimiento);
+      n.nombre === `sonido-pieza` && porPieza.has(n.movimiento) && e.salida.sonar(bdSonidosMudos[n.movimiento] || n.movimiento);
       n.movimiento === `smokescreen` && n.nombre === `golpe` && e.salida.sonar(`smokescreen-cae`);
       n.movimiento === `lovely-kiss` && n.nombre === `golpe` && e.salida.sonar(`lovely-kiss-cae`);
       n.movimiento === `pay-day` && n.nombre === `golpe` && e.salida.sonar(`pay-day-cae`);

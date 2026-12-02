@@ -1,3 +1,8 @@
+/* RESERVADO / sinAprendiz: nadie en el roster actual lo aprende.
+ * El movimiento existe para cuando se agregue la especie que lo use.
+ * NO agregarlo a MissingNo. ni a movimientosArena de mones que no lo aprendan.
+ * En manifest.json la ficha lleva "sinAprendiz": true. Al sumar esa especie, quitar el flag.
+ */
 // Not learned by any Pokémon nor used by any trainer: kept in case it is used in the future (see server/data/move-data.js)
 import { $a as e, Pi as t, prJudgment as n, Ua as r } from "/js/rules/regions.js";
 import { Oa as i, ja as a, Ui as o, uo as s, zi as c, Vi as l, Ri as u } from "/js/rules/regions.js";

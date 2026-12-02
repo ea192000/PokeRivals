@@ -32,7 +32,11 @@ var v = {
   },
   b = {
     "blaze-kick": v,
-    "dragon-claw": y
+    "dragon-claw": y,
+    "shadow-claw": {
+      ...y,
+      critico: i.alto
+    }
   };
 
 function x(e) {

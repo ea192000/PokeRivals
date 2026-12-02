@@ -217,18 +217,16 @@
 
   // ---------- Pokédex ----------
   // Under the move set: only the species' first one (the hidden one if it has one). It does not change with what
-  // the specimen carries. Megas show their own; MissingNo., which has them all, says so.
+  // the specimen carries. Megas show their own.
 
   function dex(nro) {
     if (!P()) return null;
-    var en = document.documentElement.lang === "en";
     var id = nro >= 7000 ? P().deMega(nro) : P().deEspecie(nro)[0];
     if (!id) return null;
-    var todas = nro === 1000;
-    var nom = todas ? (en ? "All of them" : "Todas") : P().nombre(id);
+    var nom = P().nombre(id);
     return el("div", "seccion-dex pr-hab-dex", null,
-      el("span", "etiqueta", null, en ? "MAIN ABILITY" : "HABILIDAD PRINCIPAL"),
-      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", { title: todas ? nom : P().texto(id).que },
+      el("span", "etiqueta", null, document.documentElement.lang === "en" ? "MAIN ABILITY" : "HABILIDAD PRINCIPAL"),
+      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", { title: P().texto(id).que },
         el("i", "tipo-punto"), el("span", null, null, nom), el("i", "tipo-punto"))));
   }
 

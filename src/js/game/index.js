@@ -90,7 +90,7 @@ const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks
   "js/game/life.js", "css/end-summary.css", "js/game/ai-profile.js", "js/game/combos.js", "js/game/network-arena-pieces.js",
   "js/game/network-quality.js", "css/network-arena-pieces.css", "css/local-fight.css", "js/game/network-battle-scene.js", "js/game/battle-scene.js",
   "js/engine/default-filter.vert.js", "js/engine/get-texel-range-rects.js", "js/engine/web-gl-renderer.js", "js/engine/web-gpu-renderer.js",
-  "js/game/network-arena.js", "js/game/tracking.js", "css/tracking.css", "css/network-arena.css", "js/game/arena.js"]))) => i.map(i => d[i]);
+  "js/game/network-arena.js", "js/game/tracking.js", "css/tracking.css", "css/network-arena.css", "js/game/arena.js", "js/attacks/alluring-voice.js", "js/attacks/scale-shot.js", "js/attacks/gyro-ball.js", "js/attacks/smart-strike.js", "js/effects/smart-strike-art.js", "js/attacks/shadow-claw.js", "js/effects/shadow-claw-art.js"]))) => i.map(i => d[i]);
 import {
   R as e,
   w as t
@@ -1401,6 +1401,11 @@ var ra = {
   "power-gem": () => S(() => import(`/js/attacks/power-gem.js`).then(N), __vite__mapDeps([368, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 369, 42, 95, 93, 94, 47, 31, 319, 69, 24, 65, 57, 33, 29, 232, 320, 30])),
   "silver-wind": () => S(() => import(`/js/attacks/silver-wind.js`).then(N), __vite__mapDeps([370, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 371, 42, 36, 37, 319, 69, 24, 65, 57, 47, 33, 29, 232, 143, 93, 31, 39, 40])),
   "fairy-wind": () => S(() => import(`/js/attacks/fairy-wind.js`).then(N), []),
+  "alluring-voice": () => S(() => import(`/js/attacks/alluring-voice.js`).then(N), []),
+  "scale-shot": () => S(() => import(`/js/attacks/scale-shot.js`).then(N), []),
+  "gyro-ball": () => S(() => import(`/js/attacks/gyro-ball.js`).then(N), []),
+  "smart-strike": () => S(() => import(`/js/attacks/smart-strike.js`).then(N), []),
+  "shadow-claw": () => S(() => import(`/js/attacks/shadow-claw.js`).then(N), []),
   "dragon-rage": () => S(() => import(`/js/attacks/dragon-rage.js`).then(N), __vite__mapDeps([373, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 42, 301, 65, 11, 12, 13, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77, 28, 30, 143, 93])),
   "dragon-breath": () => S(() => import(`/js/attacks/dragon-breath.js`).then(N), __vite__mapDeps([374, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 227, 42, 69, 24, 65, 57, 47, 33, 29, 164, 28, 30, 31, 143, 93])),
   "vacuum-wave": () => S(() => import(`/js/attacks/vacuum-wave.js`).then(N), __vite__mapDeps([375, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 42, 37, 36, 20, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
@@ -2079,7 +2084,8 @@ function Pa(e, t) {
 
 function Fa(e, t) {
   let n = new Map,
-    r = t => Object.hasOwn(Gt, t) && Object.hasOwn(e.movimientos, t),
+    // sinAprendiz: movimiento reservado (aún no hay especie en el juego). Nunca es legal.
+    r = t => Object.hasOwn(Gt, t) && Object.hasOwn(e.movimientos, t) && !e.movimientos[t]?.sinAprendiz,
     i = t => {
       let n = Object.hasOwn(e.pokemon, t) ? e.pokemon[t] : void 0;
       return n !== void 0 && (Lt(n.dex, `kanto`) || n.dex > 151) && !ga.has(t)
@@ -2092,8 +2098,23 @@ function Fa(e, t) {
         defecto: [],
         basicos: []
       };
+      // MissingNo. = unión de lo que aprende alguien más. Nunca el catálogo entero
+      // ni movimientos sinAprendiz (firmas de mones que todavía no están).
+      if (a === `missingno`) {
+        let s = new Set;
+        for (let [o, l] of Object.entries(e.pokemon)) {
+          if (o === `missingno` || l.dex === 1e3 || !i(o)) continue;
+          for (let n of l.movimientosArena ?? []) r(n) && s.add(n);
+          for (let n of Mi(o, l, t)) r(n) && s.add(n)
+        }
+        return o = {
+          legales: [...s],
+          defecto: [],
+          basicos: (e.pokemon.missingno?.movimientosBasicos ?? []).filter(r)
+        }, n.set(a, o), o
+      }
       let s = e.pokemon[a],
-        c = Mi(a, s, t),
+        c = Mi(a, s, t).filter(r),
         l = (s?.movimientosArena ?? []).filter(r);
       return o = {
         legales: [...new Set([...l, ...c])],
@@ -4034,7 +4055,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw`.split(`.`),
   Lc = new Map(Ic.map((e, t) => [e, t + 1])),
   Rc = e => Lc.get(e),
   zc = new Map([
@@ -9107,6 +9128,8 @@ var xh = {
     knockback: 42
   },
   Sh = new Set([`night-shade`]),
+  // Variable power (it depends on the fight): the move sheets show "—" like Flail's
+  prPoderVariable = new Set([`gyro-ball`]),
   Ch = {
     still: .6,
     dryTime: 2.4
@@ -9403,7 +9426,7 @@ var Eh = class {
     "low-kick": [`A sweep along the ground in a wide fan. 30% chance to stun. It doesn't hit anyone who is flying or jumping.`, `Use it against the rival approaching from the side: it makes it easier to land.`],
     astonish: [`A smoke scare that rushes onto the rival with almost no wind-up. 30% chance to stun. 2 charges.`, `An early, short, quick hit: use it to interrupt what the rival is preparing.`],
     pursuit: [`A basic advance (reach 22). Deals double damage to whoever turns their back on you.`, `Against one fleeing: if it turns to run, it hurts double.`],
-    "bug-bite": [`A short-wind-up bug bite that hits the nearest rival.`, `An early bug hit: up close and head-on.`],
+    "bug-bite": [`A short-wind-up bug bite that hits the nearest rival. If you hold no berry, you take the foe's.`, `An early bug hit up close; also good for snatching their berry.`],
     "metal-claw": [`A steel claw swipe with almost no wind-up; 10% chance to raise your Attack.`, `A close-range Steel hit. Sometimes it raises your Attack.`],
     pound: [`A short palm strike, almost no wind-up. 2 charges.`, `A basic close-range hit: use it up close to keep stacking damage.`],
     stomp: [`A short jump that lands with the foot; the shockwave runs along the ground. 30% chance to stun.`, `To cut off what the one on top of you is charging.`],
@@ -9478,6 +9501,11 @@ var Eh = class {
     "dragon-breath": [`A short breath with reach 150, wide and slow. 30% chance to paralyze.`, `Medium range, against the one coming for you: paralysis slows it down.`],
     "silver-wind": [`You fire a straight, wide silver gust with 220 reach. It has a 10% chance to raise all five of your stats.`, `Use it from a distance. If the stat boost lands, the fight tips in your favor.`],
     "fairy-wind": [`A sound cone with a 118 radius in front of you.`, `The close-range Fairy attack: hits everyone in front of you.`],
+    "alluring-voice": [`You attack with a sound cone with a 118 radius in front of you. If the foe has any raised stat, it confuses them.`, `Against the one that set up: Fairy damage plus confusion.`],
+    "scale-shot": [`You throw 2 to 5 scales in a row with reach 200, each from a slightly different spot. Most often 2 or 3 land. If you land a hit, your Speed rises 1 stage and your Defense falls 1 stage.`, `The closer you are, the more scales land.`],
+    "gyro-ball": [`You hit everyone within 50 around you. Power is 25 times the foe's Speed divided by yours, plus 1, from 1 to 150: the slower you are, the more damage it does.`, `Use it when you are slower than the rival: against fast ones it hurts a lot. If you are faster, it barely does any damage.`],
+    "smart-strike": [`You launch yourself in a horn charge with 100 reach that does not miss because of accuracy.`, `Use it at mid range: protection barriers and the rival's dodge still work.`],
+    "shadow-claw": [`Three Ghost claw slashes in a wide fan (reach 46, 122°) with a short stride and wind-up. 1 in 4 is a crit (+50%).`, `Ghost's everyday physical hit: up close. If you raised crit chance beforehand, the crit is almost guaranteed.`],
     "dragon-pulse": [`You fire a wide 240-reach wave that is easy to land. It pushes 42.`, `When you don't trust fine aim: a straight, reliable beam.`],
     "solar-beam": [`You charge for 1 s and then fire a 280-reach beam that stays active for 0.7 s. The charge can be interrupted.`, `Only when the rival is asleep or far away: if they hit you while you charge, it's canceled.`],
     "hyper-beam": [`A very powerful beam; then you can't do anything for 1.5 s.`, `To finish. Never when the rival is about to reach you.`],
@@ -9502,7 +9530,7 @@ var Eh = class {
     "vacuum-wave": [`An air punch that comes out without warning and flies fast with speed 900, with a short reach.`, `To cut off the rival's charge or finish: it can't be seen coming.`],
     hex: [`A narrow ghost wave that sweeps in a straight line in front of you and deals double damage to whoever has a negative status.`, `Inflict a status first, then use this to cash in on it.`],
     "mud-shot": [`A straight mud ball that always leaves the target's speed at 75% for 3 s.`, `Use it if the rival is running away, or to get away from whoever chases you.`],
-    incinerate: [`You throw a wide fire burst: it's very easy to land.`, `A sure Fire shot against one that moves a lot.`],
+    incinerate: [`You throw a wide fire burst: it's very easy to land. If the foe holds a berry, it burns away.`, `A sure Fire shot; also strips the berry so it can't save them.`],
     "mystical-fire": [`A straight magic flame that always lowers the Special Attack of whoever it hits.`, `Use it against rivals at range: each one chips their damage.`],
     "poison-sting": [`You fire an extremely fast sting. It has a 30% chance to poison.`, `It's not about the damage: it's for poisoning.`],
     "air-slash": [`Five blades in a fan; 30% chance to stun 0.35 s.`, `Up close it lands fully. From afar, a third. The fan makes it easier to land.`],
@@ -9756,7 +9784,7 @@ function Vh(e) {
   return t.every(e => e !== void 0) ? t : null
 }
 var U = () => Gp().movimientos,
-  Hh = (e, t) => lh[t]?.danoFijo === `nivel` || Sh.has(t) ? 0 : e.ctx.manifest.movimientos[t]?.poder ?? 0,
+  Hh = (e, t) => lh[t]?.danoFijo === `nivel` || Sh.has(t) || prPoderVariable.has(t) ? 0 : e.ctx.manifest.movimientos[t]?.poder ?? 0,
   Uh = (e, t) => {
     let n = gi(t);
     return {
@@ -12163,7 +12191,7 @@ var nv = {
     ordenGuardado: `ORDEN GUARDADO`
   },
   pokedex: {
-    tenidas: (e, t) => `${e} OBTENIDOS DE ${t}`,
+    tenidas: (e, t) => `${e} DE ${t}`,
     deTotal: (e, t) => `${e} DE ${t}`,
     hitoTitulo: `Legendario: un hito de la historia`,
     hito: `HITO`,
@@ -12176,7 +12204,7 @@ var nv = {
     todos: `TODOS`,
     especiales: `ESPECIALES`,
     regionales: `REGIONALES`,
-    buscar: `BUSCAR POR NOMBRE O NÚMERO`,
+    buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
     buscarEtiqueta: `buscar`,
     enSombra: [`EN SOMBRA: LOS QUE TE FALTAN`, `TÓCALOS PARA VER DÓNDE SE CONSIGUEN`],
     soloMirar: `SOLO PARA MIRAR`,
@@ -12194,7 +12222,7 @@ var nv = {
     ninguno: `Ningún ataque o habilidad con ese filtro`,
     todos: `TODOS`,
     habilidad: `HABILIDAD`,
-    buscar: `BUSCAR POR NOMBRE`,
+    buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
     buscarEtiqueta: `buscar en el atlas`,
     soloMirar: [`ATAQUES Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
     aprenden: `LO APRENDEN`,
@@ -12357,7 +12385,7 @@ var K = y(nv, {
       ordenGuardado: `ORDER SAVED`
     },
     pokedex: {
-      tenidas: (e, t) => `${e} OWNED / ${t}`,
+      tenidas: (e, t) => `${e} OF ${t}`,
       deTotal: (e, t) => `${e} OF ${t}`,
       hitoTitulo: `legendary: a story milestone`,
       hito: `GOAL`,
@@ -12370,7 +12398,7 @@ var K = y(nv, {
       todos: `ALL`,
       especiales: `SPECIALS`,
       regionales: `REGIONALS`,
-      buscar: `SEARCH BY NAME OR NUMBER`,
+      buscar: `SEARCH BY NAME OR POKÉMON NO.`,
       buscarEtiqueta: `search`,
       enSombra: [`IN SHADOW: THE ONES YOU'RE MISSING`, `TAP THEM TO SEE WHERE TO GET THEM`],
       soloMirar: `VIEW ONLY`,
@@ -12388,7 +12416,7 @@ var K = y(nv, {
       ninguno: `No move or ability matches that filter`,
       todos: `ALL`,
       habilidad: `ABILITY`,
-      buscar: `SEARCH BY NAME`,
+      buscar: `SEARCH BY NAME OR POKÉMON NO.`,
       buscarEtiqueta: `search the atlas`,
       soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
       aprenden: `LEARNED BY`,
@@ -23638,13 +23666,45 @@ function prChipDexAtlas(modo, ir) {
 
 function prAtlasStats(manifest, id) {
   let n = gi(id),
-    r = lh[id]?.danoFijo === `nivel` || Sh.has(id) ? 0 : manifest.movimientos[id]?.poder ?? 0;
+    r = lh[id]?.danoFijo === `nivel` || Sh.has(id) || prPoderVariable.has(id) ? 0 : manifest.movimientos[id]?.poder ?? 0;
   return {
     poder: r,
     aviso: n?.aviso ?? 0,
     espera: (n?.cooldown ?? 0) * $t().cooldown,
     cargas: n?.cargas ?? 1
   }
+}
+
+// Atlas: a regional form (or a species of another region, like the Pokédex tags) shows its region in
+// parentheses, e.g. "Mr. Mime (Galar)", "Mr. Rime (Galar)"
+var prFormasTauros = {
+  combat: [`Combatiente`, `Combat`],
+  blaze: [`Ardiente`, `Blaze`],
+  aqua: [`Acuática`, `Aqua`]
+};
+
+function prAtlasNombre(nombre, key) {
+  let reg = prReg(key);
+  if (!reg) return nombre;
+  let m = key.match(/-(combat|blaze|aqua)$/),
+    region = reg[0].toUpperCase() + reg.slice(1),
+    forma = m ? ` ${prFormasTauros[m[1]][St() === `en` ? 1 : 0]}` : ``;
+  return `${nombre} (${region}${forma})`
+}
+
+// Atlas: "learned by" only lists species already seen (in your Pokédex). With none, a placeholder row.
+// Without an account (preview mode) everything is listed, like the Pokédex.
+function prAtlasAprenden(lista, tenidas) {
+  if (!tenidas) return lista;
+  let vistos = lista.filter(r => tenidas.has(r.dex));
+  return vistos.length ? vistos : [{
+    oculto: !0,
+    nivel: null
+  }]
+}
+
+function prAtlasTenidas(estado) {
+  return estado?.progreso ? new Set([...Cu(estado.coleccion), ...window.__PR_MEGAS?.vistas() ?? []]) : void 0
 }
 
 function prAtlasIndice(e) {
@@ -23655,8 +23715,11 @@ function prAtlasIndice(e) {
     a = new Map;
   for (let [n, r] of Object.entries(e.manifest.pokemon)) a.set(r.dex, n);
   for (let [i, a] of Object.entries(e.manifest.pokemon)) {
-    if (a.dex === 1e3 || ga.has(i) || !e.reglas.esEspecie(i)) continue;
-    for (let n of e.reglas.legalesDe(i)) {
+    // Megas: no van en "lo aprenden" del atlas (ni movimientos ni habilidades de especie).
+    // MissingNo. solo figura en su habilidad (Error), no en los movimientos.
+    let missing = i === `missingno`;
+    if (!missing && (a.dex === 1e3 || ga.has(i) || i.includes(`-mega`) || !e.reglas.esEspecie(i))) continue;
+    for (let n of missing ? [] : e.reglas.legalesDe(i)) {
       let r = bt(a.dex, n);
       if (r === 1 / 0) continue;
       let o = t.get(n);
@@ -23677,12 +23740,13 @@ function prAtlasIndice(e) {
       }
     }
   }
-  // Todas las del catálogo (incl. solo-mega); las megas se suman a "lo aprenden"
+  // Catálogo completo de pasivas (aunque nadie del roster la lleve).
   if (i?.pasivas) for (let e of Object.keys(i.pasivas)) n.has(e) || n.set(e, []);
+  // Pasivas solo-mega (Aerilate, Mega Lanzador…): sí figuran en habilidades, no en movimientos.
   if (i?.megas) for (let [t, r] of Object.entries(i.megas)) {
     let i = +t,
       o = a.get(i);
-    if (!o) continue;
+    if (!o || !o.includes(`-mega`)) continue;
     let s = n.get(r);
     s || (s = [], n.set(r, s)), s.some(e => e.dex === i && e.key === o) || s.push({
       key: o,
@@ -23690,8 +23754,9 @@ function prAtlasIndice(e) {
       nivel: null
     })
   }
-  for (let e of t.values()) e.sort((e, t) => (e.nivel ?? 999) - (t.nivel ?? 999) || e.dex - t.dex);
-  for (let e of n.values()) e.sort((e, t) => e.dex - t.dex || e.key.localeCompare(t.key));
+  // Por número de Pokédex sin la unidad de 1000 (las formas regionales quedan junto a su especie)
+  for (let e of t.values()) e.sort((e, t) => e.dex % 1e3 - t.dex % 1e3 || e.dex - t.dex || e.key.localeCompare(t.key) || (e.nivel ?? 999) - (t.nivel ?? 999));
+  for (let e of n.values()) e.sort((e, t) => e.dex % 1e3 - t.dex % 1e3 || e.dex - t.dex || e.key.localeCompare(t.key));
   return {
     movs: t,
     habs: n
@@ -23835,20 +23900,29 @@ function prAtlasDetalle(e, t) {
       class: `etiqueta`
     }, n.aprenden), k(`div`, {
       class: `aprenden-atlas`
-    }, ...e.aprenden.map(r => k(`div`, {
+    }, ...prAtlasAprenden(e.aprenden, t.tenidas).map(r => k(`div`, {
       class: `aprende-fila`
     }, k(`span`, {
       class: `nro`
-    }, BS(r.dex)), k(`span`, {
+    }, r.oculto ? `#???` : BS(r.dex)), k(`span`, {
       class: `nom`
-    }, t.nombre(r.key)), k(`span`, {
+    }, r.oculto ? `?????` : prAtlasNombre(t.nombre(r.key), r.key)), k(`span`, {
       class: `nv`
-    }, i ? n.sinNivel : r.nivel != null ? n.nivel(r.nivel) : n.sinNivel)))))];
+    }, i ? n.sinNivel : r.nivel != null && r.nivel >= 1 ? n.nivel(String(r.nivel).padStart(2, `0`)) : n.sinNivel)))))];
   return s.filter(Boolean)
+}
+
+// Atlas search: besides the move/ability name, a Pokémon NUMBER (exact, e.g. 151 or #151) finds what that
+// species learns (only the ones the player has seen, like the list). The region digit is ignored, so 122
+// finds Mr. Mime and its Galar form. Names are not matched on purpose: "me" would match half the roster.
+function prAtlasBuscaAprendiz(q, item, ctx) {
+  let n = q.trim().replace(/^#/, ``);
+  return /^\d+$/.test(n) && prAtlasAprenden(item.aprenden, ctx.tenidas).some(r => !r.oculto && r.dex % 1e3 === +n)
 }
 
 function prAtlasPantalla(e) {
   let t = K().atlas,
+    ctx = e,
     n = prAtlasIndice(e),
     r = prAtlasItems(e, n),
     i = null,
@@ -23881,7 +23955,7 @@ function prAtlasPantalla(e) {
           if (e.kind !== `hab`) return !1
         } else if (i && e.kind === `hab`) return !1;
         else if (i && e.tipo !== i) return !1;
-        return Zp(a, e.nombre, e.id)
+        return Zp(a, e.nombre, e.id) || prAtlasBuscaAprendiz(a, e, ctx)
       });
       c.textContent = t.deTotal(n.length, r.length), s.replaceChildren(...n.map(t => {
         let n = `${t.kind}:${t.id}`,
@@ -23946,6 +24020,7 @@ function prAtlasAbrir(e) {
     reglas: e.reglas,
     catalogo: e.catalogo,
     nombre: e.nombre,
+    tenidas: prAtlasTenidas(e.historia?.estado),
     volver: () => e.ir(`hub`),
     ir: t => e.ir(t)
   });

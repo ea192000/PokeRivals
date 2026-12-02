@@ -11,7 +11,8 @@ import {
   ht as s,
   l as c,
   v as l,
-  yt as u
+  yt as u,
+  p as confundir
 } from "/js/game/curves.js";
 import {
   p as d
@@ -74,7 +75,12 @@ var g = class {
       if (!r) continue;
       this.emitirFase(`golpe`, t, r.dano);
       let o = this.move.bajar;
-      r.dano > 0 && o && e(o.prob, i(this.ctx).siguiente) && a(this.ctx, t, o.stat, o.etapas)
+      r.dano > 0 && o && e(o.prob, i(this.ctx).siguiente) && a(this.ctx, t, o.stat, o.etapas);
+      if (r.dano > 0 && this.move.confundirSiBoost) {
+        let sube = !1;
+        if (t.stages) for (let v of t.stages.values()) if ((v?.etapas ?? 0) > 0) { sube = !0; break; }
+        sube && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(this.caster, { moveId: this.move.id }, t) && confundir(this.ctx, t)
+      }
     }
   }
   release() {

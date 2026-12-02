@@ -188,7 +188,8 @@ var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
           let n = c(this.ctx).siguiente;
           r(this.move.quemar ?? 0, n) && f(this.ctx, e), r(this.move.paralizar ?? 0, n) && g(this.ctx, e, this.caster)
         }
-        this.enterRecover(w.recuperaGolpe)
+        // Bug Bite: steal berry even if the hit dealt 0 (same path as Covet / Thief)
+        i && !i.fallo && !i.bloqueado && i.efectividad !== 0 && window.__PR_PASIVAS_COMBATE?.robarPorAtaque?.(this.ctx, this.caster, e, this.move.id), this.enterRecover(w.recuperaGolpe)
       } else this.target = null, this.fin = {
         tipo: `fallo`,
         t: this.tiempo

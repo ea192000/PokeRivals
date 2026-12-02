@@ -75,6 +75,12 @@ var VIENTO = {
       shader: cintas([`0.70, 0.74, 0.80`, `0.86, 0.89, 0.94`, `0.96, 0.97, 1.0`, `1.0, 1.0, 1.0`]),
       humo: [15790320, 13421772],
       nombre: `patada-giro-viento`
+    },
+    // Gyro Ball / Giro Bola: same spin-in-place as Night Slash, steel ribbons
+    metal: {
+      shader: cintas([`0.35, 0.40, 0.48`, `0.62, 0.68, 0.76`, `0.82, 0.88, 0.94`, `0.96, 0.98, 1.0`]),
+      humo: [10066329, 13816530],
+      nombre: `giro-bola-viento`
     }
   },
   M = {
@@ -101,11 +107,12 @@ function radioDe(modo, move) {
 }
 
 class Efecto {
-  constructor(ctx, caster, move, modo) {
+  constructor(ctx, caster, move, modo, op = {}) {
     this.ctx = ctx;
     this.caster = caster;
     this.move = move;
     this.modo = modo;
+    this.op = op;
     this.t = 0;
     this.spin = 0;
     this.hecho = !1;
@@ -164,9 +171,10 @@ class Efecto {
       if (!n || n === this.caster) continue;
       let r = n.pos || n;
       if (Math.hypot(r.x - this.caster.x, r.z - this.caster.z) > e) continue;
-      let o = pegar(this.ctx, this.caster, n.id, {
+      let poder = this.op.poderDe?.(this.ctx, this.caster, n.id ?? n) ?? this.move.poder,
+        o = pegar(this.ctx, this.caster, n.id, {
         moveId: this.move.id,
-        poder: this.move.poder,
+        poder,
         clase: this.move.clase,
         tipo: this.move.tipo,
         contacto: `melee`,
@@ -241,11 +249,11 @@ class Efecto {
   }
 }
 
-function armar(reglas, modo) {
+function armar(reglas, modo, op = {}) {
   return {
     ...reglas,
     cast(e, t, n) {
-      return lista(e).add(new Efecto(e, t, n, modo)), !0
+      return lista(e).add(new Efecto(e, t, n, modo, op)), !0
     },
     indicator: {
       draw(e, t) {

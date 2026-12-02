@@ -323,6 +323,11 @@ var V = {
   "mist": `Misty Terrain`,
   // Fairy Wind (fairy-wind): in the game it is called Disarming Voice (Nov 20)
   "fairy-wind": `Disarming Voice`,
+  "alluring-voice": `Alluring Voice`,
+  "scale-shot": `Scale Shot`,
+  "gyro-ball": `Gyro Ball`,
+  "smart-strike": `Smart Strike`,
+  "shadow-claw": `Shadow Claw`,
   "slowking-galar": `Slowking (Galar)`
 };
 

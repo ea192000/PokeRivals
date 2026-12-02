@@ -18,13 +18,15 @@
     drizzle: "lluvia", drought: "sol", "snow-warning": "nieve",
     "misty-surge": "niebla", "electric-surge": "electrico"
   };
-  // Trace does not copy these (as in the original games)
-  var NO_CALCABLES = { trace: 1, imposter: 1, "power-of-alchemy": 1, "neutralizing-gas": 1, oblivious: 1 };
+  // Trace does not copy these (as in the original games). Error (MissingNo.) is the stand-in, not a real one.
+  var NO_CALCABLES = { trace: 1, imposter: 1, "power-of-alchemy": 1, "neutralizing-gas": 1, oblivious: 1, error: 1 };
+  // MissingNo.'s Error: on every entry it becomes a random passive, except these (copy / transform / switch off the rest)
+  var NO_SORTEABLES = { error: 1, trace: 1, imposter: 1, "power-of-alchemy": 1, "neutralizing-gas": 1 };
   // The last ones assigned (to inspect from the console)
   var ultimas = [];
 
   function deEspecie(dex) {
-    if (dex === MISSINGNO) return Object.keys(D.pasivas);
+    if (dex === MISSINGNO) return ["error"];
     var l = D.especies[String(dex)];
     return l ? Object.keys(l).map(function (k) { return l[k]; }) : [];
   }
@@ -52,6 +54,8 @@
     if (!actor) return null;
     var dex = actor.data && actor.data.dex;
     var origen = "equipo";
+    // MissingNo. always has Error, whatever the team or an old save says
+    if (dex === MISSINGNO && D.pasivas.error) pedida = "error";
     var id = pedida && D.pasivas[pedida] ? pedida : null;
     if (!id) {
       id = azar(deEspecie(dex), "pasiva:" + actor.key + ":" + actor.nivel);
@@ -92,6 +96,7 @@
     "fury-swipes": 1, "fury-attack": 1, "double-slap": 1,
     "double-kick": 1, "triple-kick": 1, outrage: 1,
     twineedle: 1, bonemerang: 1, "comet-punch": 1, "pin-missile": 1, "icicle-spear": 1,
+    "scale-shot": 1,
     "spike-cannon": 1, "rock-blast": 1, barrage: 1, thrash: 1, "petal-dance": 1, "bone-rush": 1,
     "arm-thrust": 1, "bullet-seed": 1,
     // Fixed bursts of several impacts (they do not roll the count; Skill Link does not apply)
@@ -356,7 +361,7 @@
   // Soundproof: sound attacks. Those that do not hit (Supersonic, Growl…) do not go through
   // Ti: the status or drop that lands on it without a hit, up to SONIDO_SEG after a rival
   // cast one, is taken as coming from that attack.
-  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "fairy-wind": 1 };
+  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "fairy-wind": 1, "alluring-voice": 1 };
   var SONIDO_SEG = 2;
 
   // Misty Terrain active (terrain). Cloud Nine turns it off, like the other terrains.
@@ -403,7 +408,7 @@
   // Sheer Force: an attack's extra effects (rules of regiones.js, copied into each
   // of the actor's attacks). "prob" is the chance of lowering a stat of the rival.
   // "alzarProb": the chance of throwing it through the air (Hyper Fang, Rolling Kick)
-  var EXTRAS = ["quemar", "paralizar", "envenenar", "congelar", "confundir", "amedrentar", "prob", "subirPropio", "alzarProb"];
+  var EXTRAS = ["quemar", "paralizar", "envenenar", "congelar", "confundir", "amedrentar", "prob", "subirPropio", "alzarProb", "confundirSiBoost"];
   var matrizIntrepido = new WeakMap();
   var matrizGravedad = new WeakMap();
 
@@ -837,6 +842,28 @@
     var nom = nombreDe(ladron);
     cartel(ctx, ladron, "¡" + nom + " te ha robado " + nombreCosa(cosa, false) + "!", nom + " stole your " + nombreCosa(cosa, true) + "!", COLOR_NEUTRO);
     if (marca && window.__PR_MARCA) window.__PR_MARCA(ctx, victima, marca);
+    return true;
+  }
+  // Incinerate: the berry is burned; it does not go to the attacker (that is Bug Bite / Covet).
+  function destruirBaya(ctx, atacante, victima) {
+    var vo = victima && victima.objetos;
+    if (!vo || !tieneCosa(vo, "baya") || atacante === victima) return false;
+    if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
+      cartel(ctx, victima, "¡" + nombrePasiva("sticky-hold") + "!", nombrePasiva("sticky-hold") + "!", GRIS);
+      return false;
+    }
+    if (pas(victima) === "oblivious") {
+      avisoDespiste(ctx, atacante, victima);
+      return false;
+    }
+    var cosa = vo.baya;
+    vo.baya = null;
+    vo.bayaGastada = false;
+    guardarBaya(victima);
+    if (pas(victima) === "unburden") victima.__liviano = true;
+    if (vo.vacio || !vo.equipable) victima.objetos = null;
+    var nom = nombreDe(victima);
+    cartel(ctx, victima, "¡Se quemó " + nombreCosa(cosa, false) + " de " + nom + "!", nom + "'s " + nombreCosa(cosa, true) + " was burned!", COLOR_NEUTRO);
     return true;
   }
   // Knock Off: the hit throws away the held item (not the berry); Sticky Hold keeps it.
@@ -1371,6 +1398,22 @@
       var self = this;
       // Transform (js/attacks/transform.js) looks for the direct rival from the attack's ctx
       if (ctx && sim) ctx.__sim = sim;
+      // Error (MissingNo.): every time it enters it takes a random passive (it goes back to Error on leaving).
+      // The draw uses the simulation's seeded stream so both PCs of a network room get the same one.
+      if (actor.pasiva === "error") {
+        var pool = Object.keys(D.pasivas).filter(function (k) { return !NO_SORTEABLES[k]; });
+        var sorteada = pool[(rndSim() * pool.length) | 0];
+        if (sorteada) {
+          copiar(actor, sorteada, "error");
+          envolverMedidas(actor);
+          envolverDicha(actor);
+          quitarExtras(actor);
+          cartel(ctx, actor,
+            "Error: " + nombreIdioma(sorteada, "es"),
+            "Error: " + nombreIdioma(sorteada, "en"),
+            COLOR_COPIA);
+        }
+      }
       // Neutralizing Gas has priority: if it enters together with another, the other does not trigger its entry.
       refrescarGas(sim, ctx);
       // Sheer Force only removes extras if the passive is still active (without Gas).
@@ -1462,7 +1505,7 @@
       colaAvisoTera(actor);
       cartel(ctx, actor, "¡" + nombreDe(actor) + " se ha transformado!", nombreDe(actor) + " transformed!", COLOR_COPIA);
       var id = this.de(rival);
-      if (id) {
+      if (id && id !== "error") {
         copiar(actor, id, "impostor:copia");
         envolverMedidas(actor);
         envolverDicha(actor);
@@ -1745,7 +1788,8 @@
       }
       if (golpe && atacante && atacante !== defensor) {
         if (golpe.moveId === "thief") robarCampo(ctx, atacante, defensor, "equipable", "bolsa", true);
-        else if (golpe.moveId === "covet") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+        else if (golpe.moveId === "covet" || golpe.moveId === "bug-bite") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+        else if (golpe.moveId === "incinerate") destruirBaya(ctx, atacante, defensor);
       }
       var p = pas(defensor), tipo = golpe && golpe.tipo;
       // Weak Armor: a physical hit raises its Speed and lowers its Defense
@@ -2117,10 +2161,14 @@
         else pierde(a, goteo(a));
       });
     },
-    // Thief keeps the item; Covet, the berry. Also if the hit connected with 0 damage.
+    // Thief keeps the item; Covet / Bug Bite, the berry; Incinerate burns it.
+    // Only for a hit that dealt no damage: a damaging hit already went through alRecibirGolpe
+    // (running it twice showed the Sticky Hold / Oblivious banner twice).
     robarPorAtaque: function (ctx, atacante, defensor, moveId) {
+      if (defensor && defensor.__golpeado) return;
       if (moveId === "thief") robarCampo(ctx, atacante, defensor, "equipable", "bolsa", true);
-      else if (moveId === "covet") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+      else if (moveId === "covet" || moveId === "bug-bite") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+      else if (moveId === "incinerate") destruirBaya(ctx, atacante, defensor);
     },
     quitarEquipable: function (ctx, atacante, defensor) {
       return quitarEquipable(ctx, atacante, defensor);

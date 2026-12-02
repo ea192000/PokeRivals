@@ -2,6 +2,7 @@ import { Pi as e } from "/js/rules/regions.js";
 import { J as t } from "/js/game/index.js";
 import { ja as n, Ui as r, uo as i, Xi as a } from "/js/rules/regions.js";
 import { Gt as o } from "/js/game/curves.js";
+import { S as subirEtapa } from "/js/game/curves.js";
 import { gt as s, l as c, o as l } from "/js/game/curves.js";
 import { J as u, v as d, $ as f } from "/js/game/curves.js";
 import { n as p } from "/js/effects/projectiles.js";
@@ -28,6 +29,16 @@ var j = {
     },
     "icicle-spear": {
       empuje: 7
+    },
+    "scale-shot": {
+      empuje: 8,
+      alFinal: [{
+        stat: `velocidad`,
+        etapas: 1
+      }, {
+        stat: `defensa`,
+        etapas: -1
+      }]
     },
     "rock-blast": {
       empuje: 11
@@ -177,7 +188,13 @@ var L = class extends D {
       })
     }
     terminarSiNoQueda() {
-      return this.fase === `dispara` || this.proyectiles.some(e => e.estado === `vuela` || e.estado === `espera`) ? !1 : (this.fase = `fin`, !0)
+      return this.fase === `dispara` || this.proyectiles.some(e => e.estado === `vuela` || e.estado === `espera`) ? !1 : (this.fase = `fin`, this.cambiosAlFinal(), !0)
+    }
+    // Scale Shot: once the volley is over, if any scale hit, the user changes its own stats
+    cambiosAlFinal() {
+      let c = this.caster;
+      if (!this.perfil.alFinal || !c.isAlive || !this.proyectiles.some(p => p.dano > 0)) return;
+      for (let b of this.perfil.alFinal) subirEtapa(this.ctx, c, b.stat, b.etapas)
     }
   },
   R = .07,

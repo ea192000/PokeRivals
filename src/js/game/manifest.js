@@ -40,25 +40,34 @@ function m(e) {
   h(t.movimientos);
   for (let [e, n] of Object.entries(t.efectividad))
     if (!p(n) || !Object.values(n).every(d)) throw Error(`manifest.json: efectividad de '${e}' inválida`);
-  return g(t.pokemon), t
+  return g(t.pokemon, t.movimientos), t
 }
 
 function h(e) {
-  for (let [t, n] of Object.entries(e))
-    if (!p(n) || typeof n.tipo != `string` || !l.includes(n.clase) || !d(n.poder)) throw Error(`manifest.json: ficha del movimiento '${t}' inválida (tipo, clase o poder)`)
+  for (let [t, n] of Object.entries(e)) {
+    if (!p(n) || typeof n.tipo != `string` || !l.includes(n.clase) || !d(n.poder)) throw Error(`manifest.json: ficha del movimiento '${t}' inválida (tipo, clase o poder)`);
+    if (n.sinAprendiz !== void 0 && typeof n.sinAprendiz != `boolean`) throw Error(`manifest.json: '${t}' sinAprendiz inválido`)
+  }
 }
 
-function g(e) {
-  let t = new Set;
-  for (let [i, a] of Object.entries(e)) {
-    if (!_.test(i)) throw Error(`manifest.json: clave inválida '${i}'`);
-    if (!a || !Number.isInteger(a.dex) || typeof a.nombre != `string`) throw Error(`manifest.json: '${i}' sin dex o nombre`);
-    if (a.dex < 1 || a.dex > 9999 || t.has(a.dex)) throw Error(`manifest.json: '${i}' con dex ${a.dex} fuera del juego o repetido`);
-    if (t.add(a.dex), !p(a.stats) || !u.every(e => d(a.stats[e])) || !f(a.tipos)) throw Error(`manifest.json: '${i}' sin stats o tipos válidos`);
-    if (!n(a.arquetipo)) throw Error(`manifest.json: '${i}' sin arquetipo válido. ${s}`);
-    if (a.alturaM !== void 0 && !d(a.alturaM)) throw Error(`manifest.json: '${i}' con alturaM inválida`);
-    if (a.movimientosArena !== void 0 && !f(a.movimientosArena)) throw Error(`manifest.json: '${i}' con movimientosArena inválido`);
-    if (a.movimientosBasicos !== void 0 && !f(a.movimientosBasicos)) throw Error(`manifest.json: '${i}' con movimientosBasicos inválido`)
+function g(e, t) {
+  let r = new Set,
+    // Movimientos reservados: hay código/ficha, pero todavía no hay especie que los aprenda.
+    // MissingNo. NUNCA los lista (no es “todo el catálogo”).
+    i = new Set(Object.entries(t || {}).filter(([, e]) => e?.sinAprendiz === !0).map(([e]) => e));
+  for (let [a, o] of Object.entries(e)) {
+    if (!_.test(a)) throw Error(`manifest.json: clave inválida '${a}'`);
+    if (!o || !Number.isInteger(o.dex) || typeof o.nombre != `string`) throw Error(`manifest.json: '${a}' sin dex o nombre`);
+    if (o.dex < 1 || o.dex > 9999 || r.has(o.dex)) throw Error(`manifest.json: '${a}' con dex ${o.dex} fuera del juego o repetido`);
+    if (r.add(o.dex), !p(o.stats) || !u.every(e => d(o.stats[e])) || !f(o.tipos)) throw Error(`manifest.json: '${a}' sin stats o tipos válidos`);
+    if (!n(o.arquetipo)) throw Error(`manifest.json: '${a}' sin arquetipo válido. ${s}`);
+    if (o.alturaM !== void 0 && !d(o.alturaM)) throw Error(`manifest.json: '${a}' con alturaM inválida`);
+    if (o.movimientosArena !== void 0 && !f(o.movimientosArena)) throw Error(`manifest.json: '${a}' con movimientosArena inválido`);
+    if (o.movimientosBasicos !== void 0 && !f(o.movimientosBasicos)) throw Error(`manifest.json: '${a}' con movimientosBasicos inválido`);
+    if (a === `missingno` && o.movimientosArena) {
+      let e = o.movimientosArena.filter(e => i.has(e));
+      if (e.length) throw Error(`manifest.json: MissingNo. no puede listar sinAprendiz (${e.join(`, `)}). Son reservas hasta que exista quien los aprenda.`)
+    }
   }
 }
 var _ = /^[a-z0-9-]+$/,
