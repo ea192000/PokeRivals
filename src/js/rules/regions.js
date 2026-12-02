@@ -336,6 +336,7 @@ var e = {
     rules: {
       familia: `golpe-bajo`,
       avisoSegundos: .07,
+      familiaCd: `puño`,
       cooldown: 2.5,
       ppArena: 8,
       alcance: 28,
@@ -2990,7 +2991,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `puño`,
       aviso: `instantaneo`,
-      familiaCd: `carga`,
+      familiaCd: `puño`,
       cooldown: 1.5,
       ppArena: 16,
       alcance: 58,
@@ -3001,9 +3002,9 @@ var Pi = ki(`counter`),
   Aa = {
     id: `high-jump-kick`,
     rules: {
-      familia: `plancha`,
+      familia: `patada`,
       avisoSegundos: .39,
-      familiaCd: `carga`,
+      familiaCd: [`carga`, `patada`],
       cooldown: 5,
       ppArena: 5,
       alcance: 190,
@@ -3083,6 +3084,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `bocajarro`,
       aviso: `corto`,
+      familiaCd: [`carga`, `puño`],
       cooldown: 4.5,
       ppArena: 5,
       alcance: 58,
@@ -3471,7 +3473,7 @@ var Pi = ki(`counter`),
   uo = {
     id: `double-kick`,
     rules: {
-      familia: `zarpazo`,
+      familia: `patada`,
       aviso: `instantaneo`,
       cooldown: 1.8,
       ppArena: 30
@@ -3543,7 +3545,7 @@ var Pi = ki(`counter`),
   go = {
     id: `low-kick`,
     rules: {
-      familia: `zarpazo`,
+      familia: `patada`,
       aviso: `corto`,
       cooldown: 1.6,
       ppArena: 20,
@@ -4473,7 +4475,7 @@ var Pi = ki(`counter`),
   Ns = {
     id: `triple-kick`,
     rules: {
-      familia: `zarpazo`,
+      familia: `patada`,
       aviso: `corto`,
       cooldown: 2.2,
       ppArena: 10
@@ -4541,7 +4543,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `puño`,
       aviso: `instantaneo`,
-      familiaCd: `carga`,
+      familiaCd: `puño`,
       cooldown: 1.5,
       ppArena: 16,
       alcance: 58,
@@ -5336,7 +5338,7 @@ familia: `placaje`,
   e2_night = {
     id: `night-slash`,
     rules: {
-familia: `terratemblor`,
+familia: `tijera`,
       aviso: `corto`,
       radio: 50,
       cooldown: 4.5,
@@ -5359,7 +5361,7 @@ familia: `terratemblor`,
   e2_mkick = {
     id: `mega-kick`,
     rules: {
-familia: `zarpazo`,
+familia: `patada`,
       aviso: `largo`,
       cooldown: 3,
       ppArena: 5
@@ -5369,9 +5371,9 @@ familia: `zarpazo`,
   e2_jump = {
     id: `jump-kick`,
     rules: {
-familia: `plancha`,
+      familia: `patada`,
       aviso: `corto`,
-      familiaCd: `carga`,
+      familiaCd: [`carga`, `patada`],
       alcance: 130,
       radio: 28,
       cooldown: 4,
@@ -5382,7 +5384,7 @@ familia: `plancha`,
   e2_roll = {
     id: `rolling-kick`,
     rules: {
-familia: `terratemblor`,
+familia: `patada`,
       aviso: `corto`,
       radio: 50,
       alzarProb: .3,
@@ -5501,7 +5503,7 @@ familia: `zumbido`,
   e3_comet = {
     id: `comet-punch`,
     rules: {
-      familia: `zarpazo`,
+      familia: `puño`,
       aviso: `instantaneo`,
       cooldown: 4.4,
       ppArena: 15
@@ -5954,7 +5956,7 @@ familia: `zumbido`,
   },
   prArmThrust = {
     id: `arm-thrust`,
-    rules: {familia:`zarpazo`,aviso:`instantaneo`,cooldown:2.4,ppArena:10,alcance:40,radio:8},
+    rules: {familia: `puño`,aviso:`instantaneo`,cooldown:2.4,ppArena:10,alcance:40,radio:8},
     roles: [`contacto`]
   },
   prAttackOrder = {
@@ -5969,7 +5971,7 @@ familia: `zumbido`,
   },
   prBlazeKick = {
     id: `blaze-kick`,
-    rules: {familia:`zarpazo`,aviso:`corto`,cooldown:2.4,ppArena:10,quemar:.1},
+    rules: {familia: `patada`,aviso:`corto`,cooldown:2.4,ppArena:10,quemar:.1},
     roles: [`contacto`]
   },
   prBulletSeed = {
@@ -6134,7 +6136,7 @@ familia: `zumbido`,
   },
   prShadowPunch = {
     id: `shadow-punch`,
-    rules: {familia:`golpe-aereo`,aviso:`corto`,cooldown:3,ppArena:10,alcance:104,radio:16},
+    rules: {familia: `puño`,aviso:`corto`,cooldown:3,ppArena:10,alcance:104,radio:16},
     roles: [`contacto`]
   },
   prShockWave = {

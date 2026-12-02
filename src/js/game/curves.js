@@ -93,7 +93,8 @@ import {
   r as Xe,
   s as Ze,
   v as Qe,
-  y as $e
+  y as $e,
+  tieneFamiliaCd
 } from "/js/game/catalog.js";
 import {
   o as et
@@ -2080,7 +2081,7 @@ var Yn = {
       return !this.isBusy && this.recursos.alcanza(e) && !this.menores.estaAnulado(e.id) && !this.menores.enamorado && (e.familia !== `curacion` || this.curasQueQuedan > 0)
     }
     spend(e) {
-      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, e.familiaCd === `carga`), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e)
+      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, tieneFamiliaCd(e, `carga`)), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e)
     }
     connectMomentum(e) {
       return this.momentum.conectar(e)
@@ -3408,7 +3409,7 @@ function Ai(e, t, n, r, i, a, o) {
     i > 0 && Ht(t, r.moveId, i), t.connectMomentum(r.moveId) && V(e, {
       tipo: `impulso`,
       quien: t
-    }), Ge[r.moveId]?.familiaCd === `carga` && n.restoreDash(t, r.moveId)
+    }), tieneFamiliaCd(Ge[r.moveId], `carga`) && n.restoreDash(t, r.moveId)
   }
   i > 0 && ci(e, t, n, r, i)
 }

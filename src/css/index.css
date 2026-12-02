@@ -102,7 +102,8 @@
   --t-dragon: #7038f8;
   --t-dark: #705848;
   --t-steel: #b8b8d0;
-  --t-fairy: #ee99ac
+  --t-fairy: #ee99ac;
+  --hab: #c4a1ff
 }
 
 .propio {
@@ -2205,13 +2206,16 @@ button {
   gap: 12px;
   display: grid;
   position: absolute;
-  inset: 58px 24px 40px
+  inset: 58px 24px 40px;
+  min-height: 0;
+  overflow: auto
 }
 
 .como-se-juega .columna-como {
   flex-direction: column;
-  gap: 12px;
-  display: flex
+  gap: 11px;
+  display: flex;
+  min-height: 0
 }
 
 .como-se-juega .grupo-teclas {
@@ -2227,6 +2231,13 @@ button {
   letter-spacing: 1px;
   color: var(--cian);
   margin: 0 0 10px
+}
+
+.como-se-juega .grupo-mec .mec-txt {
+  font-size: var(--tx-cuerpo);
+  color: var(--claro);
+  line-height: 1.35;
+  margin: 0
 }
 
 .como-se-juega .grupo-teclas ul {
@@ -3807,6 +3818,229 @@ button {
   padding: 20px 0;
   font-size: 8px;
   font-weight: 700
+}
+
+/* Atlas: same shell as Pokédex, list of moves/abilities instead of the sprite grid */
+.atlas .lista-atlas {
+  flex-direction: column;
+  gap: 7px;
+  display: flex
+}
+
+.atlas .desliza-atlas {
+  padding-right: 6px
+}
+
+.atlas .atlas-fila {
+  text-align: left;
+  background: color-mix(in srgb, var(--tipo, var(--cian)) 30%, var(--panel-solido));
+  --acento: color-mix(in srgb, var(--tipo, var(--cian)) 50%, var(--fondo));
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  height: auto;
+  padding: 4px 14px;
+  display: flex
+}
+
+.atlas .atlas-fila.atlas-hab,
+.atlas .atlas-fila:not([data-tipo]) {
+  --tipo: var(--hab)
+}
+
+.atlas .atlas-fila .txt {
+  flex-direction: column;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  display: flex
+}
+
+.atlas .atlas-fila .nom {
+  align-items: baseline;
+  gap: 8px;
+  display: flex
+}
+
+.atlas .atlas-fila b {
+  font-weight: 900;
+  font-size: var(--tx-cuerpo);
+  color: var(--claro)
+}
+
+.atlas .atlas-fila .clase-mov {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-cuerpo);
+  letter-spacing: .6px;
+  color: var(--claro)
+}
+
+.atlas .atlas-fila .clase-mov[data-clase=estado] {
+  color: var(--gris)
+}
+
+.atlas .atlas-fila small {
+  font-weight: 700;
+  font-size: var(--tx-dato);
+  color: #c3c8d4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden
+}
+
+.atlas .atlas-fila .nums {
+  gap: 12px;
+  display: flex;
+  flex-shrink: 0
+}
+
+.atlas .atlas-fila .n-dato {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  display: flex
+}
+
+.atlas .atlas-fila .n-dato .num {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-cuerpo);
+  color: var(--claro)
+}
+
+.atlas .atlas-fila .n-dato .etiqueta {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: 7px;
+  letter-spacing: .5px;
+  color: var(--gris)
+}
+
+.atlas .atlas-fila:hover,
+.atlas .atlas-fila:focus-visible {
+  --acento: var(--cian);
+  outline: 2px solid var(--cian);
+  outline-offset: -2px
+}
+
+.atlas .atlas-fila.elegido {
+  outline: 2px solid var(--claro);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--tipo, var(--cian)) 42%, var(--panel-solido))
+}
+
+.escenario .chip-filtro.filtro-habilidad {
+  background: color-mix(in srgb, var(--hab) 30%, var(--fondo));
+  color: var(--claro)
+}
+
+.escenario .chip-filtro.filtro-habilidad.sel {
+  background: var(--hab);
+  color: #11131b
+}
+
+.atlas .detalle-atlas {
+  overflow: hidden;
+  gap: 8px
+}
+
+.atlas .detalle-atlas.atlas-hab-detalle {
+  --tipo: var(--hab)
+}
+
+.atlas .detalle-atlas .cmp-txt {
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--claro);
+  margin: 0
+}
+
+.atlas .detalle-atlas .cmp-txt.gris {
+  color: var(--gris)
+}
+
+.atlas .atlas-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px
+}
+
+.atlas .atlas-stat {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  display: flex
+}
+
+.atlas .atlas-stat .etiqueta {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: 7px;
+  letter-spacing: .5px;
+  color: var(--gris)
+}
+
+.atlas .atlas-stat .num {
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--claro)
+}
+
+.atlas .seccion-aprenden {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column
+}
+
+.atlas .aprenden-atlas {
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris) transparent;
+  display: flex;
+  margin-top: 4px
+}
+
+.pokedex .barra-dex .etiqueta.der {
+  line-height: 1.25;
+  text-align: right
+}
+
+.atlas .aprende-fila {
+  align-items: baseline;
+  gap: 8px;
+  display: flex;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: 8px;
+  color: var(--claro)
+}
+
+.atlas .aprende-fila .nro {
+  color: var(--gris);
+  min-width: 28px
+}
+
+.atlas .aprende-fila .nom {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+.atlas .aprende-fila .nv {
+  color: var(--gris);
+  flex-shrink: 0
 }
 
 .pokedex .detalle-dex,
@@ -10450,6 +10684,17 @@ html.modo-mando .escenario .btn-principal:focus:before {
   text-align: center;
   font-family: var(--dato);
   font-weight: 800
+}
+
+.cuadro-mando .fila-mando .fijo-mouse {
+  cursor: pointer;
+  color: var(--claro);
+  outline: none
+}
+
+.cuadro-mando .fila-mando .fijo-mouse:hover,
+.cuadro-mando .fila-mando .fijo-mouse:focus-visible {
+  color: var(--cian, #5ad0ff)
 }
 
 .cuadro-mando .boton-mando[data-cara="0"] {

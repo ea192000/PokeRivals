@@ -5108,18 +5108,24 @@ var co = class {
     }
     attachPointer(e) {
       let t = t => {
-        let n = e.getBoundingClientRect();
-        this.mouseScene = {
-          x: t.clientX - n.left,
-          y: t.clientY - n.top
-        }
-      };
+          let n = e.getBoundingClientRect();
+          this.mouseScene = {
+            x: t.clientX - n.left,
+            y: t.clientY - n.top
+          }
+        },
+        // Aim/cancel buttons come from settings (default: right aims, left cancels).
+        n = () => window.__PR_MOUSE_APUNTAR === 0 ? 0 : 2,
+        r = () => n() === 0 ? 2 : 0;
       e.addEventListener(`pointermove`, t), e.addEventListener(`pointerdown`, e => {
-        t(e), e.button === 0 && (this.mouseHeld = !0, this.leftClicks += 1, this.aimHeld && (this.aimCancels += 1), this.aimHeld = !1), e.button === 2 && (this.aimHeld = !0)
+        t(e);
+        let i = n(),
+          a = r();
+        e.button === a && (this.mouseHeld = !0, this.leftClicks += 1, this.aimHeld && (this.aimCancels += 1, this.aimHeld = !1)), e.button === i && (this.aimHeld = !0)
       }), e.addEventListener(`pointerup`, e => {
-        e.button === 0 && (this.mouseHeld = !1)
+        e.button === r() && (this.mouseHeld = !1)
       }), window.addEventListener(`pointerup`, e => {
-        e.button === 2 && this.aimHeld && (t(e), this.aimHeld = !1, this.aimReleases += 1)
+        e.button === n() && this.aimHeld && (t(e), this.aimHeld = !1, this.aimReleases += 1)
       }, {
         signal: this.corte.signal
       }), e.addEventListener(`contextmenu`, e => e.preventDefault())

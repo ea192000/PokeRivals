@@ -316,16 +316,54 @@ var f = class {
       this.abiertas.clear()
     }
   },
+  // Shared short wait between moves of the same bucket (seconds, then × cooldown factor).
+  // `familiaCd` may be a string or an array of buckets.
+  // `carga` is only via familiaCd. Other buckets also match by `familia`, so a
+  // dash-kick (familiaCd carga + familia patada) or dual familiaCd [carga, puño]
+  // blocks every listed group.
+  // Three tiers: fast (punches/claws/kicks), medium (tails/bites/…), slow (dashes).
   p = {
-    carga: 1.5
+    carga: 2,
+    puño: .5,
+    patada: .5,
+    cola: 1,
+    mordida: 1,
+    zarpazo: .5,
+    cabezazo: 1,
+    tijera: 1
   };
 
+function cdsDe(e) {
+  let cd = e?.familiaCd;
+  if (cd == null) return [];
+  return Array.isArray(cd) ? cd : [cd]
+}
+
+function tieneFamiliaCd(e, bucket) {
+  return cdsDe(e).includes(bucket)
+}
+
+function enBucket(e, bucket) {
+  if (tieneFamiliaCd(e, bucket)) return !0;
+  // Contact groups also match by familia; carga is familiaCd-only.
+  return bucket !== `carga` && e.familia === bucket
+}
+
 function m(e, t, n, r = i().cooldown) {
-  let a = new Map,
-    o = e.familiaCd;
-  if (!o) return a;
-  let s = p[o] * r;
-  for (let r of t) r.id !== e.id && r.familiaCd === o && n(r.id) < s && a.set(r.id, s);
+  let a = new Map;
+
+  function put(bucket) {
+    let s = (p[bucket] ?? 0) * r;
+    if (!(s > 0)) return;
+    for (let mov of t) {
+      if (mov.id === e.id || !enBucket(mov, bucket)) continue;
+      let cur = n(mov.id);
+      if (cur < s) a.set(mov.id, Math.max(a.get(mov.id) ?? 0, s))
+    }
+  }
+  for (let bucket of cdsDe(e)) if (p[bucket] != null) put(bucket);
+  // Contact groups: share by familia. `carga` stays familiaCd-only.
+  if (e.familia && e.familia !== `carga` && p[e.familia] != null) put(e.familia);
   return a
 }
 var h = {
@@ -3762,5 +3800,6 @@ var se = {
   porObjeto: 20
 };
 export {
-  a as C, c as S, _, oe as a, o as b, j as c, te as d, b as f, ee as g, C as h, ae as i, D as l, w as m, se as n, re as o, y as p, ie as r, L as s, Q as t, O as u, g as v, i as w, s as x, u as y
+  a as C, c as S, _, oe as a, o as b, j as c, te as d, b as f, ee as g, C as h, ae as i, D as l, w as m, se as n, re as o, y as p, ie as r, L as s, Q as t, O as u, g as v, i as w, s as x, u as y,
+  tieneFamiliaCd
 };

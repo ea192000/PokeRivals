@@ -81,7 +81,8 @@ import {
   o as Ke,
   p as qe,
   s as Je,
-  v as Ye
+  v as Ye,
+  tieneFamiliaCd
 } from "/js/game/catalog.js";
 import {
   r as Xe
@@ -6014,7 +6015,7 @@ var sonidoTarde = { bide: .85 },
 var porPieza = new Set([`bone-club`, `twineedle`, `bonemerang`, `pin-missile`, `icicle-spear`, `spike-cannon`, `rock-blast`, `barrage`, `shadow-bone`, `bone-rush`]);
 function tc(e) {
   if (bdSonidosMudos[e.id]) return bdSonidosMudos[e.id];
-  return ec.has(e.familia) ? null : e.familia === `curacion` ? `curacion` : Xs[e.tipo] || (Zs.has(e.familia) ? `proyectil` : Qs.has(e.familia) || e.familiaCd === `carga` || e.clase === `fisico` ? `esquiva` : e.clase === `especial` ? `viento` : null)
+  return ec.has(e.familia) ? null : e.familia === `curacion` ? `curacion` : Xs[e.tipo] || (Zs.has(e.familia) ? `proyectil` : Qs.has(e.familia) || tieneFamiliaCd(e, `carga`) || e.clase === `fisico` ? `esquiva` : e.clase === `especial` ? `viento` : null)
 }
 
 function nc(e) {
