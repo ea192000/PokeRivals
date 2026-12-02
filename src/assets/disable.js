@@ -1,1 +1,0 @@
-import{Ht as e}from"regiones.js";import{c as t}from"reglas.js";import{t as n}from"status.js";import{a as r,i}from"ondaDeEstado.js";var a={...e,...t(`disable`),...n(r(i),`disable`)};export{a as default};

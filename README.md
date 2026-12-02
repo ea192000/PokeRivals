@@ -18,7 +18,7 @@ and an internet connection. This project takes a copy of that game and turns it
 into a version that works without any of that:
 
 - **No server.** The logic the official server used to run is reimplemented in
-  JavaScript and runs inside the game (`src/servidor/servidor-local.js`). Each
+  JavaScript and runs inside the game (`src/server/logic/local-server.js`). Each
   profile has its own progress, saved on your computer: in the browser's local
   storage, or in the `save` folder next to the executable.
 - **Two ways to run it.** In a browser, through a small local file server
@@ -233,6 +233,15 @@ The executable is created at `tauri\dist\PokeRivals.exe`. To create an
 unminified copy, run `build.bat --no-minify`; the result is
 `tauri\dist\PokeRivals-unminified.exe`.
 
+Before building, `build.bat` runs `tools\check.py`, which checks the source
+(JSON files, JS syntax, that every import points to an existing module and name,
+and that every referenced file exists) and stops the build if something fails.
+The syntax check needs `pip install tree-sitter tree-sitter-javascript` (it is
+skipped with a warning if they are missing). You can run it on its own with
+`python tools\check.py`; with `--browser` (also accepted by `build.bat`) it
+starts the game in Edge or Chrome and imports every module; that needs
+`pip install playwright`.
+
 The build never modifies `src`: it works on a copy in `tauri\prebuild`. The
 folders `tauri\target`, `tauri\dist`, `tauri\prebuild` and `tauri\gen` are
 generated and are not in Git.
@@ -249,23 +258,33 @@ saved games when moving or backing up the game.
 ```text
 pokerivals/
 ├── src/                 Game served in the browser
-│   ├── assets/          Engine and web assets
-│   ├── servidor/        Local logic, screens, and styles
+│   ├── js/              Game code
+│   │   ├── attacks/     One module per attack (named after the attack id)
+│   │   ├── effects/     Shared visual pieces for the attacks
+│   │   ├── rules/       Attack rules and tables
+│   │   ├── engine/      PixiJS and rendering utilities
+│   │   └── game/        Main game modules (battle, HUD, catalog, screens...)
+│   ├── css/             Styles of the game modules
+│   ├── server/          Local game server logic, screens and their styles
+│   │   ├── data/        Game data (moves, trainers, events, missions...)
+│   │   ├── logic/       Local server, passives, Dynamax, music, rules...
+│   │   ├── network/     Network client and multiplayer
+│   │   └── screens/     Screens and their styles
 │   ├── sprites/         Pokémon sprites and data
-│   ├── arena/           Arena assets
-│   ├── entrenador/      Trainer images
-│   ├── objetos/         Item and berry images
-│   ├── musica/          Music
-│   ├── gritos/          Pokémon sounds
+│   ├── arena/           Stadium stands, lights, wall and foreground images (the arenas' own images are embedded in js/game/arena-images.js)
+│   ├── trainers/        Trainer images
+│   ├── items/           Item and berry images
+│   ├── music/           Music
+│   ├── cries/           Pokémon sounds
 │   ├── fonts/           Fonts
+│   ├── static/          Legal notice and privacy policy pages (ES / EN)
 │   ├── index.html       Game entry point
-│   ├── arranque.*       First-frame loading screen
-│   ├── aviso-legal.html, legal-notice.html   Legal notice (ES / EN)
-│   ├── privacidad.html, privacy.html         Privacy policy (ES / EN)
-│   └── catalogo.json    Catalog text and data
+│   ├── favicon.svg, favicon-32.png   Browser icon
+│   └── catalog.json     Catalog text and data
 ├── serve.bat            Start the server on Windows
 ├── serve.py             Local file server + relay for network battles from a browser
-├── build.bat            Build the executable
+├── build.bat            Build the executable (runs tools/check.py first)
+├── tools/check.py       Checks the source before building
 ├── tauri/               Windows executable project (Rust + config); build output is not in Git
 ├── README.md
 └── LICENSE
@@ -324,8 +343,8 @@ enjoy it, you can support its author on
   with or endorsed by them.
 
 Sprites, fonts and other assets keep their own credits and terms, which are in
-the [legal notice](src/legal-notice.html) and the
-[privacy policy](src/privacy.html).
+the [legal notice](src/static/legal-notice-en.html) and the
+[privacy policy](src/static/privacy-en.html).
 
 ## License
 

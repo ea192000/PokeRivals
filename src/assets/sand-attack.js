@@ -1,1 +1,0 @@
-import{Gt as e}from"regiones.js";import{o as t,t as n}from"basicos.js";var r={...e,...t,...n};export{r as default};

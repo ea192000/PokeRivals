@@ -1,1 +1,0 @@
-import{yt as e}from"regiones.js";import{E as t,y as n}from"reglas.js";import{t as r}from"thrust.js";import{r as i,t as a}from"regla-5.js";import{t as o}from"zancada.js";var s={...e,cast:(e,t,r,i)=>n(e,t,r,i),bot:t(a),cast:o(i),indicator:r(a)};export{s as default};

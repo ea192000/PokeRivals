@@ -1,20 +1,25 @@
 @echo off
 rem Builds the Windows exe into tauri\dist without modifying src.
 rem Use --no-minify to keep the JS and CSS unminified (--sin-minificar is the old name, still accepted).
+rem Before building, tools\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
 setlocal
 set "OPCION="
 set "SALIDA=PokeRivals.exe"
 set "SIN_MINIFICAR="
-if "%~1"=="--no-minify" set "SIN_MINIFICAR=1"
-if "%~1"=="--sin-minificar" set "SIN_MINIFICAR=1"
+set "CHECK_ARGS="
+set "USO_INCORRECTO="
+for %%A in (%*) do (
+  if "%%~A"=="--no-minify" (set "SIN_MINIFICAR=1") else if "%%~A"=="--sin-minificar" (set "SIN_MINIFICAR=1") else if "%%~A"=="--browser" (set "CHECK_ARGS=--browser") else set "USO_INCORRECTO=1"
+)
+if defined USO_INCORRECTO (
+  echo Usage: build.bat [--no-minify] [--browser]
+  pause
+  exit /b 1
+)
 if defined SIN_MINIFICAR (
   rem --no-minify is also the flag of tauri\prepare-build.py
   set "OPCION=--no-minify"
   set "SALIDA=PokeRivals-unminified.exe"
-) else if not "%~1"=="" (
-  echo Usage: build.bat [--no-minify]
-  pause
-  exit /b 1
 )
 if not exist "%~dp0tauri\prepare-build.py" (
   echo The local Tauri folder or its preparation script was not found.
@@ -47,6 +52,9 @@ call rustc --version >nul 2>nul || (echo Rust has no compiler configured. Check 
 call %PYTHON% -c "import jsbeautifier, rcssmin; from jsbeautifier.javascript.tokenizer import TOKEN, Tokenizer" >nul 2>nul
 if errorlevel 1 call :dependencias
 if errorlevel 1 (pause & exit /b 1)
+
+echo Checking the source...
+call %PYTHON% "%~dp0tools\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
 
 echo Preparing the site copy...
 call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% || (echo Could not prepare the copy. & pause & exit /b 1)

@@ -6,91 +6,89 @@
     <title>PokeRivals</title>
     <link rel="icon" href="favicon.svg?v=ed1c1522" type="image/svg+xml" />
     <link rel="icon" href="favicon-32.png?v=edb3cbf2" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2a3b1a84" />
-    <link rel="preload" href="fonts/pokerivals-start-latin0381.woff2?v=e9e779ab" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/oxanium-latina03c.woff2?v=e5ddc233" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin1da3.woff2?v=40648ec4" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/pokerivals-start-latin.woff2?v=e9e779ab" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/oxanium-latin.woff2?v=e5ddc233" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2?v=40648ec4" as="font" type="font/woff2" crossorigin />
     <!-- the background and text of the first frame, before the game downloads (the real loading screen is carga.ts) -->
-    <link rel="stylesheet" href="arranque.css?v=84c311d4" />
+    <link rel="stylesheet" href="css/startup.css?v=84c311d4" />
     <!-- local server: game data, emulated server and profiles menu (before the game) -->
-    <script src="servidor/consola.js"></script>
-    <script src="servidor/arenas-nuevas.js"></script>
-    <script src="servidor/datos-entrenadores.js"></script>
-    <script src="servidor/datos-movimientos.js"></script>
-    <script src="servidor/datos-progresion.js"></script>
-    <script src="servidor/datos-misiones.js"></script>
-    <script src="servidor/datos-eventos.js"></script>
-    <script src="servidor/ultima-resistencia.js"></script>
-    <script src="servidor/musica.js"></script>
-    <script src="servidor/datos-pasivas.js"></script>
-    <script src="servidor/pasivas.js"></script>
-    <script src="servidor/pasivas-combate.js"></script>
-    <script src="servidor/servidor-local.js"></script>
-    <script src="servidor/shiny-visto.js"></script>
-    <script src="servidor/menu-perfiles.js"></script>
-    <script src="servidor/modal-legal.js"></script>
-    <script src="servidor/pantalla-entrenamiento.js"></script>
-<script src="servidor/red-cliente.js"></script>
-<script src="servidor/pantalla-online.js"></script>
-<script src="servidor/pausa.js"></script>
-<script src="servidor/fondo-arena.js"></script>
-<script src="servidor/filtros-editor.js"></script>
-<script src="servidor/pasivas-ui.js"></script>
-<script src="servidor/pociones.js"></script>
-<script src="servidor/laboratorio.js"></script>
-<script src="servidor/megas.js"></script>
-<script src="servidor/dinamax.js"></script>
-<script src="servidor/defensa-titulo.js"></script>
-<script src="servidor/formas-al-instante.js"></script>
-<script src="servidor/reglas-juego.js"></script>
-<script src="servidor/multijugador.js"></script>
-<script src="servidor/ajustes-pestanas.js"></script>
-    <script type="importmap">{"imports":{"arenasNuevas-recetas.js":"/assets/arenasNuevas-recetas.js","aerialAce.js":"/assets/aerialAce.js","aerialAceRegla.js":"/assets/aerialAceRegla.js","afterimage.js":"/assets/afterimage.js","aimArrow.js":"/assets/aimArrow.js","airBlade.js":"/assets/airBlade.js","airBladeShapes.js":"/assets/airBladeShapes.js","airKit.js":"/assets/airKit.js","arcoRegla.js":"/assets/arcoRegla.js","arenaRedPiezas.js":"/assets/arenaRedPiezas.js","axisQuad.js":"/assets/axisQuad.js","azarDeVista.js":"/assets/azarDeVista.js","basicos.js":"/assets/basicos.js","beamShared.js":"/assets/beamShared.js","BitmapFont.js":"/assets/BitmapFont.js","blotchDissolve.js":"/assets/blotchDissolve.js","boost-2.js":"/assets/boost-2.js","boost-3.js":"/assets/boost-3.js","bugBuzz.js":"/assets/bugBuzz.js","bugBuzzShapes.js":"/assets/bugBuzzShapes.js","Cache.js":"/assets/Cache.js","calidadDeRed.js":"/assets/calidadDeRed.js","CanvasPool.js":"/assets/CanvasPool.js","CanvasRenderer.js":"/assets/CanvasRenderer.js","canvasUtils.js":"/assets/canvasUtils.js","capas.js":"/assets/capas.js","carga.js":"/assets/carga.js","catalogo.js":"/assets/catalogo.js","chargeAura.js":"/assets/chargeAura.js","chargeLane.js":"/assets/chargeLane.js","chargeShared.js":"/assets/chargeShared.js","chopMeshShared.js":"/assets/chopMeshShared.js","colorMix.js":"/assets/colorMix.js","combateEventos.js":"/assets/combateEventos.js","combos.js":"/assets/combos.js","counter-2.js":"/assets/counter-2.js","crabhammerShapes.js":"/assets/crabhammerShapes.js","crunch.js":"/assets/crunch.js","curaPropia.js":"/assets/curaPropia.js","curvas.js":"/assets/curvas.js","darkFist.js":"/assets/darkFist.js","darkPulseArt.js":"/assets/darkPulseArt.js","defaultFilter.vert.js":"/assets/defaultFilter.vert.js","descargaDeArriba.js":"/assets/descargaDeArriba.js","disparoConCuerpo.js":"/assets/disparoConCuerpo.js","disparoRegla.js":"/assets/disparoRegla.js","doubleEdge.js":"/assets/doubleEdge.js","dragonPulseArt.js":"/assets/dragonPulseArt.js","dragonPulse.js":"/assets/dragonPulse.js","dragonTailArt.js":"/assets/dragonTailArt.js","drainArt.js":"/assets/drainArt.js","earthquakePalette.js":"/assets/earthquakePalette.js","earthquake-2.js":"/assets/earthquake-2.js","easing.js":"/assets/easing.js","electricArcs.js":"/assets/electricArcs.js","electricKit.js":"/assets/electricKit.js","elementalPunch.js":"/assets/elementalPunch.js","elementFist.js":"/assets/elementFist.js","emboscada.js":"/assets/emboscada.js","energyOrb.js":"/assets/energyOrb.js","ensayoRed.js":"/assets/ensayoRed.js","ensayo.js":"/assets/ensayo.js","entrenadores.js":"/assets/entrenadores.js","espiralDeFuego.js":"/assets/espiralDeFuego.js","etapasDeHud.js":"/assets/etapasDeHud.js","Filter.js":"/assets/Filter.js","fireBlastArt.js":"/assets/fireBlastArt.js","fireBlast.js":"/assets/fireBlast.js","fireBurst.js":"/assets/fireBurst.js","fireCloak.js":"/assets/fireCloak.js","fireFloor.js":"/assets/fireFloor.js","fireTorpedo.js":"/assets/fireTorpedo.js","fistShared.js":"/assets/fistShared.js","flameStream.js":"/assets/flameStream.js","flamethrower-2.js":"/assets/flamethrower-2.js","floorShapes.js":"/assets/floorShapes.js","flyArt.js":"/assets/flyArt.js","frostTrail.js":"/assets/frostTrail.js","GCManagedHash.js":"/assets/GCManagedHash.js","getPo2TextureFromSource.js":"/assets/getPo2TextureFromSource.js","getTexelRangeRects.js":"/assets/getTexelRangeRects.js","getTextureBatchBindGroup.js":"/assets/getTextureBatchBindGroup.js","gleamShapes.js":"/assets/gleamShapes.js","gleamTextures.js":"/assets/gleamTextures.js","GraphicsContext.js":"/assets/GraphicsContext.js","grassPalette.js":"/assets/grassPalette.js","groundBreakArt.js":"/assets/groundBreakArt.js","gustArt.js":"/assets/gustArt.js","gust.js":"/assets/gust.js","hazBasico.js":"/assets/hazBasico.js","hazBasicoShader.js":"/assets/hazBasicoShader.js","hazPerfiles.js":"/assets/hazPerfiles.js","hazRegla.js":"/assets/hazRegla.js","hazTanda6.js":"/assets/hazTanda6.js","headbuttArt.js":"/assets/headbuttArt.js","headbuttShapes.js":"/assets/headbuttShapes.js","heal.js":"/assets/heal.js","hyperBeamShader.js":"/assets/hyperBeamShader.js","iceBeamShader.js":"/assets/iceBeamShader.js","iceBlock.js":"/assets/iceBlock.js","iceCrystals.js":"/assets/iceCrystals.js","iceShapes.js":"/assets/iceShapes.js","iceShards.js":"/assets/iceShards.js","idaYVuelta.js":"/assets/idaYVuelta.js","idioma.js":"/assets/idioma.js","index.js":"/assets/index.js","indicatorShapes-2.js":"/assets/indicatorShapes-2.js","init-2.js":"/assets/init-2.js","kiChop.js":"/assets/kiChop.js","kiCracks.js":"/assets/kiCracks.js","kiOrbArt.js":"/assets/kiOrbArt.js","landing.js":"/assets/landing.js","launchFlight.js":"/assets/launchFlight.js","lightning.js":"/assets/lightning.js","lightningPath.js":"/assets/lightningPath.js","luchaJohto.js":"/assets/luchaJohto.js","mallasDeJohto.js":"/assets/mallasDeJohto.js","manifest.js":"/assets/manifest.js","megaDrain.js":"/assets/megaDrain.js","megahornArt.js":"/assets/megahornArt.js","mistCloud.js":"/assets/mistCloud.js","mordidaRegla.js":"/assets/mordidaRegla.js","nombres.js":"/assets/nombres.js","nubeDePolvoRegla.js":"/assets/nubeDePolvoRegla.js","olaIndicador.js":"/assets/olaIndicador.js","ondaDeEstado.js":"/assets/ondaDeEstado.js","orbeAlPuntoRegla.js":"/assets/orbeAlPuntoRegla.js","orbe.js":"/assets/orbe.js","orbShared.js":"/assets/orbShared.js","paralysis.js":"/assets/paralysis.js","particulasDeDisparo.js":"/assets/particulasDeDisparo.js","perfilDeIa.js":"/assets/perfilDeIa.js","piezaOrientada.js":"/assets/piezaOrientada.js","pixels.js":"/assets/pixels.js","plasmaOrb.js":"/assets/plasmaOrb.js","playRoughArt.js":"/assets/playRoughArt.js","poisonSting.js":"/assets/poisonSting.js","powderCloud.js":"/assets/powderCloud.js","powerWhipArt.js":"/assets/powerWhipArt.js","powerWhipShapes.js":"/assets/powerWhipShapes.js","psychicAura.js":"/assets/psychicAura.js","psychic.js":"/assets/psychic.js","psychicParts.js":"/assets/psychicParts.js","psychicRegla.js":"/assets/psychicRegla.js","punch.js":"/assets/punch.js","ralentizar.js":"/assets/ralentizar.js","regiones.js":"/assets/regiones.js","regla.js":"/assets/regla.js","regla-2.js":"/assets/regla-2.js","regla-3.js":"/assets/regla-3.js","regla-5.js":"/assets/regla-5.js","reglaPorFases.js":"/assets/reglaPorFases.js","reglas.js":"/assets/reglas.js","relojDeVista.js":"/assets/relojDeVista.js","RenderTargetSystem.js":"/assets/RenderTargetSystem.js","resumenDeFin.js":"/assets/resumenDeFin.js","roar.js":"/assets/roar.js","rockArt.js":"/assets/rockArt.js","rockDebris.js":"/assets/rockDebris.js","rockMesh.js":"/assets/rockMesh.js","rockShapes.js":"/assets/rockShapes.js","rockSlide.js":"/assets/rockSlide.js","rockThrow.js":"/assets/rockThrow.js","rutaDeArena.js":"/assets/rutaDeArena.js","scaryFace.js":"/assets/scaryFace.js","screen.js":"/assets/screen.js","seguimiento.js":"/assets/seguimiento.js","shaderMesh.js":"/assets/shaderMesh.js","shadowFistShader.js":"/assets/shadowFistShader.js","shadowFloor.js":"/assets/shadowFloor.js","sludgeShapes.js":"/assets/sludgeShapes.js","sludgeTrail.js":"/assets/sludgeTrail.js","snowColumn.js":"/assets/snowColumn.js","soltar.js":"/assets/soltar.js","speedDash.js":"/assets/speedDash.js","splashCrown.js":"/assets/splashCrown.js","statBoost.js":"/assets/statBoost.js","status.js":"/assets/status.js","steelDiamond.js":"/assets/steelDiamond.js","stream.js":"/assets/stream.js","stripIndices.js":"/assets/stripIndices.js","stunSpore.js":"/assets/stunSpore.js","subidaConAura.js":"/assets/subidaConAura.js","subirAlPegar.js":"/assets/subirAlPegar.js","substituteArt.js":"/assets/substituteArt.js","superpowerArt.js":"/assets/superpowerArt.js","superpowerFloor.js":"/assets/superpowerFloor.js","superpowerShapes.js":"/assets/superpowerShapes.js","taunted.js":"/assets/taunted.js","team.js":"/assets/team.js","teleport.js":"/assets/teleport.js","Text.js":"/assets/Text.js","textures-2.js":"/assets/textures-2.js","thrown.js":"/assets/thrown.js","thrust.js":"/assets/thrust.js","thunderShaders.js":"/assets/thunderShaders.js","thunderShared.js":"/assets/thunderShared.js","tintedSprite.js":"/assets/tintedSprite.js","toxicFx.js":"/assets/toxicFx.js","traba.js":"/assets/traba.js","trampasDePiso.js":"/assets/trampasDePiso.js","venomLance.js":"/assets/venomLance.js","versionPublica.js":"/assets/versionPublica.js","vida.js":"/assets/vida.js","vientoTanda6.js":"/assets/vientoTanda6.js","visibleBody.js":"/assets/visibleBody.js","vistaDeRegla.js":"/assets/vistaDeRegla.js","wakeRibbon.js":"/assets/wakeRibbon.js","waterColumn.js":"/assets/waterColumn.js","waterfall.js":"/assets/waterfall.js","waterJet.js":"/assets/waterJet.js","waterJetShared.js":"/assets/waterJetShared.js","waterPuddle.js":"/assets/waterPuddle.js","waveWallShared.js":"/assets/waveWallShared.js","WebGLRenderer.js":"/assets/WebGLRenderer.js","WebGPURenderer.js":"/assets/WebGPURenderer.js","wildCharge.js":"/assets/wildCharge.js","zancadaJohto.js":"/assets/zancadaJohto.js","zancada.js":"/assets/zancada.js","zancadaPropia.js":"/assets/zancadaPropia.js"}}</script>
-    <script type="module" crossorigin src="assets/index.js"></script>
-    <link rel="modulepreload" crossorigin href="assets/CanvasPool.js">
-    <link rel="modulepreload" crossorigin href="assets/regiones.js">
-    <link rel="modulepreload" crossorigin href="assets/catalogo.js">
-    <link rel="modulepreload" crossorigin href="assets/entrenadores.js">
-    <link rel="modulepreload" crossorigin href="assets/idioma.js">
-    <link rel="modulepreload" crossorigin href="assets/nombres.js">
-    <link rel="modulepreload" crossorigin href="assets/versionPublica.js">
-    <link rel="modulepreload" crossorigin href="assets/team.js">
-    <link rel="modulepreload" crossorigin href="assets/vida.js">
-    <link rel="modulepreload" crossorigin href="assets/etapasDeHud.js">
-    <link rel="modulepreload" crossorigin href="assets/rutaDeArena.js">
-    <link rel="modulepreload" crossorigin href="assets/resumenDeFin.js">
-    <link rel="modulepreload" crossorigin href="assets/manifest.js">
-    <link rel="modulepreload" crossorigin href="assets/Filter.js">
-    <link rel="modulepreload" crossorigin href="assets/canvasUtils.js">
-    <link rel="modulepreload" crossorigin href="assets/Cache.js">
-    <link rel="modulepreload" crossorigin href="assets/init-2.js">
-    <link rel="modulepreload" crossorigin href="assets/curvas.js">
-    <link rel="modulepreload" crossorigin href="assets/getTextureBatchBindGroup.js">
-    <link rel="modulepreload" crossorigin href="assets/GCManagedHash.js">
-    <link rel="modulepreload" crossorigin href="assets/GraphicsContext.js">
-    <link rel="modulepreload" crossorigin href="assets/emboscada.js">
-    <link rel="modulepreload" crossorigin href="assets/RenderTargetSystem.js">
-    <link rel="modulepreload" crossorigin href="assets/CanvasRenderer.js">
-    <link rel="stylesheet" crossorigin href="assets/resumenDeFin.css">
-    <link rel="stylesheet" crossorigin href="assets/index.css">
-    <link rel="stylesheet" href="servidor/menu-perfiles.css">
-    <link rel="stylesheet" href="servidor/modal-legal.css">
-    <link rel="stylesheet" href="servidor/pantalla-entrenamiento.css">
-<link rel="stylesheet" href="servidor/pantalla-online.css">
-<link rel="stylesheet" href="servidor/equipos-grandes.css">
-<link rel="stylesheet" href="servidor/retoques-interfaz.css">
-<link rel="stylesheet" href="servidor/pausa.css">
-<link rel="stylesheet" href="servidor/filtros-editor.css">
-<link rel="stylesheet" href="servidor/pasivas.css">
-<link rel="stylesheet" href="servidor/pociones.css">
-<link rel="stylesheet" href="servidor/laboratorio.css">
-<link rel="stylesheet" href="servidor/ajustes-pestanas.css">
+    <script src="server/logic/console.js"></script>
+    <script src="server/data/new-arenas.js"></script>
+    <script src="server/data/trainer-data.js"></script>
+    <script src="server/data/move-data.js"></script>
+    <script src="server/data/progression-data.js"></script>
+    <script src="server/data/mission-data.js"></script>
+    <script src="server/data/event-data.js"></script>
+    <script src="server/logic/last-stand.js"></script>
+    <script src="server/logic/music.js"></script>
+    <script src="server/data/passive-data.js"></script>
+    <script src="server/screens/passives.js"></script>
+    <script src="server/logic/battle-passives.js"></script>
+    <script src="server/logic/local-server.js"></script>
+    <script src="server/logic/shiny-seen.js"></script>
+    <script src="server/screens/profile-menu.js"></script>
+    <script src="server/screens/legal-modal.js"></script>
+    <script src="server/screens/training-screen.js"></script>
+<script src="server/network/network-client.js"></script>
+<script src="server/screens/online-screen.js"></script>
+<script src="server/screens/pause.js"></script>
+<script src="server/logic/arena-background.js"></script>
+<script src="server/screens/editor-filters.js"></script>
+<script src="server/logic/passives-ui.js"></script>
+<script src="server/screens/potions.js"></script>
+<script src="server/screens/laboratory.js"></script>
+<script src="server/logic/megas.js"></script>
+<script src="server/logic/dynamax.js"></script>
+<script src="server/logic/title-defense.js"></script>
+<script src="server/logic/instant-forms.js"></script>
+<script src="server/logic/game-rules.js"></script>
+<script src="server/network/multiplayer.js"></script>
+<script src="server/screens/settings-tabs.js"></script>
+    <script type="module" crossorigin src="js/game/index.js"></script>
+    <link rel="modulepreload" crossorigin href="js/engine/canvas-pool.js">
+    <link rel="modulepreload" crossorigin href="js/rules/regions.js">
+    <link rel="modulepreload" crossorigin href="js/game/catalog.js">
+    <link rel="modulepreload" crossorigin href="js/game/trainers.js">
+    <link rel="modulepreload" crossorigin href="js/game/language.js">
+    <link rel="modulepreload" crossorigin href="js/game/names.js">
+    <link rel="modulepreload" crossorigin href="js/game/public-version.js">
+    <link rel="modulepreload" crossorigin href="js/game/team.js">
+    <link rel="modulepreload" crossorigin href="js/game/life.js">
+    <link rel="modulepreload" crossorigin href="js/game/hud-stages.js">
+    <link rel="modulepreload" crossorigin href="js/game/arena-route.js">
+    <link rel="modulepreload" crossorigin href="js/game/end-summary.js">
+    <link rel="modulepreload" crossorigin href="js/game/manifest.js">
+    <link rel="modulepreload" crossorigin href="js/engine/filter.js">
+    <link rel="modulepreload" crossorigin href="js/engine/canvas-utils.js">
+    <link rel="modulepreload" crossorigin href="js/engine/cache.js">
+    <link rel="modulepreload" crossorigin href="js/engine/init.js">
+    <link rel="modulepreload" crossorigin href="js/game/curves.js">
+    <link rel="modulepreload" crossorigin href="js/engine/get-texture-batch-bind-group.js">
+    <link rel="modulepreload" crossorigin href="js/engine/gc-managed-hash.js">
+    <link rel="modulepreload" crossorigin href="js/engine/graphics-context.js">
+    <link rel="modulepreload" crossorigin href="js/game/ambush.js">
+    <link rel="modulepreload" crossorigin href="js/engine/render-target-system.js">
+    <link rel="modulepreload" crossorigin href="js/engine/canvas-renderer.js">
+    <link rel="stylesheet" crossorigin href="css/end-summary.css">
+    <link rel="stylesheet" crossorigin href="css/index.css">
+    <link rel="stylesheet" href="server/screens/profile-menu.css">
+    <link rel="stylesheet" href="server/screens/legal-modal.css">
+    <link rel="stylesheet" href="server/screens/training-screen.css">
+<link rel="stylesheet" href="server/screens/online-screen.css">
+<link rel="stylesheet" href="server/screens/large-teams.css">
+<link rel="stylesheet" href="server/screens/ui-tweaks.css">
+<link rel="stylesheet" href="server/screens/pause.css">
+<link rel="stylesheet" href="server/screens/editor-filters.css">
+<link rel="stylesheet" href="server/screens/passives.css">
+<link rel="stylesheet" href="server/screens/potions.css">
+<link rel="stylesheet" href="server/screens/laboratory.css">
+<link rel="stylesheet" href="server/screens/settings-tabs.css">
   </head>
   <body>
     <!-- PokeRivals: login → hub → gym, route, room with friends; carga.ts takes over the screen as soon as the game downloads. -->
     <main id="app"><p class="arranque">Cargando PokeRivals…</p></main>
     <!-- the "Loading…" text in the player's language (nothing inline: CSP) -->
-    <script src="arranque.js?v=c53d8fee"></script>
+    <script src="js/startup.js?v=c53d8fee"></script>
     <section id="arena" hidden>
       <div id="juego"></div>
       <div id="arena-hud"></div>

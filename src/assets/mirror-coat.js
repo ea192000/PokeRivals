@@ -1,1 +1,0 @@
-import{kr as e}from"regiones.js";import{o as t}from"reglas.js";import{t as n}from"counter-2.js";var r={...e,...t,...n};export{r as default};

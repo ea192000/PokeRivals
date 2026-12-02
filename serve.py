@@ -16,7 +16,7 @@
 # What the host sends without "para" goes to everyone; with "para": id, only to that one.
 # What a guest sends goes to the host with "de": id.
 # The message types ("rele", "entro", "salio", "hostCayo", "echar", "para", "de") are the
-# game's wire protocol (see src/servidor/pantalla-online.js): do not rename them.
+# game's wire protocol (see src/server/screens/online-screen.js): do not rename them.
 import argparse
 import asyncio
 import base64

@@ -1,1 +1,0 @@
-import{Jr as e,Vi as t,qr as n,uo as r}from"regiones.js";import{f as i}from"textures-2.js";import{r as a,u as o}from"reglas.js";import{t as s}from"carga.js";import{t as c}from"speedDash.js";var l={...n,cast:(e,t,n,r)=>o(e,t,n,r),bot:{wants:(n,{d:a,player:o})=>a<=i(n)+r.bodyRadius*e.choque*.8+t(o),lead:(t,n)=>a(e.aviso,t.velocidad??e.velocidad,n)}},u=s(l,c);export{u as default};

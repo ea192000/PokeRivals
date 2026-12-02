@@ -1,1 +1,0 @@
-import{Ft as e}from"regiones.js";import{Mt as t,a as n}from"reglas.js";import{t as r}from"carga.js";import{t as i}from"doubleEdge.js";var a={...e,...n(t.carga,680)},o=r(a,i);export{o as default};

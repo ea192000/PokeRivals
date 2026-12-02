@@ -1,1 +1,0 @@
-import{Er as e}from"regiones.js";import{s as t}from"reglas.js";import{t as n}from"heal.js";var r={...e,...t,...n};export{r as default};

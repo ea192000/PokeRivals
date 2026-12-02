@@ -1,1 +1,0 @@
-import{Wt as e}from"regiones.js";import{c as t}from"reglas.js";import{t as n}from"status.js";import{a as r,n as i}from"ondaDeEstado.js";var a={...e,...t(`supersonic`),...n(r(i),`supersonic`)};export{a as default};

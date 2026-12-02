@@ -1,1 +1,0 @@
-import{Vt as e}from"regiones.js";import{c as t}from"reglas.js";import{t as n}from"status.js";import{a as r,t as i}from"ondaDeEstado.js";var a={...e,...t(`poison-gas`),...n(r(i),`poison-gas`)};export{a as default};

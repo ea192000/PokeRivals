@@ -1,1 +1,0 @@
-import{Ut as e}from"regiones.js";import{c as t}from"reglas.js";import{t as n}from"status.js";import{a as r,r as i}from"ondaDeEstado.js";var a={...e,...t(`confuse-ray`),...n(r(i),`confuse-ray`)};export{a as default};
