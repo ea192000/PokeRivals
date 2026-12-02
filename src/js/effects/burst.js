@@ -3,6 +3,7 @@ import { r as alcanza } from "/js/game/indicator-shapes.js";
 import { t as texturas } from "/js/game/textures.js";
 import { dibujarEstallido } from "/js/effects/burst-visual.js";
 import { a as idioma } from "/js/game/language.js";
+import { rarely } from "/js/effects/instant-kill.js";
 
 // Explosion and Self-Destruct: like Discharge (discharge-*.js), charges for a moment standing still and hits
 // all rivals within a radius around, including those that fly. Afterwards the user is left
@@ -13,12 +14,13 @@ var ATURDE = 0.35;
 var HUMEDAD = idioma("¡La humedad lo impide!", "The dampness prevents it!");
 
 class Estallido {
-  constructor(ctx, caster, move, radio) {
+  constructor(ctx, caster, move, radio, opciones = {}) {
     this.id = nuevoId();
     this.ctx = ctx;
     this.caster = caster;
     this.move = move;
-    this.radio = radio;
+    this.radio = move.radio ?? radio;
+    this.opciones = opciones;
     this.t = 0;
     this.suelto = false;
     caster.lockControl(true);
@@ -26,7 +28,8 @@ class Estallido {
   }
 
   update(dt) {
-    this.t += dt;
+    // Quick Draw: the charge runs faster for the moves listed in battle-passives.js (CARGA_LENTA)
+    this.t += dt * (window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1);
     if (!this.caster.isAlive || this.caster.isRetired) {
       this.soltar();
       return true;
@@ -45,6 +48,9 @@ class Estallido {
 
   estallar() {
     var c = this.caster.pos;
+    // Final Gambit (`vida`): it deals as much damage as the HP the user has left (x2.5: every fixed hit ends up at 40 % of the
+    // catalog scale), and it never faints who has Sturdy
+    var porVida = this.opciones.vida ? { danoFijo: this.caster.hp * 2.5, noMata: true } : {};
     for (var e of rivales(this.ctx, this.caster)) {
       if (!e || e.isInvulnerable || e.estado === "subsuelo") continue;
       if (Math.hypot(e.pos.x - c.x, e.pos.z - c.z) > this.radio) continue;
@@ -56,6 +62,7 @@ class Estallido {
         contacto: "proyectil",
         knockback: EMPUJE,
         stun: ATURDE,
+        ...porVida,
       }, c);
     }
     this.dibujar();
@@ -103,8 +110,14 @@ function humedad(ctx, caster) {
   return PC && PC.humedadEnCampo ? PC.humedadEnCampo(ctx, caster) : null;
 }
 
-// id: "explosion" or "self-destruct"; blast radius
-export function estallido(id, radio) {
+// The type chart gives no damage to the rival (Final Gambit is Fighting: Ghost types)
+function inmune(ctx, move, rival) {
+  var fila = ctx && ctx.matriz && ctx.matriz[move.tipo], PC = window.__PR_PASIVAS_COMBATE;
+  return !!fila && (PC && PC.tiposDefensa ? PC.tiposDefensa(rival) : rival.tipos || []).some(function (t) { return fila[t] === 0; });
+}
+
+// id: "explosion", "self-destruct" or "final-gambit"; blast radius; opciones: { vida: damage = HP left, raro: the AI uses it rarely }
+export function estallido(id, radio, opciones = {}) {
   function cast(ctx, caster, move) {
     if (!caster.isAlive || caster.isRetired) return false;
     var h = humedad(ctx, caster);
@@ -115,7 +128,7 @@ export function estallido(id, radio) {
       } catch (e) {}
       return false;
     }
-    reglasDe(ctx).add(new Estallido(ctx, caster, move, radio));
+    reglasDe(ctx).add(new Estallido(ctx, caster, move, radio, opciones));
     return true;
   }
   return {
@@ -126,13 +139,21 @@ export function estallido(id, radio) {
       // Last resort: with low HP and the rival on top
       wants: function (move, args) {
         var self = args && args.self;
-        return !!self && args.d < radio * 0.8 && self.hp / Math.max(1, self.maxHp) <= 0.35 && !humedad(args.ctx, self);
+        if (!self || !(args.d < (move.radio ?? radio) * 0.8) || humedad(args.ctx, self)) return false;
+        if (opciones.vida) {
+          // Final Gambit: only if it kills the rival (its damage is the HP the user has left) and the rival cannot dodge it:
+          // asleep, frozen or held in place. Otherwise it would throw the Pokémon away.
+          var rival = args.player;
+          return !!rival && rival.hp <= self.hp && !inmune(args.ctx, move, rival) &&
+            (rival.isAsleep || rival.isFrozen || !!(rival.menores && rival.menores.trabado) || rival.raizLeft > 0);
+        }
+        return self.hp / Math.max(1, self.maxHp) <= 0.35 && (!opciones.raro || rarely(args.ctx, opciones.raro));
       },
       alcanzaAire: true,
     },
     indicator: {
-      draw: function (g, o) { g.ring(o.caster.pos, o.facing, radio, { gap: 0, fill: 0.2 }); },
-      wouldHit: function (o) { return alcanza(o, "proyectil", o.caster.pos, radio); },
+      draw: function (g, o) { g.ring(o.caster.pos, o.facing, o.move.radio ?? radio, { gap: 0, fill: 0.2 }); },
+      wouldHit: function (o) { return alcanza(o, "proyectil", o.caster.pos, o.move.radio ?? radio); },
     },
   };
 }

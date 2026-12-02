@@ -66,6 +66,7 @@ import {
 import {
   r as z
 } from "/js/effects/electric-kit.js";
+import { killParams, grounded, contactState } from "/js/effects/instant-kill.js";
 var B = {
   carga: n.corto,
   velocidad: 620,
@@ -463,7 +464,7 @@ var G = {
       }
       let t = this.d,
         n = Math.min(this.alcance, this.tFase * this.velocidad),
-        r = l(this.ctx, this.caster).filter(e => i(B.contacto, e.estado) > 0 && !e.isInvulnerable).map(u),
+        r = l(this.ctx, this.caster).filter(e => i(B.contacto, this.move.danoFijo === `fulminante` ? contactState(e) : e.estado) > 0 && !e.isInvulnerable && (this.move.danoFijo !== `fulminante` || grounded(e, this.caster))).map(u),
         a = W(this.origen, this.dir, t, n, r, this.radio + c.bodyRadius);
       this.d = a ? a.recorrido : n;
       let o = a ? a.cuerpo : V(this.origen, this.dir, this.d).cuerpo;
@@ -481,7 +482,8 @@ var G = {
         tipo: this.move.tipo,
         contacto: B.contacto,
         knockback: B.empuje,
-        stun: B.aturdimiento
+        stun: B.aturdimiento,
+        ...this.move.danoFijo === `fulminante` ? killParams(e) : {}
       }, this.caster.pos);
       this.golpe = t, this.emitirFase(`golpe`, {
         a: e,
@@ -520,45 +522,48 @@ function Z(e, t, n, r, i) {
   let a = new X(e, t, n, r);
   return i?.(a), f(e).add(a), !0
 }
-var Q = {
-  ...r,
-  cast: (e, t, n, r) => Z(e, t, n, r),
-  bot: {
-    wants: (e, {
-      d: t,
-      player: n
-    }) => t >= 20 && t <= H(y(e)) + c.bodyRadius * .5 + a(n),
-    lead: (e, t) => O(B.carga, e.velocidad ?? B.velocidad, t)
-  },
-  cast: (e, t, n, r) => Z(e, t, n, r, t => e.fx.add(new J(e, t))),
-  indicator: {
-    draw(e, {
-      caster: t,
-      move: n,
-      toCursor: r
-    }) {
-      // Same distance for line and circle (reach + tip), like chargeLane.
-      let i = (n.radio ?? 12) + c.bodyRadius * (1 - D.bodyShare),
-        a = H(y(n));
-      e.flatLane(t.pos, r, a, i), e.target({
-        x: t.x + r.x * a,
-        z: t.z + r.z * a
-      }, r, i, {
-        gap: 0,
-        fill: .14
-      }), e.feetRing(t, r)
+function createHornAttack(reglas) {
+  return {
+    ...reglas,
+    cast: (e, t, n, r) => Z(e, t, n, r, t => e.fx.add(new J(e, t))),
+    bot: {
+      wants: (e, {
+        d: t,
+        player: n
+      }) => t >= 20 && t <= H(y(e)) + c.bodyRadius * .5 + a(n),
+      lead: (e, t) => O(B.carga, e.velocidad ?? B.velocidad, t)
     },
-    wouldHit(e) {
-      let {
+    indicator: {
+      draw(e, {
         caster: t,
         move: n,
         toCursor: r
-      } = e;
-      return E(e, `melee`).some(e => T(t.pos, r, e.pos) && b(t.pos, r, H(y(n)), () => (n.radio ?? 12) + c.bodyRadius + a(e), e.pos))
+      }) {
+        // Same distance for line and circle (reach + tip), like chargeLane.
+        let i = (n.radio ?? 12) + c.bodyRadius * (1 - D.bodyShare),
+          a = H(y(n));
+        e.flatLane(t.pos, r, a, i), e.target({
+          x: t.x + r.x * a,
+          z: t.z + r.z * a
+        }, r, i, {
+          gap: 0,
+          fill: .14
+        }), e.feetRing(t, r)
+      },
+      wouldHit(e) {
+        let {
+          caster: t,
+          move: n,
+          toCursor: r
+        } = e;
+        return E(e, `melee`).some(e => (n.danoFijo !== `fulminante` || grounded(e, t)) && T(t.pos, r, e.pos) && b(t.pos, r, H(y(n)), () => (n.radio ?? 12) + c.bodyRadius + a(e), e.pos))
+      }
     }
   }
-};
+}
+var Q = createHornAttack(r);
 export {
+  createHornAttack,
   Q as
   default
 };

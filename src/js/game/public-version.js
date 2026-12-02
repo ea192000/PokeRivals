@@ -15,7 +15,7 @@ var r, i = () => r ??= {
   "arena/foreground.png": `f4839de7`,
   "css/startup.css": `84c311d4`,
   "js/startup.js": `c53d8fee`,
-  "catalog.json": `cf4eae69`,
+  "catalog.json": `125ce6ea`,
   "trainers/agatha.json": `cc112ac2`,
   "trainers/agatha.png": `b1325671`,
   "trainers/azul.json": `8d9e73b4`,
@@ -546,7 +546,7 @@ var r, i = () => r ??= {
   "sprites/1000-X": `4c16de68`,
   "sprites/1000-Y": `ce8b8b27`,
   "sprites/1000-Z": `8ba6fbe2`,
-  "sprites/manifest.json": `2d10bbae`,
+  "sprites/manifest.json": `939d490c`,
   "sprites/0866": `eba0e8bb`,
   "sprites/pokemon": `c8aff953`
 };

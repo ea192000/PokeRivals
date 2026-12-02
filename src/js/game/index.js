@@ -1584,6 +1584,16 @@ var ra = {
   "aqua-tail": () => S(() => import(`/js/attacks/aqua-tail.js`).then(N), []),
   "muddy-water": () => S(() => import(`/js/attacks/muddy-water.js`).then(N), []),
   "steel-beam": () => S(() => import(`/js/attacks/steel-beam.js`).then(N), []),
+  "fissure": () => S(() => import(`/js/attacks/fissure.js`).then(N), []),
+  "guillotine": () => S(() => import(`/js/attacks/guillotine.js`).then(N), []),
+  "horn-drill": () => S(() => import(`/js/attacks/horn-drill.js`).then(N), []),
+  "sheer-cold": () => S(() => import(`/js/attacks/sheer-cold.js`).then(N), []),
+  "destiny-bond": () => S(() => import(`/js/attacks/destiny-bond.js`).then(N), []),
+  "memento": () => S(() => import(`/js/attacks/memento.js`).then(N), []),
+  "healing-wish": () => S(() => import(`/js/attacks/healing-wish.js`).then(N), []),
+  "final-gambit": () => S(() => import(`/js/attacks/final-gambit.js`).then(N), []),
+  "mind-reader": () => S(() => import(`/js/attacks/mind-reader.js`).then(N), []),
+  "lock-on": () => S(() => import(`/js/attacks/lock-on.js`).then(N), []),
 };
 
 function N(e) {
@@ -3992,7 +4002,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on`.split(`.`),
   Lc = new Map(Ic.map((e, t) => [e, t + 1])),
   Rc = e => Lc.get(e),
   zc = new Map([
@@ -9262,8 +9272,8 @@ var Eh = class {
     "sing": [`You sing in a radius of 80 for 2 s and put whoever is or comes inside to sleep for 5 s (wakes with the first hit).`, `Puts the foe to sleep to open a window for your big hit.`],
     "lovely-kiss": [`You throw a slow cloud with speed 280 that puts to sleep the first one it touches; nobody is immune.`, `You dodge it by walking: throw it up close or when the rival is busy.`],
     "slack-off": [`You heal 50% standing still for 0.9 s (exposed). Then you move at half speed for 8 s.`, `Only from afar and without pressure: you recover, but you're left exposed.`],
-    "smokescreen": [`You throw a slow cloud (280) that lowers the accuracy of whoever it touches for 10 s. Their hits can miss (1 in 4). Stacks up to 3 times.`, `Use it so the strong hit they're about to throw misses.`],
-    "kinesis": [`You create a circle on the ground with reach 160 and radius 36. At 0.45 s, whoever is inside has their accuracy lowered for 10 s. Their hits can miss (1 in 4). Stacks up to 3 times.`, `Use it so the strong hit they're about to throw misses.`],
+    "smokescreen": [`You throw a slow cloud (280) that lowers the accuracy of whoever it touches for 10 s. Their hits can miss (1 in 4). Stacks up to 4 times.`, `Use it so the strong hit they're about to throw misses.`],
+    "kinesis": [`You create a circle on the ground with reach 160 and radius 36. At 0.45 s, whoever is inside has their accuracy lowered for 10 s. Their hits can miss (1 in 4). Stacks up to 4 times.`, `Use it so the strong hit they're about to throw misses.`],
     "double-team": [`Your dodge recharges instantly.`, `Right after dodging, if you need another one.`],
     "rest": [`You heal all your HP and clear your other statuses, but you fall asleep for 8 s (you wake with the first hit).`, `Only from afar and without pressure: you recover, but you're left exposed.`],
     "seismic-toss": [`You shake the ground in a radius of 80 around you. Damage equals your level. It doesn't affect flying ones.`, `Deals the same damage to everyone: useful if your Attack is low.`],
@@ -9336,6 +9346,16 @@ var Eh = class {
     "aqua-tail": [`A fan tail swipe wrapped in water that pushes 60 away.`, `Use it to push away a rival that is very close, with a Water hit.`],
     "muddy-water": [`A wide wave of mud that rolls out 190; you ride it halfway. Each hit has a 30% chance to lower the rival's accuracy.`, `A Water entry that sweeps everything in the lane and blinds with mud.`],
     "steel-beam": [`After a 0.55 s wind-up you fire a 260-reach steel beam. When it fires you lose half of your max HP. You can't use it with half of your HP or less.`, `Your strongest ranged hit: use it when you have more than half of your HP and can afford the cost.`],
+    "fissure": [`After 0.45 s standing still you open a crack (reach 180) that slowly travels forward and faints the first rival it touches in one blow. Right before attacking your accuracy drops to the maximum for 10 s: your hits miss 75%. It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
+    "guillotine": [`After 1 s of charging you close a claw (reach 28) that faints in one blow the rival it catches. Right before attacking your accuracy drops to the maximum for 10 s: your hits miss 75%.`, `A risky bet: it rarely hits, but it faints in one blow.`],
+    "horn-drill": [`You charge forward with a horn (reach 110) and faint in one blow the rival you reach. Right before attacking your accuracy drops to the maximum for 10 s: your hits miss 75% of the time. It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
+    "sheer-cold": [`You mark a circle (radius 50, reach 220) that lasts 7 s: whoever stays inside slows down and, after 3.6 s, freezes. If it is still frozen 1.5 s later, it faints. Ice types are immune.`, `To punish a rival that stays still in the circle.`],
+    "destiny-bond": [`You put a mark on yourself for 10 s. If a rival faints you with a hit while it lasts, that rival faints too.`, `Use it when you are about to fall, to take the rival with you.`],
+    "memento": [`After a 0.5 s charge you faint and every rival on the field loses 2 stages of Attack and Special Attack.`, `A last resort: use it with low HP to weaken the rivals.`],
+    "healing-wish": [`You stand still for 0.5 s (a hit cancels it) and faint, leaving a zone (radius 36) that lasts 30 s. The first ally that steps into it recovers all its HP and loses its statuses.`, `Use it when you are about to fall, to heal the ally that comes in.`],
+    "final-gambit": [`You explode in a 115 radius around you: it hits everyone, flying ones too, with damage equal to the HP you have left. You faint afterwards.`, `The more HP you have, the harder it hits: use it with high HP.`],
+    "mind-reader": [`You recover your accuracy and, for 10 s, your special attacks do not miss because of lowered accuracy.`, `Use it before a strong special attack you do not want to miss.`],
+    "lock-on": [`You recover your accuracy and, for 10 s, your physical attacks do not miss because of lowered accuracy.`, `Use it before a strong physical attack you do not want to miss.`],
     "fire-punch": [`You throw a fiery punch with a short advance (reach 58). 10% chance to burn.`, `A close-range physical hit. Use it up close; it can burn.`],
     "thunder-punch": [`You throw an electric punch with a short advance (reach 58). 10% chance to paralyze.`, `A close-range physical hit. Use it up close; it can paralyze.`],
     "ice-punch": [`You throw an icy punch with a short advance (reach 58). 10% chance to freeze.`, `A close-range physical hit. Use it up close; it can freeze.`],
@@ -9507,7 +9527,7 @@ var Eh = class {
     bind: [`Wraps the rival in a 1 s root that stops walking and dodging, though they can still attack. If you use it several times in a row, each root lasts less.`, `To keep it from escaping the hit that's coming.`],
     screech: [`A screech cone that lowers Defense 2 stages for 5 s.`, `Just before your strong hit: the rival takes much more damage.`],
     charm: [`A short cone that lowers Attack by 2 stages for 5 s.`, `When the close-range rival is already coming: it hits much less.`],
-    "sand-attack": [`A dirt fan in cone shape that lowers accuracy for 10 s. Their hits can miss (1 in 4). It stacks up to 3 times.`, `To make it miss the strong hit it's about to throw at you.`],
+    "sand-attack": [`A dirt fan in cone shape that lowers accuracy for 10 s. Their hits can miss (1 in 4). It stacks up to 4 times.`, `To make it miss the strong hit it's about to throw at you.`],
     supersonic: [`You throw slow sound waves with reach 200 that confuse the first one they touch.`, `You dodge by walking: throw it up close.`],
     "confuse-ray": [`A fast orb that confuses the first one it touches; nobody is immune.`, `Reliable confusion: from afar and whenever you want.`],
     disable: [`A quick pulse that disables the last move it used for 12 s. If it hasn't used anything yet, it does nothing.`, `After it throws its best hit at you: it can't repeat it.`],

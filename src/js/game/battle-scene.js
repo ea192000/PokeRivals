@@ -4108,7 +4108,7 @@ var G = {
       if (!l) {
         let o = this.argsDe(e, t, n, r),
           // Variety among convenient support moves: the first in the list does not always win.
-          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform`));
+          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform` || t.id === `destiny-bond` || t.id === `memento` || t.id === `healing-wish` || t.id === `lock-on` || t.id === `mind-reader`));
         if (d.length === 1) l = d[0];
         else if (d.length > 1) l = d[Math.floor(this.azar.siguiente() * d.length)]
       }
@@ -5981,6 +5981,7 @@ var bdSonidosMudos = {
     "seismic-toss": "seismic-toss",
     "psywave": "psywave",
     "super-fang": "super-fang",
+    "guillotine": "super-fang",
     "pay-day": "esquiva",
     "thrash": "dragon",
     "petal-dance": "petal-dance",
@@ -5998,6 +5999,11 @@ var bdSonidosMudos = {
     "iron-defense": "iron-defense",
     "charge": "charge",
     "judgment": "judgment",
+    "destiny-bond": "perish-song",
+    "memento": "perish-song",
+    "healing-wish": "curacion",
+    "mind-reader": "focus-energy",
+    "lock-on": "focus-energy",
   };
 // Slack Off and Rest: the Heal sound plays, together with their own
 var conCuracion = new Set([`slack-off`, `rest`]);
@@ -6055,6 +6061,7 @@ function lc(e, t, n) {
       n.movimiento === `pay-day` && n.nombre === `golpe` && e.salida.sonar(`pay-day-cae`);
       n.movimiento === `focus-punch` && n.nombre === `lunge` && e.salida.sonar(`viento`);
       n.movimiento === `sky-attack` && n.nombre === `carrera` && e.salida.sonar(`viento`);
+      n.movimiento === `fissure` && n.nombre === `abre` && e.salida.sonar(`temblor`);
       return;
     default:
       return

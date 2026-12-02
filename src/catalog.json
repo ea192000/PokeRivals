@@ -1495,7 +1495,7 @@
     },
     {
      "id": "sand-attack",
-     "que": "Un abanico de tierra en forma de cono que disminuye la precisión durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 3 veces.",
+     "que": "Un abanico de tierra en forma de cono que disminuye la precisión durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 4 veces.",
      "cuando": "Utilízalo para que falle el golpe fuerte que está por lanzarte."
     },
     {
@@ -1560,12 +1560,12 @@
     },
     {
      "id": "smokescreen",
-     "que": "Lanzas una nube lenta de 280 de velocidad que disminuye la precisión del que toca durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 3 veces.",
+     "que": "Lanzas una nube lenta de 280 de velocidad que disminuye la precisión del que toca durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 4 veces.",
      "cuando": "Utilízalo para que falle el golpe fuerte que está por lanzarte."
     },
     {
      "id": "kinesis",
-     "que": "Creas un círculo en el suelo con 160 de alcance y un radio de 36. A los 0,45 s, al que esté dentro le disminuye la precisión durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 3 veces.",
+     "que": "Creas un círculo en el suelo con 160 de alcance y un radio de 36. A los 0,45 s, al que esté dentro le disminuye la precisión durante 10 s. Sus golpes pueden fallar (1 de cada 4). Se acumula hasta 4 veces.",
      "cuando": "Utilízalo para que falle el golpe fuerte que está por lanzarte."
     },
     {
@@ -1795,6 +1795,56 @@
      "id": "steel-beam",
      "que": "Tras 0,55 s de carga lanzas un haz de acero de 260 de alcance. Al dispararlo pierdes la mitad de tu salud máxima. No puedes usarlo con la mitad de la salud o menos.",
      "cuando": "Tu golpe a distancia más fuerte: úsalo cuando tengas más de la mitad de la salud y puedas pagar el costo."
+    },
+    {
+     "id": "fissure",
+     "que": "Tras 0,45 s quieto abres una grieta de 180 de alcance que avanza lenta y debilita de un golpe al primer rival que toca. Justo antes de atacar tu precisión baja al máximo durante 10 s: tus golpes fallan el 75%. No afecta a quien vuela.",
+     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+    },
+    {
+     "id": "guillotine",
+     "que": "Tras 1 s de carga cierras una pinza de 28 de alcance que debilita de un golpe al rival que atrapa. Justo antes de atacar tu precisión baja al máximo durante 10 s: tus golpes fallan el 75%.",
+     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+    },
+    {
+     "id": "horn-drill",
+     "que": "Te lanzas en una embestida de cuerno de 110 de alcance y debilitas de un golpe al rival que alcanzas. Justo antes de atacar tu precisión baja al máximo durante 10 s: tus golpes fallan el 75%. No afecta a quien vuela.",
+     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+    },
+    {
+     "id": "sheer-cold",
+     "que": "Marcas un círculo de 50 de radio y 220 de alcance que dura 7 s: quien se queda dentro se ralentiza y, a los 3,6 s, se congela. Si sigue congelado 1,5 s después, se debilita. Los de tipo Hielo son inmunes.",
+     "cuando": "Para castigar al rival que se queda quieto en el círculo."
+    },
+    {
+     "id": "destiny-bond",
+     "que": "Te pones una marca durante 10 s. Si un rival te debilita con un golpe mientras dura, ese rival también se debilita.",
+     "cuando": "Utilízalo cuando estés por caer, para llevarte al rival contigo."
+    },
+    {
+     "id": "memento",
+     "que": "Tras 0,5 s de carga te debilitas y todos los rivales del campo pierden 2 niveles de Ataque y de Ataque Especial.",
+     "cuando": "Último recurso: con poca vida, para dejar débiles a los rivales."
+    },
+    {
+     "id": "healing-wish",
+     "que": "Te quedas quieto 0,5 s (si te golpean, se corta) y te debilitas, dejando una zona de 36 de radio que dura 30 s. El primer aliado que entre recupera toda su vida y se cura de los estados.",
+     "cuando": "Utilízalo cuando estés por caer, para curar al compañero que entre."
+    },
+    {
+     "id": "final-gambit",
+     "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan, con un daño igual a la vida que te queda. Después quedas debilitado.",
+     "cuando": "Cuanta más vida tengas, más daño hace: úsalo con la vida alta."
+    },
+    {
+     "id": "mind-reader",
+     "que": "Recuperas tu precisión y, durante 10 s, tus ataques especiales no fallan por la precisión baja.",
+     "cuando": "Utilízalo antes de un ataque especial fuerte que no quieres que falle."
+    },
+    {
+     "id": "lock-on",
+     "que": "Recuperas tu precisión y, durante 10 s, tus ataques físicos no fallan por la precisión baja.",
+     "cuando": "Utilízalo antes de un ataque físico fuerte que no quieres que falle."
     }
    ]
   },

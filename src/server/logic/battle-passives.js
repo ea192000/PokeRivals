@@ -115,7 +115,9 @@
     overheat: 1, "luster-purge": 1, "psycho-boost": 1, "wood-hammer": 1, judgment: 1,
     "water-spout": 1, "dark-void": 1,
     // Leaf Storm and Draco Meteor: a charge of 0.45 s or more
-    "leaf-storm": 1, "draco-meteor": 1, "steel-beam": 1
+    "leaf-storm": 1, "draco-meteor": 1, "steel-beam": 1, guillotine: 1,
+    // Fulminating and sacrifice moves: a windup of 0.45 s or more (Horn Drill is not here: its charge is 0.15 s)
+    fissure: 1, "sheer-cold": 1, memento: 1, "healing-wish": 1, "final-gambit": 1
   };
   function pas(a) {
     if (!a) return null;
@@ -1154,6 +1156,11 @@
   var api = {
     alCrear: function (actor, def, esTuyo) {
       var pedida = def && def.pasiva;
+      // A drawn rival with an instant kill that can miss and no Lock-On: if its species can have No Guard, it gets it
+      if (!pedida && !esTuyo && def && def.movsSorteados && D.pasivas["no-guard"] && actor.moves &&
+          actor.moves.some(function (m) { return m && (m.id === "fissure" || m.id === "guillotine" || m.id === "horn-drill"); }) &&
+          !actor.moves.some(function (m) { return m && m.id === "lock-on"; }) &&
+          deEspecie(actor.data && actor.data.dex).indexOf("no-guard") !== -1) pedida = "no-guard";
       var id = asignar(actor, pedida);
       // Forewarn and Anticipation need a free slot without breaking move pairs.
       // Only for CPU Pokémon whose attacks were drawn (def.movsSorteados): hand-written sets and people keep all 4.
@@ -1894,6 +1901,24 @@
     sinPantalla: function (atacante) { return pas(atacante) === "infiltrator"; },
     // Endure (endure.js): a mark of a few seconds that resist respects
     aguantar: function (actor, segundos) { if (actor) actor.__aguante = segundos; },
+    // Sturdy: instant-kill attacks (Fissure, Guillotine, Horn Drill, Sheer Cold) can never faint it. Mold Breaker ignores it.
+    esRobusto: function (mon) {
+      if (!mon || pas(mon) !== "sturdy") return false;
+      return !(mon.__golpeador && pas(mon.__golpeador) === "mold-breaker");
+    },
+    // Does its team still have another Pokémon that can fight? (Memento, Healing Wish and Final Gambit: the AI only
+    // sacrifices itself if it does)
+    quedanSuplentes: function (ctx, actor) {
+      var sim = ctx && ctx.__sim;
+      var j = sim && sim.jugadores && sim.jugadores.filter(function (x) { return x.def && x.def.actores && x.def.actores.indexOf(actor) !== -1; })[0];
+      return !!j && j.def.actores.some(function (a) { return a !== actor && !a.fainted && a.hp > 0; });
+    },
+    // No Guard on the field (either side): instant-kill attacks cannot miss
+    indefensoEnCampo: function () { return campo.indefenso; },
+    // Mold Breaker: Levitate does not keep the target off the ground (Fissure, Horn Drill: effects/instant-kill.js)
+    ignoraLevitar: function (atacante, defensor) {
+      return !!atacante && pas(atacante) === "mold-breaker" && pas(defensor) === "levitate" && (defensor.tipos || []).indexOf("flying") === -1;
+    },
     // Sturdy: like Focus Sash. The first hit that would faint it leaves it at 1,
     // whatever its HP is. Once per battle. The banner is set by tick.
     resiste: function (mon, dano) {

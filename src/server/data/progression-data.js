@@ -1481,6 +1481,7 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "19": {
+    "final-gambit": 20,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,
@@ -1537,6 +1538,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "20": {
+    "final-gambit": 20,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,
@@ -2260,6 +2262,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "32": {
+    "horn-drill": 27,
     "dig": 26,
     "iron-tail": 44,
     "ice-beam": 36,
@@ -2311,6 +2314,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "33": {
+    "horn-drill": 41,
     "dig": 26,
     "iron-tail": 44,
     "ice-beam": 36,
@@ -2364,6 +2368,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "34": {
+    "horn-drill": 20,
     "aqua-tail": 20,
     "shadow-ball": 26,
     "outrage": 44,
@@ -2452,6 +2457,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "35": {
+    "healing-wish": 46,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,
@@ -2549,6 +2555,7 @@ window.__PR_NIVELMIN = {
     "wish": 20
   },
   "36": {
+    "healing-wish": 20,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,
@@ -2649,6 +2656,8 @@ window.__PR_NIVELMIN = {
     "wish": 20
   },
   "37": {
+    "memento": 20,
+    "healing-wish": 20,
     "dig": 26,
     "iron-tail": 44,
     "flamethrower": 30,
@@ -2700,6 +2709,8 @@ window.__PR_NIVELMIN = {
     "payback": 18
   },
   "38": {
+    "memento": 20,
+    "healing-wish": 20,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,
@@ -3418,6 +3429,9 @@ window.__PR_NIVELMIN = {
     "struggle-bug": 1
   },
   "50": {
+    "fissure": 33,
+    "memento": 20,
+    "final-gambit": 20,
     "dig": 17,
     "earthquake": 30,
     "rock-slide": 26,
@@ -3465,6 +3479,9 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "51": {
+    "fissure": 45,
+    "memento": 20,
+    "final-gambit": 20,
     "dig": 26,
     "earthquake": 30,
     "rock-slide": 26,
@@ -3798,6 +3815,7 @@ window.__PR_NIVELMIN = {
     "yawn": 1
   },
   "56": {
+    "final-gambit": 48,
     "outrage": 40,
     "dig": 26,
     "earthquake": 44,
@@ -3867,6 +3885,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "57": {
+    "final-gambit": 57,
     "outrage": 40,
     "dig": 28,
     "earthquake": 44,
@@ -4053,6 +4072,7 @@ window.__PR_NIVELMIN = {
     "overheat": 20
   },
   "60": {
+    "mind-reader": 20,
     "muddy-water": 20,
     "dig": 26,
     "waterfall": 26,
@@ -4102,6 +4122,7 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "61": {
+    "mind-reader": 20,
     "muddy-water": 20,
     "dig": 26,
     "earthquake": 44,
@@ -4159,6 +4180,7 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "62": {
+    "mind-reader": 43,
     "muddy-water": 20,
     "dig": 26,
     "earthquake": 44,
@@ -5277,6 +5299,7 @@ window.__PR_NIVELMIN = {
     "yawn": 1
   },
   "81": {
+    "lock-on": 27,
     "steel-beam": 20,
     "thunderbolt": 30,
     "thunder": 43,
@@ -5324,6 +5347,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "82": {
+    "lock-on": 27,
     "steel-beam": 20,
     "thunderbolt": 30,
     "thunder": 43,
@@ -5373,6 +5397,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "83": {
+    "final-gambit": 20,
     "fly": 36,
     "iron-tail": 44,
     "poison-jab": 1,
@@ -5576,6 +5601,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "87": {
+    "sheer-cold": 34,
     "aqua-tail": 43,
     "muddy-water": 20,
     "iron-tail": 44,
@@ -5627,6 +5653,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 1
   },
   "88": {
+    "memento": 48,
     "shadow-ball": 26,
     "dig": 26,
     "flamethrower": 36,
@@ -5685,6 +5712,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "89": {
+    "memento": 57,
     "shadow-ball": 38,
     "dig": 38,
     "flamethrower": 38,
@@ -5855,6 +5883,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "92": {
+    "destiny-bond": 33,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -5911,6 +5940,7 @@ window.__PR_NIVELMIN = {
     "payback": 12
   },
   "93": {
+    "destiny-bond": 39,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -5970,6 +6000,7 @@ window.__PR_NIVELMIN = {
     "shadow-punch": 1
   },
   "94": {
+    "destiny-bond": 39,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -6094,6 +6125,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "96": {
+    "mind-reader": 29,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -6158,6 +6190,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "97": {
+    "mind-reader": 29,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -6226,6 +6259,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "98": {
+    "guillotine": 25,
     "dig": 26,
     "ice-beam": 36,
     "rock-slide": 26,
@@ -6281,6 +6315,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "99": {
+    "guillotine": 25,
     "dig": 28,
     "ice-beam": 36,
     "rock-slide": 28,
@@ -6685,6 +6720,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "106": {
+    "mind-reader": 28,
     "earthquake": 44,
     "rock-slide": 26,
     "poison-jab": 26,
@@ -6746,6 +6782,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "107": {
+    "mind-reader": 20,
     "earthquake": 44,
     "ice-punch": 24,
     "fire-punch": 24,
@@ -6883,6 +6920,8 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "109": {
+    "destiny-bond": 40,
+    "memento": 45,
     "shadow-ball": 26,
     "flamethrower": 36,
     "fire-blast": 44,
@@ -6928,6 +6967,8 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "110": {
+    "destiny-bond": 46,
+    "memento": 54,
     "shadow-ball": 35,
     "flamethrower": 36,
     "fire-blast": 44,
@@ -6975,6 +7016,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "111": {
+    "horn-drill": 37,
     "aqua-tail": 20,
     "dig": 26,
     "earthquake": 45,
@@ -7045,6 +7087,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "112": {
+    "horn-drill": 37,
     "aqua-tail": 20,
     "outrage": 44,
     "dig": 42,
@@ -7134,6 +7177,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "113": {
+    "healing-wish": 42,
     "shadow-ball": 26,
     "earthquake": 44,
     "iron-tail": 44,
@@ -7447,6 +7491,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "118": {
+    "horn-drill": 34,
     "aqua-tail": 20,
     "muddy-water": 20,
     "waterfall": 24,
@@ -7496,6 +7541,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "119": {
+    "horn-drill": 39,
     "aqua-tail": 20,
     "muddy-water": 20,
     "waterfall": 33,
@@ -7669,6 +7715,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "122": {
+    "healing-wish": 20,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -8009,6 +8056,7 @@ window.__PR_NIVELMIN = {
     "overheat": 20
   },
   "127": {
+    "guillotine": 30,
     "outrage": 44,
     "dig": 26,
     "earthquake": 44,
@@ -8198,6 +8246,8 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "131": {
+    "fissure": 20,
+    "sheer-cold": 50,
     "aqua-tail": 20,
     "muddy-water": 20,
     "outrage": 44,
@@ -8488,6 +8538,7 @@ window.__PR_NIVELMIN = {
     "wish": 20
   },
   "137": {
+    "lock-on": 32,
     "shadow-ball": 26,
     "iron-tail": 44,
     "ice-beam": 36,
@@ -8863,6 +8914,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "143": {
+    "fissure": 20,
     "shadow-ball": 26,
     "outrage": 44,
     "dig": 26,
@@ -8948,6 +9000,8 @@ window.__PR_NIVELMIN = {
     "yawn": 12
   },
   "144": {
+    "sheer-cold": 70,
+    "mind-reader": 22,
     "fly": 36,
     "ice-beam": 30,
     "u-turn": 26,
@@ -11222,6 +11276,7 @@ window.__PR_NIVELMIN = {
     "mud-shot": 18
   },
   "186": {
+    "mind-reader": 20,
     "muddy-water": 20,
     "dig": 26,
     "earthquake": 44,
@@ -13437,6 +13492,7 @@ window.__PR_NIVELMIN = {
     "mud-shot": 25
   },
   "233": {
+    "lock-on": 32,
     "shadow-ball": 26,
     "iron-tail": 44,
     "ice-beam": 36,
@@ -13552,6 +13608,7 @@ window.__PR_NIVELMIN = {
   },
   "235": {},
   "236": {
+    "mind-reader": 20,
     "earthquake": 44,
     "rock-slide": 26,
     "brick-break": 26,
@@ -13592,6 +13649,7 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "237": {
+    "mind-reader": 20,
     "dig": 32,
     "earthquake": 44,
     "rock-slide": 26,
@@ -13869,6 +13927,7 @@ window.__PR_NIVELMIN = {
     "zen-headbutt": 30
   },
   "242": {
+    "healing-wish": 42,
     "shadow-ball": 26,
     "earthquake": 44,
     "iron-tail": 44,
@@ -14413,6 +14472,7 @@ window.__PR_NIVELMIN = {
     "charge-beam": 10
   },
   "462": {
+    "lock-on": 27,
     "steel-beam": 20,
     "thunderbolt": 34,
     "thunder": 43,
@@ -14556,6 +14616,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "464": {
+    "horn-drill": 37,
     "aqua-tail": 20,
     "outrage": 44,
     "dig": 42,
@@ -14995,6 +15056,7 @@ window.__PR_NIVELMIN = {
     "wish": 20
   },
   "474": {
+    "lock-on": 45,
     "shadow-ball": 26,
     "iron-tail": 44,
     "ice-beam": 36,
@@ -15175,6 +15237,7 @@ window.__PR_NIVELMIN = {
     "struggle-bug": 20
   },
   "979": {
+    "final-gambit": 57,
     "outrage": 53,
     "dig": 28,
     "earthquake": 44,
@@ -15254,6 +15317,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "439": {
+    "healing-wish": 20,
     "protect": 20,
     "thunder": 44,
     "future-sight": 44,
@@ -15356,6 +15420,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "446": {
+    "fissure": 20,
     "protect": 20,
     "thunder": 44,
     "earthquake": 44,
@@ -15426,6 +15491,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "1019": {
+    "final-gambit": 20,
     "blizzard": 44,
     "counter": 20,
     "crunch": 18,
@@ -15466,6 +15532,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "1020": {
+    "final-gambit": 20,
     "blizzard": 44,
     "bulk-up": 20,
     "counter": 1,
@@ -15717,6 +15784,7 @@ window.__PR_NIVELMIN = {
     "knock-off": 20
   },
   "1037": {
+    "sheer-cold": 48,
     "aqua-tail": 20,
     "agility": 20,
     "aurora-beam": 17,
@@ -15770,6 +15838,7 @@ window.__PR_NIVELMIN = {
     "payback": 18
   },
   "1038": {
+    "sheer-cold": 20,
     "aqua-tail": 20,
     "agility": 20,
     "aurora-beam": 1,
@@ -15829,6 +15898,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "1050": {
+    "fissure": 33,
     "steel-beam": 20,
     "aerial-ace": 18,
     "agility": 12,
@@ -15883,6 +15953,7 @@ window.__PR_NIVELMIN = {
     "iron-defense": 20
   },
   "1051": {
+    "fissure": 45,
     "steel-beam": 20,
     "aerial-ace": 18,
     "agility": 1,
@@ -16256,6 +16327,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "1088": {
+    "memento": 48,
     "assurance": 18,
     "bite": 7,
     "body-slam": 36,
@@ -16317,6 +16389,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "1089": {
+    "memento": 57,
     "bite": 1,
     "body-slam": 36,
     "brick-break": 26,
@@ -16574,6 +16647,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "2077": {
+    "healing-wish": 55,
     "agility": 20,
     "body-slam": 36,
     "bounce": 36,
@@ -16609,6 +16683,7 @@ window.__PR_NIVELMIN = {
     "facade": 20
   },
   "2078": {
+    "healing-wish": 63,
     "agility": 20,
     "body-slam": 36,
     "bounce": 36,
@@ -16790,6 +16865,7 @@ window.__PR_NIVELMIN = {
     "yawn": 9
   },
   "2083": {
+    "final-gambit": 60,
     "assurance": 18,
     "body-slam": 36,
     "brave-bird": 65,
@@ -16824,6 +16900,8 @@ window.__PR_NIVELMIN = {
     "knock-off": 30
   },
   "2110": {
+    "destiny-bond": 62,
+    "memento": 56,
     "body-slam": 36,
     "dark-pulse": 26,
     "dazzling-gleam": 26,
@@ -16927,6 +17005,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "2144": {
+    "mind-reader": 60,
     "agility": 20,
     "air-slash": 26,
     "brave-bird": 44,
@@ -17010,6 +17089,7 @@ window.__PR_NIVELMIN = {
     "payback": 20
   },
   "2146": {
+    "memento": 65,
     "aerial-ace": 18,
     "agility": 20,
     "air-slash": 35,
@@ -17892,6 +17972,7 @@ window.__PR_NIVELMIN = {
     "yawn": 1
   },
   "7094": {
+    "destiny-bond": 39,
     "shadow-ball": 26,
     "ice-punch": 26,
     "fire-punch": 26,
@@ -18008,6 +18089,7 @@ window.__PR_NIVELMIN = {
     "shock-wave": 20
   },
   "7127": {
+    "guillotine": 30,
     "outrage": 44,
     "dig": 26,
     "earthquake": 44,
@@ -18343,6 +18425,7 @@ window.__PR_NIVELMIN = {
     "signal-beam": 20
   },
   "865": {
+    "final-gambit": 60,
     "assurance": 18,
     "body-slam": 36,
     "brave-bird": 65,
@@ -18737,6 +18820,7 @@ window.__PR_NIVELMIN = {
     "wish": 20
   },
   "7036": {
+    "healing-wish": 20,
     "shadow-ball": 26,
     "dig": 26,
     "iron-tail": 44,

@@ -1072,6 +1072,8 @@
     "double-edge": 1, "brave-bird": 1, "flare-blitz": 1, "wild-charge": 1, "take-down": 1,
     "high-jump-kick": 1, "supercell-slam": 1, "volt-tackle": 1, "jump-kick": 1, "wave-crash": 1,
     "wood-hammer": 1,
+    // Instant kills and the ones that faint the user: the AI uses them very little
+    fissure: 1, guillotine: 1, "horn-drill": 1, "sheer-cold": 1, "destiny-bond": 1, memento: 1, "healing-wish": 1, "final-gambit": 1,
   };
   // Weather / terrain / room: useful, but they must not crush the rest of the support slot
   // (pesoFirma by level/rarity left them at ~100 %: Squirtle→Rain, Pikachu→Electric Terrain).
@@ -1083,6 +1085,13 @@
   };
   // Shared with the passives' slot reservation when creating the actor.
   var DEPENDE_DE = window.__PR_DEPENDENCIAS_MOVIMIENTOS;
+  // Attacks that go better with another one, on drawn rivals only (hand-written sets are not touched). Not a requirement like
+  // DEPENDE_DE: without a complement the attack is drawn all the same. The instant kills that can miss go with Lock-On
+  // (the passive No Guard is set in battle-passives.js, alCrear); Sheer Cold with a move that puts the rival to sleep.
+  var COMPLEMENTO_RUTA = {
+    fissure: ["lock-on"], guillotine: ["lock-on"], "horn-drill": ["lock-on"],
+    "sheer-cold": (DEPENDE_DE && DEPENDE_DE["dream-eater"]) || []
+  };
 
   // Attacks of a route rival. With 4 slots: two of its type (one of each if it has
   // two), a status or defensive move, and another of a type that covers what its types do not hit.
@@ -1249,6 +1258,16 @@
           return faltaDormir.some(function (dependiente) { return DEPENDE_DE[dependiente].indexOf(m) !== -1; });
         });
         if (dormir.length) tomar(azarPeso(dormir, pesoEstado));
+      }
+      // An attack that goes better with another (COMPLEMENTO_RUTA): if it learns one, a slot goes to it
+      var sinComplemento = elegidos.filter(function (m) {
+        return COMPLEMENTO_RUTA[m] && !COMPLEMENTO_RUTA[m].some(function (c) { return elegidos.indexOf(c) !== -1; });
+      });
+      if (sinComplemento.length && elegidos.length < huecos) {
+        var complementos = estados.filter(function (m) {
+          return sinComplemento.some(function (a) { return COMPLEMENTO_RUTA[a].indexOf(m) !== -1; }) && puedeElegir(m, false);
+        });
+        if (complementos.length) tomar(azarPeso(complementos, pesoEstado));
       }
     }
     if (elegidos.length < huecos) {

@@ -1188,7 +1188,7 @@ function On(e) {
 }
 var R = {
     segundos: 10,
-    max: 3
+    max: 4
   },
   // Critical hit, a single pair for all attacks and for Sniper.
   // factor: how hard the crit hits. alto: the chance (25%).
@@ -1226,7 +1226,8 @@ function Fn(e) {
 
 function In(e) {
   let t = Math.max(0, Math.min(R.max, Math.trunc(e)));
-  return t === 0 ? 0 : 1 - 3 / (3 + t)
+  // Level 4 (the self-blindness of the instant-kill attacks) misses 75 %, set by hand
+  return t === 0 ? 0 : t >= 4 ? .75 : 1 - 3 / (3 + t)
 }
 
 function Ln(e, t) {
@@ -1242,6 +1243,11 @@ var zn = class {
     }
     cegueraLeft = 0;
     cegueraN = 0;
+    // Lock-On / Mind Reader: while it lasts, the attacks of that class cannot miss because of blindness
+    fijadoLeft = {
+      fisico: 0,
+      especial: 0
+    };
     focoLeft = 0;
     anuladoId = null;
     anuladoLeft = 0;
@@ -1262,6 +1268,13 @@ var zn = class {
     }
     get enfocado() {
       return this.focoLeft > 0
+    }
+    // Lock-On / Mind Reader: removes the blindness and, for `seg` seconds, attacks of that class do not miss because of it
+    fijar(clase, seg = 10) {
+      this.cegueraLeft = 0, this.cegueraN = 0, this.fijadoLeft[clase] = Math.max(0, seg)
+    }
+    fijadoDe(clase) {
+      return (this.fijadoLeft[clase] ?? 0) > 0
     }
     enfocar(e = An.segundos) {
       this.focoLeft = Math.max(this.focoLeft, e)
@@ -1325,10 +1338,10 @@ var zn = class {
       this.trabaLeft = Math.max(this.trabaLeft, Math.max(0, e))
     }
     tick(e) {
-      this.trabaLeft > 0 && (this.trabaLeft = Math.max(0, this.trabaLeft - e)), this.desdeGolpe < 1 / 0 && (this.desdeGolpe += e), this.furiaLeft > 0 && (this.furiaLeft = Math.max(0, this.furiaLeft - e)), this.rodarLeft > 0 && (this.rodarLeft = Math.max(0, this.rodarLeft - e)), this.cegueraLeft > 0 && (this.cegueraLeft = Math.max(0, this.cegueraLeft - e)), this.focoLeft > 0 && (this.focoLeft = Math.max(0, this.focoLeft - e)), this.anuladoLeft > 0 && (this.anuladoLeft = Math.max(0, this.anuladoLeft - e)), this.enamoradoLeft > 0 && (this.enamoradoLeft = Math.max(0, this.enamoradoLeft - e))
+      this.trabaLeft > 0 && (this.trabaLeft = Math.max(0, this.trabaLeft - e)), this.desdeGolpe < 1 / 0 && (this.desdeGolpe += e), this.furiaLeft > 0 && (this.furiaLeft = Math.max(0, this.furiaLeft - e)), this.rodarLeft > 0 && (this.rodarLeft = Math.max(0, this.rodarLeft - e)), this.cegueraLeft > 0 && (this.cegueraLeft = Math.max(0, this.cegueraLeft - e)), this.fijadoLeft.fisico > 0 && (this.fijadoLeft.fisico = Math.max(0, this.fijadoLeft.fisico - e)), this.fijadoLeft.especial > 0 && (this.fijadoLeft.especial = Math.max(0, this.fijadoLeft.especial - e)), this.focoLeft > 0 && (this.focoLeft = Math.max(0, this.focoLeft - e)), this.anuladoLeft > 0 && (this.anuladoLeft = Math.max(0, this.anuladoLeft - e)), this.enamoradoLeft > 0 && (this.enamoradoLeft = Math.max(0, this.enamoradoLeft - e))
     }
     limpiar() {
-      this.cegueraLeft = 0, this.cegueraN = 0, this.focoLeft = 0, this.anuladoId = null, this.anuladoLeft = 0, this.enamoradoLeft = 0, this.ultimo = null, this.furiaLeft = 0, this.furiaSubidas = 0, this.rodarN = 0, this.rodarLeft = 0, this.desdeGolpe = 1 / 0, this.trabaLeft = 0
+      this.cegueraLeft = 0, this.cegueraN = 0, this.fijadoLeft.fisico = 0, this.fijadoLeft.especial = 0, this.focoLeft = 0, this.anuladoId = null, this.anuladoLeft = 0, this.enamoradoLeft = 0, this.ultimo = null, this.furiaLeft = 0, this.furiaSubidas = 0, this.rodarN = 0, this.rodarLeft = 0, this.desdeGolpe = 1 / 0, this.trabaLeft = 0
     }
   },
   Bn = class extends Dn {
@@ -3154,8 +3167,9 @@ function Ti(e, t, n, r, i = t.pos) {
     r = window.__PR_PASIVAS_COMBATE?.tipoDelGolpe?.(t, r) ?? r;
     let a = Ei(n, r, i);
     if (!a || `defender` in a) return a;
-    // Hustle: 1 point of self-blindness on its physical attacks
-    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) return V(e, {
+    // Hustle: 1 point of self-blindness on its physical attacks. Instant-kill attacks with No Guard (sinFallo) and the
+    // class of an active Lock-On / Mind Reader (fijadoDe) do not miss because of blindness.
+    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && !r.sinFallo && !t.menores.fijadoDe(r.clase) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) return V(e, {
       tipo: `cartel`,
       a: t,
       cual: `falla`
@@ -3362,9 +3376,30 @@ function ki(e, t, n, r, i, a) {
   r.tipo === `fire` && n.isFrozen && n.thaw();
   let o = Mi(e, t, n, r),
     PRa = n.hp,
-    s = n.takeHit(si(e, n, Se(t, n.maxHp, Ue(i))), a, prEmpuje(t, r.knockback, r), o);
+    PRdano = si(e, n, Se(t, n.maxHp, Ue(i)));
+  // Instant-kill attacks never faint who has Sturdy: they leave it at 1 HP
+  r.noMata && window.__PR_PASIVAS_COMBATE?.esRobusto?.(n) && (PRdano = Math.min(PRdano, Math.max(0, n.hp - 1)));
+  let s = n.takeHit(PRdano, a, prEmpuje(t, r.knockback, r), o);
+  // Instant-kill hits report only what the target had left, so Rocky Helmet / Shell Bell do not scale with the overkill
+  r.noMata && (s = Math.min(s, PRa));
   // Berserk (crossed half) and Moxie (fainted it)
-  return window.__PR_PASIVAS_COMBATE?.alDano?.(e, n, PRa), !n.isAlive && window.__PR_PASIVAS_COMBATE?.alDebilitar?.(e, t, n, r), Vt(t, n, r.moveId, s), s
+  return window.__PR_PASIVAS_COMBATE?.alDano?.(e, n, PRa), !n.isAlive && window.__PR_PASIVAS_COMBATE?.alDebilitar?.(e, t, n, r), !n.isAlive && prDestino(e, t, n), Vt(t, n, r.moveId, s), s
+}
+
+// Destiny Bond (attacks/destiny-bond.js): if it faints from a hit while the mark lasts, whoever hit it faints too
+// (Sturdy leaves it at 1 HP: these attacks cannot faint it)
+function prDestino(e, t, n) {
+  let marca = n.destinoLeft;
+  if (n.destinoLeft = 0, !(marca > 0) || !t || t === n || !t.isAlive || t.isRetired) return;
+  let robusto = window.__PR_PASIVAS_COMBATE?.esRobusto?.(t);
+  t.takeStatusDamage(robusto ? Math.max(0, t.hp - 1) : t.hp, void 0, !0), V(e, {
+    tipo: `fase`,
+    quien: n,
+    movimiento: `destiny-bond`,
+    nombre: `arrastra`,
+    t: 0,
+    a: t
+  })
 }
 
 function Ai(e, t, n, r, i, a, o) {

@@ -6211,11 +6211,69 @@ familia: `zumbido`,
     rules: {familia:`haz`,avisoSegundos:.55,cooldown:6,ppArena:5,velocidad:2600,alcance:260,radio:12},
     roles: [`rayo`]
   },
+  // The instant-kill attacks and their companions (effects/instant-kill.js, effects/aim-lock.js). Recharge of at least 30 s (cooldown ×1.2).
+  // Fissure: a crack that travels slowly along the ground; Guillotine and Horn Drill reuse the rules of Crunch and Megahorn.
+  prFissure = {
+    id: `fissure`,
+    rules: {familia:`terremoto`,avisoSegundos:.45,cooldown:30,ppArena:2,alcance:180,radio:14},
+    roles: [`proyectil`]
+  },
+  prGuillotine = {
+    id: `guillotine`,
+    rules: {familia:`mordida`,aviso:`largo`,cooldown:30,ppArena:2,alcance:28,radio:24,cargaMordida:1,danoFijo:`fulminante`},
+    roles: [`contacto`]
+  },
+  prHornDrill = {
+    id: `horn-drill`,
+    rules: {familia:`megacuerno`,aviso:`corto`,familiaCd:`carga`,cooldown:30,ppArena:2,velocidad:620,alcance:110,radio:12,danoFijo:`fulminante`},
+    roles: [`contacto`, `carga`]
+  },
+  // Sheer Cold: a snowy circle that slows down and freezes (attacks/sheer-cold.js)
+  prSheerCold = {
+    id: `sheer-cold`,
+    rules: {familia:`ventisca`,avisoSegundos:.5,cooldown:30,ppArena:2,alcance:220,radio:50},
+    roles: [`area`, `zona`]
+  },
+  // Destiny Bond: a 10 s mark; whoever faints the user in that time faints too (attacks/destiny-bond.js)
+  prDestinyBond = {
+    id: `destiny-bond`,
+    rules: {familia:`estado`,avisoSegundos:.3,cooldown:30,ppArena:3,apoyo:!0,objetivo:`propio`},
+    roles: [`sosten`]
+  },
+  // Memento: the user faints and every rival on the field loses 2 stages of Attack and Special Attack (attacks/memento.js)
+  prMemento = {
+    id: `memento`,
+    rules: {familia:`estado`,avisoSegundos:.5,cooldown:10,ppArena:1,apoyo:!0,objetivo:`propio`},
+    roles: [`control`]
+  },
+  // Healing Wish: the user faints and leaves a light that fully heals the first ally that steps in (attacks/healing-wish.js)
+  prHealingWish = {
+    id: `healing-wish`,
+    rules: {familia:`estado`,avisoSegundos:.5,cooldown:60,ppArena:1,radio:36,apoyo:!0,objetivo:`propio`},
+    roles: [`sosten`]
+  },
+  // Final Gambit: the explosion of Self-Destruct, with as much damage as the HP the user has left (effects/burst.js)
+  prFinalGambit = {
+    id: `final-gambit`,
+    rules: {familia:`chispazo`,aviso:`corto`,cooldown:10,ppArena:1,radio:115},
+    roles: [`area`]
+  },
+  // Mind Reader and Lock-On: 10 s in which its special / physical attacks do not miss because of blindness (effects/aim-lock.js)
+  prMindReader = {
+    id: `mind-reader`,
+    rules: {familia:`potenciar`,avisoSegundos:.3,cooldown:12,ppArena:6,apoyo:!0,objetivo:`propio`},
+    roles: [`potenciador`]
+  },
+  prLockOn = {
+    id: `lock-on`,
+    rules: {familia:`potenciar`,avisoSegundos:.3,cooldown:12,ppArena:6,apoyo:!0,objetivo:`propio`},
+    roles: [`potenciador`]
+  },
   mc = [prAirCutter, prArmThrust, prAttackOrder, prBlastBurn, prBlazeKick, prBulletSeed, prCharge, prCrushClaw, prDarkVoid, prDoomDesire, prDragonAscent,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6413,5 +6471,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

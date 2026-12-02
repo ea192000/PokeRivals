@@ -35,6 +35,7 @@ import {
   et as C,
   alzar
 } from "/js/rules/rules.js";
+import { killParams } from "/js/effects/instant-kill.js";
 var w = {
   carga: n.corto,
   zancada: .12,
@@ -162,6 +163,7 @@ var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
           ...this.move.danoFijo === `mitadVida` && e ? {
             danoFijo: Math.max(1, e.hp / 2) / .4
           } : {},
+          ...this.move.danoFijo === `fulminante` && e ? killParams(e) : {},
           ...n ? {
             stun: C(!0, o.hitStun)
           } : {}

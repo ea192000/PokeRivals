@@ -370,6 +370,16 @@ window.__PR_MOVIMIENTOS = {
   "aqua-tail": 365,
   "muddy-water": 366,
   "steel-beam": 367,
+  "fissure": 368,
+  "guillotine": 369,
+  "horn-drill": 370,
+  "sheer-cold": 371,
+  "destiny-bond": 372,
+  "memento": 373,
+  "healing-wish": 374,
+  "final-gambit": 375,
+  "mind-reader": 376,
+  "lock-on": 377,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {
