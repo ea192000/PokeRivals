@@ -31,6 +31,7 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       kitea: !1,
       cubreContacto: !0,
       acecho: .2,
+      alejaSalida: .2,
       ...a
     },
     T2: {
@@ -45,6 +46,7 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       kitea: !1,
       cubreContacto: !0,
       acecho: .3,
+      alejaSalida: .36,
       ...a
     },
     T3: {
@@ -61,7 +63,8 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       usaNiebla: !1,
       prefiereGas: !0,
       castigo: !1,
-      acecho: .45
+      acecho: .45,
+      alejaSalida: .52
     },
     T4: {
       ritmo: [`normal`, `dificil`, .8],
@@ -77,7 +80,8 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       usaNiebla: !1,
       prefiereGas: !0,
       castigo: !0,
-      acecho: .6
+      acecho: .6,
+      alejaSalida: .68
     },
     T5: {
       ritmo: [`normal`, `dificil`, .95],
@@ -91,6 +95,7 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       kitea: !0,
       cubreContacto: !0,
       acecho: .8,
+      alejaSalida: .84,
       ...o
     },
     T6: {
@@ -105,6 +110,7 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       kitea: !0,
       cubreContacto: !0,
       acecho: 1,
+      alejaSalida: 1,
       // <15% HP: heal no matter what; if the heal is on cooldown, switch to the reserve
       curaCritica: !0,
       ...o
@@ -133,6 +139,7 @@ function l(r) {
     prefiereGas: r.prefiereGas,
     castigo: r.castigo,
     acecho: r.acecho,
+    alejaSalida: r.alejaSalida,
     curaCritica: !!r.curaCritica
   }
 }

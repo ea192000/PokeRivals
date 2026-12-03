@@ -361,6 +361,7 @@ var fe = {
     depth: p.depth,
     superficie: `hielo`,
     etapa: 9,
+    volantesSobreHoyos: !0,
     obstaculos: [{
       tipo: `hoyo`,
       forma: {

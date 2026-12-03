@@ -42,6 +42,41 @@ friends.
 | Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax and Terastallization, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
 | Market, rankings, matchmaking | Shared with other players | None: everything is local |
 
+### What this version changes
+
+This is not an exact copy of the original: it takes the original's idea and
+adapts it, going its own way. In general terms:
+
+**Teams and progression**
+
+- **Teams of up to 6 Pokémon** (the original used 3 fixed ones). As you earn
+  badges, the number of Pokémon grows, both for you and for the gym leaders.
+- **Every gym rebalanced**, plus **story events** that block a gym until you
+  complete them.
+- **New modes after the League:** Last Stand, defending your title, and
+  **2 vs 2 tournaments** that you can play with a local partner or with the AI.
+
+**Battles**
+
+- **New battle formats** (1 vs 2 and 2 vs 2), which the original did not have, and
+  **Training** that can also be played by two people on the same computer.
+- **Abilities adapted to this game**, and moves that are better adapted or new
+  and more balanced, with effects that fit the game (for example, stealing
+  items).
+- **Weather, terrains and rooms**.
+- **Many new items**, including **Mega Evolution, Dynamax and Terastallization**,
+  with their mechanics adapted to real-time battles.
+- **A somewhat smarter AI**, which knows what to do in each situation instead of
+  being mostly random.
+
+**Presentation and quality of life**
+
+- **New music** for every arena, important characters and events.
+- **Many visual and text improvements**, so every screen looks right (the
+  original was somewhat neglected in this regard), and many more options.
+- **Quality of life:** pausing during battles, slowdown while holding an attack or
+  about to switch, a mark on the ground that shows the cursor clearly, and more.
+
 ### Scope and goals
 
 **What the game includes.** This is a Kanto game. Everything in it belongs to
@@ -161,7 +196,8 @@ What is still open:
   versions.
 - Some Pokémon, mostly Mega Evolutions, still use an incomplete animation sheet.
   They can be played. The list, and a note for anyone who has those sheets, is
-  in [Missing sprites](#missing-sprites).
+  in [Missing sprites](#missing-sprites), which also lists the sprites we are
+  looking for to add more content (Gigantamax forms and a few newer species).
 - Network battles are not encrypted and only work on the same network or
   computer. Playing over the internet would need the host's router to open the
   port, which this game does not set up.
@@ -326,6 +362,22 @@ send them.
 A few shinies are recolors made for this version. An official shiny sheet
 would replace them: Mega Beedrill, Mega Pidgeot, Galarian Meowth, Sirfetch'd
 and Mega Scizor.
+
+### Sprites we are looking for
+
+These are not in the game yet. If their sheets appear, they would let us add
+more content, so if you make them, or you know someone who does, please let us
+know (an issue or a pull request is fine). The same format and license as above
+apply.
+
+- **Gigantamax forms** of Kanto-line Pokémon: Venusaur, Charizard, Blastoise,
+  Butterfree, Pikachu, Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and
+  Snorlax. When last checked (December 2026), SpriteCollab only had portraits
+  for them, and no animation sheets.
+- **Toedscool and Toedscruel.** Toedscool has a partial sheet (it lacks Attack,
+  Hurt, Hop and Charge) and Toedscruel has none.
+- **Newer forms of Pokémon we already have** (new evolutions or Megas), if the
+  next generation adds them.
 
 ## Credits
 

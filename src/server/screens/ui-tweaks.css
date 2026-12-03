@@ -16,6 +16,10 @@
   left: 441px;
 }
 
+/* ---- Start screen: Red's shadow centered under his feet (it was 11 px too far left) ---- */
+.escenario.ingreso .escena .sombra {
+  margin-left: 11px;
+}
 /* ---- Level bar (hub, gym, end of battle): "READY N" beside the rival's level,
    above their name, instead of hanging from the bar's marker ---- */
 .nivel-heroe .lado.rival {
@@ -444,11 +448,30 @@
   gap: 4px;
 }
 
-/* Hub list in a run: a single line, long up to near the menu; the rest is cut */
+/* Hub list in a run: always a single line, up to near the menu. A long name is cut with "…" (the level,
+   the arrows and the check stay whole); the trainer that comes next shrinks the least */
 .heroe-hub .escalera-sigue {
   max-width: 680px;
   flex-wrap: nowrap;
   overflow: hidden;
+}
+.heroe-hub .escalera-sigue > i,
+.heroe-hub .rival-sigue > svg,
+.heroe-hub .rival-sigue small {
+  flex: none;
+}
+.heroe-hub .rival-sigue {
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+.heroe-hub .rival-sigue[data-estado=sigue] {
+  flex-shrink: .2;
+}
+.heroe-hub .rival-sigue .nom-sigue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 /* LEAVE CHALLENGE: same proportions as ROUTE BATTLE (class ruta-gimnasio);
    only the gamepad focus, because our sheets override the game's --acento */

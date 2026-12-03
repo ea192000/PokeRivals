@@ -4295,8 +4295,31 @@ var ls = class {
     salidaDe(e) {
       let t = this.estado(e);
       if (!t) return Gn(0, this.mapa);
-      let n = this.jugadores.filter(e => e.def.ladoId === t.def.ladoId);
-      return Gn(t.def.ladoId, this.mapa, n.indexOf(t), n.length)
+      let n = this.jugadores.filter(e => e.def.ladoId === t.def.ladoId),
+        base = Gn(t.def.ladoId, this.mapa, n.indexOf(t), n.length),
+        lejos = t.def.local ? 0 : t.bot?.alejaSalida ?? 0;
+      if (!(lejos > 0)) return base;
+      // CPU: it throws to its usual point (the middle of its launch zone) unless a rival is standing near it.
+      // Then it picks, among several random points of its own zone, the one farthest from the rivals, so nobody
+      // can wait at the landing spot with a ranged attack. The "near" radius and the number of tries grow with
+      // its level. The same clamp the human aim uses (Wn) keeps it inside the zone and out of obstacles.
+      let rivales = this.arena.filter(a => a.isAlive && (this.ladoDeActor.get(a) ?? t.def.ladoId) !== t.def.ladoId).map(a => a.pos),
+        cerca = 80 + 120 * lejos,
+        lejosDe = p => rivales.length ? Math.min(...rivales.map(r => Math.hypot(r.x - p.x, r.z - p.z))) : 1 / 0;
+      if (lejosDe(base) >= cerca) return base;
+      let medio = this.mapa.halfWidth / 3,
+        intentos = 2 + Math.round(lejos * 6),
+        mejor = base,
+        dist = lejosDe(base);
+      for (let i = 0; i < intentos; i++) {
+        let p = Wn({
+            x: base.x + (this.azar.siguiente() * 2 - 1) * medio,
+            z: 60 + this.azar.siguiente() * (this.mapa.depth - 120)
+          }, t.def.ladoId, this.mapa),
+          d = lejosDe(p);
+        d > dist && (dist = d, mejor = p)
+      }
+      return mejor
     }
     jugador(e) {
       return Qe(this.partida, e)
@@ -7096,6 +7119,8 @@ var fl = class {
         let n = o.get(t.id),
           r = null;
         return n && {
+          // How far from the middle this CPU throws its Pokémon (AI level); read by salidaDe
+          alejaSalida: n.perillas?.alejaSalida ?? 0,
           pensarCambio: (e, t) => s.has(t) ? null : n.pensarCambio(e, t),
           update: (i, a) => {
             if (s.has(t.id)) return void(this.quietos.has(t.id) || n.updateSinAtacar(i, a, e));

@@ -90,9 +90,10 @@ fn main() {
                 .inner_size(v.ancho, v.alto)
                 .min_inner_size(min_ancho, min_alto)
                 .data_directory(save)
-                // Los argumentos por defecto de Tauri + musica sin esperar un clic
+                // Los argumentos por defecto de Tauri + musica sin esperar un clic + sin rasterizado
+                // parcial (a escala fraccionaria dejaba rayas finas en los bordes de lo repintado)
                 .additional_browser_args(
-                    "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required",
+                    "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required --disable-partial-raster",
                 )
                 // Avisa al script si la ventana arranca en pantalla completa
                 .initialization_script(&format!("window.__PR_COMPLETA_INICIAL={};\n{}", v.completa, ESCRITORIO_JS))

@@ -1077,7 +1077,8 @@ function bt(e, t, n) {
 }
 
 function xt(e, t) {
-  return e.abismo === !0 && Me(t)
+  // Ice arena: its holes (cracks) do not stop fliers and levitators; the pits of the void arenas also let them hover
+  return (e.abismo === !0 || e.volantesSobreHoyos === !0) && Me(t)
 }
 
 function St(e, t) {

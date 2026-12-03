@@ -12610,8 +12610,9 @@ function pv(e) {
 
 function mv(e) {
   let PRi = Math.max(0, e.rivales.findIndex(e => e.estado === `sigue`)),
-    PRd = Math.max(0, PRi - 3),
-    PRh = Math.min(e.rivales.length, PRi + 4),
+    PRr = e.rivales.length > 5 ? 2 : 3,
+    PRd = Math.max(0, PRi - PRr),
+    PRh = Math.min(e.rivales.length, PRi + PRr + 1),
     PRc = () => k(`span`, {
       class: `rival-sigue`,
       "data-estado": `falta`,
@@ -12624,7 +12625,9 @@ function mv(e) {
   }, `›`) : null, k(`span`, {
     class: `rival-sigue`,
     "data-estado": e.estado
-  }, e.estado === `ganado` ? A(`tilde`, 1) : null, e.nombre, k(`small`, {}, e.nivel === null ? K().sigue.nivelDesconocido : K().sigue.nivel(e.nivel)))]), PRh < e.rivales.length ? k(`i`, {
+  }, e.estado === `ganado` ? A(`tilde`, 1) : null, k(`span`, {
+    class: `nom-sigue`
+  }, e.nombre), k(`small`, {}, e.nivel === null ? K().sigue.nivelDesconocido : K().sigue.nivel(e.nivel)))]), PRh < e.rivales.length ? k(`i`, {
     "aria-hidden": `true`
   }, `›`) : null, PRh < e.rivales.length ? PRc() : null)
 }
@@ -14106,8 +14109,9 @@ function Hy(e, t, n = null) {
       estado: e.ganado ? `ganado` : e.sigue ? `sigue` : `falta`
     })),
     o = r.inicio <= 8,
-    s = o ? null : a.find(e => e.estado === `sigue`) ?? null,
-    c = o ? null : A_(r, e).find(e => e.sigue)?.etapa,
+    pT = !!window.__PR_TORNEO?.es(r.modo),
+    s = o && !pT ? null : a.find(e => e.estado === `sigue`) ?? null,
+    c = o && !pT ? null : A_(r, e).find(e => e.sigue)?.etapa,
     l = s?.entrenador ?? a.at(-1)?.entrenador ?? r.lider,
     u = be().delHub,
     d = r.enRun ? u.encuentroEnCurso(r.paso + 1, r.pasos) : o ? u.gimnasio(r.inicio, 8) : u.altoMandoYCampeon,
@@ -23178,16 +23182,16 @@ var $ = y({
     ajustes: `AJUSTES`,
     mecanicas: [{
       titulo: `RUTA`,
-      texto: `Combate rivales al azar para ganar oro y boletos de Safari.`
+      texto: `Combate rivales al azar para ganar oro{oro} y boletos de Safari{boletos}.`
     }, {
       titulo: `GIMNASIOS`,
       texto: `Vence a los líderes para subir el tope de nivel y el tamaño del equipo.`
     }, {
       titulo: `SAFARI`,
-      texto: `Gasta boletos para conseguir Pokémon nuevos.`
+      texto: `Gasta boletos{boletos} para conseguir Pokémon nuevos.`
     }, {
       titulo: `TIENDA`,
-      texto: `Gasta el oro en caramelos para subir de nivel a tus Pokémon.`
+      texto: `Gasta el oro{oro} en caramelos{caramelos} para subir de nivel a tus Pokémon.`
     }, {
       titulo: `LABORATORIO`,
       texto: `Consigue formas de otras regiones y bebés de las líneas que ya tienes.`
@@ -23231,16 +23235,16 @@ var $ = y({
     ajustes: `SETTINGS`,
     mecanicas: [{
       titulo: `ROUTE`,
-      texto: `Fight random rivals to earn gold and Safari tickets.`
+      texto: `Fight random rivals to earn gold{oro} and Safari tickets{boletos}.`
     }, {
       titulo: `GYMS`,
       texto: `Beat the leaders to raise your level cap and team size.`
     }, {
       titulo: `SAFARI`,
-      texto: `Spend tickets to get new Pokémon.`
+      texto: `Spend tickets{boletos} to get new Pokémon.`
     }, {
       titulo: `SHOP`,
-      texto: `Spend gold on candies to level up your Pokémon.`
+      texto: `Spend gold{oro} on candies{caramelos} to level up your Pokémon.`
     }, {
       titulo: `LAB`,
       texto: `Get regional forms and babies from lines you already have.`
@@ -23273,12 +23277,13 @@ function ZD(e, t, ...n) {
 }
 
 function prGrupoMec(e) {
+  // {oro} / {boletos} / {caramelos} in the text are replaced by the resource's icon
   return k(`section`, {
     class: `grupo-teclas grupo-mec`,
     "data-forma": `/16 /16`
   }, k(`h3`, {}, e.titulo), k(`p`, {
     class: `mec-txt`
-  }, e.texto))
+  }, ...e.texto.split(/\{(\w+)\}/).map((s, i) => i % 2 ? we(s) : s)))
 }
 
 function QD() {

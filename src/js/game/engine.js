@@ -482,7 +482,7 @@ var _e = {
       cuadros: 12,
       s: 6,
       r: 4,
-      volumen: 9,
+      volumen: 14,
       envolvente: -1
     }],
     pulso1: [{
@@ -490,7 +490,7 @@ var _e = {
       hz: 110,
       hastaHz: 80,
       ciclo: 0,
-      volumen: 8,
+      volumen: 13,
       envolvente: -1
     }],
     pulso2: [h(3), {
@@ -498,7 +498,7 @@ var _e = {
       hz: 220,
       hastaHz: 196,
       ciclo: 3,
-      volumen: 5,
+      volumen: 9,
       envolvente: -1
     }]
   },

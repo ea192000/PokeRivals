@@ -2240,6 +2240,17 @@ button {
   margin: 0
 }
 
+.como-se-juega .grupo-mec .mec-txt .sprite-recurso {
+  display: inline-block;
+  margin: -4px 0 -4px 4px;
+  vertical-align: middle
+}
+
+.como-se-juega .grupo-mec .mec-txt .sprite-recurso img {
+  width: 16px;
+  height: 16px
+}
+
 .como-se-juega .grupo-teclas ul {
   flex-direction: column;
   gap: 8px;
@@ -3294,6 +3305,7 @@ button {
   z-index: 1;
   background: #0b0d1261;
   border-radius: 50%;
+  filter: none;
   height: 8px;
   position: absolute
 }
@@ -4263,6 +4275,12 @@ button {
 
 .pantalla-pk .vitrina-pk {
   z-index: 1
+}
+
+/* Own layer for the sprite: at a fractional scale (window/fullscreen) WebView2 draws a dark line
+   at the sprite box edges when the detail changes (filter, selection) */
+.pantalla-pk .parado {
+  will-change: transform
 }
 
 .plataforma-pk {
