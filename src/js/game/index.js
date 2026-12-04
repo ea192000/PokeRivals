@@ -18449,8 +18449,11 @@ var PRcont = new Map,
   // Galarian Weezing measured x1: its smoke reaches the top of the frame, so the 110px box limits it.
   // Forced to x2 here: at x3 its top is cut by the showcase box (.pantalla-dex has overflow hidden).
   // Sirfetch'd forced to x3 on purpose: its leek tip is cut by ~21px at the top of the box (accepted).
+  // Mega Gyarados (PokéSurvivor sheet, 84x74) came out at x1 (its 64px height does not fit x3): x2 makes it
+  // as tall as the normal Gyarados in the showcase.
   PRminEscala = {
     "steelix-mega": 2,
+    "gyarados-mega": 2,
     "weezing-galar": 2,
     "sirfetchd": 3
   },

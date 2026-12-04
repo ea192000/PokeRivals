@@ -512,11 +512,11 @@ var r, i = () => r ??= {
   "sprites/7026": `f2282745`,
   "sprites/7036": `dd11fc80`,
   "sprites/7071": `3f58ca70`,
-  "sprites/7080": `6e8fdbcf`,
-  "sprites/7121": `adbe7c49`,
+  "sprites/7080": `304e2728`,
+  "sprites/7121": `fb0ae817`,
   "sprites/7149": `eedaa045`,
   "sprites/7208": `41590075`,
-  "sprites/7212": `f74b0b8b`,
+  "sprites/7212": `c2df497e`,
   "sprites/8026": `c2bab5de`,
   "sprites/1000": `7768ab53`,
   "sprites/1000-!": `2ee56a3d`,
@@ -546,9 +546,19 @@ var r, i = () => r ??= {
   "sprites/1000-X": `4c16de68`,
   "sprites/1000-Y": `ce8b8b27`,
   "sprites/1000-Z": `8ba6fbe2`,
+  "sprites/7003": `c640c7fe`,
+  "sprites/8006": `3480ff8f`,
+  "sprites/7009": `15c1e733`,
+  "sprites/7015": `441f4299`,
+  "sprites/7018": `9a264375`,
+  "sprites/7127": `9c084483`,
+  "sprites/7130": `2bc6852a`,
+  "sprites/7150": `4b314b38`,
+  "sprites/2052": `2f53f36c`,
+  "sprites/0865": `8a19a482`,
   "sprites/manifest.json": `9f1ec17b`,
-  "sprites/0866": `eba0e8bb`,
-  "sprites/pokemon": `c8aff953`
+  "sprites/0866": `46cd561b`,
+  "sprites/pokemon": `ca607d68`
 };
 
 function a(e, r = i()) {

@@ -354,14 +354,14 @@ send them.
 - **Mega Evolutions with only a walking animation:** Mega Scizor, Mega Raichu X,
   Mega Raichu Y, Mega Clefable, Mega Victreebel, Mega Starmie and Mega
   Dragonite.
-- **Mega Evolutions rebuilt from partial sheets** (a walking or overworld
-  sheet, with the rest borrowed from the normal form): Mega Venusaur, Mega
-  Charizard Y, Mega Blastoise, Mega Beedrill, Mega Pidgeot, Mega Pinsir, Mega
-  Gyarados, Mega Slowbro and Mega Mewtwo X.
+- **Mega Evolutions rebuilt from partial sheets** (a walking sheet, with the
+  rest borrowed from the normal form): Mega Venusaur, Mega Charizard Y, Mega
+  Blastoise, Mega Beedrill, Mega Pidgeot, Mega Pinsir, Mega Gyarados and Mega
+  Mewtwo X. Mega Slowbro has most of its own sheets, but not hurt, sleep or
+  shoot.
 
 A few shinies are recolors made for this version. An official shiny sheet
-would replace them: Mega Beedrill, Mega Pidgeot, Galarian Meowth, Sirfetch'd
-and Mega Scizor.
+would replace them: Galarian Meowth and Mega Scizor.
 
 ### Sprites we are looking for
 
@@ -373,9 +373,10 @@ apply.
 - **Gigantamax forms** of Kanto-line Pokémon: Venusaur, Charizard, Blastoise,
   Butterfree, Pikachu, Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and
   Snorlax. When last checked (December 2026), SpriteCollab only had portraits
-  for them, and no animation sheets.
+  for them. PokéSurvivor has walking and idle sheets, but only a few have more
+  than that, so none is complete.
 - **Toedscool and Toedscruel.** Toedscool has a partial sheet (it lacks Attack,
-  Hurt, Hop and Charge) and Toedscruel has none.
+  Hurt, Hop and Charge) and Toedscruel only has walking and idle.
 - **Newer forms of Pokémon we already have** (new evolutions or Megas), if the
   next generation adds them.
 
@@ -391,8 +392,12 @@ enjoy it, you can support its author on
 - **Sprites:** the animated Pokémon sprites come from
   [SpriteCollab](https://sprites.pmdcollab.org/) (PMDCollab), under
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The original
-  Pokémon Mystery Dungeon sprites are by Spike Chunsoft. Trainer sprites come
-  from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
+  Pokémon Mystery Dungeon sprites are by Spike Chunsoft. Some Mega Evolutions
+  and other forms that SpriteCollab does not have yet use sprites from
+  [PokéSurvivor](https://pokesurvivor.com/), which uses SpriteCollab and
+  material from Pokémon Reloaded (F3R and other artists). The per-species
+  credits are in the legal notice (`src/static/legal-notice-en.html`). Trainer
+  sprites come from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
 - **Game data:** types, stats and moves come from
   [PokéAPI](https://pokeapi.co/).
 - **Fonts:** Press Start 2P, Oxanium and Atkinson Hyperlegible Next, under the

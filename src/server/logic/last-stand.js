@@ -415,16 +415,16 @@
               "pasiva": "aftermath"
             },
             {
-              "especie": "raichu",
+              "especie": "raichu-alola",
               "nivel": 100,
               "movimientos": [
-                "wild-charge",
-                "surf",
-                "play-rough",
-                "thunder-wave"
+                "electric-terrain",
+                "thunderbolt",
+                "volt-switch",
+                "psychic"
               ],
               "baya": 22,
-              "pasiva": "lightning-rod"
+              "pasiva": "surge-surfer"
             }
           ]
         },
@@ -538,17 +538,17 @@
               "pasiva": "analytic"
             },
             {
-              "especie": "raichu-alola",
+              "especie": "raichu",
               "nivel": 100,
               "movimientos": [
                 "wild-charge",
-                "psychic",
-                "dazzling-gleam",
-                "calm-mind"
+                "thunder-punch",
+                "thunder-wave",
+                "brick-break"
               ],
-              "equipable": 60,
+              "equipable": 128,
               "baya": 14,
-              "pasiva": "surge-surfer"
+              "pasiva": "static"
             },
             {
               "especie": "zapdos",
