@@ -544,6 +544,11 @@
   function esMegapiedra(id) {
     return !!(id && OBJETOS[id] && OBJETOS[id].mega);
   }
+  // Kanto species with a Gigamax form (megas.js, GIGAMAX): with the Dynamax Band they take it
+  var GIGAMAX_DE = { 3: 1, 6: 1, 9: 1, 12: 1, 25: 1, 52: 1, 68: 1, 94: 1, 99: 1, 131: 1, 133: 1, 143: 1 };
+  function tieneBandaDinamax(lista) {
+    return (lista || []).some(function (m) { return m && m.equipable === ID_BANDA_DINAMAX; });
+  }
   var PASO_PRECIO = { baya: { paso: 0.1, tope: 1.5 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
   // Potions: how much of the lost HP they heal (in %), between gym battles
   var CURA_POCION = { 99: 25, 100: 50, 101: 75, 102: 100 };
@@ -1411,7 +1416,10 @@
         var tuviste = this.tenidos();
         return lista.filter(function (dx) { return !!tuviste[dx]; }).length;
       case "megas":
-        return (e.megas || []).length;
+        // Gigamax (9xxx) share the list of seen forms for the Pokédex but are not Mega Evolutions
+        return (e.megas || []).filter(function (d) { return d < 9000; }).length;
+      case "gigamax":
+        return (e.megas || []).filter(function (d) { return d >= 9000; }).length;
       case "formas":
         return this.especiesEnPokedex().filter(esForma).length;
       case "equipoMasGrande":
@@ -2394,12 +2402,18 @@
   // Tournament and title defense: if the player carries Dynamax/Tera, a rival without a mega stone
   // may carry the same. Tera: Tera Shard and/or Orb (the Orb already works on mono-types).
   // Last Stand does not use this (items by hand).
+  // The Band holder is any Pokémon, but one with a Gigamax form is GIGAMAX_PESO times more likely.
+  var GIGAMAX_PESO = 3;
   ServidorLocal.prototype.aplicarEspecialesDinamaxTera = function (equipos, especiales) {
     if (!especiales || (!especiales.dinamax && !especiales.teraNatural && !especiales.teraAstral)) return;
+    var self = this;
     var pool = [];
+    var hayBanda = false;
     (equipos || []).forEach(function (lista) {
+      if (tieneBandaDinamax(lista)) hayBanda = true;
       (lista || []).forEach(function (m) {
-        if (m && !esMegapiedra(m.equipable)) pool.push(m);
+        if (!m || esMegapiedra(m.equipable) || m.equipable === ID_BANDA_DINAMAX) return;
+        pool.push(m);
       });
     });
     if (!pool.length) return;
@@ -2409,9 +2423,22 @@
       var i = (Math.random() * lista.length) | 0;
       return lista.splice(i, 1)[0];
     };
-    if (especiales.dinamax && Math.random() < chance) {
-      var conBanda = sacar(pool);
-      if (conBanda) conBanda.equipable = ID_BANDA_DINAMAX;
+    var sacarConPeso = function (lista) {
+      var pesos = lista.map(function (m) {
+        var p = self.manifest && self.manifest.pokemon[m.key];
+        return p && GIGAMAX_DE[p.dex] ? GIGAMAX_PESO : 1;
+      });
+      var r = Math.random() * pesos.reduce(function (a, b) { return a + b; }, 0);
+      for (var i = 0; i < lista.length; i++) {
+        r -= pesos[i];
+        if (r < 0) return lista[i];
+      }
+      return lista[lista.length - 1];
+    };
+    if (especiales.dinamax && !hayBanda && Math.random() < chance) {
+      var conBanda = sacarConPeso(pool);
+      conBanda.equipable = ID_BANDA_DINAMAX;
+      pool.splice(pool.indexOf(conBanda), 1);
     }
     if ((especiales.teraNatural || especiales.teraAstral) && Math.random() < chance && pool.length) {
       var conTera = sacar(pool);

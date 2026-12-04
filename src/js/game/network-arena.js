@@ -2863,7 +2863,7 @@ var si = class {
 
 function ci(e) {
   let t = [];
-  return e.isBurned && t.push(`quemadura`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t
+  return e.isBurned && t.push(`quemadura`), e.isGmax && t.push(`gmax`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t
 }
 var li = 1.2,
   J = 3600,

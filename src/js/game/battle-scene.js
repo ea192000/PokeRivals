@@ -6071,6 +6071,8 @@ function lc(e, t, n) {
       }));
     case `inmune`:
       return e.salida.sonar(`poco-eficaz`);
+    case `sonido`:
+      return e.salida.sonar(n.cual);
     case `esquiva`:
       return e.salida.sonar(`esquiva`);
     case `etapa`:
@@ -6128,9 +6130,10 @@ function dc(e, t, n) {
   conCuracion.has(n.id) && r.salida.sonar(n.id)
 }
 
-// Whoever enters for the first time with their mega stone plays the mega's cry (megas.js)
+// Whoever enters for the first time with their mega stone plays the mega's cry (megas.js);
+// with the Dynamax Band and a Gigamax form, the Gigamax's
 function dexDeGrito(t) {
-  return t.__mega && !t.__megaUsada && t.__mega.data ? t.__mega.data.dex : t.data.dex
+  return t.__mega && !t.__megaUsada && t.__mega.data ? t.__mega.data.dex : t.__gmax && !t.__dinamaxUsada && t.__gmax.data ? t.__gmax.data.dex : t.data.dex
 }
 
 function fc(e, t) {
@@ -6148,7 +6151,7 @@ function mc(e, t) {
 }
 
 function hc(e, t) {
-  cc.get(e)?.salida.precargarGritos(t.flatMap(e => e.__mega && e.__mega.data ? [e.data.dex, e.__mega.data.dex] : [e.data.dex]))
+  cc.get(e)?.salida.precargarGritos(t.flatMap(e => e.__mega && e.__mega.data ? [e.data.dex, e.__mega.data.dex] : e.__gmax && e.__gmax.data ? [e.data.dex, e.__gmax.data.dex] : [e.data.dex]))
 }
 var gc = {
     tint: 16734778,
@@ -6925,6 +6928,11 @@ var tl = class {
   rl = {
     quemadura: {
       color: 16747069,
+      efecto: (e, t) => new bs(e, t)
+    },
+    // G-Max damage over time: the same flames as the burn, violet floating text
+    gmax: {
+      color: 14100991,
       efecto: (e, t) => new bs(e, t)
     },
     congelado: {

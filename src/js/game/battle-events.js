@@ -4,6 +4,7 @@ import {
 var t = e({
   estados: {
     quemadura: `¡Quemado!`,
+    gmax: `¡G-Max!`,
     congelado: `¡Congelado!`,
     veneno: `¡Envenenado!`,
     "veneno-grave": `¡Intoxicado!`,
@@ -73,6 +74,7 @@ var t = e({
 }, {
   estados: {
     quemadura: `Burned!`,
+    gmax: `G-Max!`,
     congelado: `Frozen!`,
     veneno: `Poisoned!`,
     "veneno-grave": `Badly poisoned!`,

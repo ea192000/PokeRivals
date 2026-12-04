@@ -17,6 +17,17 @@ function dibujarMoneda(g, x, y, s, giro, alfa = 1) {
   g.ellipse(x - r * .35, y - r * .4 * alto, r * .22, r * .18 * alto).fill({ color: ORO.brillo, alpha: .9 * alfa });
 }
 
+// Path of the coin after the hit: it rises a bit off the rival and falls to the floor (r = { x, y, piso, s, lado })
+function rebote(r, t) {
+  let k = Math.min(1, t / REBOTE),
+    sube = 26 * r.s;
+  return {
+    k,
+    x: r.x + r.lado * 22 * r.s * k,
+    y: k < .4 ? r.y - sube * Math.sin(k / .4 * Math.PI * .5) : r.y - sube + (r.piso - (r.y - sube)) * ((k - .4) / .6) ** 2
+  };
+}
+
 class VistaMoneda extends VistaDisparo {
   cola = REBOTE;
   constructor(c, r) {
@@ -40,17 +51,41 @@ class VistaMoneda extends VistaDisparo {
   despues(dt, t) {
     let r = this.rebote;
     if (this.g.clear(), !r) return;
-    let k = Math.min(1, t / REBOTE),
-      x = r.x + r.lado * 22 * r.s * k,
-      sube = 26 * r.s,
-      y = k < .4 ? r.y - sube * Math.sin(k / .4 * Math.PI * .5) : r.y - sube + (r.piso - (r.y - sube)) * ((k - .4) / .6) ** 2;
-    dibujarMoneda(this.g, x, y, r.s, this.time * 10, k > .85 ? (1 - k) / .15 : 1);
+    let c = rebote(r, t);
+    dibujarMoneda(this.g, c.x, c.y, r.s, this.time * 10, c.k > .85 ? (1 - c.k) / .15 : 1);
   }
   alDisipar() {
     this.g.clear();
   }
   esconder() {
     this.g.clear();
+  }
+}
+
+// The same coin, alone: Gold Rush (Gigamax Meowth, gigamax.js) shows it on every rival it hits, like Pay Day does when it connects
+class MonedaRebote {
+  constructor(ctx, blanco, lanzador) {
+    let c = blanco.bodyScreenPoint,
+      s = blanco.depthScale || 1;
+    this.t = 0;
+    this.g = new Lienzo();
+    ctx.fx.world.addChild(this.g);
+    this.r = {
+      x: c.x, y: c.y, s,
+      piso: blanco.feetScreenPoint?.y ?? c.y + 20 * s,
+      lado: (lanzador?.pos?.x ?? 0) < (blanco.pos?.x ?? 0) ? -1 : 1
+    };
+    blanco.flashTint?.(ORO.brillo, .1);
+  }
+  update(dt) {
+    this.t += dt;
+    let c = rebote(this.r, this.t);
+    this.g.clear();
+    dibujarMoneda(this.g, c.x, c.y, this.r.s, this.t * 10, c.k > .85 ? (1 - c.k) / .15 : 1);
+    return this.t >= REBOTE;
+  }
+  destroy() {
+    this.g.destroy();
   }
 }
 
@@ -63,4 +98,4 @@ var d = {
     return ok && window.__PR_PASIVAS_COMBATE?.diaDePago?.(e, t), ok
   }
 };
-export { d as default };
+export { d as default, MonedaRebote };

@@ -1465,7 +1465,7 @@
     transformar: function (actor, rival, ctx) {
       if (!actor || !rival || !actor.transformarEn) return false;
       if (!actor.__formaAntesDeTransformar) actor.__formaAntesDeTransformar = forma(actor);
-      actor.__transformado = rival.__transformado || (rival.__mega && rival.data && rival.data.dex >= 7000 ? rival.__mega.key : rival.key);
+      actor.__transformado = rival.__transformado || (rival.data && rival.data.dex >= 9000 && rival.__gmax ? rival.__gmax.key : rival.__mega && rival.data && rival.data.dex >= 7000 ? rival.__mega.key : rival.key);
       actor.transformarEn(rival);
       // Dynamax only inflates the rival's sizeFactor: the base form is copied, not the giant.
       // (HP ×2 and ×0.25 speed live in the rival's __dinamax; they are not transferred.)
@@ -1776,6 +1776,8 @@
     // (cleared by tick). Shield Dust: that hit's extras do not land on it.
     alRecibirGolpe: function (ctx, atacante, defensor, golpe) {
       if (!defensor) return;
+      // Gigamax: the G-Max effect of the one hitting (gigamax.js)
+      if (window.__PR_GIGAMAX) window.__PR_GIGAMAX.alGolpear(ctx, atacante, defensor, golpe);
       defensor.__golpeado = true;
       // The one hitting: its own drops (Close Combat…) are not from a rival attack
       if (atacante) atacante.__golpeo = true;
@@ -2073,6 +2075,15 @@
       if (!actor) return;
       if (pas(actor) === "unburden") actor.__liviano = true;
       if (pas(actor) === "harvest" && objetos) objetos.__cosecha = COSECHA_S;
+    },
+    // Gigamax Replenish (gigamax.js): the berry it already ate comes back equipped. The same way as Harvest, it is saved
+    // as if it had not been eaten (if it is eaten again it is erased again; if not, it stays when the fight ends).
+    devolverBaya: function (ctx, actor) {
+      if (!actor || !actor.objetos || !actor.objetos.baya || !actor.objetos.bayaGastada) return false;
+      actor.objetos.bayaGastada = false;
+      guardarBaya(actor);
+      cartel(ctx, actor, "¡Recupera su baya!", "Berry recovered!", COLOR_CURA);
+      return true;
     },
     tick: function (ctx, actores, dt) {
       ultimoCtx = ctx || ultimoCtx;

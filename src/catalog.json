@@ -1121,7 +1121,7 @@
     },
     {
      "id": "pay-day",
-     "que": "Lanzas una moneda que golpea al primero que toca. Cada vez que lo usas, suma 1 de oro a la recompensa del combate.",
+     "que": "Lanzas una moneda que golpea al primero que toca. Cada vez que lo usas, añade 1 de oro a la recompensa del combate.",
      "cuando": "Utilízalo para ganar más oro."
     },
     {

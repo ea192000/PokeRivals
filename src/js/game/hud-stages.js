@@ -790,6 +790,7 @@ var T = d({
     decimal: `,`,
     estados: {
       quemadura: `QUE`,
+      gmax: `MAX`,
       veneno: `ENV`,
       venenoGrave: `TOX`,
       paralisis: `PAR`,
@@ -905,6 +906,7 @@ var T = d({
     decimal: `.`,
     estados: {
       quemadura: `BRN`,
+      gmax: `MAX`,
       veneno: `PSN`,
       venenoGrave: `TOX`,
       paralisis: `PAR`,
@@ -1703,6 +1705,9 @@ var Pt = {
     get quemadura() {
       return T().estados.quemadura
     },
+    get gmax() {
+      return T().estados.gmax
+    },
     get veneno() {
       return T().estados.veneno
     },
@@ -1725,6 +1730,8 @@ var Pt = {
   Ft = [`...XXX...`, `..XXXXX..`, `.XXXXXXX.`, `.X..X..X.`, `.X..X..X.`, `.XXXXXXX.`, `..XXXXX..`, `..X.X.X..`, `.........`],
   It = {
     quemadura: [`....X....`, `...XX....`, `...XXX...`, `..XXXX.X.`, `.XXXXXXX.`, `.XXX.XXX.`, `XXX...XXX`, `XXX...XXX`, `.XXXXXXX.`],
+    // G-Max: a star
+    gmax: [`....X....`, `....X....`, `...XXX...`, `XXXXXXXXX`, `.XXXXXXX.`, `..XXXXX..`, `..XX.XX..`, `.XX...XX.`, `.X.....X.`],
     veneno: Ft,
     venenoGrave: Ft,
     paralisis: [`....XXX..`, `...XXX...`, `..XXX....`, `.XXXXXXX.`, `....XXX..`, `...XXX...`, `..XXX....`, `.XX......`, `X........`],

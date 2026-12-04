@@ -1,5 +1,5 @@
 // Dynamax Band (item 134). On entering with it: ×3 size (animated growth) and HP ×2,
-// ×0.25 movement, no dodge/jump/switch, 30 s, once per battle (like the mega).
+// ×0.25 movement, no dodge/jump/switch, 45 s, once per battle (like the mega).
 // Damage attacks → the type's Max effect; status attacks → their effect + Protect-like
 // barrier while casting. Counter over the HP (Perish Song style).
 // At the end: glow + animated shrink back to normal size.
@@ -7,7 +7,7 @@
   "use strict";
 
   var ID = 134;
-  var DURA = 30;
+  var DURA = 45;
   var TAM = 3;
   var VEL = 0.25;
   var PS = 2;
@@ -38,6 +38,78 @@
     fairy: { clima: "niebla" }
   };
 
+  // Atlas cards (index.js, prAtlasItems): the official name of each Max move (es / en) and what it does here.
+  // Keep it in step with MAX_EFECTO above. Each card is [name, effect, when]; the line "applies when you cast…" is added by fichas().
+  var TIPOS_TXT = {
+    normal: ["Normal", "Normal"], fire: ["Fuego", "Fire"], water: ["Agua", "Water"], grass: ["Planta", "Grass"],
+    electric: ["Eléctrico", "Electric"], ice: ["Hielo", "Ice"], fighting: ["Lucha", "Fighting"],
+    poison: ["Veneno", "Poison"], ground: ["Tierra", "Ground"], flying: ["Volador", "Flying"],
+    psychic: ["Psíquico", "Psychic"], bug: ["Bicho", "Bug"], rock: ["Roca", "Rock"], ghost: ["Fantasma", "Ghost"],
+    dragon: ["Dragón", "Dragon"], dark: ["Siniestro", "Dark"], steel: ["Acero", "Steel"], fairy: ["Hada", "Fairy"]
+  };
+  var FICHAS = {
+    normal: [["Maxiataque", "Max Strike"],
+      ["Disminuyes 1 nivel la Velocidad de todos los rivales.", "Lowers the Speed of all the foes by 1 stage."],
+      ["Utilízalo para frenar a los rivales rápidos.", "Use it to slow down fast foes."]],
+    fire: [["Maxignición", "Max Flare"],
+      ["Sol durante 60 s.", "Harsh sunlight for 60 s."],
+      ["Utilízalo si tu equipo usa ataques de Fuego.", "Use it if your team uses Fire moves."]],
+    water: [["Maxichorro", "Max Geyser"],
+      ["Lluvia durante 60 s.", "Rain for 60 s."],
+      ["Utilízalo si tu equipo usa ataques de Agua.", "Use it if your team uses Water moves."]],
+    grass: [["Maxiflora", "Max Overgrowth"],
+      ["Hierba durante 60 s.", "Grass for 60 s."],
+      ["Utilízalo si tu equipo usa ataques de Planta.", "Use it if your team uses Grass moves."]],
+    electric: [["Maxitormenta", "Max Lightning"],
+      ["Electricidad durante 60 s.", "Electricity for 60 s."],
+      ["Utilízalo si tu equipo usa ataques Eléctricos.", "Use it if your team uses Electric moves."]],
+    ice: [["Maxihelada", "Max Hailstorm"],
+      ["Nieve durante 60 s.", "Snow for 60 s."],
+      ["Utilízalo si tu equipo es de tipo Hielo.", "Use it if your team is Ice."]],
+    fighting: [["Maxipuño", "Max Knuckle"],
+      ["Aumenta tu Ataque y el de tu aliado en 1 nivel.", "Raises your Attack and your ally's by 1 stage."],
+      ["Utilízalo para que tus golpes y los de tu aliado hagan más daño.", "Use it so your hits and your ally's deal more damage."]],
+    poison: [["Maxiácido", "Max Ooze"],
+      ["Aumenta tu Ataque Especial y el de tu aliado en 1 nivel.", "Raises your Special Attack and your ally's by 1 stage."],
+      ["Utilízalo si tus ataques son especiales.", "Use it if your moves are special."]],
+    ground: [["Maxitemblor", "Max Quake"],
+      ["Aumenta tu Defensa Especial y la de tu aliado en 1 nivel.", "Raises your Special Defense and your ally's by 1 stage."],
+      ["Utilízalo para aguantar mejor los ataques especiales.", "Use it to withstand special moves better."]],
+    flying: [["Maxiciclón", "Max Airstream"],
+      ["Aumenta tu Velocidad y la de tu aliado en 1 nivel.", "Raises your Speed and your ally's by 1 stage."],
+      ["Utilízalo para perseguir o huir.", "Use it to chase or flee."]],
+    psychic: [["Maxionda", "Max Mindstorm"],
+      ["Campo psíquico durante 60 s.", "Psychic field for 60 s."],
+      ["Utilízalo si tu equipo usa ataques Psíquicos.", "Use it if your team uses Psychic moves."]],
+    bug: [["Maxinsecto", "Max Flutterby"],
+      ["Disminuyes 1 nivel el Ataque Especial de todos los rivales.", "Lowers the Special Attack of all the foes by 1 stage."],
+      ["Utilízalo contra rivales que atacan con ataques especiales.", "Use it against foes that attack with special moves."]],
+    rock: [["Maxilito", "Max Rockfall"],
+      ["Tormenta de arena durante 60 s.", "Sandstorm for 60 s."],
+      ["Utilízalo si tu equipo es Roca, Tierra o Acero y el rival no.", "Use it if your team is Rock, Ground or Steel and the foe is not."]],
+    ghost: [["Maxiespectro", "Max Phantasm"],
+      ["Disminuyes 1 nivel la Defensa de todos los rivales.", "Lowers the Defense of all the foes by 1 stage."],
+      ["Utilízalo para que tus ataques físicos hagan más daño.", "Use it so your physical moves deal more damage."]],
+    dragon: [["Maxidraco", "Max Wyrmwind"],
+      ["Disminuyes 1 nivel el Ataque de todos los rivales.", "Lowers the Attack of all the foes by 1 stage."],
+      ["Utilízalo contra rivales que atacan con ataques físicos.", "Use it against foes that attack with physical moves."]],
+    dark: [["Maxisombra", "Max Darkness"],
+      ["Disminuyes 1 nivel la Defensa Especial de todos los rivales.", "Lowers the Special Defense of all the foes by 1 stage."],
+      ["Utilízalo para que tus ataques especiales hagan más daño.", "Use it so your special moves deal more damage."]],
+    steel: [["Maximetal", "Max Steelspike"],
+      ["Aumenta tu Defensa y la de tu aliado en 1 nivel.", "Raises your Defense and your ally's by 1 stage."],
+      ["Utilízalo para aguantar mejor los ataques físicos.", "Use it to withstand physical moves better."]],
+    fairy: [["Maxiestela", "Max Starfall"],
+      ["Niebla durante 60 s.", "Mist for 60 s."],
+      ["Utilízalo para impedir los estados negativos y los cambios de estadísticas.", "Use it to stop negative statuses and stat changes."]]
+  };
+  var FICHA_BARRERA = [["Maxibarrera", "Max Guard"],
+    ["Una barrera te protege de los golpes mientras lanzas el ataque. Se aplica al lanzar un ataque de estado durante el Dinamax.",
+      "A barrier protects you from hits while you cast the move. It applies when you cast a status move while Dynamaxed."],
+    ["Utilízalo para lanzar ataques de estado sin recibir daño.", "Use it to cast status moves without taking damage."]];
+
+  function enIngles() { return document.documentElement.lang === "en"; }
+
   function llevaBanda(actor) {
     var eq = actor && actor.objetos && actor.objetos.equipable;
     if (!eq) return false;
@@ -49,9 +121,13 @@
     return !!(actor && actor.__dinamax);
   }
 
+  // Gigamax forms that slide or float over the ground (Gengar, Lapras, Snorlax): no trembling when they walk
+  var SIN_TEMBLOR = { 9094: 1, 9131: 1, 9143: 1 };
+
   // Does not tremble if it flies, floats or is in the air / underground
   function pisaSuelo(actor) {
     if (!actor) return false;
+    if (actor.data && SIN_TEMBLOR[actor.data.dex]) return false;
     if (actor.estado === "aire" || actor.estado === "subsuelo") return false;
     if ((actor.tipos || []).indexOf("flying") >= 0) return false;
     if (actor.pasiva === "levitate") return false;
@@ -190,12 +266,17 @@
     C = window.__PR_CLIMA;
     if (C && C.ignoraObjetos && C.ignoraObjetos()) return false;
     actor.__dinamaxUsada = true;
+    // Gigamax (megas.js): if it has its form prepared it changes into it before the size is recorded
+    var MG = window.__PR_MEGA_COMBATE;
+    var formaBase = actor.__gmax && MG && MG.gigamaxEntrar ? MG.gigamaxEntrar(actor) : null;
     var ratio = actor.maxHp > 0 ? actor.hp / actor.maxHp : 1;
     var sizeAntes = actor.sizeFactor || 1;
     var maxHpAntes = actor.maxHp;
     var maxHpDina = Math.max(1, Math.round(maxHpAntes * PS));
     actor.__dinamax = {
       sizeAntes: sizeAntes,
+      // Size of the normal form (the one it goes back to); it differs from sizeAntes with a Gigamax form
+      sizeBase: formaBase ? formaBase.sizeFactor : sizeAntes,
       sizeMeta: sizeAntes * TAM,
       maxHpAntes: maxHpAntes,
       maxHpDina: maxHpDina,
@@ -212,7 +293,12 @@
     actor.maxHp = maxHpDina;
     actor.hp = Math.max(1, Math.min(actor.maxHp, Math.ceil(ratio * actor.maxHp)));
     if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
-    actor.__dinamaxAviso = {
+    // The notice uses the normal form's name (with the Gigamax the actor's name is already the form's)
+    var datosAviso = formaBase && formaBase.data ? formaBase.data : actor.data;
+    actor.__dinamaxAviso = formaBase ? {
+      es: "¡" + ((datosAviso && (datosAviso.nombreEs || datosAviso.nombre)) || "Pokémon") + " gigamaxizó!",
+      en: ((datosAviso && (datosAviso.nombre || datosAviso.nombreEs)) || "Pokémon") + " Gigantamaxed!"
+    } : {
       es: "¡" + ((actor.data && (actor.data.nombreEs || actor.data.nombre)) || "Pokémon") + " dinamaxizó!",
       en: ((actor.data && (actor.data.nombre || actor.data.nombreEs)) || "Pokémon") + " Dynamaxed!"
     };
@@ -235,7 +321,9 @@
     // Always relative to the stored Dynamax ceiling (not the live maxHp, in case something overwrote it)
     var techo = d.maxHpDina > 0 ? d.maxHpDina : (actor.maxHp > 0 ? actor.maxHp : 1);
     var ratio = Math.max(0, Math.min(1, actor.hp / techo));
-    if (d.sizeAntes != null) actor.sizeFactor = d.sizeAntes;
+    // Gigamax: back to the normal form first, then to its size
+    if (actor.__antesDeGigamax && window.__PR_MEGA_COMBATE && window.__PR_MEGA_COMBATE.gigamaxSalir) window.__PR_MEGA_COMBATE.gigamaxSalir(actor);
+    if (d.sizeAntes != null) actor.sizeFactor = d.sizeBase != null ? d.sizeBase : d.sizeAntes;
     actor.maxHp = d.maxHpAntes;
     actor.hp = Math.max(0, Math.min(actor.maxHp, Math.ceil(ratio * actor.maxHp)));
     if (actor.hp <= 0 && actor.faint) actor.faint();
@@ -274,6 +362,24 @@
     id: ID,
     lleva: llevaBanda,
     activo: activo,
+    // For the Gigamax effects (gigamax.js): the rivals and the ally on the field
+    rivales: rivalesEnCampo,
+    aliados: aliadosEnCampo,
+
+    // For the Atlas: one card per Max move (the 18 damage types + the barrier of the status moves), in the language of the page
+    fichas: function () {
+      var i = enIngles() ? 1 : 0;
+      var lista = Object.keys(FICHAS).map(function (tipo) {
+        var f = FICHAS[tipo];
+        var t = TIPOS_TXT[tipo][i];
+        var aplica = i
+          ? " It applies when you cast " + (/^[AEIOU]/.test(t) ? "an " : "a ") + t + "-type attack while Dynamaxed."
+          : " Se aplica al lanzar un ataque de tipo " + t + " durante el Dinamax.";
+        return { id: "max-" + tipo, tipo: tipo, nombre: f[0][i], que: f[1][i] + aplica, cuando: f[2][i] };
+      });
+      lista.push({ id: "max-guard", tipo: "normal", nombre: FICHA_BARRERA[0][i], que: FICHA_BARRERA[1][i], cuando: FICHA_BARRERA[2][i] });
+      return lista;
+    },
 
     alEntrar: function (actor, ctx) {
       entrar(actor, ctx);

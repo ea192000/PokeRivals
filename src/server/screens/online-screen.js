@@ -396,7 +396,7 @@
     "js/game/battle-scene.js", "js/game/curves.js", "js/rules/regions.js",
     "js/game/ai-profile.js", "js/effects/weather.js", "js/game/new-arenas-recipes.js",
     "server/logic/battle-passives.js", "server/data/passive-data.js", "server/data/move-data.js",
-    "server/logic/megas.js", "server/logic/dynamax.js", "server/data/new-arenas.js",
+    "server/logic/megas.js", "server/logic/dynamax.js", "server/logic/gigamax.js", "server/data/new-arenas.js",
     "js/effects/shot-burst.js", "js/effects/spin-in-place.js",
   ];
   var huellaPromesa = null;

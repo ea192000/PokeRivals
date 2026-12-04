@@ -197,12 +197,12 @@ var Re = class {
 
 function K(e) {
   let t = [];
-  return e.isBurned && t.push(`quemadura`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t
+  return e.isBurned && t.push(`quemadura`), e.isGmax && t.push(`gmax`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t
 }
 
 // Same key as the portrait (prMK): the fogged token (seguimiento-*.js) compares against this one
 function prKeyHud(e) {
-  return e && (e.__transformado || (e.data?.dex >= 7e3 && e.__mega?.key) || e.__spriteMissing || e.key)
+  return e && (e.__transformado || (e.data?.dex >= 7e3 && (e.data.dex >= 9e3 ? e.__gmax?.key : e.__mega?.key)) || e.__spriteMissing || e.key)
 }
 
 // V: who owns each role from my point of view (NETWORK BATTLE). By default, the usual ids.

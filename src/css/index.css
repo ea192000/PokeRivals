@@ -524,6 +524,11 @@
   --estado: var(--t-fire)
 }
 
+.estado[data-estado=gmax] {
+  --estado: #d23cff;
+  color: var(--claro)
+}
+
 .estado[data-estado=veneno],
 .estado[data-estado=venenoGrave] {
   --estado: var(--t-poison);
@@ -3953,6 +3958,16 @@ button {
   color: #11131b
 }
 
+.escenario .chip-filtro.filtro-especial {
+  background: color-mix(in srgb, #d23cff 30%, var(--fondo));
+  color: var(--claro)
+}
+
+.escenario .chip-filtro.filtro-especial.sel {
+  background: #d23cff;
+  color: #11131b
+}
+
 .atlas .detalle-atlas {
   overflow: hidden;
   gap: 8px
@@ -4258,6 +4273,11 @@ button {
 
 .marca-hito.marca-mega-mini {
   background: #ff3b30;
+  color: #11131b
+}
+
+.marca-hito.marca-gigamax-mini {
+  background: #d23cff;
   color: #11131b
 }
 

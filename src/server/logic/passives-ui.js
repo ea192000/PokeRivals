@@ -221,7 +221,7 @@
 
   function dex(nro) {
     if (!P()) return null;
-    var id = nro >= 7000 ? P().deMega(nro) : P().deEspecie(nro)[0];
+    var id = nro >= 9000 ? P().deEspecie(nro - 9000)[0] : nro >= 7000 ? P().deMega(nro) : P().deEspecie(nro)[0];
     if (!id) return null;
     var nom = P().nombre(id);
     return el("div", "seccion-dex pr-hab-dex", null,

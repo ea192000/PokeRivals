@@ -39,7 +39,7 @@ friends.
 | Where it runs | Online, on the author's server | On your computer, offline |
 | Accounts and saves | Online accounts | Local profiles, saved on your computer |
 | Playing with others | Online | Local multiplayer on one computer, and network battles over a local network |
-| Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax and Terastallization, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
+| Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, Gigantamax forms, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax and Terastallization, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
 | Market, rankings, matchmaking | Shared with other players | None: everything is local |
 
 ### What this version changes
@@ -85,7 +85,8 @@ the Kanto Pokémon and their families:
 - **The 151 Kanto Pokémon**, plus the Pokémon that are part of their evolution
   lines even though they come from later generations: the **baby Pokémon** (10),
   the **new evolutions** of Kanto Pokémon (27) and the **regional forms** of
-  Kanto Pokémon (37), plus the **Mega Evolutions** (23). MissingNo. is a special
+  Kanto Pokémon (37), plus the **Mega Evolutions** (23) and the **Gigantamax
+  forms** (12). MissingNo. is a special
   extra. A Pokémon that is not part of a Kanto family is not in the game.
 - **Passives (abilities).** Every Pokémon has up to three passives, and some are
   hidden. There are 144, and each one has its own effect in battle.
@@ -119,12 +120,13 @@ the Kanto Pokémon and their families:
 |---|---|
 | Pokémon species | 225 (151 from Kanto, 27 new evolutions, 10 baby Pokémon, 37 regional forms), plus MissingNo. |
 | Mega Evolutions | 23 |
-| Pokédex entries | 248 |
+| Gigantamax forms | 12 |
+| Pokédex entries | 260 |
 | Moves | 361 |
 | Abilities | 144, each with its own effect |
 | Types | 18 |
 | Items | 115: 26 berries, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
-| Missions and achievements | 60 missions and 40 achievements |
+| Missions and achievements | 61 missions and 41 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
 
@@ -140,6 +142,10 @@ things; they are not counted as items above.
   story and the tournaments; in local multiplayer and network battles the ally
   or rival can be another player.
 - **Mega Evolution, Dynamax and Terastallization**, each with its own items.
+  Twelve Pokémon (Venusaur, Charizard, Blastoise, Butterfree, Pikachu, Meowth,
+  Machamp, Gengar, Kingler, Lapras, Eevee and Snorlax) take their
+  **Gigantamax form** when they Dynamax with the Dynamax Band, and add a G-Max
+  effect to the usual Max one when they hit with an attack of their G-Max type.
 - **Held items, berries and abilities.** Each species has up to three abilities,
   and some abilities are hidden.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
@@ -148,7 +154,8 @@ things; they are not counted as items above.
   (except in Training), Pokémon that fainted are removed from the collection and
   the teams.
 - **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught. Its
-  **Atlas** lists every move and ability in the game, with filters, details and
+  **Atlas** lists every move and ability in the game, plus the Gigantamax
+  effects and the Dynamax Max moves, with filters, details and
   which Pokémon you have seen learn them; it can be searched by name or by
   Pokémon number.
 - **Safari zone**, the **market**, the **laboratory** (trades, a day-care with
@@ -359,6 +366,11 @@ send them.
   Blastoise, Mega Beedrill, Mega Pidgeot, Mega Pinsir, Mega Gyarados and Mega
   Mewtwo X. Mega Slowbro has most of its own sheets, but not hurt, sleep or
   shoot.
+- **Gigantamax forms** (from PokéSurvivor). Venusaur and Butterfree have walking,
+  idle, attack, shoot, charge and hurt. The other ten (Charizard, Blastoise,
+  Pikachu, Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and Snorlax) only have
+  walking and idle; every other action uses those. Their cries come from
+  PokéAPI.
 
 A few shinies are recolors made for this version. An official shiny sheet
 would replace them: Galarian Meowth and Mega Scizor.
@@ -370,11 +382,9 @@ more content, so if you make them, or you know someone who does, please let us
 know (an issue or a pull request is fine). The same format and license as above
 apply.
 
-- **Gigantamax forms** of Kanto-line Pokémon: Venusaur, Charizard, Blastoise,
-  Butterfree, Pikachu, Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and
-  Snorlax. When last checked (December 2026), SpriteCollab only had portraits
-  for them. PokéSurvivor has walking and idle sheets, but only a few have more
-  than that, so none is complete.
+- **Complete sheets for the Gigantamax forms** (all but Venusaur and Butterfree
+  only have walking and idle). When last checked (December 2026), SpriteCollab
+  only had portraits for them.
 - **Toedscool and Toedscruel.** Toedscool has a partial sheet (it lacks Attack,
   Hurt, Hop and Charge) and Toedscruel only has walking and idle.
 - **Newer forms of Pokémon we already have** (new evolutions or Megas), if the

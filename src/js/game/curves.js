@@ -1348,6 +1348,9 @@ var zn = class {
   Bn = class extends Dn {
     burnTime = -1;
     burnPending = 0;
+    // G-Max damage over time (Vine Lash / Wildfire / Cannonade): like the burn but its own status, shown as MAX
+    gmaxTime = -1;
+    gmaxPending = 0;
     poisonTime = -1;
     poisonPending = 0;
     poisonGrave = !1;
@@ -1392,6 +1395,9 @@ var zn = class {
     get isBurned() {
       return this.burnTime >= 0
     }
+    get isGmax() {
+      return this.gmaxTime >= 0
+    }
     get isBadlyPoisoned() {
       return this.poisonTime >= 0 && this.poisonGrave
     }
@@ -1432,6 +1438,11 @@ var zn = class {
       if (this.fainted || this.retired) return !1;
       let t = this.burnTime < 0;
       return this.burnTime = Math.max(0, v.duracion - e), t && (this.burnPending = 0), this.drawBars(), t
+    }
+    gmaxMarcar(e = v.duracion) {
+      if (this.fainted || this.retired) return !1;
+      let t = this.gmaxTime < 0;
+      return this.gmaxTime = Math.max(0, v.duracion - e), t && (this.gmaxPending = 0), this.drawBars(), t
     }
     freeze(e = n.duracion) {
       return this.fainted || this.retired || this.freezeLeft > 0 ? !1 : (this.freezeLeft = Math.max(0, e), this.meltedByFire = !1, this.drawBars(), this.freezeLeft > 0)
@@ -1495,6 +1506,9 @@ var zn = class {
         case `quemadura`:
           this.burnTime = -1, this.burnPending = 0;
           break;
+        case `gmax`:
+          this.gmaxTime = -1, this.gmaxPending = 0;
+          break;
         case `veneno`:
           this.poisonTime = -1, this.poisonPending = 0, this.poisonGrave = !1, this.toxicTicks = 0;
           break;
@@ -1521,6 +1535,10 @@ var zn = class {
     takeBurnPinches() {
       let e = this.burnPending;
       return this.burnPending = 0, e
+    }
+    takeGmaxPinches() {
+      let e = this.gmaxPending;
+      return this.gmaxPending = 0, e
     }
     estadosCongelables() {
       return {
@@ -1584,11 +1602,16 @@ var zn = class {
       let t = this.burnTime;
       this.burnTime += e, this.burnPending += he(t, this.burnTime), this.burnTime >= v.duracion && (this.burnTime = -1, this.drawBars())
     }
+    tickGmax(e) {
+      if (this.gmaxTime < 0 || this.fainted) return;
+      let t = this.gmaxTime;
+      this.gmaxTime += e, this.gmaxPending += he(t, this.gmaxTime), this.gmaxTime >= v.duracion && (this.gmaxTime = -1, this.drawBars())
+    }
     agrietarHielo() {
       this.freezeLeft > 0 && (this.freezeLeft = Math.max(0, this.freezeLeft - n.grietaPorGolpe), this.retornos.terminar(`congelar`, this.clock + this.freezeLeft))
     }
     limpiarAlterados() {
-      this.burnTime = -1, this.burnPending = 0, this.poisonTime = -1, this.poisonPending = 0, this.poisonGrave = !1, this.toxicTicks = 0, this.tauntLeft = 0, this.freezeLeft = 0, this.meltedByFire = !1, this.paraTime = -1, this.confuseTime = -1, this.sleepLeft = 0, this.raizLeft = 0, this.stages.clear(), this.menores.limpiar()
+      this.burnTime = -1, this.burnPending = 0, this.gmaxTime = -1, this.gmaxPending = 0, this.poisonTime = -1, this.poisonPending = 0, this.poisonGrave = !1, this.toxicTicks = 0, this.tauntLeft = 0, this.freezeLeft = 0, this.meltedByFire = !1, this.paraTime = -1, this.confuseTime = -1, this.sleepLeft = 0, this.raizLeft = 0, this.stages.clear(), this.menores.limpiar()
     }
     restaurarAlterados(e) {
       e.quemadura && (this.burnTime = e.quemadura.transcurrido), e.veneno && (this.poisonTime = e.veneno.transcurrido, this.poisonGrave = e.veneno.grave, this.toxicTicks = e.veneno.pinchazos), e.paralisis && (this.paraTime = e.paralisis.transcurrido), this.freezeLeft = e.congelado?.restante ?? 0
@@ -1603,7 +1626,7 @@ var zn = class {
       this.sleepLeft > 0 && (this.sleepLeft = Math.max(1e-6, this.sleepLeft - e), this.sleepLeft <= 1e-6 && this.wake())
     }
     tickAlterados(e) {
-      this.tickBurn(e), this.tickPoison(e), this.tickTaunt(e), this.tickParalysis(e), this.tickConfusion(e), this.tickStages(e), this.raizLeft > 0 && (this.raizLeft = Math.max(0, this.raizLeft - e));
+      this.tickBurn(e), this.tickGmax(e), this.tickPoison(e), this.tickTaunt(e), this.tickParalysis(e), this.tickConfusion(e), this.tickStages(e), this.raizLeft > 0 && (this.raizLeft = Math.max(0, this.raizLeft - e));
       let PRamor = this.menores.enamorado;
       this.menores.tick(e), PRamor !== this.menores.enamorado && this.drawBars()
     }
@@ -3060,7 +3083,9 @@ typeof window < `u` && (window.__PR_QUITAR_PANTALLAS = prQuitarPantallas, window
   quemar: Ri,
   envenenar: Bi,
   paralizar: Ki,
-  dormir: Xi
+  dormir: Xi,
+  confundir: qi,
+  gmax: prGmaxMarcar
 }, window.__PR_ESTALLIDO = dibujarEstallido);
 
 function vi(e) {
@@ -3580,6 +3605,44 @@ function Ri(e, t) {
     cual: `quemadura`,
     nuevo: !0
   }), PRtras(e, t, `quemadura`)), !0)
+}
+
+// G-Max damage over time (gigamax.js): same damage and duration as the burn, its own status (MAX).
+// n = type that is immune to it (the one of the G-Max move).
+function prGmaxDano(e, t) {
+  if (!e.isAlive) return;
+  let n = e.takeGmaxPinches();
+  for (let r = 0; r < n; r++) {
+    let n = e.takeStatusDamage(Ee(e.maxHp));
+    n > 0 && t?.(n)
+  }
+}
+var prGmaxFx = class {
+  ctx;
+  target;
+  constructor(e, t) {
+    this.ctx = e, this.target = t
+  }
+  update() {
+    let e = this.target;
+    return !e.isAlive || (prGmaxDano(e, t => V(this.ctx, {
+      tipo: `dano-de-estado`,
+      a: e,
+      cual: `quemadura`,
+      dano: t,
+      n: 0
+    })), !e.isGmax || !e.isAlive)
+  }
+  destroy() {}
+};
+
+function prGmaxMarcar(e, t, n) {
+  return !t.isAlive || (t.tipos || []).includes(n) || K(t) || PRbloq(e, t, `quemadura`) ? !1 : (t.gmaxMarcar(v.duracion) && (H(e).add(new prGmaxFx(e, t)), V(e, {
+    tipo: `estado`,
+    a: t,
+    cual: `gmax`,
+    nuevo: !0
+  })), !0)
 }
 
 function zi(e, t, r) {

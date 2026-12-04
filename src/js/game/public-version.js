@@ -15,7 +15,7 @@ var r, i = () => r ??= {
   "arena/foreground.png": `f4839de7`,
   "css/startup.css": `84c311d4`,
   "js/startup.js": `c53d8fee`,
-  "catalog.json": `808a954e`,
+  "catalog.json": `733a0764`,
   "trainers/agatha.json": `cc112ac2`,
   "trainers/agatha.png": `b1325671`,
   "trainers/azul.json": `8d9e73b4`,
@@ -556,9 +556,21 @@ var r, i = () => r ??= {
   "sprites/7150": `4b314b38`,
   "sprites/2052": `2f53f36c`,
   "sprites/0865": `8a19a482`,
-  "sprites/manifest.json": `9f1ec17b`,
+  "sprites/9003": `b9b250aa`,
+  "sprites/9006": `e662ac55`,
+  "sprites/9009": `431a726a`,
+  "sprites/9012": `41d5426d`,
+  "sprites/9025": `713edc4c`,
+  "sprites/9052": `df8b92a4`,
+  "sprites/9068": `90dfaa6e`,
+  "sprites/9094": `fa74aa69`,
+  "sprites/9099": `f945041d`,
+  "sprites/9131": `6bcdf903`,
+  "sprites/9133": `ef335535`,
+  "sprites/9143": `5109a0a1`,
+  "sprites/manifest.json": `4ca7378a`,
   "sprites/0866": `46cd561b`,
-  "sprites/pokemon": `ca607d68`
+  "sprites/pokemon": `c5a07e38`
 };
 
 function a(e, r = i()) {

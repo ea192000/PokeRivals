@@ -16,9 +16,11 @@
     462, 463, 464, 465, 466, 467, 470, 471, 474, 700, 863, 865, 866, 900, 979];
   var FORMAS_REGIONALES = 37;
   var MEGAS = 23;
-  // What the Pokédex counts: Kanto + new evolutions + babies + forms + megas (248).
+  // The 12 Gigamax forms (9003, 9006... = 9000 + Kanto number) also count in the Pokédex.
+  var GIGAMAX = 12;
+  // What the Pokédex counts: Kanto + new evolutions + babies + forms + megas + Gigamax (260).
   // MissingNo. is not in the Pokédex (Nov 20).
-  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + MEGAS;
+  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + MEGAS + GIGAMAX;
 
   var TIPOS = [
     ["normal", "NORMAL", "NORMAL"], ["fire", "FUEGO", "FIRE"], ["water", "AGUA", "WATER"],
@@ -94,6 +96,9 @@
     m("mega1", "mision", "megas", 1, 500, 0,
       ["MEGA EVOLUCIONA A UN POKÉMON", "Equípale su megapiedra y entra al campo."],
       ["MEGA EVOLVE A POKÉMON", "Give it its Mega Stone and send it out."]),
+    m("giga1", "mision", "gigamax", 1, 500, 0,
+      ["GIGAMAXIZA A UN POKÉMON", "Uno de los " + GIGAMAX + " con forma Gigamax: equípale la Banda Dinamax y entra al campo."],
+      ["GIGANTAMAX A POKÉMON", "One of the " + GIGAMAX + " with a Gigantamax form: give it the Dynamax Band and send it out."]),
     m("crianza1", "mision", "crianzas", 1, 0, 5,
       ["CRÍA UN POKÉMON", "Haz eclosionar un huevo en el centro de crianza del LABORATORIO."],
       ["BREED A POKÉMON", "Hatch an egg at the LABORATORY's day care."]),
@@ -187,6 +192,9 @@
     m("megas", "logro", "megas", MEGAS, 5000, 0,
       ["TODAS LAS MEGAEVOLUCIONES", "Mega evoluciona a los " + MEGAS + " en combate."],
       ["ALL MEGA EVOLUTIONS", "Mega Evolve all " + MEGAS + " in battle."], "oro"),
+    m("gigamax", "logro", "gigamax", GIGAMAX, 2500, 0,
+      ["TODOS LOS GIGAMAX", "Gigamaxiza a los " + GIGAMAX + " en combate."],
+      ["ALL GIGANTAMAX FORMS", "Gigantamax all " + GIGAMAX + " in battle."], "oro"),
     m("evolucionesNuevas", "logro", "evolucionesNuevas", EVOLUCIONES_NUEVAS.length, 0, 10,
       ["TODAS LAS EVOLUCIONES NUEVAS", "Las " + EVOLUCIONES_NUEVAS.length + " evoluciones de Pokémon de Kanto de otras regiones."],
       ["ALL NEW EVOLUTIONS", "All " + EVOLUCIONES_NUEVAS.length + " evolutions of Kanto Pokémon from other regions."], "oro"),

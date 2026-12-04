@@ -42,6 +42,15 @@
     return dex === base;
   }
 
+  // Gigamax: Kanto number -> key of its Gigantamax form (sprites 9000 + number). A Pokémon with the
+  // Dynamax Band (dynamax.js, item 134) takes that form while the Dynamax lasts.
+  var BANDA_DINAMAX = 134;
+  var GIGAMAX = {
+    3: "venusaur-gmax", 6: "charizard-gmax", 9: "blastoise-gmax", 12: "butterfree-gmax",
+    25: "pikachu-gmax", 52: "meowth-gmax", 68: "machamp-gmax", 94: "gengar-gmax",
+    99: "kingler-gmax", 131: "lapras-gmax", 133: "eevee-gmax", 143: "snorlax-gmax"
+  };
+
   // MissingNo. (dex 1000) only. The TYPE comes from the party slot: 1/4 Ghost, 2/5 Flying, 3/6 Rock.
   // The SPRITE is a random Unown (def.unown, decided by the server; if it is missing, one is rolled here):
   // ? = the default sheets (missingno, folder 1000), the others missingno-a ... missingno-z and
@@ -91,6 +100,24 @@
       await aplicarMissingNo(roster, actor, def);
       // Battle passive (pasivas-combate.js): the team's or a random one
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alCrear(actor, def, esTuyo);
+      // Dynamax Band on a Pokémon with a Gigamax form: it is prepared like a mega and used when it Dynamaxes
+      var gk = def && def.equipable === BANDA_DINAMAX && actor.data ? GIGAMAX[actor.data.dex] : null;
+      if (gk) {
+        try {
+          var gdex = 9000 + actor.data.dex;
+          var gShiny = !!(def.shiny && !(window.__PR_SHINY_OCULTO && window.__PR_SHINY_OCULTO.has(gdex)));
+          var gmax = await roster.crearActor(gk, def.movimientos, def.nivel, gShiny);
+          await roster.pedirHojas(gmax, Object.keys((gmax.data && gmax.data.animaciones) || {}));
+          gmax.guardarEnBanco();
+          if (gmax.container) gmax.container.visible = false;
+          actor.__gmax = gmax;
+          actor.__gmaxTuyo = !!esTuyo;
+          actor.__gmaxShiny = !!def.shiny;
+        } catch (e) {
+          console.warn("[gigamax] no se pudo preparar", gk, e);
+        }
+        return;
+      }
       var p = PIEDRAS[def && def.equipable];
       if (!p || !actor.data || !esBase(actor.data.dex, p.base)) return;
       try {
@@ -147,6 +174,36 @@
         import("/js/game/mega-evolution.js").then(function (m) { m.avisar(ctx, a, texto); })
           .catch(function (e) { console.warn("[megas] aviso", e); });
       });
+    },
+
+    // Called by dynamax.js when the Dynamax starts: if the Pokémon has a prepared Gigamax form it changes into it
+    // (looks only: name, stats and types stay) and it is registered in the Pokédex the first time (the player's).
+    // Returns the previous form, or null if there is no Gigamax.
+    gigamaxEntrar: function (actor) {
+      var gmax = actor && actor.__gmax;
+      if (!gmax || actor.__antesDeGigamax || !actor.transformarEn) return null;
+      var antes = forma(actor);
+      actor.__antesDeGigamax = antes;
+      actor.transformarEn(gmax);
+      // Like the mega: name and Pokédex number of the form (cry, HUD name and portrait). Stats and types stay the same:
+      // the extra life comes from the Dynamax
+      var d = gmax.data || {};
+      actor.data = Object.assign({}, actor.data, { nombre: d.nombre, nombreEs: d.nombreEs, dex: d.dex });
+      if (actor.__gmaxTuyo && window.__PR_MEGAS && gmax.data) window.__PR_MEGAS.registrar(gmax.data.dex, actor.__gmaxShiny);
+      return antes;
+    },
+
+    // Back to the normal form when the Dynamax ends (or on leaving the field / fainting)
+    gigamaxSalir: function (actor) {
+      var antes = actor && actor.__antesDeGigamax;
+      if (!antes) return;
+      actor.__antesDeGigamax = null;
+      // Keep the live moves (cooldowns, resources), not the ones from when the Dynamax started
+      antes.moves = actor.moves;
+      actor.transformarEn(antes);
+      actor.data = antes.data;
+      actor.stats = antes.stats;
+      actor.tipos = antes.tipos;
     },
 
     alSalir: function (actor) {

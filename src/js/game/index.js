@@ -888,6 +888,14 @@ var ki = Object.keys(Gt),
   Ai = ki.filter(e => !Gt[e]?.apoyo);
 
 function ji(e, t, n) {
+  // Gigamax: the same move set as its normal form (its manifest HP are doubled only for the Pokédex)
+  e.endsWith(`-gmax`) && (e = e.slice(0, -5), t = t?.stats ? {
+    ...t,
+    stats: {
+      ...t.stats,
+      ps: t.stats.ps / 2
+    }
+  } : t);
   let r = en[e];
   return r ? r.map(e => ({
     id: e,
@@ -1140,7 +1148,7 @@ var Ni = 0,
     dibujarBarras() {
       let e = this.shownHp / this.maxHp,
         t = this.poisonWasGrave,
-        n = `${+!!this.vidaConAlarma}|${Math.round(e*60)}|${Math.round(this.energia*20)}|${+!!this.isBurned}|${this.isPoisoned?t?2:1:0}|${+!!this.isFrozen}|${+!!this.isParalyzed}|${+!!this.isConfused}|${+!!this.isAsleep}|${+!!this.isTaunted}|${+!!this.menores?.enamorado}|${this.stageCount}|${+!!this.__calculoPendiente}`;
+        n = `${+!!this.vidaConAlarma}|${Math.round(e*60)}|${Math.round(this.energia*20)}|${+!!this.isBurned}|${+!!this.isGmax}|${this.isPoisoned?t?2:1:0}|${+!!this.isFrozen}|${+!!this.isParalyzed}|${+!!this.isConfused}|${+!!this.isAsleep}|${+!!this.isTaunted}|${+!!this.menores?.enamorado}|${this.stageCount}|${+!!this.__calculoPendiente}`;
       if (n === this.barsKey) return;
       this.barsKey = n;
       let r = this.bars;
@@ -1149,7 +1157,7 @@ var Ni = 0,
         alpha: .7
       });
       let i = wr[Cr(e, this.vidaConAlarma)];
-      r.rect(-15, this.barTop, Math.max(0, Math.round(Li * e)), 3).fill(i), r.rect(-15, this.barTop + 3, Math.max(0, Math.round(Li * this.energia)), 1).fill(8255999), [this.isBurned && Ri, this.isPoisoned && Ui, this.isFrozen && zi, this.isParalyzed && Bi, this.isConfused && Hi, this.isAsleep && qi, this.isTaunted && Gi, this.menores?.enamorado && PiRosa, this.stageCount > 0 && Vi, this.__calculoPendiente && CiGris].filter(e => typeof e == `number`).forEach((e, n) => {
+      r.rect(-15, this.barTop, Math.max(0, Math.round(Li * e)), 3).fill(i), r.rect(-15, this.barTop + 3, Math.max(0, Math.round(Li * this.energia)), 1).fill(8255999), [this.isBurned && Ri, this.isGmax && 14100991, this.isPoisoned && Ui, this.isFrozen && zi, this.isParalyzed && Bi, this.isConfused && Hi, this.isAsleep && qi, this.isTaunted && Gi, this.menores?.enamorado && PiRosa, this.stageCount > 0 && Vi, this.__calculoPendiente && CiGris].filter(e => typeof e == `number`).forEach((e, n) => {
         let i = -21 - n * 5;
         r.rect(i, this.barTop - 1, 4, 4).fill(e);
         let a = e === Ui && t ? Wi : e === Gi ? Ki : e === PiRosa ? PiRosaClaro : -1;
@@ -10017,7 +10025,7 @@ var W = y({
       },
       mega: {
         titulo: `EXCLUSIVOS`,
-        nota: `Objetos especiales: se equipan en el lugar del equipable. Las megapiedras mega evolucionan la primera vez que entra al campo. La Banda Dinamax dinamaxiza 30 s. El Teralito Astral y el Orbe Terastal potencian un tipo.`
+        nota: `Objetos especiales: se equipan en el lugar del equipable. Las megapiedras mega evolucionan la primera vez que entra al campo. La Banda Dinamax dinamaxiza 45 s. El Teralito Astral y el Orbe Terastal potencian un tipo.`
       }
     },
     bloqueado: `Todavía no se vende: gana la medalla que lo abre.`,
@@ -10117,7 +10125,7 @@ var W = y({
       },
       mega: {
         titulo: `EXCLUSIVE`,
-        nota: `Special items, held in the item slot. Mega Stones Mega Evolve the first time it enters the field. The Dynamax Band Dynamaxes for 30 s. The Astral Tera Shard and the Tera Orb power up one type.`
+        nota: `Special items, held in the item slot. Mega Stones Mega Evolve the first time it enters the field. The Dynamax Band Dynamaxes for 45 s. The Astral Tera Shard and the Tera Orb power up one type.`
       }
     },
     bloqueado: `Not sold yet: earn the badge that unlocks it.`,
@@ -10219,7 +10227,7 @@ var W = y({
       punoSuerte: `Solo para Chansey: sus golpes tienen un 50% de probabilidad de ser críticos.`,
       polvoVeloz: e => `Solo para Ditto sin transformar: aumenta un ${eg(e)} la Velocidad.`,
       polvoMetal: `Solo para Ditto sin transformar: duplica su Defensa.`,
-      dinamax: `Dinamaxiza durante 30 s la primera vez que entra al campo: triplica su tamaño y duplica su vida, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los ataques de daño aplican el efecto Max de su tipo; los de estado levantan una barrera que bloquea golpes. Una vez por combate.`,
+      dinamax: `Dinamaxiza durante 45 s la primera vez que entra al campo: triplica su tamaño y duplica su vida, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los ataques de daño aplican el efecto Max de su tipo; los de estado levantan una barrera que bloquea golpes. Si su especie tiene forma Gigamax, la toma y suma su efecto G-Max. Una vez por combate.`,
       teraNatural: `Potencia su primer tipo: sus ataques de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
       teraAstral: `Potencia su segundo tipo (si es monotipo, uno según sus ataques): sus ataques de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
       piedra: `Hace evolucionar a los Pokémon que evolucionan con ella. Se usa una vez.`,
@@ -10262,7 +10270,7 @@ var W = y({
       punoSuerte: `Only for Chansey: its hits have a 50% chance to be critical.`,
       polvoVeloz: e => `Only for Ditto while not transformed: raises its Speed by ${tg(e)}.`,
       polvoMetal: `Only for Ditto while not transformed: doubles its Defense.`,
-      dinamax: `Dynamaxes for 30 s the first time it enters the field: triples its size and doubles its HP, moves very slowly and cannot dodge, jump or switch. Damaging moves apply that type's Max effect; status moves raise a barrier that blocks hits. Once per battle.`,
+      dinamax: `Dynamaxes for 45 s the first time it enters the field: triples its size and doubles its HP, moves very slowly and cannot dodge, jump or switch. Damaging moves apply that type's Max effect; status moves raise a barrier that blocks hits. If its species has a Gigantamax form, it takes it and adds its G-Max effect. Once per battle.`,
       teraNatural: `Powers up its first type: its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
       teraAstral: `Powers up its second type (if single-typed, one based on its moves): its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
       piedra: `Evolves the Pokémon that evolve with it. Used once.`,
@@ -12200,6 +12208,7 @@ var nv = {
     hisui: `HISUI`,
     paldea: `PALDEA`,
     mega: `MEGA`,
+    gigamax: `GIGA`,
     ninguno: `Ningún Pokémon con ese nombre o número`,
     todos: `TODOS`,
     especiales: `ESPECIALES`,
@@ -12222,6 +12231,7 @@ var nv = {
     ninguno: `Ningún ataque o habilidad con ese filtro`,
     todos: `TODOS`,
     habilidad: `HABILIDAD`,
+    especial: `ESPECIAL`,
     buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
     buscarEtiqueta: `buscar en el atlas`,
     soloMirar: [`ATAQUES Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
@@ -12229,6 +12239,8 @@ var nv = {
     nivel: e => `Nv. ${e}`,
     sinNivel: `—`,
     habilidadTag: `HABILIDAD`,
+    gigamaxTag: `GIGAMAX`,
+    dinamaxTag: `DINAMAX`,
     tipo: `TIPO`
   },
   principal: {
@@ -12394,6 +12406,7 @@ var K = y(nv, {
       hisui: `HISUI`,
       paldea: `PALDEA`,
       mega: `MEGA`,
+      gigamax: `GIGA`,
       ninguno: `No Pokémon with that name or number`,
       todos: `ALL`,
       especiales: `SPECIALS`,
@@ -12416,6 +12429,7 @@ var K = y(nv, {
       ninguno: `No move or ability matches that filter`,
       todos: `ALL`,
       habilidad: `ABILITY`,
+      especial: `SPECIAL`,
       buscar: `SEARCH BY NAME OR POKÉMON NO.`,
       buscarEtiqueta: `search the atlas`,
       soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
@@ -12423,6 +12437,8 @@ var K = y(nv, {
       nivel: e => `Lv. ${e}`,
       sinNivel: `—`,
       habilidadTag: `ABILITY`,
+      gigamaxTag: `GIGANTAMAX`,
+      dinamaxTag: `DYNAMAX`,
       tipo: `TYPE`
     },
     principal: {
@@ -18409,6 +18425,8 @@ var MC = class {
     }
     let PRmin = PRminEscala[e.dataset.key ?? ``];
     PRmin && (i = Math.max(i, PRmin));
+    let PRminD = e.dataset.entra && PRminEscalaDex[e.dataset.key ?? ``];
+    PRminD && (i = Math.max(i, PRminD));
     let a = e => `${e*i}px`;
     e.style.width = a(n.frameAncho), e.style.height = a(n.frameAlto), e.style.marginBottom = `-${a(r)}`, e.style.backgroundImage = `url("${t.url}")`, e.style.backgroundSize = `${a(n.frameAncho*n.frames)} ${a(n.frameAlto*n.filas)}`;
     let o = this.vivos.get(e) ?? {
@@ -18461,6 +18479,15 @@ var PRcont = new Map,
   // Galarian Slowbro rests on its feet, not on the Shellder's tail.
   PRpiesDex = {
     "slowbro-galar": 7
+  },
+  // Minimum scale only in the Pokédex detail showcase (not in the grid)
+  PRminEscalaDex = {
+    "lapras-gmax": 3,
+    "charizard-gmax": 3,
+    "blastoise-gmax": 3,
+    "butterfree-gmax": 3,
+    "weezing-galar": 3,
+    "victreebel-mega": 3
   };
 
 function PRcontenido(t, n, r) {
@@ -23378,7 +23405,7 @@ function prDexCompleta(e) {
 
 function prTotalDex() {
   let M = window.__PR_MISIONES?.especies ?? {};
-  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + 23
+  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + 23 + 12
 }
 
 // Who each species evolves from (also the forms: Galarian Farfetch'd → Sirfetch'd)
@@ -23401,6 +23428,10 @@ function prPadre(d) {
 // regional forms that do not evolve from anyone. Kanto: the usual (et)
 function prOrigenExtra(d, nom) {
   let en = document.documentElement.lang === `en`;
+  if (d >= 9e3) {
+    let base = nom(d - 9e3);
+    return en ? `Gigantamaxes from ${base} with the Dynamax Band.` : `Gigamaxiza de ${base} con la Banda Dinamax.`
+  }
   if (d >= 7e3) {
     let M = window.__PR_MEGA_COMBATE,
       pid = M?.piedraDe?.(d),
@@ -23499,8 +23530,8 @@ function cO(e) {
             class: `marca-hito`,
             title: K().pokedex.hitoTitulo
           }, K().pokedex.hito) : null, prRegTag(t, `mini`), n.dex >= 7e3 ? k(`span`, {
-            class: `marca-hito marca-mega-mini`
-          }, K().pokedex.mega) : null, k(`span`, {
+            class: n.dex >= 9e3 ? `marca-hito marca-gigamax-mini` : `marca-hito marca-mega-mini`
+          }, n.dex >= 9e3 ? K().pokedex.gigamax : K().pokedex.mega) : null, k(`span`, {
             class: `nom`
           }, i ? `???` : e.nombre(t)), k(`span`, {
             class: `tipos`
@@ -23726,7 +23757,7 @@ function prAtlasIndice(e) {
     // Megas: no van en "lo aprenden" del atlas (ni movimientos ni habilidades de especie).
     // MissingNo. solo figura en su habilidad (Error), no en los movimientos.
     let missing = i === `missingno`;
-    if (!missing && (a.dex === 1e3 || ga.has(i) || i.includes(`-mega`) || !e.reglas.esEspecie(i))) continue;
+    if (!missing && (a.dex === 1e3 || ga.has(i) || i.includes(`-mega`) || i.includes(`-gmax`) || !e.reglas.esEspecie(i))) continue;
     for (let n of missing ? [] : e.reglas.legalesDe(i)) {
       let r = bt(a.dex, n);
       if (r === 1 / 0) continue;
@@ -23822,21 +23853,66 @@ function prAtlasItems(e, t) {
       aprenden: o
     })
   }
+  // Gigamax: one card per G-Max effect (gigamax.js), informative, like the abilities
+  let G = window.__PR_GIGAMAX;
+  if (G?.fichas) {
+    let porDex = new Map(Object.entries(e.manifest.pokemon).map(([k, p]) => [p.dex, k]));
+    for (let f of G.fichas()) {
+      let key = porDex.get(f.dex);
+      key && n.push({
+        kind: `gmax`,
+        id: key,
+        nombre: f.nombre,
+        tipo: f.tipo,
+        clase: ``,
+        que: f.que,
+        cuando: f.cuando,
+        poder: -2,
+        aviso: 0,
+        espera: 0,
+        cargas: 0,
+        aprenden: [{
+          key,
+          dex: f.dex,
+          nivel: null
+        }]
+      })
+    }
+  }
+  // Dynamax: one card per Max move (dynamax.js), informative. Nobody "learns" them: no list of learners
+  let D = window.__PR_DINAMAX;
+  if (D?.fichas)
+    for (let f of D.fichas()) n.push({
+      kind: `dmax`,
+      id: f.id,
+      nombre: f.nombre,
+      tipo: f.tipo,
+      clase: ``,
+      que: f.que,
+      cuando: f.cuando,
+      poder: -3,
+      aviso: 0,
+      espera: 0,
+      cargas: 0,
+      aprenden: []
+    });
   return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, St() === `en` ? `en` : `es`)), n
 }
 
 function prAtlasFila(e, t, n) {
-  let r = e.kind === `hab`,
+  let r = e.kind !== `mov`,
+    g = e.kind === `gmax` || e.kind === `dmax`,
+    tag = e.kind === `gmax` ? K().atlas.gigamaxTag : e.kind === `dmax` ? K().atlas.dinamaxTag : K().atlas.habilidadTag,
     i = r ? null : Uh({
       ctx: {
         manifest: t.manifest
       }
     }, e.id),
     a = k(`button`, {
-      class: `cand atlas-fila${r ? ` atlas-hab` : ``}${n ? ` elegido` : ``}`,
+      class: `cand atlas-fila${e.kind === `hab` ? ` atlas-hab` : ``}${n ? ` elegido` : ``}`,
       type: `button`,
       "data-foco": `atlas:${e.kind}:${e.id}`,
-      "data-tipo": r ? void 0 : e.tipo,
+      "data-tipo": r && !g ? void 0 : e.tipo,
       "data-forma": `/16 /16`
     }, k(`span`, {
       class: `txt`
@@ -23845,7 +23921,7 @@ function prAtlasFila(e, t, n) {
     }, k(`b`, {}, e.nombre), k(`span`, {
       class: `clase-mov`,
       "data-clase": `estado`
-    }, K().atlas.habilidadTag)) : Jh(e.nombre, e.clase), k(`small`, {}, r ? Fh(e.que, e.cuando) || K().atlas.habilidadTag : `${mr(e.tipo)} · ${Fh(e.que,e.cuando)}`)), r ? null : k(`span`, {
+    }, tag)) : Jh(e.nombre, e.clase), k(`small`, {}, g ? `${mr(e.tipo)} · ${Fh(e.que, e.cuando)}` : r ? Fh(e.que, e.cuando) || tag : `${mr(e.tipo)} · ${Fh(e.que,e.cuando)}`)), r ? null : k(`span`, {
       class: `nums`
     }, Yh(i.poder > 0 ? String(i.poder) : `—`, U().poder), Yh(Ih(i.aviso), U().aviso), Yh(Ih(i.espera, 1), U().espera)));
   return a
@@ -23864,13 +23940,17 @@ function prAtlasDetalle(e, t) {
   if (!e) return [k(`p`, {
     class: `gris`
   }, n.ninguno)];
-  let i = e.kind === `hab`,
+  let i = e.kind !== `mov`,
     a = i ? null : Uh({
       ctx: {
         manifest: t.manifest
       }
     }, e.id),
-    o = i ? null : [{
+    esp = e.kind === `gmax` || e.kind === `dmax`,
+    o = i && !esp ? null : esp ? [{
+      l: n.tipo,
+      v: mr(e.tipo)
+    }] : [{
       l: n.tipo,
       v: mr(e.tipo)
     }, {
@@ -23890,7 +23970,7 @@ function prAtlasDetalle(e, t) {
       class: `cab-dex`
     }, k(`span`, {
       class: `nro`
-    }, i ? n.habilidadTag : e.clase && um[e.clase] ? um[e.clase] : ``), k(`h3`, {}, e.nombre)), o ? k(`div`, {
+    }, i ? e.kind === `gmax` ? n.gigamaxTag : e.kind === `dmax` ? n.dinamaxTag : n.habilidadTag : e.clase && um[e.clase] ? um[e.clase] : ``), k(`h3`, {}, e.nombre)), o ? k(`div`, {
       class: `atlas-stats`
     }, ...o.map(e => k(`div`, {
       class: `atlas-stat`
@@ -23902,7 +23982,7 @@ function prAtlasDetalle(e, t) {
       class: `cmp-txt`
     }, e.que) : null, e.cuando ? k(`p`, {
       class: `cmp-txt gris`
-    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, k(`div`, {
+    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, e.kind === `dmax` ? null : k(`div`, {
       class: `seccion-dex seccion-aprenden`
     }, k(`span`, {
       class: `etiqueta`
@@ -23948,7 +24028,7 @@ function prAtlasPantalla(e) {
     }),
     u = () => {
       let n = r.find(e => `${e.kind}:${e.id}` === o);
-      l.replaceChildren(...prAtlasDetalle(n, e)), n?.kind === `mov` && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l)
+      l.replaceChildren(...prAtlasDetalle(n, e)), (n?.kind === `mov` || n?.kind === `gmax` || n?.kind === `dmax`) && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l)
     },
     d = t => {
       if (t !== o) {
@@ -23961,7 +24041,9 @@ function prAtlasPantalla(e) {
       let n = r.filter(e => {
         if (i === `habilidad`) {
           if (e.kind !== `hab`) return !1
-        } else if (i && e.kind === `hab`) return !1;
+        } else if (i === `especial`) {
+          if (e.kind !== `gmax` && e.kind !== `dmax`) return !1
+        } else if (i && e.kind !== `mov`) return !1;
         else if (i && e.tipo !== i) return !1;
         return Zp(a, e.nombre, e.id) || prAtlasBuscaAprendiz(a, e, ctx)
       });
@@ -23978,13 +24060,14 @@ function prAtlasPantalla(e) {
       class: `chips-dex chips-atlas`
     }),
     m = () => {
-      p.replaceChildren(...[null, ...oO, `habilidad`].map(e => {
+      p.replaceChildren(...[null, ...oO, `habilidad`, `especial`].map(e => {
         let n = e === `habilidad`,
+          g = e === `especial`,
           r = k(`button`, {
-            class: `chip-filtro${n?` filtro-habilidad`:``}${e===i?` sel`:``}`,
+            class: `chip-filtro${n?` filtro-habilidad`:``}${g?` filtro-especial`:``}${e===i?` sel`:``}`,
             type: `button`,
-            "data-tipo": n || !e ? void 0 : e
-          }, e ? n ? t.habilidad : mr(e) : t.todos);
+            "data-tipo": n || g || !e ? void 0 : e
+          }, e ? n ? t.habilidad : g ? t.especial : mr(e) : t.todos);
         return r.addEventListener(`click`, () => {
           i = e === i ? null : e, m(), f()
         }), r
