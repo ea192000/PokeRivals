@@ -130,9 +130,16 @@
     if (supresion.gas && id !== "neutralizing-gas") return null;
     return id || null;
   }
+  // Mold Breaker ignores the abilities that stop the hit. Mycelium Might does the same, only with status moves:
+  // those are the ones where no damaging hit has landed on the target in this frame (Miracle Skin tells them apart the same way)
+  function rompe(atacante, defensor) {
+    var p = atacante && pas(atacante);
+    if (p === "mold-breaker") return !!META["mold-breaker"];
+    return p === "mycelium-might" && !!defensor && !defensor.__golpeado;
+  }
   function pasContra(defensor, atacante) {
     var id = pas(defensor);
-    if (id && META["mold-breaker"] && pas(atacante) === "mold-breaker" && FRENAN[id]) return null;
+    if (id && FRENAN[id] && rompe(atacante, defensor)) return null;
     return id;
   }
   // The receiver's passive, looking at whoever hit in this hit (if any).
@@ -146,7 +153,8 @@
     var t = (ctx && ctx.reloj && ctx.reloj()) || performance.now() / 1000;
     if (!(defensor.__rompioCuando && t - defensor.__rompioCuando < 0.4)) {
       defensor.__rompioCuando = t;
-      cartel(ctx || ultimoCtx, atacante || defensor, "¡Rompemoldes!", "Mold Breaker!", COLOR_ANULA);
+      if (pas(atacante) === "mycelium-might") cartel(ctx || ultimoCtx, atacante || defensor, "¡Poder Fúngico!", "Mycelium Might!", COLOR_ANULA);
+      else cartel(ctx || ultimoCtx, atacante || defensor, "¡Rompemoldes!", "Mold Breaker!", COLOR_ANULA);
     }
     return false;
   }

@@ -321,6 +321,10 @@
     return fuente[i];
   }
   var ULTIMO_DE_KANTO = 151;
+  // Convergent Pokémon (national numbers): they are not forms of a Kanto species but they are got and used like regional
+  // ones. Kanto species that gives each one in the wonder trade -> the convergent
+  var CONVERGENTE_DE = { 50: 960, 51: 961, 72: 948, 73: 949 };
+  var KANTO_DE_CONVERGENTE = { 960: 50, 961: 51, 948: 72, 949: 73 };
   // With all 151 of Kanto in the Pokédex, the Safari adds the legendaries and MissingNo. (#1000, shown as #000 and
   // counted by the game as Kanto: js/rules/regions.js), after Ditto
   var SAFARI_COMPLETO = [144, 145, 146, 150, 151, 1000];
@@ -662,6 +666,7 @@
   function etapaEvolutiva(dex) {
     // Regional forms (1xxx-6xxx): the stage of their Kanto species (Alolan Raichu = 2)
     if (dex > 1000 && dex < 7000) return etapaEvolutiva(dex % 1000);
+    if (KANTO_DE_CONVERGENTE[dex]) return etapaEvolutiva(KANTO_DE_CONVERGENTE[dex]);
     if (dex > ULTIMO_DE_KANTO) {
       var previa = PREVIA_EXTRA[dex];
       if (!previa || (previa > ULTIMO_DE_KANTO && !PREVIA_EXTRA[previa])) return 3;
@@ -882,7 +887,7 @@
     if (!e.semanales) e.semanales = { lider: 0 };
     if (!e.stats) e.stats = {};
     ["victorias", "eficaces", "liderSinEvolucionar", "tiradas", "intercambios", "crianzas", "pociones", "evolucionesForma",
-      "cosechas", "ganarForma", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
+      "cosechas", "ganarForma", "ganarConvergente", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
       "combatesMulti", "victoriasMulti", "combatesRed", "victoriasRed",
       "repeticiones", "dinamaxUsos", "teraUsos"].forEach(function (k) {
       if (typeof e.stats[k] !== "number") e.stats[k] = 0;
@@ -1375,7 +1380,7 @@
       case "intercambios": case "crianzas": case "pociones": case "evolucionesForma":
       case "combatesMulti": case "victoriasMulti": case "combatesRed": case "victoriasRed":
       case "repeticiones": case "dinamaxUsos": case "teraUsos":
-      case "cosechas": case "ganarForma": case "ganarBebe": case "rutasVs2":
+      case "cosechas": case "ganarForma": case "ganarConvergente": case "ganarBebe": case "rutasVs2":
       case "torneosIndividual": case "torneosDobles":
         return s[cuenta] || 0;
       case "torneos":
@@ -1422,6 +1427,10 @@
         return (e.megas || []).filter(function (d) { return d >= 9000; }).length;
       case "formas":
         return this.especiesEnPokedex().filter(esForma).length;
+      case "convergentes":
+        var lista4 = (window.__PR_MISIONES && window.__PR_MISIONES.especies.convergentes) || [];
+        var tuvo4 = this.tenidos();
+        return lista4.filter(function (dx) { return !!tuvo4[dx]; }).length;
       case "equipoMasGrande":
         return ((e.equipos && e.equipos.equipos) || []).reduce(function (t, q) { return Math.max(t, (q.lugares || []).length); }, 0);
       default:
@@ -1529,6 +1538,8 @@
     e.hoy.superEficaces += Math.max(0, Math.min(999, eficaces | 0));
     if (gane) e.stats.victorias++;
     if (gane && titulares.some(function (m) { return esForma(m.dex); })) e.stats.ganarForma++;
+    var convergentes = (window.__PR_MISIONES && window.__PR_MISIONES.especies.convergentes) || [];
+    if (gane && titulares.some(function (m) { return convergentes.indexOf(m.dex) !== -1; })) e.stats.ganarConvergente++;
     var bebes = (window.__PR_MISIONES && window.__PR_MISIONES.especies.bebes) || [];
     if (gane && titulares.some(function (m) { return bebes.indexOf(m.dex) !== -1; })) e.stats.ganarBebe++;
     e.stats.eficaces += Math.max(0, Math.min(999, eficaces | 0));
@@ -2127,7 +2138,7 @@
     var nivel = Math.max(5, Math.min(100, Math.max.apply(null, [5].concat(niveles))));
     var pool = [];
     // Kanto, new evolutions and regional forms (not the megas): same weight per stage
-    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return d > 1000 && d < 7000; });
+    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return (d > 1000 && d < 7000) || KANTO_DE_CONVERGENTE[d]; });
     especiesDeRival().concat(formas).forEach(function (dex) {
       if (!self.keyDe(dex) || nivelMinimoDeEspecie(dex) > nivel) return;
       // Metapod, Onix, Rhydon: they still evolve. Butterfree, Steelix, Snorlax: they do not.
@@ -2344,11 +2355,11 @@
     var fin = unoDe(finalesDe(dex));
     var base = fin % 1000;
     var variantes = Object.keys(this.dexAKey).map(Number).filter(function (d) {
-      return d < 7000 && d % 1000 === base && self.keyDe(d);
+      return (d < 7000 && d % 1000 === base && self.keyDe(d)) || (CONVERGENTE_DE[base] === d && self.keyDe(d));
     });
-    // The Kanto one most of the time; a regional one, with TORNEO.regional (all together)
-    var deKanto = variantes.filter(function (d) { return d < 1000; });
-    var regionales = variantes.filter(function (d) { return d >= 1000; });
+    // The Kanto one most of the time; a regional one (or the convergent), with TORNEO.regional (all together)
+    var deKanto = variantes.filter(function (d) { return d < 1000 && !KANTO_DE_CONVERGENTE[d]; });
+    var regionales = variantes.filter(function (d) { return d >= 1000 || KANTO_DE_CONVERGENTE[d]; });
     var elegido = !variantes.length ? fin
       : !regionales.length ? unoDe(deKanto)
       : !deKanto.length || Math.random() < TORNEO.regional ? unoDe(regionales)
@@ -2365,7 +2376,7 @@
     var p = this.manifest && this.manifest.pokemon[this.keyDe(dex)];
     var tipos = (p && p.tipos) || [];
     var extras = TORNEO.extras || [];
-    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return d > 1000 && d < 7000; });
+    var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return (d > 1000 && d < 7000) || KANTO_DE_CONVERGENTE[d]; });
     var lista = especiesDeRival().concat(formas).filter(function (d) {
       if (!self.keyDe(d) || usados[d] || d === 132 || (EVOLUCIONA[d] || []).length) return false;
       var esExtra = extras.indexOf(d) !== -1;
@@ -3474,6 +3485,7 @@
   ServidorLocal.prototype.formasDe = function (base) {
     var out = [];
     for (var r = 1; r <= LAB.regiones; r++) if (this.keyDe(r * 1000 + base)) out.push(r * 1000 + base);
+    if (CONVERGENTE_DE[base] && this.keyDe(CONVERGENTE_DE[base])) out.push(CONVERGENTE_DE[base]);
     return out;
   };
   ServidorLocal.prototype.enCrianza = function (slot) {

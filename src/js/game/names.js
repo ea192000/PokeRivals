@@ -350,6 +350,7 @@ function W(t, n) {
 function regionDe(e) {
   if (e === `perrserker` || e === `sirfetchd` || e === `mr-rime`) return `galar`;
   if (e === `kleavor`) return `hisui`;
+  if (e === `wiglett` || e === `wugtrio` || e === `toedscool` || e === `toedscruel`) return `paldea`;
   let t = String(e || ``).split(`-`);
   return t.includes(`alola`) ? `alola` : t.includes(`galar`) ? `galar` : t.includes(`hisui`) ? `hisui` : t.includes(`paldea`) ? `paldea` : ``
 }

@@ -165,6 +165,9 @@
     return this.nombre(base);
   };
   Lab.prototype.regionDe = function (dex) {
+    // The convergent Pokémon come from Paldea
+    var propios = (window.__PR_MISIONES && window.__PR_MISIONES.especies.convergentes) || [];
+    if (propios.indexOf(dex) !== -1) return t().regiones[4];
     return t().regiones[(dex / 1000) | 0] || "";
   };
   Lab.prototype.cromo = function (m) {

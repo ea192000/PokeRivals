@@ -264,6 +264,10 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     "tauros-paldea-combat": [`raging-bull`, `close-combat`, `bulk-up`, `iron-head`],
     "tauros-paldea-blaze": [`raging-bull`, `flare-blitz`, `will-o-wisp`, `close-combat`],
     "tauros-paldea-aqua": [`raging-bull`, `liquidation`, `aqua-jet`, `close-combat`],
+    wiglett: [`liquidation`, `aqua-jet`, `dig`, `sucker-punch`],
+    wugtrio: [`liquidation`, `aqua-jet`, `dig`, `sucker-punch`],
+    toedscool: [`giga-drain`, `earth-power`, `sleep-powder`, `stun-spore`],
+    toedscruel: [`giga-drain`, `earth-power`, `sleep-powder`, `toxic`],
     "raichu-mega-x": [`thunder-punch`, `wild-charge`, `mega-kick`, `thunderbolt`],
     "steelix-mega": [`iron-head`, `earthquake`, `crunch`, `double-edge`],
     "raichu-mega-y": [`thunder-punch`, `wild-charge`, `mega-kick`, `thunderbolt`],
@@ -1136,7 +1140,7 @@ var te = class {
         a: 865,
         nivel: 40
       }]
-    ,2122:[{a:866,nivel:42}]},
+    ,2122:[{a:866,nivel:42}],960:[{a:961,nivel:26}],948:[{a:949,nivel:30}]},
     nivelMin: JSON.parse(`{"1":{"outrage":44,"mega-drain":10,"sludge-bomb":36,"double-edge":38,"headbutt":26,"protect":20,"substitute":20,"reflect":20,"light-screen":20,\
 "razor-leaf":12,"power-whip":38,"solar-beam":38,"swords-dance":20,"sleep-powder":13,"leech-seed":7,"toxic":20,"body-slam":36,"string-shot":20,\
 "energy-ball":36,"tackle":1,"vine-whip":3,"growl":1,"bind":10,"poison-powder":13,"mud-slap":10,"charm":20,"defense-curl":20,"growth":6,\
@@ -2983,7 +2987,24 @@ var te = class {
 "nasty-plot":20,"mega-punch":20,"mega-kick":20,"icicle-spear":20,"rest":20,"endure":20,"charge-beam":10,"comet-punch":1,"dream-eater":15,\
 "haze":20,"headbutt":26,"mist":20,"slack-off":1,"smokescreen":1,"stealth-rock":24,"tackle":1,"thunder-punch":26,"confusion":12,\
 "hypnosis":1,"charm":8,"confuse-ray":1,"pound":1,"zen-headbutt":26,"mean-look":1,"psychic-terrain":20,"trick-room":20,"wonder-room":20,\
-"magic-room":20},"1000":{}}`)
+"magic-room":20},"1000":{},"960":{"agility":20,"aqua-jet":12,"blizzard":44,"bulldoze":18,"dig":28,"earth-power":36,"endure":20,"facade":20,"final-gambit":20,\
+"headbutt":24,"hydro-pump":20,"ice-beam":36,"liquidation":40,"memento":20,"mud-shot":18,"mud-slap":4,"muddy-water":20,"protect":20,\
+"rain-dance":20,"rest":20,"sand-attack":1,"sandstorm":20,"slam":20,"substitute":20,"sucker-punch":32,"surf":36,"swift":18,"take-down":36,\
+"water-gun":1,"water-pulse":20,"whirlpool":20,"wrap":8},"961":{"sand-attack":26,"water-gun":26,"mud-slap":26,"wrap":26,"aqua-jet":26,\
+"slam":26,"water-pulse":26,"headbutt":26,"dig":36,"sucker-punch":42,"liquidation":54,"agility":26,"blizzard":44,"bulldoze":26,\
+"earth-power":36,"endure":26,"facade":26,"final-gambit":26,"hydro-pump":26,"ice-beam":36,"memento":26,"mud-shot":26,"muddy-water":26,\
+"protect":26,"rain-dance":26,"rest":26,"sandstorm":26,"substitute":26,"surf":36,"swift":26,"take-down":36,"whirlpool":26,"hyper-beam":44,\
+"pain-split":20},"948":{"absorb":4,"bullet-seed":20,"confuse-ray":20,"dazzling-gleam":26,"earth-power":48,"endure":20,"energy-ball":36,\
+"flash-cannon":26,"giga-drain":44,"grassy-terrain":20,"growth":40,"hex":28,"knock-off":20,"leaf-storm":20,"leech-seed":20,"light-screen":20,\
+"lunge":26,"magical-leaf":20,"mega-drain":16,"mirror-coat":20,"mud-shot":24,"mud-slap":1,"pain-split":20,"poison-powder":8,"power-whip":52,\
+"protect":20,"rain-dance":20,"rapid-spin":20,"reflect":20,"rest":20,"scary-face":20,"screech":20,"seed-bomb":32,"sleep-powder":36,\
+"sludge-bomb":36,"solar-beam":44,"spikes":20,"stun-spore":8,"substitute":20,"supersonic":12,"swift":18,"tackle":15,"taunt":20,"toxic":20,\
+"trick-room":20,"wrap":1},"949":{"mud-slap":30,"wrap":30,"absorb":30,"poison-powder":30,"stun-spore":30,"supersonic":30,"tackle":30,\
+"mega-drain":30,"screech":30,"mud-shot":30,"hex":30,"seed-bomb":34,"sleep-powder":40,"growth":44,"giga-drain":48,"earth-power":54,\
+"power-whip":58,"bullet-seed":30,"confuse-ray":30,"dazzling-gleam":30,"endure":30,"energy-ball":36,"flash-cannon":30,"grassy-terrain":30,\
+"knock-off":30,"leaf-storm":30,"leech-seed":30,"light-screen":30,"lunge":30,"magical-leaf":30,"mirror-coat":30,"pain-split":30,"protect":30,\
+"rain-dance":30,"rapid-spin":30,"reflect":30,"rest":30,"scary-face":30,"sludge-bomb":36,"solar-beam":44,"spikes":30,"substitute":30,\
+"swift":30,"taunt":30,"toxic":30,"trick-room":30,"hyper-beam":44}}`)
   },
   E = [];
 

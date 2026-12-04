@@ -15,12 +15,15 @@
   var EVOLUCIONES_NUEVAS = [169, 182, 186, 196, 197, 199, 208, 212, 230, 233, 237, 242,
     462, 463, 464, 465, 466, 467, 470, 471, 474, 700, 863, 865, 866, 900, 979];
   var FORMAS_REGIONALES = 37;
+  // Wiglett, Wugtrio, Toedscool and Toedscruel: species of their own (national numbers), obtained like regional forms
+  // (wonder trade of Diglett, Dugtrio, Tentacool and Tentacruel) but with their own achievement and mission.
+  var CONVERGENTES = [948, 949, 960, 961];
   var MEGAS = 23;
   // The 12 Gigamax forms (9003, 9006... = 9000 + Kanto number) also count in the Pokédex.
   var GIGAMAX = 12;
-  // What the Pokédex counts: Kanto + new evolutions + babies + forms + megas + Gigamax (260).
+  // What the Pokédex counts: Kanto + new evolutions + babies + forms + convergent + megas + Gigamax (264).
   // MissingNo. is not in the Pokédex (Nov 20).
-  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + MEGAS + GIGAMAX;
+  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + CONVERGENTES.length + MEGAS + GIGAMAX;
 
   var TIPOS = [
     ["normal", "NORMAL", "NORMAL"], ["fire", "FUEGO", "FIRE"], ["water", "AGUA", "WATER"],
@@ -138,6 +141,9 @@
     m("ganarForma", "mision", "ganarForma", 1, 0, 5,
       ["GANA CON UNA FORMA REGIONAL", "Un combate ganado con una forma regional entre los titulares."],
       ["WIN WITH A REGIONAL FORM", "Win a battle with a regional form on your team."]),
+    m("ganarConvergente", "mision", "ganarConvergente", 1, 0, 5,
+      ["GANA CON UNA ESPECIE CONVERGENTE", "Un combate ganado con Wiglett, Wugtrio, Toedscool o Toedscruel entre los titulares."],
+      ["WIN WITH A CONVERGENT SPECIES", "Win a battle with Wiglett, Wugtrio, Toedscool or Toedscruel on your team."]),
     m("ganarBebe", "mision", "ganarBebe", 1, 0, 10,
       ["GANA CON UN BEBÉ", "Un combate ganado con un Pokémon bebé entre los titulares."],
       ["WIN WITH A BABY", "Win a battle with a baby Pokémon on your team."]),
@@ -189,6 +195,9 @@
     m("formas", "logro", "formas", FORMAS_REGIONALES, 2000, 0,
       ["TODAS LAS FORMAS REGIONALES", "Consigue las " + FORMAS_REGIONALES + " formas regionales (intercambio prodigioso y evoluciones)."],
       ["ALL REGIONAL FORMS", "Get all " + FORMAS_REGIONALES + " regional forms (wonder trades and evolutions)."], "oro"),
+    m("convergentes", "logro", "convergentes", CONVERGENTES.length, 200, 0,
+      ["TODAS LAS ESPECIES CONVERGENTES", "Consigue las " + CONVERGENTES.length + " especies convergentes (intercambio prodigioso y evoluciones)."],
+      ["ALL CONVERGENT SPECIES", "Get all " + CONVERGENTES.length + " convergent species (wonder trades and evolutions)."], "oro"),
     m("megas", "logro", "megas", MEGAS, 5000, 0,
       ["TODAS LAS MEGAEVOLUCIONES", "Mega evoluciona a los " + MEGAS + " en combate."],
       ["ALL MEGA EVOLUTIONS", "Mega Evolve all " + MEGAS + " in battle."], "oro"),
@@ -318,7 +327,7 @@
 
   window.__PR_MISIONES = {
     lista: LISTA,
-    especies: { bebes: BEBES, evolucionesNuevas: EVOLUCIONES_NUEVAS, formasRegionales: FORMAS_REGIONALES },
+    especies: { bebes: BEBES, evolucionesNuevas: EVOLUCIONES_NUEVAS, formasRegionales: FORMAS_REGIONALES, convergentes: CONVERGENTES },
     def: function (id) { return POR_ID[id] || null; },
     textos: function (id) {
       var d = POR_ID[id];

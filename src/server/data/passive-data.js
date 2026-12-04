@@ -890,6 +890,18 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Pick it if you come in at full HP: you weather the first hit."
    }
   },
+  "mycelium-might": {
+   "es": "Poder Fúngico",
+   "en": "Mycelium Might",
+   "que": {
+    "es": "Tus movimientos de estado ignoran las habilidades del rival que los frenarían.",
+    "en": "Your status moves ignore the foe's abilities that would stop them."
+   },
+   "cuando": {
+    "es": "Elígela contra rivales con habilidades que bloquean tus movimientos de estado.",
+    "en": "Pick it against foes whose abilities block your status moves."
+   }
+  },
   "natural-cure": {
    "es": "Cura Natural",
    "en": "Natural Cure",
@@ -2773,6 +2785,22 @@ window.__PR_PASIVAS_DATOS = {
    "1": "intimidate",
    "2": "anger-point",
    "3": "cud-chew"
+  },
+  "960": {
+   "1": "tangling-hair",
+   "2": "rattled",
+   "3": "sand-veil"
+  },
+  "961": {
+   "1": "tangling-hair",
+   "2": "rattled",
+   "3": "sand-veil"
+  },
+  "948": {
+   "1": "mycelium-might"
+  },
+  "949": {
+   "1": "mycelium-might"
   },
   "5128": {
    "1": "intimidate",

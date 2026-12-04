@@ -23398,14 +23398,14 @@ function prDexCompleta(e) {
   let M = window.__PR_MISIONES?.especies ?? {},
     s = new Set;
   for (let d = 1; d <= 151; d++) s.add(d);
-  for (let d of [...M.bebes ?? [], ...M.evolucionesNuevas ?? []]) s.add(d);
+  for (let d of [...M.bebes ?? [], ...M.evolucionesNuevas ?? [], ...M.convergentes ?? []]) s.add(d);
   for (let p of Object.values(e?.pokemon ?? {})) p.dex > 1e3 && s.add(p.dex);
   return s
 }
 
 function prTotalDex() {
   let M = window.__PR_MISIONES?.especies ?? {};
-  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + 23 + 12
+  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + (M.convergentes?.length ?? 4) + 23 + 12
 }
 
 // Who each species evolves from (also the forms: Galarian Farfetch'd → Sirfetch'd)
@@ -23449,6 +23449,9 @@ function prOrigenExtra(d, nom) {
     return o.nivel !== void 0 ? L.evolucionaPorNivel(de, o.nivel) : o.piedra ? L.evolucionaConPiedra(de, L.piedras[o.piedra] ?? o.piedra) : L.evolucionaPorCambio(de)
   }
   if (window.__PR_MISIONES?.especies?.bebes?.includes(d)) return en ? `It hatches at the Daycare: leave one of its family with a Ditto.` : `Sale del centro de crianza: deja a uno de su familia con un Ditto.`;
+  // Convergent Pokémon: their own species, got by trading the Kanto one they converge with
+  let conv = { 948: 72, 949: 73, 960: 50, 961: 51 }[d];
+  if (conv) return en ? `Convergent species: you get it by trading ${nom(conv)}.` : `Especie convergente: se consigue intercambiando a ${nom(conv)}.`;
   if (d > 1e3 && d < 7e3) return en ? `Regional form: you get it by trading its Kanto form.` : `Forma regional: se consigue intercambiando su forma de Kanto.`;
   return null
 }
