@@ -262,6 +262,29 @@
   // Speed from Chlorophyll, Swift Swim, Sand Rush, Slush Rush and Surge Surfer
   var VEL_FACTOR = 1.5;
   var HIDRATACION = 3;
+  // Protosynthesis (with sun) and Quark Drive (with electric terrain): the highest stat of the Pokémon
+  // (Attack, Defense, Sp. Atk, Sp. Def or Speed, in that order on a tie) goes up 30% (50% if it is Speed).
+  // Only the sun / terrain that was set (a move, a passive): the arena's own weather does not count.
+  var IMPULSO = 1.3;
+  var IMPULSO_CLIMA = { protosynthesis: "sol", "quark-drive": "electrico" };
+
+  // Electric Terrain / Electric Surge (terrain; Cloud Nine turns it off) or electric sand
+  function terrenoElectrico(actor) {
+    var C = window.__PR_CLIMA;
+    return !!((C && C.hay && C.hay("electrico")) || (C && C.mapaDe && (C.mapaDe(null, actor) === "electrica" || C.mapaDe(null, actor) === "torre")));
+  }
+  // The stat that Protosynthesis / Quark Drive raises right now, or null (another passive, or its weather is not on)
+  function statImpulsado(ctx, actor) {
+    var id = actor && pas(actor);
+    var clima = id && IMPULSO_CLIMA[id];
+    var C = window.__PR_CLIMA;
+    if (!clima || !actor.stats || !(C && C.hay && C.hay(clima, ctx))) return null;
+    var mejor = null, v = -1;
+    ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"].forEach(function (k) {
+      if (actor.stats[k] > v) { v = actor.stats[k]; mejor = k; }
+    });
+    return mejor;
+  }
 
   function climaDe(ctx, actor) {
     var C = window.__PR_CLIMA;
@@ -1535,9 +1558,9 @@
         var id = actor && pas(actor);
         if (id && VEL_CLIMA[id]) f = climaDe(null, actor) === VEL_CLIMA[id] ? VEL_FACTOR : 1;
         else if (id === "surge-surfer") {
-          var C = window.__PR_CLIMA;
-          // Electric Terrain / Electric Surge (terrain; Cloud Nine turns it off) or electric sand
-          f = (C && C.hay && C.hay("electrico")) || (C && C.mapaDe && (C.mapaDe(null, actor) === "electrica" || C.mapaDe(null, actor) === "torre")) ? VEL_FACTOR : 1;
+          f = terrenoElectrico(actor) ? VEL_FACTOR : 1;
+        } else if (IMPULSO_CLIMA[id]) {
+          f = statImpulsado(null, actor) === "velocidad" ? VEL_FACTOR : 1;
         } else if (id === "quick-feet" && conEstado(actor)) {
           // Quick Feet: with a negative status, 50% faster. Paralysis halves it
           // (×0.5 in curvas): ×2 compensates for it and it ends at 1.5, as with any other status.
@@ -1561,6 +1584,11 @@
       contacto = esContacto(golpe);
       if (a === "solar-power" && golpe.clase === "especial" && climaDe(ctx, atacante) === "sol") f *= 1.5;
       if (a === "sand-force" && (tipo === "rock" || tipo === "ground" || tipo === "steel") && climaDe(ctx, atacante) === "arena") f *= 1.3;
+      // Protosynthesis / Quark Drive: the raised stat of the one that hits (Attack, Sp. Atk) or of the one that is hit (Defense, Sp. Def)
+      var impA = atacante && IMPULSO_CLIMA[a] ? statImpulsado(ctx, atacante) : null;
+      if (impA === "ataque" && fisico || impA === "ataqueEspecial" && golpe.clase === "especial") f *= IMPULSO;
+      var impD = defensor && IMPULSO_CLIMA[pas(defensor)] ? statImpulsado(ctx, defensor) : null;
+      if (impD === "defensa" && fisico || impD === "defensaEspecial" && golpe.clase === "especial") f /= IMPULSO;
       if (tipo === "fire" && climaDe(ctx, defensor) === "sol" && efecto(ctx, defensor, atacante, "dry-skin")) f *= 1.25;
       if (atacante) {
         if (POCA_VIDA[a] === tipo && atacante.hp <= atacante.maxHp * POCA_VIDA_UMBRAL) f *= 1.5;

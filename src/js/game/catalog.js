@@ -3004,7 +3004,18 @@ var te = class {
 "power-whip":58,"bullet-seed":30,"confuse-ray":30,"dazzling-gleam":30,"endure":30,"energy-ball":36,"flash-cannon":30,"grassy-terrain":30,\
 "knock-off":30,"leaf-storm":30,"leech-seed":30,"light-screen":30,"lunge":30,"magical-leaf":30,"mirror-coat":30,"pain-split":30,"protect":30,\
 "rain-dance":30,"rapid-spin":30,"reflect":30,"rest":30,"scary-face":30,"sludge-bomb":36,"solar-beam":44,"spikes":30,"substitute":30,\
-"swift":30,"taunt":30,"toxic":30,"trick-room":30,"hyper-beam":44}}`)
+"swift":30,"taunt":30,"toxic":30,"trick-room":30,"hyper-beam":44},\
+"985":{"disable":1,"pound":1,"sing":1,"bite":21,"body-slam":28,"rest":35,"play-rough":42,"hyper-voice":49,"crunch":63,"wish":70,\
+"gyro-ball":77,"perish-song":84,"amnesia":20,"blizzard":44,"bulk-up":20,"calm-mind":20,"dazzling-gleam":26,"dig":26,"double-edge":44,\
+"endure":20,"facade":20,"fire-blast":44,"fire-fang":20,"fire-punch":26,"flamethrower":36,"focus-blast":44,"hyper-beam":44,"ice-beam":36,\
+"ice-fang":20,"ice-punch":26,"light-screen":20,"protect":20,"psybeam":18,"psychic":36,"psychic-terrain":20,"psyshock":26,"rain-dance":20,\
+"reflect":20,"roar":20,"rock-tomb":18,"sandstorm":20,"scary-face":20,"snowscape":20,"stealth-rock":20,"substitute":20,"sunny-day":20,\
+"take-down":36,"thunder":44,"thunder-fang":18,"thunder-punch":26,"thunder-wave":20,"thunderbolt":36,"trick-room":20,"water-pulse":18,\
+"zen-headbutt":26},"989":{"electric-terrain":1,"supersonic":1,"thunder-shock":1,"thunder-wave":1,"spark":7,"bulldoze":14,"charge-beam":21,\
+"tri-attack":28,"screech":35,"discharge":56,"earth-power":63,"mirror-coat":70,"gravity":77,"zap-cannon":84,"body-slam":36,"charge":20,\
+"earthquake":44,"electroweb":18,"endure":20,"facade":20,"flash-cannon":26,"hyper-beam":44,"iron-defense":20,"light-screen":20,"mud-shot":18,\
+"power-gem":26,"protect":20,"reflect":20,"rest":20,"sandstorm":20,"spikes":20,"stealth-rock":20,"substitute":20,"sunny-day":20,\
+"supercell-slam":44,"swift":18,"take-down":36,"thunder":44,"thunderbolt":36,"volt-switch":26,"wild-charge":36}}`)
   },
   E = [];
 

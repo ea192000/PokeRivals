@@ -18,12 +18,14 @@
   // Wiglett, Wugtrio, Toedscool and Toedscruel: species of their own (national numbers), obtained like regional forms
   // (wonder trade of Diglett, Dugtrio, Tentacool and Tentacruel) but with their own achievement and mission.
   var CONVERGENTES = [948, 949, 960, 961];
+  // Colagrito and Pelarena (paradox Pokémon): milestones with their own challenge in MISSIONS. They count for the Pokédex only.
+  var PARADOJA = [985, 989];
   var MEGAS = 23;
   // The 12 Gigamax forms (9003, 9006... = 9000 + Kanto number) also count in the Pokédex.
   var GIGAMAX = 12;
-  // What the Pokédex counts: Kanto + new evolutions + babies + forms + convergent + megas + Gigamax (264).
+  // What the Pokédex counts: Kanto + new evolutions + babies + forms + convergent + paradox + megas + Gigamax (266).
   // MissingNo. is not in the Pokédex (Nov 20).
-  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + CONVERGENTES.length + MEGAS + GIGAMAX;
+  var POKEDEX_COMPLETA = 151 + EVOLUCIONES_NUEVAS.length + BEBES.length + FORMAS_REGIONALES + CONVERGENTES.length + PARADOJA.length + MEGAS + GIGAMAX;
 
   var TIPOS = [
     ["normal", "NORMAL", "NORMAL"], ["fire", "FUEGO", "FIRE"], ["water", "AGUA", "WATER"],
@@ -234,6 +236,9 @@
     m("legendarios5", "logro", "legendarios", 5, 1500, 0,
       ["LOS 5 LEGENDARIOS", "Vence a Articuno, Zapdos, Moltres, Mewtwo y Mew."],
       ["ALL 5 LEGENDARIES", "Beat Articuno, Zapdos, Moltres, Mewtwo and Mew."], "oro"),
+    m("paradojas2", "logro", "paradojas", PARADOJA.length, 500, 0,
+      ["LAS 2 PARADOJAS", "Vence a Colagrito y a Pelarena."],
+      ["BOTH PARADOX POKÉMON", "Beat Scream Tail and Sandy Shocks."], "oro"),
     m("combates100", "logro", "combates", 100, 0, 15,
       ["100 COMBATES", "Juega 100 combates de gimnasio, de ruta o legendarios, ganados o perdidos."],
       ["100 BATTLES", "Play 100 gym, route or legendary battles, won or lost."], "plata"),
@@ -327,7 +332,7 @@
 
   window.__PR_MISIONES = {
     lista: LISTA,
-    especies: { bebes: BEBES, evolucionesNuevas: EVOLUCIONES_NUEVAS, formasRegionales: FORMAS_REGIONALES, convergentes: CONVERGENTES },
+    especies: { bebes: BEBES, evolucionesNuevas: EVOLUCIONES_NUEVAS, formasRegionales: FORMAS_REGIONALES, convergentes: CONVERGENTES, paradoja: PARADOJA },
     def: function (id) { return POR_ID[id] || null; },
     textos: function (id) {
       var d = POR_ID[id];

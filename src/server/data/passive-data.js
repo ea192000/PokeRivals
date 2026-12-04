@@ -1082,6 +1082,30 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Pick it so the foe attacks less often."
    }
   },
+  "protosynthesis": {
+   "es": "Paleosíntesis",
+   "en": "Protosynthesis",
+   "que": {
+    "es": "Con sol, tu mejor estadística sube un 30% (un 50% si es la Velocidad).",
+    "en": "In sunlight, your highest stat rises 30% (50% if it is Speed)."
+   },
+   "cuando": {
+    "es": "Elígela si tu equipo pone sol.",
+    "en": "Pick it if your team sets sun."
+   }
+  },
+  "quark-drive": {
+   "es": "Carga Cuark",
+   "en": "Quark Drive",
+   "que": {
+    "es": "Con el campo eléctrico, tu mejor estadística sube un 30% (un 50% si es la Velocidad).",
+    "en": "With the electric field, your highest stat rises 30% (50% if it is Speed)."
+   },
+   "cuando": {
+    "es": "Elígela si tu equipo pone el campo eléctrico.",
+    "en": "Pick it if your team sets the electric field."
+   }
+  },
   "quick-draw": {
    "es": "Mano Rápida",
    "en": "Quick Draw",
@@ -2801,6 +2825,14 @@ window.__PR_PASIVAS_DATOS = {
   },
   "949": {
    "1": "mycelium-might"
+  },
+  "985": {
+   "1": "protosynthesis",
+   "2": "quark-drive"
+  },
+  "989": {
+   "1": "quark-drive",
+   "2": "protosynthesis"
   },
   "5128": {
    "1": "intimidate",

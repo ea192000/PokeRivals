@@ -1171,6 +1171,23 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       mapa: `psiquica`,
       hito: `azul`,
       comoSeAbre: `Completa la Pokédex de Kanto`
+    },
+    // Paradox Pokémon (04/12): milestones too, but they are not among the 5 legendaries (`lt`): their challenge is in MISSIONS
+    "scream-tail": {
+      dex: 985,
+      nombre: `Colagrito`,
+      mapa: `copas`,
+      hito: `azul`,
+      comoSeAbre: `Vence a Blue y completa la Pokédex de Kanto`,
+      paradoja: !0
+    },
+    "sandy-shocks": {
+      dex: 989,
+      nombre: `Pelarena`,
+      mapa: `meteoro`,
+      hito: `azul`,
+      comoSeAbre: `Vence a Blue y completa la Pokédex de Kanto`,
+      paradoja: !0
     }
   },
   ut = 6,
@@ -1194,7 +1211,7 @@ function ft(e, t, n) {
 }
 
 function pt(e) {
-  return lt.find(t => B[t].dex === e)
+  return Object.keys(B).find(t => B[t].dex === e)
 }
 var mt = {
     entrenadores: We,
@@ -1205,7 +1222,13 @@ var mt = {
       zapdos: B.zapdos.comoSeAbre,
       moltres: B.moltres.comoSeAbre,
       mewtwo: B.mewtwo.comoSeAbre,
-      mew: B.mew.comoSeAbre
+      mew: B.mew.comoSeAbre,
+      "scream-tail": B["scream-tail"].comoSeAbre,
+      "sandy-shocks": B["sandy-shocks"].comoSeAbre,
+      "scream-tail:equipo": `Arma tu equipo solo con Igglybuff, Jigglypuff y Wigglytuff`,
+      "sandy-shocks:equipo": `Arma tu equipo solo con Magnemite, Magneton y Magnezone`,
+      "scream-tail:linea": `Igglybuff, Jigglypuff y Wigglytuff`,
+      "sandy-shocks:linea": `Magnemite, Magneton y Magnezone`
     },
     medallas: [`ROCA`, `CASCADA`, `TRUENO`, `ARCOÍRIS`, `ALMA`, `PANTANO`, `VOLCÁN`, `TIERRA`],
     deLaLiga: [`LORELEI`, `BRUNO`, `AGATHA`, `LANCE`, `BLUE`],
@@ -1241,6 +1264,7 @@ var mt = {
       intercambio: `INTERCAMBIO`,
       cableLink: `CABLE LINK`,
       origenLegendario: e => `Legendario (un hito): ${e.charAt(0).toLowerCase()}${e.slice(1)} y gánale en su encuentro especial.`,
+      origenParadoja: (e, l) => `Paradoja (un hito): ${e.charAt(0).toLowerCase()}${e.slice(1)}. Gánale en su encuentro especial con un equipo de solo ${l}: los perderás.`,
       evolucionaPorNivel: (e, t) => `Evoluciona de ${e} al nivel ${t}.`,
       // "el" for masculine items (Metal Coat, Protector…), "la" for the rest
       evolucionaConPiedra: (e, t) => `Evoluciona de ${e} con ${/^(Revestimiento|Cascabel|Protector|Electrizador|Magmatizador|Disco|Mineral)/.test(t)?`el`:`la`} ${t}.`,
@@ -1420,7 +1444,13 @@ var mt = {
       zapdos: `Beat Sabrina`,
       moltres: `Beat Giovanni`,
       mewtwo: `Beat Blue`,
-      mew: `Complete the Kanto Pokédex`
+      mew: `Complete the Kanto Pokédex`,
+      "scream-tail": `Beat Blue and complete the Kanto Pokédex`,
+      "sandy-shocks": `Beat Blue and complete the Kanto Pokédex`,
+      "scream-tail:equipo": `Build a team of only Igglybuff, Jigglypuff and Wigglytuff`,
+      "sandy-shocks:equipo": `Build a team of only Magnemite, Magneton and Magnezone`,
+      "scream-tail:linea": `Igglybuff, Jigglypuff and Wigglytuff`,
+      "sandy-shocks:linea": `Magnemite, Magneton and Magnezone`
     },
     medallas: [`BOULDER`, `CASCADE`, `THUNDER`, `RAINBOW`, `SOUL`, `MARSH`, `VOLCANO`, `EARTH`],
     deLaLiga: [`LORELEI`, `BRUNO`, `AGATHA`, `LANCE`, `BLUE`],
@@ -1456,6 +1486,7 @@ var mt = {
       intercambio: `TRADE`,
       cableLink: `LINK CABLE`,
       origenLegendario: e => `Legendary (a milestone): ${e.charAt(0).toLowerCase()}${e.slice(1)}, then beat it in its special encounter.`,
+      origenParadoja: (e, l) => `Paradox (a milestone): ${e.charAt(0).toLowerCase()}${e.slice(1)}. Beat it in its special encounter with a team of only ${l}: you will lose them.`,
       evolucionaPorNivel: (e, t) => `Evolves from ${e} at level ${t}.`,
       evolucionaConPiedra: (e, t) => `Evolves from ${e} with the ${t}.`,
       evolucionaPorCambio: e => `Evolves from ${e} by trade (Link Cable).`,
@@ -1707,7 +1738,7 @@ function Ft(e) {
 function It(e, t) {
   let n = V().lecturas,
     r = pt(e);
-  if (r) return n.origenLegendario(V().comoSeAbre[r]);
+  if (r) return B[r].paradoja ? n.origenParadoja(V().comoSeAbre[r], V().comoSeAbre[r + `:linea`]) : n.origenLegendario(V().comoSeAbre[r]);
   let i = a(e);
   if (!i) return Rt(e);
   let {

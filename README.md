@@ -86,12 +86,13 @@ the Kanto Pokémon and their families:
   lines even though they come from later generations: the **baby Pokémon** (10),
   the **new evolutions** of Kanto Pokémon (27) and the **regional forms** of
   Kanto Pokémon (37), plus the **Mega Evolutions** (23) and the **Gigantamax
-  forms** (12). The only exception are the four **convergent species** (Wiglett,
-  Wugtrio, Toedscool and Toedscruel), which are treated like regional forms of
-  Dugtrio and Tentacruel and are obtained the same way. MissingNo. is a special
+  forms** (12). The only exceptions are the four **convergent species** (Wiglett,
+  Wugtrio, Toedscool and Toedscruel), which are obtained like regional forms of
+  Dugtrio and Tentacruel, and the two **paradox Pokémon** (Scream Tail and Sandy
+  Shocks), which are the reward of a special challenge. MissingNo. is a special
   extra. Any other Pokémon that is not part of a Kanto family is not in the game.
 - **Passives (abilities).** Every Pokémon has up to three passives, and some are
-  hidden. There are 145, and each one has its own effect in battle.
+  hidden. There are 147, and each one has its own effect in battle.
 - **The items that matter for battle:** the held items, the berries, the Mega
   Stones, the evolution items and the potions, plus the Dynamax and Tera items
   that go with those two mechanics.
@@ -120,15 +121,15 @@ the Kanto Pokémon and their families:
 
 | Content | Amount |
 |---|---|
-| Pokémon species | 229 (151 from Kanto, 27 new evolutions, 10 baby Pokémon, 37 regional forms, 4 convergent species), plus MissingNo. |
+| Pokémon species | 231 (151 from Kanto, 27 new evolutions, 10 baby Pokémon, 37 regional forms, 4 convergent species, 2 paradox Pokémon), plus MissingNo. |
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
-| Pokédex entries | 264 |
+| Pokédex entries | 266 |
 | Moves | 361 |
-| Abilities | 145, each with its own effect |
+| Abilities | 147, each with its own effect |
 | Types | 18 |
 | Items | 115: 26 berries, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
-| Missions and achievements | 62 missions and 42 achievements |
+| Missions and achievements | 62 missions and 43 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
 

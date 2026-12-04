@@ -15357,6 +15357,8 @@ var J = y({
       paraSiempre: `PARA SIEMPRE`,
       legendarios: `LEGENDARIOS`,
       notaLegendarios: `Toca uno abierto para enfrentarlo: derrótalo y será tuyo.`,
+      paradoja: `PARADOJAS`,
+      notaParadoja: `Toca uno abierto para enfrentarlo con tu equipo de 3. Si lo derrotas, será tuyo y perderás a los 3.`,
       reclamar: `RECLAMAR`,
       cobrada: `COBRADA`,
       cobraste: e => `COBRASTE ${e} ${e===1?`BOLETO`:`BOLETOS`}.`,
@@ -15451,6 +15453,8 @@ var J = y({
       paraSiempre: `FOREVER`,
       legendarios: `LEGENDARIES`,
       notaLegendarios: `Tap an open one to challenge it: defeat it and it's yours.`,
+      paradoja: `PARADOX`,
+      notaParadoja: `Tap an open one to challenge it with your team of 3. If you defeat it, it's yours and you lose the 3.`,
       reclamar: `CLAIM`,
       cobrada: `CLAIMED`,
       cobraste: e => `CLAIMED ${e} ${e===1?`TICKET`:`TICKETS`}.`,
@@ -16264,7 +16268,13 @@ var vx = {
         class: `ti`
       }, PM.ladoTitulo()), ...PM.ladoNotas().map(x => k(`p`, {
         class: `nota`
-      }, x)))]
+      }, x)), ...e.legendarios.some(l => l.paradoja) ? [k(`span`, {
+        class: `ti`
+      }, r.paradoja), k(`div`, {
+        class: `grilla-legendarios paradoja`
+      }, ...e.legendarios.filter(l => l.paradoja).map(l => this.legendario(l))), k(`p`, {
+        class: `nota`
+      }, r.notaParadoja)] : [])]
     }
     piezasDeLogros(e) {
       let t = J().misiones;
@@ -16286,7 +16296,7 @@ var vx = {
         class: `ti`
       }, t.legendarios), k(`div`, {
         class: `grilla-legendarios`
-      }, ...e.legendarios.map(e => this.legendario(e))), k(`p`, {
+      }, ...e.legendarios.filter(e => !e.paradoja).map(e => this.legendario(e))), k(`p`, {
         class: `nota`
       }, t.notaLegendarios))]
     }
@@ -16294,7 +16304,7 @@ var vx = {
       let t = Ne[e.id],
         n = this.o.especieDe(t.dex),
         r = n ? sn(n, t.nombre) : t.nombre,
-        i = be().comoSeAbre[e.id],
+        i = be().comoSeAbre[e.faltaEquipo ? `${e.id}:equipo` : e.id],
         a = J().misiones,
         o = this.o.historia.estado?.coleccion.some(e => e.dex === t.dex) ?? !1,
         s = e.estado === `disponible` && !o,
@@ -16318,7 +16328,7 @@ var vx = {
         "data-foco": `legendario:${e.id}`,
         "aria-label": a.enfrentarA(r, e.nivel)
       }, ...l);
-      return u.addEventListener(`click`, () => this.o.enfrentar(e.id)), u
+      return u.addEventListener(`click`, () => this.o.enfrentar(e.id, e.titulares)), u
     }
   },
   Cx = `.#24476a.#2f5a7c.#3f7290.#5c8fa6.#86b3bf.#dfeaee.#b3cbd4.#3d6b6b.#33604c.#1f3d2b.#2b5434.#3c7040.#3a6a2f.#4b8538.#62a046.#86c057.#2c5527.#a1845a.#7a6340.#c2a678.#5a3a22.#8a5a32.#b47c48.#ff8fb8.#ffe066.#f2f4f8.#3a2414.#55402a`.split(`.`),
@@ -18144,8 +18154,8 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
         especieDe: e => t.codigos.especieDe(e),
         volver: () => t.ir(`hub`),
         otra: () => t.ir(e === `misiones` ? `logros` : `misiones`),
-        enfrentar: e => {
-          let n = nb(this.lugares(), t.historia.estado?.run ?? null);
+        enfrentar: (e, tit) => {
+          let n = tit?.length ? tit : nb(this.lugares(), t.historia.estado?.run ?? null);
           n.length > 0 ? this.combates.legendario(e, n) : t.ir(`historia`)
         }
       });
@@ -23392,20 +23402,20 @@ function iO(e) {
 }
 
 // Full Pokédex (Mew beaten): Kanto, babies, new evolutions, regional forms and megas
-// (248). MissingNo. is never in the Pokédex (cO removes it even if you have it). null: Kanto only.
+// (248). MissingNo. shows up from here too (shadow, last, as a milestone) but does not count for the totals. null: Kanto only.
 function prDexCompleta(e) {
   if (!window.__PR_POKEDEX?.completa?.()) return null;
   let M = window.__PR_MISIONES?.especies ?? {},
     s = new Set;
   for (let d = 1; d <= 151; d++) s.add(d);
-  for (let d of [...M.bebes ?? [], ...M.evolucionesNuevas ?? [], ...M.convergentes ?? []]) s.add(d);
+  for (let d of [...M.bebes ?? [], ...M.evolucionesNuevas ?? [], ...M.convergentes ?? [], ...M.paradoja ?? []]) s.add(d);
   for (let p of Object.values(e?.pokemon ?? {})) p.dex > 1e3 && s.add(p.dex);
   return s
 }
 
 function prTotalDex() {
   let M = window.__PR_MISIONES?.especies ?? {};
-  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + (M.convergentes?.length ?? 4) + 23 + 12
+  return 151 + (M.bebes?.length ?? 0) + (M.evolucionesNuevas?.length ?? 0) + (M.formasRegionales ?? 37) + (M.convergentes?.length ?? 4) + (M.paradoja?.length ?? 2) + 23 + 12
 }
 
 // Who each species evolves from (also the forms: Galarian Farfetch'd → Sirfetch'd)
@@ -23475,13 +23485,18 @@ var oO = [`normal`, `fire`, `water`, `electric`, `grass`, `ice`, `fighting`, `po
     centrar: !0
   };
 
+// MissingNo. (#1000, shown as #000) always goes last, whatever gets added before it
+function prOrdenDex(d) {
+  return d === 1e3 ? 1e9 : d % 1e3
+}
+
 function cO(e) {
   let PD = e.cuenta ? prDexCompleta(e.manifest) : null,
-    t = Object.entries(e.manifest.pokemon).filter(([, t]) => t.dex !== 1e3 && ((PD ? PD.has(t.dex) : Lt(t.dex, `kanto`)) || e.cuenta?.tenidas.has(t.dex) === !0)).map(([e, t]) => ({
+    t = Object.entries(e.manifest.pokemon).filter(([, t]) => t.dex === 1e3 ? PD !== null : (PD ? PD.has(t.dex) : Lt(t.dex, `kanto`)) || e.cuenta?.tenidas.has(t.dex) === !0).map(([e, t]) => ({
       key: e,
       p: t,
       extra: !Lt(t.dex, `kanto`) || t.dex === 1e3
-    })).sort((e, t) => e.p.dex % 1e3 - t.p.dex % 1e3 || e.p.dex - t.p.dex),
+    })).sort((e, t) => prOrdenDex(e.p.dex) - prOrdenDex(t.p.dex) || e.p.dex - t.p.dex),
     n = new Set(t.flatMap(({
       p: e
     }) => e.tipos)),
@@ -23514,13 +23529,13 @@ function cO(e) {
         key: t,
         p: n
       }) => (!r || (r === `especiales` ? Fe(n.dex) !== void 0 || n.dex >= 7e3 || n.dex === 1e3 || /^(?:articuno|zapdos|moltres)-/.test(t) && !!prReg(t) : r === `regionales` ? !!prReg(t) : n.tipos.includes(r))) && Zp(i, e.nombre(t), t, n.dex));
-      o.textContent = e.cuenta ? K().pokedex.tenidas(t.filter(t => e.cuenta.tenidas.has(t.p.dex)).length, t.length) : K().pokedex.deTotal(n.length, t.length), a.replaceChildren(...n.map(({
+      o.textContent = e.cuenta ? K().pokedex.tenidas(t.filter(t => t.p.dex !== 1e3 && e.cuenta.tenidas.has(t.p.dex)).length, t.filter(t => t.p.dex !== 1e3).length) : K().pokedex.deTotal(n.length, t.length), a.replaceChildren(...n.map(({
         key: t,
         p: n
       }) => {
         let r = ga.has(t),
           i = e.cuenta !== void 0 && !e.cuenta.tenidas.has(n.dex),
-          a = Fe(n.dex) !== void 0,
+          a = Fe(n.dex) !== void 0 || n.dex === 1e3,
           o = k(`button`, {
             class: `ficha-dex${r?` fuera`:``}${i?` sombra`:``}${a?` hito`:``}${t===c?` elegido`:``}`,
             type: `button`,

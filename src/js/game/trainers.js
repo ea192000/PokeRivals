@@ -5906,7 +5906,7 @@ var R = (e, t) => Ds().min(e).max(t),
   qu = R(0, J.slot),
   Ju = R(1, 9999),
   Yu = j().regex(/^[A-Za-z0-9]{2,32}$/),
-  Xu = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
+  Xu = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`, `scream-tail`, `sandy-shocks`],
   Zu = I(Xu),
   Qu = F({
     t: L(`verSafari`),
@@ -5974,7 +5974,11 @@ var R = (e, t) => Ds().min(e).max(t),
   cd = F({
     id: Zu,
     estado: I([`bloqueado`, `disponible`, `vencido`]),
-    nivel: R(1, 100)
+    nivel: R(1, 100),
+    // Paradox Pokémon: their challenge is in MISSIONS, not in ACHIEVEMENTS; `titulares` = the 3 of their line (slots)
+    paradoja: N().optional(),
+    faltaEquipo: N().optional(),
+    titulares: P(qu).max(3).optional()
   }),
   ld = F({
     t: L(`estadoMisiones`),

@@ -572,9 +572,11 @@ var r, i = () => r ??= {
   "sprites/0961": `d81a0f60`,
   "sprites/0948": `d15751ea`,
   "sprites/0949": `424fb8f3`,
-  "sprites/manifest.json": `25e6abcb`,
+  "sprites/0985": `759c64a7`,
+  "sprites/0989": `ddf3191b`,
+  "sprites/manifest.json": `2783e522`,
   "sprites/0866": `46cd561b`,
-  "sprites/pokemon": `fdbd01f6`
+  "sprites/pokemon": `a12549ad`
 };
 
 function a(e, r = i()) {

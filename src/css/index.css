@@ -8645,6 +8645,14 @@ button {
   display: grid
 }
 
+.grilla-legendarios.paradoja {
+  grid-template-columns: 1fr
+}
+
+.grilla-legendarios.paradoja .ficha-legendario {
+  height: 132px
+}
+
 .ficha-legendario {
   box-sizing: border-box;
   background: var(--bloque-2);

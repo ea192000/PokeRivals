@@ -462,6 +462,10 @@
     moltres: { dex: 146, nombre: "Moltres", mapa: "fuego", nivel: 50, movimientos: ["fire-blast", "sky-attack", "will-o-wisp", "roost"], pasiva: "pressure" },
     mewtwo: { dex: 150, nombre: "Mewtwo", mapa: "psiquica", nivel: 70, movimientos: ["psychic", "shadow-ball", "aura-sphere", "recover"], pasiva: "pressure" },
     mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "ancient-power", "teleport", "calm-mind"], pasiva: "synchronize" },
+    // Paradox Pokémon (04/12): the challenge is in MISSIONS. They are not among the 5 legendaries (count and achievement).
+    // You fight with the 3 of their line (`familia`: baby, middle, final) and, on winning, you lose them and get the paradox.
+    "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["psychic", "play-rough", "thunderbolt", "calm-mind"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40] },
+    "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["thunderbolt", "earth-power", "flash-cannon", "thunder-wave"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462] },
   };
   var TIPOS = ["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
   // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
@@ -1407,8 +1411,10 @@
       case "campeon": return (p.medallas || 0) & DEFENSA.bitCampeon ? 1 : 0;
       case "defensas": return p.defensasTotal || 0;
       case "defensasSeguidas": return p.defensasMax || 0;
+      case "paradojas":
+        return Object.keys(LEGENDARIOS).filter(function (id) { return LEGENDARIOS[id].paradoja && e.legendarios[id] === "vencido"; }).length;
       case "legendarios":
-        return Object.keys(LEGENDARIOS).filter(function (id) { return e.legendarios[id] === "vencido"; }).length;
+        return Object.keys(LEGENDARIOS).filter(function (id) { return !LEGENDARIOS[id].paradoja && e.legendarios[id] === "vencido"; }).length;
       case "pokedexKanto":
         return this.especiesEnPokedex().filter(function (d) { return d <= ULTIMO_DE_KANTO; }).length;
       case "nivelMaximo": return e.coleccion.reduce(function (t, m) { return Math.max(t, m.nivel || 0); }, 0);
@@ -1457,7 +1463,13 @@
     };
     var legendarios = Object.keys(LEGENDARIOS).map(function (id) {
       var estado = e.legendarios[id] === "vencido" ? "vencido" : (this.legendarioAbierto(id) ? "disponible" : "bloqueado");
-      return { id: id, estado: estado, nivel: LEGENDARIOS[id].nivel };
+      var fila = { id: id, estado: estado, nivel: LEGENDARIOS[id].nivel };
+      if (LEGENDARIOS[id].paradoja) {
+        fila.paradoja = true;
+        if (estado === "disponible") fila.titulares = this.equipoDeParadoja(id);
+        else if (estado === "bloqueado" && this.paradojaDesbloqueada()) fila.faltaEquipo = true;
+      }
+      return fila;
     }, this);
     var msg = {
       t: "estadoMisiones",
@@ -1568,8 +1580,31 @@
     }
   };
 
+  // Slots of the active team if it is made of exactly the 3 of the paradox's line (one of each species, nothing else), or null
+  ServidorLocal.prototype.equipoDeParadoja = function (id) {
+    var leg = LEGENDARIOS[id];
+    var eq = equipoActivoDe(this.estado);
+    if (!leg || !leg.familia || !eq) return null;
+    var self = this;
+    var slots = (eq.lugares || []).filter(function (s) { return !!self.buscarSlot(s); });
+    if (slots.length !== leg.familia.length) return null;
+    var dexs = slots.map(function (s) { return self.buscarSlot(s).dex; }).sort(function (a, b) { return a - b; });
+    var familia = leg.familia.slice().sort(function (a, b) { return a - b; });
+    for (var i = 0; i < familia.length; i++) if (dexs[i] !== familia[i]) return null;
+    return slots;
+  };
+  // The part of the paradox's requirements that does not depend on the team: Blue beaten and the Kanto Pokédex complete
+  ServidorLocal.prototype.paradojaDesbloqueada = function () {
+    var m = this.estado.progreso ? this.estado.progreso.medallas : 0;
+    return !!(m & (1 << 12)) && this.tieneKantoCompleto();
+  };
+
   ServidorLocal.prototype.legendarioAbierto = function (id) {
     var m = this.estado.progreso ? this.estado.progreso.medallas : 0;
+    // Paradox Pokémon: the League finished (Blue beaten), the Kanto Pokédex complete and the active team made of exactly the 3 of their line
+    if (LEGENDARIOS[id] && LEGENDARIOS[id].paradoja) {
+      return this.paradojaDesbloqueada() && !!this.equipoDeParadoja(id);
+    }
     switch (id) {
       case "articuno": return !!(m & (1 << 6));
       case "zapdos": return !!(m & (1 << 5));
@@ -2786,11 +2821,31 @@
         var leg = LEGENDARIOS[pedido.legendario];
         if (leg && e.legendarios[pedido.legendario] !== "vencido") {
           e.legendarios[pedido.legendario] = "vencido";
-          var slot = e.coleccion.length;
+          // Paradox: the 3 of their line are lost for good (their item and berry go back to the bag)
+          if (leg.paradoja) {
+            // The team that fought keeps its place: the paradox takes the spot of the 3 that leave
+            var equipoPar = equipoActivoDe(e);
+            var perdidos = (pedido.titulares || []).slice();
+            var familiaDex = {};
+            perdidos.forEach(function (slotP) {
+              var mp = this.buscarSlot(slotP);
+              if (!mp) return;
+              familiaDex[mp.dex] = true;
+              this.soltarMiembro(mp);
+            }, this);
+            e.coleccion = e.coleccion.filter(function (x) { return perdidos.indexOf(x.slot) === -1; });
+            if (e.misEquipos && Array.isArray(e.misEquipos.equipos)) {
+              e.misEquipos.equipos.forEach(function (eq) {
+                if (Array.isArray(eq.miembros)) eq.miembros = eq.miembros.filter(function (x) { return !familiaDex[x.dex]; });
+              });
+            }
+          }
+          var slot = e.coleccion.reduce(function (mx, x) { return Math.max(mx, x.slot); }, -1) + 1;
           e.coleccion.push({
             slot: slot, dex: leg.dex, nivel: leg.nivel,
             movimientos: (leg.movimientos || []).map(function (id) { return MOV_ID[id]; }).filter(Boolean),
           });
+          if (leg.paradoja && equipoPar) equipoPar.lugares = (equipoPar.lugares || []).concat([slot]);
         }
       }
       premio = { caramelos: 0, oro: 0, boletos: 0, medalla: false, primeraVictoria: false, llegoAlLider: false, sinPago: null };
@@ -3191,6 +3246,8 @@
           this.cola.push(this.mensajeHistoria(n, "bloqueado"));
           return true;
         }
+        // Paradox: only with the active team made of exactly the 3 of their line (legendarioAbierto checks it); those are the ones that fight
+        if (leg.paradoja) msg.titulares = this.equipoDeParadoja(msg.legendario);
         var keyLeg = this.keyDe(leg.dex);
         var rivalLeg = {
           entrenador: msg.legendario,
