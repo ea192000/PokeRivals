@@ -155,7 +155,7 @@
                 "earthquake",
                 "stone-edge",
                 "outrage",
-                "substitute"
+                "high-horsepower"
               ],
               "equipable": 58,
               "baya": 8,
@@ -492,7 +492,7 @@
                 "supercell-slam",
                 "earthquake",
                 "cross-chop",
-                "bulk-up"
+                "electro-ball"
               ],
               "equipable": 53,
               "baya": 11,
@@ -868,7 +868,7 @@
                 "sludge-bomb",
                 "brave-bird",
                 "double-edge",
-                "agility"
+                "venoshock"
               ],
               "equipable": 57,
               "baya": 6,

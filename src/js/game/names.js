@@ -328,6 +328,13 @@ var V = {
   "gyro-ball": `Gyro Ball`,
   "smart-strike": `Smart Strike`,
   "shadow-claw": `Shadow Claw`,
+  "last-resort": `Last Resort`,
+  "giga-impact": `Giga Impact`,
+  "electro-ball": `Electro Ball`,
+  "scorching-sands": `Scorching Sands`,
+  "high-horsepower": `High Horsepower`,
+  "toxic-spikes": `Toxic Spikes`,
+  "venoshock": `Venoshock`,
   "slowking-galar": `Slowking (Galar)`
 };
 

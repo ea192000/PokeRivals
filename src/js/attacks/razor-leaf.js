@@ -460,6 +460,7 @@ void main() {
     leaves;
     windupAcc = 0;
     swirlAcc = 0;
+    coneAcc = 0;
     flashed = !1;
     constructor(e, t) {
       this.ctx = e, this.regla = t, this.caster = t.caster, this.leaves = t.hojas.map((e, n) => ({
@@ -488,7 +489,7 @@ void main() {
       for (let t of this.leaves) e.fx.world.addChild(t.mesh.mesh)
     }
     update(e) {
-      return this.updateWindup(e), this.regla.hojas.forEach((t, n) => {
+      return this.updateWindup(e), this.emitConeWind(e), this.regla.hojas.forEach((t, n) => {
         let r = this.leaves[n];
         r && this.updateLeaf(t, r, e)
       }), !this.regla.bloqueado && this.regla.hojas.every(e => e.estado === `fin`)
@@ -639,7 +640,7 @@ void main() {
       let r = this.regla.t,
         i = this.screenOf(e.pos),
         a = r - e.since;
-      t.axes = K(e.pos, e.plan.dir, this.regla.radio, this.ctx.fx.camX), t.spin = G(r, t.phase), t.mesh.draw({
+      t.axes = K(e.pos, e.plan.dir, this.regla.radio, this.ctx.fx.camX), t.spin = G(r, t.phase),       t.mesh.draw({
         x: i.x,
         y: i.y,
         axes: t.axes,
@@ -647,7 +648,8 @@ void main() {
         burst: 0,
         fade: 0,
         spin: t.spin,
-        trail: f(.2, 1, h(a / Z.estela)),
+        // with a forward wind cone the leaf trail stays short so parallel streaks don't fight the cone
+        trail: f(.2, this.regla.cfg.rafagasCono ? .35 : 1, h(a / Z.estela)),
         time: r + t.phase,
         alpha: 1
       }), this.emitFlight(t, n, i)
@@ -728,28 +730,30 @@ void main() {
           depthScale: n.scale
         })
       }
-      for (e.acc.wind += t * Q.wind * this.regla.fxm; e.acc.wind >= 1;) {
-        --e.acc.wind;
-        let t = (Math.random() * 2 - 1) * .8;
-        this.ctx.fx.particles.spawn({
-          texture: r.streak,
-          x: n.x - i.x * 6 * n.scale + o.ax * t,
-          y: n.y - i.y * 6 * n.scale + o.ay * t,
-          vx: i.x * a * .22,
-          vy: i.y * a * .22,
-          drag: 6,
-          life: .13 + Math.random() * .07,
-          scaleFrom: (.14 + Math.random() * .08) * n.scale,
-          scaleTo: .04 * n.scale,
-          alphaFrom: .38,
-          alphaTo: 0,
-          tint: L.pale,
-          faceVelocity: !0,
-          stretch: 1.6,
-          depthScale: n.scale
-        })
-      }
-      e.acc.fleck += t * Q.fleck * this.regla.fxm, this.regla.cfg.rafagas && this.gust(e, t, n, i, a, o, r);
+      // Leaf Storm cone mode: no per-leaf parallel wind (that reads as a tube). Cone gusts come from emitConeWind.
+      if (!this.regla.cfg.rafagasCono)
+        for (e.acc.wind += t * Q.wind * this.regla.fxm; e.acc.wind >= 1;) {
+          --e.acc.wind;
+          let t = (Math.random() * 2 - 1) * .8;
+          this.ctx.fx.particles.spawn({
+            texture: r.streak,
+            x: n.x - i.x * 6 * n.scale + o.ax * t,
+            y: n.y - i.y * 6 * n.scale + o.ay * t,
+            vx: i.x * a * .22,
+            vy: i.y * a * .22,
+            drag: 6,
+            life: .13 + Math.random() * .07,
+            scaleFrom: (.14 + Math.random() * .08) * n.scale,
+            scaleTo: .04 * n.scale,
+            alphaFrom: .38,
+            alphaTo: 0,
+            tint: L.pale,
+            faceVelocity: !0,
+            stretch: 1.6,
+            depthScale: n.scale
+          })
+        }
+      e.acc.fleck += t * Q.fleck * this.regla.fxm, this.regla.cfg.rafagas && !this.regla.cfg.rafagasCono && this.gust(e, t, n, i, a, o, r);
       let s = P().leaf;
       for (; e.acc.fleck >= 1;) --e.acc.fleck, this.ctx.fx.particles.spawn({
         texture: s,
@@ -770,7 +774,52 @@ void main() {
         depthScale: n.scale
       })
     }
-    // Leaf Storm: gusts of wind that run alongside each leaf (wider than the leaf, faster than its trail): a tornado going forward
+    // Leaf Storm: tight wind cone that runs the full leaf reach (to where the blades end)
+    emitConeWind(dt) {
+      let half = this.regla.cfg.rafagasCono;
+      if (!half || this.regla.bloqueado) return;
+      if (!this.regla.hojas.some(h => h.estado === `vuelo` || h.estado === `corte`)) return;
+      let rate = this.regla.cfg.rafagas || 90,
+        reach = this.regla.move?.alcance ?? 230,
+        launch = this.launchPoint(),
+        tipW = c(this.caster.x + this.regla.dir.x * reach, this.caster.z + this.regla.dir.z * reach, this.ctx.fx.camX),
+        tipX = tipW.sx,
+        tipY = tipW.sy - Z.altura * tipW.scale,
+        dx = tipX - launch.x,
+        dy = tipY - launch.y,
+        dist = Math.hypot(dx, dy) || 1,
+        ang0 = Math.atan2(dy, dx),
+        tex = w(),
+        // screen travel time ≈ world reach / leaf speed
+        travel = reach / Math.max(1, this.regla.velocidad);
+      for (this.coneAcc += dt * rate; this.coneAcc >= 1;) {
+        --this.coneAcc;
+        let ang = ang0 + (Math.random() * 2 - 1) * half,
+          // spawn along the cone toward the tip so wind fills up to where leaves end
+          u = Math.random(),
+          along = u * dist * .95,
+          remain = Math.max(.1, (1 - u) * travel * 1.2 + .06),
+          spd = dist / Math.max(.12, travel) * (.9 + Math.random() * .25);
+        this.ctx.fx.particles.spawn({
+          texture: tex.streak,
+          x: launch.x + Math.cos(ang) * along + (Math.random() - .5) * 4 * launch.scale,
+          y: launch.y + Math.sin(ang) * along + (Math.random() - .5) * 3 * launch.scale,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          drag: .55,
+          life: remain,
+          scaleFrom: (.2 + Math.random() * .14) * launch.scale,
+          scaleTo: .04 * launch.scale,
+          alphaFrom: .5,
+          alphaTo: 0,
+          tint: Math.random() < .55 ? L.pale : L.lime,
+          faceVelocity: !0,
+          stretch: 2.8,
+          depthScale: launch.scale
+        })
+      }
+    }
+    // Optional non-cone gusts alongside each leaf (Razor Leaf / other fans without rafagasCono)
     gust(e, t, n, i, a, o, r) {
       for (e.acc.gust += t * this.regla.cfg.rafagas; e.acc.gust >= 1;) {
         --e.acc.gust;

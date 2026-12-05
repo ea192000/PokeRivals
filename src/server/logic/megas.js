@@ -198,12 +198,18 @@
       var antes = actor && actor.__antesDeGigamax;
       if (!antes) return;
       actor.__antesDeGigamax = null;
+      // Reflect Type used during the Dynamax: keep the copied types (they last until the Poké Ball, see soltarClonTipos)
+      var tiposClon = actor.__tiposAntesDeClon ? actor.tipos.slice() : null;
       // Keep the live moves (cooldowns, resources), not the ones from when the Dynamax started
       antes.moves = actor.moves;
       actor.transformarEn(antes);
       actor.data = antes.data;
       actor.stats = antes.stats;
       actor.tipos = antes.tipos;
+      if (tiposClon) {
+        actor.tipos = tiposClon;
+        actor.data = Object.assign({}, actor.data, { tipos: tiposClon.slice() });
+      }
     },
 
     alSalir: function (actor) {

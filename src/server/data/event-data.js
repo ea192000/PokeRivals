@@ -34,7 +34,7 @@ window.__PR_EVENTOS_DATOS = {
             equipo: [
               ["weepinbell", 24, ["vine-whip", "razor-leaf", "acid", "sleep-powder"], "gluttony"],
               ["meowth", 23, ["scratch", "bite", "pay-day", "aerial-ace"], "technician"],
-              ["koffing", 25, ["smog", "sludge", "haze", "will-o-wisp"], "neutralizing-gas"],
+              ["koffing", 25, ["smog", "sludge", "haze", "venoshock"], "neutralizing-gas"],
             ] },
         },
       ],
@@ -54,7 +54,7 @@ window.__PR_EVENTOS_DATOS = {
           rival: { entrenador: "azul", nombre: { es: "Blue", en: "Blue" }, habilidad: 3, personalidad: "balanceado", mapa: "jardin", musica: "rival",
             equipo: [
               ["raticate", 29, ["quick-attack", "hyper-fang", "crunch", "dig"], "hustle"],
-              ["abra", 28, ["teleport", "confusion", "psyshock", "light-screen"], "magic-guard"],
+              ["abra", 28, ["teleport", "confusion", "psyshock", "barrier"], "magic-guard"],
               ["pidgeotto", 30, ["gust", "wing-attack", "quick-attack", "air-slash"], "big-pecks"],
             ] },
         },
@@ -91,7 +91,7 @@ window.__PR_EVENTOS_DATOS = {
           titulo: { es: "El gigante del camino", en: "The giant on the road" },
           descripcion: { es: "Un Pokémon enorme duerme en medio del camino y no se mueve.", en: "A huge Pokémon sleeps in the middle of the road and won't move." },
           rival: { pokemon: true, nombre: { es: "Snorlax", en: "Snorlax" }, habilidad: 4, personalidad: "defensivo", mapa: "bosque",
-            equipo: [["snorlax", 40, ["body-slam", "earthquake", "hyper-beam", "rest"], "thick-fat", 134, 1]] },
+            equipo: [["snorlax", 40, ["body-slam", "high-horsepower", "crunch", "rest"], "thick-fat", 134, 1]] },
         },
       ],
     },
@@ -143,9 +143,9 @@ window.__PR_EVENTOS_DATOS = {
           descripcion: { es: "El maestro de lucha no deja seguir a nadie sin medirse con él.", en: "The fighting master won't let anyone pass without facing him." },
           rival: { entrenador: "karateka", nombre: { es: "Maestro Karate", en: "Karate Master" }, habilidad: 5, personalidad: "agresivo", mapa: "salas",
             equipo: [
-              ["hitmonlee", 46, ["high-jump-kick", "close-combat", "brick-break", "bulk-up"], "reckless"],
+              ["hitmonlee", 46, ["high-jump-kick", "close-combat", "brick-break", "meditate"], "reckless"],
               ["hitmonchan", 46, ["mach-punch", "fire-punch", "ice-punch", "thunder-punch"], "iron-fist"],
-              ["primeape", 44, ["thrash", "close-combat", "brick-break", "bulk-up"], "defiant"],
+              ["primeape", 44, ["thrash", "close-combat", "brick-break", "counter"], "defiant"],
               ["hitmontop", 44, ["rolling-kick", "triple-kick", "rapid-spin", "close-combat"], "steadfast"],
               ["machamp", 45, ["karate-chop", "close-combat", "superpower", "mach-punch"], "guts"],
             ] },

@@ -386,6 +386,16 @@ window.__PR_MOVIMIENTOS = {
   "gyro-ball": 380,
   "smart-strike": 381,
   "shadow-claw": 382,
+  "last-resort": 383,
+  "giga-impact": 384,
+  "triple-dive": 385,
+  "reflect-type": 386,
+  "boomburst": 387,
+  "electro-ball": 388,
+  "scorching-sands": 389,
+  "high-horsepower": 390,
+  "toxic-spikes": 391,
+  "venoshock": 392,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

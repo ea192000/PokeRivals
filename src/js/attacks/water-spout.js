@@ -14,6 +14,7 @@ import { t as y } from "/js/effects/snow-column.js";
 import { n as b } from "/js/effects/landing.js";
 import { t as x } from "/js/effects/floor-disc.js";
 import { i as S, n as C, r as w, t as T } from "/js/rules/area-by-life-rule.js";
+import { mojarPantalla } from "/js/effects/water-lens.js";
 var E = {
     carga: .74,
     viaje: .17,
@@ -302,6 +303,8 @@ void main() {
       let e = this.regla,
         t = e.golpeados.length > 0;
       for (let t of e.golpeados) t.flashTint(N.celeste, .2);
+      // the geysers burst: the screen gets wet (more if it hit someone)
+      this.ctx.fx.lens && mojarPantalla(this.ctx, this.caster.feetScreenPoint, t ? 8 : 5);
       this.luz.impactar(e.centro, P.altoMax * .3, t), this.ctx.fx.shake((t ? 6 : 4) + 6 * this.fuerza * (e.fuerte ? 1.2 : 1), .34), this.estallido()
     }
     dibujarChorro(e, t) {

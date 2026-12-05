@@ -50,7 +50,9 @@ var y = {
 function b(e, t) {
   switch (t) {
     case `retirada`:
-      return e.de === null || e.desdeKo ? 0 : y.retirada;
+      // KO still needs the withdraw beam (trainer recalls the fainted mon) before the next throw.
+      // Only skip when there is nobody out (first send: de === null).
+      return e.de === null ? 0 : y.retirada;
     case `hueco`:
       return y.hueco;
     case `salida`:

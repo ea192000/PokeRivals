@@ -6292,6 +6292,166 @@ familia: `zumbido`,
     roles: [`contacto`]
   },
 
+  // Last Resort / Último Recurso: Normal charge (shorter than Double-Edge). Only if other moves are on CD.
+  prLastResort = {
+    id: `last-resort`,
+    rules: {
+      familia: `doble-filo`,
+      aviso: `corto`,
+      familiaCd: `carga`,
+      cooldown: 5,
+      ppArena: 5,
+      velocidad: 640,
+      alcance: 130
+    },
+    roles: [`contacto`, `carga`]
+  },
+
+  // Giga Impact / Gigaimpacto: Normal charge (reach 150, no recoil) then Hyper Beam–length recharge.
+  prGigaImpact = {
+    id: `giga-impact`,
+    rules: {
+      familia: `doble-filo`,
+      aviso: `corto`,
+      familiaCd: `carga`,
+      cooldown: 5,
+      ppArena: 5,
+      velocidad: 700,
+      alcance: 150
+    },
+    roles: [`contacto`, `carga`]
+  },
+
+  // Triple Dive / Triple Inmersión: 3 hops in place (attacks/triple-dive.js); each landing hits everyone within `radio` of the caster.
+  prTripleDive = {
+    id: `triple-dive`,
+    rules: {
+      familia: `chapuzon`,
+      aviso: `corto`,
+      cooldown: 4,
+      ppArena: 8,
+      radio: 56
+    },
+    roles: [`area`, `contacto`]
+  },
+
+  // Reflect Type / Clonatipo: instant status move, like Transform but it copies ONLY the direct foe's types
+  // (attacks/reflect-type.js → __PR_PASIVAS_COMBATE.clonarTipos). No aiming: no `alcance` / `radio`.
+  // Long recharge like Trick Room / Wonder Room (30 s): copying types is a big swing and must be reusable.
+  prReflectType = {
+    id: `reflect-type`,
+    rules: {
+      familia: `estado`,
+      avisoSegundos: .3,
+      cooldown: 30,
+      ppArena: 5,
+      apoyo: !0,
+      objetivo: `propio`
+    },
+    roles: [`control`]
+  },
+
+  // Boomburst / Estruendo: Normal special sound, power 140, 360° around the caster (attacks/boomburst.js).
+  // Hits rivals AND the ally (not the caster). Longer wind-up and recharge than Hyper Voice; a little less reach.
+  prBoomburst = {
+    id: `boomburst`,
+    rules: {
+      familia: `zumbido`,
+      avisoSegundos: .32,
+      cooldown: 7,
+      ppArena: 5,
+      radio: 110
+    },
+    roles: [`area`]
+  },
+
+  // Electro Ball / Bola Voltio: Electric special, the mirror of Gyro Ball (attacks/electro-ball.js).
+  // Power from relative Speed (faster user = more damage, 1..150). Look: the plasma ORB of Volt Switch (a ball, NOT a
+  // beam), but with a short wind-up, no retreat jump, a slower ball, a shorter reach and a slower recharge, so it does
+  // not replace Thunderbolt / Discharge.
+  // Bigger / longer plasma ball than Volt Switch (alcance 200, radio 8): reach under Thunderbolt (230).
+  prElectroBall = {
+    id: `electro-ball`,
+    rules: {
+      familia: `proyectil`,
+      aviso: `corto`,
+      cooldown: 4,
+      ppArena: 8,
+      velocidad: 850,
+      alcance: 220,
+      radio: 18
+    },
+    roles: [`proyectil`]
+  },
+
+  // Scorching Sands / Arenas Ardientes: Ground special, power 70, 30% chance to burn (attacks/scorching-sands.js).
+  // A cone of glowing sand that DAMAGES (cone family of Sand Attack, `cono-etapa`, same cast / indicator) and may burn;
+  // so it is NOT Sand Attack (no damage, lowers accuracy, radio 100 / 8 s) nor Earth Power (an eruption on the aimed
+  // spot, power 90, lowers Sp. Def). Wider (110) and much faster to recharge (3 s) than Sand Attack.
+  prScorchingSands = {
+    id: `scorching-sands`,
+    rules: {
+      familia: `cono-etapa`,
+      aviso: `corto`,
+      cooldown: 4,
+      ppArena: 10,
+      radio: 110,
+      quemar: .3
+    },
+    roles: [`area`]
+  },
+
+  // High Horsepower / Fuerza Equina: Ground physical rush, power 95, no recoil (attacks/high-horsepower.js).
+  // The same charge family as Raging Bull (140 reach) but with less reach (110) and a horseshoe stamped on the hit.
+  prHighHorsepower = {
+    id: `high-horsepower`,
+    rules: {
+      familia: `doble-filo`,
+      aviso: `corto`,
+      familiaCd: `carga`,
+      cooldown: 4.5,
+      ppArena: 6,
+      velocidad: 680,
+      alcance: 110
+    },
+    roles: [`contacto`, `carga`]
+  },
+
+  // Toxic Spikes / Púas Tóxicas: Poison status trap (attacks/toxic-spikes.js). Same family and placement as Stealth Rock
+  // (zone at 240 reach), but the purple shards poison whoever walks on them: normal poison, and on the 3rd step badly poison.
+  // Single layer only (the recharge almost never allows a second one).
+  prToxicSpikes = {
+    id: `toxic-spikes`,
+    rules: {
+      familia: `trampa`,
+      avisoSegundos: .22,
+      cooldown: 16,
+      ppArena: 3,
+      alcance: 240,
+      radio: 100,
+      apoyo: !0,
+      objetivo: `zona`
+    },
+    roles: [`zona`]
+  },
+
+  // Venoshock / Carga Tóxica: Poison special, power 65, x2 if the foe is poisoned or badly poisoned (attacks/venoshock.js).
+  // A straight shot of the basic shot family (Sludge / Scorching Sands) with a compact, fast cloud of Toxic: 440 speed
+  // (Toxic travels at 280) and 180 reach (Toxic 200), so it never out-ranges the slow status cloud. No poison chance of its own.
+  prVenoshock = {
+    id: `venoshock`,
+    rules: {
+      familia: `disparo`,
+      aviso: `corto`,
+      cooldown: 3,
+      ppArena: 10,
+      velocidad: 440,
+      alcance: 190,
+      radio: 14
+    },
+    roles: [`proyectil`]
+  },
+
   // The instant-kill attacks and their companions (effects/instant-kill.js, effects/aim-lock.js). Recharge of at least 30 s (cooldown ×1.2).
   // Fissure: a crack that travels slowly along the ground; Guillotine and Horn Drill reuse the rules of Crunch and Megahorn.
   prFissure = {
@@ -6354,7 +6514,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6552,5 +6712,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

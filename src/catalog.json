@@ -389,13 +389,13 @@
     },
     {
      "id": "scale-shot",
-     "que": "Lanzas de 2 a 5 escamas seguidas con 200 de alcance, cada una desde un punto un poco distinto. Lo más habitual es conectar 2 o 3. Si conectas, aumenta tu Velocidad en 1 nivel y disminuye tu Defensa en 1 nivel.",
-     "cuando": "Más cerca, más escamas entran."
+     "que": "Lanzas de 2 a 5 escamas seguidas con 200 de alcance. Si conectas, aumenta tu Velocidad en 1 nivel y disminuye tu Defensa en 1 nivel.",
+     "cuando": "Cuanto más cerca estés, más escamas aciertan."
     },
     {
      "id": "gyro-ball",
-     "que": "Golpeas a todos en un radio de 50 a tu alrededor. El poder es 25 veces la Velocidad del rival dividida por la tuya, más 1, de 1 a 150: cuanto más lento seas, más daño hace.",
-     "cuando": "Utilízalo si eres más lento que el rival: contra los rápidos duele mucho. Si eres más rápido, casi no hace daño."
+     "que": "Golpeas a todos en un radio de 50 a tu alrededor. El poder es 25 veces la Velocidad del rival dividida por la tuya, más 1, de 1 a 150.",
+     "cuando": "Utilízalo si eres más lento que el rival: cuanto mayor sea la diferencia, más daño hace."
     },
     {
      "id": "smart-strike",
@@ -404,7 +404,7 @@
     },
     {
      "id": "shadow-claw",
-     "que": "Das tres zarpazos fantasma en un abanico ancho (46 de alcance, 122°) con zancada y aviso cortos. 1 de cada 4 es crítico (+50%).",
+     "que": "Das tres zarpazos de Fantasma de 46 de alcance y 122° de amplitud, con zancada y aviso cortos. 1 de cada 4 es crítico (+50%).",
      "cuando": "El golpe físico de Fantasma de uso habitual: cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
     }
    ]
@@ -419,6 +419,11 @@
      "id": "double-edge",
      "que": "Te lanzas en una carrera recta a toda velocidad de 210 de alcance, con aviso corto de 0,2 s. Te haces 1/3 del daño infligido.",
      "cuando": "Embestida larga: solo avanza en línea recta. Utilízala cuando el rival acaba de gastar su esquiva."
+    },
+    {
+     "id": "last-resort",
+     "que": "Embestida Normal de 130 de alcance. Solo puedes usarla si el resto de tus ataques están en espera, o si es el único.",
+     "cuando": "Cuando no te queda otro ataque: es tu remate."
     },
     {
      "id": "flare-blitz",
@@ -486,6 +491,21 @@
      "cuando": "Utilízalo contra alguien que se esconda detrás de pantallas defensivas."
     },
     {
+     "id": "high-horsepower",
+     "que": "Te lanzas en una carrera recta a toda velocidad de 110 de alcance, con aviso corto de 0,2 s.",
+     "cuando": "Utilízalo en línea recta: cuando el rival no puede esquivar."
+    },
+    {
+     "id": "toxic-spikes",
+     "que": "Siembra púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda envenenado; a la tercera pisada, gravemente. Veneno y Acero no las sufren.",
+     "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
+    },
+    {
+     "id": "venoshock",
+     "que": "Lanzas un disparo de veneno de 440 de velocidad y 190 de alcance. Hace el doble de daño si el rival está envenenado.",
+     "cuando": "Envenena primero y después utilízalo para aprovecharlo."
+    },
+    {
      "id": "liquidation",
      "que": "Te lanzas con una embestida de agua de 140 de alcance y un aviso de 0,4 s. Tiene un 20% de probabilidad de disminuirle la Defensa al rival.",
      "cuando": "Utilízalo antes de tu golpe fuerte para intentar debilitar la Defensa del rival."
@@ -524,6 +544,11 @@
      "id": "bounce",
      "que": "Das un salto alto a un punto de 150 de alcance y 0,7 s en el aire. Tiene un 30% de probabilidad de paralizar.",
      "cuando": "Entra por el aire. Mientras subes, los peligros del suelo no te tocan."
+    },
+    {
+     "id": "triple-dive",
+     "que": "Tres saltos seguidos en el sitio: cada aterrizaje golpea con Agua a tu alrededor (radio 56).",
+     "cuando": "Con el rival pegado a ti; si se aleja, no le llega."
     },
     {
      "id": "high-jump-kick",
@@ -742,6 +767,11 @@
      "cuando": "Lánzalo temprano: cada uno que entra deja más fuertes los que siguen."
     },
     {
+     "id": "electro-ball",
+     "que": "Lanzas una bola eléctrica de 220 de alcance. El poder es 25 veces tu Velocidad dividida por la del rival, más 1, de 1 a 150.",
+     "cuando": "Utilízalo si eres más rápido que el rival: cuanto mayor sea la diferencia, más daño hace."
+    },
+    {
      "id": "extrasensory",
      "que": "Creas un círculo a distancia de 220 de alcance que se cierra. Quien queda dentro tiembla en el sitio y recibe el golpe, sin ser lanzado. Tiene un 10% de probabilidad de aturdir.",
      "cuando": "Apunta a donde estará el rival cuando se cierre el círculo."
@@ -779,6 +809,11 @@
     {
      "id": "hyper-beam",
      "que": "Lanzas un rayo muy potente. Después quedas 1,5 s sin poder hacer nada.",
+     "cuando": "Utilízalo para rematar. Nunca si el rival está a punto de atacarte de cerca."
+    },
+    {
+     "id": "giga-impact",
+     "que": "Embestida Normal muy fuerte de 150 de alcance. Después quedas 1,5 s sin poder hacer nada.",
      "cuando": "Utilízalo para rematar. Nunca si el rival está a punto de atacarte de cerca."
     },
     {
@@ -938,6 +973,11 @@
      "id": "mud-shot",
      "que": "Una bola de barro recta que deja la velocidad al 75% durante 3 s al que toca, siempre.",
      "cuando": "Utilízalo si el rival se escapa o para escaparte del que te persigue."
+    },
+    {
+     "id": "scorching-sands",
+     "que": "Lanzas un cono de arena ardiente delante de ti (radio 110). Tiene un 30% de probabilidad de quemar.",
+     "cuando": "Para quemar a un atacante físico."
     },
     {
      "id": "incinerate",
@@ -1361,6 +1401,11 @@
      "cuando": "Área Normal de cerca: alcanza a todos los que tengas enfrente."
     },
     {
+     "id": "boomburst",
+     "que": "Atacas con una onda de sonido en un radio de 110 a tu alrededor. Si te golpean mientras lo cargas, se corta.",
+     "cuando": "Cuando te rodean."
+    },
+    {
      "id": "powder-snow",
      "que": "Lanzas una ráfaga de nieve instantánea a tu alrededor con un radio de 100. Tiene un 10% de probabilidad de congelar.",
      "cuando": "Para el que se te acerca."
@@ -1767,6 +1812,11 @@
      "cuando": "Al entrar, si no tienes una habilidad que te transforme: contra un rival fuerte, le peleas con sus propias armas."
     },
     {
+     "id": "reflect-type",
+     "que": "Copias el tipo del rival que tienes enfrente. Solo cambian tus tipos. Dura hasta que vuelves a la Poké Ball.",
+     "cuando": "Cuando su tipo te gana."
+    },
+    {
      "id": "slack-off",
      "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s. Después te mueves a la mitad de velocidad durante 8 s.",
      "cuando": "Lejos y sin presión: te recuperas, pero quedas expuesto."
@@ -1798,7 +1848,7 @@
     },
     {
      "id": "leaf-storm",
-     "que": "Tras un aviso largo de 0,62 s, con hojas girando a tu alrededor, lanzas seis hojas grandes muy juntas, envueltas en ráfagas de viento que empujan hacia atrás al rival (780 de velocidad y 230 de alcance). Si conecta, te disminuye 2 niveles el Ataque Especial.",
+     "que": "Tras un aviso largo de 0,62 s, lanzas un golpe fuerte de Planta de 780 de velocidad y 230 de alcance. Si conecta, te disminuye 2 niveles el Ataque Especial.",
      "cuando": "Tu golpe fuerte para abrir la pelea: el segundo hace mucho menos daño. Después, cambia de Pokémon o usa ataques físicos."
     },
     {

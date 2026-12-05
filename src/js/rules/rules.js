@@ -1047,6 +1047,32 @@ var wn = Cn(a),
     "flame-charge": xn,
     "double-edge": Sn,
     "raging-bull": { ...Sn, retroceso: null },
+    // High Horsepower: Ground rush like Raging Bull (140) but with less reach (110), a little slower; no recoil.
+    "high-horsepower": {
+      ...Sn,
+      alcancePorDefecto: 110,
+      velocidadPorDefecto: 680,
+      empuje: 74,
+      retroceso: null
+    },
+    // Last Resort: shorter charge than Double-Edge / Take Down; no recoil; gate is in the attack module.
+    "last-resort": {
+      ...Sn,
+      alcancePorDefecto: 130,
+      velocidadPorDefecto: 640,
+      empuje: 70,
+      retroceso: null
+    },
+    // Giga Impact: shorter than Double-Edge (150), no recoil; 1.5 s recover = Hyper Beam recharge.
+    "giga-impact": {
+      ...Sn,
+      alcancePorDefecto: 150,
+      velocidadPorDefecto: 700,
+      empuje: 78,
+      retroceso: null,
+      recuperaGolpe: 1.5,
+      recuperaFallo: 1.5
+    },
     "quick-attack": wn,
     "extreme-speed": Tn,
     "brave-bird": En,

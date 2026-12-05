@@ -1848,7 +1848,7 @@ var $ = 1 / 60,
       this.guia.soltar()
     }
     descartar() {
-      // X → fx.vaciar clears particles and terrain/room/sun Graphics (clima.limpiarFx).
+      // X → fx.vaciar clears particles, lens/heat screen filters, and clima Graphics.
       // climaQuitar turns off the three marks and the fog flag (like Clear).
       this.combate && X(this.combate, this.escena, this.mundo), climaQuitar(this.ctx), this.combate = null
     }

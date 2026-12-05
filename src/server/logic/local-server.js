@@ -464,8 +464,10 @@
     mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "ancient-power", "teleport", "calm-mind"], pasiva: "synchronize" },
     // Paradox Pokémon (04/12): the challenge is in MISSIONS. They are not among the 5 legendaries (count and achievement).
     // You fight with the 3 of their line (`familia`: baby, middle, final) and, on winning, you lose them and get the paradox.
-    "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["psychic", "play-rough", "thunderbolt", "calm-mind"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40] },
-    "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["thunderbolt", "earth-power", "flash-cannon", "thunder-wave"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462] },
+    // Scream Tail: low SpA/Atk (65) — Boomburst 140 + Calm Mind scales damage; Psychic for control; Play Rough Fairy STAB.
+    // Sandy Shocks: SpA 121 + Quark Drive — Electro Ball high ceiling at Spe 101; Ground (Earth Power + Scorching Sands burn); Thunder Wave to lock.
+    "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["boomburst", "psychic", "play-rough", "calm-mind"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40] },
+    "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["electro-ball", "earth-power", "scorching-sands", "thunder-wave"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462] },
   };
   var TIPOS = ["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
   // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
@@ -1086,6 +1088,8 @@
     "double-edge": 1, "brave-bird": 1, "flare-blitz": 1, "wild-charge": 1, "take-down": 1,
     "high-jump-kick": 1, "supercell-slam": 1, "volt-tackle": 1, "jump-kick": 1, "wave-crash": 1,
     "wood-hammer": 1,
+    // Last Resort only fires when every other move is on CD: rare draw so the AI is not stuck with a dead slot
+    "last-resort": 1,
     // Instant kills and the ones that faint the user: the AI uses them very little
     fissure: 1, guillotine: 1, "horn-drill": 1, "sheer-cold": 1, "destiny-bond": 1, memento: 1, "healing-wish": 1, "final-gambit": 1,
   };
@@ -1639,7 +1643,8 @@
     var msg = {
       t: "estadoSafari",
       pool: { basicos: basicos, intermedias: intermedias },
-      // What comes out enters at half the level cap (resumenDeFin.js: divisorDelTope 2, nivelMinimo 5)
+      // Midpoint of the level cap (resumenDeFin.js: divisorDelTope 2, nivelMinimo 5). Each pull still
+      // floors at nivelMinimoDeEspecie so mid-stages never come out under their evolution level.
       nivel: Math.max(SAFARI.nivelMinimo, Math.floor(topeActual(e.progreso) / 2)),
       tasaIntermedia: SAFARI.tasaIntermedia * 100,
       costo: SAFARI.costoPorTirada,
@@ -3348,17 +3353,20 @@
           var esInter = conInter && Math.random() < SAFARI.tasaIntermedia;
           var fuente = esInter ? estadoS.pool.intermedias : pool;
           var dex = sacarDelSafari(fuente, tenidos);
+          // Evolved forms never come out below the level they evolve at (Ivysaur ≥ 16 even if the
+          // Safari midpoint is 13), so their learnset matches a legal evolution.
+          var nivelS = Math.max(estadoS.nivel, nivelMinimoDeEspecie(dex));
           var shiny = Math.random() < 1 / 256;
           var repetido = !!tenidos[dex];
-          var sacado = { dex: dex, nivel: estadoS.nivel, shiny: shiny, repetido: repetido, intermedia: esInter };
+          var sacado = { dex: dex, nivel: nivelS, shiny: shiny, repetido: repetido, intermedia: esInter };
           if (repetido) {
             sacado.oro = SAFARI.oroPorRepetido;
             e.progreso.oro += SAFARI.oroPorRepetido;
           } else {
             var slotN = e.coleccion.length;
             e.coleccion.push({
-              slot: slotN, dex: dex, nivel: estadoS.nivel,
-              movimientos: this.movimientosNuevos(dex, estadoS.nivel),
+              slot: slotN, dex: dex, nivel: nivelS,
+              movimientos: this.movimientosNuevos(dex, nivelS),
               shiny: shiny || undefined,
             });
             sacado.slot = slotN;

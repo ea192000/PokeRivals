@@ -1,55 +1,36 @@
 import { e2_splash as reglas } from "/js/rules/regions.js";
-import { gt as lista } from "/js/game/curves.js";
-import { t as texturas } from "/js/game/textures.js";
+import { gt as lista, yt as emitir } from "/js/game/curves.js";
+import { salpicar } from "/js/effects/water-lens.js";
 
-// A little hop in place with drops at the sides. It does not hit.
+// A little hop in place: drops at the sides when it jumps and again when it lands, and the screen gets wet.
+// It does not hit. On landing: puddle on the floor + splash SFX (so it does not read as a dry hop).
 class Salto {
   constructor(ctx, caster) {
     this.ctx = ctx;
     this.caster = caster;
     this.t = 0;
     this.suelto = !1;
+    this.aterrizo = !1;
     caster.lockControl(!0);
     caster.playHold(`Attack`, .3);
-    this.gotas();
+    // Hop start: light spray only (no puddle yet — that is for the landing)
+    salpicar(ctx, caster, { gotas: 8, lente: 2, charco: !1 });
   }
   update(e) {
     this.t += e;
     let t = Math.min(1, this.t / .32);
     this.caster.altura = Math.sin(t * Math.PI) * 8 * (this.caster.depthScale || 1);
+    if (t >= 1 && !this.aterrizo) {
+      this.aterrizo = !0;
+      salpicar(this.ctx, this.caster, { gotas: 12, lente: 5, radio: 32 });
+      emitir(this.ctx, { tipo: `sonido`, cual: `splash` });
+    }
     if (this.t < .36) return !1;
     this.soltar();
     return !0;
   }
   destroy() {
     this.soltar();
-  }
-  gotas() {
-    let e = this.ctx.fx,
-      t = this.caster.feetScreenPoint;
-    if (!e?.particles || !t) return;
-    let n = texturas(),
-      r = this.caster.depthScale || 1;
-    for (let i = 0; i < 10; i++) {
-      let a = i / 10 * Math.PI * 2,
-        o = (70 + Math.random() * 40) * r;
-      e.particles.spawn({
-        texture: n.drop || n.disc,
-        x: t.x,
-        y: t.y,
-        vx: Math.cos(a) * o,
-        vy: Math.sin(a) * o * .35 - 30 * r,
-        gravity: 460 * r,
-        drag: 1.2,
-        life: .4,
-        scaleFrom: .07 * r,
-        scaleTo: .02 * r,
-        alphaFrom: .9,
-        alphaTo: 0,
-        tint: 6737151,
-        depthScale: r
-      })
-    }
   }
   soltar() {
     if (this.suelto) return;

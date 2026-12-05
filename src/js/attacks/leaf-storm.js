@@ -18,7 +18,9 @@ var FAN = {
   fx: 2.2,
   sacude: 1.8,
   remolino: 70,
-  rafagas: 90,
+  rafagas: 95,
+  // half-angle (rad): tight forward cone (not a wide fan)
+  rafagasCono: .38,
   alGolpear: (cast, hit) => {
     if (cast.bajaPropia || !(hit?.dano > 0) || hit.bloqueado || hit.fallo) return;
     cast.bajaPropia = !0, lowerStat(cast.ctx, cast.caster, `ataqueEspecial`, -2)

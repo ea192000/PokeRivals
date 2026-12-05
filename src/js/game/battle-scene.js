@@ -1506,6 +1506,9 @@ void main() {
     set(e, t) {
       t ? this.segments.set(e, t) : this.segments.delete(e)
     }
+    clear() {
+      this.segments.clear(), this.uniforms.uCount = 0, this.uniforms.uSegA.fill(0), this.uniforms.uSegB.fill(0)
+    }
     update(e) {
       this.time += e;
       let t = mi([...this.segments.values()]);
@@ -1717,7 +1720,9 @@ void main() {
       } catch (e) {
         console.error(`Error al destruir un efecto`, e)
       }
-      this.particles.clear(), this.smoke.clear(), limpiarFxClima(this)
+      // Lens (wet screen) and heat haze are screen filters; without clear() they
+      // survive into the next battle and look "stuck" until their life runs out.
+      this.particles.clear(), this.smoke.clear(), this.lens.clear(), this.heat.clear(), this.shakeState = null, this.flashState = null, this.flashRect.alpha = 0, limpiarFxClima(this)
     }
     get activeEffects() {
       return this.effects.length
@@ -4109,7 +4114,7 @@ var G = {
       if (!l) {
         let o = this.argsDe(e, t, n, r),
           // Variety among convenient support moves: the first in the list does not always win.
-          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform` || t.id === `destiny-bond` || t.id === `memento` || t.id === `healing-wish` || t.id === `lock-on` || t.id === `mind-reader`));
+          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform` || t.id === `reflect-type` || t.id === `destiny-bond` || t.id === `memento` || t.id === `healing-wish` || t.id === `lock-on` || t.id === `mind-reader`));
         if (d.length === 1) l = d[0];
         else if (d.length > 1) l = d[Math.floor(this.azar.siguiente() * d.length)]
       }
@@ -4429,7 +4434,9 @@ var ls = class {
       let a = i.activo === null ? void 0 : r.def.actores[i.activo];
       if (a?.isAlive && window.__PR_DINAMAX?.bloqueaCambio?.(a)) return !1;
       if (a?.isAlive && window.__PR_PASIVAS_COMBATE?.bloqueaCambio?.(this, a)) return window.__PR_PASIVAS_COMBATE.avisoTrampa?.(this.reglas, a), !1;
-      return !a || !a.isAlive ? (this.pedirTiro(r, t, n), !0) : (this.empezarCambio(r, qn(i, t, n, this.mapa)), !0)
+      // Nobody out yet → only throw. Alive or KO'd active → withdraw first (beam), then throw.
+      if (!a) return this.pedirTiro(r, t, n), !0;
+      return this.empezarCambio(r, qn(i, t, n, this.mapa)), !0
     }
     cambioRapido(e) {
       let t = this.jugador(e);
@@ -4554,7 +4561,11 @@ var ls = class {
       if (!t || e.tiroPendiente || e.cambio) return;
       let a = t.activo === null ? null : e.def.actores[t.activo];
       if (!a || a.isAlive || a.isRetired) return;
-      e.koEn = null, window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(a), this.oyente.retirar?.(e.def.id, a), a.lockControl(!1), this.sacarDeLaArena(a)
+      // Keep the body until the beam finishes; banking it immediately made the recall look like a
+      // no-op (sprite gone → beam fell back to a floating orb).
+      e.koEn = null, a.lockControl(!1), this.oyente.retirar?.(e.def.id, a, () => {
+        window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(a), this.sacarDeLaArena(a)
+      })
     }
     sincronizarActivo(e) {
       let t = this.jugador(e.def.id);
@@ -5969,6 +5980,13 @@ var bdSonidosMudos = {
     "substitute": "esquiva",
     "flash": "flash",
     "transform": "growth",
+    "reflect-type": "growth",
+    // Boomburst: silent on cast; the shout (`roar`) starts with the `onda` phase so it tracks the expanding ring.
+    "boomburst": null,
+    "electro-ball": "electrico",
+    "scorching-sands": "fuego",
+    // Triple Dive: splash only on each landing (see `aterrizar`), not when the hop starts.
+    "triple-dive": null,
     "disable": "disable",
     "supersonic": "supersonic",
     "mean-look": "mean-look",
@@ -6015,6 +6033,8 @@ var bdSonidosMudos = {
     "dream-eater": "dream-eater",
     "sky-attack": "sky-attack",
     "meteor-assault": "meteor-assault",
+    "last-resort": "meteor-assault",
+    "giga-impact": "meteor-assault",
     "psystrike": "psystrike",
     "focus-punch": "focus-punch",
     "bide": "bide",
@@ -6040,7 +6060,8 @@ var sonidoTarde = { bide: .85 },
   sonidoAntes = { bide: `protect` };
 var porPieza = new Set([`bone-club`, `twineedle`, `bonemerang`, `pin-missile`, `icicle-spear`, `scale-shot`, `spike-cannon`, `rock-blast`, `barrage`, `shadow-bone`, `bone-rush`]);
 function tc(e) {
-  if (bdSonidosMudos[e.id]) return bdSonidosMudos[e.id];
+  // `null` entries mute the cast sound (the move plays its own from a phase, e.g. Boomburst / Triple Dive).
+  if (Object.hasOwn(bdSonidosMudos, e.id)) return bdSonidosMudos[e.id];
   return ec.has(e.familia) ? null : e.familia === `curacion` ? `curacion` : Xs[e.tipo] || (Zs.has(e.familia) ? `proyectil` : Qs.has(e.familia) || tieneFamiliaCd(e, `carga`) || e.clase === `fisico` ? `esquiva` : e.clase === `especial` ? `viento` : null)
 }
 
@@ -6091,6 +6112,12 @@ function lc(e, t, n) {
       n.movimiento === `focus-punch` && n.nombre === `lunge` && e.salida.sonar(`viento`);
       n.movimiento === `sky-attack` && n.nombre === `carrera` && e.salida.sonar(`viento`);
       n.movimiento === `fissure` && n.nombre === `abre` && e.salida.sonar(`temblor`);
+      // Boomburst: roar starts with the expanding wave (not during the inhale) so it lines up with the rings.
+      n.movimiento === `boomburst` && n.nombre === `onda` && e.salida.sonar(`roar`);
+      // Toxic Spikes: hiss when somebody steps on the zone (the cast already uses the Poison sound by type)
+      n.movimiento === `toxic-spikes` && n.nombre === `entrada` && !n.inmune && e.salida.sonar(`veneno`);
+      // Venoshock: a second Poison hiss when the doubled hit connects (the cast itself already uses the Poison sound by type)
+      n.movimiento === `venoshock` && n.nombre === `golpe` && n.doble && e.salida.sonar(`veneno`);
       return;
     default:
       return
@@ -7037,6 +7064,9 @@ function ol(e, t) {
     case `mofa-bloquea`:
       n.floatingText(w(t.a), F().mofaBloquea, 11186364, t.a.depthScale * .85);
       return;
+    case `bloqueado`:
+      n.floatingText(w(t.a), F().bloqueado, 11186364, t.a.depthScale * .85);
+      return;
     case `sin-efecto`:
       n.floatingText(w(t.a), F().sinEfecto, 10466248, t.a.depthScale * .85);
       return;
@@ -7143,7 +7173,9 @@ var fl = class {
         tirar: (t, n) => gt(`tiro de la bola`, () => this.entrenadores.get(t)?.tirar(n, () => {}, () => {
           this.ultimaApertura.set(t, this.reglas.reloj), fc(e, this.reglas.actorDe(t))
         })),
-        retirar: (e, t) => gt(`retiro`, () => this.entrenadores.get(e)?.retirar(() => t.pos, () => {}, t)),
+        retirar: (e, t, n) => gt(`retiro`, () => this.entrenadores.get(e)?.retirar(() => t.pos, () => {
+          n?.()
+        }, t)),
         alKo: t => gt(`KO`, () => this.festejarKo(e, t)),
         alSalir: (t, n) => gt(`estados del que sale`, () => pl(e, n))
       },

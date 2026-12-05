@@ -240,10 +240,12 @@
   // (Sheer Force / Serene Grace) or shared with the rival.
   function forma(actor) {
     // Base types (without the 2nd one invented by the Orb): Transform/Imposter copy the mon's own.
-    var tiposBase = actor.__tiposAntesOrbe || actor.tipos;
+    // Reflect Type (clonarTipos) also stays out: the form to return to has its own types.
+    var propios = actor.__tiposAntesDeClon;
+    var tiposBase = propios ? propios.tipos.slice() : (actor.__tiposAntesOrbe || actor.tipos);
     var data = actor.data;
-    if (data && actor.__tiposAntesOrbe) {
-      data = Object.assign({}, data, { tipos: actor.__tiposAntesOrbe.slice() });
+    if (data && (propios || actor.__tiposAntesOrbe)) {
+      data = Object.assign({}, data, { tipos: tiposBase.slice() });
     }
     return {
       data: data, sheets: actor.sheets, names: actor.names, idleName: actor.idleName,
@@ -392,7 +394,7 @@
   // Soundproof: sound attacks. Those that do not hit (Supersonic, Growl…) do not go through
   // Ti: the status or drop that lands on it without a hit, up to SONIDO_SEG after a rival
   // cast one, is taken as coming from that attack.
-  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "fairy-wind": 1, "alluring-voice": 1 };
+  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "fairy-wind": 1, "alluring-voice": 1, boomburst: 1 };
   var SONIDO_SEG = 2;
 
   // Misty Terrain active (terrain). Cloud Nine turns it off, like the other terrains.
@@ -1102,6 +1104,56 @@
     return (a.tipos || []).some(function (t) { return tb.indexOf(t) !== -1; });
   }
 
+  // Reflect Type / Clonatipo: ONLY the types of the foe (no stats, moves, passive or form).
+  // Same path as Transform's types (copiarDe) and the Astral Tera Shard: actor.tipos + actor.data.tipos,
+  // the rival's base types (without a foreign Orb's extra), and the own Orb's extra recalculated after.
+  // They last until it returns to the Poké Ball (alSalir → soltarClonTipos).
+  function mismosTipos(a, b) {
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (b.indexOf(a[i]) === -1) return false;
+    return true;
+  }
+  function tiposBaseDe(actor) {
+    return ((actor && (actor.__tiposAntesOrbe || actor.tipos)) || []).slice();
+  }
+  function soltarClonTipos(actor) {
+    var c = actor && actor.__tiposAntesDeClon;
+    if (!c) return;
+    delete actor.__tiposAntesDeClon;
+    delete actor.__tiposAntesOrbe;
+    // HUD (arena.js prMT) only reads live tipos when this flag is set — clear it with the clone.
+    delete actor.__tiposDePuesto;
+    actor.tipos = c.tipos.slice();
+    if (actor.data) actor.data = Object.assign({}, actor.data, { tipos: c.tipos.slice() });
+    if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
+  }
+  function clonarTipos(actor, rival, ctx) {
+    if (!actor || !rival || actor === rival) return false;
+    var nuevos = tiposBaseDe(rival);
+    if (!nuevos.length) return false;
+    var yaIguales = mismosTipos(tiposBaseDe(actor), nuevos);
+    // Always allow a re-cast (long room-like CD): if types already match, still succeed with FX/banner
+    // so the move is not permanently locked after the first use against the same foe.
+    if (!actor.__tiposAntesDeClon) actor.__tiposAntesDeClon = { tipos: baseTiposOrbe(actor) };
+    if (actor.__teraExtra && actor.__teraExtraGuardado == null) actor.__teraExtraGuardado = actor.__teraExtra;
+    delete actor.__teraExtra;
+    delete actor.__tiposAntesOrbe;
+    actor.tipos = nuevos;
+    actor.data = Object.assign({}, actor.data, { tipos: nuevos.slice() });
+    // So the battle HUD portrait shows the copied types (not the dex ones).
+    actor.__tiposDePuesto = true;
+    if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
+    aplicarTipoExtraOrbe(actor);
+    var es = nuevos.map(function (t) { return (NOMBRE_TIPO_TERA[t] || { es: t }).es; }).join("/");
+    var ing = nuevos.map(function (t) { return (NOMBRE_TIPO_TERA[t] || { en: t }).en; }).join("/");
+    if (yaIguales) {
+      cartel(ctx, actor, "¡" + nombreDe(actor) + " sigue siendo de tipo " + es + "!", nombreDe(actor) + " is still " + ing + " type!", COLOR_COPIA);
+    } else {
+      cartel(ctx, actor, "¡" + nombreDe(actor) + " ahora es de tipo " + es + "!", nombreDe(actor) + " became " + ing + " type!", COLOR_COPIA);
+    }
+    return true;
+  }
+
   function copiar(actor, id, origen) {
     if (actor.__pasivaAntesDeCopia === undefined) actor.__pasivaAntesDeCopia = actor.pasiva;
     actor.pasiva = id;
@@ -1293,6 +1345,8 @@
         delete actor.__teraExtra;
         delete actor.__teraExtraGuardado;
       }
+      // Reflect Type: its own types come back (a Transform/Imposter restore below overrides with its form's)
+      soltarClonTipos(actor);
       soltarCopia(actor);
       actor.__calcoPendiente = false;
       delete actor.__descarga;
@@ -1491,6 +1545,10 @@
       return si;
     },
     transformado: function (actor) { return !!(actor && actor.__formaAntesDeTransformar); },
+    // Reflect Type (attacks/reflect-type.js): copies only the aimed foe's types
+    clonarTipos: clonarTipos,
+    tiposBase: tiposBaseDe,
+    mismosTipos: mismosTipos,
     // Imposter on entry and the Transform attack. The HUD portrait (arena.js) becomes
     // the rival's (its mega, if mega); the name stays its own.
     transformar: function (actor, rival, ctx) {
@@ -1514,9 +1572,11 @@
     copiarDe: function (actor, rival, ctx) {
       if (!actor || !rival) return;
       if (!actor.__propioAntesDeImpostor) {
+        var propiosClon = actor.__tiposAntesDeClon; // Reflect Type before the copy: return to the real ones
         actor.__propioAntesDeImpostor = {
-          stats: actor.stats, tipos: actor.tipos,
-          dataStats: actor.data && actor.data.stats, dataTipos: actor.data && actor.data.tipos,
+          stats: actor.stats, tipos: propiosClon ? propiosClon.tipos.slice() : actor.tipos,
+          dataStats: actor.data && actor.data.stats,
+          dataTipos: propiosClon ? propiosClon.tipos.slice() : (actor.data && actor.data.tipos),
         };
       }
       var st = Object.assign({}, rival.stats || {});

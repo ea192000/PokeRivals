@@ -73,17 +73,17 @@ window.__PR_ENTRENADORES = {
     }, {
       "especie": "kabuto",
       "nivel": 12,
-      "movimientos": ["scratch", "water-gun", "leer", "aqua-jet"],
+      "movimientos": ["scratch", "water-gun", "leer", "absorb"],
       "pasiva": "battle-armor"
     }, {
       "especie": "omanyte",
       "nivel": 12,
-      "movimientos": ["rock-throw", "water-gun", "bind", "leer"],
+      "movimientos": ["rollout", "water-gun", "bind", "leer"],
       "pasiva": "weak-armor"
     }, {
       "especie": "rhyhorn",
       "nivel": 14,
-      "movimientos": ["horn-attack", "bulldoze", "rock-throw", "scary-face"],
+      "movimientos": ["horn-attack", "bulldoze", "pursuit", "scary-face"],
       "pasiva": "lightning-rod"
     }]
   },
@@ -105,7 +105,7 @@ window.__PR_ENTRENADORES = {
     }, {
       "especie": "magikarp",
       "nivel": 17,
-      "movimientos": ["tackle", "bounce"],
+      "movimientos": ["tackle", "bounce", "flail", "splash"],
       "pasiva": "swift-swim"
     }]
   },
@@ -338,14 +338,14 @@ window.__PR_ENTRENADORES = {
     }, {
       "especie": "vileplume",
       "nivel": 31,
-      "movimientos": ["petal-dance", "acid", "poison-powder", "sleep-powder"],
+      "movimientos": ["magical-leaf", "acid", "poison-powder", "sleep-powder"],
       "equipable": 54,
       "baya": 4,
       "pasiva": "effect-spore"
     }, {
       "especie": "clefairy",
       "nivel": 31,
-      "movimientos": ["moonblast", "soft-boiled", "body-slam", "light-screen"],
+      "movimientos": ["draining-kiss", "soft-boiled", "body-slam", "light-screen"],
       "pasiva": "cute-charm"
     }, {
       "especie": "seel",

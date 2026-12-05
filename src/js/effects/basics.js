@@ -24,7 +24,8 @@ import {
   n as te,
   o as _,
   t as v,
-  v as ne
+  v as ne,
+  f as quemarCono
 } from "/js/game/curves.js";
 import {
   _ as re,
@@ -256,6 +257,18 @@ var D = {
         tam: .16
       }
     },
+    // Scorching Sands: hot sand cone shot forward (straight), not raining down like Sand Attack
+    "scorching-sands": {
+      onda: 16742954,
+      centro: 16765562,
+      motas: {
+        textura: () => y().puff,
+        n: 26,
+        color: 16750411,
+        tam: .07,
+        recto: !0
+      }
+    },
     "sand-attack": {
       onda: 14203e3,
       centro: 13212245,
@@ -343,7 +356,8 @@ var D = {
           let l = n + (r / 10 - .5) * b.arco,
             u = t.radio * (.15 + .85 * a) * (1 + (this.colores.temblor ?? 0) * Math.sin(this.time * 70 + r * 1.9)),
             d = s(t.origen.x + Math.cos(l) * u, t.origen.z + Math.sin(l) * u, this.ctx.fx.camX);
-          c.position.set(d.sx, d.sy - e * d.scale * (1 - .5 * a)), c.scale.set((.16 + .1 * Math.sin(this.time * 30 + r)) * d.scale * (1 - .4 * a), .1 * d.scale), c.rotation = Math.atan2(Math.cos(l), -Math.sin(l)), c.alpha = (1 - a) * (i === 0 ? .9 : .55)
+          // Scorching Sands (`recto`): keep the wave near mouth height so sand shoots forward, not raining down
+          c.position.set(d.sx, d.sy - e * d.scale * (this.colores.motas?.recto ? 1 - .12 * a : 1 - .5 * a)), c.scale.set((.16 + .1 * Math.sin(this.time * 30 + r)) * d.scale * (1 - .4 * a), .1 * d.scale), c.rotation = Math.atan2(Math.cos(l), -Math.sin(l)), c.alpha = (1 - a) * (i === 0 ? .9 : .55)
         }
       }
       return r
@@ -362,8 +376,9 @@ var D = {
         let u = r + c.a * b.arco,
           d = n.radio * (.1 + c.adelanto * Math.min(1, a * 1.4)),
           f = s(n.origen.x + Math.cos(u) * d, n.origen.z + Math.sin(u) * d, this.ctx.fx.camX),
-          p = t.caen ? e * (1 - a) - 14 * a * a : e * (1 - .4 * a) + 22 * a;
-        i.position.set(f.sx, f.sy - p * f.scale), i.scale.set(t.tam * f.scale * (t.caen ? 1 : 1 + .25 * Math.sin(this.time * 12 + o))), i.rotation = t.caen ? 0 : c.giro * .4 * Math.sin(this.time * 6 + o), i.alpha = Math.min(1, (1 - a) * 2) * (t.caen ? .85 : .9)
+          // caen: arcs down to the floor; recto: stays near mouth height and shoots forward; else drifts up a bit
+          p = t.caen ? e * (1 - a) - 14 * a * a : t.recto ? e * (1 - .12 * a) : e * (1 - .4 * a) + 22 * a;
+        i.position.set(f.sx, f.sy - p * f.scale), i.scale.set(t.tam * f.scale * (t.caen || t.recto ? 1 : 1 + .25 * Math.sin(this.time * 12 + o))), i.rotation = t.caen || t.recto ? 0 : c.giro * .4 * Math.sin(this.time * 6 + o), i.alpha = Math.min(1, (1 - a) * 2) * (t.caen ? .85 : .9)
       }), a < 1
     }
   };
@@ -3230,13 +3245,17 @@ var Yt = class extends E {
     },
     "sand-attack": {
       ceguera: 1
+    },
+    // Damaging cone: no stat change, the move's own damage + burn chance (see `alcanzar`)
+    "scorching-sands": {
+      dano: !0
     }
   },
   Qt = e => Zt[e] ?? Zt.growl;
 
 function $t(e, t) {
   let n = Qt(e);
-  return `ceguera` in n ? t.menores.ceguera < f.max : t.stageOf(n.stat) > -2
+  return `dano` in n ? !0 : `ceguera` in n ? t.menores.ceguera < f.max : t.stageOf(n.stat) > -2
 }
 var en = class extends We {
   origen;
@@ -3264,10 +3283,33 @@ var en = class extends We {
   }
   alcanzar() {
     let e = this.frente;
-    for (let t of u(this.ctx, this.caster)) t.isInvulnerable || this.alcanzados.has(t) || i(Xt, t.estado) === 0 || Math.hypot(t.x - this.origen.x, t.z - this.origen.z) > e || !de(this.origen, this.dir, this.radio, t.pos) || (this.alcanzados.add(t), t.__golpeador = this.caster, `ceguera` in this.efecto ? De(this.ctx, t, this.efecto.ceguera) : p(this.ctx, t, this.efecto.stat, this.efecto.etapas, b.segundos), t.__golpeador = null, this.emitirFase(`baja`, {
-      a: t,
-      en: t.pos
-    }))
+    for (let t of u(this.ctx, this.caster)) {
+      if (t.isInvulnerable || this.alcanzados.has(t) || i(Xt, t.estado) === 0 || Math.hypot(t.x - this.origen.x, t.z - this.origen.z) > e || !de(this.origen, this.dir, this.radio, t.pos)) continue;
+      // Damaging cone (Scorching Sands): each foe caught by the expanding front takes the move damage once,
+      // plus the burn chance from the rule's `quemar` (Sheer Force and co. already read it).
+      if (`dano` in this.efecto) {
+        this.alcanzados.add(t);
+        let res = ne(this.ctx, this.caster, t, {
+          moveId: this.move.id,
+          poder: this.move.poder,
+          clase: this.move.clase,
+          tipo: this.move.tipo,
+          contacto: Xt
+        }, this.origen);
+        // Burn chance from the rule: same roll as shot-rule, skipped by Sheer Force / Shield Dust via sinEfectoExtra.
+        res && res.dano > 0 && (res.efectividad > 0 && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(this.caster, {
+          moveId: this.move.id
+        }, t) && r(this.move.quemar ?? 0, d(this.ctx).siguiente) && quemarCono(this.ctx, t), qe(this.ctx, this.caster, this.move), this.emitirFase(`baja`, {
+          a: t,
+          en: t.pos
+        }));
+        continue
+      }
+      this.alcanzados.add(t), t.__golpeador = this.caster, `ceguera` in this.efecto ? De(this.ctx, t, this.efecto.ceguera) : p(this.ctx, t, this.efecto.stat, this.efecto.etapas, b.segundos), t.__golpeador = null, this.emitirFase(`baja`, {
+        a: t,
+        en: t.pos
+      })
+    }
   }
 };
 
