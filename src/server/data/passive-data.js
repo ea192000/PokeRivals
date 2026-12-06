@@ -7,11 +7,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Adaptability",
    "que": {
     "es": "Los ataques de tu mismo tipo infligen el doble de daño, en vez de un 50% más.",
-    "en": "Your same-type moves deal double damage instead of 50% more."
+    "en": "Moves of your same type deal double damage, instead of 50% more."
    },
    "cuando": {
     "es": "Elígela si atacas casi siempre con tu tipo: cada ataque de tu tipo inflige más daño.",
-    "en": "Pick it if you mostly attack with your own type: every same-type hit is stronger."
+    "en": "Pick it if you almost always attack with your type: each move of your type deals more damage."
    }
   },
   "aerilate": {
@@ -35,7 +35,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo: quien te debilita también recibe daño.",
-    "en": "Pick it against close-range fighters: you get payback for the final blow."
+    "en": "Pick it against rivals that fight up close: whoever knocks you out also takes damage."
    }
   },
   "analytic": {
@@ -43,7 +43,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Analytic",
    "que": {
     "es": "Si te golpean, tu próximo ataque inflige un 30% más de daño. La bonificación se pierde al atacar.",
-    "en": "If you are hit, your next attack deals 30% more damage. The increase is lost when you attack."
+    "en": "If you are hit, your next attack deals 30% more damage. The bonus is lost when you attack."
    },
    "cuando": {
     "es": "Elígela si aguantas un golpe y respondes enseguida.",
@@ -59,7 +59,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales con muchos golpes críticos: un crítico te sube el Ataque al máximo.",
-    "en": "Pick it against foes with many critical hits: one crit maxes you out."
+    "en": "Pick it against rivals with many critical hits: one crit raises your Attack to the maximum."
    }
   },
   "anticipation": {
@@ -67,11 +67,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Anticipation",
    "que": {
     "es": "Al entrar, si tienes un hueco libre, copias el ataque supereficaz más fuerte del rival o uno con el que se debilita a sí mismo. Lo conservas hasta salir.",
-    "en": "On entry, if you have a free slot, you copy the foe's strongest super-effective move or a self-KO move. You keep it until you leave."
+    "en": "On entry, if you have a free slot, you copy the rival's strongest super-effective move or one with which it knocks itself out. You keep it until you leave."
    },
    "cuando": {
     "es": "Elígela si dejas un hueco de ataque libre: entras con un ataque que le hace mucho daño al rival.",
-    "en": "Pick it if you leave a move slot empty: you come in with a weapon against the foe."
+    "en": "Pick it if you leave a move slot free: you come in with a move that deals a lot of damage to the rival."
    }
   },
   "arena-trap": {
@@ -79,11 +79,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Arena Trap",
    "que": {
     "es": "El rival no puede cambiar de Pokémon, excepto que vuele.",
-    "en": "The foe cannot switch out unless it flies."
+    "en": "The rival cannot switch Pokémon, unless it flies."
    },
    "cuando": {
     "es": "Elígela contra un rival que no vuela, para que no pueda cambiar.",
-    "en": "Pick it against a foe that does not fly, so it cannot switch."
+    "en": "Pick it against a rival that does not fly, so it cannot switch."
    }
   },
   "battle-armor": {
@@ -95,7 +95,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que buscan críticos: todos sus golpes te hacen el daño normal.",
-    "en": "Pick it against crit-heavy foes: all their hits deal normal damage."
+    "en": "Pick it against rivals that go for critical hits: all their hits deal normal damage to you."
    }
   },
   "berserk": {
@@ -119,7 +119,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan la Defensa para rematarte.",
-    "en": "Pick it against foes that lower your Defense to finish you off."
+    "en": "Pick it against rivals that lower your Defense to finish you off."
    }
   },
   "blaze": {
@@ -155,7 +155,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan estadísticas.",
-    "en": "Pick it against foes that lower your stats."
+    "en": "Pick it against rivals that lower your stats."
    }
   },
   "cloud-nine": {
@@ -167,7 +167,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra equipos que dependen del clima o del terreno: les quitas la ventaja.",
-    "en": "Pick it against weather or terrain teams: you take away their edge."
+    "en": "Pick it against teams that depend on weather or terrain: you take away their advantage."
    }
   },
   "competitive": {
@@ -179,7 +179,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan estadísticas.",
-    "en": "Pick it against foes that lower your stats."
+    "en": "Pick it against rivals that lower your stats."
    }
   },
   "compound-eyes": {
@@ -190,8 +190,8 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Your area moves cover 50% more."
    },
    "cuando": {
-    "es": "Elígela si pegas con áreas.",
-    "en": "Pick it if you hit with areas."
+    "es": "Elígela si pegas con ataques de área.",
+    "en": "Pick it if you hit with area moves."
    }
   },
   "cud-chew": {
@@ -211,11 +211,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Curious Medicine",
    "que": {
     "es": "Al entrar, quitas todas las subidas de estadísticas de los que están peleando.",
-    "en": "On entry, you remove all stat boosts from everyone in battle."
+    "en": "On entry, you remove all stat boosts from everyone who is fighting."
    },
    "cuando": {
     "es": "Elígela contra rivales que se suben las estadísticas antes de atacar.",
-    "en": "Pick it against foes that boost their stats before attacking."
+    "en": "Pick it against rivals that boost their stats before attacking."
    }
   },
   "cursed-body": {
@@ -227,7 +227,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si aguantas golpes: puedes dejar al rival sin su mejor ataque.",
-    "en": "Pick it if you can take hits: you may leave the foe without its best move."
+    "en": "Pick it if you can take hits: you can leave the rival without its best move."
    }
   },
   "cute-charm": {
@@ -239,7 +239,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te atacan a menudo.",
-    "en": "Pick it against foes that hit you often."
+    "en": "Pick it against rivals that attack you often."
    }
   },
   "damp": {
@@ -247,11 +247,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Damp",
    "que": {
     "es": "Mientras estás en el campo, nadie puede usar ataques con los que se debilita a sí mismo.",
-    "en": "While you are on the field, no one can use self-KO moves."
+    "en": "While you are on the field, no one can use moves with which they knock themselves out."
    },
    "cuando": {
     "es": "Elígela contra rivales que se sacrifican para llevarte con ellos.",
-    "en": "Pick it against foes that sacrifice themselves to take you down."
+    "en": "Pick it against rivals that sacrifice themselves to take you down with them."
    }
   },
   "defiant": {
@@ -263,7 +263,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan estadísticas.",
-    "en": "Pick it against foes that lower your stats."
+    "en": "Pick it against rivals that lower your stats."
    }
   },
   "download": {
@@ -271,11 +271,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Download",
    "que": {
     "es": "Al entrar, te sube el Ataque si la Defensa del rival es más baja, y el Ataque Especial si no.",
-    "en": "On entry, your Attack rises if the foe's Defense is lower, and your Special Attack otherwise."
+    "en": "On entry, your Attack rises if the rival's Defense is lower, and your Special Attack otherwise."
    },
    "cuando": {
-    "es": "Elígela al entrar: sube el ataque que mejor le pega al rival.",
-    "en": "Pick it on entry: it raises whichever attack hits the foe harder."
+    "es": "Elígela si llevas ataques físicos y especiales: al entrar, te sube la estadística que mejor le pega al rival.",
+    "en": "Pick it if you run physical and special moves: on entry, it raises your stat that hits the rival best."
    }
   },
   "drizzle": {
@@ -295,7 +295,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Drought",
    "que": {
     "es": "Al entrar, sale el sol durante 60 s.",
-    "en": "On entry, harsh sunlight starts for 60 s."
+    "en": "On entry, the sun comes out for 60 s."
    },
    "cuando": {
     "es": "Elígela si tu equipo usa ataques de Fuego o habilidades de sol.",
@@ -311,7 +311,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si tu equipo pone lluvia o contra rivales de Agua; evítala si el rival pone sol.",
-    "en": "Pick it if your team sets rain or against Water foes; avoid it if the foe sets sun."
+    "en": "Pick it if your team sets rain or against Water rivals; avoid it if the rival sets sun."
    }
   },
   "early-bird": {
@@ -323,7 +323,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te pueden dormir: te despiertas enseguida.",
-    "en": "Pick it against sleep users: you wake up quickly."
+    "en": "Pick it against rivals that can put you to sleep: you wake up right away."
    }
   },
   "effect-spore": {
@@ -335,15 +335,15 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
-    "en": "Pick it against close-range fighters."
+    "en": "Pick it against rivals that fight up close."
    }
   },
   "electric-surge": {
    "es": "Electrogénesis",
    "en": "Electric Surge",
    "que": {
-    "es": "Al entrar, carga el campo de electricidad durante 60 s: los ataques Eléctricos infligen un 30% más de daño.",
-    "en": "On entry, electrifies the field for 60 s: Electric moves deal 30% more damage."
+    "es": "Al entrar, cargas el campo de electricidad durante 60 s: los ataques Eléctricos infligen un 30% más de daño.",
+    "en": "On entry, you charge the field with electricity for 60 s: Electric moves deal 30% more damage."
    },
    "cuando": {
     "es": "Elígela si tu equipo usa muchos ataques Eléctricos.",
@@ -355,7 +355,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Error",
    "que": {
     "es": "Puede usar cualquier ataque. Su forma cambia al azar y sus tipos, según su posición en el equipo. Al entrar en combate, esta habilidad cambia por otra al azar.",
-    "en": "Can use any attack. Its form changes at random and its types change with its position in the team. On entering battle, this ability changes to a random one."
+    "en": "It can use any move. Its form changes at random and its types, according to its position in the team. On entering battle, this ability changes to a random one."
    },
    "cuando": {
     "es": "Un error del programa: no se puede predecir lo que pueda ocurrir.",
@@ -383,7 +383,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
-    "en": "Pick it against close-range fighters."
+    "en": "Pick it against rivals that fight up close."
    }
   },
   "flash-fire": {
@@ -395,7 +395,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Fuego, sobre todo si tú también atacas con Fuego.",
-    "en": "Pick it against Fire foes, especially if you also attack with Fire."
+    "en": "Pick it against Fire rivals, especially if you also attack with Fire."
    }
   },
   "forewarn": {
@@ -403,11 +403,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Forewarn",
    "que": {
     "es": "Al entrar, si tienes un hueco libre, copias el ataque más fuerte del rival. Lo conservas hasta salir.",
-    "en": "On entry, if you have a free slot, you copy the foe's strongest move. You keep it until you leave."
+    "en": "On entry, if you have a free slot, you copy the rival's strongest move. You keep it until you leave."
    },
    "cuando": {
-    "es": "Elígela si dejas un hueco de ataque libre: usas su mejor ataque.",
-    "en": "Pick it if you leave a move slot empty: you use its best weapon."
+    "es": "Elígela si dejas un hueco de ataque libre: usas el mejor ataque del rival.",
+    "en": "Pick it if you leave a move slot free: you use the rival's best move."
    }
   },
   "friend-guard": {
@@ -427,11 +427,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Frisk",
    "que": {
     "es": "Si no llevas objeto, al entrar le quitas el suyo al rival durante el combate.",
-    "en": "If you hold no item, on entry you take the foe's for the battle."
+    "en": "If you hold no item, on entry you take the rival's away for the battle."
    },
    "cuando": {
-    "es": "Elígela si no llevas objeto.",
-    "en": "Pick it if you hold no item."
+    "es": "Elígela si no llevas objeto: le quitas el suyo al rival.",
+    "en": "Pick it if you hold no item: you take the rival's away."
    }
   },
   "fur-coat": {
@@ -443,7 +443,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que atacan con golpes físicos.",
-    "en": "Pick it against foes that use physical moves."
+    "en": "Pick it against rivals that attack with physical hits."
    }
   },
   "galvanize": {
@@ -462,24 +462,24 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Gula",
    "en": "Gluttony",
    "que": {
-    "es": "Las bayas que comerías con poca vida las comes al bajar de la mitad.",
-    "en": "Berries you would eat at low HP are eaten below half."
+    "es": "Comes las bayas al bajar de la mitad de tu vida, en vez de esperar a tener poca vida.",
+    "en": "You eat berries when you drop below half your HP, instead of waiting until you have low HP."
    },
    "cuando": {
-    "es": "Elígela si llevas una baya que se come tarde.",
-    "en": "Pick it if you hold a berry that waits until you are low."
+    "es": "Elígela si llevas una baya que se come con poca vida: la comes antes.",
+    "en": "Pick it if you hold a berry that is eaten at low HP: you eat it sooner."
    }
   },
   "guts": {
    "es": "Agallas",
    "en": "Guts",
    "que": {
-    "es": "Si tienes un estado negativo, tus ataques físicos infligen un 50% más de daño, y la quemadura no te lo baja.",
-    "en": "If you have a status condition, your physical moves deal 50% more damage, and burns don't lower it."
+    "es": "Si tienes un estado negativo, tus ataques físicos infligen un 50% más de daño, y la quemadura no te baja ese daño.",
+    "en": "If you have a negative status, your physical moves deal 50% more damage, and a burn does not lower that damage."
    },
    "cuando": {
     "es": "Elígela si atacas con golpes físicos y el rival suele darte estados negativos.",
-    "en": "Pick it if you use physical moves and foes often inflict status on you."
+    "en": "Pick it if you attack with physical hits and the rival often gives you negative statuses."
    }
   },
   "harvest": {
@@ -499,11 +499,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Healer",
    "que": {
     "es": "Mientras estás en el campo, si un estado negativo cae sobre ti o sobre tu aliado, tiene un 50% de probabilidad de quitarse al instante.",
-    "en": "While you are on the field, a status that hits you or your ally has a 50% chance to be removed instantly."
+    "en": "While you are on the field, if a negative status falls on you or your ally, it has a 50% chance to be removed instantly."
    },
    "cuando": {
     "es": "Elígela contra rivales que causan estados negativos, mejor aún con aliado.",
-    "en": "Pick it against status users, even better with an ally."
+    "en": "Pick it against rivals that cause negative statuses, even better with an ally."
    }
   },
   "huge-power": {
@@ -523,7 +523,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Hustle",
    "que": {
     "es": "Tus ataques físicos infligen un 50% más de daño, pero su alcance y su radio se reducen a la mitad y pueden fallar (1 de cada 4).",
-    "en": "Your physical moves deal 50% more damage, but their reach and radius are reduced to half and they can miss (1 in 4)."
+    "en": "Your physical moves deal 50% more damage, but their reach and their radius are cut in half and they can miss (1 in 4)."
    },
    "cuando": {
     "es": "Elígela si peleas cuerpo a cuerpo y puedes acercarte.",
@@ -535,11 +535,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Hydration",
    "que": {
     "es": "Con lluvia o en una arena con agua, los estados negativos se te van antes.",
-    "en": "In rain or in an arena with water, status conditions wear off sooner."
+    "en": "In rain or in an arena with water, negative statuses wear off sooner."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone lluvia o peleas en una arena con agua, y el rival da estados negativos.",
-    "en": "Pick it if your team sets rain or you fight in an arena with water, and the foe inflicts status."
+    "en": "Pick it if your team sets rain or you fight in an arena with water, and the rival gives negative statuses."
    }
   },
   "hyper-cutter": {
@@ -551,7 +551,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si atacas con golpes físicos y el rival intenta bajarte el Ataque.",
-    "en": "Pick it if you use physical moves and the foe tries to lower your Attack."
+    "en": "Pick it if you attack with physical hits and the rival tries to lower your Attack."
    }
   },
   "ice-body": {
@@ -570,12 +570,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Iluminación",
    "en": "Illuminate",
    "que": {
-    "es": "Si entra al campo, el oro y los boletos de ese combate se duplican. Además, no te pueden bajar la precisión.",
-    "en": "If it enters the field, that battle's gold and tickets are doubled. Also, your accuracy can't be lowered."
+    "es": "Si entras al campo, el oro y los boletos de ese combate se duplican. Además, no te pueden bajar la precisión.",
+    "en": "If you enter the field, that battle's gold and tickets are doubled. Also, your accuracy can't be lowered."
    },
    "cuando": {
-    "es": "Sácalo al campo para ganar más oro y boletos.",
-    "en": "Send it out to earn more gold and tickets."
+    "es": "Elígela si quieres ganar más oro y boletos: basta con entrar al campo.",
+    "en": "Pick it if you want to earn more gold and tickets: entering the field is enough."
    }
   },
   "immunity": {
@@ -587,7 +587,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que envenenan.",
-    "en": "Pick it against poison users."
+    "en": "Pick it against rivals that poison."
    }
   },
   "imposter": {
@@ -595,11 +595,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Imposter",
    "que": {
     "es": "Al entrar, te transformas en el rival y copias su forma y sus ataques.",
-    "en": "On entry, you transform into the foe, copying its form and moves."
+    "en": "On entry, you transform into the rival and copy its form and its moves."
    },
    "cuando": {
     "es": "Elígela para combatir con los mismos ataques que el rival.",
-    "en": "Pick it to fight with the foe's own weapons."
+    "en": "Pick it to fight with the same moves as the rival."
    }
   },
   "infiltrator": {
@@ -611,19 +611,19 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que se protegen con pantallas defensivas.",
-    "en": "Pick it against foes that hide behind defensive screens."
+    "en": "Pick it against rivals that protect themselves with defensive screens."
    }
   },
   "innards-out": {
    "es": "Revés",
    "en": "Innards Out",
    "que": {
-    "es": "Si te debilitan, el atacante recibe daño igual a los PS que te quedaban antes del golpe.",
+    "es": "Si te debilitan, el atacante recibe daño igual a la vida que te quedaba antes del golpe.",
     "en": "If you are knocked out, the attacker takes damage equal to the HP you had left before the hit."
    },
    "cuando": {
     "es": "Elígela si aguantas con poca vida: quien te derribe también sufre.",
-    "en": "Pick it if you stay in with low HP: whoever finishes you also takes damage."
+    "en": "Pick it if you hold on with low HP: whoever knocks you down also suffers."
    }
   },
   "inner-focus": {
@@ -647,19 +647,19 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te pueden dormir.",
-    "en": "Pick it against sleep users."
+    "en": "Pick it against rivals that can put you to sleep."
    }
   },
   "intimidate": {
    "es": "Intimidación",
    "en": "Intimidate",
    "que": {
-    "es": "Al entrar, les baja el Ataque a los rivales que están peleando.",
-    "en": "On entry, it lowers the Attack of the foes on the field."
+    "es": "Al entrar, les bajas el Ataque a los rivales que están peleando.",
+    "en": "On entry, you lower the Attack of the rivals that are fighting."
    },
    "cuando": {
-    "es": "Elígela al entrar contra rivales que atacan físicamente.",
-    "en": "Pick it when you come in against physical attackers."
+    "es": "Elígela contra rivales que atacan con golpes físicos.",
+    "en": "Pick it against rivals that attack with physical hits."
    }
   },
   "iron-fist": {
@@ -667,11 +667,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Iron Fist",
    "que": {
     "es": "Tus puñetazos infligen un 20% más de daño.",
-    "en": "Your punching moves deal 20% more damage."
+    "en": "Your punches deal 20% more damage."
    },
    "cuando": {
     "es": "Elígela si llevas varios ataques de puño.",
-    "en": "Pick it if you run several punching moves."
+    "en": "Pick it if you run several punch moves."
    }
   },
   "justified": {
@@ -683,7 +683,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Siniestro.",
-    "en": "Pick it against Dark foes."
+    "en": "Pick it against Dark rivals."
    }
   },
   "keen-eye": {
@@ -703,11 +703,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Leaf Guard",
    "que": {
     "es": "Con sol o en una arena con hierba, no te pueden dar estados negativos.",
-    "en": "In sunlight or in an arena with grass, you cannot get status conditions."
+    "en": "In sunlight or in an arena with grass, you cannot be given negative statuses."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone sol o peleas en una arena con hierba, y el rival da estados negativos.",
-    "en": "Pick it if your team sets sun or you fight in an arena with grass, and the foe inflicts status."
+    "en": "Pick it if your team sets sun or you fight in an arena with grass, and the rival gives negative statuses."
    }
   },
   "levitate": {
@@ -719,7 +719,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Tierra o si Tierra es tu debilidad.",
-    "en": "Pick it against Ground foes or if Ground is your weakness."
+    "en": "Pick it against Ground rivals or if Ground is your weakness."
    }
   },
   "light-metal": {
@@ -743,7 +743,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales Eléctricos, sobre todo si atacas con especiales.",
-    "en": "Pick it against Electric foes, especially if you use special moves."
+    "en": "Pick it against Electric rivals, especially if you attack with special moves."
    }
   },
   "limber": {
@@ -755,7 +755,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que paralizan.",
-    "en": "Pick it against paralysis users."
+    "en": "Pick it against rivals that paralyze."
    }
   },
   "liquid-ooze": {
@@ -767,7 +767,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que se curan robando vida.",
-    "en": "Pick it against foes that heal by draining HP."
+    "en": "Pick it against rivals that heal by draining HP."
    }
   },
   "magic-bounce": {
@@ -775,11 +775,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Magic Bounce",
    "que": {
     "es": "Si te queman, te paralizan o te envenenan, el rival recibe el mismo estado negativo.",
-    "en": "If you are burned, paralyzed or poisoned, the foe gets the same status."
+    "en": "If you are burned, paralyzed or poisoned, the rival gets the same negative status."
    },
    "cuando": {
     "es": "Elígela contra rivales que causan estados negativos.",
-    "en": "Pick it against status users."
+    "en": "Pick it against rivals that cause negative statuses."
    }
   },
   "magic-guard": {
@@ -799,11 +799,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Magnet Pull",
    "que": {
     "es": "Un rival de tipo Acero no puede cambiar de Pokémon.",
-    "en": "A Steel foe cannot switch out."
+    "en": "A Steel-type rival cannot switch Pokémon."
    },
    "cuando": {
     "es": "Elígela contra un rival de tipo Acero, para que no pueda cambiar.",
-    "en": "Pick it against a Steel foe, so it cannot switch."
+    "en": "Pick it against a Steel-type rival, so it cannot switch."
    }
   },
   "marvel-scale": {
@@ -811,11 +811,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Marvel Scale",
    "que": {
     "es": "Si tienes un estado negativo, los ataques físicos te hacen un tercio menos de daño.",
-    "en": "If you have a status condition, physical moves deal a third less damage to you."
+    "en": "If you have a negative status, physical moves deal a third less damage to you."
    },
    "cuando": {
     "es": "Elígela contra rivales que te causan estados negativos y te atacan con golpes físicos.",
-    "en": "Pick it against foes that inflict status and use physical moves."
+    "en": "Pick it against rivals that give you negative statuses and attack you with physical hits."
    }
   },
   "mega-launcher": {
@@ -835,11 +835,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Misty Surge",
    "que": {
     "es": "Al entrar, se levanta niebla durante 60 s: a distancia, los Pokémon quedan ocultos y nadie puede recibir estados negativos ni cambios de estadísticas.",
-    "en": "On entry, mist rises for 60 s: Pokémon are hidden at a distance and no one can get negative statuses or stat changes."
+    "en": "On entry, mist rises for 60 s: at a distance, Pokémon are hidden and no one can get negative statuses or stat changes."
    },
    "cuando": {
     "es": "Elígela si prefieres combatir de cerca o quieres esconderte del rival.",
-    "en": "Pick it if you prefer close fights or want to hide from the foe."
+    "en": "Pick it if you prefer to fight up close or want to hide from the rival."
    }
   },
   "mold-breaker": {
@@ -847,11 +847,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Mold Breaker",
    "que": {
     "es": "Tus ataques ignoran las habilidades del rival que los frenarían.",
-    "en": "Your moves ignore the foe's abilities that would stop them."
+    "en": "Your moves ignore the rival's abilities that would stop them."
    },
    "cuando": {
     "es": "Elígela contra rivales con habilidades que bloquean tus ataques.",
-    "en": "Pick it against foes whose abilities block your moves."
+    "en": "Pick it against rivals with abilities that block your moves."
    }
   },
   "motor-drive": {
@@ -863,7 +863,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales Eléctricos.",
-    "en": "Pick it against Electric foes."
+    "en": "Pick it against Electric rivals."
    }
   },
   "moxie": {
@@ -871,11 +871,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Moxie",
    "que": {
     "es": "Cada vez que debilitas a un rival, te sube el Ataque.",
-    "en": "Each time you knock out a foe, your Attack rises."
+    "en": "Each time you knock out a rival, your Attack rises."
    },
    "cuando": {
     "es": "Elígela si puedes ir debilitando rivales.",
-    "en": "Pick it if you can knock foes out."
+    "en": "Pick it if you can keep knocking out rivals."
    }
   },
   "multiscale": {
@@ -887,7 +887,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si entras con la vida llena: aguantas el primer golpe.",
-    "en": "Pick it if you come in at full HP: you weather the first hit."
+    "en": "Pick it if you come in at full HP: you withstand the first hit."
    }
   },
   "mycelium-might": {
@@ -895,11 +895,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Mycelium Might",
    "que": {
     "es": "Tus movimientos de estado ignoran las habilidades del rival que los frenarían.",
-    "en": "Your status moves ignore the foe's abilities that would stop them."
+    "en": "Your status moves ignore the rival's abilities that would stop them."
    },
    "cuando": {
     "es": "Elígela contra rivales con habilidades que bloquean tus movimientos de estado.",
-    "en": "Pick it against foes whose abilities block your status moves."
+    "en": "Pick it against rivals with abilities that block your status moves."
    }
   },
   "natural-cure": {
@@ -907,11 +907,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Natural Cure",
    "que": {
     "es": "Al cambiarte, se te quita el estado negativo.",
-    "en": "When you switch out, your status condition is cured."
+    "en": "When you switch out, your negative status is removed."
    },
    "cuando": {
     "es": "Elígela si cambias de Pokémon a menudo.",
-    "en": "Pick it if you switch often."
+    "en": "Pick it if you switch Pokémon often."
    }
   },
   "neutralizing-gas": {
@@ -923,7 +923,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que dependen de su habilidad.",
-    "en": "Pick it against foes that rely on their ability."
+    "en": "Pick it against rivals that rely on their ability."
    }
   },
   "no-guard": {
@@ -931,7 +931,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "No Guard",
    "que": {
     "es": "Ni tú ni el rival pueden esquivar ni saltar.",
-    "en": "Neither you nor the foe can dodge or jump."
+    "en": "Neither you nor the rival can dodge or jump."
    },
    "cuando": {
     "es": "Elígela si tus ataques son fáciles de esquivar.",
@@ -943,23 +943,23 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Oblivious",
    "que": {
     "es": "No olvidas ataques, no te los copian y no te pueden robar ningún objeto.",
-    "en": "You don't forget moves, they can't be copied, and nothing you hold can be stolen."
+    "en": "You don't forget moves, they can't be copied from you, and no item can be stolen from you."
    },
    "cuando": {
-    "es": "No se entera de lo que ocurre: utilízalo cuando te enfrentes a rivales que se aprovechen de lo que tienes.",
-    "en": "It doesn't notice what's going on: pick it against foes that take advantage of what you have."
+    "es": "Elígela si te enfrentas a rivales que se aprovechan de lo que tienes.",
+    "en": "Pick it if you face rivals that take advantage of what you have."
    }
   },
   "overcoat": {
    "es": "Funda",
    "en": "Overcoat",
    "que": {
-    "es": "No recibes daño del escenario ni de la tormenta de arena.",
-    "en": "You take no damage from the arena or from sandstorms."
+    "es": "No recibes daño de la arena ni de la tormenta de arena.",
+    "en": "You take no damage from the arena or from the sandstorm."
    },
    "cuando": {
-    "es": "Elígela si peleas en arenas que dañan o contra la tormenta de arena.",
-    "en": "Pick it if you fight in damaging arenas or against sandstorms."
+    "es": "Elígela si peleas en arenas que dañan o con tormenta de arena.",
+    "en": "Pick it if you fight in arenas that deal damage or in a sandstorm."
    }
   },
   "overgrow": {
@@ -983,7 +983,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que confunden.",
-    "en": "Pick it against confusion users."
+    "en": "Pick it against rivals that cause confusion."
    }
   },
   "parental-bond": {
@@ -991,11 +991,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Parental Bond",
    "que": {
     "es": "Tus ataques físicos de un golpe pegan otra vez, a la mitad de potencia.",
-    "en": "Your one-hit physical moves hit again at half power."
+    "en": "Your one-hit physical moves hit again, at half power."
    },
    "cuando": {
-    "es": "Elígela si pegas con físicos de un golpe.",
-    "en": "Pick it if you use one-hit physical moves."
+    "es": "Elígela si llevas ataques físicos de un golpe.",
+    "en": "Pick it if you run one-hit physical moves."
    }
   },
   "pastel-veil": {
@@ -1007,7 +1007,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que envenenan.",
-    "en": "Pick it against poison users."
+    "en": "Pick it against rivals that poison."
    }
   },
   "pickup": {
@@ -1015,7 +1015,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Pickup",
    "que": {
     "es": "Si entras sin consumible y el rival tiene uno, te lo quedas.",
-    "en": "If you come in without a consumable and the foe has one, you keep it."
+    "en": "If you come in without a consumable and the rival has one, you keep it."
    },
    "cuando": {
     "es": "Elígela si no llevas consumible.",
@@ -1031,7 +1031,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si llevas ataques Normal fuertes: ganan tipo y daño.",
-    "en": "Pick it if you run strong Normal moves: they gain a type and damage."
+    "en": "Pick it if you carry strong Normal moves: they gain a type and damage."
    }
   },
   "poison-point": {
@@ -1043,7 +1043,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
-    "en": "Pick it against close-range fighters."
+    "en": "Pick it against rivals that fight up close."
    }
   },
   "poison-touch": {
@@ -1051,7 +1051,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Poison Touch",
    "que": {
     "es": "A veces envenenas al rival cuando lo golpeas con contacto.",
-    "en": "Sometimes you poison the foe when you hit it with contact."
+    "en": "Sometimes you poison the rival when you hit it with contact."
    },
    "cuando": {
     "es": "Elígela si peleas cuerpo a cuerpo.",
@@ -1066,8 +1066,8 @@ window.__PR_PASIVAS_DATOS = {
     "en": "If your ally faints, you take its ability."
    },
    "cuando": {
-    "es": "Elígela en combates con aliado: cuando te interese la habilidad de tu aliado.",
-    "en": "Pick it in battles with an ally: when you want your ally's ability."
+    "es": "Elígela en combates con aliado si te interesa la habilidad de tu aliado.",
+    "en": "Pick it in battles with an ally if you want your ally's ability."
    }
   },
   "pressure": {
@@ -1075,19 +1075,19 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Pressure",
    "que": {
     "es": "Mientras estás en el campo, los ataques del rival tardan un 50% más en recargarse.",
-    "en": "While you are on the field, the foe's moves take 50% longer to recharge."
+    "en": "While you are on the field, the rival's moves take 50% longer to recharge."
    },
    "cuando": {
     "es": "Elígela para que el rival ataque con menos frecuencia.",
-    "en": "Pick it so the foe attacks less often."
+    "en": "Pick it so the rival attacks less often."
    }
   },
   "protosynthesis": {
    "es": "Paleosíntesis",
    "en": "Protosynthesis",
    "que": {
-    "es": "Con sol, tu mejor estadística sube un 30% (un 50% si es la Velocidad).",
-    "en": "In sunlight, your highest stat rises 30% (50% if it is Speed)."
+    "es": "Con sol, tu mejor estadística sube un 30%, o un 50% si es la Velocidad.",
+    "en": "In sunlight, your highest stat rises 30%, or 50% if it is Speed."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone sol.",
@@ -1098,8 +1098,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Carga Cuark",
    "en": "Quark Drive",
    "que": {
-    "es": "Con el campo eléctrico, tu mejor estadística sube un 30% (un 50% si es la Velocidad).",
-    "en": "With the electric field, your highest stat rises 30% (50% if it is Speed)."
+    "es": "Con el campo eléctrico, tu mejor estadística sube un 30%, o un 50% si es la Velocidad.",
+    "en": "With the electric field, your highest stat rises 30%, or 50% if it is Speed."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone el campo eléctrico.",
@@ -1111,7 +1111,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Quick Draw",
    "que": {
     "es": "Tus ataques que tardan en salir cargan el doble de rápido.",
-    "en": "Your slow moves charge twice as fast."
+    "en": "Your moves that take long to come out charge twice as fast."
    },
    "cuando": {
     "es": "Elígela si usas ataques con carga larga.",
@@ -1123,7 +1123,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Quick Feet",
    "que": {
     "es": "Si tienes un estado negativo, te mueves un 50% más rápido. La parálisis no te frena.",
-    "en": "With a negative status, you move 50% faster. Paralysis does not slow you."
+    "en": "If you have a negative status, you move 50% faster. Paralysis does not slow you down."
    },
    "cuando": {
     "es": "Elígela si vas a combatir con un estado negativo.",
@@ -1151,7 +1151,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Siniestro, Fantasma o Bicho.",
-    "en": "Pick it against Dark, Ghost or Bug foes."
+    "en": "Pick it against Dark, Ghost or Bug rivals."
    }
   },
   "reckless": {
@@ -1163,7 +1163,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si llevas ataques con retroceso.",
-    "en": "Pick it if you run recoil moves."
+    "en": "Pick it if you carry recoil moves."
    }
   },
   "regenerator": {
@@ -1175,7 +1175,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si cambias de Pokémon durante la pelea.",
-    "en": "Pick it if you switch during the fight."
+    "en": "Pick it if you switch Pokémon during the fight."
    }
   },
   "rivalry": {
@@ -1183,11 +1183,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Rivalry",
    "que": {
     "es": "Infliges un 25% más de daño a los rivales que comparten un tipo contigo.",
-    "en": "You deal 25% more damage to foes that share a type with you."
+    "en": "You deal 25% more damage to rivals that share a type with you."
    },
    "cuando": {
     "es": "Elígela contra rivales de tu mismo tipo.",
-    "en": "Pick it against foes of your own type."
+    "en": "Pick it against rivals of your own type."
    }
   },
   "rock-head": {
@@ -1195,11 +1195,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Rock Head",
    "que": {
     "es": "Tus ataques que también te lastiman no te quitan vida.",
-    "en": "Your recoil moves do not cost you HP."
+    "en": "Your moves that also hurt you don't cost you HP."
    },
    "cuando": {
     "es": "Elígela si llevas ataques con retroceso.",
-    "en": "Pick it if you run recoil moves."
+    "en": "Pick it if you carry recoil moves."
    }
   },
   "run-away": {
@@ -1207,11 +1207,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Run Away",
    "que": {
     "es": "Cambias de Pokémon al instante, sin recibir golpes en el cambio y aunque estés atacando.",
-    "en": "You switch out instantly, without taking hits during the switch and even while attacking."
+    "en": "You switch Pokémon instantly, without taking hits during the switch and even while attacking."
    },
    "cuando": {
     "es": "Elígela si cambias de Pokémon a menudo.",
-    "en": "Pick it if you switch often."
+    "en": "Pick it if you switch Pokémon often."
    }
   },
   "sand-force": {
@@ -1259,7 +1259,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de tipo Fantasma.",
-    "en": "Pick it against Ghost foes."
+    "en": "Pick it against Ghost-type rivals."
    }
   },
   "screen-cleaner": {
@@ -1271,7 +1271,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que se protegen con pantallas defensivas.",
-    "en": "Pick it against foes that hide behind defensive screens."
+    "en": "Pick it against rivals that protect themselves with defensive screens."
    }
   },
   "serene-grace": {
@@ -1279,7 +1279,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Serene Grace",
    "que": {
     "es": "Los efectos extra de tus ataques se aplican con el triple de probabilidad, sin pasar del 100%.",
-    "en": "The chance of the extra effects your moves already have is tripled, up to 100%."
+    "en": "The extra effects of your moves apply with triple the chance, without going over 100%."
    },
    "cuando": {
     "es": "Elígela si tus ataques traen un efecto extra.",
@@ -1291,11 +1291,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Shadow Tag",
    "que": {
     "es": "Ningún rival puede cambiar de Pokémon, tampoco los que vuelan.",
-    "en": "No foe can switch out, not even flying ones."
+    "en": "No rival can switch Pokémon, not even the ones that fly."
    },
    "cuando": {
     "es": "Elígela para que ningún rival pueda cambiar.",
-    "en": "Pick it so no foe can switch."
+    "en": "Pick it so no rival can switch."
    }
   },
   "sharpness": {
@@ -1307,7 +1307,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si llevas varios ataques de corte.",
-    "en": "Pick it if you run several slicing moves."
+    "en": "Pick it if you carry several slicing moves."
    }
   },
   "shed-skin": {
@@ -1315,11 +1315,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Shed Skin",
    "que": {
     "es": "Cada pocos segundos, a veces se te quita el estado negativo.",
-    "en": "Every few seconds, your status condition is sometimes cured."
+    "en": "Every few seconds, your negative status is sometimes removed."
    },
    "cuando": {
     "es": "Elígela contra rivales que causan estados negativos.",
-    "en": "Pick it against status users."
+    "en": "Pick it against rivals that cause negative statuses."
    }
   },
   "sheer-force": {
@@ -1343,7 +1343,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que buscan críticos: todos sus golpes te hacen el daño normal.",
-    "en": "Pick it against crit-heavy foes: all their hits deal normal damage."
+    "en": "Pick it against rivals that go for critical hits: all their hits deal you normal damage."
    }
   },
   "shield-dust": {
@@ -1351,11 +1351,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Shield Dust",
    "que": {
     "es": "Los efectos extra de los ataques que te golpean no te afectan. El daño, sí.",
-    "en": "Extra effects of moves that hit you do not affect you. The damage still does."
+    "en": "The extra effects of the moves that hit you do not affect you. The damage does."
    },
    "cuando": {
     "es": "Elígela contra rivales cuyos ataques traen efectos extra.",
-    "en": "Pick it against foes whose moves have extra effects."
+    "en": "Pick it against rivals whose moves come with extra effects."
    }
   },
   "skill-link": {
@@ -1367,7 +1367,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si llevas ataques de varios golpes.",
-    "en": "Pick it if you run multi-hit moves."
+    "en": "Pick it if you carry multi-hit moves."
    }
   },
   "slush-rush": {
@@ -1447,11 +1447,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Soundproof",
    "que": {
     "es": "Los ataques de sonido no te afectan.",
-    "en": "Sound-based moves do not affect you."
+    "en": "Sound moves do not affect you."
    },
    "cuando": {
     "es": "Elígela contra rivales que usan ataques de sonido.",
-    "en": "Pick it against foes that use sound moves."
+    "en": "Pick it against rivals that use sound moves."
    }
   },
   "static": {
@@ -1463,7 +1463,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
-    "en": "Pick it against close-range fighters."
+    "en": "Pick it against rivals that fight up close."
    }
   },
   "steadfast": {
@@ -1471,11 +1471,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Steadfast",
    "que": {
     "es": "Si te cortan un ataque, te mueves más rápido.",
-    "en": "If a hit interrupts your cast, you move faster."
+    "en": "If one of your moves is interrupted, you move faster."
    },
    "cuando": {
     "es": "Elígela contra rivales que te interrumpen.",
-    "en": "Pick it against foes that interrupt you."
+    "en": "Pick it against rivals that interrupt you."
    }
   },
   "steely-spirit": {
@@ -1486,8 +1486,8 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Your Steel moves, and your ally's, deal 50% more damage."
    },
    "cuando": {
-    "es": "Elígela en combates con aliado: si combates con un equipo que inflige daño de Acero.",
-    "en": "Pick it in battles with an ally: if your team deals Steel damage."
+    "es": "Elígela en combates con aliado si tú o tu aliado atacan con Acero.",
+    "en": "Pick it in battles with an ally if you or your ally attack with Steel."
    }
   },
   "stench": {
@@ -1499,7 +1499,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si quieres alejar al rival.",
-    "en": "Pick it if you want to push the foe away."
+    "en": "Pick it if you want to push the rival away."
    }
   },
   "sticky-hold": {
@@ -1507,7 +1507,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Sticky Hold",
    "que": {
     "es": "No te pueden quitar ningún objeto.",
-    "en": "Nothing you hold can be taken."
+    "en": "No item can be taken from you."
    },
    "cuando": {
     "es": "Elígela si llevas algo que no quieres perder.",
@@ -1519,10 +1519,10 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Sturdy",
    "que": {
     "es": "El primer golpe que te debilitaría te deja con 1 de vida. Solo una vez por combate.",
-    "en": "The first hit that would knock you out leaves you at 1 HP. Once per battle."
+    "en": "The first hit that would knock you out leaves you at 1 HP. Only once per battle."
    },
    "cuando": {
-    "es": "Elígela para aguantar un golpe que te mataría.",
+    "es": "Elígela para aguantar un golpe que te debilitaría.",
     "en": "Pick it to survive a hit that would knock you out."
    }
   },
@@ -1530,12 +1530,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cola Surf",
    "en": "Surge Surfer",
    "que": {
-    "es": "Con electricidad o en una arena con electricidad, te mueves un 50% más rápido.",
-    "en": "In electricity or in an arena with electricity, you move 50% faster."
+    "es": "Con el campo eléctrico o en una arena con electricidad, te mueves un 50% más rápido.",
+    "en": "With the electric field or in an arena with electricity, you move 50% faster."
    },
    "cuando": {
-    "es": "Elígela si tu equipo pone electricidad o peleas en una arena con electricidad.",
-    "en": "Pick it if your team sets electricity or you fight in an arena with electricity."
+    "es": "Elígela si tu equipo pone el campo eléctrico o peleas en una arena con electricidad.",
+    "en": "Pick it if your team sets the electric field or you fight in an arena with electricity."
    }
   },
   "swarm": {
@@ -1567,11 +1567,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Synchronize",
    "que": {
     "es": "Si te queman, te paralizan o te envenenan, el rival recibe el mismo estado negativo.",
-    "en": "If you are burned, paralyzed or poisoned, the foe gets the same status."
+    "en": "If you are burned, paralyzed or poisoned, the rival gets the same negative status."
    },
    "cuando": {
     "es": "Elígela contra rivales que causan estados negativos.",
-    "en": "Pick it against status users."
+    "en": "Pick it against rivals that cause negative statuses."
    }
   },
   "tangled-feet": {
@@ -1583,7 +1583,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que confunden.",
-    "en": "Pick it against confusion users."
+    "en": "Pick it against rivals that cause confusion."
    }
   },
   "tangling-hair": {
@@ -1591,11 +1591,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Tangling Hair",
    "que": {
     "es": "Si te golpean con contacto, el rival se mueve más lento.",
-    "en": "If you are hit with contact, the foe moves slower."
+    "en": "If you are hit with contact, the rival moves slower."
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
-    "en": "Pick it against close-range fighters."
+    "en": "Pick it against rivals that fight up close."
    }
   },
   "technician": {
@@ -1607,7 +1607,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si llevas ataques de poco poder.",
-    "en": "Pick it if you run low-power moves."
+    "en": "Pick it if you carry low-power moves."
    }
   },
   "thick-fat": {
@@ -1619,7 +1619,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Fuego o de Hielo.",
-    "en": "Pick it against Fire or Ice foes."
+    "en": "Pick it against Fire or Ice rivals."
    }
   },
   "tinted-lens": {
@@ -1631,7 +1631,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si a veces tienes que atacar a rivales que te resisten.",
-    "en": "Pick it if you sometimes have to hit foes that resist you."
+    "en": "Pick it if you sometimes have to attack rivals that resist you."
    }
   },
   "torrent": {
@@ -1651,7 +1651,7 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Tough Claws",
    "que": {
     "es": "Tus golpes de contacto infligen un 30% más de daño.",
-    "en": "Your contact moves deal 30% more damage."
+    "en": "Your contact hits deal 30% more damage."
    },
    "cuando": {
     "es": "Elígela si peleas cuerpo a cuerpo.",
@@ -1663,23 +1663,23 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Trace",
    "que": {
     "es": "Al entrar, copias la habilidad del rival.",
-    "en": "On entry, you copy the foe's ability."
+    "en": "On entry, you copy the rival's ability."
    },
    "cuando": {
     "es": "Elígela contra rivales con una habilidad fuerte.",
-    "en": "Pick it against foes with a strong ability."
+    "en": "Pick it against rivals with a strong ability."
    }
   },
   "unaware": {
    "es": "Ignorante",
    "en": "Unaware",
    "que": {
-    "es": "Ignoras las subidas y bajadas de estadísticas al calcular el daño.",
-    "en": "You ignore stat boosts and drops when damage is calculated."
+    "es": "Ignoras las subidas y bajadas de estadísticas del rival al calcular el daño.",
+    "en": "You ignore the rival's stat boosts and drops when damage is calculated."
    },
    "cuando": {
     "es": "Elígela contra rivales que se suben las estadísticas.",
-    "en": "Pick it against foes that boost their stats."
+    "en": "Pick it against rivals that raise their stats."
    }
   },
   "unburden": {
@@ -1687,11 +1687,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Unburden",
    "que": {
     "es": "Al gastar tu consumible o si te lo quitan, te mueves un 50% más rápido hasta salir.",
-    "en": "When you use up your consumable or it is taken, you move 50% faster until you leave."
+    "en": "When you use up your consumable or if it is taken from you, you move 50% faster until you leave."
    },
    "cuando": {
     "es": "Elígela si llevas un consumible que se usa pronto.",
-    "en": "Pick it if you hold a consumable that triggers early."
+    "en": "Pick it if you hold a consumable that is used early."
    }
   },
   "unnerve": {
@@ -1699,11 +1699,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Unnerve",
    "que": {
     "es": "Mientras estás en el campo, el rival no puede consumir su objeto.",
-    "en": "While you are out, the foe cannot consume its item."
+    "en": "While you are on the field, the rival cannot consume its item."
    },
    "cuando": {
     "es": "Elígela contra rivales que dependen de lo que consumen.",
-    "en": "Pick it against foes that rely on what they consume."
+    "en": "Pick it against rivals that rely on what they consume."
    }
   },
   "vital-spirit": {
@@ -1715,7 +1715,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que te pueden dormir.",
-    "en": "Pick it against sleep users."
+    "en": "Pick it against rivals that can put you to sleep."
    }
   },
   "volt-absorb": {
@@ -1727,7 +1727,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales Eléctricos.",
-    "en": "Pick it against Electric foes."
+    "en": "Pick it against Electric rivals."
    }
   },
   "water-absorb": {
@@ -1739,7 +1739,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales de Agua.",
-    "en": "Pick it against Water foes."
+    "en": "Pick it against Water rivals."
    }
   },
   "water-veil": {
@@ -1751,7 +1751,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela contra rivales que queman.",
-    "en": "Pick it against burn users."
+    "en": "Pick it against rivals that burn."
    }
   },
   "weak-armor": {
@@ -1763,7 +1763,7 @@ window.__PR_PASIVAS_DATOS = {
    },
    "cuando": {
     "es": "Elígela si aguantas un golpe físico y quieres moverte antes.",
-    "en": "Pick it if you can take a physical hit and want to move first."
+    "en": "Pick it if you can take a physical hit and want to move sooner."
    }
   },
   "wonder-skin": {
@@ -1771,11 +1771,11 @@ window.__PR_PASIVAS_DATOS = {
    "en": "Wonder Skin",
    "que": {
     "es": "Los ataques que aplican estados negativos o bajan estadísticas tienen un 50% de probabilidad de no hacerte nada.",
-    "en": "Moves that inflict status conditions or lower stats have a 50% chance to do nothing to you."
+    "en": "Moves that inflict negative statuses or lower stats have a 50% chance to do nothing to you."
    },
    "cuando": {
     "es": "Elígela contra rivales que causan estados negativos o bajan estadísticas.",
-    "en": "Pick it against foes that inflict status or lower stats."
+    "en": "Pick it against rivals that cause negative statuses or lower stats."
    }
   }
  },

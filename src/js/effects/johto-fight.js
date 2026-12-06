@@ -166,7 +166,8 @@ var S = y.length,
   E = {
     carga: e.instantaneo,
     zancada: .07,
-    paso: 100,
+    // Bullet Punch only: its lunge was most of its reach (100 + 58)
+    paso: 50,
     empuje: 14,
     recuperaGolpe: .1,
     recuperaFallo: .24

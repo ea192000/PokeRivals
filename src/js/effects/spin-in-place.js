@@ -178,7 +178,10 @@ class Efecto {
         clase: this.move.clase,
         tipo: this.move.tipo,
         contacto: `melee`,
-        knockback: this.move.alzarProb ? 0 : 20
+        knockback: this.move.alzarProb ? 0 : 20,
+        ...this.move.critico ? {
+          critico: this.move.critico
+        } : {}
       }, t);
       o && o.dano > 0 && this.move.alzarProb && azar(this.ctx).chance(this.move.alzarProb) && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(this.caster, {
         moveId: this.move.id

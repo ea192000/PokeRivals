@@ -160,6 +160,11 @@ void main() {
   },
   j = 14231066,
   M = (e, t) => e.min + (e.max - e.min) * t,
+  // Same table as Flail: from 20 with nearly full HP to 200 with almost none.
+  potencia = c => {
+    let k = c.maxHp > 0 ? c.hp / c.maxHp : 1;
+    return k >= .6875 ? 20 : k >= .3542 ? 40 : k >= .2083 ? 80 : k >= .1042 ? 100 : k >= .0417 ? 150 : 200
+  },
   N = class extends h {
     aura = new m;
     palma;
@@ -376,7 +381,7 @@ void main() {
     ...e,
     cast: (e, t, n, r) => P.lanzar(e, t, n, r),
     bot: P.bot,
-    cast: (e, t, n, r) => P.lanzar(e, t, n, r, t => e.fx.add(new N(e, t))),
+    cast: (e, t, n, r) => (n.poder = potencia(t), P.lanzar(e, t, n, r, t => e.fx.add(new N(e, t)))),
     indicator: T(S, _)
   };
 export {

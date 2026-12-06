@@ -262,7 +262,7 @@ var T = {
   bot: {
     wants: (e, {
       d: t
-    }) => t <= h(c(e)) + (e.radio ?? 18)
+    }) => t <= h(c(e), e.pasoMordida) + (e.radio ?? 18)
   },
   cast: (e, t, n, r) => w(e, t, n, r, t => e.fx.add(new C(e, t))),
   indicator: {
@@ -271,7 +271,7 @@ var T = {
       move: n,
       toCursor: r
     }) {
-      let i = h(c(n)),
+      let i = h(c(n), n.pasoMordida),
         a = u(n.radio ?? 24);
       e.flatLane(t.pos, r, i, a), e.target({
         x: t.x + r.x * i,
@@ -283,7 +283,7 @@ var T = {
     },
     wouldHit(e) {
       let n = (e.move.radio ?? 24) + t.bodyRadius;
-      return d(e, `melee`, e.caster.pos, e.toCursor, h(c(e.move)), () => n)
+      return d(e, `melee`, e.caster.pos, e.toCursor, h(c(e.move), e.move.pasoMordida), () => n)
     }
   }
 };

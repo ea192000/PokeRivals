@@ -3313,7 +3313,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `zarpazo`,
       aviso: `instantaneo`,
-      cooldown: 2.2,
+      cooldown: 2.6,
       ppArena: 15
     },
     roles: [`contacto`]
@@ -3436,7 +3436,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 7,
       ppArena: 30,
-      radio: 100,
+      radio: 110,
       apoyo: !0,
       objetivo: `zona`
     },
@@ -3645,7 +3645,9 @@ var Pi = ki(`counter`),
       cooldown: 2,
       ppArena: 20,
       alcance: 22,
-      radio: 16
+      radio: 16,
+      // Longer lunge than the other bites (30): it fell short like Tackle. Reaches 70, like Bullet Punch
+      pasoMordida: 48
     },
     roles: [`contacto`]
   },
@@ -3766,7 +3768,7 @@ var Pi = ki(`counter`),
   Mo = {
     familia: `potenciar`,
     avisoSegundos: .34,
-    cooldown: 6,
+    cooldown: 5,
     ppArena: 20,
     apoyo: !0,
     objetivo: `propio`,
@@ -3800,6 +3802,7 @@ var Pi = ki(`counter`),
       ppArena: 8,
       apoyo: !0,
       objetivo: `propio`,
+      dobleConSol: !0,
       subir: [{
         stat: `ataque`,
         etapas: 1
@@ -3917,8 +3920,10 @@ var Pi = ki(`counter`),
     rules: {
       familia: `zarpazo`,
       aviso: `instantaneo`,
-      cooldown: 2.2,
-      ppArena: 20
+      cooldown: 1.1,
+      ppArena: 20,
+      cargas: 2,
+      recargaS: 2.2
     },
     roles: [`contacto`]
   },
@@ -3927,7 +3932,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `zarpazo`,
       aviso: `instantaneo`,
-      cooldown: 2.2,
+      cooldown: 2,
       ppArena: 10
     },
     roles: [`contacto`]
@@ -4478,7 +4483,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `patada`,
       aviso: `corto`,
-      cooldown: 2.2,
+      cooldown: 1.8,
       ppArena: 10
     },
     roles: [`contacto`]
@@ -4547,7 +4552,7 @@ var Pi = ki(`counter`),
       familiaCd: `puño`,
       cooldown: 1.5,
       ppArena: 16,
-      alcance: 58,
+      alcance: 20,
       radio: 15
     },
     roles: [`contacto`, `carga`]
@@ -5117,7 +5122,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .53,
-      cooldown: 6,
+      cooldown: 5,
       ppArena: 20,
       apoyo: !0,
       objetivo: `propio`,
@@ -5133,7 +5138,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .64,
-      cooldown: 6,
+      cooldown: 5,
       ppArena: 20,
       apoyo: !0,
       objetivo: `propio`,
@@ -5343,7 +5348,8 @@ familia: `tijera`,
       aviso: `corto`,
       radio: 50,
       cooldown: 4.5,
-      ppArena: 8
+      ppArena: 8,
+      critico: .25
     },
     roles: [`area`]
   },
@@ -6042,7 +6048,7 @@ familia: `zumbido`,
   },
   prIronDefense = {
     id: `iron-defense`,
-    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:9,ppArena:10,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensa`,etapas:2}]},
+    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:6,ppArena:10,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensa`,etapas:2}]},
     roles: [`potenciador`]
   },
   prJudgment = {
@@ -6052,7 +6058,7 @@ familia: `zumbido`,
   },
   prKnockOff = {
     id: `knock-off`,
-    rules: {familia:`zarpazo`,aviso:`corto`,cooldown:2.6,ppArena:20},
+    rules: {familia:`zarpazo`,aviso:`corto`,cooldown:3.6,ppArena:20},
     roles: [`contacto`]
   },
   prLusterPurge = {
@@ -6209,7 +6215,7 @@ familia: `zumbido`,
   // (`bajar` with stat precision: attacks/muddy-water.js applies it as blindness, and passives treat it like any other drop).
   prMuddyWater = {
     id: `muddy-water`,
-    rules: {familia:`ola`,aviso:`corto`,cooldown:4,ppArena:10,velocidad:280,alcance:190,radio:32,bajar:{stat:`precision`,etapas:-1,prob:.3}},
+    rules: {familia:`ola`,aviso:`corto`,cooldown:5,ppArena:10,velocidad:280,alcance:190,radio:32,bajar:{stat:`precision`,etapas:-1,prob:.3}},
     roles: [`area`, `carga`]
   },
   // Steel Beam: the beam of Flash Cannon (attacks/flash-cannon.js, createFlashBeam) in steel, with a longer wind-up.

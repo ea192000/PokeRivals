@@ -1312,8 +1312,8 @@ var mt = {
       medallaGanada: `¡MEDALLA!`,
       primeraVictoria: `PRIMERA VICTORIA`,
       cinta: e => `¡CINTA ${e}!`,
-      sinRecuperacion: `Sin recuperación: cada uno sigue con la vida que le quedó.`,
-      conRecuperacion: `Entre combates cada uno recuperó la mitad de lo que perdió; los debilitados vuelven con un tercio.`
+      sinRecuperacion: `Entre combates no hay recuperación: cada Pokémon sigue con la vida que le quedó.`,
+      conRecuperacion: `Entre combates, cada Pokémon recupera la mitad de la vida que perdió y los debilitados vuelven con un tercio.`
     },
     estado: {
       sinCuenta: `Tu cuenta no contesta: reintentando…`,
@@ -1548,8 +1548,8 @@ var mt = {
       medallaGanada: `BADGE!`,
       primeraVictoria: `FIRST WIN`,
       cinta: e => `${e} RIBBON!`,
-      sinRecuperacion: `No recovery: everyone keeps the HP they had left.`,
-      conRecuperacion: `Between fights each one recovers half of what it lost; fainted ones come back with a third.`
+      sinRecuperacion: `There is no recovery between battles: each Pokémon keeps the HP it had left.`,
+      conRecuperacion: `Between battles, each Pokémon recovers half of the HP it lost, and fainted ones come back with a third.`
     },
     estado: {
       sinCuenta: `Your account isn't answering: retrying…`,
@@ -1910,7 +1910,7 @@ var G = t({
     leGanaste: e => `¡LE GANASTE A ${e}!`,
     sigue: (e, t) => `SIGUE · COMBATE ${e} DE ${t}`,
     ordenDeSalida: `ORDEN DE SALIDA`,
-    tocaDos: ` Toca dos para cambiar quién entra primero.`,
+    tocaDos: ` Toca dos Pokémon para intercambiar su orden de salida.`,
     tocaConQuien: e => `${e}: TOCA CON QUIÉN CAMBIA`,
     saleN: e => `SALE ${e}.º`,
     saleNDicho: (e, t) => `${e} SALE ${t}.º`,
@@ -2000,7 +2000,7 @@ var G = t({
     leGanaste: e => `YOU BEAT ${e}!`,
     sigue: (e, t) => `NEXT · BATTLE ${e} OF ${t}`,
     ordenDeSalida: `SENDING ORDER`,
-    tocaDos: ` Tap two to change who goes first.`,
+    tocaDos: ` Tap two Pokémon to swap their order.`,
     tocaConQuien: e => `${e}: TAP WHO TO SWAP WITH`,
     saleN: e => `GOES ${qt(e)}`,
     saleNDicho: (e, t) => `${e} GOES ${qt(t)}`,

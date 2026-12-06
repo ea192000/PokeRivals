@@ -1936,7 +1936,7 @@
       "nombreEs": "Inversión",
       "tipo": "fighting",
       "clase": "fisico",
-      "poder": 80,
+      "poder": 0,
       "precision": 100,
       "pp": 15
     },

@@ -48,9 +48,9 @@ var w = {
   recuperaFallo: .34
 };
 
-function T(e, t, n, r) {
+function T(e, t, n, r, pm = w.paso) {
   let i = m(r),
-    a = w.paso * i,
+    a = pm * i,
     o = n * (w.extensionInicial + (1 - w.extensionInicial) * i);
   return {
     cuerpo: {
@@ -64,13 +64,14 @@ function T(e, t, n, r) {
   }
 }
 
-function E(e) {
-  return w.paso + e
+// Lunge per move (pasoMordida in its rules); the bites without it keep the shared one
+function E(e, pm = w.paso) {
+  return (pm ?? w.paso) + e
 }
 
-function D(e, n, r, i, a, o, c) {
-  let l = T(e, n, r, i),
-    u = T(e, n, r, a),
+function D(e, n, r, i, a, o, c, pm = w.paso) {
+  let l = T(e, n, r, i, pm),
+    u = T(e, n, r, a, pm),
     d = i <= 0 ? e : l.centro,
     f = t(d, u.centro, o, c);
   if (!f) return null;
@@ -80,7 +81,7 @@ function D(e, n, r, i, a, o, c) {
   return {
     id: f.id,
     at: f.at,
-    cuerpo: T(e, n, r, h).cuerpo
+    cuerpo: T(e, n, r, h, pm).cuerpo
   }
 }
 var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
@@ -105,7 +106,7 @@ var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
     recoverFor = 0;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.alcance = v(n) || 30, this.radio = n.radio ?? 24, this.dir = y(t.pos, r, i(t.direction)), this.lastAim = r, this.origen = t.pos, this.hitsAtStart = t.hitsTaken, this.anim = O.find(e => t.animNames.includes(e)) ?? `Attack`, t.lockControl(!0), S(t, n.familia, `carga`), t.faceTowardWorld(r), t.playHold(this.anim, 0), this.emitirFase(`charge`)
+      this.ctx = e, this.caster = t, this.move = n, this.alcance = v(n) || 30, this.paso = n.pasoMordida ?? w.paso, this.radio = n.radio ?? 24, this.dir = y(t.pos, r, i(t.direction)), this.lastAim = r, this.origen = t.pos, this.hitsAtStart = t.hitsTaken, this.anim = O.find(e => t.animNames.includes(e)) ?? `Attack`, t.lockControl(!0), S(t, n.familia, `carga`), t.faceTowardWorld(r), t.playHold(this.anim, 0), this.emitirFase(`charge`)
     }
     update(e) {
       switch (this.tFase += e * (this.fase === `charge` ? window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1 : 1), this.tiempo += e, this.fase) {
@@ -141,8 +142,8 @@ var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
       let e = this.k;
       this.k = Math.min(1, this.tFase / w.zancada);
       let t = u(this.ctx, this.caster),
-        n = D(this.origen, this.dir, this.alcance, e, this.k, t, this.radio + o.bodyRadius);
-      this.moveCaster(n ? n.cuerpo : T(this.origen, this.dir, this.alcance, this.k).cuerpo), n ? this.startSnap(n.id) : this.k >= 1 && this.startSnap(null)
+        n = D(this.origen, this.dir, this.alcance, e, this.k, t, this.radio + o.bodyRadius, this.paso);
+      this.moveCaster(n ? n.cuerpo : T(this.origen, this.dir, this.alcance, this.k, this.paso).cuerpo), n ? this.startSnap(n.id) : this.k >= 1 && this.startSnap(null)
     }
     startSnap(e) {
       this.fase = `snap`, this.tFase = 0, this.target = e, this.emitirFase(`cierra`, e ? {

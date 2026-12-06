@@ -1,5 +1,6 @@
 import {
-  fraccionCura
+  fraccionCura,
+  efectivo as climaEfectivo
 } from "/js/effects/weather.js";
 import {
   $a as e,
@@ -344,10 +345,11 @@ var Jt = {
     }
     subirStats() {
       if (!this.caster.isAlive) return [];
-      let e = [];
+      let e = [],
+        doble = this.move.dobleConSol && climaEfectivo(this.ctx) === `sol` ? 2 : 1;
       // Through Ji (Oe): White/Mirror Herb and Defiant/Competitive see these boosts
       for (let t of this.move.subir ?? []) {
-        let n = Oe(this.ctx, this.caster, t.stat, t.etapas);
+        let n = Oe(this.ctx, this.caster, t.stat, t.etapas * doble);
         n > 0 && e.push({
           stat: t.stat,
           etapas: n
