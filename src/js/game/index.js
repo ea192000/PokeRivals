@@ -14072,13 +14072,13 @@ var Ay = class {
 function My(e) {
   let t = v().final,
     n = e.nombre.toUpperCase();
-  return e.resultado === `ganaste` ? t.esTuyo(n) : e.resultado === `perdiste` ? t.gano(n) : e.resultado === `empate` ? t.empate : e.resultado === `pendiente` ? t.terminado : e.resultado === `noSeAbrio` ? t.noSeAbrio : t.cortado
+  return e.resultado === `ganaste` ? e.revancha ? t.ganasteA(n) : t.esTuyo(n) : e.resultado === `perdiste` ? t.gano(n) : e.resultado === `empate` ? t.empate : e.resultado === `pendiente` ? t.terminado : e.resultado === `noSeAbrio` ? t.noSeAbrio : t.cortado
 }
 
 function Ny(e) {
   if (e.aviso) return e.aviso;
   let t = v().final;
-  return e.resultado === `ganaste` ? t.notaTuyo : `${t.notaReintentar}${He(e.premio)?t.yaEnTuCuenta:``}`
+  return e.resultado === `ganaste` ? e.revancha ? t.notaRevancha : t.notaTuyo : `${t.notaReintentar}${He(e.premio)?t.yaEnTuCuenta:``}`
 }
 var Py = class {
     el;
@@ -14866,7 +14866,7 @@ var vb = 4e3,
         salir: () => this.d.alHub()
       }))
     }
-    async legendario(e, t) {
+    async legendario(e, t, rev = !1) {
       let n = this.d.historia.estado?.recompensas ?? null,
         r = await this.jugarUno({
           t: `historiaLegendario`,
@@ -14879,13 +14879,14 @@ var vb = 4e3,
       this.mostrar(new Py({
         key: e,
         nombre: sn(e, Ne[e].nombre),
+        revancha: rev,
         resultado: Cb(r),
         aviso: wb(r),
         premio: i && i !== n ? i : null,
         sinServidor: Sb(r),
         contexto: this.d.tipo(e),
         tira: this.tiraDelFinal(a ? `victoria` : `derrota`),
-        reintentar: () => void this.legendario(e, t),
+        reintentar: () => void this.legendario(e, t, rev),
         logros: () => this.d.aLogros(),
         salir: () => this.d.alHub()
       }))
@@ -15515,9 +15516,9 @@ var J = y({
       notaBoletos: `Los boletos van al SAFARI.`,
       paraSiempre: `PARA SIEMPRE`,
       legendarios: `LEGENDARIOS`,
-      notaLegendarios: `Toca uno abierto para enfrentarlo: derrótalo y será tuyo.`,
+      notaLegendarios: `Toca uno abierto para enfrentarlo. Si lo derrotas, será tuyo. Los capturados se pueden volver a enfrentar, sin recompensa.`,
       paradoja: `PARADOJAS`,
-      notaParadoja: `Toca uno abierto para enfrentarlo con tu equipo de 3. Si lo derrotas, será tuyo y perderás a los 3.`,
+      notaParadoja: `Toca uno abierto para enfrentarlo con tu equipo de 3. Si lo derrotas, será tuyo y perderás a los 3. Los capturados se pueden volver a enfrentar con cualquier equipo, sin recompensa.`,
       reclamar: `RECLAMAR`,
       cobrada: `COBRADA`,
       cobraste: e => `COBRASTE ${e} ${e===1?`BOLETO`:`BOLETOS`}.`,
@@ -15525,6 +15526,7 @@ var J = y({
       enfrentar: e => `ENFRENTAR · NV ${e}`,
       abierto: e => `ABIERTO · NV ${e}`,
       enfrentarA: (e, t) => `Enfrentar a ${e}, nivel ${t}`,
+      revanchaA: (e, t) => `Volver a enfrentar a ${e}, nivel ${t}, sin recompensa`,
       tipo: e => `JUEGA CON UN POKÉMON ${e}`,
       titulos: {
         ganar: `GANA UN COMBATE`,
@@ -15612,9 +15614,9 @@ var J = y({
       notaBoletos: `Tickets go to the SAFARI.`,
       paraSiempre: `FOREVER`,
       legendarios: `LEGENDARIES`,
-      notaLegendarios: `Tap an open one to challenge it: defeat it and it's yours.`,
+      notaLegendarios: `Tap an open one to challenge it. If you defeat it, it's yours. Caught ones can be challenged again, with no reward.`,
       paradoja: `PARADOX`,
-      notaParadoja: `Tap an open one to challenge it with your team of 3. If you defeat it, it's yours and you lose the 3.`,
+      notaParadoja: `Tap an open one to challenge it with your team of 3. If you defeat it, it's yours and you lose the 3. Caught ones can be challenged again with any team, with no reward.`,
       reclamar: `CLAIM`,
       cobrada: `CLAIMED`,
       cobraste: e => `CLAIMED ${e} ${e===1?`TICKET`:`TICKETS`}.`,
@@ -15622,6 +15624,7 @@ var J = y({
       enfrentar: e => `CHALLENGE · LV ${e}`,
       abierto: e => `OPEN · LV ${e}`,
       enfrentarA: (e, t) => `Challenge ${e}, level ${t}`,
+      revanchaA: (e, t) => `Challenge ${e} again, level ${t}, no reward`,
       tipo: e => `PLAY WITH A ${e} POKÉMON`,
       titulos: {
         ganar: `WIN A BATTLE`,
@@ -16468,7 +16471,8 @@ var vx = {
         i = be().comoSeAbre[e.faltaEquipo ? `${e.id}:equipo` : e.id],
         a = J().misiones,
         o = this.o.historia.estado?.coleccion.some(e => e.dex === t.dex) ?? !1,
-        s = e.estado === `disponible` && !o,
+        rev = e.estado === `vencido`,
+        s = e.estado === `disponible` && !o || rev,
         c = e.estado === `vencido` ? a.capturado : s ? a.enfrentar(e.nivel) : e.estado === `disponible` ? a.abierto(e.nivel) : i.toUpperCase(),
         l = [k(`span`, {
           class: `fig`
@@ -16487,9 +16491,9 @@ var vx = {
         type: `button`,
         "data-forma": `/8 /8`,
         "data-foco": `legendario:${e.id}`,
-        "aria-label": a.enfrentarA(r, e.nivel)
+        "aria-label": rev ? a.revanchaA(r, e.nivel) : a.enfrentarA(r, e.nivel)
       }, ...l);
-      return u.addEventListener(`click`, () => this.o.enfrentar(e.id, e.titulares)), u
+      return u.addEventListener(`click`, () => this.o.enfrentar(e.id, rev ? void 0 : e.titulares, rev)), u
     }
   },
   Cx = `.#24476a.#2f5a7c.#3f7290.#5c8fa6.#86b3bf.#dfeaee.#b3cbd4.#3d6b6b.#33604c.#1f3d2b.#2b5434.#3c7040.#3a6a2f.#4b8538.#62a046.#86c057.#2c5527.#a1845a.#7a6340.#c2a678.#5a3a22.#8a5a32.#b47c48.#ff8fb8.#ffe066.#f2f4f8.#3a2414.#55402a`.split(`.`),
@@ -18333,9 +18337,9 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
         especieDe: e => t.codigos.especieDe(e),
         volver: () => t.ir(`hub`),
         otra: () => t.ir(e === `misiones` ? `logros` : `misiones`),
-        enfrentar: (e, tit) => {
+        enfrentar: (e, tit, rev) => {
           let n = tit?.length ? tit : nb(this.lugares(), t.historia.estado?.run ?? null);
-          n.length > 0 ? this.combates.legendario(e, n) : t.ir(`historia`)
+          n.length > 0 ? this.combates.legendario(e, n, rev) : t.ir(`historia`)
         }
       });
       return t.montar(n.el), n.enfocar(), {
@@ -18769,6 +18773,7 @@ var UC = {
   };
 
 function GC(e) {
+  window.__PR_FONDO?.publico?.(true), window.__PR_FONDO?.poner(`futbol`);
   let t = k(`div`, {
       class: `error-ingreso`,
       role: `alert`

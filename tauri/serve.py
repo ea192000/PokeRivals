@@ -1,5 +1,5 @@
 # Local server for PokeRivals.
-# Usage:  python serve.py [port] [--network-port N] [--no-network]
+# Usage:  python tauri/serve.py [port] [--network-port N] [--no-network]
 #         (then open http://127.0.0.1:8000/)
 # Serves the src folder as the web root, with the MIME types that the ES modules,
 # the .webp sprites and the .ogg cries need.
@@ -30,7 +30,7 @@ import struct
 import sys
 import threading
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
 # Relay state
 PORT = 47800

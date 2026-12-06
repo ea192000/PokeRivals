@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Builds the copy of the game that the compiler reads, with the JS and CSS minified.
+"""Builds the copy of the game that the compiler reads, with the JS, CSS and JSON minified.
 
 It does not touch src. It copies the site to tauri/prebuild, minifies
-the .js (jsbeautifier tokenizer) and the .css (rcssmin) in that copy, and points
+the .js (jsbeautifier tokenizer), the .css (rcssmin) and the .json (json module) in that copy, and points
 tauri.conf.json to that folder.
 
-  (no flags)     minify .js and .css
-  --no-minify    copy as is, without touching .js or .css (same flag as build.bat)
+  (no flags)     minify .js, .css and .json
+  --no-minify    copy as is, without touching .js, .css or .json (same flag as build.bat)
   --restore      point tauri.conf.json back to ../src
 
 The old homemade CSS minifier removed spaces that change the meaning
@@ -15,6 +15,7 @@ why rcssmin is used now: it knows which spaces must be kept.
 
 If the check fails for a file while minifying, that file is left as it was.
 """
+import json
 import os
 import shutil
 import sys
@@ -75,6 +76,10 @@ def minificar_css(src):
     return rcssmin.cssmin(src)
 
 
+def minificar_json(src):
+    return json.dumps(json.loads(src), ensure_ascii=False, separators=(",", ":"))
+
+
 def textos_css(src):
     out = []
     i, n = 0, len(src)
@@ -110,15 +115,19 @@ def apretar_arbol(raiz):
     for carpeta, _, nombres in os.walk(raiz):
         for nombre in nombres:
             ext = os.path.splitext(nombre)[1].lower()
-            if ext not in (".js", ".css"):
+            if ext not in (".js", ".css", ".json"):
                 continue
             ruta = os.path.join(carpeta, nombre)
-            texto = open(ruta, encoding="utf-8").read()
+            texto = open(ruta, encoding="utf-8-sig" if ext == ".json" else "utf-8").read()
             try:
                 if ext == ".js":
                     nuevo = minificar_js(texto)
                     if significativos(texto) != significativos(nuevo):
                         raise ValueError("the tokens do not match")
+                elif ext == ".json":
+                    nuevo = minificar_json(texto)
+                    if json.loads(nuevo) != json.loads(texto):
+                        raise ValueError("the data does not match")
                 else:
                     nuevo = minificar_css(texto)
                     if textos_css(texto) != textos_css(nuevo):
@@ -148,7 +157,7 @@ def preparar(sin_apretar=False):
     if sin_apretar:
         print("Not minifying: the copy is identical to src")
     else:
-        print("Minifying the .js and .css of the copy ...")
+        print("Minifying the .js, .css and .json of the copy ...")
         avisos = apretar_arbol(COPIA)
     conf = open(CONF, encoding="utf-8").read()
     if DIST_ORIGINAL not in conf:

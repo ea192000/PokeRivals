@@ -457,17 +457,18 @@
     return null;
   }
   var LEGENDARIOS = {
-    articuno: { dex: 144, nombre: "Articuno", mapa: "hielo", nivel: 50, movimientos: ["ice-beam", "hurricane", "roost", "agility"], pasiva: "pressure" },
-    zapdos: { dex: 145, nombre: "Zapdos", mapa: "electrica", nivel: 50, movimientos: ["thunderbolt", "drill-peck", "thunder-wave", "roost"], pasiva: "pressure" },
-    moltres: { dex: 146, nombre: "Moltres", mapa: "fuego", nivel: 50, movimientos: ["fire-blast", "sky-attack", "will-o-wisp", "roost"], pasiva: "pressure" },
-    mewtwo: { dex: 150, nombre: "Mewtwo", mapa: "psiquica", nivel: 70, movimientos: ["psychic", "shadow-ball", "aura-sphere", "recover"], pasiva: "pressure" },
-    mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "ancient-power", "teleport", "calm-mind"], pasiva: "synchronize" },
+    articuno: { dex: 144, nombre: "Articuno", mapa: "hielo", nivel: 50, movimientos: ["ice-beam", "hurricane", "roost", "blizzard"], pasiva: "pressure", baya: 174 },
+    zapdos: { dex: 145, nombre: "Zapdos", mapa: "electrica", nivel: 50, movimientos: ["thunderbolt", "drill-peck", "thunder-wave", "roost"], pasiva: "pressure", baya: 172 },
+    moltres: { dex: 146, nombre: "Moltres", mapa: "fuego", nivel: 50, movimientos: ["fire-blast", "sky-attack", "will-o-wisp", "roost"], pasiva: "pressure", baya: 170 },
+    mewtwo: { dex: 150, nombre: "Mewtwo", mapa: "psiquica", nivel: 50, movimientos: ["psystrike", "psycho-cut", "shadow-ball", "recover"], pasiva: "pressure", baya: 179 },
+    mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "teleport", "soft-boiled", "charge-beam"], pasiva: "synchronize", baya: 158 },
     // Paradox Pokémon (04/12): the challenge is in MISSIONS. They are not among the 5 legendaries (count and achievement).
     // You fight with the 3 of their line (`familia`: baby, middle, final) and, on winning, you lose them and get the paradox.
-    // Scream Tail: low SpA/Atk (65) — Boomburst 140 + Calm Mind scales damage; Psychic for control; Play Rough Fairy STAB.
-    // Sandy Shocks: SpA 121 + Quark Drive — Electro Ball high ceiling at Spe 101; Ground (Earth Power + Scorching Sands burn); Thunder Wave to lock.
-    "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["boomburst", "psychic", "play-rough", "calm-mind"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40] },
-    "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["electro-ball", "earth-power", "scorching-sands", "thunder-wave"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462] },
+    // Every legendary and paradox carries a move that heals it.
+    // Scream Tail: low SpA/Atk (65) — Boomburst 140; Dazzling Gleam and Play Rough for Fairy STAB; Wish to heal.
+    // Sandy Shocks: SpA 121 + Quark Drive — Electro Ball high ceiling at Spe 101; Ground (Earth Power + Scorching Sands burn); Rest is its only heal.
+    "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["boomburst", "dazzling-gleam", "play-rough", "wish"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40], baya: 169 },
+    "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["electro-ball", "earth-power", "scorching-sands", "rest"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462], baya: 172 },
   };
   var TIPOS = ["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
   // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
@@ -1524,6 +1525,11 @@
     (e.coleccion || []).forEach(function (m) { set[m.dex] = true; });
     return set;
   };
+  // Captured: beaten in its encounter, or the species was ever in the collection (e.g. from the Safari)
+  ServidorLocal.prototype.legendarioCapturado = function (id) {
+    var leg = LEGENDARIOS[id];
+    return !!leg && (this.estado.legendarios[id] === "vencido" || !!this.tenidos()[leg.dex]);
+  };
 
   // What counts for the Pokédex and the achievements: what you had, without MissingNo. nor species that are
   // no longer in the game (the Johto ones removed on Nov 20 may remain in old saves)
@@ -1600,9 +1606,9 @@
       case "defensas": return p.defensasTotal || 0;
       case "defensasSeguidas": return p.defensasMax || 0;
       case "paradojas":
-        return Object.keys(LEGENDARIOS).filter(function (id) { return LEGENDARIOS[id].paradoja && e.legendarios[id] === "vencido"; }).length;
+        return Object.keys(LEGENDARIOS).filter(function (id) { return LEGENDARIOS[id].paradoja && this.legendarioCapturado(id); }, this).length;
       case "legendarios":
-        return Object.keys(LEGENDARIOS).filter(function (id) { return !LEGENDARIOS[id].paradoja && e.legendarios[id] === "vencido"; }).length;
+        return Object.keys(LEGENDARIOS).filter(function (id) { return !LEGENDARIOS[id].paradoja && this.legendarioCapturado(id); }, this).length;
       case "pokedexKanto":
         return this.especiesEnPokedex().filter(function (d) { return d <= ULTIMO_DE_KANTO; }).length;
       case "nivelMaximo": return e.coleccion.reduce(function (t, m) { return Math.max(t, m.nivel || 0); }, 0);
@@ -1650,7 +1656,7 @@
       return filas.sort(function (a, b) { return a.orden - b.orden || a.i - b.i; }).map(function (x) { return x.fila; });
     };
     var legendarios = Object.keys(LEGENDARIOS).map(function (id) {
-      var estado = e.legendarios[id] === "vencido" ? "vencido" : (this.legendarioAbierto(id) ? "disponible" : "bloqueado");
+      var estado = this.legendarioCapturado(id) ? "vencido" : (this.legendarioAbierto(id) ? "disponible" : "bloqueado");
       var fila = { id: id, estado: estado, nivel: LEGENDARIOS[id].nivel };
       if (LEGENDARIOS[id].paradoja) {
         fila.paradoja = true;
@@ -3023,7 +3029,7 @@
     } else if (pedido.t === "historiaLegendario") {
       if (gane) {
         var leg = LEGENDARIOS[pedido.legendario];
-        if (leg && e.legendarios[pedido.legendario] !== "vencido") {
+        if (leg && !this.legendarioCapturado(pedido.legendario)) {
           e.legendarios[pedido.legendario] = "vencido";
           // Paradox: the 3 of their line are lost for good (their item and berry go back to the bag)
           if (leg.paradoja) {
@@ -3450,17 +3456,19 @@
       case "historiaLegendario": {
         var leg = LEGENDARIOS[msg.legendario];
         if (!leg || !e.progreso) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
-        if (e.legendarios[msg.legendario] === "vencido" || !this.legendarioAbierto(msg.legendario)) {
+        // Already captured: rematch for fun with the active team, no reward (cerrarPelea checks it again)
+        var revancha = this.legendarioCapturado(msg.legendario);
+        if (!revancha && !this.legendarioAbierto(msg.legendario)) {
           this.cola.push(this.mensajeHistoria(n, "bloqueado"));
           return true;
         }
         // Paradox: only with the active team made of exactly the 3 of their line (legendarioAbierto checks it); those are the ones that fight
-        if (leg.paradoja) msg.titulares = this.equipoDeParadoja(msg.legendario);
+        if (leg.paradoja && !revancha) msg.titulares = this.equipoDeParadoja(msg.legendario);
         var keyLeg = this.keyDe(leg.dex);
         var rivalLeg = {
           entrenador: msg.legendario,
           nombre: leg.nombre || msg.legendario,
-          equipo: [Object.assign({ key: keyLeg, nivel: leg.nivel, movimientos: (leg.movimientos || []).slice() }, leg.pasiva ? { pasiva: leg.pasiva } : {})],
+          equipo: [Object.assign({ key: keyLeg, nivel: leg.nivel, movimientos: (leg.movimientos || []).slice() }, leg.pasiva ? { pasiva: leg.pasiva } : {}, leg.baya ? { baya: leg.baya } : {})],
           ia: { habilidad: 5, personalidad: "balanceado" },
         };
         fondoDePantalla("poner", leg.mapa, false);
@@ -4575,11 +4583,11 @@
     premio: TORNEO.premio,
   };
 
-  // Pokédex: with Mew beaten it shows in silhouette all the game's species, not just Kanto
+  // Pokédex: with Mew captured (beaten or ever owned) it shows in silhouette all the game's species, not just Kanto
   window.__PR_POKEDEX = {
     completa: function () {
       var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);
-      return !!(e && e.legendarios && e.legendarios.mew === "vencido");
+      return !!(e && ((e.legendarios && e.legendarios.mew === "vencido") || servidorActivo.tenidos(e)[151]));
     },
   };
 

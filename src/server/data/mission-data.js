@@ -324,12 +324,10 @@
 
   var LADO = {
     es: { titulo: "RECOMPENSAS", notas: [
-      "Cada misión se cobra una sola vez y paga oro o boletos: más cuanto más difícil.",
-      "Las más difíciles están en LOGROS.",
+      "Cada misión se cobra una sola vez y da oro o boletos. Cuanto más difícil es, mayor es la recompensa.",
     ], cobraste: function (oro, boletos) { return oro ? "Cobraste " + oro + " de oro." : "Cobraste " + boletos + (boletos === 1 ? " boleto." : " boletos."); } },
     en: { titulo: "REWARDS", notas: [
-      "Each mission can be claimed once and pays gold or tickets: more the harder it is.",
-      "The hardest ones are in ACHIEVEMENTS.",
+      "Each mission can be claimed once and gives gold or tickets. The harder it is, the bigger the reward.",
     ], cobraste: function (oro, boletos) { return oro ? "You got " + oro + " gold." : "You got " + boletos + (boletos === 1 ? " ticket." : " tickets."); } },
   };
 

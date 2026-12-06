@@ -10,7 +10,7 @@ if not defined PYTHON (
   pause
   exit /b 1
 )
-call %PYTHON% -B "%~dp0serve.py" %*
+call %PYTHON% -B "%~dp0tauri\serve.py" %*
 if errorlevel 1 (
   echo The server could not be started. Check the error above.
   pause

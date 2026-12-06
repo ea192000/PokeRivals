@@ -232,7 +232,7 @@ additional libraries. `serve.bat` also starts the relay for network battles
 reachable from other computers on your network. To use another port, for
 example, run `serve.bat 8001` and open `http://127.0.0.1:8001/`; to serve the
 game without the relay, run `serve.bat --no-network`. You can also start it
-directly with `python -B serve.py`.
+directly with `python -B tauri\serve.py`.
 
 Profiles and preferences are saved in the browser's local storage. They are
 independent for each browser and address, including the port. Clearing site
@@ -254,8 +254,8 @@ Everyone must run the same version of the game.
   host included, opens the game and uses the NETWORK BATTLE screen. The first
   time, Windows Firewall may ask for permission: allow access on private
   networks. To serve the game without the relay, run
-  `python -B serve.py --no-network` (or `serve.bat --no-network`); to change the ports,
-  `python -B serve.py [web port] --network-port [relay port]`.
+  `python -B tauri\serve.py --no-network` (or `serve.bat --no-network`); to change the ports,
+  `python -B tauri\serve.py [web port] --network-port [relay port]`.
   The relay only passes messages along; each computer runs the battle itself.
 
 ## Build for Windows
@@ -288,14 +288,15 @@ The executable is created at `tauri\dist\PokeRivals.exe`. To create an
 unminified copy, run `build.bat --no-minify`; the result is
 `tauri\dist\PokeRivals-unminified.exe`.
 
-Before building, `build.bat` runs `tools\check.py`, which checks the source
+Before building, `build.bat` runs `tauri\check.py`, which checks the source
 (JSON files, JS syntax, that every import points to an existing module and name,
 and that every referenced file exists) and stops the build if something fails.
-The syntax check needs `pip install tree-sitter tree-sitter-javascript` (it is
-skipped with a warning if they are missing). You can run it on its own with
-`python tools\check.py`; with `--browser` (also accepted by `build.bat`) it
-starts the game in Edge or Chrome and imports every module; that needs
-`pip install playwright`.
+`build.bat` installs the Python libraries it needs if they are missing (the
+minifier, `tree-sitter` for the syntax check and, with `--browser`, Playwright).
+You can run the check on its own with `python tauri\check.py`; without
+`tree-sitter` the syntax check is skipped and marked WARN. With `--browser`
+(also accepted by `build.bat`) it starts the game in Edge or Chrome and imports
+every module.
 
 The build never modifies `src`: it works on a copy in `tauri\prebuild`. The
 folders `tauri\target`, `tauri\dist`, `tauri\prebuild` and `tauri\gen` are
@@ -337,10 +338,8 @@ pokerivals/
 │   ├── favicon.svg, favicon-32.png   Browser icon
 │   └── catalog.json     Catalog text and data
 ├── serve.bat            Start the server on Windows
-├── serve.py             Local file server + relay for network battles from a browser
-├── build.bat            Build the executable (runs tools/check.py first)
-├── tools/check.py       Checks the source before building
-├── tauri/               Windows executable project (Rust + config); build output is not in Git
+├── build.bat            Build the executable (runs tauri/check.py first)
+├── tauri/               Windows executable project (Rust + config) and the scripts: build (check.py, prepare-build.py) and browser server (serve.py, local file server + relay for network battles); build output is not in Git
 ├── README.md
 └── LICENSE
 ```

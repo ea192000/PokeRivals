@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the game's source (src/) before building the exe.
 
-    python tools/check.py               static checks (fast, no browser)
-    python tools/check.py --browser     also starts the game and loads every module in a browser
+    python tauri/check.py               static checks (fast, no browser)
+    python tauri/check.py --browser     also starts the game and loads every module in a browser
 
 Static checks:
   - every .json file parses
@@ -81,7 +81,6 @@ def check_syntax():
         import tree_sitter_javascript as tsjs
         from tree_sitter import Language, Parser
     except ImportError:
-        print("  (syntax check skipped: pip install tree-sitter tree-sitter-javascript)")
         return "skipped"
     parser = Parser(Language(tsjs.language()))
     alias = re.compile(r"\bas\s+(?:%s)\b" % RESERVED)
@@ -231,7 +230,7 @@ def check_browser():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        fail("browser", "Playwright is not installed (pip install playwright)")
+        fail("browser", "Playwright is not installed (python -m pip install playwright)")
         return "not run"
     socketserver.TCPServer.allow_reuse_address = True
     server = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Handler)
@@ -282,10 +281,17 @@ def main():
              ("HTML", check_html), ("Music", check_music), ("Lines", check_lines), ("Leftovers", check_leftovers)]
     if args.browser:
         steps.append(("Browser", check_browser))
+    skipped = []
     for title, fn in steps:
         before = len(problems)
         detail = fn()
+        if detail == "skipped":
+            skipped.append(title)
+            print(f"WARN {title}: skipped (python -m pip install tree-sitter tree-sitter-javascript)")
+            continue
         print(f"{'OK  ' if len(problems) == before else 'FAIL'} {title}: {detail}")
+    if skipped:
+        print(f"\nNot every check ran ({', '.join(skipped)}): install the libraries above for a full check.")
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for group, text in problems[:60]:

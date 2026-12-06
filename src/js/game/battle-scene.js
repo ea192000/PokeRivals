@@ -3682,14 +3682,39 @@ function Bo(e, t, n, r) {
   return (i.x - e.x) * (t.x - e.x) + (i.z - e.z) * (t.z - e.z) > 0 ? i : t
 }
 
+// Beyond this lead the rival has usually changed direction: slow projectiles (Psystrike flies up to 1.5 s)
+// aimed far ahead of a dodging or strafing rival land anywhere.
+var PR_ANTICIPO_MAX = .6;
+
+function prVelPrevista(n) {
+  let v = n.vel,
+    m = Math.hypot(v.x, v.z),
+    tope = n.speed > 0 ? n.speed : m;
+  return m > tope && m > 0 ? {
+    x: v.x * tope / m,
+    z: v.z * tope / m
+  } : v
+}
+
 function Vo(e, t, n, r, i) {
   let a = N(r.id)?.bot?.lead?.(r, i) ?? 0;
   if (a > 0 || !r.velocidad || !Be(r.id, `proyectil`)) return Bo(t.pos, n.pos, n.vel, a);
-  let o = {
-    x: n.x + n.vel.x * Ln,
-    z: n.z + n.vel.z * Ln
-  };
-  return Ee(e, ze(t.pos, o, n.vel, r.velocidad))
+  let c = he(r),
+    w = Number.isFinite(c) && c >= 0 ? c : Ln,
+    v = prVelPrevista(n),
+    rap = Math.hypot(v.x, v.z),
+    o = {
+      x: n.x + v.x * w,
+      z: n.z + v.z * w
+    };
+  if (rap < 1e-6) return Ee(e, o);
+  let p = ze(t.pos, o, v, r.velocidad),
+    vuelo = Math.hypot(p.x - o.x, p.z - o.z) / rap,
+    total = Math.min(w + vuelo, PR_ANTICIPO_MAX);
+  return Ee(e, {
+    x: n.x + v.x * total,
+    z: n.z + v.z * total
+  })
 }
 
 function Ho(e, t) {

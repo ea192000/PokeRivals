@@ -1,7 +1,7 @@
 @echo off
 rem Builds the Windows exe into tauri\dist without modifying src.
-rem Use --no-minify to keep the JS and CSS unminified (--sin-minificar is the old name, still accepted).
-rem Before building, tools\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
+rem Use --no-minify to keep the JS, CSS and JSON unminified (--sin-minificar is the old name, still accepted).
+rem Before building, tauri\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
 setlocal
 set "OPCION="
 set "SALIDA=PokeRivals.exe"
@@ -49,12 +49,20 @@ call cargo --version >nul 2>nul || (echo cargo does not work. Check the Rust ins
 where rustc >nul 2>nul || (echo rustc was not found. Install the Rust toolchain. & pause & exit /b 1)
 call rustc --version >nul 2>nul || (echo Rust has no compiler configured. Check the Rust installation. & pause & exit /b 1)
 
-call %PYTHON% -c "import jsbeautifier, rcssmin; from jsbeautifier.javascript.tokenizer import TOKEN, Tokenizer" >nul 2>nul
+rem Libraries the build needs: minifier (jsbeautifier, rcssmin), syntax check (tree-sitter)
+rem and, with --browser, Playwright. Missing ones are installed automatically.
+set "PAQUETES=jsbeautifier==2.0.3 rcssmin==1.3.0 tree-sitter tree-sitter-javascript"
+set "PRUEBA=import jsbeautifier, rcssmin, tree_sitter, tree_sitter_javascript; from jsbeautifier.javascript.tokenizer import TOKEN, Tokenizer"
+if defined CHECK_ARGS (
+  set "PAQUETES=%PAQUETES% playwright"
+  set "PRUEBA=%PRUEBA%; import playwright"
+)
+call %PYTHON% -c "%PRUEBA%" >nul 2>nul
 if errorlevel 1 call :dependencias
 if errorlevel 1 (pause & exit /b 1)
 
 echo Checking the source...
-call %PYTHON% "%~dp0tools\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
+call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
 
 echo Preparing the site copy...
 call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% || (echo Could not prepare the copy. & pause & exit /b 1)
@@ -97,12 +105,13 @@ if errorlevel 1 (
     exit /b 1
   )
 )
-call %PYTHON% -m pip install %PIP_USUARIO% jsbeautifier==2.0.3 rcssmin==1.3.0
+echo Installing: %PAQUETES%
+call %PYTHON% -m pip install %PIP_USUARIO% %PAQUETES%
 if errorlevel 1 (
   echo Could not install the libraries. Check the connection and the error above.
   exit /b 1
 )
-call %PYTHON% -c "import jsbeautifier, rcssmin; from jsbeautifier.javascript.tokenizer import TOKEN, Tokenizer"
+call %PYTHON% -c "%PRUEBA%"
 if errorlevel 1 (
   echo The installed libraries cannot be loaded with this Python.
   exit /b 1
