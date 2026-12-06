@@ -792,8 +792,9 @@
     "Restos": "Leftovers", "Casco Dentado": "Rocky Helmet", "Banda Focus": "Focus Sash",
     "Cinta Experto": "Expert Belt", "Vidasfera": "Life Orb",
     "Baya Jaboca": "Jaboca Berry", "Baya Rowap": "Rowap Berry", "Roca del Rey": "King's Rock",
-    "Periscopio": "Scope Lens", "Lupa": "Wide Lens", "Cascabel Concha": "Shell Bell",
-    "Seguro Debilidad": "Weakness Policy", "Pañuelo Elección": "Choice Scarf",
+    "Periscopio": "Scope Lens", "Lupa": "Wide Lens",     "Cascabel Concha": "Shell Bell",
+    "Botas Gruesas": "Heavy-Duty Boots", "Seguro Debilidad": "Weakness Policy",
+    "Seguro Fallo": "Blunder Policy", "Pañuelo Elección": "Choice Scarf",
     "Cinta Elección": "Choice Band", "Gafas Elección": "Choice Specs", "Pañuelo Seda": "Silk Scarf",
     "Carbón": "Charcoal", "Agua Mística": "Mystic Water", "Imán": "Magnet",
     "Semilla Milagro": "Miracle Seed", "Antiderretir": "Never-Melt Ice", "Cinturón Negro": "Black Belt",
@@ -811,7 +812,24 @@
     "Scizorita": "Scizorite", "Raichunita X": "Raichunite X", "Raichunita Y": "Raichunite Y",
     "Clefablita": "Clefablite", "Victreebelita": "Victreebelite", "Starmita": "Starminite",
     "Dragonitita": "Dragoninite", "Banda Dinamax": "Dynamax Band", "Teralito Astral": "Astral Tera Shard",
-    "Orbe Terastal": "Tera Orb"
+    "Orbe Terastal": "Tera Orb",
+    "Normastal Z": "Normalium Z", "Pirostal Z": "Firium Z", "Hidrostal Z": "Waterium Z",
+    "Fitostal Z": "Grassium Z", "Electrostal Z": "Electrium Z", "Criostal Z": "Icium Z",
+    "Lizastal Z": "Fightinium Z", "Toxistal Z": "Poisonium Z", "Geostal Z": "Groundium Z",
+    "Aerostal Z": "Flyinium Z", "Psicostal Z": "Psychium Z", "Insectostal Z": "Buginium Z",
+    "Litostal Z": "Rockium Z", "Espectrostal Z": "Ghostium Z", "Dracostal Z": "Dragonium Z",
+    "Nictostal Z": "Darkinium Z", "Metalostal Z": "Steelium Z", "Feeristal Z": "Fairium Z",
+    "Pikastal Z": "Pikanium Z", "Ash-Pikastal Z": "Pikashunium Z", "Alo-Raistal Z": "Aloraichium Z",
+    "Mewstal Z": "Mewnium Z", "Eeveestal Z": "Eevium Z", "Snorlastal Z": "Snorlium Z",
+    "Hierba Mental": "Mental Herb", "Hierba Blanca": "White Herb", "Hierba Poder": "Power Herb",
+    "Hierba Espejo": "Mirror Herb", "Semilla Electro": "Electric Seed", "Semilla Hierba": "Grassy Seed",
+    "Semilla Niebla": "Misty Seed", "Semilla Psique": "Psychic Seed",
+    "Gema Normal": "Normal Gem", "Gema Fuego": "Fire Gem", "Gema Agua": "Water Gem",
+    "Gema Eléctrica": "Electric Gem", "Gema Planta": "Grass Gem", "Gema Hielo": "Ice Gem",
+    "Gema Lucha": "Fighting Gem", "Gema Veneno": "Poison Gem", "Gema Tierra": "Ground Gem",
+    "Gema Voladora": "Flying Gem", "Gema Psíquica": "Psychic Gem", "Gema Bicho": "Bug Gem",
+    "Gema Roca": "Rock Gem", "Gema Fantasma": "Ghost Gem", "Gema Dragón": "Dragon Gem",
+    "Gema Siniestra": "Dark Gem", "Gema Acero": "Steel Gem", "Gema Hada": "Fairy Gem"
   };
   var UMBRAL_BAYA = { zidra: 0.5, lichi: 0.25, aranja: 0.5, gonlan: 0.25, aslac: 0.25 };
   var COSECHA_S = 4;
@@ -820,10 +838,29 @@
     var es = cosa.nombre || "";
     return ingles ? (EN_COSA[es] || es) : es;
   }
+  function esCristalZ(cosa) {
+    return !!(cosa && (cosa.clase === "cristal" || (cosa.efecto && (cosa.efecto.k === "zTipo" || cosa.efecto.k === "zExclusivo"))));
+  }
+  function tipoHueco(cosa, ingles) {
+    var k = cosa && cosa.efecto && cosa.efecto.k;
+    if (k === "seguro" || k === "seguroFallo") return ingles ? "policy" : "seguro";
+    if (cosa && (cosa.clase === "cristal" || k === "zTipo" || k === "zExclusivo")) return ingles ? "crystal" : "cristal";
+    if (cosa && cosa.clase === "consumible") return ingles ? "consumable" : "consumible";
+    if (cosa && cosa.clase === "baya") return ingles ? "berry" : "baya";
+    return ingles ? "item" : "objeto";
+  }
+  function avisoRecupera(ctx, actor, cosa) {
+    var es = tipoHueco(cosa, false), en = tipoHueco(cosa, true);
+    cartel(ctx, actor, "¡Recupera su " + es + "!", en.charAt(0).toUpperCase() + en.slice(1) + " recovered!", COLOR_CURA);
+  }
   function guardarBaya(actor) {
     if (!actor || actor.slotColeccion == null || !actor.bolsillo || !window.__PR_BAYA) return;
     var o = actor.objetos;
-    var id = o && o.baya && !o.bayaGastada ? o.baya.id : null;
+    // Z crystal: stays equipped after use (only exhausted for this fight). Real berries are erased.
+    var id = null;
+    if (o && o.baya) {
+      if (!o.bayaGastada || esCristalZ(o.baya)) id = o.baya.id;
+    }
     window.__PR_BAYA(actor.bolsillo, actor.slotColeccion, id);
   }
   function tieneCosa(obj, campo) {
@@ -1191,6 +1228,11 @@
     if (m && m[campo] != null && !(m.soloFisico && (!move || move.clase !== "fisico"))) f = m[campo];
     // Wide Lens (item): +15% reach and radius
     if (actor && actor.objetos && actor.objetos.lleva && actor.objetos.lleva("lupa")) f *= 1.15;
+    // Type gem (unspent): its type's damaging moves reach further. Same value as gemaMedida in curves.js
+    var obj = actor && actor.objetos;
+    var gema = obj && obj.bayaSinGastar && !(window.__PR_CLIMA && window.__PR_CLIMA.ignoraObjetos && window.__PR_CLIMA.ignoraObjetos()) ? obj.bayaSinGastar("gema") : null;
+    var ficha = move && (move.poder != null || move.danoFijo != null ? move : (window.__PR_FICHAS && window.__PR_FICHAS[move.id]) || move);
+    if (gema && ficha && gema.tipo === (move.tipo || ficha.tipo) && (ficha.poder > 0 || ficha.danoFijo > 0)) f *= 1.5;
     return f;
   }
   function envolverMedidas(actor) {
@@ -1978,22 +2020,24 @@
     },
     // Sniper: its damaging hits roll a crit
     chanceCritico: function (atacante) { return pas(atacante) === "sniper"; },
-    // Anger Point: the crit sets its Attack to +6. Ji does not go past +4, so the change goes
-    // directly and the stage notice (the arrows) is sent separately.
+    // Anger Point: +6 Atk (needs ceiling 6). After-change hooks herbs / Mirror Herb.
     alCritico: function (ctx, atacante, defensor) {
       void atacante;
       if (pas(defensor) !== "anger-point" || !defensor.changeStat) return;
       var d = defensor.changeStat("ataque", 6, 10, 6);
-      if (d && window.__PR_AVISO_ETAPA) window.__PR_AVISO_ETAPA(ctx, defensor, "ataque", d);
+      if (!d) return;
+      if (window.__PR_TRAS_ETAPA) window.__PR_TRAS_ETAPA(ctx, defensor, "ataque", d, 10);
+      else if (window.__PR_AVISO_ETAPA) window.__PR_AVISO_ETAPA(ctx, defensor, "ataque", d);
     },
     // Berserk: on crossing half HP, +1 Sp. Atk. ctx null = status damage.
     alDano: function (ctx, actor, hpAntes) {
       if (actor) actor.__hpAntesGolpe = hpAntes;
       if (!actor || pas(actor) !== "berserk" || !(actor.hp > 0)) return;
       if (!(hpAntes > actor.maxHp / 2) || !(actor.hp <= actor.maxHp / 2)) return;
-      if (ctx) {
-        etapa(ctx, actor, "ataqueEspecial", 1);
-        cartel(ctx, actor, "¡" + nombrePasiva("berserk") + "!", nombrePasiva("berserk") + "!", CARTEL_STAT);
+      var c = ctx || ultimoCtx;
+      if (c) {
+        etapa(c, actor, "ataqueEspecial", 1);
+        cartel(c, actor, "¡" + nombrePasiva("berserk") + "!", nombrePasiva("berserk") + "!", CARTEL_STAT);
       } else if (actor.changeStat) {
         actor.changeStat("ataqueEspecial", 1);
         actor.__colera = true;
@@ -2079,14 +2123,15 @@
     // the timed hits (geysers of Geiseres, falling rocks of Cascada Meteoro: pasoDeHorario)
     // By cause (second argument, curvas.js): "lava" (Fuego, Guarida del dragón), "geiser" (Geiseres),
     // "cerco" (electric fence, Electrica), "roca" (falling rocks of Cascada Meteoro: hit everyone).
-    // Types: Fire and who flies/levitates do not take the lava (grounded = like Sand Tomb: with Gravity they do),
-    // Water does not take the geysers, Electric does not take the fence.
+    // Types: Fire and who flies/levitates do not take the lava (grounded = like Sand Tomb: with Gravity they do).
+    // Heavy-Duty Boots ignore the lava the same way. Water does not take the geysers, Electric does not take the fence.
     sinDanoDelPiso: function (actor, causa) {
       var id = actor && pas(actor);
       if (id === "overcoat" || id === "magic-guard") return true;
       var tipos = (actor && actor.tipos) || [];
       if (causa === "lava") {
         if (tipos.indexOf("fire") !== -1) return true;
+        if (actor.objetos && actor.objetos.lleva && actor.objetos.lleva("botas")) return true;
         var C = window.__PR_CLIMA;
         return C && C.enSuelo ? !C.enSuelo(actor) : vuela(actor);
       }
@@ -2165,20 +2210,21 @@
       if (actor.hp / actor.maxHp >= umbral) objetos.__rumiaEspera = false;
       return !!objetos.__rumiaEspera;
     },
-    // It was truly used up: it is erased from the save, Unburden starts and Harvest waits
+    // Berry truly used up → erased from the save. Z crystal only exhausts for the fight (stays equipped).
     trasGastarBaya: function (ctx, actor, objetos) {
       guardarBaya(actor);
       if (!actor) return;
+      if (esCristalZ(objetos && objetos.baya)) return;
       if (pas(actor) === "unburden") actor.__liviano = true;
       if (pas(actor) === "harvest" && objetos) objetos.__cosecha = COSECHA_S;
     },
-    // Gigamax Replenish (gigamax.js): the berry it already ate comes back equipped. The same way as Harvest, it is saved
-    // as if it had not been eaten (if it is eaten again it is erased again; if not, it stays when the fight ends).
+    // Gigamax Replenish (gigamax.js): the berry it already ate comes back equipped. Not for Z crystals (one per fight).
     devolverBaya: function (ctx, actor) {
       if (!actor || !actor.objetos || !actor.objetos.baya || !actor.objetos.bayaGastada) return false;
+      if (esCristalZ(actor.objetos.baya)) return false;
       actor.objetos.bayaGastada = false;
       guardarBaya(actor);
-      cartel(ctx, actor, "¡Recupera su baya!", "Berry recovered!", COLOR_CURA);
+      avisoRecupera(ctx, actor, actor.objetos.baya);
       return true;
     },
     tick: function (ctx, actores, dt) {
@@ -2206,10 +2252,10 @@
           a.objetos.__cosecha -= dt;
           if (a.objetos.__cosecha <= 0) {
             delete a.objetos.__cosecha;
-            if (a.objetos.baya && a.objetos.bayaGastada && pas(a) === "harvest" && rndSim() < 0.5) {
+            if (a.objetos.baya && a.objetos.bayaGastada && !esCristalZ(a.objetos.baya) && pas(a) === "harvest" && rndSim() < 0.5) {
               a.objetos.bayaGastada = false;
               guardarBaya(a);
-              cartel(ctx, a, "¡" + nombrePasiva("harvest") + "!", nombrePasiva("harvest") + "!", COLOR_CURA);
+              avisoRecupera(ctx, a, a.objetos.baya);
             }
           }
         }
@@ -2320,8 +2366,14 @@
       cartel(ultimoCtx, actor, "¡" + nombrePasiva("steadfast") + "!", nombrePasiva("steadfast") + "!", CARTEL_STAT);
     },
     // Quick Draw: these attacks charge twice as fast (the clock advances ×2)
+    // Power Herb: long wind-ups finish almost instantly once, then the herb is spent (bayas tick)
     factorCarga: function (actor, moveId) {
-      return actor && CARGA_LENTA[moveId] && pas(actor) === "quick-draw" ? QUICK_DRAW_FACTOR : 1;
+      var qd = actor && CARGA_LENTA[moveId] && pas(actor) === "quick-draw" ? QUICK_DRAW_FACTOR : 1;
+      if (actor && CARGA_LENTA[moveId] && actor.objetos && actor.objetos.bayaSinGastar && actor.objetos.bayaSinGastar("hierbaPoder")) {
+        actor.objetos.__poderPendiente = true;
+        return Math.max(qd, 40);
+      }
+      return qd;
     },
     // Light Metal: the dodge goes 100% farther. Read by Ti in ensayo.js.
     factorEsquiva: function (actor) {

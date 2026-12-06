@@ -51,17 +51,17 @@
       seguir: "CONTINUAR",
       error: "No se pudo: inténtalo de nuevo.",
       ultimos: "Son tus únicos Pokémon: consigue otro para combatir mientras esperas el huevo.",
-      huerto: "HUERTO DE BAYAS",
-      baya: "BAYA",
-      huertoNota: function (n) { return "Planta una baya que tengas sin equipar: cada " + n + " combates o 24 horas da otra igual, gratis. Después de cosechar, toca CULTIVAR otra vez. La baya no se gasta: tócala para sacarla."; },
-      elegiBaya: "ELIGE UNA BAYA",
-      cultivar: "CULTIVAR BAYA",
-      cosechar: "COSECHAR BAYA",
-      sinBaya: "Toca CULTIVAR BAYA para plantarla.",
-      plantada: "Toca CULTIVAR BAYA para comenzar otra cosecha.",
+      huerto: "HUERTO",
+      baya: "PLANTA",
+      huertoNota: function (n) { return "Planta una baya, hierba o semilla que tengas sin equipar: cada " + n + " combates o 24 horas da otra igual, gratis. Después de cosechar, toca CULTIVAR otra vez. No se gasta: tócala para sacarla."; },
+      elegiBaya: "ELIGE QUÉ PLANTAR",
+      cultivar: "CULTIVAR",
+      cosechar: "COSECHAR",
+      sinBaya: "Toca CULTIVAR para plantarla.",
+      plantada: "Toca CULTIVAR para comenzar otra cosecha.",
       bayaLista: "¡LISTA PARA COSECHAR!",
-      nadieBaya: "No tienes bayas sin equipar. Se compran en la TIENDA.",
-      elegirBaya: "ELIGE UNA BAYA",
+      nadieBaya: "No tienes bayas, hierbas ni semillas sin equipar. Se compran en la TIENDA.",
+      elegirBaya: "ELIGE QUÉ PLANTAR",
       cosechaste: function (n) { return "Cosechaste una " + n + "."; },
       sacaste: function (n) { return "La " + n + " volvió al inventario."; },
       lleno: function (n) { return "Ya tienes el máximo de " + n + ": usa o equipa alguna primero."; },
@@ -111,17 +111,17 @@
       seguir: "CONTINUE",
       error: "It didn't work: try again.",
       ultimos: "They're your only Pokémon: get another one to battle while you wait for the egg.",
-      huerto: "BERRY GARDEN",
-      baya: "BERRY",
-      huertoNota: function (n) { return "Plant a berry you have unequipped: every " + n + " battles or 24 hours it gives you another one, for free. After harvesting, tap GROW again. The berry isn't used up: tap it to take it out."; },
-      elegiBaya: "CHOOSE A BERRY",
-      cultivar: "GROW BERRY",
-      cosechar: "HARVEST BERRY",
-      sinBaya: "Tap GROW BERRY to plant it.",
-      plantada: "Tap GROW BERRY to start another harvest.",
+      huerto: "GARDEN",
+      baya: "PLANT",
+      huertoNota: function (n) { return "Plant an unequipped berry, herb or seed: every " + n + " battles or 24 hours it gives you another one, for free. After harvesting, tap GROW again. It isn't used up: tap it to take it out."; },
+      elegiBaya: "CHOOSE WHAT TO PLANT",
+      cultivar: "GROW",
+      cosechar: "HARVEST",
+      sinBaya: "Tap GROW to plant it.",
+      plantada: "Tap GROW to start another harvest.",
       bayaLista: "READY TO HARVEST!",
-      nadieBaya: "You have no unequipped berries. Buy them at the SHOP.",
-      elegirBaya: "CHOOSE A BERRY",
+      nadieBaya: "You have no unequipped berries, herbs or seeds. Buy them at the SHOP.",
+      elegirBaya: "CHOOSE WHAT TO PLANT",
       cosechaste: function (n) { return "You harvested a " + n + "."; },
       sacaste: function (n) { return "The " + n + " went back to your items."; },
       lleno: function (n) { return "You already have the max of " + n + ": use or equip one first."; },
@@ -208,8 +208,13 @@
     if (this.bayaElegida !== null && (est.huerto || !est.bayas.some(function (b) { return b.id === this.bayaElegida; }, this))) this.bayaElegida = null;
     this.cuerpo.replaceChildren(this.panelIntercambio(est), this.panelCrianza(est), this.panelHuerto(est));
     this.cuerpo.classList.toggle("bloqueado", est.enGimnasio);
-    this.linea.textContent = est.enGimnasio ? t().enGimnasio : (this.aviso || "");
+    var textoLinea = est.enGimnasio ? t().enGimnasio : (this.aviso || "");
+    this.linea.textContent = textoLinea;
     this.linea.classList.toggle("falta", est.enGimnasio);
+    if (textoLinea !== this.lineaVista) {
+      this.lineaVista = textoLinea;
+      if (window.__PR_MENSAJE) window.__PR_MENSAJE.mostrar(this.linea);
+    }
     this.api.formar(this.el);
     if (foco) {
       var de = this.el.querySelector('[data-foco="' + foco + '"]');
@@ -410,6 +415,7 @@
     var x = t();
     if (r.error) return this.decir(r.error === "lleno" ? x.lleno(this.nombreBaya(r.baya)) : x.error);
     this.aviso = texto || "";
+    this.lineaVista = null;
     this.pintar();
   };
 
@@ -511,6 +517,8 @@
   Lab.prototype.decir = function (texto) {
     this.linea.textContent = texto;
     this.linea.classList.add("falta");
+    this.lineaVista = texto;
+    if (window.__PR_MENSAJE) window.__PR_MENSAJE.mostrar(this.linea);
   };
 
   // Like the safari: the ball (or the egg) floats, shakes and opens with rays and a flash;

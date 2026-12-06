@@ -595,6 +595,17 @@ var Trampa = class {
   // poisoned) upgrades to badly poison. Calling the badly-poison API again once it is already badly poisoned would
   // restart its escalating damage, so it is skipped.
   pisar(actor, entrada) {
+    if (actor.objetos?.lleva?.(`botas`)) {
+      this.ultimo = { a: actor, inmune: !0, grave: !1, paso: this.pasos.get(actor) ?? 0, entrada };
+      this.avisar(entrada ? `entrada` : `raspon`, {
+        en: actor.pos,
+        a: actor,
+        inmune: !0,
+        grave: !1,
+        paso: this.pasos.get(actor) ?? 0
+      });
+      return
+    }
     let n = (this.pasos.get(actor) ?? 0) + 1;
     this.pasos.set(actor, n);
     let inmune = !puedeEnvenenarse(actor.tipos),

@@ -381,10 +381,11 @@ function enSuelo(a) {
   return true;
 }
 
-// Ice: whoever is not on the ground does not slide, and neither does Light Metal.
-// With Gravity, flying and levitating are on the ground and they do slide.
+// Ice: whoever is not on the ground does not slide, and neither does Light Metal or Heavy-Duty Boots.
+// With Gravity, flying and levitating are on the ground and they do slide. Boots still do not.
 function resbala(a) {
   if (!enSuelo(a)) return false;
+  if (a.objetos && a.objetos.lleva && a.objetos.lleva("botas")) return false;
   return pasivaDe(a) !== "light-metal";
 }
 
@@ -1896,7 +1897,7 @@ function transformacionYaHecha(mon, k) {
 function efectoEquipableConsumido(mon, k) {
   if (!mon || !mon.objetos) return false;
   if (k === "banda" && mon.objetos.bandaGastada) return true;
-  if (k === "seguro" && mon.objetos.seguroGastado) return true;
+  if ((k === "seguro" && mon.objetos.seguroGastado) || (k === "seguroFallo" && mon.objetos.seguroFalloGastado)) return true;
   return false;
 }
 
@@ -1935,12 +1936,20 @@ function pesoEquipableMagica(mon, eq) {
   return 1;
 }
 
+function bayaCuenta(mon) {
+  var k;
+  if (!mon || !mon.objetos || !mon.objetos.baya || mon.objetos.bayaGastada) return 0;
+  k = mon.objetos.baya.efecto && mon.objetos.baya.efecto.k;
+  if (efectoEquipableConsumido(mon, k)) return 0;
+  return 1;
+}
+
 function efectosAnulablesMagica(mon) {
   var n = 0, eq;
   if (!mon || !mon.objetos) return 0;
   eq = mon.objetos.equipable;
   n += pesoEquipableMagica(mon, eq);
-  if (mon.objetos.baya && !mon.objetos.bayaGastada) n += 1;
+  if (mon.objetos.baya) n += bayaCuenta(mon);
   return n;
 }
 
@@ -1950,7 +1959,7 @@ function efectosPropiosMagica(mon) {
   if (!mon || !mon.objetos) return 0;
   eq = mon.objetos.equipable;
   n += pesoEquipableMagica(mon, eq);
-  if (mon.objetos.baya && !mon.objetos.bayaGastada) n += 1;
+  if (mon.objetos.baya) n += bayaCuenta(mon);
   return n;
 }
 

@@ -47,7 +47,7 @@
                 "payback",
                 "bulk-up"
               ],
-              "baya": 12,
+              "baya": 162,
               "pasiva": "defiant"
             }
           ]
@@ -184,7 +184,7 @@
                 "taunt"
               ],
               "equipable": 115,
-              "baya": 6,
+              "baya": 163,
               "pasiva": "pressure"
             }
           ]
@@ -423,7 +423,7 @@
                 "volt-switch",
                 "psychic"
               ],
-              "baya": 22,
+              "baya": 165,
               "pasiva": "surge-surfer"
             }
           ]
@@ -508,7 +508,7 @@
                 "reflect"
               ],
               "equipable": 54,
-              "baya": 4,
+              "baya": 162,
               "pasiva": "aftermath"
             },
             {
@@ -560,7 +560,7 @@
                 "thunder-wave"
               ],
               "equipable": 59,
-              "baya": 8,
+              "baya": 163,
               "pasiva": "pressure"
             }
           ]
@@ -1159,7 +1159,7 @@
                 "close-combat",
                 "swords-dance"
               ],
-              "baya": 6,
+              "baya": 162,
               "pasiva": "defiant"
             },
             {
@@ -1269,7 +1269,7 @@
                 "sunny-day"
               ],
               "equipable": 42,
-              "baya": 15,
+              "baya": 163,
               "pasiva": "flame-body"
             },
             {
@@ -1295,7 +1295,7 @@
                 "bulk-up"
               ],
               "equipable": 56,
-              "baya": 12,
+              "baya": 162,
               "pasiva": "cud-chew"
             },
             {
@@ -1431,7 +1431,7 @@
                 "agility"
               ],
               "equipable": 60,
-              "baya": 14,
+              "baya": 158,
               "pasiva": "synchronize"
             },
             {
@@ -1483,7 +1483,7 @@
                 "bulk-up"
               ],
               "equipable": 56,
-              "baya": 12,
+              "baya": 162,
               "pasiva": "intimidate"
             },
             {
@@ -1829,7 +1829,7 @@
                 "calm-mind"
               ],
               "equipable": 54,
-              "baya": 10,
+              "baya": 162,
               "pasiva": "harvest"
             },
             {
@@ -1842,7 +1842,7 @@
                 "protect"
               ],
               "equipable": 49,
-              "baya": 17,
+              "baya": 162,
               "pasiva": "sniper"
             },
             {

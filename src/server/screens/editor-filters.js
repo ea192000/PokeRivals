@@ -16,14 +16,14 @@
       ordenes: { numero: "NÚMERO", nivel: "NIVEL", tipo: "TIPO", nombre: "NOMBRE", poder: "PODER", clase: "CLASE", aviso: "AVISO", espera: "ESPERA", cargas: "CARGAS" },
       sube: "De menor a mayor", baja: "De mayor a menor",
       buscar: "BUSCAR", buscarAria: "Buscar un ataque", nada: "Ningún ataque con ese filtro.",
-      buscarAriaObj: "Buscar un objeto o baya", nadaObj: "Ningún objeto con ese nombre.",
+      buscarAriaObj: "Buscar un objeto o consumible", nadaObj: "Ningún objeto con ese nombre.",
     },
     en: {
       tipo: "TYPE", orden: "SORT", categoria: "CATEGORY", todos: "ALL",
       ordenes: { numero: "NUMBER", nivel: "LEVEL", tipo: "TYPE", nombre: "NAME", poder: "POWER", clase: "CLASS", aviso: "WINDUP", espera: "COOLDOWN", cargas: "CHARGES" },
       sube: "Ascending", baja: "Descending",
       buscar: "SEARCH", buscarAria: "Search a move", nada: "No move matches that filter.",
-      buscarAriaObj: "Search an item or berry", nadaObj: "No item matches that name.",
+      buscarAriaObj: "Search an item or consumable", nadaObj: "No item matches that name.",
     },
   };
   function txt() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }

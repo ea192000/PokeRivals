@@ -171,6 +171,9 @@
     m("usarTera", "mision", "teraUsos", 1, 0, 1,
       ["USA UN TERA", "Teracristaliza a un Pokémon con el Teralito o el Orbe Terastal en un combate."],
       ["USE A TERA", "Terastallize a Pokémon with the Tera Shard or the Tera Orb in a battle."]),
+    m("usarZ", "mision", "zUsos", 1, 0, 1,
+      ["USA UN MOVIMIENTO Z", "Activa un cristal Z con un ataque compatible en un combate."],
+      ["USE A Z-MOVE", "Activate a Z-Crystal with a matching move in a battle."]),
   ].concat(TIPOS.map(function (t) {
     // One per type: a battle with a starter of that type (1 ticket)
     var id = "tipo" + t[0].charAt(0).toUpperCase() + t[0].slice(1);

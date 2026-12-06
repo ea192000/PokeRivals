@@ -26,11 +26,17 @@ class DeseoCura extends ReglaPorFases {
   cortado = false;
   recibio = null;
   curado = 0;
-  constructor(ctx, caster, move) {
+  constructor(ctx, caster, move, opts) {
     super(ctx, caster, move);
-    this.lugar = { x: caster.pos.x, z: caster.pos.z };
+    this.lugar = (opts && opts.lugar) || { x: caster.pos.x, z: caster.pos.z };
     this.radio = move.radio || RADIO;
-    this.lado = ctx.ladoDe?.(caster);
+    this.lado = (opts && opts.lado != null) ? opts.lado : ctx.ladoDe?.(caster);
+    // Z Memento (and helpers): start already as the floor light, no cast ritual
+    if (opts && opts.yaLuz) {
+      this.fase = `luz`;
+      this.t = 0;
+      return;
+    }
     caster.lockControl(true);
     caster.playOnce(`Pose`, `Charge`, `Attack`);
   }
@@ -190,4 +196,19 @@ var HealingWish = {
     wouldHit: () => true
   }
 };
-export { HealingWish as default };
+
+// Z Memento: same floor light as Healing Wish, already active at `origen.pos`.
+function ponerZonaCura(ctx, origen) {
+  if (!ctx || !origen?.pos) return null;
+  let move = { id: `healing-wish`, radio: RADIO };
+  let regla = new DeseoCura(ctx, origen, move, {
+    yaLuz: true,
+    lugar: { x: origen.pos.x, z: origen.pos.z },
+    lado: ctx.ladoDe?.(origen)
+  });
+  ctx.fx?.add(new Vista(ctx, regla));
+  reglasDe(ctx).add(regla);
+  return regla;
+}
+
+export { HealingWish as default, ponerZonaCura };

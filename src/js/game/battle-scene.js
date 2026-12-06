@@ -232,6 +232,7 @@ import {
   It as Rn
 } from "/js/rules/rules.js";
 import {
+  c as prColorTipo,
   n as zn,
   t as Bn
 } from "/js/game/charge-aura.js";
@@ -1875,6 +1876,8 @@ function Ai(e, t, n, r) {
   let i = N(n.id);
   // Soundproof: records the sound attacks that are cast (pasivas-combate.js)
   window.__PR_PASIVAS_COMBATE?.alLanzar?.(e, t, n);
+  // Z crystal: reserve before cast so an instant hit already gets the Z damage factor
+  window.__PR_Z?.preparar?.(e, t, n);
   // Life Orb: each damaging cast opens an id BEFORE the cast (melee can
   // hit in the same frame). If the cast fails, it is closed. Hits carry that id
   // (or are paired by moveId FIFO); a miss/status leaves no balance for another attack.
@@ -1891,6 +1894,7 @@ function Ai(e, t, n, r) {
   if (!i || !i.cast(e, t, n, r)) {
     s != null && o?.vidasferaAbiertos?.delete(s);
     s != null && t.__vidasferaLanzo === s && (t.__vidasferaLanzo = null);
+    window.__PR_Z?.cancelar?.(t);
     return !1
   }
   return t.spend(n), t.revelarEnNiebla(he(Ge[n.id]) + S.niebla.revela), O(e, {
@@ -2642,7 +2646,7 @@ var La = class {
         lado: i,
         previo: o,
         rival: this.rival,
-        sobreHoyos: Ve(a, e.key),
+        sobreHoyos: Ve(a, e.key) || !!(a.volantesSobreHoyos && e.objetos?.lleva?.(`botas`)),
         ...this.gasInofensivo ? {
           gasInofensivo: !0
         } : {}
@@ -3480,7 +3484,7 @@ function Fo(e) {
 
 function Io(e, t) {
   let n = y(e);
-  return Ve(n, e.key) || window.__PR_PASIVAS_COMBATE?.noCae?.(e) ? null : Ao(n, e.pos, t, Fo(e))
+  return Ve(n, e.key) || window.__PR_PASIVAS_COMBATE?.noCae?.(e) || n.volantesSobreHoyos && e.objetos?.lleva?.(`botas`) ? null : Ao(n, e.pos, t, Fo(e))
 }
 var Lo = class {
     saltoHacia = null;
@@ -4149,7 +4153,7 @@ var ls = class {
       if (this.termino()) return !0;
       for (let t of this.actores) {
         let n = t.objetos;
-        n && (t.isAlive ? (this.restos(t, n, e), this.bayas(t, n), n.vidaVista = t.hp) : n.vidaVista = -1)
+        n && (t.isAlive ? (this.restos(t, n, e), this.bayas(t, n, e), n.vidaVista = t.hp) : n.vidaVista = -1)
       }
       return !1
     }
@@ -4172,8 +4176,16 @@ var ls = class {
         cuanto: i
       })
     }
-    bayas(e, t) {
-      let P = window.__PR_PASIVAS_COMBATE;
+    bayas(e, t, dt = 0) {
+      let P = window.__PR_PASIVAS_COMBATE,
+        tras = window.__PR_TRAS_ETAPA;
+      // White Herb: keep clearing for ~0.55 s, then consume (covers Close Combat / Shell Smash)
+      if (t.__blancaVentana > 0) {
+        if (t.__blancaVentana -= dt, !(t.__blancaVentana > 0)) {
+          t.__blancaVentana = 0, t.bayaGastada || Jt(this.reglas, e, t);
+          return
+        }
+      }
       if (P?.bloqueaBaya?.(this.reglas, e) || P?.rumiaEspera?.(e, t)) return;
       let n = e.hp / e.maxHp,
         r = ht,
@@ -4187,15 +4199,16 @@ var ls = class {
           cuanto: n
         })
       } else if (t.bayaSinGastar(`lichi`) && n < u(`lichi`, r.lichi.umbral)) {
+        // Direct changeStat: Misty Terrain must not block berries; herbs still see the raise
         Jt(this.reglas, e, t);
         for (let t of [`ataque`, `ataqueEspecial`]) {
           let n = e.changeStat(t, r.lichi.etapas, r.lichi.segundos);
-          n !== 0 && O(this.reglas, {
+          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.lichi.segundos) : O(this.reglas, {
             tipo: `etapa`,
             a: e,
             stat: t,
             cambio: n
-          })
+          }))
         }
       } else if (t.bayaSinGastar(`aranja`) && n < u(`aranja`, r.aranja.umbral)) {
         Jt(this.reglas, e, t);
@@ -4209,27 +4222,55 @@ var ls = class {
         Jt(this.reglas, e, t);
         for (let t of [`defensa`, `defensaEspecial`]) {
           let n = e.changeStat(t, r.gonlan.etapas, r.gonlan.segundos);
-          n !== 0 && O(this.reglas, {
+          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.gonlan.segundos) : O(this.reglas, {
             tipo: `etapa`,
             a: e,
             stat: t,
             cambio: n
-          })
+          }))
         }
       } else if (t.bayaSinGastar(`aslac`) && n < u(`aslac`, r.aslac.umbral)) {
         Jt(this.reglas, e, t);
         for (let t of [`velocidad`]) {
           let n = e.changeStat(t, r.aslac.etapas, r.aslac.segundos);
-          n !== 0 && O(this.reglas, {
+          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.aslac.segundos) : O(this.reglas, {
             tipo: `etapa`,
             a: e,
             stat: t,
             cambio: n
-          })
+          }))
         }
       } else if (t.bayaSinGastar(`ziuela`) && cs(e)) {
         Jt(this.reglas, e, t);
         for (let t of ss) e.curarEstado(t)
+      } else if (t.bayaSinGastar(`hierbaMental`) && (e.menores.enamorado || e.menores.anulado || e.isTaunted)) {
+        // Mental Herb: any move-nullifying status we have
+        Jt(this.reglas, e, t);
+        e.menores.anuladoId = null, e.menores.anuladoLeft = 0, e.menores.enamoradoLeft = 0, e.curarEstado(`mofa`), e.drawBars()
+      } else if (t.__espejoActiva) {
+        t.__espejoActiva = !1, Jt(this.reglas, e, t)
+      } else if (t.__poderPendiente) {
+        t.__poderPendiente = !1, t.bayaGastada || Jt(this.reglas, e, t)
+      } else {
+        let S = [
+          [`semillaElectro`, `electrico`, `defensa`],
+          [`semillaHierba`, `templado`, `defensa`],
+          [`semillaNiebla`, `niebla`, `defensaEspecial`],
+          [`semillaPsique`, `psiquico`, `defensaEspecial`]
+        ], se = ht.semilla;
+        for (let [k, terreno, stat] of S) {
+          if (!t.bayaSinGastar(k) || !window.__PR_CLIMA?.hay?.(terreno)) continue;
+          // Seeds keep direct changeStat so Misty Terrain does not block Misty Seed
+          Jt(this.reglas, e, t);
+          let n = e.changeStat(stat, se.etapas, se.segundos);
+          n !== 0 && (tras ? tras(this.reglas, e, stat, n, se.segundos) : O(this.reglas, {
+            tipo: `etapa`,
+            a: e,
+            stat,
+            cambio: n
+          }));
+          break
+        }
       }
     }
   },
@@ -7001,6 +7042,21 @@ function ol(e, t) {
     case `lanzo`:
       t.aura && n.add(new zn(e, t.quien, t.move));
       return;
+    case `z-move`: {
+      let a = t.a;
+      if (!a || !a.isAlive) return;
+      // Expanding type-colored rings + mega shine SFX (same family as mega / Dynamax / Tera)
+      import(`/js/game/z-move-fx.js`).then(m => m.avisar?.(e, a, t.texto, t.tipoAura)).catch(() => {
+        a.reproject?.();
+        let p = a.bodyScreenPoint || a.feetScreenPoint || { x: 0, y: 0 },
+          s = a.depthScale || 1,
+          col = (t.tipoAura && prColorTipo[t.tipoAura]) || 16777215;
+        a.flashTint?.(col, .4);
+        n.flash?.(col, .12, .22);
+        n.floatingText({ x: p.x, y: p.y - 42 * s }, t.texto, col, s * 1.05)
+      });
+      return
+    }
     case `esquiva`:
       n.add(new Tc(e, t.quien));
       return;
@@ -7122,7 +7178,10 @@ function cl(e, t, n) {
 
 function ll(e, t, n) {
   let r = Ke(n);
-  r && e.fx.floatingText(w(t), F().objeto(Xe(r)), al, t.depthScale * .9)
+  if (!r) return;
+  // Type gems / type resists: same type palette as charge auras (no invented colors)
+  let i = r.efecto?.tipo && (r.efecto.k === `gema` || r.efecto.k === `resiste` || r.efecto.k === `tipo` || r.efecto.k === `zTipo`) ? prColorTipo[r.efecto.tipo] ?? al : al;
+  e.fx.floatingText(w(t), F().objeto(Xe(r)), i, t.depthScale * .9)
 }
 var ul = new WeakSet;
 

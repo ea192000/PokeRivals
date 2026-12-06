@@ -1,0 +1,6 @@
+/* Fade of temporary messages (temporary-messages.js). Showing again is instant. */
+
+.msg-apagado {
+  opacity: 0;
+  transition: opacity .8s ease-out;
+}

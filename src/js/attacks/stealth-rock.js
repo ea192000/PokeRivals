@@ -591,6 +591,15 @@ var oe = class {
     }
   }
   pinchar(e, t) {
+    if (e.objetos?.lleva?.(`botas`)) {
+      this.ultimo = { a: e, ef: 0, dano: 0, entrada: t };
+      this.avisar(t ? `entrada` : `raspon`, {
+        en: e.pos,
+        a: e,
+        dano: 0
+      });
+      return
+    }
     let n = z(this.ctx.matriz, e.tipos),
       r = n > 0 ? e.takeStatusDamage(t ? B(e.maxHp, n) : V(e.maxHp, n), ie) : 0;
     this.ultimo = {

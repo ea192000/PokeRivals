@@ -824,7 +824,7 @@ window.__PR_ENTRENADORES = {
       "nivel": 56,
       "movimientos": ["close-combat", "double-edge", "scary-face", "stone-edge"],
       "equipable": 56,
-      "baya": 13,
+      "baya": 162,
       "pasiva": "no-guard"
     }]
   },
@@ -946,7 +946,7 @@ window.__PR_ENTRENADORES = {
       "nivel": 63,
       "movimientos": ["fly", "air-slash", "hyper-beam", "u-turn"],
       "equipable": 59,
-      "baya": 6,
+      "baya": 163,
       "pasiva": "keen-eye"
     }, {
       "especie": "alakazam",

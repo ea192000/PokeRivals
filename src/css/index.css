@@ -4017,11 +4017,27 @@ button {
   color: var(--claro)
 }
 
-.atlas .seccion-aprenden {
+.atlas .detalle-atlas .seccion-dex {
+  border-top: 1px solid color-mix(in srgb, var(--tipo, var(--gris)) 30%, var(--panel-solido));
+  padding-top: 7px
+}
+
+.atlas .seccion-aprenden,
+.atlas .seccion-z-estado {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column
+}
+
+.atlas .seccion-z-estado {
+  flex: 0 1 auto;
+  max-height: 38%
+}
+
+.atlas .seccion-z-estado.sola {
+  flex: 1;
+  max-height: none
 }
 
 .atlas .aprenden-atlas {
@@ -4035,6 +4051,21 @@ button {
   scrollbar-color: var(--gris) transparent;
   display: flex;
   margin-top: 4px
+}
+
+.atlas .seccion-z-estado .aprende-fila .nom {
+  flex: 0 1 auto;
+  max-width: 36%
+}
+
+.atlas .seccion-z-estado .aprende-fila .ef {
+  color: var(--gris);
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
 }
 
 .pokedex .barra-dex .etiqueta.der {
@@ -6990,11 +7021,13 @@ button {
 
 .tj .ob.poner {
   --acento: var(--cian);
-  background: color-mix(in srgb, var(--cian) 14%, var(--fondo))
+  background: color-mix(in srgb, var(--cian) 14%, var(--fondo));
+  padding: 0 6px 0 8px
 }
 
 .tj .ob.poner b {
-  color: var(--cian)
+  color: var(--cian);
+  letter-spacing: 0
 }
 
 .tj .mv,
@@ -8784,7 +8817,7 @@ button {
   font-size: 8px;
   font-weight: 900;
   position: absolute;
-  top: 510px;
+  top: 528px;
   left: 24px
 }
 
@@ -9157,7 +9190,12 @@ button {
   font-family: var(--dato);
   font-weight: 900;
   font-size: var(--tx-dato);
-  color: var(--gris)
+  color: var(--gris);
+  white-space: nowrap
+}
+
+.sacado .nv.subio {
+  color: var(--cian)
 }
 
 .sacado .marca {
@@ -9542,9 +9580,16 @@ button {
 }
 
 .historia-market .pestanas-market {
+  align-items: center;
   gap: 4px;
-  margin-top: 8px;
+  margin-top: 6px;
+  margin-bottom: 7px;
   display: flex
+}
+
+.historia-market .pestanas-market .con-ayuda {
+  margin-left: auto;
+  margin-right: 4px
 }
 
 .historia-market .pest-market.activa {
@@ -9566,7 +9611,7 @@ button {
 }
 
 .historia-market .compactas-market {
-  grid-template-columns: repeat(4, 146px);
+  grid-template-columns: repeat(3, 196px);
   gap: 4px;
   display: grid
 }
@@ -9636,7 +9681,7 @@ button {
   flex-direction: row;
   align-items: center;
   gap: 4px;
-  width: 146px;
+  width: 196px;
   height: 28px;
   padding: 0 6px 0 4px
 }
@@ -9651,8 +9696,10 @@ button {
 }
 
 .carta-objeto.compacta .desde {
-  text-align: right;
-  max-width: 40px
+  flex: none;
+  width: 90px;
+  max-width: none;
+  text-align: left
 }
 
 .carta-objeto.compacta .tiene {
@@ -9854,7 +9901,7 @@ button {
   font-size: 8px;
   font-weight: 900;
   position: absolute;
-  top: 512px;
+  top: 528px;
   left: 24px
 }
 
@@ -11517,13 +11564,20 @@ html.modo-mando .escenario .btn-principal:focus:before {
 }
 
 .tu-equipo {
-  background: var(--bloque);
   --acento: color-mix(in srgb, var(--cian) 55%, var(--fondo));
   align-items: flex-start;
   gap: 12px;
   height: 80px;
   padding: 10px 14px 8px 22px;
-  display: flex
+  display: flex;
+  position: relative
+}
+
+.tu-equipo>.fondo-tu-equipo {
+  background: var(--bloque);
+  z-index: 0;
+  position: absolute;
+  inset: 0
 }
 
 .tu-equipo>* {
@@ -11756,8 +11810,8 @@ html.modo-mando .escenario .btn-principal:focus:before {
 .avisos-tu-equipo {
   z-index: 9;
   position: absolute;
-  top: -1px;
-  right: 16px
+  top: -7px;
+  right: 0
 }
 
 .avisos-tu-equipo:empty {

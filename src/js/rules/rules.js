@@ -345,14 +345,10 @@ var Jt = {
     subirStats() {
       if (!this.caster.isAlive) return [];
       let e = [];
+      // Through Ji (Oe): White/Mirror Herb and Defiant/Competitive see these boosts
       for (let t of this.move.subir ?? []) {
-        let n = this.caster.changeStat(t.stat, t.etapas);
-        n !== 0 && j(this.ctx, {
-          tipo: `etapa`,
-          a: this.caster,
-          stat: t.stat,
-          cambio: n
-        }), n > 0 && e.push({
+        let n = Oe(this.ctx, this.caster, t.stat, t.etapas);
+        n > 0 && e.push({
           stat: t.stat,
           etapas: n
         })

@@ -506,11 +506,11 @@
     agregar(50, 66, "equipable", 250, 4);
     agregar(67, 67, "equipable", 250, 4);
     // King's Rock (equippable; the evolution one is 89), Scope Lens, Wide Lens, Shell Bell,
-    // Weakness Policy and the three "Choice" items
+    // Heavy-Duty Boots and the three "Choice" items. Boots are 200 from the Soul Badge.
     agregar(48, 49, "equipable", 300, 3);
     agregar(69, 69, "equipable", 300, 3);
     agregar(68, 68, "equipable", 350, 5);
-    agregar(70, 70, "equipable", 350, 5);
+    agregar(70, 70, "equipable", 200, 5);
     agregar(71, 73, "equipable", 450, 7);
     // Species exclusives (Bone / Ball / Leek / Lucky Punch / Ditto powders): stock 1, fixed price
     agregar(118, 123, "equipable", 500, 4);
@@ -536,6 +536,25 @@
     OBJETOS[134].exclusivo = true; OBJETOS[134].max = 1;
     OBJETOS[135].exclusivo = true; OBJETOS[135].max = 1;
     OBJETOS[136].exclusivo = true; OBJETOS[136].max = 1;
+    // Z crystals 137–160: type 150 / exclusive 200, after League, stock 1 (exhaust in battle, return after)
+    agregar(137, 154, "cristal", 150, 13);
+    agregar(155, 160, "cristal", 200, 13);
+    for (var zc = 137; zc <= 160; zc++) {
+      OBJETOS[zc].max = 1;
+      OBJETOS[zc].exclusivo = true;
+    }
+    // Policies 187–188: ÚNICOS tab and consumable slot, price 250, cap 20,
+    // equipable price curve. Soul Badge (desde 5), same as Heavy-Duty Boots.
+    agregar(187, 188, "cristal", 250, 5);
+    OBJETOS[187].precioComo = "equipable";
+    OBJETOS[188].precioComo = "equipable";
+    // Consumibles 161–186: herbs 60 from badge 2, seeds 50 from badge 4, gems 80 from badge 6.
+    // Herbs and seeds are cultivable.
+    agregar(161, 164, "consumible", 60, 2);
+    agregar(165, 168, "consumible", 50, 4);
+    agregar(169, 186, "consumible", 80, 6);
+    for (var ci = 161; ci <= 186; ci++) OBJETOS[ci].max = 99;
+    for (var cu = 161; cu <= 168; cu++) OBJETOS[cu].cultivable = true;
     // Mega stone -> species (118-120 are exclusives; the new ones go in 126-133)
     MEGAPIEDRA_DE = {
       103: 3, 104: 6, 105: 6, 106: 9, 107: 15, 108: 18, 109: 65, 110: 80, 111: 94, 112: 115,
@@ -559,7 +578,7 @@
   function tieneBandaDinamax(lista) {
     return (lista || []).some(function (m) { return m && m.equipable === ID_BANDA_DINAMAX; });
   }
-  var PASO_PRECIO = { baya: { paso: 0.1, tope: 1.5 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
+  var PASO_PRECIO = { baya: { paso: 0.1, tope: 1.5 }, consumible: { paso: 0.1, tope: 1.5 }, cristal: { paso: 0.1, tope: 1.5 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
   // Potions: how much of the lost HP they heal (in %), between gym battles
   var CURA_POCION = { 99: 25, 100: 50, 101: 75, 102: 100 };
   var MAX_POR_OBJETO = 20;
@@ -567,7 +586,18 @@
   function topeInventario(id) {
     var o = OBJETOS[id];
     if (o && o.max != null) return o.max;
-    return o && o.clase === "baya" ? MAX_POR_BAYA : MAX_POR_OBJETO;
+    return o && (o.clase === "baya" || o.clase === "consumible") ? MAX_POR_BAYA : MAX_POR_OBJETO;
+  }
+  function esSlotBaya(clase) {
+    return clase === "baya" || clase === "consumible" || clase === "cristal";
+  }
+  function esCristalZ(id) {
+    var o = OBJETOS[id];
+    return !!(o && o.clase === "cristal");
+  }
+  function seCultiva(id) {
+    var o = OBJETOS[id];
+    return !!(o && (o.clase === "baya" || o.cultivable));
   }
   var PRECIO_SHINY = 1000;
   var PRECIO_BOLETO = 150;
@@ -577,7 +607,7 @@
     var o = OBJETOS[id];
     // Stock 1 (species exclusives + Tera…): fixed price, it does not rise with purchases
     if (o.max === 1) return o.precio;
-    var p = PASO_PRECIO[o.clase];
+    var p = PASO_PRECIO[o.precioComo || o.clase];
     return Math.round(o.precio * Math.min(p.tope, 1 + p.paso * Math.max(0, compras)) / 5) * 5;
   }
 
@@ -692,7 +722,49 @@
   var DE_CRITICO = { slash: 1, "night-slash": 1, "stone-edge": 1, "cross-chop": 1, crabhammer: 1, "karate-chop": 1,
     "razor-leaf": 1, "leaf-blade": 1, "air-cutter": 1, "psycho-cut": 1, "shadow-claw": 1, "cross-poison": 1,
     "drill-run": 1, "aeroblast": 1, "sky-attack": 1, "poison-tail": 1, "blaze-kick": 1, "spacial-rend": 1 };
-  function objetoAcorde(manifest, clase, dex, key, movimientos, medallas) {
+  // Same slow wind-ups as Quick Draw / Power Herb (battle-passives CARGA_LENTA)
+  var CARGA_LENTA_IA = {
+    earthquake: 1, "ice-beam": 1, psychic: 1, superpower: 1, "power-whip": 1, blizzard: 1,
+    "earth-power": 1, slam: 1, extrasensory: 1, "dynamic-punch": 1, "cross-chop": 1,
+    "hydro-pump": 1, aeroblast: 1, "zap-cannon": 1, "solar-beam": 1, thunder: 1,
+    "hyper-beam": 1, thunderbolt: 1, "seismic-toss": 1, "focus-punch": 1, "mega-punch": 1,
+    "dizzy-punch": 1, "super-fang": 1, "sky-attack": 1, kinesis: 1, "mega-kick": 1,
+    "hydro-cannon": 1, "frenzy-plant": 1, "blast-burn": 1, "rock-wrecker": 1, "roar-of-time": 1,
+    eruption: 1, "seed-flare": 1, "future-sight": 1, overheat: 1, "luster-purge": 1,
+    "psycho-boost": 1, "wood-hammer": 1, judgment: 1, "water-spout": 1, "dark-void": 1,
+    "leaf-storm": 1, "draco-meteor": 1, "steel-beam": 1, guillotine: 1, fissure: 1,
+    "sheer-cold": 1, memento: 1, "healing-wish": 1, "final-gambit": 1
+  };
+  var MOV_DE_SEMILLA = { 165: "electric-terrain", 166: "grassy-terrain", 167: "mist", 168: "psychic-terrain" };
+  // Surge abilities that plant the field on entry (grassy / psychic have no surge in this roster)
+  var HABILIDAD_DE_SEMILLA = { 165: "electric-surge", 167: "misty-surge" };
+  // Berry-slot weights. Berries sit around 1–2 (a 4× resist berry is 8). Herbs stay under that.
+  // A seed, when the Pokémon can set that field, weighs like a normal berry. Gems and Z crystals
+  // only enter in title defense and tournaments, one each, in the same range — not a separate roll.
+  var PESO_HIERBA = 0.35;
+  var PESO_HIERBA_PODER = 0.6;
+  var PESO_SEMILLA = 1.4;
+  var PESO_GEMA = 0.45;
+  var PESO_GEMA_STAB = 0.8;
+  var PESO_CRISTAL = 0.7;
+  var PESO_CRISTAL_EX = 1.1;
+  // Boots and both policies: always in the draw, lighter than a herb. They rarely pay off.
+  var PESO_RARO = 0.15;
+  // Z crystals (tournament / title defense only), in the same draw as the berry slot
+  var CRISTAL_Z_TIPO = {
+    normal: 137, fire: 138, water: 139, grass: 140, electric: 141, ice: 142, fighting: 143, poison: 144,
+    ground: 145, flying: 146, psychic: 147, bug: 148, rock: 149, ghost: 150, dragon: 151, dark: 152,
+    steel: 153, fairy: 154
+  };
+  var CRISTAL_Z_EX = [
+    { id: 155, key: "pikachu", move: "volt-tackle" },
+    { id: 156, key: "pikachu", move: "thunderbolt" },
+    { id: 157, key: "raichu-alola", move: "thunderbolt" },
+    { id: 158, key: "mew", move: "psychic" },
+    { id: 159, key: "eevee", move: "last-resort" },
+    { id: 160, key: "snorlax", move: "giga-impact" }
+  ];
+  function objetoAcorde(manifest, clase, dex, key, movimientos, medallas, opts) {
     var p = key && manifest && manifest.pokemon[key];
     var fichas = (manifest && manifest.movimientos) || {};
     var ef = (manifest && manifest.efectividad) || {};
@@ -704,9 +776,30 @@
     var pesos = {};
     function sumar(id, peso) {
       var o = OBJETOS[id];
-      if (!o || o.clase !== clase || o.mega || o.exclusivo || !(peso > 0)) return;
+      if (!o || o.mega || o.exclusivo || !(peso > 0)) return;
+      // Berry slot: berries + herbs + seeds. Gems only when opts.gemas (same sumar, they are not exclusivos).
+      if (clase === "baya") {
+        if (o.clase !== "baya" && o.clase !== "consumible") return;
+      } else if (o.clase !== clase) return;
       if (medallas != null && (o.desde || 0) > medallas) return;
       pesos[id] = (pesos[id] || 0) + peso;
+    }
+    function sumarCristal(id, peso) {
+      var o = OBJETOS[id];
+      if (!o || o.clase !== "cristal" || !(peso > 0)) return;
+      if (medallas != null && (o.desde || 0) > medallas) return;
+      pesos[id] = (pesos[id] || 0) + peso;
+    }
+    function puedePlantar(sid) {
+      var mov = MOV_DE_SEMILLA[sid];
+      if (mov && (movimientos || []).indexOf(mov) !== -1) return true;
+      var hab = HABILIDAD_DE_SEMILLA[sid];
+      if (!hab) return false;
+      var puesta = opts && opts.pasiva;
+      if (puesta) return puesta === hab;
+      var P = window.__PR_PASIVAS;
+      var lista = P && P.deEspecie ? P.deEspecie(dex) : [];
+      return lista.indexOf(hab) !== -1;
     }
     function contra(t) {
       var x = 1;
@@ -723,6 +816,45 @@
       sumar(3, danos.length >= 2 ? 1.5 : 0.5);
       sumar(22, 1); sumar(23, danos.length >= 2 ? 1 : 0.5);
       sumar(25, 1); sumar(26, 1);
+      // Herbs: random, lighter than any berry. Power Herb only if a long wind-up can use it.
+      sumar(161, PESO_HIERBA);
+      sumar(162, PESO_HIERBA);
+      sumar(164, PESO_HIERBA);
+      if ((movimientos || []).some(function (m) { return !!CARGA_LENTA_IA[m]; })) sumar(163, PESO_HIERBA_PODER);
+      [165, 166, 167, 168].forEach(function (sid) {
+        if (puedePlantar(sid)) sumar(sid, PESO_SEMILLA);
+      });
+      if (opts && opts.gemas) {
+        var mejorGema = null, pesoGema = 0;
+        danos.forEach(function (f) {
+          if (!f.tipo) return;
+          var ti = TIPOS_ORDEN.indexOf(f.tipo);
+          if (ti < 0) return;
+          var p = tipos.indexOf(f.tipo) !== -1 ? PESO_GEMA_STAB : PESO_GEMA;
+          if (p > pesoGema) { pesoGema = p; mejorGema = 169 + ti; }
+        });
+        if (mejorGema) sumar(mejorGema, pesoGema);
+      }
+      // Policies sit in the berry slot but their class is cristal, so sumar() skips them.
+      sumarCristal(187, PESO_RARO);
+      sumarCristal(188, PESO_RARO);
+      if (opts && opts.cristales) {
+        var exZ = null;
+        CRISTAL_Z_EX.forEach(function (ex) {
+          if (key === ex.key && (movimientos || []).indexOf(ex.move) !== -1) exZ = ex.id;
+        });
+        if (exZ) sumarCristal(exZ, PESO_CRISTAL_EX);
+        else {
+          var cuentaT = {}, mejorT = null, nT = 0;
+          (movimientos || []).forEach(function (mid) {
+            var f = fichas[mid];
+            if (!f || !f.tipo || !CRISTAL_Z_TIPO[f.tipo]) return;
+            cuentaT[f.tipo] = (cuentaT[f.tipo] || 0) + 1;
+            if (cuentaT[f.tipo] > nT) { nT = cuentaT[f.tipo]; mejorT = f.tipo; }
+          });
+          if (mejorT) sumarCristal(CRISTAL_Z_TIPO[mejorT], PESO_CRISTAL);
+        }
+      }
     } else {
       danos.forEach(function (f) {
         var t = TIPOS_ORDEN.indexOf(f.tipo);
@@ -739,7 +871,7 @@
         if (fis) sumar(72, 3);
         if (esp) sumar(73, 3);
       }
-      sumar(43, 2); sumar(45, 1.5); sumar(44, 1.5); sumar(48, 1); sumar(69, 1); sumar(70, 1);
+      sumar(43, 2); sumar(45, 1.5); sumar(44, 1.5); sumar(48, 1); sumar(69, 1); sumar(70, PESO_RARO);
     }
     var ids = Object.keys(pesos);
     if (!ids.length) return null;
@@ -760,6 +892,20 @@
     var o = id && OBJETOS[id];
     if (!o || (medallas != null && (o.desde || 0) > medallas)) return;
     if (Math.random() < DEFENSA.chanceMega) m.equipable = id;
+  }
+  // A seed that depends on a surge ability only works if that ability is the one they bring.
+  // Terrain moves already plant the field, so those do not overwrite a written passive.
+  function fijarCampoDeSemilla(m, dex) {
+    if (!m || !m.baya) return;
+    var hab = HABILIDAD_DE_SEMILLA[m.baya];
+    if (!hab) return;
+    var mov = MOV_DE_SEMILLA[m.baya];
+    if (mov && (m.movimientos || []).indexOf(mov) !== -1) return;
+    if (m.pasiva && m.pasiva !== hab) return;
+    var P = window.__PR_PASIVAS;
+    var lista = P && P.deEspecie ? P.deEspecie(dex) : [];
+    if (lista.indexOf(hab) === -1) return;
+    m.pasiva = hab;
   }
   function azarDeClase(clase) {
     var ids = Object.keys(OBJETOS).filter(function (id) { return OBJETOS[id].clase === clase && !OBJETOS[id].mega && !OBJETOS[id].exclusivo; });
@@ -829,7 +975,7 @@
       combates: 0,
       evoluciones: 0,
       legendarios: {},
-      market: { boleto: 0, caramelo: 0, objetos: {} },
+      market: { boleto: 0, caramelo: 0, objetos: {}, seguroMovido: true },
       dia: diaActual(),
       combatesHoy: 0,
       hoy: { ganadas: 0, superEficaces: 0, tipo: 0 },
@@ -888,6 +1034,44 @@
     if (!e.market) e.market = { boleto: 0, caramelo: 0 };
     if (!e.market.objetos) e.market.objetos = {};
     if (!Array.isArray(e.inventario)) e.inventario = [];
+    // Id 70 used to be Weakness Policy (held). It is Heavy-Duty Boots now.
+    // The policy moves to 187, in the consumable slot. Once per save.
+    if (!e.market.seguroMovido) {
+      var sumar187 = function (n) {
+        if (!(n > 0)) return;
+        var it = e.inventario.filter(function (x) { return x && x.objeto === 187; })[0];
+        if (it) it.cantidad += n;
+        else e.inventario.push({ objeto: 187, cantidad: n });
+      };
+      var cant70 = 0;
+      (e.inventario || []).forEach(function (it) {
+        if (it && it.objeto === 70) { cant70 += it.cantidad || 0; it.cantidad = 0; }
+      });
+      e.inventario = (e.inventario || []).filter(function (it) { return it && it.cantidad > 0; });
+      sumar187(cant70);
+      (e.coleccion || []).forEach(function (m) {
+        if (!m || m.equipable !== 70) return;
+        delete m.equipable;
+        if (!m.baya) m.baya = 187;
+        else sumar187(1);
+      });
+      ((e.equipos && e.equipos.equipos) || []).forEach(function (eq) {
+        var sets = eq && eq.sets;
+        if (!sets) return;
+        Object.keys(sets).forEach(function (k) {
+          var set = sets[k];
+          if (!set || set.objeto !== 70) return;
+          delete set.objeto;
+          if (!set.baya) set.baya = 187;
+        });
+      });
+      if (e.market.objetos[70]) {
+        e.market.objetos[187] = (e.market.objetos[187] || 0) + e.market.objetos[70];
+        delete e.market.objetos[70];
+      }
+      e.inventario.sort(function (a, b) { return a.objeto - b.objeto; });
+      e.market.seguroMovido = true;
+    }
     // Mission counters (older profiles did not have them)
     if (!e.hoy) e.hoy = { ganadas: 0, superEficaces: 0, tipo: 0 };
     if (!e.semanales) e.semanales = { lider: 0 };
@@ -895,7 +1079,7 @@
     ["victorias", "eficaces", "liderSinEvolucionar", "tiradas", "intercambios", "crianzas", "pociones", "evolucionesForma",
       "cosechas", "ganarForma", "ganarConvergente", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
       "combatesMulti", "victoriasMulti", "combatesRed", "victoriasRed",
-      "repeticiones", "dinamaxUsos", "teraUsos"].forEach(function (k) {
+      "repeticiones", "dinamaxUsos", "teraUsos", "zUsos"].forEach(function (k) {
       if (typeof e.stats[k] !== "number") e.stats[k] = 0;
     });
     // The League with the title lost: without ligaPaso it starts from Lorelei. A League encounter
@@ -1387,7 +1571,7 @@
       case "victorias": case "eficaces": case "liderSinEvolucionar": case "tiradas":
       case "intercambios": case "crianzas": case "pociones": case "evolucionesForma":
       case "combatesMulti": case "victoriasMulti": case "combatesRed": case "victoriasRed":
-      case "repeticiones": case "dinamaxUsos": case "teraUsos":
+      case "repeticiones": case "dinamaxUsos": case "teraUsos": case "zUsos":
       case "cosechas": case "ganarForma": case "ganarConvergente": case "ganarBebe": case "rutasVs2":
       case "torneosIndividual": case "torneosDobles":
         return s[cuenta] || 0;
@@ -1538,10 +1722,12 @@
     if (!usos || pedido.ver || (pedido.red && pedido.red.espectador === true)) return;
     if (pedido.entrenamiento && !pedido.multi && !pedido.red) return;
     var d = Math.min(Math.max(0, usos.dinamax | 0), 6), t = Math.min(Math.max(0, usos.tera | 0), 6);
-    if (!d && !t) return;
+    var z = Math.min(Math.max(0, usos.z | 0), 6);
+    if (!d && !t && !z) return;
     var s = this.estado.stats;
     s.dinamaxUsos = (s.dinamaxUsos || 0) + d;
     s.teraUsos = (s.teraUsos || 0) + t;
+    s.zUsos = (s.zUsos || 0) + z;
     this.guardar();
   };
 
@@ -1683,7 +1869,7 @@
   ServidorLocal.prototype.cantidadTotal = function (id) {
     var total = this.cantidadEnInventario(id);
     var o = OBJETOS[id];
-    var campo = o && o.clase === "baya" ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
+    var campo = o && esSlotBaya(o.clase) ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
     if (campo) {
       var col = this.estado.coleccion;
       for (var i = 0; i < col.length; i++) if (col[i][campo] === id) total++;
@@ -1698,7 +1884,7 @@
   ServidorLocal.prototype.cantidadVendible = function (id) {
     var e = this.estado;
     var o = OBJETOS[id];
-    var campo = o && o.clase === "baya" ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
+    var campo = o && esSlotBaya(o.clase) ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
     var enInv = this.cantidadEnInventario(id);
     if (!campo) return enInv;
     var activo = equipoActivoDe(e);
@@ -1850,7 +2036,10 @@
       // 2) what it wants comes from the inventory or from a Pokémon outside the team
       lugares.forEach(function (s) {
         var m = miembroPorSlot(e, s), id = quiere(s);
-        if (!id || m[campo] === id || !OBJETOS[id] || OBJETOS[id].clase !== clase) return;
+        if (!id || m[campo] === id || !OBJETOS[id]) return;
+        if (campo === "baya") {
+          if (!esSlotBaya(OBJETOS[id].clase)) return;
+        } else if (OBJETOS[id].clase !== clase) return;
         if (invCant(e, id) > 0) { invSumar(e, id, -1); m[campo] = id; cambio = true; return; }
         var otro = (e.coleccion || []).filter(function (x) { return !enEquipo[x.slot] && x[campo] === id; })[0];
         if (otro) { delete otro[campo]; m[campo] = id; cambio = true; }
@@ -1909,7 +2098,10 @@
     sembrarSets(e);
     var prestado = null;
     if (id !== undefined) {
-      if (!OBJETOS[id] || OBJETOS[id].clase !== clase) return this.mensajeHistoria(n, "objeto");
+      if (!OBJETOS[id]) return this.mensajeHistoria(n, "objeto");
+      if (campo === "baya") {
+        if (!esSlotBaya(OBJETOS[id].clase)) return this.mensajeHistoria(n, "objeto");
+      } else if (OBJETOS[id].clase !== clase) return this.mensajeHistoria(n, "objeto");
       if (this.cantidadEnInventario(id) <= 0) {
         var eq = equipoActivoDe(e);
         if (eq && (eq.lugares || []).indexOf(slot) !== -1) {
@@ -2082,9 +2274,10 @@
       if (!key) continue;
       var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dex, key, nivel), movsSorteados: true };
       var objeto = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
-      var baya = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas) : null;
+      var baya = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
       if (objeto) m.equipable = objeto;
       if (baya) m.baya = baya;
+      fijarCampoDeSemilla(m, dex);
       conExclusivo(m, dex, medallas);
       equipo.push(m);
     }
@@ -2195,7 +2388,8 @@
       var key = this.keyDe(dx);
       var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel), movsSorteados: true };
       if (Math.random() < DEFENSA.chanceObjeto) m.equipable = objetoAcorde(self.manifest, "equipable", dx, key, m.movimientos, null);
-      if (Math.random() < DEFENSA.chanceObjeto) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null);
+      if (Math.random() < DEFENSA.chanceObjeto) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null, { gemas: true, cristales: true, pasiva: m.pasiva });
+      fijarCampoDeSemilla(m, dx);
       if (!m.equipable) delete m.equipable;
       if (!m.baya) delete m.baya;
       // If it can mega evolve, half of the time it carries its mega stone (Charizard and
@@ -2544,7 +2738,8 @@
           if (m.key !== "ditto") delete m.pasiva;
         }
         if (!m.equipable) m.equipable = objetoAcorde(manifest, "equipable", dex, m.key, m.movimientos, null) || undefined;
-        if (!m.baya) m.baya = objetoAcorde(manifest, "baya", dex, m.key, m.movimientos, null) || undefined;
+        if (!m.baya) m.baya = objetoAcorde(manifest, "baya", dex, m.key, m.movimientos, null, azar ? { gemas: true, cristales: true, pasiva: m.pasiva } : { pasiva: m.pasiva }) || undefined;
+        fijarCampoDeSemilla(m, dex);
         if (azar) {
           var piedras = piedrasDeMega(dex);
           if (piedras.length && Math.random() < DEFENSA.chanceMega) m.equipable = Number(piedras[(Math.random() * piedras.length) | 0]);
@@ -2764,12 +2959,16 @@
       this.cola.push(this.mensajeHistoria());
       return;
     }
-    // Berries that were eaten are used up (msg.bayas comes in the order of pedido.titulares)
+    // Berries / consumables that were eaten are used up (msg.bayas = order of pedido.titulares).
+    // Z crystals only exhaust for the fight: they stay equipped unless stolen mid-battle.
     if (Array.isArray(msg.bayas)) {
       pedido.titulares.forEach(function (slot, i) {
         if (msg.bayas[i] !== true) return;
         var m = e.coleccion.filter(function (x) { return x.slot === slot; })[0];
-        if (m) { delete m.baya; espejarSet(e, slot); }
+        if (!m || !m.baya) return;
+        if (esCristalZ(m.baya)) return;
+        delete m.baya;
+        espejarSet(e, slot);
       });
     }
     // Hardcore: KOs are lost (item/berry already return in soltarMiembro)
@@ -3076,9 +3275,13 @@
         this.cola.push(this.ponerObjeto(n, msg.slot, "objeto", "equipable", msg.objeto));
         return true;
 
-      case "baya":
-        this.cola.push(this.ponerObjeto(n, msg.slot, "baya", "baya", msg.baya));
+      case "baya": {
+        var bayaId = msg.baya;
+        var bayaClase = bayaId != null && OBJETOS[bayaId] ? OBJETOS[bayaId].clase : "baya";
+        if (!esSlotBaya(bayaClase)) bayaClase = "baya";
+        this.cola.push(this.ponerObjeto(n, msg.slot, "baya", bayaClase, msg.baya));
         return true;
+      }
 
       case "usarPiedra": {
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
@@ -3356,12 +3559,27 @@
           // Evolved forms never come out below the level they evolve at (Ivysaur ≥ 16 even if the
           // Safari midpoint is 13), so their learnset matches a legal evolution.
           var nivelS = Math.max(estadoS.nivel, nivelMinimoDeEspecie(dex));
-          var shiny = Math.random() < 1 / 256;
+          var shiny = Math.random() < 1 / 100;
           var repetido = !!tenidos[dex];
           var sacado = { dex: dex, nivel: nivelS, shiny: shiny, repetido: repetido, intermedia: esInter };
           if (repetido) {
             sacado.oro = SAFARI.oroPorRepetido;
             e.progreso.oro += SAFARI.oroPorRepetido;
+            // Catching it early used to leave that species at its old level: a later
+            // duplicate only paid gold. If this pull is higher, the one you have
+            // rises to it. The moveset stays, same as a candy; new slots open on their own.
+            // A shiny duplicate turns the one you already have shiny (the card says so).
+            for (var si = 0; si < e.coleccion.length; si++) {
+              var tengo = e.coleccion[si];
+              if (tengo.dex !== dex) continue;
+              if (shiny) {
+                tengo.shiny = true;
+                if (sacado.slot === undefined) sacado.slot = tengo.slot;
+              }
+              if (!(tengo.nivel < nivelS)) continue;
+              if (sacado.desde === undefined || tengo.nivel < sacado.desde) sacado.desde = tengo.nivel;
+              tengo.nivel = nivelS;
+            }
           } else {
             var slotN = e.coleccion.length;
             e.coleccion.push({
@@ -3640,8 +3858,8 @@
         .map(function (m) { return { slot: m.slot, dex: m.dex, nivel: m.nivel }; }),
       crianza: c && { padres: c.padres.slice(), huevo: c.huevo, combates: c.combates, necesarios: LAB.combatesHuevo },
       huerto: e.huerto ? { baya: e.huerto.baya, combates: e.huerto.combates, necesarios: LAB.combatesBaya, cultivando: !!e.huerto.cultivando } : null,
-      // Unequipped berries (equipped ones are not in the inventory)
-      bayas: e.inventario.filter(function (x) { return OBJETOS[x.objeto] && OBJETOS[x.objeto].clase === "baya" && x.cantidad > 0; })
+      // Unequipped plantables: berries + cultivable consumables (herbs/seeds)
+      bayas: e.inventario.filter(function (x) { return OBJETOS[x.objeto] && seCultiva(x.objeto) && x.cantidad > 0; })
         .map(function (x) { return { id: x.objeto, cantidad: x.cantidad }; }),
       maxObjeto: MAX_POR_OBJETO,
       maxBaya: MAX_POR_BAYA,
@@ -3662,7 +3880,7 @@
       h.combates = 0;
       h.desde = Date.now();
     } else {
-      if (!OBJETOS[id] || OBJETOS[id].clase !== "baya" || this.cantidadEnInventario(id) <= 0) return { error: "objeto" };
+      if (!seCultiva(id) || this.cantidadEnInventario(id) <= 0) return { error: "objeto" };
       this.sumarAlInventario(id, -1);
       e.huerto = { baya: id, combates: 0, cultivando: true, desde: Date.now() };
     }

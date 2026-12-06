@@ -933,7 +933,11 @@ var $ = 1 / 60,
           // Missions: your Pokémon that dynamaxed / terastallized in this battle
           usos: (() => {
             let cuenta = (id, campo) => e.jugador(id) ? e.actoresDe(id).filter(a => !!a?.[campo]).length : 0;
-            return { dinamax: cuenta(yoId, `__dinamaxUsada`) + cuenta(aliadoId, `__dinamaxUsada`), tera: cuenta(yoId, `__teraUsada`) + cuenta(aliadoId, `__teraUsada`) };
+            return {
+              dinamax: cuenta(yoId, `__dinamaxUsada`) + cuenta(aliadoId, `__dinamaxUsada`),
+              tera: cuenta(yoId, `__teraUsada`) + cuenta(aliadoId, `__teraUsada`),
+              z: cuenta(yoId, `__zUsada`) + cuenta(aliadoId, `__zUsada`)
+            };
           })(),
           // Order = the request's starters: first those in `local`, then yours in `aliado2` (2v2).
           vida: (() => {

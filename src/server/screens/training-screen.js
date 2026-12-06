@@ -193,6 +193,8 @@
     estado.equipos = this.s.cuantosRivales();
     estado.activo = this.s.rivalActivo();
     estado.nombre = this.s.nombreRival();
+    // The rival's teams are saved on the spot: same ACTIVE / ORDER SAVED note as your strip
+    estado.guardado = "guardado";
     // Same rival as the last paint: do not rebuild the strip (every history change calls this, and the portraits flickered)
     var firma = null; try { firma = JSON.stringify(estado); } catch (err) { firma = null; } if (this.tiraRival && firma !== null && firma === this.firmaRival) return; this.firmaRival = firma;
     if (this.tiraRival) {

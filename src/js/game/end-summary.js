@@ -1281,6 +1281,21 @@ var mt = {
       arena: e => `ARENA ${e}`,
       market: e => `TIENDA: ${e}`,
       objetosDeTipo: e => `${e} objetos de tipo`,
+      grupos: {
+        bayas: e => `${e} bayas`,
+        equipables: e => `${e} equipables`,
+        tipo: e => `${e} objetos de tipo`,
+        exclusivos: e => `${e} objetos exclusivos`,
+        hierbas: e => `${e} hierbas`,
+        semillas: e => `${e} semillas`,
+        gemas: e => `${e} gemas`,
+        consumibles: e => `${e} consumibles`,
+        seguros: e => `${e} seguros`,
+        evolutivos: e => `${e} objetos evolutivos`,
+        megas: e => `${e} megapiedras`,
+        cristalesZ: e => `${e} cristales Z`,
+        especiales: e => `Dinamax y Teracristalización`
+      },
       safari: e => `SAFARI: ${e}`,
       especiesNuevas: e => `${e} ESPECIES NUEVAS`,
       intermedias: `EVOLUCIONES INTERMEDIAS`,
@@ -1502,6 +1517,21 @@ var mt = {
       arena: e => `${e} ARENA`,
       market: e => `SHOP: ${e}`,
       objetosDeTipo: e => `${e} type items`,
+      grupos: {
+        bayas: e => `${e} berries`,
+        equipables: e => `${e} held items`,
+        tipo: e => `${e} type items`,
+        exclusivos: e => `${e} exclusive items`,
+        hierbas: e => `${e} herbs`,
+        semillas: e => `${e} seeds`,
+        gemas: e => `${e} gems`,
+        consumibles: e => `${e} consumables`,
+        seguros: e => `${e} policies`,
+        evolutivos: e => `${e} evolution items`,
+        megas: e => `${e} Mega Stones`,
+        cristalesZ: e => `${e} Z-Crystals`,
+        especiales: e => `Dynamax and Terastal`
+      },
       safari: e => `SAFARI: ${e}`,
       especiesNuevas: e => `${e} NEW SPECIES`,
       intermedias: `MIDDLE EVOLUTIONS`,
@@ -1786,11 +1816,23 @@ function zt(e) {
 }
 var Bt = e => ee(e) ? h(e) : e;
 
+function prGrupoTienda(e) {
+  let t = e.efecto?.k ?? ``;
+  return e.clase === `baya` ? `bayas` : e.clase === `evolucion` ? `evolutivos` : e.clase === `consumible` ? t.startsWith(`hierba`) ? `hierbas` : t.startsWith(`semilla`) ? `semillas` : t === `gema` ? `gemas` : `consumibles` : e.clase === `cristal` ? t.startsWith(`z`) ? `cristalesZ` : `seguros` : t === `mega` ? `megas` : t === `tipo` ? `tipo` : t === `dinamax` || t.startsWith(`tera`) ? `especiales` : e.efecto?.especies ? `exclusivos` : `equipables`
+}
+
 function Vt(e) {
-  let t = c.filter(t => t.desde === e),
-    n = t.filter(e => e.clase === `equipable` && e.efecto.k === `tipo`),
-    r = t.filter(e => !n.includes(e)).map(f);
-  return n.length > 0 ? [...r, V().lecturas.objetosDeTipo(n.length)] : r
+  let t = c.filter(t => t.desde === e && t.clase !== `pocion`),
+    n = V().lecturas.grupos,
+    r = new Map;
+  for (let e of t) {
+    let t = prGrupoTienda(e);
+    r.has(t) || r.set(t, []), r.get(t).push(e)
+  }
+  return Object.keys(n).filter(e => r.has(e)).map(e => {
+    let t = r.get(e);
+    return t.length === 1 ? f(t[0]) : n[e](t.length)
+  })
 }
 
 function Ht(e, t = Bt, n = !0) {

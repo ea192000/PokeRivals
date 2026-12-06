@@ -791,7 +791,7 @@ function Ci(e, t = `nada`) {
     }, i, r),
     o = t,
     s = e => {
-      o = e, a.dataset.estado = e, n.textContent = Si[e], r.hidden = e !== `error`
+      o = e, a.dataset.estado = e, n.textContent = Si[e], r.hidden = e !== `error`, e === `guardado` ? window.__PR_MENSAJE?.mostrar(a) : window.__PR_MENSAJE?.quitar(a)
     };
   return s(t), {
     el: a,
@@ -2825,6 +2825,7 @@ var L = y({
       listoPara: e => `LISTO PARA ${e}`,
       equiparBaya: `EQUIPAR BAYA`,
       equiparObjeto: `EQUIPAR OBJETO`,
+      equiparCorto: `EQUIPAR`,
       huecoLibreMarca: `HUECO LIBRE`,
       movimientoNuevo: `ATAQUE NUEVO`,
       movimientosNuevos: `ATAQUES NUETÚ`,
@@ -2901,6 +2902,7 @@ var L = y({
       listoPara: e => `READY FOR ${e}`,
       equiparBaya: `EQUIP BERRY`,
       equiparObjeto: `EQUIP ITEM`,
+      equiparCorto: `EQUIP`,
       huecoLibreMarca: `EMPTY SLOT`,
       movimientoNuevo: `NEW MOVE`,
       movimientosNuevos: `NEW MOVES`,
@@ -5451,12 +5453,15 @@ function Hu(e) {
 
 function Uu(e, t) {
   for (let n of t) {
-    if (n.clase === `evolucion` || n.clase === `pocion` || Yt(n.objeto)?.efecto.k === `mega` || Yt(n.objeto)?.efecto.especies) continue;
-    let t = e.find(e => n.clase === `baya` ? !e.conBaya : !e.conEquipable);
+    let ef = Yt(n.objeto)?.efecto;
+    // Megas / species held items / exclusive Z crystals: not a generic "equip anyone" tip
+    if (n.clase === `evolucion` || n.clase === `pocion` || ef?.k === `mega` || ef?.especies || ef?.k === `zExclusivo`) continue;
+    let esUnico = n.clase === `baya` || n.clase === `consumible` || n.clase === `cristal`,
+      t = e.find(e => esUnico ? !e.conBaya : !e.conEquipable);
     if (t) return {
       k: `equipar`,
       hueco: t.hueco,
-      cual: n.clase,
+      cual: esUnico ? `baya` : n.clase,
       objeto: n.objeto,
       nombre: t.nombre,
       objetoNombre: n.nombre
@@ -5595,9 +5600,25 @@ function prNombres(e) {
 }
 
 function prSirveDeEquipo(e) {
-  if (e.clase === `evolucion` || e.clase === `pocion` || e.clase === `baya`) return !1;
+  if (e.clase === `evolucion` || e.clase === `pocion` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal`) return !1;
   let t = Yt(e.objeto);
   return !(t?.efecto.k === `mega` || t?.efecto.especies)
+}
+
+function prSirveDeBaya(e) {
+  if (!(e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal`)) return !1;
+  // Exclusive Z crystals only fit their species (same idea as Light Ball / mega stones)
+  return Yt(e.objeto)?.efecto?.k !== `zExclusivo`
+}
+
+// Exclusive Z crystal ↔ team member (by species key or dex)
+function prEncajaZEx(efecto, m) {
+  if (!efecto || efecto.k !== `zExclusivo` || !m) return !1;
+  if (efecto.especie) {
+    let k = (m.key || ``).split(`#`)[0];
+    if (k === efecto.especie) return !0
+  }
+  return efecto.dex != null && m.dex === efecto.dex
 }
 
 function prConsejosHub(e) {
@@ -5606,7 +5627,7 @@ function prConsejosHub(e) {
     n = document.documentElement.lang === `en`,
     r = Lu(e),
     i = r !== null && r.equipo >= r.listo,
-    a = e.inventario.find(e => e.clase === `baya`),
+    a = e.inventario.find(prSirveDeBaya),
     o = e.inventario.find(prSirveDeEquipo),
     s = [],
     c = [],
@@ -6868,7 +6889,10 @@ function hf(e, t) {
 function gf(e, t, n) {
   let r = e.ctx.historia;
   if (!r) return;
-  let i = r.inventario().filter(e => Yt(e.objeto)?.clase === n).map(e => ({
+  let i = r.inventario().filter(e => {
+      let o = Yt(e.objeto);
+      return n === `baya` ? o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal` : o?.clase === n
+    }).map(e => ({
       ...e
     })),
     vacio = e.equipo().miembros.map((s, r) => {
@@ -6885,6 +6909,23 @@ function gf(e, t, n) {
         continue
       }
       let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && (o.efecto.especies ? o.efecto.especies.includes(e.delHueco(r)?.dex) : e.delHueco(r)?.dex === o.efecto.base));
+      s >= 0 && a.cantidad > 0 && (puesto[s] = a.objeto, a.cantidad--)
+    }
+    let l = hf(vacio.map((e, t) => e && puesto[t] == null), resto),
+      c = puesto[t] ?? l[t];
+    return c == null ? void 0 : Yt(c)
+  }
+  // Berry / consumable slot: exclusive Z crystals only suggested for their species (like megas above)
+  if (n === `baya`) {
+    let puesto = vacio.map(() => null),
+      resto = [];
+    for (let a of i) {
+      let o = Yt(a.objeto);
+      if (o?.efecto?.k !== `zExclusivo`) {
+        resto.push(a);
+        continue
+      }
+      let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && prEncajaZEx(o.efecto, e.delHueco(r)));
       s >= 0 && a.cantidad > 0 && (puesto[s] = a.objeto, a.cantidad--)
     }
     let l = hf(vacio.map((e, t) => e && puesto[t] == null), resto),
@@ -7745,18 +7786,19 @@ var Gp = y({
       titulo: (e, t) => `${e} DE ${t}`,
       regla: `Lo lleva en este equipo: en otros equipos puede llevar otro.`,
       equipables: `EQUIPABLES`,
-      bayas: `BAYAS`,
+      bayas: `CONSUMIBLES`,
       enInventario: `EN TU INVENTARIO`,
       noTenes: e => `No tienes ${e}: se compran en la TIENDA.`,
       pluralEquipables: `equipables`,
-      pluralBayas: `bayas`,
+      pluralBayas: `consumibles`,
       enOtros: `EN OTROS POKÉMON · SE LO QUITAS Y SE LO PONES`,
       lleva: e => `LO LLEVA ${e}`,
       noLleva: `Sin equipable. No se consume: puede cambiarse en cualquier momento.`,
-      noLlevaBaya: `Sin baya. Se activa sola en el combate y se consume.`,
+      noLlevaBaya: `Sin consumible. Se activa solo en el combate y se consume.`,
       mirando: `MIRANDO`,
       loLleva: `LO LLEVA`,
       bayaGasta: `Si se consume en un combate, el hueco queda libre. Puedes comprar más en la TIENDA.`,
+      cristalGasta: `Se agota al activar el Movimiento Z y vuelve al terminar el combate.`,
       noSeGasta: `No se consume.`,
       quitar: `QUITAR`,
       eligiendo: `ELIGIENDO`
@@ -7835,18 +7877,19 @@ var Gp = y({
       titulo: (e, t) => `${e} OF ${t}`,
       regla: `Carried on this team: other teams can carry a different one.`,
       equipables: `HELD ITEMS`,
-      bayas: `BERRIES`,
+      bayas: `CONSUMABLES`,
       enInventario: `IN YOUR BAG`,
       noTenes: e => `You have no ${e}: buy them at the SHOP.`,
       pluralEquipables: `held items`,
-      pluralBayas: `berries`,
+      pluralBayas: `consumables`,
       enOtros: `ON OTHER POKÉMON · TAKE IT OFF AND PUT IT ON`,
       lleva: e => `CARRIED BY ${e}`,
       noLleva: `No held item equipped. It isn't consumed: it can be swapped at any time.`,
-      noLlevaBaya: `No berry equipped. It activates on its own in battle and is consumed.`,
+      noLlevaBaya: `No consumable equipped. It activates on its own in battle and is consumed.`,
       mirando: `VIEWING`,
       loLleva: `HOLDS`,
       bayaGasta: `If it's consumed in a battle, the slot stays empty. You can buy more at the SHOP.`,
+      cristalGasta: `Exhausted when the Z-Move activates; it returns after the battle.`,
       noSeGasta: `Not consumed.`,
       quitar: `REMOVE`,
       eligiendo: `CHOOSING`
@@ -9303,7 +9346,7 @@ var Eh = class {
     "self-destruct": [`You explode in a 115 radius around you: it hits everyone, flying ones too. You faint afterwards.`, `Last resort: low on HP and with the foe on top of you.`],
     "explosion": [`A huge explosion in a 150 radius around you: it hits everyone, flying ones too. You faint afterwards.`, `Last resort: low on HP and with several foes close by.`],
     "thief": [`You hit and, if you hold no item, you take the foe's for this battle.`, `When the foe holds an item and you don't.`],
-    "covet": [`You hit and, if you hold no berry, you take the foe's.`, `When the foe holds a berry and you don't.`],
+    "covet": [`You hit and, if you hold no consumable, you take the foe's.`, `When the foe holds a consumable and you don't.`],
     "transform": [`You transform into the opponent in front of you: you copy its form, moves, stats (except HP), types and ability. It lasts until you return to your Poké Ball.`, `On entry, if you don't have an ability that transforms you: against a strong opponent, fight it with its own weapons.`],
     "reflect-type": [`You copy the type of the rival in front of you. Only your types change. It lasts until you return to your Poké Ball.`, `When its type beats you.`],
     "boomburst": [`You attack with a sound wave in a 110 radius around you. If you are hit while you charge it, it is cut off.`, `When you are surrounded.`],
@@ -9457,7 +9500,7 @@ var Eh = class {
     "low-kick": [`A sweep along the ground in a wide fan. 30% chance to stun. It doesn't hit anyone who is flying or jumping.`, `Use it against the rival approaching from the side: it makes it easier to land.`],
     astonish: [`A smoke scare that rushes onto the rival with almost no wind-up. 30% chance to stun. 2 charges.`, `An early, short, quick hit: use it to interrupt what the rival is preparing.`],
     pursuit: [`A basic advance (reach 22). Deals double damage to whoever turns their back on you.`, `Against one fleeing: if it turns to run, it hurts double.`],
-    "bug-bite": [`A short-wind-up bug bite that hits the nearest rival. If you hold no berry, you take the foe's.`, `An early bug hit up close; also good for snatching their berry.`],
+    "bug-bite": [`A short-wind-up bug bite that hits the nearest rival. If you hold no consumable, you take the foe's.`, `An early bug hit up close; also good for snatching their consumable.`],
     "metal-claw": [`A steel claw swipe with almost no wind-up; 10% chance to raise your Attack.`, `A close-range Steel hit. Sometimes it raises your Attack.`],
     pound: [`A short palm strike, almost no wind-up. 2 charges.`, `A basic close-range hit: use it up close to keep stacking damage.`],
     stomp: [`A short jump that lands with the foot; the shockwave runs along the ground. 30% chance to stun.`, `To cut off what the one on top of you is charging.`],
@@ -9564,7 +9607,7 @@ var Eh = class {
     "vacuum-wave": [`An air punch that comes out without warning and flies fast with speed 900, with a short reach.`, `To cut off the rival's charge or finish: it can't be seen coming.`],
     hex: [`A narrow ghost wave that sweeps in a straight line in front of you and deals double damage to whoever has a negative status.`, `Inflict a status first, then use this to cash in on it.`],
     "mud-shot": [`A straight mud ball that always leaves the target's speed at 75% for 3 s.`, `Use it if the rival is running away, or to get away from whoever chases you.`],
-    incinerate: [`You throw a wide fire burst: it's very easy to land. If the foe holds a berry, it burns away.`, `A sure Fire shot; also strips the berry so it can't save them.`],
+    incinerate: [`You throw a wide fire burst: it's very easy to land. If the foe holds a consumable, it burns away.`, `A sure Fire shot; also strips the consumable so it can't save them.`],
     "mystical-fire": [`A straight magic flame that always lowers the Special Attack of whoever it hits.`, `Use it against rivals at range: each one chips their damage.`],
     "poison-sting": [`You fire an extremely fast sting. It has a 30% chance to poison.`, `It's not about the damage: it's for poisoning.`],
     "air-slash": [`Five blades in a fan; 30% chance to stun 0.35 s.`, `Up close it lands fully. From afar, a third. The fan makes it easier to land.`],
@@ -10014,7 +10057,7 @@ function $h(e, t, n, r, i, a) {
 var W = y({
     tusRecursos: `Tus recursos`,
     objetos: `Objetos`,
-    cabecera: `CONSUMIBLES`,
+    cabecera: `USO ÚNICO`,
     cuantosCaramelos: `Cuántos caramelos`,
     aQuienBrillar: `A quién volver shiny`,
     nombres: {
@@ -10037,6 +10080,14 @@ var W = y({
         titulo: `BAYAS`,
         nota: `Una por Pokémon. Se activa sola en el combate y se consume.`
       },
+      consumible: {
+        titulo: `CONSUMIBLES`,
+        nota: `Hierbas, semillas y gemas: una por Pokémon. Se activan solas en combate y se consumen.`
+      },
+      cristal: {
+        titulo: `ÚNICOS`,
+        nota: `Cristales Z y seguros. Uno por Pokémon: se activan una vez por combate.`
+      },
       equipable: {
         titulo: `EQUIPABLES`,
         nota: `Uno por Pokémon. No se consume: puede cambiarse en cualquier momento.`
@@ -10051,7 +10102,7 @@ var W = y({
       },
       mega: {
         titulo: `EXCLUSIVOS`,
-        nota: `Objetos especiales: se equipan en el lugar del equipable. Las megapiedras mega evolucionan la primera vez que entra al campo. La Banda Dinamax dinamaxiza 45 s. El Teralito Astral y el Orbe Terastal potencian un tipo.`
+        nota: `Objetos exclusivos de cada Pokémon. Solo puede haber 1 de cada uno en el equipo.`
       }
     },
     bloqueado: `Todavía no se vende: gana la medalla que lo abre.`,
@@ -10095,6 +10146,9 @@ var W = y({
     confirmar: {
       proximo: e => `El siguiente cuesta ${e} de oro.`,
       bayas: `Las bayas se consumen al activarse. `,
+      cristales: `Los cristales Z se agotan al activar el Movimiento Z y vuelven al terminar el combate. `,
+      seguros: `Se activa una vez por combate y no se gasta. `,
+      consumibles: `Hierbas, semillas y gemas se consumen al activarse. `,
       comprasQue: (e, t) => `¿Compras ${e} por ${t} de oro?`,
       vendesQue: (e, t) => `¿Vendes ${e} por ${t} de oro?`,
       teQuedan: e => `Te quedan ${e} de oro.`,
@@ -10114,7 +10168,7 @@ var W = y({
   }, {
     tusRecursos: `Your resources`,
     objetos: `Items`,
-    cabecera: `CONSUMABLES`,
+    cabecera: `SINGLE USE`,
     cuantosCaramelos: `How many candies`,
     aQuienBrillar: `Who to make shiny`,
     nombres: {
@@ -10137,6 +10191,14 @@ var W = y({
         titulo: `BERRIES`,
         nota: `One per Pokémon. It activates on its own in battle and is consumed.`
       },
+      consumible: {
+        titulo: `CONSUMABLES`,
+        nota: `Herbs, seeds and gems: one per Pokémon. They activate on their own in battle and are consumed.`
+      },
+      cristal: {
+        titulo: `UNIQUES`,
+        nota: `Z-Crystals and policies. One per Pokémon: they activate once per battle.`
+      },
       equipable: {
         titulo: `HELD ITEMS`,
         nota: `One per Pokémon. It isn't consumed: it can be swapped at any time.`
@@ -10151,7 +10213,7 @@ var W = y({
       },
       mega: {
         titulo: `EXCLUSIVE`,
-        nota: `Special items, held in the item slot. Mega Stones Mega Evolve the first time it enters the field. The Dynamax Band Dynamaxes for 45 s. The Astral Tera Shard and the Tera Orb power up one type.`
+        nota: `Exclusive items for each Pokémon. Only 1 of each can be on the team.`
       }
     },
     bloqueado: `Not sold yet: earn the badge that unlocks it.`,
@@ -10195,6 +10257,9 @@ var W = y({
     confirmar: {
       proximo: e => `The next one costs ${e} gold.`,
       bayas: `Berries are consumed when they activate. `,
+      cristales: `Z-Crystals are exhausted when the Z-Move activates and return after the battle. `,
+      seguros: `Activates once per battle and is not used up. `,
+      consumibles: `Herbs, seeds and gems are consumed when they activate. `,
       comprasQue: (e, t) => `Buy ${e} for ${t} gold?`,
       vendesQue: (e, t) => `Sell ${e} for ${t} gold?`,
       teQuedan: e => `You'll have ${e} gold left.`,
@@ -10228,6 +10293,17 @@ var W = y({
       aslac: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Velocidad durante ${t} s. Se consume.`,
       resiste: e => `Recibe la mitad del daño del primer golpe súper eficaz de tipo ${e}. Se consume.`,
       resisteNormal: `Recibe la mitad del daño del primer golpe de tipo NORMAL. Se consume.`,
+      zTipo: (e, t) => `Movimiento Z: ${t}. Potencia un ataque de tipo ${e} una vez por combate.`,
+      zExclusivo: (e, t, n) => `Movimiento Z: ${n}. Solo para ${e} al usar ${t}. Una vez por combate.`,
+      hierbaMental: `Cura cualquier estado que anule sus ataques la primera vez que lo recibe. Se consume.`,
+      hierbaBlanca: `La primera vez que le bajan una estadística, borra esa bajada. Se consume.`,
+      hierbaPoder: `Si carga un ataque con aviso largo, lo suelta al instante. Se consume.`,
+      hierbaEspejo: `Cuando el rival sube una estadística, copia esa subida. Se consume.`,
+      semillaElectro: (e, t) => `Con Campo Eléctrico activo, sube ${etq(e)} la Defensa durante ${t} s. Se consume.`,
+      semillaHierba: (e, t) => `Con Campo de Hierba activo, sube ${etq(e)} la Defensa durante ${t} s. Se consume.`,
+      semillaNiebla: (e, t) => `Con Campo de Niebla activo, sube ${etq(e)} la Defensa Especial durante ${t} s. Se consume.`,
+      semillaPsique: (e, t) => `Con Campo Psíquico activo, sube ${etq(e)} la Defensa Especial durante ${t} s. Se consume.`,
+      gema: (e, t, a) => `Aumenta un ${eg(t)} el daño${eg(t)===eg(a)?`, el alcance y el radio`:` y un ${eg(a)} el alcance y el radio`} del primer ataque de tipo ${e} que usa en el combate. Se consume.`,
       mineral: e => `Si todavía puede evolucionar, aumenta un ${eg(e)} la Defensa y la Defensa Especial por cada evolución que le falta.`,
       cintaFuerte: e => `Aumenta un ${eg(e)} el daño de sus ataques físicos.`,
       gafas: e => `Aumenta un ${eg(e)} el daño de sus ataques especiales.`,
@@ -10243,7 +10319,9 @@ var W = y({
       periscopio: e => `Suma un ${eg(e)} a la probabilidad de crítico de los golpes que ya pueden ser críticos.`,
       lupa: e => `Aumenta un ${eg(e)} el alcance y el radio de sus ataques.`,
       cascabel: e => `Recupera el ${eg(e)} del daño que hace con sus golpes de contacto.`,
+      botas: `Las trampas que ponen los Pokémon en el suelo y las de las arenas no le afectan.`,
       seguro: (e, t) => `Al recibir un golpe súper eficaz, sube ${etq(e)} el Ataque y el Ataque Especial durante ${t} s. Una vez por combate.`,
+      seguroFallo: (e, t) => `Si un ataque falla, sube ${etq(e)} la Velocidad durante ${t} s. Una vez por combate.`,
       panuelo: e => `Si tiene un solo ataque, aumenta un ${eg(e)} la Velocidad y le da una esquiva más.`,
       cintaEleccion: e => `Si tiene un solo ataque, aumenta un ${eg(e)} su daño físico y le da una carga más a ese ataque.`,
       gafasEleccion: e => `Si tiene un solo ataque, aumenta un ${eg(e)} su daño especial y le da una carga más a ese ataque.`,
@@ -10271,6 +10349,17 @@ var W = y({
       aslac: (e, t) => `At a quarter HP or less, raises Speed by ${etqEn(e)} for ${t} s. Consumed.`,
       resiste: e => `Takes half damage from the first super-effective ${e} hit. Consumed.`,
       resisteNormal: `Takes half damage from the first NORMAL hit. Consumed.`,
+      zTipo: (e, t) => `Z-Move: ${t}. Powers up a ${e}-type move once per battle.`,
+      zExclusivo: (e, t, n) => `Z-Move: ${n}. Only for ${e} when using ${t}. Once per battle.`,
+      hierbaMental: `Cures any status that disables its moves the first time it receives it. Consumed.`,
+      hierbaBlanca: `The first time one of its stats is lowered, clears that drop. Consumed.`,
+      hierbaPoder: `If it charges a move with a long wind-up, releases it instantly. Consumed.`,
+      hierbaEspejo: `When the rival raises a stat, it copies that raise. Consumed.`,
+      semillaElectro: (e, t) => `In Electric Terrain, raises Defense by ${etqEn(e)} for ${t} s. Consumed.`,
+      semillaHierba: (e, t) => `In Grassy Terrain, raises Defense by ${etqEn(e)} for ${t} s. Consumed.`,
+      semillaNiebla: (e, t) => `In Misty Terrain, raises Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
+      semillaPsique: (e, t) => `In Psychic Terrain, raises Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
+      gema: (e, t, a) => tg(t) === tg(a) ? `Raises the damage, reach and radius of the first ${e}-type move it uses in battle by ${tg(t)}. Consumed.` : `Raises the damage of the first ${e}-type move it uses in battle by ${tg(t)}, and its reach and radius by ${tg(a)}. Consumed.`,
       mineral: e => `If it can still evolve, raises Defense and Sp. Def by ${tg(e)} for each evolution it has left.`,
       cintaFuerte: e => `Raises the damage of its physical moves by ${tg(e)}.`,
       gafas: e => `Raises the damage of its special moves by ${tg(e)}.`,
@@ -10286,7 +10375,9 @@ var W = y({
       periscopio: e => `Adds ${tg(e)} to the critical chance of hits that can already be critical.`,
       lupa: e => `Raises the reach and radius of its moves by ${tg(e)}.`,
       cascabel: e => `Recovers ${tg(e)} of the damage its contact hits deal.`,
+      botas: `Traps set on the ground by Pokémon and arena hazards do not affect it.`,
       seguro: (e, t) => `When hit by a super-effective move, raises Attack and Sp. Atk by ${etqEn(e)} for ${t} s. Once per battle.`,
+      seguroFallo: (e, t) => `If a move fails, raises Speed by ${etqEn(e)} for ${t} s. Once per battle.`,
       panuelo: e => `If it has a single move, raises its Speed by ${tg(e)} and gives it one more dodge.`,
       cintaEleccion: e => `If it has a single move, raises its physical damage by ${tg(e)} and gives that move one more charge.`,
       gafasEleccion: e => `If it has a single move, raises its special damage by ${tg(e)} and gives that move one more charge.`,
@@ -10391,8 +10482,12 @@ function pg(e) {
       return n.lupa(.15);
     case `cascabel`:
       return n.cascabel(Dr.cascabel);
+    case `botas`:
+      return n.botas;
     case `seguro`:
       return n.seguro(Dr.seguro.etapas, Dr.seguro.segundos);
+    case `seguroFallo`:
+      return n.seguroFallo(Dr.seguroFallo.etapas, Dr.seguroFallo.segundos);
     case `panuelo`:
       return n.panuelo(Dr.eleccion - 1);
     case `cintaEleccion`:
@@ -10427,6 +10522,32 @@ function pg(e) {
       let h = window.__PR_PASIVAS?.habilidadDeMega?.(t.mega);
       return n.mega(t.nombreMega, h?.nombre, h?.que)
     }
+    case `zTipo`: {
+      let en = document.documentElement.lang === `en`;
+      return n.zTipo(mr(t.tipo), en ? t.zEn : t.zEs)
+    }
+    case `zExclusivo`: {
+      let en = document.documentElement.lang === `en`;
+      return n.zExclusivo(en ? t.quienEn : t.quienEs, en ? t.ataqueEn : t.ataqueEs, en ? t.zEn : t.zEs)
+    }
+    case `hierbaMental`:
+      return n.hierbaMental;
+    case `hierbaBlanca`:
+      return n.hierbaBlanca;
+    case `hierbaPoder`:
+      return n.hierbaPoder;
+    case `hierbaEspejo`:
+      return n.hierbaEspejo;
+    case `semillaElectro`:
+      return n.semillaElectro(Dr.semilla.etapas, Dr.semilla.segundos);
+    case `semillaHierba`:
+      return n.semillaHierba(Dr.semilla.etapas, Dr.semilla.segundos);
+    case `semillaNiebla`:
+      return n.semillaNiebla(Dr.semilla.etapas, Dr.semilla.segundos);
+    case `semillaPsique`:
+      return n.semillaPsique(Dr.semilla.etapas, Dr.semilla.segundos);
+    case `gema`:
+      return n.gema(mr(t.tipo), Dr.gema - 1, Dr.gemaMedida - 1);
   }
 }
 var mg = e => ({
@@ -10438,7 +10559,7 @@ var mg = e => ({
       return W().secciones[e].nota
     }
   }),
-  hg = [mg(`baya`), mg(`equipable`), mg(`evolucion`), mg(`pocion`), mg(`mega`)],
+  hg = [mg(`baya`), mg(`consumible`), mg(`cristal`), mg(`equipable`), mg(`evolucion`), mg(`pocion`), mg(`mega`)],
   G = () => Gp().objetos,
   gg = (e, t) => t === `equipable` ? e.equipable : e.baya;
 
@@ -10452,14 +10573,18 @@ function _g(e) {
     hueco: a
   } = t, c = gg(r, i), l = rm(`detalle-objeto`), u = t => l.ver(yg(e, a, i, t ?? c ?? null, t !== null && t !== c, c));
   u(null);
-  let d = e => n.inventario().filter(t => Yt(t.objeto)?.clase === e).reduce((e, t) => e + t.cantidad, 0),
+  let cabeEnPestana = o => i === `equipable` ? o?.clase === `equipable` : o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal`,
+    d = e => n.inventario().filter(t => {
+      let o = Yt(t.objeto);
+      return e === `baya` ? o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal` : o?.clase === e
+    }).reduce((e, t) => e + t.cantidad, 0),
     PF = window.__PR_FILTROS,
     listaObj, pintarLista = () => {
       let ok = id => {
           let o = Yt(id);
           return !PF?.coincideObj || !!(o && PF.coincideObj(e)(an(o), pg(o)))
         },
-        o = n.inventario().filter(e => Yt(e.objeto)?.clase === i && e.cantidad > 0 && ok(e.objeto)),
+        o = n.inventario().filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto)),
         s = n.coleccion().filter(e => e.slot !== r.slot && gg(e, i) !== void 0 && ok(gg(e, i))),
         q = PF?.queryObj?.(e) || ``,
         hijos = [];
@@ -10528,11 +10653,12 @@ function yg(e, t, n, r, i, a) {
       tecla: `X`,
       clase: `quitar-objeto`
     });
+  let pie = n === `equipable` || o && (o.efecto?.k === `seguro` || o.efecto?.k === `seguroFallo`) ? G().noSeGasta : o && o.clase === `cristal` ? G().cristalGasta : G().bayaGasta;
   return o ? [k(`span`, {
     class: `ti`
   }, i ? G().mirando : G().loLleva), k(`h3`, {}, fg(o.id, 2), an(o)), k(`p`, {}, pg(o)), k(`p`, {
     class: `gris`
-  }, n === `baya` ? G().bayaGasta : G().noSeGasta), i ? null : s] : [k(`p`, {
+  }, pie), i ? null : s] : [k(`p`, {
     class: `gris`
   }, n === `equipable` ? G().noLleva : G().noLlevaBaya)]
 }
@@ -11287,10 +11413,10 @@ function S_(e, t) {
 function C_(e, t, n) {
   return k(`div`, {
     class: `tj-objs`
-  }, w_(e, t, `equipable`, n.equipable), w_(e, t, `baya`, n.baya))
+  }, w_(e, t, `equipable`, n.equipable, n.baya == null), w_(e, t, `baya`, n.baya, n.equipable == null))
 }
 
-function w_(e, t, n, r) {
+function w_(e, t, n, r, iOtroVacio) {
   let i = {
       k: `objeto`,
       hueco: t,
@@ -11302,7 +11428,7 @@ function w_(e, t, n, r) {
     c = s?.k === `objeto` && s.cual === n,
     l = !o && !s && !a ? gf(e, t, n) : void 0,
     u = o ?? l,
-    d = l ? Zu(n) : o ? an(o) : z().clase[n] ?? ``,
+    d = l ? iOtroVacio ? L().guia.equiparCorto : Zu(n) : o ? an(o) : z().clase[n] ?? ``,
     f = k(`button`, {
       class: `ob${o?``:` libre`}${l?` poner`:``}${a?` marcado`:``}${c?` destino`:``}`,
       type: `button`,
@@ -12262,11 +12388,13 @@ var nv = {
     buscarEtiqueta: `buscar en el atlas`,
     soloMirar: [`ATAQUES Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
     aprenden: `LO APRENDEN`,
+    estadoZ: `EFECTOS`,
     nivel: e => `Nv. ${e}`,
     sinNivel: `—`,
     habilidadTag: `HABILIDAD`,
     gigamaxTag: `GIGAMAX`,
     dinamaxTag: `DINAMAX`,
+    zTag: `Z`,
     tipo: `TIPO`
   },
   principal: {
@@ -12460,11 +12588,13 @@ var K = y(nv, {
       buscarEtiqueta: `search the atlas`,
       soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
       aprenden: `LEARNED BY`,
+      estadoZ: `EFFECTS`,
       nivel: e => `Lv. ${e}`,
       sinNivel: `—`,
       habilidadTag: `ABILITY`,
       gigamaxTag: `GIGANTAMAX`,
       dinamaxTag: `DYNAMAX`,
+      zTag: `Z`,
       tipo: `TYPE`
     },
     principal: {
@@ -12491,11 +12621,11 @@ var K = y(nv, {
     },
     safari: {
       titulo: `Safari`,
-      frase: `Tiradas con boletos para conseguir Pokémon nuevos de las zonas que ya abriste, con las chances a la vista. Los repetidos te dan oro.`
+      frase: `Tiradas con boletos para conseguir Pokémon nuevos de las zonas que ya abriste, con las chances a la vista. Los repetidos te dan oro y suben de nivel al tuyo si está más bajo.`
     },
     market: {
       titulo: `Tienda`,
-      frase: `Bayas que curan o sacan un estado una vez por combate, objetos para equipar a cada Pokémon y cosméticos que no tocan el balance, con monedas del juego.`
+      frase: `Bayas y consumibles para el combate, objetos para equipar a cada Pokémon y cosméticos que no tocan el balance, con monedas del juego.`
     },
     misiones: {
       titulo: `Misiones`,
@@ -12513,11 +12643,11 @@ var K = y(nv, {
     },
     safari: {
       titulo: `Safari`,
-      frase: `Ticket rolls to get new Pokémon from the zones you've already opened, with the odds in plain sight. Duplicates give you gold.`
+      frase: `Ticket rolls to get new Pokémon from the zones you've already opened, with the odds in plain sight. Duplicates give you gold and level yours up if it is lower.`
     },
     market: {
       titulo: `Shop`,
-      frase: `Berries that heal or clear a status once per battle, items to equip on each Pokémon and cosmetics that don't touch the balance, bought with in-game coins.`
+      frase: `Berries and consumables for battle, items to equip on each Pokémon and cosmetics that don't touch the balance, bought with in-game coins.`
     },
     misiones: {
       titulo: `Missions`,
@@ -13161,9 +13291,12 @@ function Xv(e, t, n = {}) {
     }),
     o = k(`section`, {
       class: `tu-equipo${n.conMovimientos?` con-movimientos`:``}`,
-      "data-forma": `/12 /12`,
       "aria-label": K().tuEquipo.etiqueta
-    }, r, i, a),
+    }, k(`span`, {
+      class: `fondo-tu-equipo`,
+      "data-forma": `/12 /12`,
+      "aria-hidden": `true`
+    }), r, i, a),
     s = e,
     c = null,
     l = !1,
@@ -14414,7 +14547,7 @@ function sb(e, t, n) {
         clase: e.cual
       } : t.inventario.find(e => e.clase === `baya` ? !r.conBaya : e.clase === `equipable` && !r.conEquipable);
       return !i || i.clase === `evolucion` ? null : {
-        texto: Zu(i.clase),
+        texto: !r.conBaya && !r.conEquipable ? L().guia.equiparCorto : !r.conBaya ? L().guia.equiparBaya : L().guia.equiparObjeto,
         principal: n,
         foco: {
           k: `objeto`,
@@ -14438,7 +14571,7 @@ function cb(e, t, n) {
   if (t.enRun) return r;
   let i = e.nivel,
     a = i !== null && i.equipo >= i.listo,
-    o = t.inventario.find(e => e.clase === `baya`),
+    o = t.inventario.find(prSirveDeBaya),
     s = t.inventario.find(prSirveDeEquipo);
   for (let c of t.titulares) {
     if (c.hueco >= n || r[c.hueco]) continue;
@@ -15447,10 +15580,10 @@ var J = y({
       intermediaDesdeTexto: `Con la 2.ª medalla también aparecen evoluciones intermedias, al azar.`,
       nivelTitulo: e => `ENTRAN A NV ${e}`,
       nivelTexto: `El Pokémon que obtienes entra a la mitad de tu nivel máximo: súbelo con caramelos para llevarlo a tu nivel máximo.`,
-      repetido: e => `Cada repetido te da ${e} de oro.`,
+      repetido: e => `Cada repetido te da ${e} de oro. Si el tuyo está más bajo, sube a ese nivel.`,
       marca: {
         shinyNuevo: `¡SHINY NUEVO!`,
-        tuyoBrilla: `¡EL TUYO BRILLA!`,
+        tuyoBrilla: `¡AHORA BRILLA!`,
         oro: e => `+${e} ORO`,
         intermediaNueva: `¡INTERMEDIA NUEVA!`,
         nuevo: `¡NUEVO!`
@@ -15459,7 +15592,8 @@ var J = y({
         salioShiny: `¡SALIÓ UN SHINY! BRILLA PARA SIEMPRE. `,
         salieronShiny: e => `¡SALIERON ${e} SHINY! BRILLAN PARA SIEMPRE. `,
         nuevos: e => `¡${e} ${e===1?`POKÉMON NUEVO`:`POKÉMON NUEVOS`} EN TU COLECCIÓN!`,
-        todosRepetidos: e => `TODOS REPETIDOS: +${e} ORO.`
+        todosRepetidos: e => `TODOS REPETIDOS: +${e} ORO.`,
+        subieron: (e, t) => `TODOS REPETIDOS: +${e} ORO. ${t === 1 ? `UNO SUBIÓ` : `${t} SUBIERON`} DE NIVEL.`
       }
     }
   }, {
@@ -15543,10 +15677,10 @@ var J = y({
       intermediaDesdeTexto: `From the 2nd badge, intermediate evolutions show up too, at random.`,
       nivelTitulo: e => `ENTER AT LV ${e}`,
       nivelTexto: `The Pokémon you get enters at half your maximum level: raise it with candies to bring it to your maximum level.`,
-      repetido: e => `Each duplicate gives you ${e} gold.`,
+      repetido: e => `Each duplicate gives you ${e} gold. If yours is lower, it rises to that level.`,
       marca: {
         shinyNuevo: `NEW SHINY!`,
-        tuyoBrilla: `YOURS SHINES!`,
+        tuyoBrilla: `NOW IT SHINES!`,
         oro: e => `+${e} GOLD`,
         intermediaNueva: `NEW INTERMEDIATE!`,
         nuevo: `NEW!`
@@ -15555,7 +15689,8 @@ var J = y({
         salioShiny: `A SHINY CAME OUT! IT SHINES FOREVER. `,
         salieronShiny: e => `${e} SHINIES CAME OUT! THEY SHINE FOREVER. `,
         nuevos: e => `${e} NEW POKÉMON IN YOUR COLLECTION!`,
-        todosRepetidos: e => `ALL DUPLICATES: +${e} GOLD.`
+        todosRepetidos: e => `ALL DUPLICATES: +${e} GOLD.`,
+        subieron: (e, t) => `ALL DUPLICATES: +${e} GOLD. ${t === 1 ? `ONE ROSE` : `${t} ROSE`} IN LEVEL.`
       }
     }
   }),
@@ -16218,7 +16353,7 @@ var vx = {
       go(this.el, e.key, t) && e.preventDefault()
     }
     avisar(e, t = `falta`) {
-      this.linea.className = `linea-historia ${t}`, this.linea.textContent = e
+      this.linea.className = `linea-historia ${t}`, this.linea.textContent = e, window.__PR_MENSAJE?.mostrar(this.linea)
     }
     async reclamar(e) {
       let t = await this.o.historia.pedir({
@@ -16647,8 +16782,9 @@ function tS(e) {
     r = e.filter(e => !e.repetido).length,
     i = n === 0 ? `` : n === 1 ? t.salioShiny : t.salieronShiny(n);
   if (r > 0) return `${i}${t.nuevos(r)}`;
-  let a = e.reduce((e, t) => e + (eS(t) ? t.oro : 0), 0);
-  return i.trim() || t.todosRepetidos(a)
+  let a = e.reduce((e, t) => e + (eS(t) ? t.oro : 0), 0),
+    o = e.filter(e => typeof e.desde === `number`).length;
+  return i.trim() || (o > 0 ? t.subieron(a, o) : t.todosRepetidos(a))
 }
 
 function nS(e, t) {
@@ -16743,7 +16879,7 @@ var cS = e => new Promise(t => setTimeout(t, e)),
       go(this.el, e.key, t) && e.preventDefault()
     }
     avisar(e, t = `falta`) {
-      this.linea.className = `linea-historia ${t}`, this.linea.textContent = e
+      this.linea.className = `linea-historia ${t}`, this.linea.textContent = e, window.__PR_MENSAJE?.mostrar(this.linea)
     }
     async tirar(e) {
       if (this.tirando || this.abriendo) return;
@@ -16837,8 +16973,8 @@ var cS = e => new Promise(t => setTimeout(t, e)),
         }, t ? jp(t, `frente`, oS, n) : null, k(`span`, {
           class: `nom`
         }, t ? this.o.nombre(t).toUpperCase() : `#${e.dex}`), k(`span`, {
-          class: `nv`
-        }, `${w().nv} ${e.nivel}`), k(`span`, {
+          class: `nv${typeof e.desde === `number` ? ` subio` : ``}`
+        }, typeof e.desde === `number` ? `${w().nv} ${e.desde}→${e.nivel}` : `${w().nv} ${e.nivel}`), k(`span`, {
           class: `marca`
         }, eS(e) ? _(`oro`, e.oro, {
           delta: !0,
@@ -16908,6 +17044,14 @@ var pS = {
     paso: .1,
     tope: 1.5
   },
+  consumible: {
+    paso: .1,
+    tope: 1.5
+  },
+  cristal: {
+    paso: .1,
+    tope: 1.5
+  },
   equipable: {
     paso: .25,
     tope: 2
@@ -16923,11 +17067,11 @@ var pS = {
 };
 
 function mS(e, t) {
-  let n = pS[e.clase];
+  let n = e.efecto?.k === `seguro` || e.efecto?.k === `seguroFallo` ? pS.equipable : pS[e.clase];
   return Math.round(e.precio * Math.min(n.tope, 1 + n.paso * Math.max(0, t)) / 5) * 5
 }
 var hS = (e, t) => e.desde === 0 || dt(t, e.desde - 1),
-  gS = [`baya`, `equipable`, `evolucion`, `mega`];
+  gS = [`baya`, `consumible`, `cristal`, `equipable`, `mega`, `evolucion`];
 
 function _S(e, t) {
   let n = gS.length,
@@ -16936,7 +17080,7 @@ function _S(e, t) {
 }
 
 function vS(e) {
-  return e.efecto.k === `resiste` || e.efecto.k === `tipo` ? e.efecto.tipo : null
+  return e.efecto.k === `resiste` || e.efecto.k === `tipo` || e.efecto.k === `zTipo` || e.efecto.k === `gema` ? e.efecto.tipo : null
 }
 
 function yS(e) {
@@ -17095,7 +17239,7 @@ var FS = class e {
         cantidad: 1,
         abierto: hS(e, t?.progreso?.medallas ?? 0),
         // Shop only: "tiene" = in the inventory + equipped on a Pokémon; "libres" = only the unequipped ones (the ones that can be sold)
-        tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` ? this.o.coleccion().filter(t => (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
+        tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal` ? this.o.coleccion().filter(t => (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
         libres: t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0,
         // what can be sold: the unequipped ones minus what any team (not just the active one) still needs
         vendibles: window.__PR_VENTA?.vendibles(e.id) ?? t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0
@@ -17153,18 +17297,23 @@ var FS = class e {
       let e = this.estado()?.progreso;
       this.recursos.replaceChildren(_(`caramelos`, e?.caramelos ?? 0), _(`oro`, e?.oro ?? 0), _(`boletos`, e?.boletos ?? 0));
       let t = document.activeElement?.dataset.foco;
-      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), ...window.__PR_PARCHE ? [this.carta(this.ofertaDe(PRP))] : [], this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)));
-      let n = Zt.filter(e => (e.efecto.k === `mega` || e.efecto.especies || e.efecto.k === `dinamax` || e.efecto.k === `teraNatural` || e.efecto.k === `teraAstral` ? `mega` : e.clase) === this.pestana),
-        r = hg.find(e => e.clase === this.pestana)?.nota ?? ``;
-      this.grilla.replaceChildren(k(`p`, {
-        class: `nota`
-      }, r), k(`div`, {
+      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), ...window.__PR_PARCHE ? [this.carta(this.ofertaDe(PRP))] : [], this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
+      let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
+      this.pestana === `cristal` && n.sort((e, t) => (e.id === 156 ? 160.5 : e.id) - (t.id === 156 ? 160.5 : t.id));
+      this.grilla.replaceChildren(k(`div`, {
         class: `cartas-market`
       }, ...n.filter(e => !vS(e)).map(e => this.carta(this.oferta(e)))), k(`div`, {
         class: `compactas-market`
       }, ...n.filter(e => vS(e)).map(e => this.carta(this.oferta(e))))), this.pintarFicha(), this.el.isConnected && E(this.el), t && this.el.querySelector(`[data-foco="${CSS.escape(t)}"]`)?.focus({
         preventScroll: !0
       })
+    }
+    ayudaDeSeccion() {
+      let e = tv(hg.find(e => e.clase === this.pestana)?.nota ?? ``, {
+        lado: `abajo`,
+        alinear: `der`
+      });
+      return e.querySelector(`.signo-ayuda`)?.setAttribute(`data-foco`, `ayuda-seccion`), e
     }
     botonDePestana(e, t) {
       let n = hg.find(t => t.clase === e)?.titulo ?? e,
@@ -17180,6 +17329,9 @@ var FS = class e {
     }
     elegirPestana(e) {
       e !== this.pestana && (this.pestana = e, this.pintar())
+    }
+    pestanaDe(e) {
+      return e.efecto.k === `mega` || e.efecto.especies || e.efecto.k === `dinamax` || e.efecto.k === `teraNatural` || e.efecto.k === `teraAstral` ? `mega` : e.clase
     }
     carta(e) {
       let t = (ny(e.o?.desde ?? 0) ?? (e.o?.desde > 8 ? W().carta.liga : ``)),
@@ -17352,7 +17504,8 @@ var FS = class e {
           title: an(t)
         }, cg(t, 2), k(`b`, {}, `×${e.cantidad}`));
         return n.addEventListener(`click`, () => {
-          this.ver(t.id), this.enfocar()
+          let p = this.pestanaDe(t);
+          gS.includes(p) && p !== this.pestana ? (this.pestana = p, this.viendo = t.id, this.pintar()) : this.ver(t.id), this.enfocar()
         }), [n]
       }))
     }
@@ -17377,7 +17530,7 @@ var FS = class e {
           c.cerrar(), this.comprar(e, n)
         }),
         o = e.o ? CS(e.o, n) : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
-        s = `${e.o?.clase===`baya`?i.bayas:``}${i.proximo(o)}`,
+        s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${i.proximo(o)}`,
         c = Ec(this.el, {
           titulo: W().ficha.verbos.comprar,
           clase: `cuadro-compra`,
@@ -17463,7 +17616,7 @@ var FS = class e {
       }
     }
     decir(e, t) {
-      this.linea.textContent = e, this.linea.classList.toggle(`falta`, t)
+      this.linea.textContent = e, this.linea.classList.toggle(`falta`, t), window.__PR_MENSAJE?.mostrar(this.linea)
     }
   },
   IS = .22;
@@ -23940,13 +24093,31 @@ function prAtlasItems(e, t) {
       cargas: 0,
       aprenden: []
     });
+  // Z-Moves: one card per Z crystal (z-moves.js). Type ones are informative; exclusives list the species.
+  let Z = window.__PR_Z;
+  if (Z?.fichas)
+    for (let f of Z.fichas()) n.push({
+      kind: `z`,
+      id: f.id,
+      nombre: f.nombre,
+      tipo: f.tipo,
+      clase: ``,
+      que: f.que,
+      cuando: f.cuando,
+      poder: -4,
+      aviso: 0,
+      espera: 0,
+      cargas: 0,
+      estado: f.estado || [],
+      aprenden: f.aprenden || []
+    });
   return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, St() === `en` ? `en` : `es`)), n
 }
 
 function prAtlasFila(e, t, n) {
   let r = e.kind !== `mov`,
-    g = e.kind === `gmax` || e.kind === `dmax`,
-    tag = e.kind === `gmax` ? K().atlas.gigamaxTag : e.kind === `dmax` ? K().atlas.dinamaxTag : K().atlas.habilidadTag,
+    g = e.kind === `gmax` || e.kind === `dmax` || e.kind === `z`,
+    tag = e.kind === `gmax` ? K().atlas.gigamaxTag : e.kind === `dmax` ? K().atlas.dinamaxTag : e.kind === `z` ? K().atlas.zTag : K().atlas.habilidadTag,
     i = r ? null : Uh({
       ctx: {
         manifest: t.manifest
@@ -23990,7 +24161,7 @@ function prAtlasDetalle(e, t) {
         manifest: t.manifest
       }
     }, e.id),
-    esp = e.kind === `gmax` || e.kind === `dmax`,
+    esp = e.kind === `gmax` || e.kind === `dmax` || e.kind === `z`,
     o = i && !esp ? null : esp ? [{
       l: n.tipo,
       v: mr(e.tipo)
@@ -24010,11 +24181,14 @@ function prAtlasDetalle(e, t) {
       l: r.cargas,
       v: String(a.cargas)
     }],
+    tagEsp = e.kind === `gmax` ? n.gigamaxTag : e.kind === `dmax` ? n.dinamaxTag : e.kind === `z` ? n.zTag : n.habilidadTag,
+    sinAprenden = e.kind === `dmax` || (e.kind === `z` && !(e.aprenden && e.aprenden.length)),
+    conEstado = e.kind === `z` && e.estado && e.estado.length > 0,
     s = [k(`div`, {
       class: `cab-dex`
     }, k(`span`, {
       class: `nro`
-    }, i ? e.kind === `gmax` ? n.gigamaxTag : e.kind === `dmax` ? n.dinamaxTag : n.habilidadTag : e.clase && um[e.clase] ? um[e.clase] : ``), k(`h3`, {}, e.nombre)), o ? k(`div`, {
+    }, i ? tagEsp : e.clase && um[e.clase] ? um[e.clase] : ``), k(`h3`, {}, e.nombre)), o ? k(`div`, {
       class: `atlas-stats`
     }, ...o.map(e => k(`div`, {
       class: `atlas-stat`
@@ -24026,7 +24200,19 @@ function prAtlasDetalle(e, t) {
       class: `cmp-txt`
     }, e.que) : null, e.cuando ? k(`p`, {
       class: `cmp-txt gris`
-    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, e.kind === `dmax` ? null : k(`div`, {
+    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, conEstado ? k(`div`, {
+      class: `seccion-dex seccion-z-estado` + (sinAprenden ? ` sola` : ``)
+    }, k(`span`, {
+      class: `etiqueta`
+    }, n.estadoZ), k(`div`, {
+      class: `aprenden-atlas`
+    }, ...e.estado.map(fila => k(`div`, {
+      class: `aprende-fila`
+    }, k(`span`, {
+      class: `nom`
+    }, fila.ataque), k(`span`, {
+      class: `ef`
+    }, fila.efecto))))) : null, sinAprenden ? null : k(`div`, {
       class: `seccion-dex seccion-aprenden`
     }, k(`span`, {
       class: `etiqueta`
@@ -24072,7 +24258,7 @@ function prAtlasPantalla(e) {
     }),
     u = () => {
       let n = r.find(e => `${e.kind}:${e.id}` === o);
-      l.replaceChildren(...prAtlasDetalle(n, e)), (n?.kind === `mov` || n?.kind === `gmax` || n?.kind === `dmax`) && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l)
+      l.replaceChildren(...prAtlasDetalle(n, e)), (n?.kind === `mov` || n?.kind === `gmax` || n?.kind === `dmax` || n?.kind === `z`) && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l)
     },
     d = t => {
       if (t !== o) {
@@ -24086,7 +24272,7 @@ function prAtlasPantalla(e) {
         if (i === `habilidad`) {
           if (e.kind !== `hab`) return !1
         } else if (i === `especial`) {
-          if (e.kind !== `gmax` && e.kind !== `dmax`) return !1
+          if (e.kind !== `gmax` && e.kind !== `dmax` && e.kind !== `z`) return !1
         } else if (i && e.kind !== `mov`) return !1;
         else if (i && e.tipo !== i) return !1;
         return Zp(a, e.nombre, e.id) || prAtlasBuscaAprendiz(a, e, ctx)

@@ -170,6 +170,14 @@ var W = class {
     }
     pinchar(e) {
       let t = e.pos;
+      if (e.objetos?.lleva?.(`botas`)) {
+        this.avisar(`inmune`, {
+          en: t,
+          a: e,
+          dano: 0
+        });
+        return
+      }
       if (!I(this.ctx.matriz, e.tipos)) {
         this.avisar(`inmune`, {
           en: t,

@@ -84,8 +84,8 @@
     },
     {
      "id": "bug-bite",
-     "que": "Una mordida de bicho de aviso corto que alcanza al rival más cercano. Si no llevas baya, te quedas con la del rival.",
-     "cuando": "Golpe temprano de bicho de cerca; también sirve para quitarle la baya."
+     "que": "Una mordida de bicho de aviso corto que alcanza al rival más cercano. Si no llevas consumible, te quedas con el del rival.",
+     "cuando": "Golpe temprano de bicho de cerca; también sirve para quitarle el consumible."
     },
     {
      "id": "metal-claw",
@@ -279,8 +279,8 @@
     },
     {
      "id": "covet",
-     "que": "Golpeas y, si no llevas baya, te quedas con la del rival.",
-     "cuando": "Cuando el rival lleva baya y tú no."
+     "que": "Golpeas y, si no llevas consumible, te quedas con el del rival.",
+     "cuando": "Cuando el rival lleva consumible y tú no."
     },
     {
      "id": "splash",
@@ -981,8 +981,8 @@
     },
     {
      "id": "incinerate",
-     "que": "Lanzas una ráfaga de fuego ancha: es muy fácil acertar. Si el rival lleva baya, se quema y se pierde.",
-     "cuando": "Disparo de Fuego seguro; además le saca la baya para que no se salve con ella."
+     "que": "Lanzas una ráfaga de fuego ancha: es muy fácil acertar. Si el rival lleva consumible, se quema y se pierde.",
+     "cuando": "Disparo de Fuego seguro; además le saca el consumible para que no se salve con él."
     },
     {
      "id": "mystical-fire",

@@ -3,6 +3,7 @@ import { $ as rivales, gt as reglasDe, ht as nuevoId, S as cambiarEtapa, yt as e
 import { t as texturas } from "/js/game/textures.js";
 import { u as indicadorPropio } from "/js/game/indicator-shapes.js";
 import { rarely, sacrificio } from "/js/effects/instant-kill.js";
+import { ponerZonaCura } from "/js/attacks/healing-wish.js";
 
 // Memento: the user charges for a moment and faints; all the rivals on the field lose 2 stages of Attack and of Special Attack.
 // It never fails, and it is not stopped by anything (not even Damp, which only stops explosions).
@@ -45,6 +46,12 @@ class Legado {
     this.onda();
     emitir(this.ctx, { tipo: `fase`, quien: c, movimiento: this.move.id, proceso: this.id, nombre: `suelta`, t: this.t, en: c.pos });
     this.soltar();
+    // Z crystal (Memento): also leave Healing Wish's heal zone on the floor.
+    // Same tick on both PCs — a dynamic import would land the zone later on each machine.
+    if (c.__zLegado) {
+      c.__zLegado = !1;
+      ponerZonaCura(this.ctx, c);
+    }
     if (c.isAlive) c.takeStatusDamage(c.hp, undefined, true);
   }
   brillo() {

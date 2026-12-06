@@ -786,13 +786,23 @@ function prEnSuelo(a) {
   return !(window.__PR_CLIMA?.enSuelo && !window.__PR_CLIMA.enSuelo(a))
 }
 // Hielo: volador, levitador y Metal Liviano no resbalan. Con Gravedad, volador y levitador sí.
+// Botas Gruesas tampoco resbalan.
 function prResbala(a) {
+  if (prLlevaBotas(a)) return !1;
   return window.__PR_CLIMA?.resbala ? window.__PR_CLIMA.resbala(a) : !0
 }
-// Telarañas del bosque: no frenan a quien no pisa (volador, levitador) ni al tipo Bicho.
+function prLlevaBotas(a) {
+  return !!a?.objetos?.lleva?.(`botas`)
+}
+// Grietas del hielo: el volador pasa por encima (volantesSobreHoyos). Las botas también.
+// El vacío del nido sigue tragándolos.
+function prSobreHoyos(a, extra) {
+  return !!(extra || a.porArriba || (a.mapa?.volantesSobreHoyos && prLlevaBotas(a)))
+}
+// Telarañas del bosque: no frenan a quien no pisa (volador, levitador), al tipo Bicho ni a las botas.
 function prFactorTelaraña(a, r) {
   if (!(a.mapa.obstaculos.length > 0)) return r;
-  if (a.mapa.id === `bosque` && ((a.tipos || []).includes(`bug`) || !prEnSuelo(a))) return r;
+  if (a.mapa.id === `bosque` && ((a.tipos || []).includes(`bug`) || !prEnSuelo(a) || prLlevaBotas(a))) return r;
   return r * f(a.mapa, a.pos)
 }
 
@@ -1881,7 +1891,7 @@ var Yn = {
     }
     moverMidiendo(e, t) {
       let n = y(this.mapa, this.pos, e, x.bodyRadius, {
-          sobreHoyos: this.jumping || this.porArriba
+          sobreHoyos: prSobreHoyos(this, this.jumping)
         }),
         r = Math.hypot(e.x - this.x, e.z - this.z),
         i = Math.hypot(n.x - this.x, n.z - this.z);
@@ -1957,7 +1967,9 @@ var Yn = {
       let cinta = t && !this.jumping && (!((this.mapa.id === `faro` || this.mapa.id === `tierra`) && !prEnSuelo(this)));
       this.pisarCinta(cinta, e);
       // remolinos: solo el que camina en el suelo (volador o levitando no; con Gravedad sí, como en el resto del piso)
+      // Desierto: las arenas movedizas no atrapan a quien lleva botas
       let a = t && !this.jumping && !(window.__PR_CLIMA?.enSuelo && !window.__PR_CLIMA.enSuelo(this));
+      if (prLlevaBotas(this) && this.mapa.id === `movedizas`) a = !1;
       this.pisarRemolino(a, e)
     }
     pisarRemolino(e, t) {
@@ -1975,7 +1987,7 @@ var Yn = {
       if (this.fainted || this.retired || this.estado === `subsuelo`) return;
       // Rock, Ground and Steel types are not pushed by the map's wind
       if (this.tipos.some(t => t === `rock` || t === `ground` || t === `steel`)) return;
-      let t = Jn(this.mapa, Kn(this.mapa), this.pos, x.bodyRadius, e, this.jumping || this.porArriba || this.estado === `aire`);
+      let t = Jn(this.mapa, Kn(this.mapa), this.pos, x.bodyRadius, e, prSobreHoyos(this, this.jumping || this.estado === `aire`));
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
     // Sandstorm wind (clima.js empujeArena): same movement as the map's wind, toward where the caster's side faces
@@ -1987,7 +1999,7 @@ var Yn = {
         x: this.x + v.x * e,
         z: this.z + v.z * e
       }, x.bodyRadius, {
-        sobreHoyos: this.jumping || this.porArriba || this.estado === `aire` || this.mapa.abismo === !0
+        sobreHoyos: prSobreHoyos(this, this.jumping || this.estado === `aire` || this.mapa.abismo === !0)
       });
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
@@ -2104,7 +2116,7 @@ var Yn = {
       return !this.isBusy && this.recursos.alcanza(e) && !this.menores.estaAnulado(e.id) && !this.menores.enamorado && (e.familia !== `curacion` || this.curasQueQuedan > 0)
     }
     spend(e) {
-      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, tieneFamiliaCd(e, `carga`)), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e)
+      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, tieneFamiliaCd(e, `carga`)), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e), window.__PR_Z?.alLanzar?.(this, e, this.__zCast?.ctx)
     }
     connectMomentum(e) {
       return this.momentum.conectar(e)
@@ -2162,6 +2174,7 @@ var Yn = {
     endJump() {
       if (this.jumping = !1, !this.porArriba) {
         if (ue(this.mapa, this.pos)) this.caeAlAbismo = !0;
+        else if (this.mapa.volantesSobreHoyos && prLlevaBotas(this)) return;
         else if (this.mapa.obstaculos.length > 0 && !pe(this.mapa, this.pos, x.bodyRadius)) {
           let e = be(this.mapa, this.pos, x.bodyRadius);
           this.x = e.x, this.z = e.z
@@ -2190,7 +2203,7 @@ var Yn = {
           x: this.x + (this.x - t.x) / s * o.empuje,
           z: this.z + (this.z - t.z) / s * o.empuje
         }, x.bodyRadius, {
-          sobreHoyos: this.porArriba
+          sobreHoyos: prSobreHoyos(this, !1)
         });
       this.x = c.x, this.z = c.z;
       // Steadfast: their cast was interrupted. Each hit's normal knockback does not count.
@@ -2771,6 +2784,12 @@ var Y = {
       segundos: 8
     },
     resiste: .5,
+    gema: 1.5,
+    gemaMedida: 1.5,
+    semilla: {
+      etapas: 1,
+      segundos: 8
+    },
     mineral: 1.5,
     cinta: 1.1,
     restos: {
@@ -2788,6 +2807,10 @@ var Y = {
     periscopio: .15,
     cascabel: .1,
     seguro: {
+      etapas: 2,
+      segundos: 10
+    },
+    seguroFallo: {
       etapas: 2,
       segundos: 10
     },
@@ -2809,6 +2832,7 @@ var Y = {
     vidasferaSeq = 0;
     vidasferaAbiertos = new Map;
     seguroGastado = !1;
+    seguroFalloGastado = !1;
     sinDano = 0;
     vidaVista = -1;
     restosAcumulado = 0;
@@ -2891,23 +2915,36 @@ function ni(e, t, n) {
 }
 var ri = new Set([`melee`, `picado`, `emerger`]);
 
-function ii(e, t) {
+function ii(ctx, e, t) {
   let n = e.objetos;
-  if (!n?.equipable) return 1;
+  if (!n) return 1;
   // Magic Room: no item bonus (also exclusives / Choice items that read the effect directly)
   if (prIgnoraObjetos()) return 1;
   let r = Y,
-    PX = n.equipable.efecto;
-  // Exclusives: only on their species (Thick Club, Light Ball)
-  if (PX.especies) return PX.especies.includes(e.data?.dex) && (PX.k === `hueso` && t.clase === `fisico` || PX.k === `bolaLuminosa` && (t.clase === `fisico` || t.clase === `especial`)) ? r.exclusivo : 1;
-  // Choice: the bonus only with a single attack
-  if (PX.k === `cintaEleccion`) return t.clase === `fisico` && e.moves?.length === 1 ? r.eleccion : 1;
-  if (PX.k === `gafasEleccion`) return t.clase === `especial` && e.moves?.length === 1 ? r.eleccion : 1;
-  if (n.lleva(`cintaFuerte`)) return t.clase === `fisico` ? r.cinta : 1;
-  if (n.lleva(`gafas`)) return t.clase === `especial` ? r.cinta : 1;
-  if (n.lleva(`vidasfera`)) return r.vidasfera.factor;
-  let i = n.lleva(`tipo`);
-  return i && i.tipo === t.tipo ? r.tipo : 1
+    f = 1,
+    PX = n.equipable?.efecto;
+  if (PX) {
+    // Exclusives: only on their species (Thick Club, Light Ball)
+    if (PX.especies) f = PX.especies.includes(e.data?.dex) && (PX.k === `hueso` && t.clase === `fisico` || PX.k === `bolaLuminosa` && (t.clase === `fisico` || t.clase === `especial`)) ? r.exclusivo : 1;
+    // Choice: the bonus only with a single attack
+    else if (PX.k === `cintaEleccion`) f = t.clase === `fisico` && e.moves?.length === 1 ? r.eleccion : 1;
+    else if (PX.k === `gafasEleccion`) f = t.clase === `especial` && e.moves?.length === 1 ? r.eleccion : 1;
+    else if (n.lleva(`cintaFuerte`)) f = t.clase === `fisico` ? r.cinta : 1;
+    else if (n.lleva(`gafas`)) f = t.clase === `especial` ? r.cinta : 1;
+    else if (n.lleva(`vidasfera`)) f = r.vidasfera.factor;
+    else {
+      let i = n.lleva(`tipo`);
+      f = i && i.tipo === t.tipo ? r.tipo : 1
+    }
+  }
+  // Type gem (berry slot): first matching-type damaging move hits harder, then consumes
+  let g = n.bayaSinGastar(`gema`);
+  if (g && g.tipo === t.tipo && (t.poder > 0 || (t.danoFijo ?? 0) > 0) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(ctx, e)) {
+    f *= r.gema, li(ctx, e, n)
+  }
+  // Z crystal: damage × (Z power / base), once per cast (prepared in battle-scene before cast)
+  f *= window.__PR_Z?.factorDano?.(e, t) ?? 1;
+  return f
 }
 
 function pasosEvo(e, t) {
@@ -3007,6 +3044,7 @@ function li(e, t, n) {
     objeto: n.baya?.id ?? 0
   })
 }
+typeof window < `u` && (window.__PR_GASTAR_BAYA = li);
 var X = {
     duracion: 8,
     levanta: .3,
@@ -3079,7 +3117,7 @@ function prAvisoEtapa(e, t, n, r) {
     cambio: r
   })
 }
-typeof window < `u` && (window.__PR_QUITAR_PANTALLAS = prQuitarPantallas, window.__PR_ETAPA = Ji, window.__PR_AVISO_ETAPA = prAvisoEtapa, window.__PR_ESTADO = {
+typeof window < `u` && (window.__PR_QUITAR_PANTALLAS = prQuitarPantallas, window.__PR_ETAPA = Ji, window.__PR_TRAS_ETAPA = prTrasEtapa, window.__PR_AVISO_ETAPA = prAvisoEtapa, window.__PR_ESTADO = {
   quemar: Ri,
   envenenar: Bi,
   paralizar: Ki,
@@ -3178,6 +3216,23 @@ function wi(e) {
   }
 }
 
+function prSeguroDe(actor, k) {
+  if (!actor?.objetos || window.__PR_CLIMA?.ignoraObjetos?.()) return;
+  let b = actor.objetos.baya;
+  if (!b || actor.objetos.bayaGastada || b.efecto?.k !== k) return;
+  return b
+}
+
+function prSeguroFallo(e, actor) {
+  let seg = prSeguroDe(actor, `seguroFallo`);
+  if (!seg || actor.objetos.seguroFalloGastado) return;
+  actor.objetos.seguroFalloGastado = !0, V(e, {
+    tipo: `objeto`,
+    a: actor,
+    objeto: seg.id
+  }), Ji(e, actor, `velocidad`, Y.seguroFallo.etapas, Y.seguroFallo.segundos)
+}
+
 function Ti(e, t, n, r, i = t.pos) {
   if (n) n.__golpeador = t;
   try {
@@ -3196,16 +3251,19 @@ function Ti(e, t, n, r, i = t.pos) {
     if (!a || `defender` in a) return a;
     // Hustle: 1 point of self-blindness on its physical attacks. Instant-kill attacks with No Guard (sinFallo) and the
     // class of an active Lock-On / Mind Reader (fijadoDe) do not miss because of blindness.
-    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && !r.sinFallo && !t.menores.fijadoDe(r.clase) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) return V(e, {
-      tipo: `cartel`,
-      a: t,
-      cual: `falla`
-    }), {
-      defender: n,
-      dano: 0,
-      efectividad: 1,
-      fallo: !0
-    };
+    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && !r.sinFallo && !t.menores.fijadoDe(r.clase) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) {
+      prSeguroFallo(e, t);
+      return V(e, {
+        tipo: `cartel`,
+        a: t,
+        cual: `falla`
+      }), {
+        defender: n,
+        dano: 0,
+        efectividad: 1,
+        fallo: !0
+      };
+    }
     // Passives that absorb the attack (Dry Skin): it does not hit and, if it heals, pasivas-combate.js shows it
     // May bring a boost for the absorber (Lightning Rod, Motor Drive): { stat, etapas }
     let PRab;
@@ -3239,12 +3297,14 @@ function Ti(e, t, n, r, i = t.pos) {
     let s = ki(e, t, n, r, o.r.dano, i);
     // Shield Dust: what the hit brings as extras (statuses, freezing, stat drops) does not land on it in this frame
     s > 0 && window.__PR_PASIVAS_COMBATE?.alRecibirGolpe?.(e, t, n, r);
-    // Weakness Policy: the first super effective hit raises Attack and Sp. Atk. Once per battle
-    if (s > 0 && o.r.efectividad > 1 && n.isAlive && n.objetos?.lleva(`seguro`) && !n.objetos.seguroGastado) {
+    // Weakness Policy: the first super effective hit raises Attack and Sp. Atk. Once per battle.
+    // It sits in the consumable slot.
+    let seg = prSeguroDe(n, `seguro`);
+    if (s > 0 && o.r.efectividad > 1 && n.isAlive && seg && !n.objetos.seguroGastado) {
       n.objetos.seguroGastado = !0, V(e, {
         tipo: `objeto`,
         a: n,
-        objeto: n.objetos.equipable?.id ?? 0
+        objeto: seg.id
       });
       for (let st of [`ataque`, `ataqueEspecial`]) Ji(e, n, st, Y.seguro.etapas, Y.seguro.segundos)
     }
@@ -3355,7 +3415,7 @@ function Di(e, t, n, r, i) {
         nivel: n.nivel
       },
       matriz: e.matriz,
-      factor: (r.factor ?? 1) * i * o.factor * t.momentumDamageFactor(r.moveId) * ii(t, r) * s * factorClima(e, r, t) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
+      factor: (r.factor ?? 1) * i * o.factor * t.momentumDamageFactor(r.moveId) * ii(e, t, r) * s * factorClima(e, r, t) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
       defensaContra: r.defensaContra
     }),
     l = c.efectividad > 0 ? oi(e, t, n, r, c.efectividad) : 1;
@@ -3723,16 +3783,57 @@ function qi(e, t, n) {
   }), PRtras(e, t, `confusion`)), t.isConfused)
 }
 
-function Ji(e, t, n, r, i) {
-  if (!t.isAlive || K(t) || window.__PR_PASIVAS_COMBATE?.bloqueaCambioStat?.(e, t, n, r) || r < 0 && window.__PR_PASIVAS_COMBATE?.bloqueaBajada?.(e, t, n)) return 0;
-  let a = t.changeStat(n, r, i);
-  // Defiant / Competitive: react to the drop that was actually applied
-  return a < 0 && window.__PR_PASIVAS_COMBATE?.alBajarStat?.(e, t, n), a !== 0 && V(e, {
+// White Herb: clears drops for a short burst (Shell Smash / Close Combat do 2 drops)
+var PR_BLANCA_VENTANA = .55;
+
+function prHierbaBlanca(e, t) {
+  let n = t.objetos;
+  if (!n || window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, t)) return;
+  if (!(n.__blancaVentana > 0) && !n.bayaSinGastar(`hierbaBlanca`)) return;
+  let r = !1;
+  for (let [i, a] of [...t.stages]) a.etapas < 0 && (t.stages.delete(i), r = !0);
+  r && (n.__blancaVentana > 0 || (n.__blancaVentana = PR_BLANCA_VENTANA), t.drawBars())
+}
+
+function prHierbaEspejo(e, t, n, r, i) {
+  if (!(r > 0)) return;
+  let sim = e.__sim,
+    actores = Array.isArray(e.actors) ? e.actors : Array.isArray(sim?.actors) ? sim.actors : null;
+  if (!actores) return;
+  let a = e.ladoDe?.(t) ?? sim?.ladoDeActor?.get?.(t);
+  for (let o of actores) {
+    if (o === t || !o.isAlive || !o.objetos) continue;
+    let ladoO = e.ladoDe?.(o) ?? sim?.ladoDeActor?.get?.(o);
+    if (a !== void 0 && ladoO === a) continue;
+    let s = o.objetos;
+    if (!s.__espejoActiva && !s.bayaSinGastar(`hierbaEspejo`)) continue;
+    if (window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, o)) continue;
+    // Stay active for the rest of this boost burst (Calm Mind = 2 stats), then bayas consumes
+    s.__espejoActiva || (s.__espejoActiva = !0);
+    // Ceiling 6 so copies of Belly Drum / Anger Point are not capped at +4
+    let c = o.changeStat(n, r, i, 6);
+    c !== 0 && V(e, {
+      tipo: `etapa`,
+      a: o,
+      stat: n,
+      cambio: c
+    })
+  }
+}
+
+// After a stage change that already ran (berries, Belly Drum, Anger Point): herbs + event
+function prTrasEtapa(e, t, n, a, i) {
+  return a < 0 && (window.__PR_PASIVAS_COMBATE?.alBajarStat?.(e, t, n), prHierbaBlanca(e, t)), a > 0 && prHierbaEspejo(e, t, n, a, i), a !== 0 && V(e, {
     tipo: `etapa`,
     a: t,
     stat: n,
     cambio: a
   }), a
+}
+
+function Ji(e, t, n, r, i, o) {
+  if (!t.isAlive || K(t) || window.__PR_PASIVAS_COMBATE?.bloqueaCambioStat?.(e, t, n, r) || r < 0 && window.__PR_PASIVAS_COMBATE?.bloqueaBajada?.(e, t, n)) return 0;
+  return prTrasEtapa(e, t, n, t.changeStat(n, r, i, o), i)
 }
 
 function Yi(e, t, n, r = ct.fraccion, o) {

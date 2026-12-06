@@ -198,12 +198,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Rumia",
    "en": "Cud Chew",
    "que": {
-    "es": "La primera vez que comes tu baya no se gasta. La segunda, sí.",
-    "en": "The first time you eat your berry it is not used up. The second time, it is."
+    "es": "La primera vez que gastas tu consumible no se gasta. La segunda, sí.",
+    "en": "The first time you use your consumable it is not used up. The second time, it is."
    },
    "cuando": {
-    "es": "Elígela si llevas una baya que quieres usar dos veces.",
-    "en": "Pick it if you hold a berry you want to use twice."
+    "es": "Elígela si llevas un consumible que quieres usar dos veces.",
+    "en": "Pick it if you hold a consumable you want to use twice."
    }
   },
   "curious-medicine": {
@@ -486,12 +486,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cosecha",
    "en": "Harvest",
    "que": {
-    "es": "Unos segundos después de comer tu baya, a veces vuelve.",
-    "en": "A few seconds after you eat your berry, it sometimes comes back."
+    "es": "A los 4 s de gastar lo que llevas, tiene un 50% de probabilidad de volver.",
+    "en": "4 s after you use up what you hold, it has a 50% chance to come back."
    },
    "cuando": {
-    "es": "Elígela si llevas una baya que quieres recuperar.",
-    "en": "Pick it if you hold a berry you want to get back."
+    "es": "Elígela si llevas algo que quieres recuperar.",
+    "en": "Pick it if you hold something you want to get back."
    }
   },
   "healer": {
@@ -942,8 +942,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Despiste",
    "en": "Oblivious",
    "que": {
-    "es": "No olvidas ataques, no te los copian y no te roban la baya ni el objeto.",
-    "en": "You don't forget moves, they can't be copied, and your berry and item can't be stolen."
+    "es": "No olvidas ataques, no te los copian y no te pueden robar ningún objeto.",
+    "en": "You don't forget moves, they can't be copied, and nothing you hold can be stolen."
    },
    "cuando": {
     "es": "No se entera de lo que ocurre: utilízalo cuando te enfrentes a rivales que se aprovechen de lo que tienes.",
@@ -1014,12 +1014,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Recogida",
    "en": "Pickup",
    "que": {
-    "es": "Si entras sin baya y el rival tiene una, te la quedas.",
-    "en": "If you come in without a berry and the foe has one, you keep it."
+    "es": "Si entras sin consumible y el rival tiene uno, te lo quedas.",
+    "en": "If you come in without a consumable and the foe has one, you keep it."
    },
    "cuando": {
-    "es": "Elígela si no llevas baya.",
-    "en": "Pick it if you hold no berry."
+    "es": "Elígela si no llevas consumible.",
+    "en": "Pick it if you hold no consumable."
    }
   },
   "pixilate": {
@@ -1506,8 +1506,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Viscosidad",
    "en": "Sticky Hold",
    "que": {
-    "es": "No te pueden quitar el objeto ni la baya.",
-    "en": "Your item and your berry cannot be taken."
+    "es": "No te pueden quitar ningún objeto.",
+    "en": "Nothing you hold can be taken."
    },
    "cuando": {
     "es": "Elígela si llevas algo que no quieres perder.",
@@ -1686,24 +1686,24 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Liviano",
    "en": "Unburden",
    "que": {
-    "es": "Al gastar tu baya o si te la quitan, te mueves un 50% más rápido hasta salir.",
-    "en": "When you use up your berry or it is taken, you move 50% faster until you leave."
+    "es": "Al gastar tu consumible o si te lo quitan, te mueves un 50% más rápido hasta salir.",
+    "en": "When you use up your consumable or it is taken, you move 50% faster until you leave."
    },
    "cuando": {
-    "es": "Elígela si llevas una baya que se usa pronto.",
-    "en": "Pick it if you hold a berry that triggers early."
+    "es": "Elígela si llevas un consumible que se usa pronto.",
+    "en": "Pick it if you hold a consumable that triggers early."
    }
   },
   "unnerve": {
    "es": "Nerviosismo",
    "en": "Unnerve",
    "que": {
-    "es": "Mientras estás en el campo, el rival no come bayas.",
-    "en": "While you are out, the foe does not eat berries."
+    "es": "Mientras estás en el campo, el rival no puede consumir su objeto.",
+    "en": "While you are out, the foe cannot consume its item."
    },
    "cuando": {
-    "es": "Elígela contra rivales que dependen de su baya.",
-    "en": "Pick it against foes that rely on their berry."
+    "es": "Elígela contra rivales que dependen de lo que consumen.",
+    "en": "Pick it against foes that rely on what they consume."
    }
   },
   "vital-spirit": {

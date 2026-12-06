@@ -3849,10 +3849,17 @@ var M = `modulepreload`,
     periscopio: 300,
     lupa: 300,
     cascabel: 350,
-    seguro: 350,
+    seguro: 250,
+    botas: 200,
     eleccion: 450,
     exclusivo: 500,
-    piedra: 400
+    piedra: 400,
+    // Z crystals: type 150, exclusive 200; stock 1; after the League. Exhaust in battle, return after.
+    cristalTipo: 150,
+    cristalEx: 200,
+    hierba: 60,
+    semilla: 50,
+    gema: 80
   },
   G = (e, t, n, r) => ({
     id: e,
@@ -3862,6 +3869,61 @@ var M = `modulepreload`,
     precio: r,
     desde: 0,
     max: 99
+  }),
+  // Herb / seed / gem (shop tab CONSUMIBLES). Herbs from badge 2, seeds from 4, gems from 6.
+  // Herbs and seeds are cultivable.
+  prConsumible = (e, t, efecto, precio, desde, cultivable = !1) => ({
+    id: e,
+    nombre: t,
+    clase: `consumible`,
+    efecto,
+    precio,
+    desde,
+    max: 99,
+    ...cultivable ? {
+      cultivable: !0
+    } : {}
+  }),
+  // Z crystal (shop tab CRISTALES). `desde: 13` = after League. One of each; exhausts in battle, not destroyed.
+  prCristalTipo = (e, t, tipo, zEs, zEn) => ({
+    id: e,
+    nombre: t,
+    clase: `cristal`,
+    efecto: {
+      k: `zTipo`,
+      tipo,
+      zEs,
+      zEn
+    },
+    precio: W.cristalTipo,
+    desde: 13,
+    max: 1,
+    exclusivo: !0
+  }),
+  prCristalEx = (e, t, efecto) => ({
+    id: e,
+    nombre: t,
+    clase: `cristal`,
+    efecto: {
+      k: `zExclusivo`,
+      ...efecto
+    },
+    precio: W.cristalEx,
+    desde: 13,
+    max: 1,
+    exclusivo: !0
+  }),
+  // Policies share the ÚNICOS tab and the consumable slot. Price 250, cap 20,
+  // equipable price step. desde 5 = Soul Badge. Boots are 200, same badge.
+  prSeguro = (e, t, k) => ({
+    id: e,
+    nombre: t,
+    clase: `cristal`,
+    efecto: {
+      k
+    },
+    precio: W.seguro,
+    desde: V
   }),
   K = (e, t, n, r, i) => ({
     id: e,
@@ -3966,9 +4028,9 @@ var M = `modulepreload`,
     k: `lupa`
   }, W.lupa, ne), K(68, `Cascabel Concha`, {
     k: `cascabel`
-  }, W.cascabel, V), K(70, `Seguro Debilidad`, {
-    k: `seguro`
-  }, W.seguro, V), K(71, `Pañuelo Elección`, {
+  }, W.cascabel, V), K(70, `Botas Gruesas`, {
+    k: `botas`
+  }, W.botas, V), K(71, `Pañuelo Elección`, {
     k: `panuelo`
   }, W.eleccion, U), K(72, `Cinta Elección`, {
     k: `cintaEleccion`
@@ -4438,7 +4500,122 @@ var M = `modulepreload`,
     precio: 2000,
     desde: 13,
     max: 1
-  }],
+  },
+  // Consumibles 161–186: herbs/seeds (big) + type gems (compact). Icons: 161…186.png
+  prConsumible(161, `Hierba Mental`, {
+    k: `hierbaMental`
+  }, W.hierba, 2, !0), prConsumible(162, `Hierba Blanca`, {
+    k: `hierbaBlanca`
+  }, W.hierba, 2, !0), prConsumible(163, `Hierba Poder`, {
+    k: `hierbaPoder`
+  }, W.hierba, 2, !0), prConsumible(164, `Hierba Espejo`, {
+    k: `hierbaEspejo`
+  }, W.hierba, 2, !0), prConsumible(165, `Semilla Electro`, {
+    k: `semillaElectro`
+  }, W.semilla, 4, !0), prConsumible(166, `Semilla Hierba`, {
+    k: `semillaHierba`
+  }, W.semilla, 4, !0), prConsumible(167, `Semilla Niebla`, {
+    k: `semillaNiebla`
+  }, W.semilla, 4, !0), prConsumible(168, `Semilla Psique`, {
+    k: `semillaPsique`
+  }, W.semilla, 4, !0), ...[[`normal`, `Gema Normal`], [`fire`, `Gema Fuego`], [`water`, `Gema Agua`], [`electric`, `Gema Eléctrica`], [`grass`, `Gema Planta`], [`ice`, `Gema Hielo`], [`fighting`, `Gema Lucha`], [`poison`, `Gema Veneno`], [`ground`, `Gema Tierra`], [`flying`, `Gema Voladora`], [`psychic`, `Gema Psíquica`], [`bug`, `Gema Bicho`], [`rock`, `Gema Roca`], [`ghost`, `Gema Fantasma`], [`dragon`, `Gema Dragón`], [`dark`, `Gema Siniestra`], [`steel`, `Gema Acero`], [`fairy`, `Gema Hada`]].map(([tipo, nom], i) => prConsumible(169 + i, nom, {
+    k: `gema`,
+    tipo
+  }, W.gema, 6)),
+  // Z crystals 137–160 (do not reuse lower ids). Icons: src/items/137.png…160.png
+  prCristalTipo(137, `Normastal Z`, `normal`, `Carrera arrolladora`, `Breakneck Blitz`),
+  prCristalTipo(138, `Pirostal Z`, `fire`, `Hecatombe pírica`, `Inferno Overdrive`),
+  prCristalTipo(139, `Hidrostal Z`, `water`, `Hidrovórtice abisal`, `Hydro Vortex`),
+  prCristalTipo(140, `Fitostal Z`, `grass`, `Megatón floral`, `Bloom Doom`),
+  prCristalTipo(141, `Electrostal Z`, `electric`, `Gigavoltio destructor`, `Gigavolt Havoc`),
+  prCristalTipo(142, `Criostal Z`, `ice`, `Crioaliento despiadado`, `Subzero Slammer`),
+  prCristalTipo(143, `Lizastal Z`, `fighting`, `Ráfaga demoledora`, `All-Out Pummeling`),
+  prCristalTipo(144, `Toxistal Z`, `poison`, `Diluvio corrosivo`, `Acid Downpour`),
+  prCristalTipo(145, `Geostal Z`, `ground`, `Barrena telúrica`, `Tectonic Rage`),
+  prCristalTipo(146, `Aerostal Z`, `flying`, `Picado supersónico`, `Supersonic Skystrike`),
+  prCristalTipo(147, `Psicostal Z`, `psychic`, `Disruptor psíquico`, `Shattered Psyche`),
+  prCristalTipo(148, `Insectostal Z`, `bug`, `Guadaña sedosa`, `Savage Spin-Out`),
+  prCristalTipo(149, `Litostal Z`, `rock`, `Aplastamiento gigalítico`, `Continental Crush`),
+  prCristalTipo(150, `Espectrostal Z`, `ghost`, `Presa espectral`, `Never-Ending Nightmare`),
+  prCristalTipo(151, `Dracostal Z`, `dragon`, `Dracoaliento devastador`, `Devastating Drake`),
+  prCristalTipo(152, `Nictostal Z`, `dark`, `Agujero negro aniquilador`, `Black Hole Eclipse`),
+  prCristalTipo(153, `Metalostal Z`, `steel`, `Hélice trepanadora`, `Corkscrew Crash`),
+  prCristalTipo(154, `Feeristal Z`, `fairy`, `Arrumaco sideral`, `Twinkle Tackle`),
+  prCristalEx(155, `Pikastal Z`, {
+    especie: `pikachu`,
+    dex: 25,
+    move: `volt-tackle`,
+    potencia: 210,
+    quienEs: `Pikachu`,
+    quienEn: `Pikachu`,
+    ataqueEs: `Placaje Eléctrico`,
+    ataqueEn: `Volt Tackle`,
+    zEs: `Pikavoltio letal`,
+    zEn: `Catastropika`
+  }),
+  prCristalEx(156, `Ash-Pikastal Z`, {
+    especie: `pikachu`,
+    dex: 25,
+    move: `thunderbolt`,
+    potencia: 195,
+    quienEs: `Pikachu`,
+    quienEn: `Pikachu`,
+    ataqueEs: `Rayo`,
+    ataqueEn: `Thunderbolt`,
+    zEs: `Gigarrayo fulminante`,
+    zEn: `10,000,000 Volt Thunderbolt`
+  }),
+  prCristalEx(157, `Alo-Raistal Z`, {
+    especie: `raichu-alola`,
+    dex: 1026,
+    move: `thunderbolt`,
+    potencia: 175,
+    quienEs: `Raichu de Alola`,
+    quienEn: `Alolan Raichu`,
+    ataqueEs: `Rayo`,
+    ataqueEn: `Thunderbolt`,
+    zEs: `Surfeo galvánico`,
+    zEn: `Stoked Sparksurfer`
+  }),
+  prCristalEx(158, `Mewstal Z`, {
+    especie: `mew`,
+    dex: 151,
+    move: `psychic`,
+    potencia: 185,
+    quienEs: `Mew`,
+    quienEn: `Mew`,
+    ataqueEs: `Psíquico`,
+    ataqueEn: `Psychic`,
+    zEs: `Supernova original`,
+    zEn: `Genesis Supernova`
+  }),
+  prCristalEx(159, `Eeveestal Z`, {
+    especie: `eevee`,
+    dex: 133,
+    move: `last-resort`,
+    boost: 2,
+    quienEs: `Eevee`,
+    quienEn: `Eevee`,
+    ataqueEs: `Último Recurso`,
+    ataqueEn: `Last Resort`,
+    zEs: `Novena potencia`,
+    zEn: `Extreme Evoboost`
+  }),
+  prCristalEx(160, `Snorlastal Z`, {
+    especie: `snorlax`,
+    dex: 143,
+    move: `giga-impact`,
+    potencia: 210,
+    quienEs: `Snorlax`,
+    quienEn: `Snorlax`,
+    ataqueEs: `Gigaimpacto`,
+    ataqueEn: `Giga Impact`,
+    zEs: `Arrojo intempestivo`,
+    zEn: `Pulverizing Pancake`
+  }),
+  // Policies 187–188. Icons: src/items/187.png (Weakness Policy), 188.png (Blunder Policy).
+  prSeguro(187, `Seguro Debilidad`, `seguro`),
+  prSeguro(188, `Seguro Fallo`, `seguroFallo`)],
   $ = new Map(Q.map(e => [e.id, e]));
 
 function re(e) {
@@ -4447,7 +4624,8 @@ function re(e) {
 
 function ie(e) {
   let t = e ? $.get(e) : void 0;
-  return t?.clase === `baya` ? t : void 0
+  // Berry slot: berries + consumables (herbs / seeds / gems) + Z crystals
+  return t?.clase === `baya` || t?.clase === `consumible` || t?.clase === `cristal` ? t : void 0
 }
 
 function ae(e) {

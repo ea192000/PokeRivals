@@ -39,7 +39,7 @@ friends.
 | Where it runs | Online, on the author's server | On your computer, offline |
 | Accounts and saves | Online accounts | Local profiles, saved on your computer |
 | Playing with others | Online | Local multiplayer on one computer, and network battles over a local network |
-| Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, Gigantamax forms, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax and Terastallization, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
+| Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, Gigantamax forms, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax, Terastallization and Z-Moves, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
 | Market, rankings, matchmaking | Shared with other players | None: everything is local |
 
 ### What this version changes
@@ -64,7 +64,7 @@ adapts it, going its own way. In general terms:
   and more balanced, with effects that fit the game (for example, stealing
   items).
 - **Weather, terrains and rooms**.
-- **Many new items**, including **Mega Evolution, Dynamax and Terastallization**,
+- **Many new items**, including **Mega Evolution, Dynamax, Terastallization and Z-Moves**,
   with their mechanics adapted to real-time battles.
 - **A somewhat smarter AI**, which knows what to do in each situation instead of
   being mostly random.
@@ -93,9 +93,10 @@ the Kanto Pokémon and their families:
   extra. Any other Pokémon that is not part of a Kanto family is not in the game.
 - **Passives (abilities).** Every Pokémon has up to three passives, and some are
   hidden. There are 147, and each one has its own effect in battle.
-- **The items that matter for battle:** the held items, the berries, the Mega
-  Stones, the evolution items and the potions, plus the Dynamax and Tera items
-  that go with those two mechanics.
+- **The items that matter for battle:** the held items, the berries, the herbs,
+  seeds and type gems, the Z-Crystals and policies, the Mega Stones, the
+  evolution items and the potions, plus the Dynamax and Tera items that go with
+  those two mechanics.
 - **The moves that matter:** the moves each Pokémon needs to play its role, its
   signature moves, and the moves that set weather, terrains and rooms. Moves
   that no Pokémon in the game can use are not counted or worked on.
@@ -125,11 +126,11 @@ the Kanto Pokémon and their families:
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
-| Moves | 361 |
+| Moves | 371 |
 | Abilities | 147, each with its own effect |
 | Types | 18 |
-| Items | 115: 26 berries, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
-| Missions and achievements | 62 missions and 43 achievements |
+| Items | 167: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
+| Missions and achievements | 63 missions and 43 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
 
@@ -144,12 +145,13 @@ things; they are not counted as items above.
 - **1 vs 1 and 2 vs 2** battles. In 2 vs 2 your ally is a CPU in Training, the
   story and the tournaments; in local multiplayer and network battles the ally
   or rival can be another player.
-- **Mega Evolution, Dynamax and Terastallization**, each with its own items.
-  Twelve Pokémon (Venusaur, Charizard, Blastoise, Butterfree, Pikachu, Meowth,
-  Machamp, Gengar, Kingler, Lapras, Eevee and Snorlax) take their
+- **Mega Evolution, Dynamax, Terastallization and Z-Moves**, each with its own
+  items. Twelve Pokémon (Venusaur, Charizard, Blastoise, Butterfree, Pikachu,
+  Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and Snorlax) take their
   **Gigantamax form** when they Dynamax with the Dynamax Band, and add a G-Max
   effect to the usual Max one when they hit with an attack of their G-Max type.
-- **Held items, berries and abilities.** Each species has up to three abilities,
+  A Z-Crystal turns one move of its type into a Z-Move, once per battle.
+- **Held items, berries, consumables and abilities.** Each species has up to three abilities,
   and some abilities are hidden.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
   (electric, grassy, psychic and misty).
@@ -158,11 +160,11 @@ things; they are not counted as items above.
   the teams.
 - **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught. Its
   **Atlas** lists every move and ability in the game, plus the Gigantamax
-  effects and the Dynamax Max moves, with filters, details and
+  effects, the Dynamax Max moves and the Z-Moves, with filters, details and
   which Pokémon you have seen learn them; it can be searched by name or by
   Pokémon number.
 - **Safari zone**, the **market**, the **laboratory** (trades, a day-care with
-  eggs) and a **berry garden** where you grow berries.
+  eggs) and a **berry garden** where you grow berries, herbs and seeds.
 - **Gyms, tournaments and the Champion's challenges**, including defending your
   title.
 - **Training** against a configurable AI, or watching a battle between AI teams.

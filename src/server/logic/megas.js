@@ -86,6 +86,18 @@
     }
   }
 
+  // Atlas / exclusive Z: mega + Gigantamax forms of a Kanto dex (regional 1xxx do not match).
+  function formasParaAtlas(dex) {
+    var out = [];
+    if (dex == null) return out;
+    var d = dex | 0;
+    if (GIGAMAX[d]) out.push({ key: GIGAMAX[d], dex: 9000 + d });
+    for (var id in PIEDRAS) {
+      if (PIEDRAS[id].base === d) out.push({ key: PIEDRAS[id].key, dex: PIEDRAS[id].dex });
+    }
+    return out;
+  }
+
   window.__PR_MEGA_COMBATE = {
     piedra: function (id) { return PIEDRAS[id] || null; },
     // A mega's mega stone (by its Pokédex number): used by the Pokédex text
@@ -93,6 +105,7 @@
       for (var id in PIEDRAS) if (PIEDRAS[id].dex === dexMega) return Number(id);
       return null;
     },
+    formasParaAtlas: formasParaAtlas,
     esBase: esBase,
 
     alCrear: async function (roster, actor, def, esTuyo) {
