@@ -11,6 +11,16 @@ At the time of writing its server is offline and may not come back, which is one
 more reason this local version exists. This project is not affiliated with it;
 see [Credits](#credits).
 
+### Why this version exists
+
+The creator of the online game shut it down. As I see it, it was run to make
+money rather than out of care for the game itself. I liked the game, so I am
+keeping it alive here and will keep developing it, for free, for anyone who
+enjoys it as much as I do.
+
+The name may change at some point, since "PokeRivals" is also the name of an
+unrelated Minecraft mod. For now it stays.
+
 ## What this project is
 
 The original PokeRivals is a browser game that needs its own server, accounts
@@ -109,14 +119,15 @@ the Kanto Pokémon and their families:
   trainer type per badge, and Professor Oak appears in the first-account
   tutorial and as a trainer you can pick in network battles.
 
-**What the goal is.** The aim is to make this Kanto game better, not bigger:
+**What the goal is.** The game's mechanics are in place and the game is in a much
+better state than when this project started. From here on, the aim is:
 
-- Improve **weather, rooms and terrains**, and add the **game mechanics that are
-  still missing**, so that moves, passives and items behave as they should.
-- **Debugging comes first.** The priority is to find and fix problems and to make
-  sure everything that already exists works correctly before the game grows.
-- **More content may come later** (other regions, new arenas or trainers, for
-  example), but that is not the primary goal.
+- **Translations.** Move every text into language files, so the game can be
+  played in the main European languages (English, French, Italian, German and
+  Spanish) and possibly Japanese. Today it is available in Spanish and English.
+- **Fixing bugs** as they show up, so everything that already exists works
+  correctly.
+- New content or mechanics are not planned.
 
 ## What is in the game
 
@@ -399,8 +410,9 @@ apply.
 
 PokeRivals was created as a fan project. The original game is
 [PokeRivals](https://pokerivals.xyz/), which was free and ad-free and, at the
-time of writing, is offline. This version is an adaptation. If you
-enjoy it, you can support its author on
+time of writing, is offline. This version is an adaptation, made and
+maintained by ea192000, who is not the author of the original game. If you
+enjoy this version, you can support it on
 [Ko-fi](https://ko-fi.com/ea192000) or
 [Cafecito](https://cafecito.app/ea192000).
 
