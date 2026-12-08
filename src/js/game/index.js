@@ -2824,6 +2824,8 @@ var L = y({
       rutaSinPagoDetalle: `VUELVE MAÑANA`,
       listoPara: e => `LISTO PARA ${e}`,
       equiparBaya: `EQUIPAR BAYA`,
+      equiparHierba: `EQUIPAR HIERBA`,
+      equiparSemilla: `EQUIPAR SEMILLA`,
       equiparObjeto: `EQUIPAR OBJETO`,
       equiparCorto: `EQUIPAR`,
       huecoLibreMarca: `HUECO LIBRE`,
@@ -2901,6 +2903,8 @@ var L = y({
       rutaSinPagoDetalle: `COME BACK TOMORROW`,
       listoPara: e => `READY FOR ${e}`,
       equiparBaya: `EQUIP BERRY`,
+      equiparHierba: `EQUIP HERB`,
+      equiparSemilla: `EQUIP SEED`,
       equiparObjeto: `EQUIP ITEM`,
       equiparCorto: `EQUIP`,
       huecoLibreMarca: `EMPTY SLOT`,
@@ -5665,7 +5669,7 @@ function prConsejosHub(e) {
     accion: !0
   }), s
 }
-var Zu = e => e === `baya` ? L().guia.equiparBaya : L().guia.equiparObjeto;
+var Zu = e => e.clase === `baya` ? L().guia.equiparBaya : e.clase === `consumible` && e.efecto?.k?.startsWith(`hierba`) ? L().guia.equiparHierba : e.clase === `consumible` && e.efecto?.k?.startsWith(`semilla`) ? L().guia.equiparSemilla : L().guia.equiparObjeto;
 
 function Qu(e, t, n, r) {
   return {
@@ -10057,7 +10061,7 @@ function $h(e, t, n, r, i, a) {
 var W = y({
     tusRecursos: `Tus recursos`,
     objetos: `Objetos`,
-    cabecera: `USO ÚNICO`,
+    cabecera: `INSTANTÁNEOS`,
     cuantosCaramelos: `Cuántos caramelos`,
     aQuienBrillar: `A quién volver shiny`,
     nombres: {
@@ -10168,7 +10172,7 @@ var W = y({
   }, {
     tusRecursos: `Your resources`,
     objetos: `Items`,
-    cabecera: `SINGLE USE`,
+    cabecera: `INSTANT ITEMS`,
     cuantosCaramelos: `How many candies`,
     aQuienBrillar: `Who to make shiny`,
     nombres: {
@@ -10331,7 +10335,7 @@ var W = y({
       punoSuerte: `Solo para Chansey: sus golpes tienen un 50% de probabilidad de ser críticos.`,
       polvoVeloz: e => `Solo para Ditto sin transformar: aumenta un ${eg(e)} la Velocidad.`,
       polvoMetal: `Solo para Ditto sin transformar: duplica su Defensa.`,
-      dinamax: `Dinamaxiza durante 45 s la primera vez que entra al campo: triplica su tamaño y duplica su vida, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los ataques de daño aplican el efecto Max de su tipo; los de estado levantan una barrera que bloquea golpes. Si su especie tiene forma Gigamax, la toma y suma su efecto G-Max. Una vez por combate.`,
+      dinamax: `Dinamaxiza durante 45 s la primera vez que entra al campo: triplica su tamaño y duplica su vida, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los ataques de daño aplican el efecto Max de su tipo. Si su especie tiene forma Gigamax, la toma y suma su efecto G-Max. Una vez por combate.`,
       teraNatural: `Potencia su primer tipo: sus ataques de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
       teraAstral: `Potencia su segundo tipo (si es monotipo, uno según sus ataques): sus ataques de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
       piedra: `Hace evolucionar a los Pokémon que evolucionan con ella. Se usa una vez.`,
@@ -10387,7 +10391,7 @@ var W = y({
       punoSuerte: `Only for Chansey: its hits have a 50% chance to be critical.`,
       polvoVeloz: e => `Only for Ditto while not transformed: raises its Speed by ${tg(e)}.`,
       polvoMetal: `Only for Ditto while not transformed: doubles its Defense.`,
-      dinamax: `Dynamaxes for 45 s the first time it enters the field: triples its size and doubles its HP, moves very slowly and cannot dodge, jump or switch. Damaging moves apply that type's Max effect; status moves raise a barrier that blocks hits. If its species has a Gigantamax form, it takes it and adds its G-Max effect. Once per battle.`,
+      dinamax: `Dynamaxes for 45 s the first time it enters the field: triples its size and doubles its HP, moves very slowly and cannot dodge, jump or switch. Damaging moves apply that type's Max effect. If its species has a Gigantamax form, it takes it and adds its G-Max effect. Once per battle.`,
       teraNatural: `Powers up its first type: its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
       teraAstral: `Powers up its second type (if single-typed, one based on its moves): its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
       piedra: `Evolves the Pokémon that evolve with it. Used once.`,
@@ -11413,10 +11417,10 @@ function S_(e, t) {
 function C_(e, t, n) {
   return k(`div`, {
     class: `tj-objs`
-  }, w_(e, t, `equipable`, n.equipable, n.baya == null), w_(e, t, `baya`, n.baya, n.equipable == null))
+  }, w_(e, t, `equipable`, n.equipable), w_(e, t, `baya`, n.baya))
 }
 
-function w_(e, t, n, r, iOtroVacio) {
+function w_(e, t, n, r) {
   let i = {
       k: `objeto`,
       hueco: t,
@@ -11428,7 +11432,7 @@ function w_(e, t, n, r, iOtroVacio) {
     c = s?.k === `objeto` && s.cual === n,
     l = !o && !s && !a ? gf(e, t, n) : void 0,
     u = o ?? l,
-    d = l ? iOtroVacio ? L().guia.equiparCorto : Zu(n) : o ? an(o) : z().clase[n] ?? ``,
+    d = l ? Zu(l) : o ? an(o) : z().clase[n] ?? ``,
     f = k(`button`, {
       class: `ob${o?``:` libre`}${l?` poner`:``}${a?` marcado`:``}${c?` destino`:``}`,
       type: `button`,

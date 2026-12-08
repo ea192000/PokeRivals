@@ -140,7 +140,7 @@
     var f = estadoPk(ed);
     var nivel = function (x) { var m = ed.ctx.historia && ed.ctx.historia.miembroDe(x.key); return m ? m.nivel : 0; };
     var tipo = function (x) { var ts = x.p.tipos || []; return TIPOS.indexOf(ts[0]) * 100 + (ts[1] ? TIPOS.indexOf(ts[1]) + 1 : 0); };
-    var valor = { numero: function (x) { return x.dex; }, nivel: nivel, tipo: tipo, nombre: function (x) { return ed.nombre(x.key); } }[f.orden];
+    var valor = { numero: function (x) { return x.dex === 1000 ? 1e9 : x.dex % 1000; }, nivel: nivel, tipo: tipo, nombre: function (x) { return ed.nombre(x.key); } }[f.orden];
     var porDex = comparar(function (x) { return x.dex; }, 1);
     // Those in the daycare cannot go into a team (laboratorio.js)
     var guarderia = window.__PR_LAB ? window.__PR_LAB.dexEnCrianza() : [];

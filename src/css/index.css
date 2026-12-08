@@ -6301,6 +6301,10 @@ button {
   outline: 0
 }
 
+.equipo-unico .buscar input[data-foco]:focus-visible {
+  outline: none
+}
+
 .equipo-unico .buscar input::placeholder {
   color: var(--gris)
 }
