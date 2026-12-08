@@ -384,7 +384,7 @@ var It = class {
     }
     update(e) {
       let t = this.actor;
-      return !t.isAlive || (this.t += e, t.estado = Nt(this.t), t.altura = Mt(this.t), this.t >= E.duracion && this.aterrizar(), this.aterrizo)
+      return !t.isAlive || (this.t += e / (window.__PR_PASIVAS_COMBATE?.efectiva?.(t) === `light-metal` ? 1.5 : 1), t.estado = Nt(this.t), t.altura = Mt(this.t), this.t >= E.duracion && this.aterrizar(), this.aterrizo)
     }
     destroy() {
       this.aterrizar()
@@ -799,10 +799,11 @@ function prLlevaBotas(a) {
 function prSobreHoyos(a, extra) {
   return !!(extra || a.porArriba || (a.mapa?.volantesSobreHoyos && prLlevaBotas(a)))
 }
-// Telarañas del bosque: no frenan a quien no pisa (volador, levitador), al tipo Bicho ni a las botas.
+// Telarañas del bosque: no frenan a quien no pisa, al tipo Bicho, las botas ni Metal Liviano.
 function prFactorTelaraña(a, r) {
   if (!(a.mapa.obstaculos.length > 0)) return r;
-  if (a.mapa.id === `bosque` && ((a.tipos || []).includes(`bug`) || !prEnSuelo(a) || prLlevaBotas(a))) return r;
+  if (a.mapa.id === `bosque` && ((a.tipos || []).includes(`bug`) || !prEnSuelo(a) || prLlevaBotas(a) || window.__PR_PASIVAS_COMBATE?.efectiva?.(a) === `light-metal`)) return r;
+  if (a.mapa.id === `planta` && ((a.tipos || []).includes(`grass`) || !prEnSuelo(a) || prLlevaBotas(a) || window.__PR_PASIVAS_COMBATE?.efectiva?.(a) === `light-metal`)) return r;
   return r * f(a.mapa, a.pos)
 }
 

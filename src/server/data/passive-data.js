@@ -726,8 +726,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Metal Liviano",
    "en": "Light Metal",
    "que": {
-    "es": "Siempre puedes esquivar y saltar. Tu esquiva cubre el doble de distancia. No te puedes caer al vacío.",
-    "en": "You can always dodge and jump. Your dodge covers twice the distance. You cannot fall into the void."
+    "es": "Siempre puedes esquivar y saltar. Tu esquiva cubre el doble de distancia y tu salto dura más. No te puedes caer al vacío.",
+    "en": "You can always dodge and jump. Your dodge covers twice the distance and your jump lasts longer. You cannot fall into the void."
    },
    "cuando": {
     "es": "Elígela si esquivas seguido o peleas en una arena donde se cae al vacío.",

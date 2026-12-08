@@ -6463,6 +6463,7 @@ var xc = {
     actor;
     t = 0;
     landed = !1;
+    landedAt = 0;
     finished = !1;
     constructor(e, t) {
       this.ctx = e, this.actor = t
@@ -6473,9 +6474,9 @@ var xc = {
       let t = this.actor;
       if (!this.landed) {
         let e = 1 - Pt(this.t, 0, T.despegue);
-        return t.setSquash(1 + (T.estiron.y - 1) * e, 1 + (T.estiron.x - 1) * e), this.t >= T.duracion && this.land(), !1
+        return t.setSquash(1 + (T.estiron.y - 1) * e, 1 + (T.estiron.x - 1) * e), t.isJumping || this.land(), !1
       }
-      let n = Pt(this.t, T.duracion, T.duracion + T.aterrizaje),
+      let n = Pt(this.t, this.landedAt, this.landedAt + T.aterrizaje),
         r = 1 - zt(n);
       return t.setSquash(1 + (T.aplastada.y - 1) * r, 1 + (T.aplastada.x - 1) * r), n >= 1 && (this.finish(), !0)
     }
@@ -6483,7 +6484,7 @@ var xc = {
       this.finish()
     }
     land() {
-      this.landed = !0;
+      this.landed = !0, this.landedAt = this.t;
       let e = this.actor,
         t = j(),
         n = e.feetScreenPoint,
