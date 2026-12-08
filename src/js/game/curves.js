@@ -1164,6 +1164,7 @@ var Dn = class {
   }
   play(e, t) {
     let n = et(this.data, e);
+    e === `Hurt` && n === this.idleName && !this.fainted && (t = !0);
     return n ? (this.anim.nombre === n && this.anim.loop === t && !this.anim.done || (this.anim = F(n, t), this.refreshTexture()), !0) : !1
   }
   playOnce(...e) {

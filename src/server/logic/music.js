@@ -9,9 +9,10 @@
   "use strict";
 
   // Music of each arena (the game's map id). The default arena ("estadio") has none: it uses the
-  // battle one. "futbol" is the new stadium.
+  // battle one. "futbol" is the new stadium. "salas" is ENTRENAMIENTO/TRAINING.
+  // Swapped 08/12: salas↔futbol refs only (battle-defense fits the stadium better).
   var ARENAS = {
-    futbol: "battle-oak",
+    futbol: "battle-defense",
     roca: "battle-rock",
     agua: "battle-water",
     electrica: "battle-electric",
@@ -33,7 +34,7 @@
     emboscada: "battle-rocket",
     penumbra: "battle-sabrina",
     geiseres: "battle-koga",
-    salas: "battle-defense",
+    salas: "battle-oak",
     copas: "battle-elite-four",
     meteoro: "battle-misty",
     mina: "battle-brock",

@@ -208,7 +208,7 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
     movimientos: [`earthquake`, `rock-slide`, `supercell-slam`, `flamethrower`]
   }],
   T = window.__PR_ENTRENADORES,
-  E = [`historia`, `vuelta`, `tope5`, `sinBayas`, `sinEvolucionar`, `monotipo`, `rosterDe3`, `sinRecuperacion`, `ultima`, `torneoDobles`, `torneoIndividual`],
+  E = [`historia`, `vuelta`, `tope5`, `sinObjetos`, `sinEvolucionar`, `monotipo`, `rosterDe3`, `sinRecuperacion`, `ultima`, `torneoDobles`, `torneoIndividual`],
   Ee = E.length - 1,
   D = {
     topeMenos: 5,
@@ -231,9 +231,9 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
       regla: `Tus Pokémon combaten ${D.topeMenos} niveles debajo del tope de cada rival.`,
       boletos: D.boletosDesafio
     },
-    sinBayas: {
-      nombre: `Sin bayas`,
-      regla: `Las bayas no entran al combate (los equipables sí).`,
+    sinObjetos: {
+      nombre: `Sin objetos`,
+      regla: `Ni equipables ni bayas ni consumibles entran al combate.`,
       boletos: D.boletosDesafio
     },
     sinEvolucionar: {
@@ -282,9 +282,10 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
 
 function je(e, t) {
   let n = k(e);
-  return n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
+  return n === `sinObjetos` && t.some(e => e.conObjeto) ? `sinObjetos` : n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
 }
 var Me = {
+    sinObjetos: `Para este desafío ningún Pokémon de tu roster puede llevar objetos.`,
     sinEvolucionar: `Para este desafío todo tu roster tiene que poder evolucionar todavía.`,
     monotipo: `Para este desafío todo tu roster tiene que compartir un tipo.`
   },
@@ -1417,9 +1418,9 @@ var mt = {
         nombre: `Cap −5`,
         regla: `Your Pokémon fight ${D.topeMenos} levels below each rival's cap.`
       },
-      sinBayas: {
-        nombre: `No berries`,
-        regla: `Berries can't enter battle (held items can).`
+      sinObjetos: {
+        nombre: `No items`,
+        regla: `Neither held items nor berries nor consumables enter battle.`
       },
       sinEvolucionar: {
         nombre: `Unevolved`,
@@ -1451,6 +1452,7 @@ var mt = {
       }
     },
     faltas: {
+      sinObjetos: `For this challenge no Pokémon on your roster can hold items.`,
       sinEvolucionar: `For this challenge your whole roster must still be able to evolve.`,
       monotipo: `For this challenge your whole roster must share a type.`
     },

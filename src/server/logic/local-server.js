@@ -2861,6 +2861,19 @@
         propio.forEach(function (m) { m.nivel = forzado; });
       }
     }
+    // No items (mode 3): held items, berries, consumables and Z crystals stay in the
+    // collection but do not enter the fight — clean Pokémon only.
+    if (pedido.t === "historiaPelear" && e.run && e.run.modo === 3) {
+      var sinObjetos = function (lista) {
+        (lista || []).forEach(function (m) {
+          if (!m) return;
+          delete m.equipable;
+          delete m.baya;
+        });
+      };
+      sinObjetos(propio);
+      aliados.forEach(function (x) { sinObjetos(x.equipo); });
+    }
     // Gravity in the nest: the AI kills itself (Flying/Levitating fall into the void). We take it away
     // from rivals and CPU allies; the player can carry it if they want to test.
     // (also in every arena that behaves like the nest: void with holes, e.g. Derrumbe)

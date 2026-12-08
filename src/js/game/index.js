@@ -15954,7 +15954,8 @@ function lx(e, t) {
       let n = t.miembros.find(t => t.slot === e);
       return n ? [{
         tipos: t.especies.tipos(n.key),
-        evoluciona: qt(n.dex).length > 0
+        evoluciona: qt(n.dex).length > 0,
+        conObjeto: !!(n.equipable || n.objeto || n.baya)
       }] : []
     }),
     r = ft(e, n);
@@ -17321,7 +17322,18 @@ var FS = class e {
       let t = document.activeElement?.dataset.foco;
       this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), ...window.__PR_PARCHE ? [this.carta(this.ofertaDe(PRP))] : [], this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
       let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
-      this.pestana === `cristal` && n.sort((e, t) => (e.id === 156 ? 160.5 : e.id) - (t.id === 156 ? 160.5 : t.id));
+      this.pestana === `cristal` && n.sort((e, t) => {
+        // Exclusivos: Pikastal, Eeveestal, Snorlastal, Mewstal, Alo-Raistal, Ash-Pikastal
+        let o = {
+          155: 155,
+          159: 155.1,
+          160: 155.2,
+          158: 155.3,
+          157: 155.4,
+          156: 155.5
+        };
+        return (o[e.id] ?? e.id) - (o[t.id] ?? t.id)
+      });
       this.grilla.replaceChildren(k(`div`, {
         class: `cartas-market`
       }, ...n.filter(e => !vS(e)).map(e => this.carta(this.oferta(e)))), k(`div`, {

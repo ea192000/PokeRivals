@@ -37,7 +37,7 @@ var TIME = {
 // The area rule of Night Shade with its own timings: a short charge, a visible fall and a single hit at the impact
 var DracoRule = class extends AreaRule {
   update(e) {
-    if (!this.caster.isAlive) return this.cortada = !0, this.terminar();
+    if (this.fase === `call` && !this.caster.isAlive) return this.cortada = !0, this.terminar();
     switch (this.t += e, this.fase) {
       case `call`:
         if (this.t - e < TIME.call && this.caster.hitsTaken > this.hitsAtStart) return this.cortada = !0, this.terminar();
