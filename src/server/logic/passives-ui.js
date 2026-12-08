@@ -320,6 +320,7 @@
           title: x.nombre,
         }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS), h.k("span", { class: "nv" }, h.nv + " ", h.k("b", {}, String(x.nivel))));
         b.addEventListener("click", function () {
+          if (m.paraParche !== x.slot) h.grito(x.key);
           m.paraParche = x.slot;
           m.pintarFicha();
           formar(m.ficha);

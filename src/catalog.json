@@ -406,6 +406,11 @@
      "id": "shadow-claw",
      "que": "Das una zancada corta y tres zarpazos de Fantasma con 46 de alcance y 122° de amplitud, con aviso corto. 1 de cada 4 es crítico (+50%).",
      "cuando": "Es el golpe físico habitual de Fantasma: utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+    },
+    {
+     "id": "night-slash",
+    "que": "Das una zancada corta y golpeas en un abanico de 122° con 46 de alcance, tras un aviso corto. 1 de cada 4 golpes es crítico (+50% de daño).",
+     "cuando": "Utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
     }
    ]
   },
@@ -787,7 +792,7 @@
      "cuando": "Utilízalo a distancia. Si entra la subida de estadísticas, la pelea se inclina a tu favor."
     },
     {
-     "id": "fairy-wind",
+     "id": "disarming-voice",
      "que": "Atacas con un cono de sonido de 90° y un radio de 118 delante de ti. Empuja 28 de distancia a quien golpea.",
      "cuando": "Utilízalo como ataque de Hada de cerca: alcanza a todos los que tengas enfrente."
     },
@@ -1421,9 +1426,9 @@
      "cuando": "Es un último recurso: utilízalo con poca vida y varios rivales cerca."
     },
     {
-     "id": "night-slash",
-     "que": "Pegas alrededor con un radio de 50. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Utilízalo si el rival se te viene encima o intenta escapar. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "brutal-swing",
+    "que": "Pegas alrededor con un radio de 50.",
+    "cuando": "Utilízalo si el rival se te viene encima o intenta escapar."
     },
     {
      "id": "rolling-kick",
@@ -1607,11 +1612,6 @@
      "id": "sweet-kiss",
      "que": "Lanzas un beso lento con 200 de alcance que confunde al primero que toca.",
      "cuando": "Es lento: lánzalo de cerca para confundir al rival."
-    },
-    {
-     "id": "wrap",
-     "que": "Envuelves al rival con una raíz de 1 s que le impide caminar y esquivar, aunque sí puede atacar. Si lo usas varias veces seguidas, cada raíz dura menos.",
-     "cuando": "Utilízalo para que el rival no se escape del golpe que viene."
     },
     {
      "id": "glare",

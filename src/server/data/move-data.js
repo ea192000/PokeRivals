@@ -102,7 +102,6 @@ window.__PR_MOVIMIENTOS = {
   "icy-wind": 54,
   "heat-wave": 47,
   "bulldoze": 14,
-  "wrap": 125,
   "earthquake": 31,
   "aqua-jet": 5,
   "u-turn": 107,
@@ -158,7 +157,7 @@ window.__PR_MOVIMIENTOS = {
   "play-rough": 66,
   "fury-swipes": 119,
   "will-o-wisp": 111,
-  "fairy-wind": 182,
+  "disarming-voice": 182,
   "fire-blast": 35,
   "waterfall": 108,
   "stealth-rock": 89,
@@ -263,7 +262,7 @@ window.__PR_MOVIMIENTOS = {
   "strength": 257,
   "mega-punch": 258,
   "leaf-blade": 259,
-  "night-slash": 260,
+  "brutal-swing": 260,
   "egg-bomb": 261,
   "mega-kick": 262,
   "jump-kick": 263,
@@ -396,6 +395,7 @@ window.__PR_MOVIMIENTOS = {
   "high-horsepower": 390,
   "toxic-spikes": 391,
   "venoshock": 392,
+  "night-slash": 125,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

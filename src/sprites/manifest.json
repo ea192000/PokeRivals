@@ -1356,14 +1356,6 @@
       "precision": 85,
       "pp": 20
     },
-    "wrap": {
-      "nombreEs": "Constricción",
-      "tipo": "normal",
-      "clase": "fisico",
-      "poder": 15,
-      "precision": 90,
-      "pp": 20
-    },
     "bite": {
       "nombreEs": "Mordisco",
       "tipo": "dark",
@@ -1812,7 +1804,7 @@
       "precision": 100,
       "pp": 5
     },
-    "fairy-wind": {
+    "disarming-voice": {
       "nombreEs": "Voz Cautivadora",
       "tipo": "fairy",
       "clase": "especial",
@@ -2441,13 +2433,13 @@
       "precision": 100,
       "pp": 15
     },
-    "night-slash": {
+    "brutal-swing": {
       "nombreEs": "Giro Vil",
       "tipo": "dark",
       "clase": "fisico",
-      "poder": 70,
+      "poder": 60,
       "precision": 100,
-      "pp": 15
+      "pp": 20
     },
     "egg-bomb": {
       "nombreEs": "Bomba Huevo",
@@ -3441,6 +3433,14 @@
       "precision": 100,
       "pp": 15
     },
+    "night-slash": {
+      "nombreEs": "Tajo Umbrío",
+      "tipo": "dark",
+      "clase": "fisico",
+      "poder": 70,
+      "precision": 100,
+      "pp": 15
+    },
     "last-resort": {
       "nombreEs": "Último Recurso",
       "tipo": "normal",
@@ -4156,7 +4156,8 @@
         "shadow-claw",
         "scale-shot",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -4833,7 +4834,8 @@
         "cross-poison",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5524,14 +5526,13 @@
         "tackle",
         "take-down",
         "thunder-fang",
-        "wrap",
         "scale-shot",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bind",
-        "wrap",
         "bite",
         "leer",
         "mud-slap",
@@ -5623,15 +5624,14 @@
         "tackle",
         "take-down",
         "thunder-fang",
-        "wrap",
         "scale-shot",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bind",
-        "wrap",
         "bite",
         "leer",
         "mud-slap",
@@ -5707,7 +5707,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "sweet-kiss",
         "zap-cannon",
         "reversal",
@@ -5822,7 +5822,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "sweet-kiss",
         "zap-cannon",
         "reversal",
@@ -5856,7 +5856,8 @@
         "thunder-shock",
         "alluring-voice",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -5924,7 +5925,6 @@
         "amnesia",
         "cut",
         "strength",
-        "night-slash",
         "leech-life",
         "double-team",
         "rest",
@@ -5962,7 +5962,8 @@
         "gyro-ball",
         "shadow-claw",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -6030,7 +6031,6 @@
         "amnesia",
         "cut",
         "strength",
-        "night-slash",
         "leech-life",
         "pin-missile",
         "double-team",
@@ -6861,7 +6861,7 @@
         "defense-curl",
         "double-slap",
         "dynamic-punch",
-        "fairy-wind",
+        "disarming-voice",
         "growl",
         "incinerate",
         "mud-slap",
@@ -6897,7 +6897,7 @@
         "water-pulse",
         "zen-headbutt",
         "night-shade",
-        "fairy-wind",
+        "disarming-voice",
         "charge-beam",
         "incinerate",
         "mystical-fire"
@@ -7007,7 +7007,7 @@
         "defense-curl",
         "double-slap",
         "dynamic-punch",
-        "fairy-wind",
+        "disarming-voice",
         "future-sight",
         "growl",
         "incinerate",
@@ -7045,7 +7045,7 @@
         "water-pulse",
         "zen-headbutt",
         "night-shade",
-        "fairy-wind",
+        "disarming-voice",
         "charge-beam",
         "incinerate",
         "mystical-fire"
@@ -7327,7 +7327,7 @@
         "nightmare",
         "endure",
         "mist",
-        "fairy-wind",
+        "disarming-voice",
         "gravity",
         "sweet-kiss",
         "perish-song",
@@ -7470,7 +7470,7 @@
         "nightmare",
         "endure",
         "mist",
-        "fairy-wind",
+        "disarming-voice",
         "magic-room",
         "gravity",
         "sweet-kiss",
@@ -8474,7 +8474,6 @@
         "thief",
         "work-up",
         "cut",
-        "night-slash",
         "rock-blast",
         "double-team",
         "rest",
@@ -8504,7 +8503,8 @@
         "shadow-claw",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8569,7 +8569,6 @@
         "amnesia",
         "nasty-plot",
         "cut",
-        "night-slash",
         "double-team",
         "rest",
         "pay-day",
@@ -8612,7 +8611,8 @@
         "water-pulse",
         "zap-cannon",
         "shadow-claw",
-        "last-resort"
+        "last-resort",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8684,7 +8684,6 @@
         "amnesia",
         "nasty-plot",
         "cut",
-        "night-slash",
         "double-team",
         "rest",
         "pay-day",
@@ -8728,7 +8727,8 @@
         "zap-cannon",
         "shadow-claw",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9062,7 +9062,6 @@
         "meditate",
         "strength",
         "mega-punch",
-        "night-slash",
         "mega-kick",
         "double-team",
         "rest",
@@ -9103,7 +9102,8 @@
         "tackle",
         "take-down",
         "vacuum-wave",
-        "shadow-claw"
+        "shadow-claw",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9189,7 +9189,6 @@
         "focus-punch",
         "bide",
         "endure",
-        "night-slash",
         "meditate",
         "seed-bomb",
         "facade",
@@ -9223,7 +9222,8 @@
         "take-down",
         "vacuum-wave",
         "shadow-claw",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -10110,7 +10110,8 @@
         "smack-down",
         "tackle",
         "take-down",
-        "vacuum-wave"
+        "vacuum-wave",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10205,7 +10206,8 @@
         "smack-down",
         "tackle",
         "take-down",
-        "vacuum-wave"
+        "vacuum-wave",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10307,7 +10309,8 @@
         "take-down",
         "vacuum-wave",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10388,14 +10391,12 @@
         "slam",
         "take-down",
         "vine-whip",
-        "wrap",
         "toxic-spikes",
         "venoshock"
       ],
       "movimientosBasicos": [
         "vine-whip",
         "bind",
-        "wrap",
         "poison-powder",
         "growth",
         "take-down",
@@ -10472,7 +10473,6 @@
         "swift",
         "take-down",
         "vine-whip",
-        "wrap",
         "morning-sun",
         "toxic-spikes",
         "venoshock"
@@ -10480,7 +10480,6 @@
       "movimientosBasicos": [
         "vine-whip",
         "bind",
-        "wrap",
         "swift",
         "poison-powder",
         "bug-bite",
@@ -10562,7 +10561,6 @@
         "swift",
         "take-down",
         "vine-whip",
-        "wrap",
         "morning-sun",
         "giga-impact",
         "toxic-spikes",
@@ -10571,7 +10569,6 @@
       "movimientosBasicos": [
         "vine-whip",
         "bind",
-        "wrap",
         "swift",
         "poison-powder",
         "bug-bite",
@@ -10660,15 +10657,14 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "wrap",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bubble",
         "bind",
-        "wrap",
         "swift",
         "bubble-beam",
         "aurora-beam",
@@ -10763,17 +10759,16 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "wrap",
         "giga-impact",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bubble",
         "bind",
-        "wrap",
         "swift",
         "bubble-beam",
         "aurora-beam",
@@ -11732,7 +11727,7 @@
         "work-up",
         "cut",
         "leaf-blade",
-        "night-slash",
+        "brutal-swing",
         "double-team",
         "rest",
         "sky-attack",
@@ -11757,7 +11752,8 @@
         "swift",
         "take-down",
         "twister",
-        "last-resort"
+        "last-resort",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "peck",
@@ -12907,7 +12903,8 @@
         "twister",
         "gyro-ball",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13179,7 +13176,6 @@
         "amnesia",
         "cut",
         "strength",
-        "night-slash",
         "double-team",
         "rest",
         "flail",
@@ -13207,7 +13203,8 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "whirlpool"
+        "whirlpool",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13280,7 +13277,7 @@
         "flail",
         "bide",
         "endure",
-        "night-slash",
+        "brutal-swing",
         "liquidation",
         "facade",
         "iron-defense",
@@ -13770,7 +13767,8 @@
         "tail-whip",
         "take-down",
         "water-gun",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13883,7 +13881,8 @@
         "take-down",
         "water-gun",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14194,15 +14193,14 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "wrap",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
         "water-gun",
         "bind",
-        "wrap",
         "bubble-beam",
         "mud-slap",
         "screech",
@@ -14627,7 +14625,8 @@
         "shadow-claw",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14745,7 +14744,7 @@
         "defense-curl",
         "double-slap",
         "dynamic-punch",
-        "fairy-wind",
+        "disarming-voice",
         "growl",
         "incinerate",
         "mud-slap",
@@ -14781,7 +14780,7 @@
         "rage",
         "water-pulse",
         "zen-headbutt",
-        "fairy-wind",
+        "disarming-voice",
         "charge-beam",
         "incinerate"
       ]
@@ -15731,7 +15730,7 @@
         "defog",
         "thief",
         "cut",
-        "night-slash",
+        "brutal-swing",
         "double-team",
         "rest",
         "bide",
@@ -15763,7 +15762,8 @@
         "vacuum-wave",
         "wing-attack",
         "morning-sun",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "leer",
@@ -16182,7 +16182,8 @@
         "tackle",
         "take-down",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bind",
@@ -16420,7 +16421,8 @@
         "whirlpool",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16506,7 +16508,7 @@
         "nightmare",
         "endure",
         "mean-look",
-        "fairy-wind",
+        "disarming-voice",
         "liquidation",
         "facade",
         "shock-wave",
@@ -17440,7 +17442,6 @@
         "thief",
         "rock-polish",
         "cut",
-        "night-slash",
         "mega-kick",
         "leech-life",
         "rock-blast",
@@ -17483,7 +17484,8 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -17597,7 +17599,8 @@
         "thunder-fang",
         "twister",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bite",
@@ -18107,15 +18110,14 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "wrap",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bind",
-        "wrap",
         "leer",
         "swift",
         "bubble-beam",
@@ -18210,15 +18212,14 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "wrap",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bind",
-        "wrap",
         "leer",
         "swift",
         "bubble-beam",
@@ -18352,15 +18353,14 @@
         "water-pulse",
         "whirlpool",
         "wing-attack",
-        "wrap",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bind",
-        "wrap",
         "leer",
         "swift",
         "wing-attack",
@@ -18511,7 +18511,8 @@
         "zap-cannon",
         "zen-headbutt",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18690,7 +18691,7 @@
         "electric-terrain",
         "mist",
         "mean-look",
-        "fairy-wind",
+        "disarming-voice",
         "grassy-terrain",
         "psychic-terrain",
         "trick-room",
@@ -18794,7 +18795,8 @@
         "scorching-sands",
         "high-horsepower",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18913,7 +18915,6 @@
         "giga-drain",
         "hex",
         "hypnosis",
-        "night-slash",
         "pursuit",
         "rage",
         "screech",
@@ -18924,7 +18925,8 @@
         "wing-attack",
         "zen-headbutt",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "bite",
@@ -19002,7 +19004,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "charge",
         "facade",
         "shock-wave",
@@ -19118,7 +19120,7 @@
         "charm",
         "covet",
         "defense-curl",
-        "fairy-wind",
+        "disarming-voice",
         "ice-beam",
         "incinerate",
         "moonlight",
@@ -19146,7 +19148,7 @@
         "pound",
         "water-pulse",
         "zen-headbutt",
-        "fairy-wind",
+        "disarming-voice",
         "incinerate"
       ]
     },
@@ -19212,7 +19214,7 @@
         "nightmare",
         "endure",
         "mist",
-        "fairy-wind",
+        "disarming-voice",
         "gravity",
         "draining-kiss",
         "facade",
@@ -19882,7 +19884,8 @@
         "gyro-ball",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19961,7 +19964,7 @@
         "thief",
         "cut",
         "strength",
-        "night-slash",
+        "brutal-swing",
         "double-team",
         "rest",
         "endure",
@@ -19989,7 +19992,8 @@
         "wing-attack",
         "morning-sun",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "leer",
@@ -20343,7 +20347,8 @@
         "twister",
         "vacuum-wave",
         "gyro-ball",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20723,7 +20728,7 @@
         "charm",
         "defense-curl",
         "double-slap",
-        "fairy-wind",
+        "disarming-voice",
         "growl",
         "incinerate",
         "mud-slap",
@@ -20758,7 +20763,7 @@
         "rage",
         "water-pulse",
         "zen-headbutt",
-        "fairy-wind",
+        "disarming-voice",
         "charge-beam",
         "incinerate"
       ]
@@ -20874,7 +20879,7 @@
         "extrasensory",
         "extreme-speed",
         "facade",
-        "fairy-wind",
+        "disarming-voice",
         "feint-attack",
         "final-gambit",
         "fire-blast",
@@ -20977,7 +20982,7 @@
         "mystical-fire",
         "nasty-plot",
         "night-shade",
-        "night-slash",
+        "brutal-swing",
         "nightmare",
         "octazooka",
         "outrage",
@@ -21132,7 +21137,6 @@
         "wonder-room",
         "wood-hammer",
         "work-up",
-        "wrap",
         "x-scissor",
         "yawn",
         "zap-cannon",
@@ -21141,7 +21145,8 @@
         "scale-shot",
         "gyro-ball",
         "smart-strike",
-        "shadow-claw"
+        "shadow-claw",
+        "night-slash"
       ]
     },
     "magnezone": {
@@ -21339,16 +21344,15 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "wrap",
         "zen-headbutt",
         "gyro-ball",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
         "water-gun",
         "bind",
-        "wrap",
         "bubble-beam",
         "mud-slap",
         "screech",
@@ -21490,7 +21494,8 @@
         "shadow-claw",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21595,7 +21600,8 @@
         "take-down",
         "vine-whip",
         "morning-sun",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -22165,7 +22171,7 @@
         "quick-attack",
         "roar",
         "dazzling-gleam",
-        "fairy-wind",
+        "disarming-voice",
         "hidden-power",
         "hyper-beam",
         "hyper-voice",
@@ -22279,7 +22285,7 @@
         "sandstorm",
         "defog",
         "thief",
-        "night-slash",
+        "brutal-swing",
         "rock-blast",
         "double-team",
         "rest",
@@ -22310,7 +22316,8 @@
         "vacuum-wave",
         "wing-attack",
         "morning-sun",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "leer",
@@ -22389,7 +22396,6 @@
         "sunny-day",
         "rain-dance",
         "thief",
-        "night-slash",
         "rest",
         "seismic-toss",
         "thrash",
@@ -22432,7 +22438,8 @@
         "take-down",
         "vacuum-wave",
         "shadow-claw",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -22598,7 +22605,7 @@
         "shock-wave",
         "charm",
         "defense-curl",
-        "fairy-wind",
+        "disarming-voice",
         "incinerate",
         "mud-slap",
         "pound",
@@ -22619,7 +22626,7 @@
         "pound",
         "water-pulse",
         "zen-headbutt",
-        "fairy-wind",
+        "disarming-voice",
         "incinerate"
       ]
     },
@@ -23043,7 +23050,6 @@
         "thief",
         "work-up",
         "amnesia",
-        "night-slash",
         "leech-life",
         "icicle-spear",
         "double-team",
@@ -23070,7 +23076,8 @@
         "swift",
         "take-down",
         "gyro-ball",
-        "shadow-claw"
+        "shadow-claw",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23146,7 +23153,6 @@
         "thief",
         "work-up",
         "amnesia",
-        "night-slash",
         "leech-life",
         "pin-missile",
         "icicle-spear",
@@ -23244,7 +23250,7 @@
         "mist",
         "flail",
         "endure",
-        "fairy-wind",
+        "disarming-voice",
         "draining-kiss",
         "facade",
         "payback",
@@ -23336,7 +23342,7 @@
         "mist",
         "flail",
         "endure",
-        "fairy-wind",
+        "disarming-voice",
         "wonder-room",
         "feint-attack",
         "draining-kiss",
@@ -23518,7 +23524,6 @@
         "sandstorm",
         "thief",
         "work-up",
-        "night-slash",
         "rock-blast",
         "double-team",
         "rest",
@@ -23546,7 +23551,8 @@
         "shadow-claw",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23613,7 +23619,6 @@
         "work-up",
         "amnesia",
         "nasty-plot",
-        "night-slash",
         "double-team",
         "rest",
         "pay-day",
@@ -23642,7 +23647,8 @@
         "take-down",
         "water-pulse",
         "shadow-claw",
-        "last-resort"
+        "last-resort",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23712,7 +23718,6 @@
         "work-up",
         "amnesia",
         "nasty-plot",
-        "night-slash",
         "double-team",
         "rest",
         "pay-day",
@@ -23743,7 +23748,8 @@
         "shadow-claw",
         "last-resort",
         "giga-impact",
-        "toxic-spikes"
+        "toxic-spikes",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23842,7 +23848,8 @@
         "tackle",
         "take-down",
         "gyro-ball",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23937,7 +23944,8 @@
         "tackle",
         "take-down",
         "gyro-ball",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24037,7 +24045,8 @@
         "take-down",
         "gyro-ball",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24128,7 +24137,8 @@
         "take-down",
         "zen-headbutt",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -24228,7 +24238,8 @@
         "take-down",
         "zen-headbutt",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "swift",
@@ -24330,7 +24341,8 @@
         "take-down",
         "zen-headbutt",
         "growth",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -24439,7 +24451,8 @@
         "tackle",
         "tail-whip",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "growl",
@@ -24501,7 +24514,6 @@
         "work-up",
         "amnesia",
         "nasty-plot",
-        "night-slash",
         "rest",
         "pay-day",
         "thrash",
@@ -24534,7 +24546,8 @@
         "thunder-wave",
         "water-pulse",
         "gyro-ball",
-        "shadow-claw"
+        "shadow-claw",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24574,7 +24587,7 @@
         "confusion",
         "dazzling-gleam",
         "double-edge",
-        "fairy-wind",
+        "disarming-voice",
         "future-sight",
         "iron-tail",
         "morning-sun",
@@ -24643,7 +24656,7 @@
         "calm-mind",
         "confusion",
         "dazzling-gleam",
-        "fairy-wind",
+        "disarming-voice",
         "future-sight",
         "hyper-beam",
         "iron-tail",
@@ -24891,7 +24904,8 @@
         "zen-headbutt",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24947,7 +24961,7 @@
         "defog",
         "work-up",
         "leaf-blade",
-        "night-slash",
+        "brutal-swing",
         "rest",
         "sky-attack",
         "flail",
@@ -24966,7 +24980,8 @@
         "slash",
         "swift",
         "u-turn",
-        "vacuum-wave"
+        "vacuum-wave",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "peck",
@@ -25000,7 +25015,7 @@
         "dark-pulse",
         "dazzling-gleam",
         "double-edge",
-        "fairy-wind",
+        "disarming-voice",
         "fire-blast",
         "flamethrower",
         "haze",
@@ -25043,7 +25058,8 @@
         "gyro-ball",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25947,7 +25963,6 @@
         "thrash",
         "endure",
         "flail",
-        "night-slash",
         "liquidation",
         "facade",
         "iron-defense",
@@ -25976,7 +25991,8 @@
         "water-pulse",
         "gyro-ball",
         "shadow-claw",
-        "giga-impact"
+        "giga-impact",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26204,7 +26220,8 @@
         "shadow-claw",
         "scale-shot",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26344,7 +26361,8 @@
         "shadow-claw",
         "scale-shot",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26579,7 +26597,8 @@
         "cross-poison",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "peck",
@@ -27233,7 +27252,8 @@
         "thief",
         "thrash",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bind",
@@ -27339,7 +27359,8 @@
         "whirlpool",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27448,7 +27469,8 @@
         "thunder-fang",
         "twister",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "bite",
@@ -27602,7 +27624,8 @@
         "zap-cannon",
         "zen-headbutt",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27757,7 +27780,8 @@
         "zap-cannon",
         "zen-headbutt",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27825,7 +27849,7 @@
         "endure",
         "sky-attack",
         "flail",
-        "night-slash",
+        "brutal-swing",
         "facade",
         "iron-defense",
         "knock-off",
@@ -27842,7 +27866,8 @@
         "swift",
         "u-turn",
         "vacuum-wave",
-        "last-resort"
+        "last-resort",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "peck",
@@ -28052,7 +28077,8 @@
         "gyro-ball",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28131,7 +28157,7 @@
         "thief",
         "cut",
         "strength",
-        "night-slash",
+        "brutal-swing",
         "double-team",
         "rest",
         "endure",
@@ -28159,7 +28185,8 @@
         "wing-attack",
         "morning-sun",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "leer",
@@ -28239,7 +28266,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "sweet-kiss",
         "zap-cannon",
         "reversal",
@@ -28273,7 +28300,8 @@
         "thunder-shock",
         "alluring-voice",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -28355,7 +28383,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "sweet-kiss",
         "zap-cannon",
         "reversal",
@@ -28389,7 +28417,8 @@
         "thunder-shock",
         "alluring-voice",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -28514,7 +28543,7 @@
         "defense-curl",
         "double-slap",
         "dynamic-punch",
-        "fairy-wind",
+        "disarming-voice",
         "future-sight",
         "growl",
         "incinerate",
@@ -28552,7 +28581,7 @@
         "water-pulse",
         "zen-headbutt",
         "night-shade",
-        "fairy-wind",
+        "disarming-voice",
         "charge-beam",
         "incinerate",
         "mystical-fire"
@@ -28629,7 +28658,6 @@
         "swift",
         "take-down",
         "vine-whip",
-        "wrap",
         "morning-sun",
         "giga-impact",
         "toxic-spikes",
@@ -28638,7 +28666,6 @@
       "movimientosBasicos": [
         "vine-whip",
         "bind",
-        "wrap",
         "swift",
         "poison-powder",
         "bug-bite",
@@ -28882,15 +28909,14 @@
         "water-pulse",
         "whirlpool",
         "wing-attack",
-        "wrap",
         "zap-cannon",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "water-gun",
         "bind",
-        "wrap",
         "leer",
         "swift",
         "wing-attack",
@@ -29220,7 +29246,8 @@
         "shadow-claw",
         "scale-shot",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -29530,7 +29557,7 @@
         "flail",
         "endure",
         "electric-terrain",
-        "fairy-wind",
+        "disarming-voice",
         "sweet-kiss",
         "zap-cannon",
         "reversal",
@@ -29628,7 +29655,6 @@
         "amnesia",
         "nasty-plot",
         "cut",
-        "night-slash",
         "double-team",
         "rest",
         "pay-day",
@@ -29671,7 +29697,8 @@
         "water-pulse",
         "zap-cannon",
         "shadow-claw",
-        "last-resort"
+        "last-resort",
+        "night-slash"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -29783,7 +29810,8 @@
         "take-down",
         "vacuum-wave",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "brutal-swing"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29967,7 +29995,7 @@
         "flail",
         "bide",
         "endure",
-        "night-slash",
+        "brutal-swing",
         "liquidation",
         "facade",
         "iron-defense",
@@ -30079,7 +30107,7 @@
         "nightmare",
         "endure",
         "mean-look",
-        "fairy-wind",
+        "disarming-voice",
         "liquidation",
         "facade",
         "shock-wave",
@@ -30352,7 +30380,7 @@
         "sand-attack",
         "water-gun",
         "mud-slap",
-        "wrap",
+        "bind",
         "aqua-jet",
         "slam",
         "water-pulse",
@@ -30386,7 +30414,7 @@
         "sand-attack",
         "water-gun",
         "mud-slap",
-        "wrap",
+        "bind",
         "aqua-jet",
         "slam",
         "water-pulse",
@@ -30417,7 +30445,7 @@
         "sand-attack",
         "water-gun",
         "mud-slap",
-        "wrap",
+        "bind",
         "aqua-jet",
         "slam",
         "water-pulse",
@@ -30455,7 +30483,7 @@
         "sand-attack",
         "water-gun",
         "mud-slap",
-        "wrap",
+        "bind",
         "aqua-jet",
         "slam",
         "water-pulse",
@@ -30485,7 +30513,7 @@
       "alturaM": 0.9,
       "movimientosArena": [
         "mud-slap",
-        "wrap",
+        "bind",
         "absorb",
         "poison-powder",
         "stun-spore",
@@ -30535,7 +30563,7 @@
       ],
       "movimientosBasicos": [
         "mud-slap",
-        "wrap",
+        "bind",
         "absorb",
         "poison-powder",
         "stun-spore",
@@ -30573,7 +30601,7 @@
       "alturaM": 1.9,
       "movimientosArena": [
         "mud-slap",
-        "wrap",
+        "bind",
         "absorb",
         "poison-powder",
         "stun-spore",
@@ -30626,7 +30654,7 @@
       ],
       "movimientosBasicos": [
         "mud-slap",
-        "wrap",
+        "bind",
         "absorb",
         "poison-powder",
         "stun-spore",

@@ -1,4 +1,4 @@
-// Giro Bola (gyro-ball): spin-in-place like Giro Vil (night-slash), metallic ribbons.
+// Giro Bola (gyro-ball): spin-in-place like Giro Vil (brutal-swing), metallic ribbons.
 // Power scales with relative Speed (slower user → harder hit), capped at 150.
 import { prGyroBall as reglas } from "/js/rules/regions.js";
 import { giroEnElSitio } from "/js/effects/spin-in-place.js";

@@ -123,11 +123,16 @@
 
   // Gigamax forms that slide or float over the ground (Gengar, Lapras, Snorlax): no trembling when they walk
   var SIN_TEMBLOR = { 9094: 1, 9131: 1, 9143: 1 };
+  // They move underground
+  var BAJO_TIERRA = { diglett: 1, dugtrio: 1, "diglett-alola": 1, "dugtrio-alola": 1, wiglett: 1, wugtrio: 1 };
 
   // Does not tremble if it flies, floats or is in the air / underground
   function pisaSuelo(actor) {
     if (!actor) return false;
     if (actor.data && SIN_TEMBLOR[actor.data.dex]) return false;
+    var especie = String(actor.key || "").replace(/-(gmax|mega(-[xy])?)$/, "");
+    if (BAJO_TIERRA[especie]) return false;
+    if (window.__PR_NO_PISA && window.__PR_NO_PISA(especie)) return false;
     if (actor.estado === "aire" || actor.estado === "subsuelo") return false;
     if ((actor.tipos || []).indexOf("flying") >= 0) return false;
     if (actor.pasiva === "levitate") return false;

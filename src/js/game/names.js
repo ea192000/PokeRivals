@@ -321,13 +321,13 @@ var V = {
   "mr-rime": `Mr. Rime`,
   // Mist attack (mist): in the game it is called Misty Terrain (Nov 20)
   "mist": `Misty Terrain`,
-  // Fairy Wind (fairy-wind): in the game it is called Disarming Voice (Nov 20)
-  "fairy-wind": `Disarming Voice`,
+  "disarming-voice": `Disarming Voice`,
   "alluring-voice": `Alluring Voice`,
   "scale-shot": `Scale Shot`,
   "gyro-ball": `Gyro Ball`,
   "smart-strike": `Smart Strike`,
   "shadow-claw": `Shadow Claw`,
+  "night-slash": `Night Slash`,
   "last-resort": `Last Resort`,
   "giga-impact": `Giga Impact`,
   "electro-ball": `Electro Ball`,

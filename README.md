@@ -302,12 +302,16 @@ unminified copy, run `build.bat --no-minify`; the result is
 Before building, `build.bat` runs `tauri\check.py`, which checks the source
 (JSON files, JS syntax, that every import points to an existing module and name,
 and that every referenced file exists) and stops the build if something fails.
+It runs the same checks again on `tauri\prebuild` after preparing the copy,
+except for the source line-length check. The build stops if this check fails or
+the syntax checker is unavailable.
 `build.bat` installs the Python libraries it needs if they are missing (the
 minifier, `tree-sitter` for the syntax check and, with `--browser`, Playwright).
 You can run the check on its own with `python tauri\check.py`; without
-`tree-sitter` the syntax check is skipped and marked WARN. With `--browser`
+`tree-sitter` the source syntax check is skipped and marked WARN. Use
+`python tauri\check.py --prebuild` to check the prepared copy. With `--browser`
 (also accepted by `build.bat`) it starts the game in Edge or Chrome and imports
-every module.
+every module in both checks.
 
 The build never modifies `src`: it works on a copy in `tauri\prebuild`. The
 folders `tauri\target`, `tauri\dist`, `tauri\prebuild` and `tauri\gen` are

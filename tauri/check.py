@@ -3,6 +3,7 @@
 
     python tauri/check.py               static checks (fast, no browser)
     python tauri/check.py --browser     also starts the game and loads every module in a browser
+    python tauri/check.py --prebuild    check the prepared build copy after minification
 
 Static checks:
   - every .json file parses
@@ -274,11 +275,21 @@ def check_browser():
 
 
 def main():
+    global SRC
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--browser", action="store_true", help="also run the browser checks (Playwright)")
+    ap.add_argument("--prebuild", action="store_true", help="check the prepared build copy instead of src")
     args = ap.parse_args()
+    if args.prebuild:
+        SRC = os.path.join(ROOT, "tauri", "prebuild")
+        if not os.path.isdir(SRC):
+            print("FAIL: prepared build copy not found")
+            return 1
     steps = [("JSON", check_json), ("Syntax", check_syntax), ("Imports", check_imports), ("Paths", check_paths),
-             ("HTML", check_html), ("Music", check_music), ("Lines", check_lines), ("Leftovers", check_leftovers)]
+             ("HTML", check_html), ("Music", check_music)]
+    if not args.prebuild:
+        steps.append(("Lines", check_lines))
+    steps.append(("Leftovers", check_leftovers))
     if args.browser:
         steps.append(("Browser", check_browser))
     skipped = []
@@ -287,11 +298,13 @@ def main():
         detail = fn()
         if detail == "skipped":
             skipped.append(title)
-            print(f"WARN {title}: skipped (python -m pip install tree-sitter tree-sitter-javascript)")
+            print(f"{'FAIL' if args.prebuild else 'WARN'} {title}: skipped (python -m pip install tree-sitter tree-sitter-javascript)")
             continue
         print(f"{'OK  ' if len(problems) == before else 'FAIL'} {title}: {detail}")
     if skipped:
         print(f"\nNot every check ran ({', '.join(skipped)}): install the libraries above for a full check.")
+        if args.prebuild:
+            return 1
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for group, text in problems[:60]:

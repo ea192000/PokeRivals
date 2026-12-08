@@ -36,6 +36,10 @@ var v = {
     "shadow-claw": {
       ...y,
       critico: i.alto
+    },
+    "night-slash": {
+      ...y,
+      critico: i.alto
     }
   };
 

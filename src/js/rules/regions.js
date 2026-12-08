@@ -608,6 +608,8 @@ var e = {
 function Me(e) {
   return Ae.has(e)
 }
+// Dynamax step trembling (src/server/logic/dynamax.js) skips the same floaters/flyers
+globalThis.__PR_NO_PISA = Me;
 var Ne = {
     id: `estadio`,
     halfWidth: g.halfWidth,
@@ -4147,7 +4149,7 @@ var Pi = ki(`counter`),
     roles: [`rayo`]
   },
   ls = {
-    id: `fairy-wind`,
+    id: `disarming-voice`,
     rules: {
       familia: `zumbido`,
       aviso: `corto`,
@@ -5341,15 +5343,14 @@ familia: `placaje`,
     },
     roles: [`contacto`]
   },
-  e2_night = {
-    id: `night-slash`,
+  e2_brutal = {
+    id: `brutal-swing`,
     rules: {
 familia: `tijera`,
       aviso: `corto`,
       radio: 50,
       cooldown: 4.5,
-      ppArena: 8,
-      critico: .25
+      ppArena: 8
     },
     roles: [`area`]
   },
@@ -6226,7 +6227,7 @@ familia: `zumbido`,
     roles: [`rayo`]
   },
 
-  // Alluring Voice / Canto Encantador: Fairy sound cone (like hyper-voice / fairy-wind). Confuses if the foe has a raised stat.
+  // Alluring Voice / Canto Encantador: Fairy sound cone (like hyper-voice / disarming-voice). Confuses if the foe has a raised stat.
   prAlluringVoice = {
     id: `alluring-voice`,
     rules: {
@@ -6255,7 +6256,7 @@ familia: `zumbido`,
     roles: [`proyectil`]
   },
 
-  // Gyro Ball / Giro Bola: spin-in-place like Night Slash (Giro Vil), metallic wind; power scales with relative Speed.
+  // Gyro Ball / Giro Bola: spin-in-place like Brutal Swing (Giro Vil), metallic wind; power scales with relative Speed.
   prGyroBall = {
     id: `gyro-ball`,
     rules: {
@@ -6296,6 +6297,10 @@ familia: `zumbido`,
       critico: .25
     },
     roles: [`contacto`]
+  },
+  prNightSlash = {
+    ...prShadowClaw,
+    id: `night-slash`
   },
 
   // Last Resort / Último Recurso: Normal charge (shorter than Double-Edge). Only if other moves are on CD.
@@ -6520,7 +6525,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6528,7 +6533,7 @@ familia: `zumbido`,
     Go, Ko, qo, Jo, Yo, Xo, Zo, Qo, $o, es, ts, ns, rs, is, as, os, ss, cs, ls, us, ds, fs, ps, ms, hs, gs, _s, vs, ys, bs, xs, Ss, Cs, ws, Ts, Es,
     Ds, Os, ks, As, js, Ms, Ns, Ps, Fs, Is, Ls, Rs, zs, Bs, Vs, Hs, Us, Ws, Gs, Ks, qs, Js, Ys, Xs, Zs, Qs, $s, ec, tc, nc, fc, pc, sbo, fla, sdy,
     rdn, sst, snw, etr, gtr, ptr, trk, wdr, mgr, grv, dfg, trf, sdt, xpl, ldn, ant, e1_rock, e1_work, e1_sharp, e1_medi, e1_amne, e1_acid, e1_barr,
-    e1_drag, e1_plot, e1_quiv, e1_shell, e2_splash, e2_cut, e2_str, e2_punch, e2_leaf, e2_night, e2_egg, e2_mkick, e2_jump, e2_roll, e2_fang, e2_dizzy,
+    e1_drag, e1_plot, e1_quiv, e1_shell, e2_splash, e2_cut, e2_str, e2_punch, e2_leaf, e2_brutal, e2_egg, e2_mkick, e2_jump, e2_roll, e2_fang, e2_dizzy,
     e2_leech, e2_volt, e2_sonic, e3_bclub, e3_twin, e3_bmer, e3_comet, e3_pin, e3_icicle, e3_spike, e3_rblast, e3_barr, e3_sbone, e4_glare, e4_sing,
     e4_lkiss, e4_slack, e4_smoke, e4_kin, e4_dteam, e4_rest, e5_seismic, e5_pwave, e5_sfang, e5_flail, e5_payday, e5_thrash, e5_petal, e5_dream,
     e5_sky, e5_meteor, e5_pstrike, e5_focus, e5_bide, e5_perish, e5_mist, e6_bonerush, e6_endure, e6_nightmare],
@@ -6703,7 +6708,7 @@ export {
     Qi as yr, ts as yt, Fs as z, pt as za, H as zi, Ma as zn, re as zo, xi as zr, Fo as zt, ldn as ldn, ant as ant, e1_rock as e1_rock, e1_work as e1_work,
     e1_sharp as e1_sharp, e1_medi as e1_medi, e1_amne as e1_amne, e1_acid as e1_acid, e1_barr as e1_barr, e1_drag as e1_drag, e1_plot as e1_plot,
     e1_quiv as e1_quiv, e1_shell as e1_shell, e2_splash as e2_splash, e2_cut as e2_cut, e2_str as e2_str, e2_punch as e2_punch, e2_leaf as e2_leaf,
-    e2_night as e2_night, e2_egg as e2_egg, e2_mkick as e2_mkick, e2_jump as e2_jump, e2_roll as e2_roll, e2_fang as e2_fang, e2_dizzy as e2_dizzy,
+    e2_brutal as e2_brutal, e2_egg as e2_egg, e2_mkick as e2_mkick, e2_jump as e2_jump, e2_roll as e2_roll, e2_fang as e2_fang, e2_dizzy as e2_dizzy,
     e2_leech as e2_leech, e2_volt as e2_volt, e2_sonic as e2_sonic, e3_bclub as e3_bclub, e3_twin as e3_twin, e3_bmer as e3_bmer, e3_comet as e3_comet,
     e3_pin as e3_pin, e3_icicle as e3_icicle, e3_spike as e3_spike, e3_rblast as e3_rblast, e3_barr as e3_barr, e3_sbone as e3_sbone, e4_glare as e4_glare,
     e4_sing as e4_sing, e4_lkiss as e4_lkiss, e4_slack as e4_slack, e4_smoke as e4_smoke, e4_kin as e4_kin, e4_dteam as e4_dteam, e4_rest as e4_rest,
@@ -6718,5 +6723,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

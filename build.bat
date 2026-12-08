@@ -67,6 +67,15 @@ call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (echo The source check faile
 echo Preparing the site copy...
 call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% || (echo Could not prepare the copy. & pause & exit /b 1)
 
+echo Checking the prepared site...
+call %PYTHON% "%~dp0tauri\check.py" --prebuild %CHECK_ARGS%
+if errorlevel 1 (
+  call %PYTHON% "%~dp0tauri\prepare-build.py" --restore
+  echo The prepared site check failed: fix the problems above before building.
+  pause
+  exit /b 1
+)
+
 echo Building PokeRivals...
 call cargo build --release
 set "ERR=%ERRORLEVEL%"

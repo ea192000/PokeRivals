@@ -394,7 +394,7 @@
   // Soundproof: sound attacks. Those that do not hit (Supersonic, Growl…) do not go through
   // Ti: the status or drop that lands on it without a hit, up to SONIDO_SEG after a rival
   // cast one, is taken as coming from that attack.
-  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "fairy-wind": 1, "alluring-voice": 1, boomburst: 1 };
+  var SONIDO = { supersonic: 1, growl: 1, roar: 1, screech: 1, "hyper-voice": 1, "bug-buzz": 1, "sonic-boom": 1, sing: 1, "perish-song": 1, "disarming-voice": 1, "alluring-voice": 1, boomburst: 1 };
   var SONIDO_SEG = 2;
 
   // Misty Terrain active (terrain). Cloud Nine turns it off, like the other terrains.

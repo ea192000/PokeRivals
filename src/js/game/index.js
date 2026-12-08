@@ -74,7 +74,7 @@ const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks
   "js/attacks/flame-wheel.js", "js/attacks/spark.js", "js/attacks/fire-fang.js", "js/attacks/ice-fang.js", "js/attacks/thunder-fang.js",
   "js/attacks/zen-headbutt.js", "js/attacks/assurance.js", "js/attacks/fire-spin.js", "js/attacks/night-shade.js", "js/attacks/sludge.js",
   "js/attacks/ancient-power.js", "js/attacks/power-gem.js", "js/effects/beam-batch-6.js", "js/attacks/silver-wind.js", "js/effects/wind-batch-6.js",
-  "js/attacks/fairy-wind.js", "js/attacks/dragon-rage.js", "js/attacks/dragon-breath.js", "js/attacks/vacuum-wave.js", "js/attacks/hex.js",
+  "js/attacks/disarming-voice.js", "js/attacks/dragon-rage.js", "js/attacks/dragon-breath.js", "js/attacks/vacuum-wave.js", "js/attacks/hex.js",
   "js/attacks/extrasensory.js", "js/attacks/giga-drain.js", "js/attacks/charge-beam.js", "js/attacks/mud-shot.js", "js/attacks/incinerate.js",
   "js/attacks/mystical-fire.js", "js/attacks/sweet-kiss.js", "js/effects/johto-meshes.js", "js/attacks/cotton-spore.js", "js/attacks/mean-look.js",
   "js/effects/lock.js", "js/attacks/spider-web.js", "js/attacks/spikes.js", "js/attacks/present.js", "js/attacks/steel-wing.js",
@@ -1408,12 +1408,13 @@ var ra = {
   "ancient-power": () => S(() => import(`/js/attacks/ancient-power.js`).then(N), __vite__mapDeps([367, 1, 11, 3, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 42, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 44, 43, 45, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
   "power-gem": () => S(() => import(`/js/attacks/power-gem.js`).then(N), __vite__mapDeps([368, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 369, 42, 95, 93, 94, 47, 31, 319, 69, 24, 65, 57, 33, 29, 232, 320, 30])),
   "silver-wind": () => S(() => import(`/js/attacks/silver-wind.js`).then(N), __vite__mapDeps([370, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 371, 42, 36, 37, 319, 69, 24, 65, 57, 47, 33, 29, 232, 143, 93, 31, 39, 40])),
-  "fairy-wind": () => S(() => import(`/js/attacks/fairy-wind.js`).then(N), []),
+  "disarming-voice": () => S(() => import(`/js/attacks/disarming-voice.js`).then(N), []),
   "alluring-voice": () => S(() => import(`/js/attacks/alluring-voice.js`).then(N), []),
   "scale-shot": () => S(() => import(`/js/attacks/scale-shot.js`).then(N), []),
   "gyro-ball": () => S(() => import(`/js/attacks/gyro-ball.js`).then(N), []),
   "smart-strike": () => S(() => import(`/js/attacks/smart-strike.js`).then(N), []),
   "shadow-claw": () => S(() => import(`/js/attacks/shadow-claw.js`).then(N), []),
+  "night-slash": () => S(() => import(`/js/attacks/night-slash.js`).then(N), []),
   "giga-impact": () => S(() => import(`/js/attacks/giga-impact.js`).then(N), []),
   "last-resort": () => S(() => import(`/js/attacks/last-resort.js`).then(N), []),
   "triple-dive": () => S(() => import(`/js/attacks/triple-dive.js`).then(N), []),
@@ -1508,7 +1509,7 @@ var ra = {
   "strength": () => S(() => import(`/js/attacks/strength.js`).then(N), []),
   "mega-punch": () => S(() => import(`/js/attacks/mega-punch.js`).then(N), []),
   "leaf-blade": () => S(() => import(`/js/attacks/leaf-blade.js`).then(N), []),
-  "night-slash": () => S(() => import(`/js/attacks/night-slash.js`).then(N), []),
+  "brutal-swing": () => S(() => import(`/js/attacks/brutal-swing.js`).then(N), []),
   "egg-bomb": () => S(() => import(`/js/attacks/egg-bomb.js`).then(N), []),
   "mega-kick": () => S(() => import(`/js/attacks/mega-kick.js`).then(N), []),
   "jump-kick": () => S(() => import(`/js/attacks/jump-kick.js`).then(N), []),
@@ -1626,20 +1627,14 @@ var ia = new Map,
   aa = new Map,
   oa = new Set;
 
-// wrap (Wrap) loads the bind (Bind) module
-var aliasModuloMov = {
-  wrap: `bind`
-};
-
 function sa(e) {
   let t = ia.get(e);
   if (t) return Promise.resolve(t);
   let n = aa.get(e);
   if (n) return n;
-  let a = aliasModuloMov[e] || e,
-    r = ra[a];
+  let r = ra[e];
   if (!r) return Promise.reject(Error(`movimiento sin módulo: ${e}`));
-  let i = r().then(t => (ia.set(e, t), a !== e && ia.set(a, t), aa.delete(e), t), t => {
+  let i = r().then(t => (ia.set(e, t), aa.delete(e), t), t => {
     throw aa.delete(e), t
   });
   return aa.set(e, i), i
@@ -4059,18 +4054,18 @@ moonblast.outrage.phantom-force.play-rough.poison-jab.poison-sting.power-whip.pr
 razor-leaf.recover.reflect.roar.rock-slide.rock-throw.rock-tomb.roost.scald.scary-face.shadow-ball.sleep-powder.sludge-bomb.\
 solar-beam.stealth-rock.stone-edge.string-shot.stun-spore.substitute.sucker-punch.supercell-slam.superpower.surf.swords-dance.\
 taunt.teleport.thunder.thunder-punch.thunder-wave.thunderbolt.toxic.tri-attack.u-turn.waterfall.whirlwind.wild-charge.will-o-wisp.\
-x-scissor.tackle.scratch.water-gun.ember.thunder-shock.vine-whip.fury-swipes.peck.bubble.growl.tail-whip.bind.wrap.bite.\
+x-scissor.tackle.scratch.water-gun.ember.thunder-shock.vine-whip.fury-swipes.peck.bubble.growl.tail-whip.bind.night-slash.bite.\
 confusion.hypnosis.leer.swift.poison-powder.double-kick.wing-attack.bubble-beam.aurora-beam.karate-chop.low-kick.astonish.\
 absorb.mud-slap.smog.twister.pursuit.bug-bite.metal-claw.screech.charm.sand-attack.supersonic.confuse-ray.disable.poison-gas.\
 harden.withdraw.defense-curl.growth.focus-energy.take-down.rollout.pound.stomp.slam.horn-attack.slash.fury-attack.double-slap.\
 rage.water-pulse.flame-wheel.spark.fire-fang.ice-fang.thunder-fang.zen-headbutt.assurance.fire-spin.night-shade.sludge.ancient-power.\
-power-gem.silver-wind.fairy-wind.dragon-rage.dragon-breath.vacuum-wave.hex.extrasensory.giga-drain.charge-beam.mud-shot.\
+power-gem.silver-wind.disarming-voice.dragon-rage.dragon-breath.vacuum-wave.hex.extrasensory.giga-drain.charge-beam.mud-shot.\
 incinerate.mystical-fire.aeroblast.belly-drum.bullet-punch.cotton-spore.cross-chop.cross-poison.dynamic-punch.feint-attack.\
 fury-cutter.future-sight.hidden-power.hydro-pump.hyper-voice.icicle-crash.iron-head.lunge.mean-look.milk-drink.moonlight.\
 morning-sun.octazooka.pain-split.powder-snow.present.rapid-spin.reversal.rock-smash.sacred-fire.seed-bomb.smack-down.spider-web.\
 spikes.steel-wing.sweet-kiss.synthesis.triple-kick.volt-switch.whirlpool.zap-cannon.soft-boiled.flash.sunny-day.rain-dance.\
 sandstorm.snowscape.defog.transform.self-destruct.explosion.thief.covet.rock-polish.work-up.sharpen.meditate.amnesia.acid-armor.\
-barrier.dragon-dance.nasty-plot.quiver-dance.shell-smash.splash.cut.strength.mega-punch.leaf-blade.night-slash.egg-bomb.\
+barrier.dragon-dance.nasty-plot.quiver-dance.shell-smash.splash.cut.strength.mega-punch.leaf-blade.brutal-swing.egg-bomb.\
 mega-kick.jump-kick.rolling-kick.hyper-fang.dizzy-punch.leech-life.volt-tackle.sonic-boom.bone-club.twineedle.bonemerang.\
 comet-punch.pin-missile.icicle-spear.spike-cannon.rock-blast.barrage.shadow-bone.glare.sing.lovely-kiss.slack-off.smokescreen.\
 kinesis.double-team.rest.seismic-toss.psywave.super-fang.flail.pay-day.thrash.petal-dance.dream-eater.sky-attack.meteor-assault.\
@@ -4080,14 +4075,11 @@ bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.dr
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
 shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock`.split(`.`),
-  Lc = new Map(Ic.map((e, t) => [e, t + 1])),
+  Lc = new Map(Ic.flatMap((e, t) => e ? [[e, t + 1]] : [])),
   Rc = e => Lc.get(e),
-  zc = new Map([
-    [`wrap`, `bind`]
-  ]),
   Bc = e => {
     let t = Number.isInteger(e) && e >= 1 ? Ic[e - 1] : void 0;
-    return t === void 0 ? void 0 : zc.get(t) ?? t
+    return t || void 0
   },
   Vc = e => [...new Set(e.flatMap(e => Bc(e) ?? []))];
 
@@ -9331,7 +9323,6 @@ var Eh = class {
     "mean-look": [`You throw a quick glare with a reach of 220 that locks the first one it touches for 8 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
     "spider-web": [`You throw a web with a reach of 190 that locks the first one it touches for 6 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
     "sweet-kiss": [`You throw a slow kiss with a reach of 200 that confuses the first one it touches.`, `It is slow: throw it up close to confuse the rival.`],
-    "wrap": [`You wrap the rival in a 1 s root that keeps it from walking and dodging, though it can still attack. If you use it several times in a row, each root lasts less.`, `Use it so the rival can't escape the hit that's coming.`],
     "milk-drink": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
     "soft-boiled": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
     "flash": [`You reveal hidden rivals for 8 s, including the one hiding behind a decoy.`, `Use it when you cannot see them: a flash shows them.`],
@@ -9381,7 +9372,7 @@ var Eh = class {
     strength: [`You lunge with your whole body, move forward 40 and push the rival through the air a distance of 40.`, `Use it to push away the rival on top of you.`],
     "mega-punch": [`You throw a punch with a reach of 70 and a 0.45 s wind-up.`, `Use it up close against a rival that isn't moving: the wind-up gives it time to dodge.`],
     "leaf-blade": [`You make a slash with a reach of 78. 1 in 2 is a crit (+50%).`, `Use it when the rival is in a straight line and can't dodge.`],
-    "night-slash": [`You hit around you with a radius of 50. 1 in 4 is a crit (+50%).`, `Use it if the rival is coming at you or trying to escape. If you raised your crit chance before, the crit is almost certain.`],
+    "brutal-swing": [`You hit around you with a radius of 50.`, `Use it if the rival is coming at you or trying to escape.`],
     "egg-bomb": [`You throw an egg in a high arc that lands in a radius of 28.`, `Aim where the rival will be or where it has to go.`],
     "mega-kick": [`You throw a kick in a cone with a reach of 70 and a 0.45 s wind-up.`, `Use it up close against a rival that isn't moving: the wind-up gives it time to dodge.`],
     "jump-kick": [`You make a jump with a reach of 130 and a knee strike in a radius of 28. If it hits nobody, you lose 1/4 of your HP.`, `Use it only when you're sure to land it: it's very strong, but missing hurts.`],
@@ -9579,12 +9570,13 @@ var Eh = class {
     extrasensory: [`You create at a distance a circle that closes, with a reach of 220. Whoever is inside shakes in place and takes the hit, without being thrown. It has a 10% chance to stun.`, `Aim where the rival will be when the circle closes.`],
     "dragon-breath": [`You release a short, wide, slow breath with a reach of 150. It has a 30% chance to paralyze.`, `Use it at medium range against the rival coming for you: the paralysis slows it down.`],
     "silver-wind": [`You fire a straight silver gust with a reach of 220. It has a 10% chance to raise all five of your stats by 1 stage.`, `Use it from a distance. If the stat boost lands, the fight tips in your favor.`],
-    "fairy-wind": [`You attack with a sound cone of 90° and a radius of 118 in front of you. It pushes whoever it hits back a distance of 28.`, `Use it as a close-range Fairy attack: it hits everyone in front of you.`],
+    "disarming-voice": [`You attack with a sound cone of 90° and a radius of 118 in front of you. It pushes whoever it hits back a distance of 28.`, `Use it as a close-range Fairy attack: it hits everyone in front of you.`],
     "alluring-voice": [`You attack with a sound cone with a radius of 118 in front of you. If the rival has any raised stat, it confuses it.`, `Use it against the rival that powered up: you deal Fairy damage and confuse it.`],
     "scale-shot": [`You throw 2 to 5 scales in a row with a reach of 200. If you land a hit, it raises your Speed by 1 stage and lowers your Defense by 1 stage.`, `The closer you are, the more scales land.`],
     "gyro-ball": [`You hit everyone within a radius of 50 around you. The power is 25 times the rival's Speed divided by yours, plus 1, from 1 to 150.`, `Use it when you are slower than the rival: the bigger the difference, the more damage it does.`],
     "smart-strike": [`You rush in a horn charge with a reach of 100 that doesn't miss due to accuracy.`, `Use it at mid range: protection barriers and the rival's dodge still work.`],
     "shadow-claw": [`You take a short stride and make three Ghost claw swipes with a reach of 46 and a 122° spread, with a short wind-up. 1 in 4 is a crit (+50%).`, `It's Ghost's everyday physical hit: use it up close. If you raised the crit chance before, the crit is almost certain.`],
+    "night-slash": [`You take a short stride and hit in a 122° arc with a reach of 46, after a short wind-up. 1 in 4 hits is a critical hit (+50% damage).`, `Use it up close. If you raised the crit chance before, the crit is almost certain.`],
     "dragon-pulse": [`You fire a straight beam with a reach of 240. It pushes the rival back a distance of 42.`, `Use it when you don't trust your fine aim: it's a straight, reliable beam.`],
     "solar-beam": [`You charge for 1 s and then fire a beam with a reach of 280 that stays active for 0.7 s. The charge can be interrupted.`, `Use it only when the rival is asleep or far away: if they hit you while you charge, it's canceled.`],
     "hyper-beam": [`You fire a very powerful beam. Then you can't do anything for 1.5 s.`, `Use it to finish. Never if the rival is about to attack you up close.`],
@@ -12386,8 +12378,8 @@ var nv = {
     deTotal: (e, t) => `${e} DE ${t}`,
     ninguno: `Ningún ataque o habilidad con ese filtro`,
     todos: `TODOS`,
-    habilidad: `HABILIDAD`,
-    especial: `ESPECIAL`,
+    habilidad: `HABILIDADES`,
+    especial: `ESPECIALES`,
     buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
     buscarEtiqueta: `buscar en el atlas`,
     soloMirar: [`ATAQUES Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
@@ -12586,8 +12578,8 @@ var K = y(nv, {
       deTotal: (e, t) => `${e} OF ${t}`,
       ninguno: `No move or ability matches that filter`,
       todos: `ALL`,
-      habilidad: `ABILITY`,
-      especial: `SPECIAL`,
+      habilidad: `ABILITIES`,
+      especial: `SPECIALS`,
       buscar: `SEARCH BY NAME OR POKÉMON NO.`,
       buscarEtiqueta: `search the atlas`,
       soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
@@ -17420,7 +17412,9 @@ var FS = class e {
     pintarFicha() {
       let t = this.ofertaDe(this.viendo);
       if (!t) return void this.ficha.replaceChildren();
-      let n = this.trabaDe(t),
+      let anterior = this.ficha.querySelector(`.brillo-market, .inventario-market`),
+        desplazamiento = anterior?.scrollTop ?? 0,
+        n = this.trabaDe(t),
         r = t.id === ES,
         pp = t.id === PRP,
         i = t.id === TS,
@@ -17469,12 +17463,15 @@ var FS = class e {
         k: k,
         jp: jp,
         DS: DS,
+        grito: h,
         nv: w().nv
       }) : r ? [k(`span`, {
         class: `ti`
       }, a.ficha.etiquetas.quien), this.aQuienBrillar()] : [k(`span`, {
         class: `ti`
-      }, a.ficha.etiquetas.inventario), this.inventario()])
+      }, a.ficha.etiquetas.inventario), this.inventario()]);
+      let actual = this.ficha.querySelector(`.brillo-market, .inventario-market`);
+      anterior && actual && anterior.className === actual.className && anterior.getAttribute(`aria-label`) === actual.getAttribute(`aria-label`) && (actual.scrollTop = desplazamiento)
     }
     aQuienBrillar() {
       let e = yS(this.o.coleccion());
@@ -23859,7 +23856,7 @@ function fO(e, t, n) {
   if (e.cuenta && !e.cuenta.tenidas.has(n.dex)) return mO(e, e.cuenta.origen(n.dex), t, n);
   let r = ga.has(t),
     // Ditto only learns Transform and Tackle; the Pokédex shows 4 like the others
-    i = r ? [] : t === `ditto` ? [`transform`, `tackle`, `charm`, `sweet-kiss`] : e.reglas.porDefecto(t),
+    i = r ? [] : t === `ditto` ? [`transform`, `tackle`, `charm`, `sweet-kiss`] : t === `missingno` ? [`hyper-beam`, `fire-blast`, `thunder`, `hydro-pump`] : e.reglas.porDefecto(t),
     a = n.tipos[0] ?? `normal`,
     o = e.cuenta?.shiny?.has(n.dex) === !0 && e.cuenta?.shinyOculto?.has(n.dex) !== !0;
   return [k(`div`, {
@@ -24312,7 +24309,7 @@ function prAtlasPantalla(e) {
           if (e.kind !== `hab`) return !1
         } else if (i === `especial`) {
           if (e.kind !== `gmax` && e.kind !== `dmax` && e.kind !== `z`) return !1
-        } else if (i && e.kind !== `mov`) return !1;
+        } else if (i && e.kind === `hab`) return !1;
         else if (i && e.tipo !== i) return !1;
         return Zp(a, e.nombre, e.id) || prAtlasBuscaAprendiz(a, e, ctx)
       });
@@ -24329,7 +24326,7 @@ function prAtlasPantalla(e) {
       class: `chips-dex chips-atlas`
     }),
     m = () => {
-      p.replaceChildren(...[null, ...oO, `habilidad`, `especial`].map(e => {
+      p.replaceChildren(...[null, ...oO, `especial`, `habilidad`].map(e => {
         let n = e === `habilidad`,
           g = e === `especial`,
           r = k(`button`, {

@@ -31,6 +31,8 @@ var g = {
   y = [657930, 1181726, 2360861, 3800368, 5571660],
   b = 2360861,
   x = 394758,
+  coloresFantasma = { particulas: y, brillo: b, humo: x, destello: 1181726, luz: 5571660 },
+  coloresSiniestro = { particulas: [0x111111, 0x24211f, 0x403936, 0x655c55, 0x9b9086], brillo: 0x403936, humo: 0x111111, destello: 0x24211f, luz: 0x9b9086 },
   S = class extends c {
     host;
     tajos = [];
@@ -40,14 +42,16 @@ var g = {
     lastPlano = null;
     constructor(e, t) {
       super(e, t), this.host = t.caster.container.parent ?? e.fx.world;
+      this.siniestro = t.move.id === `night-slash`;
+      this.colores = this.siniestro ? coloresSiniestro : coloresFantasma;
       for (let e = 0; e < v; e++) {
-        let e = this.pieza(new m);
+        let e = this.pieza(new m(void 0, this.siniestro));
         this.host.addChild(e.mesh), this.tajos.push(e)
       }
-      this.caster.flashTint(2360861, t.perfil.carga + .06)
+      this.caster.flashTint(this.colores.brillo, t.perfil.carga + .06)
     }
     alFase(e) {
-      e.nombre === `golpe` && e.a && (e.dano ?? 0) > 0 ? this.ctx.fx.add(new w(this.ctx, e.a, this.regla.dir)) : e.nombre === `fallo` && e.en ? this.chispasAlAire(e.en) : e.nombre === `ahogo` && this.deshacer()
+      e.nombre === `golpe` && e.a && (e.dano ?? 0) > 0 ? this.ctx.fx.add(new w(this.ctx, e.a, this.regla.dir, this.siniestro)) : e.nombre === `fallo` && e.en ? this.chispasAlAire(e.en) : e.nombre === `ahogo` && this.deshacer()
     }
     dibujar(e) {
       let t = this.regla;
@@ -122,7 +126,7 @@ var g = {
           scaleTo: .03 * s,
           alphaFrom: .2,
           alphaTo: .9,
-          tint: a(y),
+          tint: a(this.colores.particulas),
           blend: `add`,
           depthScale: s
         })
@@ -148,7 +152,7 @@ var g = {
           scaleTo: .02 * r,
           alphaFrom: .8,
           alphaTo: 0,
-          tint: a(y),
+          tint: a(this.colores.particulas),
           blend: `add`,
           depthScale: r
         })
@@ -170,7 +174,7 @@ var g = {
         scaleTo: .3 * t,
         alphaFrom: .4,
         alphaTo: 0,
-        tint: x,
+        tint: this.colores.humo,
         rotation: o(0, 6.28),
         rotationSpeed: o(-2, 2),
         depthScale: t
@@ -190,14 +194,15 @@ var g = {
     dir;
     alto;
     t = 0;
-    constructor(e, n, r) {
+    constructor(e, n, r, siniestro) {
       this.ctx = e, this.en = {
         x: n.pos.x,
         z: n.pos.z
       }, this.dir = r, this.alto = s(n);
+      this.colores = siniestro ? coloresSiniestro : coloresFantasma;
       let c = n.container.parent ?? e.fx.world;
       for (let e = 0; e < v; e++) {
-        let e = new m;
+        let e = new m(void 0, siniestro);
         e.mesh.zIndex = n.container.zIndex + .003, c.addChild(e.mesh), this.tajos.push(e)
       }
       let l = t(this.en.x, this.en.z, e.fx.camX),
@@ -219,7 +224,7 @@ var g = {
           scaleTo: .02 * u,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: a(y),
+          tint: a(this.colores.particulas),
           blend: `add`,
           faceVelocity: !0,
           stretch: 2,
@@ -235,7 +240,7 @@ var g = {
         scaleTo: .3 * u,
         alphaFrom: .85,
         alphaTo: 0,
-        tint: b,
+        tint: this.colores.brillo,
         blend: `add`,
         depthScale: u
       }), e.fx.particles.spawn({
@@ -247,7 +252,7 @@ var g = {
         scaleTo: .15 * u,
         alphaFrom: .9,
         alphaTo: 0,
-        tint: 5571660,
+        tint: this.colores.luz,
         blend: `add`,
         depthScale: u
       });
@@ -263,11 +268,11 @@ var g = {
         scaleTo: .42 * u,
         alphaFrom: .45,
         alphaTo: 0,
-        tint: x,
+        tint: this.colores.humo,
         rotation: o(0, 6.28),
         depthScale: u
       });
-      n.flashTint(2360861, .18), e.fx.shake(7, .18), e.fx.flash(1181726, .1, .08)
+      n.flashTint(this.colores.brillo, .18), e.fx.shake(7, .18), e.fx.flash(this.colores.destello, .1, .08)
     }
     update(e) {
       this.t += e;

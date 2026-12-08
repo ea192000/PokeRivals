@@ -1,4 +1,4 @@
-// Spin in place and hit the area around (Night Slash and Rolling Kick), with the
+// Spin in place and hit the area around (Brutal Swing and Rolling Kick), with the
 // wind ribbons of Rapid Spin. `area` mode = black wind, `giro` = white.
 import {
   ja as proyectar
@@ -76,7 +76,7 @@ var VIENTO = {
       humo: [15790320, 13421772],
       nombre: `patada-giro-viento`
     },
-    // Gyro Ball / Giro Bola: same spin-in-place as Night Slash, steel ribbons
+    // Gyro Ball / Giro Bola: same spin-in-place as Brutal Swing, steel ribbons
     metal: {
       shader: cintas([`0.35, 0.40, 0.48`, `0.62, 0.68, 0.76`, `0.82, 0.88, 0.94`, `0.96, 0.98, 1.0`]),
       humo: [10066329, 13816530],

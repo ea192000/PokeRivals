@@ -4076,7 +4076,7 @@ var _e = {
         }
       ]
     }, {
-      nombre: `night-slash`,
+      nombre: `brutal-swing`,
       pulso1: [{
         cuadros: 30,
         hz: 220,

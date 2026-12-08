@@ -1032,7 +1032,8 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 36
   },
   "7": {
     "tackle": 1,
@@ -1435,7 +1436,8 @@ window.__PR_NIVELMIN = {
     "solar-beam": 44,
     "giga-impact": 45,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 20
   },
   "16": {
     "feint-attack": 1,
@@ -1804,14 +1806,13 @@ window.__PR_NIVELMIN = {
     "leer": 1,
     "poison-sting": 1,
     "tackle": 1,
-    "wrap": 1,
     "acid": 8,
     "bite": 9,
     "disable": 10,
     "pursuit": 10,
     "glare": 12,
     "aqua-tail": 15,
-    "bind": 15,
+    "bind": 1,
     "haze": 16,
     "screech": 17,
     "bulldoze": 18,
@@ -1860,20 +1861,20 @@ window.__PR_NIVELMIN = {
     "iron-tail": 44,
     "fissure": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 15
   },
   "24": {
     "leer": 1,
     "poison-sting": 1,
     "tackle": 1,
-    "wrap": 1,
     "acid": 8,
     "bite": 9,
     "disable": 10,
     "pursuit": 10,
     "glare": 12,
     "aqua-tail": 15,
-    "bind": 15,
+    "bind": 1,
     "haze": 16,
     "screech": 17,
     "bulldoze": 18,
@@ -1926,7 +1927,8 @@ window.__PR_NIVELMIN = {
     "iron-tail": 44,
     "fissure": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 22
   },
   "25": {
     "charm": 1,
@@ -1952,7 +1954,7 @@ window.__PR_NIVELMIN = {
     "spark": 18,
     "swift": 18,
     "defense-curl": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "flash": 20,
     "mud-slap": 20,
     "pay-day": 20,
@@ -2029,7 +2031,7 @@ window.__PR_NIVELMIN = {
     "spark": 18,
     "swift": 18,
     "defense-curl": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "flash": 20,
     "mud-slap": 20,
     "pay-day": 20,
@@ -2084,7 +2086,8 @@ window.__PR_NIVELMIN = {
     "focus-punch": 45,
     "giga-impact": 45,
     "mega-kick": 45,
-    "rain-dance": 50
+    "rain-dance": 50,
+    "brutal-swing": 20
   },
   "27": {
     "defense-curl": 1,
@@ -2096,7 +2099,6 @@ window.__PR_NIVELMIN = {
     "counter": 10,
     "crush-claw": 10,
     "flail": 10,
-    "night-slash": 10,
     "fury-cutter": 11,
     "swift": 11,
     "covet": 15,
@@ -2155,7 +2157,8 @@ window.__PR_NIVELMIN = {
     "focus-punch": 45,
     "stealth-rock": 45,
     "fissure": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 20
   },
   "28": {
     "defense-curl": 1,
@@ -2167,7 +2170,6 @@ window.__PR_NIVELMIN = {
     "counter": 10,
     "crush-claw": 10,
     "flail": 10,
-    "night-slash": 10,
     "fury-cutter": 11,
     "swift": 11,
     "covet": 15,
@@ -2679,7 +2681,7 @@ window.__PR_NIVELMIN = {
     "splash": 1,
     "tackle": 1,
     "sing": 4,
-    "fairy-wind": 5,
+    "disarming-voice": 5,
     "sweet-kiss": 8,
     "belly-drum": 10,
     "wish": 10,
@@ -2782,7 +2784,7 @@ window.__PR_NIVELMIN = {
     "splash": 1,
     "tackle": 1,
     "sing": 4,
-    "fairy-wind": 5,
+    "disarming-voice": 5,
     "sweet-kiss": 8,
     "belly-drum": 10,
     "wish": 10,
@@ -3016,7 +3018,7 @@ window.__PR_NIVELMIN = {
     "perish-song": 10,
     "wish": 10,
     "draining-kiss": 12,
-    "fairy-wind": 12,
+    "disarming-voice": 12,
     "bide": 15,
     "counter": 15,
     "double-slap": 15,
@@ -3119,7 +3121,7 @@ window.__PR_NIVELMIN = {
     "perish-song": 10,
     "wish": 10,
     "draining-kiss": 12,
-    "fairy-wind": 12,
+    "disarming-voice": 12,
     "bide": 15,
     "counter": 15,
     "double-slap": 15,
@@ -3814,7 +3816,6 @@ window.__PR_NIVELMIN = {
     "giga-impact": 26,
     "headbutt": 26,
     "high-horsepower": 26,
-    "night-slash": 26,
     "rock-slide": 26,
     "tri-attack": 26,
     "sandstorm": 28,
@@ -3836,7 +3837,8 @@ window.__PR_NIVELMIN = {
     "stone-edge": 44,
     "stealth-rock": 45,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "night-slash": 26
   },
   "52": {
     "bite": 1,
@@ -3907,9 +3909,9 @@ window.__PR_NIVELMIN = {
     "iron-tail": 44,
     "thunder": 44,
     "zap-cannon": 45,
-    "night-slash": 49,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 49
   },
   "53": {
     "bite": 1,
@@ -3983,9 +3985,9 @@ window.__PR_NIVELMIN = {
     "iron-tail": 44,
     "thunder": 44,
     "zap-cannon": 45,
-    "night-slash": 49,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 61
   },
   "54": {
     "bubble": 1,
@@ -4192,7 +4194,6 @@ window.__PR_NIVELMIN = {
     "bide": 25,
     "circle-throw": 25,
     "hidden-power": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "scary-face": 25,
@@ -4238,7 +4239,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "dynamic-punch": 54
+    "dynamic-punch": 54,
+    "night-slash": 20
   },
   "57": {
     "covet": 1,
@@ -4274,7 +4276,6 @@ window.__PR_NIVELMIN = {
     "bide": 25,
     "circle-throw": 25,
     "hidden-power": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "scary-face": 25,
@@ -4323,7 +4324,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "dynamic-punch": 54
+    "dynamic-punch": 54,
+    "night-slash": 28
   },
   "58": {
     "bite": 1,
@@ -4915,7 +4917,8 @@ window.__PR_NIVELMIN = {
     "mega-kick": 45,
     "fissure": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 14
   },
   "67": {
     "bullet-punch": 1,
@@ -4980,7 +4983,8 @@ window.__PR_NIVELMIN = {
     "mega-kick": 45,
     "fissure": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 28
   },
   "68": {
     "bullet-punch": 1,
@@ -5052,16 +5056,16 @@ window.__PR_NIVELMIN = {
     "mega-kick": 45,
     "fissure": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "69": {
     "growth": 1,
     "vine-whip": 1,
-    "wrap": 8,
     "synthesis": 10,
     "acid": 12,
     "sleep-powder": 13,
-    "bind": 15,
+    "bind": 8,
     "poison-powder": 15,
     "stun-spore": 17,
     "bullet-seed": 20,
@@ -5108,11 +5112,10 @@ window.__PR_NIVELMIN = {
   "70": {
     "growth": 1,
     "vine-whip": 1,
-    "wrap": 8,
     "synthesis": 10,
     "acid": 12,
     "sleep-powder": 13,
-    "bind": 15,
+    "bind": 8,
     "poison-powder": 15,
     "stun-spore": 17,
     "bullet-seed": 20,
@@ -5163,11 +5166,10 @@ window.__PR_NIVELMIN = {
   "71": {
     "growth": 1,
     "vine-whip": 1,
-    "wrap": 8,
     "synthesis": 10,
     "acid": 12,
     "sleep-powder": 13,
-    "bind": 15,
+    "bind": 8,
     "poison-powder": 15,
     "stun-spore": 17,
     "bullet-seed": 20,
@@ -5226,11 +5228,10 @@ window.__PR_NIVELMIN = {
     "water-gun": 1,
     "supersonic": 4,
     "bubble": 6,
-    "wrap": 8,
     "mirror-coat": 10,
     "water-pulse": 11,
     "toxic-spikes": 13,
-    "bind": 15,
+    "bind": 8,
     "aurora-beam": 18,
     "bubble-beam": 18,
     "flip-turn": 18,
@@ -5281,7 +5282,8 @@ window.__PR_NIVELMIN = {
     "double-edge": 44,
     "rain-dance": 50,
     "snowscape": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 20
   },
   "73": {
     "acid": 1,
@@ -5290,11 +5292,10 @@ window.__PR_NIVELMIN = {
     "water-gun": 1,
     "supersonic": 4,
     "bubble": 6,
-    "wrap": 8,
     "mirror-coat": 10,
     "water-pulse": 11,
     "toxic-spikes": 13,
-    "bind": 15,
+    "bind": 8,
     "aurora-beam": 18,
     "bubble-beam": 18,
     "flip-turn": 18,
@@ -5349,7 +5350,8 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "rain-dance": 50,
     "snowscape": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 30
   },
   "74": {
     "defense-curl": 1,
@@ -5975,7 +5977,7 @@ window.__PR_NIVELMIN = {
     "u-turn": 26,
     "protect": 30,
     "air-slash": 31,
-    "night-slash": 33,
+    "brutal-swing": 24,
     "reflect": 35,
     "whirlwind": 35,
     "work-up": 35,
@@ -5996,7 +5998,8 @@ window.__PR_NIVELMIN = {
     "iron-tail": 44,
     "sky-attack": 45,
     "sunny-day": 50,
-    "leaf-blade": 55
+    "leaf-blade": 55,
+    "night-slash": 33
   },
   "84": {
     "feint-attack": 1,
@@ -6749,7 +6752,8 @@ window.__PR_NIVELMIN = {
     "double-edge": 45,
     "stone-edge": 46,
     "fissure": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "96": {
     "hypnosis": 1,
@@ -6902,7 +6906,6 @@ window.__PR_NIVELMIN = {
     "metal-claw": 8,
     "haze": 10,
     "knock-off": 10,
-    "night-slash": 10,
     "mud-shot": 12,
     "bubble-beam": 15,
     "protect": 16,
@@ -6952,7 +6955,8 @@ window.__PR_NIVELMIN = {
     "double-edge": 44,
     "superpower": 44,
     "rain-dance": 50,
-    "snowscape": 50
+    "snowscape": 50,
+    "night-slash": 20
   },
   "99": {
     "bubble": 1,
@@ -6962,7 +6966,7 @@ window.__PR_NIVELMIN = {
     "metal-claw": 8,
     "haze": 10,
     "knock-off": 10,
-    "night-slash": 10,
+    "brutal-swing": 28,
     "mud-shot": 12,
     "bubble-beam": 15,
     "protect": 16,
@@ -7321,7 +7325,8 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 29
   },
   "105": {
     "belly-drum": 1,
@@ -7399,7 +7404,8 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 29
   },
   "106": {
     "focus-energy": 1,
@@ -7540,7 +7546,6 @@ window.__PR_NIVELMIN = {
     "lick": 1,
     "supersonic": 1,
     "tackle": 1,
-    "wrap": 1,
     "rest": 6,
     "rollout": 6,
     "stomp": 7,
@@ -7562,7 +7567,7 @@ window.__PR_NIVELMIN = {
     "water-gun": 20,
     "whirlpool": 20,
     "bide": 25,
-    "bind": 25,
+    "bind": 1,
     "cut": 25,
     "facade": 25,
     "hidden-power": 25,
@@ -7617,7 +7622,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 20
   },
   "109": {
     "poison-gas": 1,
@@ -7910,14 +7916,15 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "sunny-day": 50,
     "swords-dance": 50,
-    "giga-impact": 52
+    "giga-impact": 52,
+    "brutal-swing": 42
   },
   "113": {
     "charm": 1,
     "pound": 1,
     "tackle": 1,
     "defense-curl": 4,
-    "fairy-wind": 6,
+    "disarming-voice": 6,
     "sweet-kiss": 8,
     "counter": 10,
     "last-resort": 10,
@@ -8656,10 +8663,11 @@ window.__PR_NIVELMIN = {
     "double-edge": 44,
     "hyper-beam": 44,
     "giga-impact": 45,
-    "night-slash": 45,
+    "brutal-swing": 20,
     "lunge": 46,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 45
   },
   "124": {
     "lick": 1,
@@ -8946,7 +8954,8 @@ window.__PR_NIVELMIN = {
     "slash": 49,
     "bulk-up": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 16
   },
   "128": {
     "tackle": 1,
@@ -9101,7 +9110,8 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 47,
     "sandstorm": 50,
     "snowscape": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "131": {
     "future-sight": 1,
@@ -9128,7 +9138,7 @@ window.__PR_NIVELMIN = {
     "rage": 20,
     "roar": 20,
     "rock-smash": 20,
-    "fairy-wind": 22,
+    "disarming-voice": 22,
     "mean-look": 22,
     "rain-dance": 22,
     "bide": 25,
@@ -9769,7 +9779,6 @@ window.__PR_NIVELMIN = {
     "giga-impact": 40,
     "low-kick": 40,
     "mega-kick": 40,
-    "night-slash": 40,
     "psycho-cut": 40,
     "seismic-toss": 40,
     "substitute": 40,
@@ -9789,7 +9798,8 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "snowscape": 50,
     "stone-edge": 60,
-    "swords-dance": 63
+    "swords-dance": 63,
+    "night-slash": 40
   },
   "142": {
     "agility": 1,
@@ -9862,7 +9872,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "giga-impact": 60
+    "giga-impact": 60,
+    "brutal-swing": 20
   },
   "143": {
     "last-resort": 1,
@@ -10142,14 +10153,13 @@ window.__PR_NIVELMIN = {
   "147": {
     "leer": 1,
     "tackle": 1,
-    "wrap": 1,
     "thunder-wave": 5,
     "twister": 5,
     "aqua-jet": 10,
     "mist": 10,
     "supersonic": 10,
     "dragon-rage": 14,
-    "bind": 15,
+    "bind": 1,
     "dragon-tail": 15,
     "bubble-beam": 18,
     "dragon-breath": 18,
@@ -10203,19 +10213,19 @@ window.__PR_NIVELMIN = {
     "zap-cannon": 45,
     "hyper-beam": 49,
     "snowscape": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 25
   },
   "148": {
     "leer": 1,
     "tackle": 1,
-    "wrap": 1,
     "thunder-wave": 5,
     "twister": 5,
     "aqua-jet": 10,
     "mist": 10,
     "supersonic": 10,
     "dragon-rage": 14,
-    "bind": 15,
+    "bind": 1,
     "dragon-tail": 15,
     "bubble-beam": 18,
     "dragon-breath": 18,
@@ -10270,19 +10280,19 @@ window.__PR_NIVELMIN = {
     "zap-cannon": 45,
     "hyper-beam": 49,
     "snowscape": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 30
   },
   "149": {
     "leer": 1,
     "tackle": 1,
-    "wrap": 1,
     "thunder-wave": 5,
     "twister": 5,
     "aqua-jet": 10,
     "mist": 10,
     "supersonic": 10,
     "dragon-rage": 14,
-    "bind": 15,
+    "bind": 1,
     "dragon-tail": 15,
     "bubble-beam": 18,
     "dragon-breath": 18,
@@ -10375,7 +10385,8 @@ window.__PR_NIVELMIN = {
     "thunder-punch": 55,
     "vacuum-wave": 55,
     "whirlwind": 55,
-    "wing-attack": 55
+    "wing-attack": 55,
+    "brutal-swing": 55
   },
   "150": {
     "barrier": 1,
@@ -10492,7 +10503,8 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "psystrike": 72,
     "agility": 88,
-    "calm-mind": 99
+    "calm-mind": 99,
+    "brutal-swing": 20
   },
   "151": {
     "confusion": 1,
@@ -10536,7 +10548,7 @@ window.__PR_NIVELMIN = {
     "bullet-seed": 20,
     "defense-curl": 20,
     "dragon-rage": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "fire-spin": 20,
     "flash": 20,
     "fury-cutter": 20,
@@ -10737,7 +10749,8 @@ window.__PR_NIVELMIN = {
     "magic-room": 55,
     "trick-room": 55,
     "wonder-room": 55,
-    "aura-sphere": 90
+    "aura-sphere": 90,
+    "brutal-swing": 20
   },
   "152": {
     "growl": 1,
@@ -11515,7 +11528,6 @@ window.__PR_NIVELMIN = {
     "hex": 25,
     "hidden-power": 25,
     "knock-off": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "steel-wing": 25,
@@ -11549,7 +11561,8 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "nasty-plot": 45,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 20
   },
   "170": {
     "supersonic": 1,
@@ -11655,7 +11668,7 @@ window.__PR_NIVELMIN = {
     "spark": 18,
     "swift": 18,
     "defense-curl": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "flash": 20,
     "mud-slap": 20,
     "rollout": 20,
@@ -11702,7 +11715,7 @@ window.__PR_NIVELMIN = {
     "splash": 1,
     "tackle": 1,
     "sing": 4,
-    "fairy-wind": 5,
+    "disarming-voice": 5,
     "sweet-kiss": 8,
     "belly-drum": 10,
     "wish": 10,
@@ -11786,7 +11799,7 @@ window.__PR_NIVELMIN = {
     "perish-song": 10,
     "wish": 10,
     "draining-kiss": 12,
-    "fairy-wind": 12,
+    "disarming-voice": 12,
     "counter": 15,
     "seismic-toss": 15,
     "confusion": 16,
@@ -11853,7 +11866,7 @@ window.__PR_NIVELMIN = {
     "growl": 1,
     "pound": 1,
     "sweet-kiss": 4,
-    "fairy-wind": 10,
+    "disarming-voice": 10,
     "mud-slap": 10,
     "peck": 10,
     "rock-smash": 10,
@@ -11898,7 +11911,7 @@ window.__PR_NIVELMIN = {
     "zap-cannon": 44
   },
   "176": {
-    "fairy-wind": 1,
+    "disarming-voice": 1,
     "growl": 1,
     "pound": 1,
     "sweet-kiss": 1,
@@ -12436,7 +12449,7 @@ window.__PR_NIVELMIN = {
     "tail-whip": 6,
     "tackle": 8,
     "confusion": 10,
-    "fairy-wind": 10,
+    "disarming-voice": 10,
     "poison-powder": 12,
     "stun-spore": 14,
     "sleep-powder": 16,
@@ -12473,7 +12486,7 @@ window.__PR_NIVELMIN = {
     "tail-whip": 6,
     "tackle": 8,
     "confusion": 10,
-    "fairy-wind": 10,
+    "disarming-voice": 10,
     "poison-powder": 12,
     "stun-spore": 14,
     "sleep-powder": 16,
@@ -12510,7 +12523,7 @@ window.__PR_NIVELMIN = {
     "tail-whip": 6,
     "tackle": 8,
     "confusion": 10,
-    "fairy-wind": 10,
+    "disarming-voice": 10,
     "poison-powder": 12,
     "stun-spore": 14,
     "sleep-powder": 16,
@@ -13427,7 +13440,8 @@ window.__PR_NIVELMIN = {
     "steel-beam": 45,
     "stone-edge": 46,
     "fissure": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "209": {
     "charm": 1,
@@ -13668,12 +13682,13 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "superpower": 44,
     "giga-impact": 45,
-    "night-slash": 45,
+    "brutal-swing": 20,
     "steel-beam": 45,
     "lunge": 46,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 45
   },
   "213": {
     "withdraw": 1,
@@ -14817,7 +14832,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "238": {
     "lick": 1,
@@ -15051,7 +15067,7 @@ window.__PR_NIVELMIN = {
     "pound": 1,
     "tackle": 1,
     "defense-curl": 4,
-    "fairy-wind": 6,
+    "disarming-voice": 6,
     "sweet-kiss": 8,
     "counter": 10,
     "last-resort": 10,
@@ -15659,7 +15675,7 @@ window.__PR_NIVELMIN = {
     "pound": 1,
     "tackle": 1,
     "defense-curl": 4,
-    "fairy-wind": 6,
+    "disarming-voice": 6,
     "sweet-kiss": 8,
     "counter": 10,
     "last-resort": 10,
@@ -15844,7 +15860,6 @@ window.__PR_NIVELMIN = {
     "lick": 1,
     "supersonic": 1,
     "tackle": 1,
-    "wrap": 1,
     "rest": 6,
     "rollout": 6,
     "stomp": 7,
@@ -15866,7 +15881,7 @@ window.__PR_NIVELMIN = {
     "water-gun": 20,
     "whirlpool": 20,
     "bide": 25,
-    "bind": 25,
+    "bind": 1,
     "cut": 25,
     "facade": 25,
     "hidden-power": 25,
@@ -15926,7 +15941,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 40
   },
   "464": {
     "horn-attack": 1,
@@ -16035,7 +16051,8 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "sunny-day": 50,
     "swords-dance": 50,
-    "giga-impact": 52
+    "giga-impact": 52,
+    "brutal-swing": 20
   },
   "465": {
     "absorb": 1,
@@ -16100,7 +16117,8 @@ window.__PR_NIVELMIN = {
     "power-whip": 48,
     "amnesia": 49,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 40
   },
   "466": {
     "leer": 1,
@@ -16466,7 +16484,7 @@ window.__PR_NIVELMIN = {
   },
   "700": {
     "covet": 1,
-    "fairy-wind": 1,
+    "disarming-voice": 1,
     "growl": 1,
     "mist": 1,
     "sand-attack": 1,
@@ -16542,7 +16560,6 @@ window.__PR_NIVELMIN = {
     "headbutt": 25,
     "icy-wind": 25,
     "knock-off": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "shadow-claw": 25,
@@ -16592,7 +16609,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "night-slash": 28
   },
   "865": {
     "covet": 1,
@@ -16608,7 +16626,7 @@ window.__PR_NIVELMIN = {
     "assurance": 18,
     "vacuum-wave": 20,
     "facade": 25,
-    "night-slash": 25,
+    "brutal-swing": 40,
     "rest": 25,
     "swift": 25,
     "u-turn": 25,
@@ -16639,7 +16657,8 @@ window.__PR_NIVELMIN = {
     "leaf-blade": 55,
     "final-gambit": 60,
     "brave-bird": 65,
-    "meteor-assault": 70
+    "meteor-assault": 70,
+    "night-slash": 40
   },
   "866": {
     "dazzling-gleam": 1,
@@ -16773,15 +16792,15 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "stone-edge": 44,
     "giga-impact": 45,
-    "night-slash": 45,
+    "brutal-swing": 20,
     "lunge": 46,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 20
   },
   "948": {
     "mud-slap": 1,
-    "wrap": 1,
     "absorb": 4,
     "poison-powder": 8,
     "stun-spore": 8,
@@ -16827,11 +16846,11 @@ window.__PR_NIVELMIN = {
     "earth-power": 48,
     "rain-dance": 50,
     "power-whip": 52,
-    "trick-room": 55
+    "trick-room": 55,
+    "bind": 1
   },
   "949": {
     "mud-slap": 1,
-    "wrap": 1,
     "absorb": 4,
     "poison-powder": 8,
     "stun-spore": 8,
@@ -16880,13 +16899,13 @@ window.__PR_NIVELMIN = {
     "earth-power": 48,
     "rain-dance": 50,
     "power-whip": 52,
-    "trick-room": 55
+    "trick-room": 55,
+    "bind": 1
   },
   "960": {
     "sand-attack": 1,
     "water-gun": 1,
     "mud-slap": 4,
-    "wrap": 8,
     "final-gambit": 10,
     "memento": 10,
     "aqua-jet": 12,
@@ -16914,13 +16933,13 @@ window.__PR_NIVELMIN = {
     "substitute": 40,
     "blizzard": 44,
     "rain-dance": 50,
-    "sandstorm": 50
+    "sandstorm": 50,
+    "bind": 8
   },
   "961": {
     "sand-attack": 1,
     "water-gun": 1,
     "mud-slap": 4,
-    "wrap": 8,
     "final-gambit": 10,
     "memento": 10,
     "aqua-jet": 12,
@@ -16952,7 +16971,8 @@ window.__PR_NIVELMIN = {
     "blizzard": 44,
     "hyper-beam": 44,
     "rain-dance": 50,
-    "sandstorm": 50
+    "sandstorm": 50,
+    "bind": 8
   },
   "979": {
     "covet": 1,
@@ -16988,7 +17008,6 @@ window.__PR_NIVELMIN = {
     "bide": 25,
     "circle-throw": 25,
     "hidden-power": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "scary-face": 25,
@@ -17041,7 +17060,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "dynamic-punch": 54
+    "dynamic-punch": 54,
+    "night-slash": 40
   },
   "985": {
     "disable": 1,
@@ -17331,7 +17351,6 @@ window.__PR_NIVELMIN = {
     "counter": 10,
     "crush-claw": 10,
     "flail": 10,
-    "night-slash": 10,
     "fury-cutter": 11,
     "swift": 12,
     "metal-claw": 14,
@@ -17386,7 +17405,8 @@ window.__PR_NIVELMIN = {
     "focus-punch": 45,
     "stealth-rock": 45,
     "steel-beam": 45,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 20
   },
   "1028": {
     "defense-curl": 1,
@@ -17400,7 +17420,6 @@ window.__PR_NIVELMIN = {
     "counter": 10,
     "crush-claw": 10,
     "flail": 10,
-    "night-slash": 10,
     "fury-cutter": 11,
     "swift": 12,
     "metal-claw": 14,
@@ -17485,7 +17504,7 @@ window.__PR_NIVELMIN = {
     "ice-fang": 18,
     "payback": 18,
     "swift": 18,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "icicle-spear": 20,
     "dazzling-gleam": 21,
     "feint-attack": 23,
@@ -17541,7 +17560,7 @@ window.__PR_NIVELMIN = {
     "ice-fang": 18,
     "payback": 18,
     "swift": 18,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "icicle-spear": 20,
     "dazzling-gleam": 21,
     "feint-attack": 23,
@@ -17679,7 +17698,6 @@ window.__PR_NIVELMIN = {
     "giga-impact": 26,
     "headbutt": 26,
     "high-horsepower": 26,
-    "night-slash": 26,
     "reversal": 26,
     "rock-slide": 26,
     "tri-attack": 26,
@@ -17704,7 +17722,8 @@ window.__PR_NIVELMIN = {
     "stealth-rock": 45,
     "steel-beam": 45,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "night-slash": 26
   },
   "1052": {
     "bite": 1,
@@ -17753,7 +17772,6 @@ window.__PR_NIVELMIN = {
     "work-up": 35,
     "body-slam": 36,
     "hyper-voice": 36,
-    "night-slash": 36,
     "take-down": 36,
     "thief": 36,
     "thunderbolt": 36,
@@ -17766,7 +17784,8 @@ window.__PR_NIVELMIN = {
     "thunder": 44,
     "rain-dance": 50,
     "sunny-day": 50,
-    "dark-pulse": 55
+    "dark-pulse": 55,
+    "night-slash": 22
   },
   "1053": {
     "bite": 1,
@@ -17819,7 +17838,6 @@ window.__PR_NIVELMIN = {
     "work-up": 35,
     "body-slam": 36,
     "hyper-voice": 36,
-    "night-slash": 36,
     "take-down": 36,
     "thief": 36,
     "thunderbolt": 36,
@@ -17833,7 +17851,8 @@ window.__PR_NIVELMIN = {
     "thunder": 44,
     "rain-dance": 50,
     "sunny-day": 50,
-    "dark-pulse": 55
+    "dark-pulse": 55,
+    "night-slash": 28
   },
   "1074": {
     "defense-curl": 1,
@@ -17897,7 +17916,8 @@ window.__PR_NIVELMIN = {
     "focus-punch": 45,
     "gyro-ball": 45,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "1075": {
     "defense-curl": 1,
@@ -17965,7 +17985,8 @@ window.__PR_NIVELMIN = {
     "focus-punch": 45,
     "gyro-ball": 45,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 25
   },
   "1076": {
     "defense-curl": 1,
@@ -18038,7 +18059,8 @@ window.__PR_NIVELMIN = {
     "giga-impact": 45,
     "gyro-ball": 45,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "1088": {
     "poison-gas": 1,
@@ -18102,7 +18124,8 @@ window.__PR_NIVELMIN = {
     "sludge-bomb": 48,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "1089": {
     "poison-gas": 1,
@@ -18170,7 +18193,8 @@ window.__PR_NIVELMIN = {
     "sludge-bomb": 48,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 38
   },
   "1103": {
     "absorb": 1,
@@ -18239,7 +18263,8 @@ window.__PR_NIVELMIN = {
     "gravity": 50,
     "sunny-day": 50,
     "swords-dance": 50,
-    "trick-room": 55
+    "trick-room": 55,
+    "brutal-swing": 20
   },
   "1105": {
     "bone-club": 1,
@@ -18319,7 +18344,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "perish-song": 55
+    "perish-song": 55,
+    "brutal-swing": 29
   },
   "2052": {
     "covet": 1,
@@ -18338,7 +18364,6 @@ window.__PR_NIVELMIN = {
     "headbutt": 25,
     "icy-wind": 25,
     "knock-off": 25,
-    "night-slash": 25,
     "payback": 25,
     "rest": 25,
     "shadow-claw": 25,
@@ -18385,7 +18410,8 @@ window.__PR_NIVELMIN = {
     "bulk-up": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "night-slash": 20
   },
   "2077": {
     "growl": 1,
@@ -18397,7 +18423,7 @@ window.__PR_NIVELMIN = {
     "double-kick": 10,
     "morning-sun": 10,
     "thrash": 10,
-    "fairy-wind": 15,
+    "disarming-voice": 15,
     "swift": 18,
     "agility": 20,
     "charm": 25,
@@ -18435,7 +18461,7 @@ window.__PR_NIVELMIN = {
     "double-kick": 10,
     "morning-sun": 10,
     "thrash": 10,
-    "fairy-wind": 15,
+    "disarming-voice": 15,
     "swift": 18,
     "agility": 20,
     "charm": 25,
@@ -18619,7 +18645,8 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "sunny-day": 50,
     "trick-room": 55,
-    "wonder-room": 55
+    "wonder-room": 55,
+    "brutal-swing": 37
   },
   "2083": {
     "covet": 1,
@@ -18635,7 +18662,7 @@ window.__PR_NIVELMIN = {
     "assurance": 18,
     "vacuum-wave": 20,
     "facade": 25,
-    "night-slash": 25,
+    "brutal-swing": 20,
     "rest": 25,
     "swift": 25,
     "u-turn": 25,
@@ -18663,11 +18690,12 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "leaf-blade": 55,
     "final-gambit": 60,
-    "brave-bird": 65
+    "brave-bird": 65,
+    "night-slash": 20
   },
   "2110": {
     "defog": 1,
-    "fairy-wind": 1,
+    "disarming-voice": 1,
     "haze": 1,
     "heat-wave": 1,
     "poison-gas": 1,
@@ -18715,7 +18743,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "wonder-room": 55,
     "memento": 56,
-    "destiny-bond": 62
+    "destiny-bond": 62,
+    "brutal-swing": 20
   },
   "2122": {
     "dazzling-gleam": 1,
@@ -19499,7 +19528,8 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 36
   },
   "7009": {
     "hydro-pump": 1,
@@ -19655,7 +19685,8 @@ window.__PR_NIVELMIN = {
     "solar-beam": 44,
     "giga-impact": 45,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 20
   },
   "7018": {
     "growl": 1,
@@ -19733,7 +19764,7 @@ window.__PR_NIVELMIN = {
     "electroweb": 18,
     "hidden-power": 18,
     "defense-curl": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "flash": 20,
     "mud-slap": 20,
     "pay-day": 20,
@@ -19783,7 +19814,8 @@ window.__PR_NIVELMIN = {
     "giga-impact": 45,
     "mega-kick": 45,
     "rain-dance": 50,
-    "wild-charge": 50
+    "wild-charge": 50,
+    "brutal-swing": 20
   },
   "7036": {
     "charm": 1,
@@ -19799,7 +19831,7 @@ window.__PR_NIVELMIN = {
     "splash": 1,
     "sweet-kiss": 1,
     "tackle": 1,
-    "fairy-wind": 5,
+    "disarming-voice": 5,
     "covet": 15,
     "draining-kiss": 15,
     "last-resort": 15,
@@ -19980,8 +20012,7 @@ window.__PR_NIVELMIN = {
     "sucker-punch": 1,
     "swords-dance": 1,
     "vine-whip": 1,
-    "wrap": 1,
-    "bind": 15,
+    "bind": 1,
     "synthesis": 15,
     "bug-bite": 18,
     "swift": 18,
@@ -20435,7 +20466,8 @@ window.__PR_NIVELMIN = {
     "slash": 49,
     "bulk-up": 50,
     "rain-dance": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 16
   },
   "7130": {
     "bind": 1,
@@ -20512,7 +20544,8 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 47,
     "sandstorm": 50,
     "snowscape": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "7142": {
     "agility": 1,
@@ -20585,12 +20618,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "giga-impact": 60
+    "giga-impact": 60,
+    "brutal-swing": 20
   },
   "7149": {
     "mist": 1,
     "tackle": 1,
-    "wrap": 1,
     "fury-cutter": 20,
     "roar": 20,
     "rock-smash": 20,
@@ -20636,7 +20669,7 @@ window.__PR_NIVELMIN = {
     "agility": 55,
     "air-slash": 55,
     "aqua-jet": 55,
-    "bind": 55,
+    "bind": 1,
     "blizzard": 55,
     "body-slam": 55,
     "brick-break": 55,
@@ -20690,7 +20723,8 @@ window.__PR_NIVELMIN = {
     "water-pulse": 55,
     "waterfall": 55,
     "whirlwind": 55,
-    "wing-attack": 55
+    "wing-attack": 55,
+    "brutal-swing": 55
   },
   "7150": {
     "confuse-ray": 1,
@@ -20807,7 +20841,8 @@ window.__PR_NIVELMIN = {
     "barrier": 64,
     "psystrike": 72,
     "agility": 88,
-    "calm-mind": 99
+    "calm-mind": 99,
+    "brutal-swing": 20
   },
   "7208": {
     "bind": 1,
@@ -20879,7 +20914,8 @@ window.__PR_NIVELMIN = {
     "steel-beam": 45,
     "stone-edge": 46,
     "fissure": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "brutal-swing": 20
   },
   "7212": {
     "agility": 1,
@@ -20945,11 +20981,12 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "superpower": 44,
     "giga-impact": 45,
-    "night-slash": 45,
+    "brutal-swing": 20,
     "steel-beam": 45,
     "rain-dance": 50,
     "sandstorm": 50,
-    "sunny-day": 50
+    "sunny-day": 50,
+    "night-slash": 45
   },
   "8006": {
     "dragon-claw": 1,
@@ -21046,7 +21083,8 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "swords-dance": 50
+    "swords-dance": 50,
+    "brutal-swing": 36
   },
   "8026": {
     "agility": 1,
@@ -21077,7 +21115,7 @@ window.__PR_NIVELMIN = {
     "electroweb": 18,
     "hidden-power": 18,
     "defense-curl": 20,
-    "fairy-wind": 20,
+    "disarming-voice": 20,
     "flash": 20,
     "mud-slap": 20,
     "pay-day": 20,
@@ -21127,7 +21165,8 @@ window.__PR_NIVELMIN = {
     "giga-impact": 45,
     "mega-kick": 45,
     "rain-dance": 50,
-    "wild-charge": 50
+    "wild-charge": 50,
+    "brutal-swing": 20
   },
   "8150": {
     "confuse-ray": 1,
@@ -21244,6 +21283,7 @@ window.__PR_NIVELMIN = {
     "barrier": 64,
     "psystrike": 72,
     "agility": 88,
-    "calm-mind": 99
+    "calm-mind": 99,
+    "brutal-swing": 20
   }
 };
