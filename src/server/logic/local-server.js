@@ -1133,6 +1133,15 @@
       var unicos = m.movimientos.filter(function (id, i) { return m.movimientos.indexOf(id) === i; });
       m.movimientos = unicos.slice(0, Math.max(1, huecosAbiertos(m.nivel)));
     });
+    // Saves where the Safari reused a slot (it used the count of the collection): the first one keeps it
+    // (teams and day care point to it) and the repeated ones get a new slot
+    (function () {
+      var col = e.coleccion || [], vistos = {}, tope = col.reduce(function (mx, m) { return Math.max(mx, m.slot | 0); }, -1);
+      col.forEach(function (m) {
+        if (vistos[m.slot]) m.slot = ++tope;
+        vistos[m.slot] = true;
+      });
+    })();
     return e;
   };
 
@@ -3602,7 +3611,8 @@
               tengo.nivel = nivelS;
             }
           } else {
-            var slotN = e.coleccion.length;
+            // Highest slot + 1, not the count: after losing Pokémon (paradox, hardcore) the count repeats a used slot
+            var slotN = e.coleccion.reduce(function (mx, x) { return Math.max(mx, x.slot); }, -1) + 1;
             e.coleccion.push({
               slot: slotN, dex: dex, nivel: nivelS,
               movimientos: this.movimientosNuevos(dex, nivelS),

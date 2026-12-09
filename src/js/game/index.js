@@ -10296,7 +10296,7 @@ var W = y({
       aslac: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Velocidad durante ${t} s. Se consume.`,
       resiste: e => `Recibe la mitad del daño del primer golpe súper eficaz de tipo ${e}. Se consume.`,
       resisteNormal: `Recibe la mitad del daño del primer golpe de tipo NORMAL. Se consume.`,
-      zTipo: (e, t) => `Movimiento Z: ${t}. Potencia un ataque de tipo ${e} una vez por combate.`,
+      zTipo: (e, t) => `Movimiento Z: ${t}. Un movimiento físico o especial de tipo ${e} aumenta su daño y uno de estado gana efectos adicionales. Una vez por combate.`,
       zExclusivo: (e, t, n) => `Movimiento Z: ${n}. Solo para ${e} al usar ${t}. Una vez por combate.`,
       hierbaMental: `Cura cualquier estado que anule sus ataques la primera vez que lo recibe. Se consume.`,
       hierbaBlanca: `La primera vez que le bajan una estadística, borra esa bajada. Se consume.`,
@@ -10352,7 +10352,7 @@ var W = y({
       aslac: (e, t) => `At a quarter HP or less, raises Speed by ${etqEn(e)} for ${t} s. Consumed.`,
       resiste: e => `Takes half damage from the first super-effective ${e} hit. Consumed.`,
       resisteNormal: `Takes half damage from the first NORMAL hit. Consumed.`,
-      zTipo: (e, t) => `Z-Move: ${t}. Powers up a ${e}-type move once per battle.`,
+      zTipo: (e, t) => `Z-Move: ${t}. A physical or special ${e}-type move deals more damage and a status one gains extra effects. Once per battle.`,
       zExclusivo: (e, t, n) => `Z-Move: ${n}. Only for ${e} when using ${t}. Once per battle.`,
       hierbaMental: `Cures any status that disables its moves the first time it receives it. Consumed.`,
       hierbaBlanca: `The first time one of its stats is lowered, clears that drop. Consumed.`,
@@ -12391,6 +12391,7 @@ var nv = {
     soloMirar: [`ATAQUES Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
     aprenden: `LO APRENDEN`,
     estadoZ: `EFECTOS`,
+    poderZ: `PODER`,
     nivel: e => `Nv. ${e}`,
     sinNivel: `—`,
     habilidadTag: `HABILIDAD`,
@@ -12591,6 +12592,7 @@ var K = y(nv, {
       soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
       aprenden: `LEARNED BY`,
       estadoZ: `EFFECTS`,
+      poderZ: `POWER`,
       nivel: e => `Lv. ${e}`,
       sinNivel: `—`,
       habilidadTag: `ABILITY`,
@@ -24142,6 +24144,7 @@ function prAtlasItems(e, t) {
       espera: 0,
       cargas: 0,
       estado: f.estado || [],
+      tablaZ: f.tablaZ || [],
       aprenden: f.aprenden || []
     });
   return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, St() === `en` ? `en` : `es`)), n
@@ -24229,11 +24232,23 @@ function prAtlasDetalle(e, t) {
       class: `etiqueta`
     }, e.l), k(`span`, {
       class: `num`
-    }, e.v)))) : null, e.que ? k(`p`, {
+    }, e.v)))) : null, ...e.que ? String(e.que).split(`\n`).map(par => k(`p`, {
       class: `cmp-txt`
-    }, e.que) : null, e.cuando ? k(`p`, {
+    }, par)) : [], e.cuando ? k(`p`, {
       class: `cmp-txt gris`
-    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, conEstado ? k(`div`, {
+    }, r.cuando ? r.cuando(e.cuando) : e.cuando) : null, e.kind === `z` && e.tablaZ?.length ? k(`div`, {
+      class: `seccion-dex seccion-z-estado`
+    }, k(`span`, {
+      class: `etiqueta`
+    }, n.poderZ), k(`div`, {
+      class: `aprenden-atlas`
+    }, ...e.tablaZ.map(fila => k(`div`, {
+      class: `aprende-fila`
+    }, k(`span`, {
+      class: `nom`
+    }, fila.ataque), k(`span`, {
+      class: `ef`
+    }, fila.efecto))))) : null, conEstado ? k(`div`, {
       class: `seccion-dex seccion-z-estado` + (sinAprenden ? ` sola` : ``)
     }, k(`span`, {
       class: `etiqueta`

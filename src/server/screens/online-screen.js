@@ -90,6 +90,7 @@
       sinMega: "SIN MEGA",
       sinDinamax: "SIN DINAMAX",
       sinTera: "SIN TERA",
+      sinZ: "SIN CRISTALES Z",
       sinObjetos: "SIN OBJETOS",
       todoPermitido: "TODAS LAS MECÁNICAS",
       velocidades: { rapida: "RÁPIDA", normal: "NORMAL", lenta: "LENTA" },
@@ -106,8 +107,10 @@
       dinamaxQue: "Prohíbe la Banda Dinamax en esta sala.",
       tera: "TERACRISTALIZACIÓN",
       teraQue: "Prohíbe el Teralito Astral y el Orbe Terastal en esta sala.",
+      z: "CRISTALES Z",
+      zQue: "Prohíbe los cristales Z en esta sala.",
       objetos: "OBJETOS",
-      objetosQue: "Prohíbe los objetos equipables y las bayas, para que se juegue solo con los ataques.",
+      objetosQue: "Prohíbe todos los objetos del juego en esta sala.",
       tituloBanlist: "POKÉMON VETADOS",
       buscar: "BUSCAR POR NOMBRE O NÚMERO",
       baneadosTitulo: "VETADOS",
@@ -245,6 +248,7 @@
       sinMega: "NO MEGA",
       sinDinamax: "NO DYNAMAX",
       sinTera: "NO TERA",
+      sinZ: "NO Z-CRYSTALS",
       sinObjetos: "NO ITEMS",
       todoPermitido: "ALL MECHANICS",
       velocidades: { rapida: "FAST", normal: "NORMAL", lenta: "SLOW" },
@@ -261,8 +265,10 @@
       dinamaxQue: "Bans the Dynamax Band in this room.",
       tera: "TERASTALLIZING",
       teraQue: "Bans the Astral Tera Shard and the Tera Orb in this room.",
+      z: "Z-CRYSTALS",
+      zQue: "Bans Z-Crystals in this room.",
       objetos: "ITEMS",
-      objetosQue: "Bans held items and berries, so battles are played with moves only.",
+      objetosQue: "Bans all items in this room.",
       tituloBanlist: "POKÉMON BANLIST",
       buscar: "SEARCH BY NAME OR NUMBER",
       baneadosTitulo: "BANNED",
@@ -551,7 +557,7 @@
       entrenador2: "azul",
       arena: "azar",
       reglas: { velocidad: "normal", reducir: "normal", nivel: 50, cantidad: 6, modo: "1v1" },
-      mecanicas: { mega: false, dinamax: false, tera: false, objetos: false },
+      mecanicas: { mega: false, dinamax: false, tera: false, z: false, objetos: false },
       baneados: [], // default banlist: empty (nobody banned)
     };
   }
@@ -1022,6 +1028,7 @@
     if (m.mega) prohibidas.push(t.sinMega);
     if (m.dinamax) prohibidas.push(t.sinDinamax);
     if (m.tera) prohibidas.push(t.sinTera);
+    if (m.z) prohibidas.push(t.sinZ);
     if (m.objetos) prohibidas.push(t.sinObjetos);
     var par = function (a, b) {
       return el("div", "dato-resumen", el("span", "etq", a), el("b", null, b));
@@ -1252,6 +1259,7 @@
         fila("mega", t.mega, t.megaQue),
         fila("dinamax", t.dinamax, t.dinamaxQue),
         fila("tera", t.tera, t.teraQue),
+        fila("z", t.z, t.zQue),
         fila("objetos", t.objetos, t.objetosQue),
       ],
     });
@@ -1670,6 +1678,8 @@
       var c = JSON.parse(JSON.stringify(m));
       var id = c.equipable;
       if (id != null && ((M.mega && mega && mega.piedra(id)) || (M.dinamax && id === 134) || (M.tera && (id === 135 || id === 136)))) delete c.equipable;
+      // Z-Crystals (items 137–160, z-moves.js) go in the berry slot
+      if (M.z && c.baya >= 137 && c.baya <= 160) delete c.baya;
       if (nivel > 0) c.nivel = nivel;
       return c;
     });

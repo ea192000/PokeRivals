@@ -48,6 +48,7 @@
     "spider-web": { k: "stat", stat: "defensa", n: 1 },
     "stealth-rock": { k: "stat", stat: "defensa", n: 1 },
     toxic: { k: "stat", stat: "defensa", n: 1 },
+    "toxic-spikes": { k: "stat", stat: "defensa", n: 1 },
     // Sp. Atk +1
     "sweet-kiss": { k: "stat", stat: "ataqueEspecial", n: 1 },
     "psychic-terrain": { k: "stat", stat: "ataqueEspecial", n: 1 },
@@ -55,6 +56,7 @@
     gravity: { k: "stat", stat: "ataqueEspecial", n: 1 },
     "confuse-ray": { k: "stat", stat: "ataqueEspecial", n: 1 },
     "mind-reader": { k: "stat", stat: "ataqueEspecial", n: 1 },
+    "reflect-type": { k: "stat", stat: "ataqueEspecial", n: 1 },
     // Sp. Def +1
     mist: { k: "stat", stat: "defensaEspecial", n: 1 },
     charge: { k: "stat", stat: "defensaEspecial", n: 1 },
@@ -465,6 +467,7 @@
         ["Gruñido", "Growl", "+1 Defensa", "+1 Defense"],
         ["Rugido", "Roar", "+1 Defensa", "+1 Defense"],
         ["Desarrollo", "Growth", "+1 Ataque Especial", "+1 Sp. Atk"],
+        ["Clonatipo", "Reflect Type", "+1 Ataque Especial", "+1 Sp. Atk"],
         ["Telépata", "Mind Reader", "+1 Ataque Especial", "+1 Sp. Atk"],
         ["Deseo", "Wish", "+1 Defensa Especial", "+1 Sp. Def"],
         ["Deslumbrar", "Glare", "+1 Defensa Especial", "+1 Sp. Def"],
@@ -480,19 +483,19 @@
         ["Pantalla de Humo", "Smokescreen", "Recarga la esquiva", "Reset dodge"],
         ["Foco Energía", "Focus Energy", "Elimina la ceguera", "Removes blindness"],
         ["Rizo Defensa", "Defense Curl", "Elimina la ceguera", "Removes blindness"],
-        ["Aguante", "Endure", "Borra las bajadas", "Removes stat drops"],
-        ["Amortiguador", "Soft-Boiled", "Borra las bajadas", "Removes stat drops"],
-        ["Anulación", "Disable", "Borra las bajadas", "Removes stat drops"],
-        ["Batido", "Milk Drink", "Borra las bajadas", "Removes stat drops"],
-        ["Canto Mortal", "Perish Song", "Borra las bajadas", "Removes stat drops"],
-        ["Danza Espada", "Swords Dance", "Borra las bajadas", "Removes stat drops"],
-        ["Doble Equipo", "Double Team", "Borra las bajadas", "Removes stat drops"],
-        ["Protección", "Protect", "Borra las bajadas", "Removes stat drops"],
-        ["Recuperación", "Recover", "Borra las bajadas", "Removes stat drops"],
-        ["Relajo", "Slack Off", "Borra las bajadas", "Removes stat drops"],
-        ["Rompecoraza", "Shell Smash", "Borra las bajadas", "Removes stat drops"],
-        ["Sol Matinal", "Morning Sun", "Borra las bajadas", "Removes stat drops"],
-        ["Sustituto", "Substitute", "Borra las bajadas", "Removes stat drops"],
+        ["Aguante", "Endure", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Amortiguador", "Soft-Boiled", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Anulación", "Disable", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Batido", "Milk Drink", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Canto Mortal", "Perish Song", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Danza Espada", "Swords Dance", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Doble Equipo", "Double Team", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Protección", "Protect", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Recuperación", "Recover", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Relajo", "Slack Off", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Rompecoraza", "Shell Smash", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Sol Matinal", "Morning Sun", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Sustituto", "Substitute", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Tambor", "Belly Drum", "Cura toda la vida", "Heal to full HP"],
         ["Transformación", "Transform", "Cura toda la vida", "Heal to full HP"]
       ],
@@ -508,9 +511,9 @@
         ["Campo de Hierba", "Grassy Terrain", "+1 Defensa", "+1 Defense"],
         ["Paralizador", "Stun Spore", "+1 Defensa Especial", "+1 Sp. Def"],
         ["Somnífero", "Sleep Powder", "+1 Velocidad", "+1 Speed"],
-        ["Drenadoras", "Leech Seed", "Borra las bajadas", "Removes stat drops"],
-        ["Esporagodón", "Cotton Spore", "Borra las bajadas", "Removes stat drops"],
-        ["Fotosíntesis", "Synthesis", "Borra las bajadas", "Removes stat drops"]
+        ["Drenadoras", "Leech Seed", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Esporagodón", "Cotton Spore", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Fotosíntesis", "Synthesis", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       electric: [
         ["Campo Eléctrico", "Electric Terrain", "+1 Velocidad", "+1 Speed"],
@@ -528,7 +531,8 @@
         ["Gas Venenoso", "Poison Gas", "+1 Defensa", "+1 Defense"],
         ["Polvo Veneno", "Poison Powder", "+1 Defensa", "+1 Defense"],
         ["Tóxico", "Toxic", "+1 Defensa", "+1 Defense"],
-        ["Armadura Ácida", "Acid Armor", "Borra las bajadas", "Removes stat drops"]
+        ["Púas Tóxicas", "Toxic Spikes", "+1 Defensa", "+1 Defense"],
+        ["Armadura Ácida", "Acid Armor", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       ground: [
         ["Púas", "Spikes", "+1 Defensa", "+1 Defense"],
@@ -536,7 +540,7 @@
       ],
       flying: [
         ["Despejar", "Defog", "Elimina la ceguera", "Removes blindness"],
-        ["Respiro", "Roost", "Borra las bajadas", "Removes stat drops"]
+        ["Respiro", "Roost", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       psychic: [
         ["Meditación", "Meditate", "+1 Ataque", "+1 Attack"],
@@ -549,54 +553,65 @@
         ["Hipnosis", "Hypnosis", "+1 Velocidad", "+1 Speed"],
         ["Kinético", "Kinesis", "Recarga la esquiva", "Reset dodge"],
         ["Espacio Raro", "Trick Room", "Elimina la ceguera", "Removes blindness"],
-        ["Agilidad", "Agility", "Borra las bajadas", "Removes stat drops"],
-        ["Amnesia", "Amnesia", "Borra las bajadas", "Removes stat drops"],
-        ["Barrera", "Barrier", "Borra las bajadas", "Removes stat drops"],
-        ["Descanso", "Rest", "Borra las bajadas", "Removes stat drops"],
-        ["Paz Mental", "Calm Mind", "Borra las bajadas", "Removes stat drops"],
+        ["Agilidad", "Agility", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Amnesia", "Amnesia", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Barrera", "Barrier", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Descanso", "Rest", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Paz Mental", "Calm Mind", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Teletransporte", "Teleport", "Cura toda la vida", "Heal to full HP"]
       ],
       bug: [
         ["Disparo Demora", "String Shot", "+1 Velocidad", "+1 Speed"],
         ["Telaraña", "Spider Web", "+1 Defensa", "+1 Defense"],
-        ["Danza Aleteo", "Quiver Dance", "Borra las bajadas", "Removes stat drops"]
+        ["Danza Aleteo", "Quiver Dance", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       rock: [
         ["Tormenta de Arena", "Sandstorm", "+1 Velocidad", "+1 Speed"],
         ["Trampa Rocas", "Stealth Rock", "+1 Defensa", "+1 Defense"],
-        ["Pulimento", "Rock Polish", "Borra las bajadas", "Removes stat drops"]
+        ["Pulimento", "Rock Polish", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       ghost: [
         ["Rayo Confuso", "Confuse Ray", "+1 Ataque Especial", "+1 Sp. Atk"],
         ["Mismo Destino", "Destiny Bond", "Afecta al aliado", "Affects the ally"]
       ],
       dragon: [
-        ["Danza Dragón", "Dragon Dance", "Borra las bajadas", "Removes stat drops"]
+        ["Danza Dragón", "Dragon Dance", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       dark: [
         ["Mofa", "Taunt", "+1 Ataque", "+1 Attack"],
-        ["Brecha Negra", "Dark Void", "Borra las bajadas", "Removes stat drops"],
-        ["Maquinación", "Nasty Plot", "Borra las bajadas", "Removes stat drops"],
+        ["Brecha Negra", "Dark Void", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Maquinación", "Nasty Plot", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Legado", "Memento", "Deja una zona de curación", "Leaves a healing zone"]
       ],
       steel: [
-        ["Defensa Férrea", "Iron Defense", "Borra las bajadas", "Removes stat drops"]
+        ["Defensa Férrea", "Iron Defense", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       fairy: [
         ["Beso Dulce", "Sweet Kiss", "+1 Ataque Especial", "+1 Sp. Atk"],
         ["Campo de Niebla", "Mist", "+1 Defensa Especial", "+1 Sp. Def"],
         ["Encanto", "Charm", "+1 Defensa", "+1 Defense"],
-        ["Luz Lunar", "Moonlight", "Borra las bajadas", "Removes stat drops"]
+        ["Luz Lunar", "Moonlight", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ]
     };
+    // Atlas POWER table: base power of the damaging move → its Z power (same as potenciaTabla)
+    var TABLA_Z = [
+      ["Hasta 55", "Up to 55", "100"], ["60–65", "60–65", "120"], ["70–75", "70–75", "140"],
+      ["80–85", "80–85", "160"], ["90–95", "90–95", "175"], ["100", "100", "180"],
+      ["105–110", "105–110", "185"], ["115–125", "115–125", "190"], ["130", "130", "195"],
+      ["135 o más", "135 or more", "200"]
+    ];
     TIPO.forEach(function (row) {
       var tipo = row[3];
       var t = TIPOS_TXT[tipo][i];
       var cristal = i ? row[2] : row[1];
       var zNom = i ? row[5] : row[4];
       var que = i
-        ? ("Powers up a damaging " + t + "-type move once per battle. The move stays the same.")
-        : ("Potencia un ataque de daño de tipo " + t + " una vez por combate. El ataque sigue siendo el mismo.");
+        ? ("Powers up a physical or special " + t + "-type move once per battle. The move stays the same, but its power changes according to the POWER table.")
+        : ("Potencia un movimiento físico o especial de tipo " + t + " una vez por combate. El movimiento sigue siendo el mismo, pero su poder cambia según la tabla de PODER.");
+      var efectos = filasEstado(ESTADO_TIPO[tipo]);
+      if (efectos.length) que += i
+        ? " Some status moves also gain extra effects, described in the EFFECTS table."
+        : " Algunos movimientos de estado ganan efectos adicionales, que se describen en la tabla de EFECTOS.";
       var cuando = i
         ? ("Use it with the " + t + "-type Z-Crystal equipped, once per battle.")
         : ("Utilízalo con el cristal Z de tipo " + t + " equipado, una vez por combate.");
@@ -606,7 +621,8 @@
         nombre: zNom,
         que: que,
         cuando: cuando,
-        estado: filasEstado(ESTADO_TIPO[tipo]),
+        estado: efectos,
+        tablaZ: TABLA_Z.map(function (f) { return { ataque: f[i], efecto: f[2] }; }),
         aprenden: [],
         cristal: cristal
       });
@@ -645,7 +661,7 @@
           : "Movimiento Z exclusivo. Una vez por combate.",
         cuando: i
           ? "Use it with its exclusive Z-Crystal equipped. Only that species and move, once per battle."
-          : "Utilízalo con su cristal Z exclusivo equipado. Solo esa especie y ese ataque, una vez por combate.",
+          : "Utilízalo con su cristal Z exclusivo equipado. Solo esa especie y ese movimiento, una vez por combate.",
         estado: filasEstado([row[8]]),
         aprenden: aprenden,
         cristal: cristal
