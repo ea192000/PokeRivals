@@ -198,6 +198,7 @@
       var antes = forma(actor);
       actor.__antesDeGigamax = antes;
       actor.transformarEn(gmax);
+      if (window.__PR_PASIVAS_COMBATE && window.__PR_PASIVAS_COMBATE.reenvolver) window.__PR_PASIVAS_COMBATE.reenvolver(actor);
       // Like the mega: name and Pokédex number of the form (cry, HUD name and portrait). Stats and types stay the same:
       // the extra life comes from the Dynamax
       var d = gmax.data || {};
@@ -216,6 +217,7 @@
       // Keep the live moves (cooldowns, resources), not the ones from when the Dynamax started
       antes.moves = actor.moves;
       actor.transformarEn(antes);
+      if (window.__PR_PASIVAS_COMBATE && window.__PR_PASIVAS_COMBATE.reenvolver) window.__PR_PASIVAS_COMBATE.reenvolver(actor);
       actor.data = antes.data;
       actor.stats = antes.stats;
       actor.tipos = antes.tipos;

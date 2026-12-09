@@ -1374,6 +1374,12 @@
       envolverDicha(actor);
       quitarExtras(actor);
     },
+    // After a form change that clones the moves (Gigamax): reach/radius and effect chances live again
+    reenvolver: function (actor) {
+      if (!actor) return;
+      envolverMedidas(actor);
+      envolverDicha(actor);
+    },
     // On returning to the Poké Ball or fainting (megas.js → alSalir): releases what was copied
     alSalir: function (actor) {
       if (!actor) return;
