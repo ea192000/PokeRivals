@@ -192,6 +192,7 @@
     var estado = estadoRival(api, this.s.rival(this.nivel), this.nivel);
     estado.equipos = this.s.cuantosRivales();
     estado.activo = this.s.rivalActivo();
+    estado.favorito = !!(this.s.rivalFavorito && this.s.rivalFavorito());
     estado.nombre = this.s.nombreRival();
     // The rival's teams are saved on the spot: same ACTIVE / ORDER SAVED note as your strip
     estado.guardado = "guardado";

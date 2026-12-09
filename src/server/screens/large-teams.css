@@ -20,6 +20,14 @@
   min-width: 0;
   max-width: 218px;
 }
+/* Up to 3 cards: 3 equal columns over the whole width, so the strip stays centered between the arrows */
+.tu-equipo:not(.con-movimientos) .tira-equipo:not(:has(.titular:nth-child(4))) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tu-equipo:not(.con-movimientos) .tira-equipo:not(:has(.titular:nth-child(4))) .titular {
+  max-width: none;
+}
 
 /* ---- Team editor: same cards, with horizontal scroll when they do not fit ---- */
 /* The scroll clips what sticks out: the top padding leaves room for the sprite and the mark */
@@ -69,8 +77,13 @@
   height: auto;
 }
 .tu-equipo.con-movimientos:has(.titular:nth-child(4)) .tira-equipo {
-  flex-wrap: wrap;
   row-gap: 6px;
+}
+/* Always a centered 3-column grid (card width): 1 to 6 cards keep the same columns between the arrows */
+.tu-equipo.con-movimientos .tira-equipo {
+  display: grid;
+  grid-template-columns: repeat(3, 218px);
+  justify-content: center;
 }
 /* With fewer than 3 cards the strip took only its content and the arrows stuck to the cards:
    it always takes the whole width between the arrows (the cards keep their size, left-aligned). */

@@ -5887,15 +5887,20 @@ function Sd() {
   })
 }
 
-function Cd(e, t) {
-  let n = 0;
-  for (let r = 1; r < t.length; r++) Math.abs(t[r] - e) < Math.abs(t[n] - e) && (n = r);
+function Cd(e, t, y) {
+  // 2D: with 2 rows of cards two of them share the same X
+  let d = r => Math.hypot(t[r].x - e, t[r].y - y),
+    n = 0;
+  for (let r = 1; r < t.length; r++) d(r) < d(n) && (n = r);
   return n
 }
-var wd = e => Math.abs(e) >= 6,
+var wd = (e, t = 0) => Math.hypot(e, t) >= 6,
   Td = e => {
     let t = e.getBoundingClientRect();
-    return t.left + t.width / 2
+    return {
+      x: t.left + t.width / 2,
+      y: t.top + t.height / 2
+    }
   };
 
 function Ed(e, t) {
@@ -5926,6 +5931,7 @@ function Ed(e, t) {
         item: o,
         desde: a,
         x0: e.clientX,
+        y0: e.clientY,
         escala: s,
         puntero: e.pointerId,
         centros: i.map(Td),
@@ -5936,17 +5942,20 @@ function Ed(e, t) {
     o = e => {
       let r = n;
       if (!r || e.pointerId !== r.puntero) return;
-      let a = Math.round((e.clientX - r.x0) / r.escala);
+      let a = Math.round((e.clientX - r.x0) / r.escala),
+        b = Math.round((e.clientY - r.y0) / r.escala);
       if (!r.arrastrando) {
-        if (!wd(a)) return;
+        if (!wd(a, b)) return;
         r.arrastrando = !0, r.item.classList.add(`levantado`);
         try {
           r.item.setPointerCapture(r.puntero)
         } catch {}
         document.addEventListener(`keydown`, i, !0)
       }
-      r.item.style.transform = `translate(${a}px, -10px)`;
-      let o = Cd(e.clientX, r.centros);
+      // Single row: it only slides sideways (lifted 10px), as before
+      let dosFilas = new Set(r.centros.map(e => Math.round(e.y))).size > 1;
+      r.item.style.transform = `translate(${a}px, ${dosFilas?b-10:-10}px)`;
+      let o = Cd(e.clientX, r.centros, dosFilas ? e.clientY : r.centros[r.desde].y);
       o !== r.hacia && (r.hacia = o, t.items().forEach((e, t) => e.classList.toggle(`destino`, t === o && t !== r.desde)), t.alMover?.(r.desde, o))
     },
     s = i => {
@@ -6293,7 +6302,7 @@ var Vd = Bd(),
       marcarFavorito: `marcar favorito`,
       activo: `ACTIVO`,
       listos: e => `${e} LISTOS`,
-      guardaEsc: `ENTER GUARDA · ESC NO`,
+      guardaEsc: `ENTER GUARDA · ESC CANCELA`,
       renombrar: `renombrar`,
       nombre: `NOMBRE`,
       borrar: `BORRAR`,
@@ -11035,7 +11044,7 @@ function Jg(e, t, n, r, i) {
     }, n ? jp(prSpriteKey({ key: n.key, unown: n.key === `missingno` ? window.__PR_PASIVAS_SRV?.unownDe?.(idxEq, n.lugar) : void 0 }), `frente`, Bg) : null)
   })), r ? k(`span`, {
     class: `acc nota`
-  }, z().selector.guardaEsc) : Yg(e, n, t.equipos.length, i))
+  }, ...z().selector.guardaEsc.split(` · `).map(t => k(`span`, {}, t))) : Yg(e, n, t.equipos.length, i))
 }
 
 function Yg(e, t, n, r) {
@@ -11107,6 +11116,8 @@ var $g = {
 function e_(e, t) {
   let n = e.target instanceof HTMLElement ? e.target : null;
   if (e.key === `Escape`) return e.preventDefault(), t.escape();
+  // The modal swallows keys before they reach the field: Enter saves the team name here
+  if (e.key === `Enter` && n?.dataset.foco === `renombrar` && t.estado.selector?.renombrando !== void 0) return e.preventDefault(), t.selector.guardarNombre(t.estado.selector.renombrando, n.value);
   if (!(n instanceof HTMLInputElement || e.ctrlKey || e.metaKey)) {
     if (e.altKey) return t_(e, t);
     if (t.estado.selector !== `cerrado` && i_(e, t) || n_(e, t)) return e.preventDefault();
@@ -13200,7 +13211,10 @@ function qv(e, t) {
     });
   return r.dataset.foco = e.foco ?? `editar`, [k(`span`, {
     class: `ti`
-  }, e.titulo ?? K().tuEquipo.titulo), k(`span`, {
+  }, e.titulo ?? K().tuEquipo.titulo, e.favorito ? k(`span`, {
+    class: `estrella-eq`,
+    "aria-hidden": `true`
+  }, A(`estrella`, 1)) : null), k(`span`, {
     class: `nom-eq`
   }, e.nombre.toUpperCase()), ...n ? [n] : [], e.fijo ? k(`span`, {
     class: `fijo-eq`
@@ -14715,6 +14729,7 @@ function hb(e) {
     fijo: r.run !== null,
     equipos: t?.equipos.length ?? 0,
     activo: t?.activo ?? 0,
+    favorito: !!t && ya(t.favoritos, t.equipos.length).includes(t.activo),
     guardado: e.equipos.cuenta.guardado
   }, e.guia())
 }
@@ -23078,6 +23093,7 @@ function MD(e) {
     i = {
       equipos: t.equipos.length,
       activo: t.activo,
+      favorito: ya(t.favoritos, t.equipos.length).includes(t.activo),
       guardado: e.rutas.equipos.cuenta.guardado
     },
     a = e.historia.estado,

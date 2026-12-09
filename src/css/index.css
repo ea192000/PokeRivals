@@ -6931,7 +6931,8 @@ button {
   font-weight: 900;
   font-size: var(--tx-etiqueta);
   color: var(--cian);
-  align-items: stretch
+  align-items: stretch;
+  margin-right: 14px
 }
 
 .equipo-unico .eq-fila .campo {
@@ -6952,6 +6953,7 @@ button {
   font-size: var(--tx-dato);
   letter-spacing: .8px;
   gap: 8px;
+  padding-left: 24px;
   padding-right: 28px
 }
 
@@ -6986,6 +6988,10 @@ button {
   background: 0 0;
   border: 0;
   outline: 0
+}
+
+.equipo-unico .campo input[data-foco]:focus-visible {
+  outline: none
 }
 
 .equipo-unico .nota-selector {
@@ -11598,6 +11604,18 @@ html.modo-mando .escenario .btn-principal:focus:before {
   display: flex
 }
 
+/* EDIT always at the bottom left of the team box, whatever the name or the team pips next to it */
+.tu-equipo>.cab-tu-equipo {
+  align-self: stretch;
+  align-content: flex-start
+}
+
+.tu-equipo>.cab-tu-equipo>.editar-eq {
+  position: absolute;
+  bottom: 0;
+  left: 0
+}
+
 .cab-tu-equipo .ti {
   font-family: var(--dato);
   width: 100%;
@@ -11605,6 +11623,21 @@ html.modo-mando .escenario .btn-principal:focus:before {
   font-size: var(--tx-etiqueta);
   letter-spacing: 1.5px;
   color: var(--cian)
+}
+
+/* Zero-height box: the star is centered on the text but never changes the title's height */
+.cab-tu-equipo .estrella-eq {
+  color: #ffd23f;
+  align-items: center;
+  height: 0;
+  margin-left: 4px;
+  display: inline-flex;
+  overflow: visible
+}
+
+.cab-tu-equipo .ti:has(.estrella-eq) {
+  align-items: center;
+  display: flex
 }
 
 .cab-tu-equipo .nom-eq {

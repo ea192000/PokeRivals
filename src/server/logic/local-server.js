@@ -4661,6 +4661,11 @@
       if (!servidorActivo) return 0;
       return servidorActivo.rivalEntrenamiento().equipos.activo || 0;
     },
+    rivalFavorito: function () {
+      if (!servidorActivo) return false;
+      var eqs = servidorActivo.rivalEntrenamiento().equipos;
+      return (eqs.favoritos || []).slice(0, 2).indexOf(eqs.activo || 0) !== -1;
+    },
     nombreRival: function () {
       if (!servidorActivo) return "RIVAL";
       var r = servidorActivo.rivalEntrenamiento();
