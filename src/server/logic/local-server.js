@@ -2481,6 +2481,14 @@
       coleccion.push(porDex[dv] || { slot: ++ultimo, dex: dv, nivel: 0, movimientos: [] });
     }, this);
     r.coleccion = coleccion;
+    // Same shine as yours: a species is shiny if you have a shiny one and did not hide it in the Pokédex
+    var brillan = {};
+    (real.coleccion || []).forEach(function (m) { if (m.shiny) brillan[m.dex] = true; });
+    var ocultos = real.shinyOculto || [];
+    coleccion.forEach(function (m) {
+      if (brillan[m.dex] && ocultos.indexOf(m.dex) === -1) m.shiny = true;
+      else delete m.shiny;
+    });
     // AI inventory: 1 of each item × available Pokémon (to equip everyone when testing)
     var nMons = Math.max(1, coleccion.length);
     var tiene = {};

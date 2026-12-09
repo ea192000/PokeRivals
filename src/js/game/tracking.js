@@ -818,6 +818,8 @@ async function Dr(e, t, n, r, i, a, o, s = {}) {
     let n = await e.crearActor(t.key, t.movimientos, t.nivel, t.shiny);
     return dr(n, t), await window.__PR_MEGA_COMBATE?.alCrear(e, n, t, x < i.length || eh(x)), n
   }, PX = d?.extra ?? [], PL = d?.aliados ?? [], p = await Er(e, [...i, ...a, ...PX.flatMap(e => e.equipo), ...PL.flatMap(e => e.equipo)].map(f)), m = p.slice(0, i.length), ee = p.slice(i.length, i.length + a.length), PA = [], PB = [];
+  // Ditto & co.: the forms they could copy, with their own shine, are loaded before the battle starts
+  await window.__PR_PASIVAS_COMBATE?.precargarCopias?.(p);
   {
     let e = i.length + a.length;
     for (let t of PX) PA.push(p.slice(e, e + t.equipo.length)), e += t.equipo.length;
@@ -4473,8 +4475,8 @@ function Ga(e, t) {
 function Ka(e) {
   return e.map(e => `${e.key}:${Math.round(40*Ye(e.hp,e.maxHp))}:${+!!e.ko}:${+!!e.activo}:${+!!e.elegido}`).join(`,`)
 }
-var qa = e => e.map(e => `${e.key}:${+!!e.ko}:${+!!e.activo}:${+!!e.elegido}`).join(`,`),
-  Ja = e => e ? `${e.key}|${e.nombre}|${e.estados.join(`.`)}|${e.objeto??``}|${e.maxHp??``}|${e.tipoTera??``}|${(e.tipos||[]).join(`.`)}` : ``;
+var qa = e => e.map(e => `${e.key}:${+!!e.shiny}:${+!!e.ko}:${+!!e.activo}:${+!!e.elegido}`).join(`,`),
+  Ja = e => e ? `${e.key}|${+!!e.shiny}|${e.nombre}|${e.estados.join(`.`)}|${e.objeto??``}|${e.maxHp??``}|${e.tipoTera??``}|${(e.tipos||[]).join(`.`)}` : ``;
 
 function Ya(e) {
   let t = Ht[e];

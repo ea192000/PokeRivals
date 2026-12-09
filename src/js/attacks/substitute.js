@@ -69,14 +69,24 @@ var b = 13483263,
       return this.fase === `done` && !this.caster.invisiblePorSustituto && this.terminar()
     }
     destroy() {
-      this.desregistrar(), this.liberar(), this.soltarSenuelo()
+      let d = this.decoy;
+      this.desregistrar(), this.liberar(), this.soltarSenuelo();
+      // Battle closed while it stood: nobody fades it out any more, so it leaves the scene here
+      d?.container && !d.container.destroyed && d.container.parent?.removeChild(d.container)
     }
     updatePeel() {
       this.caster.isAlive ? d(this.t, 0, r.carga) >= 1 && this.aparecerSenuelo() : (this.fase = `done`, this.liberar())
     }
     updateStand(e) {
       let t = this.decoy;
-      t && (this.caster.isAlive ? (this.paso(t, e), t.isAlive ? this.t >= r.duracion && this.terminarSenuelo(!1) : this.terminarSenuelo(!0)) : this.terminarSenuelo(!1))
+      t && (this.caster.isAlive ? (this.paso(t, e), t.isAlive ? (this.descubrir(t), this.t >= r.duracion && this.terminarSenuelo(!1)) : this.terminarSenuelo(!0)) : this.terminarSenuelo(!1))
+    }
+    // First hit: the copy turns into the Substitute doll (prepared by megas.js alCrear)
+    descubrir(t) {
+      if (this.descubierto || t.hitsTaken <= this.golpesIni) return;
+      this.descubierto = !0;
+      let f = this.caster.__sustituto;
+      f && t.transformarEn && (t.transformarEn(f), t.play(`Hurt`, !1)), this.avisar(`descubierto`, t)
     }
     updateGone(e) {
       let t = this.decoy;
@@ -91,7 +101,7 @@ var b = 13483263,
       let t = e.hp,
         a = n(e.maxHp),
         o = this.crear(e);
-      o.x = this.anchor.x, o.z = this.anchor.z, o.direction = e.direction, o.play(e.isWalking ? `Idle` : e.currentAnim, !0), o.hp = a, o.energia = e.energia, o.disguiseHp(i(t, a, o.hp) - o.hp), this.decoy = o, f(e, o), this.registrado = !0, this.avisar(`sale`, o), e.takeStatusDamage(a, b, !0), this.avisar(`paga`, void 0, a), e.makeInvisible(r.invisible), this.fase = `stand`, this.t = 0, this.liberar()
+      o.x = this.anchor.x, o.z = this.anchor.z, o.direction = e.direction, o.play(e.isWalking ? `Idle` : e.currentAnim, !0), o.hp = a, o.energia = e.energia, o.disguiseHp(i(t, a, o.hp) - o.hp), this.decoy = o, e.__senuelo = o, this.golpesIni = o.hitsTaken ?? 0, f(e, o), this.registrado = !0, this.avisar(`sale`, o), e.takeStatusDamage(a, b, !0), this.avisar(`paga`, void 0, a), e.makeInvisible(r.invisible), this.fase = `stand`, this.t = 0, this.liberar()
     }
     paso(e, t) {
       e.update(t * 60), e.x += (this.anchor.x - e.x) * Math.min(1, t * 12), e.z += (this.anchor.z - e.z) * Math.min(1, t * 12)
@@ -103,7 +113,7 @@ var b = 13483263,
     }
     soltarSenuelo() {
       let e = this.decoy;
-      e && (this.decoy = null, this.desregistrar(), e.retire(), this.avisar(`desvanece`, e))
+      e && (this.decoy = null, this.caster.__senuelo === e && (this.caster.__senuelo = null), this.desregistrar(), e.retire(), this.avisar(`desvanece`, e))
     }
     desregistrar() {
       this.registrado && this.decoy && (this.registrado = !1, o(this.caster, this.decoy))
@@ -183,13 +193,40 @@ var b = 13483263,
         case `apagado`:
           e.a && this.romper(e.a, e.nombre === `roto`);
           return;
+        case `descubierto`:
+          e.a && this.humo(e.a);
+          return;
         case `desvanece`:
           e.a?.destroy();
           return
       }
     }
     romper(e, n) {
-      e.container.visible = !1, this.emitBreak(e, n), n && (this.ctx.fx.shake(2, .1), this.ctx.fx.floatingText(t(e), v().sustitutoRoto, C.lavender, e.depthScale * .85))
+      // Broken: it plays its hurt animation and vanishes at the end of the fade (desvanece); timed out: it goes at once
+      n ? e.play(`Hurt`, !1) : e.container.visible = !1, this.emitBreak(e, n), n && (this.ctx.fx.shake(2, .1), this.ctx.fx.floatingText(t(e), v().sustitutoRoto, C.lavender, e.depthScale * .85))
+    }
+    // Small cloud of smoke when the copy turns into the doll
+    humo(e) {
+      let n = h(),
+        r = e.spriteScreenCenter,
+        i = e.depthScale;
+      this.ctx.fx.smoke.burst(10, () => ({
+        texture: n.puff,
+        x: r.x + (Math.random() - .5) * 22 * i,
+        y: r.y + (Math.random() - .5) * 22 * i,
+        vx: (Math.random() - .5) * 70 * i,
+        vy: -(20 + Math.random() * 40) * i,
+        drag: 2,
+        life: .5 + Math.random() * .3,
+        scaleFrom: .2 * i,
+        scaleTo: .5 * i,
+        alphaFrom: .8,
+        alphaTo: 0,
+        tint: Math.random() < .5 ? C.white : 14211288,
+        rotation: Math.random() * 6.28,
+        rotationSpeed: (Math.random() - .5) * 3,
+        depthScale: i
+      }))
     }
     get ownerIsWatching() {
       return this.ctx.viewer?.() === this.caster

@@ -1606,6 +1606,7 @@
       if (!actor.__formaAntesDeTransformar) actor.__formaAntesDeTransformar = forma(actor);
       actor.__transformado = rival.__transformado || (rival.data && rival.data.dex >= 9000 && rival.__gmax ? rival.__gmax.key : rival.__mega && rival.data && rival.data.dex >= 7000 ? rival.__mega.key : rival.key);
       actor.transformarEn(rival);
+      this.brilloPropio(actor, rival);
       // Dynamax only inflates the rival's sizeFactor: the base form is copied, not the giant.
       // (HP ×2 and ×0.25 speed live in the rival's __dinamax; they are not transferred.)
       if (rival.__dinamax && rival.__dinamax.sizeAntes != null) {
@@ -1616,6 +1617,53 @@
       if (actor.setMoves) actor.setMoves(clonarMovimientos(actor.moves));
       this.copiarDe(actor, rival, ctx);
       return true;
+    },
+    // The copied form keeps the copier's shine (a shiny Ditto becomes a shiny copy, and the other way round):
+    // if the rival's shine is not the same, that form's sheets are loaded with its own and swapped in when ready
+    brilloPropio: function (actor, rival) {
+      var clave = actor.__transformado;
+      if (!clave || !!actor.__shiny === !!rival.__shiny) return;
+      var p = this.formaConBrillo(actor, clave);
+      if (!p) return;
+      p.then(function (f) {
+        if (!f || actor.__transformado !== clave) return;
+        actor.sheets = f.sheets;
+        actor.names = f.names;
+        actor.idleName = f.idleName;
+        if (actor.recortes) actor.recortes.clear();
+        if (actor.refreshTexture) actor.refreshTexture();
+      }).catch(function (e) { console.warn("[impostor] brillo", e); });
+    },
+    // The form "clave" with the actor's own shine, loaded once per battle (promise)
+    formaConBrillo: function (actor, clave) {
+      var R = actor.__roster;
+      if (!R || !R.crearActor) return null;
+      actor.__formasBrillo = actor.__formasBrillo || {};
+      return actor.__formasBrillo[clave] || (actor.__formasBrillo[clave] = R.crearActor(clave, [], actor.nivel, !!actor.__shiny).then(function (f) {
+        return R.pedirHojas(f, Object.keys((f.data && f.data.animaciones) || {})).then(function () {
+          if (f.guardarEnBanco) f.guardarEnBanco();
+          if (f.container) f.container.visible = false;
+          return f;
+        });
+      }));
+    },
+    // Battle setup: whoever can transform (Imposter or the Transform move) gets every other Pokémon's forms
+    // (base, mega, Gigamax) with its own shine ready beforehand, when that shine differs
+    precargarCopias: function (actores) {
+      var self = this, cargas = [];
+      (actores || []).forEach(function (a) {
+        if (!a || !a.__roster) return;
+        var copia = pas(a) === "imposter" || (a.moves || []).some(function (m) { return m && m.id === "transform"; });
+        if (!copia) return;
+        actores.forEach(function (b) {
+          if (!b || b === a || !!a.__shiny === !!b.__shiny) return;
+          [b.key, b.__mega && b.__mega.key, b.__gmax && b.__gmax.key].forEach(function (k) {
+            var p = k && self.formaConBrillo(a, k);
+            if (p) cargas.push(p.catch(function () { return null; }));
+          });
+        });
+      });
+      return Promise.all(cargas);
     },
     // Already-transformed Imposter (transformarEn copies form and attacks): as in the games, also
     // the stats except HP, the types and the passive, which does its entry effect

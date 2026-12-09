@@ -11,7 +11,9 @@ import { HUESO, dibujarHueso, Giro, polvo } from "/js/effects/bones.js";
 var IDA = .42,
   VUELTA = .42,
   ALTURA = 16,
-  RAD_POR_UNIDAD = 1 / 7;
+  RAD_POR_UNIDAD = 1 / 7,
+  // Same wind-up as Shadow Bone (short charge): the bone leaves once the throw animation is done
+  SALE = .2;
 
 class Huesomerang {
   constructor(ctx, caster, move, punto) {
@@ -31,14 +33,18 @@ class Huesomerang {
     this.g = new Lienzo();
     ctx.fx.world.addChild(this.g);
     this.giro = new Giro(ctx, caster, move.id, this.id, 2);
-    this.giro.sonar();
     caster.lockControl(!0);
     caster.faceTowardWorld(punto);
     caster.playOnce(`Shoot`, `Attack`);
   }
   update(e) {
+    if (!this.suelto) {
+      this.t += e;
+      if (this.t < SALE) return !1;
+      // The flight starts here, from where the thrower stands now
+      this.t = 0, this.origen = { ...this.caster.pos }, this.pos = { ...this.origen }, this.giro.sonar(), this.soltar();
+    }
     this.t += e;
-    !this.suelto && this.t >= .12 && this.soltar();
     let antes = { ...this.pos };
     if (this.fase === `ida`) {
       let k = Math.min(1, this.t / IDA),

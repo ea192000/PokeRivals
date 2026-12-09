@@ -202,7 +202,13 @@ function K(e) {
 
 // Same key as the portrait (prMK): the fogged token (seguimiento-*.js) compares against this one
 function prKeyHud(e) {
-  return e && (e.__transformado || (e.data?.dex >= 7e3 && (e.data.dex >= 9e3 ? e.__gmax?.key : e.__mega?.key)) || e.__spriteMissing || e.key)
+  return e && (e.__transformado || (e.data?.dex >= 7e3 && (e.data.dex >= 9e3 ? e.__gmax?.key : e.__mega?.key)) || e.__spriteMissing || e.__gorra || e.key)
+}
+// Shiny portrait: the actor's own shine (a transformed Ditto keeps its own), unless it is hidden in the Pokédex
+// for the form shown. base: the team minis, which always show the base form
+function prShinyHud(e, base) {
+  let d = base || e?.__transformado ? e?.__dexBase : e?.data?.dex;
+  return !!(e && e.__shiny && !window.__PR_SHINY_OCULTO?.has?.(d))
 }
 
 // V: who owns each role from my point of view (NETWORK BATTLE). By default, the usual ids.
@@ -225,6 +231,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
     prMK = prKeyHud,
     u = {
       key: prMK(n),
+      shiny: prShinyHud(n),
       nombre: prMN(n),
       nivel: n.nivel,
       tipos: prMT(n),
@@ -244,7 +251,8 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
         let act = fa[n],
           enCampo = n === jug.activo && act?.isAlive;
         return {
-          key: (act && !act.__transformado && act.__spriteMissing) || mon.key,
+          key: (act && !act.__transformado && (act.__spriteMissing || act.__gorra)) || mon.key,
+          shiny: act ? prShinyHud(act, !0) : mon.shiny === !0,
           nombre: s(mon.key),
           hp: enCampo ? act.hp : mon.hp,
           // Dynamax (or other HP buffs): the actor carries the live max; the roster stays at base
@@ -264,6 +272,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
     })(),
     prFicha = (act, pct) => act ? {
       key: prMK(act),
+      shiny: prShinyHud(act),
       nombre: prMN(act),
       nivel: act.nivel,
       tipos: prMT(act),
@@ -1177,6 +1186,7 @@ var $ = 1 / 60,
         ra = p.rivalAliado,
         fichaPct = (m, vida) => m ? {
           key: m.key,
+          shiny: m.shiny,
           nombre: m.nombre,
           nivel: m.nivel,
           tipos: m.tipos,

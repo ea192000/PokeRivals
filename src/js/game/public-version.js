@@ -574,7 +574,7 @@ var r, i = () => r ??= {
   "sprites/0022": `b8d50be6`,
   "sprites/0023": `c94db090`,
   "sprites/0024": `115e9bea`,
-  "sprites/0025": `3389fb96`,
+  "sprites/0025": `e03466bf`,
   "sprites/0026": `9f7f0b21`,
   "sprites/0027": `6817c753`,
   "sprites/0028": `0c3bf78b`,
@@ -843,6 +843,7 @@ var r, i = () => r ??= {
   "sprites/7115": `5942b744`,
   "sprites/7142": `a1f4c0b8`,
   "sprites/8150": `06166de4`,
+  "sprites/0000": `347a7c0b`,
   "sprites/manifest.json": `a511ef0d`,
   "sprites/0866": `46cd561b`,
   "music/battle-blaine.ogg": `b7de3381`,
@@ -877,7 +878,7 @@ var r, i = () => r ??= {
   "music/battle.ogg": `12859dc2`,
   "music/login.ogg": `5134f77c`,
   "music/menu.ogg": `62047177`,
-  "sprites/pokemon": `571a0c23`
+  "sprites/pokemon": `6de9848c`
 };
 
 function a(e, r = i()) {

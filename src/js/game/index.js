@@ -1793,8 +1793,8 @@ var va = class {
     }
   }
   async crearActor(e, t, n, r = !1) {
-    // MissingNo. battle forms are sprite sheets only. Species data stays missingno.
-    let especie = e.startsWith(`missingno-`) ? `missingno` : e;
+    // MissingNo. battle forms and the Substitute doll (sprites/0000) are sprite sheets only. Species data stays missingno.
+    let especie = e.startsWith(`missingno-`) || e === `sustituto` ? `missingno` : e;
     let i = this.manifest.pokemon[this.resolveKey(especie) ?? ``];
     if (!i) throw Error(`El manifest no tiene '${e}'. Correr tools/juego/exportar_sprites_web.py gen1`);
     let a = Ut(this.manifest.movimientos, t ?? Mi(especie, i, this.tablas)),
@@ -1831,6 +1831,9 @@ var va = class {
     return this.subida?.subirTodas(e, t, n) ?? Promise.resolve()
   }
   descartar(e) {
+    // A Substitute still standing when the battle closes (nobody updates it any more) goes with its Pokémon
+    let s = e.__senuelo;
+    s && (e.__senuelo = null, s.container?.parent?.removeChild(s.container), s.container && !s.container.destroyed && s.destroy?.());
     e.retire(), this.world.removeChild(e.container), this.retiring.push(e)
   }
   detail(e) {
@@ -8175,11 +8178,13 @@ function prTiposEditor(key, tipos, puesto) {
 // ? is the default sheets (missingno = folder 1000); the others are missingno-a ... missingno-z and -exclamacion (1000-A ... 1000-!).
 function prSpriteKey(m) {
   let u = m?.unown;
+  // Easter egg: Pikachu holding the Ash-Pikastal Z (156) wears Ash's cap in its portraits (sprites/0025/AshPortrait)
+  if (m?.key === `pikachu` && m?.baya === 156) return `pikachu-gorra`;
   return m?.key === `missingno` && typeof u === `string` && /^[a-z]$|^exclamacion$/.test(u) ? `missingno-${u}` : m?.key
 }
 window.__PR_SPRITE_KEY = prSpriteKey;
 function prClaveEditor(key, puesto, miembro) {
-  return prSpriteKey({ key, unown: miembro?.unown })
+  return prSpriteKey({ key, unown: miembro?.unown, baya: miembro?.baya })
 }
 
 function bm(e) {
@@ -9003,7 +9008,7 @@ var lh = {
       aturdimiento: .1
     },
     "bone-rush": {
-      carga: b.instantaneo,
+      carga: b.corto,
       giroMax: 0,
       empuje: 6,
       aturdimiento: .1

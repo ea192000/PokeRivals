@@ -113,6 +113,29 @@
       await aplicarMissingNo(roster, actor, def);
       // Battle passive (pasivas-combate.js): the team's or a random one
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alCrear(actor, def, esTuyo);
+      // Ash-Pikastal Z on Pikachu: its HUD portrait wears Ash's cap (only the portrait, see prSpriteKey)
+      if (def && def.baya === 156 && actor.key === "pikachu") actor.__gorra = "pikachu-gorra";
+      // Shiny for the HUD portrait and the team minis (arena.js prShinyHud checks the Pokédex hidden-shiny per form)
+      actor.__shiny = !!(def && def.shiny);
+      actor.__dexBase = actor.data && actor.data.dex;
+      // Transform / Imposter load the copied form with this actor's own shine (battle-passives.js transformar)
+      actor.__roster = roster;
+      // Substitute: the doll (sprites/0000; the other color if shiny) is loaded now; the decoy turns into it when hit
+      if (def && (def.movimientos || []).indexOf("substitute") !== -1) {
+        try {
+          var doll = await roster.crearActor("sustituto", [], def.nivel, !!def.shiny);
+          await roster.pedirHojas(doll, Object.keys((doll.data && doll.data.animaciones) || {}));
+          doll.guardarEnBanco();
+          // Only its sheets are used (the decoy changes into them): it never stands on the field itself
+          if (doll.container) {
+            doll.container.visible = false;
+            if (doll.container.parent) doll.container.parent.removeChild(doll.container);
+          }
+          actor.__sustituto = doll;
+        } catch (e) {
+          console.warn("[sustituto] no se pudo preparar", e);
+        }
+      }
       // Dynamax Band on a Pokémon with a Gigamax form: it is prepared like a mega and used when it Dynamaxes
       var gk = def && def.equipable === BANDA_DINAMAX && actor.data ? GIGAMAX[actor.data.dex] : null;
       if (gk) {

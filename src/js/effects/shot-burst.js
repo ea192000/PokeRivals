@@ -44,11 +44,16 @@ class Rafaga {
       !this.op.arco && c.isAlive && (c.lockControl(!0), c.faceTowardWorld(this.punto));
       // If the piece does not report that it landed, it continues anyway after a while
       this.op.arco && !this.cayo && this.t >= this.limite && (this.cayo = !0);
-      for (; this.hechos < this.cuenta && this.t >= this.proximo && this.cayo;) this.disparar();
+      for (; this.hechos < this.cuenta && this.t >= this.proximo && this.cayo && this.animLista();) this.disparar();
       this.hechos >= this.cuenta && this.soltar();
     }
     for (let i = this.sonidos.length - 1; i >= 0; i--) this.t >= this.sonidos[i] && (this.sonar(), this.sonidos.splice(i, 1));
     return this.hechos >= this.cuenta && this.sonidos.length === 0;
+  }
+  // op.esperaAnim: the next piece waits for the previous throw animation to end (Bone Rush)
+  animLista() {
+    let a = this.caster.anim;
+    return !this.op.esperaAnim || this.hechos === 0 || !a || a.loop || a.done || !this.caster.isAlive;
   }
   destroy() {
     this.soltar();
@@ -98,7 +103,7 @@ class Rafaga {
       this.sonidos.push(this.t + Math.max(0, eta - (this.op.sonidoAntes ?? 0)));
       this.cayo = !1;
       this.limite = this.t + eta + .4;
-    } else this.sonar(), this.proximo += this.op.intervalo;
+    } else this.op.sonidoTras ? this.sonidos.push(this.t + this.op.sonidoTras) : this.sonar(), this.proximo += this.op.intervalo;
     this.hechos += 1;
   }
 }
