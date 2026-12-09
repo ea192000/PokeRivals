@@ -1,11 +1,12 @@
 /* Passives (pasivas-ui.js). They have no type: the color does not change. */
 
 /* Card button: in the gap between the types (top 35) and the attacks (top 64), with the
-   style of the empty item slot. It stays below the attacks (z-index 4 < 5) so that the
-   SWITCHING / NEW SLOT banner above an attack shows in full. The width is set by
+   style of the empty item slot. Same z-index as the Pokémon button and the attacks: it comes after the
+   first in the DOM (so the whole button is clickable) and before the attacks (so the
+   SWITCHING / NEW SLOT banner above an attack shows in full). The width is set by
    pasivas-ui.js so that it ends before the level-up button. */
 .tj .pr-pasiva {
-  z-index: 4;
+  z-index: 5;
   position: absolute;
   top: 49px;
   left: 80px;
@@ -81,6 +82,6 @@
   width: 1px;
   height: 1px;
 }
-.equipo-unico .panel-pasivas .cand.bloqueado {
+.equipo-unico .panel-pasivas .cand.bloqueado:not(button) {
   cursor: default;
 }

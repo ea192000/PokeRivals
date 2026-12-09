@@ -2580,6 +2580,7 @@
     } else if (!activo && this.real) {
       this.estado = this.real;
       this.real = null;
+      this.copiaRival = null;
     } else {
       return;
     }
@@ -3240,6 +3241,14 @@
             return { nombre: eq.nombre, lugares: eq.lugares.filter(function (s) { return !self2.enCrianza(s); }) };
           });
           traspasarSets(equiposViejos, equiposNuevos);
+          // Training rival: the team just copied from one of yours gets that team's sets
+          var copia = this.real && this.copiaRival;
+          if (copia) equiposNuevos.forEach(function (eq) {
+            if (!copia || eq.sets || eq.nombre !== copia.nombre) return;
+            eq.sets = copia.sets;
+            copia = null;
+            self2.copiaRival = null;
+          });
           e.equipos = {
             equipos: equiposNuevos,
             activo: msg.guardados.activo,
@@ -4675,6 +4684,63 @@
       if (!servidorActivo) return false;
       var eqs = servidorActivo.rivalEntrenamiento().equipos;
       return (eqs.favoritos || []).slice(0, 2).indexOf(eqs.activo || 0) !== -1;
+    },
+    // While editing the rival: your real teams (name + species), to copy one
+    editandoRival: function () {
+      return !!(servidorActivo && servidorActivo.real);
+    },
+    equiposReales: function () {
+      var s = servidorActivo;
+      if (!s || !s.real) return [];
+      var real = s.real;
+      return ((real.equipos && real.equipos.equipos) || []).map(function (eq) {
+        return {
+          nombre: eq.nombre || "",
+          keys: (eq.lugares || []).map(function (slot) {
+            var m = miembroPorSlot(real, slot);
+            return m ? s.keyDe(m.dex) : null;
+          }).filter(Boolean),
+        };
+      });
+    },
+    // Prepares the copy of real team i: the rival Pokémon of the same species with that team's
+    // moves (cut to the rival's level), items, berry and passive. The client creates the team
+    // (historiaEquipos) and the server gives it these sets when it arrives.
+    copiarAlRival: function (i) {
+      var s = servidorActivo;
+      if (!s || !s.real) return null;
+      var real = s.real, r = s.estado;
+      var eq = ((real.equipos && real.equipos.equipos) || [])[i];
+      var rivales = (r.equipos && r.equipos.equipos) || [];
+      if (!eq || rivales.length >= EQUIPO.maximo) return null;
+      var activo = equipoActivoDe(real);
+      var sets = {}, lugares = [], keys = [], movs = [];
+      (eq.lugares || []).forEach(function (slot) {
+        var m = miembroPorSlot(real, slot);
+        var rm = m && (r.coleccion || []).filter(function (x) { return x.dex === m.dex; })[0];
+        if (!rm || lugares.indexOf(rm.slot) !== -1) return;
+        var origen = eq === activo || !(eq.sets && eq.sets[slot]) ? fotoDeSet(m) : eq.sets[slot];
+        var tabla = NIVELMIN[String(rm.dex)] || {};
+        var ids = (origen.movimientos || []).filter(function (id) {
+          var mov = ID_MOV[id];
+          return mov && (tabla[mov] === undefined || tabla[mov] <= rm.nivel);
+        }).slice(0, Math.max(1, huecosAbiertos(rm.nivel)));
+        var set = { movimientos: ids.length ? ids : (rm.movimientos || []).slice(), objeto: origen.objeto || null, baya: origen.baya || null };
+        if (origen.pasiva) set.pasiva = origen.pasiva;
+        if (rm.dex === 1000 && origen.unown) set.unown = origen.unown;
+        sets[rm.slot] = set;
+        lugares.push(rm.slot);
+        keys.push(s.keyDe(rm.dex));
+        movs.push(set.movimientos.map(function (id) { return ID_MOV[id]; }));
+      });
+      if (!lugares.length) return null;
+      // Unique name among the rival's teams (sets travel by name)
+      var usados = {};
+      rivales.forEach(function (x) { usados[String(x.nombre || "").toLowerCase()] = true; });
+      var base = String(eq.nombre || "RIVAL").slice(0, 24), nombre = base;
+      for (var n = 2; usados[nombre.toLowerCase()]; n++) nombre = base.slice(0, 24 - String(n).length - 1).trim() + " " + n;
+      s.copiaRival = { nombre: nombre, sets: sets };
+      return { nombre: nombre, lugares: lugares, keys: keys, movimientos: movs };
     },
     nombreRival: function () {
       if (!servidorActivo) return "RIVAL";

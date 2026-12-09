@@ -6969,6 +6969,28 @@ button {
   cursor: not-allowed
 }
 
+.equipo-unico .eq-fila.nuevo.doble {
+  gap: 40px
+}
+
+.equipo-unico .eq-fila.nuevo .sub-nuevo {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  display: flex
+}
+
+.equipo-unico .eq-fila.nuevo .sub-nuevo:disabled {
+  opacity: .45;
+  cursor: not-allowed
+}
+
 .equipo-unico .campo {
   background: var(--fondo);
   --acento: var(--cian);

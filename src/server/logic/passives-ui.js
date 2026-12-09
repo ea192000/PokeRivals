@@ -9,7 +9,7 @@
   var TEXTOS = {
     es: {
       titulo: function (pk) { return "HABILIDAD · " + pk; },
-      regla: "Se desbloquean en el Pokémon; la que llevas es de este equipo.",
+      regla: "Es de este equipo: en otros equipos puede llevar otra.",
       boton: function (pk, p) { return "Habilidad de " + pk + ": " + p + ". Cambiarla"; },
       buscar: "BUSCAR", buscarAria: "Buscar una habilidad",
       nada: "Ninguna habilidad con ese nombre.",
@@ -19,7 +19,7 @@
     },
     en: {
       titulo: function (pk) { return "ABILITY · " + pk; },
-      regla: "Unlocked on the Pokémon; the one you carry belongs to this team.",
+      regla: "It belongs to this team: other teams can carry a different one.",
       boton: function (pk, p) { return pk + "'s ability: " + p + ". Change it"; },
       buscar: "SEARCH", buscarAria: "Search an ability",
       nada: "No ability with that name.",
@@ -166,10 +166,12 @@
       h.im(b, function () { ver(id); }, function () { ver(null); });
       return el("div", "caja", null, b, puesta ? el("span", "marca", { "data-forma": "/ /" }, t.puesta) : null);
     }
-    // It is visible, can be read, and cannot be set.
+    // It is visible and can be read; tapping it goes to the shop with the Ability Patch selected
     function filaBloqueada(id) {
-      var b = el("div", "cand bloqueado pr-cand-pasiva", { "data-forma": "/16 /16", "aria-disabled": "true" },
+      var tienda = window.__PR_A_TIENDA && window.__PR_PARCHE ? window.__PR_A_TIENDA(ed) : null;
+      var b = el(tienda ? "button" : "div", "cand bloqueado pr-cand-pasiva", tienda ? { type: "button", "data-forma": "/16 /16", "data-foco": "pas-bloq:" + id } : { "data-forma": "/16 /16", "aria-disabled": "true" },
         el("span", "txt", null, el("span", "nom", null, el("b", null, null, P().nombre(id))), el("small", null, null, P().texto(id).que)));
+      if (tienda) b.addEventListener("click", function () { tienda({ id: window.__PR_PARCHE.ID, slot: d.slot }); });
       return el("div", "caja", null, b);
     }
     function plegado() {

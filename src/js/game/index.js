@@ -2826,11 +2826,11 @@ var L = y({
       equiparCorto: `EQUIPAR`,
       huecoLibreMarca: `HUECO LIBRE`,
       movimientoNuevo: `ATAQUE NUEVO`,
-      movimientosNuevos: `ATAQUES NUETÚ`,
+      movimientosNuevos: `ATAQUES NUEVOS`,
       puedeEvolucionar: `EVOLUCIONA`
     },
     cartel: {
-      cabeza: (e, t, n) => `ATAQUES NUETÚ · ${e} · ${t<n?`NV ${t} A ${n}`:`NV ${n}`}`,
+      cabeza: (e, t, n) => `ATAQUES NUEVOS · ${e} · ${t<n?`NV ${t} A ${n}`:`NV ${n}`}`,
       desde: e => `DESDE NV ${e}`,
       mas: e => `Y ${e} MÁS`,
       hueco: e => `HUECO NUEVO: LLEVA ${e} ATAQUES`,
@@ -6241,7 +6241,7 @@ var Vd = Bd(),
     quienLoLleva: e => `Toca el ${e} de quien lo va a llevar. ESC no cambia nada.`,
     clase: {
       equipable: `EQUIPABLE`,
-      baya: `BAYA`
+      baya: `CONSUMIBLE`
     },
     miga: {
       hub: [`HOME`],
@@ -6295,6 +6295,10 @@ var Vd = Bd(),
       tusEquipos: `Tus equipos`,
       nuevoEquipo: `+ NUEVO EQUIPO`,
       nuevoEquipoMas: `+ NUEVO`,
+      copiarMas: `+ COPIAR`,
+      copiarEquipo: `+ COPIAR EQUIPO`,
+      copiarUno: `Copiar uno de tus equipos`,
+      copiarNota: `SE COPIA CON SUS MOVIMIENTOS, OBJETOS Y HABILIDADES · ESC CIERRA`,
       tenes: (e, t) => `TIENES ${e} DE ${t}`,
       nota: `★ = ACCESO RÁPIDO EN EL HUB Y LA SALA · ↑↓ Y ENTER CAMBIAN EL ACTIVO`,
       sacarFavorito: `sacar de favoritos`,
@@ -6408,7 +6412,7 @@ var Vd = Bd(),
     quienLoLleva: e => `Tap the ${e} of whoever will carry it. ESC changes nothing.`,
     clase: {
       equipable: `HELD ITEM`,
-      baya: `BERRY`
+      baya: `CONSUMABLE`
     },
     miga: {
       hub: [`HOME`],
@@ -6462,6 +6466,10 @@ var Vd = Bd(),
       tusEquipos: `Your teams`,
       nuevoEquipoMas: `+ NEW`,
       nuevoEquipo: `+ NEW TEAM`,
+      copiarMas: `+ COPY`,
+      copiarEquipo: `+ COPY TEAM`,
+      copiarUno: `Copy one of your teams`,
+      copiarNota: `COPIED WITH ITS MOVES, ITEMS AND ABILITIES · ESC CLOSES`,
       tenes: (e, t) => `YOU HAVE ${e} OF ${t}`,
       nota: `★ = QUICK ACCESS IN HOME AND THE ROOM · ↑↓ AND ENTER SWITCH THE ACTIVE TEAM`,
       sacarFavorito: `remove favorite`,
@@ -7765,7 +7773,7 @@ var Gp = y({
       sale: e => ` · SALE ${e}`
     },
     movimientos: {
-      regla: `Son de este equipo: los otros equipos conservan los suyos.`,
+      regla: `Son de este equipo: en otros equipos puede llevar otros.`,
       tocaElQue: `Toca el que va en este hueco.`,
       cambiando: (e, t) => `CAMBIANDO ${e} · ${t}`,
       hueco: (e, t) => `HUECO ${e} · ${t}`,
@@ -7787,7 +7795,7 @@ var Gp = y({
     },
     objetos: {
       titulo: (e, t) => `${e} DE ${t}`,
-      regla: `Lo lleva en este equipo: en otros equipos puede llevar otro.`,
+      regla: `Es de este equipo: en otros equipos puede llevar otro.`,
       equipables: `EQUIPABLES`,
       bayas: `CONSUMIBLES`,
       enInventario: `EN TU INVENTARIO`,
@@ -7856,7 +7864,7 @@ var Gp = y({
       sale: e => ` · LEAVES ${e}`
     },
     movimientos: {
-      regla: `Belong to this team: other teams keep their own.`,
+      regla: `They belong to this team: other teams can carry different ones.`,
       tocaElQue: `Tap the one that goes in this slot.`,
       cambiando: (e, t) => `CHANGING ${e} · ${t}`,
       hueco: (e, t) => `SLOT ${e} · ${t}`,
@@ -7878,7 +7886,7 @@ var Gp = y({
     },
     objetos: {
       titulo: (e, t) => `${e} OF ${t}`,
-      regla: `Carried on this team: other teams can carry a different one.`,
+      regla: `It belongs to this team: other teams can carry a different one.`,
       equipables: `HELD ITEMS`,
       bayas: `CONSUMABLES`,
       enInventario: `IN YOUR BAG`,
@@ -9907,7 +9915,7 @@ function Wh(e) {
     })]
   }, PF.barraMovimientos(e, o, s), k(`div`, {
     class: `desliza desliza-mov`,
-    "data-clave": `mov:${r}:${PF.clave(e)}:${e.ui.verBloqueados}`
+    "data-clave": `mov:${r}:${PF.clave(e)}`
   }, CD = k(`div`, {
     class: `candidatos`
   }, ...d.map(r => qh(e, r, n.movimientos, t.mov, u, s.includes(r.id))), ...d.length ? [] : [PF.nada()], a.size > 0 ? Xh(e, a) : null, ...e.ui.verBloqueados ? [...a].sort((e, t) => e[1] - t[1]).map(([t, n]) => Zh(e, t, n)) : [])), l.el)
@@ -9984,9 +9992,14 @@ function Xh(e, t) {
 }
 
 function Zh(e, t, n) {
-  let r = e.ctx.manifest.movimientos[t];
-  return k(`div`, {
+  let r = e.ctx.manifest.movimientos[t],
+    tienda = prATienda(e);
+  let b = k(tienda ? `button` : `div`, {
     class: `cand bloqueado`,
+    ...tienda ? {
+      type: `button`,
+      "data-foco": `bloq:${t}`
+    } : {},
     "data-tipo": r?.tipo ?? `normal`,
     "data-forma": `/16 /16`
   }, k(`span`, {
@@ -9994,8 +10007,32 @@ function Zh(e, t, n) {
   }, Jh(nn(t, r?.nombreEs), r?.clase), k(`small`, {}, mr(r?.tipo ?? `normal`))), k(`span`, {
     class: `marca gris`,
     "data-forma": `/ /`
-  }, U().desde(n)))
+  }, U().desde(n)));
+  return tienda && b.addEventListener(`click`, () => tienda({
+    id: TS
+  })), b
 }
+
+// Locked move / ability: to the shop with the Rare Candy / Ability Patch selected (your own team only)
+function prATienda(e) {
+  return e.ctx.historia && !window.__PR_ENTRENO?.editandoRival?.() ? t => {
+    // BACK in the shop reopens the editor on the same screen, on the same move / ability
+    let ruta = Object.keys(yC).find(k => yC[k] === location.hash) ?? `hub`;
+    t.volver = {
+      ruta,
+      entrada: {
+        origen: e.entrada.origen,
+        ...e.estado.marca ? {
+          marca: e.estado.marca
+        } : {},
+        alVolver: () => window.__PR_IR?.(ruta)
+      }
+    }, e.salir(() => {
+      window.__PR_TIENDA_VER = t, window.__PR_IR?.(`market`)
+    })
+  } : null
+}
+window.__PR_A_TIENDA = prATienda;
 
 function Qh(e, t, n, r) {
   let i = r ?? n;
@@ -10984,6 +11021,76 @@ function Kg(e, t) {
   return n.equipos.length >= I.max ? null : (r.addEventListener(`click`, t), r)
 }
 
+// Training rival (not your own team opened from training): copy one of your real teams
+function prCopiaRival(e) {
+  return e.entrada.origen === `entrenamiento` && !!window.__PR_ENTRENO?.editandoRival?.()
+}
+
+// Training rival: + NEW TEAM and + COPY TEAM share the row (the row becomes a div with two buttons)
+function prFilaNuevos(e, n, t) {
+  let lleno = n.equipos.length >= I.max,
+    a = k(`button`, {
+      class: `sub-nuevo`,
+      type: `button`,
+      "data-foco": `eq:nuevo`
+    }, z().selector.nuevoEquipo, T(`N`)),
+    i = k(`button`, {
+      class: `sub-nuevo`,
+      type: `button`,
+      "data-foco": `eq:copiar`
+    }, z().selector.copiarEquipo, T(`C`));
+  return a.disabled = i.disabled = lleno, a.addEventListener(`click`, t.nuevo), i.addEventListener(`click`, () => e.alternarCopiar()), k(`div`, {
+    class: `eq-fila nuevo doble`,
+    "data-forma": `/ /`
+  }, a, i, k(`small`, {}, z().selector.tenes(n.equipos.length, I.max)))
+}
+
+function prBotonCopiar(e) {
+  let n = e.ctx.lista(),
+    r = k(`button`, {
+      class: `nuevo-eq`,
+      type: `button`,
+      "data-forma": `/ /`,
+      "data-foco": `copiar-eq`,
+      "aria-expanded": String(!!e.copiando),
+      "aria-label": z().selector.copiarUno
+    }, z().selector.copiarMas);
+  return n.equipos.length >= I.max ? null : (r.addEventListener(`click`, () => e.alternarCopiar()), r)
+}
+
+function prListaCopiar(e) {
+  if (!e.copiando) return null;
+  let n = window.__PR_ENTRENO?.equiposReales?.() ?? [];
+  return k(`div`, {
+    class: `desplegable`,
+    "data-forma": `/14 /14`,
+    role: `dialog`,
+    "aria-label": z().selector.copiarUno
+  }, k(`div`, {
+    class: `filas-eq`
+  }, ...n.map((t, i) => {
+    let a = k(`button`, {
+      class: `nom`,
+      type: `button`,
+      "data-foco": `copiar:${i}`
+    }, k(`b`, {}, zg(t, i)), k(`small`, {}, z().selector.listos(t.keys.length)));
+    return a.addEventListener(`click`, () => e.copiarEquipo(i)), k(`div`, {
+      class: `eq-fila`,
+      "data-forma": `/ /`
+    }, k(`span`, {
+      class: `estrella no`,
+      "aria-hidden": `true`
+    }), a, k(`span`, {
+      class: `minis`
+    }, ...t.keys.map(t => k(`span`, {
+      class: `mini`,
+      "data-tipo": e.ctx.manifest.pokemon[t]?.tipos[0]
+    }, jp(prSpriteKey({ key: t }), `frente`, Bg)))))
+  })), k(`p`, {
+    class: `nota-selector`
+  }, z().selector.copiarNota))
+}
+
 function qg(e, t) {
   if (e.estado.selector === `cerrado`) return null;
   let n = e.ctx.lista(),
@@ -11001,7 +11108,7 @@ function qg(e, t) {
     "aria-label": z().selector.tusEquipos
   }, k(`div`, {
     class: `filas-eq`
-  }, ...n.equipos.map((i, a) => Jg(e, n, a, r === a, t)), i), k(`p`, {
+  }, ...n.equipos.map((i, a) => Jg(e, n, a, r === a, t)), prCopiaRival(e) ? prFilaNuevos(e, n, t) : i), k(`p`, {
     class: `nota-selector`
   }, z().selector.nota))
 }
@@ -11177,6 +11284,7 @@ function r_(e, t, n = !1) {
 function i_(e, t) {
   let n = e.key.toLowerCase();
   if (n === `n`) return t.selector.nuevo(), !0;
+  if (n === `c` && prCopiaRival(t)) return t.ctx.lista().equipos.length < I.max && t.alternarCopiar(), !0;
   let r = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.foco ?? `` : ``,
     i = /^eq:(\d+)$/.exec(r)?.[1];
   if (i === void 0) return !1;
@@ -11666,7 +11774,28 @@ var D_ = class {
       this.chip.estado === `error` && (this.guardados = bi(this.guardados, `reintento`), this.avisoPie = null, this.ctx.reintentar(), this.pintar())
     }
     alternarSelector() {
-      this.poner(Xd(this.e), void 0, this.e.selector === `cerrado` ? `eq:${this.ctx.lista().activo}` : `selector`)
+      this.copiando = !1, this.poner(Xd(this.e), void 0, this.e.selector === `cerrado` ? `eq:${this.ctx.lista().activo}` : `selector`)
+    }
+    alternarCopiar() {
+      this.copiando = !this.copiando, this.e.selector !== `cerrado` ? this.poner(Xd(this.e), void 0, this.copiando ? `copiar:0` : `copiar-eq`) : this.pintar(this.copiando ? `copiar:0` : `copiar-eq`)
+    }
+    // The server prepares the copy (sets of the rival's Pokémon) and the new team is created like + NEW
+    copiarEquipo(e) {
+      this.copiando = !1;
+      let t = this.ctx.lista(),
+        n = t.equipos.length < I.max ? window.__PR_ENTRENO?.copiarAlRival?.(e) : null;
+      if (!n || !n.lugares.length) return this.pintar(`copiar-eq`);
+      let r = Cl(t, {
+        nombre: n.nombre,
+        miembros: n.lugares.map((e, t) => ({
+          key: n.keys[t],
+          movimientos: [...n.movimientos[t]],
+          lugar: e
+        }))
+      });
+      r !== t && (this.previo = t.activo, this.ctx.poner(r), this.poner(qd(this.equipo(), {
+        abiertos: this.abiertos
+      }), void 0, `tj:0`))
     }
     esperar(e, t) {
       let n = this.u.enviando.filter(t => t !== e);
@@ -11790,6 +11919,7 @@ var D_ = class {
     }
     escape() {
       if (this.evolucionAbierta) return this.evolucionAbierta.cerrar();
+      if (this.copiando) return this.copiando = !1, this.pintar(`copiar-eq`);
       let e = this.equipo().miembros.length === 0,
         t = Zd(this.e, {
           aMedias: this.aMedias && !e,
@@ -11855,7 +11985,7 @@ var D_ = class {
           }))] : [], Cc(() => this.escape())]
         }),
         r = n.querySelector(`.der`);
-      let prNuevo = Kg(this, () => this.selector.nuevo());
+      let prNuevo = prCopiaRival(this) ? prBotonCopiar(this) : Kg(this, () => this.selector.nuevo());
       return n.insertBefore(Gg(this, () => this.alternarSelector()), r), prNuevo && n.insertBefore(prNuevo, r), n
     }
     chipPendientes(e) {
@@ -11907,7 +12037,7 @@ var D_ = class {
         alPrimario: () => this.primario(),
         alDeshacer: () => this.deshacer(),
         confirmandoSalida: this.e.confirmando?.k === `descartar`
-      }), qg(this, this.selector) ?? k(`span`, {
+      }), qg(this, this.selector) ?? prListaCopiar(this) ?? k(`span`, {
         hidden: ``
       }), ...this.evolucionAbierta ? [this.evolucionAbierta.el] : [], ...this.cartel ? [this.cartel.c.el] : []), this.raiz.querySelector(`.tarjetas`)?.__prRestaurar?.(), this.raiz.dataset.equipos = String(o.equipos.length), this.guiaAlPintar(), E(this.raiz), this.anclarCartel();
       let c = this.raiz.querySelector(`.panel .desliza`);
@@ -17215,6 +17345,8 @@ var FS = class e {
     quitar;
     constructor(e) {
       this.o = e;
+      let pv = window.__PR_TIENDA_VER;
+      window.__PR_TIENDA_VER = null, pv && (this.viendo = pv.id, pv.slot !== void 0 && (this.paraParche = pv.slot));
       let t = Cc(() => e.volver());
       this.el = k(`div`, {
         class: `escenario historia-c historia-market`
@@ -18389,9 +18521,9 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
     pantallaMarket() {
       let {
         d: e
-      } = this, t = new FS({
+      } = this, pv = window.__PR_TIENDA_VER?.volver, t = new FS({
         historia: e.historia,
-        volver: () => e.ir(`hub`),
+        volver: () => pv ? (e.ir(pv.ruta), this.abrirEquipo(pv.entrada)) : e.ir(`hub`),
         coleccion: () => this.equipos.miembros().map(t => ({
           dex: t.dex,
           nombre: e.nombre(t.key),
@@ -24567,6 +24699,8 @@ var xO = class {
       ruta: n,
       sala: r
     } = t;
+    // Leaving the team editor while editing the training rival (Safari button, back…): back to your own account first
+    n !== `equipos` && window.__PR_ANTES_DE_INICIO?.();
     if (t.reemplazar && history.replaceState(null, ``, yC[n] || location.pathname + location.search), r || n === `como` || !YC(this, n)) {
       if (r) return this.salaPedida = {
         pedido: {
@@ -24638,7 +24772,7 @@ function SO(e) {
       type: `button`
     }, e);
     return n.addEventListener(`click`, t), n
-  }, wn)), vc(() => e.ir(`hub`)), window.addEventListener(`popstate`, () => e.mostrar()), Ct(() => {
+  }, wn)), vc(() => e.ir(`hub`)), window.__PR_IR = t => e.ir(t), window.addEventListener(`popstate`, () => e.mostrar()), Ct(() => {
     e.repintarPorIdioma()
   }), window.addEventListener(`hashchange`, () => {
     let t = e.rutaActual();
