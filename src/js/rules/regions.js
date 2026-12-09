@@ -6212,11 +6212,11 @@ familia: `zumbido`,
     rules: {familia:`cola`,aviso:`corto`,cooldown:2.4,ppArena:10},
     roles: [`contacto`, `peel`]
   },
-  // Muddy Water: the wave of Surf (attacks/surf.js, createWaveAttack) with mud; each hit has 30% chance of lowering the accuracy
+  // Muddy Water: the wave of Surf (attacks/surf.js, createWaveAttack) with mud, 25% wider and 25% shorter; each hit has 30% chance of lowering the accuracy
   // (`bajar` with stat precision: attacks/muddy-water.js applies it as blindness, and passives treat it like any other drop).
   prMuddyWater = {
     id: `muddy-water`,
-    rules: {familia:`ola`,aviso:`corto`,cooldown:5,ppArena:10,velocidad:280,alcance:190,radio:32,bajar:{stat:`precision`,etapas:-1,prob:.3}},
+    rules: {familia:`ola`,aviso:`corto`,cooldown:5,ppArena:10,velocidad:280,alcance:143,radio:40,bajar:{stat:`precision`,etapas:-1,prob:.3}},
     roles: [`area`, `carga`]
   },
   // Steel Beam: the beam of Flash Cannon (attacks/flash-cannon.js, createFlashBeam) in steel, with a longer wind-up.

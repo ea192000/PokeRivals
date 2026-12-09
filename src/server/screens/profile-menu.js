@@ -17,7 +17,7 @@
       lleno: function (n) { return "Máximo " + n + " perfiles."; },
       borrar: function (n) { return "BORRAR " + n.toUpperCase(); },
       hardcore: "MODO HARDCORE",
-      hardcoreTip: "Si un Pokémon se debilita en combate real, se pierde para siempre (equipo y colección). El objeto y la baya vuelven al inventario. No aplica en Entrenamiento. No se puede desactivar después.",
+      hardcoreTip: "Si un Pokémon se debilita, se pierde para siempre. No se puede desactivar después.",
       hardcoreMarca: "hardcore"
     },
     en: {
@@ -27,7 +27,7 @@
       lleno: function (n) { return "Up to " + n + " profiles."; },
       borrar: function (n) { return "DELETE " + n.toUpperCase(); },
       hardcore: "HARDCORE MODE",
-      hardcoreTip: "If a Pokémon faints in a real battle, it's gone forever (party and collection). Held item and berry return to the bag. Training is exempt. Can't be turned off later.",
+      hardcoreTip: "If a Pokémon faints, it's gone forever. Can't be turned off later.",
       hardcoreMarca: "hardcore"
     },
   };
@@ -175,7 +175,7 @@
     });
 
     var bNuevo = m.boton(t.nuevo, function () { estado.creando = true; estado.borrando = null; estado.hardcore = false; m.decir(""); m.pintar(); }, { rol: "primario", clase: "secundario-perfiles" });
-    if (lista.length >= m.perfiles.max) { bNuevo.disabled = true; bNuevo.title = t.lleno(m.perfiles.max); }
+    if (lista.length >= m.perfiles.max) bNuevo.disabled = true;
     var bEntrar = m.boton(t.entrar, function () { m.perfiles.entrar(estado.elegido); }, { rol: "primario" });
     return [listado, fila("acciones-perfiles", conFoco(bEntrar, "primario"), conFoco(bNuevo, "nuevo-perfil"))];
   }

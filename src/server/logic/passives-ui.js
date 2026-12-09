@@ -87,7 +87,7 @@
     var nom = P().nombre(d.pasiva), on = abierta(ed, hueco);
     var b = el("button", "pr-pasiva" + (on ? " marcado" : ""), {
       type: "button", "data-forma": "/ /", "data-foco": "pas:" + hueco,
-      "aria-pressed": String(on), "aria-label": tx().boton(ed.nombre(miembro.key), nom), title: nom,
+      "aria-pressed": String(on), "aria-label": tx().boton(ed.nombre(miembro.key), nom),
     }, el("span", "pr-pasiva-txt", null, nom));
     b.disabled = !!enviando;
     b.addEventListener("click", function () { marcar(ed, hueco); });
@@ -226,7 +226,7 @@
     var nom = P().nombre(id);
     return el("div", "seccion-dex pr-hab-dex", null,
       el("span", "etiqueta", null, document.documentElement.lang === "en" ? "MAIN ABILITY" : "HABILIDAD PRINCIPAL"),
-      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", { title: P().texto(id).que },
+      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", null,
         el("i", "tipo-punto"), el("span", null, null, nom), el("i", "tipo-punto"))));
   }
 
@@ -317,8 +317,7 @@
           role: "option",
           "aria-selected": String(on),
           "data-foco": "parche:" + x.slot,
-          title: x.nombre,
-        }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS), h.k("span", { class: "nv" }, h.nv + " ", h.k("b", {}, String(x.nivel))));
+        }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS, !!x.shiny), h.k("span", { class: "nv" }, h.nv + " ", h.k("b", {}, String(x.nivel))));
         b.addEventListener("click", function () {
           if (m.paraParche !== x.slot) h.grito(x.key);
           m.paraParche = x.slot;
@@ -343,7 +342,7 @@
         titulo: t.nombre.toUpperCase(),
         clase: "cuadro-compra",
         cuerpo: [
-          h.k("div", { class: "fila-compra" }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS, !0), h.k("p", {}, t.aQuien(x.nombre, costo))),
+          h.k("div", { class: "fila-compra" }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS, !!x.shiny), h.k("p", {}, t.aQuien(x.nombre, costo))),
           h.k("p", { class: "nota" }, c.teQuedan(oro - costo) + " " + t.noSeDeshace),
         ],
         acciones: [boton],

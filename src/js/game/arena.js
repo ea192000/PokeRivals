@@ -1093,7 +1093,9 @@ var $ = 1 / 60,
           let hu = id => this.esHumano(id);
           r.entrenamiento?.ia === `moverse` ? (!hu(`bot`) && s.ponerPasivo(`bot`, !0), !hu(`bot2`) && s.ponerPasivo(`bot2`, !0), !hu(`aliado2`) && s.ponerPasivo(`aliado2`, !0)) : r.entrenamiento?.ia === `ninguna` && (!hu(`bot`) && s.ponerQuieto?.(`bot`), !hu(`bot2`) && s.ponerQuieto?.(`bot2`), !hu(`aliado2`) && s.ponerQuieto?.(`aliado2`))
         }
-        this.ctx.clima = null, this.ctx.terreno = null, this.ctx.sala = null, this.combate = s, this.historia = r.historia ? new it(r.historia.ticks) : null, this.redIniciar(r), this.contarEficaces(s), await this.ensayarYPrecargar(e, t, s, r.progreso);
+        // 2v2: the ally's and the second rival's moves are rehearsed too (otherwise their first use stutters)
+        let prMas = l => (l ?? []).flatMap(x => x?.equipo ?? []);
+        this.ctx.clima = null, this.ctx.terreno = null, this.ctx.sala = null, this.combate = s, this.historia = r.historia ? new it(r.historia.ticks) : null, this.redIniciar(r), this.contarEficaces(s), await this.ensayarYPrecargar([...e, ...prMas(r.historia?.lados?.aliados)], [...t, ...prMas(r.historia?.lados?.extra)], s, r.progreso);
         if (o === this.tanda && this.combate === s) {
           // With music enabled, wait until the theme can play.
           await esperarMusicaDePelea(), await this.redEsperarRival(o, s, r);

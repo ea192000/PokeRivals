@@ -2206,7 +2206,6 @@ function $t(e) {
 function en() {
   return v(`a`, {
     ...J(`chip-cab cafecito`),
-    title: q().honesto,
     "data-forma": `/ /`
   }, q().enlace)
 }

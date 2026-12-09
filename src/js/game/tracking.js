@@ -1087,8 +1087,11 @@ var A = {
       for (let i of n) {
         if (!i.isAlive || !i.container.visible) continue;
         r.add(i);
-        let n = de(this.mapa, i);
-        i.sumergir(n === `nadador` ? Vr.sumergido : 0), n === `vuela` ? (this.rastros.delete(i), this.esconderAro(i)) : (this.seguirRastro(i, n === `flotador` ? 1 : j.nadador, e, t), n === `flotador` ? this.dibujarAro(i) : this.dibujarCollar(i))
+        // Dynamax / Gigamax swim instead of using the float ring (visual only; speed keeps the base rule)
+        let n = de(this.mapa, i),
+          dina = !!i.__dinamax && n !== `vuela`,
+          aro = n === `flotador` && !dina;
+        i.sumergir(dina || n === `nadador` ? Vr.sumergido : 0), n === `vuela` ? (this.rastros.delete(i), this.esconderAro(i)) : (this.seguirRastro(i, aro ? 1 : j.nadador, e, t), aro ? this.dibujarAro(i) : this.dibujarCollar(i))
       }
       this.reloj += t;
       for (let [e, t] of this.aros) r.has(e) || (Ur(t), this.aros.delete(e));
@@ -1114,7 +1117,7 @@ var A = {
       };
       let c = e.estado === `suelo` && e.altura <= 0,
         l = c && s / Math.max(r, .001) > j.minVelocidad,
-        u = e.bajoElAgua ? e.lineaDeFlotacion : 0;
+        u = e.bajoElAgua ? e.lineaDeFlotacion * e.sizeFactor : 0;
       l ? (i.reloj -= r, i.reloj <= 0 && (i.reloj += j.cada, i.nodos.push({
         x: e.x,
         z: e.z,
@@ -4740,8 +4743,7 @@ var Xa = class {
         class: `hueco-miembro`
       }, x(`div`, {
         class: `miembro${e.activo?` activo`:``}${e.elegido?` elegido`:``}${e.ko?` ko`:``}`,
-        "data-forma": `/ /`,
-        title: e.nombre
+        "data-forma": `/ /`
       }, qt(e.key, `propio`, 1, e.shiny === !0), this.minis[t] ?? x(`span`, {
         class: `x`
       }, `×`)), e.elegido && !e.activo ? x(`span`, {
@@ -4779,8 +4781,7 @@ var Xa = class {
         class: `hueco-miembro`
       }, x(`div`, {
         class: `miembro${mon.activo?` activo`:``}${mon.elegido?` elegido`:``}${mon.ko?` ko`:``}`,
-        "data-forma": `\\ \\`,
-        title: mon.nombre
+        "data-forma": `\\ \\`
       }, qt(mon.key, `rival`, 1, mon.shiny === !0), this.minisRival[idx] ?? x(`span`, {
         class: `x`
       }, `×`)), mon.elegido && !mon.activo ? x(`span`, {

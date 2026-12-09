@@ -723,7 +723,6 @@
       if (m) {
         var nombre = String(api.nombre(m.key)).toUpperCase();
         c.setAttribute("data-tipo", api.tipoDe ? api.tipoDe(m.key) : "normal");
-        c.title = motivo || nombre + " · NV " + m.nivel;
         if (enSala) c.setAttribute("role", "img");
         else {
           c.type = "button";
@@ -954,7 +953,7 @@
     var b = this.api.boton(textos().equipoBtn, function () { self.editarEquipo(); }, { clase: "config-online equipo-online" });
     b.dataset.foco = "equipo";
     var motivo = this.equipoBloqueo();
-    if (motivo) { b.title = motivo; b.setAttribute("aria-disabled", "true"); }
+    if (motivo) b.setAttribute("aria-disabled", "true");
     return b;
   };
 
@@ -1025,9 +1024,7 @@
     if (m.tera) prohibidas.push(t.sinTera);
     if (m.objetos) prohibidas.push(t.sinObjetos);
     var par = function (a, b) {
-      var v = el("b", null, b);
-      v.title = b;
-      return el("div", "dato-resumen", el("span", "etq", a), v);
+      return el("div", "dato-resumen", el("span", "etq", a), el("b", null, b));
     };
     var n = d.baneados;
     var celdas = [
@@ -1861,7 +1858,7 @@
         var cuando = new Date(m.fecha).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
         var que = [cuando, t.modos[m.modo] || m.modo, api.mapa(m.mapa), duracion(m.ticks)].join(" · ");
         var jugar = api.boton(t.reproducir, function () { self.reproducir(m); }, { chico: true });
-        if (otra) { jugar.disabled = true; jugar.title = t.repOtraVersion; }
+        if (otra) jugar.disabled = true;
         var borrar = api.boton(t.eliminar, function () {
           repBorrar(m.id).then(function () {
             datos = datos.filter(function (x) { return x.id !== m.id; });

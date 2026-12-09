@@ -1228,6 +1228,8 @@
     if (m && m[campo] != null && !(m.soloFisico && (!move || move.clase !== "fisico"))) f = m[campo];
     // Wide Lens (item): +15% reach and radius
     if (actor && actor.objetos && actor.objetos.lleva && actor.objetos.lleva("lupa")) f *= 1.15;
+    // Dynamax / Gigamax: +50% reach and radius while it lasts (the ×3 body made melee moves look tiny)
+    if (actor && actor.__dinamax) f *= 1.5;
     // Type gem (unspent): its type's damaging moves reach further. Same value as gemaMedida in curves.js
     var obj = actor && actor.objetos;
     var gema = obj && obj.bayaSinGastar && !(window.__PR_CLIMA && window.__PR_CLIMA.ignoraObjetos && window.__PR_CLIMA.ignoraObjetos()) ? obj.bayaSinGastar("gema") : null;

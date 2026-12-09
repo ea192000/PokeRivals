@@ -1042,7 +1042,8 @@ var Ni = 0,
       this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1)
     }
     sumergir(e) {
-      this.sumergido = Math.min(1, Math.max(0, e))
+      let n = Math.min(1, Math.max(0, e));
+      n !== this.sumergido && this.recortes.clear(), this.sumergido = n
     }
     get bajoElAgua() {
       return this.sumergido > 0 && this.estado === `suelo` && this.altura <= 0
@@ -2699,12 +2700,12 @@ function es() {
 function ts(e) {
   Qo = e;
   let t = es();
-  t && (t.textContent = e.texto, t.title = e.titulo)
+  t && (t.textContent = e.texto)
 }
 
 function ns(e, t) {
   let n = es();
-  n && (n.textContent = e, n.title = t)
+  n && (n.textContent = e)
 }
 var rs = e => C().resultado[e];
 
@@ -3639,7 +3640,6 @@ function sc() {
         class: `bandera${t===e?` activa`:``}`,
         type: `button`,
         lang: t,
-        title: n.nombre,
         "aria-label": n.nombre,
         "aria-pressed": String(t === e),
         "data-foco": `idioma-${t}`
@@ -3670,9 +3670,9 @@ function mc({
     musica: o,
     musicaMuda: s
   } = se.ajustes, c = w().sonido;
-  e.replaceChildren(tr(i ? lc : cc, fc, pc)), e.setAttribute(`aria-pressed`, String(i)), e.title = i ? c.activarEfectos : c.silenciarEfectos, e.setAttribute(`aria-label`, e.title), e.classList.toggle(`mudo`, i), t.value = String(Math.round(a * 100));
+  e.replaceChildren(tr(i ? lc : cc, fc, pc)), e.setAttribute(`aria-pressed`, String(i)), e.setAttribute(`aria-label`, i ? c.activarEfectos : c.silenciarEfectos), e.classList.toggle(`mudo`, i), t.value = String(Math.round(a * 100));
   let l = s || o === 0;
-  n.replaceChildren(tr(l ? dc : uc, fc, pc)), n.setAttribute(`aria-pressed`, String(l)), n.title = l ? c.activarMusica : c.callarMusica, n.setAttribute(`aria-label`, n.title), n.classList.toggle(`mudo`, l), r.value = String(Math.round(o * 100))
+  n.replaceChildren(tr(l ? dc : uc, fc, pc)), n.setAttribute(`aria-pressed`, String(l)), n.setAttribute(`aria-label`, l ? c.activarMusica : c.callarMusica), n.classList.toggle(`mudo`, l), r.value = String(Math.round(o * 100))
 }
 
 function hc(e, t, n) {
@@ -3682,8 +3682,7 @@ function hc(e, t, n) {
     min: `0`,
     max: `100`,
     step: `5`,
-    "aria-label": t,
-    title: t
+    "aria-label": t
   });
   return r.addEventListener(`input`, () => n(Number(r.value) / 100)), r
 }
@@ -3748,8 +3747,7 @@ function xc() {
     class: `logo-ir`,
     type: `button`,
     "data-foco": `logo-home`,
-    "aria-label": w().irAlHome,
-    title: w().irAlHome
+    "aria-label": w().irAlHome
   }, Ti(`chico`));
   return t.addEventListener(`click`, () => e()), t
 }
@@ -9468,7 +9466,7 @@ var Eh = class {
     "leaf-storm": [`After a long wind-up of 0.62 s, you fire a strong Grass hit with a speed of 780 and a reach of 230. If it lands, it lowers your Special Attack by 2 stages.`, `Use it as your strong hit to open the fight: the second use deals much less damage. Afterwards, switch Pokémon or use physical attacks.`],
     "draco-meteor": [`You mark the point you aim at with a circle, with a reach of 230 and a radius of 46. After 0.45 s a meteor falls for 0.55 s and breaks on it, hitting everyone inside just once. If it lands, it lowers your Special Attack by 2 stages.`, `Aim where the rival will be: the circle shows where it lands. Afterwards, switch Pokémon or use physical attacks.`],
     "aqua-tail": [`You do a fan-shaped tail swipe wrapped in water that pushes the rival 60 away.`, `Use it to push away the rival that is very close to you with a water hit.`],
-    "muddy-water": [`You send out a wide wave of mud that advances with a reach of 190 and you ride it until halfway along its path. Each hit has a 30% chance to lower the rival's accuracy.`, `Use it to sweep everyone who crosses the wave's line and blind them with mud.`],
+    "muddy-water": [`You send out a wide wave of mud that advances with a reach of 143 and you ride it until halfway along its path. Each hit has a 30% chance to lower the rival's accuracy.`, `Use it to sweep everyone who crosses the wave's line and blind them with mud.`],
     "steel-beam": [`After 0.55 s of charging you fire a steel beam with a reach of 260. When you fire it you lose half of your max HP. You can't use it with half of your HP or less.`, `Your strongest ranged hit: use it when you have more than half of your HP and can afford to lose that half.`],
     "fissure": [`After 0.45 s standing still you open a crack with a reach of 180 that moves forward slowly and faints in one blow the first rival it touches. Right before attacking your accuracy drops to the minimum for 10 s: your attacks, this one included, miss 75% of the time. It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
     "guillotine": [`After 1 s of charging you close a pincer with a reach of 28 that faints in one blow the rival it catches. Right before attacking your accuracy drops to the minimum for 10 s: your attacks, this one included, miss 75% of the time.`, `A risky bet: it rarely hits, but it faints in one blow.`],
@@ -10895,8 +10893,7 @@ function Ig(e, t) {
 }
 var Lg = e => k(`span`, {
   class: `chip-tipo corto`,
-  "data-tipo": e,
-  title: mr(e)
+  "data-tipo": e
 }, cm[e] ?? e.slice(0, 3).toUpperCase());
 
 function Rg(e) {
@@ -11474,8 +11471,7 @@ function T_(e, t, n, r) {
         "data-forma": `/ /`,
         "data-foco": `evo:${t}`
       }, l_(), k(`span`, {
-        class: `pr-texto-evolucion`,
-        title: i
+        class: `pr-texto-evolucion`
       }, i), T(`V`));
     return s.disabled = r, s.addEventListener(`click`, () => {
       if (ops.length < 2) return ops[0].hacer();
@@ -11496,8 +11492,7 @@ function T_(e, t, n, r) {
     sep = z().tarjeta.evolucionaANv(`X`).includes(`LV`) ? ` / LV ` : ` / NV `,
     c = niveles.length && piedras.length ? z().tarjeta.evolucionaMixto(niveles.join(sep), piedras.join(` / `)) : o?.tipo === `nivel` ? z().tarjeta.evolucionaANv(o.nivel) : o?.tipo === `objeto` ? z().tarjeta.evolucionaCon(piedras.join(` / `)) : ``;
   return k(`span`, {
-    class: `nota`,
-    title: c
+    class: `nota`
   }, c)
 }
 
@@ -14234,6 +14229,7 @@ function zy(e) {
   let t = e => e.progreso >= e.meta;
   return {
     paraReclamar: [...e.misiones, ...e.logros].filter(e => t(e) && !e.reclamada).length,
+    soloLogros: !e.misiones.some(e => t(e) && !e.reclamada) && e.logros.some(e => t(e) && !e.reclamada),
     logros: e.logros.filter(t).length + e.legendarios.filter(e => e.estado === `vencido`).length,
     deLogros: e.logros.length + e.legendarios.length
   }
@@ -16498,8 +16494,7 @@ var vx = {
         }, c)];
       if (!s) return k(`div`, {
         class: `ficha-legendario ${e.estado}`,
-        "data-forma": `/8 /8`,
-        title: i
+        "data-forma": `/8 /8`
       }, ...l);
       let u = k(`button`, {
         class: `ficha-legendario ${e.estado} enfrentar`,
@@ -17488,8 +17483,7 @@ var FS = class e {
             type: `button`,
             role: `option`,
             "aria-selected": String(t),
-            "data-foco": `brillo:${e.slot}`,
-            title: e.nombre
+            "data-foco": `brillo:${e.slot}`
           }, jp(prSpriteKey(e), `frente`, DS), k(`span`, {
             class: `nv`
           }, `${w().nv} `, k(`b`, {}, String(e.nivel))));
@@ -17535,8 +17529,7 @@ var FS = class e {
         if (!t) return [];
         let n = k(`button`, {
           class: `en-inventario`,
-          type: `button`,
-          title: an(t)
+          type: `button`
         }, cg(t, 2), k(`b`, {}, `×${e.cantidad}`));
         return n.addEventListener(`click`, () => {
           let p = this.pestanaDe(t);
@@ -17690,8 +17683,7 @@ function zS(e, t) {
       r = n?.tipo ?? `normal`;
     return k(`li`, {
       class: `mov-pk`,
-      "data-tipo": r,
-      title: mr(r)
+      "data-tipo": r
     }, k(`i`, {
       class: `tipo-punto`
     }), k(`span`, {}, nn(e, n?.nombreEs)))
@@ -17834,8 +17826,7 @@ var qS = {
           "data-foco": `st:${e}`,
           "data-tipo": this.tipo(e),
           "data-forma": `/12 /12`,
-          "aria-pressed": String(n >= 0),
-          title: r ?? (n >= 0 ? q().starters.sacarlo : q().starters.elegirlo)
+          "aria-pressed": String(n >= 0)
         }, jp(e, `frente`, qS), k(`span`, {
           class: `nom`
         }, this.o.nombre(e)), k(`span`, {
@@ -19232,8 +19223,7 @@ var aw = e => e !== `descansar` || Qt(),
               i = k(`span`, {
                 class: `fijo fijo-mouse`,
                 role: `button`,
-                tabindex: `0`,
-                title: t.intro
+                tabindex: `0`
               }, PRrotuloBotonMouse(r));
             return i.addEventListener(`pointerdown`, n => {
               if (n.button !== 0 && n.button !== 2) return;
@@ -19656,8 +19646,7 @@ function _w(e, t, n) {
     }, i.usuario), k(`span`, {
       class: `apodo-cuenta`
     }, a + c), k(`span`, {
-      class: `codigo-amigo`,
-      title: i.tuCodigo
+      class: `codigo-amigo`
     }, jn(r.codigo)), e)
   }
   let a = k(`input`, {
@@ -19714,8 +19703,7 @@ function bw(e, t) {
     class: `fila-amigo amigo ${e.estado}${r?` con-opciones`:``}`,
     "data-forma": `/ /`
   }, k(`i`, {
-    class: `punto`,
-    title: mn[e.estado]
+    class: `punto`
   }), k(`span`, {
     class: `nombre-amigo`
   }, e.apodo), k(`span`, {
@@ -20275,7 +20263,7 @@ function eT(e, t) {
     sub: i ? K().tarjetas.paraReclamar : void 0,
     bloqueo: n,
     proximo: `misiones`,
-    abre: `misiones`
+    abre: i?.soloLogros ? `logros` : `misiones`
   }, {
     id: `logros`,
     nombre: K().tarjetas.logros,
@@ -20605,8 +20593,7 @@ function PRonline(e) {
   // (exe: never; browser: serve-network.py is not running). Hiding it made it pop in late.
   let prRed = window.__PR_RED,
     prPoner = ok => {
-      t.disabled = !ok;
-      ok ? t.removeAttribute(`title`) : t.title = document.documentElement.lang === `en` ? `The network server is not running.` : `El servidor de red no está corriendo.`
+      t.disabled = !ok
     };
   if (prRed?.disponible) {
     prRed.disponible(prPoner);
@@ -21807,16 +21794,14 @@ function IE(e, t, n) {
   }, k(`span`, {
     class: `chip-asiento`
   }, Yn(e)));
-  let r = AE(e, n);
-  return r.title = Q().lobby.nivelDelBot, r
+  return AE(e, n)
 }
 
 function LE(e) {
   return [e.esYo ? k(`span`, {
     class: `chip-asiento vos`
   }, Q().lobby.vos) : null, e.deCuenta && !e.esYo ? k(`span`, {
-    class: `chip-asiento cuenta`,
-    title: Q().lobby.cuentaAria
+    class: `chip-asiento cuenta`
   }, Q().lobby.cuenta) : null, e.esDueno ? k(`span`, {
     class: `chip-asiento`
   }, Q().lobby.dueno) : null, e.tipo === `humano` ? k(`span`, {
@@ -21828,11 +21813,11 @@ function RE(e, t, n, r) {
   let i = [];
   if (e.puedoEchar && e.jugadorId && i.push(O(Q().lobby.echar, () => r.echar(e.jugadorId), `peligro chico`)), e.tipo === `vacio` && t) {
     let t = O(Q().lobby.irAca, () => r.pasarseDeLado(e.lado), `chico`);
-    t.title = Q().lobby.irAcaAyuda, i.push(t)
+    i.push(t)
   }
   if (e.esYo && n && r.actual.sala?.fase === `esperando`) {
     let e = O(Q().lobby.aEspera, () => r.pasarAEspera(), `chico`);
-    e.title = Q().lobby.aEsperaAyuda, i.push(e)
+    i.push(e)
   }
   return i
 }
@@ -21841,8 +21826,7 @@ function zE(e, t) {
   let n = [e.esYo ? k(`span`, {
       class: `chip-asiento vos`
     }, Q().lobby.vos) : null, e.deCuenta ? k(`span`, {
-      class: `chip-asiento cuenta`,
-      title: Q().lobby.cuentaAria
+      class: `chip-asiento cuenta`
     }, Q().lobby.cuenta) : null, e.esDueno ? k(`span`, {
       class: `chip-asiento`
     }, Q().lobby.dueno) : null, k(`span`, {
@@ -23755,13 +23739,11 @@ function cO(e) {
             class: `ficha-dex${r?` fuera`:``}${i?` sombra`:``}${a?` hito`:``}${t===c?` elegido`:``}`,
             type: `button`,
             "data-foco": `dex:${t}`,
-            "data-tipo": n.tipos[0],
-            title: i ? BS(n.dex) : e.nombre(t)
+            "data-tipo": n.tipos[0]
           }, jp(t, `frente`, sO, e.cuenta?.shiny?.has(n.dex) === !0 && e.cuenta?.shinyOculto?.has(n.dex) !== !0), k(`span`, {
             class: `nro`
           }, BS(n.dex)), a ? k(`span`, {
-            class: `marca-hito`,
-            title: K().pokedex.hitoTitulo
+            class: `marca-hito`
           }, K().pokedex.hito) : null, prRegTag(t, `mini`), n.dex >= 7e3 ? k(`span`, {
             class: n.dex >= 9e3 ? `marca-hito marca-gigamax-mini` : `marca-hito marca-mega-mini`
           }, n.dex >= 9e3 ? K().pokedex.gigamax : K().pokedex.mega) : null, k(`span`, {
@@ -23770,8 +23752,7 @@ function cO(e) {
             class: `tipos`
           }, ...n.tipos.map(e => k(`i`, {
             class: `tipo-punto`,
-            "data-tipo": e,
-            title: mr(e)
+            "data-tipo": e
           }))));
         for (let e of [`click`, `focus`]) o.addEventListener(e, () => l(t));
         return o
@@ -24619,16 +24600,15 @@ var xO = class {
 };
 
 function SO(e) {
-  let t = document.getElementById(`arena-salir`),
-    n = () => void(t && (t.title = C().contraLaCpu.volverAlHub));
-  n(), t?.after(Kn((e, t) => {
+  let t = document.getElementById(`arena-salir`);
+  t?.after(Kn((e, t) => {
     let n = k(`button`, {
       id: `arena-pantalla`,
       type: `button`
     }, e);
     return n.addEventListener(`click`, t), n
   }, wn)), vc(() => e.ir(`hub`)), window.addEventListener(`popstate`, () => e.mostrar()), Ct(() => {
-    n(), e.repintarPorIdioma()
+    e.repintarPorIdioma()
   }), window.addEventListener(`hashchange`, () => {
     let t = e.rutaActual();
     t.ruta === `conAmigos` && (t.sala || t.enlaceRoto) && e.mostrar()

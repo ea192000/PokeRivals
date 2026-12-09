@@ -252,6 +252,7 @@ var k = class {
         eficaces: t.eficaces,
         vida: t.vida,
         bayas: t.bayas,
+        usos: t.usos,
         iluminacion: !!t.iluminacion,
         ...a === void 0 ? {} : {
           firma: a

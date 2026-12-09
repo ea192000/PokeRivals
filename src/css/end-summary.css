@@ -11,6 +11,11 @@
   font-family: var(--sans)
 }
 
+.signo-ayuda,
+.escenario button.signo-ayuda {
+  cursor: help
+}
+
 .recurso {
   font-weight: 800;
   font-size: var(--tx-dato);

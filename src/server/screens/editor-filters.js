@@ -97,7 +97,7 @@
     var t = txt();
     var b = el("button", "pest pr-sentido", {
       type: "button", "data-forma": "/ /", "data-foco": "pr-" + id + "-sentido",
-      "aria-label": dir > 0 ? t.sube : t.baja, title: dir > 0 ? t.sube : t.baja,
+      "aria-label": dir > 0 ? t.sube : t.baja,
     }, dir > 0 ? "▲" : "▼");
     b.addEventListener("click", function () { alCambiar(-dir); });
     return b;

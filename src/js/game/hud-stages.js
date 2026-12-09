@@ -1804,8 +1804,7 @@ function Kt({
   activo: t = !1
 } = {}, n = 1) {
   let r = B(`span`, {
-    class: `bola${e?` ko`:``}${t?` activo`:``}`,
-    title: e ? `KO` : t ? T().pokebola.activo : T().pokebola.banco
+    class: `bola${e?` ko`:``}${t?` activo`:``}`
   });
   return r.append(W(Vt, e ? Wt : Ut, n)), r
 }

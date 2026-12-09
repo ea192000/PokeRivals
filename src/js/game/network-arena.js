@@ -3818,8 +3818,7 @@ function Ui(e, t) {
     r = `hueco-equipo${n.activo?` activo`:``}${n.ko?` ko`:``}${n.key===null?` oculto`:``}`;
   return T(`span`, {
     class: r,
-    "data-forma": `/ /`,
-    title: e.nombre ?? be().hud.sinVer
+    "data-forma": `/ /`
   }, n.key === null ? T(`span`, {
     class: `incognita`
   }, n.texto ?? `?`) : Ut(n.key, t ? `rival` : `propio`, 1, Vi.ancho, Vi.alto, void 0, e.shiny === !0), n.ko ? T(`span`, {

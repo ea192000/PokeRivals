@@ -539,7 +539,10 @@ html.modo-mando .historia-lab .caja-baya:focus {
   color: var(--cian);
 }
 
+/* Fixed slot (fits GROW / HARVEST in both languages) so the bar keeps its length when the label changes */
 .historia-lab .fila-huerto > .acciones-lab {
+  flex: none;
+  width: 140px;
   margin: 0 0 0 6px;
 }
 
