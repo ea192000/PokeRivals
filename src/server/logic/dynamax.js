@@ -53,16 +53,16 @@
       ["Utilízalo para frenar a los rivales rápidos.", "Use it to slow down fast foes."]],
     fire: [["Maxignición", "Max Flare"],
       ["Sol durante 60 s.", "Harsh sunlight for 60 s."],
-      ["Utilízalo si tu equipo usa ataques de Fuego.", "Use it if your team uses Fire moves."]],
+      ["Utilízalo si tu equipo usa movimientos de Fuego.", "Use it if your team uses Fire moves."]],
     water: [["Maxichorro", "Max Geyser"],
       ["Lluvia durante 60 s.", "Rain for 60 s."],
-      ["Utilízalo si tu equipo usa ataques de Agua.", "Use it if your team uses Water moves."]],
+      ["Utilízalo si tu equipo usa movimientos de Agua.", "Use it if your team uses Water moves."]],
     grass: [["Maxiflora", "Max Overgrowth"],
       ["Hierba durante 60 s.", "Grass for 60 s."],
-      ["Utilízalo si tu equipo usa ataques de Planta.", "Use it if your team uses Grass moves."]],
+      ["Utilízalo si tu equipo usa movimientos de Planta.", "Use it if your team uses Grass moves."]],
     electric: [["Maxitormenta", "Max Lightning"],
       ["Electricidad durante 60 s.", "Electricity for 60 s."],
-      ["Utilízalo si tu equipo usa ataques Eléctricos.", "Use it if your team uses Electric moves."]],
+      ["Utilízalo si tu equipo usa movimientos Eléctricos.", "Use it if your team uses Electric moves."]],
     ice: [["Maxihelada", "Max Hailstorm"],
       ["Nieve durante 60 s.", "Snow for 60 s."],
       ["Utilízalo si tu equipo es de tipo Hielo.", "Use it if your team is Ice."]],
@@ -71,42 +71,42 @@
       ["Utilízalo para que tus golpes y los de tu aliado hagan más daño.", "Use it so your hits and your ally's deal more damage."]],
     poison: [["Maxiácido", "Max Ooze"],
       ["Aumenta tu Ataque Especial y el de tu aliado en 1 nivel.", "Raises your Special Attack and your ally's by 1 stage."],
-      ["Utilízalo si tus ataques son especiales.", "Use it if your moves are special."]],
+      ["Utilízalo si tus movimientos son especiales.", "Use it if your moves are special."]],
     ground: [["Maxitemblor", "Max Quake"],
       ["Aumenta tu Defensa Especial y la de tu aliado en 1 nivel.", "Raises your Special Defense and your ally's by 1 stage."],
-      ["Utilízalo para aguantar mejor los ataques especiales.", "Use it to withstand special moves better."]],
+      ["Utilízalo para aguantar mejor los movimientos especiales.", "Use it to withstand special moves better."]],
     flying: [["Maxiciclón", "Max Airstream"],
       ["Aumenta tu Velocidad y la de tu aliado en 1 nivel.", "Raises your Speed and your ally's by 1 stage."],
       ["Utilízalo para perseguir o huir.", "Use it to chase or flee."]],
     psychic: [["Maxionda", "Max Mindstorm"],
       ["Campo psíquico durante 60 s.", "Psychic field for 60 s."],
-      ["Utilízalo si tu equipo usa ataques Psíquicos.", "Use it if your team uses Psychic moves."]],
+      ["Utilízalo si tu equipo usa movimientos Psíquicos.", "Use it if your team uses Psychic moves."]],
     bug: [["Maxinsecto", "Max Flutterby"],
       ["Disminuyes 1 nivel el Ataque Especial de todos los rivales.", "Lowers the Special Attack of all the foes by 1 stage."],
-      ["Utilízalo contra rivales que atacan con ataques especiales.", "Use it against foes that attack with special moves."]],
+      ["Utilízalo contra rivales que atacan con movimientos especiales.", "Use it against foes that attack with special moves."]],
     rock: [["Maxilito", "Max Rockfall"],
       ["Tormenta de arena durante 60 s.", "Sandstorm for 60 s."],
       ["Utilízalo si tu equipo es Roca, Tierra o Acero y el rival no.", "Use it if your team is Rock, Ground or Steel and the foe is not."]],
     ghost: [["Maxiespectro", "Max Phantasm"],
       ["Disminuyes 1 nivel la Defensa de todos los rivales.", "Lowers the Defense of all the foes by 1 stage."],
-      ["Utilízalo para que tus ataques físicos hagan más daño.", "Use it so your physical moves deal more damage."]],
+      ["Utilízalo para que tus movimientos físicos hagan más daño.", "Use it so your physical moves deal more damage."]],
     dragon: [["Maxidraco", "Max Wyrmwind"],
       ["Disminuyes 1 nivel el Ataque de todos los rivales.", "Lowers the Attack of all the foes by 1 stage."],
-      ["Utilízalo contra rivales que atacan con ataques físicos.", "Use it against foes that attack with physical moves."]],
+      ["Utilízalo contra rivales que atacan con movimientos físicos.", "Use it against foes that attack with physical moves."]],
     dark: [["Maxisombra", "Max Darkness"],
       ["Disminuyes 1 nivel la Defensa Especial de todos los rivales.", "Lowers the Special Defense of all the foes by 1 stage."],
-      ["Utilízalo para que tus ataques especiales hagan más daño.", "Use it so your special moves deal more damage."]],
+      ["Utilízalo para que tus movimientos especiales hagan más daño.", "Use it so your special moves deal more damage."]],
     steel: [["Maximetal", "Max Steelspike"],
       ["Aumenta tu Defensa y la de tu aliado en 1 nivel.", "Raises your Defense and your ally's by 1 stage."],
-      ["Utilízalo para aguantar mejor los ataques físicos.", "Use it to withstand physical moves better."]],
+      ["Utilízalo para aguantar mejor los movimientos físicos.", "Use it to withstand physical moves better."]],
     fairy: [["Maxiestela", "Max Starfall"],
       ["Niebla durante 60 s.", "Mist for 60 s."],
       ["Utilízalo para impedir los estados negativos y los cambios de estadísticas.", "Use it to stop negative statuses and stat changes."]]
   };
   var FICHA_BARRERA = [["Maxibarrera", "Max Guard"],
-    ["Una barrera te protege de los golpes mientras lanzas el ataque. Se aplica al lanzar un ataque de estado durante el Dinamax.",
+    ["Una barrera te protege de los golpes mientras lanzas el movimiento. Se aplica al lanzar un movimiento de estado durante el Dinamax.",
       "A barrier protects you from hits while you cast the move. It applies when you cast a status move while Dynamaxed."],
-    ["Utilízalo para lanzar ataques de estado sin recibir daño.", "Use it to cast status moves without taking damage."]];
+    ["Utilízalo para lanzar movimientos de estado sin recibir daño.", "Use it to cast status moves without taking damage."]];
 
   function enIngles() { return document.documentElement.lang === "en"; }
 
@@ -378,8 +378,8 @@
         var f = FICHAS[tipo];
         var t = TIPOS_TXT[tipo][i];
         var aplica = i
-          ? " It applies when you cast " + (/^[AEIOU]/.test(t) ? "an " : "a ") + t + "-type attack while Dynamaxed."
-          : " Se aplica al lanzar un ataque de tipo " + t + " durante el Dinamax.";
+          ? " It applies when you cast " + (/^[AEIOU]/.test(t) ? "an " : "a ") + t + "-type move while Dynamaxed."
+          : " Se aplica al lanzar un movimiento de tipo " + t + " durante el Dinamax.";
         return { id: "max-" + tipo, tipo: tipo, nombre: f[0][i], que: f[1][i] + aplica, cuando: f[2][i] };
       });
       lista.push({ id: "max-guard", tipo: "normal", nombre: FICHA_BARRERA[0][i], que: FICHA_BARRERA[1][i], cuando: FICHA_BARRERA[2][i] });

@@ -934,7 +934,7 @@ var T = d({
         dificil: `HARD`
       },
       frases: {
-        facil: `Fires few attacks and takes hits: to learn the controls.`,
+        facil: `Uses few moves and takes hits: to learn the controls.`,
         normal: `Aims, dodges sometimes and switches Pokémon when it suits it.`,
         dificil: `Aims well, dodges what it sees coming and punishes you if you stand still.`
       }
@@ -2166,7 +2166,7 @@ var fn = d({
     ajustes: {
       titulo: `AJUSTES`,
       camaraLenta: `CÁMARA LENTA`,
-      camaraLentaQue: `Al apuntar un ataque listo o al elegir el cambio, la batalla se ralentiza y vuelve poco a poco a la normalidad.`,
+      camaraLentaQue: `Al apuntar un movimiento listo o al elegir el cambio, la batalla se ralentiza y vuelve poco a poco a la normalidad.`,
       sonido: `SONIDO`,
       sonidoQue: `Todo el sonido del juego. La tecla M lo activa o lo silencia.`,
       efectos: `EFECTOS`,

@@ -6,11 +6,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Adaptable",
    "en": "Adaptability",
    "que": {
-    "es": "Los ataques de tu mismo tipo infligen el doble de daño, en vez de un 50% más.",
+    "es": "Los movimientos de tu mismo tipo infligen el doble de daño, en vez de un 50% más.",
     "en": "Moves of your same type deal double damage, instead of 50% more."
    },
    "cuando": {
-    "es": "Elígela si atacas casi siempre con tu tipo: cada ataque de tu tipo inflige más daño.",
+    "es": "Elígela si atacas casi siempre con tu tipo: cada movimiento de tu tipo inflige más daño.",
     "en": "Pick it if you almost always attack with your type: each move of your type deals more damage."
    }
   },
@@ -18,11 +18,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Piel Celeste",
    "en": "Aerilate",
    "que": {
-    "es": "Tus ataques de tipo Normal pasan a ser Volador e infligen un 20% más de daño.",
+    "es": "Tus movimientos de tipo Normal pasan a ser Volador e infligen un 20% más de daño.",
     "en": "Your Normal moves become Flying and deal 20% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques Normal fuertes: ganan tipo y daño.",
+    "es": "Elígela si llevas movimientos de tipo Normal fuertes: ganan tipo y daño.",
     "en": "Pick it if you run strong Normal moves: they gain a type and damage."
    }
   },
@@ -42,8 +42,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cálculo Final",
    "en": "Analytic",
    "que": {
-    "es": "Si te golpean, tu próximo ataque inflige un 30% más de daño. La bonificación se pierde al atacar.",
-    "en": "If you are hit, your next attack deals 30% more damage. The bonus is lost when you attack."
+    "es": "Si te golpean, tu próximo movimiento inflige un 30% más de daño. La bonificación se pierde al atacar.",
+    "en": "If you are hit, your next move deals 30% more damage. The bonus is lost when you attack."
    },
    "cuando": {
     "es": "Elígela si aguantas un golpe y respondes enseguida.",
@@ -66,11 +66,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Anticipación",
    "en": "Anticipation",
    "que": {
-    "es": "Al entrar, si tienes un hueco libre, copias el ataque supereficaz más fuerte del rival o uno con el que se debilita a sí mismo. Lo conservas hasta salir.",
+    "es": "Al entrar, si tienes un hueco libre, copias el movimiento supereficaz más fuerte del rival o uno con el que se debilita a sí mismo. Lo conservas hasta salir.",
     "en": "On entry, if you have a free slot, you copy the rival's strongest super-effective move or one with which it knocks itself out. You keep it until you leave."
    },
    "cuando": {
-    "es": "Elígela si dejas un hueco de ataque libre: entras con un ataque que le hace mucho daño al rival.",
+    "es": "Elígela si dejas un hueco de movimiento libre: entras con un movimiento que le hace mucho daño al rival.",
     "en": "Pick it if you leave a move slot free: you come in with a move that deals a lot of damage to the rival."
    }
   },
@@ -126,7 +126,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Mar Llamas",
    "en": "Blaze",
    "que": {
-    "es": "Con un tercio de tu vida o menos, tus ataques de tipo Fuego infligen un 50% más de daño.",
+    "es": "Con un tercio de tu vida o menos, tus movimientos de tipo Fuego infligen un 50% más de daño.",
     "en": "At a third of your HP or less, your Fire moves deal 50% more damage."
    },
    "cuando": {
@@ -186,11 +186,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Ojo Compuesto",
    "en": "Compound Eyes",
    "que": {
-    "es": "Tus ataques de área cubren un 50% más.",
+    "es": "Tus movimientos de área cubren un 50% más.",
     "en": "Your area moves cover 50% more."
    },
    "cuando": {
-    "es": "Elígela si pegas con ataques de área.",
+    "es": "Elígela si pegas con movimientos de área.",
     "en": "Pick it if you hit with area moves."
    }
   },
@@ -222,11 +222,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cuerpo Maldito",
    "en": "Cursed Body",
    "que": {
-    "es": "A veces, el ataque de contacto que te golpeó queda anulado durante un rato.",
+    "es": "A veces, el movimiento de contacto que te golpeó queda anulado durante un rato.",
     "en": "Sometimes the contact move that hit you is disabled for a while."
    },
    "cuando": {
-    "es": "Elígela si aguantas golpes: puedes dejar al rival sin su mejor ataque.",
+    "es": "Elígela si aguantas golpes: puedes dejar al rival sin su mejor movimiento.",
     "en": "Pick it if you can take hits: you can leave the rival without its best move."
    }
   },
@@ -246,7 +246,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Humedad",
    "en": "Damp",
    "que": {
-    "es": "Mientras estás en el campo, nadie puede usar ataques con los que se debilita a sí mismo.",
+    "es": "Mientras estás en el campo, nadie puede usar movimientos con los que se debilita a sí mismo.",
     "en": "While you are on the field, no one can use moves with which they knock themselves out."
    },
    "cuando": {
@@ -274,7 +274,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "On entry, your Attack rises if the rival's Defense is lower, and your Special Attack otherwise."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques físicos y especiales: al entrar, te sube la estadística que mejor le pega al rival.",
+    "es": "Elígela si llevas movimientos físicos y especiales: al entrar, te sube la estadística que mejor le pega al rival.",
     "en": "Pick it if you run physical and special moves: on entry, it raises your stat that hits the rival best."
    }
   },
@@ -286,7 +286,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "On entry, rain starts for 60 s."
    },
    "cuando": {
-    "es": "Elígela si tu equipo usa ataques de Agua o habilidades de lluvia.",
+    "es": "Elígela si tu equipo usa movimientos de Agua o habilidades de lluvia.",
     "en": "Pick it if your team uses Water moves or rain abilities."
    }
   },
@@ -298,7 +298,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "On entry, the sun comes out for 60 s."
    },
    "cuando": {
-    "es": "Elígela si tu equipo usa ataques de Fuego o habilidades de sol.",
+    "es": "Elígela si tu equipo usa movimientos de Fuego o habilidades de sol.",
     "en": "Pick it if your team uses Fire moves or sun abilities."
    }
   },
@@ -306,7 +306,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Piel Seca",
    "en": "Dry Skin",
    "que": {
-    "es": "Los ataques de Agua te curan en vez de dañarte. Con lluvia o en una arena con agua te curas poco a poco; con sol o en una arena con hierba pierdes vida poco a poco y el Fuego te inflige un 25% más de daño.",
+    "es": "Los movimientos de Agua te curan en vez de dañarte. Con lluvia o en una arena con agua te curas poco a poco; con sol o en una arena con hierba pierdes vida poco a poco y el Fuego te inflige un 25% más de daño.",
     "en": "Water moves heal you instead of hurting you. In rain or in an arena with water you slowly heal; in sunlight or in an arena with grass you slowly lose HP and Fire deals 25% more damage to you."
    },
    "cuando": {
@@ -342,11 +342,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Electrogénesis",
    "en": "Electric Surge",
    "que": {
-    "es": "Al entrar, cargas el campo de electricidad durante 60 s: los ataques Eléctricos infligen un 30% más de daño.",
+    "es": "Al entrar, cargas el campo de electricidad durante 60 s: los movimientos Eléctricos infligen un 30% más de daño.",
     "en": "On entry, you charge the field with electricity for 60 s: Electric moves deal 30% more damage."
    },
    "cuando": {
-    "es": "Elígela si tu equipo usa muchos ataques Eléctricos.",
+    "es": "Elígela si tu equipo usa muchos movimientos Eléctricos.",
     "en": "Pick it if your team runs many Electric moves."
    }
   },
@@ -354,7 +354,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Error",
    "en": "Error",
    "que": {
-    "es": "Puede usar cualquier ataque. Su forma cambia al azar y sus tipos, según su posición en el equipo. Al entrar en combate, esta habilidad cambia por otra al azar.",
+    "es": "Puede usar cualquier movimiento. Su forma cambia al azar y sus tipos, según su posición en el equipo. Al entrar en combate, esta habilidad cambia por otra al azar.",
     "en": "It can use any move. Its form changes at random and its types, according to its position in the team. On entering battle, this ability changes to a random one."
    },
    "cuando": {
@@ -366,7 +366,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Filtro",
    "en": "Filter",
    "que": {
-    "es": "Los ataques supereficaces te hacen un 25% menos de daño.",
+    "es": "Los movimientos supereficaces te hacen un 25% menos de daño.",
     "en": "Super-effective moves deal 25% less damage to you."
    },
    "cuando": {
@@ -390,7 +390,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Absorbe Fuego",
    "en": "Flash Fire",
    "que": {
-    "es": "Los ataques de Fuego no te hacen daño. Al absorber uno, tus ataques de Fuego infligen un 50% más de daño durante 10 s.",
+    "es": "Los movimientos de Fuego no te hacen daño. Al absorber uno, tus movimientos de Fuego infligen un 50% más de daño durante 10 s.",
     "en": "Fire moves deal no damage to you. After absorbing one, your Fire moves deal 50% more damage for 10 s."
    },
    "cuando": {
@@ -402,11 +402,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Alerta",
    "en": "Forewarn",
    "que": {
-    "es": "Al entrar, si tienes un hueco libre, copias el ataque más fuerte del rival. Lo conservas hasta salir.",
+    "es": "Al entrar, si tienes un hueco libre, copias el movimiento más fuerte del rival. Lo conservas hasta salir.",
     "en": "On entry, if you have a free slot, you copy the rival's strongest move. You keep it until you leave."
    },
    "cuando": {
-    "es": "Elígela si dejas un hueco de ataque libre: usas el mejor ataque del rival.",
+    "es": "Elígela si dejas un hueco de movimiento libre: usas el mejor movimiento del rival.",
     "en": "Pick it if you leave a move slot free: you use the rival's best move."
    }
   },
@@ -438,7 +438,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Pelaje Recio",
    "en": "Fur Coat",
    "que": {
-    "es": "Los ataques físicos te hacen la mitad de daño.",
+    "es": "Los movimientos físicos te hacen la mitad de daño.",
     "en": "Physical moves deal half damage to you."
    },
    "cuando": {
@@ -450,11 +450,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Piel Eléctrica",
    "en": "Galvanize",
    "que": {
-    "es": "Tus ataques de tipo Normal pasan a ser Eléctrico e infligen un 20% más de daño.",
+    "es": "Tus movimientos de tipo Normal pasan a ser Eléctrico e infligen un 20% más de daño.",
     "en": "Your Normal moves become Electric and deal 20% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques Normal fuertes: ganan tipo y daño.",
+    "es": "Elígela si llevas movimientos de tipo Normal fuertes: ganan tipo y daño.",
     "en": "Pick it if you run strong Normal moves: they gain a type and damage."
    }
   },
@@ -474,7 +474,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Agallas",
    "en": "Guts",
    "que": {
-    "es": "Si tienes un estado negativo, tus ataques físicos infligen un 50% más de daño, y la quemadura no te baja ese daño.",
+    "es": "Si tienes un estado negativo, tus movimientos físicos infligen un 50% más de daño, y la quemadura no te baja ese daño.",
     "en": "If you have a negative status, your physical moves deal 50% more damage, and a burn does not lower that damage."
    },
    "cuando": {
@@ -514,7 +514,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Your Attack is doubled: physical hits deal twice the damage."
    },
    "cuando": {
-    "es": "Elígela si peleas cuerpo a cuerpo con ataques físicos.",
+    "es": "Elígela si peleas cuerpo a cuerpo con movimientos físicos.",
     "en": "Pick it if you fight up close with physical moves."
    }
   },
@@ -522,7 +522,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Entusiasmo",
    "en": "Hustle",
    "que": {
-    "es": "Tus ataques físicos infligen un 50% más de daño, pero su alcance y su radio se reducen a la mitad y pueden fallar (1 de cada 4).",
+    "es": "Tus movimientos físicos infligen un 50% más de daño, pero su alcance y su radio se reducen a la mitad y pueden fallar (1 de cada 4).",
     "en": "Your physical moves deal 50% more damage, but their reach and their radius are cut in half and they can miss (1 in 4)."
    },
    "cuando": {
@@ -594,11 +594,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Impostor",
    "en": "Imposter",
    "que": {
-    "es": "Al entrar, te transformas en el rival y copias su forma y sus ataques.",
+    "es": "Al entrar, te transformas en el rival y copias su forma y sus movimientos.",
     "en": "On entry, you transform into the rival and copy its form and its moves."
    },
    "cuando": {
-    "es": "Elígela para combatir con los mismos ataques que el rival.",
+    "es": "Elígela para combatir con los mismos movimientos que el rival.",
     "en": "Pick it to fight with the same moves as the rival."
    }
   },
@@ -630,11 +630,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Fuerza Mental",
    "en": "Inner Focus",
    "que": {
-    "es": "Si te golpean mientras lanzas un ataque, no te empujan y el ataque no se corta.",
+    "es": "Si te golpean mientras lanzas un movimiento, no te empujan y el movimiento no se corta.",
     "en": "If you are hit while casting a move, you are not pushed and the move is not interrupted."
    },
    "cuando": {
-    "es": "Elígela si usas ataques que tardan en salir.",
+    "es": "Elígela si usas movimientos que tardan en salir.",
     "en": "Pick it if you use moves that take time to come out."
    }
   },
@@ -670,7 +670,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Your punches deal 20% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas varios ataques de puño.",
+    "es": "Elígela si llevas varios movimientos de puño.",
     "en": "Pick it if you run several punch moves."
    }
   },
@@ -678,7 +678,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Justiciero",
    "en": "Justified",
    "que": {
-    "es": "Si te golpea un ataque de tipo Siniestro, te sube el Ataque.",
+    "es": "Si te golpea un movimiento de tipo Siniestro, te sube el Ataque.",
     "en": "If a Dark move hits you, your Attack rises."
    },
    "cuando": {
@@ -690,7 +690,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Vista Lince",
    "en": "Keen Eye",
    "que": {
-    "es": "Tus ataques llegan un 50% más lejos.",
+    "es": "Tus movimientos llegan un 50% más lejos.",
     "en": "Your moves reach 50% farther."
    },
    "cuando": {
@@ -714,7 +714,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Levitación",
    "en": "Levitate",
    "que": {
-    "es": "Los ataques de tipo Tierra no te hacen daño, aunque no seas Volador.",
+    "es": "Los movimientos de tipo Tierra no te hacen daño, aunque no seas Volador.",
     "en": "Ground moves deal no damage to you, even if you are not Flying."
    },
    "cuando": {
@@ -738,7 +738,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Pararrayos",
    "en": "Lightning Rod",
    "que": {
-    "es": "Los ataques de tipo Eléctrico no te hacen daño. Al absorber uno, tus ataques especiales infligen más daño.",
+    "es": "Los movimientos de tipo Eléctrico no te hacen daño. Al absorber uno, tus movimientos especiales infligen más daño.",
     "en": "Electric moves deal no damage to you. After absorbing one, your special moves deal more damage."
    },
    "cuando": {
@@ -790,7 +790,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "You only lose HP from direct hits: indirect damage, like poison, recoil or the arena, does not affect you."
    },
    "cuando": {
-    "es": "Elígela si sufres daño indirecto o usas ataques que te lastiman.",
+    "es": "Elígela si sufres daño indirecto o usas movimientos que te lastiman.",
     "en": "Pick it if you take indirect damage or use moves that hurt you."
    }
   },
@@ -810,7 +810,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Escama Especial",
    "en": "Marvel Scale",
    "que": {
-    "es": "Si tienes un estado negativo, los ataques físicos te hacen un tercio menos de daño.",
+    "es": "Si tienes un estado negativo, los movimientos físicos te hacen un tercio menos de daño.",
     "en": "If you have a negative status, physical moves deal a third less damage to you."
    },
    "cuando": {
@@ -822,11 +822,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Megadisparador",
    "en": "Mega Launcher",
    "que": {
-    "es": "Tus ataques de aura y de pulso infligen un 50% más de daño.",
+    "es": "Tus movimientos de aura y de pulso infligen un 50% más de daño.",
     "en": "Your aura and pulse moves deal 50% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques de pulso o de aura.",
+    "es": "Elígela si llevas movimientos de pulso o de aura.",
     "en": "Pick it if you run pulse or aura moves."
    }
   },
@@ -846,11 +846,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Rompemoldes",
    "en": "Mold Breaker",
    "que": {
-    "es": "Tus ataques ignoran las habilidades del rival que los frenarían.",
+    "es": "Tus movimientos ignoran las habilidades del rival que los frenarían.",
     "en": "Your moves ignore the rival's abilities that would stop them."
    },
    "cuando": {
-    "es": "Elígela contra rivales con habilidades que bloquean tus ataques.",
+    "es": "Elígela contra rivales con habilidades que bloquean tus movimientos.",
     "en": "Pick it against rivals with abilities that block your moves."
    }
   },
@@ -858,7 +858,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Electromotor",
    "en": "Motor Drive",
    "que": {
-    "es": "Los ataques de tipo Eléctrico no te hacen daño: los absorbes y te mueves más rápido.",
+    "es": "Los movimientos de tipo Eléctrico no te hacen daño: los absorbes y te mueves más rápido.",
     "en": "Electric moves deal no damage to you: you absorb them and move faster."
    },
    "cuando": {
@@ -934,7 +934,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "Neither you nor the rival can dodge or jump."
    },
    "cuando": {
-    "es": "Elígela si tus ataques son fáciles de esquivar.",
+    "es": "Elígela si tus movimientos son fáciles de esquivar.",
     "en": "Pick it if your moves are easy to dodge."
    }
   },
@@ -942,7 +942,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Despiste",
    "en": "Oblivious",
    "que": {
-    "es": "No olvidas ataques, no te los copian y no te pueden robar ningún objeto.",
+    "es": "No olvidas movimientos, no te los copian y no te pueden robar ningún objeto.",
     "en": "You don't forget moves, they can't be copied from you, and no item can be stolen from you."
    },
    "cuando": {
@@ -966,7 +966,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Espesura",
    "en": "Overgrow",
    "que": {
-    "es": "Con un tercio de tu vida o menos, tus ataques de tipo Planta infligen un 50% más de daño.",
+    "es": "Con un tercio de tu vida o menos, tus movimientos de tipo Planta infligen un 50% más de daño.",
     "en": "At a third of your HP or less, your Grass moves deal 50% more damage."
    },
    "cuando": {
@@ -990,11 +990,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Amor Filial",
    "en": "Parental Bond",
    "que": {
-    "es": "Tus ataques físicos de un golpe pegan otra vez, a la mitad de potencia.",
+    "es": "Tus movimientos físicos de un golpe pegan otra vez, a la mitad de potencia.",
     "en": "Your one-hit physical moves hit again, at half power."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques físicos de un golpe.",
+    "es": "Elígela si llevas movimientos físicos de un golpe.",
     "en": "Pick it if you run one-hit physical moves."
    }
   },
@@ -1026,11 +1026,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Piel Feérica",
    "en": "Pixilate",
    "que": {
-    "es": "Tus ataques de tipo Normal pasan a ser Hada e infligen un 20% más de daño.",
+    "es": "Tus movimientos de tipo Normal pasan a ser Hada e infligen un 20% más de daño.",
     "en": "Your Normal moves become Fairy and deal 20% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques Normal fuertes: ganan tipo y daño.",
+    "es": "Elígela si llevas movimientos de tipo Normal fuertes: ganan tipo y daño.",
     "en": "Pick it if you carry strong Normal moves: they gain a type and damage."
    }
   },
@@ -1074,7 +1074,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Presión",
    "en": "Pressure",
    "que": {
-    "es": "Mientras estás en el campo, los ataques del rival tardan un 50% más en recargarse.",
+    "es": "Mientras estás en el campo, los movimientos del rival tardan un 50% más en recargarse.",
     "en": "While you are on the field, the rival's moves take 50% longer to recharge."
    },
    "cuando": {
@@ -1110,11 +1110,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Mano Rápida",
    "en": "Quick Draw",
    "que": {
-    "es": "Tus ataques que tardan en salir cargan el doble de rápido.",
+    "es": "Tus movimientos que tardan en salir cargan el doble de rápido.",
     "en": "Your moves that take long to come out charge twice as fast."
    },
    "cuando": {
-    "es": "Elígela si usas ataques con carga larga.",
+    "es": "Elígela si usas movimientos con carga larga.",
     "en": "Pick it if you use moves with a long charge."
    }
   },
@@ -1146,7 +1146,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cobardía",
    "en": "Rattled",
    "que": {
-    "es": "Si te golpea un ataque Siniestro, Fantasma o Bicho, te sube la Velocidad.",
+    "es": "Si te golpea un movimiento Siniestro, Fantasma o Bicho, te sube la Velocidad.",
     "en": "If a Dark, Ghost or Bug move hits you, your Speed rises."
    },
    "cuando": {
@@ -1158,11 +1158,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Audaz",
    "en": "Reckless",
    "que": {
-    "es": "Tus ataques que también te lastiman infligen un 20% más de daño.",
+    "es": "Tus movimientos que también te lastiman infligen un 20% más de daño.",
     "en": "Your moves that also hurt you deal 20% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques con retroceso.",
+    "es": "Elígela si llevas movimientos con retroceso.",
     "en": "Pick it if you carry recoil moves."
    }
   },
@@ -1194,11 +1194,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cabeza Roca",
    "en": "Rock Head",
    "que": {
-    "es": "Tus ataques que también te lastiman no te quitan vida.",
+    "es": "Tus movimientos que también te lastiman no te quitan vida.",
     "en": "Your moves that also hurt you don't cost you HP."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques con retroceso.",
+    "es": "Elígela si llevas movimientos con retroceso.",
     "en": "Pick it if you carry recoil moves."
    }
   },
@@ -1218,7 +1218,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Poder Arena",
    "en": "Sand Force",
    "que": {
-    "es": "Con tormenta de arena o en una arena con tierra, tus ataques de Roca, Tierra y Acero infligen un 30% más de daño, y la tormenta no te quita vida.",
+    "es": "Con tormenta de arena o en una arena con tierra, tus movimientos de Roca, Tierra y Acero infligen un 30% más de daño, y la tormenta no te quita vida.",
     "en": "In a sandstorm or in an arena with dirt, your Rock, Ground and Steel moves deal 30% more damage, and the sandstorm does not hurt you."
    },
    "cuando": {
@@ -1254,7 +1254,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Intrépido",
    "en": "Scrappy",
    "que": {
-    "es": "Tus ataques de tipo Normal y Lucha golpean a los Fantasma con el daño normal.",
+    "es": "Tus movimientos de tipo Normal y Lucha golpean a los Fantasma con el daño normal.",
     "en": "Your Normal and Fighting moves hit Ghost types for normal damage."
    },
    "cuando": {
@@ -1278,11 +1278,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Dicha",
    "en": "Serene Grace",
    "que": {
-    "es": "Los efectos extra de tus ataques se aplican con el triple de probabilidad, sin pasar del 100%.",
+    "es": "Los efectos extra de tus movimientos se aplican con el triple de probabilidad, sin pasar del 100%.",
     "en": "The extra effects of your moves apply with triple the chance, without going over 100%."
    },
    "cuando": {
-    "es": "Elígela si tus ataques traen un efecto extra.",
+    "es": "Elígela si tus movimientos traen un efecto extra.",
     "en": "Pick it if your moves have an extra effect."
    }
   },
@@ -1302,11 +1302,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cortante",
    "en": "Sharpness",
    "que": {
-    "es": "Tus ataques cortantes infligen un 50% más de daño.",
+    "es": "Tus movimientos cortantes infligen un 50% más de daño.",
     "en": "Your slicing moves deal 50% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas varios ataques de corte.",
+    "es": "Elígela si llevas varios movimientos de corte.",
     "en": "Pick it if you carry several slicing moves."
    }
   },
@@ -1326,11 +1326,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Potencia Bruta",
    "en": "Sheer Force",
    "que": {
-    "es": "Si tu ataque tiene un efecto extra, inflige un 30% más de daño, pero el efecto no se aplica.",
+    "es": "Si tu movimiento tiene un efecto extra, inflige un 30% más de daño, pero el efecto no se aplica.",
     "en": "If your move has an extra effect, it deals 30% more damage, but the effect is not applied."
    },
    "cuando": {
-    "es": "Elígela si tus ataques traen efectos extra y prefieres el daño.",
+    "es": "Elígela si tus movimientos traen efectos extra y prefieres el daño.",
     "en": "Pick it if your moves have extra effects and you prefer damage."
    }
   },
@@ -1350,11 +1350,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Polvo Escudo",
    "en": "Shield Dust",
    "que": {
-    "es": "Los efectos extra de los ataques que te golpean no te afectan. El daño, sí.",
+    "es": "Los efectos extra de los movimientos que te golpean no te afectan. El daño, sí.",
     "en": "The extra effects of the moves that hit you do not affect you. The damage does."
    },
    "cuando": {
-    "es": "Elígela contra rivales cuyos ataques traen efectos extra.",
+    "es": "Elígela contra rivales cuyos movimientos traen efectos extra.",
     "en": "Pick it against rivals whose moves come with extra effects."
    }
   },
@@ -1362,11 +1362,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Encadenado",
    "en": "Skill Link",
    "que": {
-    "es": "Tus ataques de varios golpes pegan siempre el máximo de veces.",
+    "es": "Tus movimientos de varios golpes pegan siempre el máximo de veces.",
     "en": "Your multi-hit moves always hit the maximum number of times."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques de varios golpes.",
+    "es": "Elígela si llevas movimientos de varios golpes.",
     "en": "Pick it if you carry multi-hit moves."
    }
   },
@@ -1386,7 +1386,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Francotirador",
    "en": "Sniper",
    "que": {
-    "es": "Todos tus ataques de daño tienen probabilidad de golpe crítico.",
+    "es": "Todos tus movimientos de daño tienen probabilidad de golpe crítico.",
     "en": "All your damaging moves have a chance to land a critical hit."
    },
    "cuando": {
@@ -1414,7 +1414,7 @@ window.__PR_PASIVAS_DATOS = {
     "en": "On entry, snow starts for 60 s."
    },
    "cuando": {
-    "es": "Elígela si tu equipo usa ataques de Hielo o habilidades de nieve.",
+    "es": "Elígela si tu equipo usa movimientos de Hielo o habilidades de nieve.",
     "en": "Pick it if your team uses Ice moves or snow abilities."
    }
   },
@@ -1422,7 +1422,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Poder Solar",
    "en": "Solar Power",
    "que": {
-    "es": "Con sol o en una arena con hierba, tus ataques especiales infligen un 50% más de daño, pero pierdes un poco de vida cada pocos segundos.",
+    "es": "Con sol o en una arena con hierba, tus movimientos especiales infligen un 50% más de daño, pero pierdes un poco de vida cada pocos segundos.",
     "en": "In sunlight or in an arena with grass, your special moves deal 50% more damage, but you lose a bit of HP every few seconds."
    },
    "cuando": {
@@ -1434,7 +1434,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Roca Sólida",
    "en": "Solid Rock",
    "que": {
-    "es": "Los ataques supereficaces te hacen un 25% menos de daño.",
+    "es": "Los movimientos supereficaces te hacen un 25% menos de daño.",
     "en": "Super-effective moves deal 25% less damage to you."
    },
    "cuando": {
@@ -1446,11 +1446,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Insonorizar",
    "en": "Soundproof",
    "que": {
-    "es": "Los ataques de sonido no te afectan.",
+    "es": "Los movimientos de sonido no te afectan.",
     "en": "Sound moves do not affect you."
    },
    "cuando": {
-    "es": "Elígela contra rivales que usan ataques de sonido.",
+    "es": "Elígela contra rivales que usan movimientos de sonido.",
     "en": "Pick it against rivals that use sound moves."
    }
   },
@@ -1470,7 +1470,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Impasible",
    "en": "Steadfast",
    "que": {
-    "es": "Si te cortan un ataque, te mueves más rápido.",
+    "es": "Si te cortan un movimiento, te mueves más rápido.",
     "en": "If one of your moves is interrupted, you move faster."
    },
    "cuando": {
@@ -1482,7 +1482,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Alma Acerada",
    "en": "Steely Spirit",
    "que": {
-    "es": "Tus ataques de tipo Acero, y los de tu aliado, infligen un 50% más de daño.",
+    "es": "Tus movimientos de tipo Acero, y los de tu aliado, infligen un 50% más de daño.",
     "en": "Your Steel moves, and your ally's, deal 50% more damage."
    },
    "cuando": {
@@ -1542,7 +1542,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Enjambre",
    "en": "Swarm",
    "que": {
-    "es": "Con un tercio de tu vida o menos, tus ataques de tipo Bicho infligen un 50% más de daño.",
+    "es": "Con un tercio de tu vida o menos, tus movimientos de tipo Bicho infligen un 50% más de daño.",
     "en": "At a third of your HP or less, your Bug moves deal 50% more damage."
    },
    "cuando": {
@@ -1602,11 +1602,11 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Experto",
    "en": "Technician",
    "que": {
-    "es": "Tus ataques de 60 de poder o menos infligen un 50% más de daño.",
+    "es": "Tus movimientos de 60 de poder o menos infligen un 50% más de daño.",
     "en": "Your moves with 60 power or less deal 50% more damage."
    },
    "cuando": {
-    "es": "Elígela si llevas ataques de poco poder.",
+    "es": "Elígela si llevas movimientos de poco poder.",
     "en": "Pick it if you carry low-power moves."
    }
   },
@@ -1614,7 +1614,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Sebo",
    "en": "Thick Fat",
    "que": {
-    "es": "Los ataques de Fuego y de Hielo te hacen la mitad de daño.",
+    "es": "Los movimientos de Fuego y de Hielo te hacen la mitad de daño.",
     "en": "Fire and Ice moves deal half damage to you."
    },
    "cuando": {
@@ -1626,7 +1626,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cromolente",
    "en": "Tinted Lens",
    "que": {
-    "es": "Tus ataques poco eficaces infligen el doble de daño.",
+    "es": "Tus movimientos poco eficaces infligen el doble de daño.",
     "en": "Your not-very-effective moves deal double damage."
    },
    "cuando": {
@@ -1638,7 +1638,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Torrente",
    "en": "Torrent",
    "que": {
-    "es": "Con un tercio de tu vida o menos, tus ataques de tipo Agua infligen un 50% más de daño.",
+    "es": "Con un tercio de tu vida o menos, tus movimientos de tipo Agua infligen un 50% más de daño.",
     "en": "At a third of your HP or less, your Water moves deal 50% more damage."
    },
    "cuando": {
@@ -1722,7 +1722,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Absorbe Electricidad",
    "en": "Volt Absorb",
    "que": {
-    "es": "Los ataques de tipo Eléctrico no te hacen daño: te curan un cuarto de tu vida.",
+    "es": "Los movimientos de tipo Eléctrico no te hacen daño: te curan un cuarto de tu vida.",
     "en": "Electric moves deal no damage to you: they heal a quarter of your HP."
    },
    "cuando": {
@@ -1734,7 +1734,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Absorbe Agua",
    "en": "Water Absorb",
    "que": {
-    "es": "Los ataques de tipo Agua no te hacen daño: te curan un cuarto de tu vida.",
+    "es": "Los movimientos de tipo Agua no te hacen daño: te curan un cuarto de tu vida.",
     "en": "Water moves deal no damage to you: they heal a quarter of your HP."
    },
    "cuando": {
@@ -1758,7 +1758,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Armadura Frágil",
    "en": "Weak Armor",
    "que": {
-    "es": "Al recibir un ataque físico, te sube la Velocidad y te baja la Defensa.",
+    "es": "Al recibir un movimiento físico, te sube la Velocidad y te baja la Defensa.",
     "en": "When a physical move hits you, your Speed rises and your Defense drops."
    },
    "cuando": {
@@ -1770,7 +1770,7 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Piel Milagro",
    "en": "Wonder Skin",
    "que": {
-    "es": "Los ataques que aplican estados negativos o bajan estadísticas tienen un 50% de probabilidad de no hacerte nada.",
+    "es": "Los movimientos que aplican estados negativos o bajan estadísticas tienen un 50% de probabilidad de no hacerte nada.",
     "en": "Moves that inflict negative statuses or lower stats have a 50% chance to do nothing to you."
    },
    "cuando": {

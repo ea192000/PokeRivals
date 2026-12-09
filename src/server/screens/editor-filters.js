@@ -15,7 +15,7 @@
       tipo: "TIPO", orden: "ORDEN", categoria: "CATEGORÍA", todos: "TODOS",
       ordenes: { numero: "NÚMERO", nivel: "NIVEL", tipo: "TIPO", nombre: "NOMBRE", poder: "PODER", clase: "CLASE", aviso: "AVISO", espera: "ESPERA", cargas: "CARGAS" },
       sube: "De menor a mayor", baja: "De mayor a menor",
-      buscar: "BUSCAR", buscarAria: "Buscar un ataque", nada: "Ningún ataque con ese filtro.",
+      buscar: "BUSCAR", buscarAria: "Buscar un movimiento", nada: "Ningún movimiento con ese filtro.",
       buscarAriaObj: "Buscar un objeto o consumible", nadaObj: "Ningún objeto con ese nombre.",
     },
     en: {

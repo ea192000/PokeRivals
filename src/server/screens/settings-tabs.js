@@ -22,7 +22,7 @@
       si: "SÍ", no: "NO",
       camara: "CÁMARA LENTA",
       reducir: "REDUCIR DAÑO",
-      reducirQue: "Reduce el daño de cada golpe, tuyo y del rival. Los ataques de daño fijo no se ven afectados.",
+      reducirQue: "Reduce el daño de cada golpe, tuyo y del rival. Los movimientos de daño fijo no se ven afectados.",
       niveles: { deshabilitado: "DESHABILITADO", normal: "NORMAL", alta: "ALTA" },
       dificultad: "DIFICULTAD",
       dificultadQue: "Qué tan bien juegan los rivales: reaccionan, apuntan, esquivan y cambian de Pokémon.",

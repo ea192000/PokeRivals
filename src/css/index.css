@@ -3991,15 +3991,21 @@ button {
 
 .atlas .atlas-stats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr));
+  align-self: stretch;
   gap: 6px
 }
 
 .atlas .atlas-stat {
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 5px;
   display: flex
+}
+
+/* Numbers to the right; only the type stays on the left */
+.atlas .atlas-stat:not(:first-child) {
+  align-items: flex-end
 }
 
 .atlas .atlas-stat .etiqueta {
@@ -4148,7 +4154,10 @@ button {
   white-space: nowrap;
   text-overflow: ellipsis;
   margin: 0;
-  overflow: hidden
+  overflow: hidden;
+  /* Room above for accents and Ñ (overflow is hidden for the ellipsis); the negative margin keeps the layout */
+  padding-top: 4px;
+  margin-top: -4px
 }
 
 .detalle-dex .fila-dex {
