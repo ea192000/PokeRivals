@@ -595,7 +595,7 @@ var e = {
     direction: 6
   }],
   ke = `/sprites/`,
-  Ae = new Set(`charizard.butterfree.pidgey.pidgeotto.pidgeot.fearow.zubat.golbat.aerodactyl.articuno.zapdos.moltres.articuno-galar.zapdos-galar.moltres-galar.dragonite.dragonair.seadra.kingdra.gyarados.beedrill.venomoth.abra.kadabra.alakazam.gastly.haunter.gengar.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno`.split(`.`)),
+  Ae = new Set(`charizard.butterfree.pidgey.pidgeotto.pidgeot.fearow.zubat.aerodactyl.articuno.zapdos.moltres.articuno-galar.moltres-galar.raichu-alola.dragonite.dragonair.seadra.kingdra.horsea.gyarados.beedrill.venomoth.gastly.haunter.gengar-mega.gengar-gmax.alakazam-mega.clefable-mega.pinsir-mega.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno`.split(`.`)),
   je = {
     fearow: `Hover`,
     dragonite: `Special0`,
@@ -1013,7 +1013,7 @@ function lt(e, t) {
 }
 
 function ut(e, t) {
-  return e.superficie === `agua` ? t.tipos.includes(`water`) ? `nadador` : Me(t.key) ? `vuela` : `flotador` : `tierra`
+  return e.superficie === `agua` ? t.tipos.includes(`water`) ? `nadador` : (globalThis.__PR_CLIMA?.flota ? globalThis.__PR_CLIMA.flota(t) : Me(t.key)) ? `vuela` : `flotador` : `tierra`
 }
 
 function dt(e, t) {
@@ -5898,7 +5898,7 @@ familia: `zumbido`,
     id: `bone-rush`,
     rules: {
       familia: `aguijon`,
-      aviso: `instantaneo`,
+      aviso: `corto`,
       velocidad: 560,
       alcance: 175,
       radio: 12,
@@ -6510,6 +6510,12 @@ familia: `zumbido`,
     rules: {familia:`chispazo`,aviso:`corto`,cooldown:10,ppArena:1,radio:115},
     roles: [`area`]
   },
+  // Misty Explosion: Self-Destruct's blast, Fairy special, x1.5 on Misty Terrain (attacks/misty-explosion.js)
+  prMistyExplosion = {
+    id: `misty-explosion`,
+    rules: {familia:`chispazo`,aviso:`corto`,cooldown:10,ppArena:1,radio:115},
+    roles: [`area`]
+  },
   // Mind Reader and Lock-On: 10 s in which its special / physical attacks do not miss because of blindness (effects/aim-lock.js)
   prMindReader = {
     id: `mind-reader`,
@@ -6525,7 +6531,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMistyExplosion, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,

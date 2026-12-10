@@ -396,6 +396,7 @@ window.__PR_MOVIMIENTOS = {
   "toxic-spikes": 391,
   "venoshock": 392,
   "night-slash": 125,
+  "misty-explosion": 393,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

@@ -358,9 +358,18 @@ function inmuneATormenta(a) {
 // set it faces. Speed in px/s while it lasts (the map's gusts reach 60 at full strength).
 // It returns a velocity {x, z} for curvas-*.js (soplarArena), or null.
 var EMPUJE_ARENA = 20;
+// They move under the ground: no wind pushes them (same list as dynamax.js BAJO_TIERRA)
+var BAJO_TIERRA = { diglett: 1, dugtrio: 1, "diglett-alola": 1, "dugtrio-alola": 1, wiglett: 1, wugtrio: 1 };
+function bajoTierra(a) {
+  return !!a && !!BAJO_TIERRA[String(a.__transformado || a.key || "").replace(/-(gmax|mega(-[xy])?)$/, "")];
+}
+// No wind moves them: underground movers and Dynamax / Gigantamax (dynamax.js __dinamax)
+function sinViento(a) {
+  return !!a && (bajoTierra(a) || !!a.__dinamax);
+}
 export function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
-  if (inmuneATormenta(a)) return null;
+  if (inmuneATormenta(a) || sinViento(a)) return null;
   var m = marcaDe(ultimoCtx, "clima");
   return { x: (m && m.dir ? m.dir : 1) * EMPUJE_ARENA, z: 0 };
 }
@@ -381,10 +390,32 @@ function enSuelo(a) {
   return true;
 }
 
-// Ice: whoever is not on the ground does not slide, and neither does Light Metal or Heavy-Duty Boots.
-// With Gravity, flying and levitating are on the ground and they do slide. Boots still do not.
+// Floats over the arena floor: Levitate or a sprite that hovers (regions.js __PR_NO_PISA); Flying types that walk
+// (Scyther, Doduo…) do touch it. Gravity and Roost ground it. Ground moves and Arena Trap keep the official enSuelo.
+function flota(a) {
+  if (!a || hay("gravedad") || a.__roostGrounded) return false;
+  if (pasivaDe(a) === "levitate") return true;
+  // Mega / Gigantamax: the actor keeps its base key, the form is in __mega / __gmax (megas.js)
+  var mega = a.__mega && a.__mega.data && a.data && a.data.dex === a.__mega.data.dex ? a.__mega.key : null;
+  var gmax = a.__gmax && a.__antesDeGigamax ? a.__gmax.key : null;
+  var clave = String(a.__transformado || gmax || mega || a.key || "");
+  var noPisa = typeof globalThis !== "undefined" && globalThis.__PR_NO_PISA;
+  // Forms that walk although their base floats
+  if (clave === "charizard-mega-x") return false;
+  // A listed form floats even if its base walks (Mega / Gigantamax Gengar); otherwise it follows the base
+  return !!(noPisa && (noPisa(clave) || noPisa(clave.replace(/-(gmax|mega(-[xy])?)$/, ""))));
+}
+// Touches the arena floor (ice, lava, webs, conveyors, whirlpools, cracks, void, water, terrains)
+function pisa(a) {
+  if (!a || a.estado === "subsuelo") return false;
+  if (hay("gravedad")) return true;
+  if (a.estado === "aire") return false;
+  return !flota(a);
+}
+
+// Ice: whoever does not touch the floor does not slide, and neither does Light Metal or Heavy-Duty Boots.
 function resbala(a) {
-  if (!enSuelo(a)) return false;
+  if (!pisa(a)) return false;
   if (a.objetos && a.objetos.lleva && a.objetos.lleva("botas")) return false;
   return pasivaDe(a) !== "light-metal";
 }
@@ -466,7 +497,7 @@ function goteoCampo(ctx, actores, dt) {
       terreno.arena -= GOTEO_CADA;
       for (var b of actores || []) {
         if (!b || !b.isAlive || b.fainted || b.isRetired || b.hp <= 0) continue;
-        if (!enSuelo(b) || b.hp >= b.maxHp) continue;
+        if (!pisa(b) || b.hp >= b.maxHp) continue;
         if (b.heal) b.heal(goteo(b.maxHp));
         else {
           b.hp = Math.min(b.maxHp, b.hp + goteo(b.maxHp));
@@ -498,8 +529,8 @@ export function tick(ctx, actores, dt) {
   goteoCampo(ctx, actores, dt);
 }
 
-// optional attacker: Electric/Grassy/Psychic Terrains only boost if grounded
-export function factorDano(ctx, golpe, atacante) {
+// optional attacker: Electric/Grassy/Psychic Terrains only boost if grounded; Misty halves Dragon on a grounded defender
+export function factorDano(ctx, golpe, atacante, defensor) {
   var f = 1;
   var tipo = golpe && golpe.tipo;
   var mid = golpe && golpe.moveId;
@@ -513,14 +544,17 @@ export function factorDano(ctx, golpe, atacante) {
     if (mid === "solar-beam") f *= 0.5;
   }
   if (hay("electrico", ctx)) {
-    if (tipo === "electric" && (!atacante || enSuelo(atacante))) f *= 1.3;
+    if (tipo === "electric" && (!atacante || pisa(atacante))) f *= 1.3;
   }
   if (hay("templado", ctx)) {
-    if (tipo === "grass" && (!atacante || enSuelo(atacante))) f *= 1.3;
+    if (tipo === "grass" && (!atacante || pisa(atacante))) f *= 1.3;
     if (mid && PISO_TEMPLADO[mid]) f *= 0.5;
   }
   if (hay("psiquico", ctx)) {
-    if (tipo === "psychic" && (!atacante || enSuelo(atacante))) f *= 1.3;
+    if (tipo === "psychic" && (!atacante || pisa(atacante))) f *= 1.3;
+  }
+  if (hay("niebla", ctx)) {
+    if (tipo === "dragon" && (!defensor || pisa(defensor))) f *= 0.5;
   }
   return f;
 }
@@ -2248,7 +2282,7 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   actual: actual, actualTerreno: actualTerreno, actualSala: actualSala,
   marcas: marcas, hay: hay,
   efectivo: efectivo, dePasiva: dePasiva, mapaDe: mapaDe,
-  enSuelo: enSuelo, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
+  enSuelo: enSuelo, pisa: pisa, flota: flota, bajoTierra: bajoTierra, sinViento: sinViento, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
   goteo: goteo, goteoCada: function () { return GOTEO_CADA; },
   factorVelocidad: factorVelocidad,
   bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, avisoGravedad: avisoGravedad,

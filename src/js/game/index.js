@@ -1426,6 +1426,7 @@ var ra = {
   "high-horsepower": () => S(() => import(`/js/attacks/high-horsepower.js`).then(N), []),
   "toxic-spikes": () => S(() => import(`/js/attacks/toxic-spikes.js`).then(N), []),
   venoshock: () => S(() => import(`/js/attacks/venoshock.js`).then(N), []),
+  "misty-explosion": () => S(() => import(`/js/attacks/misty-explosion.js`).then(N), []),
   "dragon-rage": () => S(() => import(`/js/attacks/dragon-rage.js`).then(N), __vite__mapDeps([373, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 42, 301, 65, 11, 12, 13, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77, 28, 30, 143, 93])),
   "dragon-breath": () => S(() => import(`/js/attacks/dragon-breath.js`).then(N), __vite__mapDeps([374, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 227, 42, 69, 24, 65, 57, 47, 33, 29, 164, 28, 30, 31, 143, 93])),
   "vacuum-wave": () => S(() => import(`/js/attacks/vacuum-wave.js`).then(N), __vite__mapDeps([375, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 42, 37, 36, 20, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
@@ -4075,7 +4076,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion`.split(`.`),
   Lc = new Map(Ic.flatMap((e, t) => e ? [[e, t + 1]] : [])),
   Rc = e => Lc.get(e),
   Bc = e => {
@@ -9370,6 +9371,7 @@ var Eh = class {
     "high-horsepower": [`You rush in a straight line at full speed, with a reach of 110 and a short 0.2 s wind-up.`, `Use it in a straight line: when the rival can't dodge.`],
     "toxic-spikes": [`You plant toxic spikes in a radius of 100 with a reach of 240 for 10 s. Whoever steps in the zone is poisoned; on the third step, badly poisoned. Poison and Steel don't suffer them.`, `Use it to close off part of the arena: it forces the rival to go where you want.`],
     venoshock: [`You fire a poison shot with a speed of 440 and a reach of 190. It deals double damage if the rival is poisoned.`, `Poison the rival first and then use it to take advantage of it.`],
+    "misty-explosion": [`You explode in a radius of 115 around you: it hits everyone, also those who fly. On Misty Terrain it deals 50% more damage. Then you faint.`, `It's a last resort: best on Misty Terrain with the rival on top of you.`],
     "moonlight": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
     "morning-sun": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
     "synthesis": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
@@ -9434,7 +9436,7 @@ var Eh = class {
     "focus-punch": [`You charge a punch for 0.9 s and strike with a reach of 58. If you get hit during the charge, it's canceled.`, `Use it only when the rival can't touch you: because it's far away, asleep or paralyzed.`],
     "bide": [`You pick a direction and hold on for 1.2 s without it being interrupted. Then you rush in a straight line with a reach of 180 and return double the damage you took.`, `Use it when the rival is hitting you and you can't get away.`],
     "perish-song": [`You sing and, when you finish, a 60 s countdown appears over you. When it reaches zero, every Pokémon on the field faints. If you faint or leave the field, the countdown goes away.`, `Use it when you're losing and you have no other option.`],
-    "mist": [`You cover the field in mist for 60 s: at a distance, Pokémon are hidden and no one can receive negative statuses or stat changes.`, `Use it against rivals that inflict negative statuses or change stats, or if you want to hide.`],
+    "mist": [`You cover the field in mist for 60 s: at a distance, Pokémon are hidden and whoever is on the ground can't receive negative statuses and takes half damage from Dragon-type moves.`, `Use it against rivals that inflict negative statuses or use Dragon-type moves, or if you want to hide.`],
     "bone-rush": [`You throw 2 to 5 bones in a row, slightly spread, with a reach of 175. Most often 2 or 3 land.`, `Aim well ahead: every bone that lands adds up.`],
     "endure": [`For 2 s, no hit can knock you out: it leaves you at 1 HP.`, `Use it when you're low on HP and the rival is about to hit you.`],
     "nightmare": [`You send a shadow along the ground to the rival with a reach of 200. Only if it's asleep, it takes 25% of its max HP and wakes it up. You stay still until the shadow returns.`, `Use it after putting the rival to sleep.`],
@@ -9484,7 +9486,7 @@ var Eh = class {
     "water-spout": [`You make six geysers burst on the chosen point, with a reach of 210 and a radius of 66, after 0.74 s. The more HP you have left, the more damage it deals.`, `Use it at the start of the fight, before taking damage: with low HP it loses almost all its power.`],
     "wood-hammer": [`You rise up for 0.45 s (you can walk and aim), jump up to a reach of 90 and come down with everything in a radius of 42: it hits whoever is on the ground. You take 1/3 of the damage dealt. While you're in the air, ground hazards can't hit you.`, `Use it to get in with a strong Grass hit: if you miss, it doesn't cost you HP; if it lands, it does.`],
     "yawn": [`You throw a slow puff with a speed of 250. Whoever touches it falls asleep after 2 s, unless they dodge or switch Pokémon.`, `Throw it up close: it forces the rival to spend its dodge or to switch.`],
-    "wish": [`You make a wish where you stand: you stay still for 0.45 s (a hit cancels it) and after 2 s a star falls, healing the closest ally inside a radius of 30 for 50% of your max HP.`, `Use it and stay in the circle, or leave it for a teammate who will be there.`],
+    "wish": [`You make a wish where you stand: you stay still for 0.45 s (a hit cancels it) and after 2 s a star falls, healing the closest ally inside a radius of 30 for 50% of your max HP.`, `Stay in the circle or come back for the star: it lasts 5 s on the ground.`],
     "leaf-storm": [`After a long wind-up of 0.62 s, you fire a strong Grass hit with a speed of 780 and a reach of 230. If it lands, it lowers your Special Attack by 2 stages.`, `Use it as your strong hit to open the fight: the second use deals much less damage. Afterwards, switch Pokémon or use physical moves.`],
     "draco-meteor": [`You mark the point you aim at with a circle, with a reach of 230 and a radius of 46. After 0.45 s a meteor falls for 0.55 s and breaks on it, hitting everyone inside just once. If it lands, it lowers your Special Attack by 2 stages.`, `Aim where the rival will be: the circle shows where it lands. Afterwards, switch Pokémon or use physical moves.`],
     "aqua-tail": [`You do a fan-shaped tail swipe wrapped in water that pushes the rival 60 away.`, `Use it to push away the rival that is very close to you with a water hit.`],
@@ -13198,7 +13200,7 @@ function jv(e, t) {
     "aria-hidden": `true`
   }, n.nombre), Cv(n.nivel, `tira`), Av(`retrato-tira`, a, r, wv(n, `tira`, `frente`, n.shiny === !0)), k(`div`, {
     class: `fila-tira`
-  }, e.subir ? Pv(Lv(e.slot, n, e.subir, t), n) : null, Nv(e.slot, n, t), Fv(e.slot, n, t)), n.movimientos ? Iv(e.slot, n, t) : null)
+  }, e.subir ? Pv(Lv(e.slot, n, e.subir, t), n) : Nv(e.slot, n, t), Fv(e.slot, n, t)), n.movimientos ? Iv(e.slot, n, t) : null)
 }
 var Mv = e => e.movimientos && e.guia?.huecoLibre !== void 0 && e.movimientos[e.guia.huecoLibre] === null ? e.guia.huecoLibre : null;
 

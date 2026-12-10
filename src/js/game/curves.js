@@ -781,9 +781,9 @@ function bn(e, t, n, r, i, a) {
   }
 }
 
-// En el suelo: volador, levitador o en el aire no lo estan (con Gravedad si). Mismo criterio que el remolino.
+// Touches the floor (clima.js pisa): hovering sprites and Levitate do not (with Gravity they do)
 function prEnSuelo(a) {
-  return !(window.__PR_CLIMA?.enSuelo && !window.__PR_CLIMA.enSuelo(a))
+  return !(window.__PR_CLIMA?.pisa && !window.__PR_CLIMA.pisa(a))
 }
 // Hielo: volador, levitador y Metal Liviano no resbalan. Con Gravedad, volador y levitador sí.
 // Botas Gruesas tampoco resbalan.
@@ -1948,7 +1948,8 @@ var Yn = {
       this.lavaAcumulada = t.acumulado;
       for (let e = 0; e < t.tics && !this.fainted; e++) {
         let e = window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(this, `lava`) ? 0 : this.takeStatusDamage(fn(this.maxHp));
-        j(`danoDeLava`, e), this.alPisarLava?.(e), this.fainted && j(`muertesPorLava`)
+        // Immune to the floor (sinDanoDelPiso): no damage and no hit flash / number either
+        j(`danoDeLava`, e), e > 0 && this.alPisarLava?.(e), this.fainted && j(`muertesPorLava`)
       }
     }
     pisarZonas(e) {
@@ -1970,7 +1971,7 @@ var Yn = {
       this.pisarCinta(cinta, e);
       // remolinos: solo el que camina en el suelo (volador o levitando no; con Gravedad sí, como en el resto del piso)
       // Desierto: las arenas movedizas no atrapan a quien lleva botas
-      let a = t && !this.jumping && !(window.__PR_CLIMA?.enSuelo && !window.__PR_CLIMA.enSuelo(this));
+      let a = t && !this.jumping && prEnSuelo(this);
       if (prLlevaBotas(this) && this.mapa.id === `movedizas`) a = !1;
       this.pisarRemolino(a, e)
     }
@@ -1987,8 +1988,8 @@ var Yn = {
     }
     soplarViento(e) {
       if (this.fainted || this.retired || this.estado === `subsuelo`) return;
-      // Rock, Ground and Steel types are not pushed by the map's wind
-      if (this.tipos.some(t => t === `rock` || t === `ground` || t === `steel`)) return;
+      // Rock, Ground and Steel types, underground movers and Dynamax are not pushed by the map's wind
+      if (this.tipos.some(t => t === `rock` || t === `ground` || t === `steel`) || window.__PR_CLIMA?.sinViento?.(this)) return;
       let t = Jn(this.mapa, Kn(this.mapa), this.pos, x.bodyRadius, e, prSobreHoyos(this, this.jumping || this.estado === `aire`));
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
@@ -2011,7 +2012,8 @@ var Yn = {
       if (this.__roostGrounded) return !1;
       // Gravity brings fliers down to the ground: they can fall into the void like the rest
       if (window.__PR_CLIMA?.hay?.(`gravedad`)) return !1;
-      return Ie(this.mapa, this.key)
+      let C = window.__PR_CLIMA;
+      return C?.flota ? (this.mapa.abismo === !0 || this.mapa.volantesSobreHoyos === !0) && C.flota(this) : Ie(this.mapa, this.key)
     }
     verSiCae() {
       let e = this.caeAlAbismo;
@@ -3417,7 +3419,7 @@ function Di(e, t, n, r, i) {
         nivel: n.nivel
       },
       matriz: e.matriz,
-      factor: (r.factor ?? 1) * i * o.factor * t.momentumDamageFactor(r.moveId) * ii(e, t, r) * s * factorClima(e, r, t) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
+      factor: (r.factor ?? 1) * i * o.factor * t.momentumDamageFactor(r.moveId) * ii(e, t, r) * s * factorClima(e, r, t, n) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
       defensaContra: r.defensaContra
     }),
     l = c.efectividad > 0 ? oi(e, t, n, r, c.efectividad) : 1;

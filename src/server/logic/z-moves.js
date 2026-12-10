@@ -285,8 +285,6 @@
     var b = BONUS_ESTADO[move && move.id];
     if (!b || b.k === "noop") return;
     if (b.k === "stat") {
-      // Mist sets Misty Terrain during the cast, and that terrain blocks stage changes.
-      // The +1 of this same cast was decided before the terrain existed.
       var zc = actor && actor.__zCast;
       if (move.id === "mist" && zc && zc.nieblaYa === false && actor.changeStat) {
         actor.changeStat(b.stat, b.n);
@@ -497,7 +495,9 @@
         ["Sol Matinal", "Morning Sun", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Sustituto", "Substitute", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Tambor", "Belly Drum", "Cura toda la vida", "Heal to full HP"],
-        ["Transformación", "Transform", "Cura toda la vida", "Heal to full HP"]
+        ["Transformación", "Transform", "Cura toda la vida", "Heal to full HP"],
+        ["Autodestrucción", "Self-Destruct", "No te debilita", "You don't faint"],
+        ["Explosión", "Explosion", "No te debilita", "You don't faint"]
       ],
       fire: [
         ["Día Soleado", "Sunny Day", "+1 Velocidad", "+1 Speed"],
@@ -525,7 +525,8 @@
         ["Niebla", "Haze", "Cura toda la vida", "Heal to full HP"]
       ],
       fighting: [
-        ["Corpulencia", "Bulk Up", "+1 Ataque", "+1 Attack"]
+        ["Corpulencia", "Bulk Up", "+1 Ataque", "+1 Attack"],
+        ["Sacrificio", "Final Gambit", "Poder 180 | No te debilita", "Power 180 | You don't faint"]
       ],
       poison: [
         ["Gas Venenoso", "Poison Gas", "+1 Defensa", "+1 Defense"],
@@ -590,7 +591,8 @@
         ["Beso Dulce", "Sweet Kiss", "+1 Ataque Especial", "+1 Sp. Atk"],
         ["Campo de Niebla", "Mist", "+1 Defensa Especial", "+1 Sp. Def"],
         ["Encanto", "Charm", "+1 Defensa", "+1 Defense"],
-        ["Luz Lunar", "Moonlight", "Restablece las estadísticas reducidas", "Resets lowered stats"]
+        ["Luz Lunar", "Moonlight", "Restablece las estadísticas reducidas", "Resets lowered stats"],
+        ["Bruma Explosiva", "Misty Explosion", "No te debilita", "You don't faint"]
       ]
     };
     // Atlas POWER table: base power of the damaging move → its Z power (same as potenciaTabla)
@@ -610,8 +612,8 @@
         : ("Potencia un movimiento físico o especial de tipo " + t + " una vez por combate. El movimiento sigue siendo el mismo, pero su poder cambia según la tabla de PODER.");
       var efectos = filasEstado(ESTADO_TIPO[tipo]);
       if (efectos.length) que += i
-        ? " Some status moves also gain extra effects, described in the EFFECTS table."
-        : " Algunos movimientos de estado ganan efectos adicionales, que se describen en la tabla de EFECTOS.";
+        ? " Some moves also gain extra effects, described in the EFFECTS table."
+        : " Algunos movimientos ganan efectos adicionales, que se describen en la tabla de EFECTOS.";
       var cuando = i
         ? ("Use it with the " + t + "-type Z-Crystal equipped, once per battle.")
         : ("Utilízalo con el cristal Z de tipo " + t + " equipado, una vez por combate.");

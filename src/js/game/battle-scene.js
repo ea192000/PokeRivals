@@ -2305,11 +2305,17 @@ function la(e) {
   return t || (t = sa(e, (e.reloj ?? 0) + L.anticipoDeGas), ca.set(e, t)), t
 }
 
-function R(e, t, n = null, r = !1) {
-  if (be(e, t) || !r && ge(e, t) || xe(e, t) !== null || e.avisos?.some(e => e.obstaculo.tipo !== `cerco` && (prPuntoEnForma(e.obstaculo.forma, t, S.bodyRadius) || e.obstaculo.golpe !== void 0 && prGolpeAlcanza(e.obstaculo, t))) || e.avisos && e.obstaculos.some(e => e.tipo === `geiser` && prPuntoEnForma(e.forma, t, S.bodyRadius))) return !0;
-  let i = pe(e, t);
+// r: true / {gas} = the poison gas is harmless to whoever asks; {lava} = so is the lava (Fire, floating, boots);
+// {cinta} = the conveyors do not push it (floating). Without r: the flags of the bot that is thinking (mirarGas),
+// so its dodge / kite / escape points also cross what does not hurt it.
+var prRiesgoBot = null;
+function R(e, t, n = null, r = prRiesgoBot ?? !1) {
+  let gas = r === !0 || !!r?.gas,
+    lava = !!r?.lava;
+  if (!lava && be(e, t) || !gas && ge(e, t) || xe(e, t) !== null || e.avisos?.some(e => e.obstaculo.tipo !== `cerco` && (prPuntoEnForma(e.obstaculo.forma, t, S.bodyRadius) || e.obstaculo.golpe !== void 0 && prGolpeAlcanza(e.obstaculo, t))) || e.avisos && e.obstaculos.some(e => e.tipo === `geiser` && prPuntoEnForma(e.forma, t, S.bodyRadius))) return !0;
+  let i = r?.cinta ? null : pe(e, t);
   if (i && !da(e, i, t, n)) return !0;
-  if (r) return !1;
+  if (gas) return !1;
   let a = la(e);
   return a !== null && ge(a, t)
 }
@@ -2432,7 +2438,11 @@ function Sa(e, t, n, r) {
   let a = r.radio ?? S.bodyRadius,
     o = Math.max(L.pruebaMinima, r.mira),
     s = r.rival ?? null,
-    c = r.gasInofensivo ?? !1,
+    c = {
+      gas: !!r.gasInofensivo,
+      lava: !!r.lavaInofensiva,
+      cinta: !!r.cintaInofensiva
+    },
     l = R(e, t, s, c),
     u = va(e, t, a),
     d = n => {
@@ -2452,7 +2462,7 @@ function Sa(e, t, n, r) {
         },
         _ = u || !va(e, f, a);
       return {
-        sirve: h && _ && (l || !R(e, f, s, c) && !R(e, g, s, c) && !ma(e, t, f, s)),
+        sirve: h && _ && (l || !R(e, f, s, c) && !R(e, g, s, c) && (c.cinta || !ma(e, t, f, s))),
         llega: f
       }
     };
@@ -2625,6 +2635,8 @@ var La = class {
   ladoLinea = 1;
   rival = null;
   gasInofensivo = !1;
+  lavaInofensiva = !1;
+  cintaInofensiva = !1;
   verRival(e) {
     this.rival = e
   }
@@ -2646,9 +2658,15 @@ var La = class {
         lado: i,
         previo: o,
         rival: this.rival,
-        sobreHoyos: Ve(a, e.key) || !!(a.volantesSobreHoyos && e.objetos?.lleva?.(`botas`)),
+        sobreHoyos: (e.porArriba ?? Ve(a, e.key)) || !!(a.volantesSobreHoyos && e.objetos?.lleva?.(`botas`)),
         ...this.gasInofensivo ? {
           gasInofensivo: !0
+        } : {},
+        ...this.lavaInofensiva ? {
+          lavaInofensiva: !0
+        } : {},
+        ...this.cintaInofensiva ? {
+          cintaInofensiva: !0
         } : {}
       }),
       l = a.superficie === `hielo` && prResbala(e) ? Ba(e.speed) : L.mantener;
@@ -2895,7 +2913,10 @@ var Ka = {
   nieblaMargen: 40,
   flanco: 1,
   gasBusca: 240,
-  gasCentro: .45
+  gasCentro: .45,
+  // The cloud is only a refuge while the rival is this close to its edge (it gets poisoned if it follows)
+  gasRival: 70,
+  histeresis: 30
 };
 
 function qa(e, t) {
@@ -2947,11 +2968,15 @@ function Xa(e) {
   return e.tipo === `lava` && e.efecto === `veneno` && e.forma.forma === `circulo`
 }
 
-function Za(e, t, n) {
+function prLavaCirculo(e) {
+  return e.tipo === `lava` && (e.efecto ?? `lava`) === `lava` && e.forma.forma === `circulo`
+}
+
+function Za(e, t, n, cual = Xa) {
   let r = null,
     i = 1 / 0;
   for (let a of e.obstaculos) {
-    if (!Xa(a) || a.forma.forma !== `circulo`) continue;
+    if (!cual(a) || a.forma.forma !== `circulo`) continue;
     let e = {
         x: a.forma.x,
         z: a.forma.z
@@ -2966,11 +2991,17 @@ function Za(e, t, n) {
 }
 
 function Qa(e) {
-  if (e.gas) {
-    let t = Za(e.mapa, e.yo, e.rival);
-    if (t) return C(e.yo, t.centro) > t.radio * Ka.gasCentro ? b(e.yo, t.centro) : {
-      x: 0,
-      z: 0
+  // e.estado keeps the last choice: every border has a margin so the AI does not flip direction each frame
+  let s = e.estado;
+  if (e.gas || e.lava) {
+    let t = e.gas && Za(e.mapa, e.yo, e.rival) || e.lava && Za(e.mapa, e.yo, e.rival, prLavaCirculo);
+    // Against a rival that keeps its distance the cloud is a trap (a still target): fight normally.
+    // Inside, strafe instead of standing at the centre.
+    s.refugio = !!t && C(e.rival, t.centro) <= t.radio + Ka.gasRival + (s.refugio ? Ka.histeresis : 0);
+    if (s.refugio) {
+      let d = C(e.yo, t.centro);
+      s.alCentro = d > t.radio * (s.alCentro ? Ka.gasCentro * .5 : Ka.gasCentro);
+      return s.alCentro ? b(e.yo, t.centro) : e.costado
     }
   }
   let t = e.niebla ? Dt(e.mapa) : null;
@@ -2983,10 +3014,13 @@ function Qa(e) {
     {
       nitido: a
     } = t;
-  return e.listo ? r > a ? {
+  // Fog: approach from out of sight while ready / back off while not, with a margin at the visibility edge
+  s.lejos = r > a + (s.lejos ? -Ka.histeresis / 2 : Ka.histeresis / 2);
+  s.cerca = r < a + Ka.nieblaMargen + (s.cerca ? Ka.histeresis / 2 : -Ka.histeresis / 2);
+  return e.listo ? s.lejos ? {
     x: n.x + i.x * Ka.flanco,
     z: n.z + i.z * Ka.flanco
-  } : e.quiere : r < a + Ka.nieblaMargen ? {
+  } : e.quiere : s.cerca ? {
     x: i.x * .4 - n.x,
     z: i.z * .4 - n.z
   } : i
@@ -3519,6 +3553,8 @@ var Lo = class {
   Ro = {
     tolerance: 25,
     strafeEvery: 1.4,
+    encima: 12,
+    deslizar: .7,
     lavaConEsquiva: .3
   },
   zo = class {
@@ -3546,7 +3582,17 @@ var Lo = class {
       this.ultimoVisto = null, this.terreno.reiniciar(), this.conduccion.reiniciar(), this.compromiso.reiniciar(), this.baldosa.reiniciar(), this.patrulla.reiniciar(), this.acecho.reiniciar()
     }
     mirarGas(e) {
-      this.terreno.gasInofensivo = this.perillas.prefiereGas && y(e).obstaculos.some(Xa) && !He(e.tipos)
+      this.terreno.gasInofensivo = this.perillas.prefiereGas && y(e).obstaculos.some(Xa) && !He(e.tipos);
+      this.terreno.lavaInofensiva = y(e).obstaculos.some(o => o.tipo === `lava` && (o.efecto ?? `lava`) === `lava`) && !!window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(e, `lava`);
+      // Same rule as the push itself (curvas pisarCinta): on Faro and Tierra the conveyors do not move who floats
+      this.terreno.cintaInofensiva = (y(e).id === `faro` || y(e).id === `tierra`) && window.__PR_CLIMA?.pisa?.(e) === !1;
+      prRiesgoBot = {
+        gas: this.terreno.gasInofensivo,
+        lava: this.terreno.lavaInofensiva,
+        cinta: this.terreno.cintaInofensiva
+      };
+      // Same refuge as the gas, in the lava pools, for those it does not hurt
+      this.lavaRefugio = this.perillas.prefiereGas && this.terreno.lavaInofensiva
     }
     visto(e) {
       this.ultimoVisto = e, this.patrulla.reiniciar()
@@ -3567,21 +3613,29 @@ var Lo = class {
       this.caminar(e, t, n, r) && Eo(t)
     }
     rodear(e, t, n, r, i, a) {
+      // Its side's Wish star is pending and it is hurt: go stand on it
+      let deseo = t.isLocked ? null : window.__PR_ESTRELLA_DESEO?.(t);
+      if (deseo) return this.animarPaso(t, this.caminar(e, t, b(t.pos, deseo)));
       let o = y(t).superficie === `hielo` && prResbala(t),
         s = i.rango,
         c = Ro.tolerance,
         l = C(t.pos, n.pos),
         u = o ? this.compromiso.distancia(l, s, c, this.reloj) : l;
       if (u > s && this.cruzarAlOtroLado(e, a, t, n.pos)) return;
-      let d = b(t.pos, n.pos),
-        f = {
+      // On top of the rival the direction to it flips every frame (twitching back and forth): keep the last one
+      let d = l < Ro.encima && this.haciaPrevio ? this.haciaPrevio : b(t.pos, n.pos);
+      this.haciaPrevio = d;
+      let f = {
           x: -d.z * this.strafeSign,
           z: d.x * this.strafeSign
         },
         p = r.distancia <= 70 ? .15 : .4,
         m = t.isAttacking && t.isLocked && t.allowMoveWhileLocked,
+        // Approach / keep / back off with memory: once backing off it goes on until the middle of the band
+        // (and the same approaching), so it does not switch every frame while the rival moves at the band's edge
+        modo = u > s + c ? `acerca` : u < s - c ? `aleja` : this.modoDist === `aleja` && u < s ? `aleja` : this.modoDist === `acerca` && u > s ? `acerca` : `rodea`,
         h = {
-          d: u,
+          d: modo === `acerca` ? Math.max(u, s + c + 1) : modo === `aleja` ? Math.min(u, s - c - 1) : s,
           rango: s,
           tolerancia: c,
           haciaRival: d,
@@ -3600,8 +3654,9 @@ var Lo = class {
           pos: t.pos,
           rapidez: t.speed,
           freno: this.freno
-        }, n, _, v, s, this.perillas.movimiento !== `directo`) : te,
+        }, n, _, v, s, this.perillas.movimiento !== `directo`) : o || m ? te : this.salirDelBorde(t, te, f, d),
         re = this.caminar(e, t, ne, o ? H(ne) : void 0);
+      this.modoDist = modo;
       if (this.animarPaso(t, re), o) {
         let n = ne.x !== 0 || ne.z !== 0 ? ne : null;
         this.conduccion.medir(this.reloj, e, t.patinada.vel, re ? t.patinada.pedido : null, n, {
@@ -3612,9 +3667,21 @@ var Lo = class {
         })
       }
     }
+    // Once it has to slide out of an edge or corner it keeps that way for a moment; otherwise backing off pulls it
+    // straight back into the corner the next frame and it twitches there
+    salirDelBorde(t, v, lado, hacia) {
+      let mapa = y(t);
+      if (this.deslizaHasta > this.reloj && this.deslizaDir) {
+        let r = prContraBorde(mapa, t.pos, this.deslizaDir, lado, hacia);
+        if (!r.desliza) return r.dir;
+      }
+      let r = prContraBorde(mapa, t.pos, v, lado, hacia);
+      return r.desliza && (this.deslizaDir = r.dir, this.deslizaHasta = this.reloj + Ro.deslizar), r.dir
+    }
     cruzarAlOtroLado(e, t, n, r) {
       if (this.nido.cruzar(e, t, n, r)) return this.animarPaso(n, !0), !0;
-      let i = To(y(n), n.pos, r);
+      // Den: the path over the platforms is only for those the lava hurts
+      let i = this.terreno.lavaInofensiva ? null : To(y(n), n.pos, r);
       if (!i) return !1;
       let a = b(n.pos, i);
       return this.animarPaso(n, n.move(a.x, a.z, e)), !0
@@ -3642,7 +3709,11 @@ var Lo = class {
     }
     salirDeLava(e, t, n, r) {
       let i = y(t);
-      if (i.obstaculos.length === 0 || !R(i, t.pos, null, this.terreno.gasInofensivo) || !t.canMove || t.isJumping || r()) return !1;
+      if (i.obstaculos.length === 0 || !R(i, t.pos, null, {
+          gas: this.terreno.gasInofensivo,
+          lava: this.terreno.lavaInofensiva,
+          cinta: this.terreno.cintaInofensiva
+        }) || !t.canMove || t.isJumping || r()) return !1;
       let a = wa(i, t.pos);
       if (!a) return !1;
       let o = b(t.pos, a);
@@ -3655,7 +3726,7 @@ var Lo = class {
     }
     rumboDelMapa(e, t, n, r) {
       let i = this.perillas.usaNiebla && !e.reveladoEnNiebla;
-      if (!this.terreno.gasInofensivo && !i) return n;
+      if (!this.terreno.gasInofensivo && !this.lavaRefugio && !i) return n;
       let a = i && e.moves.some(t => e.canCast(t) && N(t.id)?.bot !== void 0);
       return Qa({
         mapa: y(e),
@@ -3664,14 +3735,64 @@ var Lo = class {
         quiere: n,
         costado: r,
         gas: this.terreno.gasInofensivo,
+        lava: this.lavaRefugio,
         niebla: i,
-        listo: a
+        listo: a,
+        estado: this.estadoMapa ??= {}
       })
     }
     puntoDeLinea(e, t, n, r) {
       return this.terreno.puntoDeLinea(e, t, this.reloj, this.perillas.buscaLineaTras, () => r ? Ra(r, n) : e.moves.some(t => e.canCast(t) && Ra(t, n)))
     }
   };
+
+// Against the map edge the push into it does nothing (the AI looked stuck, twitching in place): keep only the part
+// along the edge, and if almost nothing is left, slide along it to the side that leaves the rival behind.
+// Returns {dir, desliza} (desliza: it had to pick a slide, the caller keeps it a moment to get out of corners).
+function prContraBorde(m, p, v, lado, hacia) {
+  let g = S.bodyRadius + 8,
+    libre = w => ({
+      x: p.x > m.halfWidth - g && w.x > 0 || p.x < -m.halfWidth + g && w.x < 0 ? 0 : w.x,
+      z: p.z > m.depth - g && w.z > 0 || p.z < g && w.z < 0 ? 0 : w.z
+    }),
+    a = libre(v),
+    largo = Math.hypot(v.x, v.z);
+  if (a.x === v.x && a.z === v.z || largo === 0) return {
+    dir: v,
+    desliza: !1
+  };
+  if (Math.hypot(a.x, a.z) >= .35 * largo) return {
+    dir: a,
+    desliza: !1
+  };
+  let mejor = null,
+    puntaje = -1 / 0;
+  for (let s of [1, -1]) {
+    let c = libre({
+        x: lado.x * s,
+        z: lado.z * s
+      }),
+      n = Math.hypot(c.x, c.z);
+    if (n < .35) continue;
+    let q = -(c.x * hacia.x + c.z * hacia.z) / n + (s === 1 ? .01 : 0);
+    q > puntaje && (puntaje = q, mejor = c)
+  }
+  // Corner with both sides closed: straight away from the rival along whichever axis is free
+  mejor ??= libre({
+    x: -hacia.x,
+    z: 0
+  }).x !== 0 ? {
+    x: -Math.sign(hacia.x),
+    z: 0
+  } : {
+    x: 0,
+    z: -Math.sign(hacia.z) || 1
+  };
+  return {
+    dir: mejor,
+    desliza: !0
+  }
+}
 
 function Bo(e, t, n, r) {
   if (!(r > 0)) return t;
@@ -3696,9 +3817,22 @@ function prVelPrevista(n) {
   } : v
 }
 
+// The lead never moves the aim more than half the distance to the rival: walking around the AI up close used to
+// send the shot to the other side of it (a point the rival could never reach in time)
+function prAnticipoAcotado(origen, blanco, punto) {
+  let dx = punto.x - blanco.x,
+    dz = punto.z - blanco.z,
+    off = Math.hypot(dx, dz),
+    tope = Math.max(16, .5 * Math.hypot(blanco.x - origen.x, blanco.z - origen.z));
+  return off <= tope ? punto : {
+    x: blanco.x + dx * tope / off,
+    z: blanco.z + dz * tope / off
+  }
+}
+
 function Vo(e, t, n, r, i) {
   let a = N(r.id)?.bot?.lead?.(r, i) ?? 0;
-  if (a > 0 || !r.velocidad || !Be(r.id, `proyectil`)) return Bo(t.pos, n.pos, n.vel, a);
+  if (a > 0 || !r.velocidad || !Be(r.id, `proyectil`)) return prAnticipoAcotado(t.pos, n.pos, Bo(t.pos, n.pos, prVelPrevista(n), Math.min(a, PR_ANTICIPO_MAX)));
   let c = he(r),
     w = Number.isFinite(c) && c >= 0 ? c : Ln,
     v = prVelPrevista(n),
@@ -3711,10 +3845,10 @@ function Vo(e, t, n, r, i) {
   let p = ze(t.pos, o, v, r.velocidad),
     vuelo = Math.hypot(p.x - o.x, p.z - o.z) / rap,
     total = Math.min(w + vuelo, PR_ANTICIPO_MAX);
-  return Ee(e, {
+  return Ee(e, prAnticipoAcotado(t.pos, n.pos, {
     x: n.x + v.x * total,
     z: n.z + v.z * total
-  })
+  }))
 }
 
 function Ho(e, t) {
@@ -4352,7 +4486,7 @@ var ls = class {
         if (n === void 0) return [t];
         let r = this.jugadores.filter(e => e.def.ladoId === n).flatMap(e => e.def.actores);
         return r.length ? r : [t]
-      }, e.sufreNiebla = e => this.jugadores.some(t => t.def.local && t.def.actores.includes(e)), e.reloj = () => this.reloj, e.azar = this.azar, kt();
+      }, e.sufreNiebla = e => this.jugadores.some(t => t.def.local && t.def.actores.includes(e)), e.esBot = e => this.jugadores.some(t => !t.def.local && !!t.bot && t.def.actores.includes(e)), e.reloj = () => this.reloj, e.azar = this.azar, kt();
       // Everyone, also those who enter with nothing: if a berry is stolen mid-fight, they must be able to eat it
       let i = n.flatMap(e => e.actores);
       i.length > 0 && At(e).add(new ls(e, i, () => this.terminada));
@@ -4368,7 +4502,8 @@ var ls = class {
       if (!t) return Gn(0, this.mapa);
       let n = this.jugadores.filter(e => e.def.ladoId === t.def.ladoId),
         base = Gn(t.def.ladoId, this.mapa, n.indexOf(t), n.length),
-        lejos = t.def.local ? 0 : t.bot?.alejaSalida ?? 0;
+        // Training with AI «none» (ponerQuieto): no AI rule at all, it always throws to its usual point
+        lejos = t.def.local || this.quietos?.has(e) ? 0 : t.bot?.alejaSalida ?? 0;
       if (!(lejos > 0)) return base;
       // CPU: it throws to its usual point (the middle of its launch zone) unless a rival is standing near it.
       // Then it picks, among several random points of its own zone, the one farthest from the rivals, so nobody
@@ -4580,7 +4715,7 @@ var ls = class {
       }
     }
     soltar() {
-      window.__PR_RELOJ_MAPA = void 0, this.arena.splice(0), this.conDeriva && (this.reglas.mapa = this.mapa), this.reglas.ladoDe && (this.reglas.ladoDe = void 0), this.reglas.sufreNiebla && (this.reglas.sufreNiebla = void 0), this.reglas.reloj && (this.reglas.reloj = void 0), this.reglas.azar === this.azar && (this.reglas.azar = void 0)
+      window.__PR_RELOJ_MAPA = void 0, this.arena.splice(0), this.conDeriva && (this.reglas.mapa = this.mapa), this.reglas.ladoDe && (this.reglas.ladoDe = void 0), this.reglas.sufreNiebla && (this.reglas.sufreNiebla = void 0), this.reglas.esBot && (this.reglas.esBot = void 0), this.reglas.reloj && (this.reglas.reloj = void 0), this.reglas.azar === this.azar && (this.reglas.azar = void 0)
     }
     marcarCombate() {
       for (let e of this.jugadores) {
@@ -6082,7 +6217,7 @@ var bdSonidosMudos = {
     "sonic-boom": "sonic-boom",
     "glare": "glare",
     "sing": "sing",
-    "alluring-voice": "sing",
+    "alluring-voice": "alluring-voice",
     "scale-shot": "icicle-spear",
     "gyro-ball": "brutal-swing",
     "lovely-kiss": "lovely-kiss",
@@ -7365,7 +7500,7 @@ var fl = class {
     t ? this.pasivos.add(e) : this.pasivos.delete(e)
   }
   ponerQuieto(e) {
-    this.quietos.add(e), this.pasivos.add(e)
+    this.quietos.add(e), this.pasivos.add(e), (this.reglas.quietos ??= new Set).add(e)
   }
   update(e, t) {
     this.reglas.update(e, t)

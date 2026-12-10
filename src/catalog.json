@@ -1426,6 +1426,11 @@
      "cuando": "Es un último recurso: utilízalo con poca vida y varios rivales cerca."
     },
     {
+     "id": "misty-explosion",
+     "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan. Con Campo de Niebla hace un 50% más de daño. Después quedas debilitado.",
+     "cuando": "Es un último recurso: mejor con Campo de Niebla y el rival encima."
+    },
+    {
      "id": "brutal-swing",
     "que": "Pegas alrededor con un radio de 50.",
     "cuando": "Utilízalo si el rival se te viene encima o intenta escapar."
@@ -1833,8 +1838,8 @@
     },
     {
      "id": "mist",
-     "que": "Cubres el campo de niebla durante 60 s: a distancia, los Pokémon quedan ocultos y nadie puede recibir estados negativos ni cambios de estadísticas.",
-     "cuando": "Utilízalo contra rivales que dan estados negativos o cambian estadísticas, o si quieres esconderte."
+     "que": "Cubres el campo de niebla durante 60 s: a distancia, los Pokémon quedan ocultos y quien está en el suelo no recibe estados negativos y recibe la mitad de daño de movimientos de tipo Dragón.",
+     "cuando": "Utilízalo contra rivales que dan estados negativos o usan movimientos de tipo Dragón, o si quieres esconderte."
     },
     {
      "id": "endure",
@@ -1844,7 +1849,7 @@
     {
      "id": "wish",
      "que": "Pides un deseo donde estás: te quedas quieto 0,45 s (si te golpean, se corta) y a los 2 s cae una estrella que cura al aliado más cercano dentro de un radio de 30 el 50% de tu vida máxima.",
-     "cuando": "Utilízalo y quédate en el círculo, o déjaselo a un compañero que vaya a estar ahí."
+     "cuando": "Quédate en el círculo o vuelve por la estrella: dura 5 s en el suelo."
     },
     {
      "id": "leaf-storm",

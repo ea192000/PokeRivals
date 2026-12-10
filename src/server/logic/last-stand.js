@@ -311,16 +311,16 @@
               "pasiva": "drizzle"
             },
             {
-              "especie": "slowking",
+              "especie": "slowking-galar",
               "nivel": 100,
               "movimientos": [
-                "surf",
-                "psychic",
-                "thunder-wave",
-                "yawn"
+                "hydro-pump",
+                "sludge-bomb",
+                "yawn",
+                "slack-off"
               ],
-              "equipable": 60,
-              "baya": 7,
+              "equipable": 57,
+              "baya": 11,
               "pasiva": "regenerator"
             },
             {
@@ -355,7 +355,7 @@
               "movimientos": [
                 "surf",
                 "shadow-ball",
-                "wish",
+                "rest",
                 "protect"
               ],
               "equipable": 43,
@@ -447,16 +447,16 @@
               "pasiva": "sturdy"
             },
             {
-              "especie": "poliwhirl",
+              "especie": "wugtrio",
               "nivel": 100,
               "movimientos": [
-                "waterfall",
-                "earthquake",
-                "double-edge",
+                "liquidation",
+                "dig",
+                "take-down",
                 "rain-dance"
               ],
               "baya": 6,
-              "pasiva": "damp"
+              "pasiva": "tangling-hair"
             },
             {
               "especie": "wartortle",
@@ -468,7 +468,7 @@
                 "substitute"
               ],
               "baya": 7,
-              "pasiva": "torrent"
+              "pasiva": "rain-dish"
             }
           ]
         }
@@ -499,17 +499,17 @@
               "pasiva": "motor-drive"
             },
             {
-              "especie": "electrode-hisui",
+              "especie": "sandy-shocks",
               "nivel": 100,
               "movimientos": [
                 "thunderbolt",
-                "leaf-storm",
-                "double-edge",
-                "reflect"
+                "earth-power",
+                "power-gem",
+                "electric-terrain"
               ],
-              "equipable": 54,
-              "baya": 162,
-              "pasiva": "aftermath"
+              "equipable": 53,
+              "baya": 8,
+              "pasiva": "quark-drive"
             },
             {
               "especie": "jolteon",
@@ -603,16 +603,16 @@
               "pasiva": "leaf-guard"
             },
             {
-              "especie": "victreebel",
+              "especie": "toedscruel",
               "nivel": 100,
               "movimientos": [
-                "power-whip",
-                "poison-jab",
-                "sucker-punch",
-                "swords-dance"
+                "giga-drain",
+                "earth-power",
+                "hex",
+                "toxic-spikes"
               ],
               "baya": 8,
-              "pasiva": "chlorophyll"
+              "pasiva": "mycelium-might"
             }
           ]
         },
@@ -629,7 +629,7 @@
                 "moonblast",
                 "focus-blast",
                 "thunder-wave",
-                "wish"
+                "moonlight"
               ],
               "baya": 10,
               "pasiva": "magic-guard"
@@ -674,17 +674,17 @@
           "personalidad": "defensivo",
           "equipo": [
             {
-              "especie": "bellossom",
+              "especie": "victreebel",
               "nivel": 100,
               "movimientos": [
-                "energy-ball",
-                "moonblast",
+                "solar-beam",
                 "sludge-bomb",
-                "protect"
+                "sucker-punch",
+                "sunny-day"
               ],
-              "equipable": 54,
+              "equipable": 131,
               "baya": 4,
-              "pasiva": "healer"
+              "pasiva": "chlorophyll"
             },
             {
               "especie": "leafeon",
@@ -791,16 +791,16 @@
               "pasiva": "poison-point"
             },
             {
-              "especie": "nidorino",
+              "especie": "tauros",
               "nivel": 100,
               "movimientos": [
-                "sludge-bomb",
-                "sucker-punch",
-                "iron-tail",
-                "substitute"
+                "raging-bull",
+                "earthquake",
+                "rock-slide",
+                "work-up"
               ],
-              "baya": 13,
-              "pasiva": "rivalry"
+              "baya": 9,
+              "pasiva": "intimidate"
             }
           ]
         },
@@ -823,16 +823,16 @@
               "pasiva": "inner-focus"
             },
             {
-              "especie": "kadabra",
+              "especie": "rapidash-galar",
               "nivel": 100,
               "movimientos": [
-                "psyshock",
-                "energy-ball",
-                "shadow-ball",
-                "calm-mind"
+                "zen-headbutt",
+                "play-rough",
+                "high-horsepower",
+                "morning-sun"
               ],
               "baya": 16,
-              "pasiva": "synchronize"
+              "pasiva": "pastel-veil"
             },
             {
               "especie": "mr-mime",
@@ -888,17 +888,17 @@
               "pasiva": "poison-touch"
             },
             {
-              "especie": "slowbro-galar",
+              "especie": "perrserker",
               "nivel": 100,
               "movimientos": [
-                "sludge-bomb",
-                "psychic",
-                "ice-beam",
+                "iron-head",
+                "close-combat",
+                "play-rough",
                 "protect"
               ],
-              "equipable": 60,
-              "baya": 16,
-              "pasiva": "quick-draw"
+              "equipable": 66,
+              "baya": 9,
+              "pasiva": "tough-claws"
             },
             {
               "especie": "venomoth",
@@ -914,17 +914,17 @@
               "pasiva": "shield-dust"
             },
             {
-              "especie": "weezing-galar",
+              "especie": "weezing",
               "nivel": 100,
               "movimientos": [
-                "play-rough",
-                "double-edge",
+                "sludge-bomb",
+                "shadow-ball",
                 "fire-blast",
-                "substitute"
+                "pain-split"
               ],
-              "equipable": 70,
+              "equipable": 43,
               "baya": 13,
-              "pasiva": "misty-surge"
+              "pasiva": "levitate"
             },
             {
               "especie": "beedrill",
@@ -979,16 +979,16 @@
               "pasiva": "cloud-nine"
             },
             {
-              "especie": "machoke",
+              "especie": "haunter",
               "nivel": 100,
               "movimientos": [
-                "superpower",
-                "double-edge",
-                "earthquake",
-                "bulk-up"
+                "hex",
+                "sludge-bomb",
+                "dream-eater",
+                "hypnosis"
               ],
-              "baya": 12,
-              "pasiva": "no-guard"
+              "baya": 13,
+              "pasiva": "levitate"
             }
           ]
         },
@@ -1073,42 +1073,43 @@
               "pasiva": "forewarn"
             },
             {
-              "especie": "mr-mime-galar",
+              "especie": "mr-rime",
               "nivel": 100,
               "movimientos": [
-                "blizzard",
                 "psychic",
-                "energy-ball",
-                "reflect"
+                "blizzard",
+                "thunderbolt",
+                "slack-off"
               ],
               "equipable": 42,
               "baya": 15,
-              "pasiva": "vital-spirit"
+              "pasiva": "screen-cleaner"
             },
             {
-              "especie": "rapidash-galar",
+              "especie": "scream-tail",
               "nivel": 100,
               "movimientos": [
-                "zen-headbutt",
                 "play-rough",
-                "swords-dance"
+                "zen-headbutt",
+                "sing",
+                "rest"
               ],
-              "equipable": 41,
+              "equipable": 43,
               "baya": 10,
-              "pasiva": "anticipation"
+              "pasiva": "quark-drive"
             },
             {
-              "especie": "slowking-galar",
+              "especie": "articuno-galar",
               "nivel": 100,
               "movimientos": [
-                "sludge-bomb",
-                "psybeam",
-                "fire-blast",
-                "thunder-wave"
+                "psychic",
+                "hurricane",
+                "fly",
+                "recover"
               ],
-              "equipable": 57,
-              "baya": 11,
-              "pasiva": "curious-medicine"
+              "equipable": 60,
+              "baya": 18,
+              "pasiva": "competitive"
             },
             {
               "especie": "alakazam",
@@ -1151,16 +1152,17 @@
               "pasiva": "intimidate"
             },
             {
-              "especie": "farfetchd",
+              "especie": "sirfetchd",
               "nivel": 100,
               "movimientos": [
-                "double-edge",
+                "meteor-assault",
+                "leaf-blade",
                 "brave-bird",
-                "close-combat",
-                "swords-dance"
+                "rest"
               ],
-              "baya": 162,
-              "pasiva": "defiant"
+              "equipable": 120,
+              "baya": 12,
+              "pasiva": "scrappy"
             },
             {
               "especie": "ninetales",
@@ -1339,28 +1341,28 @@
               "pasiva": "intimidate"
             },
             {
-              "especie": "persian",
+              "especie": "persian-alola",
               "nivel": 100,
               "movimientos": [
-                "knock-off",
-                "play-rough",
+                "dark-pulse",
                 "thunderbolt",
-                "agility"
+                "power-gem",
+                "nasty-plot"
               ],
               "baya": 9,
-              "pasiva": "unnerve"
+              "pasiva": "fur-coat"
             },
             {
-              "especie": "weezing",
+              "especie": "weezing-galar",
               "nivel": 100,
               "movimientos": [
                 "sludge-bomb",
-                "shadow-ball",
-                "fire-blast",
+                "dazzling-gleam",
+                "flamethrower",
                 "will-o-wisp"
               ],
               "baya": 13,
-              "pasiva": "stench"
+              "pasiva": "misty-surge"
             }
           ]
         },
@@ -1383,16 +1385,16 @@
               "pasiva": "sniper"
             },
             {
-              "especie": "raticate",
+              "especie": "raticate-alola",
               "nivel": 100,
               "movimientos": [
-                "body-slam",
-                "wild-charge",
-                "sucker-punch",
-                "swords-dance"
+                "hyper-fang",
+                "crunch",
+                "super-fang",
+                "sucker-punch"
               ],
-              "baya": 1,
-              "pasiva": "guts"
+              "baya": 23,
+              "pasiva": "hustle"
             },
             {
               "especie": "rhydon",
@@ -1461,17 +1463,17 @@
               "pasiva": "sand-force"
             },
             {
-              "especie": "persian-alola",
+              "especie": "nidoqueen",
               "nivel": 100,
               "movimientos": [
-                "dark-pulse",
-                "thunderbolt",
-                "double-edge",
-                "thunder-wave"
+                "earth-power",
+                "sludge-bomb",
+                "flamethrower",
+                "sandstorm"
               ],
-              "equipable": 65,
+              "equipable": 44,
               "baya": 9,
-              "pasiva": "fur-coat"
+              "pasiva": "sheer-force"
             },
             {
               "especie": "tauros-paldea-combat",
@@ -1660,30 +1662,30 @@
               "pasiva": "steadfast"
             },
             {
-              "especie": "poliwrath",
+              "especie": "zapdos-galar",
               "nivel": 100,
               "movimientos": [
-                "waterfall",
+                "brave-bird",
                 "close-combat",
-                "poison-jab",
-                "substitute"
+                "u-turn",
+                "rest"
               ],
-              "equipable": 52,
-              "baya": 6,
-              "pasiva": "water-absorb"
+              "equipable": 59,
+              "baya": 13,
+              "pasiva": "defiant"
             },
             {
-              "especie": "mewtwo",
+              "especie": "annihilape",
               "nivel": 100,
               "movimientos": [
-                "aura-sphere",
-                "brick-break",
-                "bulk-up",
-                "psystrike"
+                "focus-punch",
+                "outrage",
+                "phantom-force",
+                "circle-throw"
               ],
-              "equipable": 116,
-              "baya": 16,
-              "pasiva": "pressure"
+              "equipable": 68,
+              "baya": 12,
+              "pasiva": "inner-focus"
             }
           ]
         }
@@ -1701,30 +1703,30 @@
           "personalidad": "agresivo",
           "equipo": [
             {
-              "especie": "annihilape",
+              "especie": "mewtwo",
               "nivel": 100,
               "movimientos": [
-                "close-combat",
-                "phantom-force",
-                "earthquake",
-                "bulk-up"
+                "shadow-ball",
+                "psystrike",
+                "focus-blast",
+                "rest"
               ],
-              "equipable": 56,
-              "baya": 12,
-              "pasiva": "defiant"
+              "equipable": 117,
+              "baya": 16,
+              "pasiva": "pressure"
             },
             {
-              "especie": "golbat",
+              "especie": "moltres-galar",
               "nivel": 100,
               "movimientos": [
-                "sludge-bomb",
-                "brave-bird",
-                "double-edge",
-                "agility"
+                "hurricane",
+                "dark-pulse",
+                "hex",
+                "rest"
               ],
-              "equipable": 40,
+              "equipable": 65,
               "baya": 6,
-              "pasiva": "inner-focus"
+              "pasiva": "berserk"
             },
             {
               "especie": "lickilicky",
@@ -1862,13 +1864,13 @@
               "especie": "charizard",
               "nivel": 100,
               "movimientos": [
-                "flare-blitz",
-                "dragon-tail",
-                "double-edge",
-                "swords-dance"
+                "fire-blast",
+                "air-slash",
+                "dragon-pulse",
+                "reflect"
               ],
-              "equipable": 104,
-              "baya": 11,
+              "equipable": 105,
+              "baya": 5,
               "pasiva": "blaze"
             }
           ]
@@ -1955,13 +1957,13 @@
               "especie": "charizard",
               "nivel": 100,
               "movimientos": [
-                "fire-blast",
-                "air-slash",
-                "dragon-pulse",
-                "reflect"
+                "flare-blitz",
+                "dragon-tail",
+                "double-edge",
+                "swords-dance"
               ],
-              "equipable": 105,
-              "baya": 5,
+              "equipable": 104,
+              "baya": 11,
               "pasiva": "blaze"
             }
           ]

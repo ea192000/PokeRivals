@@ -1784,7 +1784,30 @@ var $ = 1 / 60,
       return (this.enTactil() ? this.tactil : this.enMando() ? this.mando : this.teclado)?.cursor() ?? this.cursorWorld()
     }
     punteriaViva(e) {
-      return this.historia ? this.historia.aimOf(this.combate?.actoresDe(`local`).some(t => t === e || re(t) === e) ?? !1) : this.liveAim && e === this.actorLocal() ? this.cursorDelMando() : void 0
+      let r = this.historia ? this.historia.aimOf(this.combate?.actoresDe(`local`).some(t => t === e || re(t) === e) ?? !1) : this.liveAim && e === this.actorLocal() ? this.cursorDelMando() : void 0;
+      return r ?? this.miraDelBot(e)
+    }
+    // The AI has no live aim: during wind-ups and channels (Focus Punch, beams, flames) it kept turning to the point
+    // picked at cast time, often behind it once the rival walked past. It follows the closest rival instead.
+    // Only CPU players (esBot): a remote human in a network battle keeps the aim it sends.
+    miraDelBot(e) {
+      let c = this.ctx;
+      if (!e || !c?.ladoDe || !c.esBot?.(e)) return;
+      let lado = c.ladoDe(e),
+        mejor, dmin = 1 / 0;
+      for (let a of c.actors ?? []) {
+        if (a === e || !a.isAlive || a.isRetired || c.ladoDe(a) === lado) continue;
+        // Behind a Substitute (or hidden) the real body is not a target: aim at the doll instead
+        let s = a.__senuelo,
+          b = s?.isAlive && !s.isRetired ? s : a.isInvisible ? null : a;
+        if (!b) continue;
+        let d = Math.hypot(b.x - e.x, b.z - e.z);
+        d < dmin && (dmin = d, mejor = b)
+      }
+      return mejor ? {
+        x: mejor.x,
+        z: mejor.z
+      } : void 0
     }
     avisarFinDeHistoria(e, t) {
       let n = t.fin(e, void 0, this.red?.yo, this.red?.aliadoId);

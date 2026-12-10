@@ -538,33 +538,17 @@
           "tipo": "muro",
           "forma": {
             "forma": "circulo",
-            "x": -40,
-            "z": 290,
+            "x": -134,
+            "z": 240,
             "radio": 11
           }
         }, {
           "tipo": "muro",
           "forma": {
             "forma": "circulo",
-            "x": 40,
-            "z": 190,
+            "x": 134,
+            "z": 240,
             "radio": 11
-          }
-        }, {
-          "tipo": "muro",
-          "forma": {
-            "forma": "circulo",
-            "x": -210,
-            "z": 430,
-            "radio": 22
-          }
-        }, {
-          "tipo": "muro",
-          "forma": {
-            "forma": "circulo",
-            "x": 210,
-            "z": 50,
-            "radio": 22
           }
         }]
       },

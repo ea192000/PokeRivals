@@ -1,9 +1,13 @@
 import { t as texturas } from "/js/game/textures.js";
 
 // The Self-Destruct drawing, without damage. Used by the attack and Explosion.
-export function dibujarEstallido(ctx, actor, radio) {
+// paleta (optional): { destello, chispas: [a, b], humo: [a, b], rocas: false } (Misty Explosion: pink, no debris)
+export function dibujarEstallido(ctx, actor, radio, paleta) {
   var fx = ctx && ctx.fx;
   if (!fx || !actor) return;
+  var pal = paleta || {};
+  var chispas = pal.chispas || [16737843, 16762931];
+  var humo = pal.humo || [5263440, 7368816];
   var p = actor.bodyScreenPoint || actor.feetScreenPoint;
   var s = actor.depthScale || 1;
   var tam = (radio || 115) / 110;
@@ -14,7 +18,7 @@ export function dibujarEstallido(ctx, actor, radio) {
   fx.particles.spawn({
     texture: tex.glow, x: p.x, y: p.y, vx: 0, vy: 0, life: 0.22,
     scaleFrom: 1.6 * tam * s, scaleTo: 2.6 * tam * s, alphaFrom: 1, alphaTo: 0,
-    tint: 16777181, blend: "add", depthScale: 1,
+    tint: pal.destello || 16777181, blend: "add", depthScale: 1,
   });
   for (i = 0; i < 26; i++) {
     a = Math.random() * Math.PI * 2;
@@ -23,7 +27,7 @@ export function dibujarEstallido(ctx, actor, radio) {
       texture: tex.glow, x: p.x, y: p.y,
       vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.55 - 40, drag: 2.2,
       life: 0.35 + Math.random() * 0.3, scaleFrom: (0.5 + Math.random() * 0.4) * s, scaleTo: 0.1 * s,
-      alphaFrom: 0.95, alphaTo: 0, tint: Math.random() < 0.5 ? 16737843 : 16762931, blend: "add", depthScale: 1,
+      alphaFrom: 0.95, alphaTo: 0, tint: Math.random() < 0.5 ? chispas[0] : chispas[1], blend: "add", depthScale: 1,
     });
   }
   for (i = 0; i < 14; i++) {
@@ -33,9 +37,10 @@ export function dibujarEstallido(ctx, actor, radio) {
       texture: tex.puff, x: p.x, y: p.y,
       vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.5 - 30, drag: 1.4,
       life: 0.9 + Math.random() * 0.6, scaleFrom: 0.35 * s, scaleTo: (0.8 + Math.random() * 0.4) * tam * s,
-      alphaFrom: 0.7, alphaTo: 0, tint: Math.random() < 0.5 ? 5263440 : 7368816, blend: "normal", depthScale: 1,
+      alphaFrom: 0.7, alphaTo: 0, tint: Math.random() < 0.5 ? humo[0] : humo[1], blend: "normal", depthScale: 1,
     });
   }
+  if (pal.rocas === false) return;
   for (i = 0; i < 10; i++) {
     a = Math.random() * Math.PI * 2;
     v = (180 + Math.random() * 200) * tam;

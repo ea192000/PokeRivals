@@ -834,8 +834,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Nebulogénesis",
    "en": "Misty Surge",
    "que": {
-    "es": "Al entrar, se levanta niebla durante 60 s: a distancia, los Pokémon quedan ocultos y nadie puede recibir estados negativos ni cambios de estadísticas.",
-    "en": "On entry, mist rises for 60 s: at a distance, Pokémon are hidden and no one can get negative statuses or stat changes."
+    "es": "Al entrar, se levanta niebla durante 60 s: a distancia, los Pokémon quedan ocultos y quien está en el suelo no recibe estados negativos y recibe la mitad de daño de movimientos de tipo Dragón.",
+    "en": "On entry, mist rises for 60 s: at a distance, Pokémon are hidden and whoever is on the ground can't get negative statuses and takes half damage from Dragon-type moves."
    },
    "cuando": {
     "es": "Elígela si prefieres combatir de cerca o quieres esconderte del rival.",

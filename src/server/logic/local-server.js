@@ -1313,10 +1313,11 @@
     if (dex === LAB.ditto) return movsDitto();
     var tabla = NIVELMIN[String(dex)] || {};
     // Never Explosion / Self-Destruct on a drawn rival: the AI throws them and loses a Pokémon.
-    if (tabla.explosion || tabla["self-destruct"]) {
+    if (tabla.explosion || tabla["self-destruct"] || tabla["misty-explosion"]) {
       tabla = Object.assign({}, tabla);
       delete tabla.explosion;
       delete tabla["self-destruct"];
+      delete tabla["misty-explosion"];
     }
     if (!Object.keys(tabla).length) return this.movimientosAlNivel(dex, key, nivel);
     var fichas = (this.manifest && this.manifest.movimientos) || {};

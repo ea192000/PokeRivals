@@ -31,65 +31,65 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     tauros: [`double-edge`, `earthquake`, `hyper-beam`, `thrash`],
     snorlax: [`body-slam`, `earthquake`, `hyper-beam`, `rest`],
     dodrio: [`drill-peck`, `tri-attack`, `hyper-beam`, `fly`],
-    chansey: [`egg-bomb`, `soft-boiled`, `sing`, `tri-attack`],
-    butterfree: [`psychic`, `air-slash`, `gust`, `quiver-dance`],
+    chansey: [`egg-bomb`, `soft-boiled`, `double-slap`, `tri-attack`],
+    butterfree: [`psychic`, `air-slash`, `sleep-powder`, `quiver-dance`],
     articuno: [`blizzard`, `ice-beam`, `fly`, `mist`],
     starmie: [`surf`, `psychic`, `thunderbolt`, `recover`],
     porygon: [`tri-attack`, `thunderbolt`, `sharpen`, `recover`],
     pidgeot: [`fly`, `air-slash`, `sky-attack`, `roost`],
     zapdos: [`thunderbolt`, `drill-peck`, `thunder`, `roost`],
     vaporeon: [`surf`, `acid-armor`, `ice-beam`, `protect`],
-    gengar: [`shadow-ball`, `phantom-force`, `lick`, `shadow-claw`],
+    gengar: [`shadow-ball`, `phantom-force`, `sludge-bomb`, `shadow-claw`],
     victreebel: [`power-whip`, `leaf-blade`, `sludge-bomb`, `sucker-punch`],
-    lickitung: [`lick`, `body-slam`, `earthquake`, `hyper-beam`],
+    lickitung: [`lick`, `body-slam`, `supersonic`, `hyper-beam`],
     scyther: [`x-scissor`, `aerial-ace`, `brutal-swing`, `swords-dance`],
     kabutops: [`waterfall`, `rock-slide`, `slash`, `swords-dance`],
     farfetchd: [`air-slash`, `fly`, `leaf-blade`, `swords-dance`],
     machamp: [`close-combat`, `double-edge`, `scary-face`, `stone-edge`],
     hitmonlee: [`high-jump-kick`, `rolling-kick`, `blaze-kick`, `earthquake`],
-    alakazam: [`psychic`, `shadow-ball`, `teleport`, `calm-mind`],
-    abra: [`psychic`, `teleport`, `shadow-ball`, `iron-tail`],
-    kadabra: [`kinesis`, `psychic`, `psybeam`, `teleport`],
+    alakazam: [`psychic`, `shadow-ball`, `focus-blast`, `calm-mind`],
+    abra: [`confusion`, `teleport`, `shadow-ball`, `signal-beam`],
+    kadabra: [`kinesis`, `psychic`, `psybeam`, `recover`],
     clefable: [`moonblast`, `dazzling-gleam`, `meteor-mash`, `calm-mind`],
     rapidash: [`flare-blitz`, `flamethrower`, `iron-tail`, `flame-charge`],
     jolteon: [`thunderbolt`, `thunder`, `electro-ball`, `agility`],
     venusaur: [`leaf-storm`, `frenzy-plant`, `sleep-powder`, `leech-seed`],
     exeggutor: [`psychic`, `egg-bomb`, `sleep-powder`, `leaf-storm`],
     weezing: [`sludge-bomb`, `smokescreen`, `explosion`, `haze`],
-    tentacruel: [`scald`, `barrier`, `sludge-bomb`, `reflect-type`],
+    tentacruel: [`scald`, `barrier`, `sludge-bomb`, `toxic-spikes`],
     muk: [`sludge-bomb`, `poison-jab`, `acid-armor`, `toxic`],
-    arbok: [`poison-jab`, `sludge-bomb`, `glare`, `toxic`],
-    electrode: [`thunderbolt`, `sonic-boom`, `thunder-wave`, `explosion`],
+    arbok: [`poison-jab`, `sludge-bomb`, `glare`, `crunch`],
+    electrode: [`thunderbolt`, `discharge`, `thunder-wave`, `explosion`],
     magneton: [`thunderbolt`, `thunder-wave`, `flash-cannon`, `gyro-ball`],
     ninetales: [`flamethrower`, `fire-blast`, `will-o-wisp`, `flame-charge`],
-    haunter: [`shadow-ball`, `sludge-bomb`, `will-o-wisp`, `lick`],
+    haunter: [`shadow-ball`, `sludge-bomb`, `will-o-wisp`, `hypnosis`],
     primeape: [`brick-break`, `thrash`, `earthquake`, `taunt`],
     onix: [`earthquake`, `rock-slide`, `rock-throw`, `rock-polish`],
     rhydon: [`earthquake`, `rock-slide`, `supercell-slam`, `dig`],
-    voltorb: [`thunderbolt`, `sonic-boom`, `thunder-wave`, `self-destruct`],
+    voltorb: [`electro-ball`, `sonic-boom`, `thunder-wave`, `self-destruct`],
     "voltorb-hisui": [`energy-ball`, `volt-switch`, `stun-spore`, `self-destruct`],
-    cubone: [`bone-club`, `earthquake`, `dig`, `swords-dance`],
+    cubone: [`bone-club`, `bonemerang`, `dig`, `headbutt`],
     marowak: [`bonemerang`, `earthquake`, `dig`, `swords-dance`],
     "marowak-alola": [`shadow-bone`, `bonemerang`, `flare-blitz`, `swords-dance`],
     meowth: [`pay-day`, `thief`, `slash`, `play-rough`],
-    "meowth-alola": [`pay-day`, `thief`, `dark-pulse`, `nasty-plot`],
+    "meowth-alola": [`pay-day`, `thief`, `night-slash`, `nasty-plot`],
     "persian-alola": [`pay-day`, `dark-pulse`, `nasty-plot`, `taunt`],
-    "meowth-galar": [`pay-day`, `iron-head`, `slash`, `swords-dance`],
+    "meowth-galar": [`pay-day`, `iron-head`, `slash`, `night-slash`],
     magikarp: [`splash`, `tackle`, `flail`, `bounce`],
-    geodude: [`stone-edge`, `dig`, `rock-polish`, `self-destruct`],
+    geodude: [`rock-slide`, `dig`, `rollout`, `self-destruct`],
     graveler: [`stone-edge`, `dig`, `rock-polish`, `self-destruct`],
     golem: [`stone-edge`, `dig`, `rock-slide`, `explosion`],
-    "geodude-alola": [`thunder-punch`, `supercell-slam`, `rock-polish`, `self-destruct`],
-    "graveler-alola": [`thunder-punch`, `supercell-slam`, `rock-polish`, `self-destruct`],
+    "geodude-alola": [`thunder-punch`, `rock-slide`, `rock-polish`, `self-destruct`],
+    "graveler-alola": [`thunder-punch`, `wild-charge`, `rock-blast`, `self-destruct`],
     "golem-alola": [`thunder-punch`, `supercell-slam`, `rock-polish`, `explosion`],
     koffing: [`sludge-bomb`, `smokescreen`, `self-destruct`, `toxic`],
-    "weezing-galar": [`play-rough`, `toxic`, `flamethrower`, `smokescreen`],
+    "weezing-galar": [`misty-explosion`, `toxic`, `flamethrower`, `smokescreen`],
     jynx: [`lovely-kiss`, `ice-beam`, `psychic`, `dream-eater`],
-    smoochum: [`lovely-kiss`, `powder-snow`, `psychic`, `dream-eater`],
-    ekans: [`poison-jab`, `glare`, `toxic`, `crunch`],
+    smoochum: [`lovely-kiss`, `powder-snow`, `psychic`, `ice-punch`],
+    ekans: [`poison-jab`, `glare`, `acid`, `bite`],
     pikachu: [`volt-tackle`, `quick-attack`, `thunder-wave`, `surf`],
     raticate: [`hyper-fang`, `super-fang`, `quick-attack`, `swords-dance`],
-    "raticate-alola": [`crunch`, `super-fang`, `quick-attack`, `swords-dance`],
+    "raticate-alola": [`crunch`, `super-fang`, `quick-attack`, `sucker-punch`],
     kangaskhan: [`comet-punch`, `dizzy-punch`, `mega-kick`, `double-edge`],
     hitmontop: [`close-combat`, `high-jump-kick`, `bulk-up`, `rolling-kick`],
     exeggcute: [`energy-ball`, `barrage`, `sleep-powder`, `dream-eater`],
@@ -99,58 +99,58 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     cloyster: [`icicle-spear`, `spike-cannon`, `shell-smash`, `surf`],
     shellder: [`waterfall`, `icicle-spear`, `shell-smash`, `ice-shard`],
     omastar: [`scald`, `spike-cannon`, `rock-slide`, `ice-beam`],
-    omanyte: [`scald`, `shell-smash`, `rock-slide`, `ice-beam`],
+    omanyte: [`scald`, `ancient-power`, `withdraw`, `ice-beam`],
     slowpoke: [`waterfall`, `slack-off`, `amnesia`, `flamethrower`],
     slowbro: [`psychic`, `dive`, `slack-off`, `flamethrower`],
-    slowking: [`psychic`, `dive`, `slack-off`, `nasty-plot`],
-    "slowpoke-galar": [`future-sight`, `slack-off`, `amnesia`, `flamethrower`],
+    slowking: [`psychic`, `power-gem`, `slack-off`, `nasty-plot`],
+    "slowpoke-galar": [`psychic`, `slack-off`, `yawn`, `zen-headbutt`],
     "slowbro-galar": [`sludge-bomb`, `surf`, `calm-mind`, `slack-off`],
-    "slowking-galar": [`sludge-bomb`, `dive`, `psychic`, `slack-off`],
-    psyduck: [`scald`, `amnesia`, `rain-dance`, `ice-beam`],
+    "slowking-galar": [`sludge-bomb`, `toxic-spikes`, `psychic`, `slack-off`],
+    psyduck: [`scald`, `amnesia`, `disable`, `ice-beam`],
     golduck: [`surf`, `amnesia`, `rain-dance`, `ice-beam`],
-    mankey: [`focus-punch`, `thrash`, `bulk-up`, `ice-punch`],
+    mankey: [`cross-chop`, `thrash`, `fury-swipes`, `ice-punch`],
     vileplume: [`petal-dance`, `sleep-powder`, `sludge-bomb`, `stun-spore`],
-    bellossom: [`petal-dance`, `quiver-dance`, `sleep-powder`, `sludge-bomb`],
+    bellossom: [`petal-dance`, `quiver-dance`, `sleep-powder`, `moonblast`],
     venomoth: [`sludge-bomb`, `psybeam`, `quiver-dance`, `leech-life`],
-    kingdra: [`hydro-pump`, `smokescreen`, `dragon-dance`, `draco-meteor`],
-    horsea: [`scald`, `smokescreen`, `rain-dance`, `ice-beam`],
-    seadra: [`scald`, `smokescreen`, `rain-dance`, `ice-beam`],
+    kingdra: [`hydro-pump`, `outrage`, `dragon-dance`, `draco-meteor`],
+    horsea: [`scald`, `smokescreen`, `dragon-breath`, `bubble-beam`],
+    seadra: [`scald`, `dragon-pulse`, `rain-dance`, `ice-beam`],
     lapras: [`ice-beam`, `surf`, `sing`, `perish-song`],
     politoed: [`hydro-pump`, `perish-song`, `whirlpool`, `earth-power`],
-    moltres: [`flamethrower`, `fly`, `will-o-wisp`, `sky-attack`],
+    moltres: [`flamethrower`, `fly`, `hurricane`, `sky-attack`],
     "mr-mime": [`psychic`, `barrier`, `light-screen`, `reflect`],
-    "mime-jr": [`psychic`, `barrier`, `light-screen`, `reflect`],
+    "mime-jr": [`confusion`, `barrier`, `light-screen`, `double-slap`],
     tentacool: [`sludge-bomb`, `dive`, `barrier`, `ice-beam`],
     scizor: [`x-scissor`, `bullet-punch`, `swords-dance`, `close-combat`],
-    magnemite: [`thunderbolt`, `sonic-boom`, `thunder-wave`, `flash-cannon`],
-    zubat: [`leech-life`, `brave-bird`, `crunch`, `u-turn`],
+    magnemite: [`spark`, `sonic-boom`, `thunder-wave`, `flash-cannon`],
+    zubat: [`leech-life`, `wing-attack`, `supersonic`, `u-turn`],
     golbat: [`leech-life`, `brave-bird`, `crunch`, `u-turn`],
-    paras: [`x-scissor`, `leech-life`, `swords-dance`, `brick-break`],
+    paras: [`seed-bomb`, `leech-life`, `stun-spore`, `brick-break`],
     parasect: [`x-scissor`, `leech-life`, `swords-dance`, `brick-break`],
-    drowzee: [`dream-eater`, `teleport`, `psychic`, `hypnosis`],
-    hypno: [`dream-eater`, `teleport`, `psychic`, `hypnosis`],
+    drowzee: [`psybeam`, `headbutt`, `disable`, `hypnosis`],
+    hypno: [`dream-eater`, `future-sight`, `psychic`, `hypnosis`],
     gastly: [`shadow-ball`, `destiny-bond`, `hypnosis`, `dream-eater`],
     rhyperior: [`stone-edge`, `rock-wrecker`, `rock-polish`, `rock-blast`],
     "sandslash-alola": [`ice-punch`, `icicle-spear`, `agility`, `rock-slide`],
     clefairy: [`moonblast`, `sing`, `thunder-wave`, `meteor-mash`],
-    wigglytuff: [`tri-attack`, `sing`, `teleport`, `alluring-voice`],
+    wigglytuff: [`tri-attack`, `sing`, `hyper-voice`, `alluring-voice`],
     caterpie: [`tackle`, `string-shot`, `bug-bite`, `electroweb`],
-    metapod: [`tackle`, `string-shot`, `harden`, `bug-bite`],
+    metapod: [`tackle`, `iron-defense`, `harden`, `bug-bite`],
     weedle: [`poison-sting`, `string-shot`, `bug-bite`, `electroweb`],
     kakuna: [`poison-sting`, `string-shot`, `harden`, `bug-bite`],
     eevee: [`headbutt`, `quick-attack`, `work-up`, `last-resort`],
-    munchlax: [`mega-kick`, `double-edge`, `belly-drum`, `last-resort`],
-    mew: [`psychic`, `transform`, `aura-sphere`, `calm-mind`],
-    magmar: [`flamethrower`, `flare-blitz`, `will-o-wisp`, `smokescreen`],
+    munchlax: [`covet`, `rest`, `amnesia`, `last-resort`],
+    mew: [`psychic`, `teleport`, `aura-sphere`, `calm-mind`],
+    magmar: [`flamethrower`, `flare-blitz`, `will-o-wisp`, `thunder-punch`],
     "venusaur-mega": [`leaf-storm`, `frenzy-plant`, `sleep-powder`, `leech-seed`],
     "charizard-mega-x": [`flamethrower`, `fly`, `will-o-wisp`, `blast-burn`],
     "charizard-mega-y": [`flamethrower`, `fly`, `will-o-wisp`, `blast-burn`],
     "blastoise-mega": [`water-spout`, `surf`, `rain-dance`, `hydro-cannon`],
     "beedrill-mega": [`twineedle`, `pin-missile`, `x-scissor`, `swords-dance`],
     "pidgeot-mega": [`fly`, `air-slash`, `sky-attack`, `roost`],
-    "alakazam-mega": [`psychic`, `shadow-ball`, `teleport`, `calm-mind`],
+    "alakazam-mega": [`psychic`, `shadow-ball`, `focus-blast`, `calm-mind`],
     "slowbro-mega": [`psychic`, `dive`, `slack-off`, `flamethrower`],
-    "gengar-mega": [`shadow-ball`, `phantom-force`, `lick`, `shadow-punch`],
+    "gengar-mega": [`shadow-ball`, `phantom-force`, `sludge-bomb`, `shadow-claw`],
     "kangaskhan-mega": [`comet-punch`, `dizzy-punch`, `mega-kick`, `double-edge`],
     "pinsir-mega": [`x-scissor`, `brick-break`, `earthquake`, `aerial-ace`],
     "gyarados-mega": [`waterfall`, `dragon-dance`, `earthquake`, `dragon-tail`],
@@ -166,20 +166,20 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     charizard: [`flamethrower`, `fly`, `will-o-wisp`, `blast-burn`],
     annihilape: [`focus-punch`, `phantom-force`, `bulk-up`, `shadow-punch`],
     bulbasaur: [`razor-leaf`, `leech-seed`, `sleep-powder`, `mega-drain`],
-    ivysaur: [`energy-ball`, `sludge-bomb`, `synthesis`, `petal-dance`],
-    charmander: [`flame-charge`, `dragon-pulse`, `scary-face`, `crunch`],
+    ivysaur: [`energy-ball`, `sludge-bomb`, `synthesis`, `magical-leaf`],
+    charmander: [`flame-charge`, `dragon-breath`, `scary-face`, `crunch`],
     charmeleon: [`flare-blitz`, `dragon-dance`, `fire-blast`, `brick-break`],
-    squirtle: [`aqua-jet`, `icy-wind`, `shell-smash`, `waterfall`],
+    squirtle: [`aqua-jet`, `icy-wind`, `rapid-spin`, `waterfall`],
     wartortle: [`scald`, `ice-beam`, `aura-sphere`, `mirror-coat`],
     pidgey: [`gust`, `quick-attack`, `whirlwind`, `air-cutter`],
     pidgeotto: [`aerial-ace`, `steel-wing`, `u-turn`, `defog`],
-    rattata: [`quick-attack`, `hyper-fang`, `final-gambit`, `taunt`],
-    spearow: [`quick-attack`, `aerial-ace`, `whirlwind`, `steel-wing`],
+    rattata: [`quick-attack`, `hyper-fang`, `final-gambit`, `bite`],
+    spearow: [`quick-attack`, `aerial-ace`, `fury-attack`, `steel-wing`],
     fearow: [`drill-peck`, `sky-attack`, `agility`, `hyper-beam`],
     raichu: [`thunder-punch`, `wild-charge`, `mega-kick`, `thunderbolt`],
     sandshrew: [`dig`, `bulldoze`, `poison-sting`, `rock-tomb`],
     sandslash: [`earthquake`, `swords-dance`, `slash`, `stone-edge`],
-    "nidoran-f": [`poison-sting`, `poison-tail`, `crunch`, `body-slam`],
+    "nidoran-f": [`poison-sting`, `poison-tail`, `crunch`, `double-kick`],
     nidorina: [`poison-jab`, `earth-power`, `super-fang`, `double-edge`],
     nidoqueen: [`earthquake`, `poison-jab`, `superpower`, `ice-punch`],
     "nidoran-m": [`poison-sting`, `leer`, `peck`, `focus-energy`],
@@ -193,14 +193,14 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     diglett: [`dig`, `bulldoze`, `sucker-punch`, `rock-blast`],
     dugtrio: [`fissure`, `earthquake`, `slash`, `tri-attack`],
     growlithe: [`roar`, `flame-charge`, `will-o-wisp`, `bite`],
-    poliwag: [`mind-reader`, `icy-wind`, `muddy-water`, `amnesia`],
+    poliwag: [`mind-reader`, `icy-wind`, `muddy-water`, `hypnosis`],
     poliwhirl: [`waterfall`, `ice-punch`, `seismic-toss`, `body-slam`],
     machop: [`karate-chop`, `meditate`, `mach-punch`, `low-kick`],
     machoke: [`superpower`, `brick-break`, `earthquake`, `focus-punch`],
     bellsprout: [`acid`, `razor-leaf`, `stun-spore`, `pounce`],
     weepinbell: [`poison-jab`, `sleep-powder`, `knock-off`, `energy-ball`],
     ponyta: [`will-o-wisp`, `agility`, `bounce`, `double-edge`],
-    doduo: [`quick-attack`, `jump-kick`, `agility`, `thrash`],
+    doduo: [`quick-attack`, `jump-kick`, `agility`, `fury-attack`],
     seel: [`ice-shard`, `aqua-jet`, `headbutt`, `icy-wind`],
     dewgong: [`sheer-cold`, `ice-beam`, `aqua-tail`, `megahorn`],
     grimer: [`memento`, `lick`, `mega-drain`, `shadow-punch`],
@@ -210,7 +210,7 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     tangela: [`mega-drain`, `leech-seed`, `stun-spore`, `energy-ball`],
     goldeen: [`peck`, `supersonic`, `psybeam`, `quick-attack`],
     seaking: [`horn-drill`, `megahorn`, `waterfall`, `smart-strike`],
-    staryu: [`swift`, `harden`, `thunder-wave`, `psybeam`],
+    staryu: [`swift`, `water-pulse`, `thunder-wave`, `psybeam`],
     electabuzz: [`thunder-punch`, `thunderbolt`, `light-screen`, `thunder-wave`],
     flareon: [`flare-blitz`, `superpower`, `quick-attack`, `will-o-wisp`],
     kabuto: [`aqua-jet`, `mega-drain`, `rock-throw`, `leech-life`],
@@ -218,17 +218,17 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     dratini: [`thunder-wave`, `agility`, `dragon-pulse`, `aqua-jet`],
     dragonair: [`dragon-pulse`, `aqua-tail`, `dragon-dance`, `ice-beam`],
     crobat: [`cross-poison`, `air-slash`, `mean-look`, `taunt`],
-    pichu: [`sweet-kiss`, `nasty-plot`, `thunder-wave`, `charm`],
-    cleffa: [`sweet-kiss`, `present`, `charm`, `soft-boiled`],
-    igglybuff: [`sweet-kiss`, `present`, `charm`, `hyper-voice`],
+    pichu: [`sweet-kiss`, `nasty-plot`, `thunder-wave`, `thunder-shock`],
+    cleffa: [`sweet-kiss`, `disarming-voice`, `charm`, `soft-boiled`],
+    igglybuff: [`covet`, `sing`, `charm`, `disarming-voice`],
     espeon: [`future-sight`, `morning-sun`, `psychic`, `dazzling-gleam`],
     umbreon: [`moonlight`, `mean-look`, `dark-pulse`, `taunt`],
     steelix: [`iron-head`, `earthquake`, `crunch`, `gyro-ball`],
     porygon2: [`ice-beam`, `discharge`, `psychic`, `thunder-wave`],
-    tyrogue: [`mach-punch`, `counter`, `bulk-up`, `high-jump-kick`],
+    tyrogue: [`mach-punch`, `counter`, `rapid-spin`, `vacuum-wave`],
     elekid: [`thunder-punch`, `quick-attack`, `thunder-wave`, `low-kick`],
     magby: [`ember`, `leer`, `fire-punch`, `mach-punch`],
-    happiny: [`sweet-kiss`, `present`, `charm`, `covet`],
+    happiny: [`sweet-kiss`, `seismic-toss`, `charm`, `covet`],
     magnezone: [`lock-on`, `zap-cannon`, `flash-cannon`, `gyro-ball`],
     lickilicky: [`power-whip`, `swords-dance`, `knock-off`, `ice-punch`],
     tangrowth: [`power-whip`, `ancient-power`, `focus-blast`, `stun-spore`],
@@ -240,7 +240,7 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     sylveon: [`hyper-voice`, `draining-kiss`, `wish`, `alluring-voice`],
     perrserker: [`close-combat`, `crunch`, `u-turn`, `taunt`],
     sirfetchd: [`final-gambit`, `meteor-assault`, `close-combat`, `leaf-blade`],
-    "mr-rime": [`ice-beam`, `rapid-spin`, `future-sight`, `dazzling-gleam`],
+    "mr-rime": [`ice-beam`, `psyshock`, `future-sight`, `dazzling-gleam`],
     kleavor: [`stone-edge`, `x-scissor`, `close-combat`, `stealth-rock`],
     "rattata-alola": [`sucker-punch`, `final-gambit`, `quick-attack`, `dark-pulse`],
     "raichu-alola": [`psychic`, `thunderbolt`, `volt-switch`, `psyshock`],
@@ -255,7 +255,7 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     "rapidash-galar": [`healing-wish`, `megahorn`, `zen-headbutt`, `play-rough`],
     "farfetchd-galar": [`brick-break`, `brutal-swing`, `fury-cutter`, `counter`],
     "mr-mime-galar": [`icy-wind`, `psybeam`, `ice-shard`, `screech`],
-    "articuno-galar": [`mind-reader`, `psychic`, `hurricane`, `future-sight`],
+    "articuno-galar": [`calm-mind`, `psychic`, `hurricane`, `future-sight`],
     "zapdos-galar": [`close-combat`, `brave-bird`, `blaze-kick`, `bulk-up`],
     "moltres-galar": [`nasty-plot`, `dark-pulse`, `hurricane`, `memento`],
     "growlithe-hisui": [`flame-charge`, `rock-tomb`, `roar`, `crunch`],
@@ -264,14 +264,14 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     "tauros-paldea-combat": [`raging-bull`, `close-combat`, `bulk-up`, `iron-head`],
     "tauros-paldea-blaze": [`raging-bull`, `flare-blitz`, `will-o-wisp`, `close-combat`],
     "tauros-paldea-aqua": [`raging-bull`, `liquidation`, `aqua-jet`, `close-combat`],
-    wiglett: [`liquidation`, `aqua-jet`, `dig`, `sucker-punch`],
+    wiglett: [`mud-shot`, `aqua-jet`, `dig`, `sucker-punch`],
     wugtrio: [`liquidation`, `aqua-jet`, `triple-dive`, `sucker-punch`],
-    toedscool: [`giga-drain`, `earth-power`, `sleep-powder`, `stun-spore`],
-    toedscruel: [`giga-drain`, `earth-power`, `sleep-powder`, `reflect-type`],
+    toedscool: [`mega-drain`, `mud-shot`, `sleep-powder`, `stun-spore`],
+    toedscruel: [`giga-drain`, `earth-power`, `sleep-powder`, `leaf-storm`],
     "scream-tail": [`boomburst`, `play-rough`, `wish`, `crunch`],
     "sandy-shocks": [`electro-ball`, `earth-power`, `scorching-sands`, `discharge`],
     "raichu-mega-x": [`thunder-punch`, `wild-charge`, `mega-kick`, `thunderbolt`],
-    "steelix-mega": [`iron-head`, `earthquake`, `crunch`, `double-edge`],
+    "steelix-mega": [`iron-head`, `earthquake`, `crunch`, `gyro-ball`],
     "raichu-mega-y": [`thunder-punch`, `wild-charge`, `mega-kick`, `thunderbolt`],
   };
 
@@ -1441,7 +1441,7 @@ eleport":20,"water-gun":20,"calm-mind":21,"bubble-beam":22,"moonlight":24,"bide"
 eam":26,"dig":26,"fire-punch":26,"headbutt":26,"ice-punch":26,"present":26,"psyshock":26,"shadow-bal\
 l":26,"thunder-punch":26,"tri-attack":26,"zen-headbutt":26,"alluring-voice":30,"ice-beam":30,"mega-p\
 unch":30,"protect":30,"psywave":30,"strength":30,"thunderbolt":30,"meteor-mash":32,"amnesia":35,"bli\
-zzard":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"reflect":35,"thunder":35,"thunder-w\
+zzard":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"misty-explosion":35,"reflect":35,"thunder":35,"thunder-w\
 ave":35,"work-up":35,"body-slam":36,"bounce":36,"flamethrower":36,"hyper-voice":36,"moonblast":36,"p\
 lay-rough":36,"psychic":36,"take-down":36,"thief":36,"double-team":40,"endure":40,"nightmare":40,"su\
 bstitute":40,"toxic":40,"mystical-fire":42,"double-edge":44,"fire-blast":44,"iron-tail":44,"solar-be\
@@ -1456,7 +1456,7 @@ ge-beam":25,"facade":25,"knock-off":25,"night-shade":25,"rest":25,"shock-wave":2
 ick-break":26,"dazzling-gleam":26,"dig":26,"fire-punch":26,"headbutt":26,"ice-punch":26,"present":26\
 ,"psyshock":26,"shadow-ball":26,"thunder-punch":26,"tri-attack":26,"zen-headbutt":26,"alluring-voice\
 ":30,"ice-beam":30,"mega-punch":30,"protect":30,"psywave":30,"strength":30,"thunderbolt":30,"meteor-\
-mash":32,"amnesia":35,"blizzard":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"reflect":\
+mash":32,"amnesia":35,"blizzard":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"misty-explosion":35,"reflect":\
 35,"thunder":35,"thunder-wave":35,"work-up":35,"body-slam":36,"bounce":36,"flamethrower":36,"hyper-v\
 oice":36,"moonblast":36,"play-rough":36,"psychic":36,"take-down":36,"thief":36,"double-team":40,"end\
 ure":40,"nightmare":40,"substitute":40,"toxic":40,"mystical-fire":42,"double-edge":44,"fire-blast":4\
@@ -1488,7 +1488,7 @@ n":20,"bubble-beam":25,"charge-beam":25,"knock-off":25,"magical-leaf":25,"rest":
 ck-wave":25,"dark-pulse":26,"dazzling-gleam":26,"dig":26,"fire-punch":26,"headbutt":26,"ice-punch":2\
 6,"present":26,"shadow-ball":26,"thunder-punch":26,"tri-attack":26,"alluring-voice":30,"brick-break"\
 :30,"energy-ball":30,"mega-punch":30,"protect":30,"psyshock":30,"psywave":30,"strength":30,"zen-head\
-butt":30,"gyro-ball":32,"amnesia":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"reflect"\
+butt":30,"gyro-ball":32,"amnesia":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"misty-explosion":35,"reflect"\
 :35,"taunt":35,"thunder-wave":35,"work-up":35,"body-slam":36,"bounce":36,"flamethrower":36,"hyper-vo\
 ice":36,"ice-beam":36,"play-rough":36,"psychic":36,"self-destruct":36,"take-down":36,"thief":36,"thu\
 nderbolt":36,"wild-charge":36,"double-team":40,"endure":40,"nightmare":40,"pain-split":40,"substitut\
@@ -1504,7 +1504,7 @@ h":25,"shock-wave":25,"dark-pulse":26,"dazzling-gleam":26,"dig":26,"fire-punch":
 e-punch":26,"present":26,"shadow-ball":26,"thunder-punch":26,"tri-attack":26,"alluring-voice":30,"br\
 ick-break":30,"energy-ball":30,"mega-punch":30,"protect":30,"psyshock":30,"psywave":30,"strength":30\
 ,"zen-headbutt":30,"gyro-ball":32,"amnesia":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35\
-,"reflect":35,"taunt":35,"thunder-wave":35,"work-up":35,"body-slam":36,"bounce":36,"flamethrower":36\
+,"misty-explosion":35,"reflect":35,"taunt":35,"thunder-wave":35,"work-up":35,"body-slam":36,"bounce":36,"flamethrower":36\
 ,"hyper-voice":36,"ice-beam":36,"play-rough":36,"psychic":36,"self-destruct":36,"take-down":36,"thie\
 f":36,"thunderbolt":36,"wild-charge":36,"double-team":40,"endure":40,"nightmare":40,"pain-split":40,\
 "substitute":40,"toxic":40,"blizzard":44,"double-edge":44,"fire-blast":44,"focus-blast":44,"hyper-be\
@@ -2572,7 +2572,7 @@ t":26,"alluring-voice":30,"ancient-power":30,"blaze-kick":30,"dragon-claw":30,"h
 "psychic":30,"reversal":30,"seed-bomb":30,"seismic-toss":30,"strength":30,"psywave":33,"agility":35,\
 "charge":35,"confuse-ray":35,"counter":35,"dragon-dance":35,"dream-eater":35,"dynamic-punch":35,"egg\
 -bomb":35,"electric-terrain":35,"focus-energy":35,"grassy-terrain":35,"haze":35,"high-horsepower":35\
-,"hydro-pump":35,"iron-defense":35,"light-screen":35,"psychic-terrain":35,"reflect":35,"rock-polish"\
+,"hydro-pump":35,"iron-defense":35,"light-screen":35,"misty-explosion":35,"psychic-terrain":35,"reflect":35,"rock-polish"\
 :35,"soft-boiled":35,"spikes":35,"super-fang":35,"taunt":35,"thunder-wave":35,"toxic-spikes":35,"whi\
 rlwind":35,"work-up":35,"body-slam":36,"bounce":36,"bug-buzz":36,"dragon-pulse":36,"earth-power":36,\
 "energy-ball":36,"flamethrower":36,"fly":36,"heat-wave":36,"ice-beam":36,"phantom-force":36,"play-ro\
@@ -3414,7 +3414,7 @@ wish":10,"yawn":10,"rock-smash":15,"bite":17,"draining-kiss":20,"flash":20,"mud-
 0,"rage":20,"roar":20,"bide":25,"cut":25,"facade":25,"hidden-power":25,"light-screen":25,"magical-le\
 af":25,"play-rough":25,"rest":25,"dazzling-gleam":26,"dig":26,"headbutt":26,"mystical-fire":26,"psys\
 hock":26,"shadow-ball":26,"charm":29,"alluring-voice":30,"hyper-voice":30,"protect":30,"take-down":3\
-0,"calm-mind":34,"reflect":35,"taunt":35,"work-up":35,"body-slam":36,"focus-energy":36,"psychic":36,\
+0,"calm-mind":34,"misty-explosion":35,"reflect":35,"taunt":35,"work-up":35,"body-slam":36,"focus-energy":36,"psychic":36,\
 "moonblast":37,"double-edge":38,"double-team":40,"endure":40,"substitute":40,"toxic":40,"last-resort\
 ":41,"hyper-beam":44,"iron-tail":44,"giga-impact":45,"rain-dance":50,"sunny-day":50},"863":{"covet":\
 1,"growl":1,"tail-whip":6,"scratch":8,"bite":10,"flail":10,"pay-day":12,"metal-claw":16,"aerial-ace"\
@@ -3494,7 +3494,7 @@ t":45,"stealth-rock":45,"final-gambit":48,"bulk-up":50,"rain-dance":50,"sunny-da
 ":54,"night-slash":40},"985":{"disable":1,"pound":1,"sing":1,"psybeam":18,"rock-tomb":18,"thunder-fa\
 ng":18,"water-pulse":18,"mist":20,"roar":20,"bite":21,"facade":25,"fire-fang":25,"ice-fang":25,"scar\
 y-face":25,"dazzling-gleam":26,"dig":26,"fire-punch":26,"ice-punch":26,"psyshock":26,"thunder-punch"\
-:26,"zen-headbutt":26,"body-slam":28,"protect":30,"amnesia":35,"light-screen":35,"psychic-terrain":3\
+:26,"zen-headbutt":26,"body-slam":28,"protect":30,"amnesia":35,"light-screen":35,"misty-explosion":35,"psychic-terrain":3\
 5,"reflect":35,"rest":35,"thunder-wave":35,"flamethrower":36,"ice-beam":36,"psychic":36,"take-down":\
 36,"thunderbolt":36,"endure":40,"substitute":40,"play-rough":42,"blizzard":44,"double-edge":44,"fire\
 -blast":44,"focus-blast":44,"hyper-beam":44,"thunder":44,"calm-mind":45,"giga-impact":45,"stealth-ro\
@@ -3730,7 +3730,7 @@ leaf-blade":55,"final-gambit":60,"brave-bird":65,"night-slash":20},"2110":{"defo
 e":1,"haze":1,"heat-wave":1,"poison-gas":1,"smog":1,"smokescreen":1,"tackle":1,"assurance":16,"psybe\
 am":18,"mist":20,"sludge":20,"facade":25,"payback":25,"rest":25,"scary-face":25,"screech":25,"venosh\
 ock":25,"dark-pulse":26,"dazzling-gleam":26,"shadow-ball":26,"self-destruct":28,"protect":30,"sludge\
--bomb":32,"taunt":35,"toxic-spikes":35,"body-slam":36,"flamethrower":36,"play-rough":36,"take-down":\
+-bomb":32,"misty-explosion":35,"taunt":35,"toxic-spikes":35,"body-slam":36,"flamethrower":36,"play-rough":36,"take-down":\
 36,"thief":36,"thunderbolt":36,"toxic":38,"endure":40,"pain-split":40,"substitute":40,"will-o-wisp":\
 40,"double-edge":44,"fire-blast":44,"hyper-beam":44,"thunder":44,"giga-impact":45,"gyro-ball":45,"ov\
 erheat":45,"explosion":50,"rain-dance":50,"sunny-day":50,"wonder-room":55,"memento":56,"destiny-bond\
@@ -3898,7 +3898,7 @@ ge-beam":25,"facade":25,"knock-off":25,"rest":25,"shock-wave":25,"air-slash":26,
 zzling-gleam":26,"dig":26,"fire-punch":26,"headbutt":26,"ice-punch":26,"mystical-fire":26,"present":\
 26,"psyshock":26,"shadow-ball":26,"thunder-punch":26,"tri-attack":26,"zen-headbutt":26,"alluring-voi\
 ce":30,"mega-punch":30,"moonblast":30,"protect":30,"psychic":30,"psywave":30,"seismic-toss":30,"stre\
-ngth":30,"amnesia":35,"counter":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"reflect":3\
+ngth":30,"amnesia":35,"counter":35,"dream-eater":35,"dynamic-punch":35,"light-screen":35,"misty-explosion":35,"reflect":3\
 5,"thunder-wave":35,"work-up":35,"bounce":36,"flamethrower":36,"hyper-voice":36,"ice-beam":36,"play-\
 rough":36,"take-down":36,"thief":36,"thunderbolt":36,"double-team":40,"endure":40,"nightmare":40,"su\
 bstitute":40,"toxic":40,"blizzard":44,"fire-blast":44,"focus-blast":44,"hyper-beam":44,"iron-tail":4\

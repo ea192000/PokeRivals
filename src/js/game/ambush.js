@@ -1552,9 +1552,7 @@ var Xe = {
       pintura: 9071194,
       muros: {
         "estatua-chica-derecha": `estatua-dragonair-derecha`,
-        "estatua-chica-izquierda": `estatua-dragonair-izquierda`,
-        "estatua-derecha": `estatua-dragonair-derecha`,
-        "estatua-izquierda": `estatua-dragonair-izquierda`
+        "estatua-chica-izquierda": `estatua-dragonair-izquierda`
       }
     },
     muros: [{
@@ -1564,14 +1562,6 @@ var Xe = {
     }, {
       sprite: `estatua-chica-izquierda`,
       obstaculo: 7,
-      brillo: `brasas`
-    }, {
-      sprite: `estatua-derecha`,
-      obstaculo: 8,
-      brillo: `brasas`
-    }, {
-      sprite: `estatua-izquierda`,
-      obstaculo: 9,
       brillo: `brasas`
     }],
     fisuras: {

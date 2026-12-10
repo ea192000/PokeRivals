@@ -4840,104 +4840,154 @@ var _e = {
       ]
     }, {
       nombre: `sing`,
-      pulso1: [{
-          cuadros: 15,
-          hz: 659,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1,
-          vibrato: {
+      // Whale song: a smooth sine voice with long rising/falling glides, a low body an octave below,
+      // a quieter delayed echo and a soft sea wash
+      ...(() => {
+        let seno = Array.from({
+            length: 32
+          }, (e, t) => Math.round(7.5 + 7.5 * Math.sin(t / 32 * Math.PI * 2))),
+          // [from Hz, to Hz, frames, wave level (1 loud, 3 soft)]
+          tramos = [[170, 180, 6, 3], [180, 300, 28, 1], [300, 290, 16, 1], [290, 210, 22, 1], [210, 380, 30, 1], [380, 300, 14, 1], [300, 250, 12, 2], [250, 240, 6, 3]],
+          ondula = {
             retardo: 4,
-            profundidad: 0.012,
-            periodo: 7
-          }
-        }, {
-          cuadros: 8,
-          hz: 523,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1
-        }, {
-          cuadros: 8,
-          hz: 587,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1
-        }, {
-          cuadros: 10,
-          hz: 659,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1
-        }, {
-          cuadros: 20,
-          hz: 392,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1,
-          vibrato: {
-            retardo: 4,
-            profundidad: 0.012,
-            periodo: 7
-          }
-        },
-        h(3), {
-          cuadros: 15,
-          hz: 659,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1,
-          vibrato: {
-            retardo: 4,
-            profundidad: 0.012,
-            periodo: 7
-          }
-        }, {
-          cuadros: 8,
-          hz: 523,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1
-        }, {
-          cuadros: 8,
-          hz: 587,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1
-        }, {
-          cuadros: 26,
-          hz: 523,
-          ciclo: 2,
-          volumen: 7,
-          envolvente: -1,
-          vibrato: {
-            retardo: 4,
-            profundidad: 0.012,
-            periodo: 7
-          }
+            profundidad: .012,
+            periodo: 11
+          },
+          // Retriggered once near the end so the fade-out envelope takes effect
+          canal = (div, volumen, ciclo) => tramos.map(([hz, hasta, cuadros], i) => ({
+            cuadros,
+            hz: hz / div,
+            hastaHz: hasta / div,
+            ciclo,
+            volumen,
+            envolvente: i === tramos.length - 2 ? -3 : 0,
+            vibrato: ondula,
+            ...i > 0 && i !== tramos.length - 2 ? {
+              sigue: !0
+            } : {}
+          }));
+        return {
+          onda: tramos.map(([hz, hasta, cuadros, nivel], i) => ({
+            cuadros,
+            hz,
+            hastaHz: hasta,
+            nivel,
+            tabla: seno,
+            vibrato: ondula,
+            ...i > 0 ? {
+              sigue: !0
+            } : {}
+          })),
+          pulso1: [h(10), ...canal(1, 2, 2)],
+          pulso2: canal(2, 3, 2),
+          ruido: [{
+            cuadros: 36,
+            volumen: 1,
+            envolvente: 7,
+            s: 11,
+            r: 5
+          }, {
+            cuadros: 100,
+            volumen: 5,
+            envolvente: -6,
+            s: 11,
+            r: 5
+          }]
         }
-      ],
-      onda: [{
-        cuadros: 64,
-        hz: 262,
-        nivel: 3,
-        tabla: m,
-        vibrato: {
-          retardo: 8,
-          profundidad: 0.01,
-          periodo: 9
+      })()
+    }, {
+      nombre: `alluring-voice`,
+      // Short fairy "aah": the voice leaps up an arpeggio to a high note with vibrato, over a sparkle
+      ...(() => {
+        let ooh = Array.from({
+          length: 32
+        }, (e, t) => {
+          let a = t / 32 * Math.PI * 2;
+          return Math.round(7.5 + 6.2 * (Math.sin(a) + .28 * Math.sin(2 * a) + .08 * Math.sin(3 * a)) / 1.2)
+        });
+        return {
+          onda: [{
+            cuadros: 4,
+            hz: 523,
+            hastaHz: 659,
+            nivel: 2,
+            tabla: ooh
+          }, {
+            cuadros: 4,
+            hz: 659,
+            hastaHz: 784,
+            nivel: 1,
+            tabla: ooh,
+            sigue: !0
+          }, {
+            cuadros: 5,
+            hz: 784,
+            hastaHz: 1047,
+            nivel: 1,
+            tabla: ooh,
+            sigue: !0
+          }, {
+            cuadros: 14,
+            hz: 1047,
+            nivel: 1,
+            tabla: ooh,
+            sigue: !0,
+            vibrato: {
+              retardo: 2,
+              profundidad: .02,
+              periodo: 6
+            }
+          }, {
+            cuadros: 6,
+            hz: 1047,
+            hastaHz: 988,
+            nivel: 2,
+            tabla: ooh,
+            sigue: !0
+          }],
+          pulso1: [h(6), {
+              cuadros: 3,
+              hz: 2093,
+              ciclo: 1,
+              volumen: 5,
+              envolvente: -1
+            },
+            h(2), {
+              cuadros: 3,
+              hz: 2637,
+              ciclo: 1,
+              volumen: 5,
+              envolvente: -1
+            },
+            h(2), {
+              cuadros: 4,
+              hz: 3136,
+              ciclo: 1,
+              volumen: 4,
+              envolvente: -1
+            },
+            h(3), {
+              cuadros: 8,
+              hz: 4186,
+              ciclo: 1,
+              volumen: 3,
+              envolvente: -1
+            }
+          ],
+          pulso2: [{
+            cuadros: 30,
+            hz: 523,
+            ciclo: 2,
+            volumen: 3,
+            envolvente: -2,
+            vibrato: {
+              retardo: 6,
+              profundidad: .01,
+              periodo: 7
+            }
+          }]
         }
-      }, {
-        cuadros: 57,
-        hz: 196,
-        nivel: 3,
-        tabla: m,
-        vibrato: {
-          retardo: 8,
-          profundidad: 0.01,
-          periodo: 9
-        }
-      }]
+      })()
     }, {
       nombre: `lovely-kiss`,
       pulso1: [{

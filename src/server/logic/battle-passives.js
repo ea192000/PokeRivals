@@ -405,6 +405,12 @@
     if (c.hay) return !!c.hay("niebla", c2);
     return (c.actualTerreno ? c.actualTerreno(c2) : null) === "niebla";
   }
+  // Like every terrain, the mist only protects who touches the floor (clima.js pisa)
+  function nieblaProtege(ctx, actor) {
+    if (!actor || !nieblaActiva(ctx)) return false;
+    var C = window.__PR_CLIMA;
+    return !(C && C.pisa) || C.pisa(actor);
+  }
   function ahora(ctx) {
     return ctx && typeof ctx.reloj === "function" ? ctx.reloj() : performance.now() / 1000;
   }
@@ -584,7 +590,7 @@
     for (var i = 1; i < lista.length; i++) if (poderDe(lista[i]) > poderDe(best)) best = lista[i];
     return best;
   }
-  var AUTODESTRUYE = { explosion: 1, "self-destruct": 1 };
+  var AUTODESTRUYE = { explosion: 1, "self-destruct": 1, "misty-explosion": 1 };
   // Forewarn: the strongest one. Anticipation: the most powerful super effective one; if there is none, Explosion
   // or Self-Destruct. A free slot, only during this entry.
   function nombreMov(m) {
@@ -1897,15 +1903,15 @@
       var r = pas(actor);
       return !!(INMUNE[r] && INMUNE[r].sueno);
     },
-    // Misty Terrain (mist attack / Misty Surge): nobody receives negative statuses or stat changes
+    // Misty Terrain (mist attack / Misty Surge): grounded Pokémon receive no negative statuses (stat changes do land)
     nieblaActiva: function (ctx) { return nieblaActiva(ctx); },
-    bloqueaCambioStat: function (ctx, actor) {
-      return !!actor && nieblaActiva(ctx);
+    nieblaProtege: function (ctx, actor) { return nieblaProtege(ctx, actor); },
+    bloqueaCambioStat: function () {
+      return false;
     },
     // Blindness: slowed by fog, Illuminate and those that block drops (Clear Body, Miracle Skin…)
     bloqueaCeguera: function (ctx, actor) {
       if (!actor) return false;
-      if (nieblaActiva(ctx)) return true;
       if (pas(actor) === "illuminate") {
         if (pasDelGolpe(actor) === "illuminate") return cartel(ctx, actor, "No le afecta", "No effect", GRIS), true;
         efecto(ctx, actor, actor.__golpeador, "illuminate");
@@ -1919,7 +1925,7 @@
     },
     bloqueaEstado: function (ctx, actor, cual) {
       if (!actor) return false;
-      if (nieblaActiva(ctx)) return true;
+      if (nieblaProtege(ctx, actor)) return true;
       var real = pas(actor), p = pasDelGolpe(actor), c = cual === "veneno-grave" ? "veneno" : cual;
       if (INMUNE[real] && INMUNE[real][c]) {
         if (p === real) return true;
@@ -2189,7 +2195,7 @@
         if (tipos.indexOf("fire") !== -1) return true;
         if (actor.objetos && actor.objetos.lleva && actor.objetos.lleva("botas")) return true;
         var C = window.__PR_CLIMA;
-        return C && C.enSuelo ? !C.enSuelo(actor) : vuela(actor);
+        return C && C.pisa ? !C.pisa(actor) : vuela(actor);
       }
       if (causa === "geiser") return tipos.indexOf("water") !== -1;
       if (causa === "cerco") return tipos.indexOf("electric") !== -1;
@@ -2408,7 +2414,7 @@
       }
       var C = window.__PR_CLIMA;
       if (C && C.hay && C.hay("psiquico", ultimoCtx)) {
-        if (C.enSuelo) return !!C.enSuelo(actor);
+        if (C.pisa) return !!C.pisa(actor);
         if (vuela(actor)) return false;
         if (actor.estado === "aire" || actor.estado === "subsuelo") return false;
         return true;

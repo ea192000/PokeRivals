@@ -335,6 +335,7 @@ var V = {
   "high-horsepower": `High Horsepower`,
   "toxic-spikes": `Toxic Spikes`,
   "venoshock": `Venoshock`,
+  "misty-explosion": `Misty Explosion`,
   "slowking-galar": `Slowking (Galar)`
 };
 

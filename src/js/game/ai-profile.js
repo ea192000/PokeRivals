@@ -113,6 +113,11 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       alejaSalida: 1,
       // <15% HP: heal no matter what; if the heal is on cooldown, switch to the reserve
       curaCritica: !0,
+      // Chains moves like a quick player (1, 2, 3…): ~0.3-0.4 s between casts instead of ~0.8-1.3 s.
+      // Move cooldowns still apply.
+      cadencia: .35,
+      apuntar: .12,
+      pisoEntreTiros: .3,
       ...o
     }
   };
@@ -140,7 +145,16 @@ function l(r) {
     castigo: r.castigo,
     acecho: r.acecho,
     alejaSalida: r.alejaSalida,
-    curaCritica: !!r.curaCritica
+    curaCritica: !!r.curaCritica,
+    ...r.cadencia !== void 0 ? {
+      cadencia: r.cadencia
+    } : {},
+    ...r.apuntar !== void 0 ? {
+      apuntar: r.apuntar
+    } : {},
+    ...r.pisoEntreTiros !== void 0 ? {
+      pisoEntreTiros: r.pisoEntreTiros
+    } : {}
   }
 }
 var u = {

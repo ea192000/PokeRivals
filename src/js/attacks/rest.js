@@ -12,8 +12,8 @@ function dormirse(ctx, c) {
   for (let e of ESTADOS) c.curarEstado(e);
   c.menores && (c.menores.cegueraLeft = 0, c.menores.cegueraN = 0);
   c.drawBars?.();
-  // Insomnia and Vital Spirit do not let it fall asleep; neither does fog (there are no statuses)
-  if (window.__PR_PASIVAS_COMBATE?.noDuermeSolo?.(c) || window.__PR_PASIVAS_COMBATE?.nieblaActiva?.(ctx)) return sinEfecto(ctx, c);
+  // Insomnia and Vital Spirit do not let it fall asleep; neither does the mist on the ground (there are no statuses)
+  if (window.__PR_PASIVAS_COMBATE?.noDuermeSolo?.(c) || window.__PR_PASIVAS_COMBATE?.nieblaProtege?.(ctx, c)) return sinEfecto(ctx, c);
   let dura = window.__PR_PASIVAS_COMBATE?.duracionEstado?.(ctx, c, `sueno`, DUERME) ?? DUERME;
   c.sleep(dura) && emitir(ctx, { tipo: `estado`, a: c, cual: `sueno`, nuevo: !0 });
 }

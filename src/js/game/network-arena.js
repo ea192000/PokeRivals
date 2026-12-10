@@ -420,9 +420,18 @@ var hn = {
     };
     op;
     mapa;
-    porArriba;
+    clave;
     constructor(e, t, n, r = ``) {
-      this.op = e, this.mapa = e.mapa ?? mn(e.cancha), this.porArriba = fe(this.mapa, r), this.pos = y(this.mapa, t), this.anterior = this.pos, this.ultimoTick = n
+      this.op = e, this.mapa = e.mapa ?? mn(e.cancha), this.clave = r, this.pos = y(this.mapa, t), this.anterior = this.pos, this.ultimoTick = n
+    }
+    // Same floor rule as the battle (clima.js flota: hovering sprite, Gravity), so the prediction does not get corrected
+    get porArriba() {
+      let C = window.__PR_CLIMA;
+      return C?.flota ? (this.mapa.abismo === !0 || this.mapa.volantesSobreHoyos === !0) && C.flota({
+        key: this.clave,
+        tipos: [],
+        pasiva: null
+      }) : fe(this.mapa, this.clave)
     }
     get tick() {
       return this.ultimoTick

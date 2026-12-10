@@ -3520,6 +3520,14 @@
       "poder": 65,
       "precision": 100,
       "pp": 10
+    },
+    "misty-explosion": {
+      "nombreEs": "Bruma Explosiva",
+      "tipo": "fairy",
+      "clase": "especial",
+      "poder": 100,
+      "precision": 100,
+      "pp": 5
     }
   },
   "pokemon": {
@@ -6878,7 +6886,8 @@
         "water-pulse",
         "zen-headbutt",
         "alluring-voice",
-        "last-resort"
+        "last-resort",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7026,7 +7035,8 @@
         "zen-headbutt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7366,7 +7376,8 @@
         "zen-headbutt",
         "alluring-voice",
         "gyro-ball",
-        "last-resort"
+        "last-resort",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -7511,7 +7522,8 @@
         "alluring-voice",
         "gyro-ball",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18796,7 +18808,8 @@
         "high-horsepower",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -21146,7 +21159,8 @@
         "gyro-ball",
         "smart-strike",
         "shadow-claw",
-        "night-slash"
+        "night-slash",
+        "misty-explosion"
       ]
     },
     "magnezone": {
@@ -22215,7 +22229,8 @@
         "taunt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25059,7 +25074,8 @@
         "giga-impact",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28562,7 +28578,8 @@
         "zen-headbutt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30748,7 +30765,8 @@
         "water-pulse",
         "zen-headbutt",
         "giga-impact",
-        "boomburst"
+        "boomburst",
+        "misty-explosion"
       ],
       "movimientosBasicos": [
         "disable",

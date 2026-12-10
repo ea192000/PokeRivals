@@ -125,13 +125,19 @@
   var SIN_TEMBLOR = { 9094: 1, 9131: 1, 9143: 1 };
   // They move underground
   var BAJO_TIERRA = { diglett: 1, dugtrio: 1, "diglett-alola": 1, "dugtrio-alola": 1, wiglett: 1, wugtrio: 1 };
+  // They crawl (no legs): no trembling either. Untransformed Ditto too
+  var RASTRERO = {
+    grimer: 1, muk: 1, "grimer-alola": 1, "muk-alola": 1,
+    electrode: 1, "electrode-hisui": 1, ditto: 1
+  };
 
   // Does not tremble if it flies, floats or is in the air / underground
   function pisaSuelo(actor) {
     if (!actor) return false;
     if (actor.data && SIN_TEMBLOR[actor.data.dex]) return false;
-    var especie = String(actor.key || "").replace(/-(gmax|mega(-[xy])?)$/, "");
-    if (BAJO_TIERRA[especie]) return false;
+    var especie = String(actor.__transformado || actor.key || "").replace(/-(gmax|mega(-[xy])?)$/, "");
+    if (BAJO_TIERRA[especie] || RASTRERO[especie]) return false;
+    if (window.__PR_CLIMA && window.__PR_CLIMA.pisa) return window.__PR_CLIMA.pisa(actor);
     if (window.__PR_NO_PISA && window.__PR_NO_PISA(especie)) return false;
     if (actor.estado === "aire" || actor.estado === "subsuelo") return false;
     if ((actor.tipos || []).indexOf("flying") >= 0) return false;

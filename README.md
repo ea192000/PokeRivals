@@ -137,7 +137,7 @@ better state than when this project started. From here on, the aim is:
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
-| Moves | 371 |
+| Moves | 372 |
 | Abilities | 147, each with its own effect |
 | Types | 18 |
 | Items | 167: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
@@ -407,9 +407,9 @@ apply.
 - **Complete sheets for Toedscool and Toedscruel**, which are in the game with
   partial ones: Toedscool lacks Attack, Hurt, Hop and Charge, and Toedscruel only
   has walking and idle.
-- **An animated sheet for Pikachu wearing Ash's cap**, for a possible cosmetic
-  Easter egg when using Pikashunium Z. A complete set of battle animations in
-  eight directions would be ideal.
+- **An animated sheet for Pikachu wearing Ash's cap.** Holding Pikashunium Z it
+  already wears the cap in its portraits; a complete set of battle animations in
+  eight directions would let it wear it in battle too.
 - **Newer forms of Pokémon we already have** (new evolutions or Megas), if the
   next generation adds them.
 

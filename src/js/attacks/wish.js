@@ -9,8 +9,10 @@ import { t as ReglaPorFases } from "/js/rules/phase-rule.js";
 // Two seconds later a star falls on that spot and heals the closest ally
 // inside the circle (yourself, if you stayed) for half of the CASTER's max HP (as in the games:
 // the amount comes from who made the wish, not from who receives it). Weather does not change it.
+// If nobody is there, the star stays on the ground for QUEDA s and heals the first ally that steps in.
 var QUIETO = .45,
   CAE = 2,
+  QUEDA = 5,
   RADIO = 30,
   ORO = 16774876,
   CLARO = 16777215;
@@ -29,6 +31,23 @@ function cercano(lugar, radio, lista) {
   return mejor;
 }
 
+// Pending stars (waiting to fall or on the ground). The AI (battle-scene rodear) walks to the one of its side when hurt.
+var pendientes = new Set();
+globalThis.__PR_ESTRELLA_DESEO = actor => {
+  if (!actor || !(actor.hp < actor.maxHp)) return null;
+  let mejor = null, dmin = 1 / 0;
+  for (let d of pendientes) {
+    if (!d.ctx.actors?.includes(d.caster)) {
+      pendientes.delete(d);
+      continue;
+    }
+    if (d.fase !== `espera` && d.fase !== `suelo` || !aliados(d.ctx, d.caster).includes(actor)) continue;
+    let dist = Math.hypot(actor.pos.x - d.lugar.x, actor.pos.z - d.lugar.z);
+    dist < dmin && (mejor = d, dmin = dist);
+  }
+  return mejor && dmin > mejor.radio * .5 ? mejor.lugar : null;
+};
+
 class Deseo extends ReglaPorFases {
   fase = `pide`;
   cortado = false;
@@ -40,8 +59,14 @@ class Deseo extends ReglaPorFases {
     this.radio = move.radio || RADIO;
     caster.lockControl(!0);
     caster.playOnce(`Pose`, `Charge`, `Attack`);
+    pendientes.add(this);
   }
   update(dt) {
+    let fin = this.paso(dt);
+    fin && pendientes.delete(this);
+    return fin;
+  }
+  paso(dt) {
     this.t += dt;
     let c = this.caster;
     if (this.fase === `pide`) {
@@ -55,12 +80,17 @@ class Deseo extends ReglaPorFases {
       return false;
     }
     if (this.fase === `espera` && this.t >= CAE) this.caer();
+    else if (this.fase === `suelo`) this.t >= CAE + QUEDA ? this.fase = `fin` : this.curar();
     return this.fase === `fin`;
   }
   caer() {
-    this.fase = `fin`;
+    this.fase = `suelo`;
+    this.curar();
+  }
+  curar() {
     let quien = cercano(this.lugar, this.radio, aliados(this.ctx, this.caster));
     if (!quien) return;
+    this.fase = `fin`;
     this.curado = quien.heal(puntos(this.caster.maxHp, this.move.curar || .5));
     this.recibio = quien;
     this.curado > 0 && emitir(this.ctx, { tipo: `cura`, a: quien, cuanto: this.curado });
@@ -87,8 +117,21 @@ class Vista {
       return this.cola > .55;
     }
     if (r.fase === `pide`) this.juntar();
+    else if (r.fase === `suelo`) this.enSuelo(dt);
     else this.esperar(dt);
     return false;
+  }
+  // The star waits on the ground, pulsing, and fades out in its last second
+  enSuelo(dt) {
+    let r = this.regla,
+      cam = this.ctx.fx.camX,
+      queda = CAE + QUEDA - r.t,
+      k = Math.min(1, queda),
+      pulso = .75 + .25 * Math.sin(r.t * 7);
+    this.aterrizo || (this.aterrizo = true, this.estallido(false));
+    discoPiso(this.g, r.lugar, r.radio, cam, ORO, .3 * k * pulso);
+    let p = pantalla(r.lugar.x, r.lugar.z, cam);
+    this.luz(p.sx, p.sy - 12 * p.scale, p.scale, .7 * k * pulso);
   }
   juntar() {
     let c = this.regla.caster;
