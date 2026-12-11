@@ -371,7 +371,7 @@ export function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
   if (inmuneATormenta(a) || sinViento(a)) return null;
   var m = marcaDe(ultimoCtx, "clima");
-  return { x: (m && m.dir ? m.dir : 1) * EMPUJE_ARENA, z: 0 };
+  return { x: (m && m.dir ? m.dir : 1) * EMPUJE_ARENA * (!a.jumping && pisa(a) ? 1 : 1.5), z: 0 };
 }
 // Earthquake / Bulldoze (there is no Magnitude in the game): halved under TEMPERATE
 var PISO_TEMPLADO = { earthquake: 1, bulldoze: 1 };

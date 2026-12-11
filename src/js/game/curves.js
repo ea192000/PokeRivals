@@ -1990,7 +1990,7 @@ var Yn = {
       if (this.fainted || this.retired || this.estado === `subsuelo`) return;
       // Rock, Ground and Steel types, underground movers and Dynamax are not pushed by the map's wind
       if (this.tipos.some(t => t === `rock` || t === `ground` || t === `steel`) || window.__PR_CLIMA?.sinViento?.(this)) return;
-      let t = Jn(this.mapa, Kn(this.mapa), this.pos, x.bodyRadius, e, prSobreHoyos(this, this.jumping || this.estado === `aire`));
+      let t = Jn(this.mapa, Kn(this.mapa), this.pos, x.bodyRadius, e * (!this.jumping && window.__PR_CLIMA?.pisa?.(this) ? .5 : 1), prSobreHoyos(this, this.jumping || this.estado === `aire`));
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
     // Sandstorm wind (clima.js empujeArena): same movement as the map's wind, toward where the caster's side faces
