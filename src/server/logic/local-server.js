@@ -2251,9 +2251,16 @@
     };
   };
 
+  function nivelRivalPonderado(niveles) {
+    if (!niveles.length) return 5;
+    var promedio = niveles.reduce(function (suma, nivel) { return suma + nivel; }, 0) / niveles.length;
+    var maximo = Math.max.apply(null, niveles);
+    return Math.round(maximo * 0.75 + promedio * 0.25);
+  }
+
   // Route battle: "a random rival" to gather gold and tickets, not the gym ladder.
   // Common trainer (not leader, elite or champion) of the already open stages. Their Pokémon come out
-  // at random from the types of their class (TIPOS_DE_RUTA), without repeating species, at the average level of
+  // at random from the types of their class (TIPOS_DE_RUTA), without repeating species, at a weighted level of
   // your starters. Evolutions open with badges and weigh more the further you advance
   // (PESOS_DE_RUTA); pre-evolutions never come out of the group. From the 4th badge, sometimes
   // that team is split with their route partner (DOBLE_RUTA).
@@ -2276,7 +2283,7 @@
     var t = metaRuta(id);
 
     var niveles = (titulares || []).map(function (slot) { var m = self.buscarSlot(slot); return m ? m.nivel : 5; });
-    var nivel = niveles.length ? Math.round(niveles.reduce(function (a, b) { return a + b; }, 0) / niveles.length) : 5;
+    var nivel = nivelRivalPonderado(niveles);
     nivel = Math.max(2, Math.min(100, nivel));
 
     var pool = this.poolDeRuta(id, medallas, nivel);
@@ -3172,14 +3179,16 @@
       if (enTorneo) {
         // already resolved above
       } else if (gane && e.run && (!lider || (e.run.modo > 0 && etapa < 13))) {
+        var etapaAnterior = e.run.etapa;
         e.run.paso++;
         acomodarRun(e.run);
+        var curaTotal = e.run.modo === 8 && e.run.etapa !== etapaAnterior;
+        if (curaTotal) e.run.roster.forEach(function (r) { r.ps = 100; });
         // HP between battles (what the gym says): each one recovers half of what they
         // lost and the fainted come back with a third. In the "No recovery" challenge
         // (mode 7) they stay as they ended. vida arrives in the order of pedido.titulares.
         if (Array.isArray(msg.vida)) {
           var sinRecuperar = e.run.modo === 7;
-          var curaTotal = e.run.modo === 8;
           pedido.titulares.forEach(function (slot, i) {
             var v = Number(msg.vida[i]);
             if (!(v >= 0 && v <= 1)) return;
@@ -3460,8 +3469,7 @@
           // The loading screen shows the arena of the event (its own or the usual one)
           var mapaEv = bm.mision.rival.mapa || this.arenaDeRuta();
           fondoDePantalla("poner", mapaEv, false);
-          // The first time the level stays written. Once won, the rival comes out at the
-          // average level of the team you carry, so the replay is not too short.
+          // The first time the level stays written. Once won, it follows the team's weighted level.
           var nivelEv = 0;
           if (misionesHechas(e).indexOf(bm.mision.id) !== -1) {
             var nvs = (msg.titulares || []).map(function (slot) {
@@ -3469,9 +3477,7 @@
               return tm ? tm.nivel : 0;
             }, this).filter(function (n) { return n > 0; });
             if (nvs.length) {
-              var suma = 0;
-              for (var ni = 0; ni < nvs.length; ni++) suma += nvs[ni];
-              nivelEv = Math.max(1, Math.min(100, Math.round(suma / nvs.length)));
+              nivelEv = Math.max(1, Math.min(100, nivelRivalPonderado(nvs)));
             }
           }
           this.abrirPelea(n, msg, this.equipoDeEvento(bm.mision, nivelEv), mapaEv, undefined, bm.mision.rival.musica, { publico: false });

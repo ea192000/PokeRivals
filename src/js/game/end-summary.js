@@ -258,7 +258,7 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
     },
     ultima: {
       nombre: `Última resistencia`,
-      regla: `21 combates a nivel 100. Las parejas salen juntas. Entre combate y combate te curas al 100%.`,
+      regla: `21 combates a nivel 100. Las parejas salen juntas. Recuperación normal dentro del gimnasio y cura total al superarlo.`,
       boletos: 0
     },
     torneoDobles: {
@@ -1440,7 +1440,7 @@ var mt = {
       },
       ultima: {
         nombre: `Last Stand`,
-        regla: `21 fights at level 100. Pairs come out together. You heal to full between fights.`
+        regla: `21 fights at level 100. Pairs come out together. Normal recovery within each Gym and full healing after beating it.`
       },
       torneoDobles: {
         nombre: `Doubles tournament`,
