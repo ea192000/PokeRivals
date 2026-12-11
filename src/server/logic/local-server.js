@@ -179,7 +179,8 @@
     invitados: {
       jessie: { etapa: 2, personalidad: "agresivo", mapa: "estadio", mision: "ladrones-jessie", rol: "compa" },
       james: { etapa: 2, personalidad: "balanceado", mapa: "estadio", mision: "ladrones-james", rol: "compa" },
-      karateka: { etapa: 6, personalidad: "agresivo", mapa: "dojo", mision: "entrenamiento-dojo", rol: "lider1v1" }
+      karateka: { etapa: 6, personalidad: "agresivo", mapa: "dojo", mision: "entrenamiento-dojo", rol: "lider1v1" },
+      oak: { etapa: 6, personalidad: "balanceado", mapa: "bosque", rol: "lider1v1", equipo: ["pichu", "eevee", "ponyta", "porygon", "tauros", "oddish"] }
     }
   };
   function esTorneo(modo) { return modo === TORNEO.dobles || modo === TORNEO.individual; }
@@ -241,7 +242,9 @@
     var invitados = TORNEO.invitados || {};
     Object.keys(invitados).forEach(function (tid) {
       var inv = invitados[tid];
-      var eq = equipoDeMisionTorneo(inv.mision);
+      var eq = inv.equipo ? inv.equipo.map(function (key) {
+        return { key: key, nivel: 100, movimientos: [] };
+      }) : equipoDeMisionTorneo(inv.mision);
       if (!eq) return;
       if (inv.rol === "compa") entrenadores[tid] = eq;
       else if (inv.rol === "lider1v1") {
@@ -278,6 +281,7 @@
       if (U.lideres.azul && ENTRENADORES.azul) lideres = lideres.concat(["azul"]);
       // Karate master: 1v1 only, with their event team
       if (U.lideres.karateka && TORNEO.invitados && TORNEO.invitados.karateka) lideres = lideres.concat(["karateka"]);
+      if (U.lideres.oak && TORNEO.invitados && TORNEO.invitados.oak) lideres = lideres.concat(["oak"]);
       pasos = barajar(lideres).slice(0, TORNEO.combates).map(function (id) {
         return { lider: id, etapa: metaTorneo(id).etapa || 1, mapa: mapa() };
       });
@@ -353,7 +357,6 @@
   // Route trainers added later, one per badge (stage). They are NOT gym trainers: they are not in ENTRENADORES nor in
   // ORDEN_KANTO, so no gym, tournament, event or Last Stand uses them. They only come out in route battles (once their
   // stage is open, and they stay) and as title-defense challengers. tipos: null = Pokémon of any type.
-  // Oak is not here: he is only the rival of the tutorial fight and a trainer to pick in network battles.
   var RUTA_NUEVOS = {
     bugcatcher: { etapa: 1, tipos: ["bug"], habilidad: 1, personalidad: "balanceado" },
     fisherman: { etapa: 2, tipos: ["water"], habilidad: 1.5, personalidad: "balanceado" },

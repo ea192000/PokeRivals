@@ -66,7 +66,7 @@ class VistaNotas extends VistaDeRegla {
   dibujar(dt) {
     let r = this.regla,
       g = this.lienzo;
-    if (g.clear(), r.cortado && !this.soltado) return !0;
+    if (g.clear(), r.cortado) return !0;
     let t = r.t,
       cam = this.ctx.fx.camX;
     if (r.fase === `carga`) {
