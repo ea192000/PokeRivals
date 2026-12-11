@@ -2800,16 +2800,16 @@ var Y = {
       espera: 4,
       porSegundo: .02
     },
-    casco: .1,
-    tipo: 1.15,
+    casco: .15,
+    tipo: 1.2,
     experto: 1.2,
     vidasfera: {
       factor: 1.25,
-      costo: .04
+      costo: .05
     },
     rocaRey: .5,
     periscopio: .15,
-    cascabel: .1,
+    cascabel: .15,
     seguro: {
       etapas: 2,
       segundos: 10

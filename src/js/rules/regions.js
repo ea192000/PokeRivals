@@ -595,7 +595,7 @@ var e = {
     direction: 6
   }],
   ke = `/sprites/`,
-  Ae = new Set(`charizard.butterfree.pidgey.pidgeotto.pidgeot.fearow.zubat.aerodactyl.articuno.zapdos.moltres.articuno-galar.moltres-galar.raichu-alola.dragonite.dragonair.seadra.kingdra.horsea.gyarados.beedrill.venomoth.gastly.haunter.gengar-mega.gengar-gmax.alakazam-mega.clefable-mega.pinsir-mega.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno`.split(`.`)),
+  Ae = new Set(`charizard.butterfree.pidgey.pidgeotto.pidgeot-mega.fearow.zubat.aerodactyl.articuno.zapdos.moltres.articuno-galar.moltres-galar.raichu-alola.dragonite.dragonair.seadra.kingdra.horsea.gyarados.beedrill.venomoth.gastly.haunter.gengar-mega.gengar-gmax.alakazam-mega.clefable-mega.pinsir-mega.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno`.split(`.`)),
   je = {
     fearow: `Hover`,
     dragonite: `Special0`,
