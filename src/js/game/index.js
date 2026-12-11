@@ -17257,7 +17257,7 @@ function yS(e) {
 
 function bS(e, t) {
   let n = e.efecto,
-    r = n.k === `piedra` ? e => qt(e.dex).some(e => e.piedra === n.piedra) : n.k === `cable` ? e => qt(e.dex).some(e => e.intercambio === !0) : n.k === `tipo` ? e => e.tipos.includes(n.tipo) : n.k === `mega` ? e => e.dex === n.base : n.especies ? e => n.especies.includes(e.dex) : null;
+    r = n.k === `piedra` ? e => qt(e.dex).some(e => e.piedra === n.piedra) : n.k === `cable` ? e => qt(e.dex).some(e => e.intercambio === !0) : n.k === `tipo` || n.k === `gema` || n.k === `zTipo` ? e => e.tipos.includes(n.tipo) : n.k === `zExclusivo` ? e => e.dex === n.dex : n.k === `dinamax` ? e => window.__PR_MEGA_COMBATE?.formasParaAtlas?.(e.dex)?.some(forma => forma.key.endsWith(`-gmax`)) : n.k === `mega` ? e => e.dex === n.base : n.especies ? e => n.especies.includes(e.dex) : null;
   if (!r) return null;
   let i = new Set,
     a = [];
