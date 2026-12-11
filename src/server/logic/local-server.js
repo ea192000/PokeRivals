@@ -1349,9 +1349,6 @@
         return pega(otro) && tipoMovimiento(otro) === tipoMovimiento(m) && ficha(otro).clase === f.clase;
       }) ? 0.7 : 1;
     }
-    function factorPotencia(m) {
-      return Math.max(0.75, Math.min(1.25, Math.sqrt(ficha(m).poder / 60)));
-    }
     function dependenciaCumplida(m) {
       var deps = DEPENDE_DE[m];
       return !deps || deps.some(function (d) { return elegidos.indexOf(d) !== -1; });
@@ -1367,10 +1364,9 @@
       return dependenciaCumplida(m) ? 1 : 0.3;
     }
     function pesoFirma(m) {
-      var nv = tabla[m] || 1;
-      var w = Math.pow(nv, 0.85) / Math.pow(cuentas[m] || 1, 0.3);
+      var w = 1 / Math.pow(cuentas[m] || 1, 0.3);
       if (RIESGO_RUTA[m]) w *= 0.05;
-      w *= factorCategoria(m) * factorVariedad(m) * factorPotencia(m) * factorDependencia(m);
+      w *= factorCategoria(m) * factorVariedad(m) * factorDependencia(m);
       return w;
     }
     function azarPeso(lista, peso) {
@@ -1490,14 +1486,7 @@
       var fuera = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) === -1 && puedeElegir(m, false); });
       var queCubren = fuera.filter(function (m) { return cubre(tipoMovimiento(m)); });
       var base = queCubren.length ? queCubren : fuera;
-      var fuertes = base.filter(function (m) { return ficha(m).poder >= 40; });
-      if (fuertes.length) base = fuertes;
-      if (base.length) {
-        tomar(azarPeso(base, function (m) {
-          return Math.sqrt(tabla[m] || 1) * factorCategoria(m) * factorVariedad(m) * factorPotencia(m) *
-            (RIESGO_RUTA[m] ? 0.05 : 1);
-        }));
-      }
+      if (base.length) tomar(azarPeso(base));
     }
     while (elegidos.length < huecos) {
       var mas = danio.filter(function (m) { return tipos.indexOf(tipoMovimiento(m)) !== -1 && puedeElegir(m, false); });
