@@ -2196,7 +2196,7 @@ var Yn = {
       // Sturdy: at full HP, the hit that would kill it leaves it at 1
       window.__PR_PASIVAS_COMBATE?.resiste?.(this, a) && (a = this.hp - 1), this.hp = Math.max(0, this.hp - (window.__PR_SIN_DANO ? 0 : a));
       // Inner Focus: while casting, that hit does not count as an interruption
-      let mente = window.__PR_PASIVAS_COMBATE?.sinInterrumpir?.(this);
+      let mente = this.isLocked && this.lockIsAttack && this.__zCast?.listo || window.__PR_PASIVAS_COMBATE?.sinInterrumpir?.(this);
       mente || (this.hitsTaken += 1), this.enCinta && j(`golpesEnCinta`), a > 0 && _t(`golpe`) && this.reveal(), a > 0 && (this.reveladoPorGolpeLeft = w.revelaGolpe);
       let o = Dt({
           empuje: n,
