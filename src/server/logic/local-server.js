@@ -2258,6 +2258,26 @@
     return Math.round(maximo * 0.75 + promedio * 0.25);
   }
 
+  function nivelesDeRuta(nivel, cantidad) {
+    var ajustes = [[], [0], [-2, 2], [-3, 0, 3], [-4, -1, 1, 4], [-4, -2, 0, 2, 4], [-5, -3, -1, 1, 3, 5]];
+    return ajustes[cantidad].map(function (ajuste) { return Math.max(5, Math.min(100, nivel + ajuste)); });
+  }
+
+  function familiaRival(dex) {
+    var vistos = {};
+    while (!vistos[dex]) {
+      vistos[dex] = true;
+      if (PREVIA_DE[dex]) dex = PREVIA_DE[dex].de;
+      else if (dex > 1000 && dex < 7000) dex %= 1000;
+      else break;
+    }
+    return dex;
+  }
+
+  function sortearShinyRival(mon) {
+    if (Math.random() < 1 / 255) mon.shiny = true;
+  }
+
   // Route battle: "a random rival" to gather gold and tickets, not the gym ladder.
   // Common trainer (not leader, elite or champion) of the already open stages. Their Pokémon come out
   // at random from the types of their class (TIPOS_DE_RUTA), without repeating species, at a weighted level of
@@ -2284,21 +2304,45 @@
 
     var niveles = (titulares || []).map(function (slot) { var m = self.buscarSlot(slot); return m ? m.nivel : 5; });
     var nivel = nivelRivalPonderado(niveles);
-    nivel = Math.max(2, Math.min(100, nivel));
-
-    var pool = this.poolDeRuta(id, medallas, nivel);
+    nivel = Math.max(5, Math.min(100, nivel));
     var equipo = [];
     // The first route battle is against a single one (you start with a single starter)
     var cuantos = e.progreso && e.progreso.rutas > 0 ? topeEquipo(e.progreso) : 1;
+    var nivelesRivales = nivelesDeRuta(nivel, cuantos);
+    var pool = this.poolDeRuta(id, medallas, nivelesRivales[nivelesRivales.length - 1]);
+    var lugares = topeEquipo(e.progreso);
+    var otro = null;
+    if (lugares >= DOBLE_RUTA.desde && cuantos > 1 && pool.length > 1 && Math.random() < chanceDobleRuta(e.progreso)) {
+      otro = COMPANERO_DE_RUTA[id];
+      if (comunes.indexOf(otro) === -1) {
+        var otros = comunes.filter(function (x) { return x !== id; });
+        otro = otros.length ? otros[(Math.random() * otros.length) | 0] : null;
+      }
+      if (otro === id) otro = null;
+    }
+    var familias = {};
     while (equipo.length < cuantos && pool.length) {
-      var total = pool.reduce(function (s, x) { return s + x.peso; }, 0);
+      var nivelIndividual = nivelesRivales[equipo.length];
+      var elegibles = pool.filter(function (x) { return nivelMinimoDeEspecie(x.dex) <= nivelIndividual; });
+      if (!elegibles.length) {
+        nivelIndividual = Math.max(nivelIndividual, Math.min.apply(null, pool.map(function (x) { return nivelMinimoDeEspecie(x.dex); })));
+        elegibles = pool.filter(function (x) { return nivelMinimoDeEspecie(x.dex) <= nivelIndividual; });
+      }
+      var disponibles = otro ? elegibles.filter(function (x) { return !familias[familiaRival(x.dex)]; }) : elegibles;
+      if (!disponibles.length) disponibles = elegibles;
+      var total = disponibles.reduce(function (s, x) { return s + x.peso; }, 0);
       var r = Math.random() * total;
       var i = 0;
-      while (i < pool.length - 1 && r >= pool[i].peso) { r -= pool[i].peso; i++; }
-      var dex = pool.splice(i, 1)[0].dex;
+      while (i < disponibles.length - 1 && r >= disponibles[i].peso) { r -= disponibles[i].peso; i++; }
+      var elegido = disponibles[i];
+      var dex = elegido.dex;
+      pool.splice(pool.indexOf(elegido), 1);
+      if (otro) pool = pool.filter(function (x) { return x.dex !== dex; });
       var key = this.keyDe(dex);
       if (!key) continue;
-      var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dex, key, nivel), movsSorteados: true };
+      var m = { key: key, nivel: nivelIndividual, movimientos: this.movimientosDeRuta(dex, key, nivelIndividual), movsSorteados: true };
+      if (otro) familias[familiaRival(dex)] = true;
+      sortearShinyRival(m);
       var objeto = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
       var baya = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
       if (objeto) m.equipable = objeto;
@@ -2308,6 +2352,7 @@
       equipo.push(m);
     }
     if (equipo.length === 0) return this.equipoRival(id) || this.equipoRival("camper");
+    equipo = barajar(equipo);
 
     var salida = {
       entrenador: id,
@@ -2317,23 +2362,15 @@
     };
     // Sometimes the team is split with the route partner. Same Pokémon list:
     // the first half (if there are 5, 3) stays with this one and the rest enters with the other.
-    var lugares = topeEquipo(e.progreso);
-    if (lugares >= DOBLE_RUTA.desde && equipo.length > 1 && Math.random() < chanceDobleRuta(e.progreso)) {
-      var otro = COMPANERO_DE_RUTA[id];
-      if (comunes.indexOf(otro) === -1) {
-        var otros = comunes.filter(function (x) { return x !== id; });
-        otro = otros.length ? otros[(Math.random() * otros.length) | 0] : null;
-      }
-      if (otro && otro !== id) {
-        var corte = Math.ceil(equipo.length / 2);
-        var t2 = metaRuta(otro);
-        salida.equipo = equipo.slice(0, corte);
-        salida.extra = [{
-          entrenador: otro,
-          equipo: equipo.slice(corte),
-          ia: { habilidad: t2.habilidad, personalidad: t2.personalidad || "balanceado" },
-        }];
-      }
+    if (otro && equipo.length > 1) {
+      var corte = Math.ceil(equipo.length / 2);
+      var t2 = metaRuta(otro);
+      salida.equipo = equipo.slice(0, corte);
+      salida.extra = [{
+        entrenador: otro,
+        equipo: equipo.slice(corte),
+        ia: { habilidad: t2.habilidad, personalidad: t2.personalidad || "balanceado" },
+      }];
     }
     return salida;
   };
@@ -2413,6 +2450,7 @@
       var dx = pool.splice(i, 1)[0].dex;
       var key = this.keyDe(dx);
       var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel), movsSorteados: true };
+      sortearShinyRival(m);
       if (Math.random() < DEFENSA.chanceObjeto) m.equipable = objetoAcorde(self.manifest, "equipable", dx, key, m.movimientos, null);
       if (Math.random() < DEFENSA.chanceObjeto) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null, { gemas: true, cristales: true, pasiva: m.pasiva });
       fijarCampoDeSemilla(m, dx);
