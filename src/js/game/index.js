@@ -2550,6 +2550,34 @@ function Do(e) {
   return t.length > 0 ? t : [...e.querySelectorAll(Eo)].filter(wo)
 }
 
+// Keyboard arrows inside a container (dialog or screen): focus goes to the nearest element in that direction.
+// todos: every focusable (dialogs, whose buttons carry no data-foco); otherwise [data-foco] and the fields (screens).
+// Text fields keep left / right (and selects and text areas all arrows); a handler that already used the key wins
+function prFlechas(e, t, n = !1) {
+  let r = po[t.key],
+    i = t.target;
+  if (!r || t.defaultPrevented || t.ctrlKey || t.altKey || t.metaKey || !(i instanceof HTMLElement) || !e.contains(i)) return !1;
+  if (i instanceof HTMLSelectElement || i instanceof HTMLTextAreaElement || i instanceof HTMLInputElement && !jo(i) && (r === `izquierda` || r === `derecha`)) return !1;
+  let a = [...e.querySelectorAll(n ? Eo : `[data-foco], input:not([type="hidden"]):not(:disabled)`)].filter(e => wo(e) && !(e instanceof HTMLButtonElement && e.disabled)),
+    o = a.findIndex(e => e === i || e.contains(i));
+  // A field without data-foco (IP, port) also takes part, so up / down can leave it
+  if (o < 0 && i.matches(Eo)) o = a.push(i) - 1;
+  if (o < 0) return !1;
+  let s = mo(a.map(e => {
+    let t = e.getBoundingClientRect();
+    return {
+      x: t.left,
+      y: t.top,
+      w: t.width,
+      h: t.height
+    }
+  }), o, r);
+  return s === null ? !1 : (t.preventDefault(), a[s].focus({
+    preventScroll: !1,
+    focusVisible: !0
+  }), !0)
+}
+
 function Oo(e) {
   e.focus({
     focusVisible: !0
@@ -3848,6 +3876,7 @@ function Ec(e, t) {
     e.target === s && i()
   }), o.addEventListener(`keydown`, e => {
     if (e.key === `Tab`) return Tc(o, e);
+    if (prFlechas(o, e, !0)) return;
     e.key === `Escape` && (e.stopPropagation(), e.preventDefault(), i())
   }), e.append(s), E(s), (t.acciones?.[0] ?? a).focus({
     preventScroll: !0
@@ -3862,6 +3891,10 @@ window.__PR_UI = {
   formar: e => E(e),
   // The game's "?" button with its tooltip (text, {lado, alinear}); for NETWORK BATTLE (online-screen.js)
   ayuda: (e, t) => tv(e, t),
+  // Arrow keys move focus to the nearest [data-foco] in that direction (container, key, current element)
+  navegar: (e, t, n) => go(e, t, n),
+  // Keyboard arrows on a screen built in src/server (container, keydown event): true if focus moved
+  flechas: (e, t) => prFlechas(e, t),
   // NETWORK BATTLE: your own card in the gym rivals' style (prFichaPropia)
   fichaPropia: (e, t, n, r) => prFichaPropia(e, t, n, r),
   tipo: e => mr(e),
@@ -12406,6 +12439,13 @@ function $_(e) {
   }
 }
 
+// The "?" opens on focus only when the player moved there (arrows / Tab / gamepad, which sends the same keys);
+// a focus the game sets by itself (entering a screen, after an action) leaves it closed
+var prNavAyuda = -1e9;
+addEventListener(`keydown`, e => {
+  (e.key === `Tab` || e.key.startsWith(`Arrow`)) && (prNavAyuda = performance.now())
+}, !0);
+
 function ev(e, t, n = {}) {
   let r = `ayuda-${++Q_}`,
     i = k(`span`, {
@@ -12433,7 +12473,9 @@ function ev(e, t, n = {}) {
     };
   return e.addEventListener(`mouseenter`, () => {
     a.classList.remove(`cerrada`), o()
-  }), e.addEventListener(`focus`, s), e.addEventListener(`blur`, c), e.addEventListener(`pointerdown`, () => {
+  }), e.addEventListener(`focus`, () => {
+    performance.now() - prNavAyuda < 400 && s()
+  }), e.addEventListener(`blur`, c), e.addEventListener(`pointerdown`, () => {
     a.dataset.yaEnfocado = String(document.activeElement === e)
   }), e.addEventListener(`click`, () => {
     if (a.dataset.yaEnfocado === `false`) return s();

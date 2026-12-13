@@ -906,6 +906,15 @@
     // Gamepad / arrows: down from a tab goes to the first "?" and up from there comes back to the active tab
     // (the tabs and the "?" are in different columns, so the nearest-in-line search skipped them)
     pestanas.addEventListener("keydown", function (e) {
+      // Left / right: the tab beside it (they overlap a few pixels because of their slant, and the nearest-element
+      // search skipped the next one); at either end focus stays
+      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !self.sala) {
+        e.preventDefault();
+        var lista = [].slice.call(pestanas.querySelectorAll("[data-foco^='modo-']"));
+        var junto = lista[lista.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : -1)];
+        if (junto) junto.focus({ focusVisible: true });
+        return;
+      }
       if (e.key !== "ArrowDown" || self.sala) return;
       var signo = self.raiz && self.raiz.querySelector(".fila-online .signo-ayuda");
       if (signo) { e.preventDefault(); signo.focus(); }
@@ -2267,6 +2276,8 @@
     var raiz = this.raiz;
     if (!raiz || !raiz.isConnected) return;
     if (this.editando || raiz.querySelector(".velo-cuadro") || e.ctrlKey || e.altKey || e.metaKey) return;
+    // Arrows move between the buttons like on the other screens (the gamepad already did, with its own search)
+    if (window.__PR_UI && window.__PR_UI.flechas && window.__PR_UI.flechas(raiz, e)) return;
     if (e.key === "Escape") {
       if (e.target instanceof HTMLInputElement) { e.target.blur(); return; }
       e.preventDefault();

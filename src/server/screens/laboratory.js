@@ -222,7 +222,7 @@
       // with the gamepad it cannot be left without focus
       if (de && de.disabled) {
         var panel = de.closest(".panel-lab");
-        de = panel ? [].slice.call(panel.querySelectorAll("[data-foco]")).filter(function (b) { return !b.disabled; })[0] : null;
+        de = panel ? [].slice.call(panel.querySelectorAll("[data-foco]:not(.signo-ayuda)")).filter(function (b) { return !b.disabled; })[0] : null;
       }
       if (de) de.focus({ preventScroll: true, focusVisible: document.documentElement.classList.contains("modo-mando") });
     }
@@ -582,6 +582,11 @@
       var i = botones.indexOf(document.activeElement);
       var otro = botones[i + (e.key === "ArrowRight" ? 1 : -1)];
       if (otro) otro.focus({ focusVisible: true });
+      return;
+    }
+    // Arrow keys move between the buttons like on the other screens (the gamepad already did, with its own search)
+    if (window.__PR_UI && window.__PR_UI.navegar && window.__PR_UI.navegar(this.el, e.key, document.activeElement)) {
+      e.preventDefault();
       return;
     }
     var k = e.key.toLowerCase();

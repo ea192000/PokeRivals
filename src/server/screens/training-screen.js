@@ -363,6 +363,8 @@
     var raiz = this.raiz;
     if (!raiz || !raiz.isConnected || this.editando) return;
     if (raiz.querySelector(".velo-cuadro") || e.ctrlKey || e.altKey || e.metaKey) return;
+    // Arrows move between the buttons like on the other screens (the gamepad already did, with its own search)
+    if (window.__PR_UI && window.__PR_UI.flechas && window.__PR_UI.flechas(raiz, e)) return;
     if (e.target instanceof HTMLInputElement) return;
     var tocar = function (foco) {
       var b = raiz.querySelector('[data-foco="' + foco + '"]:not(:disabled)');
