@@ -676,6 +676,9 @@ var sr = 4,
   };
 
 function dr(e, t) {
+  // EV and nature of the team member (nature-data.js): before the reinforcement and the starting HP, because the HP EV
+  // change the max HP
+  window.__PR_NATURALEZAS?.aplicarACombatiente(e, t);
   t.refuerzo && e.reforzar(t.refuerzo.ps, t.refuerzo.dano, t.refuerzo.curas), t.hp !== void 0 && (e.hp = Math.max(1, Math.min(e.maxHp, Math.round(e.maxHp * t.hp)))), nt(e, t, e.data.dex)
 }
 var fr = `arena.skinDelBot`,
@@ -814,7 +817,11 @@ async function Dr(e, t, n, r, i, a, o, s = {}) {
     }
     return !1
   }, f = async (t, x) => {
-    if (typeof t == `string`) return e.crearActor(t);
+    // A bare species has no EV or nature: it is logged (nature-data.js) and fights with 0 EV and a neutral nature
+    if (typeof t == `string`) {
+      let n = await e.crearActor(t);
+      return window.__PR_NATURALEZAS?.aplicarACombatiente(n, { key: t }), n
+    }
     let n = await e.crearActor(t.key, t.movimientos, t.nivel, t.shiny);
     return dr(n, t), await window.__PR_MEGA_COMBATE?.alCrear(e, n, t, x < i.length || eh(x)), n
   }, PX = d?.extra ?? [], PL = d?.aliados ?? [], p = await Er(e, [...i, ...a, ...PX.flatMap(e => e.equipo), ...PL.flatMap(e => e.equipo)].map(f)), m = p.slice(0, i.length), ee = p.slice(i.length, i.length + a.length), PA = [], PB = [];

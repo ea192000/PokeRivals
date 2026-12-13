@@ -4730,6 +4730,10 @@ async function Wl(e, t, n) {
     ...Array.isArray(n.bayas) ? {
       bayas: n.bayas.slice(0, 6)
     } : {},
+    // EV (Effort Training): what each of your Pokémon did; the server checks it and decides
+    ...Array.isArray(n.esfuerzo) ? {
+      esfuerzo: n.esfuerzo.slice(0, 6)
+    } : {},
     ...n.iluminacion ? {
       iluminacion: !0
     } : {}
@@ -5156,6 +5160,7 @@ function vu(e, t) {
     ...e,
     catalogo: t.objetos,
     boleto: t.boleto ?? null,
+    repelente: t.repelente ?? null,
     caramelo: t.caramelo ?? null,
     polvoIris: t.shiny ?? null
   } : t.t === `historiaVerificada` && t.historia ? {
@@ -8154,12 +8159,62 @@ function gm(e, t) {
   }, ...mm.map(n => {
     let r = e[n],
       i = k(`i`);
-    i.style.width = `${Math.round(Math.min(1,r/hm)*t)}px`;
+    // fill as a share of the bar (the Pokédex stretches the bar up to the number)
+    i.style.width = `${Math.round(Math.min(1,r/hm)*1000)/10}%`;
     let a = k(`span`, {
       class: `barra`
     }, i);
     return a.style.width = `${t}px`, k(`div`, {
       class: `stat`
+    }, fm(z().stats[n] ?? ``), a, pm(String(r)))
+  }))
+}
+// Team editor: the member's REAL stats at its level (IV 31, its EV and nature), not the base ones (the Pokédex keeps
+// gm with the base). One scale for the six bars of THIS Pokémon: the end is the highest value any of its stats can
+// reach at its level (63 EV, IV 31, favorable nature; HP has no nature). A scale for the whole game was tried and left
+// low-level Pokémon with almost empty bars (user, 13/12/2026). The IV part measures the same in the six bars. Light blue at the
+// start = what the IV adds at this level (31·level/100), green at the end = the EV points it has (raw, not by level).
+// Nature: only the number is coloured, red where it raises and blue where it lowers.
+// Team editor: the member's ability on the left of its types, plain text with the letter of the level / nature / effort
+// line (user, 13/12/2026), "ABILITY:" before the name
+function prChipHabilidad(m) {
+  let id = m?.slot != null ? window.__PR_PASIVAS_SRV?.de(m.slot)?.pasiva : null,
+    nom = id ? window.__PR_PASIVAS?.nombre(id) : ``;
+  return nom ? [k(`span`, {
+    class: `txt-habilidad`
+  }, `${w().habilidad}: ${nom.toUpperCase()}`)] : []
+}
+
+function prStatsReales(base, m) {
+  let N = window.__PR_NATURALEZAS,
+    L = m.nivel > 0 ? m.nivel : 50,
+    ev = m.ev ?? {},
+    mult = N.multiplicadores(m.naturaleza),
+    max = Math.max(...mm.map(n => N.statReal(n, base[n], L, 63, N.IDS.find(id => N.multiplicadores(id)[n] > 1) ?? `neutral`))),
+    pct = (v, max) => `${Math.max(0, Math.min(100, v / max * 100)).toFixed(2)}%`;
+  return k(`div`, {
+    class: `stats reales`
+  }, ...mm.map(n => {
+    let e = ev[n] > 0 ? ev[n] : 0,
+      r = N.statReal(n, base[n], L, e, m.naturaleza),
+      lleno = Math.min(1, r / max),
+      iv = Math.min(lleno, Math.floor(31 * L / 100) / max),
+      verde = Math.min(lleno - iv, e / max),
+      tono = mult[n] > 1 ? `sube` : mult[n] < 1 ? `baja` : ``,
+      i = k(`i`),
+      c = k(`b`, {
+        class: `iv`
+      }),
+      v = k(`b`, {
+        class: `ev`
+      });
+    i.style.width = pct(lleno, 1), c.style.width = pct(iv, 1), v.style.left = pct(lleno - verde, 1), v.style.width = pct(verde, 1);
+    let a = k(`span`, {
+      class: `barra`,
+      title: `IV 31 · EV ${e}`
+    }, i, c, v);
+    return k(`div`, {
+      class: `stat ${tono}`.trim()
     }, fm(z().stats[n] ?? ``), a, pm(String(r)))
   }))
 }
@@ -8359,9 +8414,9 @@ function Tm(e, t, n, r, i) {
     l = n ? _m().entraEnHueco(r + 1) + (i ? _m().sale(e.nombre(i).toUpperCase()) : ``) : _m().enElHueco(r + 1);
   return [k(`span`, {
     class: `ti`
-  }, l), k(`h3`, {}, e.nombre(t), k(`small`, {}, `${o?`${w().nv} ${o.nivel} · `:``}${am[a.arquetipo].nombre}`)), k(`span`, {
+  }, l), k(`h3`, {}, e.nombre(t), k(`small`, {}, o?.naturaleza && window.__PR_NATURALEZAS ? `${w().nivelPalabra} ${o.nivel} · ${w().naturaleza} ${window.__PR_NATURALEZAS.nombre(o.naturaleza,document.documentElement.lang).toUpperCase()} · ${w().esfuerzo} ${window.__PR_NATURALEZAS.total(o.ev ?? {}) >= window.__PR_NATURALEZAS.TOPE_TOTAL ? w().esfuerzoMax : window.__PR_NATURALEZAS.total(o.ev ?? {})}` : `${o?`${w().nv} ${o.nivel} · `:``}${am[a.arquetipo].nombre}`)), k(`span`, {
     class: `tipos`
-  }, ...prTiposEditor(t, a.tipos, r).map(dr)), gm(a.stats, ym), k(`div`, {
+  }, ...prTiposEditor(t, a.tipos, r).map(dr), ...prChipHabilidad(o)), o?.naturaleza && window.__PR_NATURALEZAS ? prStatsReales(a.stats, o) : gm(a.stats, ym), k(`div`, {
     class: `mini-movs`
   }, ...c.map(t => {
     let n = e.ctx.manifest.movimientos[t];
@@ -9855,6 +9910,11 @@ function LhCalcular(e, t) {
       ...window.__PR_BRILLA?.(e) ? {
         shiny: !0
       } : {},
+      // EV and nature (the team editor shows the real stats with them)
+      ...e.ev && e.naturaleza ? {
+        ev: e.ev,
+        naturaleza: e.naturaleza
+      } : {},
       // The Unown MissingNo. wears in the active team (picture only)
       ...e.dex === 1000 && typeof e.unown === `string` ? {
         unown: e.unown
@@ -10115,6 +10175,7 @@ var W = y({
     objetos: `Objetos`,
     cabecera: `INSTANTÁNEOS`,
     cuantosCaramelos: `Cuántos caramelos`,
+    cuantosBoletos: `Cuántos boletos`,
     aQuienBrillar: `A quién volver shiny`,
     nombres: {
       boleto: `Boleto de safari`,
@@ -10123,6 +10184,7 @@ var W = y({
     },
     queSeCompra: {
       boleto: `un boleto de safari`,
+      boletos: e => `${e} boletos de safari`,
       polvo: `el Polvo Iris`,
       caramelo: e => e === 1 ? `un caramelo raro` : `${e} caramelos raros`
     },
@@ -10161,9 +10223,9 @@ var W = y({
         nota: `Objetos exclusivos de cada Pokémon. Solo puede haber 1 de cada uno en el equipo.`
       }
     },
-    bloqueado: `Todavía no se vende: gana la medalla que lo abre.`,
+    bloqueado: `Todavía no se vende: gana la medalla que lo habilita.`,
     textoDelBoleto: () => `Una tirada en el SAFARI.`,
-    textoDelCaramelo: (e, t) => `+1 nivel a un Pokémon de tu colección, hasta el máximo de tus medallas. Cuesta ${e} de oro y sube poco a poco con los que compras, hasta ${t}.`,
+    textoDelCaramelo: (e, t) => `+1 nivel a un Pokémon de tu colección, hasta el máximo de tus medallas.`,
     textoDelPolvo: () => `Vuelve shiny a un Pokémon de tu colección: brilla para siempre, en la colección y en cada combate, con su estrella azul. Se usa al comprarlo.`,
     ficha: {
       cargandoPrecios: `Cargando los precios…`,
@@ -10226,6 +10288,7 @@ var W = y({
     objetos: `Items`,
     cabecera: `INSTANT ITEMS`,
     cuantosCaramelos: `How many candies`,
+    cuantosBoletos: `How many tickets`,
     aQuienBrillar: `Who to make shiny`,
     nombres: {
       boleto: `Safari Ticket`,
@@ -10234,6 +10297,7 @@ var W = y({
     },
     queSeCompra: {
       boleto: `a safari ticket`,
+      boletos: e => `${e} safari tickets`,
       polvo: `the Iris Dust`,
       caramelo: e => e === 1 ? `a rare candy` : `${e} rare candies`
     },
@@ -10274,7 +10338,7 @@ var W = y({
     },
     bloqueado: `Not sold yet: earn the badge that unlocks it.`,
     textoDelBoleto: () => `One roll at the SAFARI.`,
-    textoDelCaramelo: (e, t) => `+1 level to a Pokémon in your collection, up to your badge maximum. Costs ${e} gold and rises gradually with each one you buy, up to ${t}.`,
+    textoDelCaramelo: (e, t) => `+1 level to a Pokémon in your collection, up to your badge maximum.`,
     textoDelPolvo: () => `Makes a Pokémon in your collection shiny: it shines forever, in the collection and in every battle, with its blue star. Used on purchase.`,
     ficha: {
       cargandoPrecios: `Loading prices…`,
@@ -10344,7 +10408,7 @@ var W = y({
       zidra: e => `Con la mitad de la vida o menos, cura el ${eg(e)} de la vida máxima. Se consume.`,
       ziuela: `Cura el primer estado negativo que recibe. Se consume.`,
       lichi: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} el Ataque y el Ataque Especial durante ${t} s. Se consume.`,
-      aranja: e => `Con la mitad de la vida o menos, cura el ${eg(e)} de la vida máxima. Se consume.`,
+      aranja: e => `Con la mitad de la vida o menos, cura ${e} PS. Se consume.`,
       gonlan: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
       aslac: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Velocidad durante ${t} s. Se consume.`,
       resiste: e => `Recibe la mitad del daño del primer golpe súper eficaz de tipo ${e}. Se consume.`,
@@ -10400,7 +10464,7 @@ var W = y({
       zidra: e => `At half HP or less, heals ${tg(e)} of its max HP. Consumed.`,
       ziuela: `Cures the first negative status it receives. Consumed.`,
       lichi: (e, t) => `At a quarter HP or less, raises Attack and Sp. Atk by ${etqEn(e)} for ${t} s. Consumed.`,
-      aranja: e => `At half HP or less, heals ${tg(e)} of its max HP. Consumed.`,
+      aranja: e => `At half HP or less, heals ${e} HP. Consumed.`,
       gonlan: (e, t) => `At a quarter HP or less, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
       aslac: (e, t) => `At a quarter HP or less, raises Speed by ${etqEn(e)} for ${t} s. Consumed.`,
       resiste: e => `Takes half damage from the first super-effective ${e} hit. Consumed.`,
@@ -10501,7 +10565,7 @@ function pg(e) {
     case `lichi`:
       return n.lichi(Dr.lichi.etapas, Dr.lichi.segundos);
     case `aranja`:
-      return n.aranja(Dr.aranja.cura);
+      return n.aranja(Dr.aranja.ps);
     case `gonlan`:
       return n.gonlan(Dr.gonlan.etapas, Dr.gonlan.segundos);
     case `aslac`:
@@ -17114,7 +17178,7 @@ var cS = e => new Promise(t => setTimeout(t, e)),
         o = w().recursos.visible.boletos,
         s = (n, r) => {
           let s = n * i,
-            c = (n === 1 ? pr : O)(`${a.tirar(n)} · ${s} ${o[s===1?0:1]}`, () => void this.tirar(n));
+            c = (n === 1 ? pr : O)(`${a.tirar(n)} · ${s} ${o[s===1?0:1]}${window.__PR_REPELENTE?.enBoton(e, n) ?? ``}`, () => void this.tirar(n));
           return c.append(T(r)), c.dataset.foco = `tirar${n}`, c.disabled = this.tirando || this.abriendo || !e || !t || e.boletos < s, c
         },
         c = this.sacados ? [k(`span`, {
@@ -17216,18 +17280,20 @@ function fS(e) {
     class: `chispa-safari`
   })) : []
 }
+// Berries, consumables and crystals no longer rise with each purchase (user, 13/12/2026); same as PASO_PRECIO in local-server.js.
+// Policies (class cristal) still use the equipable curve (mS).
 var pS = {
   baya: {
-    paso: .1,
-    tope: 1.5
+    paso: 0,
+    tope: 1
   },
   consumible: {
-    paso: .1,
-    tope: 1.5
+    paso: 0,
+    tope: 1
   },
   cristal: {
-    paso: .1,
-    tope: 1.5
+    paso: 0,
+    tope: 1
   },
   equipable: {
     paso: .25,
@@ -17248,7 +17314,7 @@ function mS(e, t) {
   return Math.round(e.precio * Math.min(n.tope, 1 + n.paso * Math.max(0, t)) / 5) * 5
 }
 var hS = (e, t) => e.desde === 0 || dt(t, e.desde - 1),
-  gS = [`baya`, `consumible`, `cristal`, `equipable`, `mega`, `evolucion`];
+  gS = [`entrenamiento`, `baya`, `consumible`, `cristal`, `equipable`, `mega`, `evolucion`];
 
 function _S(e, t) {
   let n = gS.length,
@@ -17290,6 +17356,8 @@ var wS = 0,
   TS = -1,
   ES = -2,
   PRP = -3,
+  // Repel (shop-repel.js)
+  RPS = -4,
   DS = {
     w: 56,
     h: 40,
@@ -17300,12 +17368,12 @@ var wS = 0,
   kS = e => e.motivo === `bloqueado` ? W().bloqueado : ju(e.motivo);
 
 function AS(e, t) {
-  return e.o ? cg(e.o, t) : e.id === PRP ? sg(`parche`, t) : e.id === ES ? dg(t) : e.id === TS ? ug(t) : lg(t)
+  return e.o ? cg(e.o, t) : window.__PR_TIENDA_ENT?.es(e.id) ? sg(window.__PR_TIENDA_ENT.icono(e.id), t) : e.id === PRP ? sg(`parche`, t) : e.id === RPS ? sg(`repelente`, t) : e.id === ES ? dg(t) : e.id === TS ? ug(t) : lg(t)
 }
 
 function jS(e) {
   let t = W().queSeCompra;
-  return e.o ? e.nombre : e.id === wS ? t.boleto : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
+  return e.o ? e.nombre : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.queSeCompra(e.id) : e.id === wS ? (e.cantidad > 1 ? t.boletos(e.cantidad) : t.boleto) : e.id === RPS ? window.__PR_REPELENTE.queSeCompra(e.cantidad) : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
 }
 
 function MS() {
@@ -17353,7 +17421,7 @@ var FS = class e {
       "aria-live": `polite`
     });
     viendo = TS;
-    pestana = `baya`;
+    pestana = `entrenamiento`;
     comprado = null;
     cantidad = 1;
     paraBrillar = null;
@@ -17393,7 +17461,7 @@ var FS = class e {
         5: 5,
         0: g.carameloEnMarket.porPedido
       } [e.key];
-      if (n !== void 0 && this.viendo === TS) return this.elegirCantidad(n);
+      if (n !== void 0 && (this.viendo === TS || this.viendo === wS || this.viendo === RPS)) return this.elegirCantidad(n);
       go(this.el, e.key, e.target instanceof HTMLElement ? e.target : null) && e.preventDefault()
     }
     enfocar() {
@@ -17424,14 +17492,15 @@ var FS = class e {
         vendibles: window.__PR_VENTA?.vendibles(e.id) ?? t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0
       }
     }
-    ofertaDelBoleto() {
+    // Ticket and Repel: ×1 / ×5 / ×10 in the detail panel, like rare candies (user, 13/12/2026)
+    ofertaDelBoleto(c = 1) {
       let e = this.estado();
       return {
         id: wS,
         nombre: W().nombres.boleto,
         o: null,
-        precio: e?.boleto?.precio ?? null,
-        cantidad: 1,
+        precio: e?.boleto?.precio != null ? e.boleto.precio * c : null,
+        cantidad: c,
         abierto: !0,
         tiene: e?.progreso?.boletos ?? 0
       }
@@ -17464,9 +17533,13 @@ var FS = class e {
     elegidoParaBrillar() {
       return yS(this.o.coleccion()).find(e => e.slot === this.paraBrillar) ?? null
     }
-    ofertaDe(e) {
-      if (e === wS) return this.ofertaDelBoleto();
-      if (e === PRP) return window.__PR_PARCHE?.oferta() ?? null;
+    ofertaDe(e, enFicha) {
+      if (e === wS) return this.ofertaDelBoleto(enFicha ? this.cantidad : 1);
+      if (e === RPS) return window.__PR_REPELENTE?.oferta(this.estado(), enFicha ? this.cantidad : 1) ?? null;
+      // Shop «Training» tab (shop-training.js). In the detail panel (enFicha) vitamins use the ×1/×5/×10 amount;
+      // the cards always show one
+      if (window.__PR_TIENDA_ENT?.es(e)) return window.__PR_TIENDA_ENT.oferta(e, this.estado(), enFicha ? this : null);
+      if (e === PRP) return window.__PR_PARCHE?.oferta(this.estado()) ?? null;
       if (e === ES) return this.ofertaDelPolvo();
       if (e === TS) return this.ofertaDelCaramelo(this.cantidad);
       let t = Zt.find(t => t.id === e);
@@ -17476,7 +17549,7 @@ var FS = class e {
       let e = this.estado()?.progreso;
       this.recursos.replaceChildren(_(`caramelos`, e?.caramelos ?? 0), _(`oro`, e?.oro ?? 0), _(`boletos`, e?.boletos ?? 0));
       let t = document.activeElement?.dataset.foco;
-      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), ...window.__PR_PARCHE ? [this.carta(this.ofertaDe(PRP))] : [], this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
+      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
       let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
       this.pestana === `cristal` && n.sort((e, t) => {
         // Exclusivos: Pikastal, Eeveestal, Snorlastal, Mewstal, Alo-Raistal, Ash-Pikastal
@@ -17490,23 +17563,25 @@ var FS = class e {
         };
         return (o[e.id] ?? e.id) - (o[t.id] ?? t.id)
       });
+      // «Training» tab: vitamins and Mochi as big cards, the 21 mints as small ones (shop-training.js)
+      let ent = this.pestana === `entrenamiento` ? window.__PR_TIENDA_ENT : null;
       this.grilla.replaceChildren(k(`div`, {
         class: `cartas-market`
-      }, ...n.filter(e => !vS(e)).map(e => this.carta(this.oferta(e)))), k(`div`, {
+      }, ...ent ? ent.grandes().map(e => this.carta(this.ofertaDe(e))) : n.filter(e => !vS(e)).map(e => this.carta(this.oferta(e)))), k(`div`, {
         class: `compactas-market`
-      }, ...n.filter(e => vS(e)).map(e => this.carta(this.oferta(e))))), this.pintarFicha(), this.el.isConnected && E(this.el), t && this.el.querySelector(`[data-foco="${CSS.escape(t)}"]`)?.focus({
+      }, ...ent ? ent.chicas().map(e => this.carta(this.ofertaDe(e))) : n.filter(e => vS(e)).map(e => this.carta(this.oferta(e))))), this.pintarFicha(), this.el.isConnected && E(this.el), t && this.el.querySelector(`[data-foco="${CSS.escape(t)}"]`)?.focus({
         preventScroll: !0
       })
     }
     ayudaDeSeccion() {
-      let e = tv(hg.find(e => e.clase === this.pestana)?.nota ?? ``, {
+      let e = tv((this.pestana === `entrenamiento` ? window.__PR_TIENDA_ENT?.nota() : hg.find(e => e.clase === this.pestana)?.nota) ?? ``, {
         lado: `abajo`,
         alinear: `der`
       });
       return e.querySelector(`.signo-ayuda`)?.setAttribute(`data-foco`, `ayuda-seccion`), e
     }
     botonDePestana(e, t) {
-      let n = hg.find(t => t.clase === e)?.titulo ?? e,
+      let n = (e === `entrenamiento` ? window.__PR_TIENDA_ENT?.titulo() : hg.find(t => t.clase === e)?.titulo) ?? e,
         r = t === 0 ? `Q` : t === gS.length - 1 ? `E` : void 0,
         i = D(n, () => this.elegirPestana(e), {
           chico: !0,
@@ -17524,8 +17599,9 @@ var FS = class e {
       return e.efecto.k === `mega` || e.efecto.especies || e.efecto.k === `dinamax` || e.efecto.k === `teraNatural` || e.efecto.k === `teraAstral` ? `mega` : e.clase
     }
     carta(e) {
-      let t = (ny(e.o?.desde ?? 0) ?? (e.o?.desde > 8 ? W().carta.liga : ``)),
+      let t = (ny(e.o?.desde ?? e.desde ?? 0) ?? ((e.o?.desde ?? e.desde) > 8 ? W().carta.liga : ``)),
         n = e.o ? vS(e.o) : null,
+        ch = window.__PR_TIENDA_ENT?.chip(e.id, k) ?? null,
         r = e.abierto ? k(`span`, {
           class: `precio`
         }, _(`oro`, e.precio ?? 0)) : k(`span`, {
@@ -17533,12 +17609,12 @@ var FS = class e {
         }, W().carta.desde(t));
       e.precio === null && e.abierto && r.replaceChildren(k(`b`, {}, `…`));
       let i = k(`button`, {
-        class: `carta-objeto${n?` compacta`:``}${e.abierto?``:` bloqueado`}${e.id===this.viendo?` viendo`:``}`,
+        class: `carta-objeto${n||ch?` compacta`:``}${e.abierto?``:` bloqueado`}${e.id===this.viendo?` viendo`:``}`,
         type: `button`,
         "data-foco": `ob:${e.id}`,
         "data-forma": `/8 /8`,
         "aria-label": e.abierto ? e.nombre : W().carta.bloqueada(e.nombre, t)
-      }, AS(e, n ? 2 : 3), n ? dr(n) : k(`span`, {
+      }, AS(e, n || ch ? 2 : 3), n ? dr(n) : ch ? ch : k(`span`, {
         class: `nom`
       }, e.nombre), r, e.tiene > 0 ? k(`span`, {
         class: `tiene`
@@ -17550,17 +17626,18 @@ var FS = class e {
     }
     trabaDe(e) {
       let t = W().ficha;
-      return e.abierto ? e.precio === null ? t.cargandoPrecios : e.o && e.tiene >= (e.o.max ?? Jt.porObjeto) ? t.maximo(e.o.max ?? Jt.porObjeto) : (this.estado()?.progreso?.oro ?? 0) < e.precio ? t.sinOro : e.id === PRP ? window.__PR_PARCHE.traba(this) : e.id === ES && yS(this.o.coleccion()).length === 0 ? t.yaBrilla : e.id === ES && !this.elegidoParaBrillar() ? t.elegiA : null : t.seVendeDesde((ny(e.o?.desde ?? 0) ?? (e.o?.desde > 8 ? W().carta.liga : ``)))
+      return e.abierto ? e.precio === null ? t.cargandoPrecios : e.o && e.tiene >= (e.o.max ?? Jt.porObjeto) ? t.maximo(e.o.max ?? Jt.porObjeto) : (this.estado()?.progreso?.oro ?? 0) < e.precio ? t.sinOro : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.traba(this, e.id) : e.id === PRP ? window.__PR_PARCHE.traba(this) : e.id === ES && yS(this.o.coleccion()).length === 0 ? t.yaBrilla : e.id === ES && !this.elegidoParaBrillar() ? t.elegiA : null : t.seVendeDesde((ny(e.o?.desde ?? e.desde ?? 0) ?? ((e.o?.desde ?? e.desde) > 8 ? W().carta.liga : ``)))
     }
     static cuantos(e) {
       let t = W().ficha.tenes;
-      return e.o ? t.objeto(e.tiene) : e.id === ES ? t.shiny(e.tiene) : e.id === TS ? t.caramelos(e.tiene) : t.boletos(e.tiene)
+      return e.o ? t.objeto(e.tiene) : e.id === RPS ? window.__PR_REPELENTE.cuantos(e.tiene) : e.id === ES ? t.shiny(e.tiene) : e.id === TS ? t.caramelos(e.tiene) : t.boletos(e.tiene)
     }
-    cantidades() {
+    // ×1 / ×5 / ×10: rare candies and vitamins (l = its own label, shop-training.js)
+    cantidades(l) {
       return k(`div`, {
         class: `cantidad-market`,
         role: `group`,
-        "aria-label": W().cuantosCaramelos
+        "aria-label": l ?? W().cuantosCaramelos
       }, ...OS.map(e => {
         let t = O(`×${e}`, () => this.elegirCantidad(e), `chico${e===this.cantidad?` elegida`:``}`);
         return t.setAttribute(`aria-pressed`, String(e === this.cantidad)), t.dataset.foco = `cant:${e}`, t
@@ -17570,16 +17647,17 @@ var FS = class e {
       OS.includes(e) && e !== this.cantidad && (this.cantidad = e, this.pintarFicha(), E(this.ficha))
     }
     pintarFicha() {
-      let t = this.ofertaDe(this.viendo);
+      let t = this.ofertaDe(this.viendo, !0);
       if (!t) return void this.ficha.replaceChildren();
       let anterior = this.ficha.querySelector(`.brillo-market, .inventario-market`),
         desplazamiento = anterior?.scrollTop ?? 0,
         n = this.trabaDe(t),
         r = t.id === ES,
         pp = t.id === PRP,
+        ent = window.__PR_TIENDA_ENT?.es(t.id) ? window.__PR_TIENDA_ENT : null,
         i = t.id === TS,
         a = W(),
-        o = r || pp ? a.ficha.verbos.comprarYUsar : a.ficha.verbos.comprar,
+        o = r || pp || ent ? a.ficha.verbos.comprarYUsar : a.ficha.verbos.comprar,
         oro = e => k(`span`, {
           class: `precio-btn`
         }, k(`span`, {
@@ -17604,7 +17682,7 @@ var FS = class e {
           clase: `vender`
         }) : null;
       v && (v.disabled = (t.vendibles ?? t.libres ?? t.tiene) <= 0 || venta === null || this.enviando);
-      let l = t.o ? hg.find(e => e.clase === t.o?.clase)?.titulo ?? `` : i ? w().recursos.visible.caramelos[1] : pp ? window.__PR_PARCHE.etiqueta() : r ? a.ficha.etiquetas.paraSiempre : w().recursos.visible.boletos[1];
+      let l = t.o ? hg.find(e => e.clase === t.o?.clase)?.titulo ?? `` : i ? w().recursos.visible.caramelos[1] : t.id === RPS ? window.__PR_REPELENTE.etiqueta() : ent ? ent.etiqueta(t.id) : pp ? window.__PR_PARCHE.etiqueta() : r ? a.ficha.etiquetas.paraSiempre : w().recursos.visible.boletos[1];
       this.ficha.replaceChildren(k(`div`, {
         class: `cab-ficha`
       }, k(`span`, {
@@ -17613,13 +17691,21 @@ var FS = class e {
         class: `clase`
       }, l), k(`h3`, {}, t.nombre))), k(`p`, {
         class: `efecto`
-      }, t.o ? pg(t.o) : i ? NS() : pp ? window.__PR_PARCHE.efecto() : r ? PS() : MS()), k(`p`, {
+      }, t.o ? pg(t.o) : i ? NS() : t.id === RPS ? window.__PR_REPELENTE.efecto() : ent ? ent.efecto(t.id) : pp ? window.__PR_PARCHE.efecto() : r ? PS() : MS()), k(`p`, {
         class: `nota`
-      }, pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : [], k(`div`, {
+      }, ent ? ent.cuantos(this, t.id) : pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n && !(ent && n === ent.cuantos(this, t.id)) ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : t.id === wS ? [this.cantidades(a.cuantosBoletos)] : t.id === RPS ? [this.cantidades(window.__PR_REPELENTE.cuantas())] : ent?.conCantidad?.(t.id) ? [this.cantidades(ent.cuantas())] : [], k(`div`, {
         class: `acciones-ficha`
       }, k(`div`, {
         class: `fila-precios`
-      }, c, ...v ? [v] : []), this.equiparAhora(t)), ...pp ? window.__PR_PARCHE.seccion(this, {
+      }, c, ...v ? [v] : []), this.equiparAhora(t)), ...(ent || pp) && !t.abierto ? [k(`p`, {
+        class: `nota`
+      }, a.bloqueado)] : ent ? ent.seccion(this, {
+        k: k,
+        jp: jp,
+        DS: DS,
+        grito: h,
+        nv: w().nv
+      }, t.id) : pp ? window.__PR_PARCHE.seccion(this, {
         k: k,
         jp: jp,
         DS: DS,
@@ -17703,12 +17789,20 @@ var FS = class e {
       }))
     }
     confirmar() {
-      let e = this.ofertaDe(this.viendo);
+      let e = this.ofertaDe(this.viendo, !0);
       if (!e || this.enviando) return;
       let t = this.trabaDe(e);
       if (t || e.precio === null) return this.decir(t ?? ``, !0);
       let n = e.precio,
         r = this.estado()?.progreso?.oro ?? 0;
+      if (window.__PR_TIENDA_ENT?.es(e.id)) return window.__PR_TIENDA_ENT.confirmar(this, {
+        Ec: Ec,
+        pr: pr,
+        jp: jp,
+        k: k,
+        DS: DS,
+        W: W
+      }, e, n, r);
       if (e.id === PRP) return window.__PR_PARCHE.confirmar(this, {
         Ec: Ec,
         pr: pr,
@@ -17722,7 +17816,7 @@ var FS = class e {
         a = pr(W().ficha.verbos.comprar, () => {
           c.cerrar(), this.comprar(e, n)
         }),
-        o = e.o ? CS(e.o, n) : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
+        o = e.o ? CS(e.o, n) : e.id === RPS ? this.estado()?.repelente?.precio ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
         s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${i.proximo(o)}`,
         c = Ec(this.el, {
           titulo: W().ficha.verbos.comprar,
@@ -17757,7 +17851,8 @@ var FS = class e {
       let r = W().compra;
       this.enviando = !0, this.pintarFicha();
       let i = await this.o.historia.pedir(this.pedidoDe(e, n));
-      this.enviando = !1, n && e.id === PRP ? (i.ok && (this.paraParche = null), this.decir(i.ok ? window.__PR_PARCHE.aprendio(n) : window.__PR_PARCHE.fallo(n, i, kS), !i.ok)) : i.ok && n ? (this.paraBrillar = null, this.decir(r.brillo(n.nombre), !1)) : i.ok ? (this.comprado = e.o ? e.id : null, this.decir(r.hecha(jS(e), t), !1)) : n && i.motivo === `nada` ? this.decir(r.yaBrillaba(n.nombre), !0) : !e.o && i.motivo === `nada` ? this.decir(e.id === TS ? r.precioCambio.caramelos : r.precioCambio.boleto, !0) : this.decir(kS(i), !0), this.pintar()
+      // Training: the chosen Pokémon stays chosen while the item still serves it (elegido() drops it otherwise; user, 13/12/2026)
+      this.enviando = !1, n && window.__PR_TIENDA_ENT?.es(e.id) ? (this.decir(i.ok ? window.__PR_TIENDA_ENT.exito(n, e.id) : window.__PR_TIENDA_ENT.fallo(n, i, kS), !i.ok)) : n && e.id === PRP ? (i.ok && (this.paraParche = null), this.decir(i.ok ? window.__PR_PARCHE.aprendio(n) : window.__PR_PARCHE.fallo(n, i, kS), !i.ok)) : i.ok && n ? (this.paraBrillar = null, this.decir(r.brillo(n.nombre), !1)) : i.ok ? (this.comprado = e.o ? e.id : null, this.decir(r.hecha(jS(e), t), !1)) : n && i.motivo === `nada` ? this.decir(r.yaBrillaba(n.nombre), !0) : !e.o && i.motivo === `nada` ? this.decir(e.id === TS ? r.precioCambio.caramelos : r.precioCambio.boleto, !0) : this.decir(kS(i), !0), this.pintar()
     }
     confirmarVenta() {
       let e = this.ofertaDe(this.viendo);
@@ -17793,15 +17888,16 @@ var FS = class e {
       return e.o ? {
         t: `comprar`,
         objeto: e.o.id
-      } : t && e.id === PRP ? {
+      } : t && window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.pedido(e.id, t, e) : t && e.id === PRP ? {
         t: `usarParche`,
         slot: t.slot
       } : t ? {
         t: `volverShiny`,
         slot: t.slot
-      } : e.id === wS ? {
+      } : e.id === RPS ? window.__PR_REPELENTE.pedido(e.cantidad) : e.id === wS ? {
         t: `comprarBoleto`,
-        compras: n?.boleto?.compras ?? 0
+        compras: n?.boleto?.compras ?? 0,
+        cantidad: e.cantidad
       } : {
         t: `comprarCaramelo`,
         compras: n?.caramelo?.compras ?? 0,
@@ -18550,6 +18646,9 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
           // Shop only: the held item / berry, to count what is equipped
           equipable: t.equipable,
           baya: t.baya,
+          // Shop «Training» tab: its nature and EV
+          naturaleza: t.naturaleza,
+          ev: t.ev,
           ...window.__PR_BRILLA?.(t) ? {
             shiny: !0
           } : {}
@@ -18904,7 +19003,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.1.0`,
+var FC = `V1.2.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r

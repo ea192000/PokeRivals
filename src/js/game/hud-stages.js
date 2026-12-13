@@ -2091,6 +2091,11 @@ var fn = d({
     ayuda: `ayuda`,
     jugador: `Jugador`,
     nv: `NV`,
+    nivelPalabra: `NIVEL`,
+    habilidad: `HABILIDAD`,
+    naturaleza: `NATURALEZA`,
+    esfuerzo: `ESFUERZO`,
+    esfuerzoMax: `MAX`,
     nivelDe: (e, t) => `${e}, nivel ${t}`,
     aviso: {
       cerrar: `cerrar aviso`
@@ -2194,6 +2199,11 @@ var fn = d({
     ayuda: `help`,
     jugador: `Player`,
     nv: `LV`,
+    nivelPalabra: `LEVEL`,
+    habilidad: `ABILITY`,
+    naturaleza: `NATURE`,
+    esfuerzo: `EFFORT`,
+    esfuerzoMax: `MAX`,
     nivelDe: (e, t) => `${e}, level ${t}`,
     aviso: {
       cerrar: `close notice`

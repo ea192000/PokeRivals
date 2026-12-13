@@ -21,10 +21,12 @@
     try { localStorage.setItem(clave, v); } catch (e) { /* unsaved */ }
   }
 
+  // BASE stays 0.4: fixed-damage values are stored already divided by it (Sonic Boom keeps 50 to hit 20).
   var BASE = 0.4;
   var NIVELES = {
     deshabilitado: { reduce: 0, escala: 1 },
-    normal: { reduce: 60, escala: 0.4 },
+    // 60% → 65% (user, 12/12/2026), together with the stage reduction in stats-calc.js (REDUCCION_ETAPA)
+    normal: { reduce: 65, escala: 0.35 },
     alta: { reduce: 90, escala: 0.1 },
   };
   var actual = guardado("pr.reducirDano", NIVELES, "normal");

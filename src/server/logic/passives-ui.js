@@ -292,8 +292,9 @@
 
   window.__PR_PARCHE = {
     ID: PARCHE,
-    oferta: function () {
-      return { id: PARCHE, nombre: tp().nombre, o: null, precio: precio(), cantidad: 1, abierto: true, tiene: 0 };
+    oferta: function (estado) {
+      var desde = P() ? P().DESDE_PARCHE : 5, med = estado && estado.progreso ? estado.progreso.medallas : 0;
+      return { id: PARCHE, nombre: tp().nombre, o: null, precio: precio(), cantidad: 1, abierto: !!(med & (1 << (desde - 1))), tiene: 0, desde: desde };
     },
     queSeCompra: function () { return tp().queSeCompra; },
     etiqueta: function () { return tp().etiqueta; },

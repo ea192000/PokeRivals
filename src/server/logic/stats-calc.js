@@ -1,7 +1,10 @@
 // Stats of a Pokémon in battle, computed as in the main games (rework of 12/12/2026, see
 // private/analisis-velocidad.xlsx):
-//   1. Unmodified stat: floor((floor((2·base + IV + EV/4) · level / 100) + 5) · nature). IV is 31 for everyone;
+//   1. Unmodified stat: floor((floor((2·base + IV + EV) · level / 100) + 5) · nature). IV is 31 for everyone;
 //      EV and nature are read from actor.__ev / actor.__naturaleza when they exist (0 and 1 until then).
+//      In this game 1 EV is 1 point, like the IV (0–63 per stat, 127 in total; user, 12/12/2026): no division by 4.
+//      A transformed Pokémon (Transform / Imposter) uses the rival's level for these stats (actor.__nivelStats), so it
+//      gets the rival's stats as they are, as in the originals.
 //   2. Current stat: official stage table (+1 ×1.5 … +6 ×4; −1 ×2/3 … −6 ×1/4), then the modifiers that change the
 //      stat in the originals (abilities, held items, weather, paralysis), with floor in a fixed order (lockstep).
 // Movement speed is converted from the current Speed stat, normalized by level (the same Pokémon moves the same at
@@ -13,9 +16,20 @@
   var STATS = ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"];
   var MAX_ETAPA = 6;
 
-  // Official stage multiplier
-  function factorEtapa(e) {
+  // Share of each stage's EXTRA that is removed for Attack, Defense, Sp. Atk and Sp. Def (user, 12/12/2026):
+  // +n → ×(1 + n/2 · (1 − 0.65)), so +1 = ×1.175 and +6 = ×2.05; −n is the mirror (÷ the same), so +n and −n
+  // still cancel as in the official table. Speed keeps the official table (its movement conversion already softens
+  // it). Texts keep describing the official values, like move power. EVs are NOT reduced (user, 12/12/2026).
+  var REDUCCION_ETAPA = 0.65;
+  var STATS_REDUCIDAS = { ataque: 1, defensa: 1, ataqueEspecial: 1, defensaEspecial: 1 };
+
+  // Stage multiplier: official for Speed (and when no stat is given), reduced for the four combat stats
+  function factorEtapa(e, nombre) {
     e = Math.max(-MAX_ETAPA, Math.min(MAX_ETAPA, Math.trunc(e) || 0));
+    if (nombre && STATS_REDUCIDAS[nombre]) {
+      var k = 1 + Math.abs(e) / 2 * (1 - REDUCCION_ETAPA);
+      return e >= 0 ? k : 1 / k;
+    }
     return e >= 0 ? (2 + e) / 2 : 2 / (2 - e);
   }
 
@@ -24,18 +38,20 @@
     return s && s[stat] > 0 ? s[stat] : 1;
   }
   function nivelDe(actor) { return actor && actor.nivel > 0 ? actor.nivel : 50; }
-  // Future (Natures / Effort Training): per-stat EV (0–252) and nature multiplier (0.9 / 1 / 1.1)
+  // Level used for the stats: the copied rival's while transformed (official Transform), otherwise its own
+  function nivelStatsDe(actor) { return actor && actor.__nivelStats > 0 ? actor.__nivelStats : nivelDe(actor); }
+  // Future (Natures / Effort Training): per-stat EV points (0–63, 1 EV = 1 point) and nature multiplier (0.9 / 1 / 1.1)
   function evDe(actor, stat) { var e = actor && actor.__ev; return e && e[stat] > 0 ? e[stat] : 0; }
   function natDe(actor, stat) { var n = actor && actor.__naturaleza; return n && n[stat] > 0 ? n[stat] : 1; }
 
   // Step 1: the stat with level, IV, EV and nature, without anything from the battle
   function sinModificar(actor, stat) {
-    var n = nivelDe(actor);
-    return Math.floor((Math.floor((2 * baseDe(actor, stat) + IV + Math.floor(evDe(actor, stat) / 4)) * n / 100) + 5) * natDe(actor, stat));
+    var n = nivelStatsDe(actor);
+    return Math.floor((Math.floor((2 * baseDe(actor, stat) + IV + evDe(actor, stat)) * n / 100) + 5) * natDe(actor, stat));
   }
   // Reference for the movement normalization: the same Pokémon with IV 31, no EV, neutral nature and no modifiers
   function referencia(actor, stat) {
-    return Math.floor((2 * baseDe(actor, stat) + IV) * nivelDe(actor) / 100) + 5;
+    return Math.floor((2 * baseDe(actor, stat) + IV) * nivelStatsDe(actor) / 100) + 5;
   }
 
   // op.sinEtapas (Unaware), op.sinBajadas / op.sinSubidas (critical hit), op.base (Wonder Room: base of another stat)
@@ -52,7 +68,7 @@
     op = op || {};
     if (!actor) return 1;
     var s = sinModificar(actor, op.base || nombre);
-    s = Math.floor(s * factorEtapa(etapaDe(actor, nombre, op)));
+    s = Math.floor(s * factorEtapa(etapaDe(actor, nombre, op), nombre));
     if (op.sinModificadores) return Math.max(1, s);
     var m = 1;
     var pc = PC();

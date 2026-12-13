@@ -4222,7 +4222,9 @@ button {
   color: var(--gris)
 }
 
+/* The bar stretches so the numbers reach the right edge (user, 13/12/2026); the fill is a share of it */
 .detalle-dex .stat .barra {
+  flex: 1;
   background: #0b0d12e6;
   height: 7px;
   position: relative
@@ -6170,6 +6172,24 @@ button {
   display: flex
 }
 
+/* Ability of the selected Pokémon, on the left of its types: plain text with the letter of the level / nature / effort
+   line (h3 small), in line with the stat labels (user) */
+.equipo-unico .detalle .tipos .txt-habilidad {
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  color: var(--gris);
+  white-space: nowrap;
+  align-self: center;
+  order: -1;
+  margin-right: auto
+}
+
+/* Fixed places in the selected Pokémon's panel (user): ability on the left and types on the right (above), and the
+   level / nature / effort line on the right of the name, so nothing moves from one Pokémon to the next */
+.equipo-unico .detalle:has(.stats.reales) h3 small {
+  margin-left: auto
+}
+
 .equipo-unico .detalle .stats {
   flex-direction: column;
   gap: 3px;
@@ -6205,6 +6225,40 @@ button {
   top: 0;
   bottom: 0;
   left: 0
+}
+
+/* Real stats of the team editor: the bar takes the whole width; IV light blue at the start, EV green at the end,
+   nature red (raises) / blue (lowers) on the number only */
+.equipo-unico .stats.reales .barra {
+  flex: 1;
+  min-width: 0
+}
+
+.equipo-unico .stats.reales .barra b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0
+}
+
+.equipo-unico .stats.reales .barra b.iv {
+  background: #7fe3ff
+}
+
+.equipo-unico .stats.reales .barra b.ev {
+  background: #3ddc6b
+}
+
+.equipo-unico .stats.reales .stat.sube .n {
+  color: #ff6b6b
+}
+
+.equipo-unico .stats.reales .stat.baja .n {
+  color: #6f93ff
+}
+
+.equipo-unico .stats.reales .stat .n {
+  width: 30px
 }
 
 .equipo-unico .stat .n {
@@ -9631,6 +9685,11 @@ button {
 .historia-market .pestanas-market .con-ayuda {
   margin-left: auto;
   margin-right: 4px
+}
+
+/* 7 tabs since «Training»: the slanted tabs sit 2 px closer (4 → 2 px apart) so all of them fit */
+.historia-market .pest-market + .pest-market {
+  margin-left: -2px
 }
 
 .historia-market .pest-market.activa {

@@ -9,6 +9,8 @@
   var D = window.__PR_PASIVAS_DATOS || { pasivas: {}, especies: {}, megas: {} };
   var MISSINGNO = 1000;
   var PRECIO_PARCHE = 500;
+  // Sold from the 5th medal (Soul), in the shop's «Training» tab (user, 13/12)
+  var DESDE_PARCHE = 5;
   // MissingNo. only has "Error" (which becomes a random one on entering battle, see battle-passives.js)
   var PASIVA_MISSINGNO = "error";
 
@@ -136,6 +138,7 @@
 
   window.__PR_PASIVAS = {
     PRECIO_PARCHE: PRECIO_PARCHE,
+    DESDE_PARCHE: DESDE_PARCHE,
     nombre: nombre,
     texto: texto,
     deEspecie: deEspecie,

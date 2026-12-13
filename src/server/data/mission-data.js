@@ -174,6 +174,20 @@
     m("usarZ", "mision", "zUsos", 1, 0, 1,
       ["USA UN MOVIMIENTO Z", "Activa un cristal Z con un movimiento compatible en un combate."],
       ["USE A Z-MOVE", "Activate a Z-Crystal with a matching move in a battle."]),
+    // Natures and effort (nature-data.js). The vitamin and nature ones count vitamins / mints used; the effort ones look at the current
+    // collection (resetting the effort or releasing the Pokémon lowers the progress).
+    m("vitamina1", "mision", "vitaminas", 1, 50, 0,
+      ["USA UNA VITAMINA", "Usa una vitamina en un Pokémon."],
+      ["USE A VITAMIN", "Use a vitamin on a Pokémon."]),
+    m("naturaleza1", "mision", "mentas", 1, 0, 5,
+      ["CAMBIA UNA NATURALEZA", "Usa una menta en un Pokémon."],
+      ["CHANGE A NATURE", "Use a mint on a Pokémon."]),
+    m("esfuerzoStat", "mision", "esfuerzoStat", 1, 0, 5,
+      ["63 PUNTOS DE ESFUERZO EN UNA STAT", "En un Pokémon de tu colección."],
+      ["63 EFFORT POINTS IN A STAT", "On a Pokémon of your collection."]),
+    m("esfuerzoTotal", "mision", "esfuerzoTotal", 1, 0, 5,
+      ["127 PUNTOS DE ESFUERZO", "En un Pokémon de tu colección."],
+      ["127 EFFORT POINTS", "On a Pokémon of your collection."]),
   ].concat(TIPOS.map(function (t) {
     // One per type: a battle with a starter of that type (1 ticket)
     var id = "tipo" + t[0].charAt(0).toUpperCase() + t[0].slice(1);
@@ -263,6 +277,9 @@
     m("nivel100", "logro", "nivel100", 6, 0, 10,
       ["6 POKÉMON A NIVEL 100", "Un equipo entero al máximo."],
       ["6 POKÉMON AT LEVEL 100", "A whole team maxed out."], "oro"),
+    m("esfuerzo6", "logro", "esfuerzoTotal", 6, 0, 10,
+      ["6 POKÉMON CON ESFUERZO MÁXIMO", "Seis Pokémon de tu colección."],
+      ["6 POKÉMON WITH MAX EFFORT", "Six Pokémon of your collection."], "oro"),
     m("shiny", "logro", "shinies", 1, 500, 0,
       ["UN SHINY", "Consigue un Pokémon shiny (Safari o Polvo Iris)."],
       ["A SHINY", "Get a shiny Pokémon (Safari or Iris Dust)."], "plata"),

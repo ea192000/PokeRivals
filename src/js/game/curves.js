@@ -2780,9 +2780,11 @@ var Y = {
       // Standard medium stage duration (stage rebalance 12/12/2026)
       segundos: _.media
     },
+    // Oran Berry: fixed 35 HP instead of 10 % (user, 13/12/2026). Strong at low levels; from about level 50
+    // (max HP ~140) Sitrus' 25 % heals more. heal() caps it at the missing HP.
     aranja: {
       umbral: .5,
-      cura: .1
+      ps: 35
     },
     gonlan: {
       umbral: .25,

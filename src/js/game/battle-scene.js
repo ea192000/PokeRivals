@@ -4374,7 +4374,7 @@ var ls = class {
         }
       } else if (t.bayaSinGastar(`aranja`) && n < u(`aranja`, r.aranja.umbral)) {
         Jt(this.reglas, e, t);
-        let n = e.heal(Math.round(e.maxHp * r.aranja.cura));
+        let n = e.heal(r.aranja.ps);
         n > 0 && O(this.reglas, {
           tipo: `cura`,
           a: e,

@@ -1061,7 +1061,8 @@ var z = {
     medalla: 0
   },
   boletoEnMarket: {
-    precio: 150,
+    // 150 → 100 (user, 13/12/2026); same value as PRECIO_BOLETO in local-server.js
+    precio: 100,
     paso: 0,
     tope: 1
   },
@@ -1834,7 +1835,7 @@ function Vt(e) {
   return Object.keys(n).filter(e => r.has(e)).map(e => {
     let t = r.get(e);
     return t.length === 1 ? f(t[0]) : n[e](t.length)
-  })
+  }).concat(window.__PR_TIENDA_ENT?.gimnasio(e) ?? [])
 }
 
 function Ht(e, t = Bt, n = !0) {

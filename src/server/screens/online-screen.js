@@ -92,6 +92,7 @@
       sinTera: "SIN TERA",
       sinZ: "SIN CRISTALES Z",
       sinObjetos: "SIN OBJETOS",
+      sinEv: "SIN PUNTOS DE ESFUERZO",
       todoPermitido: "TODAS LAS MECÁNICAS",
       velocidades: { rapida: "RÁPIDA", normal: "NORMAL", lenta: "LENTA" },
       velocidadQue: "Qué tan rápido corre el combate. Cambia todo por igual, también las esperas y el clima.",
@@ -111,6 +112,8 @@
       zQue: "Prohíbe los cristales Z en esta sala.",
       objetos: "OBJETOS",
       objetosQue: "Prohíbe todos los objetos del juego en esta sala.",
+      ev: "PUNTOS DE ESFUERZO",
+      evQue: "Prohíbe los Puntos de Esfuerzo en esta sala.",
       tituloBanlist: "POKÉMON VETADOS",
       buscar: "BUSCAR POR NOMBRE O NÚMERO",
       baneadosTitulo: "VETADOS",
@@ -250,6 +253,7 @@
       sinTera: "NO TERA",
       sinZ: "NO Z-CRYSTALS",
       sinObjetos: "NO ITEMS",
+      sinEv: "NO EFFORT POINTS",
       todoPermitido: "ALL MECHANICS",
       velocidades: { rapida: "FAST", normal: "NORMAL", lenta: "SLOW" },
       velocidadQue: "How fast battles run. Everything changes evenly, including cooldowns and weather.",
@@ -269,6 +273,8 @@
       zQue: "Bans Z-Crystals in this room.",
       objetos: "ITEMS",
       objetosQue: "Bans all items in this room.",
+      ev: "EFFORT POINTS",
+      evQue: "Bans Effort Points in this room.",
       tituloBanlist: "POKÉMON BANLIST",
       buscar: "SEARCH BY NAME OR NUMBER",
       baneadosTitulo: "BANNED",
@@ -401,7 +407,7 @@
     // The rest of the engine and the data that decide how a fight turns out
     "js/game/battle-scene.js", "js/game/curves.js", "js/rules/regions.js",
     "js/game/ai-profile.js", "js/effects/weather.js", "js/game/new-arenas-recipes.js",
-    "server/logic/battle-passives.js", "server/logic/stats-calc.js", "server/data/passive-data.js", "server/data/move-data.js",
+    "server/logic/battle-passives.js", "server/logic/stats-calc.js", "server/data/nature-data.js", "server/data/passive-data.js", "server/data/move-data.js",
     "server/logic/megas.js", "server/logic/dynamax.js", "server/logic/z-moves.js", "server/logic/gigamax.js", "server/data/new-arenas.js",
     "js/effects/shot-burst.js", "js/effects/spin-in-place.js",
   ];
@@ -557,7 +563,7 @@
       entrenador2: "azul",
       arena: "azar",
       reglas: { velocidad: "normal", reducir: "normal", nivel: 50, cantidad: 6, modo: "1v1" },
-      mecanicas: { mega: false, dinamax: false, tera: false, z: false, objetos: false },
+      mecanicas: { mega: false, dinamax: false, tera: false, z: false, objetos: false, ev: false },
       baneados: [], // default banlist: empty (nobody banned)
     };
   }
@@ -1030,6 +1036,7 @@
     if (m.tera) prohibidas.push(t.sinTera);
     if (m.z) prohibidas.push(t.sinZ);
     if (m.objetos) prohibidas.push(t.sinObjetos);
+    if (m.ev) prohibidas.push(t.sinEv);
     var par = function (a, b) {
       return el("div", "dato-resumen", el("span", "etq", a), el("b", null, b));
     };
@@ -1261,6 +1268,7 @@
         fila("tera", t.tera, t.teraQue),
         fila("z", t.z, t.zQue),
         fila("objetos", t.objetos, t.objetosQue),
+        fila("ev", t.ev, t.evQue),
       ],
     });
   };
@@ -1391,7 +1399,7 @@
   };
 
   // Fields a team member may carry over the network (anything else is dropped: it could be an edited copy of the game)
-  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "unown", "slot"];
+  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "unown", "slot", "ev", "naturaleza"];
   function soloCamposValidos(m) {
     var out = {};
     if (!m || typeof m !== "object") return out;
@@ -1415,6 +1423,8 @@
       if (!p) mal = true;
       else if (!(Number.isInteger(m.nivel) && m.nivel >= 1 && m.nivel <= 100)) mal = true;
       else if (!Array.isArray(m.movimientos) || m.movimientos.length > 4 || new Set(m.movimientos).size !== m.movimientos.length) mal = true;
+      // EV (0–63 per stat, 127 in total) and nature: every Pokémon must bring both (nature-data.js)
+      else if (!window.__PR_NATURALEZAS || !window.__PR_NATURALEZAS.evValido(m.ev) || !window.__PR_NATURALEZAS.valida(m.naturaleza)) mal = true;
       else {
         var aprende = {};
         Object.keys(nivelmin[String(p.dex)] || {}).forEach(function (k) { aprende[k] = 1; });
@@ -1460,8 +1470,13 @@
       if (nivel > 0 && host.concat(guest).some(function (m) { return m.nivel !== nivel; })) return t.partidaInvalida;
       var mios = this.miMiembros();
       if (guest.length > mios.length) return t.partidaInvalida;
+      // EV and nature: mine as I sent them (0 EV if the room bans them), and nobody with EV in a room without them
+      var N = window.__PR_NATURALEZAS;
+      var sinEv = !!(sala.mecanicas && sala.mecanicas.ev);
+      if (sinEv && host.concat(guest).some(function (m) { return N.total(m.ev) > 0; })) return t.partidaInvalida;
       for (var i = 0; i < guest.length; i++) {
         if (guest[i].key !== mios[i].key || JSON.stringify(guest[i].movimientos) !== JSON.stringify(mios[i].movimientos)) return t.partidaInvalida;
+        if (guest[i].naturaleza !== mios[i].naturaleza || JSON.stringify(N.copiaEv(guest[i].ev)) !== JSON.stringify(sinEv ? N.vacio() : N.copiaEv(mios[i].ev))) return t.partidaInvalida;
       }
     } catch (e) { console.warn("[EN RED] no se pudo comprobar la partida", e); }
     return null;
@@ -1681,6 +1696,8 @@
       // Z-Crystals (items 137–160, z-moves.js) go in the berry slot
       if (M.z && c.baya >= 137 && c.baya <= 160) delete c.baya;
       if (nivel > 0) c.nivel = nivel;
+      // EV banned in the room: everyone fights with 0 (saved EV are not touched; the nature still counts)
+      if (M.ev && window.__PR_NATURALEZAS) c.ev = window.__PR_NATURALEZAS.vacio();
       return c;
     });
   };
@@ -1793,6 +1810,13 @@
       ? [cfg.nombres.host + " & " + cfg.nombres.guest, textos().ladoAliados]
       : [cfg.nombres.host, cfg.nombres.guest];
     api.entrenarRed(api.titulares(), function () {
+      // The battle ended without ever taking the connection (it did not start): close it, so the relay tells the
+      // other PC and it does not stay «waiting for the opponent» forever
+      if (!repro && partida.cola) {
+        console.warn("[EN RED] el combate terminó sin arrancar: se cierra la conexión");
+        partida.cola = null;
+        try { red.cerrar(); } catch (e) { /* already closed */ }
+      }
       // Replay watched to the end (if closed halfway, the battle does not call here)
       if (repro && window.__PR_MISIONES_SRV) window.__PR_MISIONES_SRV.repeticionVista();
       if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(null);

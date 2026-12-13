@@ -65,6 +65,8 @@ adapts it, going its own way. In general terms:
   complete them.
 - **New modes after the League:** Last Stand, defending your title, and
   **2 vs 2 tournaments** that you can play with a local partner or with the AI.
+- **Natures and Effort Points:** every Pokémon has a nature and earns Effort
+  Points in battles against the CPU.
 
 **Battles**
 
@@ -141,7 +143,7 @@ better state than when this project started. From here on, the aim is:
 | Abilities | 147, each with its own effect |
 | Types | 18 |
 | Items | 167: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
-| Missions and achievements | 63 missions and 43 achievements |
+| Missions and achievements | 67 missions and 44 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
 
@@ -164,6 +166,7 @@ things; they are not counted as items above.
   A Z-Crystal turns one move of its type into a Z-Move, once per battle.
 - **Held items, berries, consumables and abilities.** Each species has up to three abilities,
   and some abilities are hidden.
+- **Natures and Effort Points**, as in the original games.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
   (electric, grassy, psychic and misty).
 - **Hardcore mode** (chosen when a profile is created): at the end of a battle
@@ -190,6 +193,7 @@ Added in this version:
 - **Replays** of network battles, stored on your computer.
 - Profiles, training, pause menu, controller support, regional forms, new
   evolutions, Mega Evolutions, potions, berries and the berry garden.
+- Natures and Effort Points.
 - A **How to Play** guide with cards for the main mechanics (route, gyms,
   safari, shop and laboratory).
 

@@ -837,6 +837,11 @@ function rt(e, t, n, r) {
   }
   return f() && r.some(e => e.a === `descansar`) && n.rest(), a
 }
+// EV (Effort Training) counters of a fighter: physical / special moves used, physical / special hits received,
+// jumps, dodges and HP lost (share of the max HP)
+function esfuerzoDe(a) {
+  return a.__esfuerzo ??= { f: 0, e: 0, df: 0, de: 0, sal: 0, esq: 0, perdido: 0, hpPrev: null, maxPrev: 0 }
+}
 var $ = 1 / 60,
   it = class {
     ticks = 0;
@@ -915,7 +920,18 @@ var $ = 1 / 60,
         }
         i()
       } finally {
-        this.grabador.cerrar(this.leyo), this.ticks++
+        this.grabador.cerrar(this.leyo), this.ticks++, this.muestrearPs(e)
+      }
+    }
+    // EV (Effort Training): HP your Pokémon really lost, as a share of their max HP, summed over the whole fight
+    // (also what is lost after healing; healing itself adds nothing). If the max HP changes (Dynamax), the previous
+    // sample is rescaled so growing or shrinking back does not count as damage.
+    muestrearPs(e) {
+      for (let a of e.actoresDe(L) ?? []) {
+        if (!a) continue;
+        let s = esfuerzoDe(a), max = a.maxHp || 1;
+        s.hpPrev !== null && s.maxPrev > 0 && max !== s.maxPrev && (s.hpPrev = s.hpPrev * max / s.maxPrev);
+        s.hpPrev !== null && a.hp < s.hpPrev && (s.perdido += (s.hpPrev - a.hp) / max), s.hpPrev = a.hp, s.maxPrev = max
       }
     }
     // forzado: the side that wins because the other abandoned (NETWORK BATTLE). yoId: which side I count for (network: mine).
@@ -938,6 +954,11 @@ var $ = 1 / 60,
           vista: S(),
           eficaces: this.eficaces,
           bayas: e.actoresDe(yoId).map(e => !!e?.objetos?.bayaGastada),
+          // EV (Effort Training): what each of your Pokémon did, by collection slot; the server decides (route only)
+          esfuerzo: e.actoresDe(yoId).filter(a => a && a.slotColeccion != null).map(a => {
+            let s = esfuerzoDe(a);
+            return { slot: a.slotColeccion, f: s.f, e: s.e, df: s.df, de: s.de, vel: s.sal + s.esq, ps: Math.round(s.perdido * 100), ko: !!a.fainted }
+          }),
           iluminacion: !!e.__iluminacion,
           // Missions: your Pokémon that dynamaxed / terastallized in this battle
           usos: (() => {
@@ -1120,9 +1141,22 @@ var $ = 1 / 60,
     contarEficaces(e) {
       this.soltarEficaces?.(), this.soltarEficaces = null;
       let t = this.historia;
-      t && (this.soltarEficaces = busPelea(this.ctx).escuchar(n => {
-        n.tipo === `impacto` && n.efectividad > 1 && n.dano > 0 && e.actoresDe(`local`).some(e => e === n.quien || re(e) === n.quien) && t.eficaces++
-      }))
+      if (!t) return;
+      let a = busPelea(this.ctx).escuchar(n => {
+          n.tipo === `impacto` && n.efectividad > 1 && n.dano > 0 && e.actoresDe(`local`).some(e => e === n.quien || re(e) === n.quien) && t.eficaces++
+        }),
+        // EV (Effort Training): each damaging move used counts once (not per target or per hit); each hit received
+        // with damage counts (also each hit of a multi-hit move); returned damage does not
+        mov = this.manifest?.movimientos ?? {},
+        mio = x => x ? e.actoresDe(`local`).find(e => e === x || re(e) === x) : void 0,
+        b = busPelea(this.ctx).escuchar(n => {
+          let x;
+          n.tipo === `lanzo` ? (x = mio(n.quien)) && (n.move?.clase === `fisico` ? esfuerzoDe(x).f++ : n.move?.clase === `especial` && esfuerzoDe(x).e++)
+            : n.tipo === `impacto` ? !n.devolucion && n.dano > 0 && (x = mio(n.a)) && (mov[n.movimiento]?.clase === `fisico` ? esfuerzoDe(x).df++ : mov[n.movimiento]?.clase === `especial` && esfuerzoDe(x).de++)
+            : n.tipo === `salto` ? (x = mio(n.quien)) && esfuerzoDe(x).sal++
+            : n.tipo === `esquiva` && (x = mio(n.quien)) && esfuerzoDe(x).esq++
+        });
+      this.soltarEficaces = () => { a(), b() }
     }
     salir() {
       this.redSoltar(), this.soltarEficaces?.(), this.soltarEficaces = null, this.tanda++, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.alTerminar = null, this.historia = null, this.app.ticker.stop(), this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.hud.limpiar(), this.tactil.reiniciar(), this.capaTactil.girar(!1), this.pausadaPorGiro = !1

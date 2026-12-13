@@ -1454,11 +1454,13 @@
           actor.__ev = actor.__propioAntesDeImpostor.ev;
           actor.__naturaleza = actor.__propioAntesDeImpostor.naturaleza;
         }
+        delete actor.__nivelStats;
         delete actor.__propioAntesDeImpostor;
         delete actor.__tiposAntesOrbe;
       }
       var p = actor.__propioAntesDeImpostor;
       if (p) {
+        delete actor.__nivelStats;
         actor.stats = p.stats;
         actor.tipos = p.tipos;
         actor.data = Object.assign({}, actor.data, { stats: p.dataStats, tipos: p.dataTipos });
@@ -1725,8 +1727,10 @@
       actor.stats = st;
       actor.tipos = tipos;
       actor.data = Object.assign({}, actor.data, { stats: st, tipos: tipos });
-      // Stats rework (12/12/2026, decision J): also the rival's EV and nature (the level stays Ditto's own) and the
-      // stages of its five stats, each with the time it has left
+      // Official Transform (user, 12/12/2026): the rival's stats except HP as they are, so also its EV, its nature and
+      // its level for those stats (stats-calc.js reads __nivelStats; Ditto's own level still counts in the damage
+      // formula and HP), plus the stages of its five stats, each with the time it has left
+      actor.__nivelStats = rival.__nivelStats > 0 ? rival.__nivelStats : rival.nivel;
       actor.__ev = rival.__ev ? Object.assign({}, rival.__ev) : undefined;
       actor.__naturaleza = rival.__naturaleza ? Object.assign({}, rival.__naturaleza) : undefined;
       if (actor.stages && rival.stages) {

@@ -1973,11 +1973,15 @@
   ];
   var POR_ETAPA = {"1": ["hiker", "brock"], "2": ["picnicker", "misty"], "3": ["rocker", "ltsurge"], "4": ["beauty", "erika"], "5": ["tamer", "koga"], "6": ["channeler", "sabrina"], "7": ["supernerd", "blaine"], "8": ["teamrocket", "giovanni"], "9": ["lorelei"], "10": ["bruno"], "11": ["agatha"], "12": ["lance"], "13": ["azul"]};
   function monCarta(p) { return { especie: p.especie, nivel: p.nivel }; }
-  function ladoRival(lado) {
+  // clave: where its fixed EV and nature are (fixed-ev-data.js, "ultima:<step>:<side>")
+  function ladoRival(lado, clave) {
+    var N = window.__PR_NATURALEZAS;
     return {
       entrenador: lado.id,
-      equipo: lado.equipo.map(function (p) {
+      equipo: lado.equipo.map(function (p, i) {
         var m = { key: p.especie, nivel: p.nivel, movimientos: p.movimientos.slice() };
+        var f = N && N.fijo(clave, i, p.especie);
+        if (f) { m.ev = f.ev; m.naturaleza = f.naturaleza; }
         if (p.equipable) m.equipable = p.equipable;
         if (p.baya) m.baya = p.baya;
         if (p.pasiva) m.pasiva = p.pasiva;
@@ -2015,7 +2019,7 @@
         if (PASOS[i].etapa === run.etapa && PASOS[i].paso === run.paso) p = PASOS[i];
       }
       if (!p) p = PASOS[0];
-      var principal = ladoRival(p.lados[0]);
+      var principal = ladoRival(p.lados[0], "ultima:" + p.n + ":0");
       var r = {
         entrenador: principal.entrenador,
         nombre: principal.entrenador,
@@ -2023,7 +2027,7 @@
         ia: principal.ia,
       };
       if (p.lados.length > 1) {
-        r.extra = p.lados.slice(1).map(ladoRival);
+        r.extra = p.lados.slice(1).map(function (l, k) { return ladoRival(l, "ultima:" + p.n + ":" + (k + 1)); });
       }
       return r;
     },
