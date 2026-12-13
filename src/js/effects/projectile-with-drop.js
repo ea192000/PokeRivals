@@ -104,7 +104,7 @@ var C = class extends b {
         } : {}
       }, this.pos),
       n = this.move.bajar;
-    return t && t.dano > 0 && n && i(n.prob, u(this.ctx).siguiente) && f(this.ctx, e, n.stat, n.etapas), S(t) && (this.pendientes = [...this.perfil.bajasPropias]), this.emitirFase(`golpe`, {
+    return t && t.dano > 0 && n && i(n.prob, u(this.ctx).siguiente) && f(this.ctx, e, n.stat, n.etapas, n.segundos), S(t) && (this.pendientes = [...this.perfil.bajasPropias]), this.emitirFase(`golpe`, {
       a: e,
       en: this.pos
     }), this.updateBajas(0)
@@ -113,7 +113,7 @@ var C = class extends b {
     this.tGolpe += e;
     let t = this.pendientes.filter(e => this.tGolpe >= e.en);
     this.pendientes = this.pendientes.filter(e => this.tGolpe < e.en);
-    for (let e of t) f(this.ctx, this.caster, e.stat, e.etapas) !== 0 && this.emitirFase(`baja`, {
+    for (let e of t) f(this.ctx, this.caster, e.stat, e.etapas, e.segundos) !== 0 && this.emitirFase(`baja`, {
       a: this.caster
     });
     return this.pendientes.length === 0

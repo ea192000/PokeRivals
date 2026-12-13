@@ -1,3 +1,4 @@
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   $a as e,
   H as t,
@@ -7,7 +8,8 @@ import {
   ja as a,
   no as o,
   uo as s,
-  zi as c
+  zi as c,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as l,
@@ -54,7 +56,9 @@ var D = {
   recuperaFallo: .16,
   subida: {
     stat: `velocidad`,
-    etapas: 1
+    etapas: 1,
+    // Stage rebalance (12/12/2026): standard low duration (it was the 10 s default)
+    segundos: PRdur.baja
   }
 };
 
@@ -425,7 +429,7 @@ void main() {
           knockback: D.empuje,
           stun: D.aturdimiento
         }, n);
-        t && t.dano > 0 && !this.subio && (this.subio = !0, u(this.ctx, this.caster, D.subida.stat, D.subida.etapas)), t && !t.bloqueado && !t.fallo && (this.conecto = !0), this.emitirFase(`golpe`, {
+        t && t.dano > 0 && !this.subio && (this.subio = !0, u(this.ctx, this.caster, D.subida.stat, D.subida.etapas, D.subida.segundos)), t && !t.bloqueado && !t.fallo && (this.conecto = !0), this.emitirFase(`golpe`, {
           a: e.id,
           en: e.pos,
           dano: t?.dano ?? 0

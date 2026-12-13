@@ -2,11 +2,13 @@ import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   Jn as n,
   Pi as r,
   ja as i,
-  uo as a
+  uo as a,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   gt as o,
@@ -39,7 +41,7 @@ import {
   n as C
 } from "/js/game/water-puddle.js";
 import {
-  n as w
+  e as w
 } from "/js/effects/slow-down.js";
 var T = {
     aviso: r.corto,
@@ -48,9 +50,11 @@ var T = {
     empuje: 26,
     aturdimiento: a.hitStun,
     contacto: `terremoto`,
+    // Official: −1 Speed stage (stats rework 12/12/2026; it was "70% of its speed")
     ralentiza: {
-      factor: .7,
-      segundos: 2
+      etapas: 1,
+      // Stage rebalance (12/12/2026): standard medium duration (it was 2 s)
+      segundos: PRdur.media
     }
   },
   E = T.aviso + T.recupera;
@@ -539,7 +543,7 @@ void main() {
           stun: T.aturdimiento
         }),
         {
-          factor: n,
+          etapas: n,
           segundos: r
         } = T.ralentiza;
       for (let e of t) e.bloqueado || (w(this.ctx, e.defender, n, r), this.trabados.push({

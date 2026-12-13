@@ -349,7 +349,7 @@ var Jt = {
         doble = this.move.dobleConSol && climaEfectivo(this.ctx) === `sol` ? 2 : 1;
       // Through Ji (Oe): White/Mirror Herb and Defiant/Competitive see these boosts
       for (let t of this.move.subir ?? []) {
-        let n = Oe(this.ctx, this.caster, t.stat, t.etapas * doble);
+        let n = Oe(this.ctx, this.caster, t.stat, t.etapas * doble, t.segundos);
         n > 0 && e.push({
           stat: t.stat,
           etapas: n
@@ -862,7 +862,8 @@ var yn = {
     recuperaGolpe: B.recuperaGolpe,
     recuperaFallo: B.recuperaFallo,
     alPegar(e, t, n, r, i) {
-      i && pn(i.dano) && Oe(e, t, B.subida.stat, B.subida.etapas)
+      // Stage rebalance (12/12/2026): Flame Charge's Speed raise lasts the standard medium duration (it was 10 s)
+      i && pn(i.dano) && Oe(e, t, B.subida.stat, B.subida.etapas, re.media)
     },
     animarAviso: _n,
     animarCarrera: vn,

@@ -389,7 +389,7 @@
 
   function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
 
-  // GAME FINGERPRINT: the version label (V1.0.0) is changed by hand, so two different
+  // GAME FINGERPRINT: the version label (V1.1.0) is changed by hand, so two different
   // copies may say the same. So that the battle does not desync, each PC computes a fingerprint
   // of the code that simulates the fight, and the host rejects whoever does not match. The \r are ignored
   // so it does not matter whether the file ended up with CRLF or LF. This screen (pantalla-online.js) is NOT
@@ -401,7 +401,7 @@
     // The rest of the engine and the data that decide how a fight turns out
     "js/game/battle-scene.js", "js/game/curves.js", "js/rules/regions.js",
     "js/game/ai-profile.js", "js/effects/weather.js", "js/game/new-arenas-recipes.js",
-    "server/logic/battle-passives.js", "server/data/passive-data.js", "server/data/move-data.js",
+    "server/logic/battle-passives.js", "server/logic/stats-calc.js", "server/data/passive-data.js", "server/data/move-data.js",
     "server/logic/megas.js", "server/logic/dynamax.js", "server/logic/z-moves.js", "server/logic/gigamax.js", "server/data/new-arenas.js",
     "js/effects/shot-burst.js", "js/effects/spin-in-place.js",
   ];

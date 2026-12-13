@@ -185,7 +185,7 @@ var O = [`Bite`, `Attack`, `Strike`, `Shoot`],
             moveId: this.move.id
           }, e) && alzar(this.ctx, this.caster, e, 40), i.dano > 0) {
           let t = this.move.bajar;
-          t && r(t.prob, c(this.ctx).siguiente) && l(this.ctx, e, t.stat, t.etapas);
+          t && r(t.prob, c(this.ctx).siguiente) && l(this.ctx, e, t.stat, t.etapas, t.segundos);
           let n = c(this.ctx).siguiente;
           r(this.move.quemar ?? 0, n) && f(this.ctx, e), r(this.move.paralizar ?? 0, n) && g(this.ctx, e, this.caster)
         }

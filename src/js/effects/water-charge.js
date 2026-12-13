@@ -40,7 +40,8 @@ export function crearEmbestidaAcuatica() {
           if (!golpe || !(golpe.dano > 0)) return;
           if (move.bajar && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(caster, { moveId: move.id }, rival) &&
               probabilidad(move.bajar.prob, azar(ctx).siguiente)) {
-            cambiarEtapa(ctx, rival, move.bajar.stat, move.bajar.etapas);
+            // Pass the rule duration (stage rebalance 12/12/2026); undefined keeps the standard default
+            cambiarEtapa(ctx, rival, move.bajar.stat, move.bajar.etapas, move.bajar.segundos);
           }
           if (move.retroceso && caster.isAlive && !window.__PR_PASIVAS_COMBATE?.sinRetroceso?.(caster)) {
             const dano = caster.takeStatusDamage(retroceso(golpe.dano, move.retroceso));

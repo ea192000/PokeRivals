@@ -548,7 +548,7 @@ void main() {
         if (!t) continue;
         this.golpeados.push(e), this.fuerte ||= t.efectividad > 1;
         let i = this.move.bajar;
-        t.dano > 0 && i && n(i.prob, c(this.ctx).siguiente) && l(this.ctx, e, i.stat, i.etapas)
+        t.dano > 0 && i && n(i.prob, c(this.ctx).siguiente) && l(this.ctx, e, i.stat, i.etapas, i.segundos)
       }
       g(this.ctx, {
         tipo: `fase`,

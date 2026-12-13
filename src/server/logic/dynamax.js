@@ -49,7 +49,7 @@
   };
   var FICHAS = {
     normal: [["Maxiataque", "Max Strike"],
-      ["Disminuyes 1 nivel la Velocidad de todos los rivales.", "Lowers the Speed of all the foes by 1 stage."],
+      ["Disminuyes 1 nivel (-33%) la Velocidad de todos los rivales durante 4 s.", "Lowers the Speed of all the foes by 1 stage (-33%) for 4 s."],
       ["Utilízalo para frenar a los rivales rápidos.", "Use it to slow down fast foes."]],
     fire: [["Maxignición", "Max Flare"],
       ["Sol durante 60 s.", "Harsh sunlight for 60 s."],
@@ -67,37 +67,37 @@
       ["Nieve durante 60 s.", "Snow for 60 s."],
       ["Utilízalo si tu equipo es de tipo Hielo.", "Use it if your team is Ice."]],
     fighting: [["Maxipuño", "Max Knuckle"],
-      ["Aumenta tu Ataque y el de tu aliado en 1 nivel.", "Raises your Attack and your ally's by 1 stage."],
+      ["Aumenta tu Ataque y el de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Attack and your ally's by 1 stage (+50%) for 4 s."],
       ["Utilízalo para que tus golpes y los de tu aliado hagan más daño.", "Use it so your hits and your ally's deal more damage."]],
     poison: [["Maxiácido", "Max Ooze"],
-      ["Aumenta tu Ataque Especial y el de tu aliado en 1 nivel.", "Raises your Special Attack and your ally's by 1 stage."],
+      ["Aumenta tu Ataque Especial y el de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Special Attack and your ally's by 1 stage (+50%) for 4 s."],
       ["Utilízalo si tus movimientos son especiales.", "Use it if your moves are special."]],
     ground: [["Maxitemblor", "Max Quake"],
-      ["Aumenta tu Defensa Especial y la de tu aliado en 1 nivel.", "Raises your Special Defense and your ally's by 1 stage."],
+      ["Aumenta tu Defensa Especial y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Special Defense and your ally's by 1 stage (+50%) for 4 s."],
       ["Utilízalo para aguantar mejor los movimientos especiales.", "Use it to withstand special moves better."]],
     flying: [["Maxiciclón", "Max Airstream"],
-      ["Aumenta tu Velocidad y la de tu aliado en 1 nivel.", "Raises your Speed and your ally's by 1 stage."],
+      ["Aumenta tu Velocidad y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Speed and your ally's by 1 stage (+50%) for 4 s."],
       ["Utilízalo para perseguir o huir.", "Use it to chase or flee."]],
     psychic: [["Maxionda", "Max Mindstorm"],
       ["Campo psíquico durante 60 s.", "Psychic field for 60 s."],
       ["Utilízalo si tu equipo usa movimientos Psíquicos.", "Use it if your team uses Psychic moves."]],
     bug: [["Maxinsecto", "Max Flutterby"],
-      ["Disminuyes 1 nivel el Ataque Especial de todos los rivales.", "Lowers the Special Attack of all the foes by 1 stage."],
+      ["Disminuyes 1 nivel (-33%) el Ataque Especial de todos los rivales durante 4 s.", "Lowers the Special Attack of all the foes by 1 stage (-33%) for 4 s."],
       ["Utilízalo contra rivales que atacan con movimientos especiales.", "Use it against foes that attack with special moves."]],
     rock: [["Maxilito", "Max Rockfall"],
       ["Tormenta de arena durante 60 s.", "Sandstorm for 60 s."],
       ["Utilízalo si tu equipo es Roca, Tierra o Acero y el rival no.", "Use it if your team is Rock, Ground or Steel and the foe is not."]],
     ghost: [["Maxiespectro", "Max Phantasm"],
-      ["Disminuyes 1 nivel la Defensa de todos los rivales.", "Lowers the Defense of all the foes by 1 stage."],
+      ["Disminuyes 1 nivel (-33%) la Defensa de todos los rivales durante 4 s.", "Lowers the Defense of all the foes by 1 stage (-33%) for 4 s."],
       ["Utilízalo para que tus movimientos físicos hagan más daño.", "Use it so your physical moves deal more damage."]],
     dragon: [["Maxidraco", "Max Wyrmwind"],
-      ["Disminuyes 1 nivel el Ataque de todos los rivales.", "Lowers the Attack of all the foes by 1 stage."],
+      ["Disminuyes 1 nivel (-33%) el Ataque de todos los rivales durante 4 s.", "Lowers the Attack of all the foes by 1 stage (-33%) for 4 s."],
       ["Utilízalo contra rivales que atacan con movimientos físicos.", "Use it against foes that attack with physical moves."]],
     dark: [["Maxisombra", "Max Darkness"],
-      ["Disminuyes 1 nivel la Defensa Especial de todos los rivales.", "Lowers the Special Defense of all the foes by 1 stage."],
+      ["Disminuyes 1 nivel (-33%) la Defensa Especial de todos los rivales durante 4 s.", "Lowers the Special Defense of all the foes by 1 stage (-33%) for 4 s."],
       ["Utilízalo para que tus movimientos especiales hagan más daño.", "Use it so your special moves deal more damage."]],
     steel: [["Maximetal", "Max Steelspike"],
-      ["Aumenta tu Defensa y la de tu aliado en 1 nivel.", "Raises your Defense and your ally's by 1 stage."],
+      ["Aumenta tu Defensa y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Defense and your ally's by 1 stage (+50%) for 4 s."],
       ["Utilízalo para aguantar mejor los movimientos físicos.", "Use it to withstand physical moves better."]],
     fairy: [["Maxiestela", "Max Starfall"],
       ["Niebla durante 60 s.", "Mist for 60 s."],
@@ -198,9 +198,10 @@
     return (f && f.tipo) || "";
   }
 
-  function etapa(ctx, actor, stat, delta) {
-    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta) || 0;
-    return actor && actor.changeStat ? actor.changeStat(stat, delta) : 0;
+  // seg: standard stage duration from regions.js (window.__PR_DURACIONES), stage rebalance 12/12/2026
+  function etapa(ctx, actor, stat, delta, seg) {
+    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg) || 0;
+    return actor && actor.changeStat ? actor.changeStat(stat, delta, seg) : 0;
   }
 
   function vivo(a) {
@@ -253,15 +254,17 @@
       return;
     }
     // Buff: the Dynamax + ally on the field. Debuff: all rivals on the field.
+    // Every Max stage change lasts the standard low duration (stage rebalance 12/12/2026; they were 10 s / 8 s)
+    var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.baja : undefined;
     if (ef.propio) {
-      etapa(ctx, actor, ef.propio, ef.delta);
+      etapa(ctx, actor, ef.propio, ef.delta, seg);
       aliadosEnCampo(ctx, actor).forEach(function (a) {
-        etapa(ctx, a, ef.propio, ef.delta);
+        etapa(ctx, a, ef.propio, ef.delta, seg);
       });
     }
     if (ef.rival) {
       rivalesEnCampo(ctx, actor).forEach(function (r) {
-        etapa(ctx, r, ef.rival, ef.delta);
+        etapa(ctx, r, ef.rival, ef.delta, seg);
       });
     }
   }

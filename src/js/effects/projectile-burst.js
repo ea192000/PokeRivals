@@ -1,6 +1,6 @@
 import { Pi as e } from "/js/rules/regions.js";
 import { J as t } from "/js/game/index.js";
-import { ja as n, Ui as r, uo as i, Xi as a } from "/js/rules/regions.js";
+import { ja as n, Ui as r, uo as i, Xi as a, ea as PRdur } from "/js/rules/regions.js";
 import { Gt as o } from "/js/game/curves.js";
 import { S as subirEtapa } from "/js/game/curves.js";
 import { gt as s, l as c, o as l } from "/js/game/curves.js";
@@ -32,12 +32,15 @@ var j = {
     },
     "scale-shot": {
       empuje: 8,
+      // Stage rebalance (12/12/2026): both changes last the standard medium duration (they were 10 s and 8 s)
       alFinal: [{
         stat: `velocidad`,
-        etapas: 1
+        etapas: 1,
+        segundos: PRdur.media
       }, {
         stat: `defensa`,
-        etapas: -1
+        etapas: -1,
+        segundos: PRdur.media
       }]
     },
     "rock-blast": {
@@ -194,7 +197,7 @@ var L = class extends D {
     cambiosAlFinal() {
       let c = this.caster;
       if (!this.perfil.alFinal || !c.isAlive || !this.proyectiles.some(p => p.dano > 0)) return;
-      for (let b of this.perfil.alFinal) subirEtapa(this.ctx, c, b.stat, b.etapas)
+      for (let b of this.perfil.alFinal) subirEtapa(this.ctx, c, b.stat, b.etapas, b.segundos)
     }
   },
   R = .07,

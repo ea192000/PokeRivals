@@ -22,13 +22,14 @@ import { r as T } from "/js/effects/orb-shared.js";
 import { t as E } from "/js/effects/snow-column.js";
 import { n as D } from "/js/effects/landing.js";
 import { t as O } from "/js/effects/floor-disc.js";
-// Same trap as Fire Spin / Whirlpool (atrapa in disparoRegla-*.js): 1 to 3 burns of 1/16 max HP
+// Same trap as Fire Spin / Whirlpool (atrapa in disparoRegla-*.js): 1 to 3 burns of 5% max HP
 var k = {
   carga: .4,
   atrapa: 3,
   quemaduras: [1, 3],
   cada: 1,
-  fraccionPs: 1 / 16,
+  // 5% of max HP (it was 1/16 until 12/12/2026; user decision)
+  fraccionPs: .05,
   frena: .75,
   recupera: .25,
   empuje: 0,

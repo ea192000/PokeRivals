@@ -75,7 +75,7 @@ var g = class {
       if (!r) continue;
       this.emitirFase(`golpe`, t, r.dano);
       let o = this.move.bajar;
-      r.dano > 0 && o && e(o.prob, i(this.ctx).siguiente) && a(this.ctx, t, o.stat, o.etapas);
+      r.dano > 0 && o && e(o.prob, i(this.ctx).siguiente) && a(this.ctx, t, o.stat, o.etapas, o.segundos);
       if (r.dano > 0 && this.move.confundirSiBoost) {
         let sube = !1;
         if (t.stages) for (let v of t.stages.values()) if ((v?.etapas ?? 0) > 0) { sube = !0; break; }

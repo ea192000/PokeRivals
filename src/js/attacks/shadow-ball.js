@@ -1,4 +1,11 @@
 import {
+  Ta as PRprob
+} from "/js/rules/regions.js";
+import {
+  Gt as PRazar,
+  S as PRetapa
+} from "/js/game/curves.js";
+import {
   $a as e,
   Fa as t,
   Ia as n,
@@ -70,6 +77,16 @@ import {
 import {
   t as U
 } from "/js/effects/lightning.js";
+// Official secondary effect (stats rework, 12/12/2026): the move's "bajar" chance when the hit deals damage.
+// Sheer Force / Shield Dust skip it, as in the other moves.
+function PRbajaAlPegar(ctx, caster, rival, golpe, move) {
+  let b = move?.bajar;
+  golpe && golpe.dano > 0 && b && rival?.isAlive && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(caster, {
+    moveId: move.id
+  }, rival) && PRprob(b.prob, PRazar(ctx).siguiente) && PRetapa(ctx, rival, b.stat, b.etapas, b.segundos);
+  return golpe
+}
+
 var W = {
     charge: r.corto,
     maxTravel: 2.2,
@@ -188,13 +205,13 @@ var W = {
     explotar() {
       k(this.ctx).delete(this.info);
       let e = this.blanco;
-      return e && b(this.ctx, this.caster, e, {
+      return e && PRbajaAlPegar(this.ctx, this.caster, e, b(this.ctx, this.caster, e, {
         moveId: this.move.id,
         poder: this.move.poder,
         clase: this.move.clase,
         tipo: this.move.tipo,
         contacto: `proyectil`
-      }, this.pos), this.emitirFase(e ? `golpe` : `disipa`, e ?? void 0), this.terminar()
+      }, this.pos), this.move), this.emitirFase(e ? `golpe` : `disipa`, e ?? void 0), this.terminar()
     }
     findHit(e, t) {
       let n = this.perfil.radio + l.bodyRadius,

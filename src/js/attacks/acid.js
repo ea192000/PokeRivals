@@ -531,7 +531,7 @@ var Y = {
           dano: e.dano
         });
         let n = this.move.bajar;
-        n && i(n.prob, u(this.ctx).siguiente) && d(this.ctx, t, n.stat, n.etapas)
+        n && i(n.prob, u(this.ctx).siguiente) && d(this.ctx, t, n.stat, n.etapas, n.segundos)
       }
       e.length > 0 && this.emitirFase(`pega`)
     }

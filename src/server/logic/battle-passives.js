@@ -261,12 +261,15 @@
   var ESQUIVA_CLIMA = { "sand-veil": "arena", "snow-cloak": "nieve" };
   // Leaf Guard: statuses, not confusion
   var ESTADOS_HOJA = { quemadura: 1, congelado: 1, veneno: 1, paralisis: 1, sueno: 1 };
-  // Speed from Chlorophyll, Swift Swim, Sand Rush, Slush Rush and Surge Surfer
-  var VEL_FACTOR = 1.5;
+  // Speed from Chlorophyll, Swift Swim, Sand Rush, Slush Rush, Surge Surfer and Unburden: ×2 on the Speed stat
+  // (official value; it was 1.5 while it multiplied the final movement)
+  var VEL_FACTOR = 2;
   var HIDRATACION = 3;
   // Protosynthesis (with sun) and Quark Drive (with electric terrain): the highest stat of the Pokémon
   // (Attack, Defense, Sp. Atk, Sp. Def or Speed, in that order on a tie) goes up 30% (50% if it is Speed).
   // Only the sun / terrain that was set (a move, a passive): the arena's own weather does not count.
+  // As in the originals, the stat is chosen ONCE, when it turns on: it counts stages but not items or other
+  // modifiers (Showdown getBestStat(false, true)). It is chosen again only after the weather / terrain went away.
   var IMPULSO = 1.3;
   var IMPULSO_CLIMA = { protosynthesis: "sol", "quark-drive": "electrico" };
 
@@ -280,11 +283,18 @@
     var id = actor && pas(actor);
     var clima = id && IMPULSO_CLIMA[id];
     var C = window.__PR_CLIMA;
-    if (!clima || !actor.stats || !(C && C.hay && C.hay(clima, ctx))) return null;
+    if (!clima || !actor.stats || !(C && C.hay && C.hay(clima, ctx))) {
+      if (actor) delete actor.__impulso;
+      return null;
+    }
+    if (actor.__impulso) return actor.__impulso;
+    var S = window.__PR_STATS;
     var mejor = null, v = -1;
     ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"].forEach(function (k) {
-      if (actor.stats[k] > v) { v = actor.stats[k]; mejor = k; }
+      var x = S ? S.stat(actor, k, { sinModificadores: true }) : actor.stats[k];
+      if (x > v) { v = x; mejor = k; }
     });
+    actor.__impulso = mejor;
     return mejor;
   }
 
@@ -563,10 +573,18 @@
   // Raise or lower a stat with its banner (Ji, in curvas.js). Without the bridge, the change
   // still applies, but without the banner.
   var CARTEL_STAT = 16766720;
-  function etapa(ctx, actor, stat, delta) {
+  // seg: seconds of the change. Use dur("alta" | "media" | "baja"), the standard durations of regions.js
+  // (stage rebalance, user 12/12/2026), instead of a loose number.
+  function etapa(ctx, actor, stat, delta, seg) {
     if (!actor) return 0;
-    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta) || 0;
-    return actor.changeStat ? actor.changeStat(stat, delta) : 0;
+    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg) || 0;
+    return actor.changeStat ? actor.changeStat(stat, delta, seg) : 0;
+  }
+  // Standard stage duration published by regions.js (window.__PR_DURACIONES). No local fallback number:
+  // undefined lets changeStat use its own standard default.
+  function dur(nivel) {
+    var d = window.__PR_DURACIONES;
+    return d ? d[nivel] : undefined;
   }
   function esRival(sim, a, b) {
     if (!sim || !sim.ladoDeActor) return a !== b;
@@ -766,9 +784,11 @@
     var r = rivalDirecto(sim, actor);
     if (!r) return;
     actor.__descarga = true;
-    var st = r.combatStats || r.stats || {};
+    // As in the originals: the rival's Defense and Sp. Def with stages, without other modifiers. A tie gives Sp. Atk.
+    var S = window.__PR_STATS;
+    var st = S ? { defensa: S.stat(r, "defensa", { sinModificadores: true }), defensaEspecial: S.stat(r, "defensaEspecial", { sinModificadores: true }) } : (r.combatStats || r.stats || {});
     var stat = (st.defensa || 0) < (st.defensaEspecial || 0) ? "ataque" : "ataqueEspecial";
-    etapa(ctx, actor, stat, 1);
+    etapa(ctx, actor, stat, 1, dur("alta"));
     cartel(ctx, actor, "¡" + nombrePasiva("download") + "!", nombrePasiva("download") + "!", CARTEL_STAT);
   }
 
@@ -1142,6 +1162,10 @@
     if (!fila || !defensor) return 1;
     return tiposDefensa(defensor).reduce(function (e, t) { return e * (fila[t] == null ? 1 : fila[t]); }, 1);
   }
+  // Same Pokémon: same species and form (sprite key), as Rivalry needs it
+  function mismoPokemon(a, b) {
+    return !!(a && b && a.key && a.key === b.key);
+  }
   function compartenTipo(a, b) {
     var tb = b.tipos || [];
     return (a.tipos || []).some(function (t) { return tb.indexOf(t) !== -1; });
@@ -1425,6 +1449,11 @@
         actor.data = f.data;
         actor.stats = f.stats;
         actor.tipos = f.tipos;
+        // Its own EV and nature come back (stats rework, 12/12/2026)
+        if (actor.__propioAntesDeImpostor) {
+          actor.__ev = actor.__propioAntesDeImpostor.ev;
+          actor.__naturaleza = actor.__propioAntesDeImpostor.naturaleza;
+        }
         delete actor.__propioAntesDeImpostor;
         delete actor.__tiposAntesOrbe;
       }
@@ -1470,7 +1499,7 @@
         // If it enters before the rival, the drop waits for the rival to leave. Afterwards, not.
         if (fs.length) {
           delete actor.__intimidarPendiente;
-          fs.forEach(function (f) { etapa(ctx, f, "ataque", -1); });
+          fs.forEach(function (f) { etapa(ctx, f, "ataque", -1, dur("alta")); });
           cartel(ctx, actor, "¡" + nombrePasiva("intimidate") + "!", nombrePasiva("intimidate") + "!", CARTEL_STAT);
         } else actor.__intimidarPendiente = true;
       }
@@ -1502,7 +1531,7 @@
         if (a === actor || !enCampo(a)) return;
         if (a.__intimidarPendiente && pas(a) === "intimidate" && esRival(sim, a, actor)) {
           a.__intimidarPendiente = false;
-          etapa(ctx, actor, "ataque", -1);
+          etapa(ctx, actor, "ataque", -1, dur("alta"));
           cartel(ctx, a, "¡" + nombrePasiva("intimidate") + "!", nombrePasiva("intimidate") + "!", CARTEL_STAT);
         }
         if (pas(a) === "download") intentarDescarga(ctx, sim, a);
@@ -1678,6 +1707,7 @@
       if (!actor.__propioAntesDeImpostor) {
         var propiosClon = actor.__tiposAntesDeClon; // Reflect Type before the copy: return to the real ones
         actor.__propioAntesDeImpostor = {
+          ev: actor.__ev, naturaleza: actor.__naturaleza,
           stats: actor.stats, tipos: propiosClon ? propiosClon.tipos.slice() : actor.tipos,
           dataStats: actor.data && actor.data.stats,
           dataTipos: propiosClon ? propiosClon.tipos.slice() : (actor.data && actor.data.tipos),
@@ -1695,6 +1725,17 @@
       actor.stats = st;
       actor.tipos = tipos;
       actor.data = Object.assign({}, actor.data, { stats: st, tipos: tipos });
+      // Stats rework (12/12/2026, decision J): also the rival's EV and nature (the level stays Ditto's own) and the
+      // stages of its five stats, each with the time it has left
+      actor.__ev = rival.__ev ? Object.assign({}, rival.__ev) : undefined;
+      actor.__naturaleza = rival.__naturaleza ? Object.assign({}, rival.__naturaleza) : undefined;
+      if (actor.stages && rival.stages) {
+        ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"].forEach(function (k) {
+          var e = rival.stages.get(k);
+          if (e && e.etapas) actor.stages.set(k, { etapas: e.etapas, left: e.left });
+          else actor.stages.delete(k);
+        });
+      }
       if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
       aplicarTipoExtraOrbe(actor);
       colaAvisoTera(actor);
@@ -1713,28 +1754,60 @@
       }
     },
     clonarMovimientos: clonarMovimientos,
-    // Speed (getter speed in curvas.js)
+    // Movement layer (getter speed in curvas.js): only the Dynamax / Gigantamax slow-down, which is the game's own
+    // (the Pokémon is huge). Speed abilities change the stat: multStat, read by server/logic/stats-calc.js.
     factorVelocidad: function (actor) {
-      var f = 1;
-      // Unburden: already activated (the berry was used up or taken). It continues even if Neutralizing Gas enters later.
-      if (actor && actor.__liviano) f = VEL_FACTOR;
-      else {
-        var id = actor && pas(actor);
-        if (id && VEL_CLIMA[id]) f = climaDe(null, actor) === VEL_CLIMA[id] ? VEL_FACTOR : 1;
-        else if (id === "surge-surfer") {
-          f = terrenoElectrico(actor) ? VEL_FACTOR : 1;
-        } else if (IMPULSO_CLIMA[id]) {
-          f = statImpulsado(null, actor) === "velocidad" ? VEL_FACTOR : 1;
-        } else if (id === "quick-feet" && conEstado(actor)) {
-          // Quick Feet: with a negative status, 50% faster. Paralysis halves it
-          // (×0.5 in curvas): ×2 compensates for it and it ends at 1.5, as with any other status.
-          f = actor.isParalyzed ? VEL_FACTOR * 2 : VEL_FACTOR;
-        }
-      }
       var D = window.__PR_DINAMAX;
-      if (D && D.factorVelocidad) f *= D.factorVelocidad(actor);
+      return D && D.factorVelocidad ? D.factorVelocidad(actor) : 1;
+    },
+    // Ability modifiers of a STAT (server/logic/stats-calc.js), as in the originals
+    multStat: function (actor, stat) {
+      if (!actor) return 1;
+      var id = pas(actor), f = 1;
+      // Protosynthesis / Quark Drive: the chosen stat ×1.3, Speed ×1.5
+      if (IMPULSO_CLIMA[id] && statImpulsado(null, actor) === stat) f *= stat === "velocidad" ? 1.5 : IMPULSO;
+      if (stat === "velocidad") {
+        // Unburden: already activated (the berry was used up or taken). Neutralizing Gas suspends it (pas is null
+        // under the gas) and it comes back when the gas leaves, as in the originals.
+        if (actor.__liviano && id === "unburden") f *= VEL_FACTOR;
+        else if (id && VEL_CLIMA[id]) f *= climaDe(null, actor) === VEL_CLIMA[id] ? VEL_FACTOR : 1;
+        else if (id === "surge-surfer") f *= terrenoElectrico(actor) ? VEL_FACTOR : 1;
+        // Quick Feet: with a negative status ×1.5; it also cancels the paralysis drop (anulaParalisis)
+        else if (id === "quick-feet" && conEstado(actor)) f *= 1.5;
+      } else if (stat === "ataque") {
+        if (id === "huge-power") f *= 2;
+        // Hustle: Attack ×1.5. Reach and radius, at half, go in the record.
+        if (id === "hustle") f *= 1.5;
+        // Guts: with a negative status Attack ×1.5, and the burn does not halve the damage (anulaQuemadura)
+        if (id === "guts" && conEstado(actor)) f *= 1.5;
+      } else if (stat === "ataqueEspecial") {
+        if (id === "solar-power" && climaDe(null, actor) === "sol") f *= 1.5;
+      }
       return f;
     },
+    // Quick Feet: paralysis does not halve the Speed
+    anulaParalisis: function (actor) { return pas(actor) === "quick-feet" && conEstado(actor); },
+    // Stat modifiers that depend on the hit (Di in curvas.js): a multiplies the attacker's Attack / Sp. Atk for this
+    // hit, d the defender's Defense / Sp. Def. As in the originals they change the stat, not the final damage.
+    multStatGolpe: function (ctx, golpe, atacante, defensor) {
+      var r = { a: 1, d: 1 };
+      if (!golpe) return r;
+      var a = pas(atacante), tipo = golpe.tipo, fisico = golpe.clase === "fisico";
+      if (atacante) {
+        // Blaze / Torrent / Overgrow / Swarm: with a third of the HP or less, the moves of its type
+        if (POCA_VIDA[a] === tipo && atacante.hp <= atacante.maxHp * POCA_VIDA_UMBRAL) r.a *= 1.5;
+        if (a === "flash-fire" && tipo === "fire" && atacante.__absorbeFuego > 0) r.a *= 1.5;
+      }
+      if (defensor) {
+        // Thick Fat: the attacker's stat is halved for Fire and Ice moves
+        if ((tipo === "fire" || tipo === "ice") && efecto(ctx, defensor, atacante, "thick-fat")) r.a *= 0.5;
+        if (fisico && efecto(ctx, defensor, atacante, "fur-coat")) r.d *= 2;
+        if (fisico && conEstado(defensor) && efecto(ctx, defensor, atacante, "marvel-scale")) r.d *= 1.5;
+      }
+      return r;
+    },
+    // Unaware: the other's stages do not count (its other modifiers do)
+    ignoraEtapas: function (mon, otro) { return pas(otro) === "unaware"; },
     // Damage (Di in curvas.js): hit, attacker, defender and whether the hit is contact.
     // Multiplies the formula's factor (pr in regiones.js, which already applies the ×1.5 for same
     // type and the ×0.5 of the burn to physical moves).
@@ -1746,16 +1819,11 @@
       // passives, contact is only that of a physical hit
       // esContacto, not the hitbox category: Sky Uppercut stays "proyectil" and is still contact
       contacto = esContacto(golpe);
-      if (a === "solar-power" && golpe.clase === "especial" && climaDe(ctx, atacante) === "sol") f *= 1.5;
+      // Solar Power, Protosynthesis / Quark Drive, Huge Power, Hustle, Guts, Blaze family, Flash Fire, Thick Fat,
+      // Fur Coat and Marvel Scale change the stat in the originals: multStat / multStatGolpe (12/12/2026).
       if (a === "sand-force" && (tipo === "rock" || tipo === "ground" || tipo === "steel") && climaDe(ctx, atacante) === "arena") f *= 1.3;
-      // Protosynthesis / Quark Drive: the raised stat of the one that hits (Attack, Sp. Atk) or of the one that is hit (Defense, Sp. Def)
-      var impA = atacante && IMPULSO_CLIMA[a] ? statImpulsado(ctx, atacante) : null;
-      if (impA === "ataque" && fisico || impA === "ataqueEspecial" && golpe.clase === "especial") f *= IMPULSO;
-      var impD = defensor && IMPULSO_CLIMA[pas(defensor)] ? statImpulsado(ctx, defensor) : null;
-      if (impD === "defensa" && fisico || impD === "defensaEspecial" && golpe.clase === "especial") f /= IMPULSO;
       if (tipo === "fire" && climaDe(ctx, defensor) === "sol" && efecto(ctx, defensor, atacante, "dry-skin")) f *= 1.25;
       if (atacante) {
-        if (POCA_VIDA[a] === tipo && atacante.hp <= atacante.maxHp * POCA_VIDA_UMBRAL) f *= 1.5;
         if (a === "adaptability" && (atacante.tipos || []).indexOf(tipo) !== -1) f *= 2 / 1.5;
         // Tera Orb: STAB of the boosted type ×2 (×1.5 → ×2). With Adaptability it already ended at ×2.
         var tera = tipoTera(atacante);
@@ -1763,29 +1831,23 @@
         if (a === "technician" && golpe.poder > 0 && golpe.poder <= 60) f *= 1.5;
         if (a === "tough-claws" && contacto) f *= 1.3;
         if (a === "reckless" && CON_RETROCESO[golpe.moveId]) f *= 1.2;
-        if (a === "guts" && fisico && conEstado(atacante)) f *= atacante.isBurned ? 1.5 * 2 : 1.5;
-      // Hustle: the physical move hits harder. Reach and radius, at half, go in the record.
-      if (a === "hustle" && fisico) f *= 1.5;
-        if (a === "huge-power" && fisico) f *= 2;
         // Analytic: the attack that follows a received hit hits 30% harder
         if (atacante.__calculoAhora) f *= 1.3;
         if (a === "tinted-lens" && efectividad(ctx, tipo, defensor) < 1) f *= 2;
-        if (a === "rivalry" && defensor && compartenTipo(atacante, defensor)) f *= 1.25;
+        // Rivalry: not against the same Pokémon (a male Nidoran vs another male Nidoran gets nothing; user, 12/12/2026).
+        // Types come from actor.tipos, so the Astral Tera Orb's extra type counts too.
+        if (a === "rivalry" && defensor && compartenTipo(atacante, defensor) && !mismoPokemon(atacante, defensor)) f *= 1.25;
         if (a === "iron-fist" && PUNOS[golpe.moveId]) f *= 1.2;
         if (a === "mega-launcher" && PULSOS[golpe.moveId]) f *= 1.5;
         if (a === "sharpness" && CORTES[golpe.moveId]) f *= 1.5;
         if (golpe.__piel) f *= 1.2;
         if (conPotenciaBruta(atacante, golpe)) f *= 1.3;
-        if (a === "flash-fire" && tipo === "fire" && atacante.__absorbeFuego > 0) f *= 1.5;
         // Steely Spirit: the Steel moves of the one that has it, and its ally's
         if (tipo === "steel" && (a === "steely-spirit" || aliados(ctx, atacante).some(function (x) { return pas(x) === "steely-spirit"; }))) f *= 1.5;
       }
       if (defensor) {
-        if ((tipo === "fire" || tipo === "ice") && efecto(ctx, defensor, atacante, "thick-fat")) f *= 0.5;
-        if (fisico && efecto(ctx, defensor, atacante, "fur-coat")) f *= 0.5;
         if (efectividad(ctx, tipo, defensor) > 1 && (efecto(ctx, defensor, atacante, "filter") || efecto(ctx, defensor, atacante, "solid-rock"))) f *= 0.75;
         if (defensor.hp >= defensor.maxHp && efecto(ctx, defensor, atacante, "multiscale")) f *= 0.5;
-        if (fisico && conEstado(defensor) && efecto(ctx, defensor, atacante, "marvel-scale")) f *= 2 / 3;
         // Friend Guard: the ally of the one that has it takes a bit less. Once, does not stack.
         if (aliados(ctx, defensor).some(function (x) { return pas(x) === "friend-guard"; })) f *= 0.75;
       }
@@ -1854,7 +1916,8 @@
       }
       if (ab.cura) cura(ctx, defensor, Math.max(1, Math.round((defensor.maxHp || 1) * ab.cura)), true);
       if (id === "flash-fire") defensor.__absorbeFuego = ABSORBE_FUEGO_SEG;
-      return ab.sube ? { stat: ab.sube, etapas: 1 } : true;
+      // Lightning Rod / Motor Drive: standard low duration (stage rebalance 12/12/2026)
+      return ab.sube ? { stat: ab.sube, etapas: 1, segundos: dur("baja") } : true;
     },
     // Damp: with one on the field (on any side), nobody explodes (js/effects/burst.js).
     // Returns the one that has it, for the banner.
@@ -1996,18 +2059,19 @@
       var p = pas(defensor), tipo = golpe && golpe.tipo;
       // Weak Armor: a physical hit raises its Speed and lowers its Defense
       if (p === "weak-armor" && golpe && golpe.clase === "fisico") {
-        etapa(ctx, defensor, "velocidad", 1);
-        etapa(ctx, defensor, "defensa", -1);
+        // +2 Speed (official since gen 7) and −1 Defense
+        etapa(ctx, defensor, "velocidad", 2, dur("baja"));
+        etapa(ctx, defensor, "defensa", -1, dur("baja"));
         cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       }
       // Justified: a Dark hit raises its Attack
       if (p === "justified" && tipo === "dark") {
-        etapa(ctx, defensor, "ataque", 1);
+        etapa(ctx, defensor, "ataque", 1, dur("baja"));
         cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       }
       // Rattled: Dark, Ghost or Bug raise its Speed
       if (p === "rattled" && (tipo === "dark" || tipo === "ghost" || tipo === "bug")) {
-        etapa(ctx, defensor, "velocidad", 1);
+        etapa(ctx, defensor, "velocidad", 1, dur("baja"));
         cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       }
       if (!esContacto(golpe) || !atacante || atacante === defensor) return;
@@ -2017,7 +2081,7 @@
       var real = pas(defensor);
       if (real !== "tangling-hair" && real !== "static" && real !== "flame-body" && real !== "poison-point" && real !== "effect-spore" && real !== "cursed-body" && real !== "cute-charm") return;
       if (!efecto(ctx, defensor, atacante, real)) return;
-      if (real === "tangling-hair") { etapa(ctx, atacante, "velocidad", -1); return; }
+      if (real === "tangling-hair") { etapa(ctx, atacante, "velocidad", -1, dur("baja")); return; }
       if (rndSim() >= CONTACTO_CHANCE) return;
       if (real === "static") ponerEstado(ctx, atacante, "paralisis");
       else if (real === "flame-body") ponerEstado(ctx, atacante, "quemadura");
@@ -2063,10 +2127,10 @@
     alBajarStat: function (ctx, actor) {
       var p = pas(actor);
       if (p === "defiant") {
-        etapa(ctx, actor, "ataque", 2);
+        etapa(ctx, actor, "ataque", 2, dur("baja"));
         cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       } else if (p === "competitive") {
-        etapa(ctx, actor, "ataqueEspecial", 2);
+        etapa(ctx, actor, "ataqueEspecial", 2, dur("baja"));
         cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
       }
     },
@@ -2086,9 +2150,11 @@
     alCritico: function (ctx, atacante, defensor) {
       void atacante;
       if (pas(defensor) !== "anger-point" || !defensor.changeStat) return;
-      var d = defensor.changeStat("ataque", 6, 10, 6);
+      // Anger Point: standard low duration (stage rebalance 12/12/2026; it was 10 s)
+      var seg = dur("baja");
+      var d = defensor.changeStat("ataque", 6, seg, 6);
       if (!d) return;
-      if (window.__PR_TRAS_ETAPA) window.__PR_TRAS_ETAPA(ctx, defensor, "ataque", d, 10);
+      if (window.__PR_TRAS_ETAPA) window.__PR_TRAS_ETAPA(ctx, defensor, "ataque", d, seg);
       else if (window.__PR_AVISO_ETAPA) window.__PR_AVISO_ETAPA(ctx, defensor, "ataque", d);
     },
     // Berserk: on crossing half HP, +1 Sp. Atk. ctx null = status damage.
@@ -2098,17 +2164,17 @@
       if (!(hpAntes > actor.maxHp / 2) || !(actor.hp <= actor.maxHp / 2)) return;
       var c = ctx || ultimoCtx;
       if (c) {
-        etapa(c, actor, "ataqueEspecial", 1);
+        etapa(c, actor, "ataqueEspecial", 1, dur("media"));
         cartel(c, actor, "¡" + nombrePasiva("berserk") + "!", nombrePasiva("berserk") + "!", CARTEL_STAT);
       } else if (actor.changeStat) {
-        actor.changeStat("ataqueEspecial", 1);
+        actor.changeStat("ataqueEspecial", 1, dur("media"));
         actor.__colera = true;
       }
     },
     // Moxie: fainting a rival raises its Attack
     alDebilitar: function (ctx, atacante, defensor, golpe) {
       if (pas(atacante) === "moxie") {
-        etapa(ctx, atacante, "ataque", 1);
+        etapa(ctx, atacante, "ataque", 1, dur("media"));
         cartel(ctx, atacante, "¡" + nombrePasiva("moxie") + "!", nombrePasiva("moxie") + "!", CARTEL_STAT);
       }
       // Aftermath: if it faints from contact, the one that hits loses a quarter of its HP
@@ -2424,7 +2490,7 @@
     // Steadfast: if its attack was interrupted, Speed rises
     alEmpujeOCorte: function (actor) {
       if (!actor || pas(actor) !== "steadfast") return;
-      etapa(ultimoCtx, actor, "velocidad", 1);
+      etapa(ultimoCtx, actor, "velocidad", 1, dur("baja"));
       cartel(ultimoCtx, actor, "¡" + nombrePasiva("steadfast") + "!", nombrePasiva("steadfast") + "!", CARTEL_STAT);
     },
     // Quick Draw: these attacks charge twice as fast (the clock advances ×2)

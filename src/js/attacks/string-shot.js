@@ -2,12 +2,14 @@ import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   Rn as n,
   Ui as r,
   Xi as i,
   ja as a,
-  uo as o
+  uo as o,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as s,
@@ -43,7 +45,7 @@ import {
   n as D
 } from "/js/effects/power-whip-shapes.js";
 import {
-  n as O,
+  e as O,
   t as k
 } from "/js/effects/slow-down.js";
 var A = {
@@ -51,8 +53,10 @@ var A = {
     radioBoca: 4,
     apertura: .85,
     adelante: 14,
-    factor: .6,
-    segundos: 2.5,
+    // Official: −2 Speed stages (stats rework 12/12/2026; it was "60% of its speed")
+    etapas: 2,
+    // Stage rebalance (12/12/2026): standard high duration (it was 2.5 s)
+    segundos: PRdur.alta,
     enElPiso: 1,
     recupera: .12
   },
@@ -478,7 +482,7 @@ var K = [16777215, 16052714, 14674175],
       return !this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart ? (this.fizzled = !0, this.liberar(), !0) : !1
     }
     atrapar(e, t) {
-      for (let n of s(this.ctx, this.caster)) n.isInvulnerable || this.atrapados.has(n) || r(`chorro`, n.estado) !== 0 && L(this.boca, this.dir, e, this.alcance, this.radioPunta, n.radioDeGolpe, n.pos) && (t && (window.__PR_CLIMA?.estadoParaGolpe?.(n) ?? n.estado) !== `suelo` || (O(this.ctx, n, A.factor, A.segundos), this.atrapados.add(n), m(this.ctx, {
+      for (let n of s(this.ctx, this.caster)) n.isInvulnerable || this.atrapados.has(n) || r(`chorro`, n.estado) !== 0 && L(this.boca, this.dir, e, this.alcance, this.radioPunta, n.radioDeGolpe, n.pos) && (t && (window.__PR_CLIMA?.estadoParaGolpe?.(n) ?? n.estado) !== `suelo` || (O(this.ctx, n, A.etapas, A.segundos), this.atrapados.add(n), m(this.ctx, {
         tipo: `fase`,
         quien: this.caster,
         movimiento: this.move.id,
@@ -505,7 +509,7 @@ var Z = {
     wants: (e, {
       d: t,
       player: n
-    }) => t <= _(e) * .8 && n.stageOf(`velocidad`) > k(A.factor)
+    }) => t <= _(e) * .8 && n.stageOf(`velocidad`) > -A.etapas
   },
   cast: (e, t, n, r) => X(e, t, n, r, t => e.fx.add(new J(e, t))),
   indicator: {

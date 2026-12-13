@@ -20,18 +20,18 @@
   // Keep it in step with LANZAMIENTO / POR_GOLPE below.
   var FICHAS = {
     3: { nombre: ["Gigalianas", "G-Max Vine Lash"],
-      que: ["Los rivales pierden 1/16 de su vida cada 1,5 s durante 6 s. Planta inmune. Se aplica al acertar un movimiento de tipo Planta con la forma Gigamax.",
-        "The foes lose 1/16 of their HP every 1.5 s for 6 s. Grass immune. It applies when you land a Grass-type move with your Gigantamax form."],
+      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Planta inmune. Se aplica al acertar un movimiento de tipo Planta con la forma Gigamax.",
+        "The foes lose 5% of their HP every 1.5 s for 6 s. Grass immune. It applies when you land a Grass-type move with your Gigantamax form."],
       cuando: ["Utilízalo para seguir dañando sin golpear.",
         "Use it to keep damaging without hitting."] },
     6: { nombre: ["Gigallamarada", "G-Max Wildfire"],
-      que: ["Los rivales pierden 1/16 de su vida cada 1,5 s durante 6 s. Fuego inmune. Se aplica al acertar un movimiento de tipo Fuego con la forma Gigamax.",
-        "The foes lose 1/16 of their HP every 1.5 s for 6 s. Fire immune. It applies when you land a Fire-type move with your Gigantamax form."],
+      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Fuego inmune. Se aplica al acertar un movimiento de tipo Fuego con la forma Gigamax.",
+        "The foes lose 5% of their HP every 1.5 s for 6 s. Fire immune. It applies when you land a Fire-type move with your Gigantamax form."],
       cuando: ["Utilízalo para seguir dañando sin golpear.",
         "Use it to keep damaging without hitting."] },
     9: { nombre: ["Gigacañonazo", "G-Max Cannonade"],
-      que: ["Los rivales pierden 1/16 de su vida cada 1,5 s durante 6 s. Agua inmune. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
-        "The foes lose 1/16 of their HP every 1.5 s for 6 s. Water immune. It applies when you land a Water-type move with your Gigantamax form."],
+      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Agua inmune. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
+        "The foes lose 5% of their HP every 1.5 s for 6 s. Water immune. It applies when you land a Water-type move with your Gigantamax form."],
       cuando: ["Utilízalo para seguir dañando sin golpear.",
         "Use it to keep damaging without hitting."] },
     12: { nombre: ["Gigaestupor", "G-Max Befuddle"],
@@ -60,8 +60,8 @@
       cuando: ["Utilízalo para que no se te escapen del combate ni de tu golpe fuerte.",
         "Use it so they can't escape the battle or your strong hit."] },
     99: { nombre: ["Gigaespuma", "G-Max Foam Burst"],
-      que: ["Disminuyes 2 niveles la Velocidad de todos los rivales. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
-        "Lowers the Speed of all the foes by 2 stages. It applies when you land a Water-type move with your Gigantamax form."],
+      que: ["Disminuyes 2 niveles (-50%) la Velocidad de todos los rivales durante 4 s. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
+        "Lowers the Speed of all the foes by 2 stages (-50%) for 4 s. It applies when you land a Water-type move with your Gigantamax form."],
       cuando: ["Utilízalo contra rivales rápidos.",
         "Use it against fast foes."] },
     131: { nombre: ["Gigamelodía", "G-Max Resonance"],
@@ -170,7 +170,9 @@
     },
     // Foam Burst (Kingler): −2 Speed to the rivals
     99: function (ctx, a) {
-      rivales(ctx, a).forEach(function (r) { window.__PR_ETAPA(ctx, r, "velocidad", -2); });
+      // Standard low stage duration from regions.js (stage rebalance 12/12/2026; it was the 8 s default)
+      var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.baja : undefined;
+      rivales(ctx, a).forEach(function (r) { window.__PR_ETAPA(ctx, r, "velocidad", -2, seg); });
     },
     // Cuddle (Eevee): always infatuates the rivals for 6 s (they cannot attack)
     133: function (ctx, a) {

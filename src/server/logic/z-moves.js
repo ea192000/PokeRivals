@@ -232,9 +232,11 @@
     return potenciaZ(move, cristal) / Math.max(1, move.poder | 0);
   }
 
+  // Z stage bonuses last the standard high duration of regions.js (stage rebalance 12/12/2026; same 10 s as before)
   function etapa(ctx, actor, stat, n) {
-    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, n) || 0;
-    return actor && actor.changeStat ? actor.changeStat(stat, n) : 0;
+    var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.alta : undefined;
+    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, n, seg) || 0;
+    return actor && actor.changeStat ? actor.changeStat(stat, n, seg) : 0;
   }
 
   function borraBajadas(actor) {
@@ -287,7 +289,7 @@
     if (b.k === "stat") {
       var zc = actor && actor.__zCast;
       if (move.id === "mist" && zc && zc.nieblaYa === false && actor.changeStat) {
-        actor.changeStat(b.stat, b.n);
+        actor.changeStat(b.stat, b.n, window.__PR_DURACIONES ? window.__PR_DURACIONES.alta : undefined);
         return;
       }
       etapa(ctx, actor, b.stat, b.n);
@@ -454,29 +456,29 @@
     }
     var ESTADO_TIPO = {
       normal: [
-        ["Afilar", "Sharpen", "+1 Ataque", "+1 Attack"],
-        ["Avivar", "Work Up", "+1 Ataque", "+1 Attack"],
-        ["Chirrido", "Screech", "+1 Ataque", "+1 Attack"],
-        ["Látigo", "Tail Whip", "+1 Ataque", "+1 Attack"],
-        ["Malicioso", "Leer", "+1 Ataque", "+1 Attack"],
-        ["Salpicadura", "Splash", "+3 Ataque", "+3 Attack"],
-        ["Divide Dolor", "Pain Split", "+1 Defensa", "+1 Defense"],
-        ["Fortaleza", "Harden", "+1 Defensa", "+1 Defense"],
-        ["Gruñido", "Growl", "+1 Defensa", "+1 Defense"],
-        ["Rugido", "Roar", "+1 Defensa", "+1 Defense"],
-        ["Desarrollo", "Growth", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Clonatipo", "Reflect Type", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Telépata", "Mind Reader", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Deseo", "Wish", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Deslumbrar", "Glare", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Mal de Ojo", "Mean Look", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Remolino", "Whirlwind", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Beso Amoroso", "Lovely Kiss", "+1 Velocidad", "+1 Speed"],
-        ["Bostezo", "Yawn", "+1 Velocidad", "+1 Speed"],
-        ["Canto", "Sing", "+1 Velocidad", "+1 Speed"],
-        ["Cara Susto", "Scary Face", "+1 Velocidad", "+1 Speed"],
-        ["Fijar Blanco", "Lock-On", "+1 Velocidad", "+1 Speed"],
-        ["Supersónico", "Supersonic", "+1 Velocidad", "+1 Speed"],
+        ["Afilar", "Sharpen", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Avivar", "Work Up", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Chirrido", "Screech", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Látigo", "Tail Whip", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Malicioso", "Leer", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Salpicadura", "Splash", "+3 niveles (+150%) al Ataque durante 10 s", "+3 stages (+150%) to Attack for 10 s"],
+        ["Divide Dolor", "Pain Split", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Fortaleza", "Harden", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Gruñido", "Growl", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Rugido", "Roar", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Desarrollo", "Growth", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Clonatipo", "Reflect Type", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Telépata", "Mind Reader", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Deseo", "Wish", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Deslumbrar", "Glare", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Mal de Ojo", "Mean Look", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Remolino", "Whirlwind", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Beso Amoroso", "Lovely Kiss", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Bostezo", "Yawn", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Canto", "Sing", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Cara Susto", "Scary Face", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Fijar Blanco", "Lock-On", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Supersónico", "Supersonic", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
         ["Destello", "Flash", "Recarga la esquiva", "Reset dodge"],
         ["Pantalla de Humo", "Smokescreen", "Recarga la esquiva", "Reset dodge"],
         ["Foco Energía", "Focus Energy", "Elimina la ceguera", "Removes blindness"],
@@ -500,43 +502,43 @@
         ["Explosión", "Explosion", "No te debilita", "You don't faint"]
       ],
       fire: [
-        ["Día Soleado", "Sunny Day", "+1 Velocidad", "+1 Speed"],
-        ["Fuego Fatuo", "Will-O-Wisp", "+1 Ataque", "+1 Attack"]
+        ["Día Soleado", "Sunny Day", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Fuego Fatuo", "Will-O-Wisp", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"]
       ],
       water: [
-        ["Danza Lluvia", "Rain Dance", "+1 Velocidad", "+1 Speed"],
-        ["Refugio", "Withdraw", "+1 Defensa", "+1 Defense"]
+        ["Danza Lluvia", "Rain Dance", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Refugio", "Withdraw", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"]
       ],
       grass: [
-        ["Campo de Hierba", "Grassy Terrain", "+1 Defensa", "+1 Defense"],
-        ["Paralizador", "Stun Spore", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Somnífero", "Sleep Powder", "+1 Velocidad", "+1 Speed"],
+        ["Campo de Hierba", "Grassy Terrain", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Paralizador", "Stun Spore", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Somnífero", "Sleep Powder", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
         ["Drenadoras", "Leech Seed", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Esporagodón", "Cotton Spore", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Fotosíntesis", "Synthesis", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       electric: [
-        ["Campo Eléctrico", "Electric Terrain", "+1 Velocidad", "+1 Speed"],
-        ["Carga", "Charge", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Onda Trueno", "Thunder Wave", "+1 Defensa Especial", "+1 Sp. Def"]
+        ["Campo Eléctrico", "Electric Terrain", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Carga", "Charge", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Onda Trueno", "Thunder Wave", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"]
       ],
       ice: [
-        ["Paisaje Nevado", "Snowscape", "+1 Velocidad", "+1 Speed"],
+        ["Paisaje Nevado", "Snowscape", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
         ["Niebla", "Haze", "Cura toda la vida", "Heal to full HP"]
       ],
       fighting: [
-        ["Corpulencia", "Bulk Up", "+1 Ataque", "+1 Attack"],
+        ["Corpulencia", "Bulk Up", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
         ["Sacrificio", "Final Gambit", "Poder 180 | No te debilita", "Power 180 | You don't faint"]
       ],
       poison: [
-        ["Gas Venenoso", "Poison Gas", "+1 Defensa", "+1 Defense"],
-        ["Polvo Veneno", "Poison Powder", "+1 Defensa", "+1 Defense"],
-        ["Tóxico", "Toxic", "+1 Defensa", "+1 Defense"],
-        ["Púas Tóxicas", "Toxic Spikes", "+1 Defensa", "+1 Defense"],
+        ["Gas Venenoso", "Poison Gas", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Polvo Veneno", "Poison Powder", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Tóxico", "Toxic", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Púas Tóxicas", "Toxic Spikes", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
         ["Armadura Ácida", "Acid Armor", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       ground: [
-        ["Púas", "Spikes", "+1 Defensa", "+1 Defense"],
+        ["Púas", "Spikes", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
         ["Ataque Arena", "Sand Attack", "Recarga la esquiva", "Reset dodge"]
       ],
       flying: [
@@ -544,14 +546,14 @@
         ["Respiro", "Roost", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       psychic: [
-        ["Meditación", "Meditate", "+1 Ataque", "+1 Attack"],
-        ["Reflejo", "Reflect", "+1 Defensa", "+1 Defense"],
-        ["Campo Psíquico", "Psychic Terrain", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Gravedad", "Gravity", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Pantalla de Luz", "Light Screen", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Zona Extraña", "Wonder Room", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Zona Mágica", "Magic Room", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Hipnosis", "Hypnosis", "+1 Velocidad", "+1 Speed"],
+        ["Meditación", "Meditate", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
+        ["Reflejo", "Reflect", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
+        ["Campo Psíquico", "Psychic Terrain", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Gravedad", "Gravity", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Pantalla de Luz", "Light Screen", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Zona Extraña", "Wonder Room", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Zona Mágica", "Magic Room", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Hipnosis", "Hypnosis", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
         ["Kinético", "Kinesis", "Recarga la esquiva", "Reset dodge"],
         ["Espacio Raro", "Trick Room", "Elimina la ceguera", "Removes blindness"],
         ["Agilidad", "Agility", "Restablece las estadísticas reducidas", "Resets lowered stats"],
@@ -562,24 +564,24 @@
         ["Teletransporte", "Teleport", "Cura toda la vida", "Heal to full HP"]
       ],
       bug: [
-        ["Disparo Demora", "String Shot", "+1 Velocidad", "+1 Speed"],
-        ["Telaraña", "Spider Web", "+1 Defensa", "+1 Defense"],
+        ["Disparo Demora", "String Shot", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Telaraña", "Spider Web", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
         ["Danza Aleteo", "Quiver Dance", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       rock: [
-        ["Tormenta de Arena", "Sandstorm", "+1 Velocidad", "+1 Speed"],
-        ["Trampa Rocas", "Stealth Rock", "+1 Defensa", "+1 Defense"],
+        ["Tormenta de Arena", "Sandstorm", "+1 nivel (+50%) a la Velocidad durante 10 s", "+1 stage (+50%) to Speed for 10 s"],
+        ["Trampa Rocas", "Stealth Rock", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
         ["Pulimento", "Rock Polish", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       ghost: [
-        ["Rayo Confuso", "Confuse Ray", "+1 Ataque Especial", "+1 Sp. Atk"],
+        ["Rayo Confuso", "Confuse Ray", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
         ["Mismo Destino", "Destiny Bond", "Afecta al aliado", "Affects the ally"]
       ],
       dragon: [
         ["Danza Dragón", "Dragon Dance", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       dark: [
-        ["Mofa", "Taunt", "+1 Ataque", "+1 Attack"],
+        ["Mofa", "Taunt", "+1 nivel (+50%) al Ataque durante 10 s", "+1 stage (+50%) to Attack for 10 s"],
         ["Brecha Negra", "Dark Void", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Maquinación", "Nasty Plot", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Legado", "Memento", "Deja una zona de curación", "Leaves a healing zone"]
@@ -588,9 +590,9 @@
         ["Defensa Férrea", "Iron Defense", "Restablece las estadísticas reducidas", "Resets lowered stats"]
       ],
       fairy: [
-        ["Beso Dulce", "Sweet Kiss", "+1 Ataque Especial", "+1 Sp. Atk"],
-        ["Campo de Niebla", "Mist", "+1 Defensa Especial", "+1 Sp. Def"],
-        ["Encanto", "Charm", "+1 Defensa", "+1 Defense"],
+        ["Beso Dulce", "Sweet Kiss", "+1 nivel (+50%) al Ataque Especial durante 10 s", "+1 stage (+50%) to Sp. Atk for 10 s"],
+        ["Campo de Niebla", "Mist", "+1 nivel (+50%) a la Defensa Especial durante 10 s", "+1 stage (+50%) to Sp. Def for 10 s"],
+        ["Encanto", "Charm", "+1 nivel (+50%) a la Defensa durante 10 s", "+1 stage (+50%) to Defense for 10 s"],
         ["Luz Lunar", "Moonlight", "Restablece las estadísticas reducidas", "Resets lowered stats"],
         ["Bruma Explosiva", "Misty Explosion", "No te debilita", "You don't faint"]
       ]
@@ -640,7 +642,7 @@
       [158, "Supernova original", "Genesis Supernova", "psychic", "mew", 151, "Mewstal Z", "Mewnium Z",
         ["Psíquico", "Psychic", "Poder 185", "Power 185"]],
       [159, "Novena potencia", "Extreme Evoboost", "normal", "eevee", 133, "Eeveestal Z", "Eevium Z",
-        ["Último Recurso", "Last Resort", "+2 a las 5 estadísticas", "+2 to all 5 stats"]],
+        ["Último Recurso", "Last Resort", "+2 niveles (+100%) a las 5 estadísticas durante 10 s", "+2 stages (+100%) to all 5 stats for 10 s"]],
       [160, "Arrojo intempestivo", "Pulverizing Pancake", "normal", "snorlax", 143, "Snorlastal Z", "Snorlium Z",
         ["Gigaimpacto", "Giga Impact", "Poder 210", "Power 210"]]
     ];

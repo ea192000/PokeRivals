@@ -67,7 +67,7 @@ var u = {
         knockback: u.empuje
       }, r.pos),
       d = o.bajar ?? f;
-    return l && l.dano > 0 && t(d.prob, n(e).siguiente) && i(e, s, d.stat, d.etapas), {
+    return l && l.dano > 0 && t(d.prob, n(e).siguiente) && i(e, s, d.stat, d.etapas, d.segundos), {
       out: l
     }
   }),

@@ -212,7 +212,7 @@ var V = class extends C {
         en: e.pos
       });
       let s = n.bajar;
-      s && e.isAlive && i(s.prob, c(this.ctx).siguiente) && h(this.ctx, e, s.stat, s.etapas)
+      s && e.isAlive && i(s.prob, c(this.ctx).siguiente) && h(this.ctx, e, s.stat, s.etapas, s.segundos)
     }
   },
   H = (e, t, n, r, i) => {

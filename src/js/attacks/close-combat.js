@@ -234,7 +234,7 @@ var W = .055,
     updateDrops() {
       for (let e = this.drops.length - 1; e >= 0; e--) {
         let t = this.drops[e];
-        !t || this.tiempo < t.at || (this.drops.splice(e, 1), this.caster.isAlive && s(this.ctx, this.caster, t.stat, t.etapas))
+        !t || this.tiempo < t.at || (this.drops.splice(e, 1), this.caster.isAlive && s(this.ctx, this.caster, t.stat, t.etapas, t.segundos))
       }
     }
     closeIn(t) {

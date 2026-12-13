@@ -75,7 +75,7 @@ var T = {
     recuperaFallo: T.recuperaFallo,
     alPegar(e, t, r, i, s) {
       let c = r.bajar;
-      s && s.dano > 0 && c && n(c.prob, a(e).siguiente) && o(e, i, c.stat, c.etapas)
+      s && s.dano > 0 && c && n(c.prob, a(e).siguiente) && o(e, i, c.stat, c.etapas, c.segundos)
     },
     animarAviso(e) {
       e.playHold(`Attack`, .12)

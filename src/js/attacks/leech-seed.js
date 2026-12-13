@@ -56,7 +56,8 @@ var N = {
   carga: e.corto,
   duracion: 5,
   cada: 1,
-  fraccionPs: 1 / 16,
+  // 5% of the rival's max HP (it was 1/16 until 12/12/2026; user decision)
+  fraccionPs: .05,
   viaje: .4
 };
 

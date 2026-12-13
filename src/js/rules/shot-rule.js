@@ -42,7 +42,8 @@ import {
   r as w
 } from "/js/effects/poison-sting-shared.js";
 import {
-  n as T
+  n as T,
+  e as PRbajaVel
 } from "/js/effects/slow-down.js";
 import {
   t as E
@@ -179,7 +180,7 @@ var A = {
     loQueTrae(t) {
       let n = this.move,
         r = a(this.ctx).siguiente;
-      e(n.quemar ?? 0, r) && l(this.ctx, t), e(n.paralizar ?? 0, r) && p(this.ctx, t, this.caster), e(n.confundir ?? 0, r) && d(this.ctx, t), e(n.envenenar ?? 0, r) && c(this.ctx, t), this.perfil.frena && T(this.ctx, t, this.perfil.frena.factor, this.perfil.frena.segundos), this.perfil.ciega && (this.perfil.ciegaProb === void 0 || e(this.perfil.ciegaProb, r)) && y(this.ctx, t, this.perfil.ciega), n.bajar && e(n.bajar.prob, r) && s(this.ctx, t, n.bajar.stat, n.bajar.etapas), n.alzarProb && e(n.alzarProb, r) && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(this.caster, { moveId: n.id }, t) && window.__PR_ALZAR?.(this.ctx, this.caster, t, 40), E(this.ctx, this.caster, n)
+      e(n.quemar ?? 0, r) && l(this.ctx, t), e(n.paralizar ?? 0, r) && p(this.ctx, t, this.caster), e(n.confundir ?? 0, r) && d(this.ctx, t), e(n.envenenar ?? 0, r) && c(this.ctx, t), this.perfil.frena && PRbajaVel(this.ctx, t, this.perfil.frena.etapas, this.perfil.frena.segundos), this.perfil.ciega && (this.perfil.ciegaProb === void 0 || e(this.perfil.ciegaProb, r)) && y(this.ctx, t, this.perfil.ciega), n.bajar && e(n.bajar.prob, r) && s(this.ctx, t, n.bajar.stat, n.bajar.etapas, n.bajar.segundos), n.alzarProb && e(n.alzarProb, r) && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(this.caster, { moveId: n.id }, t) && window.__PR_ALZAR?.(this.ctx, this.caster, t, 40), E(this.ctx, this.caster, n)
     }
     get segundosAtrapado() {
       return this.quemadurasQueTrae * (this.perfil.atrapa?.cada ?? 0)

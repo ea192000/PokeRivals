@@ -2,6 +2,7 @@ import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   Br as n,
   Pi as r,
@@ -10,7 +11,8 @@ import {
   Yn as o,
   ja as s,
   uo as c,
-  zi as l
+  zi as l,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as u,
@@ -49,7 +51,7 @@ import {
   n as j
 } from "/js/game/water-puddle.js";
 import {
-  n as M
+  e as M
 } from "/js/effects/slow-down.js";
 var N = {
     carga: r.corto,
@@ -60,9 +62,11 @@ var N = {
     empuje: 22,
     aturdimiento: c.hitStun,
     contacto: `proyectil`,
+    // Official: −1 Speed stage (stats rework 12/12/2026; it was "60% of its speed")
     ralentiza: {
-      factor: .6,
-      segundos: 2
+      etapas: 1,
+      // Stage rebalance (12/12/2026): standard medium duration (it was 2 s)
+      segundos: PRdur.media
     }
   },
   P = N.carga + N.expansion + N.recupera;
@@ -722,7 +726,7 @@ var V = class {
           }, this.origen);
           if (!n || n.bloqueado) continue;
           let {
-            factor: r,
+            etapas: r,
             segundos: i
           } = N.ralentiza;
           M(this.ctx, e, r, i), this.emitirFase(`golpe`, e, e.pos, n.dano)

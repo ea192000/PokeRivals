@@ -51,7 +51,7 @@ import {
   t as k
 } from "/js/effects/scary-face-shared.js";
 import {
-  n as A,
+  e as A,
   t as j
 } from "/js/effects/slow-down.js";
 var M = `
@@ -690,7 +690,7 @@ void main() {
     asustar() {
       let e = Math.min(this.t - k.carga, k.expansion),
         t = E(e, this.radio);
-      for (let e of a(this.ctx, this.caster)) e.isInvulnerable || this.afectados.has(e) || D(this.origen, this.dir, e.pos, e.estado, t) && (A(this.ctx, e, k.factor, k.segundos), this.afectados.add(e), this.emitirFase(`asusta`, {
+      for (let e of a(this.ctx, this.caster)) e.isInvulnerable || this.afectados.has(e) || D(this.origen, this.dir, e.pos, e.estado, t) && (A(this.ctx, e, 2, k.segundos), this.afectados.add(e), this.emitirFase(`asusta`, {
         a: e,
         en: e.pos
       }))
@@ -711,7 +711,7 @@ var U = {
       acercamiento: r
     }) => {
       let i = e.radio ?? 90;
-      return (r < 0 ? O(t, -r, i) : t <= i * .8) && n.stageOf(`velocidad`) > j(k.factor)
+      return (r < 0 ? O(t, -r, i) : t <= i * .8) && n.stageOf(`velocidad`) > -2
     }
   },
   cast: (e, t, n, r) => H(e, t, n, r, t => e.fx.add(new B(e, t))),

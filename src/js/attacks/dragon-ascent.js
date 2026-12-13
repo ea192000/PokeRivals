@@ -56,7 +56,7 @@ var S = [{
       let e = this.tiempo - this.aterrizoEn,
         t = (this.pendientes ?? []).filter(t => e >= t.en);
       this.pendientes = (this.pendientes ?? []).filter(t => e < t.en);
-      for (let e of t) this.caster.isAlive && u(this.ctx, this.caster, e.stat, e.etapas) !== 0 && r(this.ctx, {
+      for (let e of t) this.caster.isAlive && u(this.ctx, this.caster, e.stat, e.etapas, e.segundos) !== 0 && r(this.ctx, {
         tipo: `fase`,
         quien: this.caster,
         movimiento: this.move.id,

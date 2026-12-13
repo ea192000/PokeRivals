@@ -118,7 +118,7 @@ var T = {
     azar: o
   }) => {
     let s = n.bajar;
-    i.dano > 0 && s && r(s.prob, o.siguiente) && a(e, t, s.stat, s.etapas)
+    i.dano > 0 && s && r(s.prob, o.siguiente) && a(e, t, s.stat, s.etapas, s.segundos)
   },
   D = {
     carga: d.carga,

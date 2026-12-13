@@ -54,8 +54,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Irascible",
    "en": "Anger Point",
    "que": {
-    "es": "Si recibes un golpe crítico, tu Ataque sube al máximo.",
-    "en": "If you take a critical hit, your Attack rises to the maximum."
+    "es": "Si recibes un golpe crítico, tu Ataque sube al máximo durante 4 s.",
+    "en": "If you take a critical hit, your Attack rises to the maximum for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales con muchos golpes críticos: un crítico te sube el Ataque al máximo.",
@@ -102,8 +102,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cólera",
    "en": "Berserk",
    "que": {
-    "es": "Cada vez que bajas de la mitad de tu vida, te sube el Ataque Especial.",
-    "en": "Each time you drop below half HP, your Special Attack rises."
+    "es": "Cada vez que bajas de la mitad de tu vida, te sube 1 nivel (+50%) el Ataque Especial durante 8 s.",
+    "en": "Each time you drop below half HP, your Special Attack rises 1 stage (+50%) for 8 s."
    },
    "cuando": {
     "es": "Elígela si atacas con especiales y aguantas bien.",
@@ -138,12 +138,12 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Clorofila",
    "en": "Chlorophyll",
    "que": {
-    "es": "Con sol o en una arena con hierba, te mueves un 50% más rápido.",
-    "en": "In sunlight or in an arena with grass, you move 50% faster."
+    "es": "Con sol o en una arena con hierba, tu Velocidad se duplica.",
+    "en": "In sunlight or in an arena with grass, your Speed is doubled."
    },
    "cuando": {
-    "es": "Elígela si tu equipo pone sol o peleas en una arena con hierba: corres un 50% más.",
-    "en": "Pick it if your team sets sun or you fight in an arena with grass: you run 50% faster."
+    "es": "Elígela si tu equipo pone sol o peleas en una arena con hierba: tu Velocidad se duplica.",
+    "en": "Pick it if your team sets sun or you fight in an arena with grass: your Speed is doubled."
    }
   },
   "clear-body": {
@@ -174,8 +174,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Tenacidad",
    "en": "Competitive",
    "que": {
-    "es": "Si te bajan una estadística, te sube bastante el Ataque Especial.",
-    "en": "If one of your stats is lowered, your Special Attack rises sharply."
+    "es": "Si te bajan una estadística, te sube 2 niveles (+100%) el Ataque Especial durante 4 s.",
+    "en": "If one of your stats is lowered, your Special Attack rises 2 stages (+100%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan estadísticas.",
@@ -258,8 +258,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Competitivo",
    "en": "Defiant",
    "que": {
-    "es": "Si te bajan una estadística, te sube bastante el Ataque.",
-    "en": "If one of your stats is lowered, your Attack rises sharply."
+    "es": "Si te bajan una estadística, te sube 2 niveles (+100%) el Ataque durante 4 s.",
+    "en": "If one of your stats is lowered, your Attack rises 2 stages (+100%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales que te bajan estadísticas.",
@@ -270,8 +270,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Descarga",
    "en": "Download",
    "que": {
-    "es": "Al entrar, te sube el Ataque si la Defensa del rival es más baja, y el Ataque Especial si no.",
-    "en": "On entry, your Attack rises if the rival's Defense is lower, and your Special Attack otherwise."
+    "es": "Al entrar, te sube 1 nivel (+50%) el Ataque durante 10 s si la Defensa del rival es más baja, y el Ataque Especial si no.",
+    "en": "On entry, your Attack rises 1 stage (+50%) for 10 s if the rival's Defense is lower, and your Special Attack otherwise."
    },
    "cuando": {
     "es": "Elígela si llevas movimientos físicos y especiales: al entrar, te sube la estadística que mejor le pega al rival.",
@@ -522,8 +522,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Entusiasmo",
    "en": "Hustle",
    "que": {
-    "es": "Tus movimientos físicos infligen un 50% más de daño, pero su alcance y su radio se reducen a la mitad y pueden fallar (1 de cada 4).",
-    "en": "Your physical moves deal 50% more damage, but their reach and their radius are cut in half and they can miss (1 in 4)."
+    "es": "Tus movimientos físicos infligen un 50% más de daño, pero su alcance y su radio se reducen a la mitad y pueden fallar 1 de cada 4 (25%).",
+    "en": "Your physical moves deal 50% more damage, but their reach and their radius are cut in half and they can miss 1 in 4 (25%)."
    },
    "cuando": {
     "es": "Elígela si peleas cuerpo a cuerpo y puedes acercarte.",
@@ -654,8 +654,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Intimidación",
    "en": "Intimidate",
    "que": {
-    "es": "Al entrar, les bajas el Ataque a los rivales que están peleando.",
-    "en": "On entry, you lower the Attack of the rivals that are fighting."
+    "es": "Al entrar, les bajas 1 nivel (-33%) el Ataque a los rivales que están peleando durante 10 s.",
+    "en": "On entry, you lower the Attack of the rivals that are fighting by 1 stage (-33%) for 10 s."
    },
    "cuando": {
     "es": "Elígela contra rivales que atacan con golpes físicos.",
@@ -678,8 +678,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Justiciero",
    "en": "Justified",
    "que": {
-    "es": "Si te golpea un movimiento de tipo Siniestro, te sube el Ataque.",
-    "en": "If a Dark move hits you, your Attack rises."
+    "es": "Si te golpea un movimiento de tipo Siniestro, te sube 1 nivel (+50%) el Ataque durante 4 s.",
+    "en": "If a Dark move hits you, your Attack rises 1 stage (+50%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales de Siniestro.",
@@ -738,8 +738,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Pararrayos",
    "en": "Lightning Rod",
    "que": {
-    "es": "Los movimientos de tipo Eléctrico no te hacen daño. Al absorber uno, tus movimientos especiales infligen más daño.",
-    "en": "Electric moves deal no damage to you. After absorbing one, your special moves deal more damage."
+    "es": "Los movimientos de tipo Eléctrico no te hacen daño: los absorbes y te sube 1 nivel (+50%) el Ataque Especial durante 4 s.",
+    "en": "Electric moves deal no damage to you: you absorb them and your Special Attack rises 1 stage (+50%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales Eléctricos, sobre todo si atacas con especiales.",
@@ -858,8 +858,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Electromotor",
    "en": "Motor Drive",
    "que": {
-    "es": "Los movimientos de tipo Eléctrico no te hacen daño: los absorbes y te mueves más rápido.",
-    "en": "Electric moves deal no damage to you: you absorb them and move faster."
+    "es": "Los movimientos de tipo Eléctrico no te hacen daño: los absorbes y te sube 1 nivel (+50%) la Velocidad durante 4 s.",
+    "en": "Electric moves deal no damage to you: you absorb them and your Speed rises 1 stage (+50%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales Eléctricos.",
@@ -870,8 +870,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Autoestima",
    "en": "Moxie",
    "que": {
-    "es": "Cada vez que debilitas a un rival, te sube el Ataque.",
-    "en": "Each time you knock out a rival, your Attack rises."
+    "es": "Cada vez que debilitas a un rival, te sube 1 nivel (+50%) el Ataque durante 8 s.",
+    "en": "Each time you knock out a rival, your Attack rises 1 stage (+50%) for 8 s."
    },
    "cuando": {
     "es": "Elígela si puedes ir debilitando rivales.",
@@ -1122,8 +1122,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Pies Rápidos",
    "en": "Quick Feet",
    "que": {
-    "es": "Si tienes un estado negativo, te mueves un 50% más rápido. La parálisis no te frena.",
-    "en": "If you have a negative status, you move 50% faster. Paralysis does not slow you down."
+    "es": "Si tienes un estado negativo, tu Velocidad sube un 50%. La parálisis no te la baja.",
+    "en": "If you have a negative status, your Speed rises 50%. Paralysis does not lower it."
    },
    "cuando": {
     "es": "Elígela si vas a combatir con un estado negativo.",
@@ -1146,8 +1146,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cobardía",
    "en": "Rattled",
    "que": {
-    "es": "Si te golpea un movimiento Siniestro, Fantasma o Bicho, te sube la Velocidad.",
-    "en": "If a Dark, Ghost or Bug move hits you, your Speed rises."
+    "es": "Si te golpea un movimiento Siniestro, Fantasma o Bicho, te sube 1 nivel (+50%) la Velocidad durante 4 s.",
+    "en": "If a Dark, Ghost or Bug move hits you, your Speed rises 1 stage (+50%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales de Siniestro, Fantasma o Bicho.",
@@ -1182,8 +1182,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Rivalidad",
    "en": "Rivalry",
    "que": {
-    "es": "Infliges un 25% más de daño a los rivales que comparten un tipo contigo.",
-    "en": "You deal 25% more damage to rivals that share a type with you."
+    "es": "Infliges un 25% más de daño a los rivales de distinta especie que comparten un tipo contigo.",
+    "en": "You deal 25% more damage to rivals of a different species that share a type with you."
    },
    "cuando": {
     "es": "Elígela contra rivales de tu mismo tipo.",
@@ -1230,8 +1230,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Ímpetu Arena",
    "en": "Sand Rush",
    "que": {
-    "es": "Con tormenta de arena o en una arena con tierra, te mueves un 50% más rápido y la tormenta no te quita vida.",
-    "en": "In a sandstorm or in an arena with dirt, you move 50% faster and the sandstorm does not hurt you."
+    "es": "Con tormenta de arena o en una arena con tierra, tu Velocidad se duplica y la tormenta no te quita vida.",
+    "en": "In a sandstorm or in an arena with dirt, your Speed is doubled and the sandstorm does not hurt you."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone tormenta de arena o peleas en una arena con tierra.",
@@ -1374,8 +1374,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Quitanieves",
    "en": "Slush Rush",
    "que": {
-    "es": "Con nieve o en una arena con hielo, te mueves un 50% más rápido.",
-    "en": "In snow or in an arena with ice, you move 50% faster."
+    "es": "Con nieve o en una arena con hielo, tu Velocidad se duplica.",
+    "en": "In snow or in an arena with ice, your Speed is doubled."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone nieve o peleas en una arena con hielo.",
@@ -1470,8 +1470,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Impasible",
    "en": "Steadfast",
    "que": {
-    "es": "Si te cortan un movimiento, te mueves más rápido.",
-    "en": "If one of your moves is interrupted, you move faster."
+    "es": "Si te cortan un movimiento, te sube 1 nivel (+50%) la Velocidad durante 4 s.",
+    "en": "If one of your moves is interrupted, your Speed rises 1 stage (+50%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales que te interrumpen.",
@@ -1530,8 +1530,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Cola Surf",
    "en": "Surge Surfer",
    "que": {
-    "es": "Con el campo eléctrico o en una arena con electricidad, te mueves un 50% más rápido.",
-    "en": "With the electric field or in an arena with electricity, you move 50% faster."
+    "es": "Con el campo eléctrico o en una arena con electricidad, tu Velocidad se duplica.",
+    "en": "With the electric field or in an arena with electricity, your Speed is doubled."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone el campo eléctrico o peleas en una arena con electricidad.",
@@ -1554,8 +1554,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Nado Rápido",
    "en": "Swift Swim",
    "que": {
-    "es": "Con lluvia o en una arena con agua, te mueves un 50% más rápido.",
-    "en": "In rain or in an arena with water, you move 50% faster."
+    "es": "Con lluvia o en una arena con agua, tu Velocidad se duplica.",
+    "en": "In rain or in an arena with water, your Speed is doubled."
    },
    "cuando": {
     "es": "Elígela si tu equipo pone lluvia o peleas en una arena con agua.",
@@ -1590,8 +1590,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Rizos Rebeldes",
    "en": "Tangling Hair",
    "que": {
-    "es": "Si te golpean con contacto, el rival se mueve más lento.",
-    "en": "If you are hit with contact, the rival moves slower."
+    "es": "Si te golpean con contacto, al rival le baja 1 nivel (-33%) la Velocidad durante 4 s.",
+    "en": "If you are hit with contact, the rival's Speed drops 1 stage (-33%) for 4 s."
    },
    "cuando": {
     "es": "Elígela contra rivales que pelean cuerpo a cuerpo.",
@@ -1686,8 +1686,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Liviano",
    "en": "Unburden",
    "que": {
-    "es": "Al gastar tu consumible o si te lo quitan, te mueves un 50% más rápido hasta salir.",
-    "en": "When you use up your consumable or if it is taken from you, you move 50% faster until you leave."
+    "es": "Al gastar tu consumible o si te lo quitan, tu Velocidad se duplica hasta salir.",
+    "en": "When you use up your consumable or if it is taken from you, your Speed is doubled until you leave."
    },
    "cuando": {
     "es": "Elígela si llevas un consumible que se usa pronto.",
@@ -1758,8 +1758,8 @@ window.__PR_PASIVAS_DATOS = {
    "es": "Armadura Frágil",
    "en": "Weak Armor",
    "que": {
-    "es": "Al recibir un movimiento físico, te sube la Velocidad y te baja la Defensa.",
-    "en": "When a physical move hits you, your Speed rises and your Defense drops."
+    "es": "Al recibir un movimiento físico, te sube 2 niveles (+100%) la Velocidad y te baja 1 nivel (-33%) la Defensa durante 4 s.",
+    "en": "When a physical move hits you, your Speed rises 2 stages (+100%) and your Defense drops 1 stage (-33%) for 4 s."
    },
    "cuando": {
     "es": "Elígela si aguantas un golpe físico y quieres moverte antes.",

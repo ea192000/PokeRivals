@@ -1,3 +1,4 @@
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   $a as e,
   Oa as t,
@@ -8,7 +9,8 @@ import {
   Xi as o,
   eo as s,
   uo as c,
-  zi as l
+  zi as l,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as u,
@@ -23,7 +25,7 @@ import {
   f as _
 } from "/js/game/textures.js";
 import {
-  n as v
+  e as v
 } from "/js/effects/slow-down.js";
 import {
   i as y,
@@ -40,8 +42,10 @@ var w = {
     alturaArco: 22,
     alturaPorDistancia: .14,
     empuje: 4,
-    factor: .6,
-    segundos: 2,
+    // Electroweb, official: −1 Speed stage (stats rework 12/12/2026; it was "60% of its speed")
+    etapas: 1,
+    // Stage rebalance (12/12/2026): standard medium duration (it was 2 s)
+    segundos: PRdur.media,
     apaga: .5
   },
   T = `picado`;
@@ -290,7 +294,7 @@ var q = class {
           contacto: T,
           knockback: w.empuje
         }, this.target);
-        !t || t.bloqueado || j(e.tipos) || (v(this.ctx, e, w.factor, w.segundos), this.atrapados.push({
+        !t || t.bloqueado || j(e.tipos) || (v(this.ctx, e, w.etapas, w.segundos), this.atrapados.push({
           r: e,
           hasta: this.t + w.segundos
         }))

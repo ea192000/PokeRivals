@@ -5,6 +5,8 @@
 // (x1.5 with a single move) and Quick Powder (Ditto). Left out on purpose: Trick Room, dash momentum, terrain
 // and the Dynamax slow-down, which only change how fast Pokémon move.
 function velDe(a) {
+  // Stats rework (12/12/2026): the current Speed stat, the same one that gives the movement (server/logic/stats-calc.js)
+  if (a && window.__PR_STATS) return window.__PR_STATS.stat(a, `velocidad`);
   let base = Math.max(1, a?.combatStats?.velocidad ?? a?.stats?.velocidad ?? 50);
   if (!a) return base;
   let pasivas = window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(a) ?? 1,

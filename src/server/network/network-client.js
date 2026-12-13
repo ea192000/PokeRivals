@@ -117,13 +117,16 @@
       .then(function () { clearTimeout(reloj); return true; }, function () { clearTimeout(reloj); return false; });
   }
 
-  // alCambiar(bool) with the answer; the last known answer is also in hay()
+  // alCambiar(bool) with the answer; the last known answer is also in hay().
+  // The relay is probed only once per page load (the answer is reused); reload the page after starting it.
+  var sondeo = null;
   function disponible(alCambiar) {
     if (window.__PR_RELE) { hayRele = true; alCambiar(true); return; }
     if (!paginaLocal()) { hayRele = false; alCambiar(false); return; }
-    Promise.all(puertos().map(sondear)).then(function (r) {
-      hayRele = r.some(Boolean);
-      alCambiar(hayRele);
+    if (!sondeo) sondeo = Promise.all(puertos().map(sondear)).then(function (r) { return r.some(Boolean); });
+    sondeo.then(function (ok) {
+      hayRele = ok;
+      alCambiar(ok);
     });
   }
 

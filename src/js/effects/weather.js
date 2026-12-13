@@ -430,6 +430,8 @@ function estadoParaGolpe(a) {
 
 // Trick Room: inverts movement speed within the game's real range
 // (spd' = maxSpd + minSpd − spd). This way the fastest becomes the slowest and vice versa.
+// Since the stats rework (12/12/2026) the getter speed no longer uses this: server/logic/stats-calc.js inverts the
+// movement computed from the current Speed stat (max × min / v). Kept only as a fallback.
 export function factorVelocidad(actor) {
   if (!hay("raro") || !actor || !actor.stats) return 1;
   var v = velMov(actor.stats.velocidad);
@@ -1861,6 +1863,8 @@ function contar(mons, filtro) {
 }
 
 function velDe(mon) {
+  // Fighters: the current Speed stat (stats rework 12/12/2026). Team data without stages: the base.
+  if (mon && mon.stageOf && window.__PR_STATS) return window.__PR_STATS.stat(mon, "velocidad");
   return mon && mon.stats && mon.stats.velocidad > 0 ? mon.stats.velocidad : 0;
 }
 

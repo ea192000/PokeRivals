@@ -2595,18 +2595,21 @@ var Na = {
 };
 
 function Pa(e, t, n, r) {
-  let i = Se({
+  // Stats rework (12/12/2026): the same computed stats as the real hit
+  let PS = window.__PR_STATS,
+    i = Se({
+    calc: !!PS,
     poder: n.poder,
     clase: n.clase,
     tipoAtaque: n.tipo,
     atacante: {
-      stats: e.combatStats,
+      stats: PS ? PS.todas(e) : e.combatStats,
       tipos: e.tipos,
       quemado: e.isBurned,
       nivel: e.nivel
     },
     defensor: {
-      stats: t.combatStats,
+      stats: PS ? PS.todas(t) : t.combatStats,
       tipos: t.tipos,
       nivel: t.nivel
     },
@@ -4411,23 +4414,27 @@ var ls = class {
       } else if (t.__poderPendiente) {
         t.__poderPendiente = !1, t.bayaGastada || Jt(this.reglas, e, t)
       } else {
+        // Stage rebalance (12/12/2026, user): every terrain seed raises Defense AND Special Defense
+        // (it was Defense for Electric/Grassy and Special Defense for Misty/Psychic)
         let S = [
-          [`semillaElectro`, `electrico`, `defensa`],
-          [`semillaHierba`, `templado`, `defensa`],
-          [`semillaNiebla`, `niebla`, `defensaEspecial`],
-          [`semillaPsique`, `psiquico`, `defensaEspecial`]
+          [`semillaElectro`, `electrico`],
+          [`semillaHierba`, `templado`],
+          [`semillaNiebla`, `niebla`],
+          [`semillaPsique`, `psiquico`]
         ], se = ht.semilla;
-        for (let [k, terreno, stat] of S) {
+        for (let [k, terreno] of S) {
           if (!t.bayaSinGastar(k) || !window.__PR_CLIMA?.hay?.(terreno)) continue;
           // Seeds keep direct changeStat so Misty Terrain does not block Misty Seed
           Jt(this.reglas, e, t);
-          let n = e.changeStat(stat, se.etapas, se.segundos);
-          n !== 0 && (tras ? tras(this.reglas, e, stat, n, se.segundos) : O(this.reglas, {
-            tipo: `etapa`,
-            a: e,
-            stat,
-            cambio: n
-          }));
+          for (let stat of [`defensa`, `defensaEspecial`]) {
+            let n = e.changeStat(stat, se.etapas, se.segundos);
+            n !== 0 && (tras ? tras(this.reglas, e, stat, n, se.segundos) : O(this.reglas, {
+              tipo: `etapa`,
+              a: e,
+              stat,
+              cambio: n
+            }))
+          }
           break
         }
       }
@@ -6750,7 +6757,8 @@ var Ic = class {
       this.t += e;
       let t = this.target.stageOf(this.stat);
       if (!this.target.isAlive || t >= 0) return !0;
-      let n = Math.min(Mc, -t);
+      // One arrow per 2 stages (−1/−2: 1, −3/−4: 2, −5/−6: 3), stats rework 12/12/2026
+      let n = Math.min(Mc, Math.ceil(-t / 2));
       n !== this.drawn && this.redraw(n);
       let r = this.target.barScreenAnchor;
       this.g.visible = r.visible;

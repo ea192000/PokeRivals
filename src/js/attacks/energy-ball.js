@@ -358,7 +358,7 @@ var R = {
           knockback: I.empuje,
           stun: I.aturdimiento
         }, this.pos);
-        r && r.dano > 0 && t && i(t.prob, p(this.ctx).siguiente) && h(this.ctx, n, t.stat, t.etapas)
+        r && r.dano > 0 && t && i(t.prob, p(this.ctx).siguiente) && h(this.ctx, n, t.stat, t.etapas, t.segundos)
       }
       this.emitirFase(`estalla`, e ?? void 0)
     }

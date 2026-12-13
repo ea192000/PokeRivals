@@ -221,7 +221,7 @@ var K = {
               a: n
             }), e) {
             let e = this.move.bajar;
-            this.danoTotal > 0 && e && r(e.prob, p(this.ctx).siguiente) && h(this.ctx, n, e.stat, e.etapas), this.pop()
+            this.danoTotal > 0 && e && r(e.prob, p(this.ctx).siguiente) && h(this.ctx, n, e.stat, e.etapas, e.segundos), this.pop()
           }
         }
     }

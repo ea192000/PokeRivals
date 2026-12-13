@@ -1,3 +1,4 @@
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   $a as e,
   Oa as t,
@@ -8,7 +9,8 @@ import {
   ja as o,
   qn as s,
   uo as c,
-  zi as l
+  zi as l,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as u,
@@ -53,7 +55,7 @@ import {
   r as N
 } from "/js/effects/rock-mesh.js";
 import {
-  n as P
+  e as P
 } from "/js/effects/slow-down.js";
 import {
   t as F
@@ -73,9 +75,11 @@ var L = {
   empuje: 18,
   aturdimiento: c.hitStun,
   contacto: `proyectil`,
+  // Official: −1 Speed stage (stats rework 12/12/2026; it was "70% of its speed")
   ralentiza: {
-    factor: .7,
-    segundos: 2.5
+    etapas: 1,
+    // Stage rebalance (12/12/2026): standard medium duration (it was 2.5 s)
+    segundos: PRdur.media
   },
   escombros: 1.2
 };
@@ -175,11 +179,11 @@ var U = class {
       }
     }
     frenarEscombros() {
-      for (let e of u(this.ctx, this.caster)) this.frenados.has(e) || e.isInvulnerable || !B(this.centro, this.radio, e.pos, e.estado, this.t) || this.frenar(e)
+      // Stats rework (12/12/2026, decision F): the debris no longer slows; the hit already lowers 1 Speed stage
     }
     frenar(e) {
       let {
-        factor: t,
+        etapas: t,
         segundos: n
       } = L.ralentiza;
       this.frenados.add(e), P(this.ctx, e, t, n), this.avisar(`frenado`, {

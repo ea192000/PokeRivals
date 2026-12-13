@@ -135,7 +135,7 @@ var C = 1.25,
           lanza: this.launch ? `levanta` : void 0
         }, this.caster.pos),
         o = this.move.bajar;
-      i && i.dano > 0 && o && n(o.prob, s(this.ctx).siguiente) && c(this.ctx, e, o.stat, o.etapas), this.emitirFase(`azote`, e, i?.dano ?? 0)
+      i && i.dano > 0 && o && n(o.prob, s(this.ctx).siguiente) && c(this.ctx, e, o.stat, o.etapas, o.segundos), this.emitirFase(`azote`, e, i?.dano ?? 0)
     }
     updateFling(t) {
       this.sinceEnd += t;

@@ -35,7 +35,7 @@ var E = {
       azar: a
     }) => {
       let o = r.bajar;
-      i.dano > 0 && o && n(o.prob, a.siguiente) && u(e, t, o.stat, o.etapas)
+      i.dano > 0 && o && n(o.prob, a.siguiente) && u(e, t, o.stat, o.etapas, o.segundos)
     }
   },
   D = {

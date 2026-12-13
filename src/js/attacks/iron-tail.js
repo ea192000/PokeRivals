@@ -1,4 +1,11 @@
 import {
+  Ta as PRprob
+} from "/js/rules/regions.js";
+import {
+  Gt as PRazar,
+  S as PRetapa
+} from "/js/game/curves.js";
+import {
   Oa as e,
   Pi as t,
   Qo as n,
@@ -30,6 +37,16 @@ import {
 import {
   t as _
 } from "/js/game/pixels.js";
+// Official secondary effect (stats rework, 12/12/2026): the move's "bajar" chance when the hit deals damage.
+// Sheer Force / Shield Dust skip it, as in the other moves.
+function PRbajaAlPegar(ctx, caster, rival, golpe, move) {
+  let b = move?.bajar;
+  golpe && golpe.dano > 0 && b && rival?.isAlive && !window.__PR_PASIVAS_COMBATE?.sinEfectoExtra?.(caster, {
+    moveId: move.id
+  }, rival) && PRprob(b.prob, PRazar(ctx).siguiente) && PRetapa(ctx, rival, b.stat, b.etapas, b.segundos);
+  return golpe
+}
+
 var v = {
   charge: t.corto,
   swing: .3,
@@ -105,14 +122,14 @@ var b = class {
             z: (o.z - this.caster.z) / (a || 1)
           },
           c = s.x * this.dir.x + s.z * this.dir.z;
-        a > r && c < e.cos(v.arco / 2) || u(this.ctx, this.caster, o, {
+        a > r && c < e.cos(v.arco / 2) || PRbajaAlPegar(this.ctx, this.caster, o, u(this.ctx, this.caster, o, {
           moveId: this.move.id,
           poder: this.move.poder,
           clase: this.move.clase,
           tipo: this.move.tipo,
           contacto: `melee`,
           knockback: v.empuje
-        }, this.caster.pos) && (this.golpeados.push(o), this.emitirFase(`golpe`, o))
+        }, this.caster.pos), this.move) && (this.golpeados.push(o), this.emitirFase(`golpe`, o))
       }
       this.golpeados.length === 0 && this.emitirFase(`aire`)
     }

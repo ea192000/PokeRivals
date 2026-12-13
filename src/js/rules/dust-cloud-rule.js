@@ -1,7 +1,9 @@
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   Sa as e,
   xa as t,
-  zi as n
+  zi as n,
+  ea as PRdur
 } from "/js/rules/regions.js";
 import {
   $ as r,
@@ -39,7 +41,8 @@ var m = {
   activa: 3.5,
   apaga: 1,
   etapas: -2,
-  segundos: 10
+  // Cotton Spore: standard high stage duration (same 10 s as before)
+  segundos: PRdur.alta
 };
 
 function h(e) {

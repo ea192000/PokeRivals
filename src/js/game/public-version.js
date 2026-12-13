@@ -15,7 +15,7 @@ var r, i = () => r ??= {
   "arena/foreground.png": `c1d75572`,
   "css/startup.css": `84c311d4`,
   "js/startup.js": `c53d8fee`,
-  "catalog.json": `c362fad5`,
+  "catalog.json": `eab33791`,
   "trainers/agatha.json": `67aa6fd5`,
   "trainers/agatha.png": `778a842a`,
   "trainers/azul.json": `e6922570`,

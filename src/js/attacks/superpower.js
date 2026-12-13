@@ -1206,7 +1206,7 @@ var X = {
     updateDrops() {
       for (let e = this.drops.length - 1; e >= 0; e--) {
         let t = this.drops[e];
-        !t || this.tiempo < t.at || (this.drops.splice(e, 1), d(this.ctx, this.caster, t.stat, t.etapas) !== 0 && this.emitirFase(`baja`))
+        !t || this.tiempo < t.at || (this.drops.splice(e, 1), d(this.ctx, this.caster, t.stat, t.etapas, t.segundos) !== 0 && this.emitirFase(`baja`))
       }
     }
     steer(e) {

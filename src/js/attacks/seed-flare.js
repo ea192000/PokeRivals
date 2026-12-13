@@ -388,7 +388,7 @@ var I = {
           knockback: k.empuje,
           stun: k.aturdimiento
         }, this.centro);
-        r && (this.golpeados.push(t), this.fuerte ||= r.efectividad > 1, r.dano > 0 && e && n(e.prob, o(this.ctx).siguiente) && m(this.ctx, t, e.stat, e.etapas) !== 0 && this.emitirFase(`baja`, {
+        r && (this.golpeados.push(t), this.fuerte ||= r.efectividad > 1, r.dano > 0 && e && n(e.prob, o(this.ctx).siguiente) && m(this.ctx, t, e.stat, e.etapas, e.segundos) !== 0 && this.emitirFase(`baja`, {
           a: t,
           en: t.pos
         }))

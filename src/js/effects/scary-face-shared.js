@@ -1,7 +1,9 @@
+// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
 import {
   Br as e,
   Pi as t,
-  Ui as n
+  Ui as n,
+  ea as PRdur
 } from "/js/rules/regions.js";
 var r = {
     carga: t.corto,
@@ -10,7 +12,8 @@ var r = {
     recupera: .22,
     arco: Math.PI * .61,
     factor: .5,
-    segundos: 2.5,
+    // Stage rebalance (12/12/2026): standard high duration (it was 2.5 s)
+    segundos: PRdur.alta,
     contacto: `proyectil`
   },
   i = r.carga + r.expansion + r.recupera;

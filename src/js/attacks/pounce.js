@@ -128,7 +128,7 @@ var U = class extends P {
           dano: t.dano
         });
         let n = this.move.bajar;
-        t.dano > 0 && n && a(n.prob, d(this.ctx).siguiente) && x(this.ctx, e, n.stat, n.etapas)
+        t.dano > 0 && n && a(n.prob, d(this.ctx).siguiente) && x(this.ctx, e, n.stat, n.etapas, n.segundos)
       }
     }
   },

@@ -65,7 +65,7 @@ var p = class {
     if (!this.target.isAlive || t.length === 0) return this.fadeGhosts(e);
     let n = t.reduce((e, t) => this.target.stageOf(t) > this.target.stageOf(e) ? t : e),
       r = this.target.estado === `subsuelo`;
-    return this.drawPool(n, r), this.drawChevrons(Math.min(l, this.target.stageOf(n))), r || this.emitMotes(e, t), this.trail.update(e, !r && this.target.stageOf(`velocidad`) > 0), !1
+    return this.drawPool(n, r), this.drawChevrons(Math.min(l, Math.ceil(this.target.stageOf(n) / 2))), r || this.emitMotes(e, t), this.trail.update(e, !r && this.target.stageOf(`velocidad`) > 0), !1
   }
   destroy() {
     d.delete(this.target), this.pool.destroy(), this.chevrons.destroy(), this.trail.destroy()

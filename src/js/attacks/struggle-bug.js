@@ -291,7 +291,7 @@ void main() {${D}
           dano: n.dano
         });
         let i = this.move.bajar;
-        n.dano > 0 && i && r(i.prob, s(this.ctx).siguiente) && p(this.ctx, t, i.stat, i.etapas)
+        n.dano > 0 && i && r(i.prob, s(this.ctx).siguiente) && p(this.ctx, t, i.stat, i.etapas, i.segundos)
       }
     }
   };

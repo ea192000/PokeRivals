@@ -1218,7 +1218,8 @@ var R = {
   },
   Mn = {
     segundos: 8,
-    subidas: 2
+    // Official: +1 Attack per hit received, up to +6 (it was +2 until the stats rework, 12/12/2026)
+    subidas: 6
   },
   z = {
     ventana: 3,
@@ -2055,7 +2056,12 @@ var Yn = {
     get speed() {
       let e = this.isParalyzed ? b.factorVelocidad : 1,
         t = this.momentum.factorDeVelocidad(),
-        n = Ae(this.mapa, this);
+        n = Ae(this.mapa, this),
+        PS = window.__PR_STATS;
+      // Stats rework (12/12/2026): movement from the current Speed stat (level, stages, abilities, items, paralysis)
+      // with Trick Room; then the game's own movement layer: action speedFactor, momentum, water, Dynamax
+      // (passives factorVelocidad) and the strongest slow-down of a move.
+      if (PS) return PS.movimiento(this) * this.speedFactor * t * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * PS.factorFrenada(this);
       return me(this.stats.velocidad) * De(this.stageOf(`velocidad`)) * this.speedFactor * e * t * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * (window.__PR_CLIMA?.factorVelocidad?.(this) ?? 1) * (this.objetos?.lleva(`panuelo`) && this.moves?.length === 1 ? Y.eleccion : 1) * (prExclusivoSinTransformar(this, `polvoVeloz`) ? Y.polvoVeloz : 1)
     }
     get isResting() {
@@ -2771,7 +2777,8 @@ var Y = {
     lichi: {
       umbral: .25,
       etapas: 1,
-      segundos: 8
+      // Standard medium stage duration (stage rebalance 12/12/2026)
+      segundos: _.media
     },
     aranja: {
       umbral: .5,
@@ -2780,19 +2787,22 @@ var Y = {
     gonlan: {
       umbral: .25,
       etapas: 1,
-      segundos: 8
+      // Standard medium stage duration (stage rebalance 12/12/2026)
+      segundos: _.media
     },
     aslac: {
       umbral: .25,
       etapas: 1,
-      segundos: 8
+      // Standard medium stage duration (stage rebalance 12/12/2026)
+      segundos: _.media
     },
     resiste: .5,
     gema: 1.5,
     gemaMedida: 1.5,
     semilla: {
       etapas: 1,
-      segundos: 8
+      // Standard medium stage duration (stage rebalance 12/12/2026)
+      segundos: _.media
     },
     mineral: 1.5,
     cinta: 1.1,
@@ -2812,16 +2822,19 @@ var Y = {
     cascabel: .15,
     seguro: {
       etapas: 2,
-      segundos: 10
+      // Stage rebalance (12/12/2026): standard medium duration (it was 10 s)
+      segundos: _.media
     },
     seguroFallo: {
       etapas: 2,
-      segundos: 10
+      // Stage rebalance (12/12/2026): standard medium duration (it was 10 s)
+      segundos: _.media
     },
     eleccion: 1.5,
     jaboca: .1,
     exclusivo: 2,
-    polvoVeloz: 1.75,
+    // Quick Powder: Speed ×2 on the stat (official; it was 1.75 while it multiplied the final movement)
+    polvoVeloz: 2,
     punoSuerte: .5
   },
   ti = class {
@@ -2909,6 +2922,31 @@ function prEleccionPerdida(e, cosa) {
 if (typeof window < `u`) window.__PR_ELECCION_PERDIDA = prEleccionPerdida;
 if (typeof window < `u`) window.__PR_POLVO_VELOZ = e => prExclusivoSinTransformar(e, `polvoVeloz`) ? Y.polvoVeloz : 1;
 
+// Held items that change a STAT, as in the originals (server/logic/stats-calc.js). Magic Room turns them off.
+function prMultStatObjeto(e, k) {
+  let n = e?.objetos;
+  if (!n || prIgnoraObjetos()) return 1;
+  let PX = n.equipable?.efecto,
+    f = 1,
+    uno = e.moves?.length === 1;
+  // Exclusives, only on their species: Thick Club (Attack ×2), Light Ball (Attack and Sp. Atk ×2)
+  if (PX?.especies && PX.especies.includes(e.data?.dex)) {
+    PX.k === `hueso` && k === `ataque` && (f *= Y.exclusivo);
+    PX.k === `bolaLuminosa` && (k === `ataque` || k === `ataqueEspecial`) && (f *= Y.exclusivo)
+  }
+  // Choice items: ×1.5 only with a single attack (the game's own condition)
+  PX?.k === `cintaEleccion` && k === `ataque` && uno && (f *= Y.eleccion);
+  PX?.k === `gafasEleccion` && k === `ataqueEspecial` && uno && (f *= Y.eleccion);
+  k === `velocidad` && n.lleva(`panuelo`) && uno && (f *= Y.eleccion);
+  // Untransformed Ditto: Quick Powder (Speed ×2) and Metal Powder (Defense ×2)
+  k === `velocidad` && prExclusivoSinTransformar(e, `polvoVeloz`) && (f *= Y.polvoVeloz);
+  k === `defensa` && prExclusivoSinTransformar(e, `polvoMetal`) && (f *= Y.exclusivo);
+  // Eviolite: Defense and Sp. Def, scaled by the evolutions left (the game's own scaling)
+  (k === `defensa` || k === `defensaEspecial`) && n.lleva(`mineral`) && n.puedeEvolucionar && (f *= 1 + (Y.mineral - 1) * n.puedeEvolucionar);
+  return f
+}
+if (typeof window < `u`) window.__PR_STAT_OBJETO = prMultStatObjeto;
+
 function ni(e, t, n) {
   let r = t ? new ti(t, n) : null;
   e.objetos = r && !r.vacio ? r : null;
@@ -2928,11 +2966,8 @@ function ii(ctx, e, t) {
     f = 1,
     PX = n.equipable?.efecto;
   if (PX) {
-    // Exclusives: only on their species (Thick Club, Light Ball)
-    if (PX.especies) f = PX.especies.includes(e.data?.dex) && (PX.k === `hueso` && t.clase === `fisico` || PX.k === `bolaLuminosa` && (t.clase === `fisico` || t.clase === `especial`)) ? r.exclusivo : 1;
-    // Choice: the bonus only with a single attack
-    else if (PX.k === `cintaEleccion`) f = t.clase === `fisico` && e.moves?.length === 1 ? r.eleccion : 1;
-    else if (PX.k === `gafasEleccion`) f = t.clase === `especial` && e.moves?.length === 1 ? r.eleccion : 1;
+    // Exclusives (Thick Club, Light Ball) and Choice Band / Specs change the stat: prMultStatObjeto (12/12/2026)
+    if (PX.especies || PX.k === `cintaEleccion` || PX.k === `gafasEleccion`) f = 1;
     else if (n.lleva(`cintaFuerte`)) f = t.clase === `fisico` ? r.cinta : 1;
     else if (n.lleva(`gafas`)) f = t.clase === `especial` ? r.cinta : 1;
     else if (n.lleva(`vidasfera`)) f = r.vidasfera.factor;
@@ -3271,7 +3306,7 @@ function Ti(e, t, n, r, i = t.pos) {
     // Passives that absorb the attack (Dry Skin): it does not hit and, if it heals, pasivas-combate.js shows it
     // May bring a boost for the absorber (Lightning Rod, Motor Drive): { stat, etapas }
     let PRab;
-    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && (PRab = window.__PR_PASIVAS_COMBATE?.absorbe?.(e, n, r, t))) return PRab.stat && Ji(e, n, PRab.stat, PRab.etapas), V(e, {
+    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && (PRab = window.__PR_PASIVAS_COMBATE?.absorbe?.(e, n, r, t))) return PRab.stat && Ji(e, n, PRab.stat, PRab.etapas, PRab.segundos), V(e, {
       tipo: `inmune`,
       a: n
     }), {
@@ -3395,21 +3430,25 @@ function Di(e, t, n, r, i) {
     }
   }
   let s = Oi(e, t, n, r),
-    PRdef = statsClima(e, n, ai(n, window.__PR_PASIVAS_COMBATE?.statsDe?.(n, t) ?? n.combatStats));
+    PRst = prStatsGolpe(e, t, n, r, s > 1),
+    PRdef = PRst ? PRst.d : statsClima(e, n, ai(n, window.__PR_PASIVAS_COMBATE?.statsDe?.(n, t) ?? n.combatStats));
   // Psystrike and Psyshock: special, but against the rival's physical Defense
   DEFENSA_FISICA.has(r.moveId) && (PRdef = {
     ...PRdef,
     defensaEspecial: PRdef.defensa
   });
   let c = re({
+      // Stats already computed (level, stages, modifiers): pr does not apply the level formula again
+      calc: !!PRst,
       poder: r.poder,
       clase: r.clase,
       tipoAtaque: r.tipo,
       atacante: {
         // Unaware: ignores the other's boosts and drops
-        stats: window.__PR_PASIVAS_COMBATE?.statsDe?.(t, n) ?? t.combatStats,
+        stats: PRst ? PRst.a : window.__PR_PASIVAS_COMBATE?.statsDe?.(t, n) ?? t.combatStats,
         tipos: t.tipos,
-        quemado: t.isBurned,
+        // Guts: the burn does not halve its damage
+        quemado: t.isBurned && !(PRst && window.__PR_PASIVAS_COMBATE?.anulaQuemadura?.(t)),
         nivel: t.nivel
       },
       defensor: {
@@ -3428,6 +3467,38 @@ function Di(e, t, n, r, i) {
     r: l === 1 ? c : {
       ...c,
       dano: c.dano * l
+    }
+  }
+}
+
+// Stats used by one hit (stats rework, 12/12/2026), as in the originals: Unaware ignores the other's stages; a critical
+// hit ignores the attacker's drops and the defender's boosts; Wonder Room swaps Defense and Sp. Def values (not their
+// stages); hit-dependent ability modifiers (Blaze, Thick Fat, Fur Coat…) multiply the stat for this hit.
+function prStatsGolpe(e, t, n, r, crit) {
+  let S = window.__PR_STATS,
+    PC = window.__PR_PASIVAS_COMBATE;
+  if (!S) return null;
+  let opA = {
+      sinEtapas: !!PC?.ignoraEtapas?.(t, n),
+      sinBajadas: crit
+    },
+    opD = {
+      sinEtapas: !!PC?.ignoraEtapas?.(n, t),
+      sinSubidas: crit
+    },
+    g = PC?.multStatGolpe?.(e, r, t, n) ?? {
+      a: 1,
+      d: 1
+    },
+    d = S.defensas(n, opD, !!window.__PR_CLIMA?.hay?.(`extrana`, e));
+  return {
+    a: {
+      ataque: Math.max(1, Math.floor(S.stat(t, `ataque`, opA) * g.a)),
+      ataqueEspecial: Math.max(1, Math.floor(S.stat(t, `ataqueEspecial`, opA) * g.a))
+    },
+    d: {
+      defensa: Math.max(1, Math.floor(d.defensa * g.d)),
+      defensaEspecial: Math.max(1, Math.floor(d.defensaEspecial * g.d))
     }
   }
 }
@@ -3521,7 +3592,7 @@ function ji(e, t, n, r, i, a) {
   }), c.barrera && o > 0 && c.barrera.alAbsorber?.(a), o > 0 && n.menores.marcarGolpe(), o > 0 && n.isAsleep && ze(1, o) === 0 && n.wake() && V(e, {
     tipo: `desperto`,
     a: n
-  }), o > 0 && n.isAlive && n.menores.subirPorFuria() && Ji(e, n, `ataque`, 1)
+  }), o > 0 && n.isAlive && n.menores.subirPorFuria() && Ji(e, n, `ataque`, 1, _.baja, 6)
 }
 
 function Mi(e, t, n, r) {
@@ -3835,6 +3906,8 @@ function prTrasEtapa(e, t, n, a, i) {
   }), a
 }
 
+// Stage change: i = seconds. Every move rule may carry `segundos` (one of the standard z.alta / z.media / z.baja of
+// regions.js) and its handler passes it here; when it is missing, changeStat uses the standard default.
 function Ji(e, t, n, r, i, o) {
   if (!t.isAlive || K(t) || window.__PR_PASIVAS_COMBATE?.bloqueaCambioStat?.(e, t, n, r) || r < 0 && window.__PR_PASIVAS_COMBATE?.bloqueaBajada?.(e, t, n)) return 0;
   return prTrasEtapa(e, t, n, t.changeStat(n, r, i, o), i)

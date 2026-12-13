@@ -1,4 +1,4 @@
-import { prMemento as reglas } from "/js/rules/regions.js";
+import { prMemento as reglas, ea as PRdur } from "/js/rules/regions.js";
 import { $ as rivales, gt as reglasDe, ht as nuevoId, S as cambiarEtapa, yt as emitir } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
 import { u as indicadorPropio } from "/js/game/indicator-shapes.js";
@@ -40,7 +40,7 @@ class Legado {
     for (let e of rivales(this.ctx, c)) {
       if (!e.isAlive || e.isRetired) continue;
       e.__golpeador = c;
-      for (let stat of [`ataque`, `ataqueEspecial`]) cambiarEtapa(this.ctx, e, stat, BAJA);
+      for (let stat of [`ataque`, `ataqueEspecial`]) cambiarEtapa(this.ctx, e, stat, BAJA, PRdur.alta);
       e.__golpeador = null;
     }
     this.onda();

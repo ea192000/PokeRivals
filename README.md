@@ -338,7 +338,7 @@ pokerivals/
 │   ├── css/             Styles of the game modules
 │   ├── server/          Local game server logic, screens and their styles
 │   │   ├── data/        Game data (moves, trainers, events, missions...)
-│   │   ├── logic/       Local server, passives, Dynamax, music, rules...
+│   │   ├── logic/       Local server, passives, stats, Dynamax, music, rules...
 │   │   ├── network/     Network client and multiplayer
 │   │   └── screens/     Screens and their styles
 │   ├── sprites/         Pokémon sprites and data
