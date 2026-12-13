@@ -637,7 +637,7 @@ void main() {
             hechas: 0,
             suelto: !1
           };
-        this.atrapados.push(t), w(this.ctx, e, k.frena, t.quemaduras * k.cada), this.emitirFase(`atrapa`, {
+        this.atrapados.push(t), w(this.ctx, e, k.frena, t.quemaduras * k.cada, `atrapado`), this.emitirFase(`atrapa`, {
           a: e,
           en: e.pos
         })

@@ -796,7 +796,18 @@ var T = d({
       paralisis: `PAR`,
       sueno: `DOR`,
       congelado: `HEL`,
-      confusion: `CNF`
+      confusion: `CNF`,
+      // Other timed effects (effect-icons.js, user decision 13/12/2026)
+      atadura: `ATA`,
+      aturdido: `ATD`,
+      ceguera: `CEG`,
+      bloqueo: `MOF`,
+      enamorado: `ENM`,
+      lento: `LEN`,
+      furia: `ENF`,
+      foco: `FOC`,
+      revelado: `REV`,
+      invisible: `INV`
     },
     etapas: {
       ataque: `ATQ`,
@@ -912,7 +923,18 @@ var T = d({
       paralisis: `PAR`,
       sueno: `SLP`,
       congelado: `FRZ`,
-      confusion: `CNF`
+      confusion: `CNF`,
+      // Other timed effects (effect-icons.js, user decision 13/12/2026)
+      atadura: `ROT`,
+      aturdido: `STN`,
+      ceguera: `BLN`,
+      bloqueo: `TNT`,
+      enamorado: `ILV`,
+      lento: `SLW`,
+      furia: `RAG`,
+      foco: `FOC`,
+      revelado: `REV`,
+      invisible: `INV`
     },
     etapas: {
       ataque: `ATK`,
@@ -1725,6 +1747,36 @@ var Pt = {
     },
     get confusion() {
       return T().estados.confusion
+    },
+    get atadura() {
+      return T().estados.atadura
+    },
+    get aturdido() {
+      return T().estados.aturdido
+    },
+    get ceguera() {
+      return T().estados.ceguera
+    },
+    get bloqueo() {
+      return T().estados.bloqueo
+    },
+    get enamorado() {
+      return T().estados.enamorado
+    },
+    get lento() {
+      return T().estados.lento
+    },
+    get furia() {
+      return T().estados.furia
+    },
+    get foco() {
+      return T().estados.foco
+    },
+    get revelado() {
+      return T().estados.revelado
+    },
+    get invisible() {
+      return T().estados.invisible
     }
   },
   Ft = [`...XXX...`, `..XXXXX..`, `.XXXXXXX.`, `.X..X..X.`, `.X..X..X.`, `.XXXXXXX.`, `..XXXXX..`, `..X.X.X..`, `.........`],
@@ -1737,7 +1789,17 @@ var Pt = {
     paralisis: [`....XXX..`, `...XXX...`, `..XXX....`, `.XXXXXXX.`, `....XXX..`, `...XXX...`, `..XXX....`, `.XX......`, `X........`],
     sueno: [`XXXXX....`, `...X.....`, `..X......`, `.X.......`, `XXXXXXXX.`, `.....XXXX`, `......X..`, `.....X...`, `....XXXX.`],
     congelado: [`....X....`, `.X..X..X.`, `..X.X.X..`, `...XXX...`, `XXXXXXXXX`, `...XXX...`, `..X.X.X..`, `.X..X..X.`, `....X....`],
-    confusion: [`..XXXXX..`, `.X.....X.`, `X..XXX..X`, `X.X...X.X`, `X.X.X.X.X`, `X.X..XX.X`, `X..X....X`, `.X..XXXX.`, `..X......`]
+    confusion: [`..XXXXX..`, `.X.....X.`, `X..XXX..X`, `X.X...X.X`, `X.X.X.X.X`, `X.X..XX.X`, `X..X....X`, `.X..XXXX.`, `..X......`],
+    atadura: [`X...X...X`, `.X..X..X.`, `..XXXXX..`, `.XX.X.XX.`, `XXXXXXXXX`, `.XX.X.XX.`, `..XXXXX..`, `.X..X..X.`, `X...X...X`],
+    aturdido: [`....X....`, `.X..X..X.`, `..X...X..`, `.........`, `XX.....XX`, `.........`, `..X...X..`, `.X..X..X.`, `....X....`],
+    ceguera: [`X........`, `.XXXXXX..`, `.XX....X.`, `X..XXX..X`, `X..XXX..X`, `.X....XX.`, `..XXXXXX.`, `........X`, `.........`],
+    bloqueo: [`XXX......`, `X.X......`, `XXXXX....`, `..X.X....`, `..XXXXX..`, `....X.X..`, `....XXXXX`, `......X.X`, `......XXX`],
+    enamorado: [`.........`, `.XX...XX.`, `XXXX.XXXX`, `XXXXXXXXX`, `XXXXXXXXX`, `.XXXXXXX.`, `..XXXXX..`, `...XXX...`, `....X....`],
+    lento: [`.X.X.X...`, `.........`, `..XXXX...`, `.XXXXXX..`, `.XXXXXX..`, `..XXXXX..`, `...XXXX..`, `...XXX...`, `.........`],
+    furia: [`.........`, `.XXXXXX..`, `XX.X.X.X.`, `XXXXXXXX.`, `XXXXXXXX.`, `X.XXXXXX.`, `.XXXXXX..`, `..XXXXX..`, `..XXXXX..`],
+    foco: [`....X....`, `...XXX...`, `..XXXXX..`, `.XXXXXXX.`, `XXXXXXXXX`, `...XXX...`, `...XXX...`, `...XXX...`, `.........`],
+    revelado: [`.........`, `..XXXXX..`, `.X.....X.`, `X..XXX..X`, `X..XXX..X`, `.X.....X.`, `..XXXXX..`, `.........`, `.........`],
+    invisible: [`..XXXXX..`, `.XXXXXXX.`, `XX..X..XX`, `XX..X..XX`, `XXXXXXXXX`, `XXXXXXXXX`, `XXXXXXXXX`, `XX.XXX.XX`, `X...X...X`]
   };
 
 function Lt(e) {
@@ -2065,7 +2127,7 @@ function dn(e, t, n, r = !1) {
       role: `radiogroup`
     }),
     a = t => {
-      i.replaceChildren(...e.map(e => {
+      i.replaceChildren(...e.map((e, k) => {
         let o = B(`button`, {
           class: `seg${e.valor===t?` sel`:``}${r?` rival`:``}`,
           type: `button`,
@@ -2074,7 +2136,11 @@ function dn(e, t, n, r = !1) {
           "data-forma": `/ /`
         }, e.texto);
         return o.addEventListener(`click`, () => {
-          n(e.valor), a(e.valor), z(i)
+          // The repaint takes away the focus: back to the chosen button (gamepad)
+          let f = document.activeElement === o;
+          n(e.valor), a(e.valor), z(i), f && i.children[k]?.focus({
+            preventScroll: !0
+          })
         }), o
       }))
     };
@@ -2631,7 +2697,7 @@ function normalizarDetalleSala(e) {
 }
 
 function In(e) {
-  return e ? te() === `es` ? normalizarDetalleSala(e).replace(/apodo/g, `username`) : Fn[normalizarDetalleSala(e)] ?? null : null
+  return e ? te() === `es` ? normalizarDetalleSala(e).replace(/apodo/g, `nombre de usuario`) : Fn[normalizarDetalleSala(e)] ?? null : null
 }
 var Ln = (e, t) => ({
     get texto() {

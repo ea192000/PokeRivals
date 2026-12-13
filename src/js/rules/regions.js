@@ -3442,7 +3442,8 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 7,
       ppArena: 20,
-      alcance: 22,
+      // Reach +50% (13/12, user), the same as its table in index.js
+      alcance: 33,
       radio: 14
     },
     roles: [`contacto`, `control`]

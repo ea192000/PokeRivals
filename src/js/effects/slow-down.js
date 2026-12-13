@@ -22,8 +22,11 @@ function o(e, t, r, i) {
 
 // The game's own slow-downs (Slack Off, Spikes, traps, Roar of Time, Sheer Cold; decision C): they slow the
 // MOVEMENT to the factor n for r seconds and never touch the stat. If several are on, the strongest counts.
-function a(e, t, n, r) {
-  return window.__PR_STATS?.frenar?.(t, n, r) ? 1 : 0
+// cual: the banner (13/12/2026). Default «¡Ralentizado!», only if it was not slowed already; null: none.
+function a(e, t, n, r, cual) {
+  let antes = window.__PR_STATS?.factorFrenada?.(t) ?? 1,
+    ok = window.__PR_STATS?.frenar?.(t, n, r);
+  return ok && cual !== null && (cual || antes >= 1) && window.__PR_EFECTOS?.cartel?.(e, t, cual || `ralentizado`), ok ? 1 : 0
 }
 export {
   o as e, a as n, r as t

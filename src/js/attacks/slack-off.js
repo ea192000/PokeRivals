@@ -54,7 +54,7 @@ var d = {
   ...curaPropia,
   ...curaYDespues((ctx, c) => {
     let dura = tiemposCura.quieto - tiemposCura.cura + DESPUES;
-    ralentizar(ctx, c, .5, dura), ctx.fx.add(new Flojo(ctx, c, dura));
+    ralentizar(ctx, c, .5, dura, `relaja`), ctx.fx.add(new Flojo(ctx, c, dura));
   })
 };
 export { d as default };

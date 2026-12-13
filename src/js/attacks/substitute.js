@@ -81,9 +81,9 @@ var b = 13483263,
       let t = this.decoy;
       t && (this.caster.isAlive ? (this.paso(t, e), t.isAlive ? (this.descubrir(t), this.t >= r.duracion && this.terminarSenuelo(!1)) : this.terminarSenuelo(!0)) : this.terminarSenuelo(!1))
     }
-    // First hit: the copy turns into the Substitute doll (prepared by megas.js alCrear)
+    // First hit (or Flash, flash.js: __destapado): the copy turns into the Substitute doll (prepared by megas.js alCrear)
     descubrir(t) {
-      if (this.descubierto || t.hitsTaken <= this.golpesIni) return;
+      if (this.descubierto || t.hitsTaken <= this.golpesIni && !t.__destapado) return;
       this.descubierto = !0;
       let f = this.caster.__sustituto;
       f && t.transformarEn && (t.transformarEn(f), t.play(`Hurt`, !1)), this.avisar(`descubierto`, t)

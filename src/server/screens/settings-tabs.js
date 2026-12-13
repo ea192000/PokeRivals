@@ -105,6 +105,8 @@
     var pintar = function () {
       var off = typeof opts.apagado === "function" ? !!opts.apagado() : !!opts.apagado;
       fila.classList.toggle("multi-apagado", off);
+      // Repainting takes away the focus: it goes back to the same place (gamepad)
+      var antes = opciones.contains(document.activeElement) ? Array.prototype.indexOf.call(opciones.children, document.activeElement) : -1;
       opciones.replaceChildren.apply(opciones, ids.map(function (id) {
         var esta = elegida() === id;
         var b = ui.boton(nombres[id], function () {
@@ -118,6 +120,7 @@
         return b;
       }));
       if (opciones.isConnected) ui.formar(opciones);
+      if (antes >= 0 && opciones.children[antes]) opciones.children[antes].focus({ preventScroll: true });
     };
     pintar();
     var texto = el("div", "texto-ajuste");
@@ -227,7 +230,7 @@
 
     cuerpo.dataset.prPestanas = "1";
     var t = textos();
-    var barra = el("div", "pestanas pestanas-ajustes", { role: "tablist" });
+    var barra = el("div", "pestanas pestanas-ajustes", { role: "tablist", "data-hombros": "1" });
     var paneles = grupos.map(function (g) {
       var d = el("div", "panel-ajustes", { role: "tabpanel" });
       g.forEach(function (f) { d.appendChild(f); });
@@ -236,6 +239,14 @@
     var botones = t.pestanas.map(function (nombre, i) {
       var b = el("button", "pest", { type: "button", role: "tab", "data-forma": "/ /" });
       b.textContent = nombre;
+      // Q / E (gamepad L / R) hint on the first and last tab
+      var tecla = i === 0 ? "Q" : i === t.pestanas.length - 1 ? "E" : null;
+      if (tecla) {
+        var kb = el("span", "kbd", { "data-forma": "/8 /8", "data-accion-mando": "hombro" });
+        var tx = el("span", "rotulo-tecla"); tx.textContent = tecla;
+        kb.append(tx, el("span", "rotulo-mando", { "aria-hidden": "true", "data-mando": tecla === "Q" ? "L" : "R" }));
+        b.appendChild(kb);
+      }
       b.addEventListener("click", function () { elegir(i); });
       b.addEventListener("keydown", function (e) {
         var paso = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -246,6 +257,19 @@
       });
       barra.appendChild(b);
       return b;
+    });
+    // Q / E (gamepad L / R): previous / next tab. Not with another box on top (keys being changed)
+    velo.addEventListener("keydown", function (e) {
+      var k = e.key.toLowerCase();
+      if ((k !== "q" && k !== "e") || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLInputElement && e.target.type !== "range")) return;
+      if (document.querySelectorAll(".velo-cuadro").length > 1) return;
+      var j = Math.max(0, Math.min(botones.length - 1, ultima + (k === "q" ? -1 : 1)));
+      e.preventDefault();
+      if (j === ultima) return;
+      var a = document.activeElement;
+      elegir(j);
+      // The focus follows if it was on a tab or stayed in the hidden panel
+      if (!a || botones.indexOf(a) >= 0 || !a.offsetParent) botones[j].focus({ preventScroll: true });
     });
     var cajon = el("div", "paneles-ajustes");
     paneles.forEach(function (d) { cajon.appendChild(d); });

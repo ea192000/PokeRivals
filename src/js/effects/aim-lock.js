@@ -47,6 +47,7 @@ export function createAimLock(reglas, clase, color) {
       caster.menores.fijar(clase, SEGUNDOS);
       caster.drawBars?.();
       emitir(ctx, { tipo: `fase`, quien: caster, movimiento: move.id, nombre: `fija`, t: 0 });
+      emitir(ctx, { tipo: `cartel`, a: caster, cual: `fijado` });
       ctx.fx.add(new Mira(ctx, caster, color));
       ctx.fx.floatingText?.(caster.bodyScreenPoint, AVISO(), color, (caster.depthScale ?? 1) * .9);
       return true;

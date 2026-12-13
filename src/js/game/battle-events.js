@@ -21,7 +21,15 @@ var t = e({
     enfocado: `¡Se concentra!`,
     enfurecido: `¡Se enfurece!`,
     trabado: `¡No puede huir!`,
-    revelados: `Enemigos revelados`
+    atrapado: `¡Atrapado!`,
+    revelados: `Enemigos revelados`,
+    aturdido: `¡Aturdido!`,
+    ralentizado: `¡Ralentizado!`,
+    fijado: `¡Fija el blanco!`,
+    racha: `¡En racha!`,
+    cargado: `¡Cargado!`,
+    aguanta: `¡Aguanta!`,
+    relaja: `¡Se relaja!`
   },
   stats: {
     ataque: `Ataque`,
@@ -92,7 +100,15 @@ var t = e({
     enfocado: `Focusing!`,
     enfurecido: `Enraged!`,
     trabado: `Can't escape!`,
-    revelados: `Foes revealed`
+    atrapado: `Trapped!`,
+    revelados: `Foes revealed`,
+    aturdido: `Stunned!`,
+    ralentizado: `Slowed!`,
+    fijado: `Locked on!`,
+    racha: `On a roll!`,
+    cargado: `Charged!`,
+    aguanta: `Enduring!`,
+    relaja: `Slacking off!`
   },
   stats: {
     ataque: `Attack`,

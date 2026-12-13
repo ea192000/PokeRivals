@@ -310,8 +310,11 @@ var k = class {
     });
     let o = x({
       resultado: r,
-      // SPECTATOR of a network battle: not "you won/lost", but who won
-      mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : null,
+      // SPECTATOR of a network battle: not "you won/lost", but who won. Same in a replay against the CPU (user
+      // 13/12/2026): whoever watches it may not be who played it (apodoLocal: the name saved with the replay)
+      mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : window.__PR_REPRO_ACTIVA ? PRfinEspectador({
+        nombresLados: [window.__PR_REPRO?.arranque?.apodoLocal || (document.documentElement.lang === `en` ? `PLAYER` : `JUGADOR`), E(this.o.pedido, this.o.arranque)]
+      }, t) : null,
       motivo: t.motivo,
       historia: n ?? void 0
     }, {
@@ -319,6 +322,12 @@ var k = class {
       salir: this.continuar,
       historia: !0
     }, D(e, t, E(this.o.pedido, this.o.arranque)));
+    // SAVE REPLAY next to CONTINUE (replay-files.js), won or lost
+    try {
+      window.__PR_REPETICION?.botonFinal?.(o, this.o.arranque)
+    } catch (e) {
+      console.warn(`[REPETICION] botón del final`, e)
+    }
     M(o), o.querySelector(`[data-foco=primario]`)?.focus({
       preventScroll: !0
     })

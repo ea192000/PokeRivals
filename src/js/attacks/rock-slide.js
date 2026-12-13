@@ -234,7 +234,7 @@ var Z = class {
     alEmitir(e) {
       if (e.tipo === `fase` && e.proceso === this.regla.id) {
         if (e.nombre === `ahogo`) this.cancelled = !0;
-        else if (e.nombre === `retrocede` && e.a) e.a.reproject(), this.ctx.fx.floatingText(e.a.bodyScreenPoint, N().retrocede, 15129803, e.a.depthScale);
+        else if (e.nombre === `retrocede` && e.a) e.a.reproject();
         else if (e.nombre === `caida` && e.en) {
           let t = this.rocks.find(t => t.roca.pos === e.en);
           if (!t) return;

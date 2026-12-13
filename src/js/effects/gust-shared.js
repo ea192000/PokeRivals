@@ -96,7 +96,7 @@ function I(e, t, n, r, i) {
 }
 var L = {
   sube: .32,
-  cuelga: .3,
+  cuelga: .46,
   cae: .22,
   rebote: .14,
   altura: 95,

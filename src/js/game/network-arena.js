@@ -2767,7 +2767,7 @@ var si = class {
       case `ko`:
         return this.ko(e.pista, e.jugadorId);
       case `fin`:
-        return this.d.alFin(e.ganador, e.motivo)
+        return n.retirarAlFinal?.(i), this.d.alFin(e.ganador, e.motivo)
     }
   }
   marcarVida(e) {
@@ -3086,6 +3086,22 @@ var li = 1.2,
           o = n.mofa ?? (!a && void 0);
         o !== void 0 && e.gracia <= 0 && o !== r.isTaunted && (o ? r.taunt(J) : r.curarEstado(`mofa`)), vi(r, n.etapas ?? (a ? {} : void 0)), !t.has(r) && (r.x = n.pos.x, r.z = n.pos.z, (a || n.altura !== void 0 || n.plano !== void 0) && (r.altura = n.altura ?? 0, r.estado = n.plano ?? `suelo`))
       }
+    }
+    // Battle over (user 13/12/2026): 1 s after the last KO each trainer withdraws its Pokémon, standing or fainted,
+    // with the recall beam, so nobody is left on the field (same as battle-scene.js retirarAlFinal, offline)
+    retirarAlFinal(e) {
+      this.finRetiro || (this.finRetiro = !0, setTimeout(() => {
+        if (!this.cerrado)
+          for (let [t, n] of [...this.entradas]) {
+            // Fainted ones are still there for a moment (muriendo counts down): they get the beam too
+            if (!n.actor || n.muriendo === 1 / 0) continue;
+            let r = n.actor,
+              i = e?.get(R(t)),
+              a = () => this.entradas.get(t) === n && this.quitar(t);
+            // Infinity: no longer follows the snapshots and is never re-created; quitar takes it out
+            n.muriendo === null && r.play?.(`Idle`, !0), n.muriendo = 1 / 0, i ? i.retirar(() => r.pos, a, r) : a()
+          }
+      }, 1e3))
     }
     quitar(e) {
       let t = this.entradas.get(e);

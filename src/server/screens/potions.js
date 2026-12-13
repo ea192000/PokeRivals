@@ -7,13 +7,13 @@
   var TEXTOS = {
     es: {
       curar: "CURAR",
-      nombres: { 99: "Poción", 100: "Superpoción", 101: "Hiperpoción", 102: "Poción Máxima" },
+      nombres: { 99: "Poción", 100: "Superpoción", 101: "Hiperpoción" },
       cura: function (c) { return c === 100 ? "TODO" : "+" + c + "%"; },
       aria: function (n) { return "Curar a " + n; },
     },
     en: {
       curar: "HEAL",
-      nombres: { 99: "Potion", 100: "Super Potion", 101: "Hyper Potion", 102: "Max Potion" },
+      nombres: { 99: "Potion", 100: "Super Potion", 101: "Hyper Potion" },
       cura: function (c) { return c === 100 ? "ALL" : "+" + c + "%"; },
       aria: function (n) { return "Heal " + n; },
     },

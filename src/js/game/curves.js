@@ -176,7 +176,7 @@ var ft = {
   },
   pt = {
     costo: .1,
-    invisible: 2,
+    invisible: 4,
     carga: .35,
     duracion: 8,
     deshace: .4
@@ -1209,11 +1209,13 @@ var R = {
     factor: 1.5,
     alto: .25
   },
+  // Focus Energy: 12 → 10 s (effect durations, user 13/12/2026)
   An = {
-    segundos: 12
+    segundos: 10
   },
+  // Disable and Cute Charm's default: 12 → 10 s (user 13/12/2026)
   jn = {
-    segundos: 12,
+    segundos: 10,
     avisoCada: .8
   },
   Mn = {
@@ -1221,12 +1223,14 @@ var R = {
     // Official: +1 Attack per hit received, up to +6 (it was +2 until the stats rework, 12/12/2026)
     subidas: 6
   },
+  // Rollout streak window: 3 → 4 s (user 13/12/2026)
   z = {
-    ventana: 3,
+    ventana: 4,
     racha: 2
   },
+  // Spider Web: 6 → 8 s, the same as Mean Look (user 13/12/2026)
   Nn = {
-    segundos: 6,
+    segundos: 8,
     malDeOjo: 8
   };
 
@@ -2218,7 +2222,9 @@ var Yn = {
       this.x = c.x, this.z = c.z;
       // Steadfast: their cast was interrupted. Each hit's normal knockback does not count.
       this.hp > 0 && this.isLocked && !mente && window.__PR_PASIVAS_COMBATE?.alEmpujeOCorte?.(this);
-      return this.stunLeft = Math.max(this.stunLeft, o.aturdimiento), this.flashTint(er, .1), this.agrietarHielo(), this.hp <= 0 ? this.faint() : i && !We(i, a) || (this.estado === `suelo` && this.freezeLeft <= 0 && !this.armored && !mente ? this.play(`Hurt`, !1) : i && this.play(`Idle`, !0)), this.drawBars(), a
+      // Effect banners (13/12/2026): only a stun of 1 s or more shows «¡Aturdido!» and the STN icon (stunLargoLeft).
+      // The short hit stuns only cut the rival's cast, like the hit's own effect: nothing is shown (user 13/12/2026)
+      return o.aturdimiento >= 1 && this.stunLeft < .5 && this.hp > 0 && window.__PR_EFECTOS?.cartel?.(null, this, `aturdido`), o.aturdimiento >= 1 && (this.stunLargoLeft = Math.max(this.stunLargoLeft || 0, o.aturdimiento)), this.stunLeft = Math.max(this.stunLeft, o.aturdimiento), this.flashTint(er, .1), this.agrietarHielo(), this.hp <= 0 ? this.faint() : i && !We(i, a) || (this.estado === `suelo` && this.freezeLeft <= 0 && !this.armored && !mente ? this.play(`Hurt`, !1) : i && this.play(`Idle`, !0)), this.drawBars(), a
     }
     // n: damage that no passive prevents (the fall into the void). Magic Guard: pasivas-combate.js
     takeStatusDamage(e, t = Qn, n = !1) {
@@ -2325,7 +2331,7 @@ var Yn = {
       } : F(this.idleName, !0)), this.refreshTexture()
     }
     tickTimers(e) {
-      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
+      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
     }
     tickEnergy(e) {
       this.energia = Math.min(1, this.energia + x.energyRegen * e), this.drawBars()
@@ -2351,8 +2357,9 @@ var Yn = {
     "lovely-kiss": .26,
     smokescreen: .26
   },
+  // Taunt: 5 → 8 s (user 13/12/2026)
   rr = {
-    duracion: 5,
+    duracion: 8,
     avisoCada: .8
   };
 
@@ -3192,7 +3199,7 @@ function Si(e, t, n, r) {
 }
 // Charge: the next damaging Electric hit within 6 s does ×2 and spends it
 var prCargaCfg = {
-    segundos: 6,
+    segundos: 4,
     factor: 2
   },
   prCargaEstado = class {
@@ -3234,6 +3241,10 @@ function prCargar(e, t) {
   prCargas.get(t)?.gastar();
   let n = new prCargaEstado(e, t);
   return prCargas.set(t, n), H(e).add(n), V(e, {
+    tipo: `cartel`,
+    a: t,
+    cual: `cargado`
+  }), V(e, {
     tipo: `fase`,
     quien: t,
     movimiento: `charge`,
@@ -3310,7 +3321,10 @@ function Ti(e, t, n, r, i = t.pos) {
     let PRab;
     if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && (PRab = window.__PR_PASIVAS_COMBATE?.absorbe?.(e, n, r, t))) return PRab.stat && Ji(e, n, PRab.stat, PRab.etapas, PRab.segundos), V(e, {
       tipo: `inmune`,
-      a: n
+      a: n,
+      // Who hit and with what (combat log)
+      quien: t,
+      movimiento: r.moveId
     }), {
       defender: n,
       dano: 0,
@@ -3329,7 +3343,9 @@ function Ti(e, t, n, r, i = t.pos) {
     }
     if (o.r.efectividad === 0) return V(e, {
       tipo: `inmune`,
-      a: n
+      a: n,
+      quien: t,
+      movimiento: r.moveId
     }), {
       defender: n,
       dano: 0,
@@ -3649,7 +3665,9 @@ function Fi(e, t, n, r, i, o = t.pos) {
   };
   if (a(e.matriz, i.tipo, tiposDefDe(n)) === 0 || !(r > 0)) return V(e, {
     tipo: `inmune`,
-    a: n
+    a: n,
+    quien: t,
+    movimiento: i.moveId
   }), {
     defender: n,
     dano: 0,

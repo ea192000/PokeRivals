@@ -54,7 +54,7 @@ import {
 } from "/js/effects/drain-art.js";
 var N = {
   carga: e.corto,
-  duracion: 5,
+  duracion: 4,
   cada: 1,
   // 5% of the rival's max HP (it was 1/16 until 12/12/2026; user decision)
   fraccionPs: .05,

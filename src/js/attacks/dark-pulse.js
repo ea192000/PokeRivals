@@ -100,7 +100,7 @@ var P = {
       this.hitRings.length = 0
     }
     onFase(e) {
-      e.tipo === `fase` && e.proceso === this.regla.id && (e.nombre === `suelta` ? this.startPulse() : e.nombre === `golpe` && e.a ? this.engulf(e.a) : e.nombre === `retrocede` && e.a ? (e.a.reproject(), this.ctx.fx.floatingText(i(e.a), g().retrocede, N.cold, e.a.depthScale)) : e.nombre === `ahogo` && (this.fizzle(), this.caster.flashTint(N.sunk, 0), this.acabada = !0))
+      e.tipo === `fase` && e.proceso === this.regla.id && (e.nombre === `suelta` ? this.startPulse() : e.nombre === `golpe` && e.a ? this.engulf(e.a) : e.nombre === `retrocede` && e.a ? e.a.reproject() : e.nombre === `ahogo` && (this.fizzle(), this.caster.flashTint(N.sunk, 0), this.acabada = !0))
     }
     updateCharge(e) {
       let t = l(this.t, 0, y.carga);

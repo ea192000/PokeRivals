@@ -49,13 +49,14 @@
 
   // NETWORK BATTLE: the room's rules (the host's) override yours for the duration of the
   // battle, without being saved. sobreescribir({ reducir, velocidad }) sets them; sobreescribir(null) releases them.
+  // REPLAY of a fight against the CPU (replay-files.js): also the difficulty it was played with (dificultad).
   var pisadas = null;
   function reducirVivo() { return pisadas && NIVELES[pisadas.reducir] ? pisadas.reducir : actual; }
   function velocidadViva() { return pisadas && VELOCIDADES[pisadas.velocidad] ? pisadas.velocidad : velocidad; }
 
   window.__PR_REGLAS_JUEGO = {
     niveles: ["deshabilitado", "normal", "alta"],
-    sobreescribir: function (reglas) { pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad } : null; },
+    sobreescribir: function (reglas) { pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad, dificultad: reglas.dificultad } : null; },
     reduce: function (id) { return (NIVELES[id || reducirVivo()] || NIVELES.normal).reduce; },
     actual: function () { return reducirVivo(); },
     poner: function (id) {
@@ -76,7 +77,7 @@
     habilidad: function (h) {
       if (!Number.isFinite(h)) return h;
       // NETWORK BATTLE: the CPU plays with the same skill on both PCs (the local difficulty does not apply)
-      if (pisadas) return Math.min(6, Math.max(1, h));
+      if (pisadas) return Math.min(6, Math.max(1, h + (DIFICULTADES[pisadas.dificultad] || 0)));
       return Math.min(6, Math.max(1, h + DIFICULTADES[dificultad]));
     },
 

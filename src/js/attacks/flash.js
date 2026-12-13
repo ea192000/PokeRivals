@@ -15,6 +15,10 @@ function cast(ctx, caster, move) {
     for (var r of rivales(ctx, caster)) {
       if (!r || !r.isAlive || r.isRetired) continue;
       if (r.revelarEnNiebla) r.revelarEnNiebla(segs);
+      // REV chip (effect-icons.js): only Flash. reveladoLeft is also set on whoever attacks (seen in the fog).
+      r.__destelloHasta = (r.clock || 0) + segs;
+      // Substitute's decoy turns into the doll, as when it is hit (substitute.js descubrir)
+      if (r.__senuelo) r.__senuelo.__destapado = true;
       // Substitute hides the user for a moment. Flash reveals them.
       if (r.reveal) r.reveal();
       if (r.setHidden) r.setHidden(false);

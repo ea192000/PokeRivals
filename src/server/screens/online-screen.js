@@ -20,6 +20,30 @@
   // (in 2 vs 2, 3 means 3 per player = 6 per PC). Default 6, so the fight is even.
   var CANTIDADES = ["equipo", 3, 6];
   // How many the room requires from each PC (0 = the smaller of the two teams, no minimum of its own)
+  // Repainting a row of buttons takes away the focus: these keep it in the same place (gamepad)
+  function posFoco(caja) {
+    return caja.contains(document.activeElement) ? Array.prototype.indexOf.call(caja.children, document.activeElement) : -1;
+  }
+  function volverFoco(caja, i) {
+    if (i < 0) return;
+    var b = caja.children[Math.min(i, caja.children.length - 1)];
+    if (b && b.focus) b.focus({ preventScroll: true });
+  }
+
+  var MODOS_PESTANA = ["hostear", "unirse", "espectar", "repeticiones"];
+
+  // Tab-switch hint: Q / E with the keyboard, L / R with the gamepad
+  function pistaHombro(b, tecla) {
+    var kb = b.querySelector(".kbd");
+    if (!kb) return;
+    kb.dataset.accionMando = "hombro";
+    var tx = el("span", "rotulo-tecla", tecla);
+    var pad = el("span", "rotulo-mando");
+    pad.setAttribute("aria-hidden", "true");
+    pad.setAttribute("data-mando", tecla === "Q" ? "L" : "R");
+    kb.replaceChildren(tx, pad);
+  }
+
   function cantidadFija(reglas) {
     var c = reglas && reglas.cantidad;
     var modo = (reglas && reglas.modo) || "1v1";
@@ -56,7 +80,8 @@
       puerto: "PUERTO",
       ip: "IP DEL ANFITRIÓN",
       ipPista: "192.168.0.15",
-      ipNota: "En esta misma PC escribe 127.0.0.1.",
+      ipNota: "Al abrir la sala, el anfitrión ve su IP en pantalla: pídesela. Si juegas en esta misma PC, escribe 127.0.0.1.",
+      puertoNotaInv: "El mismo que puso el anfitrión. Si no lo cambió, es 47800.",
       reglas: "REGLAS",
       mecanicas: "MECÁNICAS",
       banlist: "VETADOS",
@@ -69,9 +94,11 @@
       cantidad: "POKÉMON",
       cantidadQue: "Cuántos Pokémon pelea cada uno. EQUIPO: tantos como tenga el que lleve menos. 3: tres por jugador (en 2 contra 2, 6 por PC). 6: seis obligatorios; a quien le falten no puede estar LISTO.",
       cantEquipo: "EQUIPO",
-      equipoBtn: "EQUIPO",
+      equipoBtn: "EDITAR",
       equipoNoAbre: "No se pudo abrir el editor de equipo ahora.",
-      equipoTitulo: "Tu equipo",
+      equipoTitulo: "TU EQUIPO",
+      equipoAnterior: "Equipo anterior",
+      equipoSiguiente: "Equipo siguiente",
       equipoFijo: "Tu equipo está fijo hasta terminar el encuentro (gimnasio o evento en curso): no se puede editar ahora.",
       equipoEnSala: "En la sala el equipo queda fijo: sal de la sala para editarlo.",
       chat: "CHAT",
@@ -126,7 +153,7 @@
       errorPuerto: "El puerto va de 1024 a 65535.",
       errorIp: "Escribe una IP válida (por ejemplo 192.168.0.15) o 127.0.0.1.",
       pendiente: "La conexión todavía no está lista en esta versión. Tu configuración quedó guardada.",
-      firewall: "La primera vez, si Windows pregunta, permite el acceso en redes privadas.",
+      firewall: "Por este número se conectan los demás. Si no sabes cuál usar, deja 47800. La primera vez, si Windows pregunta, permite el acceso en redes privadas.",
       arenaHost: "LA ARENA LA ELIGE EL ANFITRIÓN",
       conectando: "Conectando…",
       sala: "SALA",
@@ -160,8 +187,8 @@
       combateProximo: "Empezando el combate…",
       clave: "CLAVE",
       clavePista: "OPCIONAL",
-      claveNota: "Si pones una, el que se une tiene que escribirla.",
-      claveNotaInv: "Solo si el anfitrión puso una.",
+      claveNota: "Opcional. Si pones una, solo entra quien la escriba. Vacía, entra cualquiera de tu red.",
+      claveNotaInv: "Solo si el anfitrión puso una: pídesela. Si no, déjala vacía.",
       claveIncorrecta: "La clave no es correcta.",
       expulsar: "EXPULSAR",
       expulsado: "El anfitrión te expulsó de la sala.",
@@ -170,7 +197,7 @@
       espectarAccion: "ESPECTAR PARTIDA",
       espectarQue: "Escribe la IP de quien aloja la partida y su puerto. Entras solo a mirar el combate, sin controlar nada, antes de que empiece.",
       espectadorTitulo: "ESPECTADOR",
-      espectadorNota: "Solo miras: no ves movimientos ni Pokémon de reserva, como si jugara la CPU.",
+      espectadorNota: "Solo miras: no ves los movimientos ni los Pokémon de reserva.",
       espectadores: "ESPECTADORES",
       expulsarEsp: "EXPULSAR",
       esperandoInicio: "Esperando a que el anfitrión empiece el combate…",
@@ -186,8 +213,9 @@
       repNo: "NO",
       reproducir: "REPRODUCIR",
       eliminar: "ELIMINAR",
+      exportar: "EXPORTAR",
       sinRepeticiones: "Todavía no hay repeticiones guardadas.",
-      repOtraVersion: "Es de otra versión del juego: no se puede reproducir.",
+      repOtraVersion: "Es de otra versión del juego: puede fallar. Toca REPRODUCIR otra vez para verla.",
       repError: "No se pudo cargar la repetición.",
       repSinAlmacen: "Este equipo no deja guardar repeticiones.",
       repGana: function (n) { return "GANA " + n; },
@@ -217,7 +245,8 @@
       puerto: "PORT",
       ip: "HOST IP",
       ipPista: "192.168.0.15",
-      ipNota: "On this same PC type 127.0.0.1.",
+      ipNota: "When hosting, the host sees their IP on screen: ask them for it. If you play on this same PC, type 127.0.0.1.",
+      puertoNotaInv: "The same one the host set. If they did not change it, it is 47800.",
       reglas: "RULES",
       mecanicas: "MECHANICS",
       banlist: "BANLIST",
@@ -230,9 +259,11 @@
       cantidad: "POKÉMON",
       cantidadQue: "How many Pokémon each player fights with. TEAM: as many as the player with the smaller team has. 3: three per player (in 2 vs 2, 6 per PC). 6: six required; whoever is short can't be READY.",
       cantEquipo: "TEAM",
-      equipoBtn: "TEAM",
+      equipoBtn: "EDIT",
       equipoNoAbre: "The team editor can't be opened right now.",
-      equipoTitulo: "Your team",
+      equipoTitulo: "YOUR TEAM",
+      equipoAnterior: "Previous team",
+      equipoSiguiente: "Next team",
       equipoFijo: "Your team is locked until the encounter ends (gym or event in progress): it can't be edited now.",
       equipoEnSala: "The team is locked in the room: leave the room to edit it.",
       chat: "CHAT",
@@ -287,7 +318,7 @@
       errorPuerto: "The port goes from 1024 to 65535.",
       errorIp: "Type a valid IP (for example 192.168.0.15) or 127.0.0.1.",
       pendiente: "Connecting is not ready in this version yet. Your setup was saved.",
-      firewall: "The first time, if Windows asks, allow access on private networks.",
+      firewall: "Others connect through this number. If unsure, leave 47800. The first time, if Windows asks, allow access on private networks.",
       arenaHost: "THE HOST CHOOSES THE ARENA",
       conectando: "Connecting…",
       sala: "ROOM",
@@ -321,8 +352,8 @@
       combateProximo: "Starting the battle…",
       clave: "PASSWORD",
       clavePista: "OPTIONAL",
-      claveNota: "If you set one, whoever joins must type it.",
-      claveNotaInv: "Only if the host set one.",
+      claveNota: "Optional. If you set one, only those who type it can join. Empty, anyone on your network can.",
+      claveNotaInv: "Only if the host set one: ask them for it. If not, leave it empty.",
       claveIncorrecta: "The password is not correct.",
       expulsar: "KICK",
       expulsado: "The host kicked you out of the room.",
@@ -331,7 +362,7 @@
       espectarAccion: "SPECTATE MATCH",
       espectarQue: "Type the host's IP and port. You only watch the battle, controlling nothing, before it starts.",
       espectadorTitulo: "SPECTATOR",
-      espectadorNota: "You only watch: no moves or reserve Pokémon are shown, as if the CPU were playing.",
+      espectadorNota: "You only watch: moves and reserve Pokémon are not shown.",
       espectadores: "SPECTATORS",
       expulsarEsp: "KICK",
       esperandoInicio: "Waiting for the host to start the battle…",
@@ -347,8 +378,9 @@
       repNo: "NO",
       reproducir: "PLAY",
       eliminar: "DELETE",
+      exportar: "EXPORT",
       sinRepeticiones: "No replays saved yet.",
-      repOtraVersion: "From another version of the game: it can't be played.",
+      repOtraVersion: "From another version of the game: it may fail. Press PLAY again to watch it.",
       repError: "The replay could not be loaded.",
       repSinAlmacen: "This device can't save replays.",
       repGana: function (n) { return n + " WINS"; },
@@ -475,7 +507,8 @@
   function repGuardar(meta, datos) {
     return repHacer("readwrite", function (m, d) {
       m.put(meta);
-      d.put({ id: meta.id, cfg: datos.cfg, ints: datos.ints });
+      // archivo: the same replay as a .pkr file (replay-files.js), for EXPORT; older ones do not have it
+      d.put({ id: meta.id, cfg: datos.cfg, ints: datos.ints, archivo: datos.archivo || null });
       // Past the cap, the oldest ones are deleted
       var q = m.getAll();
       q.onsuccess = function () {
@@ -666,7 +699,8 @@
       soltar: function () { self.cerrarRed(); self.sala = null; },
     });
     api.formar(this.raiz);
-    var primario = this.raiz.querySelector('[data-foco="primario"]');
+    // Gamepad: the main button or, in tabs without one (JOIN, REPLAYS), the active tab
+    var primario = this.raiz.querySelector('[data-foco="primario"]') || this.raiz.querySelector('[data-foco="modo-' + this.c.modo + '"]');
     if (primario) primario.focus({ preventScroll: true });
   };
 
@@ -687,6 +721,13 @@
     if (s && s.reglas && s.reglas.arena) return this.api.mapa(s.reglas.arena);
     return t.arenaHost;
   };
+
+  // The trainer card's frame (cyan line and cut corners) for the dark panels: summary, chat, replays
+  function marco(n) {
+    n.setAttribute("data-forma", "/12 /12");
+    n.classList.add("marco-online");
+    return n;
+  }
 
   // A selector with arrows: ‹ name ›
   Pantalla.prototype.selector = function (cfg) {
@@ -714,49 +755,17 @@
     return caja;
   };
 
-  // The 6 slots of your team, small, under the trainer (same sprites and type colors as the
-  // gym strips; the full strip is as wide as the screen and does not fit here)
-  var RETRATO_MINI = { w: 32, h: 30, piso: 0, escala: 1, ajustar: true, centrar: true, arriba: 0 };
+  // The active team's name (the selector under the trainer); it is repainted after the editor and the room
+  Pantalla.prototype.nombreEquipo = function () {
+    var n = this.api.equipoActivo ? this.api.equipoActivo() : "";
+    return String(n || textos().equipoTitulo).toUpperCase();
+  };
   Pantalla.prototype.pintarEquipoMini = function () {
     if (!this.filaEquipo) return;
-    var api = this.api;
-    var miembros = this.miMiembros();
-    var celdas = [];
-    // With the room open the team is fixed (you already said READY / it was already checked): view only.
-    // Outside the room each one opens the editor with that Pokémon marked (as on the main screen).
-    var enSala = !!this.sala;
-    this.miniEnSala = enSala;
-    var motivo = this.equipoBloqueo();
-    var self = this;
-    for (var i = 0; i < 6; i++) {
-      var m = miembros[i];
-      var c = el(m && !enSala ? "button" : "div", "cromo mini-equipo" + (m ? "" : " vacio"));
-      c.setAttribute("data-tam", "mini");
-      if (m) {
-        var nombre = String(api.nombre(m.key)).toUpperCase();
-        c.setAttribute("data-tipo", api.tipoDe ? api.tipoDe(m.key) : "normal");
-        if (enSala) c.setAttribute("role", "img");
-        else {
-          c.type = "button";
-          c.dataset.foco = "mini" + i;
-          if (motivo) c.setAttribute("aria-disabled", "true");
-          c.addEventListener("click", (function (hueco) {
-            return function () { self.editarEquipo({ k: "pokemon", hueco: hueco }); };
-          })(i));
-        }
-        c.setAttribute("aria-label", nombre + ", " + m.nivel);
-        c.append(
-          el("span", "fondo-cromo"),
-          el("span", "cabeza-cromo"),
-          el("span", "sprite-cromo", api.retrato ? api.retrato(m.key, m.shiny === true, RETRATO_MINI) : null),
-          el("span", "nv-cromo", el("b", "dato10", String(m.nivel))));
-      } else {
-        c.setAttribute("aria-hidden", "true");
-        c.append(el("span", "fondo-cromo"), el("span", "hueco-mini", "—"));
-      }
-      celdas.push(c);
-    }
-    this.filaEquipo.replaceChildren.apply(this.filaEquipo, celdas);
+    this.miniEnSala = !!this.sala;
+    var nombre = this.filaEquipo.querySelector(".nombre-selector-online");
+    if (nombre) nombre.textContent = this.nombreEquipo();
+    if (this.pintarFigura) this.pintarFigura(); // the card shows the team
   };
 
   // Left: your trainer (with arrows) and the arena
@@ -767,10 +776,24 @@
     var lista = this.opcionesEntrenador();
     var mapas = this.mapas();
 
+    // Your card in the gym rivals' style: your trainer and your team (the loose figure if it cannot be made)
     var vitrina = el("div", "vitrina-online");
     var pintarFigura = function () {
+      var ui = window.__PR_UI;
+      if (ui && ui.fichaPropia && api.tipos && api.nombre) {
+        var miembros = self.miMiembros().map(function (m) { return { especie: m.key, nivel: m.nivel }; });
+        var nombre = (api.apodo && api.apodo()) || nombreEntrenador(self.c.entrenador);
+        vitrina.classList.add("con-ficha");
+        var ficha = ui.fichaPropia(figuraDe(self.c.entrenador), nombre, miembros, { tipos: api.tipos, nombre: api.nombre });
+        // EDIT, on the right of the name (like the hub's team strip): opens the team editor
+        var cab = ficha.querySelector(".cab-rival");
+        if (cab) cab.appendChild(self.botonEquipo());
+        vitrina.replaceChildren(ficha);
+        return;
+      }
       vitrina.replaceChildren(api.entrenador ? api.entrenador(figuraDe(self.c.entrenador), 2, false) : el("span"));
     };
+    this.pintarFigura = pintarFigura;
     pintarFigura();
     var nombreDe = nombreEntrenador;
 
@@ -831,17 +854,27 @@
     var pie = mirando
       ? el("div", "grupo-arena", el("span", "ti ti-arena", t.espectadorTitulo), el("p", "nota-online nota-espectador", t.espectadorNota))
       : el("div", "grupo-arena", el("span", "ti ti-arena", t.arena), invitado ? this.notaArena : selArena);
-    this.filaEquipo = el("div", "equipo-mini-online");
-    this.filaEquipo.setAttribute("role", "group");
-    this.filaEquipo.setAttribute("aria-label", t.equipoTitulo);
-    this.pintarEquipoMini();
+    // Your team: its name with arrows, like the trainer (EDIT, on the card, edits it)
+    this.filaEquipo = this.selector({
+      clase: "selector-equipo",
+      foco: "equipo-sel",
+      etiquetaAntes: t.equipoAnterior,
+      etiquetaDespues: t.equipoSiguiente,
+      nombre: function () { return self.nombreEquipo(); },
+      mover: function (paso) {
+        var motivo = self.equipoBloqueo();
+        if (motivo) { self.avisar(motivo, true); return; }
+        if (api.pasarEquipo) api.pasarEquipo(paso);
+        self.pintarEquipoMini();
+      },
+    });
+    // The card on top (it takes what is left); below, each selector with its title, evenly spaced down to the arena
+    var grupo = function (titulo, control) { return el("div", "grupo-sel", el("span", "ti ti-arena", titulo), control); };
     this.panelEntrenador.replaceChildren(
-      el("span", "ti", t.entrenador),
       vitrina,
-      selEntrenador,
-      this.filaEquipo,
-      el("span", "ti ti-arena", t.entrenador2),
-      selEntrenador2,
+      grupo(t.equipoTitulo, this.filaEquipo), // the team first: it matters most
+      grupo(t.entrenador, selEntrenador),
+      grupo(t.entrenador2, selEntrenador2),
       pie);
   };
 
@@ -851,7 +884,7 @@
     var api = this.api;
     var t = textos();
 
-    var pestana = function (modo, texto, foco) {
+    var pestana = function (modo, texto, foco, tecla) {
       var b = api.boton(texto, function () {
         if (self.c.modo === modo) return;
         self.c.modo = modo;
@@ -860,12 +893,23 @@
         self.pintarEntrenador();
         var nueva = self.panelModo.querySelector('[data-foco="' + foco + '"]');
         if (nueva) nueva.focus({ focusVisible: true });
-      }, { chico: true, clase: "modo-online" + (self.c.modo === modo ? " activo" : "") });
+      }, tecla ? { chico: true, clase: "modo-online" + (self.c.modo === modo ? " activo" : ""), tecla: tecla }
+        : { chico: true, clase: "modo-online" + (self.c.modo === modo ? " activo" : "") });
       b.dataset.foco = foco;
+      if (tecla) pistaHombro(b, tecla);
       b.setAttribute("aria-pressed", String(self.c.modo === modo));
       return b;
     };
-    var pestanas = el("div", "pestanas-online", pestana("hostear", t.hostear, "modo-hostear"), pestana("unirse", t.unirse, "modo-unirse"), pestana("espectar", t.espectar, "modo-espectar"), pestana("repeticiones", t.repeticiones, "modo-repeticiones"));
+    var pestanas = el("div", "pestanas-online", pestana("hostear", t.hostear, "modo-hostear", "Q"), pestana("unirse", t.unirse, "modo-unirse"), pestana("espectar", t.espectar, "modo-espectar"), pestana("repeticiones", t.repeticiones, "modo-repeticiones", "E"));
+    // The gamepad's L / R send Q / E here (index.js, [data-hombros])
+    pestanas.setAttribute("data-hombros", "1");
+    // Gamepad / arrows: down from a tab goes to the first "?" and up from there comes back to the active tab
+    // (the tabs and the "?" are in different columns, so the nearest-in-line search skipped them)
+    pestanas.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" || self.sala) return;
+      var signo = self.raiz && self.raiz.querySelector(".fila-online .signo-ayuda");
+      if (signo) { e.preventDefault(); signo.focus(); }
+    });
 
     var cuerpo = this.c.modo === "hostear" ? this.cuerpoHostear()
       : this.c.modo === "repeticiones" ? this.cuerpoRepeticiones()
@@ -921,11 +965,18 @@
     return f.label;
   };
 
+  // The explanation goes in a "?" beside the title, next to the control (it used to be a line below, which took room)
+  // Beside the title and not after the control, so the gamepad reaches it going down from the tabs
   Pantalla.prototype.fila = function (titulo, control, nota) {
-    return el("div", "fila-online",
-      el("span", "ti", titulo),
-      control,
-      nota ? el("span", "nota-online", nota) : null);
+    var ayuda = nota && window.__PR_UI && window.__PR_UI.ayuda ? window.__PR_UI.ayuda(nota, { lado: "abajo", alinear: "izq" }) : null;
+    var self = this;
+    var signo = ayuda && ayuda.querySelector(".signo-ayuda");
+    if (signo) signo.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowUp" || !self.raiz || self.raiz.querySelector(".fila-online .signo-ayuda") !== signo) return;
+      var tab = self.raiz.querySelector('[data-foco="modo-' + self.c.modo + '"]');
+      if (tab) { e.preventDefault(); tab.focus(); }
+    });
+    return el("div", "fila-online", el("span", "ti" + (ayuda ? " ti-ayuda" : ""), titulo, ayuda), control, !ayuda && nota ? el("span", "nota-online", nota) : null);
   };
 
   Pantalla.prototype.cuerpoHostear = function () {
@@ -947,7 +998,7 @@
     var accion = api.boton(t.hostearAccion, function () { self.confirmar(); }, { rol: "primario", tecla: "ENTER" });
     accion.dataset.foco = "primario";
 
-    this.resumen = el("div", "resumen-online");
+    this.resumen = marco(el("div", "resumen-online"));
     this.pintarResumen();
 
     return el("div", "cuerpo-modo-online",
@@ -956,13 +1007,13 @@
       this.fila(t.clave, this.campoClave("clave"), t.claveNota),
       el("span", "ti", t.resumen),
       this.resumen,
-      el("div", "acciones-online", accion, this.botonEquipo(), botones));
+      el("div", "acciones-online", accion, botones));
   };
 
   // TEAM: opens the game's team editor and returns here (the screen stays as it was)
   Pantalla.prototype.botonEquipo = function () {
     var self = this;
-    var b = this.api.boton(textos().equipoBtn, function () { self.editarEquipo(); }, { clase: "config-online equipo-online" });
+    var b = this.api.boton(textos().equipoBtn, function () { self.editarEquipo(); }, { chico: true, clase: "editar-ficha" });
     b.dataset.foco = "equipo";
     var motivo = this.equipoBloqueo();
     if (motivo) b.setAttribute("aria-disabled", "true");
@@ -1019,9 +1070,9 @@
     return el("div", "cuerpo-modo-online",
       el("p", "que-online", espectar ? t.espectarQue : t.unirseQue),
       this.fila(t.ip, ip.label, t.ipNota),
-      this.fila(t.puerto, this.campoPuerto()),
+      this.fila(t.puerto, this.campoPuerto(), t.puertoNotaInv),
       this.fila(t.clave, this.campoClave("claveInv"), t.claveNotaInv),
-      el("div", "acciones-online", accion, espectar ? null : this.botonEquipo()));
+      el("div", "acciones-online", accion));
   };
 
   // datos: the room's (the host's). Without data, what I have configured myself.
@@ -1086,7 +1137,7 @@
     });
     var boton = this.api.boton(t.chatEnviar, enviar, { chico: true, clase: "chat-enviar" });
     boton.dataset.foco = "chat-enviar";
-    var caja = el("div", "chat-online", msgs, el("div", "chat-fila", campo.label, boton));
+    var caja = marco(el("div", "chat-online", msgs, el("div", "chat-fila", campo.label, boton)));
     caja.setAttribute("role", "group");
     caja.setAttribute("aria-label", t.chat);
     s.cajaChat = { el: caja, msgs: msgs, input: campo.input };
@@ -1192,6 +1243,7 @@
     var api = this.api;
     var caja = el("div", "opciones-ia");
     var pintar = function () {
+      var antes = posFoco(caja);
       caja.replaceChildren.apply(caja, ids.map(function (id) {
         var esta = actual() === id;
         var b = api.boton(nombres[id], function () { elegir(id); pintar(); }, { chico: true, clase: "interruptor" + (esta ? " prendido" : "") });
@@ -1199,6 +1251,7 @@
         return b;
       }));
       if (caja.isConnected) api.formar(caja);
+      volverFoco(caja, antes);
     };
     pintar();
     return caja;
@@ -1300,10 +1353,12 @@
         var dex = manifest[k] && manifest[k].dex;
         return String(api.nombre(k)).toLowerCase().indexOf(q) >= 0 || (dex && String(dex).indexOf(q) === 0);
       });
-      var cortado = visibles.length > MAX;
-      visibles = visibles.slice(0, MAX);
-      titulo.textContent = q ? t.resultados : t.baneadosTitulo;
+      // The cap is only for search results: without a search all the banned ones are shown (it used to hide those past 36)
+      var cortado = !!q && visibles.length > MAX;
+      if (q) visibles = visibles.slice(0, MAX);
+      titulo.textContent = q ? t.resultados : t.baneadosTitulo + (baneados.length ? " (" + baneados.length + ")" : "");
       nota.textContent = !q ? (baneados.length ? "" : t.sinBaneados) : (visibles.length ? (cortado ? t.masResultados : "") : t.sinResultados);
+      var antes = posFoco(lista);
       lista.replaceChildren.apply(lista, visibles.map(function (k) {
         var on = baneados.indexOf(k) >= 0;
         var b = api.boton(etiqueta(k), function () {
@@ -1316,6 +1371,7 @@
         return b;
       }));
       if (lista.isConnected) api.formar(lista);
+      volverFoco(lista, antes);
     };
     buscador.input.addEventListener("input", pintar);
     pintar();
@@ -1523,6 +1579,9 @@
     this.pintarEntrenador();
     this.pintarFondo();
     if (texto) this.avisar(texto, error);
+    // The repaint takes away the focused button: the main one gets it (gamepad)
+    var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)') || this.raiz.querySelector('[data-foco="modo-' + this.c.modo + '"]');
+    if (foco && (document.activeElement === document.body || !document.activeElement.isConnected)) foco.focus({ preventScroll: true });
   };
 
   Pantalla.prototype.alMensaje = function (m) {
@@ -1775,7 +1834,8 @@
     var api = this.api;
     var red = repro ? repro.red : this.red;
     if (!red || !api.entrenarRed) return;
-    var partida = { red: red, cola: [] };
+    // repeticion: the combat log (combat-log.js) does not save a replay as the last battle
+    var partida = { red: red, cola: [], repeticion: !!repro };
     window.__PR_RED_PARTIDA = partida;
     if (repro) {
       partida.cola = mensajesRepeticion(repro.ints, repro.ticks);
@@ -1786,8 +1846,9 @@
         function () { if (partida.cola) partida.cola.push({ t: "salio" }); });
     }
     // Replay of this battle (played or watched): the battle hands it over when it ends
-    window.__PR_RED_GRABAR = (!repro && this.c.guardarRep !== false) ? {
-      fin: function (d) { self.guardarRepeticion(cfg, quien, d); },
+    // Always recorded (SAVE REPLAY at the end, replay-files.js); the REPLAYS list only keeps it if that option is on
+    window.__PR_RED_GRABAR = !repro ? {
+      fin: function (d) { if (self.c.guardarRep !== false) self.guardarRepeticion(cfg, quien, d); },
     } : null;
     if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(cfg.reglas);
     // Host: the relay id of the guest who plays (any other who enters or leaves does not cut the battle)
@@ -1840,7 +1901,11 @@
     var ganador = d.ganador === 0 || d.ganador === 1 ? d.ganador : null;
     if (ganador !== null && quien === "guest" && cfg.modo !== "aliado") ganador = 1 - ganador;
     delete copia.espectadores;
+    // The standard file (the fight's start + the recording), so it can be exported later like any other fight
+    var R = window.__PR_REPETICION;
+    var archivo = R && R.armar ? R.armar(window.__PR_ULTIMO_ARRANQUE) : null;
     huellaJuego().then(function (h) {
+      if (archivo) archivo.huella = h;
       var meta = {
         id: Date.now() + "-" + Math.floor(Math.random() * 1e6),
         fecha: Date.now(),
@@ -1852,16 +1917,21 @@
         ticks: d.ticks,
         ganador: ganador,
         como: quien,
+        exportable: !!archivo,
       };
-      return repGuardar(meta, { cfg: copia, ints: d.ints });
+      return repGuardar(meta, { cfg: copia, ints: d.ints, archivo: archivo });
     }).catch(function (e) { console.warn("[EN RED] no se pudo guardar la repetición", e); });
   };
 
   // Launches a saved replay (seen as a spectator; no network)
   Pantalla.prototype.lanzarRepeticion = function (meta, rec) {
+    repVolverA = meta.id;
     var falso = { enviar: function () {}, cerrar: function () {}, abierto: function () { return true; }, oyentes: function () {} };
     this.lanzar(rec.cfg, "espectador", { red: falso, ints: rec.ints, ticks: meta.ticks });
   };
+
+  // Replay that was playing: on coming back, its PLAY button gets the focus (gamepad)
+  var repVolverA = null;
 
   function duracion(ticks) {
     var s = Math.round(ticks / 60);
@@ -1892,22 +1962,43 @@
         var cuando = new Date(m.fecha).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
         var que = [cuando, t.modos[m.modo] || m.modo, api.mapa(m.mapa), duracion(m.ticks)].join(" · ");
         var jugar = api.boton(t.reproducir, function () { self.reproducir(m); }, { chico: true });
-        if (otra) jugar.disabled = true;
-        var borrar = api.boton(t.eliminar, function () {
-          repBorrar(m.id).then(function () {
-            datos = datos.filter(function (x) { return x.id !== m.id; });
-            pintar();
+        // EXPORT: downloads it as a .pkr file (only those saved since it exists keep the file)
+        var exportar = api.boton(t.exportar, function () {
+          repLeer(m.id).then(function (rec) {
+            if (!rec || !rec.archivo || !window.__PR_REPETICION) { self.avisar(t.repError, true); return; }
+            return window.__PR_REPETICION.bajar(rec.archivo);
           }).catch(function () { self.avisar(t.repError, true); });
         }, { chico: true });
+        if (!m.exportable) exportar.disabled = true;
+        jugar.dataset.foco = "rep-jugar-" + m.id;
+        exportar.dataset.foco = "rep-exportar-" + m.id;
+        var borrar = api.boton(t.eliminar, function () {
+          repBorrar(m.id).then(function () {
+            var i = datos.indexOf(m);
+            datos = datos.filter(function (x) { return x.id !== m.id; });
+            pintar();
+            // Keep the focus (gamepad): the next row's DELETE, the previous one's, or the toggle
+            var sig = datos[i] || datos[i - 1];
+            var foco = self.panelModo.querySelector('[data-foco="' + (sig ? "rep-borrar-" + sig.id : "guardar-rep") + '"]');
+            if (foco) foco.focus({ focusVisible: true });
+          }).catch(function () { self.avisar(t.repError, true); });
+        }, { chico: true });
+        borrar.dataset.foco = "rep-borrar-" + m.id;
         var fila = el("div", "fila-rep" + (otra ? " otra" : ""),
           el("div", "datos-rep",
             el("div", "cabeza-rep", el("b", "nombres-rep", String(lados[0]) + " VS " + String(lados[1])), el("span", "res-rep", res)),
             el("span", "info-rep", que)),
-          el("div", "botones-rep", jugar, borrar));
-        fila.setAttribute("data-forma", "/ /");
+          el("div", "botones-rep", jugar, exportar, borrar));
+        // The Atlas row shape: straight, with only a small cut (the old "/ /" slant cut into the text)
+        fila.setAttribute("data-forma", "/16 /16");
         return fila;
       }));
       if (lista.isConnected) api.formar(lista);
+      if (repVolverA !== null) {
+        var vuelta = lista.querySelector('[data-foco="rep-jugar-' + repVolverA + '"]');
+        repVolverA = null;
+        if (vuelta) vuelta.focus({ focusVisible: true, preventScroll: true });
+      }
     };
 
     Promise.all([huellaJuego(), repListar()]).then(function (r) {
@@ -1919,22 +2010,27 @@
       pintar();
     });
 
+    var guardarRep = this.interruptor(
+      function () { return self.c.guardarRep !== false; },
+      function (v) { self.c.guardarRep = v; guardar(self.c); }, t.repSi, t.repNo);
+    guardarRep.dataset.foco = "guardar-rep";
     return el("div", "cuerpo-modo-online cuerpo-rep",
       el("p", "que-online", t.repQue),
-      this.fila(t.guardarRep, this.interruptor(
-        function () { return self.c.guardarRep !== false; },
-        function (v) { self.c.guardarRep = v; guardar(self.c); }, t.repSi, t.repNo)),
+      this.fila(t.guardarRep, guardarRep),
       titulo,
-      lista);
+      // The frame goes on a box around the list: on the list itself it would scroll with the rows
+      marco(el("div", "marco-rep", lista)));
   };
 
-  // Opens a replay: only if it is from this same game
+  // Opens a replay. From another version (different fingerprint): the first press warns that it may fail, the second one plays it
   Pantalla.prototype.reproducir = function (meta) {
     var self = this;
     var t = textos();
+    var avisada = this.repAvisada === meta.id;
+    this.repAvisada = null;
     this.avisar("", false);
     huellaJuego().then(function (h) {
-      if (h !== meta.huella) { self.avisar(t.repOtraVersion, true); return null; }
+      if (h !== meta.huella && !avisada) { self.repAvisada = meta.id; self.avisar(t.repOtraVersion, true); return null; }
       return repLeer(meta.id);
     }).then(function (rec) {
       if (rec === null) return;
@@ -2021,7 +2117,7 @@
       this.tarjetaSala(t.anfitrion, s.anfitrion || null, { texto: "" }, false),
       this.tarjetaSala(t.rival, s.otro || null, estadoRival, true));
     var info = el("p", "info-sala", t.conectadoA + s.ip + ":" + s.puerto);
-    this.resumen = el("div", "resumen-online compacto");
+    this.resumen = marco(el("div", "resumen-online compacto"));
     if (s.reglas) this.pintarResumen({ reglas: s.reglas.reglas, mecanicas: s.reglas.mecanicas, baneados: (s.reglas.baneados || []).length });
     else this.resumen.appendChild(el("span", "nota-online", t.esperandoReglas));
     var salir = api.boton(t.salir, function () { self.salirDeSala(); }, { clase: "config-online", tecla: "ESC" });
@@ -2035,8 +2131,9 @@
     if (this.raiz && this.raiz.isConnected) api.formar(this.panelModo);
     if (tecleando) this.devolverFocoAlChat();
     this.avisar(s.empezando ? t.combateProximo : t.esperandoInicio, false);
-    var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)');
-    if (foco && document.activeElement === document.body) foco.focus({ preventScroll: true });
+    // Gamepad: the main button or, while it cannot be used (EMPEZAR waiting for the rival), LEAVE
+    var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)') || this.raiz.querySelector('[data-foco="salir"]');
+    if (foco && (document.activeElement === document.body || !document.activeElement.isConnected)) foco.focus({ preventScroll: true });
   };
 
   // "  ·  KEY: xxx" if my room has a key (empty if not)
@@ -2107,7 +2204,7 @@
       info.textContent = t.conectadoA + s.ip + ":" + s.puerto;
     }
 
-    this.resumen = el("div", "resumen-online compacto");
+    this.resumen = marco(el("div", "resumen-online compacto"));
     if (reglas) this.pintarResumen({ reglas: reglas.reglas, mecanicas: reglas.mecanicas, baneados: (reglas.baneados || []).length });
     else this.resumen.appendChild(el("span", "nota-online", t.esperandoReglas));
 
@@ -2161,8 +2258,9 @@
     else if (suyoSobran.length) this.avisar(t.prohibidoRival(suyoSobran.join(", ")), true);
     else if (s.empezando) this.avisar(t.combateProximo, false);
     else if (s.host && s.otro && !s.otro.listo) this.avisar(t.faltaListo, false);
-    var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)');
-    if (foco && document.activeElement === document.body) foco.focus({ preventScroll: true });
+    // Gamepad: the main button or, while it cannot be used (EMPEZAR waiting for the rival), LEAVE
+    var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)') || this.raiz.querySelector('[data-foco="salir"]');
+    if (foco && (document.activeElement === document.body || !document.activeElement.isConnected)) foco.focus({ preventScroll: true });
   };
 
   Pantalla.prototype.teclado = function (e) {
@@ -2173,13 +2271,27 @@
       if (e.target instanceof HTMLInputElement) { e.target.blur(); return; }
       e.preventDefault();
       if (this.sala) this.salirDeSala(); else this.api.alHub();
+      return;
+    }
+    // Q / E (gamepad L / R): previous / next tab, only outside a room
+    var k = e.key.toLowerCase();
+    if ((k === "q" || k === "e") && !this.sala && !(e.target instanceof HTMLInputElement)) {
+      var i = MODOS_PESTANA.indexOf(this.c.modo);
+      var otro = MODOS_PESTANA[i + (k === "q" ? -1 : 1)];
+      var b = otro && raiz.querySelector('[data-foco="modo-' + otro + '"]');
+      if (b) { e.preventDefault(); b.click(); }
     }
   };
 
   window.__PR_ONLINE = {
     abrir: function (api) {
+      // A replay chosen from a file (ACCOUNT › VIEW REPLAY, replay-files.js) opens through here: it needs this api
+      if (window.__PR_REPETICION && window.__PR_REPETICION.lanzarPendiente && window.__PR_REPETICION.lanzarPendiente(api)) return;
       new Pantalla(api).mostrar();
     },
+    // For replay-files.js: the game's fingerprint and the recorded intentions as the network's messages
+    huella: function () { return huellaJuego(); },
+    mensajesRepeticion: mensajesRepeticion,
     Pantalla: Pantalla, // for tests from the console
   };
 })();

@@ -12,7 +12,7 @@ import { killOutright, rarely } from "/js/effects/instant-kill.js";
 // enough, freezes. A frozen Pokémon that is not Ice type and does not thaw soon after faints (Sturdy leaves it at 1 HP),
 // which leaves a second or two to take it out. Ice types are immune.
 var CARGA = .5,
-  DURACION = 7,
+  DURACION = 8,
   RADIO = 50,
   ALCANCE = 220,
   LENTO_1 = 1.2,
@@ -81,6 +81,7 @@ class Polar extends ReglaPorFases {
         e.__golpeador = this.caster;
         // Stats rework (12/12/2026, decision C): the game's own slow-down, on the movement (×0.8, then ×0.7), not a stage
         window.__PR_STATS?.frenar?.(e, s.lento >= 2 ? .7 : .8, FRENADA);
+        s.lento === 1 && window.__PR_EFECTOS?.cartel?.(this.ctx, e, `ralentizado`);
         e.__golpeador = null;
       }
       e.__golpeador = this.caster;

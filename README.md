@@ -86,8 +86,9 @@ adapts it, going its own way. In general terms:
 - **New music** for every arena, important characters and events.
 - **Many visual and text improvements**, so every screen looks right (the
   original was somewhat neglected in this regard), and many more options.
-- **Quality of life:** pausing during battles, slowdown while holding an attack or
-  about to switch, a mark on the ground that shows the cursor clearly, and more.
+- **Quality of life:** pausing during battles, a combat log, icons for the effects
+  on each Pokémon, slowdown while holding an attack or about to switch, a mark on
+  the ground that shows the cursor clearly, and more.
 
 ### Scope and goals
 
@@ -142,7 +143,7 @@ better state than when this project started. From here on, the aim is:
 | Moves | 372 |
 | Abilities | 147, each with its own effect |
 | Types | 18 |
-| Items | 167: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 4 potions, 3 Dynamax and Tera items |
+| Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Tera items |
 | Missions and achievements | 67 missions and 44 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
@@ -190,7 +191,8 @@ Added in this version:
 - **Network battles:** one player hosts and others join by IP address and port;
   up to two more players can spectate, and battles can be saved as replays.
   See [Network battle](#network-battle).
-- **Replays** of network battles, stored on your computer.
+- **Replays** of network battles, stored on your computer. Any battle can also be
+  saved as a replay file and watched again from the account menu.
 - Profiles, training, pause menu, controller support, regional forms, new
   evolutions, Mega Evolutions, potions, berries and the berry garden.
 - Natures and Effort Points.
@@ -218,7 +220,6 @@ What is still open:
   two different computers, including the firewall prompt. Every computer must
   run the same version of the game, and a replay only plays back in the version
   that recorded it.
-- Replays still need a full playback test from start to finish.
 - Balance is still being tuned: moves, abilities and items may change in future
   versions.
 - Some Pokémon, mostly Mega Evolutions, still use an incomplete animation sheet.

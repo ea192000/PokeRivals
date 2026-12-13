@@ -269,7 +269,7 @@ var W = {
       this.glow = new C(n.glow), this.glow.anchor.set(.5), this.glow.tint = q.sky, this.glow.blendMode = `normal`, this.glow.visible = !1;
       for (let t of this.blades) e.fx.floor.addChild(t.ring.mesh), e.fx.world.addChild(t.mesh.mesh);
       e.fx.world.addChild(this.glow), this.soltarOyente = x(e).escuchar(e => {
-        e.tipo === `fase` && e.proceso === t.id && e.nombre === `retrocede` && e.a && (e.a.reproject(), this.ctx.fx.floatingText(d(e.a), R().retrocede, q.text, e.a.depthScale))
+        e.tipo === `fase` && e.proceso === t.id && e.nombre === `retrocede` && e.a && e.a.reproject()
       })
     }
     update(e) {

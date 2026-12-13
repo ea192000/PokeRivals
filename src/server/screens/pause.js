@@ -118,6 +118,14 @@
         ui.abrirMando(contenedor);
       }));
     }
+    // Combat log (combat-log.js): what happened so far, in a box on top
+    var R = window.__PR_REGISTRO;
+    if (R && R.abrir) {
+      var rt = R.textos();
+      caja.appendChild(filaConfig(ui, rt.fila, rt.filaQue, rt.ver, function () {
+        R.abrir(contenedor);
+      }));
+    }
     return caja.childNodes.length ? caja : null;
   }
 
@@ -131,7 +139,9 @@
     var continuar = ui.boton(t.continuar, function () { cuadro && cuadro.cerrar(); }, { rol: "primario", tecla: "ESC" });
     var salir = ui.boton(v.salir, function () { saliendo = true; cuadro && cuadro.cerrar(); }, { tecla: "S" });
     var cuerpo = [el("p")];
-    var enRed = !!window.__PR_RED_PARTIDA;
+    // A replay is paused like a battle against the CPU (arena.js freezes it): only a live network battle keeps going
+    var partida = window.__PR_RED_PARTIDA;
+    var enRed = !!partida && !partida.repeticion;
     cuerpo[0].textContent = enRed ? t.textoRed : t.texto;
     if (v.aviso) {
       var aviso = el("p", "aviso-pausa");
@@ -150,7 +160,11 @@
       alCerrar: function () {
         cuadro = null;
         pausa.activa = false;
-        if (saliendo && combate) combate.salir();
+        if (saliendo && combate) {
+          // Combat log: "Red left the battle" closes it (combat-log.js)
+          if (window.__PR_REGISTRO && window.__PR_REGISTRO.abandono) window.__PR_REGISTRO.abandono();
+          combate.salir();
+        }
       },
     });
     if (ui.formar) ui.formar(cuadro.el);

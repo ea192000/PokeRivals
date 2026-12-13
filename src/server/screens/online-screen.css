@@ -101,8 +101,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
   width: 100%;
+  min-height: 36px; /* the tallest content (arrows or a two-line note): the title stays at the same height in every tab */
   margin-top: auto;
 }
 
@@ -145,13 +147,19 @@
 /* HOST / JOIN tabs (the chosen one in cyan, like SETTINGS') */
 .online-pantalla .pestanas-online {
   display: flex;
-  gap: 2px;
+  gap: 0;
+}
+
+/* The slanted tabs overlap a little (like the shop's) so the wider padding still fits */
+.online-pantalla .modo-online + .modo-online {
+  margin-left: -6px;
 }
 
 .online-pantalla .modo-online {
   --acento: #2f3544;
   height: 28px;
   min-width: 136px;
+  padding: 0 18px; /* the slanted edge would otherwise run over the text and the Q / E key */
   justify-content: center;
   font-weight: 900;
   font-size: var(--tx-subtitulo);
@@ -162,6 +170,14 @@
 .online-pantalla .modo-online.activo {
   background: var(--cian);
   --acento: var(--cian);
+  color: var(--fondo);
+}
+
+/* Gamepad focus on the active tab: the focus paints the text cyan (like the background), so it is
+   inverted like the focused main button */
+html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
+  background: var(--claro);
+  --acento: var(--claro);
   color: var(--fondo);
 }
 
@@ -197,28 +213,31 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: 6px;
-  padding-right: 6px;
+  gap: 4px;
+  padding: 8px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--linea) transparent;
   scrollbar-gutter: stable;
 }
 
+/* Each replay like an Atlas move row */
 .online-pantalla .fila-rep {
-  --acento: var(--linea);
+  --acento: color-mix(in srgb, var(--cian) 45%, var(--fondo));
   display: flex;
   flex: none;
   align-items: center;
-  gap: 12px;
-  height: 46px;
-  padding: 0 22px 0 18px;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 18px 4px 14px;
   box-sizing: border-box;
-  background: var(--fondo);
+  background: color-mix(in srgb, var(--cian) 16%, var(--panel-solido));
 }
 
+/* From another version: gray */
 .online-pantalla .fila-rep.otra {
-  opacity: .65;
+  --acento: var(--linea);
+  background: var(--panel-solido);
 }
 
 .online-pantalla .datos-rep {
@@ -238,10 +257,8 @@
 
 .online-pantalla .nombres-rep {
   min-width: 0;
-  font-family: var(--dato);
   font-weight: 900;
-  font-size: var(--tx-subtitulo);
-  letter-spacing: 1px;
+  font-size: var(--tx-cuerpo);
   color: var(--claro);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -267,10 +284,9 @@
 }
 
 .online-pantalla .info-rep {
-  font-family: var(--dato);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--tx-dato);
-  color: var(--gris);
+  color: #c3c8d4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -299,6 +315,20 @@
 
 .online-pantalla .fila-online .ti {
   min-width: 150px;
+}
+
+/* Title with its "?" help, right beside the field (opens down and to the right) */
+.online-pantalla .fila-online .ti-ayuda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between; /* every "?" in one column, right beside the field */
+  gap: 8px;
+}
+
+.online-pantalla .fila-online .ti-ayuda .globo-ayuda {
+  max-width: 300px;
+  letter-spacing: .2px;
+  color: var(--claro);
 }
 
 .online-pantalla .campo-online {
@@ -498,6 +528,8 @@
   max-height: 210px;
   padding: 2px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent; /* like the replay list (it showed the browser's white bar) */
 }
 
 .cuadro-online .ficha-ban {
@@ -614,61 +646,7 @@
 }
 
 .online-pantalla .acciones-sala .btn-principal { min-width: 150px; width: auto; }
-.online-pantalla .acciones-sala .config-online { padding: 0 10px 0 14px; gap: 6px; }
-
-/* The 6 of the team, small, under the trainer */
-.online-pantalla .equipo-mini-online {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  flex: none;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.online-pantalla .equipo-mini-online .cromo[data-tam=mini] {
-  width: auto;
-  height: 46px;
-}
-
-.online-pantalla .equipo-mini-online .cromo>.cabeza-cromo {
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  height: 5px;
-  background: var(--tipo);
-}
-
-.online-pantalla .equipo-mini-online .cromo[data-tam=mini] .sprite-cromo {
-  top: 7px;
-  left: 2px;
-}
-
-.online-pantalla .equipo-mini-online .cromo[data-tam=mini] .nv-cromo {
-  bottom: 3px;
-}
-
-.online-pantalla .equipo-mini-online .cromo .nv-cromo b {
-  font-size: var(--tx-etiqueta);
-  line-height: 8px;
-}
-
-.online-pantalla .equipo-mini-online .cromo.vacio>.fondo-cromo {
-  --acento: var(--linea);
-  opacity: .55;
-}
-
-.online-pantalla .equipo-mini-online .hueco-mini {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--dato);
-  font-weight: 900;
-  color: var(--gris);
-  opacity: .6;
-}
+/* The room's buttons keep the normal padding (they were squeezed when TEAM was among them) */
 
 /* Room: narrow summary (left) + chat (right) */
 .online-pantalla .zona-sala {
@@ -710,6 +688,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* In the room: BANNED goes beside POKÉMON (a free row), so MECHANICS, full width, can take up to 3 lines
+   instead of being cut with "…" when they are all banned */
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(6) {
+  grid-column: auto;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(7) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.online-pantalla .resumen-online.compacto .dato-resumen:nth-child(7) b {
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .online-pantalla .chat-online {
@@ -793,26 +788,112 @@
   height: 18px;
 }
 
-/* Clicking a team Pokémon opens the editor with that Pokémon marked */
-.online-pantalla .equipo-mini-online button.cromo {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
+/* Your card, like a gym rival's (prFichaPropia in index.js; the same grid as large-teams.css): name on top,
+   the team 3 x 2 on the left and the trainer on the right */
+.online-pantalla .vitrina-online.con-ficha {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  align-items: stretch;
 }
 
-.online-pantalla .equipo-mini-online button.cromo[aria-disabled=true] {
-  cursor: not-allowed;
+/* With the card, the panel: the card on top and the selectors (title + arrows) evenly spaced below */
+.online-pantalla .bloque-entrenador:has(.con-ficha) {
+  gap: 12px;
 }
 
-.online-pantalla .equipo-mini-online button.cromo:hover,
-.online-pantalla .equipo-mini-online button.cromo:focus-visible {
-  filter: drop-shadow(0 0 2px var(--cian));
-  outline: none;
+.online-pantalla .grupo-sel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
 }
 
-.online-pantalla .equipo-mini-online button.cromo[aria-disabled=true]:hover {
-  filter: none;
+.online-pantalla .grupo-sel .ti-arena {
+  margin-top: 0;
+}
+
+.online-pantalla .ficha-propia {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: 18px 1fr;
+  grid-template-areas: "cab cab" "equipo figura";
+  column-gap: 8px;
+  row-gap: 8px;
+  padding: 8px 10px 10px;
+}
+
+/* Bigger than in the gym: the card has the panel's free height */
+.online-pantalla .ficha-propia > .equipo-rival {
+  zoom: 1.3;
+  align-self: center;
+}
+
+.online-pantalla .ficha-propia > .figura-rival {
+  zoom: 1.3;
+}
+
+/* Your Pokémon look to the right too, like your trainer (a rival's look to the left) */
+.online-pantalla .ficha-propia .pk-rival .celda-retrato {
+  transform: scaleX(-1);
+}
+
+/* EDIT, on the right of the name */
+.online-pantalla .ficha-propia > .cab-rival {
+  height: 18px;
+}
+
+.online-pantalla .ficha-propia .editar-ficha {
+  flex: none;
+}
+
+.online-pantalla .ficha-propia > .fondo-ficha {
+  z-index: 0;
+  position: absolute;
+  inset: 0;
+  background: var(--fondo);
+  --acento: var(--cian);
+}
+
+.online-pantalla .ficha-propia > :not(.fondo-ficha) {
+  z-index: 4;
+  position: relative;
+}
+
+.online-pantalla .ficha-propia > .cab-rival {
+  grid-area: cab;
+}
+
+.online-pantalla .ficha-propia > .equipo-rival {
+  grid-area: equipo;
+  margin: 0;
+  justify-content: start;
+}
+
+.online-pantalla .ficha-propia > .figura-rival {
+  grid-area: figura;
+  margin: 0;
+  align-self: end;
+  justify-content: center;
+}
+
+/* Dark panels (summary, chat, replays) framed like the trainer card: cyan line and cut corners */
+.online-pantalla .marco-online {
+  background: var(--fondo);
+  --acento: var(--cian);
+}
+
+.online-pantalla .marco-rep {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.online-pantalla .marco-rep > .lista-rep {
+  flex: 1;
 }

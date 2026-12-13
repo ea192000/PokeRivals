@@ -192,7 +192,7 @@
       soltar: function () { soltar(); },
     });
     this.pintar();
-    var primero = this.el.querySelector(".cuerpo-lab [data-foco]");
+    var primero = this.el.querySelector(".cuerpo-lab [data-foco]:not(.signo-ayuda)");
     if (primero) primero.focus({ preventScroll: true });
   };
 

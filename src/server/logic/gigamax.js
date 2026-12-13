@@ -82,7 +82,8 @@
   };
 
   function en() { return document.documentElement.lang === "en"; }
-  function azar() { var f = window.__PR_AZAR_SIM; return f ? f() : Math.random(); }
+  // The loading rehearsal (ctx.ensayo) must not take draws from the network battle's seeded stream
+  function azar(ctx) { var f = !(ctx && ctx.ensayo) && window.__PR_AZAR_SIM; return f ? f() : Math.random(); }
 
   function cartel(ctx, actor, es, ingles, color) {
     if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, en() ? ingles : es, color || COLOR);
@@ -144,7 +145,7 @@
     12: function (ctx, a) {
       var E = window.__PR_ESTADO;
       rivales(ctx, a).forEach(function (r) {
-        var cual = (azar() * 3) | 0;
+        var cual = (azar(ctx) * 3) | 0;
         if (cual === 0) E.envenenar(ctx, r);
         else if (cual === 1) E.paralizar(ctx, r);
         else E.dormir(ctx, r);
@@ -187,7 +188,7 @@
       var P = window.__PR_PASIVAS_COMBATE;
       if (!P || !P.devolverBaya) return;
       [a].concat(aliados(ctx, a)).forEach(function (x) {
-        if (azar() < 0.5) P.devolverBaya(ctx, x);
+        if (azar(ctx) < 0.5) P.devolverBaya(ctx, x);
       });
     }
   };

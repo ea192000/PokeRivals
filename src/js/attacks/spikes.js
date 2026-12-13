@@ -64,7 +64,7 @@ var P = {
   porRival: 1.2,
   renguea: {
     factor: .55,
-    segundos: .7
+    segundos: 1
   },
   radio: 80,
   contacto: `picado`

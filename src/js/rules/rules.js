@@ -1013,7 +1013,11 @@ var wn = Cn(a),
     recuperaFallo: On.recuperaFallo,
     factor: e => ge(e.menores.rachaDeRodar),
     alPegar(e, t, n, r, i) {
-      t.menores.rodo(!!i && i.dano > 0)
+      t.menores.rodo(!!i && i.dano > 0), t.menores.rachaDeRodar > 0 && j(e, {
+        tipo: `cartel`,
+        a: t,
+        cual: `racha`
+      })
     },
     trasErrar(e) {
       e.menores.rodo(!1)
@@ -2691,8 +2695,19 @@ function Jr(e) {
 
 function Yr(e, t, n, r, i) {
   if (!n.isAlive || n.isInvulnerable || ze(n)) return 0;
-  let a = n.controlFor(`raiz`, r, t, i);
-  return a.duracion > 0 ? (n.enraizar(a.duracion), n.registerControl(`raiz`, a.duracion, t, i), a.reducido && Ae(e, n), a.duracion) : 0
+  // One after another, each root lasts 1 s less (4 → 3 → 2 → 1 s; 13/12, user: 4 → 2.4 felt odd), instead of the
+  // general factors of the other controls. Counts the roots of the last 4 s, the same window they use.
+  let c = (n.retornos?.aplicaciones ?? []).filter(e => e.familia === `raiz` && e.fin > n.clock - 4).length,
+    a = {
+      duracion: Math.max(1, r - c)
+    };
+  // «Trapped!» banner and combat log line (13/12, user: the root was not noticed). A shorter root (one after
+  // another) no longer says «Resisted!»: in the log that read as «Endured the hit»
+  return a.duracion > 0 ? (n.enraizar(a.duracion), n.registerControl(`raiz`, a.duracion, t, i), j(e, {
+    tipo: `cartel`,
+    a: n,
+    cual: `atrapado`
+  }), a.duracion) : 0
 }
 
 function Xr(e, t, n, r, i) {

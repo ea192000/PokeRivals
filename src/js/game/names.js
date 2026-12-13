@@ -435,7 +435,6 @@ var G = {
   99: `Potion`,
   100: `Super Potion`,
   101: `Hyper Potion`,
-  102: `Max Potion`,
   103: `Venusaurite`,
   104: `Charizardite X`,
   105: `Charizardite Y`,

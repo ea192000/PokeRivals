@@ -197,7 +197,7 @@ var Re = class {
 
 function K(e) {
   let t = [];
-  return e.isBurned && t.push(`quemadura`), e.isGmax && t.push(`gmax`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t
+  return e.isBurned && t.push(`quemadura`), e.isGmax && t.push(`gmax`), e.isPoisoned && t.push(e.isBadlyPoisoned ? `venenoGrave` : `veneno`), e.isParalyzed && t.push(`paralisis`), e.isAsleep && t.push(`sueno`), e.isFrozen && t.push(`congelado`), e.isConfused && t.push(`confusion`), t.push(...(window.__PR_EFECTOS?.lista?.(e) ?? [])), t
 }
 
 // Same key as the portrait (prMK): the fogged token (seguimiento-*.js) compares against this one
@@ -236,7 +236,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       nivel: n.nivel,
       tipos: prMT(n),
       tipoTera: prTera(n),
-      estados: K(n),
+      estados: (window.__PR_EFECTOS?.marcarPropio?.(n), K(n)),
       hp: n.hp,
       maxHp: n.maxHp,
       etapas: x(n)
@@ -277,7 +277,8 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       nivel: act.nivel,
       tipos: prMT(act),
       tipoTera: prTera(act),
-      estados: act.isFainted ? [] : K(act),
+      // INV only for whoever plays it: not in the panel of a rival that is not on this screen (pct) (user 13/12/2026)
+      estados: act.isFainted ? [] : pct ? K(act).filter(x => x !== `invisible`) : (window.__PR_EFECTOS?.marcarPropio?.(act), K(act)),
       ...(pct ? {
         vida: act.isFainted ? 0 : I(act, n) / Math.max(1, act.maxHp)
       } : {
@@ -1107,11 +1108,16 @@ var $ = 1 / 60,
       this.red = r.red && window.__PR_RED_PARTIDA?.red ? this.redArmar(r.red) : null;
       this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
+      // Draws made while setting up the fight come from its seed (network: the same on both PCs; any fight: a replay)
+      window.__PR_AZAR_RED = r.historia ? r.historia?.lados?.semilla ?? null : null;
+      // Replay of a fight against the CPU (replay-files.js): known before the Pokémon enter (combat-log.js does not
+      // keep it as your last battle)
+      window.__PR_REPRO_ACTIVA = !!r.historia && !this.red && window.__PR_REPRO?.tipo === `local` && window.__PR_REPRO.semilla === r.historia?.lados?.semilla;
       {
-        let esp = !!this.red?.espectador;
+        // A replay is watched like a spectator (user 13/12/2026): no moves, no reserve Pokémon, no switch panel
+        let esp = !!this.red?.espectador || window.__PR_REPRO_ACTIVA;
         esp !== !!this.hudEsp && this.hud.limpiar(), this.hudEsp = esp
       }
-      window.__PR_AZAR_RED = this.red ? r.historia?.lados?.semilla ?? null : null;
       let o = ++this.tanda;
       a(`pelea`), i([...e, ...t].map(e => typeof e == `string` ? e : e.key)), this.soltarLoAnterior();
       let s = await this.armarLaPartida(e, t, r);
@@ -1214,7 +1220,7 @@ var $ = 1 / 60,
     }
     prHud(p, s) {
       // A network-battle spectator sees the "watch only" HUD (like WATCH in Training)
-      if (!this.localEsBot && !this.red?.espectador) return this.hud.render(p, s);
+      if (!this.localEsBot && !this.red?.espectador && !window.__PR_REPRO_ACTIVA) return this.hud.render(p, s);
       let e = p.propio,
         al = p.aliado,
         ra = p.rivalAliado,
@@ -1288,8 +1294,9 @@ var $ = 1 / 60,
         o = r.actorVisibleDe(`local`) ?? r.actoresDe(`local`)[0];
       if (!o || !a) throw Error(`El jugador local no tiene Pokémon`);
       Ne(this.escena.actors);
-      let s = this.marcarLento(this.leerMando(a, o), a, o),
-        c = this.entrada(r, a, o, i, s, n);
+      // After a replay ends the keys still do nothing (no switch strip, no aim)
+      let s = window.__PR_REPRO_ACTIVA ? this.leerMando(a, o) : this.marcarLento(this.leerMando(a, o), a, o),
+        c = window.__PR_REPRO_ACTIVA ? null : this.entrada(r, a, o, i, s, n);
       c && (this.liveAim = me(c)), this.guia.paso(r, a, o, {
         lanzo: c !== null,
         rueda: s.rueda !== 0,
@@ -1302,9 +1309,16 @@ var $ = 1 / 60,
           dtSeconds: n,
           congelada: i
         }),
-        u = r.jugador(`local`) ?? a,
-        d = this.fichaEnNiebla.ajustar(q(r, u, o, l, this.manifest, this.escena.gesto, this.controles, this.gestoP2), l !== void 0 && l.veloDeNiebla !== `nitido`, prKeyHud(l));
-      this.hud.render(d, n), this.pintarTactil(d, u, r)
+        // NETWORK BATTLE already over (historia is null): the HUD keeps showing this PC's player, as in cuadroRed.
+        // With «local» the one who joined saw the host's team as their own (user 13/12/2026)
+        red = this.red,
+        yoHud = red?.yo ?? `local`,
+        u = r.jugador(yoHud) ?? a,
+        oHud = red ? r.actorVisibleDe(yoHud) ?? r.actoresDe(yoHud)[0] ?? o : o,
+        fichaHud = red ? q(r, u, oHud, l, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V) : q(r, u, o, l, this.manifest, this.escena.gesto, this.controles, this.gestoP2);
+      red?.espejoHud && (fichaHud.espejo = !0);
+      let d = this.fichaEnNiebla.ajustar(fichaHud, l !== void 0 && l.veloDeNiebla !== `nitido`, prKeyHud(l));
+      this.prHud(d, n), red?.espectador || window.__PR_REPRO_ACTIVA || this.pintarTactil(d, u, r)
     }
     // ---- NETWORK BATTLE: battle between two PCs ----
     // Both PCs run the SAME simulation (same seed, same teams) and pass each other, tick by tick,
@@ -1312,7 +1326,10 @@ var $ = 1 / 60,
     // `bot` (right). Each one fights with their own controls; the other is seen as an AI (no buttons).
     // The connection is left ready by pantalla-online.js in window.__PR_RED_PARTIDA.
     redIniciar(opc) {
-      window.__PR_AZAR_SIM = null;
+      // Randomness of passives and other simulation things: seeded in every fight with fixed ticks, so the other PC of a
+      // network battle and any replay draw the same
+      window.__PR_AZAR_SIM = this.historia ? this.prAzar(opc?.historia?.lados?.semilla) : null;
+      this.prReproArmar(opc);
       let red = this.red,
         trans = window.__PR_RED_PARTIDA?.red;
       if (!red) return;
@@ -1354,19 +1371,103 @@ var $ = 1 / 60,
         for (let k = 0; k < red.D; k++) red.buf[id][k] = neutro()
       }
       red.enviado = red.D;
-      // Randomness of passives and other simulation things: the same on both PCs
-      let semilla = (opc?.historia?.lados?.semilla ?? 1) ^ 0x9e3779b9;
-      window.__PR_AZAR_SIM = () => {
-        semilla = semilla + 0x6D2B79F5 | 0;
-        let z = Math.imul(semilla ^ semilla >>> 15, 1 | semilla);
-        z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
-        return ((z ^ z >>> 14) >>> 0) / 4294967296
-      };
       let cola = window.__PR_RED_PARTIDA.cola ?? [];
       window.__PR_RED_PARTIDA.cola = null;
       trans.oyentes(m => this.redMensaje(m), () => this.redCortada());
       cola.forEach(m => this.redMensaje(m));
       window.__PR_RED_ESTADO = red
+    }
+    // Seeded stream for the simulation (same formula as before: network replays stay valid)
+    prAzar(s) {
+      let semilla = (s ?? 1) ^ 0x9e3779b9;
+      return () => {
+        semilla = semilla + 0x6D2B79F5 | 0;
+        let z = Math.imul(semilla ^ semilla >>> 15, 1 | semilla);
+        z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
+        return ((z ^ z >>> 14) >>> 0) / 4294967296
+      }
+    }
+    // REPLAYS of fights against the CPU (replay-files.js). Recording: what each human of this PC did per tick, only
+    // when it changes ({ id: [[tick, intention or null]] }; null = no intention from that P2 in that tick).
+    // Playing: window.__PR_REPRO = { tipo: `local`, semilla, ints } with this fight's seed; the recorded
+    // intentions replace the keyboard/gamepad.
+    prReproArmar(opc) {
+      let sem = opc?.historia?.lados?.semilla ?? null,
+        rep = window.__PR_REPRO,
+        local = !!this.historia && !this.red;
+      window.__PR_ULTIMA_GRABACION = null;
+      this.prSemilla = sem;
+      this.prRepro = local && rep?.tipo === `local` && rep.semilla === sem && rep.ints ? this.prLector(rep.ints) : null;
+      this.prGrab = local && !this.prRepro ? {
+        ints: {},
+        ult: {}
+      } : null
+    }
+    prLector(ints) {
+      let pos = {},
+        val = {},
+        en = (id, k) => {
+          let l = ints[id] || [],
+            p = pos[id] ?? 0;
+          for (; p < l.length && l[p][0] <= k; p++) val[id] = l[p][1];
+          return pos[id] = p, val[id] ?? null
+        },
+        copia = v => v ? JSON.parse(JSON.stringify(v)) : null;
+      return {
+        valor: (id, k) => copia(en(id, k)),
+        extras: k => Object.keys(ints).filter(id => id !== L).map(id => ({
+          id: id,
+          intencion: copia(en(id, k))
+        })).filter(x => x.intencion)
+      }
+    }
+    // The intention of this tick (local fights): the recorded one in a replay; otherwise the player's, recorded
+    prIntencion(t) {
+      let k = t.ticks,
+        rep = this.prRepro;
+      if (rep) {
+        let v = rep.valor(L, k);
+        return t.pendienteExtras = rep.extras(k), v ?? t.siguiente(this.cursorDelMando())
+      }
+      let v = t.siguiente(this.cursorDelMando());
+      return this.prGrab && (this.prPend = {
+        k: k,
+        v: v,
+        ex: [...t.pendienteExtras ?? []]
+      }), v
+    }
+    // After the tick: what is recorded. Yours goes as the simulation uses it (n: trainers.js rounding; rounding it again
+    // gives the same) and the aim only when the tick read it or there was an action, like the game's own recorder:
+    // otherwise the camera moving changes it every frame and it changes nothing. P2s go as they are (used raw).
+    prAnotar(t) {
+      let g = this.prGrab,
+        p = this.prPend;
+      if (this.prPend = null, !g || !p) return;
+      try {
+        let q = n(p.v);
+        t.leyo || q.acciones.length > 0 || q.apuntaCaida || !g.mira ? g.mira = q.apuntar : q.apuntar = g.mira;
+        let ahora = {
+          [L]: q
+        };
+        for (let x of p.ex) x?.id && x.intencion && (ahora[x.id] = x.intencion);
+        for (let id of new Set([...Object.keys(ahora), ...Object.keys(g.ult)])) {
+          let s = id in ahora ? JSON.stringify(ahora[id]) : `null`;
+          g.ult[id] !== s && (g.ult[id] = s, (g.ints[id] ??= []).push([p.k, JSON.parse(s)]))
+        }
+      } catch (e) {
+        console.warn(`[REPETICION] no se pudo grabar el tick`, p.k, e), this.prGrab = null
+      }
+    }
+    // End of the fight: the recording is left for the end screen (GUARDAR REPETICIÓN, replay-files.js)
+    prGuardarGrabacion(n) {
+      let red = this.red,
+        g = red ? red.grab : this.prGrab;
+      window.__PR_ULTIMA_GRABACION = g ? {
+        tipo: red ? `red` : `local`,
+        semilla: this.prSemilla,
+        ticks: n?.ticks ?? 0,
+        ints: JSON.parse(JSON.stringify(g.ints))
+      } : null, this.prGrab = null
     }
     redMensaje(m) {
       let red = this.red;
@@ -1529,6 +1630,8 @@ var $ = 1 / 60,
         yo2: yo2,
         // SPECTATOR (watch only): controls no side; the host (who === `host`) passes the guest's data to them
         espectador: c.espectador === !0,
+        // REPLAY (online-screen.js marks it in __PR_RED_PARTIDA): nobody else waits for it, so it can be paused
+        repeticion: !!window.__PR_RED_PARTIDA?.repeticion,
         esHost: c.quien === `host`,
         espectadores: Array.isArray(c.espectadores) ? c.espectadores : [],
         // Host: the id (from the relay) of the guest who plays. Only they can cut the battle.
@@ -1565,6 +1668,8 @@ var $ = 1 / 60,
       if (red.cortada && !red.terminada) {
         // The other one left: I win
         red.terminada = !0;
+        // Combat log: who disconnected (the humans not on this PC) and who wins (combat-log.js)
+        window.__PR_REGISTRO?.desconexion?.(jug.ladoId, red.humanos.filter(id => !red.mios.includes(id)));
         let fin = t.fin(combate, jug.ladoId, yo, red.aliadoId);
         return this.avisarFin({
           ganador: jug.ladoId
@@ -1641,8 +1746,10 @@ var $ = 1 / 60,
           t: `pronto`
         }))
       }
-      // 3. Simulate: only if I have every human's data for that tick (otherwise I wait for the other)
-      let pasos = red.rivalListo && !red.terminada ? t.pasos(e * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1)) : (t.pausar(), 0),
+      // 3. Simulate: only if I have every human's data for that tick (otherwise I wait for the other).
+      // A replay with the pause open does not advance (same freeze as against the CPU: pausarPorGiro)
+      let pausaRep = red.repeticion && this.pausarPorGiro(!1);
+      let pasos = !pausaRep && red.rivalListo && !red.terminada ? t.pasos(e * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1)) : (t.pausar(), 0),
         hecho = 0,
         u;
       for (; hecho < pasos; hecho++) {
@@ -1691,9 +1798,13 @@ var $ = 1 / 60,
       let o = Math.min(e, 6),
         s = o / 60,
         c = this.pausarPorGiro(!1);
+      // Weather (and the passives' tick inside it) runs once per simulation tick below, like in a network battle: with
+      // the frame's time it depended on the screen and a replay could not be repeated
       if (c) t.pausar();
+      // Replay (user 13/12/2026): nothing of the keyboard or gamepad is read (TAB, aim, slow motion), like a network
+      // spectator; every intention comes from the recording
+      else if (window.__PR_REPRO_ACTIVA) t.anotar($e(G(0))), t.anotarExtras([]);
       else {
-        climaTick(this.ctx, this.escena.actors, s);
         let ints = this.intencionesHumanas(n, r, a, s);
         t.anotar(this.localEsBot ? $e(this.cursorDelMando()) : ints.propia), t.anotarExtras(ints.extras)
       }
@@ -1707,18 +1818,18 @@ var $ = 1 / 60,
       let l = c ? 0 : t.pasos(e * this.lento * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1)),
         u;
       l === 0 && (u = this.mundoQuieto(n, a, o, s));
-      for (let e = 0; e < l && (t.paso(n, this.ctx, t.siguiente(this.cursorDelMando()), () => {
+      for (let e = 0; e < l && (climaTick(this.ctx, this.escena.actors, $), t.paso(n, this.ctx, this.prIntencion(t), () => {
           let e = i() ?? a;
           u = this.mundo.avanzar(n, e, {
             dtTicks: 1,
             dtSeconds: $,
             congelada: !1
           })
-        }), !this.avisarFinDeHistoria(n, t)); e++);
+        }), this.prAnotar(t), !this.avisarFinDeHistoria(n, t)); e++);
       let d = n.jugador(`local`) ?? r,
         f = i() ?? a,
         p = this.fichaEnNiebla.ajustar(q(n, d, f, u, this.manifest, this.escena.gesto, this.controles, this.gestoP2), u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u));
-      this.prHud(p, s), this.pintarTactil(p, d, n)
+      this.prHud(p, s), window.__PR_REPRO_ACTIVA || this.pintarTactil(p, d, n)
     }
     // Reads keyboard or gamepad according to the start-up `controles` map (P1 + P2 extras).
     intencionesHumanas(combate, jugLocal, actLocal, dt) {
@@ -1779,9 +1890,11 @@ var $ = 1 / 60,
     sujetosCamara(combate) {
       // NETWORK BATTLE with two humans on this PC: the camera frames both of them
       // (the spectator frames the first two: local and bot)
-      let y2 = this.red?.yo2 ?? (this.red?.espectador ? `bot` : null);
+      // A replay against the CPU too: it is watched like a spectator (user 13/12/2026)
+      let y2 = this.red?.yo2 ?? (this.red?.espectador || window.__PR_REPRO_ACTIVA ? `bot` : null);
       if (y2 && combate) {
-        let a = combate.actorVisibleDe(this.red.yo) ?? combate.actoresDe(this.red.yo)[0],
+        let y1 = this.red?.yo ?? `local`,
+          a = combate.actorVisibleDe(y1) ?? combate.actoresDe(y1)[0],
           b = combate.actorVisibleDe(y2) ?? combate.actoresDe(y2)[0];
         return a && b ? {
           a,
@@ -1846,6 +1959,7 @@ var $ = 1 / 60,
     avisarFinDeHistoria(e, t) {
       let n = t.fin(e, void 0, this.red?.yo, this.red?.aliadoId);
       if (!n) return !1;
+      this.prGuardarGrabacion(n);
       this.red?.grab && this.redEntregarGrabacion(n);
       let r = e.jugador(this.red?.yo ?? L);
       return r && this.avisarFin(e.resultado() ?? {

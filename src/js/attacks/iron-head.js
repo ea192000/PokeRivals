@@ -212,7 +212,7 @@ void main() {
       if (!e) return;
       this.hitAt = this.time;
       let t = e.a;
-      e.out && e.out.dano > 0 && (t.flashTint(14674175, .18), e.retrocede && (t.reproject(), this.ctx.fx.floatingText(n(t), h().retrocede, 15002879, t.depthScale))), this.ctx.fx.shake(D.shake, .24), this.ctx.fx.flash(15266047, .14, .1), this.chispas(this.cabeza(), 1), this.polvo(t, 16, 150)
+      e.out && e.out.dano > 0 && (t.flashTint(14674175, .18)), this.ctx.fx.shake(D.shake, .24), this.ctx.fx.flash(15266047, .14, .1), this.chispas(this.cabeza(), 1), this.polvo(t, 16, 150)
     }
     chispas(e, t) {
       let n = e.s,

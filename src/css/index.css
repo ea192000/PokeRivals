@@ -10020,9 +10020,9 @@ button {
   display: flex
 }
 
+/* Chosen amount: the shaped cyan edge (a rectangular outline was cut by the slanted shape and stuck out) */
 .ficha-market .cantidad-market button.elegida {
-  outline: 2px solid var(--cian);
-  outline-offset: -2px;
+  --acento: var(--cian);
   color: var(--claro)
 }
 
@@ -10758,6 +10758,20 @@ button {
 html.modo-mando :is(button, a[href], input, select, [tabindex]):not([data-forma]):focus {
   outline: 2px solid var(--cian);
   outline-offset: 2px
+}
+
+/* Text fields already show the focus with their own cyan edge */
+html.modo-mando .campo input:not([data-forma]):focus {
+  outline: none
+}
+
+/* Chosen option or active tab (cyan background) with the gamepad focus: the focus paints the text cyan
+   too, so it is inverted like the focused main button. Covers SÍ / NO and other segments, tabs, the ALL
+   filter, the level-up confirm and the Laboratory's chosen berry */
+html.modo-mando :is(.seg.sel, .interruptor.prendido, .historia-market .pest-market.activa, .equipo-unico .pest.activa, .cuadro-ajustes .pest.activa, .online-pantalla .modo-online.activo, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus {
+  background: var(--claro);
+  --acento: var(--claro);
+  color: var(--fondo)
 }
 
 html.modo-mando [data-forma]:is(button, a[href], [tabindex]):not(.btn-principal):focus {

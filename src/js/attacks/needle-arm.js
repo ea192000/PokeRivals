@@ -313,7 +313,7 @@ void main() {
             dy: (Math.random() - .5) * 16,
             rot: t + (Math.random() - .5) * .9
           }))
-        }, n.fin?.golpe?.retrocede && this.ctx.fx.floatingText(h(e), b().retrocede, D.filo, e.depthScale)
+        }, void 0
       }
       this.ctx.fx.shake(4, .12)
     }

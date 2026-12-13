@@ -254,3 +254,12 @@ html.pr-saliendo .velo-cuadro {
   max-width: min(220px, 70vw);
   z-index: 40;
 }
+
+/* ACCOUNT kept clean: the friend code with COPY and the ACCOUNT row with DELETE ACCOUNT are not needed in the
+   local game, so they are hidden (the code is still there, only not shown) */
+.contenido-usuario .fila-apodo-cuenta > .codigo-amigo,
+.contenido-usuario .fila-apodo-cuenta > .btn,
+.contenido-usuario:has(> .fila-apodo-cuenta > .apodo-cuenta) > .fila-usuario:not(.fila-apodo-cuenta):not(.fila-registro):not(.fila-repeticion),
+.contenido-usuario .pie-amigos:not(:has(.campo, .alerta)) > .btn.peligro {
+  display: none;
+}

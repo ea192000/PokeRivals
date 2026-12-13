@@ -422,8 +422,8 @@ var M = y({
       fin: `.`
     },
     username: {
-      placeholder: `TU USERNAME`,
-      etiqueta: `username`,
+      placeholder: `TU NOMBRE DE USUARIO`,
+      etiqueta: `nombre de usuario`,
       eligi: `INGRESA TU NOMBRE DE USUARIO`,
       nota: `De 3 a 16 caracteres: letras, números, guion y guion bajo. Lo ven tus rivales y tus amigos.`,
       continuar: `CONTINUAR`,
@@ -1151,7 +1151,7 @@ var Ni = 0,
     dibujarBarras() {
       let e = this.shownHp / this.maxHp,
         t = this.poisonWasGrave,
-        n = `${+!!this.vidaConAlarma}|${Math.round(e*60)}|${Math.round(this.energia*20)}|${+!!this.isBurned}|${+!!this.isGmax}|${this.isPoisoned?t?2:1:0}|${+!!this.isFrozen}|${+!!this.isParalyzed}|${+!!this.isConfused}|${+!!this.isAsleep}|${+!!this.isTaunted}|${+!!this.menores?.enamorado}|${this.stageCount}|${+!!this.__calculoPendiente}`;
+        n = `${+!!this.vidaConAlarma}|${Math.round(e*60)}|${Math.round(this.energia*20)}|${+!!this.isBurned}|${+!!this.isGmax}|${this.isPoisoned?t?2:1:0}|${+!!this.isFrozen}|${+!!this.isParalyzed}|${+!!this.isConfused}|${+!!this.isAsleep}|${window.__PR_EFECTOS?.clave?.(this)??``}|${this.stageCount}`;
       if (n === this.barsKey) return;
       this.barsKey = n;
       let r = this.bars;
@@ -1160,10 +1160,13 @@ var Ni = 0,
         alpha: .7
       });
       let i = wr[Cr(e, this.vidaConAlarma)];
-      r.rect(-15, this.barTop, Math.max(0, Math.round(Li * e)), 3).fill(i), r.rect(-15, this.barTop + 3, Math.max(0, Math.round(Li * this.energia)), 1).fill(8255999), [this.isBurned && Ri, this.isGmax && 14100991, this.isPoisoned && Ui, this.isFrozen && zi, this.isParalyzed && Bi, this.isConfused && Hi, this.isAsleep && qi, this.isTaunted && Gi, this.menores?.enamorado && PiRosa, this.stageCount > 0 && Vi, this.__calculoPendiente && CiGris].filter(e => typeof e == `number`).forEach((e, n) => {
+      r.rect(-15, this.barTop, Math.max(0, Math.round(Li * e)), 3).fill(i), r.rect(-15, this.barTop + 3, Math.max(0, Math.round(Li * this.energia)), 1).fill(8255999), [this.isBurned && Ri, this.isGmax && 14100991, this.isPoisoned && Ui, this.isFrozen && zi, this.isParalyzed && Bi, this.isConfused && Hi, this.isAsleep && qi, ...(window.__PR_EFECTOS?.cuadritos?.(this) ?? []), this.stageCount > 0 && Vi, /* Analytic: now in the fist chip (effect-icons.js) */].filter(e => typeof e == `number` || e && typeof e.color == `number`).forEach((e, n) => {
+        // Other timed effects (effect-icons.js): { color, centro }; Taunt and Cute Charm are among them now
+        let c = typeof e == `number` ? null : e;
+        c && (e = c.color);
         let i = -21 - n * 5;
         r.rect(i, this.barTop - 1, 4, 4).fill(e);
-        let a = e === Ui && t ? Wi : e === Gi ? Ki : e === PiRosa ? PiRosaClaro : -1;
+        let a = e === Ui && t ? Wi : c?.centro ?? -1;
         a >= 0 && r.rect(i + 1, this.barTop, 2, 2).fill(a)
       })
     }
@@ -2503,13 +2506,24 @@ var So = [`confirmar`, `volver`, `pausa`, `sacar`],
     constructor(e) {
       this.servicio = e, e.alCuadro(e => this.cuadro(e))
     }
+    // L / R in menus: Q / E (previous / next tab) on screens or boxes with tabs for those keys ([data-hombros]:
+    // MISSIONS / ACHIEVEMENTS, POKÉDEX / ATLAS, SHOP, NETWORK BATTLE, SETTINGS). Elsewhere E means EDIT, so nothing is sent
+    prHombros(e, t) {
+      let l = (e.botones?.[4] ?? 0) >= .5,
+        r = (e.botones?.[5] ?? 0) >= .5,
+        antes = this.prAntesHombros ?? [l, r];
+      this.prAntesHombros = [l, r];
+      if (!t.querySelector?.(`[data-hombros]`)) return;
+      let n = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : document.body;
+      l && !antes[0] ? Ao(n, `q`) : r && !antes[1] && Ao(n, `e`)
+    }
     cuadro(e) {
       if (this.botones.leer(e, this.servicio.config()), !e || this.servicio.capturando || document.hidden) {
         this.direccion = null;
         return
       }
       let t = To();
-      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) && Fo()) : (this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) || this.botones.recien(`sacar`) ? No() : this.botones.recien(`pausa`) && Po(), this.flechas(xo(e), performance.now() / 1e3))
+      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) && Fo()) : (this.prHombros(e, t), this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) || this.botones.recien(`sacar`) ? No() : this.botones.recien(`pausa`) && (document.documentElement.classList.contains(`con-pausa`) && !document.querySelector(`.velo-cuadro`) ? Fo() : Po()), this.flechas(xo(e), performance.now() / 1e3))
     }
     flechas(e, t) {
       e === null ? this.direccion = null : e === this.direccion && t < this.proxima || (this.proxima = t + (e === this.direccion ? vo.cada : vo.primera), this.direccion = e, Io(e))
@@ -3846,7 +3860,13 @@ window.__PR_UI = {
   modal: (e, t) => Ec(e, t),
   boton: (e, t, n) => D(e, t, n),
   formar: e => E(e),
-  tipo: e => mr(e)
+  // The game's "?" button with its tooltip (text, {lado, alinear}); for NETWORK BATTLE (online-screen.js)
+  ayuda: (e, t) => tv(e, t),
+  // NETWORK BATTLE: your own card in the gym rivals' style (prFichaPropia)
+  fichaPropia: (e, t, n, r) => prFichaPropia(e, t, n, r),
+  tipo: e => mr(e),
+  // Pokémon picture in HTML (combat log, combat-log.js): key, direction (frente / propio / rival), sizes, shiny
+  sprite: (e, t, n, r) => jp(e, t, n, r)
 };
 var Dc = {
     nivel: `facil`,
@@ -5161,6 +5181,7 @@ function vu(e, t) {
     catalogo: t.objetos,
     boleto: t.boleto ?? null,
     repelente: t.repelente ?? null,
+    superrepelente: t.superrepelente ?? null,
     caramelo: t.caramelo ?? null,
     polvoIris: t.shiny ?? null
   } : t.t === `historiaVerificada` && t.historia ? {
@@ -8643,7 +8664,8 @@ var Mm = {
   },
   qm = {
     arrastre: 34,
-    raiz: 1
+    // Bind's root: 1 → 4 s (13/12, user: 1 s was not noticed)
+    raiz: 4
   },
   Jm = {
     tackle: {
@@ -8659,7 +8681,8 @@ var Mm = {
       radio: 9
     },
     bind: {
-      alcance: 22,
+      // Reach +50% (22 → 33, 13/12, user): so it is not like Tackle
+      alcance: 33,
       radio: 14
     },
     "wing-attack": {
@@ -9406,7 +9429,7 @@ var Eh = class {
     "powder-snow": [`You unleash an instant snow gust around you with a radius of 100. It has a 10% chance to freeze.`, `Use it against a rival that comes close to you.`],
     "cotton-spore": [`You throw a cotton cloud with a reach of 170 and a radius of 52: whoever enters has their Speed lowered by 2 stages (-50%) for 10 s. Grass immune.`, `Use it to slow down the fast rival or the one coming for you.`],
     "mean-look": [`You throw a quick glare with a reach of 220 that locks the first one it touches for 8 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
-    "spider-web": [`You throw a web with a reach of 190 that locks the first one it touches for 6 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
+    "spider-web": [`You throw a web with a reach of 190 that locks the first one it touches for 8 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
     "sweet-kiss": [`You throw a slow kiss with a reach of 200 that confuses the first one it touches.`, `It is slow: throw it up close to confuse the rival.`],
     "milk-drink": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
     "soft-boiled": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
@@ -9440,7 +9463,7 @@ var Eh = class {
     "morning-sun": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
     "synthesis": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
     "pain-split": [`You throw a slow tether with a reach of 200 that links you to the first one it touches and splits the HP between the two of you.`, `Use it when you have little HP and the rival has a lot.`],
-    "spikes": [`You plant spikes in a radius of 80 with a reach of 200 for 12 s. Whoever crosses the area loses 10% of its HP and slows down for a moment. If it stays there, it keeps losing HP.`, `Use it to close off part of the arena: it forces the rival through where you want.`],
+    "spikes": [`You plant spikes in a radius of 80 with a reach of 200 for 12 s. Whoever crosses the area loses 10% of its HP and slows down for 1 s. If it stays there, it keeps losing HP.`, `Use it to close off part of the arena: it forces the rival through where you want.`],
     "belly-drum": [`You raise your Attack to the max for 10 s in exchange for half your HP. It fails if you have half your HP or less.`, `Use it with full HP and far from the rival; then, attack.`],
     "rock-polish": [`Raises your Speed by 2 stages (+100%) for 10 s.`, `Use it to flee or chase: it raises your Speed stat.`],
     "work-up": [`Raises your Attack and Special Attack by 1 stage (+50%) for 10 s.`, `Use it if you mix physical and special hits.`],
@@ -9502,7 +9525,7 @@ var Eh = class {
     "perish-song": [`You sing and, when you finish, a 60 s countdown appears over you. When it reaches zero, every Pokémon on the field faints. If you faint or leave the field, the countdown goes away.`, `Use it when you're losing and you have no other option.`],
     "mist": [`You cover the field in mist for 60 s: at a distance, Pokémon are hidden and whoever is on the ground can't receive negative statuses and takes half damage from Dragon-type moves.`, `Use it against rivals that inflict negative statuses or use Dragon-type moves, or if you want to hide.`],
     "bone-rush": [`You throw 2 to 5 bones in a row, slightly spread, with a reach of 175. Most often 2 or 3 land.`, `Aim well ahead: every bone that lands adds up.`],
-    "endure": [`For 2 s, no hit can knock you out: it leaves you at 1 HP.`, `Use it when you're low on HP and the rival is about to hit you.`],
+    "endure": [`For 4 s, no hit can knock you out: it leaves you at 1 HP.`, `Use it when you're low on HP and the rival is about to hit you.`],
     "nightmare": [`You send a shadow along the ground to the rival with a reach of 200. Only if it's asleep, it takes 25% of its max HP and wakes it up. You stay still until the shadow returns.`, `Use it after putting the rival to sleep.`],
     "air-cutter": [`You fire three spiraling wind sickles with a speed of 700 and a reach of 200. Each one deals half damage and up to two land. 1 in 4 is a crit (+50%).`, `It's the mid-range Flying special move: against a rival moving sideways, some sickle lands.`],
     "arm-thrust": [`You strike 2 to 5 straight palm thrusts in a row, with no wind-up. Each one pushes the rival and moves you a step forward. Most often 2 or 3 land.`, `Use it up close: the whole series hits like one big move.`],
@@ -9510,7 +9533,7 @@ var Eh = class {
     "blast-burn": [`You send a trail of fire that runs to the chosen point, with a reach of 230, and raises a ring of flames with a radius of 58 that closes in 0.55 s. Then you can't do anything for 1.5 s. It hits whoever jumps, but not whoever is underground.`, `It can be dodged by walking outward: use it on a slowed or cornered rival.`],
     "blaze-kick": [`You take a short stride and throw a fire crescent kick with a reach of 50 and a 90° fan, with a short wind-up. 1 in 4 is a crit (+50%). It has a 10% chance to burn.`, `It's a fast, strong close-range Fire hit. If you raised the crit chance before, the crit is almost certain.`],
     "bullet-seed": [`You fire 2 to 5 seeds in a row, one every 0.16 s. Each seed can be dodged on its own.`, `Use it against a rival that stays still: with luck you land five.`],
-    "charge": [`Raises your Special Defense by 1 stage (+50%) for 10 s. Your next damaging Electric move deals double damage if you use it within 6 s.`, `Activate it before your strongest Electric move: the charge is spent by the first Electric move that lands.`],
+    "charge": [`Raises your Special Defense by 1 stage (+50%) for 10 s. Your next damaging Electric move deals double damage if you use it within 4 s.`, `Activate it before your strongest Electric move: the charge is spent by the first Electric move that lands.`],
     "crush-claw": [`You take a short stride and make three vertical claw swipes with a reach of 50, with a short wind-up. It has a 50% chance to lower the rival's Defense by 1 stage (-33%) for 4 s.`, `Use it against the rival that fights up close: afterwards, your physical moves deal more damage.`],
     "dark-void": [`You create a black stain on the chosen point, with a reach of 200 and a radius of 67, after 0.6 s. 1 s later it puts whoever is still inside to sleep for 2.5 s; no type is immune. It is avoided by dodging, jumping or switching Pokémon.`, `It forces the rival to get out or to spend its dodge: throw it at whoever is charging a move or cornered.`],
     "doom-desire": [`You plant a steel mine on the chosen point, with a reach of 230: it marks a radius of 52 and explodes after 1.1 s. It also hits whoever is in the air.`, `Use it to block one of the rival's exits. If the rival sees the mark, it walks out.`],
@@ -9559,7 +9582,7 @@ var Eh = class {
     "fissure": [`After 0.45 s standing still you open a crack with a reach of 180 that moves forward slowly and faints in one blow the first rival it touches. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%). It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
     "guillotine": [`After 1 s of charging you close a pincer with a reach of 28 that faints in one blow the rival it catches. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%).`, `A risky bet: it rarely hits, but it faints in one blow.`],
     "horn-drill": [`You rush in a horn charge with a reach of 110 and faint in one blow the rival you reach. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%). It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
-    "sheer-cold": [`You mark a circle with a radius of 50 and a reach of 220 that lasts 7 s: whoever stays inside slows down and, after 3.6 s, freezes. If it is still frozen 1.5 s later, it faints. Ice types are immune.`, `Use it to punish the rival that stays still in the circle.`],
+    "sheer-cold": [`You mark a circle with a radius of 50 and a reach of 220 that lasts 8 s: whoever stays inside slows down and, after 3.6 s, freezes. If it is still frozen 1.5 s later, it faints. Ice types are immune.`, `Use it to punish the rival that stays still in the circle.`],
     "destiny-bond": [`You put a mark on yourself for 10 s. If a rival faints you with a hit while it lasts, that rival faints too.`, `Use it when you are about to fall, to take the rival with you.`],
     "memento": [`After a 0.5 s charge you faint and every rival on the field loses 2 stages (-50%) of Attack and Special Attack for 10 s.`, `Use it as a last resort, with low HP, to leave the rivals weakened.`],
     "healing-wish": [`You stand still for 0.5 s (if you get hit, it's cancelled) and faint, leaving a zone with a radius of 36 that lasts 30 s. The first ally that steps in recovers all its HP and is cured of its statuses.`, `Use it when you are about to fall, to heal the teammate that steps in.`],
@@ -9616,7 +9639,7 @@ var Eh = class {
     "drill-peck": [`You rush in a short, fast drill charge with a reach of 120, with no recoil.`, `Use it often: you can repeat the rush without hurting yourself.`],
     "flame-charge": [`You land a hit in a short run with a reach of 130 that leaves the ground burning and, if it hits, raises your Speed by 1 stage (+50%) for 8 s. It has 2 charges.`, `Use it to start the fight: each hit makes you faster.`],
     "take-down": [`You rush in a straight line at full speed with a reach of 180. You take a quarter of the damage dealt.`, `Use it in a straight line: when the rival can't dodge.`],
-    rollout: [`You curl up and roll in a straight line with a reach of 150. Each hit in a row within 3 s deals double the damage of the previous one, up to 4 times. If you miss, the streak ends.`, `The first one barely hurts: chain them without missing, the third already hits hard.`],
+    rollout: [`You curl up and roll in a straight line with a reach of 150. Each hit in a row within 4 s deals double the damage of the previous one, up to 4 times. If you miss, the streak ends.`, `The first one barely hurts: chain them without missing, the third already hits hard.`],
     "flame-wheel": [`You rush wrapped in fire, with a reach of 140. It has a 10% chance to burn.`, `Use it to get in from mid range: it's a Fire rush.`],
     spark: [`You rush in a fast electric run with a reach of 140, with no recoil. It has a 30% chance to paralyze.`, `Use it to get in and slow the rival down: with paralysis, it can't get away from you.`],
     megahorn: [`You rush in a short, heavy horn charge with a reach of 110 that pushes the rival a distance of 76 and stuns it for 0.3 s.`, `Use it to get in and leave the rival still for a moment to keep attacking.`],
@@ -9702,7 +9725,7 @@ var Eh = class {
     "mega-drain": [`You lock onto the rival for 0.3 s, deal damage, and heal for half.`, `Use it to sustain yourself fighting from afar. It breaks if the rival leaves the reach or hits you with a rush.`],
     absorb: [`You mark a point up to a reach of 150, with a radius of 18: it deals damage and heals you for half.`, `It's early sustain from range: use it to recover HP as you go.`],
     "giga-drain": [`You mark a point up to a reach of 180, with a radius of 26: it deals damage and heals you for half.`, `It's strong Grass sustain: it deals damage and keeps you standing.`],
-    gust: [`You throw a small, slow tornado. It leaves the first one it touches in the air for 0.84 s, unable to act.`, `It's not for the damage: it serves to cut off an approach or open the window for a big hit.`],
+    gust: [`You throw a small, slow tornado. It leaves the first one it touches in the air for 1 s, unable to act.`, `It's not for the damage: it serves to cut off an approach or open the window for a big hit.`],
     hurricane: [`You throw a large, slow whirlwind: it lifts the rival. It has a 30% chance to confuse.`, `It's a strong wind move: it has a wind-up, but it deals real damage.`],
     "rock-throw": [`You throw a rock in an arc that lands on the aimed point with a reach of 190 and a radius of 24.`, `It's a lob shot: it goes over whatever is in the way.`],
     "sludge-bomb": [`You throw sludge in a high arc that lands in a radius of 44. It has a 30% chance to poison. It leaves a puddle that poisons whoever steps in it.`, `Aim where the rival will be or where it has to go.`],
@@ -9729,7 +9752,7 @@ var Eh = class {
     "thunder-wave": [`You throw a wave along the ground that paralyzes the first one it touches (Electric and Ground immune).`, `Use it before going in or if the rival tries to escape: it doesn't touch whoever jumps.`],
     toxic: [`You throw a slow cloud that badly poisons: the damage grows every second and reaches about 44% in 6 s.`, `Use it against tough rivals that can take a lot. It can be dodged by walking.`],
     "will-o-wisp": [`You throw three slow flames that burn. The burned rival deals half physical damage.`, `Use it against close-range rivals: it's slow, aim where they're going.`],
-    taunt: [`You fire a quick pulse: the rival it hits can't use status moves for 5 s.`, `Use it against whoever heals, protects themselves or has raised their stats.`],
+    taunt: [`You fire a quick pulse: the rival it hits can't use status moves for 8 s.`, `Use it against whoever heals, protects themselves or has raised their stats.`],
     "sleep-powder": [`You throw a cloud on a point that puts the rival to sleep for 2.5 s. The rival wakes up with the first hit. The Grass type is immune.`, `Put the rival to sleep to open a window for your strongest hit.`],
     "stun-spore": [`You throw a cloud on a point that paralyzes the rival for 3 s. The Grass and Electric types are immune.`, `Use it to keep still a rival that can't be put to sleep.`],
     "poison-powder": [`You throw a cloud on a point that poisons the rival. The Grass, Poison and Steel types are immune.`, `Use it to deal damage little by little to a rival that stays in the zone.`],
@@ -9743,23 +9766,23 @@ var Eh = class {
     growl: [`You growl in a short cone with a reach of 100 and lower the rival's Attack by 1 stage (-33%) for 10 s.`, `Use it before the rival comes in at close range: that way it hits less.`],
     "tail-whip": [`You wag your tail in a short cone with a reach of 100 and lower the rival's Defense by 1 stage (-33%) for 10 s.`, `Use it before your strong hit so it lands more easily.`],
     leer: [`You cast a glare in a cone with a reach of 110 and lower the rival's Defense by 1 stage (-33%) for 10 s.`, `Use it before your strong hit so it lands more easily.`],
-    bind: [`You wrap the rival in a 1 s root that keeps it from walking and dodging, though it can still attack. If you use it several times in a row, each root lasts less.`, `Use it so the rival can't escape the hit that's coming.`],
+    bind: [`You wrap the rival in a 4 s root that keeps it from walking, dodging and switching Pokémon, though it can still attack. If you use it several times in a row, each root lasts 1 s less (at least 1 s).`, `Use it so the rival can't escape the hit that's coming.`],
     screech: [`You screech in a cone and lower the rival's Defense by 2 stages (-50%) for 10 s.`, `Use it just before your strong hit: the rival takes much more damage.`],
     charm: [`You cast a charm in a short cone that lowers the rival's Attack by 2 stages (-50%) for 10 s.`, `Use it when the close-range rival is already coming at you: that way it hits quite a lot less.`],
     "sand-attack": [`You throw a cone-shaped dirt fan that lowers the rival's accuracy by 1 stage for 10 s: its hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it so the strong hit the rival is about to throw at you misses.`],
     supersonic: [`You throw slow sound waves with a reach of 200 that confuse the first one they touch.`, `The rival can dodge it by walking: throw it up close.`],
     "confuse-ray": [`You fire a fast orb that confuses the first one it touches. Nobody is immune.`, `Use it to confuse reliably, from afar and whenever you want.`],
-    disable: [`You fire a quick pulse that disables for 12 s the last move the rival used. If the rival hasn't used anything yet, it does nothing.`, `Use it after the rival has used its best hit: that way it can't repeat it.`],
+    disable: [`You fire a quick pulse that disables for 10 s the last move the rival used. If the rival hasn't used anything yet, it does nothing.`, `Use it after the rival has used its best hit: that way it can't repeat it.`],
     "poison-gas": [`You throw a slow, wide cloud that poisons the first one it touches. Poison and Steel immune.`, `It deals damage little by little: aim where the rival is going.`],
     protect: [`For 0.5 s you block all hits. If you block a hit, you recover 1 s of cooldown. Grabs go through the block.`, `You have to time it: use it against the big hit you see coming, not preemptively.`],
     counter: [`You take a 0.6 s stance with armor: the first physical hit you take makes you return double that damage in a cone. If nobody hits you, you are left exposed.`, `Use it against close-range rivals that are already very close. A grab breaks the stance.`],
     "mirror-coat": [`You take a 0.6 s stance with armor: the first special hit you take makes you return double that damage in a long cone. If nobody hits you, you are left exposed.`, `Use it against special beams and projectiles.`],
-    substitute: [`You pay 10% of your HP and leave an identical decoy in your place that takes the hits for 8 s. On leaving, you are invisible to the rival for 2 s. The invisibility is cut if you attack or get hit, but not if you only move.`, `Use it to vanish: the rival hits the dummy while you reposition or attack from behind.`],
+    substitute: [`You pay 10% of your HP and leave an identical decoy in your place that takes the hits for 8 s. On leaving, you are invisible to the rival for 4 s. The invisibility is cut if you attack or get hit, but not if you only move.`, `Use it to vanish: the rival hits the dummy while you reposition or attack from behind.`],
     reflect: [`You create a fixed barrier on the floor: inside it you take half physical damage for 8 s. Some of the rival's hits can break it.`, `Use it as a base: fight from inside the barrier and step out only to punish the rival.`],
     "light-screen": [`You create a fixed barrier on the floor: inside it you take half special damage for 8 s. Some of the rival's hits can break it.`, `Use it as a base: fight from inside the barrier and step out only to punish the rival.`],
     roost: [`You heal 50% of your HP while you stay exposed for 0.9 s. While resting you lose the Flying type (Ground hits you and you can fall into the void if the arena has one).`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
     recover: [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "leech-seed": [`You throw a seed that latches onto the rival: it heals you 5% of its HP per second for 5 s. Grass immune.`, `Plant it first, then fight: the healing comes by itself.`],
+    "leech-seed": [`You throw a seed that latches onto the rival: it heals you 5% of its HP per second for 4 s. Grass immune.`, `Plant it first, then fight: the healing comes by itself.`],
     "stealth-rock": [`You plant shards in a radius of 110 for 8 s. Whoever crosses the area loses HP depending on its weakness to Rock. If it stays there, it keeps losing HP.`, `Use it to close off part of the arena: it forces the rival through where you want.`],
     "swords-dance": [`Raises your Attack by 2 stages (+100%) for 10 s.`, `Use it before going in, far from the rival, so your next hit hurts more.`],
     "bulk-up": [`Raises your Attack and Defense by 1 stage (+50%) for 10 s.`, `Use it if you fight up close and take hits.`],
@@ -9768,7 +9791,7 @@ var Eh = class {
     withdraw: [`Raises your Defense by 1 stage (+50%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
     "defense-curl": [`Raises your Defense by 1 stage (+50%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
     growth: [`Raises your Attack and Special Attack by 1 stage (+50%), or by 2 stages (+100%) in sun, for 10 s.`, `Use it if you mix physical and special hits.`],
-    "focus-energy": [`Your next damaging hit is a crit (+50%) if you use it within 12 s. It doesn't raise stats.`, `Activate it before your strongest hit to go for crits.`]
+    "focus-energy": [`Your next damaging hit is a crit (+50%) if you use it within 10 s. It doesn't raise stats.`, `Activate it before your strongest hit to go for crits.`]
   };
 
 function Oh(e) {
@@ -10269,7 +10292,7 @@ var W = y({
       consumibles: `Hierbas, semillas y gemas se consumen al activarse. `,
       comprasQue: (e, t) => `¿Compras ${e} por ${t} de oro?`,
       vendesQue: (e, t) => `¿Vendes ${e} por ${t} de oro?`,
-      teQuedan: e => `Te quedan ${e} de oro.`,
+      teQuedan: e => `Te quedan ${String(e).replace(/\B(?=(\d{3})+(?!\d))/g, `.`)} de oro.`,
       aQuien: (e, t) => `¿Vuelves shiny a ${e} por ${t} de oro?`,
       noSeDeshace: `No se deshace: queda shiny para siempre.`
     },
@@ -10382,7 +10405,7 @@ var W = y({
       consumibles: `Herbs, seeds and gems are consumed when they activate. `,
       comprasQue: (e, t) => `Buy ${e} for ${t} gold?`,
       vendesQue: (e, t) => `Sell ${e} for ${t} gold?`,
-      teQuedan: e => `You'll have ${e} gold left.`,
+      teQuedan: e => `You'll have ${String(e).replace(/\B(?=(\d{3})+(?!\d))/g, `.`)} gold left.`,
       aQuien: (e, t) => `Make ${e} shiny for ${t} gold?`,
       noSeDeshace: `It can't be undone: it stays shiny forever.`
     },
@@ -12428,7 +12451,8 @@ function tv(e, t = {}) {
   return ev(k(`button`, {
     class: `signo-ayuda`,
     type: `button`,
-    "aria-label": w().ayuda
+    "aria-label": w().ayuda,
+    "data-foco": `ayuda`
   }, `?`), e, t).el
 }
 var nv = {
@@ -13981,6 +14005,29 @@ function _y(e, t, n, r = {}) {
     class: `dato10 saca-rival`,
     "aria-hidden": `true`
   }, a.sacaVisible(i.length)) : null, r.pago ? fy(e, r.pago) : null)
+}
+// NETWORK BATTLE: your own card, like a gym rival's (small): your trainer and your team, without seal or prize.
+// The trainer looks to the right (towards the battle), unlike a rival's.
+// e: trainer id, t: the name on top, n: [{especie, nivel}] (up to 6), r: {tipos, nombre} of each species
+function prFichaPropia(e, t, n, r) {
+  return k(`div`, {
+    class: `ficha-rival chica ficha-propia`,
+    role: `group`,
+    "aria-label": t
+  }, k(`span`, {
+    class: `fondo-ficha`,
+    "data-forma": `/12 /12`,
+    "aria-hidden": `true`
+  }), k(`div`, {
+    class: `figura-rival`,
+    "aria-hidden": `true`
+  }, Vp(e, 1, !1)), k(`div`, {
+    class: `cab-rival`
+  }, k(`b`, {
+    class: `dato10 nom-rival`
+  }, String(t).toUpperCase())), k(`div`, {
+    class: `equipo-rival`
+  }, ...n.slice(0, 6).map(e => my(e, r, !0))))
 }
 var vy = 2800,
   {
@@ -16276,7 +16323,8 @@ function gx(e, t) {
   let n = px(k(`button`, {
     class: `signo-ayuda`,
     type: `button`,
-    "aria-label": q().gimnasio.reglasDelEncuentro
+    "aria-label": q().gimnasio.reglasDelEncuentro,
+    "data-foco": `ayuda-reglas`
   }, `?`), `reglas`);
   return k(`span`, {
     class: `reglas-gimnasio`
@@ -16559,9 +16607,10 @@ var vx = {
         r = k(`button`, {
           class: `chip-cab`,
           type: `button`,
-          "data-forma": `/ /`
+          "data-forma": `/ /`,
+          "data-hombros": `1`
         }, T(e.modo === `misiones` ? `E` : `Q`), e.modo === `misiones` ? n.logros : n.misiones);
-      r.addEventListener(`click`, () => e.otra()), this.el = k(`div`, {
+      r.addEventListener(`click`, () => e.otra()), prHombroKbd(r), this.el = k(`div`, {
         class: `escenario historia-c misiones-pantalla ${e.modo}`
       }, _t({
         modo: `lectura`
@@ -17356,8 +17405,9 @@ var wS = 0,
   TS = -1,
   ES = -2,
   PRP = -3,
-  // Repel (shop-repel.js)
+  // Repel and Super Repel (shop-repel.js)
   RPS = -4,
+  SRP = -5,
   DS = {
     w: 56,
     h: 40,
@@ -17368,12 +17418,12 @@ var wS = 0,
   kS = e => e.motivo === `bloqueado` ? W().bloqueado : ju(e.motivo);
 
 function AS(e, t) {
-  return e.o ? cg(e.o, t) : window.__PR_TIENDA_ENT?.es(e.id) ? sg(window.__PR_TIENDA_ENT.icono(e.id), t) : e.id === PRP ? sg(`parche`, t) : e.id === RPS ? sg(`repelente`, t) : e.id === ES ? dg(t) : e.id === TS ? ug(t) : lg(t)
+  return e.o ? cg(e.o, t) : window.__PR_TIENDA_ENT?.es(e.id) ? sg(window.__PR_TIENDA_ENT.icono(e.id), t) : e.id === PRP ? sg(`parche`, t) : window.__PR_REPELENTE?.es(e.id) ? sg(window.__PR_REPELENTE.icono(e.id), t) : e.id === ES ? dg(t) : e.id === TS ? ug(t) : lg(t)
 }
 
 function jS(e) {
   let t = W().queSeCompra;
-  return e.o ? e.nombre : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.queSeCompra(e.id) : e.id === wS ? (e.cantidad > 1 ? t.boletos(e.cantidad) : t.boleto) : e.id === RPS ? window.__PR_REPELENTE.queSeCompra(e.cantidad) : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
+  return e.o ? e.nombre : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.queSeCompra(e.id) : e.id === wS ? (e.cantidad > 1 ? t.boletos(e.cantidad) : t.boleto) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.queSeCompra(e.cantidad, e.id) : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
 }
 
 function MS() {
@@ -17433,7 +17483,8 @@ var FS = class e {
       window.__PR_TIENDA_VER = null, pv && (this.viendo = pv.id, pv.slot !== void 0 && (this.paraParche = pv.slot));
       let t = Cc(() => e.volver());
       this.el = k(`div`, {
-        class: `escenario historia-c historia-market`
+        class: `escenario historia-c historia-market`,
+        "data-hombros": `1`
       }, _t({
         modo: `lectura`
       }), Sc({
@@ -17461,7 +17512,7 @@ var FS = class e {
         5: 5,
         0: g.carameloEnMarket.porPedido
       } [e.key];
-      if (n !== void 0 && (this.viendo === TS || this.viendo === wS || this.viendo === RPS)) return this.elegirCantidad(n);
+      if (n !== void 0 && (this.viendo === TS || this.viendo === wS || window.__PR_REPELENTE?.es(this.viendo))) return this.elegirCantidad(n);
       go(this.el, e.key, e.target instanceof HTMLElement ? e.target : null) && e.preventDefault()
     }
     enfocar() {
@@ -17535,7 +17586,7 @@ var FS = class e {
     }
     ofertaDe(e, enFicha) {
       if (e === wS) return this.ofertaDelBoleto(enFicha ? this.cantidad : 1);
-      if (e === RPS) return window.__PR_REPELENTE?.oferta(this.estado(), enFicha ? this.cantidad : 1) ?? null;
+      if (window.__PR_REPELENTE?.es(e)) return window.__PR_REPELENTE.oferta(this.estado(), enFicha ? this.cantidad : 1, e) ?? null;
       // Shop «Training» tab (shop-training.js). In the detail panel (enFicha) vitamins use the ×1/×5/×10 amount;
       // the cards always show one
       if (window.__PR_TIENDA_ENT?.es(e)) return window.__PR_TIENDA_ENT.oferta(e, this.estado(), enFicha ? this : null);
@@ -17549,7 +17600,7 @@ var FS = class e {
       let e = this.estado()?.progreso;
       this.recursos.replaceChildren(_(`caramelos`, e?.caramelos ?? 0), _(`oro`, e?.oro ?? 0), _(`boletos`, e?.boletos ?? 0));
       let t = document.activeElement?.dataset.foco;
-      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
+      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS)), this.carta(this.ofertaDe(SRP))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
       let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
       this.pestana === `cristal` && n.sort((e, t) => {
         // Exclusivos: Pikastal, Eeveestal, Snorlastal, Mewstal, Alo-Raistal, Ash-Pikastal
@@ -17590,10 +17641,10 @@ var FS = class e {
             tecla: r
           } : {}
         });
-      return i.setAttribute(`role`, `tab`), i.setAttribute(`aria-selected`, String(e === this.pestana)), i.dataset.foco = `pest:${e}`, i
+      return i.setAttribute(`role`, `tab`), i.setAttribute(`aria-selected`, String(e === this.pestana)), i.dataset.foco = `pest:${e}`, prHombroKbd(i)
     }
     elegirPestana(e) {
-      e !== this.pestana && (this.pestana = e, this.pintar())
+      e !== this.pestana && (this.pestana = e, this.pintar(), this.prFocoPestana(e))
     }
     pestanaDe(e) {
       return e.efecto.k === `mega` || e.efecto.especies || e.efecto.k === `dinamax` || e.efecto.k === `teraNatural` || e.efecto.k === `teraAstral` ? `mega` : e.clase
@@ -17630,7 +17681,7 @@ var FS = class e {
     }
     static cuantos(e) {
       let t = W().ficha.tenes;
-      return e.o ? t.objeto(e.tiene) : e.id === RPS ? window.__PR_REPELENTE.cuantos(e.tiene) : e.id === ES ? t.shiny(e.tiene) : e.id === TS ? t.caramelos(e.tiene) : t.boletos(e.tiene)
+      return e.o ? t.objeto(e.tiene) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.cuantos(e.tiene, e.id) : e.id === ES ? t.shiny(e.tiene) : e.id === TS ? t.caramelos(e.tiene) : t.boletos(e.tiene)
     }
     // ×1 / ×5 / ×10: rare candies and vitamins (l = its own label, shop-training.js)
     cantidades(l) {
@@ -17673,7 +17724,7 @@ var FS = class e {
           chico: !0,
           tecla: `C`
         });
-      c.disabled = n !== null || this.enviando;
+      c.disabled = n !== null || this.enviando, c.dataset.foco = `comprar`;
       let venta = t.o && t.precio !== null ? Math.max(5, Math.round(t.precio / 2 / 5) * 5) : null,
         v = t.o ? D(venta === null ? a.ficha.verbos.vender : oro([a.ficha.verbos.vender, venta]), () => this.confirmarVenta(), {
           rol: `primario`,
@@ -17681,8 +17732,8 @@ var FS = class e {
           tecla: `V`,
           clase: `vender`
         }) : null;
-      v && (v.disabled = (t.vendibles ?? t.libres ?? t.tiene) <= 0 || venta === null || this.enviando);
-      let l = t.o ? hg.find(e => e.clase === t.o?.clase)?.titulo ?? `` : i ? w().recursos.visible.caramelos[1] : t.id === RPS ? window.__PR_REPELENTE.etiqueta() : ent ? ent.etiqueta(t.id) : pp ? window.__PR_PARCHE.etiqueta() : r ? a.ficha.etiquetas.paraSiempre : w().recursos.visible.boletos[1];
+      v && (v.disabled = (t.vendibles ?? t.libres ?? t.tiene) <= 0 || venta === null || this.enviando, v.dataset.foco = `vender`);
+      let l = t.o ? hg.find(e => e.clase === t.o?.clase)?.titulo ?? `` : i ? w().recursos.visible.caramelos[1] : window.__PR_REPELENTE?.es(t.id) ? window.__PR_REPELENTE.etiqueta(t.id) : ent ? ent.etiqueta(t.id) : pp ? window.__PR_PARCHE.etiqueta() : r ? a.ficha.etiquetas.paraSiempre : w().recursos.visible.boletos[1];
       this.ficha.replaceChildren(k(`div`, {
         class: `cab-ficha`
       }, k(`span`, {
@@ -17691,9 +17742,9 @@ var FS = class e {
         class: `clase`
       }, l), k(`h3`, {}, t.nombre))), k(`p`, {
         class: `efecto`
-      }, t.o ? pg(t.o) : i ? NS() : t.id === RPS ? window.__PR_REPELENTE.efecto() : ent ? ent.efecto(t.id) : pp ? window.__PR_PARCHE.efecto() : r ? PS() : MS()), k(`p`, {
+      }, t.o ? pg(t.o) : i ? NS() : window.__PR_REPELENTE?.es(t.id) ? window.__PR_REPELENTE.efecto(t.id) : ent ? ent.efecto(t.id) : pp ? window.__PR_PARCHE.efecto() : r ? PS() : MS()), k(`p`, {
         class: `nota`
-      }, ent ? ent.cuantos(this, t.id) : pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n && !(ent && n === ent.cuantos(this, t.id)) ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : t.id === wS ? [this.cantidades(a.cuantosBoletos)] : t.id === RPS ? [this.cantidades(window.__PR_REPELENTE.cuantas())] : ent?.conCantidad?.(t.id) ? [this.cantidades(ent.cuantas())] : [], k(`div`, {
+      }, ent ? ent.cuantos(this, t.id) : pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n && !(ent && n === ent.cuantos(this, t.id)) ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : t.id === wS ? [this.cantidades(a.cuantosBoletos)] : window.__PR_REPELENTE?.es(t.id) ? [this.cantidades(window.__PR_REPELENTE.cuantas(t.id))] : ent?.conCantidad?.(t.id) ? [this.cantidades(ent.cuantas())] : [], k(`div`, {
         class: `acciones-ficha`
       }, k(`div`, {
         class: `fila-precios`
@@ -17816,7 +17867,7 @@ var FS = class e {
         a = pr(W().ficha.verbos.comprar, () => {
           c.cerrar(), this.comprar(e, n)
         }),
-        o = e.o ? CS(e.o, n) : e.id === RPS ? this.estado()?.repelente?.precio ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
+        o = e.o ? CS(e.o, n) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.precioUno(this.estado(), e.id) ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
         s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${i.proximo(o)}`,
         c = Ec(this.el, {
           titulo: W().ficha.verbos.comprar,
@@ -17852,7 +17903,19 @@ var FS = class e {
       this.enviando = !0, this.pintarFicha();
       let i = await this.o.historia.pedir(this.pedidoDe(e, n));
       // Training: the chosen Pokémon stays chosen while the item still serves it (elegido() drops it otherwise; user, 13/12/2026)
-      this.enviando = !1, n && window.__PR_TIENDA_ENT?.es(e.id) ? (this.decir(i.ok ? window.__PR_TIENDA_ENT.exito(n, e.id) : window.__PR_TIENDA_ENT.fallo(n, i, kS), !i.ok)) : n && e.id === PRP ? (i.ok && (this.paraParche = null), this.decir(i.ok ? window.__PR_PARCHE.aprendio(n) : window.__PR_PARCHE.fallo(n, i, kS), !i.ok)) : i.ok && n ? (this.paraBrillar = null, this.decir(r.brillo(n.nombre), !1)) : i.ok ? (this.comprado = e.o ? e.id : null, this.decir(r.hecha(jS(e), t), !1)) : n && i.motivo === `nada` ? this.decir(r.yaBrillaba(n.nombre), !0) : !e.o && i.motivo === `nada` ? this.decir(e.id === TS ? r.precioCambio.caramelos : r.precioCambio.boleto, !0) : this.decir(kS(i), !0), this.pintar()
+      this.enviando = !1, n && window.__PR_TIENDA_ENT?.es(e.id) ? (this.decir(i.ok ? window.__PR_TIENDA_ENT.exito(n, e.id) : window.__PR_TIENDA_ENT.fallo(n, i, kS), !i.ok)) : n && e.id === PRP ? (i.ok && (this.paraParche = null), this.decir(i.ok ? window.__PR_PARCHE.aprendio(n) : window.__PR_PARCHE.fallo(n, i, kS), !i.ok)) : i.ok && n ? (this.paraBrillar = null, this.decir(r.brillo(n.nombre), !1)) : i.ok ? (this.comprado = e.o ? e.id : null, this.decir(r.hecha(jS(e), t), !1)) : n && i.motivo === `nada` ? this.decir(r.yaBrillaba(n.nombre), !0) : !e.o && i.motivo === `nada` ? this.decir(e.id === TS ? r.precioCambio.caramelos : r.precioCambio.boleto, !0) : this.decir(kS(i), !0), this.pintar(), this.prRecuperarFoco()
+    }
+    // Changing tab (L / R or Q / E) repaints: if the focus was lost, it goes to the new tab (gamepad)
+    prFocoPestana(e) {
+      let a = document.activeElement;
+      (!a || a === document.body || !a.isConnected || !a.dataset?.foco || a.dataset.foco.startsWith(`pest:`)) && this.el.querySelector(`[data-foco="pest:${e}"]`)?.focus({
+        preventScroll: !0
+      })
+    }
+    // The repaint after buying / selling takes away the focus: back to the item's card (gamepad)
+    prRecuperarFoco() {
+      let a = document.activeElement;
+      (!a || a === document.body || !a.isConnected) && this.enfocar()
     }
     confirmarVenta() {
       let e = this.ofertaDe(this.viendo);
@@ -17881,7 +17944,7 @@ var FS = class e {
         t: `vender`,
         objeto: e.o.id
       });
-      this.enviando = !1, r.ok ? this.decir(n.vendida(jS(e), t), !1) : this.decir(kS(r), !0), this.pintar()
+      this.enviando = !1, r.ok ? this.decir(n.vendida(jS(e), t), !1) : this.decir(kS(r), !0), this.pintar(), this.prRecuperarFoco()
     }
     pedidoDe(e, t) {
       let n = this.estado();
@@ -17894,7 +17957,7 @@ var FS = class e {
       } : t ? {
         t: `volverShiny`,
         slot: t.slot
-      } : e.id === RPS ? window.__PR_REPELENTE.pedido(e.cantidad) : e.id === wS ? {
+      } : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.pedido(e.cantidad, e.id) : e.id === wS ? {
         t: `comprarBoleto`,
         compras: n?.boleto?.compras ?? 0,
         cantidad: e.cantidad
@@ -19003,7 +19066,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.2.1`,
+var FC = `V1.3.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -19711,7 +19774,7 @@ Object.assign(window.__PR_UI, {
 var X = y({
     busqueda: {
       codigo: `CÓDIGO`,
-      apodo: `USERNAME`
+      apodo: `NOMBRE DE USUARIO`
     },
     copiar: `COPIAR`,
     copiado: `COPIADO`,
@@ -19726,22 +19789,22 @@ var X = y({
     aceptar: `ACEPTAR`,
     rechazar: `RECHAZAR`,
     cancelar: `CANCELAR`,
-    cambiarUsername: `CAMBIAR USERNAME`,
-    cambiarUsernameEn: e => `CAMBIAR USERNAME EN ${e}`,
+    cambiarUsername: `CAMBIAR NOMBRE DE USUARIO`,
+    cambiarUsernameEn: e => `CAMBIAR NOMBRE DE USUARIO EN ${e}`,
     borrarCuenta: `BORRAR CUENTA`,
     borrar: `BORRAR`,
     salir: `SALIR`,
     reconectar: `RECONECTAR`,
-    usuario: `USERNAME`,
+    usuario: `NOMBRE DE USUARIO`,
     tuCodigo: `tu código de amigo`,
     codigoOUsername: `código o nombre de usuario del amigo`,
-    eligeUsername: `ELIGE TU USERNAME`,
+    eligeUsername: `ELIGE TU NOMBRE DE USUARIO`,
     usernameDeCuenta: `nombre de usuario de la cuenta`,
-    usernameNuevo: `USERNAME NUEVO`,
+    usernameNuevo: `NUEVO NOMBRE`,
     usernameNuevoAria: `nombre de usuario nuevo`,
-    usernameExacto: `USERNAME EXACTO`,
-    tuUsername: `TU USERNAME`,
-    apodoAria: `apodo`,
+    usernameExacto: `NOMBRE DE USUARIO EXACTO`,
+    tuUsername: `TU NOMBRE DE USUARIO`,
+    apodoAria: `nombre de usuario`,
     loVenTusRivales: `LO VEN TUS RIVALES EN LAS SALAS`,
     alertaBorrar: `¿Estás seguro?`,
     confirmarA: (e, t) => `¿${e} A ${t}?`,
@@ -20243,7 +20306,8 @@ function Nw(e, t) {
       let t = e.fase !== `apagada` && e.fase !== `invitado` && e.fase !== `cargando`;
       r.hidden = !t, r.disabled = !t
     };
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (e, n, a) => (i(e), kw(e, t, n, a)), [r]), i(t.control.vista()), n
+  // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 function Pw(e, t, n) {
@@ -23495,6 +23559,18 @@ function PRe(e) {
     // NETWORK BATTLE: the same training battle, with the room's two teams (network)
     entrenarRed: (t, n, red) => e.rutas.combates.entrenar(t, n, !1, !1, red),
     abrirEquipo: t => e.rutas.abrirEquipo(t),
+    // NETWORK BATTLE: the active saved team's name, and the arrows that change it (the same as the hub's)
+    equipoActivo: () => {
+      let r = gD(e);
+      return r.equipos[r.activo]?.nombre ?? ``
+    },
+    pasarEquipo: t => {
+      let r = gD(e),
+        i = r.equipos.length;
+      if (i < 2) return;
+      let n = xl(r, (r.activo + t + i) % i);
+      e.rutas.equipos.guardados() ? e.rutas.equipos.ponerGuardados(n) : e.cambiarEquipos(n)
+    },
     // Gym or event half-way: the team stays fixed (same as the training strip and the editor)
     equipoFijo: () => !!e.historia.estado?.run,
     // A Pokémon's small sprite (same cell as the team strips) and its main type, for the network lobby
@@ -24026,17 +24102,22 @@ function cO(e) {
       class: `chips-dex`
     }),
     p = () => {
+      // Repainting takes away the focus: it goes back to the same filter (gamepad)
+      let antes = f.contains(document.activeElement) ? [...f.children].indexOf(document.activeElement) : -1;
       f.replaceChildren(...[null, ...oO, `especiales`, `regionales`].map(e => {
         let n = e === `especiales` || e === `regionales`,
           t = k(`button`, {
             class: `chip-filtro${n?` filtro-${e}`:``}${e===r?` sel`:``}`,
             type: `button`,
-            "data-tipo": n ? void 0 : e ?? void 0
+            "data-tipo": n ? void 0 : e ?? void 0,
+            "data-foco": `filtro:${e??`todos`}`
           }, e ? n ? K().pokedex[e] : mr(e) : K().pokedex.todos);
         return t.addEventListener(`click`, () => {
           r = e === r ? null : e, p(), d()
         }), t
-      }))
+      })), antes >= 0 && f.children[antes]?.focus({
+        preventScroll: !0
+      })
     },
     m = k(`input`, {
       type: `search`,
@@ -24127,7 +24208,8 @@ function fO(e, t, n) {
 function pO(e, t) {
   let n = e.cuenta;
   if (!n?.subir || !n.enColeccion?.has(t)) return null;
-  return O(K().pokedex.enTuEquipo, () => n.subir?.(t), `chico subir-dex`)
+  let b = O(K().pokedex.enTuEquipo, () => n.subir?.(t), `chico subir-dex`);
+  return b.dataset.foco = `subir-dex`, b
 }
 
 function qO(e, dex) {
@@ -24138,9 +24220,14 @@ function qO(e, dex) {
     let ahora = window.__PR_SHINY?.alternar(dex);
     if (ahora == null) return;
     ahora ? n.shinyOculto.add(dex) : n.shinyOculto.delete(dex);
-    n.repintar?.()
+    let conFoco = document.activeElement === r;
+    n.repintar?.();
+    // The repaint takes away the focus: back to the new button (gamepad)
+    conFoco && document.querySelector(`.shiny-dex`)?.focus({
+      preventScroll: !0
+    })
   }, `chico subir-dex shiny-dex`);
-  return r.append(T(`S`)), r
+  return r.dataset.foco = `shiny-dex`, r.append(T(`S`)), r
 }
 
 function zO(e, dex) {
@@ -24167,15 +24254,31 @@ function mO(e, t, n, r) {
   }, t))]
 }
 
+// Tab-switch hint: Q / E with the keyboard, L / R with the gamepad (the gamepad shoulders send Q / E)
+function prHombroKbd(chip) {
+  let kb = chip.querySelector(`.kbd`),
+    tx = kb?.textContent ?? ``;
+  if (!kb || tx !== `Q` && tx !== `E`) return chip;
+  kb.dataset.accionMando = `hombro`, kb.replaceChildren(k(`span`, {
+    class: `rotulo-tecla`
+  }, tx), k(`span`, {
+    class: `rotulo-mando`,
+    "aria-hidden": `true`,
+    "data-mando": tx === `Q` ? `L` : `R`
+  }));
+  return chip
+}
+
 function prChipDexAtlas(modo, ir) {
   let t = K(),
     n = k(`button`, {
       class: `chip-cab`,
       type: `button`,
       "data-forma": `/ /`,
-      "data-atlas-switch": `1`
+      "data-atlas-switch": `1`,
+      "data-hombros": `1`
     }, T(modo === `pokemon` ? `E` : `Q`), modo === `pokemon` ? t.tarjetas.atlas : t.tarjetas.pokedex);
-  return n.addEventListener(`click`, () => ir(modo === `pokemon` ? `atlas` : `pokemon`)), n
+  return n.addEventListener(`click`, () => ir(modo === `pokemon` ? `atlas` : `pokemon`)), prHombroKbd(n)
 }
 
 function prAtlasStats(manifest, id) {
@@ -24393,6 +24496,21 @@ function prAtlasItems(e, t) {
   return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, St() === `en` ? `en` : `es`)), n
 }
 
+// Long lists of the Atlas panel (LEARNED BY, Z moves): with the gamepad they get the focus and the
+// d-pad scrolls them; at the edge the arrow goes on and moves the focus
+function prListasMando(panel) {
+  panel.querySelectorAll(`.aprenden-atlas`).forEach((l, i) => {
+    if (l.scrollHeight <= l.clientHeight + 2) return;
+    l.tabIndex = 0, l.dataset.foco = `atlas-lista-${i}`, l.addEventListener(`keydown`, e => {
+      let paso = e.key === `ArrowDown` ? 60 : e.key === `ArrowUp` ? -60 : 0;
+      if (!paso) return;
+      let max = l.scrollHeight - l.clientHeight;
+      if (paso > 0 ? l.scrollTop >= max - 1 : l.scrollTop <= 0) return;
+      l.scrollTop += paso, e.preventDefault(), e.stopPropagation()
+    })
+  })
+}
+
 function prAtlasFila(e, t, n) {
   let r = e.kind !== `mov`,
     g = e.kind === `gmax` || e.kind === `dmax` || e.kind === `z`,
@@ -24549,7 +24667,7 @@ function prAtlasPantalla(e) {
     }),
     u = () => {
       let n = r.find(e => `${e.kind}:${e.id}` === o);
-      l.replaceChildren(...prAtlasDetalle(n, e)), (n?.kind === `mov` || n?.kind === `gmax` || n?.kind === `dmax` || n?.kind === `z`) && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l)
+      l.replaceChildren(...prAtlasDetalle(n, e)), (n?.kind === `mov` || n?.kind === `gmax` || n?.kind === `dmax` || n?.kind === `z`) && n.tipo ? (l.dataset.tipo = n.tipo, l.classList.remove(`atlas-hab-detalle`)) : (delete l.dataset.tipo, l.classList.toggle(`atlas-hab-detalle`, n?.kind === `hab`)), E(l), prListasMando(l)
     },
     d = t => {
       if (t !== o) {
@@ -24581,18 +24699,23 @@ function prAtlasPantalla(e) {
       class: `chips-dex chips-atlas`
     }),
     m = () => {
+      // Repainting takes away the focus: it goes back to the same filter (gamepad)
+      let antes = p.contains(document.activeElement) ? [...p.children].indexOf(document.activeElement) : -1;
       p.replaceChildren(...[null, ...oO, `especial`, `habilidad`].map(e => {
         let n = e === `habilidad`,
           g = e === `especial`,
           r = k(`button`, {
             class: `chip-filtro${n?` filtro-habilidad`:``}${g?` filtro-especial`:``}${e===i?` sel`:``}`,
             type: `button`,
-            "data-tipo": n || g || !e ? void 0 : e
+            "data-tipo": n || g || !e ? void 0 : e,
+            "data-foco": `filtro:${e??`todos`}`
           }, e ? n ? t.habilidad : g ? t.especial : mr(e) : t.todos);
         return r.addEventListener(`click`, () => {
           i = e === i ? null : e, m(), f()
         }), r
-      }))
+      })), antes >= 0 && p.children[antes]?.focus({
+        preventScroll: !0
+      })
     },
     h = k(`input`, {
       type: `search`,

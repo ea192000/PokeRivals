@@ -297,6 +297,7 @@
 
     var opcionesIa = el("div", "opciones-ia");
     var pintarIa = function () {
+      var antes = opcionesIa.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesIa.children, document.activeElement) : -1;
       opcionesIa.replaceChildren.apply(opcionesIa, s.ias.map(function (ia) {
         var elegida = s.config().ia === ia;
         var b = api.boton(t.ias[ia], function () { s.guardarConfig({ ia: ia }); pintarIa(); },
@@ -305,11 +306,14 @@
         return b;
       }));
       if (opcionesIa.isConnected) api.formar(opcionesIa);
+      // Repainting takes away the focus: it goes back to the same place (gamepad)
+      if (antes >= 0 && opcionesIa.children[antes]) opcionesIa.children[antes].focus({ preventScroll: true });
     };
     pintarIa();
 
     var opcionesModo = el("div", "opciones-ia");
     var pintarModo = function () {
+      var antes = opcionesModo.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesModo.children, document.activeElement) : -1;
       opcionesModo.replaceChildren.apply(opcionesModo, s.oponentes.map(function (modo) {
         var elegido = s.config().oponentes === modo;
         var b = api.boton(t.modos[modo], function () { s.guardarConfig({ oponentes: modo }); pintarModo(); },
@@ -318,11 +322,14 @@
         return b;
       }));
       if (opcionesModo.isConnected) api.formar(opcionesModo);
+      // Repainting takes away the focus: it goes back to the same place (gamepad)
+      if (antes >= 0 && opcionesModo.children[antes]) opcionesModo.children[antes].focus({ preventScroll: true });
     };
     pintarModo();
 
     var opcionesEquipo = el("div", "opciones-ia");
     var pintarEquipo = function () {
+      var antes = opcionesEquipo.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesEquipo.children, document.activeElement) : -1;
       opcionesEquipo.replaceChildren.apply(opcionesEquipo, (s.equipos || []).map(function (modo) {
         var elegido = s.config().equipo === modo;
         var b = api.boton(t.modos[modo], function () { s.guardarConfig({ equipo: modo }); pintarEquipo(); },
@@ -331,6 +338,7 @@
         return b;
       }));
       if (opcionesEquipo.isConnected) api.formar(opcionesEquipo);
+      if (antes >= 0 && opcionesEquipo.children[antes]) opcionesEquipo.children[antes].focus({ preventScroll: true });
     };
     pintarEquipo();
 

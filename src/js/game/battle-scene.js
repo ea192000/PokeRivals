@@ -4699,7 +4699,25 @@ var ls = class {
           i = r ? st(r, e) : void 0;
         i && i !== r && (this.partida = nt(this.partida, i)), n.def.local ? this.salidaAutomatica(n) : this.manejarBot(n, e, t)
       }
-      this.verFin()
+      this.verFin(), this.terminada && this.retirarAlFinal()
+    }
+    // Battle over (user 13/12/2026): 1 s after the last KO every trainer withdraws its Pokémon, standing or fainted,
+    // with the recall beam, so nobody is left on the field once the match is decided (2v2 and the like)
+    retirarAlFinal() {
+      if (this.retiradosAlFinal) return;
+      if (this.finEn === void 0) this.finEn = this.reloj;
+      if (this.reloj - this.finEn < 1) return;
+      this.retiradosAlFinal = !0;
+      for (let e of this.jugadores) {
+        let t = this.jugador(e.def.id),
+          n = t && t.activo !== null ? e.def.actores[t.activo] : null;
+        if (!n || n.isRetired) continue;
+        let r = () => {
+          window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(n), this.sacarDeLaArena(n)
+        };
+        // A fainted one is no longer waited for (salirSolo skips retired ones)
+        e.koEn = null, n.isAlive ? (n.lockControl(!0), n.isWalking || n.play(`Idle`, !0)) : n.lockControl(!1), this.oyente.retirar ? this.oyente.retirar(e.def.id, n, r) : r()
+      }
     }
     correrMapa() {
       let e = sa(this.mapa, this.reloj);
@@ -7335,8 +7353,32 @@ var sl = {
   trabado: {
     color: 15259304
   },
+  atrapado: {
+    color: 15259304
+  },
   revelados: {
     color: 16775880
+  },
+  aturdido: {
+    color: 16748518
+  },
+  ralentizado: {
+    color: 6852848
+  },
+  fijado: {
+    color: 16739946
+  },
+  racha: {
+    color: 16743004
+  },
+  cargado: {
+    color: 16765503
+  },
+  aguanta: {
+    color: 16750848
+  },
+  relaja: {
+    color: 10479871
   }
 };
 

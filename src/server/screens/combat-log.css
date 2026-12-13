@@ -1,0 +1,209 @@
+/* COMBAT LOG box (combat-log.js), opened from the pause. A chat: the left side's Pokémon on the left, the right
+   side's on the right; a picture + name every time the one acting changes, and its lines below. */
+
+.cuadro-registro {
+  width: 560px;
+}
+
+.cuadro-registro .registro-lista {
+  /* Stage pixels (the stage is 540 high and scales with the window): vh would grow past the CLOSE button */
+  max-height: 330px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris) transparent;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 6px 4px 2px;
+  display: flex;
+}
+
+/* Who fights and where, centred above everything */
+/* Centred lines: the start, weather/terrain/room changes and the end (who won or who left). One style for all,
+   between two thin lines (user 13/12/2026). */
+.cuadro-registro .registro-inicio {
+  font-family: var(--sans);
+  font-size: var(--tx-cuerpo);
+  color: var(--claro);
+  text-align: center;
+  margin: 6px 0;
+  padding: 3px 0;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.cuadro-registro .registro-lista:focus {
+  outline: none;
+}
+
+.cuadro-registro .registro-vacio {
+  color: var(--gris);
+}
+
+/* A block: one second of battle, left side | right side */
+.cuadro-registro .registro-fila {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+  display: grid;
+}
+
+.cuadro-registro .registro-grupo {
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  display: flex;
+}
+
+/* Each column stacks the groups of its side in that second */
+.cuadro-registro .registro-col {
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  display: flex;
+}
+
+.cuadro-registro .registro-col.izq {
+  grid-column: 1;
+}
+
+.cuadro-registro .registro-col.der {
+  grid-column: 2;
+}
+
+.cuadro-registro .registro-grupo.izq {
+  align-items: flex-start;
+}
+
+.cuadro-registro .registro-grupo.der {
+  align-items: flex-end;
+}
+
+.cuadro-registro .registro-cab {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  display: flex;
+}
+
+.cuadro-registro .der .registro-cab {
+  flex-direction: row-reverse;
+}
+
+.cuadro-registro .registro-foto {
+  width: 48px;
+  height: 40px;
+  flex: none;
+  display: block;
+  position: relative;
+}
+
+/* Life at that moment, under the picture (same colours as the battle's bar) */
+.cuadro-registro .registro-vida {
+  height: 4px;
+  background: #000;
+  border: 1px solid #000;
+  position: absolute;
+  bottom: -5px;
+  left: 6px;
+  right: 6px;
+}
+
+.cuadro-registro .registro-vida .lleno {
+  height: 100%;
+  width: 100%;
+  background: #5ce05c;
+  display: block;
+}
+
+.cuadro-registro .registro-vida.media .lleno { background: var(--vida-media); }
+.cuadro-registro .registro-vida.baja .lleno { background: var(--vida-baja); }
+
+.cuadro-registro .registro-nombre {
+  flex-direction: column;
+  gap: 2px;
+  display: flex;
+}
+
+.cuadro-registro .der .registro-nombre {
+  align-items: flex-end;
+}
+
+.cuadro-registro .registro-nombre b {
+  font-family: var(--px);
+  font-size: var(--tx-etiqueta);
+  color: var(--claro);
+}
+
+.cuadro-registro .registro-tiempo {
+  font-family: var(--dato);
+  font-size: var(--dato-10);
+  color: var(--gris);
+}
+
+.cuadro-registro .registro-lineas {
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.cuadro-registro .der .registro-lineas {
+  align-items: flex-end;
+}
+
+/* Each line is a chat bubble */
+.cuadro-registro .registro-linea {
+  font-family: var(--sans);
+  font-size: var(--tx-cuerpo);
+  color: var(--claro);
+  background: var(--bloque-2);
+  border-left: 3px solid var(--linea);
+  padding: 3px 8px;
+}
+
+.cuadro-registro .der .registro-linea {
+  border-left: none;
+  border-right: 3px solid var(--linea);
+  text-align: right;
+}
+
+/* Hits, critical, effectiveness: in brackets on their own line */
+.cuadro-registro .registro-extra {
+  color: var(--gris);
+  font-size: .9em;
+  display: block;
+}
+
+.cuadro-registro .registro-linea.usa { border-color: var(--cian); }
+.cuadro-registro .registro-linea.dano { border-color: var(--vida-media); }
+.cuadro-registro .registro-linea.malo { border-color: var(--vida-baja); }
+.cuadro-registro .registro-linea.cura { border-color: #5ec65d; }
+.cuadro-registro .registro-linea.pasiva { border-color: var(--magenta); }
+.cuadro-registro .registro-linea.objeto { border-color: #c79cff; }
+.cuadro-registro .registro-linea.neutro { color: var(--gris); }
+
+/* ACCOUNT box (profile-menu.css places each row in a fixed grid and hides the code and ACCOUNT rows): LAST BATTLE
+   goes right below USERNAME, rows 3 and 4 (USERNAME already leaves the space below it) */
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .etiqueta { grid-column: 1; grid-row: 3; }
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .nota-cuenta { grid-column: 1; grid-row: 4; }
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .btn { grid-column: 2 / 4; grid-row: 3 / 5; justify-self: end; margin: 0; }
+
+/* REPLAY (replay-files.js): below LAST BATTLE, rows 5 and 6 */
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .etiqueta { grid-column: 1; grid-row: 5; margin-top: 12px; }
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .nota-cuenta { grid-column: 1; grid-row: 6; }
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .btn { grid-column: 2 / 4; grid-row: 5 / 7; justify-self: end; margin: 12px 0 0; }
+
+/* VIEW REPLAY notices (another version, unreadable file) */
+.cuadro-repeticion { width: 420px; }
+.cuadro-repeticion .nota-repeticion { margin: 0; line-height: 1.5; }
+
+/* SAVE REPLAY on the end screen: the secondary look with CONTINUE's size (index.css .escenario .btn-principal) */
+.escenario .acciones .btn.boton-repeticion {
+  height: 30px;
+  font-size: var(--dato-10);
+  line-height: var(--dato-10);
+  letter-spacing: .4px;
+  padding: 0 20px 0 24px;
+}

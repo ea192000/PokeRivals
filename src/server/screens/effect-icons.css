@@ -1,0 +1,12 @@
+/* Chips of the other timed effects in the top bar (effect-icons.js; user decision 13/12/2026). Same colors as the
+   squares next to the HP bar. Light backgrounds keep the dark letters of .estado; dark ones use light letters. */
+.estado[data-estado=atadura] { --estado: #78c850; }
+.estado[data-estado=aturdido] { --estado: var(--t-fairy); }
+.estado[data-estado=ceguera] { --estado: #9a6a3a; color: var(--claro); }
+.estado[data-estado=bloqueo] { --estado: #4f6a9a; color: var(--claro); }
+.estado[data-estado=enamorado] { --estado: #f0399a; color: var(--claro); }
+.estado[data-estado=lento] { --estado: #6890f0; }
+.estado[data-estado=furia] { --estado: #8c1c2c; color: var(--claro); }
+.estado[data-estado=foco] { --estado: #ff2a2a; color: var(--claro); }
+.estado[data-estado=revelado] { --estado: #ffffff; }
+.estado[data-estado=invisible] { --estado: #d0d0d0; }

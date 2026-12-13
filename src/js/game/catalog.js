@@ -4489,23 +4489,13 @@ var M = `modulepreload`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,
-      cura: 25
-    },
-    precio: 25,
-    desde: 0
-  }, {
-    id: 100,
-    nombre: `Superpoción`,
-    clase: `pocion`,
-    efecto: {
-      k: `pocion`,
       cura: 50
     },
     precio: 50,
     desde: 0
   }, {
-    id: 101,
-    nombre: `Hiperpoción`,
+    id: 100,
+    nombre: `Superpoción`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,
@@ -4514,8 +4504,8 @@ var M = `modulepreload`,
     precio: 75,
     desde: 0
   }, {
-    id: 102,
-    nombre: `Poción Máxima`,
+    id: 101,
+    nombre: `Hiperpoción`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,

@@ -34,6 +34,32 @@ fn red_cerrar(estado: State<EstadoRed>) {
     }
 }
 
+// Guarda una repeticion (.pkr) eligiendo donde, con la ventana "Guardar como" de Windows: el WebView2 manda las
+// descargas a Descargas sin preguntar. true = guardada, false = cancelada.
+#[tauri::command]
+async fn guardar_archivo(
+    app: tauri::AppHandle,
+    nombre: String,
+    contenido: String,
+    titulo: String,
+    tipo: String,
+) -> Result<bool, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let mut dialogo = app
+        .dialog()
+        .file()
+        .set_title(&titulo)
+        .set_file_name(&nombre)
+        .add_filter(&tipo, &["pkr"]);
+    if let Some(w) = app.get_webview_window("principal") {
+        dialogo = dialogo.set_parent(&w);
+    }
+    let Some(ruta) = dialogo.blocking_save_file() else { return Ok(false) };
+    let ruta = ruta.into_path().map_err(|e| e.to_string())?;
+    std::fs::write(ruta, contenido).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
 // Lo que se inyecta en la pagina: F11, pantalla completa y enlaces externos
 const ESCRITORIO_JS: &str = include_str!("escritorio.js");
 
@@ -68,8 +94,9 @@ fn abrir_afuera(url: String) {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .manage(EstadoRed(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![pantalla_completa, abrir_afuera, salir, red_abrir, red_cerrar])
+        .invoke_handler(tauri::generate_handler![pantalla_completa, abrir_afuera, salir, red_abrir, red_cerrar, guardar_archivo])
         .on_window_event(|window, evento| {
             let Some(w) = window.app_handle().get_webview_window(window.label()) else { return };
             let estado = window.state::<EstadoVentana>();

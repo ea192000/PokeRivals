@@ -33,9 +33,10 @@
   // NETWORK BATTLE: both PCs must draw the same.
   //  - rndEstable(clave): for what is drawn when setting up the fight or from the HUD. It depends only on the
   //    room's seed (__PR_AZAR_RED) and on the key, not on the order in which it is requested.
-  //  - rndSim(): seeded stream (__PR_AZAR_SIM), only for the tick-by-tick simulation.
+  //  - rndSim(ctx): seeded stream (__PR_AZAR_SIM), only for the tick-by-tick simulation. The loading rehearsal
+  //    (ctx.ensayo) uses Math.random: how much it rehearses depends on the cache, so it must not take draws from the stream.
   // Outside a network room, both are the usual Math.random().
-  function rndSim() { var f = window.__PR_AZAR_SIM; return f ? f() : Math.random(); }
+  function rndSim(ctx) { var f = !(ctx && ctx.ensayo) && window.__PR_AZAR_SIM; return f ? f() : Math.random(); }
   function rndEstable(clave) {
     var s = window.__PR_AZAR_RED;
     if (!s) return Math.random();
@@ -215,6 +216,8 @@
   }
   function cartel(ctx, actor, es, ingles, color) {
     if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, en() ? ingles : es, color);
+    // Combat log (combat-log.js): both languages, the text is chosen when it is shown
+    if (window.__PR_REGISTRO && window.__PR_REGISTRO.cartel) window.__PR_REGISTRO.cartel(ctx, actor, es, ingles);
   }
   // Name of the passive, the boost sound and the gray little box. Drawn by ensayo.js.
   var GRIS = 11184810;
@@ -230,7 +233,7 @@
     if (!ctx || !actor) return;
     var texto = en() ? ingles : es;
     try {
-      if (ctx.eventos && ctx.eventos.emitir) ctx.eventos.emitir({ tipo: "pasiva", a: actor, texto: texto, color: GRIS });
+      if (ctx.eventos && ctx.eventos.emitir) ctx.eventos.emitir({ tipo: "pasiva", a: actor, texto: texto, es: es, en: ingles, color: GRIS });
       else cartel(ctx, actor, es, ingles, GRIS);
     } catch (err) {}
   }
@@ -355,8 +358,8 @@
   // Contact: the chance that was already decided. If it feels too high or low, it is changed later.
   var CONTACTO_CHANCE = 0.3;
   // Disable of an attack: 12 s. Sleep: 2.5 s. Paralysis and taunt: 5 s. Burn: 6 s.
-  // Infatuation blocks all attacks, so it lasts half of the disable.
-  var ENAMORADO = 6;
+  // Infatuation blocks all attacks, so it lasts less than Disable (10 s).
+  var ENAMORADO = 4; // Cute Charm: 6 → 4 s (user 13/12/2026)
 
   function nombrePasiva(id) { return window.__PR_PASIVAS ? window.__PR_PASIVAS.nombre(id) : id; }
   function nombreIdioma(id, lang) {
@@ -995,6 +998,8 @@
   function bloqueaCambio(sim, actor) {
     if (sim && !sim.arena && sim.reglas && sim.reglas.arena) sim = sim.reglas;
     if (!sim || !actor || !actor.isAlive || actor.hp <= 0) return false;
+    // Bind's root (raizLeft) also keeps it from switching while it lasts (13/12, user)
+    if (actor.raizLeft > 0) return true;
     var rivales = rivalesDe(sim, actor);
     var C = window.__PR_CLIMA;
     for (var i = 0; i < rivales.length; i++) {
@@ -1574,7 +1579,7 @@
       // The draw uses the simulation's seeded stream so both PCs of a network room get the same one.
       if (actor.pasiva === "error") {
         var pool = Object.keys(D.pasivas).filter(function (k) { return !NO_SORTEABLES[k]; });
-        var sorteada = pool[(rndSim() * pool.length) | 0];
+        var sorteada = pool[(rndSim(ctx) * pool.length) | 0];
         if (sorteada) {
           copiar(actor, sorteada, "error");
           envolverMedidas(actor);
@@ -2006,7 +2011,7 @@
       // Soundproof: Supersonic and company
       if (insonoro(ctx, actor)) return true;
       // Miracle Skin: no hit in this frame, the status comes from an attack that only applies statuses
-      if (real === "wonder-skin" && !actor.__golpeado && rndSim() < PIEL_MILAGRO_CHANCE) {
+      if (real === "wonder-skin" && !actor.__golpeado && rndSim(ctx) < PIEL_MILAGRO_CHANCE) {
         if (p === real) return true;
         efecto(ctx, actor, actor.__golpeador, real);
         return false;
@@ -2026,7 +2031,7 @@
     // Bounce: returns the direct rival so PRtras gives it the same (null: nothing).
     trasEstado: function (ctx, actor, cual, devolviendo) {
       if (!actor || !vivo(actor)) return null;
-      if (conPasivaCerca(ctx, actor, "healer") && rndSim() < ALMA_CURA_CHANCE) {
+      if (conPasivaCerca(ctx, actor, "healer") && rndSim(ctx) < ALMA_CURA_CHANCE) {
         actor.curarEstado(cual === "veneno-grave" ? "veneno" : cual);
         cartel(ctx, actor, "¡" + nombrePasiva("healer") + " curó a " + nombreDe(actor) + "!", nombrePasiva("healer") + " healed " + nombreDe(actor) + "!", COLOR_CURA);
         return null;
@@ -2081,16 +2086,16 @@
       if (!esContacto(golpe) || !atacante || atacante === defensor) return;
       var apas = pas(atacante);
       // Poison Touch: the one that hits poisons
-      if (apas === "poison-touch" && rndSim() < CONTACTO_CHANCE) ponerEstado(ctx, defensor, "veneno");
+      if (apas === "poison-touch" && rndSim(ctx) < CONTACTO_CHANCE) ponerEstado(ctx, defensor, "veneno");
       var real = pas(defensor);
       if (real !== "tangling-hair" && real !== "static" && real !== "flame-body" && real !== "poison-point" && real !== "effect-spore" && real !== "cursed-body" && real !== "cute-charm") return;
       if (!efecto(ctx, defensor, atacante, real)) return;
       if (real === "tangling-hair") { etapa(ctx, atacante, "velocidad", -1, dur("baja")); return; }
-      if (rndSim() >= CONTACTO_CHANCE) return;
+      if (rndSim(ctx) >= CONTACTO_CHANCE) return;
       if (real === "static") ponerEstado(ctx, atacante, "paralisis");
       else if (real === "flame-body") ponerEstado(ctx, atacante, "quemadura");
       else if (real === "poison-point") ponerEstado(ctx, atacante, "veneno");
-      else if (real === "effect-spore") ponerEstado(ctx, atacante, ["veneno", "paralisis", "sueno"][(rndSim() * 3) | 0]);
+      else if (real === "effect-spore") ponerEstado(ctx, atacante, ["veneno", "paralisis", "sueno"][(rndSim(ctx) * 3) | 0]);
       else if (real === "cursed-body" && atacante.menores && atacante.menores.anular && atacante.menores.anular()) {
         cartel(ctx, atacante, "¡Anulado!", "Disabled!", 11186364);
       } else if (real === "cute-charm" && atacante.menores && atacante.menores.enamorarse && atacante.menores.enamorarse(ENAMORADO)) {
@@ -2121,7 +2126,7 @@
         return false;
       }
       if (actor.__polvoEscudo || insonoro(ctx, actor)) return true;
-      if (real === "wonder-skin" && !actor.__golpeado && !actor.__golpeo && rndSim() < PIEL_MILAGRO_CHANCE) {
+      if (real === "wonder-skin" && !actor.__golpeado && !actor.__golpeo && rndSim(ctx) < PIEL_MILAGRO_CHANCE) {
         if (p === real) return true;
         efecto(ctx, actor, actor.__golpeador, real);
       }
@@ -2384,7 +2389,7 @@
           a.objetos.__cosecha -= dt;
           if (a.objetos.__cosecha <= 0) {
             delete a.objetos.__cosecha;
-            if (a.objetos.baya && a.objetos.bayaGastada && !esCristalZ(a.objetos.baya) && pas(a) === "harvest" && rndSim() < 0.5) {
+            if (a.objetos.baya && a.objetos.bayaGastada && !esCristalZ(a.objetos.baya) && pas(a) === "harvest" && rndSim(ctx) < 0.5) {
               a.objetos.bayaGastada = false;
               guardarBaya(a);
               avisoRecupera(ctx, a, a.objetos.baya);
@@ -2414,7 +2419,7 @@
           a.__mudar = malos ? (a.__mudar || 0) + dt : 0;
           if (a.__mudar >= MUDAR_CADA) {
             a.__mudar -= MUDAR_CADA;
-            if (rndSim() < MUDAR_CHANCE) {
+            if (rndSim(ctx) < MUDAR_CHANCE) {
               curarTodos(a);
               cartel(ctx, a, "¡" + nombrePasiva("shed-skin") + " curó a " + nombreDe(a) + "!", nombrePasiva("shed-skin") + " healed " + nombreDe(a) + "!", COLOR_CURA);
             }

@@ -165,7 +165,7 @@ var A = {
       let d = this.perfil.atrapa;
       if (d && u && u.dano > 0 && t.isAlive) {
         let [e, n] = d.quemaduras;
-        this.fase = `atrapa`, this.atrapado = t, this.tAtrapa = 0, this.quemadurasQueTrae = e + Math.floor(a(this.ctx).siguiente() * (n - e + 1)), T(this.ctx, t, d.frena, this.segundosAtrapado)
+        this.fase = `atrapa`, this.atrapado = t, this.tAtrapa = 0, this.quemadurasQueTrae = e + Math.floor(a(this.ctx).siguiente() * (n - e + 1)), T(this.ctx, t, d.frena, this.segundosAtrapado, `atrapado`)
       }
     }
     aturdimientoContra(e) {

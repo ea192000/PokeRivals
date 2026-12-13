@@ -457,7 +457,7 @@
     },
     {
      "id": "rollout",
-     "que": "Te haces bola y ruedas en línea recta con 150 de alcance. Cada golpe seguido antes de 3 s hace el doble de daño que el anterior, hasta 4 veces. Si fallas, se corta la racha.",
+     "que": "Te haces bola y ruedas en línea recta con 150 de alcance. Cada golpe seguido antes de 4 s hace el doble de daño que el anterior, hasta 4 veces. Si fallas, se corta la racha.",
      "cuando": "El primero casi no duele: encadénalos sin fallar, el tercero ya golpea fuerte."
     },
     {
@@ -1051,7 +1051,7 @@
     },
     {
      "id": "gust",
-     "que": "Lanzas un tornado pequeño y lento. Al primero que toca lo deja en el aire 0,84 s sin poder actuar.",
+     "que": "Lanzas un tornado pequeño y lento. Al primero que toca lo deja en el aire 1 s sin poder actuar.",
      "cuando": "No es por el daño: sirve para cortar una entrada o abrir la ventana de un golpe grande."
     },
     {
@@ -1490,7 +1490,7 @@
     },
     {
      "id": "taunt",
-     "que": "Lanzas un pulso rápido: el rival que alcanza no puede usar movimientos de estado durante 5 s.",
+     "que": "Lanzas un pulso rápido: el rival que alcanza no puede usar movimientos de estado durante 8 s.",
      "cuando": "Utilízalo contra el que se cura, se protege o se ha subido las estadísticas."
     },
     {
@@ -1560,7 +1560,7 @@
     },
     {
      "id": "bind",
-     "que": "Envuelves al rival con una raíz de 1 s que le impide caminar y esquivar, aunque sí puede atacar. Si lo usas varias veces seguidas, cada raíz dura menos.",
+     "que": "Envuelves al rival con una raíz de 4 s que le impide caminar, esquivar y cambiar de Pokémon, aunque sí puede atacar. Si lo usas varias veces seguidas, cada raíz dura 1 s menos (como mínimo 1 s).",
      "cuando": "Utilízalo para que el rival no se escape del golpe que viene."
     },
     {
@@ -1590,7 +1590,7 @@
     },
     {
      "id": "disable",
-     "que": "Lanzas un pulso rápido que anula durante 12 s el último movimiento que usó el rival. Si el rival todavía no usó nada, no hace nada.",
+     "que": "Lanzas un pulso rápido que anula durante 10 s el último movimiento que usó el rival. Si el rival todavía no usó nada, no hace nada.",
      "cuando": "Utilízalo después de que el rival use su mejor golpe: así no lo puede repetir."
     },
     {
@@ -1610,7 +1610,7 @@
     },
     {
      "id": "spider-web",
-     "que": "Lanzas una telaraña con 190 de alcance que traba al primero que toca durante 6 s: no puede cambiar ni esquivar. Fantasma inmune.",
+     "que": "Lanzas una telaraña con 190 de alcance que traba al primero que toca durante 8 s: no puede cambiar ni esquivar. Fantasma inmune.",
      "cuando": "Utilízalo para que el rival no se te escape del combate ni de tu golpe fuerte."
     },
     {
@@ -1678,7 +1678,7 @@
     },
     {
      "id": "substitute",
-     "que": "Pagas el 10% de tu vida y dejas en tu lugar un señuelo idéntico que recibe los golpes durante 8 s. Al salir quedas invisible para el rival 2 s. La invisibilidad se corta si atacas o si te golpean, pero no si solo te mueves.",
+     "que": "Pagas el 10% de tu vida y dejas en tu lugar un señuelo idéntico que recibe los golpes durante 8 s. Al salir quedas invisible para el rival 4 s. La invisibilidad se corta si atacas o si te golpean, pero no si solo te mueves.",
      "cuando": "Utilízalo para desaparecer: el rival golpea al muñeco mientras te reubicas o atacas por la espalda."
     },
     {
@@ -1703,7 +1703,7 @@
     },
     {
      "id": "leech-seed",
-     "que": "Lanzas una semilla que se prende al rival: te cura un 5% de su vida por segundo durante 5 s. Planta inmune.",
+     "que": "Lanzas una semilla que se prende al rival: te cura un 5% de su vida por segundo durante 4 s. Planta inmune.",
      "cuando": "Primero siembra, después pelea: la cura llega sola."
     },
     {
@@ -1748,7 +1748,7 @@
     },
     {
      "id": "spikes",
-     "que": "Siembras púas en un radio de 80 con 200 de alcance durante 12 s. Quien cruza la zona pierde un 10% de su vida y se frena un instante. Si permanece ahí, sigue perdiendo vida.",
+     "que": "Siembras púas en un radio de 80 con 200 de alcance durante 12 s. Quien cruza la zona pierde un 10% de su vida y se frena 1 s. Si permanece ahí, sigue perdiendo vida.",
      "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
     },
     {
@@ -1843,7 +1843,7 @@
     },
     {
      "id": "endure",
-     "que": "Durante 2 s, ningún golpe te puede debilitar: te deja con 1 de vida.",
+     "que": "Durante 4 s, ningún golpe te puede debilitar: te deja con 1 de vida.",
      "cuando": "Utilízalo cuando te queda poca vida y el rival te va a golpear."
     },
     {
@@ -1893,7 +1893,7 @@
     },
     {
      "id": "sheer-cold",
-     "que": "Marcas un círculo de 50 de radio y 220 de alcance que dura 7 s: quien se queda dentro se ralentiza y, a los 3,6 s, se congela. Si sigue congelado 1,5 s después, se debilita. Los de tipo Hielo son inmunes.",
+     "que": "Marcas un círculo de 50 de radio y 220 de alcance que dura 8 s: quien se queda dentro se ralentiza y, a los 3,6 s, se congela. Si sigue congelado 1,5 s después, se debilita. Los de tipo Hielo son inmunes.",
      "cuando": "Utilízalo para castigar al rival que se queda quieto en el círculo."
     },
     {
@@ -1971,7 +1971,7 @@
     },
     {
      "id": "focus-energy",
-     "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 12 s. No sube estadísticas.",
+     "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 10 s. No sube estadísticas.",
      "cuando": "Actívalo antes de tu golpe más fuerte para buscar críticos."
     },
     {
@@ -2036,7 +2036,7 @@
     },
     {
      "id": "charge",
-     "que": "Aumenta tu Defensa Especial en 1 nivel (+50%) durante 10 s. Tu próximo movimiento Eléctrico con daño hace el doble si lo usas antes de 6 s.",
+     "que": "Aumenta tu Defensa Especial en 1 nivel (+50%) durante 10 s. Tu próximo movimiento Eléctrico con daño hace el doble si lo usas antes de 4 s.",
      "cuando": "Actívalo antes de tu movimiento Eléctrico más fuerte: la carga se gasta con el primer movimiento Eléctrico que conecte."
     },
     {

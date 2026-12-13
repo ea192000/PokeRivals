@@ -529,10 +529,10 @@
     agregar(84, 84, "evolucion", 400, 2);
     agregar(85, 85, "evolucion", 400, 4);
     agregar(86, 98, "evolucion", 400, 4);
-    agregar(99, 99, "pocion", 25, 0);
-    agregar(100, 100, "pocion", 50, 0);
-    agregar(101, 101, "pocion", 75, 0);
-    agregar(102, 102, "pocion", 100, 0);
+    // Potions (user, 13/12/2026): +25 each and the next one's healing; the Max Potion (102) is gone
+    agregar(99, 99, "pocion", 50, 0);
+    agregar(100, 100, "pocion", 75, 0);
+    agregar(101, 101, "pocion", 100, 0);
     // Mega stones: stock 1, fixed price 1000, after winning the League (megas.js)
     agregar(103, 117, "equipable", 1000, 13);
     agregar(126, 133, "equipable", 1000, 13);
@@ -590,7 +590,7 @@
   // over and over). Equipables, policies (precioComo equipable) and evolution items still rise. Client copy: pS in index.js.
   var PASO_PRECIO = { baya: { paso: 0, tope: 1 }, consumible: { paso: 0, tope: 1 }, cristal: { paso: 0, tope: 1 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
   // Potions: how much of the lost HP they heal (in %), between gym battles
-  var CURA_POCION = { 99: 25, 100: 50, 101: 75, 102: 100 };
+  var CURA_POCION = { 99: 50, 100: 75, 101: 100 };
   var MAX_POR_OBJETO = 20;
   var MAX_POR_BAYA = 99;
   function topeInventario(id) {
@@ -616,6 +616,7 @@
   // Repel (user, 13/12/2026): fixed price, no badge, no cap. It is spent on its own in the Safari, one per pull while
   // there are any (a 10-pull uses up to 10), and each one makes that pull a species that is useful to you.
   var PRECIO_REPELENTE = 150;
+  var PRECIO_SUPERREPELENTE = 250;
   var PIEDRA_DE = { 80: "fuego", 81: "agua", 82: "trueno", 83: "hoja", 84: "luna", 86: "sol", 87: "alba", 88: "hielo", 89: "rey", 90: "metal", 91: "escama", 92: "mejora", 93: "cascabel", 94: "protector", 95: "electrizador", 96: "magmatizador", 97: "disco", 98: "negro" };
   var ID_CABLE = 85;
   function precioObjeto(id, compras) {
@@ -1065,6 +1066,16 @@
     if (!e.market) e.market = { boleto: 0, caramelo: 0 };
     if (!e.market.objetos) e.market.objetos = {};
     if (!Array.isArray(e.inventario)) e.inventario = [];
+    // The Max Potion (102) no longer exists (13/12/2026): the ones you had become Hyper Potions (101), which now
+    // heal the same
+    var maximas = 0;
+    e.inventario.forEach(function (it) { if (it && it.objeto === 102) { maximas += it.cantidad || 0; it.cantidad = 0; } });
+    if (maximas > 0) {
+      e.inventario = e.inventario.filter(function (it) { return it && it.cantidad > 0; });
+      var hiper = e.inventario.filter(function (x) { return x && x.objeto === 101; })[0];
+      if (hiper) hiper.cantidad += maximas;
+      else e.inventario.push({ objeto: 101, cantidad: maximas });
+    }
     // Id 70 used to be Weakness Policy (held). It is Heavy-Duty Boots now.
     // The policy moves to 187, in the consumable slot. Once per save.
     if (!e.market.seguroMovido) {
@@ -1899,6 +1910,7 @@
       objetos: objetos,
       boleto: { precio: precioBoleto, compras: e.market.boleto },
       repelente: { precio: PRECIO_REPELENTE },
+      superrepelente: { precio: PRECIO_SUPERREPELENTE },
       caramelo: { precio: 10, compras: e.market.caramelo },
       shiny: { precio: PRECIO_SHINY },
     };
@@ -2918,6 +2930,28 @@
 
   // musica: the one requested by the battle (musica.js); without it, the trainer's or the arena's
   // opciones (tournaments): soloPrimeros (how many of your starters fight), CPU allies on your side
+  // REPLAY: sends again the start of a recorded fight (window.__PR_REPRO.arranque, left by replay-files.js).
+  // It is marked as training (the game does not keep it as a fight in progress) and repeticion (cerrarPelea and
+  // historiaAbandono touch nothing of the profile).
+  ServidorLocal.prototype.abrirRepeticion = function (n, pedido) {
+    var rep = window.__PR_REPRO;
+    var a = rep && rep.arranque ? JSON.parse(JSON.stringify(rep.arranque)) : null;
+    if (!a || !a.propio || !a.rival || !a.mapa) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return; }
+    delete a.apodoLocal;
+    vaciarBayasGanadas();
+    window.__PR_ILUMINACION = false;
+    window.__PR_SIN_DANO = !!(a.entrenamiento && a.entrenamiento.sinDano);
+    window.__PR_DIA_DE_PAGO = 0;
+    var pelea = azarId(22);
+    a.pelea = pelea;
+    a.entrenamiento = a.entrenamiento || {};
+    this.arranques[pelea] = { pedido: pedido, rival: a.rival, repeticion: true };
+    fondoDePantalla("poner", a.mapa, a.publico !== false);
+    if (window.__PR_MUSICA) window.__PR_MUSICA.paraPelea({ entrenador: a.red ? null : a.rival.entrenador, sinEntrenador: !!a.rival.sinEntrenador, mapa: a.mapa });
+    this.cola.push(this.mensajeHistoria(n));
+    this.cola.push(a);
+  };
+
   ServidorLocal.prototype.abrirPelea = function (n, pedido, rival, mapa, entrenamiento, musica, opciones) {
     vaciarBayasGanadas();
     window.__PR_ILUMINACION = false;
@@ -3090,6 +3124,10 @@
       ticks: 36000,
       plazoS: 900,
     });
+    // SAVE REPLAY (replay-files.js): an untouched copy of this start (the game adds things to its own during the fight)
+    try { window.__PR_ULTIMO_ARRANQUE = JSON.parse(JSON.stringify(this.cola[this.cola.length - 1])); } catch (err) { window.__PR_ULTIMO_ARRANQUE = null; }
+    // The replay keeps who played it, for its final banner (local-fight.js mostrarFinal); never sent to the game
+    if (window.__PR_ULTIMO_ARRANQUE) window.__PR_ULTIMO_ARRANQUE.apodoLocal = (this.estado && this.estado.apodo) || null;
   };
 
   // EV of a route battle (nature-data.js): each of your starters that fought gets 1 point in the stat it trained the
@@ -3125,6 +3163,25 @@
       return;
     }
     var pedido = arranque.pedido;
+    // Replay: nothing of the profile changes (berries, missions, prizes, hardcore)
+    if (arranque.repeticion) {
+      vaciarBayasGanadas();
+      window.__PR_ILUMINACION = false;
+      window.__PR_SIN_DANO = false;
+      window.__PR_DIA_DE_PAGO = 0;
+      // Watched to the end (leaving halfway goes through historiaAbandono): it counts for the replay mission and
+      // achievements, like the network ones (online-screen.js → __PR_MISIONES_SRV.repeticionVista)
+      if (this.estado && this.estado.stats) {
+        this.estado.stats.repeticiones = (this.estado.stats.repeticiones || 0) + 1;
+        this.guardar();
+      }
+      this.cola.push({
+        t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: ganador, motivo: motivo },
+        historia: { caramelos: 0, oro: 0, boletos: 0, medalla: false, primeraVictoria: false, llegoAlLider: false, sinPago: null },
+      });
+      this.cola.push(this.mensajeHistoria());
+      return;
+    }
     guardarBayasGanadas();
     var gane = ganador === 0;
     var premio = null;
@@ -3573,6 +3630,8 @@
 
       case "historiaRuta": {
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "sinEmpezar")); return true; }
+        // REPLAY from a file (replay-files.js): the recorded start of that fight; no prizes, hardcore or run
+        if (msg.red && msg.red.repeticion) { this.abrirRepeticion(n, msg); return true; }
         // NETWORK BATTLE (pantalla-online.js): battle between two players, no prizes or hardcore
         // (it is a training). The two teams, the arena and the seed come in msg.red.
         if (msg.red && msg.entrenamiento) {
@@ -3682,6 +3741,13 @@
         vaciarBayasGanadas();
         var arranque = this.arranques[msg.pelea];
         delete this.arranques[msg.pelea];
+        // Leaving a replay: nothing of the profile changes
+        if (arranque && arranque.repeticion) {
+          window.__PR_SIN_DANO = false;
+          this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: true } });
+          this.cola.push(this.mensajeHistoria());
+          return true;
+        }
         // Hardcore: only those that had already fallen are lost (msg.vida); abandoning does not kill the rest
         if (arranque && arranque.pedido && !msg.sinCortarRun) {
           this.hardcoreBorrarKOs(arranque.pedido, msg.vida);
@@ -3767,8 +3833,19 @@
         };
         var sacados = [];
         for (var t2 = 0; t2 < tiradas; t2++) {
-          var dex = null, conRepelente = (e.progreso.repelentes | 0) > 0, esInter;
-          if (conRepelente) {
+          var dex = null, conRepelente = false, conSuper = false, esInter;
+          // Super Repel first (user, 13/12/2026): a species you do not have now (never caught, or gone from the
+          // collection). With none left it is kept (not spent) and the Repel, if any, goes instead
+          if ((e.progreso.superrepelentes | 0) > 0) {
+            var faltan = todoElPool.filter(function (d) { return !tenidos[d]; });
+            if (faltan.length) {
+              e.progreso.superrepelentes -= 1;
+              conSuper = true;
+              dex = faltan[Math.floor(Math.random() * faltan.length)];
+            }
+          }
+          if (dex === null && (e.progreso.repelentes | 0) > 0) {
+            conRepelente = true;
             // Spent even if no species is useful any more (then the pull is a normal one)
             e.progreso.repelentes -= 1;
             var sirven = todoElPool.filter(repelenteSirve);
@@ -3787,6 +3864,7 @@
           var repetido = !!tenidos[dex];
           var sacado = { dex: dex, nivel: nivelS, shiny: shiny, repetido: repetido, intermedia: esInter };
           if (conRepelente) sacado.repelente = true;
+          if (conSuper) sacado.superrepelente = true;
           tuviste[dex] = true;
           nivelTengo[dex] = Math.max(nivelTengo[dex] || 0, nivelS);
           if (repetido) {
@@ -3837,11 +3915,14 @@
       case "comprarRepelente": {
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // ×1 / ×5 / ×10 like rare candies (user, 13/12/2026)
+        // ×1 / ×5 / ×10 like rare candies (user, 13/12/2026). tipo "super": the Super Repel
         var cantR = Math.max(1, Math.min(10, msg.cantidad | 0));
-        if (e.progreso.oro < PRECIO_REPELENTE * cantR) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
-        e.progreso.oro -= PRECIO_REPELENTE * cantR;
-        e.progreso.repelentes = (e.progreso.repelentes | 0) + cantR;
+        var esSuperR = msg.tipo === "super";
+        var precioR = esSuperR ? PRECIO_SUPERREPELENTE : PRECIO_REPELENTE;
+        if (e.progreso.oro < precioR * cantR) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
+        e.progreso.oro -= precioR * cantR;
+        if (esSuperR) e.progreso.superrepelentes = (e.progreso.superrepelentes | 0) + cantR;
+        else e.progreso.repelentes = (e.progreso.repelentes | 0) + cantR;
         this.guardar();
         this.cola.push(this.mensajeHistoria(n));
         this.cola.push(this.estadoMarket());
@@ -4647,7 +4728,7 @@
     },
   };
 
-  // Replays (NETWORK › REPLAYS): pantalla-online.js reports when one reaches the end.
+  // Network replays (NETWORK › REPLAYS): online-screen.js reports when one reaches the end (file replays: cerrarPelea).
   // Those closed halfway do not arrive here.
   window.__PR_MISIONES_SRV = {
     repeticionVista: function () {
