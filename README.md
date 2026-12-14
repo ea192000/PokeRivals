@@ -380,8 +380,8 @@ allow the same use. A pull request with the sheets is the simplest way to
 send them.
 
 - **Mr. Rime.** Only the walking animation. Every other action uses it.
-- **Sirfetch'd.** Hand-made sheet with walking, idle, swing, double and rotate.
-  Attack, hurt, shoot, charge and strike borrow those.
+- **Sirfetch'd.** Only walking, idle, swing, double and rotate. Attack, hurt,
+  shoot, charge and strike borrow those.
 - **Mega Evolutions with only a walking animation:** Mega Scizor, Mega Raichu X,
   Mega Raichu Y, Mega Clefable, Mega Victreebel, Mega Starmie and Mega
   Dragonite.
