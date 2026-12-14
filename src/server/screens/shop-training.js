@@ -23,7 +23,7 @@
         menta: function (nat, mas, menos) {
           return mas
             ? "Cambia la naturaleza de un Pokémon de tu colección a " + nat + ": " + mas + " +10 % y " + menos + " −10 %. Se usa al comprarla."
-            : "Cambia la naturaleza de un Pokémon de tu colección a " + nat + ": no sube ni baja ninguna stat. Se usa al comprarla.";
+            : "Cambia la naturaleza de un Pokémon de tu colección a " + nat + ": no sube ni baja ninguna estadística. Se usa al comprarla.";
         },
         vitamina: function (stat, p) {
           return "Suma " + p + " Puntos de Esfuerzo de " + stat + " a un Pokémon de tu colección. Se usa al comprarla.";

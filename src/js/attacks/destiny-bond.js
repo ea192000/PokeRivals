@@ -19,7 +19,7 @@ var SEGUNDOS = 10,
   AVISO = idioma(`¡Mismo Destino!`, `Destiny Bond!`);
 
 class Marca {
-  constructor(ctx, caster, move) {
+  constructor(ctx, caster, move, pose = true) {
     this.id = nuevoId();
     this.ctx = ctx;
     this.caster = caster;
@@ -29,7 +29,8 @@ class Marca {
     this.g = new Lienzo();
     ctx.fx.world.addChild(this.g);
     caster.destinoLeft = SEGUNDOS;
-    caster.playOnce?.(`Charge`, `Pose`, `Idle`);
+    caster.__marcaDestino = this;
+    pose && caster.playOnce?.(`Charge`, `Pose`, `Idle`);
   }
   update(dt) {
     let c = this.caster;
@@ -48,6 +49,7 @@ class Marca {
   }
   limpiar() {
     if (this.g) this.g.destroy(), this.g = null;
+    if (this.caster.__marcaDestino === this) this.caster.__marcaDestino = null;
   }
   // The skull over the HP bar (it does not cover the Pokémon): fades in, its eyes pulse, and it blinks during the last two seconds
   calavera() {
@@ -87,13 +89,25 @@ class Marca {
   }
 }
 
+// Puts the mark (skull and 10 s countdown) on a Pokémon; if it already has one, it starts its 10 s again instead of
+// adding a second skull
+function marcar(ctx, quien, move, pose = true) {
+  let ya = quien.__marcaDestino;
+  if (ya && ya.g) ya.t = 0, quien.destinoLeft = SEGUNDOS;
+  else reglasDe(ctx).add(new Marca(ctx, quien, move, pose));
+  emitir(ctx, { tipo: `fase`, quien, movimiento: move.id, nombre: `marca`, t: 0 });
+  ctx.fx.floatingText?.(quien.bodyScreenPoint, AVISO(), MORADO, (quien.depthScale ?? 1) * .9);
+}
+// Z-Destiny Bond also marks the ally (server/logic/z-moves.js)
+window.__PR_MISMO_DESTINO = {
+  marcar: (ctx, quien) => quien?.isAlive && !quien.isRetired && marcar(ctx, quien, { id: `destiny-bond` }, false)
+};
+
 var DestinyBond = {
   ...reglas,
   cast(ctx, caster, move) {
     if (!caster.isAlive || caster.isRetired) return false;
-    reglasDe(ctx).add(new Marca(ctx, caster, move));
-    emitir(ctx, { tipo: `fase`, quien: caster, movimiento: move.id, nombre: `marca`, t: 0 });
-    ctx.fx.floatingText?.(caster.bodyScreenPoint, AVISO(), MORADO, (caster.depthScale ?? 1) * .9);
+    marcar(ctx, caster, move);
     return true;
   },
   // Last resort: only with less than 20% of its HP, and not every time

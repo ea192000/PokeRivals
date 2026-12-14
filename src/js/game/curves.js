@@ -1847,6 +1847,7 @@ var Yn = {
       } : null
     }
     pasoDelPiso(e) {
+      this.__cruce && this.pasoCruce(e);
       let t = this.caminoEsteCuadro;
       this.caminoEsteCuadro = !1, t || (this.trabadoSegundos = 0, this.mapa.superficie === `hielo` && (prResbala(this) ? this.patinar(e) : (this.deslizamiento = {
         x: 0,
@@ -1897,16 +1898,77 @@ var Yn = {
       return this.direction = i, !0
     }
     moverMidiendo(e, t) {
+      // Crossing to another platform (empujarBorde): it does not walk meanwhile
+      if (this.__cruce) return this.pos;
       let n = y(this.mapa, this.pos, e, x.bodyRadius, {
           sobreHoyos: prSobreHoyos(this, this.jumping)
         }),
         r = Math.hypot(e.x - this.x, e.z - this.z),
         i = Math.hypot(n.x - this.x, n.z - this.z);
-      if (this.contarChoque(e, r > 0 && i < Xn * r), r > 0 && i < Yn.avance * r) {
+      if (this.contarChoque(e, r > 0 && i < Xn * r), this.empujarBorde(e, t, r > 0 && i < Xn * r), r > 0 && i < Yn.avance * r) {
         let e = this.trabadoSegundos;
         this.trabadoSegundos += t, e < Yn.segundos && this.trabadoSegundos >= Yn.segundos && j(`trabados`)
       } else this.trabadoSegundos = 0;
       return n
+    }
+    // Void arenas: the Diglett family, Kadabra and Alakazam (weather.js cruzaBordes) walking 0.1 s against the edge
+    // of a hole reach the first platform in that direction, whatever the distance. A wall in between, or no platform
+    // that way: nothing
+    empujarBorde(e, t, choca) {
+      let modo = this.mapa.abismo === !0 && choca && !this.jumping && this.estado === `suelo` && window.__PR_CLIMA?.cruzaBordes?.(this);
+      if (!modo || Ne(this.mapa, e, x.bodyRadius)?.tipo !== `hoyo`) return void(this.__empujaBorde = 0);
+      if ((this.__empujaBorde = (this.__empujaBorde || 0) + t) < .1) return;
+      this.__empujaBorde = 0;
+      let dx = e.x - this.x,
+        dz = e.z - this.z,
+        d = Math.hypot(dx, dz),
+        m = this.mapa,
+        paso = 6,
+        cruzo = !1;
+      if (!(d > 0)) return;
+      dx /= d, dz /= d;
+      for (let s = paso;; s += paso) {
+        let p = {
+          x: this.x + dx * s,
+          z: this.z + dz * s
+        };
+        if (p.x < -m.halfWidth || p.x > m.halfWidth || p.z < 0 || p.z > m.depth) return;
+        if (pe(m, p, x.bodyRadius)) {
+          // The real Dig / Teleport (weather.js cruzar); if they are not loaded, the plain crossing (pasoCruce)
+          if (cruzo) return void(window.__PR_CLIMA?.cruzar?.(this, p, modo) || (this.__cruce = {
+            t: 0,
+            a: p,
+            modo,
+            movido: !1
+          }));
+          continue
+        }
+        let o = Ne(m, p, x.bodyRadius);
+        if (o && o.tipo !== `hoyo`) return;
+        cruzo = !0
+      }
+    }
+    // The crossing, 0.16 s out and 0.16 s in: digging sinks into the floor and comes out; teleporting vanishes
+    // with a flash and reappears
+    pasoCruce(e) {
+      let c = this.__cruce,
+        M = .16,
+        excava = c.modo === `excavar`;
+      if (this.fainted || this.retired) return this.terminarCruce();
+      c.t === 0 && !c.movido && !excava && this.flashTint?.(16751103, M);
+      c.t += e;
+      let k = Math.min(1, c.t / M);
+      if (!c.movido) {
+        excava ? this.setSquash(1 - .92 * k, 1 + .25 * k) : this.setHidden?.(k >= .5);
+        if (c.t < M) return;
+        this.x = c.a.x, this.z = c.a.z, this.prev = c.a, c.movido = !0, c.t = 0;
+        return
+      }
+      excava ? this.setSquash(.08 + .92 * k, 1.25 - .25 * k) : k >= .5 && !c.visto && (c.visto = !0, this.setHidden?.(!1), this.flashTint?.(16751103, .25));
+      c.t >= M && this.terminarCruce()
+    }
+    terminarCruce() {
+      this.__cruce = null, this.setSquash(1, 1), this.setHidden?.(!1)
     }
     contarChoque(e, t) {
       if (t && !this.chocando) {
@@ -2014,15 +2076,19 @@ var Yn = {
     get porArriba() {
       // Light Metal: does not fall. Roost: loses Flying → can fall into the nest's void.
       if (window.__PR_PASIVAS_COMBATE?.noCae?.(this)) return !0;
-      if (this.__roostGrounded) return !1;
+      // Roost and sleep put it on the floor: over a hole, it falls
+      if (this.__roostGrounded || this.isAsleep) return !1;
       // Gravity brings fliers down to the ground: they can fall into the void like the rest
       if (window.__PR_CLIMA?.hay?.(`gravedad`)) return !1;
       let C = window.__PR_CLIMA;
       return C?.flota ? (this.mapa.abismo === !0 || this.mapa.volantesSobreHoyos === !0) && C.flota(this) : Ie(this.mapa, this.key)
     }
     verSiCae() {
-      let e = this.caeAlAbismo;
-      if (this.caeAlAbismo = !1, !(this.fainted || this.retired || this.estado !== `suelo` || this.jumping || this.porArriba || !ue(this.mapa, this.pos))) {
+      let e = this.caeAlAbismo, arriba = this.porArriba;
+      // It was floating over a hole and stops floating (starts walking, falls asleep, Gravity…): it falls, it is not
+      // moved to the platform
+      this.__arribaAntes && !arriba && (e = !0), this.__arribaAntes = arriba;
+      if (this.caeAlAbismo = !1, !(this.fainted || this.retired || this.estado !== `suelo` || this.jumping || arriba || !ue(this.mapa, this.pos))) {
         if (e) j(`caidas`), Kn(this.mapa).fase === `rafaga` && j(`caidasConViento`), this.takeStatusDamage(this.hp, void 0, !0);
         else {
           let e = be(this.mapa, this.pos, x.bodyRadius);
@@ -2116,9 +2182,9 @@ var Yn = {
       return this.enCinta || this.fainted || this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0 || this.raizLeft > 0 ? !1 : this.locked ? this.allowMoveWhileLocked : !(!this.anim.loop && !this.anim.done)
     }
     get canDash() {
-      // No Guard (global), Dynamax (this actor) or Gravity: no dodge
+      // No Guard (global), Dynamax (this actor), Gravity or its shape (weather.js sinEsquiva): no dodge
       // Choice Scarf: the extra dodge does not count under Magic Room
-      return !window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(this) && !window.__PR_DINAMAX?.bloqueaEsquiva?.(this) && !window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(this) && !this.locked && !this.jumping && !this.fainted && this.stunLeft <= 0 && this.freezeLeft <= 0 && this.sleepLeft <= 0 && this.raizLeft <= 0 && (this.dashCooldownLeft <= 0 || prDashExtraActiva(this)) && !this.menores.trabado
+      return !window.__PR_CLIMA?.sinEsquiva?.(this) && !window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(this) && !window.__PR_DINAMAX?.bloqueaEsquiva?.(this) && !window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(this) && !this.locked && !this.jumping && !this.fainted && this.stunLeft <= 0 && this.freezeLeft <= 0 && this.sleepLeft <= 0 && this.raizLeft <= 0 && (this.dashCooldownLeft <= 0 || prDashExtraActiva(this)) && !this.menores.trabado
     }
     get dashCooldown() {
       return this.dashCooldownLeft
@@ -2127,7 +2193,7 @@ var Yn = {
       this.dashCooldownLeft = Number.isFinite(e) ? Math.max(0, e) : 0
     }
     canCast(e) {
-      return !this.isBusy && this.recursos.alcanza(e) && !this.menores.estaAnulado(e.id) && !this.menores.enamorado && (e.familia !== `curacion` || this.curasQueQuedan > 0)
+      return !this.isBusy && this.recursos.alcanza(e) && !this.menores.estaAnulado(e.id) && !this.menores.enamorado && (e.familia !== `curacion` || this.curasQueQuedan > 0) && !window.__PR_CLIMA?.bloqueaMovimiento?.(this, e)
     }
     spend(e) {
       Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, tieneFamiliaCd(e, `carga`)), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e), window.__PR_Z?.alLanzar?.(this, e, this.__zCast?.ctx)
@@ -2163,8 +2229,8 @@ var Yn = {
       this.isResting && this.play(`Idle`, !0)
     }
     get canJump() {
-      // No Guard (global), Dynamax (this actor) or Gravity: no jump
-      return !window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(this) && !window.__PR_DINAMAX?.bloqueaEsquiva?.(this) && !window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(this) && Pt({
+      // No Guard (global), Dynamax (this actor), Gravity or its shape (weather.js sinSalto): no jump
+      return !window.__PR_CLIMA?.sinSalto?.(this) && !window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(this) && !window.__PR_DINAMAX?.bloqueaEsquiva?.(this) && !window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(this) && Pt({
         bloqueado: this.locked || this.jumping || this.derribadoLeft > 0,
         debilitado: this.fainted,
         trabado: this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0,

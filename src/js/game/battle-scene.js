@@ -1872,6 +1872,8 @@ function Ai(e, t, n, r) {
   if (dt(n.clase, t.isTaunted)) return t.isBusy || Kt(e, t), !1;
   if (t.menores.enamorado) return t.isBusy || window.__PR_PASIVAS_COMBATE?.avisoEnamorado?.(e, t), !1;
   if (t.menores.estaAnulado(n.id)) return t.isBusy || Rn(e, t), !1;
+  // Gravity: Fly cannot be used (weather.js bloqueaMovimiento), with the same banner as the jump
+  if (window.__PR_CLIMA?.bloqueaMovimiento?.(t, n)) return t.isBusy || window.__PR_CLIMA.avisoGravedad?.(e, t), !1;
   if (!t.canCast(n)) return !1;
   let i = N(n.id);
   // Soundproof: records the sound attacks that are cast (pasivas-combate.js)

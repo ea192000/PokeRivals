@@ -796,7 +796,7 @@ function Q(e, t, n) {
 // Dodge for the HUD. With Choice Scarf there is an extra charge: while it lasts, the dodge is not shown while waiting
 function prEsquiva(n, total) {
   let max = 1 + (n.dashExtraMax ?? 0);
-  if (window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(n) || window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(n)) return {
+  if (window.__PR_CLIMA?.sinEsquiva?.(n) || window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(n) || window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(n)) return {
     cooldown: total,
     cooldownTotal: total,
     cargas: 0,
@@ -822,9 +822,13 @@ function prBancoAliado(c) {
 }
 
 function rt(e, t, n, r) {
-  let i = t.comoActor(n);
-  r.some(e => e.a === `esquivar` || e.a === `saltar`) && window.__PR_PASIVAS_COMBATE?.avisoIndefenso?.(t.ctx, n);
-  r.some(e => e.a === `esquivar` || e.a === `saltar`) && window.__PR_CLIMA?.avisoGravedad?.(t.ctx, n);
+  let i = t.comoActor(n),
+    // No Guard / Gravity banners only for what its shape allows (weather.js sinSalto / sinEsquiva): a Diglett that
+    // presses jump, or a Metapod that presses either, gets no banner
+    C = window.__PR_CLIMA,
+    intenta = r.some(e => e.a === `esquivar` && !C?.sinEsquiva?.(i) || e.a === `saltar` && !C?.sinSalto?.(i));
+  intenta && window.__PR_PASIVAS_COMBATE?.avisoIndefenso?.(t.ctx, n);
+  intenta && window.__PR_CLIMA?.avisoGravedad?.(t.ctx, n);
   for (let n of r) n.a === `esquivar` ? ce(t.ctx, i, {
     x: e.mover.x,
     z: e.mover.z

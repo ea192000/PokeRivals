@@ -143,7 +143,7 @@ function D(n, o, s) {
   } = w(n), d = f(`h2`, {
     class: `fin-${n.mirado?`mirado`:n.resultado} px24 txt-duro`,
     id: `titulo-fin-red`
-  }, c), p = o.historia && n.historia ? f(`div`, {
+  }, c), p = o.historia && n.historia && !(window.__PR_REPRO_ACTIVA || window.__PR_RED_PARTIDA?.repeticion) ? f(`div`, {
     class: `premio-red`
   }, a(n.historia)) : null, m = s && !n.mirado ? f(`div`, {
     class: `resumen-fin`

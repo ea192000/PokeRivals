@@ -363,9 +363,67 @@ var BAJO_TIERRA = { diglett: 1, dugtrio: 1, "diglett-alola": 1, "dugtrio-alola":
 function bajoTierra(a) {
   return !!a && !!BAJO_TIERRA[String(a.__transformado || a.key || "").replace(/-(gmax|mega(-[xy])?)$/, "")];
 }
-// No wind moves them: underground movers and Dynamax / Gigantamax (dynamax.js __dinamax)
+// By their shape they cannot jump: the underground movers and the cocoons. The cocoons cannot dodge either (the
+// Diglett family can: they are the fastest). Gravity / No Guard banners are not shown for what they cannot do anyway
+var SIN_SALTO = { metapod: 1, kakuna: 1 };
+var SIN_ESQUIVA = { metapod: 1, kakuna: 1 };
+function especieBase(a) {
+  return String((a && (a.__transformado || a.key)) || "").replace(/-(gmax|mega(-[xy])?)$/, "");
+}
+export function sinSalto(a) {
+  return !!a && (bajoTierra(a) || !!SIN_SALTO[especieBase(a)]);
+}
+export function sinEsquiva(a) {
+  return !!a && !!SIN_ESQUIVA[especieBase(a)];
+}
+// Void arenas (Nest, Collapse): walking against the edge of a platform they reach the next one in that direction
+// (curves.js empujarBorde). The Diglett family digs under it; Kadabra and Alakazam teleport
+var CRUZA_BORDES = { kadabra: "teletransporte", alakazam: "teletransporte" };
+export function cruzaBordes(a) {
+  if (!a) return null;
+  return bajoTierra(a) ? "excavar" : CRUZA_BORDES[especieBase(a)] || null;
+}
+// The crossing uses the real Dig and Teleport (their drawing and sound), with the destination already chosen and
+// without damage. Loaded ahead so the first crossing does not wait; without them curves.js does a plain crossing
+var ATAQUES_CRUCE = {};
+import("/js/attacks/teleport.js").then(function (m) { ATAQUES_CRUCE.teletransporte = m.default; }).catch(function () {});
+import("/js/attacks/dig.js").then(function (m) { ATAQUES_CRUCE.excavar = m.default; }).catch(function () {});
+function sonarCruce(nombre) {
+  var S = typeof window !== "undefined" && window.__PR_SFX_FONDO;
+  var motor = S && S.motor && S.motor();
+  if (motor && motor.tocar) motor.tocar(nombre, 0);
+}
+export function cruzar(actor, destino, modo) {
+  var ctx = ultimoCtx, A = ATAQUES_CRUCE[modo];
+  if (!ctx || !A || !A.cast || !actor) return false;
+  if (modo === "teletransporte") {
+    // No range limit: it goes to the platform found, whatever the distance
+    var tp = { id: "teleport", nombreEs: "Teletransporte", tipo: "psychic", clase: "estado", familia: "teletransporte", alcance: 1e5 };
+    if (!A.cast(ctx, actor, tp, destino)) return false;
+    sonarCruce("psiquico");
+    return true;
+  }
+  var dig = { id: "dig", nombreEs: "Excavar", tipo: "ground", clase: "fisico", familia: "excavar", poder: 0, radio: 0 };
+  if (!A.cast(ctx, actor, dig, destino)) return false;
+  sonarCruce("temblor");
+  var p = actor.salidaEnCurso;
+  if (!p || !p.update || !p.pedirSalida) return true;
+  // Underground: straight to the destination and out; coming out hits no one
+  p.golpear = function () { this.emergido = true; this.pegoA = 0; };
+  var paso = p.update.bind(p);
+  p.update = function (dt) {
+    if (this.fase === "under" && !this.__enDestino) {
+      this.__enDestino = true;
+      actor.x = destino.x; actor.z = destino.z; actor.prev = destino;
+      this.pedirSalida();
+    }
+    return paso(dt);
+  };
+  return true;
+}
+// No wind moves them: underground movers, the cocoons (they cannot jump back) and Dynamax / Gigantamax (dynamax.js __dinamax)
 function sinViento(a) {
-  return !!a && (bajoTierra(a) || !!a.__dinamax);
+  return !!a && (bajoTierra(a) || !!SIN_SALTO[especieBase(a)] || !!a.__dinamax);
 }
 export function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
@@ -390,10 +448,13 @@ function enSuelo(a) {
   return true;
 }
 
+// Their sprite hovers when idle and walks when moving (their pre-evolutions and megas are in the always-floating list)
+var FLOTA_QUIETO = { kadabra: 1, alakazam: 1, pidgeot: 1 };
+
 // Floats over the arena floor: Levitate or a sprite that hovers (regions.js __PR_NO_PISA); Flying types that walk
-// (Scyther, Doduo…) do touch it. Gravity and Roost ground it. Ground moves and Arena Trap keep the official enSuelo.
+// (Scyther, Doduo…) do touch it. Gravity, Roost and being asleep ground it. Ground moves and Arena Trap keep the official enSuelo.
 function flota(a) {
-  if (!a || hay("gravedad") || a.__roostGrounded) return false;
+  if (!a || hay("gravedad") || a.__roostGrounded || a.isAsleep) return false;
   if (pasivaDe(a) === "levitate") return true;
   // Mega / Gigantamax: the actor keeps its base key, the form is in __mega / __gmax (megas.js)
   var mega = a.__mega && a.__mega.data && a.data && a.data.dex === a.__mega.data.dex ? a.__mega.key : null;
@@ -402,6 +463,8 @@ function flota(a) {
   var noPisa = typeof globalThis !== "undefined" && globalThis.__PR_NO_PISA;
   // Forms that walk although their base floats
   if (clave === "charizard-mega-x") return false;
+  // They walk on the floor but float while standing still (or attacking without moving)
+  if (FLOTA_QUIETO[clave]) return !a.isWalking;
   // A listed form floats even if its base walks (Mega / Gigantamax Gengar); otherwise it follows the base
   return !!(noPisa && (noPisa(clave) || noPisa(clave.replace(/-(gmax|mega(-[xy])?)$/, ""))));
 }
@@ -446,6 +509,13 @@ export function factorVelocidad(actor) {
 export function bloqueaEsquivaYSalto(actor) {
   if (actor && pasivaDe(actor) === "light-metal") return false;
   return hay("gravedad");
+}
+
+// Gravity also blocks the moves that leave the ground, like the jump (Light Metal keeps them too). The official list
+// has Flying Press, Magnet Rise, Sky Drop and Telekinesis as well: they are not in the game
+var NO_CON_GRAVEDAD = { fly: 1, bounce: 1, "high-jump-kick": 1, "jump-kick": 1, splash: 1 };
+export function bloqueaMovimiento(actor, move) {
+  return !!move && !!NO_CON_GRAVEDAD[move.id] && bloqueaEsquivaYSalto(actor);
 }
 
 // Banner when the player tries to dodge or jump under Gravity (once every 1.5 s per actor, like No Guard).
@@ -2289,7 +2359,7 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   enSuelo: enSuelo, pisa: pisa, flota: flota, bajoTierra: bajoTierra, sinViento: sinViento, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
   goteo: goteo, goteoCada: function () { return GOTEO_CADA; },
   factorVelocidad: factorVelocidad,
-  bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, avisoGravedad: avisoGravedad,
+  bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, bloqueaMovimiento: bloqueaMovimiento, sinSalto: sinSalto, sinEsquiva: sinEsquiva, cruzaBordes: cruzaBordes, cruzar: cruzar, avisoGravedad: avisoGravedad,
   ignoraObjetos: ignoraObjetos,
   empujeArena: empujeArena,
   factorDano: factorDano,

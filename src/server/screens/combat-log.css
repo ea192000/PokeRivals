@@ -2,18 +2,21 @@
    side's on the right; a picture + name every time the one acting changes, and its lines below. */
 
 .cuadro-registro {
-  width: 560px;
+  width: 572px;
 }
 
 .cuadro-registro .registro-lista {
   /* Stage pixels (the stage is 540 high and scales with the window): vh would grow past the CLOSE button */
   max-height: 330px;
   overflow-y: auto;
+  /* Wide sprites (Moltres, megas) spill up to 7 px out of their 48 px box: the side padding gives them room,
+     so no horizontal scrollbar and no clipped sprite */
+  overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--gris) transparent;
   flex-direction: column;
   gap: 6px;
-  padding: 4px 6px 4px 2px;
+  padding: 4px 10px 4px 8px;
   display: flex;
 }
 

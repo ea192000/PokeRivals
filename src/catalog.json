@@ -1803,7 +1803,7 @@
     },
     {
      "id": "gravity",
-     "que": "Aumentas la gravedad durante 30 s. Nadie puede esquivar ni saltar; quien vuela o levita cuenta como si estuviera en el suelo.",
+     "que": "Aumentas la gravedad durante 30 s. Nadie puede esquivar ni saltar; quien vuela o levita cuenta como si estuviera en el suelo. Anula los movimientos que requieren despegarse del suelo.",
      "cuando": "Utilízalo para anclar a los rivales voladores o impedir esquivas y saltos."
     },
     {
