@@ -827,7 +827,7 @@ var r, i = () => r ??= {
   "sprites/1052": `b3f46b58`,
   "sprites/1053": `7c60e57e`,
   "sprites/1074": `1ac2345e`,
-  "sprites/1075": `9cdffc62`,
+  "sprites/1075": `26d3b92a`,
   "sprites/1076": `e255351d`,
   "sprites/1088": `7b1351e4`,
   "sprites/1089": `7e124a11`,
@@ -892,7 +892,7 @@ var r, i = () => r ??= {
   "music/battle.ogg": `12859dc2`,
   "music/login.ogg": `5134f77c`,
   "music/menu.ogg": `62047177`,
-  "sprites/pokemon": `58c90646`
+  "sprites/pokemon": `53cf1a2f`
 };
 
 function a(e, r = i()) {

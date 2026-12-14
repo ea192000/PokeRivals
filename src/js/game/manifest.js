@@ -109,6 +109,8 @@ function k(e, t) {
   if (!O(n.altoPx)) throw Error(`${r}: altoPx inválido`);
   if (!O(n.anchoPx)) throw Error(`${r}: anchoPx inválido`);
   if (n.sombraPx !== void 0 && !(Array.isArray(n.sombraPx) && n.sombraPx.every(d))) throw Error(`${r}: sombraPx inválido`);
+  // Forced scale in the Pokédex showcase (index.js activar); without it the scale is computed as always
+  if (n.escalaDex !== void 0 && !E(n.escalaDex, 8)) throw Error(`${r}: escalaDex inválida`);
   for (let [e, t] of Object.entries(n.animaciones))
     if (!y.test(e) || !D(t)) throw Error(`${r}: hoja '${e}' inválida (nombre, ruta o medidas)`);
   if (!Object.entries(n.alias).every(([e, t]) => y.test(e) && typeof t == `string` && y.test(t))) throw Error(`${r}: alias inválidos`);
@@ -120,7 +122,8 @@ function k(e, t) {
     creditos: s,
     altoPx: c,
     anchoPx: l,
-    sombraPx: u
+    sombraPx: u,
+    escalaDex: PRe
   } = n;
   return {
     sombra: i,
@@ -136,6 +139,9 @@ function k(e, t) {
     },
     ...u !== void 0 && {
       sombraPx: u
+    },
+    ...PRe !== void 0 && {
+      escalaDex: PRe
     }
   }
 }

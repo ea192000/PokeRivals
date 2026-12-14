@@ -18979,8 +18979,7 @@ var MC = class {
   }
   def(e, t) {
     let n = t ? `${e}:shiny` : e,
-      r = this.defs.get(n),
-      PRk = e;
+      r = this.defs.get(n);
     return r || (r = ln(e).then(async e => {
       let n = dn(e, `Idle`),
         r = n ? e.animaciones[n] : void 0;
@@ -18988,7 +18987,8 @@ var MC = class {
       let i = cn(`${Vt}${r.archivo}`);
       return {
         def: r,
-        pies: PRpiesDex[PRk] ?? e.pies,
+        pies: e.pies,
+        escalaDex: e.escalaDex,
         url: t ? await OC(r, i) : i
       }
     }).catch(t => (console.warn(`sin sprite para ${e}`, t), this.defs.delete(n), null)), this.defs.set(n, r)), r
@@ -19007,10 +19007,8 @@ var MC = class {
         i = Tp(c.w, c.h, Number(e.dataset.fija) || 1, w + 8, h + 8)
       }
     }
-    let PRmin = PRminEscala[e.dataset.key ?? ``];
-    PRmin && (i = Math.max(i, PRmin));
-    let PRminD = e.dataset.entra && PRminEscalaDex[e.dataset.key ?? ``];
-    PRminD && (i = Math.max(i, PRminD));
+    // Pokédex showcase: the species' sprite JSON can force the scale (escalaDex); otherwise the computed one
+    e.dataset.entra && t.escalaDex && (i = t.escalaDex);
     let a = e => `${e*i}px`;
     e.style.width = a(n.frameAncho), e.style.height = a(n.frameAlto), e.style.marginBottom = `-${a(r)}`, e.style.backgroundImage = `url("${t.url}")`, e.style.backgroundSize = `${a(n.frameAncho*n.frames)} ${a(n.frameAlto*n.filas)}`;
     let o = this.vivos.get(e) ?? {
@@ -19045,34 +19043,7 @@ var MC = class {
 function NC(e) {
   return Math.max(0, Math.round(e.def.frameAlto / 2 - e.pies))
 }
-var PRcont = new Map,
-  // Minimum scale in the Pokédex showcase (after measuring content). Mega Steelix
-  // fills the frame and fell to x1; Onix/Gyarados already came out fine with PRcontenido.
-  // Galarian Weezing measured x1: its smoke reaches the top of the frame, so the 110px box limits it.
-  // Forced to x2 here: at x3 its top is cut by the showcase box (.pantalla-dex has overflow hidden).
-  // Sirfetch'd forced to x3 on purpose: its leek tip is cut by ~21px at the top of the box (accepted).
-  // Mega Gyarados (PokéSurvivor sheet, 84x74) came out at x1 (its 64px height does not fit x3): x2 makes it
-  // as tall as the normal Gyarados in the showcase.
-  PRminEscala = {
-    "steelix-mega": 2,
-    "gyarados-mega": 2,
-    "weezing-galar": 2,
-    "sirfetchd": 3
-  },
-  // Feet in the showcase when the lowest pixel is not the feet (something hanging lower):
-  // Galarian Slowbro rests on its feet, not on the Shellder's tail.
-  PRpiesDex = {
-    "slowbro-galar": 7
-  },
-  // Minimum scale only in the Pokédex detail showcase (not in the grid)
-  PRminEscalaDex = {
-    "lapras-gmax": 3,
-    "charizard-gmax": 3,
-    "blastoise-gmax": 3,
-    "butterfree-gmax": 3,
-    "weezing-galar": 3,
-    "victreebel-mega": 3
-  };
+var PRcont = new Map;
 
 function PRcontenido(t, n, r) {
   let q = `${t.url}|${r}`,
@@ -19108,7 +19079,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.3.0`,
+var FC = `V1.3.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
