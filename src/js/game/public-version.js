@@ -734,7 +734,7 @@ var r, i = () => r ??= {
   "sprites/0239": `5c6fc8a9`,
   "sprites/0240": `b0d9cae3`,
   "sprites/0242": `d4590bf7`,
-  "sprites/7026": `f2282745`,
+  "sprites/7026": `c841a1ee`,
   "sprites/7036": `dd11fc80`,
   "sprites/7071": `3f58ca70`,
   "sprites/7080": `304e2728`,
@@ -742,7 +742,7 @@ var r, i = () => r ??= {
   "sprites/7149": `eedaa045`,
   "sprites/7208": `41590075`,
   "sprites/7212": `c2df497e`,
-  "sprites/8026": `c2bab5de`,
+  "sprites/8026": `3422b000`,
   "sprites/1000": `6ed81ca7`,
   "sprites/1000-!": `ea4f634b`,
   "sprites/1000-A": `c5e6e268`,
@@ -810,7 +810,7 @@ var r, i = () => r ??= {
   "sprites/0467": `22a2811c`,
   "sprites/0470": `56ec9284`,
   "sprites/0471": `d13f42c8`,
-  "sprites/0474": `17d0c917`,
+  "sprites/0474": `c02db8e8`,
   "sprites/0700": `fa5eede2`,
   "sprites/0863": `3c4721c0`,
   "sprites/0900": `fe0a1bc7`,
@@ -892,7 +892,7 @@ var r, i = () => r ??= {
   "music/battle.ogg": `12859dc2`,
   "music/login.ogg": `5134f77c`,
   "music/menu.ogg": `62047177`,
-  "sprites/pokemon": `6de9848c`
+  "sprites/pokemon": `58c90646`
 };
 
 function a(e, r = i()) {
