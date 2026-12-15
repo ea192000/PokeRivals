@@ -10,37 +10,7 @@
   var FORMATO = "pokerivals-repeticion";
   var VERSION = 1;
 
-  var TEXTOS = {
-    es: {
-      guardar: "GUARDAR REPETICIÓN",
-      guardada: "GUARDADA",
-      dondeGuardar: "Guardar repetición",
-      tipoArchivo: "Repetición de PokeRivals",
-      etiqueta: "REPETICIÓN",
-      nota: "Mira la repetición de un combate exportado.",
-      ver: "VER REPETICIÓN",
-      noSeLee: "No se pudo leer la repetición.",
-      conMando: "Para elegir el archivo usa el mouse o el teclado.",
-      titulo: "VER REPETICIÓN",
-      otraVersion: "Es de otra versión del juego: puede fallar.",
-      verIgual: "VER",
-    },
-    en: {
-      guardar: "SAVE REPLAY",
-      guardada: "SAVED",
-      dondeGuardar: "Save replay",
-      tipoArchivo: "PokeRivals replay",
-      etiqueta: "REPLAY",
-      nota: "Watch the replay of an exported battle.",
-      ver: "VIEW REPLAY",
-      noSeLee: "The replay could not be read.",
-      conMando: "Use the mouse or the keyboard to pick the file.",
-      titulo: "VIEW REPLAY",
-      otraVersion: "From another version of the game: it may fail.",
-      verIgual: "WATCH",
-    },
-  };
-  function tx() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }
+  var tx = window.PR_IDIOMA.dicc("replays");
 
   function copia(x) { return JSON.parse(JSON.stringify(x)); }
   function huella() {
@@ -51,7 +21,7 @@
   // The end screen's button maker (hud-stages.js K): the same look as CONTINUE. Loaded in advance: the button has to
   // be there before the screen is shaped.
   var crearBoton = null;
-  import("/js/game/hud-stages.js").then(function (m) { crearBoton = m.et; }).catch(function (e) { console.warn("[REPETICION] botones", e); });
+  import("/js/game/hud-stages.js").then(function (m) { crearBoton = m.et; }).catch(function (e) { window.PR_CONSOLA.warn("repeticionBotones", null, e); });
 
   // ---- Saving ----
   // What goes in the file; null if there is no recording of this fight (abandoned, a replay, a spectator…)
@@ -120,7 +90,7 @@
           // offsetWidth: the layout width (getBoundingClientRect includes the screen's scale and made it grow)
           b.style.width = b.offsetWidth + "px";
           texto.textContent = t.guardada;
-        }).catch(function (e) { console.warn("[REPETICION] no se pudo guardar", e); b.disabled = false; });
+        }).catch(function (e) { window.PR_CONSOLA.warn("repeticionNoGuardar", null, e); b.disabled = false; });
       };
       b = botonEnFinal(t.guardar, guardar, "G");
       acciones.appendChild(b);
@@ -201,7 +171,7 @@
     var t = tx();
     archivo.text().then(function (texto) {
       var d = JSON.parse(texto);
-      if (!valido(d)) throw new Error("formato");
+      if (!valido(d)) throw new Error(window.PR_CONSOLA.texto("formatoInvalido"));
       return huella().then(function (h) {
         if (!d.huella || !h || d.huella === h) return lanzar(d);
         var c = null;
@@ -211,7 +181,7 @@
         ]);
       });
     }).catch(function (e) {
-      console.warn("[REPETICION] no se pudo leer", e);
+      window.PR_CONSOLA.warn("repeticionNoLeer", null, e);
       aviso(contenedor, t.noSeLee);
     });
   }
@@ -235,7 +205,7 @@
     try {
       if (window.showOpenFilePicker && !falla) picker = window.showOpenFilePicker({ types: [TIPO_ARCHIVO], excludeAcceptAllOption: true, multiple: false });
     } catch (e) {
-      console.warn("[REPETICION] selector de archivos", e);
+      window.PR_CONSOLA.warn("repeticionSelector", null, e);
     }
     if (picker) {
       abierto = true;
@@ -247,7 +217,7 @@
           // fail the same. Any other failure: the usual file input, and from now on only that.
           if (e && e.name === "AbortError") return;
           if (e && e.name === "SecurityError") { aviso(contenedor, tx().conMando); return; }
-          console.warn("[REPETICION] selector de archivos", e && e.name, e);
+          window.PR_CONSOLA.warn("repeticionSelector", null, e && e.name, e);
           try { localStorage.setItem(CLAVE_FALLA, String((e && e.name) || "error")); } catch (x) { /* private mode */ }
           campoArchivo(contenedor);
         });

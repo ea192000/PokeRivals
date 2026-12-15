@@ -1070,7 +1070,7 @@ function Q(e, t) {
   let n = document.createElement(`canvas`);
   n.width = e, n.height = t;
   let r = n.getContext(`2d`);
-  if (!r) throw Error(`Sin contexto 2D para generar la textura`);
+  if (!r) throw Error(window.PR_CONSOLA.texto(`sinContextoTextura`));
   return {
     canvas: n,
     ctx: r

@@ -9,20 +9,19 @@
 (function () {
   "use strict";
 
-  var PAGINAS = {
-    aviso: { es: "static/legal-notice-es.html", en: "static/legal-notice-en.html" },
-    privacidad: { es: "static/privacy-es.html", en: "static/privacy-en.html" },
-  };
+  // Each language's pages are in src/languages/languages.json ("paginas")
+  function paginas(codigo) {
+    var d = window.PR_IDIOMA.datos(codigo);
+    return (d && d.paginas) || {};
+  }
   // Links between pages (href="/static/privacy-es.html"...) -> which document they open
   var POR_ENLACE = {};
-  Object.keys(PAGINAS).forEach(function (cual) {
-    POR_ENLACE["/" + PAGINAS[cual].es] = cual;
-    POR_ENLACE["/" + PAGINAS[cual].en] = cual;
+  window.PR_IDIOMA.lista().forEach(function (codigo) {
+    var p = paginas(codigo);
+    Object.keys(p).forEach(function (cual) { POR_ENLACE["/" + p[cual]] = cual; });
   });
 
   var cargadas = {};
-
-  function idioma() { return document.documentElement.lang === "en" ? "en" : "es"; }
 
   function cargar(archivo) {
     if (!cargadas[archivo]) {
@@ -33,7 +32,7 @@
         })
         .then(function (html) {
           var main = new DOMParser().parseFromString(html, "text/html").querySelector("main");
-          if (!main) throw new Error("sin <main>");
+          if (!main) throw new Error(window.PR_CONSOLA.texto("sinMain"));
           return main;
         });
       cargadas[archivo].catch(function () { delete cargadas[archivo]; });
@@ -66,17 +65,19 @@
   window.__PR_LEGAL = function (modal, contenedor, cual) {
     var abierto = null;
     function abrir(doc) {
-      var archivo = PAGINAS[doc][idioma()];
-      cargar(archivo).then(function (main) {
+      // A language without its own page (the test one) opens the notice empty
+      var archivo = paginas(window.PR_IDIOMA.codigo())[doc];
+      (archivo ? cargar(archivo) : Promise.resolve(document.createElement("main"))).then(function (main) {
         var p = preparar(main, function (otro) {
           if (abierto) abierto.cerrar();
           abrir(otro);
         });
         abierto = modal(contenedor, { titulo: p.titulo, clase: "cuadro-legal", cuerpo: [p.texto] });
       }).catch(function (err) {
-        console.error("No se pudo abrir " + archivo, err);
+        window.PR_CONSOLA.error("noAbrir", [archivo], err);
       });
     }
-    abrir(PAGINAS[cual] ? cual : "aviso");
+    // Spanish lists the documents there are (like the language files)
+    abrir(paginas("es")[cual] ? cual : "aviso");
   };
 })();

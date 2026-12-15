@@ -29,6 +29,7 @@
   font-size: var(--tx-dato);
   line-height: 1.45;
   color: var(--gris);
+  text-align: justify;
 }
 
 .cuadro-legal .texto-legal .meta {

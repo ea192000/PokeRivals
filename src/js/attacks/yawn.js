@@ -1,4 +1,3 @@
-import { i as e } from "/js/game/language.js";
 import { prYawn as t } from "/js/rules/regions.js";
 import { ja as n, Ui as r, uo as i, Vi as a } from "/js/rules/regions.js";
 import { gt as o, l as s, o as c } from "/js/game/curves.js";
@@ -23,10 +22,6 @@ var A = {
   j = [16774882, 16771524, 15918335],
   M = 12169420,
   N = 8,
-  P = {
-    es: `¡Se despabiló!`,
-    en: `Snapped awake!`
-  },
   F = `#version 300 es
 precision highp float;
 in vec2 vUV;
@@ -252,7 +247,7 @@ void main() {
           rotation: S(0, 6.28),
           depthScale: r
         })
-      }!t.isRetired && t.isAlive && this.ctx.fx.floatingText(h(t), P[e()], 16773577, r * .85)
+      }!t.isRetired && t.isAlive && this.ctx.fx.floatingText(h(t), window.PR_IDIOMA.t(`banners.despabilo`), 16773577, r * .85)
     }
     duerme(e) {
       let t = e.spriteScreenCenter,

@@ -14,7 +14,8 @@
   // MissingNo. only has "Error" (which becomes a random one on entering battle, see battle-passives.js)
   var PASIVA_MISSINGNO = "error";
 
-  function idioma() { return document.documentElement.lang === "en" ? "en" : "es"; }
+  // Names and texts of the passives: src/languages, section "passives"
+  var textos = window.PR_IDIOMA.dicc("passives");
   function azar(lista) { return lista[(Math.random() * lista.length) | 0]; }
 
   // Slot -> id (1 common, 2 second common, 3 hidden). MissingNo. only has Error.
@@ -109,13 +110,13 @@
   }
 
   function nombre(id) {
-    var p = D.pasivas[id];
-    return p ? p[idioma()] || p.es : id || "";
+    var t = D.pasivas[id] && textos()[id];
+    return t ? t.nombre : id || "";
   }
   function texto(id) {
-    var p = D.pasivas[id], l = idioma();
-    if (!p) return { id: id, nombre: id || "", que: "", cuando: "" };
-    return { id: id, nombre: p[l] || p.es, que: p.que[l] || p.que.es || "", cuando: p.cuando[l] || p.cuando.es || "" };
+    var t = D.pasivas[id] && textos()[id];
+    if (!t) return { id: id, nombre: id || "", que: "", cuando: "" };
+    return { id: id, nombre: t.nombre, que: t.que, cuando: t.cuando };
   }
 
   var MEGA_DEX = {

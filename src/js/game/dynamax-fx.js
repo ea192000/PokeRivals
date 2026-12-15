@@ -229,6 +229,6 @@ export function empezarCuenta(ctx, actor) {
   try {
     lista(ctx).add(new CuentaDinamax(ctx, actor));
   } catch (e) {
-    console.warn("[dinamax-fx] cuenta", e);
+    window.PR_CONSOLA.warn(`dinamaxFxCuenta`, null, e);
   }
 }

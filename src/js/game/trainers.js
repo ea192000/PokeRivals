@@ -5184,7 +5184,7 @@ var R = (e, t) => Ds().min(e).max(t),
     t: L(`agregarAmigo`),
     codigo: G.optional(),
     apodo: Mc.optional()
-  }).refine(e => e.codigo === void 0 != (e.apodo === void 0), `código o apodo, uno solo`),
+  }).refine(e => e.codigo === void 0 != (e.apodo === void 0), { error: () => window.PR_CONSOLA.texto(`codigoOApodo`) }),
   zc = F({
     t: L(`responderAmistad`),
     codigo: G,
@@ -5315,7 +5315,7 @@ var R = (e, t) => Ds().min(e).max(t),
     miembros: P(nl).min(1).max(z.equipo).optional(),
     titulares: P(R(0, z.equipo - 1)).min(1).max(z.equipo).optional(),
     lugares: P(R(0, z.lugarDeColeccion)).length(z.lugaresDeCompetitivo).optional()
-  }).refine(e => e.miembros !== void 0 && e.titulares !== void 0 && e.lugares === void 0 || e.miembros === void 0 && e.titulares === void 0 && e.lugares !== void 0, `libre (miembros y titulares) o competitivo (lugares), no las dos`),
+  }).refine(e => e.miembros !== void 0 && e.titulares !== void 0 && e.lugares === void 0 || e.miembros === void 0 && e.titulares === void 0 && e.lugares !== void 0, { error: () => window.PR_CONSOLA.texto(`libreOCompetitivo`) }),
   dl = F({
     t: L(`listo`),
     listo: N()
@@ -5384,7 +5384,7 @@ var R = (e, t) => Ds().min(e).max(t),
     n: bl,
     slot: xl
   }),
-  kl = P(xl).max(z.favoritosDeEquipos).refine(e => new Set(e).size === e.length, `favorito repetido`),
+  kl = P(xl).max(z.favoritosDeEquipos).refine(e => new Set(e).size === e.length, { error: () => window.PR_CONSOLA.texto(`favoritoRepetido`) }),
   Al = e => (e.favoritos ?? []).every(t => t < e.equipos.length),
   jl = F({
     t: L(`importarEquipos`),
@@ -5392,7 +5392,7 @@ var R = (e, t) => Ds().min(e).max(t),
     equipos: P(wl).min(1).max(z.equiposGuardados),
     activo: xl,
     favoritos: kl.optional()
-  }).refine(e => e.activo < e.equipos.length, `activo fuera de la lista`).refine(Al, `favorito fuera de la lista`),
+  }).refine(e => e.activo < e.equipos.length, { error: () => window.PR_CONSOLA.texto(`activoFuera`) }).refine(Al, { error: () => window.PR_CONSOLA.texto(`favoritoFuera`) }),
   Ml = F({
     t: L(`favoritosEquipos`),
     n: bl,
@@ -5406,7 +5406,7 @@ var R = (e, t) => Ds().min(e).max(t),
     activo: xl.nullable(),
     favoritos: kl.optional(),
     rechazo: Nl.optional()
-  }).refine(e => e.activo === null ? e.equipos.length === 0 : e.activo < e.equipos.length, `activo fuera de la lista`).refine(Al, `favorito fuera de la lista`),
+  }).refine(e => e.activo === null ? e.equipos.length === 0 : e.activo < e.equipos.length, { error: () => window.PR_CONSOLA.texto(`activoFuera`) }).refine(Al, { error: () => window.PR_CONSOLA.texto(`favoritoFuera`) }),
   K = {
     objeto: 255,
     entradas: 255,
@@ -5514,20 +5514,20 @@ var R = (e, t) => Ds().min(e).max(t),
   $l = F({
     t: L(`historiaEmpezar`),
     n: Jl,
-    starters: P(Xl).length(1).refine(Sc, `starter repetido`)
+    starters: P(Xl).length(1).refine(Sc, { error: () => window.PR_CONSOLA.texto(`inicialRepetido`) })
   }),
   eu = F({
     t: L(`historiaPelear`),
     n: Jl,
     entrenador: ql,
-    titulares: P(Yl).min(1).max(J.roster).refine(Sc, `titular repetido`),
-    roster: P(Yl).min(1).max(J.roster).refine(Sc, `repetido en el roster`).optional(),
+    titulares: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) }),
+    roster: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`repetidoPlantel`) }).optional(),
     modo: R(1, J.modos).optional()
-  }).refine(e => !e.roster || e.titulares.every(t => e.roster?.includes(t)), `titular fuera del roster`),
+  }).refine(e => !e.roster || e.titulares.every(t => e.roster?.includes(t)), { error: () => window.PR_CONSOLA.texto(`titularFueraPlantel`) }),
   tu = F({
     t: L(`historiaRuta`),
     n: Jl,
-    titulares: P(Yl).min(1).max(J.roster).refine(Sc, `titular repetido`)
+    titulares: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) })
   }),
   nu = F({
     t: L(`historiaSubir`),
@@ -5540,17 +5540,17 @@ var R = (e, t) => Ds().min(e).max(t),
     t: L(`historiaMovimientos`),
     n: Jl,
     slot: Yl,
-    movimientos: P(Zl).min(1).max(4).refine(Sc, `movimiento repetido`)
+    movimientos: P(Zl).min(1).max(4).refine(Sc, { error: () => window.PR_CONSOLA.texto(`movimientoRepetido`) })
   }),
   iu = R(0, J.equipos - 1),
   au = F({
     equipos: P(F({
       nombre: j().min(1).max(4 * J.nombreDeEquipo),
-      lugares: P(Yl).min(1).max(J.roster).refine(Sc, `lugar repetido`)
+      lugares: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`lugarRepetido`) })
     })).min(1).max(J.equipos),
     activo: iu,
-    favoritos: P(iu).max(2).refine(Sc, `favorito repetido`)
-  }).refine(e => e.activo < e.equipos.length && e.favoritos.every(t => t < e.equipos.length), `índice fuera de la lista`),
+    favoritos: P(iu).max(2).refine(Sc, { error: () => window.PR_CONSOLA.texto(`favoritoRepetido`) })
+  }).refine(e => e.activo < e.equipos.length && e.favoritos.every(t => t < e.equipos.length), { error: () => window.PR_CONSOLA.texto(`indiceFuera`) }),
   ou = F({
     t: L(`historiaEquipos`),
     n: Jl,
@@ -5691,10 +5691,10 @@ var R = (e, t) => Ds().min(e).max(t),
     tickHz: R(1, 240).optional(),
     esperaCargaMs: R(0, z.esperaCargaMs).optional(),
     espectador: L(!0).optional()
-  }).refine(e => e.jugadores.some(t => t.jugadorId === e.jugadorId) !== (e.espectador === !0), `el jugador está en la partida y el espectador no`),
+  }).refine(e => e.jugadores.some(t => t.jugadorId === e.jugadorId) !== (e.espectador === !0), { error: () => window.PR_CONSOLA.texto(`jugadorYEspectador`) }),
   Eu = B(0, 1),
   Du = B(0, 3600),
-  Ou = e => Gs(H, e).refine(e => Object.keys(e).length <= z.movimientos, `más de 4 movimientos`),
+  Ou = e => Gs(H, e).refine(e => Object.keys(e).length <= z.movimientos, { error: () => window.PR_CONSOLA.texto(`masDe4Movimientos`) }),
   ku = I([`ataque`, `defensa`, `ataqueEspecial`, `defensaEspecial`, `velocidad`]),
   Au = I([`suelo`, `aire`, `subsuelo`]),
   ju = I([`quemadura`, `congelado`, `veneno`, `veneno-grave`, `mofa`, `paralisis`, `confusion`, `sueno`]),
@@ -5931,7 +5931,7 @@ var R = (e, t) => Ds().min(e).max(t),
     t: L(`historiaLegendario`),
     n: Ku,
     legendario: Zu,
-    titulares: P(qu).min(1).max(J.roster).refine(Sc, `titular repetido`)
+    titulares: P(qu).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) })
   }),
   rd = I([`sinEmpezar`, `boletos`, `coleccion`, `incompleta`]),
   id = P(Ju).max(151),
@@ -6878,7 +6878,7 @@ class PRMusica {
       }
       let t = a?.pista;
       if (!a) {
-        console.warn(`No se encontró una pista de música; se usará la música generada.`);
+        window.PR_CONSOLA.warn(`sinPistaMusica`, null);
         this.soltar(), this.sint.tocar(e);
         await this.esperarSintetizador(o);
         return
@@ -6902,13 +6902,13 @@ class PRMusica {
         if (!t) {
           t = await this.cargar(a.archivo, e === `arena`);
           if (this.turno !== o || this.fuente?.ganancia !== n) return;
-          if (!t) throw Error(`No se pudo cargar ${a.archivo}`);
+          if (!t) throw Error(window.PR_CONSOLA.texto(`noCargar`, [a.archivo]));
           this.fuente.pista = t
         }
         t.nodoPR || (t.nodoPR = this.ctx.createMediaElementSource(t)), t.nodoPR.connect(n), t.currentTime = 0, await t.play()
       } catch (error) {
         if (this.turno !== o) return;
-        console.warn(`No se pudo reproducir la música de ${a.archivo}:`, error);
+        window.PR_CONSOLA.warn(`noReproducirMusica`, [a.archivo], error);
         this.soltar(), this.sint.tocar(e);
         await this.esperarSintetizador(o)
       }
@@ -6942,7 +6942,7 @@ class PRMusica {
       let o = this.buffers.get(e);
       if (!o) {
         let i = await fetch(`/music/${e}.ogg`);
-        if (!i.ok) throw Error(`No se pudo cargar ${e}: ${i.status}`);
+        if (!i.ok) throw Error(window.PR_CONSOLA.texto(`noCargarEstado`, [e, i.status]));
         let a = await i.arrayBuffer();
         o = await this.ctx.decodeAudioData(a), this.buffers.set(e, o)
       }
@@ -6955,12 +6955,12 @@ class PRMusica {
       }
     } catch (error) {
       if (this.turno !== r || this.fuente?.ganancia !== n) return;
-      console.warn(`No se pudo preparar el loop de ${e}; se usará reproducción directa:`, error);
+      window.PR_CONSOLA.warn(`noLoop`, [e], error);
       let i = this.fuente.pista;
       if (!i) {
         i = await this.cargar(e, this.actual === `arena`);
         if (this.turno !== r || this.fuente?.ganancia !== n) return;
-        if (!i) throw Error(`No se pudo cargar la alternativa de ${e}`);
+        if (!i) throw Error(window.PR_CONSOLA.texto(`noAlternativa`, [e]));
         this.fuente.pista = i
       }
       i.loop = !1, i.nodoPR || (i.nodoPR = this.ctx.createMediaElementSource(i)), i.nodoPR.connect(n), i.addEventListener(`timeupdate`, () => {
@@ -6975,7 +6975,7 @@ function Gf() {
     let e = Q ?? Wf();
     e.state === `suspended` && !document.hidden && Hf(e)
   } catch (e) {
-    console.error(`No se pudo crear el contexto de audio:`, e);
+    window.PR_CONSOLA.error(`noContextoAudio`, null, e);
     return
   }
   if (Rf || !Q || !If || !Lf) return;
@@ -6988,7 +6988,7 @@ function Gf() {
     let i = $.musica.tocar(Ff.cancion);
     Ff.cancion === `arena` ? guardarMusicaDePelea(i) : conTopeMusica(i)
   }), __vite__mapDeps([0, 1])).catch(e => {
-    Rf = !1, zf = null, console.error(`No se pudo iniciar el motor de audio:`, e)
+    Rf = !1, zf = null, window.PR_CONSOLA.error(`noMotorAudio`, null, e)
   })
 }
 
@@ -7001,7 +7001,7 @@ function musicaActivada() {
 
 function guardarMusicaDePelea(e) {
   return peleaMusicaLista = Promise.resolve(e).then(() => null, e => {
-    console.error(`No se pudo preparar la música del combate:`, e);
+    window.PR_CONSOLA.error(`noPrepararMusica`, null, e);
     return { error: e }
   })
 }
@@ -7046,7 +7046,7 @@ function esperarContextoDeMusica() {
       if (!musicaActivada() || Q.state === `running` && !document.hidden) {
         n(), Q.removeEventListener(`statechange`, comprobar), e()
       } else if (Q.state === `closed`) {
-        n(), Q.removeEventListener(`statechange`, comprobar), t(Error(`El contexto de audio está cerrado`))
+        n(), Q.removeEventListener(`statechange`, comprobar), t(Error(window.PR_CONSOLA.texto(`audioCerrado`)))
       }
     }
     comprobar()
@@ -7059,8 +7059,8 @@ async function esperarMusicaDePelea() {
   !$ && zf && await esperarSiHayMusica(zf);
   if (!musicaActivada()) return;
   if (!$?.musica || !Q) {
-    let e = Error(`No se pudo iniciar la música del combate`);
-    console.error(e);
+    let e = Error(window.PR_CONSOLA.texto(`noIniciarMusica`));
+    window.PR_CONSOLA.error(null, null, e);
     throw e
   }
   let e = await esperarSiHayMusica(peleaMusicaLista);

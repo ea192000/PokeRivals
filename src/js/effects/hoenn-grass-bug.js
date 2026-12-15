@@ -43,7 +43,7 @@ function o() {
   let t = document.createElement(`canvas`);
   t.width = 32, t.height = 16;
   let n = t.getContext(`2d`);
-  if (!n) throw Error(`Sin contexto 2D para la hojita de luz`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoHojita`));
   n.filter = `blur(0.8px)`;
   let r = n.createLinearGradient(0, 0, 0, 16);
   return r.addColorStop(0, `rgba(235,235,235,0.95)`), r.addColorStop(.5, `rgba(255,255,255,1)`), r.addColorStop(1, `rgba(170,170,170,0.9)`), n.beginPath(), n.moveTo(2, 8), n.quadraticCurveTo(14.4, -4, 31, 8), n.quadraticCurveTo(14.4, 20, 2, 8), n.closePath(), n.fillStyle = r, n.fill(), a = e.from(t), a.source.scaleMode = `linear`, a

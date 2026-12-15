@@ -7,12 +7,12 @@ export const DEFAULT_FLOOR = ARENA_IMAGES.common["piso-arena"];
 
 export function arenaLayers(folder) {
   const layers = ARENA_LAYERS[folder];
-  if (!layers) throw Error(`The arena ${folder} has no layer definitions`);
+  if (!layers) throw Error(window.PR_CONSOLA.texto(`arenaSinCapas`, [folder]));
   return layers;
 }
 
 export function arenaImage(folder, name) {
   const image = ARENA_IMAGES[folder]?.[name];
-  if (!image) throw Error(`The arena ${folder} has no image '${name}'`);
+  if (!image) throw Error(window.PR_CONSOLA.texto(`arenaSinImagen`, [folder, name]));
   return image;
 }

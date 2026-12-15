@@ -2,7 +2,6 @@ import {
   n as e
 } from "/js/game/trainers.js";
 import {
-  a as t,
   i as n
 } from "/js/game/language.js";
 import {
@@ -217,58 +216,36 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
   },
   O = {
     historia: {
-      nombre: `Historia`,
-      regla: ``,
       boletos: 0
     },
     vuelta: {
-      nombre: `Vuelta completa`,
-      regla: `Los 29 combates seguidos, de Brock a Blue. Perder vuelve a Brock.`,
       boletos: D.boletosVuelta
     },
     tope5: {
-      nombre: `Tope −5`,
-      regla: `Tus Pokémon combaten ${D.topeMenos} niveles debajo del tope de cada rival.`,
       boletos: D.boletosDesafio
     },
     sinObjetos: {
-      nombre: `Sin objetos`,
-      regla: `Ni equipables ni bayas ni consumibles entran al combate.`,
       boletos: D.boletosDesafio
     },
     sinEvolucionar: {
-      nombre: `Sin evolucionar`,
-      regla: `Solo Pokémon que todavía pueden evolucionar.`,
       boletos: D.boletosDesafio
     },
     monotipo: {
-      nombre: `Mono-tipo`,
-      regla: `Todo el roster comparte un tipo.`,
       boletos: D.boletosDesafio
     },
     rosterDe3: {
-      nombre: `Roster de 3`,
-      regla: ``,
       boletos: D.boletosDesafio
     },
     sinRecuperacion: {
-      nombre: `Sin recuperación`,
-      regla: `Entre combate y combate no se recupera nada.`,
       boletos: D.boletosDesafio
     },
     ultima: {
-      nombre: `Última resistencia`,
-      regla: `21 combates a nivel 100. Las parejas salen juntas. Recuperación normal dentro del gimnasio y cura total al superarlo.`,
       boletos: 0
     },
     torneoDobles: {
-      nombre: `Torneo dobles`,
-      regla: `8 combates 2 contra 2 con Blue a tu lado, contra un líder y un entrenador al azar. Tus 3 primeros los manejas tú y el resto, Blue. Te curas al 100% entre combates.`,
       boletos: 0
     },
     torneoIndividual: {
-      nombre: `Torneo individual`,
-      regla: `8 combates contra líderes, el Alto Mando y Blue, al azar. Te curas al 100% entre combates.`,
       boletos: 0
     }
   },
@@ -284,12 +261,7 @@ function je(e, t) {
   let n = k(e);
   return n === `sinObjetos` && t.some(e => e.conObjeto) ? `sinObjetos` : n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
 }
-var Me = {
-    sinObjetos: `Para este desafío ningún Pokémon de tu roster puede llevar objetos.`,
-    sinEvolucionar: `Para este desafío todo tu roster tiene que poder evolucionar todavía.`,
-    monotipo: `Para este desafío todo tu roster tiene que compartir un tipo.`
-  },
-  Ne = `rod.abe.falkner.bugcatcher.twins.bugsy.carrie.victoria.whitney.sage.medium.morty.yoshi.lao.chuck.huey.gentleman.jasmine.skier.boarder.pryce.acetrainer.acetrainerf.clair.will.koga2.bruno2.karen.lance2`.split(`.`),
+var Ne = `rod.abe.falkner.bugcatcher.twins.bugsy.carrie.victoria.whitney.sage.medium.morty.yoshi.lao.chuck.huey.gentleman.jasmine.skier.boarder.pryce.acetrainer.acetrainerf.clair.will.koga2.bruno2.karen.lance2`.split(`.`),
   Pe = `rojo`,
   Fe = [...Te, 66],
   Ie = [
@@ -308,38 +280,6 @@ var Me = {
     [`lance2`],
     [Pe]
   ],
-  Le = {
-    rod: `Ornitólogo Rod`,
-    abe: `Ornitólogo Abe`,
-    falkner: `Pegaso`,
-    bugcatcher: `Cazabichos`,
-    twins: `Gemelas`,
-    bugsy: `Antón`,
-    carrie: `Chica Carrie`,
-    victoria: `Modelo Victoria`,
-    whitney: `Blanca`,
-    sage: `Sabio`,
-    medium: `Médium`,
-    morty: `Morti`,
-    yoshi: `Karateka Yoshi`,
-    lao: `Karateka Lao`,
-    chuck: `Aníbal`,
-    huey: `Marinero Huey`,
-    gentleman: `Aristócrata`,
-    jasmine: `Yasmina`,
-    skier: `Esquiadora`,
-    boarder: `Snowboarder`,
-    pryce: `Fredo`,
-    acetrainer: `Entrenador Guay`,
-    acetrainerf: `Entrenadora Guay`,
-    clair: `Débora`,
-    will: `Mento`,
-    koga2: `Koga`,
-    bruno2: `Bruno`,
-    karen: `Karen`,
-    lance2: `Lance`,
-    rojo: `Red`
-  },
   Re = {
     rod: {
       mapa: `nido-suave`,
@@ -926,54 +866,10 @@ var Me = {
       length: M
     }, (t, n) => {
       let r = P.map(e => T[e]).find(e => e.etapa === n + 1)?.mapa;
-      if (!r) throw Error(`Etapa sin entrenadores: ${n+1}`);
+      if (!r) throw Error(window.PR_CONSOLA.texto(`etapaSinEntrenadores`, [n+1]));
       return e[r]
     }),
     topeDeEtapa: Te,
-    nombres: {
-      camper: `Campista`,
-      hiker: `Montañero`,
-      brock: `Brock`,
-      swimmer: `Nadador`,
-      picnicker: `Dominguera`,
-      misty: `Misty`,
-      sailor: `Marinero`,
-      rocker: `Rocker`,
-      ltsurge: `Teniente Surge`,
-      jessie: `Jessie`,
-      james: `James`,
-      karateka: `Maestro Karate`,
-      bugcatcher: `Cazabichos`,
-      fisherman: `Pescador`,
-      engineer: `Ingeniero`,
-      birdkeeper: `Pajarero`,
-      scientist: `Científico`,
-      gentleman: `Caballero`,
-      pokemaniac: `Pokémaníaco`,
-      biker: `Motero`,
-      youngster: `Joven`,
-      oak: `Profesor Oak`,
-      beauty: `Modelo`,
-      lass: `Chica`,
-      erika: `Erika`,
-      juggler: `Malabarista`,
-      tamer: `Domador`,
-      koga: `Koga`,
-      psychic: `Médium Psíquico`,
-      channeler: `Médium`,
-      sabrina: `Sabrina`,
-      supernerd: `Supernerd`,
-      burglar: `Ladrón`,
-      blaine: `Blaine`,
-      rocketgrunt: `Recluta Rocket`,
-      teamrocket: `Equipo Rocket`,
-      giovanni: `Giovanni`,
-      lorelei: `Lorelei`,
-      bruno: `Bruno`,
-      agatha: `Agatha`,
-      lance: `Lance`,
-      azul: `Blue`
-    }
   },
   ze = {
     region: `johto`,
@@ -983,8 +879,7 @@ var Me = {
     ids: Ne,
     entrenadores: Re,
     entrenadoresDeEtapa: Ie,
-    topeDeEtapa: Fe,
-    nombres: Le
+    topeDeEtapa: Fe
   };
 
 function Be(e) {
@@ -997,8 +892,7 @@ function He(e, t) {
 }
 var I = F.etapas;
 F.ids;
-var Ue = F.entrenadoresDeEtapa,
-  We = F.nombres;
+var Ue = F.entrenadoresDeEtapa;
 
 function L(e, t = F) {
   let n = Ve(t),
@@ -1143,36 +1037,31 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       dex: 144,
       nombre: `Articuno`,
       mapa: `hielo`,
-      hito: `blaine`,
-      comoSeAbre: `Vence a Blaine`
+      hito: `blaine`
     },
     zapdos: {
       dex: 145,
       nombre: `Zapdos`,
       mapa: `electrica`,
-      hito: `sabrina`,
-      comoSeAbre: `Vence a Sabrina`
+      hito: `sabrina`
     },
     moltres: {
       dex: 146,
       nombre: `Moltres`,
       mapa: `fuego`,
-      hito: `giovanni`,
-      comoSeAbre: `Vence a Giovanni`
+      hito: `giovanni`
     },
     mewtwo: {
       dex: 150,
       nombre: `Mewtwo`,
       mapa: `psiquica`,
-      hito: `azul`,
-      comoSeAbre: `Vence a Blue`
+      hito: `azul`
     },
     mew: {
       dex: 151,
       nombre: `Mew`,
       mapa: `psiquica`,
-      hito: `azul`,
-      comoSeAbre: `Completa la Pokédex de Kanto`
+      hito: `azul`
     },
     // Paradox Pokémon (04/12): milestones too, but they are not among the 5 legendaries (`lt`): their challenge is in MISSIONS
     "scream-tail": {
@@ -1180,7 +1069,6 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       nombre: `Colagrito`,
       mapa: `copas`,
       hito: `azul`,
-      comoSeAbre: `Vence a Blue y completa la Pokédex de Kanto`,
       paradoja: !0
     },
     "sandy-shocks": {
@@ -1188,7 +1076,6 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       nombre: `Pelarena`,
       mapa: `meteoro`,
       hito: `azul`,
-      comoSeAbre: `Vence a Blue y completa la Pokédex de Kanto`,
       paradoja: !0
     }
   },
@@ -1215,391 +1102,17 @@ function ft(e, t, n) {
 function pt(e) {
   return Object.keys(B).find(t => B[t].dex === e)
 }
-var mt = {
-    entrenadores: We,
-    modos: O,
-    faltas: Me,
-    comoSeAbre: {
-      articuno: B.articuno.comoSeAbre,
-      zapdos: B.zapdos.comoSeAbre,
-      moltres: B.moltres.comoSeAbre,
-      mewtwo: B.mewtwo.comoSeAbre,
-      mew: B.mew.comoSeAbre,
-      "scream-tail": B["scream-tail"].comoSeAbre,
-      "sandy-shocks": B["sandy-shocks"].comoSeAbre,
-      "scream-tail:equipo": `Arma tu equipo solo con Igglybuff, Jigglypuff y Wigglytuff`,
-      "sandy-shocks:equipo": `Arma tu equipo solo con Magnemite, Magneton y Magnezone`,
-      "scream-tail:linea": `Igglybuff, Jigglypuff y Wigglytuff`,
-      "sandy-shocks:linea": `Magnemite, Magneton y Magnezone`
-    },
-    medallas: [`ROCA`, `CASCADA`, `TRUENO`, `ARCOÍRIS`, `ALMA`, `PANTANO`, `VOLCÁN`, `TIERRA`],
-    deLaLiga: [`LORELEI`, `BRUNO`, `AGATHA`, `LANCE`, `BLUE`],
-    medalla: e => `MEDALLA ${e}`,
-    medallaPorDefecto: `MEDALLA`,
-    liga: e => `LIGA: ${e}`,
-    gimnasioDe: e => `GIMNASIO DE ${e}`,
-    altoMando: e => `ALTO MANDO · ${e}`,
-    campeon: e => `CAMPEÓN · ${e}`,
-    lecturas: {
-      piedra: `Piedra`,
-      piedras: {
-        fuego: `Piedra Fuego`,
-        agua: `Piedra Agua`,
-        trueno: `Piedra Trueno`,
-        hoja: `Piedra Hoja`,
-        luna: `Piedra Lunar`,
-        sol: `Piedra Solar`,
-        alba: `Piedra Alba`,
-        hielo: `Piedra Hielo`,
-        rey: `Roca del Rey`,
-        metal: `Revestimiento Metálico`,
-        escama: `Escama Dragón`,
-        mejora: `Mejora`,
-        cascabel: `Cascabel Alivio`,
-        protector: `Protector`,
-        electrizador: `Electrizador`,
-        magmatizador: `Magmatizador`,
-        disco: `Disco Extraño`,
-        negro: `Mineral Negro`
-      },
-      nv: e => `NV ${e}`,
-      intercambio: `INTERCAMBIO`,
-      cableLink: `CABLE LINK`,
-      origenLegendario: e => `Legendario (un hito): ${e.charAt(0).toLowerCase()}${e.slice(1)} y gánale en su encuentro especial.`,
-      origenParadoja: (e, l) => `Paradoja (un hito): ${e.charAt(0).toLowerCase()}${e.slice(1)}. Gánale en su encuentro especial con un equipo de solo ${l}: los perderás.`,
-      evolucionaPorNivel: (e, t) => `Evoluciona de ${e} al nivel ${t}.`,
-      // "el" for masculine items (Metal Coat, Protector…), "la" for the rest
-      evolucionaConPiedra: (e, t) => `Evoluciona de ${e} con ${/^(Revestimiento|Cascabel|Protector|Electrizador|Magmatizador|Disco|Mineral)/.test(t)?`el`:`la`} ${t}.`,
-      evolucionaPorCambio: e => `Evoluciona de ${e} por intercambio (Cable Link).`,
-      safariNada: `Se consigue en el Safari.`,
-      safariCompleto: `Se consigue en el Safari cuando tienes los 151 de Kanto.`,
-      safariDesdeElPrincipio: `Se consigue en el Safari desde el principio.`,
-      safariConMedallas: e => `Se consigue en el Safari con ${e} ${e===1?`medalla`:`medallas`}.`,
-      vueltaYDesafios: `LA VUELTA COMPLETA Y LOS 6 DESAFÍOS`,
-      tope: e => `TOPE NV ${e}`,
-      hueco: e => `${e}.º MOVIMIENTO`,
-      lugarEquipo: e => `${e}.º POKÉMON EN EL EQUIPO`,
-      abreMenu: e => e === `laboratorio` ? `LABORATORIO` : `ENTRENAMIENTO`,
-      arena: e => `ARENA ${e}`,
-      market: e => `TIENDA: ${e}`,
-      objetosDeTipo: e => `${e} objetos de tipo`,
-      grupos: {
-        bayas: e => `${e} bayas`,
-        equipables: e => `${e} equipables`,
-        tipo: e => `${e} objetos de tipo`,
-        exclusivos: e => `${e} objetos exclusivos`,
-        hierbas: e => `${e} hierbas`,
-        semillas: e => `${e} semillas`,
-        gemas: e => `${e} gemas`,
-        consumibles: e => `${e} consumibles`,
-        seguros: e => `${e} seguros`,
-        evolutivos: e => `${e} objetos evolutivos`,
-        megas: e => `${e} megapiedras`,
-        cristalesZ: e => `${e} cristales Z`,
-        especiales: e => `Dinamax y Teracristalización`
-      },
-      safari: e => `SAFARI: ${e}`,
-      especiesNuevas: e => `${e} ESPECIES NUEVAS`,
-      intermedias: `EVOLUCIONES INTERMEDIAS`,
-      y: ` Y `,
-      legendario: e => `LEGENDARIO: ${e}`,
-      sinPago: {
-        abandono: `Dejaste el combate: no paga.`,
-        tope: `Llegaste al tope de combates que pagan hoy.`,
-        base: `La cuenta no contestó a tiempo: lo cobrado llega en un rato.`
-      },
-      caramelos: e => `+${e} CARAMELO${e===1?``:`S`}`,
-      oro: e => `+${e} DE ORO`,
-      boletos: e => `+${e} BOLETO${e===1?``:`S`}`,
-      medallaGanada: `¡MEDALLA!`,
-      primeraVictoria: `PRIMERA VICTORIA`,
-      cinta: e => `¡CINTA ${e}!`,
-      sinRecuperacion: `Entre combates no hay recuperación: cada Pokémon sigue con la vida que le quedó.`,
-      conRecuperacion: `Entre combates, cada Pokémon recupera la mitad de la vida que perdió y los debilitados vuelven con un tercio.`
-    },
-    estado: {
-      sinCuenta: `Tu cuenta no contesta: reintentando…`,
-      motivos: {
-        sinEmpezar: `Todavía no elegiste tus iniciales.`,
-        yaEmpezo: `Esta cuenta ya eligió sus iniciales.`,
-        starters: `Ese inicial no vale: tiene que ser uno de la lista.`,
-        bloqueado: `Ese gimnasio todavía está cerrado: gana las medallas anteriores.`,
-        fueraDeOrden: `Ese entrenador no es el que sigue: la escalera va en orden.`,
-        titulares: `Esos titulares no están en el roster de la run.`,
-        ocupado: `Ya hay un combate en curso (¿otra pestaña?). Inténtalo en unos segundos.`,
-        sala: `El servidor está lleno: inténtalo en un rato.`,
-        slot: `Ese Pokémon no está en tu colección.`,
-        nada: `No cambió nada.`,
-        movimientos: `Alguno de esos movimientos todavía no lo puede llevar.`,
-        equipos: `No se pudo guardar el equipo: algún Pokémon ya no está en tu colección o el nombre no vale.`,
-        oro: `No te alcanza el oro.`,
-        objeto: `No tienes ese objeto, no va en ese hueco o ya tienes el máximo.`,
-        especie: `Ese objeto no lo hace evolucionar.`,
-        flood: `Demasiados pedidos seguidos: espera un segundo.`,
-        cuentasNoDisponibles: `La cuenta no responde: inténtalo en un rato.`,
-        sinCuenta: `Hace falta una cuenta para el GIMNASIO.`,
-        sesionVencida: `Tu sesión venció: vuelve a entrar.`,
-        sinConexion: `Sin conexión con el servidor.`,
-        sinRespuesta: `El servidor no contestó.`,
-        boletos: `No te alcanzan los boletos.`,
-        coleccion: `Tu colección está llena: no hay sitio para el premio del Safari.`,
-        incompleta: `Todavía no la cumpliste.`,
-        generico: `No se pudo.`
-      }
-    },
-    eleccion: {
-      yaElegiste: `Ya elegiste 3: saca uno para cambiarlo.`,
-      yaTenes: e => `Ya tienes uno de ese tipo: ${e}.`
-    },
-    subida: {
-      sinCaramelos: `SIN CARAMELOS`,
-      todosAlTope: e => `TODOS AL TOPE NV ${e}`
-    },
-    delHub: {
-      encuentroEnCurso: (e, t) => `ENCUENTRO EN CURSO · ${e} DE ${t}`,
-      gimnasio: (e, t) => `GIMNASIO ${e} DE ${t}`,
-      altoMandoYCampeon: `ALTO MANDO Y CAMPEÓN`
+var V = window.PR_IDIOMA.dicc("gym"),
+  // Trainer names: section "trainers"
+  H = e => window.PR_IDIOMA.t(`trainers.${e}`) ?? void 0,
+  // A mode's name and rule (section texts); a rule with values ({topeMenos}) takes them from the challenge data D
+  ht = e => {
+    let t = V().modos[k(e)];
+    return {
+      nombre: t.nombre,
+      regla: typeof t.regla == `function` ? t.regla(D) : t.regla ?? ``
     }
   },
-  V = t(mt, {
-    entrenadores: {
-      camper: `Camper`,
-      hiker: `Hiker`,
-      brock: `Brock`,
-      swimmer: `Swimmer`,
-      picnicker: `Picnicker`,
-      misty: `Misty`,
-      sailor: `Sailor`,
-      rocker: `Rocker`,
-      ltsurge: `Lt. Surge`,
-      jessie: `Jessie`,
-      james: `James`,
-      karateka: `Karate Master`,
-      bugcatcher: `Bug Catcher`,
-      fisherman: `Fisherman`,
-      engineer: `Engineer`,
-      birdkeeper: `Bird Keeper`,
-      scientist: `Scientist`,
-      gentleman: `Gentleman`,
-      pokemaniac: `Poké Maniac`,
-      biker: `Biker`,
-      youngster: `Youngster`,
-      oak: `Professor Oak`,
-      beauty: `Beauty`,
-      lass: `Lass`,
-      erika: `Erika`,
-      juggler: `Juggler`,
-      tamer: `Tamer`,
-      koga: `Koga`,
-      psychic: `Psychic`,
-      channeler: `Channeler`,
-      sabrina: `Sabrina`,
-      supernerd: `Super Nerd`,
-      burglar: `Burglar`,
-      blaine: `Blaine`,
-      rocketgrunt: `Rocket Grunt`,
-      teamrocket: `Team Rocket`,
-      giovanni: `Giovanni`,
-      lorelei: `Lorelei`,
-      bruno: `Bruno`,
-      agatha: `Agatha`,
-      lance: `Lance`,
-      azul: `Blue`
-    },
-    modos: {
-      historia: {
-        nombre: `Story`,
-        regla: ``
-      },
-      vuelta: {
-        nombre: `Full run`,
-        regla: `All 29 fights in a row, Brock to Blue. Losing sends you back to Brock.`
-      },
-      tope5: {
-        nombre: `Cap −5`,
-        regla: `Your Pokémon fight ${D.topeMenos} levels below each rival's cap.`
-      },
-      sinObjetos: {
-        nombre: `No items`,
-        regla: `Neither held items nor berries nor consumables enter battle.`
-      },
-      sinEvolucionar: {
-        nombre: `Unevolved`,
-        regla: `Only Pokémon that can still evolve.`
-      },
-      monotipo: {
-        nombre: `Mono-type`,
-        regla: `The whole roster shares a type.`
-      },
-      rosterDe3: {
-        nombre: `Roster of 3`,
-        regla: ``
-      },
-      sinRecuperacion: {
-        nombre: `No recovery`,
-        regla: `Nothing recovers between fights.`
-      },
-      ultima: {
-        nombre: `Last Stand`,
-        regla: `21 fights at level 100. Pairs come out together. Normal recovery within each Gym and full healing after beating it.`
-      },
-      torneoDobles: {
-        nombre: `Doubles tournament`,
-        regla: `8 fights 2 vs 2 with Blue at your side, against a random leader and trainer. You control your first 3 and Blue the rest. You heal to full between fights.`
-      },
-      torneoIndividual: {
-        nombre: `Singles tournament`,
-        regla: `8 fights against random leaders, the Elite Four and Blue. You heal to full between fights.`
-      }
-    },
-    faltas: {
-      sinObjetos: `For this challenge no Pokémon on your roster can hold items.`,
-      sinEvolucionar: `For this challenge your whole roster must still be able to evolve.`,
-      monotipo: `For this challenge your whole roster must share a type.`
-    },
-    comoSeAbre: {
-      articuno: `Beat Blaine`,
-      zapdos: `Beat Sabrina`,
-      moltres: `Beat Giovanni`,
-      mewtwo: `Beat Blue`,
-      mew: `Complete the Kanto Pokédex`,
-      "scream-tail": `Beat Blue and complete the Kanto Pokédex`,
-      "sandy-shocks": `Beat Blue and complete the Kanto Pokédex`,
-      "scream-tail:equipo": `Build a team of only Igglybuff, Jigglypuff and Wigglytuff`,
-      "sandy-shocks:equipo": `Build a team of only Magnemite, Magneton and Magnezone`,
-      "scream-tail:linea": `Igglybuff, Jigglypuff and Wigglytuff`,
-      "sandy-shocks:linea": `Magnemite, Magneton and Magnezone`
-    },
-    medallas: [`BOULDER`, `CASCADE`, `THUNDER`, `RAINBOW`, `SOUL`, `MARSH`, `VOLCANO`, `EARTH`],
-    deLaLiga: [`LORELEI`, `BRUNO`, `AGATHA`, `LANCE`, `BLUE`],
-    medalla: e => `${e} BADGE`,
-    medallaPorDefecto: `BADGE`,
-    liga: e => `LEAGUE: ${e}`,
-    gimnasioDe: e => `${e}'S GYM`,
-    altoMando: e => `ELITE FOUR · ${e}`,
-    campeon: e => `CHAMPION · ${e}`,
-    lecturas: {
-      piedra: `Stone`,
-      piedras: {
-        fuego: `Fire Stone`,
-        agua: `Water Stone`,
-        trueno: `Thunder Stone`,
-        hoja: `Leaf Stone`,
-        luna: `Moon Stone`,
-        sol: `Sun Stone`,
-        alba: `Dawn Stone`,
-        hielo: `Ice Stone`,
-        rey: `King's Rock`,
-        metal: `Metal Coat`,
-        escama: `Dragon Scale`,
-        mejora: `Upgrade`,
-        cascabel: `Soothe Bell`,
-        protector: `Protector`,
-        electrizador: `Electirizer`,
-        magmatizador: `Magmarizer`,
-        disco: `Dubious Disc`,
-        negro: `Black Augurite`
-      },
-      nv: e => `LV ${e}`,
-      intercambio: `TRADE`,
-      cableLink: `LINK CABLE`,
-      origenLegendario: e => `Legendary (a milestone): ${e.charAt(0).toLowerCase()}${e.slice(1)}, then beat it in its special encounter.`,
-      origenParadoja: (e, l) => `Paradox (a milestone): ${e.charAt(0).toLowerCase()}${e.slice(1)}. Beat it in its special encounter with a team of only ${l}: you will lose them.`,
-      evolucionaPorNivel: (e, t) => `Evolves from ${e} at level ${t}.`,
-      evolucionaConPiedra: (e, t) => `Evolves from ${e} with the ${t}.`,
-      evolucionaPorCambio: e => `Evolves from ${e} by trade (Link Cable).`,
-      safariNada: `Found in the Safari.`,
-      safariCompleto: `Found in the Safari once you have all 151 from Kanto.`,
-      safariDesdeElPrincipio: `Found in the Safari from the start.`,
-      safariConMedallas: e => `Found in the Safari with ${e} ${e===1?`badge`:`badges`}.`,
-      vueltaYDesafios: `THE FULL RUN AND THE 6 CHALLENGES`,
-      tope: e => `LV CAP ${e}`,
-      hueco: e => `${e===3?`3RD`:`${e}TH`} MOVE`,
-      lugarEquipo: e => `${e===3?`3RD`:`${e}TH`} POKÉMON ON THE TEAM`,
-      abreMenu: e => e === `laboratorio` ? `LABORATORY` : `TRAINING`,
-      arena: e => `${e} ARENA`,
-      market: e => `SHOP: ${e}`,
-      objetosDeTipo: e => `${e} type items`,
-      grupos: {
-        bayas: e => `${e} berries`,
-        equipables: e => `${e} held items`,
-        tipo: e => `${e} type items`,
-        exclusivos: e => `${e} exclusive items`,
-        hierbas: e => `${e} herbs`,
-        semillas: e => `${e} seeds`,
-        gemas: e => `${e} gems`,
-        consumibles: e => `${e} consumables`,
-        seguros: e => `${e} policies`,
-        evolutivos: e => `${e} evolution items`,
-        megas: e => `${e} Mega Stones`,
-        cristalesZ: e => `${e} Z-Crystals`,
-        especiales: e => `Dynamax and Terastal`
-      },
-      safari: e => `SAFARI: ${e}`,
-      especiesNuevas: e => `${e} NEW SPECIES`,
-      intermedias: `MIDDLE EVOLUTIONS`,
-      y: ` AND `,
-      legendario: e => `LEGENDARY: ${e}`,
-      sinPago: {
-        abandono: `You left the battle: no reward.`,
-        tope: `You hit today's cap of paying battles.`,
-        base: `Your account didn't answer in time: your rewards will arrive shortly.`
-      },
-      caramelos: e => `+${e} ${e===1?`CANDY`:`CANDIES`}`,
-      oro: e => `+${e} GOLD`,
-      boletos: e => `+${e} TICKET${e===1?``:`S`}`,
-      medallaGanada: `BADGE!`,
-      primeraVictoria: `FIRST WIN`,
-      cinta: e => `${e} RIBBON!`,
-      sinRecuperacion: `There is no recovery between battles: each Pokémon keeps the HP it had left.`,
-      conRecuperacion: `Between battles, each Pokémon recovers half of the HP it lost, and fainted ones come back with a third.`
-    },
-    estado: {
-      sinCuenta: `Your account isn't answering: retrying…`,
-      motivos: {
-        sinEmpezar: `You haven't picked your starters yet.`,
-        yaEmpezo: `This account has already picked its starters.`,
-        starters: `That starter isn't valid: it must be one from the list.`,
-        bloqueado: `That gym is still locked: win the previous badges first.`,
-        fueraDeOrden: `That isn't the next trainer: the ladder goes in order.`,
-        titulares: `Those lineup Pokémon aren't in the run's roster.`,
-        ocupado: `A battle is already in progress (another tab?). Try again in a few seconds.`,
-        sala: `The server is full: try again later.`,
-        slot: `That Pokémon isn't in your collection.`,
-        nada: `Nothing changed.`,
-        movimientos: `One of those moves can't be carried yet.`,
-        equipos: `Couldn't save the team: a Pokémon is no longer in your collection or the name isn't valid.`,
-        oro: `Not enough gold.`,
-        objeto: `You don't have that item, it doesn't fit that slot or you already have the max.`,
-        especie: `That item doesn't make it evolve.`,
-        flood: `Too many requests in a row: wait a second.`,
-        cuentasNoDisponibles: `Your account isn't answering: try again later.`,
-        sinCuenta: `You need an account for the GYM.`,
-        sesionVencida: `Your session expired: sign in again.`,
-        sinConexion: `No connection to the server.`,
-        sinRespuesta: `The server didn't answer.`,
-        boletos: `Not enough tickets.`,
-        coleccion: `Your collection is full: there's no room for the Safari prize.`,
-        incompleta: `You haven't completed it yet.`,
-        generico: `That didn't work.`
-      }
-    },
-    eleccion: {
-      yaElegiste: `You already picked 3: remove one to swap it.`,
-      yaTenes: e => `You already have one of that type: ${e}.`
-    },
-    subida: {
-      sinCaramelos: `NO CANDIES`,
-      todosAlTope: e => `ALL AT CAP LV ${e}`
-    },
-    delHub: {
-      encuentroEnCurso: (e, t) => `ENCOUNTER IN PROGRESS · ${e} OF ${t}`,
-      gimnasio: (e, t) => `GYM ${e} OF ${t}`,
-      altoMandoYCampeon: `ELITE FOUR AND CHAMPION`
-    }
-  }),
-  H = e => V().entrenadores[e],
-  ht = e => V().modos[k(e)],
   gt = [
     [161, 163, 165, 167, 179, 187, 191, 194],
     [152, 155, 158, 170, 172, 173, 174, 175, 177, 190, 193, 198, 200, 203, 204, 206, 207, 209, 211, 213, 214, 215, 216, 218, 220, 222, 223, 225, 227, 228, 231, 234, 236, 238, 239, 240, 241, 246]
@@ -1632,7 +1145,13 @@ var mt = {
   xt = {
     caramelos: `caramelo`,
     oro: `oro`,
-    boletos: `boleto`
+    boletos: `boleto`,
+    repelentes: `repelente`,
+    superrepelentes: `superrepelente`,
+    pociones: `99`,
+    superpociones: `100`,
+    hiperpociones: `101`,
+    shiny: `polvo`
   },
   St = 24;
 
@@ -1765,7 +1284,12 @@ function Pt(e) {
 
 function Ft(e) {
   let t = V().lecturas;
-  return e.nivel === void 0 ? e.piedra ? t.piedras[e.piedra].toUpperCase() : t.intercambio : t.nv(e.nivel)
+  return e.nivel === void 0 ? e.piedra ? (window.PR_IDIOMA.t(`items.${piedraItem(e.piedra)}`) ?? e.piedra).toUpperCase() : t.intercambio : t.nv(e.nivel)
+}
+
+// The item of an evolution stone (catalog: efecto { k: "piedra", piedra }): its name and gender are in the language files
+function piedraItem(e) {
+  return c.find(t => t.efecto?.k === `piedra` && t.efecto.piedra === e)?.id
 }
 
 function It(e, t) {
@@ -1777,7 +1301,9 @@ function It(e, t) {
   let {
     evolucion: o
   } = i;
-  return o.nivel === void 0 ? o.piedra ? n.evolucionaConPiedra(t(i.de), n.piedras[o.piedra]) : n.evolucionaPorCambio(t(i.de)) : n.evolucionaPorNivel(t(i.de), o.nivel)
+  return o.nivel === void 0 ? o.piedra ? n.evolucionaConPiedra(t(i.de), {
+    ref: `items.${piedraItem(o.piedra)}`
+  }) : n.evolucionaPorCambio(t(i.de)) : n.evolucionaPorNivel(t(i.de), o.nivel)
 }
 
 function Lt(e) {
@@ -1834,7 +1360,7 @@ function Vt(e) {
   }
   return Object.keys(n).filter(e => r.has(e)).map(e => {
     let t = r.get(e);
-    return t.length === 1 ? f(t[0]) : n[e](t.length)
+    return t.length === 1 ? f(t[0]) : typeof n[e] == `function` ? n[e](t.length) : n[e]
   }).concat(window.__PR_TIENDA_ENT?.gimnasio(e) ?? [])
 }
 
@@ -1842,7 +1368,7 @@ function Ht(e, t = Bt, n = !0) {
   let r = At(e),
     i = V().lecturas,
     a = Vt(e);
-  return [r.despuesDeBlue ? i.vueltaYDesafios : n ? i.tope(r.tope) : null, r.hueco ? i.hueco(r.hueco) : null, e <= 8 && e % 2 === 0 ? i.lugarEquipo(2 + e / 2) : null, r.arena ? i.arena(t(r.arena).toUpperCase()) : null, a.length > 0 ? i.market(a.join(`, `).toUpperCase()) : null, r.safari > 0 || r.intermedias ? i.safari([r.safari > 0 ? i.especiesNuevas(r.safari) : null, r.intermedias ? i.intermedias : null].filter(Boolean).join(i.y)) : null, ...r.legendarios.map(e => i.legendario(p(e, B[e].nombre).toUpperCase())), e === 1 ? i.abreMenu(`laboratorio`) : e === 2 ? i.abreMenu(`entrenamiento`) : null].filter(e => e !== null).join(` · `)
+  return [r.despuesDeBlue ? i.vueltaYDesafios : n ? i.tope(r.tope) : null, r.hueco ? i.hueco(r.hueco) : null, e <= 8 && e % 2 === 0 ? i.lugarEquipo(2 + e / 2) : null, r.arena ? i.arena(t(r.arena).toUpperCase()) : null, a.length > 0 ? i.market(a.join(`, `).toUpperCase()) : null, r.safari > 0 || r.intermedias ? i.safari(window.PR_IDIOMA.unir([r.safari > 0 ? i.especiesNuevas(r.safari) : null, r.intermedias ? i.intermedias : null].filter(Boolean)).toUpperCase()) : null, ...r.legendarios.map(e => i.legendario(p(e, B[e].nombre).toUpperCase())), e === 1 ? i.abreMenu.laboratorio : e === 2 ? i.abreMenu.entrenamiento : null].filter(e => e !== null).join(` · `)
 }
 
 function Ut(e) {
@@ -1873,191 +1399,8 @@ function Kt(e = 0) {
   let t = V().lecturas;
   return j(e) ? t.sinRecuperacion : t.conRecuperacion
 }
-var G = t({
-  carga: {
-    titulo: `PREPARANDO EL COMBATE`,
-    pidiendo: `Pidiendo el combate…`,
-    cargandoArena: `Cargando la arena…`,
-    noAbrio: `El servidor no abrió el combate: inténtalo de nuevo.`,
-    noArena: `No se pudo cargar la arena del combate.`,
-    guardando: `GUARDANDO…`,
-    noSeGuardo: `El servidor no tomó este combate: no cuenta.`,
-    sinConexion: `Sin conexión: el combate se guarda apenas vuelva.`,
-    noVerificada: `No pudimos verificar el combate y se anuló: vuelve a jugarlo. No perdiste nada.`
-  },
-  entrega: {
-    seGuarda: `El combate terminó. Se guarda apenas vuelva la conexión.`,
-    teEspera: `Puedes volver al menú: el resultado te espera ahí.`,
-    volverAlMenu: `VOLVER AL MENÚ`,
-    guardado: `COMBATE GUARDADO`,
-    seGuardo: `Se guardó cuando volvió la conexión.`,
-    sinGuardar: `COMBATE SIN GUARDAR`,
-    vencida: e => `La conexión no volvió a tiempo: el combate contra ${e} cuenta como abandono.`,
-    rechazada: e => `El servidor no tomó el combate contra ${e}: no cuenta.`,
-    cortado: `COMBATE CORTADO`,
-    anulada: e => `Recargaste la página en pleno combate contra ${e}. Fue en los primeros segundos: no cuenta.`,
-    abandono: e => `Recargaste la página en pleno combate contra ${e}: cuenta como abandono (derrota).`,
-    sinDato: e => `Recargaste la página en pleno combate contra ${e}: un combate no se retoma a la mitad.`,
-    anulado: `COMBATE ANULADO`,
-    noVerificada: e => `No pudimos verificar el combate contra ${e}, se anuló: vuelve a jugarlo. No perdiste nada.`
-  },
-  premio: {
-    sinPago: `Sin pago registrado todavía.`,
-    primeraVictoria: `★ PRIMERA VICTORIA`,
-    llegasteAlLider: `LLEGASTE AL LÍDER`,
-    cinta: e => `★ CINTA ${e}`,
-    noPago: `Este combate no pagó.`
-  },
-  transicion: {
-    ganado: (e, t) => `COMBATE ${e} DE ${t} · GANADO`,
-    leGanaste: e => `¡LE GANASTE A ${e}!`,
-    sigue: (e, t) => `SIGUE · COMBATE ${e} DE ${t}`,
-    ordenDeSalida: `ORDEN DE SALIDA`,
-    tocaDos: ` Toca dos Pokémon para intercambiar su orden de salida.`,
-    tocaConQuien: e => `${e}: TOCA CON QUIÉN CAMBIA`,
-    saleN: e => `SALE ${e}.º`,
-    saleNDicho: (e, t) => `${e} SALE ${t}.º`,
-    pelearContra: e => `COMBATIR CONTRA ${e}`,
-    alGimnasio: `AL GIMNASIO`,
-    seDebilito: `SE DEBILITÓ`,
-    seDebilitoVuelve: `SE DEBILITÓ · VUELVE CON 1/3`,
-    banco: `BANCO`,
-    deVida: e => `${e}% de vida`
-  },
-  final: {
-    combateDe: (e, t) => `COMBATE ${e} DE ${t}`,
-    perdisteContra: e => `PERDISTE CONTRA ${e}`,
-    notaDerrota: `El encuentro vuelve a empezar desde el primero.`,
-    yaEnTuCuenta: ` Lo cobrado ya está en tu cuenta.`,
-    reintentar: `REINTENTAR`,
-    gimnasio: `GIMNASIO`,
-    combateDeRuta: `COMBATE DE RUTA`,
-    leGanasteA: e => `¡LE GANASTE A ${e}!`,
-    ganaste: `¡GANASTE!`,
-    perdiste: `PERDISTE`,
-    empate: `EMPATE`,
-    noSeAbrio: `NO SE ABRIÓ EL COMBATE`,
-    cortado: `COMBATE CORTADO`,
-    terminado: `COMBATE TERMINADO`,
-    notaRuta: `Ganes o pierdas, la ruta paga: el oro compra caramelos en la TIENDA y los boletos se usan en el SAFARI.`,
-    pelear: e => `COMBATIR · ${e}`,
-    otraRuta: `OTRA RUTA`,
-    listoPara: e => `¡LISTO PARA ${e}!`,
-    home: `INICIO`,
-    esTuyo: e => `¡${e} ES TUYO!`,
-    gano: e => `${e} GANÓ ESTA VEZ`,
-    notaTuyo: `Entró a tu colección para siempre.`,
-    ganasteA: e => `¡VENCISTE A ${e}!`,
-    notaRevancha: `Ya lo habías capturado: la revancha no da recompensa.`,
-    notaReintentar: `Reinténtalo con los mismos titulares o súbelos de nivel antes.`,
-    logros: `LOGROS`,
-    encuentroEspecial: `ENCUENTRO ESPECIAL`,
-    vueltaCompleta: `¡VUELTA COMPLETA!`,
-    desafioSuperado: e => `¡DESAFÍO ${e} SUPERADO!`,
-    campeon: `¡CAMPEÓN DE LA LIGA!`,
-    ganasteLa: e => `¡GANASTE LA ${e}!`,
-    gimnasioOtraVez: `¡GIMNASIO GANADO OTRA VEZ!`,
-    siguiente: e => `SIGUIENTE · ${e}`,
-    continuar: `CONTINUAR`,
-    subirDeNivel: `SUBIR DE NIVEL`,
-    seAbrio: `SE ABRIÓ: `,
-    topeDeNivel: `TOPE DE NIVEL`
-  }
-}, {
-  carga: {
-    titulo: `PREPARING THE BATTLE`,
-    pidiendo: `Requesting the battle…`,
-    cargandoArena: `Loading the arena…`,
-    noAbrio: `The server didn't open the battle: try again.`,
-    noArena: `Couldn't load the battle arena.`,
-    guardando: `SAVING…`,
-    noSeGuardo: `The server didn't take this battle: it doesn't count.`,
-    sinConexion: `Offline: the battle is saved as soon as the connection is back.`,
-    noVerificada: `We couldn't verify the battle, so it was voided: play it again. You didn't lose anything.`
-  },
-  entrega: {
-    seGuarda: `The battle is over. It's saved as soon as the connection is back.`,
-    teEspera: `You can go back to the menu: the result will wait for you there.`,
-    volverAlMenu: `BACK TO MENU`,
-    guardado: `BATTLE SAVED`,
-    seGuardo: `Saved once the connection was back.`,
-    sinGuardar: `BATTLE NOT SAVED`,
-    vencida: e => `The connection didn't come back in time: the battle against ${e} counts as a forfeit.`,
-    rechazada: e => `The server didn't take the battle against ${e}: it doesn't count.`,
-    cortado: `BATTLE CUT SHORT`,
-    anulada: e => `You reloaded the page mid-battle against ${e}. It was in the first seconds: it doesn't count.`,
-    abandono: e => `You reloaded the page mid-battle against ${e}: it counts as a forfeit (a loss).`,
-    sinDato: e => `You reloaded the page mid-battle against ${e}: a battle can't be resumed halfway.`,
-    anulado: `BATTLE VOIDED`,
-    noVerificada: e => `We couldn't verify the battle against ${e}, so it was voided: play it again. You didn't lose anything.`
-  },
-  premio: {
-    sinPago: `No reward recorded yet.`,
-    primeraVictoria: `★ FIRST WIN`,
-    llegasteAlLider: `REACHED THE LEADER`,
-    cinta: e => `★ ${e} RIBBON`,
-    noPago: `This battle paid nothing.`
-  },
-  transicion: {
-    ganado: (e, t) => `BATTLE ${e} OF ${t} · WON`,
-    leGanaste: e => `YOU BEAT ${e}!`,
-    sigue: (e, t) => `NEXT · BATTLE ${e} OF ${t}`,
-    ordenDeSalida: `SENDING ORDER`,
-    tocaDos: ` Tap two Pokémon to swap their order.`,
-    tocaConQuien: e => `${e}: TAP WHO TO SWAP WITH`,
-    saleN: e => `GOES ${qt(e)}`,
-    saleNDicho: (e, t) => `${e} GOES ${qt(t)}`,
-    pelearContra: e => `FIGHT ${e}`,
-    alGimnasio: `TO THE GYM`,
-    seDebilito: `FAINTED`,
-    seDebilitoVuelve: `FAINTED · RETURNS WITH 1/3`,
-    banco: `BENCH`,
-    deVida: e => `${e}% HP`
-  },
-  final: {
-    combateDe: (e, t) => `BATTLE ${e} OF ${t}`,
-    perdisteContra: e => `YOU LOST TO ${e}`,
-    notaDerrota: `The encounter starts over from the first battle.`,
-    yaEnTuCuenta: ` What you earned is already in your account.`,
-    reintentar: `RETRY`,
-    gimnasio: `GYM`,
-    combateDeRuta: `ROUTE BATTLE`,
-    leGanasteA: e => `YOU BEAT ${e}!`,
-    ganaste: `YOU WON!`,
-    perdiste: `YOU LOST`,
-    empate: `DRAW`,
-    noSeAbrio: `THE BATTLE DIDN'T OPEN`,
-    cortado: `BATTLE CUT SHORT`,
-    terminado: `BATTLE OVER`,
-    notaRuta: `Win or lose, routes pay: gold buys candies at the SHOP and tickets pull at the SAFARI.`,
-    pelear: e => `FIGHT · ${e}`,
-    otraRuta: `ANOTHER ROUTE`,
-    listoPara: e => `READY FOR ${e}!`,
-    home: `HOME`,
-    esTuyo: e => `${e} IS YOURS!`,
-    gano: e => `${e} WON THIS TIME`,
-    notaTuyo: `It joined your collection for good.`,
-    ganasteA: e => `YOU BEAT ${e}!`,
-    notaRevancha: `You had already caught it: the rematch gives no reward.`,
-    notaReintentar: `Retry with the same lineup or level them up first.`,
-    logros: `ACHIEVEMENTS`,
-    encuentroEspecial: `SPECIAL ENCOUNTER`,
-    vueltaCompleta: `FULL RUN COMPLETE!`,
-    desafioSuperado: e => `${e} CHALLENGE CLEARED!`,
-    campeon: `LEAGUE CHAMPION!`,
-    ganasteLa: e => `YOU WON THE ${e}!`,
-    gimnasioOtraVez: `GYM WON AGAIN!`,
-    siguiente: e => `NEXT · ${e}`,
-    continuar: `CONTINUE`,
-    subirDeNivel: `LEVEL UP`,
-    seAbrio: `OPENED: `,
-    topeDeNivel: `LEVEL CAP`
-  }
-});
+var G = window.PR_IDIOMA.dicc("matchFlow");
 
-function qt(e) {
-  return e === 1 ? `1ST` : e === 2 ? `2ND` : e === 3 ? `3RD` : `${e}TH`
-}
 var Jt = 3e3;
 
 function Yt(e = Jt) {
@@ -2149,41 +1492,7 @@ function Zt(e) {
   }, e)] : []))
 }
 var Qt = e => e !== null && e.sinPago !== `base` && e.caramelos + e.oro + e.boletos > 0,
-  q = t({
-    enlace: `☕ INVÍTAME UN CAFECITO`,
-    honesto: `Gratis y sin anuncios: los cafecitos ayudan a mantener el servidor.`,
-    gratis: `PokeRivals es gratis y sin anuncios; los cafecitos ayudan a mantener el servidor.`,
-    servidor: `Mantener el servidor cuesta; si quieres ayudar:`,
-    victoria: `☕ ¿Te gusta PokeRivals?`,
-    victoriaEnlace: `Invítame un cafecito`,
-    tarjeta: {
-      titulo: `¿UN CAFECITO?`,
-      aria: `Invítame un cafecito`,
-      texto: `PokeRivals es gratis y sin anuncios. Si te está gustando, un cafecito ayuda a mantener el servidor.`,
-      invitar: `☕ INVITAR`,
-      ahoraNo: `AHORA NO`,
-      yaInvite: `ya invité`,
-      noMostrarMas: `no mostrar más`,
-      gracias: `¡Gracias!`
-    }
-  }, {
-    enlace: `☕ BUY ME A COFFEE`,
-    honesto: `Free, no ads: Ko-fi helps keep the server running.`,
-    gratis: `PokeRivals is free and has no ads; Ko-fi helps keep the server running.`,
-    servidor: `Running the server costs money; if you'd like to help:`,
-    victoria: `☕ Enjoying PokeRivals?`,
-    victoriaEnlace: `Support PokeRivals on Ko-fi`,
-    tarjeta: {
-      titulo: `A COFFEE?`,
-      aria: `Buy me a coffee`,
-      texto: `PokeRivals is free and has no ads. If you're enjoying it, Ko-fi helps keep the server running.`,
-      invitar: `☕ BUY ONE`,
-      ahoraNo: `NOT NOW`,
-      yaInvite: `already did`,
-      noMostrarMas: `don't show again`,
-      gracias: `Thanks!`
-    }
-  }),
+  q = window.PR_IDIOMA.dicc("donate"),
   J = e => ({
     href: oe(n()),
     target: `_blank`,
@@ -2342,7 +1651,7 @@ function cn(e) {
     }),
     h = n.movimientos(Z(a)).map(e => ({
       id: e.id,
-      nombre: d(e.id, e.nombreEs),
+      nombre: d(e.id),
       tipo: e.tipo,
       ...o(e, a.cooldowns[e.id] ?? 0, u() ? 1 : a.pp[e.id] ?? 1)
     }));
@@ -2517,127 +1826,7 @@ function vn(e, t, n) {
     rivales: hn(e, t).map(e => _n(e, r(e.jugadorId), n))
   }
 }
-var yn = t({
-  y: `y`,
-  yMayus: `Y`,
-  barra: {
-    dejarDeMirar: `DEJAR DE MIRAR`,
-    salir: `SALIR`,
-    pregunta: `¿DEJAR?`,
-    consecuencia: `CUENTA COMO DERROTA`,
-    espectador: `ESPECTADOR`
-  },
-  carga: {
-    arena: `Cargando la arena…`,
-    efectos: `Preparando los efectos…`,
-    equipo: `Preparando tu equipo…`,
-    calentar: `Preparando los efectos…`,
-    esperando: ``,
-    esperandoA: e => `Esperando a ${e}…`,
-    yaCasi: `Ya casi…`,
-    titulo: `PREPARANDO LA ARENA`,
-    tituloAria: e => `Preparando la arena: ${e}`,
-    barraAria: `carga de la arena`,
-    nombreDeArena: e => `ARENA · ${e}`
-  },
-  fin: {
-    abandonoPropio: `Dejaste la partida: cuenta como derrota.`,
-    tuLado: `Tu lado`,
-    elRival: `El rival`,
-    enPie: (e, t) => `${e} de ${t} en pie`,
-    seTermino: `Se terminó el tiempo.`,
-    rivalDejo: `El rival dejó la partida.`,
-    dejaste: `Dejaste la partida.`,
-    continuar: `CONTINUAR`,
-    alaSala: `A LA SALA`,
-    revancha: `REVANCHA`,
-    salir: `SALIR`,
-    empate: `EMPATE`,
-    gano: e => `GANÓ ${e}`,
-    ganoElLado: e => `GANÓ EL LADO ${e}`,
-    otroLadoDejo: `El otro lado dejó la partida.`
-  },
-  reconexion: {
-    titulo: `RECONECTANDO`,
-    quedan: e => `Quedan ${e}`
-  },
-  vigia: {
-    cartel: e => `RECONECTANDO · ${e} s`,
-    lado: e => `LADO ${e}`,
-    aliado: `ALIADO`,
-    rival: `RIVAL`,
-    volvio: e => `${e} VOLVIÓ`,
-    juegaUnBot: e => `${e} NO VOLVIÓ · JUEGA UN BOT`,
-    seDesconectoEspera: (e, t) => `${e} SE DESCONECTÓ · ${t} s PARA VOLVER`,
-    seDesconecto: e => `${e} SE DESCONECTÓ`,
-    perdida: {
-      mirando: `Se cortó la conexión mientras mirabas la partida. Entra de nuevo con el código de la sala.`,
-      tiempo: `Se cortó la conexión y no volvió a tiempo: la partida se perdió por abandono.`,
-      rechazo: `Se cortó la conexión y no se pudo volver a la partida.`,
-      reemplazado: `La partida siguió en otra pestaña o dispositivo.`
-    }
-  }
-}, {
-  y: `and`,
-  yMayus: `AND`,
-  barra: {
-    dejarDeMirar: `STOP WATCHING`,
-    salir: `EXIT`,
-    pregunta: `QUIT?`,
-    consecuencia: `COUNTS AS A LOSS`,
-    espectador: `SPECTATOR`
-  },
-  carga: {
-    arena: `Loading the arena…`,
-    efectos: `Preparing effects…`,
-    equipo: `Preparing your team…`,
-    calentar: `Preparing effects…`,
-    esperando: ``,
-    esperandoA: e => `Waiting for ${e}…`,
-    yaCasi: `Almost there…`,
-    titulo: `PREPARING THE ARENA`,
-    tituloAria: e => `Preparing the arena: ${e}`,
-    barraAria: `arena loading`,
-    nombreDeArena: e => `ARENA · ${e}`
-  },
-  fin: {
-    abandonoPropio: `You left the match: it counts as a loss.`,
-    tuLado: `Your side`,
-    elRival: `The rival`,
-    enPie: (e, t) => `${e} of ${t} standing`,
-    seTermino: `Time's up.`,
-    rivalDejo: `The rival left the match.`,
-    dejaste: `You left the match.`,
-    continuar: `CONTINUE`,
-    alaSala: `TO THE ROOM`,
-    revancha: `REMATCH`,
-    salir: `EXIT`,
-    empate: `DRAW`,
-    gano: e => `${e} WINS`,
-    ganoElLado: e => `SIDE ${e} WINS`,
-    otroLadoDejo: `The other side left the match.`
-  },
-  reconexion: {
-    titulo: `RECONNECTING`,
-    quedan: e => `${e} left`
-  },
-  vigia: {
-    cartel: e => `RECONNECTING · ${e} s`,
-    lado: e => `SIDE ${e}`,
-    aliado: `ALLY`,
-    rival: `RIVAL`,
-    volvio: e => `${e} IS BACK`,
-    juegaUnBot: e => `${e} DIDN'T RETURN · A BOT PLAYS`,
-    seDesconectoEspera: (e, t) => `${e} DISCONNECTED · ${t} s TO RETURN`,
-    seDesconecto: e => `${e} DISCONNECTED`,
-    perdida: {
-      mirando: `The connection dropped while you were watching. Join again with the room code.`,
-      tiempo: `The connection dropped and didn't come back in time: the match was lost by forfeit.`,
-      rechazo: `The connection dropped and you couldn't rejoin the match.`,
-      reemplazado: `The match continued in another tab or device.`
-    }
-  }
-});
+var yn = window.PR_IDIOMA.dicc("networkMatch");
 
 function bn(e) {
   let t = Math.max(0, Math.round(e));
@@ -2645,7 +1834,7 @@ function bn(e) {
 }
 
 function xn(e) {
-  return e.jugadores.filter(t => t.ladoId !== e.ladoId).map(e => e.apodo).join(` ${yn().y} `)
+  return window.PR_IDIOMA.unir(e.jugadores.filter(t => t.ladoId !== e.ladoId).map(e => e.apodo))
 }
 
 function Sn(e, t) {
@@ -2660,5 +1849,5 @@ function Sn(e, t) {
   }
 }
 export {
-  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, Xt as S, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, We as Z, tn as _, Se as _t, vn as a, E as at, Qt as b, ve as bt, sn as c, k as ct, pn as d, Ae as dt, Ke as et, cn as f, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, en as m, x as mt, xn as n, L as nt, $ as o, O as ot, X as p, we as pt, ot as q, bn as r, R as rt, Z as s, je as st, Sn as t, Ge as tt, on as u, j as ut, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
+  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, Xt as S, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, tn as _, Se as _t, vn as a, E as at, Qt as b, ve as bt, sn as c, k as ct, pn as d, Ae as dt, Ke as et, cn as f, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, en as m, x as mt, xn as n, L as nt, $ as o, O as ot, X as p, we as pt, ot as q, bn as r, R as rt, Z as s, je as st, Sn as t, Ge as tt, on as u, j as ut, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
 };

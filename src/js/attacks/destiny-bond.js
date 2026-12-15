@@ -3,7 +3,6 @@ import { gt as reglasDe, ht as nuevoId, yt as emitir } from "/js/game/curves.js"
 import { t as texturas } from "/js/game/textures.js";
 import { n as Lienzo } from "/js/engine/canvas-renderer.js";
 import { u as indicadorPropio } from "/js/game/indicator-shapes.js";
-import { a as idioma } from "/js/game/language.js";
 import { rarely } from "/js/effects/instant-kill.js";
 
 // Destiny Bond: a dark skull with red eyes floats over the user for 10 seconds. If the user faints from a rival's hit while it
@@ -16,7 +15,7 @@ var SEGUNDOS = 10,
   BORDE = 0x4a1a66,
   OJO = 0xff2a2a,
   DIENTE = 0x3a3446,
-  AVISO = idioma(`¡Mismo Destino!`, `Destiny Bond!`);
+  AVISO = () => window.PR_IDIOMA.t(`banners.mismoDestino`) || ``;
 
 class Marca {
   constructor(ctx, caster, move, pose = true) {

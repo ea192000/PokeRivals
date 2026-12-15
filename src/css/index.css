@@ -2051,7 +2051,7 @@ button {
 
 .cabecera .der {
   align-items: center;
-  gap: 8px;
+  gap: 0;
   margin-left: auto;
   display: flex
 }
@@ -5463,10 +5463,11 @@ button {
   display: inline-flex
 }
 
+/* Same text as the bar's other buttons (+ NEW, PENDING) */
 .equipo-unico .selector .nom-eq {
   font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-subtitulo);
+  font-weight: 900;
+  font-size: var(--tx-dato);
   letter-spacing: .5px
 }
 
@@ -5541,10 +5542,6 @@ button {
 .equipo-unico .estrella.no,
 .equipo-unico .estrella.defecto {
   color: var(--apagado)
-}
-
-.equipo-unico .chip-cab.caramelos .num-recurso {
-  font-size: var(--tx-cuerpo)
 }
 
 .tarjetas {

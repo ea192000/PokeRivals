@@ -82,7 +82,7 @@ var A = {
     constructor(e, t, r, i) {
       super(e, t, r);
       let a = _[r.id];
-      if (!a) throw Error(`${r.id} no es un disparo básico`);
+      if (!a) throw Error(window.PR_CONSOLA.texto(`noEsDisparo`, [r.id]));
       this.perfil = a, this.velocidad = r.velocidad ?? A.velocidad, this.alcance = r.alcance ?? A.alcance, this.radio = r.radio ?? A.radio, this.dir = h(t.pos, i, n(t.direction)), this.lastAim = i, this.origen = t.pos, this.info = {
         owner: t,
         move: r,

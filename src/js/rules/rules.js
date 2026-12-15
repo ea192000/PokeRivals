@@ -1112,7 +1112,7 @@ function Pn(e) {
 
 function Fn(e, t, n, r) {
   let i = Pn(n.id);
-  if (!i) throw Error(`${n.id} no es una carga en línea (combat/cargas.ts)`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`noEsCarga`, [n.id]));
   return new rn(e, t, n, r, i)
 }
 var In = [`Attack`, `Strike`, `Shoot`, `Idle`],
@@ -3095,7 +3095,7 @@ var Q = e => (t, n, r, i) => ({
 
 function vi(e, t, n, r) {
   let i = _i[n.id];
-  if (!i) throw Error(`${n.id} no es una estocada de ZancadaRegla`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`noEsEstocadaRegla`, [n.id]));
   return new Vr(e, t, n, r, i.perfil, n.alcance ?? i.alcance, n.radio ?? i.radio)
 }
 var yi = .28;

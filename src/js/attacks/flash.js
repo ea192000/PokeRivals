@@ -1,11 +1,10 @@
 import { $ as rivales, D as punto } from "/js/game/curves.js";
-import { a as porIdioma } from "/js/game/language.js";
 
 // Seconds that a hidden rival stays in view. The cooldown is the same,
 // so it can be used again when the effect ends.
 var SEGUNDOS = 8;
 var CARTEL = 16775880;
-var CARTEL_TEXTO = porIdioma(`Enemigos revelados`, `Foes revealed`);
+var CARTEL_TEXTO = () => window.PR_IDIOMA.t(`banners.revelados`) || ``;
 
 function cast(ctx, caster, move) {
   if (!caster.isAlive || caster.isRetired) return false;

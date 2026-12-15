@@ -160,7 +160,7 @@ var y = {
 
 function C(e, t, n, r) {
   let i = S[n.id];
-  if (!i) throw Error(`${n.id} no es una estocada de Johto`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`noEsEstocada`, [n.id]));
   return new l(e, t, n, r, i.perfil, n.alcance ?? i.alcance, n.radio ?? i.radio)
 }
 var w = (e, t, n, r, i) => {

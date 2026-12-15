@@ -154,8 +154,8 @@
     var t = (ctx && ctx.reloj && ctx.reloj()) || performance.now() / 1000;
     if (!(defensor.__rompioCuando && t - defensor.__rompioCuando < 0.4)) {
       defensor.__rompioCuando = t;
-      if (pas(atacante) === "mycelium-might") cartel(ctx || ultimoCtx, atacante || defensor, "¡Poder Fúngico!", "Mycelium Might!", COLOR_ANULA);
-      else cartel(ctx || ultimoCtx, atacante || defensor, "¡Rompemoldes!", "Mold Breaker!", COLOR_ANULA);
+      if (pas(atacante) === "mycelium-might") cartel(ctx || ultimoCtx, atacante || defensor, "pasiva", [{ pasiva: "mycelium-might" }], COLOR_ANULA);
+      else cartel(ctx || ultimoCtx, atacante || defensor, "pasiva", [{ pasiva: "mold-breaker" }], COLOR_ANULA);
     }
     return false;
   }
@@ -165,7 +165,7 @@
     var t = performance.now() / 1000;
     if (marca.__despisteCuando && t - marca.__despisteCuando < 0.4) return;
     marca.__despisteCuando = t;
-    cartel(ctx || ultimoCtx, marca, "¡" + nombreDe(despistado) + " está despistado!", nombreDe(despistado) + " is oblivious!", GRIS);
+    cartel(ctx || ultimoCtx, marca, "despistado", [{ poke: despistado }], GRIS);
   }
   function esDespiste(actor, avisar) {
     if (pas(actor) !== "oblivious") return false;
@@ -209,15 +209,32 @@
     return null;
   }
 
-  function en() { return document.documentElement.lang === "en"; }
+  // Names by key from the language files: the form on the field (mega, Gigamax) or the species
   function nombreDe(actor) {
     var d = actor.data || {};
-    return (en() ? d.nombre : d.nombreEs || d.nombre) || actor.key || "";
+    return window.PR_IDIOMA.nombre(d.clave || actor.key || "");
   }
-  function cartel(ctx, actor, es, ingles, color) {
-    if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, en() ? ingles : es, color);
-    // Combat log (combat-log.js): both languages, the text is chosen when it is shown
-    if (window.__PR_REGISTRO && window.__PR_REGISTRO.cartel) window.__PR_REGISTRO.cartel(ctx, actor, es, ingles);
+  // A banner is a key of src/languages, section "banners", with its values. A value is a text or number,
+  // or a thing named in the player's language: { pasiva: id }, { poke: actor }, { objeto: cosa },
+  // { mov: m }, { tipos: [...] }, { hueco: "baya" } (banners.huecos) or { nombre: key } (a Pokémon or attack by key).
+  function nombrarValor(v) {
+    if (v === null || typeof v !== "object") return v;
+    if ("pasiva" in v) return nombrePasiva(v.pasiva);
+    if ("poke" in v) return v.poke ? nombreDe(v.poke) : "";
+    if ("objeto" in v) return nombreCosa(v.objeto);
+    if ("mov" in v) return nombreMov(v.mov);
+    if ("tipos" in v) return nombreTipos(v.tipos);
+    if ("hueco" in v) return window.PR_IDIOMA.t("banners.huecos." + v.hueco) || "";
+    if ("nombre" in v) return window.PR_IDIOMA.nombre(v.nombre || "");
+    return "";
+  }
+  function textoCartel(clave, valores) {
+    return window.PR_IDIOMA.armar("banners." + clave, (valores || []).map(nombrarValor)) || "";
+  }
+  function cartel(ctx, actor, clave, valores, color) {
+    if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, textoCartel(clave, valores), color);
+    // Combat log (combat-log.js): it keeps the key and the values, the text is built when it is shown
+    if (window.__PR_REGISTRO && window.__PR_REGISTRO.cartel) window.__PR_REGISTRO.cartel(ctx, actor, clave, valores);
   }
   // Name of the passive, the boost sound and the gray little box. Drawn by ensayo.js.
   var GRIS = 11184810;
@@ -229,12 +246,11 @@
   var COLOR_CURA = 8908799;     // heals (light blue)
   var COLOR_AMOR = 16738740;    // infatuation (pink)
   var COLOR_NEUTRO = 16775880;  // the rest (cream)
-  function avisoPasiva(ctx, actor, es, ingles) {
+  function avisoPasiva(ctx, actor, clave, valores) {
     if (!ctx || !actor) return;
-    var texto = en() ? ingles : es;
     try {
-      if (ctx.eventos && ctx.eventos.emitir) ctx.eventos.emitir({ tipo: "pasiva", a: actor, texto: texto, es: es, en: ingles, color: GRIS });
-      else cartel(ctx, actor, es, ingles, GRIS);
+      if (ctx.eventos && ctx.eventos.emitir) ctx.eventos.emitir({ tipo: "pasiva", a: actor, texto: textoCartel(clave, valores), c: clave, v: valores, color: GRIS });
+      else cartel(ctx, actor, clave, valores, GRIS);
     } catch (err) {}
   }
 
@@ -362,20 +378,15 @@
   var ENAMORADO = 4; // Cute Charm: 6 → 4 s (user 13/12/2026)
 
   function nombrePasiva(id) { return window.__PR_PASIVAS ? window.__PR_PASIVAS.nombre(id) : id; }
-  function nombreIdioma(id, lang) {
-    var p = window.__PR_PASIVAS_DATOS && window.__PR_PASIVAS_DATOS.pasivas && window.__PR_PASIVAS_DATOS.pasivas[id];
-    if (!p) return nombrePasiva(id);
-    return (lang === "en" ? p.en : p.es) || p.es || id;
-  }
-  function avisoGas(ctx, actor, es, ingles) {
-    cartel(ctx, actor, es, ingles, COLOR_ANULA);
+  function avisoGas(ctx, actor, clave, valores) {
+    cartel(ctx, actor, clave, valores, COLOR_ANULA);
   }
   function avisarVuelta(ctx, lista) {
     (lista || []).forEach(function (a) {
       if (!enCampo(a)) return;
       var id = a.pasiva;
       if (!id || id === "neutralizing-gas") return;
-      avisoGas(ctx, a, "¡" + nombreIdioma(id, "es") + " vuelve a hacer efecto!", nombreIdioma(id, "en") + " is working again!");
+      avisoGas(ctx, a, "vuelveEfecto", [{ pasiva: id }]);
     });
   }
   // Those on the same side that are on the field (ctx.__sim leaves it in alEntrar)
@@ -615,12 +626,7 @@
   // Forewarn: the strongest one. Anticipation: the most powerful super effective one; if there is none, Explosion
   // or Self-Destruct. A free slot, only during this entry.
   function nombreMov(m) {
-    var id = (m && m.id) || "";
-    var fichas = window.__PR_FICHAS;
-    var ficha = fichas && fichas[id];
-    var bonito = id.split("-").map(function (p) { return p ? p.charAt(0).toUpperCase() + p.slice(1) : ""; }).join(" ");
-    if (en()) return (m && m.nombre) || (ficha && ficha.nombre) || bonito || id;
-    return (m && m.nombreEs) || (ficha && ficha.nombreEs) || (m && m.nombre) || bonito || id;
+    return window.PR_IDIOMA.nombre((m && m.id) || "");
   }
   function soltarCopia(actor) {
     if (!actor || !actor.__movesAntesDeCopia) return;
@@ -750,8 +756,7 @@
     }
     envolverMedidas(actor);
     envolverDicha(actor);
-    var nom = nombreMov(copia);
-    cartel(ctx, actor, "¡" + nombrePasiva(cual) + " copió " + nom + "!", nombrePasiva(cual) + " copied " + nom + "!", COLOR_COPIA);
+    cartel(ctx, actor, "pasivaCopio", [{ pasiva: cual }, { mov: copia }], COLOR_COPIA);
   }
   function tieneGas(a) { return !!(a && a.pasiva === "neutralizing-gas"); }
   // The one already there and the one leaving at this very moment (the other side is still in a gap or withdrawing).
@@ -792,7 +797,7 @@
     var st = S ? { defensa: S.stat(r, "defensa", { sinModificadores: true }), defensaEspecial: S.stat(r, "defensaEspecial", { sinModificadores: true }) } : (r.combatStats || r.stats || {});
     var stat = (st.defensa || 0) < (st.defensaEspecial || 0) ? "ataque" : "ataqueEspecial";
     etapa(ctx, actor, stat, 1, dur("alta"));
-    cartel(ctx, actor, "¡" + nombrePasiva("download") + "!", nombrePasiva("download") + "!", CARTEL_STAT);
+    cartel(ctx, actor, "pasiva", [{ pasiva: "download" }], CARTEL_STAT);
   }
 
   // Physical moves that are not contact even if they land with "chopped" contact (Egg Bomb, Rock Throw, Barrage)
@@ -808,79 +813,27 @@
 
   // Berries and items. The berry changes owner in the save immediately. The expensive item
   // only moves in the fight's memory: on reloading it stays with whoever had it.
-  var EN_COSA = {
-    "Baya Zidra": "Sitrus Berry", "Baya Ziuela": "Lum Berry", "Baya Lichi": "Liechi Berry",
-    "Baya Aranja": "Oran Berry", "Baya Gonlan": "Ganlon Berry", "Baya Aslac": "Salac Berry",
-    "Baya Chilan": "Chilan Berry", "Baya Caoca": "Occa Berry", "Baya Pasio": "Passho Berry",
-    "Baya Gualot": "Wacan Berry", "Baya Tamar": "Rindo Berry", "Baya Rimoya": "Yache Berry",
-    "Baya Pomaro": "Chople Berry", "Baya Kebia": "Kebia Berry", "Baya Acardo": "Shuca Berry",
-    "Baya Kouba": "Coba Berry", "Baya Payapa": "Payapa Berry", "Baya Yecana": "Tanga Berry",
-    "Baya Alcho": "Charti Berry", "Baya Drasi": "Kasib Berry", "Baya Anjiro": "Haban Berry",
-    "Baya Dillo": "Colbur Berry", "Baya Baribá": "Babiri Berry", "Baya Hibis": "Roseli Berry",
-    "Mineral Evolutivo": "Eviolite", "Cinta Fuerte": "Muscle Band", "Gafas Especiales": "Wise Glasses",
-    "Restos": "Leftovers", "Casco Dentado": "Rocky Helmet", "Banda Focus": "Focus Sash",
-    "Cinta Experto": "Expert Belt", "Vidasfera": "Life Orb",
-    "Baya Jaboca": "Jaboca Berry", "Baya Rowap": "Rowap Berry", "Roca del Rey": "King's Rock",
-    "Periscopio": "Scope Lens", "Lupa": "Wide Lens",     "Cascabel Concha": "Shell Bell",
-    "Botas Gruesas": "Heavy-Duty Boots", "Seguro Debilidad": "Weakness Policy",
-    "Seguro Fallo": "Blunder Policy", "Pañuelo Elección": "Choice Scarf",
-    "Cinta Elección": "Choice Band", "Gafas Elección": "Choice Specs", "Pañuelo Seda": "Silk Scarf",
-    "Carbón": "Charcoal", "Agua Mística": "Mystic Water", "Imán": "Magnet",
-    "Semilla Milagro": "Miracle Seed", "Antiderretir": "Never-Melt Ice", "Cinturón Negro": "Black Belt",
-    "Flecha Venenosa": "Poison Barb", "Arena Fina": "Soft Sand", "Pico Afilado": "Sharp Beak",
-    "Cuchara Torcida": "Twisted Spoon", "Polvo Plata": "Silver Powder", "Piedra Dura": "Hard Stone",
-    "Hechizo": "Spell Tag", "Colmillo Dragón": "Dragon Fang", "Gafas de Sol": "Black Glasses",
-    "Revestimiento Metálico": "Metal Coat", "Pluma Feérica": "Fairy Feather", "Hueso Grueso": "Thick Club",
-    "Bola Luminosa": "Light Ball", "Puerro": "Leek", "Puño Suerte": "Lucky Punch",
-    "Polvo Veloz": "Quick Powder", "Polvo Metálico": "Metal Powder", "Venusaurita": "Venusaurite",
-    "Charizardita X": "Charizardite X", "Charizardita Y": "Charizardite Y", "Blastoisita": "Blastoisinite",
-    "Beedrillita": "Beedrillite", "Pidgeotita": "Pidgeotite", "Alakazamita": "Alakazite",
-    "Slowbronita": "Slowbronite", "Gengarita": "Gengarite", "Kangaskhanita": "Kangaskhanite",
-    "Pinsirita": "Pinsirite", "Gyaradosita": "Gyaradosite", "Aerodactylita": "Aerodactylite",
-    "Mewtwoita X": "Mewtwonite X", "Mewtwoita Y": "Mewtwonite Y", "Steelixita": "Steelixite",
-    "Scizorita": "Scizorite", "Raichunita X": "Raichunite X", "Raichunita Y": "Raichunite Y",
-    "Clefablita": "Clefablite", "Victreebelita": "Victreebelite", "Starmita": "Starminite",
-    "Dragonitita": "Dragoninite", "Banda Dinamax": "Dynamax Band", "Teralito Astral": "Astral Tera Shard",
-    "Orbe Terastal": "Tera Orb",
-    "Normastal Z": "Normalium Z", "Pirostal Z": "Firium Z", "Hidrostal Z": "Waterium Z",
-    "Fitostal Z": "Grassium Z", "Electrostal Z": "Electrium Z", "Criostal Z": "Icium Z",
-    "Lizastal Z": "Fightinium Z", "Toxistal Z": "Poisonium Z", "Geostal Z": "Groundium Z",
-    "Aerostal Z": "Flyinium Z", "Psicostal Z": "Psychium Z", "Insectostal Z": "Buginium Z",
-    "Litostal Z": "Rockium Z", "Espectrostal Z": "Ghostium Z", "Dracostal Z": "Dragonium Z",
-    "Nictostal Z": "Darkinium Z", "Metalostal Z": "Steelium Z", "Feeristal Z": "Fairium Z",
-    "Pikastal Z": "Pikanium Z", "Ash-Pikastal Z": "Pikashunium Z", "Alo-Raistal Z": "Aloraichium Z",
-    "Mewstal Z": "Mewnium Z", "Eeveestal Z": "Eevium Z", "Snorlastal Z": "Snorlium Z",
-    "Hierba Mental": "Mental Herb", "Hierba Blanca": "White Herb", "Hierba Poder": "Power Herb",
-    "Hierba Espejo": "Mirror Herb", "Semilla Electro": "Electric Seed", "Semilla Hierba": "Grassy Seed",
-    "Semilla Niebla": "Misty Seed", "Semilla Psique": "Psychic Seed",
-    "Gema Normal": "Normal Gem", "Gema Fuego": "Fire Gem", "Gema Agua": "Water Gem",
-    "Gema Eléctrica": "Electric Gem", "Gema Planta": "Grass Gem", "Gema Hielo": "Ice Gem",
-    "Gema Lucha": "Fighting Gem", "Gema Veneno": "Poison Gem", "Gema Tierra": "Ground Gem",
-    "Gema Voladora": "Flying Gem", "Gema Psíquica": "Psychic Gem", "Gema Bicho": "Bug Gem",
-    "Gema Roca": "Rock Gem", "Gema Fantasma": "Ghost Gem", "Gema Dragón": "Dragon Gem",
-    "Gema Siniestra": "Dark Gem", "Gema Acero": "Steel Gem", "Gema Hada": "Fairy Gem"
-  };
+  // Item names come from the catalog (src/languages, section "items")
   var UMBRAL_BAYA = { zidra: 0.5, lichi: 0.25, aranja: 0.5, gonlan: 0.25, aslac: 0.25 };
   var COSECHA_S = 4;
-  function nombreCosa(cosa, ingles) {
-    if (!cosa) return "";
-    var es = cosa.nombre || "";
-    return ingles ? (EN_COSA[es] || es) : es;
+  // In the player's language
+  function nombreCosa(cosa) {
+    return (cosa && cosa.nombre) || "";
   }
   function esCristalZ(cosa) {
     return !!(cosa && (cosa.clase === "cristal" || (cosa.efecto && (cosa.efecto.k === "zTipo" || cosa.efecto.k === "zExclusivo"))));
   }
-  function tipoHueco(cosa, ingles) {
+  // Kind of slot, a key of banners.huecos
+  function tipoHueco(cosa) {
     var k = cosa && cosa.efecto && cosa.efecto.k;
-    if (k === "seguro" || k === "seguroFallo") return ingles ? "policy" : "seguro";
-    if (cosa && (cosa.clase === "cristal" || k === "zTipo" || k === "zExclusivo")) return ingles ? "crystal" : "cristal";
-    if (cosa && cosa.clase === "consumible") return ingles ? "consumable" : "consumible";
-    if (cosa && cosa.clase === "baya") return ingles ? "berry" : "baya";
-    return ingles ? "item" : "objeto";
+    if (k === "seguro" || k === "seguroFallo") return "seguro";
+    if (cosa && (cosa.clase === "cristal" || k === "zTipo" || k === "zExclusivo")) return "cristal";
+    if (cosa && cosa.clase === "consumible") return "consumible";
+    if (cosa && cosa.clase === "baya") return "baya";
+    return "objeto";
   }
   function avisoRecupera(ctx, actor, cosa) {
-    var es = tipoHueco(cosa, false), en = tipoHueco(cosa, true);
-    cartel(ctx, actor, "¡Recupera su " + es + "!", en.charAt(0).toUpperCase() + en.slice(1) + " recovered!", COLOR_CURA);
+    cartel(ctx, actor, "recupera", [{ hueco: tipoHueco(cosa) }], COLOR_CURA);
   }
   function guardarBaya(actor) {
     if (!actor || actor.slotColeccion == null || !actor.bolsillo || !window.__PR_BAYA) return;
@@ -910,7 +863,7 @@
     if (!ladron || !vo || ladron === victima || !tieneCosa(vo, campo)) return false;
     if (tieneCosa(ladron.objetos, campo)) return false;
     if (pas(victima) === "sticky-hold" && (!desdeAtaque || efecto(ctx, victima, ladron, "sticky-hold"))) {
-      cartel(ctx, victima, "¡" + nombrePasiva("sticky-hold") + "!", nombrePasiva("sticky-hold") + "!", GRIS);
+      cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
       return false;
     }
     if (pas(victima) === "oblivious") {
@@ -938,8 +891,7 @@
       aplicarTipoExtraOrbe(ladron);
       colaAvisoTera(ladron);
     }
-    var nom = nombreDe(ladron);
-    cartel(ctx, ladron, "¡" + nom + " te ha robado " + nombreCosa(cosa, false) + "!", nom + " stole your " + nombreCosa(cosa, true) + "!", COLOR_NEUTRO);
+    cartel(ctx, ladron, "robo", [{ poke: ladron }, { objeto: cosa }], COLOR_NEUTRO);
     if (marca && window.__PR_MARCA) window.__PR_MARCA(ctx, victima, marca);
     return true;
   }
@@ -948,7 +900,7 @@
     var vo = victima && victima.objetos;
     if (!vo || !tieneCosa(vo, "baya") || atacante === victima) return false;
     if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
-      cartel(ctx, victima, "¡" + nombrePasiva("sticky-hold") + "!", nombrePasiva("sticky-hold") + "!", GRIS);
+      cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
       return false;
     }
     if (pas(victima) === "oblivious") {
@@ -961,8 +913,7 @@
     guardarBaya(victima);
     if (pas(victima) === "unburden") victima.__liviano = true;
     if (vo.vacio || !vo.equipable) victima.objetos = null;
-    var nom = nombreDe(victima);
-    cartel(ctx, victima, "¡Se quemó " + nombreCosa(cosa, false) + " de " + nom + "!", nom + "'s " + nombreCosa(cosa, true) + " was burned!", COLOR_NEUTRO);
+    cartel(ctx, victima, "quemo", [{ poke: victima }, { objeto: cosa }], COLOR_NEUTRO);
     return true;
   }
   // Knock Off: the hit throws away the held item (not the berry); Sticky Hold keeps it.
@@ -972,7 +923,7 @@
     var vo = victima && victima.objetos;
     if (!vo || !vo.equipable || atacante === victima) return undefined;
     if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
-      cartel(ctx, victima, "¡" + nombrePasiva("sticky-hold") + "!", nombrePasiva("sticky-hold") + "!", GRIS);
+      cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
       return undefined;
     }
     if (pas(victima) === "oblivious") {
@@ -984,8 +935,7 @@
     if (window.__PR_ELECCION_PERDIDA) window.__PR_ELECCION_PERDIDA(victima, cosa);
     if (vo.vacio || !vo.baya) victima.objetos = null;
     aplicarTipoExtraOrbe(victima);
-    var nom = nombreDe(victima);
-    cartel(ctx, victima, "¡" + nom + " perdió " + nombreCosa(cosa, false) + "!", nom + " lost its " + nombreCosa(cosa, true) + "!", COLOR_NEUTRO);
+    cartel(ctx, victima, "perdio", [{ poke: victima }, { objeto: cosa }], COLOR_NEUTRO);
     return cosa.id;
   }
   // Flies: Flying type, or Levitating (Levitate). Sand Tomb does not trap them (except under Gravity).
@@ -1046,27 +996,13 @@
   // Orb on a mono-type: invents a 2nd type (count of attack types; tie/empty → random)
   // and leaves it in actor.tipos until it loses the Orb. Magic Room: no boost (STAB ×2 /
   // mono-type defense / aura); the extra type remains.
-  var NOMBRE_TIPO_TERA = {
-    normal: { es: "Normal", en: "Normal" },
-    fire: { es: "Fuego", en: "Fire" },
-    water: { es: "Agua", en: "Water" },
-    electric: { es: "Eléctrico", en: "Electric" },
-    grass: { es: "Planta", en: "Grass" },
-    ice: { es: "Hielo", en: "Ice" },
-    fighting: { es: "Lucha", en: "Fighting" },
-    poison: { es: "Veneno", en: "Poison" },
-    ground: { es: "Tierra", en: "Ground" },
-    flying: { es: "Volador", en: "Flying" },
-    psychic: { es: "Psíquico", en: "Psychic" },
-    bug: { es: "Bicho", en: "Bug" },
-    rock: { es: "Roca", en: "Rock" },
-    ghost: { es: "Fantasma", en: "Ghost" },
-    dragon: { es: "Dragón", en: "Dragon" },
-    dark: { es: "Siniestro", en: "Dark" },
-    steel: { es: "Acero", en: "Steel" },
-    fairy: { es: "Hada", en: "Fairy" }
-  };
-  var TIPOS_TERA_LISTA = Object.keys(NOMBRE_TIPO_TERA);
+  var TIPOS_TERA_LISTA = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground",
+    "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+  // Type names: src/languages, section "types"
+  function nombreTipos(tipos) {
+    var nombres = window.PR_IDIOMA.seccion("types") || {};
+    return (tipos || []).map(function (t) { return nombres[t] || t; }).join("/");
+  }
   function efectoEquipableDe(actor) {
     return actor && actor.objetos && actor.objetos.equipable && actor.objetos.equipable.efecto;
   }
@@ -1089,7 +1025,7 @@
     for (i = 0; i < moves.length; i++) {
       m = moves[i];
       t = m && m.tipo;
-      if (!t || t === primario || !NOMBRE_TIPO_TERA[t]) continue;
+      if (!t || t === primario || TIPOS_TERA_LISTA.indexOf(t) === -1) continue;
       counts[t] = (counts[t] || 0) + 1;
     }
     Object.keys(counts).forEach(function (k) {
@@ -1149,13 +1085,7 @@
     var t = tipoTera(actor);
     if (!t || !actor) return;
     actor.__teraUsada = true; // missions: one tera per battle (counted at the end)
-    var nom = nombreDe(actor);
-    var tn = NOMBRE_TIPO_TERA[t] || { es: t, en: t };
-    actor.__teraAviso = {
-      tipo: t,
-      es: "¡" + nom + " teracristalizó en el tipo " + tn.es + "!",
-      en: nom + " terastallized into the " + tn.en + " type!"
-    };
+    actor.__teraAviso = { tipo: t, c: "teraCristalizo", v: [{ poke: actor }, { tipos: [t] }] };
   }
   function tiposDefensa(actor) {
     var t = tipoTera(actor);
@@ -1216,12 +1146,10 @@
     actor.__tiposDePuesto = true;
     if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
     aplicarTipoExtraOrbe(actor);
-    var es = nuevos.map(function (t) { return (NOMBRE_TIPO_TERA[t] || { es: t }).es; }).join("/");
-    var ing = nuevos.map(function (t) { return (NOMBRE_TIPO_TERA[t] || { en: t }).en; }).join("/");
     if (yaIguales) {
-      cartel(ctx, actor, "¡" + nombreDe(actor) + " sigue siendo de tipo " + es + "!", nombreDe(actor) + " is still " + ing + " type!", COLOR_COPIA);
+      cartel(ctx, actor, "sigueTipo", [{ poke: actor }, { tipos: nuevos }], COLOR_COPIA);
     } else {
-      cartel(ctx, actor, "¡" + nombreDe(actor) + " ahora es de tipo " + es + "!", nombreDe(actor) + " became " + ing + " type!", COLOR_COPIA);
+      cartel(ctx, actor, "ahoraTipo", [{ poke: actor }, { tipos: nuevos }], COLOR_COPIA);
     }
     return true;
   }
@@ -1242,10 +1170,7 @@
       envolverMedidas(a);
       envolverDicha(a);
       quitarExtras(a);
-      cartel(ctx, a,
-        "¡" + nombreDe(a) + " ha copiado " + nombreIdioma(id, "es") + "!",
-        nombreDe(a) + " copied " + nombreIdioma(id, "en") + "!",
-        COLOR_COPIA);
+      cartel(ctx, a, "haCopiado", [{ poke: a }, { pasiva: id }], COLOR_COPIA);
     });
   }
 
@@ -1343,6 +1268,10 @@
   }
 
   var api = {
+    // Text of a banner kept as key + values (tera-aura.js shows the Terastal one)
+    textoCartel: textoCartel,
+    // A value named in the player's language (combat-log.js: passives, types and slots)
+    nombrarValor: nombrarValor,
     alCrear: function (actor, def, esTuyo) {
       var pedida = def && def.pasiva;
       // A drawn rival with an instant kill that can miss and no Lock-On: if its species can have No Guard, it gets it
@@ -1492,7 +1421,7 @@
     efectoAlEntrar: function (actor, ctx) {
       var C = window.__PR_CLIMA;
       if (pas(actor) === "cloud-nine" && C && (C.actual(ctx) || C.actualTerreno && C.actualTerreno(ctx))) {
-        cartel(ctx, actor, "Los efectos del clima y del terreno desaparecieron", "The effects of weather and terrain disappeared", GRIS);
+        cartel(ctx, actor, "sinCampos", [], GRIS);
       }
       var cual = CLIMA_AL_ENTRAR[pas(actor)];
       if (cual && window.__PR_CLIMA && window.__PR_CLIMA.porPasiva(ctx, actor, cual)) anotar(actor, "clima:" + cual);
@@ -1507,21 +1436,21 @@
         if (fs.length) {
           delete actor.__intimidarPendiente;
           fs.forEach(function (f) { etapa(ctx, f, "ataque", -1, dur("alta")); });
-          cartel(ctx, actor, "¡" + nombrePasiva("intimidate") + "!", nombrePasiva("intimidate") + "!", CARTEL_STAT);
+          cartel(ctx, actor, "pasiva", [{ pasiva: "intimidate" }], CARTEL_STAT);
         } else actor.__intimidarPendiente = true;
       }
       if (p === "download") intentarDescarga(ctx, sim, actor);
       if (p === "curious-medicine" && sim && sim.arena) {
         sim.arena.forEach(function (a) { if (enCampo(a)) quitarSubidas(a); });
-        cartel(ctx, actor, "¡" + nombrePasiva("curious-medicine") + "!", nombrePasiva("curious-medicine") + "!", CARTEL_STAT);
+        cartel(ctx, actor, "pasiva", [{ pasiva: "curious-medicine" }], CARTEL_STAT);
       }
       if (p === "screen-cleaner") {
         if (window.__PR_QUITAR_PANTALLAS) window.__PR_QUITAR_PANTALLAS();
-        cartel(ctx, actor, "¡" + nombrePasiva("screen-cleaner") + "!", nombrePasiva("screen-cleaner") + "!", COLOR_NEUTRO);
+        cartel(ctx, actor, "pasiva", [{ pasiva: "screen-cleaner" }], COLOR_NEUTRO);
       }
       intentarRobo(ctx, sim, actor);
       if (p === "pressure") {
-        cartel(ctx, actor, "¡" + nombreDe(actor) + " ejerce presión!", nombreDe(actor) + " is exerting its pressure!", GRIS);
+        cartel(ctx, actor, "presion", [{ poke: actor }], GRIS);
       }
       // Illuminate: the prize doubles on closing. No banner. Player's side only, once.
       if (p === "illuminate" && esDelJugador(sim, actor)) {
@@ -1539,7 +1468,7 @@
         if (a.__intimidarPendiente && pas(a) === "intimidate" && esRival(sim, a, actor)) {
           a.__intimidarPendiente = false;
           etapa(ctx, actor, "ataque", -1, dur("alta"));
-          cartel(ctx, a, "¡" + nombrePasiva("intimidate") + "!", nombrePasiva("intimidate") + "!", CARTEL_STAT);
+          cartel(ctx, a, "pasiva", [{ pasiva: "intimidate" }], CARTEL_STAT);
         }
         if (pas(a) === "download") intentarDescarga(ctx, sim, a);
         if (a.__roboPendiente) intentarRobo(ctx, sim, a);
@@ -1565,8 +1494,7 @@
       envolverMedidas(actor);
       envolverDicha(actor);
       quitarExtras(actor);
-      var nom = window.__PR_PASIVAS ? window.__PR_PASIVAS.nombre(id) : id;
-      cartel(ctx, actor, "¡" + nombreDe(actor) + " copió " + nom + "!", nombreDe(actor) + " traced " + nom + "!", COLOR_COPIA);
+      cartel(ctx, actor, "rastreo", [{ poke: actor }, { pasiva: id }], COLOR_COPIA);
       this.efectoAlEntrar(actor, ctx);
     },
     // Every time it enters the field (copiarForma in ensayo.js, after the mega). ctx is the
@@ -1585,10 +1513,7 @@
           envolverMedidas(actor);
           envolverDicha(actor);
           quitarExtras(actor);
-          cartel(ctx, actor,
-            "Error: " + nombreIdioma(sorteada, "es"),
-            "Error: " + nombreIdioma(sorteada, "en"),
-            COLOR_COPIA);
+          cartel(ctx, actor, "error", [{ pasiva: sorteada }], COLOR_COPIA);
         }
       }
       // Neutralizing Gas has priority: if it enters together with another, the other does not trigger its entry.
@@ -1602,9 +1527,7 @@
       if (supresion.gas && pas(actor) !== "neutralizing-gas") {
         var apagada = actor && actor.pasiva;
         if (apagada && apagada !== "neutralizing-gas") {
-          avisoGas(ctx, actor,
-            "¡Gas Reactivo ha deshabilitado " + nombreIdioma(apagada, "es") + "!",
-            "Neutralizing Gas disabled " + nombreIdioma(apagada, "en") + "!");
+          avisoGas(ctx, actor, "gasDeshabilito", [{ pasiva: apagada }]);
         }
         return;
       }
@@ -1674,7 +1597,7 @@
         actor.idleName = f.idleName;
         if (actor.recortes) actor.recortes.clear();
         if (actor.refreshTexture) actor.refreshTexture();
-      }).catch(function (e) { console.warn("[impostor] brillo", e); });
+      }).catch(function (e) { window.PR_CONSOLA.warn("impostorBrillo", null, e); });
     },
     // The form "clave" with the actor's own shine, loaded once per battle (promise)
     formaConBrillo: function (actor, clave) {
@@ -1748,7 +1671,7 @@
       if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
       aplicarTipoExtraOrbe(actor);
       colaAvisoTera(actor);
-      cartel(ctx, actor, "¡" + nombreDe(actor) + " se ha transformado!", nombreDe(actor) + " transformed!", COLOR_COPIA);
+      cartel(ctx, actor, "transformado", [{ poke: actor }], COLOR_COPIA);
       var id = this.de(rival);
       if (id && id !== "error") {
         copiar(actor, id, "impostor:copia");
@@ -1985,7 +1908,7 @@
     bloqueaCeguera: function (ctx, actor) {
       if (!actor) return false;
       if (pas(actor) === "illuminate") {
-        if (pasDelGolpe(actor) === "illuminate") return cartel(ctx, actor, "No le afecta", "No effect", GRIS), true;
+        if (pasDelGolpe(actor) === "illuminate") return cartel(ctx, actor, "sinEfecto", [], GRIS), true;
         efecto(ctx, actor, actor.__golpeador, "illuminate");
         return false;
       }
@@ -2033,7 +1956,7 @@
       if (!actor || !vivo(actor)) return null;
       if (conPasivaCerca(ctx, actor, "healer") && rndSim(ctx) < ALMA_CURA_CHANCE) {
         actor.curarEstado(cual === "veneno-grave" ? "veneno" : cual);
-        cartel(ctx, actor, "¡" + nombrePasiva("healer") + " curó a " + nombreDe(actor) + "!", nombrePasiva("healer") + " healed " + nombreDe(actor) + "!", COLOR_CURA);
+        cartel(ctx, actor, "curo", [{ pasiva: "healer" }, { poke: actor }], COLOR_CURA);
         return null;
       }
       if (devolviendo || !DEVUELVE[cual]) return null;
@@ -2041,7 +1964,7 @@
       if (p !== "synchronize" && p !== "magic-bounce") return null;
       var r = rivalDirecto(ctx && ctx.__sim, actor);
       if (!r || !enCampo(r)) return null;
-      cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", COLOR_DEVUELVE);
+      cartel(ctx, actor, "pasiva", [{ pasiva: p }], COLOR_DEVUELVE);
       return r;
     },
     // Received a damaging hit (Ti in curvas.js): marks that last until the next frame
@@ -2057,7 +1980,7 @@
       // Analytic: the next attack hits 30% harder
       if (pas(defensor) === "analytic" && !defensor.__calculoPendiente && !defensor.__calculoAhora) {
         defensor.__calculoPendiente = true;
-        avisoPasiva(ctx, defensor, "¡Cálculo Final!", "Analytic!");
+        avisoPasiva(ctx, defensor, "pasiva", [{ pasiva: "analytic" }]);
         if (defensor.drawBars) defensor.drawBars();
       }
       if (golpe && atacante && atacante !== defensor) {
@@ -2071,17 +1994,17 @@
         // +2 Speed (official since gen 7) and −1 Defense
         etapa(ctx, defensor, "velocidad", 2, dur("baja"));
         etapa(ctx, defensor, "defensa", -1, dur("baja"));
-        cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
+        cartel(ctx, defensor, "pasiva", [{ pasiva: p }], CARTEL_STAT);
       }
       // Justified: a Dark hit raises its Attack
       if (p === "justified" && tipo === "dark") {
         etapa(ctx, defensor, "ataque", 1, dur("baja"));
-        cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
+        cartel(ctx, defensor, "pasiva", [{ pasiva: p }], CARTEL_STAT);
       }
       // Rattled: Dark, Ghost or Bug raise its Speed
       if (p === "rattled" && (tipo === "dark" || tipo === "ghost" || tipo === "bug")) {
         etapa(ctx, defensor, "velocidad", 1, dur("baja"));
-        cartel(ctx, defensor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
+        cartel(ctx, defensor, "pasiva", [{ pasiva: p }], CARTEL_STAT);
       }
       if (!esContacto(golpe) || !atacante || atacante === defensor) return;
       var apas = pas(atacante);
@@ -2097,11 +2020,11 @@
       else if (real === "poison-point") ponerEstado(ctx, atacante, "veneno");
       else if (real === "effect-spore") ponerEstado(ctx, atacante, ["veneno", "paralisis", "sueno"][(rndSim(ctx) * 3) | 0]);
       else if (real === "cursed-body" && atacante.menores && atacante.menores.anular && atacante.menores.anular()) {
-        cartel(ctx, atacante, "¡Anulado!", "Disabled!", 11186364);
+        cartel(ctx, atacante, "anulado", [], 11186364);
       } else if (real === "cute-charm" && atacante.menores && atacante.menores.enamorarse && atacante.menores.enamorarse(ENAMORADO)) {
         if (atacante.drawBars) atacante.drawBars();
         if (window.__PR_AMOR) window.__PR_AMOR(ctx, atacante);
-        cartel(ctx, atacante, "¡" + nombreDe(atacante) + " se ha enamorado!", nombreDe(atacante) + " has fallen in love!", COLOR_AMOR);
+        cartel(ctx, atacante, "enamoro", [{ poke: atacante }], COLOR_AMOR);
       }
     },
     // When trying to attack while infatuated: the same notice, without spamming
@@ -2109,7 +2032,7 @@
       var ahora = (ctx && ctx.reloj && ctx.reloj()) || performance.now() / 1000;
       if (actor.__amorAviso && ahora - actor.__amorAviso < 0.8) return;
       actor.__amorAviso = ahora;
-      cartel(ctx, actor, "¡Enamorado!", "In love!", COLOR_AMOR);
+      cartel(ctx, actor, "enamorado", [], COLOR_AMOR);
     },
     // Stat drops (Ji in curvas.js): Clear Body, Big Pecks and Hyper Cutter always
     // negate them. Shield Dust, and Miracle Skin if there was no hit, silently.
@@ -2119,7 +2042,7 @@
       var frena = real === "clear-body" || (real === "big-pecks" && stat === "defensa") || (real === "hyper-cutter" && stat === "ataque");
       if (frena) {
         if (p === real) {
-          cartel(ctx, actor, "No le afecta", "No effect", GRIS);
+          cartel(ctx, actor, "sinEfecto", [], GRIS);
           return true;
         }
         efecto(ctx, actor, actor.__golpeador, real);
@@ -2137,10 +2060,10 @@
       var p = pas(actor);
       if (p === "defiant") {
         etapa(ctx, actor, "ataque", 2, dur("baja"));
-        cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
+        cartel(ctx, actor, "pasiva", [{ pasiva: p }], CARTEL_STAT);
       } else if (p === "competitive") {
         etapa(ctx, actor, "ataqueEspecial", 2, dur("baja"));
-        cartel(ctx, actor, "¡" + nombrePasiva(p) + "!", nombrePasiva(p) + "!", CARTEL_STAT);
+        cartel(ctx, actor, "pasiva", [{ pasiva: p }], CARTEL_STAT);
       }
     },
     // Battle Armor and Shell Armor (Oi, in curvas.js)
@@ -2174,7 +2097,7 @@
       var c = ctx || ultimoCtx;
       if (c) {
         etapa(c, actor, "ataqueEspecial", 1, dur("media"));
-        cartel(c, actor, "¡" + nombrePasiva("berserk") + "!", nombrePasiva("berserk") + "!", CARTEL_STAT);
+        cartel(c, actor, "pasiva", [{ pasiva: "berserk" }], CARTEL_STAT);
       } else if (actor.changeStat) {
         actor.changeStat("ataqueEspecial", 1, dur("media"));
         actor.__colera = true;
@@ -2184,21 +2107,21 @@
     alDebilitar: function (ctx, atacante, defensor, golpe) {
       if (pas(atacante) === "moxie") {
         etapa(ctx, atacante, "ataque", 1, dur("media"));
-        cartel(ctx, atacante, "¡" + nombrePasiva("moxie") + "!", nombrePasiva("moxie") + "!", CARTEL_STAT);
+        cartel(ctx, atacante, "pasiva", [{ pasiva: "moxie" }], CARTEL_STAT);
       }
       // Aftermath: if it faints from contact, the one that hits loses a quarter of its HP
       if (esContacto(golpe) && atacante && atacante.isAlive && atacante.takeStatusDamage && efecto(ctx, defensor, atacante, "aftermath")) {
         var n = Math.max(1, Math.round((atacante.maxHp || 0) / 4));
         atacante.takeStatusDamage(n);
         if (window.__PR_ESTALLIDO) window.__PR_ESTALLIDO(ctx, defensor, 115);
-        cartel(ctx, atacante, "¡" + nombrePasiva("aftermath") + "!", nombrePasiva("aftermath") + "!", COLOR_DEVUELVE);
+        cartel(ctx, atacante, "pasiva", [{ pasiva: "aftermath" }], COLOR_DEVUELVE);
       }
       // Innards Out: the attacker takes damage = the HP it had left before the hit
       if (atacante && atacante.isAlive && atacante.takeStatusDamage && efecto(ctx, defensor, atacante, "innards-out")) {
         var rev = Math.max(1, Math.round(defensor.__hpAntesGolpe || 0));
         atacante.takeStatusDamage(rev);
         if (window.__PR_ESTALLIDO) window.__PR_ESTALLIDO(ctx, defensor, 115);
-        cartel(ctx, atacante, "¡" + nombrePasiva("innards-out") + "!", nombrePasiva("innards-out") + "!", COLOR_DEVUELVE);
+        cartel(ctx, atacante, "pasiva", [{ pasiva: "innards-out" }], COLOR_DEVUELVE);
       }
     },
     // Power of Alchemy: any faint of an ally (called from faint() in curvas.js)
@@ -2212,7 +2135,7 @@
       if (pas(victima) !== "liquid-ooze" || !ladron || !ladron.takeStatusDamage) return false;
       var n = Math.max(1, Math.round(cuanto || 0));
       ladron.takeStatusDamage(n);
-      cartel(ctx, ladron, "¡" + nombrePasiva("liquid-ooze") + "!", nombrePasiva("liquid-ooze") + "!", COLOR_DEVUELVE);
+      cartel(ctx, ladron, "pasiva", [{ pasiva: "liquid-ooze" }], COLOR_DEVUELVE);
       return true;
     },
     // Unaware: the other's stats, without their boosts or drops
@@ -2298,7 +2221,7 @@
       var ahora = (ctx && ctx.reloj && ctx.reloj()) || 0;
       if (actor.__trampaAviso && ahora - actor.__trampaAviso < 1) return;
       actor.__trampaAviso = ahora;
-      cartel(ctx, actor, "No puede escapar", "Can't escape", GRIS);
+      cartel(ctx, actor, "noEscapa", [], GRIS);
     },
     // Run Away: can switch even while attacking
     puedeCambiarAtacando: function (actor) { return pas(actor) === "run-away"; },
@@ -2375,7 +2298,7 @@
         window.__PR_TERA_AURA_LOAD = true;
         import("/js/game/tera-aura.js").then(function (m) {
           window.__PR_TERA_AURA = m;
-        }).catch(function (e) { console.warn("[tera-aura]", e); });
+        }).catch(function (e) { window.PR_CONSOLA.warn("teraAura", null, e); });
       }
       var habiaGas = supresion.gas;
       supresion.gas = !!META["neutralizing-gas"] && (actores || []).some(function (a) { return enCampo(a) && a.pasiva === "neutralizing-gas"; });
@@ -2401,15 +2324,15 @@
         if (a && a.__aguante > 0) a.__aguante = Math.max(0, a.__aguante - dt);
         if (a && a.__aguanteCartel) {
           a.__aguanteCartel = false;
-          if (enCampo(a)) cartel(ctx, a, "¡Aguante!", "Endure!", CARTEL_STAT);
+          if (enCampo(a)) cartel(ctx, a, "aguante", [], CARTEL_STAT);
         }
         if (a && a.__robustez) {
           a.__robustez = false;
-          if (enCampo(a)) cartel(ctx, a, "¡" + nombrePasiva("sturdy") + "!", nombrePasiva("sturdy") + "!", CARTEL_STAT);
+          if (enCampo(a)) cartel(ctx, a, "pasiva", [{ pasiva: "sturdy" }], CARTEL_STAT);
         }
         if (a && a.__colera) {
           a.__colera = false;
-          if (enCampo(a)) cartel(ctx, a, "¡" + nombrePasiva("berserk") + "!", nombrePasiva("berserk") + "!", CARTEL_STAT);
+          if (enCampo(a)) cartel(ctx, a, "pasiva", [{ pasiva: "berserk" }], CARTEL_STAT);
         }
         if (!enCampo(a) || !pas(a)) return;
         var id = pas(a), c = climaDe(ctx, a);
@@ -2421,7 +2344,7 @@
             a.__mudar -= MUDAR_CADA;
             if (rndSim(ctx) < MUDAR_CHANCE) {
               curarTodos(a);
-              cartel(ctx, a, "¡" + nombrePasiva("shed-skin") + " curó a " + nombreDe(a) + "!", nombrePasiva("shed-skin") + " healed " + nombreDe(a) + "!", COLOR_CURA);
+              cartel(ctx, a, "curo", [{ pasiva: "shed-skin" }, { poke: a }], COLOR_CURA);
             }
           }
         }
@@ -2434,7 +2357,7 @@
           if (a.__hidratacion >= HIDRATACION) {
             a.__hidratacion = 0;
             est.forEach(function (e) { a.curarEstado(e); });
-            cartel(ctx, a, "¡Hidratación curó a " + nombreDe(a) + "!", "Hydration healed " + nombreDe(a) + "!", COLOR_CURA);
+            cartel(ctx, a, "curo", [{ pasiva: "hydration" }, { poke: a }], COLOR_CURA);
           }
         }
         // Rain Dish, Ice Body, Dry Skin, Solar Power: the drip
@@ -2475,8 +2398,7 @@
       var ahora = performance.now();
       if (ahora - (actor.__avisoIndefenso || 0) < 1500) return;
       actor.__avisoIndefenso = ahora;
-      var nom = nombrePasiva("no-guard");
-      cartel(ctx, actor, "¡" + nom + "!", nom + "!", GRIS);
+      cartel(ctx, actor, "pasiva", [{ pasiva: "no-guard" }], GRIS);
     },
     // Inner Focus, or Psychic Terrain if it is on the ground: the hit does not interrupt the attack.
     // Mold Breaker ignores the passive, not the terrain.
@@ -2500,7 +2422,7 @@
     alEmpujeOCorte: function (actor) {
       if (!actor || pas(actor) !== "steadfast") return;
       etapa(ultimoCtx, actor, "velocidad", 1, dur("baja"));
-      cartel(ultimoCtx, actor, "¡" + nombrePasiva("steadfast") + "!", nombrePasiva("steadfast") + "!", CARTEL_STAT);
+      cartel(ultimoCtx, actor, "pasiva", [{ pasiva: "steadfast" }], CARTEL_STAT);
     },
     // Quick Draw: these attacks charge twice as fast (the clock advances ×2)
     // Power Herb: long wind-ups finish almost instantly once, then the herb is spent (bayas tick)

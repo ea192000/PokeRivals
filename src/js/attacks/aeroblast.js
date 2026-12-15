@@ -206,7 +206,7 @@ function E() {
   let t = document.createElement(`canvas`);
   t.width = 44, t.height = 16;
   let n = t.getContext(`2d`);
-  if (!n) throw Error(`sin 2d para la pluma de Aerochorro`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoAerochorro`));
   n.filter = `blur(0.7px)`;
   let r = n.createLinearGradient(0, 0, 44, 0);
   return r.addColorStop(0, `rgba(255,255,255,0.95)`), r.addColorStop(.7, `rgba(236,242,250,0.92)`), r.addColorStop(1, `rgba(150,170,196,0.9)`), n.beginPath(), n.moveTo(2, 8), n.quadraticCurveTo(17.6, -2.4, 42, 7.04), n.quadraticCurveTo(44 * .55, 18.4, 2, 8), n.closePath(), n.fillStyle = r, n.fill(), n.beginPath(), n.moveTo(1, 8), n.lineTo(38, 7.36), n.lineWidth = 1, n.strokeStyle = `rgba(140,160,190,0.55)`, n.stroke(), T = e.from(t), T.source.scaleMode = `linear`, T

@@ -22,7 +22,7 @@ function texturaHerradura() {
   const lienzo = document.createElement(`canvas`);
   lienzo.width = T, lienzo.height = T;
   const c = lienzo.getContext(`2d`);
-  if (!c) throw Error(`No 2D context to draw the horseshoe texture`);
+  if (!c) throw Error(window.PR_CONSOLA.texto(`sinContextoHerradura`));
   // Opening faces down: arc from ~210° to ~330° (through the top).
   const abre = 0.55;
   const a0 = Math.PI / 2 + abre, a1 = Math.PI * 2.5 - abre;

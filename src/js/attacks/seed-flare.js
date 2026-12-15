@@ -126,7 +126,7 @@ function F() {
     let t = document.createElement(`canvas`);
     t.width = 18, t.height = 12;
     let n = t.getContext(`2d`);
-    if (!n) throw Error(`Sin contexto 2D para generar el pétalo`);
+    if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoPetalo`));
     n.filter = `blur(0.7px)`;
     let r = n.createLinearGradient(0, 0, 18, 0);
     r.addColorStop(0, `rgba(240,120,170,1)`), r.addColorStop(.6, `rgba(255,196,220,1)`), r.addColorStop(1, `rgba(255,246,250,1)`), n.beginPath(), n.moveTo(2, 6), n.bezierCurveTo(6.3, -12 * .05, 18 * .85, 12 * .1, 16, 6), n.bezierCurveTo(18 * .85, 10.8, 6.3, 12 * 1.05, 2, 6), n.closePath(), n.fillStyle = r, n.fill(), P = e.from(t), P.source.scaleMode = `linear`

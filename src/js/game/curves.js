@@ -127,7 +127,7 @@ var rt = 5,
   C = 0;
 
 function it(e, t) {
-  C++, C <= rt && console.error(`Falla de la vista (${e}), la regla sigue:`, t)
+  C++, C <= rt && window.PR_CONSOLA.error(`fallaVista`, [window.PR_CONSOLA.texto(`vistas.${e}`)], t)
 }
 
 function at(e, t) {
@@ -1075,7 +1075,7 @@ var Dn = class {
     this.key = e, n = ajustarTipoFuriaTaurina(this, n), this.data = t, this.sizeFactor = de(t.alturaM, t.altoPx), this.alcanceFactor = d(t.altoPx, this.sizeFactor), this.radioDeGolpe = p(t.anchoPx, this.sizeFactor), this.currentMoves = n, this.stats = t.stats, this.tipos = t.tipos, this.nivel = te(r), this.maxHp = fe(t.stats.ps, this.nivel, !0), this.hp = this.maxHp, this.recursos = new Ke(n), this.names = On(t);
     let i = et(t, `Idle`),
       a = i ? t.animaciones[i] : void 0;
-    if (!i || !a) throw Error(`${t.nombre} no tiene animación Idle ni un alias que la reemplace`);
+    if (!i || !a) throw Error(window.PR_CONSOLA.texto(`sinIdleNiAlias`, [t.nombre]));
     this.idleName = i, this.anim = F(this.idleName, !0)
   }
   reforzar(e, t, n) {
@@ -2560,7 +2560,7 @@ function prCerrarVidasfera(e) {
 
 function H(e) {
   let t = e.procesos ?? e.fx;
-  if (!t) throw Error("contexto sin lista de procesos (ni `procesos` ni `fx`)");
+  if (!t) throw Error(window.PR_CONSOLA.texto(`sinListaProcesos`));
   // When queueing an attack process, captures the cast's Life Orb id and, when
   // destroyed without charging, closes that id so no pending balance is left.
   if (!t.__vidasferaHook && typeof t.add == `function`) {

@@ -37,7 +37,7 @@ function i(n) {
   let r = document.createElement(`canvas`);
   r.width = 32, r.height = 32;
   let i = r.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para generar las astillas de piedra`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoAstillas`));
   let a = n.map(([e, t]) => [e * 32, t * 32]),
     o = e => `#${e.toString(16).padStart(6,`0`)}`,
     s = a.reduce((e, [t]) => e + t, 0) / a.length - 1.28,

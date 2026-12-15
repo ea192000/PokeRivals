@@ -24,7 +24,7 @@ function a() {
   let n = document.createElement(`canvas`);
   n.width = 64, n.height = 64;
   let r = n.getContext(`2d`);
-  if (!r) throw Error(`Sin contexto 2D para generar el rombo de acero`);
+  if (!r) throw Error(window.PR_CONSOLA.texto(`sinContextoRombo`));
   let a = [2.5599999999999987, 32],
     o = [61.44, 32],
     s = [32, 17.28],

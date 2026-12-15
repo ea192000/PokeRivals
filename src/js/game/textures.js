@@ -474,7 +474,7 @@ function z(e, t) {
   let n = document.createElement(`canvas`);
   n.width = e, n.height = e;
   let r = n.getContext(`2d`);
-  if (!r) throw Error(`Sin contexto 2D para generar texturas de efectos`);
+  if (!r) throw Error(window.PR_CONSOLA.texto(`sinContextoEfectos`));
   t(r, e);
   let i = u.from(n);
   return i.source.scaleMode = `linear`, i

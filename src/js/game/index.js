@@ -152,7 +152,6 @@ import {
   W as Fe,
   X as Ie,
   Y as Le,
-  Z as Re,
   _ as ze,
   _t as Be,
   at as Ve,
@@ -193,7 +192,6 @@ import {
   z as xt
 } from "/js/game/end-summary.js";
 import {
-  a as y,
   i as St,
   n as Ct,
   r as wt,
@@ -241,7 +239,6 @@ import {
   a as tn,
   g as prReg,
   n as nn,
-  o as rn,
   r as an,
   s as on,
   t as sn
@@ -408,67 +405,7 @@ import {
 })(), u({
   jitless: !0
 });
-var M = y({
-    crearOEntra: `CREA TU CUENTA O ENTRA`,
-    entrarCon: e => `ENTRAR CON ${e}`,
-    seguirComoInvitado: `SEGUIR COMO INVITADO`,
-    notaDeCuenta: `Una cuenta guarda tu colección y tus amigos en cualquier ordenador.`,
-    bajada: `COMBATE EN TIEMPO REAL`,
-    alEntrar: {
-      antes: `Al entrar aceptas el `,
-      avisoLegal: `aviso legal`,
-      y: ` y la `,
-      privacidad: `política de privacidad`,
-      fin: `.`
-    },
-    username: {
-      placeholder: `TU NOMBRE DE USUARIO`,
-      etiqueta: `nombre de usuario`,
-      eligi: `INGRESA TU NOMBRE DE USUARIO`,
-      nota: `De 3 a 16 caracteres: letras, números, guion y guion bajo. Lo ven tus rivales y tus amigos.`,
-      continuar: `CONTINUAR`,
-      otraCuenta: `USAR OTRA CUENTA`
-    },
-    guardandoUsername: `Guardando tu nombre de usuario`,
-    cargandoCuenta: `Cargando tu cuenta`,
-    conectandoCuenta: `Conectando tu cuenta`,
-    servidorTardo: `El servidor tardó en responder: inténtalo de nuevo.`,
-    sesionInvalida: `Tu sesión no es válida: vuelve a entrar.`,
-    cuentaBorrada: `Tu cuenta se borró.`,
-    cuentaBorradaParcial: `Tu cuenta se borró del juego; el ingreso se termina de borrar a mano.`,
-    noSePudoEntrar: e => `No se pudo entrar: ${e}`,
-    noSePudoCargarIngreso: `No se pudo cargar el ingreso con cuenta.`
-  }, {
-    crearOEntra: `CREATE YOUR ACCOUNT OR SIGN IN`,
-    entrarCon: e => `SIGN IN WITH ${e}`,
-    seguirComoInvitado: `CONTINUE AS GUEST`,
-    notaDeCuenta: `An account keeps your collection and your friends on any computer.`,
-    bajada: `REAL-TIME BATTLES`,
-    alEntrar: {
-      antes: `By signing in you accept the `,
-      avisoLegal: `legal notice`,
-      y: ` and the `,
-      privacidad: `privacy policy`,
-      fin: `.`
-    },
-    username: {
-      placeholder: `YOUR USERNAME`,
-      etiqueta: `username`,
-      eligi: `CHOOSE YOUR USERNAME`,
-      nota: `3 to 16 characters: letters, numbers, hyphen and underscore. Your rivals and friends can see it.`,
-      continuar: `CONTINUE`,
-      otraCuenta: `USE ANOTHER ACCOUNT`
-    },
-    guardandoUsername: `Saving your username`,
-    cargandoCuenta: `Loading your account`,
-    conectandoCuenta: `Connecting your account`,
-    servidorTardo: `The server took too long to answer: try again.`,
-    sesionInvalida: `Your session is not valid: sign in again.`,
-    cuentaBorrada: `Your account was deleted.`,
-    cuentaBorradaParcial: `Your account was deleted from the game; the sign-in still has to be deleted by hand.`,
-    noSePudoEntrar: e => `Couldn't sign in: ${e}`,
-    noSePudoCargarIngreso: `Couldn't load the account sign-in.`
-  }),
+var M = window.PR_IDIOMA.dicc("login"),
   ei = 4096;
 
 function ti(e) {
@@ -581,7 +518,7 @@ var ci = class extends ii {
         }, this.actual.tipo === `conSesion` ? `salio` : `inicio`)
       }), i
     }), this.auth.catch(e => {
-      console.error(`No se pudo cargar el ingreso con cuenta`, e), this.poner({
+      window.PR_CONSOLA.error(`noIngresoCuenta`, null, e), this.poner({
         tipo: `sinSesion`,
         error: M().noSePudoCargarIngreso
       }, `inicio`)
@@ -631,7 +568,7 @@ async function pi() {
     if (!e.ok) throw Error(`catalog.json: ${e.status}`);
     return mi(await e.json())
   } catch (e) {
-    return console.warn(`Sin catálogo de habilidades (correr tools/juego/catalogo_habilidades.py): los movimientos salen sin agrupar`, e), {
+    return window.PR_CONSOLA.warn(`sinCatalogoHabilidades`, null, e), {
       categorias: []
     }
   }
@@ -758,8 +695,9 @@ function xi(e) {
   return e.fallo ? `error` : e.pendientes > 0 ? `guardando` : e.alguno ? `guardado` : `nada`
 }
 var Si = {
+  // Nothing saved yet: no text
   get nada() {
-    return w().guardado.nada
+    return ``
   },
   get guardando() {
     return w().guardado.guardando
@@ -901,8 +839,7 @@ function ji(e, t, n) {
   let r = en[e];
   return r ? r.map(e => ({
     id: e,
-    hueco: `a-mano`,
-    porque: t ? rn(t, n, e) : `a mano (SETS)`
+    hueco: `a-mano`
   })) : tn(t ?? {
     tipos: [],
     stats: {
@@ -1097,7 +1034,7 @@ var Ni = 0,
       this.applyProjection(this.lastCamX)
     }
     refreshTexture() {
-      Or(`cuadro de la hoja`, () => this.cuadroDeLaHoja())
+      Or(`cuadroDeLaHoja`, () => this.cuadroDeLaHoja())
     }
     transformarEn(e) {
       let t = this.data,
@@ -1105,7 +1042,7 @@ var Ni = 0,
       this.data = {
         ...n,
         nombre: t.nombre,
-        nombreEs: t.nombreEs,
+        clave: t.clave,
         dex: t.dex,
         stats: t.stats,
         tipos: t.tipos
@@ -1640,7 +1577,7 @@ function sa(e) {
   let n = aa.get(e);
   if (n) return n;
   let r = ra[e];
-  if (!r) return Promise.reject(Error(`movimiento sin módulo: ${e}`));
+  if (!r) return Promise.reject(Error(window.PR_CONSOLA.texto(`movimientoSinModulo`, [e])));
   let i = r().then(t => (ia.set(e, t), aa.delete(e), t), t => {
     throw aa.delete(e), t
   });
@@ -1653,7 +1590,7 @@ async function ca(e) {
 function la(e) {
   let t = ia.get(e);
   return !t && !aa.has(e) && !oa.has(e) && sa(e).catch(t => {
-    oa.add(e), console.error(`no se pudo cargar el movimiento ${e}`, t)
+    oa.add(e), window.PR_CONSOLA.error(`noMovimiento`, [e], t)
   }), t
 }
 ta(la);
@@ -1677,7 +1614,7 @@ function da(n, r) {
 }
 async function fa(e) {
   let n = await fetch(e);
-  if (!n.ok) throw Error(`No se pudo cargar la hoja ${e} (${n.status})`);
+  if (!n.ok) throw Error(window.PR_CONSOLA.texto(`noHojaEstado`, [e, n.status]));
   let r = await createImageBitmap(await n.blob());
   return new t({
     source: new Hr({
@@ -1693,7 +1630,7 @@ async function pa(e, t = e.archivo, n) {
       w: e.frames * e.frameAncho,
       h: e.filas * e.frameAlto
     };
-  if (r.width !== i.w || r.height !== i.h) throw r.destroy(!0), Error(`Hoja ${t}: mide ${r.width}x${r.height}, el manifest espera ${i.w}x${i.h}`);
+  if (r.width !== i.w || r.height !== i.h) throw r.destroy(!0), Error(window.PR_CONSOLA.texto(`hojaMedidas`, [t, r.width, r.height, i.w, i.h]));
   return n?.pedir(r.source), {
     base: r,
     frames: da(r, e)
@@ -1704,7 +1641,7 @@ async function ma(e, t, n) {
   try {
     return await pa(e, un(e.archivo), n)
   } catch (t) {
-    return console.warn(`sin hoja shiny de ${e.archivo}: va la normal`, t), pa(e, e.archivo, n)
+    return window.PR_CONSOLA.warn(`sinHojaShiny`, [e.archivo], t), pa(e, e.archivo, n)
   }
 }
 async function ha(e, t, n = !1, r) {
@@ -1719,7 +1656,7 @@ async function ha(e, t, n = !1, r) {
     },
     l = {};
   for (let [t, n] of o.entries()) {
-    if (n.status === `rejected`) throw c(), Error(`No se cargó la hoja ${a[t]} de ${e.nombre}`, {
+    if (n.status === `rejected`) throw c(), Error(window.PR_CONSOLA.texto(`noSeCargoHoja`, [a[t], e.nombre]), {
       cause: n.reason
     });
     l[a[t]] = n.value.frames
@@ -1737,7 +1674,7 @@ async function ha(e, t, n = !1, r) {
       discard: e => {
         s.get(e)?.destroy(!0), s.delete(e)
       },
-      onError: (t, n) => console.error(`No se pudo cargar la hoja ${t} de ${e.nombre}`, n)
+      onError: (t, n) => window.PR_CONSOLA.error(`noHoja`, [t, e.nombre], n)
     });
   return {
     frames: f.frames,
@@ -1757,7 +1694,7 @@ function _a(e) {
   return Object.entries(e.pokemon).filter(([e]) => !ga.has(e)).map(([e, t]) => ({
     key: e,
     dex: t.dex,
-    label: `#${String(t.dex%1e3).padStart(3,`0`)} ${t.nombreEs??t.nombre}`
+    label: `#${String(t.dex%1e3).padStart(3,`0`)} ${nn(e)}`
   })).sort((e, t) => e.dex - t.dex)
 }
 var va = class {
@@ -1784,7 +1721,7 @@ var va = class {
     return this.loading.has(e)
   }
   async swap(e, t) {
-    if (!Number.isInteger(e) || e < 0 || e >= Pt.length) throw Error(`Slot inválido: ${e}`);
+    if (!Number.isInteger(e) || e < 0 || e >= Pt.length) throw Error(window.PR_CONSOLA.texto(`slotInvalido`, [e]));
     if (!this.loading.has(e)) {
       this.loading.add(e);
       try {
@@ -1802,7 +1739,7 @@ var va = class {
     // MissingNo. battle forms and the Substitute doll (sprites/0000) are sprite sheets only. Species data stays missingno.
     let especie = e.startsWith(`missingno-`) || e === `sustituto` ? `missingno` : e;
     let i = this.manifest.pokemon[this.resolveKey(especie) ?? ``];
-    if (!i) throw Error(`El manifest no tiene '${e}'. Correr tools/juego/exportar_sprites_web.py gen1`);
+    if (!i) throw Error(window.PR_CONSOLA.texto(`manifestSinClaveExportar`, [e]));
     let a = Ut(this.manifest.movimientos, t ?? Mi(especie, i, this.tablas)),
       [o] = await Promise.all([this.detail(e), ca(a.map(e => e.id))]),
       s = {
@@ -1821,7 +1758,7 @@ var va = class {
   }
   setPorDefecto(e) {
     let t = this.manifest.pokemon[this.resolveKey(e) ?? ``];
-    if (!t) throw Error(`El manifest no tiene '${e}'`);
+    if (!t) throw Error(window.PR_CONSOLA.texto(`manifestSinClave`, [e]));
     return Mi(e, t, this.tablas)
   }
   hojasPedidas(e) {
@@ -1878,95 +1815,7 @@ function xa(e, t, n) {
 function Sa(e, t) {
   return e.filter(e => e !== t).map(e => e > t ? e - 1 : e)
 }
-var P = y({
-    miEquipo: `Mi equipo`,
-    prefijo: `Equipo`,
-    problemas: {
-      equipoIlegible: `equipo guardado ilegible`,
-      equipoGrande: `equipo guardado demasiado grande`,
-      equiposIlegibles: `equipos guardados ilegibles`,
-      equiposGrandes: `equipos guardados demasiado grandes`,
-      vacia: `(vacía)`,
-      especieDesconocida: e => `especie desconocida: ${e}`,
-      repetido: e => `${e} repetido`,
-      noPuedeLlevar: (e, t) => `${e} no puede llevar ${t}`,
-      movimientoRepetido: (e, t) => `${e}: ${t} repetido`,
-      masMovimientos: (e, t) => `${e}: más de ${t} movimientos`,
-      ahoraEsDe: e => `ahora es de ${e}, quedaron los ${e} primeros`,
-      masEquipos: e => `más de ${e} equipos: quedaron los ${e} primeros`,
-      deLaCuenta: e => `equipos guardados: ${e}`
-    },
-    faltas: {
-      porAhoraSon: e => `por ahora los equipos son de ${e}`,
-      faltaUno: `falta 1 Pokémon`,
-      faltan: e => `faltan ${e} Pokémon`,
-      unVacio: `1 movimiento vacío`,
-      vacios: e => `${e} movimientos vacíos`
-    },
-    cuenta: {
-      sinCuenta: `Tu cuenta no contesta: los equipos quedan en este ordenador y se suben cuando vuelva.`,
-      cuentaDistinta: `Tu cuenta tenía otros equipos: se usan esos (lo que cambiaste antes de que cargaran no se guardó).`,
-      noGuardo: e => `Tu cuenta no guardó el equipo: ${e}. Queda en este ordenador.`,
-      rechazo: {
-        nombre: `el nombre no vale`,
-        miembros: `tiene que tener de 1 a 3 Pokémon`,
-        especie: `tiene un Pokémon que no está en la arena`,
-        repetido: `tiene algo repetido`,
-        movimiento: `tiene un movimiento que ese Pokémon no lleva`,
-        movimientos: `tiene más de 4 movimientos`,
-        incompleto: `a un Pokémon le faltan movimientos`,
-        lleno: `ya tienes 6 equipos`,
-        hueco: `la lista cambió en otra pestaña`,
-        noExiste: `la lista cambió en otra pestaña`,
-        noVacia: `la cuenta ya tenía equipos`,
-        demasiados: `demasiados cambios seguidos`
-      }
-    }
-  }, {
-    miEquipo: `My team`,
-    prefijo: `Team`,
-    problemas: {
-      equipoIlegible: `unreadable saved team`,
-      equipoGrande: `saved team too large`,
-      equiposIlegibles: `unreadable saved teams`,
-      equiposGrandes: `saved teams too large`,
-      vacia: `(empty)`,
-      especieDesconocida: e => `unknown species: ${e}`,
-      repetido: e => `${e} repeated`,
-      noPuedeLlevar: (e, t) => `${e} can't carry ${t}`,
-      movimientoRepetido: (e, t) => `${e}: ${t} repeated`,
-      masMovimientos: (e, t) => `${e}: more than ${t} moves`,
-      ahoraEsDe: e => `teams now have ${e}, the first ${e} were kept`,
-      masEquipos: e => `more than ${e} teams: the first ${e} were kept`,
-      deLaCuenta: e => `saved teams: ${e}`
-    },
-    faltas: {
-      porAhoraSon: e => `for now teams have ${e}`,
-      faltaUno: `1 Pokémon missing`,
-      faltan: e => `${e} Pokémon missing`,
-      unVacio: `1 empty move`,
-      vacios: e => `${e} empty moves`
-    },
-    cuenta: {
-      sinCuenta: `Your account is not answering: the teams stay on this computer and are uploaded when it's back.`,
-      cuentaDistinta: `Your account already had other teams: those are used (what you changed before they loaded was not saved).`,
-      noGuardo: e => `Your account didn't save the team: ${e}. It stays on this computer.`,
-      rechazo: {
-        nombre: `the name is not valid`,
-        miembros: `it must have 1 to 3 Pokémon`,
-        especie: `it has a Pokémon that isn't in the arena`,
-        repetido: `something is repeated`,
-        movimiento: `it has a move that Pokémon can't learn`,
-        movimientos: `it has more than 4 moves`,
-        incompleto: `a Pokémon is missing moves`,
-        lleno: `you already have 6 teams`,
-        hueco: `the list changed in another tab`,
-        noExiste: `the list changed in another tab`,
-        noVacia: `the account already had teams`,
-        demasiados: `too many changes in a row`
-      }
-    }
-  }),
+var P = window.PR_IDIOMA.dicc("savedTeams"),
   Ca = {
     max: 24,
     get defecto() {
@@ -2121,7 +1970,7 @@ function Fa(e, t) {
         defecto: [],
         basicos: []
       };
-      // MissingNo. = unión de lo que aprende alguien más. Nunca el catálogo entero
+      // MissingNo. = union of what someone else learns. Never the whole catalog
       // ni movimientos sinAprendiz (firmas de mones que todavía no están).
       if (a === `missingno`) {
         let s = new Set;
@@ -2814,286 +2663,8 @@ function os(e, t) {
   }
   return r
 }
-var L = y({
-    ftue: {
-      moverse: {
-        titulo: `MOVERTE`,
-        texto: (e, t, n, r) => `Camina con ${e}, salta con ${t} y esquiva con ${n}: una esquiva cada ${r} s, guárdala para cuando más la necesites.`
-      },
-      atacar: {
-        titulo: `ATACAR`,
-        texto: (e, t) => `Elige el movimiento con ${e}. Mantén el ${t} para apuntar y suéltalo para lanzar.`,
-        hecho: `¡ESO! AHORA COMBATE EN SERIO`,
-        rango: ` a `
-      },
-      rueda: {
-        titulo: `LA RUEDA`,
-        texto: `Con la rueda del ratón también cambias de movimiento. Gírala para elegir otro.`,
-        hecho: `¡BIEN! AHORA LANZALO`
-      },
-      calmar: {
-        titulo: `CAMBIAR DE POKÉMON`,
-        texto: `Ahora vas a cambiar de Pokémon.`
-      },
-      cambiar: {
-        titulo: `CAMBIAR DE POKÉMON`,
-        texto: (e, t, n) => `${e} y ${t} eligen a quién sacar; al pulsar ${n} lo saca.`
-      },
-      listo: {
-        titulo: `¡LISTO!`,
-        texto: `Termina el combate. Ganes o pierdas, después eliges tus tres primeros Pokémon.`
-      },
-      botonDerecho: `BOTÓN DERECHO`,
-      ruedaTecla: `RUEDA`,
-      caminar: `CAMINAR`,
-      saltar: `SALTAR`,
-      esquivar: `ESQUIVAR`,
-      pausa: `PAUSA`,
-      tactil: {
-        moverse: e => `Apoya el pulgar izquierdo y arrástralo para caminar. SALTO salta y ESQUIVA esquiva: una esquiva cada ${e} s, guárdala para cuando más la necesites.`,
-        atacar: `Mantén el dedo en un movimiento, arrástralo para apuntar y suéltalo para lanzar. Una pulsación corta lo lanza hacia donde miras.`,
-        cambiar: `Toca un retrato de arriba a la derecha para sacarlo, o arrástralo a la arena para elegir dónde cae.`
-      }
-    },
-    guia: {
-      continuar: `CONTINÚAS DESDE DONDE LO DEJASTE`,
-      huecoLibre: e => `${e} TIENE UN HUECO DE MOVIMIENTO LIBRE`,
-      equipar: (e, t) => `EQUÍPALE ${e} A ${t}`,
-      subir: e => `SUBE A ${e} CON ▲`,
-      market: e => `TIENES ORO PARA ${e} CARAMELO${e===1?``:`S`}`,
-      marketDetalle: `TIENDA`,
-      ruta: e => `HAZ COMBATES DE RUTA HASTA NV ${e}`,
-      rutaDetalle: `CON EL ORO, CARAMELOS EN LA TIENDA`,
-      rutaSinPago: `LA RUTA YA NO PAGA HOY`,
-      rutaSinPagoDetalle: `VUELVE MAÑANA`,
-      listoPara: e => `LISTO PARA ${e}`,
-      equiparBaya: `EQUIPAR BAYA`,
-      equiparHierba: `EQUIPAR HIERBA`,
-      equiparSemilla: `EQUIPAR SEMILLA`,
-      equiparObjeto: `EQUIPAR OBJETO`,
-      equiparCorto: `EQUIPAR`,
-      huecoLibreMarca: `HUECO LIBRE`,
-      movimientoNuevo: `MOVIMIENTO NUEVO`,
-      movimientosNuevos: `MOVIMIENTOS NUEVOS`,
-      puedeEvolucionar: `EVOLUCIONA`
-    },
-    cartel: {
-      cabeza: (e, t, n) => `MOVIMIENTOS NUEVOS · ${e} · ${t<n?`NV ${t} A ${n}`:`NV ${n}`}`,
-      desde: e => `DESDE NV ${e}`,
-      mas: e => `Y ${e} MÁS`,
-      hueco: e => `HUECO NUEVO: LLEVA ${e} MOVIMIENTOS`,
-      linea: `Puedes sumarlos o cambiar uno de los que lleva.`,
-      ver: `VER MOVIMIENTOS`,
-      despues: `DESPUÉS`
-    },
-    equipo: {
-      miEquipo: `Mi equipo`,
-      cargando: `Cargando tu equipo…`,
-      yaNoEsta: `Ese Pokémon ya no está en tu equipo.`,
-      sinGuardar: `Todavía no se pudo guardar: seguimos intentando.`,
-      sinGuardarTope: `No se pudo guardar (sin conexión o el servidor ocupado). Con el próximo cambio se vuelve a intentar.`
-    }
-  }, {
-    ftue: {
-      moverse: {
-        titulo: `MOVE`,
-        texto: (e, t, n, r) => `Walk with ${e}, jump with ${t} and dodge with ${n}: one dodge every ${r} s, save it for what hurts.`
-      },
-      atacar: {
-        titulo: `ATTACK`,
-        texto: (e, t) => `Pick a move with ${e}. Hold the ${t} to aim and release it to throw.`,
-        hecho: `THAT'S IT! NOW IT FIGHTS FOR REAL`,
-        rango: ` to `
-      },
-      rueda: {
-        titulo: `THE WHEEL`,
-        texto: `The mouse wheel also switches moves. Spin it to pick another.`,
-        hecho: `NICE! NOW THROW IT`
-      },
-      calmar: {
-        titulo: `SWITCH POKÉMON`,
-        texto: `Now you're going to switch Pokémon.`
-      },
-      cambiar: {
-        titulo: `SWITCH POKÉMON`,
-        texto: (e, t, n) => `${e} and ${t} pick who to send out; a tap of ${n} sends them.`
-      },
-      listo: {
-        titulo: `DONE!`,
-        texto: `Finish the battle. Win or lose, you'll pick your first three Pokémon next.`
-      },
-      botonDerecho: `RIGHT BUTTON`,
-      ruedaTecla: `WHEEL`,
-      caminar: `WALK`,
-      saltar: `JUMP`,
-      esquivar: `DODGE`,
-      pausa: `PAUSED`,
-      tactil: {
-        moverse: e => `Rest your left thumb and drag it to walk. JUMP jumps and DODGE dodges: one dodge every ${e} s, save it for what hurts.`,
-        atacar: `Rest a finger on a move, drag it to aim and lift it to throw. A short tap throws it where you're facing.`,
-        cambiar: `Tap a portrait at the top right to send it out, or drag it onto the arena to pick where it lands.`
-      }
-    },
-    guia: {
-      continuar: `YOU PICK UP WHERE YOU LEFT OFF`,
-      huecoLibre: e => `${e} HAS AN EMPTY MOVE SLOT`,
-      equipar: (e, t) => `GIVE ${e} TO ${t}`,
-      subir: e => `LEVEL UP ${e} WITH ▲`,
-      market: e => `YOU HAVE GOLD FOR ${e} ${e===1?`CANDY`:`CANDIES`}`,
-      marketDetalle: `SHOP`,
-      ruta: e => `PLAY ROUTE BATTLES UNTIL LV ${e}`,
-      rutaDetalle: `WITH THE GOLD, BUY CANDIES AT THE SHOP`,
-      rutaSinPago: `ROUTES NO LONGER PAY TODAY`,
-      rutaSinPagoDetalle: `COME BACK TOMORROW`,
-      listoPara: e => `READY FOR ${e}`,
-      equiparBaya: `EQUIP BERRY`,
-      equiparHierba: `EQUIP HERB`,
-      equiparSemilla: `EQUIP SEED`,
-      equiparObjeto: `EQUIP ITEM`,
-      equiparCorto: `EQUIP`,
-      huecoLibreMarca: `EMPTY SLOT`,
-      movimientoNuevo: `NEW MOVE`,
-      movimientosNuevos: `NEW MOVES`,
-      puedeEvolucionar: `CAN EVOLVE`
-    },
-    cartel: {
-      cabeza: (e, t, n) => `NEW MOVES · ${e} · ${t<n?`LV ${t} TO ${n}`:`LV ${n}`}`,
-      desde: e => `FROM LV ${e}`,
-      mas: e => `AND ${e} MORE`,
-      hueco: e => `NEW SLOT: CARRIES ${e} MOVES`,
-      linea: `You can add them or swap one of the moves it carries.`,
-      ver: `VIEW MOVES`,
-      despues: `LATER`
-    },
-    equipo: {
-      miEquipo: `My team`,
-      cargando: `Loading your team…`,
-      yaNoEsta: `That Pokémon is no longer in your team.`,
-      sinGuardar: `Not saved yet: still trying.`,
-      sinGuardarTope: `Couldn't save (no connection or the server is busy). It will try again with your next change.`
-    }
-  }),
-  ss = y({
-    fila: `TECLADO`,
-    filaQue: `Qué tecla hace cada cosa en el combate. En Apuntar/Cancelar, clicá con el botón del ratón que quieras.`,
-    configurar: `CONFIGURAR`,
-    titulo: `CONTROLES DEL TECLADO`,
-    intro: `Pulsa una acción y después la tecla que quieras. En Apuntar y Cancelar, clicá el rótulo con el botón del ratón que quieras usar. Se guarda en este navegador.`,
-    moverse: `MOVERSE`,
-    atacar: `ATACAR`,
-    cambiar: `CAMBIAR DE POKÉMON`,
-    otras: `CÁMARA Y OTRAS`,
-    acciones: {
-      arriba: `Caminar arriba`,
-      abajo: `Caminar abajo`,
-      izquierda: `Caminar a la izquierda`,
-      derecha: `Caminar a la derecha`,
-      esquivar: `Esquivar`,
-      saltar: `Saltar`,
-      mov1: `Movimiento 1`,
-      mov2: `Movimiento 2`,
-      mov3: `Movimiento 3`,
-      mov4: `Movimiento 4`,
-      bancoIzq: `Banco: anterior`,
-      bancoDer: `Banco: siguiente`,
-      sacar: `Sacar al elegido`,
-      descansar: `Descansar`,
-      acercar: `Acercar la cámara`,
-      alejar: `Alejar la cámara`
-    },
-    fijas: {
-      apuntar: `Apuntar y lanzar`,
-      botonDerecho: `BOTÓN DERECHO`,
-      cancelar: `Cancelar el tiro`,
-      botonIzquierdo: `BOTÓN IZQUIERDO`,
-      elegir: `Elegir movimiento`,
-      rueda: `RUEDA`,
-      pausa: `Pausa / salir`,
-      esc: `ESC`
-    },
-    invertirEleccion: `Invertir elección`,
-    cambiarAccion: (e, t) => `${e}: ${t}. Cambiar`,
-    apreta: `PULSA UNA TECLA…`,
-    apretaQue: e => `Pulsa la tecla para ${e.toLowerCase()} (ESC o 5 s sin tocar nada: se deja como estaba).`,
-    intercambio: (e, t) => `${e} pasó a ${t}.`,
-    asignado: (e, t) => `${e}: ${t}.`,
-    reservada: `Esa tecla es del navegador o del sistema: elige otra.`,
-    restablecer: `RESTABLECER`,
-    restablecido: `Volvieron las teclas de siempre.`,
-    nombres: {
-      Space: `Espacio`,
-      Backspace: `Borrar`,
-      Delete: `Supr`,
-      Insert: `Insert`,
-      Home: `Inicio`,
-      End: `Fin`,
-      PageUp: `RePág`,
-      PageDown: `AvPág`
-    },
-    numerico: e => `Num ${e}`,
-    flechas: `las flechas`,
-    o: (e, t) => `${e} o ${t}`
-  }, {
-    fila: `KEYBOARD`,
-    filaQue: `Which key does what in battle. For Aim/Cancel, click with the mouse button you want.`,
-    configurar: `SET UP`,
-    titulo: `KEYBOARD CONTROLS`,
-    intro: `Press an action, then the key you want. For Aim and Cancel, click the label with the mouse button you want to use. It's saved in this browser.`,
-    moverse: `MOVING`,
-    atacar: `ATTACKING`,
-    cambiar: `SWITCHING POKÉMON`,
-    otras: `CAMERA AND OTHERS`,
-    acciones: {
-      arriba: `Walk up`,
-      abajo: `Walk down`,
-      izquierda: `Walk left`,
-      derecha: `Walk right`,
-      esquivar: `Dodge`,
-      saltar: `Jump`,
-      mov1: `Move 1`,
-      mov2: `Move 2`,
-      mov3: `Move 3`,
-      mov4: `Move 4`,
-      bancoIzq: `Bench: previous`,
-      bancoDer: `Bench: next`,
-      sacar: `Send out the chosen one`,
-      descansar: `Rest`,
-      acercar: `Zoom in`,
-      alejar: `Zoom out`
-    },
-    fijas: {
-      apuntar: `Aim and throw`,
-      botonDerecho: `RIGHT BUTTON`,
-      cancelar: `Cancel the throw`,
-      botonIzquierdo: `LEFT BUTTON`,
-      elegir: `Pick a move`,
-      rueda: `WHEEL`,
-      pausa: `Pause / quit`,
-      esc: `ESC`
-    },
-    invertirEleccion: `Invert selection`,
-    cambiarAccion: (e, t) => `${e}: ${t}. Change`,
-    apreta: `PRESS A KEY…`,
-    apretaQue: e => `Press the key to ${e.toLowerCase()} (ESC or 5 s without touching anything: it stays as it was).`,
-    intercambio: (e, t) => `${e} moved to ${t}.`,
-    asignado: (e, t) => `${e}: ${t}.`,
-    reservada: `That key belongs to the browser or the system: pick another one.`,
-    restablecer: `RESET`,
-    restablecido: `The usual keys are back.`,
-    nombres: {
-      Space: `Space`,
-      Backspace: `Backspace`,
-      Delete: `Delete`,
-      Insert: `Ins`,
-      Home: `Home`,
-      End: `End`,
-      PageUp: `PgUp`,
-      PageDown: `PgDn`
-    },
-    numerico: e => `Num ${e}`,
-    flechas: `the arrow keys`,
-    o: (e, t) => `${e} or ${t}`
-  }),
+var L = window.PR_IDIOMA.dicc("guide"),
+  ss = window.PR_IDIOMA.dicc("controls"),
   cs = [`arriba`, `abajo`, `izquierda`, `derecha`, `esquivar`, `saltar`, `mov1`, `mov2`, `mov3`, `mov4`, `bancoIzq`, `bancoDer`, `sacar`, `descansar`, `acercar`, `alejar`],
   ls = [`mov1`, `mov2`, `mov3`, `mov4`],
   us = e => typeof e == `string` ? [e] : e,
@@ -3310,7 +2881,7 @@ var js = {
 
 function Ns(e) {
   let t = js[e] ?? ss().nombres[e];
-  if (t) return t;
+  if (t !== void 0) return t;
   let n = /^Digit(\d)$/.exec(e)?.[1];
   if (n) return n;
   let r = /^Numpad(\d|Decimal)$/.exec(e)?.[1];
@@ -3646,26 +3217,7 @@ var rc = class {
       }, c.hecho) : null, d)), this.el.isConnected && E(this.el)
     }
   },
-  ic = {
-    es: {
-      // Flag of Spain (red / yellow / red), pixel art
-      grilla: [`RRRRRRRRRRRRRRR`, `RRRRRRRRRRRRRRR`, `YYYYYYYYYYYYYYY`, `YYYYYYYYYYYYYYY`, `YYYYYYYYYYYYYYY`, `YYYYYYYYYYYYYYY`, `YYYYYYYYYYYYYYY`, `RRRRRRRRRRRRRRR`, `RRRRRRRRRRRRRRR`],
-      paleta: {
-        R: `#c60b1e`,
-        Y: `#ffc400`
-      },
-      nombre: `Español`
-    },
-    en: {
-      // Flag of England (St George's cross): at 15×9 it reads better than the Union Jack
-      grilla: [`WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`, `RRRRRRRRRRRRRRR`, `WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`, `WWWWWWWRWWWWWWW`],
-      paleta: {
-        W: `#f2f4f8`,
-        R: `#ce1126`
-      },
-      nombre: `English`
-    }
-  },
+  // Flags and names of the languages: src/languages/languages.json
   ac = 2;
 
 function oc(e) {
@@ -3683,7 +3235,7 @@ function sc() {
     role: `group`,
     "aria-label": `Idioma / Language`
   }, ...Tt.map(t => {
-    let n = ic[t],
+    let n = window.PR_IDIOMA.datos(t),
       r = k(`button`, {
         class: `bandera${t===e?` activa`:``}`,
         type: `button`,
@@ -3691,7 +3243,7 @@ function sc() {
         "aria-label": n.nombre,
         "aria-pressed": String(t === e),
         "data-foco": `idioma-${t}`
-      }, tr(n.grilla, n.paleta, ac));
+      }, tr(n.bandera.grilla, n.bandera.paleta, ac));
     return r.addEventListener(`click`, () => wt(t)), r
   }))
 }
@@ -3778,7 +3330,7 @@ var yc = `HOME`;
 function bc(e) {
   let h = e === `HOME` || e === `INICIO`,
     t = typeof e == `string` ? h ? _c : null : e.ir,
-    n = typeof e == `string` ? h ? document.documentElement.lang === `en` ? `HOME` : `INICIO` : e : e.texto;
+    n = typeof e == `string` ? h ? w().inicio : e : e.texto;
   if (!t) return n;
   let r = k(`button`, {
     class: `miga-ir`,
@@ -3924,7 +3476,7 @@ var Dc = {
     }
     ponerBotonDeArriba() {
       ts({
-        texto: this.enPrueba ? C().contraLaCpu.saltarPrueba : yc,
+        texto: this.enPrueba ? C().contraLaCpu.saltarPrueba : w().inicio,
         titulo: this.enPrueba ? C().contraLaCpu.saltarPruebaTitulo : C().contraLaCpu.volverAlHub,
         accion: () => this.dejar()
       }), window.__PR_PAUSA?.enCombate(() => !this.terminada, () => this.dejar(), this.enPrueba ? `tutorial` : `libre`)
@@ -3961,7 +3513,7 @@ var Dc = {
           }
         })
       } catch (i) {
-        console.error(`No se pudo armar la partida`, i), is(i), n.arena.hidden = !0, n.app.hidden = !1, r.error(C().contraLaCpu.errorDeCarga, () => void this.pelear(e, t), () => this.dejar()), n.ponerPantalla({
+        window.PR_CONSOLA.error(`noPartida`, null, i), is(i), n.arena.hidden = !0, n.app.hidden = !1, r.error(C().contraLaCpu.errorDeCarga, () => void this.pelear(e, t), () => this.dejar()), n.ponerPantalla({
           teclado: e => e.key === `Escape` && this.dejar(),
           soltar: () => r.soltar()
         })
@@ -3987,7 +3539,7 @@ var Dc = {
           accion: () => void this.pelear(t, n)
         },
         secundario: {
-          texto: yc,
+          texto: w().inicio,
           accion: () => this.d.alHub()
         }
       })
@@ -4571,7 +4123,7 @@ var Tl = e => ba(e.favoritos, e.equipos.length),
       return this.oyentes.add(e), () => this.oyentes.delete(e)
     }
     cambiar(e) {
-      this.deCuenta && this.cuenta === null && !this.pendiente && this.base === null && (this.base = this.deMuestra ? jl : Gc(this.guardados)), this.guardados = e, this.deMuestra = !1, this.localDeArranque = !1, this.deCuenta ? (this.bloqueado = !1, this.fallosDeForma = 0, this.pendiente = this.cuenta === null || this.enVuelo !== null || !Zc(this.cuenta, Gc(e)), this.guardarCopia(), this.pendiente && this.caido && this.ponerAviso(pl()), this.pendiente && this.programar(Dl.juntar)) : vl(this.op.almacen, e) || console.warn(`No se pudieron guardar los equipos (almacenamiento bloqueado)`)
+      this.deCuenta && this.cuenta === null && !this.pendiente && this.base === null && (this.base = this.deMuestra ? jl : Gc(this.guardados)), this.guardados = e, this.deMuestra = !1, this.localDeArranque = !1, this.deCuenta ? (this.bloqueado = !1, this.fallosDeForma = 0, this.pendiente = this.cuenta === null || this.enVuelo !== null || !Zc(this.cuenta, Gc(e)), this.guardarCopia(), this.pendiente && this.caido && this.ponerAviso(pl()), this.pendiente && this.programar(Dl.juntar)) : vl(this.op.almacen, e) || window.PR_CONSOLA.warn(`noGuardaEquipos`, null)
     }
     entrar(e) {
       let t = ol(e);
@@ -5523,7 +5075,7 @@ function Uu(e, t) {
       cual: esUnico ? `baya` : n.clase,
       objeto: n.objeto,
       nombre: t.nombre,
-      objetoNombre: n.nombre
+      objetoNombre: prNombreObjeto(n)
     }
   }
   return null
@@ -5651,11 +5203,17 @@ function Xu(e, t) {
 
 // Hub only: every pending thing, for every Pokémon. The single line (Xu) stays for the other screens
 // and for when nobody has anything of their own (ready to fight, route, shop).
+// Name of an inventory item in the player's language (the inventory keeps the id)
+function prNombreObjeto(e) {
+  let t = Yt(e.objeto);
+  return t ? an(t) : ``
+}
+
 function prNombres(e) {
   // One name when it is just one Pokémon, "A OR B" for two, and a generic label for three or more
   // so the line stays short. One of each item, so the list is a choice, not a sum.
-  let n = document.documentElement.lang === `en`;
-  return e.length < 2 ? e[0] ?? `` : e.length === 2 ? e.join(n ? ` OR ` : ` O `) : n ? `YOUR POKÉMON` : `TUS POKÉMON`
+  let n = L().guia;
+  return e.length < 2 ? e[0] ?? `` : e.length === 2 ? e.join(n.o) : n.tusPokemon
 }
 
 function prSirveDeEquipo(e) {
@@ -5683,7 +5241,6 @@ function prEncajaZEx(efecto, m) {
 function prConsejosHub(e) {
   if (e.enRun) return [];
   let t = L().guia,
-    n = document.documentElement.lang === `en`,
     r = Lu(e),
     i = r !== null && r.equipo >= r.listo,
     a = e.inventario.find(prSirveDeBaya),
@@ -5701,7 +5258,7 @@ function prConsejosHub(e) {
     if (r.nuevos > 0) {
       let e = r.nuevos;
       s.push({
-        texto: n ? e === 1 ? `${d} HAS A NEW MOVE` : `${d} HAS ${e} NEW MOVES` : e === 1 ? `${d} TIENE UN MOVIMIENTO NUEVO` : `${d} TIENE ${e} MOVIMIENTOS NUEVOS`,
+        texto: t.movimientosNuevos(d, e),
         accion: !0
       })
     }
@@ -5714,10 +5271,10 @@ function prConsejosHub(e) {
     !i && e.caramelos > 0 && r.nivel < e.tope && u.push(d)
   }
   return a && c.length && s.push({
-    texto: t.equipar(a.nombre.toUpperCase(), prNombres(c)),
+    texto: t.equipar(prNombreObjeto(a).toUpperCase(), prNombres(c)),
     accion: !0
   }), o && l.length && s.push({
-    texto: t.equipar(o.nombre.toUpperCase(), prNombres(l)),
+    texto: t.equipar(prNombreObjeto(o).toUpperCase(), prNombres(l)),
     accion: !0
   }), u.length && s.push({
     texto: t.subir(prNombres(u)),
@@ -5739,32 +5296,32 @@ function $u(e, t, n, r) {
 
 function ed(e) {
   if (e.medallas & 1) {
-    let en = document.documentElement.lang === `en`,
+    let g = L().guia,
       v = (n, x) => {
-        let l = x.map(([i, b, nm]) => ({
+        let l = x.map(([i, b]) => ({
           id: i,
           hecho: !!(e.medallas & 1 << b),
-          texto: (en ? `BEAT ` : `VENCE A `) + nm,
+          texto: g.venceA(me(i).toUpperCase()),
           lider: !0
         }));
         return l.every(z => z.hecho) ? null : Object.assign(l, {
           titulo: n
         })
       };
-    return v(en ? `BEAT THE LEADERS` : `DERROTA A LOS LÍDERES`, [
-      [`misty`, 1, `MISTY`],
-      [`ltsurge`, 2, `LT. SURGE`],
-      [`erika`, 3, `ERIKA`],
-      [`koga`, 4, `KOGA`],
-      [`sabrina`, 5, `SABRINA`],
-      [`blaine`, 6, `BLAINE`]
-    ]) ?? v(en ? `BECOME THE CHAMPION` : `CONVERTITE EN MAESTRO`, [
-      [`giovanni`, 7, `GIOVANNI`],
-      [`lorelei`, 8, `LORELEI`],
-      [`bruno`, 9, `BRUNO`],
-      [`agatha`, 10, `AGATHA`],
-      [`lance`, 11, `LANCE`],
-      [`azul`, 12, `BLUE`]
+    return v(g.venceALosLideres, [
+      [`misty`, 1],
+      [`ltsurge`, 2],
+      [`erika`, 3],
+      [`koga`, 4],
+      [`sabrina`, 5],
+      [`blaine`, 6]
+    ]) ?? v(g.convierteteEnMaestro, [
+      [`giovanni`, 7],
+      [`lorelei`, 8],
+      [`bruno`, 9],
+      [`agatha`, 10],
+      [`lance`, 11],
+      [`azul`, 12]
     ])
   }
   let t = [...e.coleccion].sort((e, t) => e.slot - t.slot).slice(0, 3);
@@ -6047,7 +5604,7 @@ function Ed(e, t) {
 var Dd = 3,
   Od = 6,
   kd = null,
-  Ad = e => L().cartel.cabeza(e.nombre.toUpperCase(), e.antes, e.despues);
+  Ad = e => L().cartel.cabeza(e.nombre.toUpperCase(), e.antes < e.despues ? L().cartel.rango(e.antes, e.despues) : window.PR_IDIOMA.seccion(`common`).nivel(e.despues));
 
 function jd(e) {
   let t = e.ataques.length - Dd;
@@ -6259,7 +5816,7 @@ function Rd(e, t = !1, n = e.lugares ?? Tb.lugares) {
 }
 
 function zd(e, t) {
-  return w().tira.subir(e, t.hasta, t.niveles)
+  return w().tira.subir(t.niveles, e, t.hasta)
 }
 
 function Bd() {
@@ -6272,349 +5829,7 @@ function Bd() {
   }
 }
 var Vd = Bd(),
-  z = y({
-    arquetipos: {
-      melee: {
-        nombre: `CUERPO A CUERPO`,
-        frase: `Arremete y golpea de cerca.`
-      },
-      controlador: {
-        nombre: `CONTROLADOR`,
-        frase: `Ralentiza, duerme y castiga desde lejos.`
-      },
-      bruiser: {
-        nombre: `LUCHADOR`,
-        frase: `Resiste golpes y golpea fuerte cuerpo a cuerpo.`
-      },
-      speedster: {
-        nombre: `VELOCISTA`,
-        frase: `Arremete, golpea y se retira.`
-      },
-      rango: {
-        nombre: `A DISTANCIA`,
-        frase: `Golpea de lejos y se escapa si lo presionan.`
-      },
-      tanque: {
-        nombre: `TANQUE`,
-        frase: `Resiste el daño y se mantiene firme.`
-      }
-    },
-    equipo: `EQUIPO`,
-    listo: `LISTO`,
-    ayuda: `Toca un Pokémon, un movimiento o un objeto para cambiarlo.`,
-    enLugarDe: e => `¿En lugar de quién entra ${e}? Toca su tarjeta. ESC no cambia nada.`,
-    quienLoLleva: e => `Toca el ${e} de quien lo va a llevar. ESC no cambia nada.`,
-    clase: {
-      equipable: `EQUIPABLE`,
-      baya: `CONSUMIBLE`
-    },
-    miga: {
-      hub: [`HOME`],
-      gimnasio: [`HOME`, `GIMNASIO`],
-      derrota: [`HOME`, `GIMNASIO`],
-      victoria: [`HOME`, `GIMNASIO`],
-      finDeRuta: [`HOME`, `RUTA`],
-      sala: [`HOME`, `COMBATE EN LÍNEA`],
-      salaLibre: [`HOME`, `COMBATE EN LÍNEA`],
-      enRed: [`HOME`, `COMBATE EN RED`],
-      libre: [`HOME`],
-      pokedex: [`HOME`, `POKÉDEX`],
-      market: [`HOME`, `TIENDA`],
-      safari: [`HOME`, `SAFARI`]
-    },
-    pendientes: e => `${e} PENDIENTE${e===1?``:`S`}`,
-    tarjeta: {
-      cambiarDe: (e, t) => `${e}: ${t}. Cambiar de Pokémon`,
-      huecoVacio: e => `Hueco ${e} vacío`,
-      subirUnNivel: e => `Subir a ${e} un nivel por 1 caramelo`,
-      quienEntra: `¿EN LUGAR DE QUIÉN?`,
-      cambiando: `CAMBIANDO`,
-      tocaAbajo: `TOCA ABAJO EL QUE ENTRA`,
-      vacio: `VACÍO`,
-      vacioElegi: `VACÍO · ELIGE`,
-      elegiPrimero: `ELIGE EL 1.º`,
-      elegiSigue: `ELIGE EL QUE SIGUE`,
-      subiendo: `SUBIENDO…`,
-      seguro: e => `¿SEGURO? NV ${e} ·`,
-      alTope: `AL TOPE`,
-      sinCaramelos: `SIN CARAMELOS`,
-      seAbre: e => `SE ABRE A NV ${e}`,
-      noAprendeMas: `NO APRENDE MÁS`,
-      huecoNuevo: `HUECO NUEVO`,
-      eligiendo: `ELIGIENDO`,
-      tocaA: `TOCA A QUIÉN`,
-      nuevos: e => `${e} NUEVO${e===1?``:`S`}`,
-      evolucionarA: e => `EVOLUCIONAR A ${e}`,
-      evolucionarCon: e => `EVOLUCIONAR CON ${e}`,
-      evolucionaANv: e => `EVOLUCIONA A NV ${e}`,
-      evolucionaMixto: (e, t) => `EVOLUCIONA A NV ${e} / CON ${t}`,
-      evolucionaCon: e => `EVOLUCIONA CON ${e}`,
-      salirAntes: `salir antes`,
-      salirDespues: `salir después`
-    },
-    selector: {
-      cambiarDeEquipo: `Cambiar de equipo`,
-      nuevo: `NUEVO`,
-      crearNuevo: `Crear un equipo nuevo`,
-      tenesMaximo: e => `Tienes ${e} equipos, el máximo`,
-      tusEquipos: `Tus equipos`,
-      nuevoEquipo: `+ NUEVO EQUIPO`,
-      nuevoEquipoMas: `+ NUEVO`,
-      copiarMas: `+ COPIAR`,
-      copiarEquipo: `+ COPIAR EQUIPO`,
-      copiarUno: `Copiar uno de tus equipos`,
-      copiarNota: `SE COPIA CON SUS MOVIMIENTOS, OBJETOS Y HABILIDADES · ESC CIERRA`,
-      tenes: (e, t) => `TIENES ${e} DE ${t}`,
-      nota: `★ = ACCESO RÁPIDO EN EL HUB Y LA SALA · ↑↓ Y ENTER CAMBIAN EL ACTIVO`,
-      sacarFavorito: `sacar de favoritos`,
-      favoritoPorDefecto: `favorito por defecto: marcarlo`,
-      marcarFavorito: `marcar favorito`,
-      activo: `ACTIVO`,
-      listos: e => `${e} LISTOS`,
-      guardaEsc: `ENTER GUARDA · ESC CANCELA`,
-      renombrar: `renombrar`,
-      nombre: `NOMBRE`,
-      borrar: `BORRAR`,
-      borrarSeguro: `¿BORRAR? SÍ`,
-      nombreDelEquipo: `nombre del equipo`
-    },
-    pie: {
-      deshacer: `DESHACER`,
-      descartar: e => `¿Descartar el equipo a medias? ESC otra vez para salir sin guardarlo; ${e} para seguir.`,
-      leLePegas: `FUERTE CONTRA`,
-      flojoContra: `DÉBIL CONTRA`,
-      deMax: (e, t) => `${e} DE ${t}`
-    },
-    primario: {
-      faltaUno: `FALTA 1 POKÉMON`,
-      faltan: e => `FALTAN ${e} POKÉMON`
-    },
-    pestanas: {
-      cerca: `DE CERCA`,
-      distancia: `A DISTANCIA`,
-      areas: `ÁREAS`,
-      entrar: `ENTRAR Y SALIR`,
-      control: `CONTROL`,
-      apoyo: `APOYO`,
-      otros: `OTROS`
-    },
-    stats: {
-      ps: `PS`,
-      ataque: `ATQ`,
-      defensa: `DEF`,
-      ataqueEspecial: `ATE`,
-      defensaEspecial: `DFE`,
-      velocidad: `VEL`
-    },
-    tipoCorto: {
-      normal: `NOR`,
-      fire: `FUE`,
-      water: `AGU`,
-      electric: `ELÉ`,
-      grass: `PLA`,
-      ice: `HIE`,
-      fighting: `LUC`,
-      poison: `VEN`,
-      ground: `TIE`,
-      flying: `VOL`,
-      psychic: `PSÍ`,
-      bug: `BIC`,
-      rock: `ROC`,
-      ghost: `FAN`,
-      dragon: `DRA`,
-      dark: `SIN`,
-      steel: `ACE`,
-      fairy: `HAD`
-    },
-    claseCorta: {
-      fisico: `FÍS`,
-      especial: `ESP`,
-      estado: `EST`
-    },
-    claseLarga: {
-      fisico: `FÍSICO`,
-      especial: `ESPECIAL`,
-      estado: `ESTADO`
-    },
-    ordinales: [`1.er`, `2.º`, `3.er`, `4.º`],
-    pedidos: {
-      seAbrioMovimiento: e => `Se abrió su ${e} movimiento: tócalo para elegirlo.`,
-      llego: (e, t, n) => `¡${e} llegó a NV ${t}!${n}`,
-      noSePuso: e => `${e} quedó en tu inventario: no se pudo poner.`,
-      elObjeto: `El objeto`
-    }
-  }, {
-    arquetipos: {
-      melee: {
-        nombre: `MELEE`,
-        frase: `Rushes in and hits up close.`
-      },
-      controlador: {
-        nombre: `CONTROL`,
-        frase: `Slows, puts to sleep and punishes from afar.`
-      },
-      bruiser: {
-        nombre: `BRUISER`,
-        frase: `Takes hits and hits hard up close.`
-      },
-      speedster: {
-        nombre: `SPEEDSTER`,
-        frase: `Rushes in, hits and gets out.`
-      },
-      rango: {
-        nombre: `RANGED`,
-        frase: `Hits from afar and escapes when pressured.`
-      },
-      tanque: {
-        nombre: `TANK`,
-        frase: `Withstands damage and holds firm.`
-      }
-    },
-    equipo: `TEAM`,
-    listo: `DONE`,
-    ayuda: `Tap a Pokémon, a move or an item to change it.`,
-    enLugarDe: e => `Who does ${e} replace? Tap their card. ESC changes nothing.`,
-    quienLoLleva: e => `Tap the ${e} of whoever will carry it. ESC changes nothing.`,
-    clase: {
-      equipable: `HELD ITEM`,
-      baya: `CONSUMABLE`
-    },
-    miga: {
-      hub: [`HOME`],
-      gimnasio: [`HOME`, `GYM`],
-      derrota: [`HOME`, `GYM`],
-      victoria: [`HOME`, `GYM`],
-      finDeRuta: [`HOME`, `ROUTE`],
-      sala: [`HOME`, `ONLINE BATTLE`],
-      salaLibre: [`HOME`, `ONLINE BATTLE`],
-      enRed: [`HOME`, `NETWORK BATTLE`],
-      libre: [`HOME`],
-      pokedex: [`HOME`, `POKÉDEX`],
-      market: [`HOME`, `SHOP`],
-      safari: [`HOME`, `SAFARI`]
-    },
-    pendientes: e => `${e} TO DO`,
-    tarjeta: {
-      cambiarDe: (e, t) => `${e}: ${t}. Change Pokémon`,
-      huecoVacio: e => `Slot ${e} empty`,
-      subirUnNivel: e => `Raise ${e} one level for 1 candy`,
-      quienEntra: `REPLACE WHO?`,
-      cambiando: `CHANGING`,
-      tocaAbajo: `TAP THE ONE BELOW`,
-      vacio: `EMPTY`,
-      vacioElegi: `EMPTY · PICK`,
-      elegiPrimero: `PICK THE 1ST`,
-      elegiSigue: `PICK THE NEXT`,
-      subiendo: `LEVELING…`,
-      seguro: e => `SURE? LV ${e} ·`,
-      alTope: `MAXED`,
-      sinCaramelos: `NO CANDY`,
-      seAbre: e => `OPENS AT LV ${e}`,
-      noAprendeMas: `NO MORE MOVES`,
-      huecoNuevo: `NEW SLOT`,
-      eligiendo: `CHOOSING`,
-      tocaA: `TAP WHO`,
-      nuevos: e => `${e} NEW`,
-      evolucionarA: e => `EVOLVE INTO ${e}`,
-      evolucionarCon: e => `EVOLVE WITH ${e}`,
-      evolucionaANv: e => `EVOLVES AT LV ${e}`,
-      evolucionaMixto: (e, t) => `EVOLVES AT LV ${e} / WITH ${t}`,
-      evolucionaCon: e => `EVOLVES WITH ${e}`,
-      salirAntes: `go out earlier`,
-      salirDespues: `go out later`
-    },
-    selector: {
-      cambiarDeEquipo: `Switch team`,
-      nuevo: `NEW`,
-      crearNuevo: `Create a new team`,
-      tenesMaximo: e => `You have ${e} teams, the maximum`,
-      tusEquipos: `Your teams`,
-      nuevoEquipoMas: `+ NEW`,
-      nuevoEquipo: `+ NEW TEAM`,
-      copiarMas: `+ COPY`,
-      copiarEquipo: `+ COPY TEAM`,
-      copiarUno: `Copy one of your teams`,
-      copiarNota: `COPIED WITH ITS MOVES, ITEMS AND ABILITIES · ESC CLOSES`,
-      tenes: (e, t) => `YOU HAVE ${e} OF ${t}`,
-      nota: `★ = QUICK ACCESS IN HOME AND THE ROOM · ↑↓ AND ENTER SWITCH THE ACTIVE TEAM`,
-      sacarFavorito: `remove favorite`,
-      favoritoPorDefecto: `default favorite: mark it`,
-      marcarFavorito: `mark as favorite`,
-      activo: `ACTIVE`,
-      listos: e => `${e} READY`,
-      guardaEsc: `ENTER SAVES · ESC CANCELS`,
-      renombrar: `rename`,
-      nombre: `NAME`,
-      borrar: `DELETE`,
-      borrarSeguro: `DELETE? YES`,
-      nombreDelEquipo: `team name`
-    },
-    pie: {
-      deshacer: `UNDO`,
-      descartar: e => `Discard the unfinished team? ESC again to leave without saving; ${e} to keep going.`,
-      leLePegas: `STRONG VS`,
-      flojoContra: `WEAK TO`,
-      deMax: (e, t) => `${e} OF ${t}`
-    },
-    primario: {
-      faltaUno: `1 POKÉMON LEFT`,
-      faltan: e => `${e} POKÉMON LEFT`
-    },
-    pestanas: {
-      cerca: `CLOSE RANGE`,
-      distancia: `RANGED`,
-      areas: `AREAS`,
-      entrar: `IN & OUT`,
-      control: `CONTROL`,
-      apoyo: `SUPPORT`,
-      otros: `OTHER`
-    },
-    stats: {
-      ps: `HP`,
-      ataque: `ATK`,
-      defensa: `DEF`,
-      ataqueEspecial: `SPA`,
-      defensaEspecial: `SPD`,
-      velocidad: `SPE`
-    },
-    tipoCorto: {
-      normal: `NOR`,
-      fire: `FIR`,
-      water: `WAT`,
-      electric: `ELE`,
-      grass: `GRA`,
-      ice: `ICE`,
-      fighting: `FIG`,
-      poison: `PSN`,
-      ground: `GRO`,
-      flying: `FLY`,
-      psychic: `PSY`,
-      bug: `BUG`,
-      rock: `ROC`,
-      ghost: `GHO`,
-      dragon: `DRA`,
-      dark: `DRK`,
-      steel: `STE`,
-      fairy: `FAI`
-    },
-    claseCorta: {
-      fisico: `PHY`,
-      especial: `SPC`,
-      estado: `STA`
-    },
-    claseLarga: {
-      fisico: `PHYSICAL`,
-      especial: `SPECIAL`,
-      estado: `STATUS`
-    },
-    ordinales: [`1st`, `2nd`, `3rd`, `4th`],
-    pedidos: {
-      seAbrioMovimiento: e => `Their ${e} move opened: tap it to choose it.`,
-      llego: (e, t, n) => `${e} reached LV ${t}!${n}`,
-      noSePuso: e => `${e} stayed in your bag: it couldn't be equipped.`,
-      elObjeto: `The item`
-    }
-  }),
+  z = window.PR_IDIOMA.dicc("teamEditor"),
   Hd = e => z().miga[e] ?? [`HOME`],
   Ud = 3e3,
   Wd = () => F.movimientos,
@@ -7282,7 +6497,7 @@ var Pf = [`quieto`, `tira`, `levanta`, `festeja`, `lamenta`],
 function Lf(e) {
   let t = e,
     n = e => {
-      throw Error(`Manifiesto de entrenador inválido: ${e}`)
+      throw Error(window.PR_CONSOLA.texto(`manifiestoEntrenador`, [e]))
     };
   if (!t || typeof t != `object` || t.version !== 1) return n(`version`);
   if (!Ff(t.altura) || t.altura <= 0) return n(`altura`);
@@ -7467,7 +6682,7 @@ async function tp(e) {
 
 function np(e) {
   let t = Zf.get(e);
-  return t || (t = tp(e).catch(t => console.warn(`Hoja de entrenador "${e}" no disponible; queda el arte de respaldo`, t)), Zf.set(e, t)), t
+  return t || (t = tp(e).catch(t => window.PR_CONSOLA.warn(`hojaEntrenador`, [e], t)), Zf.set(e, t)), t
 }
 
 function rp() {
@@ -7486,7 +6701,7 @@ function op(e, t) {
   let n = document.createElement(`canvas`);
   n.width = e, n.height = t;
   let r = n.getContext(`2d`);
-  if (!r) throw Error(`Sin contexto 2D para el entrenador`);
+  if (!r) throw Error(window.PR_CONSOLA.texto(`sinContextoEntrenador`));
   return {
     canvas: n,
     ctx: r
@@ -7629,7 +6844,7 @@ function vp(e) {
   let t = gp.get(e);
   return t || (t = new Promise((t, n) => {
     let r = new Image;
-    r.onload = () => t(r), r.onerror = () => n(Error(`no bajó ${e}`)), r.src = e
+    r.onload = () => t(r), r.onerror = () => n(Error(window.PR_CONSOLA.texto(`noBajo`, [e]))), r.src = e
   }), t.catch(() => gp.delete(e)), gp.set(e, t)), t
 }
 
@@ -7677,7 +6892,7 @@ function xp(e, t, n = !1) {
       o = e => bp(cn(`${Vt}${e}`), 0, a * i.frameAlto, i.frameAncho, i.frameAlto);
     return n ? o(pn(i, !0)).catch(() => o(i.archivo)) : o(i.archivo)
   }), i.catch(t => {
-    console.warn(`sin retrato para ${e}`, t), _p.delete(r)
+    window.PR_CONSOLA.warn(`sinRetrato`, [e], t), _p.delete(r)
   }), _p.set(r, i)), i
 }
 
@@ -7714,7 +6929,7 @@ function Dp(e, t, n, r, i, a) {
   let s = Math.max(1, Math.round(a));
   return bp(e, t, n, r, i).then(e => {
     e && Sp(o, e, s)
-  }).catch(t => console.warn(`sin cuadro`, e, t)), o
+  }).catch(t => window.PR_CONSOLA.warn(`sinCuadro`, null, e, t)), o
 }
 
 function Op(e, t) {
@@ -7775,7 +6990,7 @@ function Ip(e, t, n = 1) {
   return Pp(i).then(e => {
     let t = Fp(e);
     r.append(Dp(cn(`${Kf}${i}.png`), t.x, t.y, t.w, t.h, n))
-  }).catch(t => console.warn(`sin busto de entrenador`, e, t)), r
+  }).catch(t => window.PR_CONSOLA.warn(`sinBusto`, null, e, t)), r
 }
 var Lp = 2,
   Rp = 64,
@@ -7800,7 +7015,7 @@ function Vp(e = `rojo`, t = Lp, n = !1) {
   return Pp(i).then(e => {
     let n = e.poses.quieto[0] ?? 0;
     r.append(Dp(cn(`${Kf}${i}.png`), n * e.cuadro.ancho, e.filas.conBola * e.cuadro.alto, e.cuadro.ancho, e.cuadro.alto, t))
-  }).catch(t => console.warn(`sin entrenador`, e, t)), r
+  }).catch(t => window.PR_CONSOLA.warn(`sinEntrenador`, null, e, t)), r
 }
 
 function Hp(e, t = `rojo`, n = !1) {
@@ -7817,189 +7032,7 @@ function Wp(e, t = ``) {
     "aria-hidden": `true`
   }, ...e)
 }
-var Gp = y({
-    coleccion: {
-      ningunoBusqueda: `Ninguno con ese nombre, número o tipo.`,
-      ningunoPestana: `Ninguno en esta pestaña.`,
-      cambiandoA: (e, t) => `CAMBIANDO A ${e} · HUECO ${t}`,
-      eligeQuien: e => `HUECO ${e} · ELIGE QUIÉN ENTRA`,
-      regla: `Toca el que entra. Uno que ya está en el equipo cambia de lugar.`,
-      buscar: `BUSCAR`,
-      buscarAria: `buscar por nombre, número o tipo`,
-      enHueco: e => `, en el hueco ${e}`,
-      enElNumero: e => `EN EL ${e}`,
-      masPokemon: `MÁS POKÉMON`,
-      salenDelSafari: `SE OBTIENEN DEL SAFARI`,
-      quitarPokemon: `QUITAR`,
-      saleDelEquipo: `ABANDONA EL EQUIPO`,
-      pasaPorUno: `Pasa el cursor por uno para ver sus estadísticas y movimientos. Selecciónalo para agregarlo al equipo.`,
-      entraEnHueco: e => `ENTRA EN EL HUECO ${e}`,
-      enElHueco: e => `EN EL HUECO ${e}`,
-      sale: e => ` · SALE ${e}`
-    },
-    movimientos: {
-      regla: `Son de este equipo: en otros equipos puede llevar otros.`,
-      tocaElQue: `Toca el que va en este hueco.`,
-      cambiando: (e, t) => `CAMBIANDO ${e} · ${t}`,
-      hueco: (e, t) => `HUECO ${e} · ${t}`,
-      nuevo: `NUEVO`,
-      enElHueco: e => `EN EL HUECO ${e}`,
-      seAbrenConMasNivel: `SE ABREN CON MÁS NIVEL`,
-      elProximo: (e, t) => `el próximo: ${e} a NV ${t}`,
-      desde: e => `DESDE NV ${e}`,
-      pasaPorUno: `Pasa el cursor por uno para comparar. Selecciónalo para ponerlo en este hueco.`,
-      poder: `PODER`,
-      aviso: `AVISO`,
-      espera: `ESPERA`,
-      cargas: `CARGAS`,
-      sale: `SALE`,
-      entra: `ENTRA`,
-      cuando: e => `Cuándo: ${e}`,
-      vuelveEn: e => `Advertencia: lo lleva antes de su nivel. Si lo cambias, no lo puedes volver a poner hasta el NV ${e}.`,
-      quitar: `QUITAR`
-    },
-    objetos: {
-      titulo: (e, t) => `${e} DE ${t}`,
-      regla: `Es de este equipo: en otros equipos puede llevar otro.`,
-      equipables: `EQUIPABLES`,
-      bayas: `CONSUMIBLES`,
-      enInventario: `EN TU INVENTARIO`,
-      noTenes: e => `No tienes ${e}: se compran en la TIENDA.`,
-      pluralEquipables: `equipables`,
-      pluralBayas: `consumibles`,
-      enOtros: `EN OTROS POKÉMON · SE LO QUITAS Y SE LO PONES`,
-      lleva: e => `LO LLEVA ${e}`,
-      noLleva: `Sin equipable. No se consume: puede cambiarse en cualquier momento.`,
-      noLlevaBaya: `Sin consumible. Se activa solo en el combate y se consume.`,
-      mirando: `MIRANDO`,
-      loLleva: `LO LLEVA`,
-      bayaGasta: `Si se consume en un combate, el hueco queda libre. Puedes comprar más en la TIENDA.`,
-      cristalGasta: `Se agota al activar el Movimiento Z y vuelve al terminar el combate.`,
-      noSeGasta: `No se consume.`,
-      quitar: `QUITAR`,
-      eligiendo: `ELIGIENDO`
-    },
-    subir: {
-      titulo: (e, t, n) => `SUBIR DE NIVEL · ${e} · NV ${t}${n===null?``:` → ${n}`}`,
-      reglaConfirmar: `Toca ▲ otra vez para confirmar. Subir no se deshace.`,
-      reglaNormal: `Subir no se deshace.`,
-      soloUno: `SOLO +1 · `,
-      conTusCaramelos: e => `CON TUS ${e} CARAMELO${e===1?``:`S`}`,
-      nivelPorCaramelo: `1 CARAMELO = 1 NIVEL`,
-      masVida: `Más vida y más daño en cada nivel.`,
-      tope: e => `Nivel máximo ${e} con tus medallas: cada medalla lo sube. Los caramelos se obtienen al ganar medallas y en la TIENDA.`,
-      alSubir: `AL SUBIR`,
-      todosAbiertos: `Ya tiene abiertos sus 4 movimientos y no le queda nada por aprender subiendo.`,
-      seAbreMovimiento: e => `Se abre el ${e} movimiento`,
-      puedeEvolucionar: e => `Puede evolucionar a ${e}`,
-      aprende: e => `Aprende ${e}`,
-      conEstaSubida: `CON ESTA SUBIDA`,
-      conOtraMedalla: `CON OTRA MEDALLA`,
-      faltan: `FALTAN `
-    },
-    evolucion: {
-      evoluciono: (e, t) => `¡${e} evolucionó en ${t}!`,
-      nuevaEnDex: `NUEVO EN LA POKÉDEX`,
-      aprendio: `APRENDIÓ `,
-      olvido: `OLVIDÓ `,
-      continuar: `CONTINUAR`,
-      evolucionarDeNuevo: e => `EVOLUCIONAR A ${e}`,
-      todaviaNo: `TODAVÍA NO`,
-      puedeOtra: e => `${e} ya puede evolucionar.`,
-      dialogo: `Evolución`
-    }
-  }, {
-    coleccion: {
-      ningunoBusqueda: `None with that name, number or type.`,
-      ningunoPestana: `None in this tab.`,
-      cambiandoA: (e, t) => `CHANGING TO ${e} · SLOT ${t}`,
-      eligeQuien: e => `SLOT ${e} · CHOOSE WHO ENTERS`,
-      regla: `Tap who comes in. One already on the team swaps places.`,
-      buscar: `SEARCH`,
-      buscarAria: `search by name, number or type`,
-      enHueco: e => `, in slot ${e}`,
-      enElNumero: e => `SLOT ${e}`,
-      masPokemon: `MORE POKÉMON`,
-      salenDelSafari: `FROM THE SAFARI`,
-      quitarPokemon: `REMOVE`,
-      saleDelEquipo: `LEAVES THE TEAM`,
-      pasaPorUno: `Hover over one to see its stats and moves. Select it to add it to the team.`,
-      entraEnHueco: e => `ENTERS SLOT ${e}`,
-      enElHueco: e => `IN SLOT ${e}`,
-      sale: e => ` · LEAVES ${e}`
-    },
-    movimientos: {
-      regla: `They belong to this team: other teams can carry different ones.`,
-      tocaElQue: `Tap the one that goes in this slot.`,
-      cambiando: (e, t) => `CHANGING ${e} · ${t}`,
-      hueco: (e, t) => `SLOT ${e} · ${t}`,
-      nuevo: `NEW`,
-      enElHueco: e => `IN SLOT ${e}`,
-      seAbrenConMasNivel: `OPEN AT A HIGHER LEVEL`,
-      elProximo: (e, t) => `next: ${e} at LV ${t}`,
-      desde: e => `FROM LV ${e}`,
-      pasaPorUno: `Hover over one to compare. Select it to put it in this slot.`,
-      poder: `POWER`,
-      aviso: `WINDUP`,
-      espera: `COOLDOWN`,
-      cargas: `CHARGES`,
-      sale: `OUT`,
-      entra: `IN`,
-      cuando: e => `When: ${e}`,
-      vuelveEn: e => `Warning: it has this move before its level. If you swap it out, you can't put it back until LV ${e}.`,
-      quitar: `REMOVE`
-    },
-    objetos: {
-      titulo: (e, t) => `${e} OF ${t}`,
-      regla: `It belongs to this team: other teams can carry a different one.`,
-      equipables: `HELD ITEMS`,
-      bayas: `CONSUMABLES`,
-      enInventario: `IN YOUR BAG`,
-      noTenes: e => `You have no ${e}: buy them at the SHOP.`,
-      pluralEquipables: `held items`,
-      pluralBayas: `consumables`,
-      enOtros: `ON OTHER POKÉMON · TAKE IT OFF AND PUT IT ON`,
-      lleva: e => `CARRIED BY ${e}`,
-      noLleva: `No held item equipped. It isn't consumed: it can be swapped at any time.`,
-      noLlevaBaya: `No consumable equipped. It activates on its own in battle and is consumed.`,
-      mirando: `VIEWING`,
-      loLleva: `HOLDS`,
-      bayaGasta: `If it's consumed in a battle, the slot stays empty. You can buy more at the SHOP.`,
-      cristalGasta: `Exhausted when the Z-Move activates; it returns after the battle.`,
-      noSeGasta: `Not consumed.`,
-      quitar: `REMOVE`,
-      eligiendo: `CHOOSING`
-    },
-    subir: {
-      titulo: (e, t, n) => `LEVEL UP · ${e} · LV ${t}${n===null?``:` → ${n}`}`,
-      reglaConfirmar: `Tap ▲ again to confirm. Leveling up can't be undone.`,
-      reglaNormal: `Leveling up can't be undone.`,
-      soloUno: `ONLY +1 · `,
-      conTusCaramelos: e => `WITH YOUR ${e} ${e===1?`CANDY`:`CANDIES`}`,
-      nivelPorCaramelo: `1 CANDY = 1 LEVEL`,
-      masVida: `More HP and more damage at every level.`,
-      tope: e => `Maximum level ${e} with your badges: each badge raises it. Candies come from winning badges and from the SHOP.`,
-      alSubir: `ON LEVEL UP`,
-      todosAbiertos: `It already has all 4 moves open and has nothing left to learn by leveling up.`,
-      seAbreMovimiento: e => `Its ${e} move opens`,
-      puedeEvolucionar: e => `Can evolve into ${e}`,
-      aprende: e => `Learns ${e}`,
-      conEstaSubida: `THIS LEVEL UP`,
-      conOtraMedalla: `NEEDS ANOTHER BADGE`,
-      faltan: `NEED `
-    },
-    evolucion: {
-      evoluciono: (e, t) => `${e} evolved into ${t}!`,
-      nuevaEnDex: `NEW IN THE POKÉDEX`,
-      aprendio: `LEARNED `,
-      olvido: `FORGOT `,
-      continuar: `CONTINUE`,
-      evolucionarDeNuevo: e => `EVOLVE INTO ${e}`,
-      todaviaNo: `NOT YET`,
-      puedeOtra: e => `${e} can evolve now.`,
-      dialogo: `Evolution`
-    }
-  }),
+var Gp = window.PR_IDIOMA.dicc("collection"),
   Kp = {
     w: 360,
     h: 220,
@@ -8468,7 +7501,7 @@ function Tm(e, t, n, r, i) {
     l = n ? _m().entraEnHueco(r + 1) + (i ? _m().sale(e.nombre(i).toUpperCase()) : ``) : _m().enElHueco(r + 1);
   return [k(`span`, {
     class: `ti`
-  }, l), k(`h3`, {}, e.nombre(t), k(`small`, {}, o?.naturaleza && window.__PR_NATURALEZAS ? `${w().nivelPalabra} ${o.nivel} · ${w().naturaleza} ${window.__PR_NATURALEZAS.nombre(o.naturaleza,document.documentElement.lang).toUpperCase()} · ${w().esfuerzo} ${window.__PR_NATURALEZAS.total(o.ev ?? {}) >= window.__PR_NATURALEZAS.TOPE_TOTAL ? w().esfuerzoMax : window.__PR_NATURALEZAS.total(o.ev ?? {})}` : `${o?`${w().nv} ${o.nivel} · `:``}${am[a.arquetipo].nombre}`)), k(`span`, {
+  }, l), k(`h3`, {}, e.nombre(t), k(`small`, {}, o?.naturaleza && window.__PR_NATURALEZAS ? `${w().nivelPalabra} ${o.nivel} · ${w().naturaleza} ${window.__PR_NATURALEZAS.nombre(o.naturaleza).toUpperCase()} · ${w().esfuerzo} ${window.__PR_NATURALEZAS.total(o.ev ?? {}) >= window.__PR_NATURALEZAS.TOPE_TOTAL ? w().esfuerzoMax : window.__PR_NATURALEZAS.total(o.ev ?? {})}` : `${o?`${w().nv} ${o.nivel} · `:``}${am[a.arquetipo].nombre}`)), k(`span`, {
     class: `tipos`
   }, ...prTiposEditor(t, a.tipos, r).map(dr), ...prChipHabilidad(o)), o?.naturaleza && window.__PR_NATURALEZAS ? prStatsReales(a.stats, o) : gm(a.stats, ym), k(`div`, {
     class: `mini-movs`
@@ -8477,7 +7510,7 @@ function Tm(e, t, n, r, i) {
     return k(`span`, {
       class: `mini-mov`,
       "data-tipo": n?.tipo
-    }, nn(t, n?.nombreEs))
+    }, nn(t))
   }))]
 }
 var Em = {
@@ -9430,411 +8463,16 @@ var Eh = class {
     soltar() {
       this.soltado || (this.soltado = !0, this.caster.isAlive && this.caster.lockControl(!1))
     }
-  },
-  Dh = {
-    "bullet-punch": [`You throw a fast punch with almost no wind-up and a reach of 20.`, `Use it to finish off: this Steel hit goes off before the rival's move.`],
-    "cross-chop": [`You throw a cross-shaped karate chop, very strong but with a long wind-up and a reach of only 30.`, `Use it against a rival that stood still or got stunned: if it sees you coming, it dodges it.`],
-    "cross-poison": [`You throw a poisonous cross slash with a reach of 38. It has a 10% chance to poison.`, `Use it up close: it's a Poison slash that can poison the rival.`],
-    "dynamic-punch": [`You throw a huge punch with a long wind-up and a reach of 58. If it lands, it always confuses.`, `It's slow to use: the rival that takes it ends up with reversed controls.`],
-    "fury-cutter": [`You make a slash with no wind-up that recharges in 1.1 s. Each time it lands in a row it doubles its damage, up to ×4. If you miss or more than 3 s pass between hits, it starts over.`, `Use it up close and nonstop: the streak is what hits.`],
-    "iron-head": [`You deliver a steel headbutt with a reach of 22. It has a 30% chance to stun.`, `Use it up close: it's a strong headbutt that can leave the rival stunned.`],
-    "reversal": [`You rush with your whole body with a reach of 24. The less HP you have left, the more damage it deals.`, `Use it when you have little HP left: it's your strongest hit.`],
-    "rock-smash": [`You make a short hit with a reach of 20. It has a 50% chance to lower the rival's Defense by 1 stage (-33%) for 4 s.`, `It deals little damage, but it softens the rival for the strong hit that comes next.`],
-    "steel-wing": [`You strike with a steel wing with a reach of 40. It has a 10% chance to raise your Defense by 1 stage (+50%) for 4 s.`, `Use it up close: it's the short-range hit of flyers.`],
-    "triple-kick": [`You do three kicks in a row, almost without a wind-up.`, `Use it up close: if all three land, it adds up well.`],
-    "rapid-spin": [`You spin in place with a radius of 46 and push away the rival that is very close. It raises your Speed by 1 stage (+50%) for 4 s.`, `Use it to push away the rival that is very close to you and get out faster.`],
-    "feint-attack": [`You launch a move that never misses: it catches the rival in a cone with a reach of 80 and chases it. The rival can't dodge it, but it can jump over it.`, `Use it against someone who dodges all the time: it's a dark hit that never misses.`],
-    "lunge": [`You rush in a charge with a reach of 120 that always lowers the Attack of the rival it hits by 1 stage (-33%) for 4 s.`, `Use it to get in and make the rival hit less: good against those who hit hard up close.`],
-    "aeroblast": [`You fire a very long air beam with a reach of 280, extremely fast, with a long wind-up.`, `Use it from afar, when the rival is still: it's a Flying-type beam.`],
-    "hydro-pump": [`You fire a long, strong water jet with a reach of 270, with a long wind-up.`, `Throw it when the rival can't dodge: it's the strong Water-type beam.`],
-    "hidden-power": [`You fire a fast ball with a speed of 720 and a reach of 230.`, `Backup shot: use it if you have no other projectile.`],
-    "octazooka": [`You fire an ink jet with a reach of 210 that bursts. It has a 50% chance to lower the accuracy of whoever takes it by 1 stage for 10 s: their hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it so the rival misses its next moves.`],
-    "present": [`You throw a slow box with a speed of 430 that can heal the rival or explode for random damage (40, 80 or 120).`, `A gamble: use it when you don't mind giving the rival a bit of HP.`],
-    "smack-down": [`You throw a straight rock with a speed of 620 and a reach of 210. It knocks down whoever is in the air.`, `Use it against one that jumps or flies to dodge.`],
-    "whirlpool": [`You throw a slow whirlpool with a speed of 480 that, on touching the rival, traps it: it drains its HP 1 to 3 times and slows it while it lasts.`, `Use it so the rival doesn't escape: trapped, it's an easy target for the hit that follows.`],
-    "zap-cannon": [`You throw a slow electric ball with a speed of 470, very strong and with a long wind-up. If it lands, it always paralyzes.`, `Hard to land: use it up close or when the rival can't move.`],
-    "volt-switch": [`You fire an extremely fast electric shot, with a speed of 1100 and no wind-up. After using it, you jump back.`, `Use it from afar to hit and get away in a single move.`],
-    "seed-bomb": [`You throw a seed in an arc that lands in a radius of 36, with a reach of 220.`, `Aim where the rival will be when it lands.`],
-    "future-sight": [`You create a circle on the point you aim at, with a reach of 230 and a radius of 46: it closes and hits whoever is left inside.`, `Aim where the rival will be when it closes.`],
-    "icicle-crash": [`You drop icicles in an area with a radius of 45 and a reach of 220. It has a 30% chance to stun.`, `It's an aimed Ice area: use it when the rival is rushing at you.`],
-    "sacred-fire": [`You create a column of sacred fire on a point up to a reach of 220, with a radius of 46. It has a 50% chance to burn.`, `It's an aimed Fire area: the burn is almost certain.`],
-    "hyper-voice": [`You attack with a sound cone with a radius of 118 in front of you.`, `It's a close-range Normal area: it hits everyone in front of you.`],
-    "powder-snow": [`You unleash an instant snow gust around you with a radius of 100. It has a 10% chance to freeze.`, `Use it against a rival that comes close to you.`],
-    "cotton-spore": [`You throw a cotton cloud with a reach of 170 and a radius of 52: whoever enters has their Speed lowered by 2 stages (-50%) for 10 s. Grass immune.`, `Use it to slow down the fast rival or the one coming for you.`],
-    "mean-look": [`You throw a quick glare with a reach of 220 that locks the first one it touches for 8 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
-    "spider-web": [`You throw a web with a reach of 190 that locks the first one it touches for 8 s: it can't switch or dodge. Ghost immune.`, `Use it so the rival can't escape the battle or your strong hit.`],
-    "sweet-kiss": [`You throw a slow kiss with a reach of 200 that confuses the first one it touches.`, `It is slow: throw it up close to confuse the rival.`],
-    "milk-drink": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "soft-boiled": [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "flash": [`You reveal hidden rivals for 8 s, including the one hiding behind a decoy.`, `Use it when you cannot see them: a flash shows them.`],
-    "sunny-day": [`You bring out the sun for 60 s. Fire moves deal 50% more damage and Water moves 50% less.`, `Use it when your team uses Fire or has a solar-charge move: the moves that heal depending on the weather heal 75%; nothing freezes; the solar-charge move deals 50% more damage.`],
-    "rain-dance": [`You make it rain for 60 s. Water moves deal 50% more damage and Fire moves 50% less.`, `Use it when your team uses Water or you want lightning strikes to land instantly: the solar-charge move deals half damage; the moves that heal depending on the weather heal 25%.`],
-    "sandstorm": [`You raise a sandstorm for 60 s. Every 2 s it deals 1 damage per 100 max HP (at least 1) to anyone who is not Rock, Ground or Steel, and pushes them toward the side opposite to whoever set it.`, `Use it when your team is Rock, Ground or Steel and the rival is not: Rock types gain 50% more Special Defense; the moves that heal depending on the weather heal 25%.`],
-    "electric-terrain": [`You electrify the field for 60 s. Electric moves deal 30% more damage if the attacker is grounded.`, `Use it when your team uses Electric moves or has an ability that benefits from it.`],
-    "grassy-terrain": [`You cover the field in grass for 60 s. Grass moves deal 30% more damage if the attacker is grounded; seismic moves, half. The grass heals whoever is on the ground.`, `Use it when your team uses Grass or fights on the ground.`],
-    "psychic-terrain": [`You create a psychic field for 60 s. Psychic moves deal 30% more damage if the attacker is grounded. On the ground, a hit will not interrupt your move.`, `Use it when your team uses Psychic moves or you want to protect your charges.`],
-    "trick-room": [`You create Trick Room for 30 s. It inverts movement speed: slow ones run like fast ones and vice versa.`, `Use it if your team is slow or you want to slow down the fast ones.`],
-    "wonder-room": [`You create Wonder Room for 30 s. It swaps everyone's Defense and Special Defense.`, `Use it if the rival defends well against your kind of move (physical or special) and poorly against the other.`],
-    "magic-room": [`You create Magic Room for 30 s. Equipped items and berries have no effect.`, `Use it against rivals that depend on their item or if yours hurts you.`],
-    "gravity": [`You increase gravity for 30 s. No one can dodge or jump; anyone flying or levitating counts as grounded. Moves that need to leave the ground cannot be used.`, `Use it to anchor flying rivals or prevent dodges and jumps.`],
-    "snowscape": [`You make it snow for 60 s. Ice Pokémon gain 50% more Defense.`, `Use it when your team is Ice or you want reliable freezes: Ice moves with a chance to freeze always freeze; the moves that heal depending on the weather heal 25%.`],
-    "defog": [`You remove the weather, terrain and room on the field.`, `Use it when weather, terrain or a room is working against you and what remains does not help you.`],
-    "self-destruct": [`You explode in a radius of 115 around you: it hits everyone, also those who fly. Then you faint.`, `It's a last resort: use it with low HP and the rival on top of you.`],
-    "explosion": [`You cause a huge explosion in a radius of 150 around you: it hits everyone, also those who fly. Then you faint.`, `It's a last resort: use it with low HP and several rivals close by.`],
-    "thief": [`You hit and, if you hold no item, you keep the rival's for the battle.`, `Use it when the rival holds an item and you don't.`],
-    "covet": [`You hit and, if you hold no consumable, you keep the rival's.`, `Use it when the rival holds a consumable and you don't.`],
-    "transform": [`You transform into the rival in front of you: you copy its form, its moves, its stats (except HP), its types and its ability. It lasts until you return to your Poké Ball.`, `Use it on entry against a strong rival, if you don't have an ability that transforms you: you fight it with its own weapons.`],
-    "reflect-type": [`You copy the type of the rival in front of you. Only your types change. It lasts until you return to your Poké Ball.`, `Use it when the rival's type beats you.`],
-    "boomburst": [`You attack with a sound wave in a radius of 110 around you. If you are hit while you charge it, it is cut off.`, `Use it when they surround you.`],
-    "electro-ball": [`You fire an electric ball with a reach of 220. The power is 25 times your Speed divided by the rival's, plus 1, from 1 to 150.`, `Use it when you are faster than the rival: the bigger the difference, the more damage it does.`],
-    "scorching-sands": [`You throw a cone of scorching sand in front of you, with a radius of 110. It has a 30% chance to burn.`, `Use it to burn a physical attacker.`],
-    "high-horsepower": [`You rush in a straight line at full speed, with a reach of 110 and a short 0.2 s wind-up.`, `Use it in a straight line: when the rival can't dodge.`],
-    "toxic-spikes": [`You plant toxic spikes in a radius of 100 with a reach of 240 for 10 s. Whoever steps in the zone is poisoned; on the third step, badly poisoned. Poison and Steel don't suffer them.`, `Use it to close off part of the arena: it forces the rival to go where you want.`],
-    venoshock: [`You fire a poison shot with a speed of 440 and a reach of 190. It deals double damage if the rival is poisoned.`, `Poison the rival first and then use it to take advantage of it.`],
-    "misty-explosion": [`You explode in a radius of 115 around you: it hits everyone, also those who fly. On Misty Terrain it deals 50% more damage. Then you faint.`, `It's a last resort: best on Misty Terrain with the rival on top of you.`],
-    "moonlight": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
-    "morning-sun": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
-    "synthesis": [`You heal 50% of your HP (75% in sun, 25% in rain, sand or snow) while you stay exposed.`, `Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in sun.`],
-    "pain-split": [`You throw a slow tether with a reach of 200 that links you to the first one it touches and splits the HP between the two of you.`, `Use it when you have little HP and the rival has a lot.`],
-    "spikes": [`You plant spikes in a radius of 80 with a reach of 200 for 12 s. Whoever crosses the area loses 10% of its HP and slows down for 1 s. If it stays there, it keeps losing HP.`, `Use it to close off part of the arena: it forces the rival through where you want.`],
-    "belly-drum": [`You raise your Attack to the max for 10 s in exchange for half your HP. It fails if you have half your HP or less.`, `Use it with full HP and far from the rival; then, attack.`],
-    "rock-polish": [`Raises your Speed by 2 stages (+100%) for 10 s.`, `Use it to flee or chase: it raises your Speed stat.`],
-    "work-up": [`Raises your Attack and Special Attack by 1 stage (+50%) for 10 s.`, `Use it if you mix physical and special hits.`],
-    sharpen: [`Raises your Attack by 1 stage (+50%) for 10 s.`, `Use it before going in, far from the rival, so your next hit hurts more.`],
-    meditate: [`Raises your Attack by 1 stage (+50%) for 10 s.`, `Use it before going in, far from the rival, so your next hit hurts more.`],
-    amnesia: [`Raises your Special Defense by 2 stages (+100%) for 10 s.`, `Use it when the rival is about to hit you with special moves and you can't leave.`],
-    "acid-armor": [`Raises your Defense by 2 stages (+100%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
-    barrier: [`Raises your Defense by 2 stages (+100%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
-    "dragon-dance": [`Raises your Attack and Speed by 1 stage (+50%) for 10 s.`, `Use it before going in: your physical hits hurt more and you move faster.`],
-    "nasty-plot": [`Raises your Special Attack by 2 stages (+100%) for 10 s.`, `Use it if you fight from afar with special moves.`],
-    "quiver-dance": [`Raises your Special Attack, Special Defense and Speed by 1 stage (+50%) for 10 s.`, `Use it if you fight from afar with special moves.`],
-    "shell-smash": [`Raises your Attack, Special Attack and Speed by 2 stages (+100%) for 10 s and lowers your Defense and Special Defense by 1 stage (-33%) for 8 s.`, `Use it before going in, far from the rival, so your next hit hurts more.`],
-    splash: [`You hop in place. It does no damage.`, `Use it only if you have no other move.`],
-    cut: [`You make a slash in a 45° arc with a reach of 34.`, `Its arc is narrow: use it against the rival right in front of you.`],
-    strength: [`You lunge with your whole body, move forward 40 and push the rival through the air a distance of 40.`, `Use it to push away the rival on top of you.`],
-    "mega-punch": [`You throw a punch with a reach of 70 and a 0.45 s wind-up.`, `Use it up close against a rival that isn't moving: the wind-up gives it time to dodge.`],
-    "leaf-blade": [`You make a slash with a reach of 78. 1 in 2 is a crit (+50%).`, `Use it when the rival is in a straight line and can't dodge.`],
-    "brutal-swing": [`You hit around you with a radius of 50.`, `Use it if the rival is coming at you or trying to escape.`],
-    "egg-bomb": [`You throw an egg in a high arc that lands in a radius of 28.`, `Aim where the rival will be or where it has to go.`],
-    "mega-kick": [`You throw a kick in a cone with a reach of 70 and a 0.45 s wind-up.`, `Use it up close against a rival that isn't moving: the wind-up gives it time to dodge.`],
-    "jump-kick": [`You make a jump with a reach of 130 and a knee strike in a radius of 28. If it hits nobody, you lose a quarter of your HP.`, `Use it only when you're sure to land it: it's very strong, but missing hurts.`],
-    "rolling-kick": [`You hit around you with a radius of 50. It has a 30% chance to push the rival through the air a distance of 40.`, `Use it if the rival is coming at you.`],
-    "hyper-fang": [`You deliver a bite with a reach of 18. It has a 10% chance to push the rival through the air a distance of 40.`, `It has very little reach: use it right next to the rival.`],
-    "dizzy-punch": [`You throw a punch with a reach of 34 and a radius of 24. It has a 20% chance to confuse. The wind-up lasts 0.45 s.`, `Use it up close: it can confuse the rival.`],
-    "leech-life": [`You lunge with your whole body and move forward 40: it deals damage and heals you for half.`, `Use it to sustain yourself fighting up close.`],
-    "volt-tackle": [`You lunge with your whole body and move forward 116. You take a third of the damage dealt. It has a 10% chance to paralyze.`, `Use it to get in fast from mid-range, although you take recoil.`],
-    "sonic-boom": [`You attack with a 90° sound cone with a radius of 118. It always deals 20, regardless of Attack or Defense.`, `The damage doesn't grow with level. A Ghost doesn't take it.`],
-    "bone-club": [`You throw a straight bone with a reach of 220. It has a 10% chance to push the rival through the air a distance of 40.`, `It's a mid-range hit and it's a single one: aim well.`],
-    "twineedle": [`You throw two stings in a row, slightly spread, with a reach of 160. Each one has a 20% chance to poison.`, `It's not just for the damage: it's two chances to poison.`],
-    "bonemerang": [`You throw a bone that flies out to a reach of 160 and comes back. It hits on the way out and on the way back.`, `Aim in a line: if the rival stays in its path, it hits twice.`],
-    "comet-punch": [`You throw 2 to 5 punches in a row in 1 s. Most often 2 or 3 land.`, `It's a burst of short hand hits: use it up close and without interruptions.`],
-    "pin-missile": [`You throw 2 to 5 stings in a row, slightly spread, with a reach of 175. Most often 2 or 3 land.`, `Aim well ahead: every sting that lands adds up.`],
-    "icicle-spear": [`You throw 2 to 5 icicles in a row with a reach of 210, each from a slightly different spot. Most often 2 or 3 land.`, `Use it up close: the closer you are, the more icicles land.`],
-    "spike-cannon": [`You throw 2 to 5 spikes in a row with a reach of 200, each from a slightly different spot. Most often 2 or 3 land.`, `Use it up close: the closer you are, the more spikes land.`],
-    "rock-blast": [`You throw 2 to 5 rocks in an arc that land on the aimed point, with a reach of 190 and a radius of 24. Most often 2 or 3 land.`, `It's a lob shot: it goes over whatever is in the way.`],
-    "barrage": [`You throw 2 to 5 eggs in an arc that land on the aimed point, with a reach of 190 and a radius of 24. Most often 2 or 3 land.`, `It's a lob shot: it goes over whatever is in the way.`],
-    "shadow-bone": [`You throw a straight shadow bone with a reach of 220. It has a 20% chance to lower the rival's Defense by 1 stage (-33%) for 8 s.`, `It's a mid-range hit and it's a single one: aim well.`],
-    "glare": [`You cast a glare in a short cone with a reach of 90 that paralyzes whoever it reaches (Electric immune).`, `Use it before you go in, or if the rival tries to escape.`],
-    "sing": [`You sing in a radius of 80 for 2 s and put to sleep for 5 s whoever is inside or enters. The sleeping rival wakes up with the first hit.`, `Use it to put the rival to sleep and open a window for your strongest hit.`],
-    "lovely-kiss": [`You throw a slow cloud with a speed of 280 that puts to sleep the first one it touches. Nobody is immune.`, `The rival can dodge it by walking: throw it up close or when the rival is busy.`],
-    "slack-off": [`You heal 50% of your HP while you stay exposed for 0.9 s. Then you move at half speed for 8 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "smokescreen": [`You throw a slow cloud with a speed of 280 that lowers the accuracy of whoever it touches by 1 stage for 10 s: their hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it so the strong hit the rival is about to throw at you misses.`],
-    "kinesis": [`You create a circle on the ground with a reach of 160 and a radius of 36. After 0.45 s, whoever is inside has their accuracy lowered by 1 stage for 10 s: their hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it so the strong hit the rival is about to throw at you misses.`],
-    "double-team": [`You recharge your dodge instantly.`, `Use it right after dodging, if you need another dodge.`],
-    "rest": [`You heal all your HP and clear your other statuses, but you fall asleep for 8 s. You wake up with the first hit.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "seismic-toss": [`You shake the ground in a radius of 80 around you. The damage equals your level. It doesn't affect whoever flies.`, `It deals the same damage to everyone: useful if your Attack is low.`],
-    "psywave": [`You send out psychic waves with a reach of 160. The damage is random, between half and one and a half times your level.`, `The damage doesn't depend on your Special Attack: useful if it's low.`],
-    "super-fang": [`You deliver a bite with a reach of 14 and a 0.75 s wind-up. It takes away half of the rival's remaining HP.`, `Use it against rivals with lots of HP: the more HP the rival has left, the more it takes.`],
-    "flail": [`You throw a slap with a reach of 40. The less HP you have left, the more damage it deals.`, `Use it when you have little HP left: it's your strongest hit.`],
-    "pay-day": [`You throw a coin that hits the first one it touches. Each time you use it, it adds 1 gold to the battle's reward.`, `Use it to earn more gold.`],
-    "thrash": [`You rush with a reach of 120 and land 3 hits in a row on the first rival you touch. When it ends, you are confused for 1 s.`, `It deals huge damage if it lands. The cost is the second of confusion that comes afterward.`],
-    "petal-dance": [`You dance and 3 petals spin around you with a radius of 50: each one can hit once. When it ends you are confused for 1.5 s.`, `It deals huge damage if it lands. The cost is the confusion afterwards.`],
-    "dream-eater": [`You send a shadow along the ground to the rival with a reach of 200. Only if it's asleep, it holds it still for 0.6 s, damages it and you heal half. You stay still until the shadow returns.`, `Use it after putting the rival to sleep.`],
-    "sky-attack": [`You charge for 0.5 s and launch yourself in a straight line with a reach of 300. 1 in 4 is a crit (+50%). It has a 30% chance to push the rival through the air a distance of 40.`, `Use it when the rival is in a straight line and can't dodge.`],
-    "meteor-assault": [`You rush in a straight charge with a reach of 220. On impact, you stay still for an instant and become confused for 2 s.`, `Use it when the rival is in a straight line and can't dodge.`],
-    "psystrike": [`You create a slow psychic wave with a speed of 200 and a reach of 300 that explodes in a radius of 50 when it reaches the point or hits someone. It deals damage based on the rival's Defense.`, `Use it against rivals with high Special Defense: it calculates the damage with Defense, and the area reaches even if you don't hit them dead on.`],
-    "focus-punch": [`You charge a punch for 0.9 s and strike with a reach of 58. If you get hit during the charge, it's canceled.`, `Use it only when the rival can't touch you: because it's far away, asleep or paralyzed.`],
-    "bide": [`You pick a direction and hold on for 1.2 s without it being interrupted. Then you rush in a straight line with a reach of 180 and return double the damage you took.`, `Use it when the rival is hitting you and you can't get away.`],
-    "perish-song": [`You sing and, when you finish, a 60 s countdown appears over you. When it reaches zero, every Pokémon on the field faints. If you faint or leave the field, the countdown goes away.`, `Use it when you're losing and you have no other option.`],
-    "mist": [`You cover the field in mist for 60 s: at a distance, Pokémon are hidden and whoever is on the ground can't receive negative statuses and takes half damage from Dragon-type moves.`, `Use it against rivals that inflict negative statuses or use Dragon-type moves, or if you want to hide.`],
-    "bone-rush": [`You throw 2 to 5 bones in a row, slightly spread, with a reach of 175. Most often 2 or 3 land.`, `Aim well ahead: every bone that lands adds up.`],
-    "endure": [`For 4 s, no hit can knock you out: it leaves you at 1 HP.`, `Use it when you're low on HP and the rival is about to hit you.`],
-    "nightmare": [`You send a shadow along the ground to the rival with a reach of 200. Only if it's asleep, it takes 25% of its max HP and wakes it up. You stay still until the shadow returns.`, `Use it after putting the rival to sleep.`],
-    "air-cutter": [`You fire three spiraling wind sickles with a speed of 700 and a reach of 200. Each one deals half damage and up to two land. 1 in 4 is a crit (+50%).`, `It's the mid-range Flying special move: against a rival moving sideways, some sickle lands.`],
-    "arm-thrust": [`You strike 2 to 5 straight palm thrusts in a row, with no wind-up. Each one pushes the rival and moves you a step forward. Most often 2 or 3 land.`, `Use it up close: the whole series hits like one big move.`],
-    "attack-order": [`You send a swarm with a speed of 560 and a reach of 200 that catches the rival in a cone, wraps it for 0.6 s and stings it three times. Each sting deals a third of the damage: all three together deal the full damage. 1 in 4 is a crit (+50%).`, `Walking or jumping doesn't avoid it; a well-timed rush does. Use it when the rival has already spent its dodge.`],
-    "blast-burn": [`You send a trail of fire that runs to the chosen point, with a reach of 230, and raises a ring of flames with a radius of 58 that closes in 0.55 s. Then you can't do anything for 1.5 s. It hits whoever jumps, but not whoever is underground.`, `It can be dodged by walking outward: use it on a slowed or cornered rival.`],
-    "blaze-kick": [`You take a short stride and throw a fire crescent kick with a reach of 50 and a 90° fan, with a short wind-up. 1 in 4 is a crit (+50%). It has a 10% chance to burn.`, `It's a fast, strong close-range Fire hit. If you raised the crit chance before, the crit is almost certain.`],
-    "bullet-seed": [`You fire 2 to 5 seeds in a row, one every 0.16 s. Each seed can be dodged on its own.`, `Use it against a rival that stays still: with luck you land five.`],
-    "charge": [`Raises your Special Defense by 1 stage (+50%) for 10 s. Your next damaging Electric move deals double damage if you use it within 4 s.`, `Activate it before your strongest Electric move: the charge is spent by the first Electric move that lands.`],
-    "crush-claw": [`You take a short stride and make three vertical claw swipes with a reach of 50, with a short wind-up. It has a 50% chance to lower the rival's Defense by 1 stage (-33%) for 4 s.`, `Use it against the rival that fights up close: afterwards, your physical moves deal more damage.`],
-    "dark-void": [`You create a black stain on the chosen point, with a reach of 200 and a radius of 67, after 0.6 s. 1 s later it puts whoever is still inside to sleep for 2.5 s; no type is immune. It is avoided by dodging, jumping or switching Pokémon.`, `It forces the rival to get out or to spend its dodge: throw it at whoever is charging a move or cornered.`],
-    "doom-desire": [`You plant a steel mine on the chosen point, with a reach of 230: it marks a radius of 52 and explodes after 1.1 s. It also hits whoever is in the air.`, `Use it to block one of the rival's exits. If the rival sees the mark, it walks out.`],
-    "dragon-ascent": [`You rise wrapped in a dragon aura, move and come down hitting in a radius of 48 around you. If it lands, it lowers your Defense and Special Defense by 1 stage (-33%) for 8 s.`, `Use it to hit hard over a wide area. While you're up, projectiles can still reach you.`],
-    "dragon-claw": [`You take a short stride and make three claw swipes in a wide fan with a reach of 46 and a 122° spread, with a short wind-up.`, `It's Dragon's everyday physical hit: use it up close, the fan makes it easier to land.`],
-    "draining-kiss": [`You fire a kiss of pink strands with a reach of 170, a radius of 22 and a 0.3 s wind-up: it deals damage and you heal 75% of the damage dealt.`, `Use it to sustain yourself at mid range: every hit gives you HP back.`],
-    "eruption": [`The ground explodes in a radius of 64 around you after 0.91 s. The more HP you have left, the more damage it deals. It doesn't affect whoever flies.`, `Use it when they surround you and your HP is high. With low HP, another move is better.`],
-    "facade": [`You make a short jump with a reach of 80 and land on the rival with your body. It deals double damage if you're burned, poisoned or paralyzed, and the burn doesn't reduce its damage.`, `Use it when you have a status: with poison or a burn it's one of your strongest hits.`],
-    "flame-burst": [`You fire a fast rocket with a speed of 680 and a reach of 210 that explodes in a radius of 35 on impact or on reaching the point: it also hits those next to it. It doesn't burn.`, `Aim at the ground next to a dodging rival: the blast reaches it anyway.`],
-    "frenzy-plant": [`You fire a beam of roots that breaks the ground up to the chosen point, with a reach of 240 and a long 0.82 s wind-up. Then you can't do anything for 1.5 s. It doesn't touch whoever jumps.`, `Use it when the rival can't jump. If you miss, you're left exposed.`],
-    "hydro-cannon": [`After a long 0.81 s wind-up, you fire a water bullet with a speed of 950 and a reach of 250 that explodes in a radius of 40 on impact or on reaching the point. Then you can't do anything for 1.5 s. It also hits whoever jumps.`, `The blast reaches even if the rival steps aside a little. If you miss, you're left exposed.`],
-    "iron-defense": [`Raises your Defense by 2 stages (+100%) for 10 s.`, `Use it before a rival with physical moves reaches you.`],
-    "judgment": [`You gather light for 0.45 s and golden columns fall from the sky in a radius of 80; the first one falls at 0.78 s. It hits each rival only once.`, `Aim where the rival will be: each column is marked before it falls.`],
-    "knock-off": [`You make a wide dark swipe with a reach of 46, with a short wind-up. It deals 50% more damage if the rival holds an item, and removes it for the rest of the battle.`, `Use it against whoever holds an item: you deal more damage and leave them without their advantage.`],
-    "luster-purge": [`You fire a beam of light with a reach of 260 with a long 0.45 s wind-up. It has a 50% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `Each hit leaves the rival more exposed to your next special move.`],
-    "magical-leaf": [`You launch a move that never misses: leaves of light catch the rival in a cone with a reach of 150 and chase it. The rival can't dodge it, but it can jump over it.`, `Use it against someone who dodges all the time, when they can't jump.`],
-    "magma-storm": [`You make a column of magma burst on the chosen point, with a reach of 220 and a radius of 36, after 0.4 s. It hits whoever steps in the area and traps them in the magma: it burns them 1 to 3 times, taking 5% of their HP per second, and slows them while it lasts. It doesn't trap whoever jumps or flies.`, `Aim where the rival will be: once trapped, it stays slow and keeps losing HP.`],
-    "meteor-mash": [`You take a stride and throw a steel punch with a reach of 58, with a short wind-up. It has a 20% chance to raise your Attack by 1 stage (+50%) for 8 s.`, `It's Steel's strong punch and it comes out fast: use it for close-range fighting.`],
-    "mist-ball": [`You throw a ball of mist with a speed of 600 and a reach of 240. It has a 50% chance to lower the rival's Special Attack by 1 stage (-33%) for 8 s.`, `Use it against someone fighting from afar: half the time it reduces their damage.`],
-    "needle-arm": [`You sweep in a fan in front of you with a spiked arm, with a reach of 46 and a short wind-up. It has a 30% chance to make the rival flinch (it stays stunned longer).`, `The fan makes it easier to land and can cut off the move the rival is charging.`],
-    "overheat": [`After a long 0.82 s wind-up, you fire a thick column of fire with a speed of 950 and a reach of 210. If it lands, it lowers your Special Attack by 2 stages (-50%) for 8 s.`, `Your strong hit to open the fight: the second one deals much less damage. Afterwards, switch Pokémon or use physical moves.`],
-    "payback": [`You throw an instant smoke hook with a reach of 42. It deals double damage if you were hit in the last 1.5 s.`, `Use it right after taking a hit: you return it doubled.`],
-    "poison-tail": [`You make an instant poison tail swipe with a reach of 34, or more depending on size. 1 in 4 is a crit (+50%). It has a 10% chance to poison.`, `It's a fast hit: use it in between your big moves.`],
-    "pounce": [`You crouch and make a low jump with a reach of 110: you land in a radius of 28 and lower the Speed of whoever you land on by 1 stage (-33%) for 4 s. While you're in the air, ground hazards can't hit you.`, `Use it to catch a rival moving away and slow it down. If it sees you crouch, it dodges it.`],
-    "psycho-boost": [`You fire a fast sphere with a speed of 780 and a reach of 250, with a long 0.45 s wind-up. If it lands, it lowers your Special Attack by 2 stages (-50%) for 8 s.`, `Your strong hit to open the fight: the second one already deals much less damage.`],
-    "psycho-cut": [`You fire a spinning psychic blade in a straight line, with a speed of 700 and a reach of 300. 1 in 4 is a crit (+50%).`, `Use it to hit from afar nonstop: it's physical, Psychic-type and fast.`],
-    "roar-of-time": [`After a long 0.84 s wind-up, you fire a time-bending wave with a reach of 270. It slows the rival it hits for 1 s. Then you can't do anything for 1.5 s.`, `The slowdown leaves the rival in range of your next hit.`],
-    "rock-wrecker": [`After a long 0.8 s wind-up, you throw a huge rock with a speed of 900 and a reach of 240 that shatters in a radius of 38 on impact or on reaching the point. It pushes the rival and stuns it for 0.5 s. Then you can't do anything for 1.5 s. It also hits whoever jumps.`, `It's a physical Rock-type move. If you miss, you're left exposed.`],
-    "seed-flare": [`After 0.3 s, a wave of light hits in a radius of 45 around you and pushes outward. It has a 40% chance to lower the rival's Special Defense by 2 stages (-50%) for 8 s. It doesn't affect whoever jumps or flies.`, `Use it when they surround you. If the rival sees the wind-up, it walks out.`],
-    "shadow-force": [`You vanish for 1.2 s and become untargetable. At 0.6 s a rift opens where you'll reappear, and you come out with a claw swipe in a radius of 44. It ignores protection barriers.`, `The rival sees the rift 0.6 s early: aim where the rival will be.`],
-    "shadow-punch": [`You launch a move that never misses: your shadow runs along the ground to the rival in a cone with a reach of 104 and the punch comes up from below. The rival can't dodge it, but it can jump over it.`, `Use it against someone who dodges all the time. It's useless against someone who flies.`],
-    "shock-wave": [`You launch a move that never misses: a discharge catches the rival in a cone with a reach of 125 and crawls along the ground until it reaches it. The rival can't dodge it, but it can jump over it.`, `Use it against someone who dodges all the time. It's useless against someone who flies.`],
-    "signal-beam": [`You fire a thin beam with a reach of 240 that flickers with pulses of light. It has a 10% chance to confuse. It doesn't touch anyone flying.`, `Use it at mid-range: it's a long Bug special move that's easy to land.`],
-    "sky-uppercut": [`You throw an upward hook with a short step. It also hits whoever is in the air (jumping or flying) and lifts whoever is on the ground for half a second.`, `Use it against whoever jumps to dodge. Up close, it gives you time for the next hit.`],
-    "spacial-rend": [`You open a thin rift in space that crosses the whole arena with a reach of 420 almost instantly, with a 0.32 s wind-up. 1 in 4 is a crit (+50%).`, `Once it comes out you can't walk away from it: the rival has to leave the line during the wind-up.`],
-    "struggle-bug": [`You release a choppy burst in a short, wide cone, with a reach of 80 and a width of 110°, that hits everyone in front and lowers their Special Attack by 1 stage (-33%) for 4 s.`, `Use it against special attackers that come close: it deals little damage, but weakens them.`],
-    "water-spout": [`You make six geysers burst on the chosen point, with a reach of 210 and a radius of 66, after 0.74 s. The more HP you have left, the more damage it deals.`, `Use it at the start of the fight, before taking damage: with low HP it loses almost all its power.`],
-    "wood-hammer": [`You rise up for 0.45 s (you can walk and aim), jump up to a reach of 90 and come down with everything in a radius of 42: it hits whoever is on the ground. You take a third of the damage dealt. While you're in the air, ground hazards can't hit you.`, `Use it to get in with a strong Grass hit: if you miss, it doesn't cost you HP; if it lands, it does.`],
-    "yawn": [`You throw a slow puff with a speed of 250. Whoever touches it falls asleep after 2 s, unless they dodge or switch Pokémon.`, `Throw it up close: it forces the rival to spend its dodge or to switch.`],
-    "wish": [`You make a wish where you stand: you stay still for 0.45 s (a hit cancels it) and after 2 s a star falls, healing the closest ally inside a radius of 30 for 50% of your max HP.`, `Stay in the circle or come back for the star: it lasts 5 s on the ground.`],
-    "leaf-storm": [`After a long wind-up of 0.62 s, you fire a strong Grass hit with a speed of 780 and a reach of 230. If it lands, it lowers your Special Attack by 2 stages (-50%) for 8 s.`, `Use it as your strong hit to open the fight: the second use deals much less damage. Afterwards, switch Pokémon or use physical moves.`],
-    "draco-meteor": [`You mark the point you aim at with a circle, with a reach of 230 and a radius of 46. After 0.45 s a meteor falls for 0.55 s and breaks on it, hitting everyone inside just once. If it lands, it lowers your Special Attack by 2 stages (-50%) for 8 s.`, `Aim where the rival will be: the circle shows where it lands. Afterwards, switch Pokémon or use physical moves.`],
-    "aqua-tail": [`You do a fan-shaped tail swipe wrapped in water that pushes the rival 60 away.`, `Use it to push away the rival that is very close to you with a water hit.`],
-    "muddy-water": [`You send out a wide wave of mud that advances with a reach of 143 and you ride it. Each hit has a 30% chance to lower the rival's accuracy by 1 stage for 10 s: its hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it to sweep everyone who crosses the wave's line and blind them with mud.`],
-    "steel-beam": [`After 0.55 s of charging you fire a steel beam with a reach of 260. When you fire it you lose half of your max HP. You can't use it with half of your HP or less.`, `Your strongest ranged hit: use it when you have more than half of your HP and can afford to lose that half.`],
-    "fissure": [`After 0.45 s standing still you open a crack with a reach of 180 that moves forward slowly and faints in one blow the first rival it touches. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%). It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
-    "guillotine": [`After 1 s of charging you close a pincer with a reach of 28 that faints in one blow the rival it catches. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%).`, `A risky bet: it rarely hits, but it faints in one blow.`],
-    "horn-drill": [`You rush in a horn charge with a reach of 110 and faint in one blow the rival you reach. Right before attacking your accuracy drops by the maximum (4 stages) for 10 s: your hits, this one included, miss 3 in 4 (75%). It does not affect those who fly.`, `A risky bet: it rarely hits, but it faints in one blow.`],
-    "sheer-cold": [`You mark a circle with a radius of 50 and a reach of 220 that lasts 8 s: whoever stays inside slows down and, after 3.6 s, freezes. If it is still frozen 1.5 s later, it faints. Ice types are immune.`, `Use it to punish the rival that stays still in the circle.`],
-    "destiny-bond": [`You put a mark on yourself for 10 s. If a rival faints you with a hit while it lasts, that rival faints too.`, `Use it when you are about to fall, to take the rival with you.`],
-    "memento": [`After a 0.5 s charge you faint and every rival on the field loses 2 stages (-50%) of Attack and Special Attack for 10 s.`, `Use it as a last resort, with low HP, to leave the rivals weakened.`],
-    "healing-wish": [`You stand still for 0.5 s (if you get hit, it's cancelled) and faint, leaving a zone with a radius of 36 that lasts 30 s. The first ally that steps in recovers all its HP and is cured of its statuses.`, `Use it when you are about to fall, to heal the teammate that steps in.`],
-    "final-gambit": [`You explode in a radius of 115 around you: it hits everyone, flying ones too, with damage equal to the HP you have left. Afterwards you are left fainted.`, `The more HP you have, the harder it hits: use it with high HP.`],
-    "mind-reader": [`You recover your accuracy and, for 10 s, your special moves do not miss because of lowered accuracy.`, `Use it before a strong special move you do not want to miss.`],
-    "lock-on": [`You recover your accuracy and, for 10 s, your physical moves do not miss because of lowered accuracy.`, `Use it before a strong physical move you do not want to miss.`],
-    "fire-punch": [`You throw a fiery punch: you step forward a little and strike with a reach of 58. It has a 10% chance to burn.`, `Use it up close: it can burn the rival.`],
-    "thunder-punch": [`You throw an electric punch: you step forward a little and strike with a reach of 58. It has a 10% chance to paralyze.`, `Use it up close: it can paralyze the rival.`],
-    "ice-punch": [`You throw an icy punch: you step forward a little and strike with a reach of 58. It has a 10% chance to freeze.`, `Use it up close: it can freeze the rival.`],
-    "poison-jab": [`You throw a poison thrust: you step forward a little and strike with a reach of 58. It has a 30% chance to poison.`, `Use it up close: if it poisons the rival, the damage continues after the impact.`],
-    "x-scissor": [`You step forward a little and make a wide X-shaped slash.`, `Use it when the rival moves sideways: the X shape makes it easier to land.`],
-    tackle: [`You rush with your whole body and move forward 40. It has 2 charges: you can use it twice in a row and then once every 3.5 s.`, `The level 5 hit: spend the second charge when the rival gets very close to you.`],
-    scratch: [`You make three claw swipes in a row in a short fan, each doing a third of the damage, with almost no wind-up.`, `Use it up close: the fan makes it easier to land.`],
-    "fury-swipes": [`You deal 2 to 5 claw swipes in a row in 1 s. Most often 2 or 3 land.`, `Use it against those who can't get away: with luck, you land five.`],
-    "vine-whip": [`You throw a vine that reaches up to 120 without you moving and drags the rival 34 toward you.`, `Use it to bring a rival that stays far away into your hit range. Repeated pulls get shorter.`],
-    bite: [`You bite the nearest rival, with a short wind-up. It has a 30% chance to stun it.`, `Use it up close and head-on: it's the early hit of those that bite or have fangs.`],
-    "double-kick": [`You do two kicks in a row in a narrow fan, with almost no wind-up.`, `Use it up close: it's the low-level Fighting move and works best against Normal and Rock.`],
-    "karate-chop": [`You strike with the edge of your hand in a short thrust. 1 in 4 is a crit (+50%). It has 2 charges.`, `Use it up close. If you raised your crit chance before, the crit is almost certain.`],
-    "low-kick": [`You sweep along the ground in a wide fan. It has a 30% chance to stun. It doesn't hit anyone who is flying or jumping.`, `Use it against the rival approaching you from the side: it makes it easier to land.`],
-    astonish: [`You throw a smoke scare onto the rival, with almost no wind-up. It has a 30% chance to stun. It has 2 charges.`, `It's an early, short, quick hit: use it to interrupt what the rival is preparing.`],
-    pursuit: [`You move forward and strike with a reach of 22. It deals double damage to a rival that turns its back on you.`, `Use it against a rival that flees: if it turns around to leave, it hurts it double.`],
-    "bug-bite": [`You bite the nearest rival with a bug bite, with a short wind-up. If you hold no consumable, you take the rival's.`, `Use it up close as an early bug hit; it also works to take the rival's consumable away.`],
-    "metal-claw": [`You strike with steel claws, with almost no wind-up. It has a 10% chance to raise your Attack by 1 stage (+50%) for 4 s.`, `Use it up close as a Steel hit. Sometimes it raises your Attack.`],
-    pound: [`You make a short palm strike, with almost no wind-up. It has 2 charges.`, `It's a basic close-range hit: use it up close to keep stacking damage.`],
-    stomp: [`You make a short jump, land with your foot and the wave runs along the ground. It has a 30% chance to stun.`, `Use it to cut off what the rival very close to you is preparing.`],
-    slam: [`You deal a strong hit with your tail or body, with a long 0.45 s wind-up, but if it lands it pushes the rival far.`, `Throw it when the rival is charging something or has just spent its dodge.`],
-    "horn-attack": [`You make a long, thin horn thrust forward.`, `Use it when the rival is right in front of you: the horn has good reach.`],
-    slash: [`You make a huge slash in a wide fan. 1 in 4 is a crit (+50%).`, `The fan makes it easier to land. If you raised crit chance beforehand, the crit is almost guaranteed.`],
-    "fury-attack": [`You make 2 to 5 claw swipes in a row in 1 s. Most often 2 or 3 land. It has 2 charges: you can use it twice in a row and then once every 2.2 s.`, `Use it up close: when you can keep the rival close during the burst.`],
-    "double-slap": [`You deal 2 to 5 slaps in a row in 1 s. Most often 2 or 3 land.`, `It's a burst of short hand strikes: use it up close and without interruptions.`],
-    rage: [`You deal a small, fast hit that enrages you for 8 s. Each hit you take during that time raises your Attack by 1 stage (+50%) for 4 s.`, `Use it when you're about to take a hit: the damage you take raises your strength so you can return it.`],
-    "fire-fang": [`You deliver a fire bite. It has a 10% chance to burn and a 10% chance to stun.`, `Use it up close and head-on: it's a Fire bite.`],
-    "ice-fang": [`You deliver an ice bite. It has a 10% chance to freeze and a 10% chance to stun.`, `Use it against the Dragon, Grass and Flying types that stick to you.`],
-    "thunder-fang": [`You deliver an electric bite. It has a 10% chance to paralyze and a 10% chance to stun.`, `Use it against Water and Flying types: the paralysis lets you reach them.`],
-    "zen-headbutt": [`You deliver a headbutt with a psychic energy helm. It has a 20% chance to stun.`, `It's a close-range psychic hit: use it up close.`],
-    assurance: [`You move far forward and strike: it deals double damage to a rival that took damage less than 1.5 s ago.`, `It's a finisher: use it right after another hit from you or your partner.`],
-    "brick-break": [`You strike with the edge of an energy-charged hand. It stuns the rival for 0.34 s and, if it lands, breaks its defensive screens.`, `Use it against someone hiding behind defensive screens.`],
-    crabhammer: [`You strike with a giant claw, with a short 0.2 s wind-up. 1 in 4 deals 50% more.`, `It's a heavy Water hit: use it when you want to land it quickly.`],
-    crunch: [`You attack with smoke jaws that bite and hold the rival. It has a 20% chance to lower the rival's Defense by 1 stage (-33%) for 8 s.`, `Use it so the rival can't get away from you: it barely pushes it.`],
-    headbutt: [`You deliver a quick headbutt. It has a 30% chance to stun the rival for 0.35 s and make it flinch.`, `It's an easy-to-predict Normal hit: almost any Pokémon learns it.`],
-    lick: [`You lick the rival from bottom to top with your tongue. It has a 30% chance to paralyze.`, `It deals little damage, but the paralysis is worth more than the hit: the rival is slower for 5 s and sometimes can't act.`],
-    "sucker-punch": [`You throw a shadow punch with almost no wind-up. If the rival is attacking, it deals 50% more damage and stuns it for 0.5 s. If not, it only deals 60% of the damage.`, `Use it to interrupt the wind-up of a big rival move.`],
-    "mach-punch": [`You throw a very fast punch, with a 0.08 s wind-up and a 0.1 s advance.`, `Use it to finish or interrupt. It's a short rush.`],
-    "close-combat": [`You throw a flurry of 3 punches up close. When it ends, your Defense and Special Defense drop by 1 stage (-33%) for 8 s.`, `Your big hit when you're already very close; don't throw it from afar.`],
-    superpower: [`You throw two punches that send the rival 110 away, and you are out of action for 0.8 s. If it lands, it lowers your Attack and Defense by 1 stage (-33%) for 8 s. It ignores protection barriers.`, `Use it to push someone away or throw them into a wall. If they hit you during the wind-up, it's canceled.`],
-    "power-whip": [`With a vine, you sweep a 153° fan with a radius of 98, with a long 0.45 s wind-up. It stuns the rival for 0.38 s.`, `Use it when the rival is in front of you but not exactly in line.`],
-    "iron-tail": [`You throw a tail swipe in a fan that pushes the rival 60 away. It has a 30% chance to lower its Defense by 1 stage (-33%) for 8 s.`, `Use it to push away a rival that is very close.`],
-    "dragon-tail": [`You deal a tail swipe that flings the rival 180 away. It ignores protection barriers.`, `It deals little damage, but it gives you space: use it if you fight at range and need to push the rival away.`],
-    "raging-bull": [`You rush in a straight line with a charge with a reach of 140 and a short 0.2 s wind-up. If it hits and affects the rival, it breaks its defensive screens. Its type changes depending on the form that uses it. You take no recoil.`, `Use it against someone hiding behind defensive screens.`],
-    "double-edge": [`You rush in a straight line at full speed, with a reach of 210 and a short 0.2 s wind-up. You take a third of the damage dealt.`, `It's a long charge that only moves in a straight line. Use it when the rival has just spent its dodge.`],
-    "last-resort": [`You rush in a Normal charge with a reach of 130. You can only use it if all your other moves are on cooldown, or if it is your only one.`, `Use it when you have no other move left: it's your finisher.`],
-    "flare-blitz": [`You rush wrapped in fire in a straight line at full speed, with a reach of 170 and a short 0.2 s wind-up. You take part of the damage dealt as recoil. It has a 10% chance to burn.`, `A powerful Fire rush that also hurts you: use it when trading damage suits you.`],
-    "wild-charge": [`You rush in a fast straight line with a reach of 160. You take a quarter of the damage dealt.`, `Use it to get in fast in a straight line from 160 away, even if you hurt yourself.`],
-    "drill-peck": [`You rush in a short, fast drill charge with a reach of 120, with no recoil.`, `Use it often: you can repeat the rush without hurting yourself.`],
-    "flame-charge": [`You land a hit in a short run with a reach of 130 that leaves the ground burning and, if it hits, raises your Speed by 1 stage (+50%) for 8 s. It has 2 charges.`, `Use it to start the fight: each hit makes you faster.`],
-    "take-down": [`You rush in a straight line at full speed with a reach of 180. You take a quarter of the damage dealt.`, `Use it in a straight line: when the rival can't dodge.`],
-    rollout: [`You curl up and roll in a straight line with a reach of 150. Each hit in a row within 4 s deals double the damage of the previous one, up to 4 times. If you miss, the streak ends.`, `The first one barely hurts: chain them without missing, the third already hits hard.`],
-    "flame-wheel": [`You rush wrapped in fire, with a reach of 140. It has a 10% chance to burn.`, `Use it to get in from mid range: it's a Fire rush.`],
-    spark: [`You rush in a fast electric run with a reach of 140, with no recoil. It has a 30% chance to paralyze.`, `Use it to get in and slow the rival down: with paralysis, it can't get away from you.`],
-    megahorn: [`You rush in a short, heavy horn charge with a reach of 110 that pushes the rival a distance of 76 and stuns it for 0.3 s.`, `Use it to get in and leave the rival still for a moment to keep attacking.`],
-    "brave-bird": [`You dive with a reach of 190: ground hazards pass under you and you take a third of the damage dealt as recoil.`, `Use it to get in over dangerous zones on the ground.`],
-    outrage: [`You rush with a reach of 180 and land 3 hits in a row on the first one you touch. When it ends, you are confused for 1 s.`, `It deals huge damage if it lands. The cost is the second of confusion afterwards.`],
-    "play-rough": [`You rush with a reach of 90 and, on arrival, land three hits in a row. It has a 10% chance to lower the rival's Attack by 1 stage (-33%) for 8 s.`, `It's a short Fairy-type rush: use it up close, it deals good damage.`],
-    "liquidation": [`You rush with a water charge with a reach of 140 and a 0.4 s wind-up. It has a 20% chance to lower the rival's Defense by 1 stage (-33%) for 8 s.`, `Use it before your strong hit to try to weaken the rival's Defense.`],
-  "wave-crash": [`You rush with a water charge with a reach of 170 and a short 0.2 s wind-up. You take one third of the damage dealt as recoil.`, `Use it when trading damage suits you: it hits hard, but it also hurts you.`],
-  "aqua-jet": [`You launch yourself like a torpedo with a reach of 140, with almost no wind-up. It has 2 charges.`, `Use it when you need a fast hit: it deals little damage, but it connects.`],
-    "body-slam": [`You make a short jump with a reach of 80 and land on the rival with your body. It has a 30% chance to paralyze.`, `Use it to get in close: the paralysis is what matters most.`],
-    "extreme-speed": [`You rush in an extremely fast charge with a reach of 200 in 0.1 s: you vanish and reappear at close range.`, `Use it when you need to reach the rival: it barely has time to react.`],
-    "aerial-ace": [`You launch a move that never misses: it catches the rival in a cone and chases it. The rival can't dodge it, but it can jump over it.`, `Use it against someone who dodges with rushes all the time.`],
-    "supercell-slam": [`You jump to a point with a reach of 170 and come down with a crush in a radius of 46. If you don't land on anyone, you hurt yourself.`, `Since it hits an area, aim at the ground where the rival will be, not where it is.`],
-    bounce: [`You make a high jump to a point with a reach of 150 and spend 0.7 s in the air. It has a 30% chance to paralyze.`, `Use it to get in through the air: while you rise, ground hazards can't hit you.`],
-    "high-jump-kick": [`You make a jump with a reach of 190 and a knee strike in a radius of 34. If it hits nobody, you lose a quarter of your HP.`, `Use it only if you are sure to land it: it is very strong, but missing hurts.`],
-    "phantom-force": [`You sink into your shadow for 0.6 s and become untargetable. Then you reappear behind the point with a claw strike. It ignores protection barriers.`, `Use it to get in and escape at once, but the rival sees the shadow travel.`],
-    surf: [`You send out a wide wave that travels with a reach of 190 and you ride it until halfway along its path.`, `Use it to move forward while you sweep everyone who crosses its line.`],
-    "quick-attack": [`You make an almost instant thrust with a reach of 120. If it doesn't touch anyone, you still arrive at the end. It has 2 charges.`, `It's both the fast hit and the emergency exit. It doesn't block the other rushes.`],
-    "u-turn": [`You hit and, without stopping, move back 100.`, `Hit and get away in one move: ideal if you don't want to stay close to the rival.`],
-    "flip-turn": [`You hit and, without stopping, move back 100.`, `Hit and get away in one move: ideal if you don't want to stay close to the rival.`],
-    dig: [`You dig into the ground and become untargetable (except by quakes). You move hidden and emerge hitting around you in a small radius of about 33.`, `Use it to escape and attack at once, but the rival sees where you're going.`],
-    dive: [`You dive into the water and become untargetable (except by quakes). You move hidden and emerge hitting around you in a small radius of about 33.`, `Use it to escape and attack at once, but the rival sees where you're going.`],
-    fly: [`You rise and ground hazards can't hit you; then you move and come down hitting around you in a small radius of 42.`, `You leave the ground upward: projectiles can still hit you.`],
-    teleport: [`You vanish for 0.12 s and appear at the aimed point up to a reach of 320. It deals no damage.`, `Use it to get out if you fight at range and a close-range rival reached you.`],
-    agility: [`Raises your Speed by 2 stages (+100%) for 10 s.`, `Use it to flee or chase: it raises your Speed stat.`],
-    peck: [`You lunge forward 62 and peck the rival with a reach of 22, with almost no wind-up. It has 2 charges.`, `Use it to get in, hit and get in again quickly.`],
-    "wing-attack": [`You advance with wings spread and hit a wide area, with a short wind-up.`, `You enter and hit in the same move. The fan makes it easier to land.`],
-    flamethrower: [`You fire a jet of fire with a reach of 190 that you can keep redirecting during the 0.75 s it lasts. It spreads at the tip. It has a 10% chance to burn.`, `You can redirect it while it is being fired: useful against rivals that move sideways. It leaves you still while you spew fire.`],
-    "ice-beam": [`You fire a long, narrow beam with a reach of 250, with a long wind-up of 0.45 s. It has a 10% chance to freeze.`, `Use it against a still rival or one coming straight at you.`],
-    scald: [`You fire a boiling jet with a reach of 230. It has a 30% chance to burn.`, `Burn lowers the rival's physical damage: use it against close-range rivals.`],
-    "flash-cannon": [`You fire a beam of light with a reach of 260. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `Use it to attack from a distance with a long-range steel beam.`],
-    psybeam: [`You fire a short psychic beam with a reach of 240. It has a 10% chance to confuse for 3 s with reversed controls.`, `Use it for the confusion: it's what annoys the rival most.`],
-    "bubble-beam": [`You fire a slow stream of bubbles in a line with a reach of 220. It has a 10% chance to lower the rival's Speed by 1 stage (-33%) for 8 s.`, `Use it against the rival coming straight at you: it's a medium-power water jet.`],
-    "aurora-beam": [`You fire a fast, narrow beam of cold light with a reach of 240. It has a 10% chance to lower the rival's Attack by 1 stage (-33%) for 8 s.`, `Use it early against those who hit hard up close: it can lower their Attack.`],
-    "power-gem": [`You fire a narrow, long beam of light, shaped like a gem, with a reach of 245.`, `Use it from afar against a still rival or one advancing straight at you: it's a strong Rock special move.`],
-    "charge-beam": [`You fire a thin, fast beam with a reach of 230. It has a 70% chance to raise your Special Attack by 1 stage (+50%) for 4 s.`, `Fire it early: each one that enters leaves the next ones stronger.`],
-    extrasensory: [`You create at a distance a circle that closes, with a reach of 220. Whoever is inside shakes in place and takes the hit, without being thrown. It has a 10% chance to stun.`, `Aim where the rival will be when the circle closes.`],
-    "dragon-breath": [`You release a short, wide, slow breath with a reach of 150. It has a 30% chance to paralyze.`, `Use it at medium range against the rival coming for you: the paralysis slows it down.`],
-    "silver-wind": [`You fire a straight silver gust with a reach of 220. It has a 10% chance to raise all five of your stats by 1 stage (+50%) for 4 s.`, `Use it from a distance. If the stat boost lands, the fight tips in your favor.`],
-    "disarming-voice": [`You attack with a sound cone of 90° and a radius of 118 in front of you. It pushes whoever it hits back a distance of 28.`, `Use it as a close-range Fairy move: it hits everyone in front of you.`],
-    "alluring-voice": [`You attack with a sound cone with a radius of 118 in front of you. If the rival has any raised stat, it confuses it.`, `Use it against the rival that powered up: you deal Fairy damage and confuse it.`],
-    "scale-shot": [`You throw 2 to 5 scales in a row with a reach of 200. If you land a hit, it raises your Speed by 1 stage (+50%) and lowers your Defense by 1 stage (-33%) for 8 s. It has 2 charges.`, `The closer you are, the more scales land.`],
-    "gyro-ball": [`You hit everyone within a radius of 50 around you. The power is 25 times the rival's Speed divided by yours, plus 1, from 1 to 150.`, `Use it when you are slower than the rival: the bigger the difference, the more damage it does.`],
-    "smart-strike": [`You rush in a horn charge with a reach of 100 that doesn't miss due to accuracy.`, `Use it at mid range: protection barriers and the rival's dodge still work.`],
-    "shadow-claw": [`You take a short stride and make three Ghost claw swipes with a reach of 46 and a 122° spread, with a short wind-up. 1 in 4 is a crit (+50%).`, `It's Ghost's everyday physical hit: use it up close. If you raised the crit chance before, the crit is almost certain.`],
-    "night-slash": [`You take a short stride and hit in a 122° arc with a reach of 46, after a short wind-up. 1 in 4 hits is a critical hit (+50% damage).`, `Use it up close. If you raised the crit chance before, the crit is almost certain.`],
-    "dragon-pulse": [`You fire a straight beam with a reach of 240. It pushes the rival back a distance of 42.`, `Use it when you don't trust your fine aim: it's a straight, reliable beam.`],
-    "solar-beam": [`You charge for 1 s and then fire a beam with a reach of 280 that stays active for 0.7 s. The charge can be interrupted.`, `Use it only when the rival is asleep or far away: if they hit you while you charge, it's canceled.`],
-    "hyper-beam": [`You fire a very powerful beam. Then you can't do anything for 1.5 s.`, `Use it to finish. Never if the rival is about to attack you up close.`],
-    "giga-impact": [`You rush in a very strong Normal charge with a reach of 150. Then you can't do anything for 1.5 s.`, `Use it to finish. Never if the rival is about to attack you up close.`],
-    "triple-dive": [`You make three jumps in a row on the spot: each landing hits with Water around you in a radius of 56.`, `Use it with the rival right next to you: if it backs off, it is out of reach.`],
-    "shadow-ball": [`You throw a fast ball with a speed of 760 and a reach of 300. It has a 20% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `Use it at medium and long range: it's a long, repeatable, reliable projectile.`],
-    "ice-shard": [`You fire three near-instant shards with a speed of 900.`, `Use it to finish or interrupt from afar: it deals little damage, but it's safe.`],
-    "razor-leaf": [`You throw six leaves in a closed fan toward where you aim.`, `Use it well aimed: that way it's a safe shot that lands in full all the way to the end.`],
-    "water-gun": [`You fire a short, straight jet with a speed of 640. It has 3 charges: you can use it three times in a row and then once every 6 s.`, `It's the level 5 shot: don't use all the charges at once, keep one to finish.`],
-    ember: [`You fire a straight ember with a speed of 560. It has a 10% chance to burn. It has 2 charges.`, `Use it to burn the rival: the burn lowers its physical damage.`],
-    "thunder-shock": [`You fire a very fast spark with a speed of 1000 and a reach of 220. It has a 10% chance to paralyze. It has 2 charges.`, `Up close it's almost impossible to dodge: it's a good early Electric projectile.`],
-    bubble: [`You fire a slow bubble with a speed of 300. It lowers the Speed of the rival it touches by 1 stage (-33%) for 4 s.`, `Since it's slow, aim where the rival is going: the slowdown helps you catch it.`],
-    confusion: [`You fire a straight psychic orb with a speed of 700. It has a 10% chance to confuse. It has 2 charges.`, `Use it to attack from afar with a psychic projectile.`],
-    swift: [`You fire a fast star cluster with a speed of 950 and a reach of 220, with almost no wind-up. It has 2 charges.`, `Use it when you need to land a hit: it's a shot that almost never misses.`],
-    "mud-slap": [`You throw a fast mud blob. It lowers the accuracy of the rival it hits by 1 stage for 10 s: its hits miss 1 in 4 (25%). It stacks up to 4 stages. It has 2 charges.`, `It's not about the damage: it's to make the rival miss its strong hit.`],
-    smog: [`You release a wide, slow gas cloud, with a speed of 340. It has a 40% chance to poison.`, `It can be dodged by walking: use it up close or against the rival who is charging.`],
-    twister: [`You throw a twister that travels in a straight line. It deals double damage to anyone in the air and has a 20% chance to stun.`, `Use it against those that jump or fly to dodge.`],
-    "water-pulse": [`You fire a straight water pulse with a speed of 620. It has a 20% chance to confuse.`, `Use it as a medium-range Water projectile: it can make the rival dizzy.`],
-    "fire-spin": [`You throw a slow fireball with a speed of 480 that, on touching the rival, traps it in a fire spiral: it burns it 1 to 3 times and slows it while it lasts.`, `Throw it up close: if it lands, the rival is slow and losing HP.`],
-    "night-shade": [`The shadow rises from your Pokémon and falls on the aimed point, with a short wind-up and a reach of 240. The damage equals your level.`, `It deals the same damage to everyone: useful if your Special Attack is low.`],
-    sludge: [`You fire a straight glob of poison with a speed of 520. It has a 30% chance to poison.`, `Use it as a ranged Poison projectile to poison the rival as it approaches.`],
-    "ancient-power": [`You throw a runed rock that travels straight. It has a 10% chance to raise all five of your stats by 1 stage (+50%) for 4 s.`, `Use it as a shot with a prize: if the boost lands, the fight turns around.`],
-    "dragon-rage": [`You throw a blue fireball that always deals 40, regardless of Attack or Defense. A Fairy-type Pokémon doesn't take it.`, `Early on it deals a lot of damage: at a low level, 40 is half the HP.`],
-    "vacuum-wave": [`You throw an air punch that comes out with no wind-up and flies fast, with a speed of 900 and a short reach.`, `Use it to cut off the rival's charge or to finish: it has no wind-up.`],
-    hex: [`You send out a narrow ghost wave that sweeps in a straight line in front of you and deals double damage to whoever has a negative status.`, `Inflict a negative status on the rival and then use this to take advantage of it.`],
-    "mud-shot": [`You throw a straight mud ball. It always lowers the Speed of the rival it touches by 1 stage (-33%) for 8 s. It has 2 charges.`, `Use it if the rival is running away, or to get away from whoever chases you.`],
-    incinerate: [`You throw a wide fire burst: it's very easy to land. If the rival holds a consumable, it burns and is lost.`, `Use it as a safe Fire shot: it also takes away the rival's consumable so it can't save itself with it.`],
-    "mystical-fire": [`You fire a straight magic flame that always lowers the Special Attack of the rival it hits by 1 stage (-33%) for 4 s.`, `Use it against rivals at a distance: each flame that lands takes away some of the rival's damage.`],
-    "poison-sting": [`You fire an extremely fast sting. It has a 30% chance to poison.`, `It's not about the damage: it's for poisoning.`],
-    "air-slash": [`You fire five blades in a fan. It has a 30% chance to stun for 0.35 s.`, `Up close it lands fully. From afar, a third. The fan makes it easier to land.`],
-    "tri-attack": [`You fire three orbs that close in. It has a 20% chance to burn, paralyze or freeze at random.`, `Use it for the surprise effect, but from afar you need to aim finely.`],
-    "energy-ball": [`You throw a green ball with a speed of 620 that bursts in a radius of 30. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `A Grass projectile with no charge-up: use it to attack from range.`],
-    psyshock: [`You throw three psychic shards that deal damage based on the rival's physical Defense.`, `Use it against rivals with high Special Defense: it calculates the damage with Defense.`],
-    moonblast: [`You throw an orb with a speed of 640 that bursts in a radius of 34. It has a 30% chance to lower the rival's Special Attack by 1 stage (-33%) for 8 s.`, `Use it against rivals at range: it lowers the rival's damage. The burst still hits it even if it dodges the orb.`],
-    "focus-blast": [`You throw a big, slow ball with a speed of 520 that explodes in a radius of 55 and has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `Only against rivals that are still, asleep or recovering: it can be dodged by walking.`],
-    "aura-sphere": [`You throw a fast ball that slightly corrects its path toward the rival. Walking doesn't dodge it, but a well-timed charge does.`, `Use it as a reliable Fighting special move for attacking from a distance.`],
-    "mega-drain": [`You lock onto the rival for 0.3 s, deal damage, and heal for half.`, `Use it to sustain yourself fighting from afar. It breaks if the rival leaves the reach or hits you with a rush.`],
-    absorb: [`You mark a point up to a reach of 150, with a radius of 18: it deals damage and heals you for half.`, `It's early sustain from range: use it to recover HP as you go.`],
-    "giga-drain": [`You mark a point up to a reach of 180, with a radius of 26: it deals damage and heals you for half.`, `It's strong Grass sustain: it deals damage and keeps you standing.`],
-    gust: [`You throw a small, slow tornado. It leaves the first one it touches in the air for 1 s, unable to act.`, `It's not for the damage: it serves to cut off an approach or open the window for a big hit.`],
-    hurricane: [`You throw a large, slow whirlwind: it lifts the rival. It has a 30% chance to confuse.`, `It's a strong wind move: it has a wind-up, but it deals real damage.`],
-    "rock-throw": [`You throw a rock in an arc that lands on the aimed point with a reach of 190 and a radius of 24.`, `It's a lob shot: it goes over whatever is in the way.`],
-    "sludge-bomb": [`You throw sludge in a high arc that lands in a radius of 44. It has a 30% chance to poison. It leaves a puddle that poisons whoever steps in it.`, `Aim where the rival will be or where it has to go.`],
-    "fire-blast": [`You fire a fire symbol (大) that travels forward with a reach of 240 and a speed of 560. It has a 10% chance to burn.`, `Use it against a rival that can't move: asleep, lifted or charging a move.`],
-    thunderbolt: [`You cast a lightning bolt on the chosen point, with a reach of 230 and a radius of 37. It hits at 0.4 s and has a 10% chance to paralyze.`, `Use it to punish quickly at range: there's barely time to leave the area.`],
-    thunder: [`You summon a storm cloud that strikes in a radius of 85 at 0.86 s. It has a 30% chance to paralyze.`, `It has a long wind-up: use it against rivals that can't move.`],
-    "rock-slide": [`You make rocks fall in an area with a radius of 60. The first one falls at 0.55 s. It has a 30% chance to stun for 0.75 s. It also hits whoever flies.`, `Use it against flyers and to cut off whoever is crossing.`],
-    "rock-tomb": [`You drive pillars into the ground with a radius of 52 that lower the rival's Speed by 1 stage (-33%) for 8 s. It has 2 charges.`, `Use it to cut off whoever is entering or trying to escape.`],
-    "earth-power": [`You cause an eruption in a radius of 45 at 0.45 s. It comes out of the ground: it doesn't hit whoever jumps or flies. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `Use it as a ranged ground eruption: it has a 10% chance to lower the rival's Special Defense.`],
-    waterfall: [`You create a water column on a point up to a reach of 240, with a radius of 31.`, `It's an aimed water area: it goes over everything.`],
-    psychic: [`You create a circle on the ground with a radius of 30. At 0.45 s it catches the rival inside, lifts it for 1 s and throws it far away. It ignores protection barriers. If you take damage, you release it. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `While you have the rival caught, it can't escape: it's your main control. You stay still while it lasts.`],
-    electroweb: [`You throw a web in an arc that lands in a radius of 44 and lowers the rival's Speed by 1 stage (-33%) for 8 s. Ground-type Pokémon ignore it. It has 2 charges.`, `Use it to slow whoever is coming and buy time.`],
-    earthquake: [`It hits everyone on the ground in a radius of 110 around you. It deals double damage to whoever is underground and doesn't affect whoever flies.`, `Use it when they surround you or the rival is very close. It can be jumped.`],
-    bulldoze: [`You cause a short quake with a radius of 70 that also lowers the rival's Speed by 1 stage (-33%) for 8 s. It has 2 charges.`, `Use it if the rival is coming at you or trying to escape.`],
-    discharge: [`You unleash a discharge in a radius of 80 around you. It has a 30% chance to paralyze. It also hits whoever flies.`, `Use it when a close-range rival attacks you up close: you deal damage and can paralyze it without aiming.`],
-    "dark-pulse": [`You attack with smoke rings around you with a radius of 84, a short 0.2 s wind-up and a 20% chance to stun.`, `Use it to push several rivals away without having to aim.`],
-    "dazzling-gleam": [`You attack with a 144° fan of light with a radius of 170 toward where you aim.`, `It can hardly be dodged sideways, you have to aim.`],
-    "bug-buzz": [`You attack with a 90° sound cone with a radius of 118. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `It's a narrow cone: aim well in front of you.`],
-    "heat-wave": [`You unleash a heat wave in a 120° fan with a radius of 130 that pushes rivals. It has a 10% chance to burn.`, `It's a wide, short fire area: aim at the group.`],
-    "icy-wind": [`You blow a 69° cone with a radius of 125 that pushes the rival back a distance of 22 and lowers its Speed by 1 stage (-33%) for 8 s. It has 2 charges.`, `Use it to slow the rival who comes in and get away.`],
-    acid: [`You spray drops in a short cone with a reach of 120. It has a 10% chance to lower the rival's Special Defense by 1 stage (-33%) for 8 s.`, `It deals little damage, but it's area-based and hits several.`],
-    "stone-edge": [`You make pillars sprout in a line with a reach of up to 150. It deals 50% more damage if you hit the rival from behind. It can be jumped.`, `Use it against whoever flees: attack from behind to deal more damage.`],
-    blizzard: [`You create a storm column that crosses the whole arena along the aimed line. It has a 10% chance to freeze.`, `It can be dodged during the wind-up (0.45 s), not after: use it when the rival can't leave the zone.`],
-    "thunder-wave": [`You throw a wave along the ground that paralyzes the first one it touches (Electric and Ground immune).`, `Use it before going in or if the rival tries to escape: it doesn't touch whoever jumps.`],
-    toxic: [`You throw a slow cloud that badly poisons: the damage grows every second and reaches about 44% in 6 s.`, `Use it against tough rivals that can take a lot. It can be dodged by walking.`],
-    "will-o-wisp": [`You throw three slow flames that burn. The burned rival deals half physical damage.`, `Use it against close-range rivals: it's slow, aim where they're going.`],
-    taunt: [`You fire a quick pulse: the rival it hits can't use status moves for 8 s.`, `Use it against whoever heals, protects themselves or has raised their stats.`],
-    "sleep-powder": [`You throw a cloud on a point that puts the rival to sleep for 2.5 s. The rival wakes up with the first hit. The Grass type is immune.`, `Put the rival to sleep to open a window for your strongest hit.`],
-    "stun-spore": [`You throw a cloud on a point that paralyzes the rival for 3 s. The Grass and Electric types are immune.`, `Use it to keep still a rival that can't be put to sleep.`],
-    "poison-powder": [`You throw a cloud on a point that poisons the rival. The Grass, Poison and Steel types are immune.`, `Use it to deal damage little by little to a rival that stays in the zone.`],
-    hypnosis: [`You throw slow waves with a speed of 240 that put to sleep the first one they touch; nobody is immune.`, `It can be dodged by walking: use it up close or when the rival is busy.`],
-    "scary-face": [`You make a terrifying face in a short cone with a reach of 90 that lowers the rival's Speed by 2 stages (-50%) for 10 s.`, `It's a strong brake: use it if the rival tries to escape or if you want to get away.`],
-    "string-shot": [`You throw a short silk jet that lowers the rival's Speed by 2 stages (-50%) for 10 s. The silk stays on the ground for 1 s.`, `Use it to slow the rival and leave a sticky zone in the way.`],
-    roar: [`You roar in a 108° cone with a radius of 112 that pushes everyone 160 away, without dealing damage.`, `Use it to push two or three rivals away. It can be jumped.`],
-    whirlwind: [`You blow a 108° cone with a radius of 90 that pushes everyone 160 away, without dealing damage.`, `Use it to push two or three rivals away. It can be jumped.`],
-    haze: [`You create fog on a point that erases all the stat increases and decreases of whoever steps in it, including you.`, `Use it against whoever has raised their stats a lot.`],
-    "circle-throw": [`You grab the rival at short range, throw it and push it 180 away. It ignores protection barriers and breaks counterattacks.`, `Use it when the rival expects a hit or is protecting.`],
-    growl: [`You growl in a short cone with a reach of 100 and lower the rival's Attack by 1 stage (-33%) for 10 s.`, `Use it before the rival comes in at close range: that way it hits less.`],
-    "tail-whip": [`You wag your tail in a short cone with a reach of 100 and lower the rival's Defense by 1 stage (-33%) for 10 s.`, `Use it before your strong hit so it lands more easily.`],
-    leer: [`You cast a glare in a cone with a reach of 110 and lower the rival's Defense by 1 stage (-33%) for 10 s.`, `Use it before your strong hit so it lands more easily.`],
-    bind: [`You wrap the rival in a 4 s root that keeps it from walking, dodging and switching Pokémon, though it can still attack. If you use it several times in a row, each root lasts 1 s less (at least 1 s).`, `Use it so the rival can't escape the hit that's coming.`],
-    screech: [`You screech in a cone and lower the rival's Defense by 2 stages (-50%) for 10 s.`, `Use it just before your strong hit: the rival takes much more damage.`],
-    charm: [`You cast a charm in a short cone that lowers the rival's Attack by 2 stages (-50%) for 10 s.`, `Use it when the close-range rival is already coming at you: that way it hits quite a lot less.`],
-    "sand-attack": [`You throw a cone-shaped dirt fan that lowers the rival's accuracy by 1 stage for 10 s: its hits miss 1 in 4 (25%). It stacks up to 4 stages.`, `Use it so the strong hit the rival is about to throw at you misses.`],
-    supersonic: [`You throw slow sound waves with a reach of 200 that confuse the first one they touch.`, `The rival can dodge it by walking: throw it up close.`],
-    "confuse-ray": [`You fire a fast orb that confuses the first one it touches. Nobody is immune.`, `Use it to confuse reliably, from afar and whenever you want.`],
-    disable: [`You fire a quick pulse that disables for 10 s the last move the rival used. If the rival hasn't used anything yet, it does nothing.`, `Use it after the rival has used its best hit: that way it can't repeat it.`],
-    "poison-gas": [`You throw a slow, wide cloud that poisons the first one it touches. Poison and Steel immune.`, `It deals damage little by little: aim where the rival is going.`],
-    protect: [`For 0.5 s you block all hits. If you block a hit, you recover 1 s of cooldown. Grabs go through the block.`, `You have to time it: use it against the big hit you see coming, not preemptively.`],
-    counter: [`You take a 0.6 s stance with armor: the first physical hit you take makes you return double that damage in a cone. If nobody hits you, you are left exposed.`, `Use it against close-range rivals that are already very close. A grab breaks the stance.`],
-    "mirror-coat": [`You take a 0.6 s stance with armor: the first special hit you take makes you return double that damage in a long cone. If nobody hits you, you are left exposed.`, `Use it against special beams and projectiles.`],
-    substitute: [`You pay 10% of your HP and leave an identical decoy in your place that takes the hits for 8 s. On leaving, you are invisible to the rival for 4 s. The invisibility is cut if you attack or get hit, but not if you only move.`, `Use it to vanish: the rival hits the dummy while you reposition or attack from behind.`],
-    reflect: [`You create a fixed barrier on the floor: inside it you take half physical damage for 8 s. Some of the rival's hits can break it.`, `Use it as a base: fight from inside the barrier and step out only to punish the rival.`],
-    "light-screen": [`You create a fixed barrier on the floor: inside it you take half special damage for 8 s. Some of the rival's hits can break it.`, `Use it as a base: fight from inside the barrier and step out only to punish the rival.`],
-    roost: [`You heal 50% of your HP while you stay exposed for 0.9 s. While resting you lose the Flying type (Ground hits you and you can fall into the void if the arena has one).`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    recover: [`You heal 50% of your HP while you stay exposed for 0.9 s.`, `Use it far from the rival and without pressure: you recover, but you stay exposed.`],
-    "leech-seed": [`You throw a seed that latches onto the rival: it heals you 5% of its HP per second for 4 s. Grass immune.`, `Plant it first, then fight: the healing comes by itself.`],
-    "stealth-rock": [`You plant shards in a radius of 110 for 8 s. Whoever crosses the area loses HP depending on its weakness to Rock. If it stays there, it keeps losing HP.`, `Use it to close off part of the arena: it forces the rival through where you want.`],
-    "swords-dance": [`Raises your Attack by 2 stages (+100%) for 10 s.`, `Use it before going in, far from the rival, so your next hit hurts more.`],
-    "bulk-up": [`Raises your Attack and Defense by 1 stage (+50%) for 10 s.`, `Use it if you fight up close and take hits.`],
-    "calm-mind": [`Raises your Special Attack and Special Defense by 1 stage (+50%) for 10 s.`, `Use it if you fight from afar with special moves.`],
-    harden: [`Raises your Defense by 1 stage (+50%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
-    withdraw: [`Raises your Defense by 1 stage (+50%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
-    "defense-curl": [`Raises your Defense by 1 stage (+50%) for 10 s.`, `Use it when the rival is about to hit you up close and you can't leave.`],
-    growth: [`Raises your Attack and Special Attack by 1 stage (+50%), or by 2 stages (+100%) in sun, for 10 s.`, `Use it if you mix physical and special hits.`],
-    "focus-energy": [`Your next damaging hit is a crit (+50%) if you use it within 10 s. It doesn't raise stats.`, `Activate it before your strongest hit to go for crits.`]
   };
 
 function Oh(e) {
-  if (St() !== `en`) return e;
-  let t = Dh[e.id];
-  return t ? {
+  // What it does and when to use it: section "moveInfo" of the language files
+  let t = window.PR_IDIOMA.seccion(`moveInfo`)[e.id] ?? {};
+  return {
     ...e,
-    que: t[0],
-    cuando: t[1]
-  } : e
+    que: t.que ?? ``,
+    cuando: t.cuando ?? ``
+  }
 }
 var kh = [{
     id: `cerca`,
@@ -9925,7 +8563,7 @@ function Fh(e, t) {
 }
 
 function Ih(e, t = 2) {
-  return String(Number(e.toFixed(t))).replace(`.`, St() === `en` ? `.` : `,`)
+  return window.PR_IDIOMA.decimal(Number(e.toFixed(t)))
 }
 
 // The team screen requests it dozens of times per click with the same collection: the last one is
@@ -10033,10 +8671,10 @@ function Wh(e) {
       ...Uh(e, t),
       tipo: e.ctx.manifest.movimientos[t]?.tipo ?? `normal`,
       clase: e.ctx.manifest.movimientos[t]?.clase ?? ``,
-      nombre: nn(t, e.ctx.manifest.movimientos[t]?.nombreEs)
+      nombre: nn(t)
     }),
     CD, d = PF.movimientos(e, o, dat),
-    f = i ? nn(i, e.ctx.manifest.movimientos[i]?.nombreEs) : null;
+    f = i ? nn(i) : null;
   return em(e, {
     titulo: f ? U().cambiando(f.toUpperCase(), e.nombre(r).toUpperCase()) : U().hueco(t.mov + 1, e.nombre(r).toUpperCase()),
     regla: e.ctx.historia ? U().regla : U().tocaElQue,
@@ -10073,7 +8711,7 @@ function qh(e, t, n, r, i, a) {
       "data-foco": `cand:${t.id}`
     }, k(`span`, {
       class: `txt`
-    }, Jh(nn(t.id, o?.nombreEs), o?.clase), k(`small`, {}, `${mr(o?.tipo??`normal`)} · ${Fh(t.que,t.cuando)}`)), k(`span`, {
+    }, Jh(nn(t.id), o?.clase), k(`small`, {}, `${mr(o?.tipo??`normal`)} · ${Fh(t.que,t.cuando)}`)), k(`span`, {
       class: `nums`
     }, Yh(s.poder > 0 ? String(s.poder) : `—`, U().poder), Yh(Ih(s.aviso), U().aviso), Yh(Ih(s.espera, 1), U().espera)));
   l.addEventListener(`click`, () => {
@@ -10108,7 +8746,7 @@ var Jh = (e, t) => k(`span`, {
 
 function Xh(e, t) {
   let n = Math.min(...t.values()),
-    r = [...t].filter(([, e]) => e === n).map(([t]) => nn(t, e.ctx.manifest.movimientos[t]?.nombreEs)),
+    r = [...t].filter(([, e]) => e === n).map(([t]) => nn(t)),
     i = k(`button`, {
       class: `plegado`,
       type: `button`,
@@ -10136,7 +8774,7 @@ function Zh(e, t, n) {
     "data-forma": `/16 /16`
   }, k(`span`, {
     class: `txt`
-  }, Jh(nn(t, r?.nombreEs), r?.clase), k(`small`, {}, mr(r?.tipo ?? `normal`))), k(`span`, {
+  }, Jh(nn(t), r?.clase), k(`small`, {}, mr(r?.tipo ?? `normal`))), k(`span`, {
     class: `marca gris`,
     "data-forma": `/ /`
   }, U().desde(n)));
@@ -10224,354 +8862,13 @@ function $h(e, t, n, r, i, a) {
     class: `cmp-fila`
   }, k(`span`, {
     class: `quien ${n}`
-  }, t), k(`b`, {}, nn(r, e.ctx.manifest.movimientos[r]?.nombreEs)), o(`poder`, !0, i.poder > 0 ? String(i.poder) : `—`), o(`aviso`, !1, Ih(i.aviso)), o(`espera`, !1, Ih(i.espera, 1)), o(`cargas`, !0, String(i.cargas)))
+  }, t), k(`b`, {}, nn(r)), o(`poder`, !0, i.poder > 0 ? String(i.poder) : `—`), o(`aviso`, !1, Ih(i.aviso)), o(`espera`, !1, Ih(i.espera, 1)), o(`cargas`, !0, String(i.cargas)))
 }
-var W = y({
-    tusRecursos: `Tus recursos`,
-    objetos: `Objetos`,
-    cabecera: `INSTANTÁNEOS`,
-    cuantosCaramelos: `Cuántos caramelos`,
-    cuantosBoletos: `Cuántos boletos`,
-    aQuienBrillar: `A quién volver shiny`,
-    nombres: {
-      boleto: `Boleto de safari`,
-      caramelo: `Caramelo raro`,
-      polvo: `Polvo Iris`
-    },
-    queSeCompra: {
-      boleto: `un boleto de safari`,
-      boletos: e => `${e} boletos de safari`,
-      polvo: `el Polvo Iris`,
-      caramelo: e => e === 1 ? `un caramelo raro` : `${e} caramelos raros`
-    },
-    carta: {
-      liga: `LIGA POKÉMON`,
-      desde: e => `DESDE ${e}`,
-      bloqueada: (e, t) => `${e}: desde la ${t}`
-    },
-    secciones: {
-      baya: {
-        titulo: `BAYAS`,
-        nota: `Una por Pokémon. Se activa sola en el combate y se consume.`
-      },
-      consumible: {
-        titulo: `CONSUMIBLES`,
-        nota: `Hierbas, semillas y gemas: una por Pokémon. Se activan solas en combate y se consumen.`
-      },
-      cristal: {
-        titulo: `ÚNICOS`,
-        nota: `Cristales Z y seguros. Uno por Pokémon: se activan una vez por combate.`
-      },
-      equipable: {
-        titulo: `EQUIPABLES`,
-        nota: `Uno por Pokémon. No se consume: puede cambiarse en cualquier momento.`
-      },
-      evolucion: {
-        titulo: `EVOLUCIÓN`,
-        nota: `Piedras y Objetos Evolutivos: un solo uso. Evoluciona a un Pokémon del equipo.`
-      },
-      pocion: {
-        titulo: `POCIÓN`,
-        nota: `Se usa en el gimnasio, entre combate y combate.`
-      },
-      mega: {
-        titulo: `EXCLUSIVOS`,
-        nota: `Objetos exclusivos de cada Pokémon. Solo puede haber 1 de cada uno en el equipo.`
-      }
-    },
-    bloqueado: `Todavía no se vende: gana la medalla que lo habilita.`,
-    textoDelBoleto: () => `Una tirada en el SAFARI.`,
-    textoDelCaramelo: (e, t) => `+1 nivel a un Pokémon de tu colección, hasta el máximo de tus medallas.`,
-    textoDelPolvo: () => `Vuelve shiny a un Pokémon de tu colección: brilla para siempre, en la colección y en cada combate, con su estrella azul. Se usa al comprarlo.`,
-    ficha: {
-      cargandoPrecios: `Cargando los precios…`,
-      maximo: e => `Ya tienes el máximo (${e}).`,
-      sinOro: `No te alcanza el oro.`,
-      yaBrilla: `Ya brilla toda tu colección.`,
-      elegiA: `Elige a quién.`,
-      verbos: {
-        comprar: `COMPRAR`,
-        comprarYUsar: `COMPRAR Y USAR`,
-        vender: `VENDER`
-      },
-      precioEnBoton: (e, t, n) => `${e} · ${t} ${n}`,
-      equiparAhora: `EQUIPAR AHORA`,
-      evolucionarEnEquipo: `EVOLUCIONAR EN EQUIPO`,
-      equipoNoAbre: `EQUIPO no pudo abrirse. Inténtalo de nuevo desde el inicio.`,
-      nada: `Todavía no compraste nada.`,
-      seVendeDesde: e => `Se vende desde la ${e}.`,
-      etiquetas: {
-        quien: `¿A QUIÉN?`,
-        inventario: `TU INVENTARIO`,
-        paraSiempre: `PARA SIEMPRE`,
-        todoBrilla: `Toda tu colección ya brilla.`
-      },
-      tenes: {
-        objeto: e => e > 0 ? `Tienes ${e}.` : `No tienes ninguno.`,
-        shiny: e => e > 0 ? `Tienes ${e} shiny.` : `Todavía no tienes ningún shiny.`,
-        caramelos: e => e > 0 ? `Tienes ${e} ${e===1?`caramelo`:`caramelos`}.` : `No tienes caramelos.`,
-        boletos: e => e > 0 ? `Tienes ${e} ${e===1?`boleto`:`boletos`}.` : `No tienes boletos.`
-      }
-    },
-    loUsan: {
-      nadie: `NINGUNO DE TU COLECCIÓN LO USA`,
-      usan: (e, t) => `LO USAN: ${e}${t>0?` Y ${t} MÁS`:``}`
-    },
-    confirmar: {
-      proximo: e => `El siguiente cuesta ${e} de oro.`,
-      bayas: `Las bayas se consumen al activarse. `,
-      cristales: `Los cristales Z se agotan al activar el Movimiento Z y vuelven al terminar el combate. `,
-      seguros: `Se activa una vez por combate y no se gasta. `,
-      consumibles: `Hierbas, semillas y gemas se consumen al activarse. `,
-      comprasQue: (e, t) => `¿Compras ${e} por ${t} de oro?`,
-      vendesQue: (e, t) => `¿Vendes ${e} por ${t} de oro?`,
-      teQuedan: e => `Te quedan ${String(e).replace(/\B(?=(\d{3})+(?!\d))/g, `.`)} de oro.`,
-      aQuien: (e, t) => `¿Vuelves shiny a ${e} por ${t} de oro?`,
-      noSeDeshace: `No se deshace: queda shiny para siempre.`
-    },
-    compra: {
-      hecha: (e, t) => `¡Compraste ${e} por ${t} de oro!`,
-      vendida: (e, t) => `¡Vendiste ${e} por ${t} de oro!`,
-      brillo: e => `¡${e} ahora es shiny, para siempre!`,
-      yaBrillaba: e => `${e} ya brillaba: no se cobró nada.`,
-      precioCambio: {
-        caramelos: `El precio de los caramelos cambió: mira el nuevo y vuelve a comprar.`,
-        boleto: `El precio del boleto cambió: mira el nuevo y vuelve a comprar.`
-      }
-    }
-  }, {
-    tusRecursos: `Your resources`,
-    objetos: `Items`,
-    cabecera: `INSTANT ITEMS`,
-    cuantosCaramelos: `How many candies`,
-    cuantosBoletos: `How many tickets`,
-    aQuienBrillar: `Who to make shiny`,
-    nombres: {
-      boleto: `Safari Ticket`,
-      caramelo: `Rare Candy`,
-      polvo: `Iris Dust`
-    },
-    queSeCompra: {
-      boleto: `a safari ticket`,
-      boletos: e => `${e} safari tickets`,
-      polvo: `the Iris Dust`,
-      caramelo: e => e === 1 ? `a rare candy` : `${e} rare candies`
-    },
-    carta: {
-      liga: `POKÉMON LEAGUE`,
-      desde: e => `FROM ${e}`,
-      bloqueada: (e, t) => `${e}: from the ${t}`
-    },
-    secciones: {
-      baya: {
-        titulo: `BERRIES`,
-        nota: `One per Pokémon. It activates on its own in battle and is consumed.`
-      },
-      consumible: {
-        titulo: `CONSUMABLES`,
-        nota: `Herbs, seeds and gems: one per Pokémon. They activate on their own in battle and are consumed.`
-      },
-      cristal: {
-        titulo: `UNIQUES`,
-        nota: `Z-Crystals and policies. One per Pokémon: they activate once per battle.`
-      },
-      equipable: {
-        titulo: `HELD ITEMS`,
-        nota: `One per Pokémon. It isn't consumed: it can be swapped at any time.`
-      },
-      evolucion: {
-        titulo: `EVOLUTION`,
-        nota: `Stones and Evolution Items: single use. Evolves a Pokémon on your team.`
-      },
-      pocion: {
-        titulo: `POTION`,
-        nota: `Used at the gym, between battles.`
-      },
-      mega: {
-        titulo: `EXCLUSIVE`,
-        nota: `Exclusive items for each Pokémon. Only 1 of each can be on the team.`
-      }
-    },
-    bloqueado: `Not sold yet: earn the badge that unlocks it.`,
-    textoDelBoleto: () => `One roll at the SAFARI.`,
-    textoDelCaramelo: (e, t) => `+1 level to a Pokémon in your collection, up to your badge maximum.`,
-    textoDelPolvo: () => `Makes a Pokémon in your collection shiny: it shines forever, in the collection and in every battle, with its blue star. Used on purchase.`,
-    ficha: {
-      cargandoPrecios: `Loading prices…`,
-      maximo: e => `You already have the max (${e}).`,
-      sinOro: `Not enough gold.`,
-      yaBrilla: `Your whole collection already shines.`,
-      elegiA: `Choose who.`,
-      verbos: {
-        comprar: `BUY`,
-        comprarYUsar: `BUY AND USE`,
-        vender: `SELL`
-      },
-      precioEnBoton: (e, t, n) => `${e} · ${t} ${n}`,
-      equiparAhora: `EQUIP NOW`,
-      evolucionarEnEquipo: `EVOLVE IN TEAM`,
-      equipoNoAbre: `TEAM won't open right now: try it from HOME.`,
-      nada: `You haven't bought anything yet.`,
-      seVendeDesde: e => `Sold from the ${e} on.`,
-      etiquetas: {
-        quien: `WHO?`,
-        inventario: `YOUR ITEMS`,
-        paraSiempre: `FOREVER`,
-        todoBrilla: `Your whole collection already shines.`
-      },
-      tenes: {
-        objeto: e => e > 0 ? `You have ${e}.` : `You have none.`,
-        shiny: e => e > 0 ? `You have ${e} shiny.` : `You don't have any shiny yet.`,
-        caramelos: e => e > 0 ? `You have ${e} ${e===1?`candy`:`candies`}.` : `You have no candies.`,
-        boletos: e => e > 0 ? `You have ${e} ${e===1?`ticket`:`tickets`}.` : `You have no tickets.`
-      }
-    },
-    loUsan: {
-      nadie: `NONE IN YOUR COLLECTION USES IT`,
-      usan: (e, t) => `USED BY: ${e}${t>0?` AND ${t} MORE`:``}`
-    },
-    confirmar: {
-      proximo: e => `The next one costs ${e} gold.`,
-      bayas: `Berries are consumed when they activate. `,
-      cristales: `Z-Crystals are exhausted when the Z-Move activates and return after the battle. `,
-      seguros: `Activates once per battle and is not used up. `,
-      consumibles: `Herbs, seeds and gems are consumed when they activate. `,
-      comprasQue: (e, t) => `Buy ${e} for ${t} gold?`,
-      vendesQue: (e, t) => `Sell ${e} for ${t} gold?`,
-      teQuedan: e => `You'll have ${String(e).replace(/\B(?=(\d{3})+(?!\d))/g, `.`)} gold left.`,
-      aQuien: (e, t) => `Make ${e} shiny for ${t} gold?`,
-      noSeDeshace: `It can't be undone: it stays shiny forever.`
-    },
-    compra: {
-      hecha: (e, t) => `You bought ${e} for ${t} gold!`,
-      vendida: (e, t) => `You sold ${e} for ${t} gold!`,
-      brillo: e => `${e} is shiny now, forever!`,
-      yaBrillaba: e => `${e} was already shiny: nothing was charged.`,
-      precioCambio: {
-        caramelos: `The price of the candies changed: check the new one and buy again.`,
-        boleto: `The price of the ticket changed: check the new one and buy again.`
-      }
-    }
-  }),
-  eg = e => `${Math.round(e*100)}%`,
-  tg = e => `${Math.round(e*100)}%`,
-  ng = e => String(e).replace(`.`, `,`),
-  rg = e => String(e),
-  etq = e => `${e} nivel${e===1?``:`es`} (+${e*50}%)`,
-  etqEn = e => `${e} stage${e===1?``:`s`} (+${e*50}%)`,
-  ig = y({
-    efecto: {
-      zidra: e => `Con la mitad de la vida o menos, cura el ${eg(e)} de la vida máxima. Se consume.`,
-      ziuela: `Cura el primer estado negativo que recibe. Se consume.`,
-      lichi: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} el Ataque y el Ataque Especial durante ${t} s. Se consume.`,
-      aranja: e => `Con la mitad de la vida o menos, cura ${e} PS. Se consume.`,
-      gonlan: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
-      aslac: (e, t) => `Con un cuarto de la vida o menos, sube ${etq(e)} la Velocidad durante ${t} s. Se consume.`,
-      resiste: e => `Recibe la mitad del daño del primer golpe súper eficaz de tipo ${e}. Se consume.`,
-      resisteNormal: `Recibe la mitad del daño del primer golpe de tipo NORMAL. Se consume.`,
-      zTipo: (e, t) => `Movimiento Z: ${t}. Un movimiento físico o especial de tipo ${e} aumenta su daño y uno de estado gana efectos adicionales. Una vez por combate.`,
-      zExclusivo: (e, t, n) => `Movimiento Z: ${n}. Solo para ${e} al usar ${t}. Una vez por combate.`,
-      hierbaMental: `Cura cualquier estado que anule sus movimientos la primera vez que lo recibe. Se consume.`,
-      hierbaBlanca: `La primera vez que le bajan una estadística, borra esa bajada. Se consume.`,
-      hierbaPoder: `Si carga un movimiento con aviso largo, lo suelta al instante. Se consume.`,
-      hierbaEspejo: `Cuando el rival sube una estadística, copia esa subida. Se consume.`,
-      semillaElectro: (e, t) => `Con Campo Eléctrico activo, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
-      semillaHierba: (e, t) => `Con Campo de Hierba activo, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
-      semillaNiebla: (e, t) => `Con Campo de Niebla activo, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
-      semillaPsique: (e, t) => `Con Campo Psíquico activo, sube ${etq(e)} la Defensa y la Defensa Especial durante ${t} s. Se consume.`,
-      gema: (e, t, a) => `Aumenta un ${eg(t)} el daño${eg(t)===eg(a)?`, el alcance y el radio`:` y un ${eg(a)} el alcance y el radio`} del primer movimiento de tipo ${e} que usa en el combate. Se consume.`,
-      mineral: e => `Si todavía puede evolucionar, aumenta un ${eg(e)} la Defensa y la Defensa Especial por cada evolución que le falta.`,
-      cintaFuerte: e => `Aumenta un ${eg(e)} el daño de sus movimientos físicos.`,
-      gafas: e => `Aumenta un ${eg(e)} el daño de sus movimientos especiales.`,
-      restos: (e, t) => `Tras ${e} s sin recibir ni hacer daño, recupera el ${ng(t)}% de la vida máxima por segundo.`,
-      casco: e => `Si lo golpea un movimiento de contacto, el atacante recibe el ${eg(e)} del daño que hizo.`,
-      tipo: (e, t) => `Aumenta un ${eg(t)} el daño de sus movimientos de tipo ${e}.`,
-      banda: `Sobrevive al primer golpe que lo debilitaría y queda con 1 de vida. Una vez por combate.`,
-      experto: e => `Aumenta un ${eg(e)} el daño de sus golpes súper eficaces.`,
-      vidasfera: (e, t) => `Aumenta un ${eg(e)} el daño de sus movimientos, pero pierde el ${eg(t)} de su vida máxima con cada movimiento que acierta.`,
-      jaboca: e => `Si lo golpea un movimiento físico, el atacante pierde el ${eg(e)} de su vida máxima. Se consume.`,
-      rowap: e => `Si lo golpea un movimiento especial, el atacante pierde el ${eg(e)} de su vida máxima. Se consume.`,
-      rocaRey: e => `Aumenta un ${eg(e)} el empuje de sus golpes.`,
-      periscopio: e => `Suma un ${eg(e)} a la probabilidad de crítico de los golpes que ya pueden ser críticos.`,
-      lupa: e => `Aumenta un ${eg(e)} el alcance y el radio de sus movimientos.`,
-      cascabel: e => `Recupera el ${eg(e)} del daño que hace con sus golpes de contacto.`,
-      botas: `Las trampas que ponen los Pokémon en el suelo y las de las arenas no le afectan.`,
-      seguro: (e, t) => `Al recibir un golpe súper eficaz, sube ${etq(e)} el Ataque y el Ataque Especial durante ${t} s. Una vez por combate.`,
-      seguroFallo: (e, t) => `Si un movimiento falla, sube ${etq(e)} la Velocidad durante ${t} s. Una vez por combate.`,
-      panuelo: e => `Si tiene un solo movimiento, aumenta un ${eg(e)} la Velocidad y le da una esquiva más.`,
-      cintaEleccion: e => `Si tiene un solo movimiento, aumenta un ${eg(e)} su Ataque y le da una carga más a ese movimiento.`,
-      gafasEleccion: e => `Si tiene un solo movimiento, aumenta un ${eg(e)} su Ataque Especial y le da una carga más a ese movimiento.`,
-      hueso: `Solo para Cubone y Marowak: duplica su Ataque.`,
-      bolaLuminosa: `Solo para Pikachu: duplica su Ataque y su Ataque Especial.`,
-      puerro: `Solo para Farfetch’d y Sirfetch’d: duplica la probabilidad de crítico de los golpes que ya pueden ser críticos.`,
-      punoSuerte: `Solo para Chansey: sus golpes tienen un 50% de probabilidad de ser críticos.`,
-      polvoVeloz: e => `Solo para Ditto sin transformar: duplica su Velocidad.`,
-      polvoMetal: `Solo para Ditto sin transformar: duplica su Defensa.`,
-      dinamax: `Dinamaxiza durante 45 s la primera vez que entra al campo: triplica su tamaño y duplica su vida, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los movimientos de daño aplican el efecto Max de su tipo. Si su especie tiene forma Gigamax, la toma y suma su efecto G-Max. Una vez por combate.`,
-      teraNatural: `Potencia su primer tipo: sus movimientos de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
-      teraAstral: `Potencia su segundo tipo (si es monotipo, uno según sus movimientos): sus movimientos de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.`,
-      piedra: `Hace evolucionar a los Pokémon que evolucionan con ella. Se usa una vez.`,
-      cable: `Hace evolucionar a los Pokémon que evolucionan por intercambio. Se usa una vez.`,
-      pocion: e => `${e===100?`Cura toda la vida perdida`:`Cura el ${e}% de la vida perdida`} de un Pokémon. Se usa en el gimnasio, entre combates, desde CURAR en el orden de salida. Se consume.`,
-      mega: (e, n, q) => `Megaevoluciona en ${e} la primera vez que entra al campo y vuelve a su forma al volver al banco.${n&&q?` Cambia su habilidad por ${n}: ${q}`:``}`
-    }
-  }, {
-    efecto: {
-      zidra: e => `At half HP or less, heals ${tg(e)} of its max HP. Consumed.`,
-      ziuela: `Cures the first negative status it receives. Consumed.`,
-      lichi: (e, t) => `At a quarter HP or less, raises Attack and Sp. Atk by ${etqEn(e)} for ${t} s. Consumed.`,
-      aranja: e => `At half HP or less, heals ${e} HP. Consumed.`,
-      gonlan: (e, t) => `At a quarter HP or less, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
-      aslac: (e, t) => `At a quarter HP or less, raises Speed by ${etqEn(e)} for ${t} s. Consumed.`,
-      resiste: e => `Takes half damage from the first super-effective ${e} hit. Consumed.`,
-      resisteNormal: `Takes half damage from the first NORMAL hit. Consumed.`,
-      zTipo: (e, t) => `Z-Move: ${t}. A physical or special ${e}-type move deals more damage and a status one gains extra effects. Once per battle.`,
-      zExclusivo: (e, t, n) => `Z-Move: ${n}. Only for ${e} when using ${t}. Once per battle.`,
-      hierbaMental: `Cures any status that disables its moves the first time it receives it. Consumed.`,
-      hierbaBlanca: `The first time one of its stats is lowered, clears that drop. Consumed.`,
-      hierbaPoder: `If it charges a move with a long wind-up, releases it instantly. Consumed.`,
-      hierbaEspejo: `When the rival raises a stat, it copies that raise. Consumed.`,
-      semillaElectro: (e, t) => `In Electric Terrain, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
-      semillaHierba: (e, t) => `In Grassy Terrain, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
-      semillaNiebla: (e, t) => `In Misty Terrain, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
-      semillaPsique: (e, t) => `In Psychic Terrain, raises Defense and Sp. Def by ${etqEn(e)} for ${t} s. Consumed.`,
-      gema: (e, t, a) => tg(t) === tg(a) ? `Raises the damage, reach and radius of the first ${e}-type move it uses in battle by ${tg(t)}. Consumed.` : `Raises the damage of the first ${e}-type move it uses in battle by ${tg(t)}, and its reach and radius by ${tg(a)}. Consumed.`,
-      mineral: e => `If it can still evolve, raises Defense and Sp. Def by ${tg(e)} for each evolution it has left.`,
-      cintaFuerte: e => `Raises the damage of its physical moves by ${tg(e)}.`,
-      gafas: e => `Raises the damage of its special moves by ${tg(e)}.`,
-      restos: (e, t) => `After ${e} s without taking or dealing damage, recovers ${rg(t)}% of its max HP per second.`,
-      casco: e => `If a contact move hits it, the attacker takes ${tg(e)} of the damage it dealt.`,
-      tipo: (e, t) => `Raises the damage of its ${e}-type moves by ${tg(t)}.`,
-      banda: `Survives the first hit that would knock it out, left with 1 HP. Once per battle.`,
-      experto: e => `Raises the damage of its super-effective hits by ${tg(e)}.`,
-      vidasfera: (e, t) => `Raises the damage of its moves by ${tg(e)}, but it loses ${tg(t)} of its max HP with each move that lands.`,
-      jaboca: e => `If a physical move hits it, the attacker loses ${tg(e)} of its max HP. Consumed.`,
-      rowap: e => `If a special move hits it, the attacker loses ${tg(e)} of its max HP. Consumed.`,
-      rocaRey: e => `Raises the knockback of its hits by ${tg(e)}.`,
-      periscopio: e => `Adds ${tg(e)} to the critical chance of hits that can already be critical.`,
-      lupa: e => `Raises the reach and radius of its moves by ${tg(e)}.`,
-      cascabel: e => `Recovers ${tg(e)} of the damage its contact hits deal.`,
-      botas: `Traps set on the ground by Pokémon and arena hazards do not affect it.`,
-      seguro: (e, t) => `When hit by a super-effective move, raises Attack and Sp. Atk by ${etqEn(e)} for ${t} s. Once per battle.`,
-      seguroFallo: (e, t) => `If a move fails, raises Speed by ${etqEn(e)} for ${t} s. Once per battle.`,
-      panuelo: e => `If it has a single move, raises its Speed by ${tg(e)} and gives it one more dodge.`,
-      cintaEleccion: e => `If it has a single move, raises its Attack by ${tg(e)} and gives that move one more charge.`,
-      gafasEleccion: e => `If it has a single move, raises its Sp. Atk by ${tg(e)} and gives that move one more charge.`,
-      hueso: `Only for Cubone and Marowak: doubles its Attack.`,
-      bolaLuminosa: `Only for Pikachu: doubles its Attack and Sp. Atk.`,
-      puerro: `Only for Farfetch’d and Sirfetch’d: doubles the critical chance of hits that can already be critical.`,
-      punoSuerte: `Only for Chansey: its hits have a 50% chance to be critical.`,
-      polvoVeloz: e => `Only for Ditto while not transformed: doubles its Speed.`,
-      polvoMetal: `Only for Ditto while not transformed: doubles its Defense.`,
-      dinamax: `Dynamaxes for 45 s the first time it enters the field: triples its size and doubles its HP, moves very slowly and cannot dodge, jump or switch. Damaging moves apply that type's Max effect. If its species has a Gigantamax form, it takes it and adds its G-Max effect. Once per battle.`,
-      teraNatural: `Powers up its first type: its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
-      teraAstral: `Powers up its second type (if single-typed, one based on its moves): its moves of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.`,
-      piedra: `Evolves the Pokémon that evolve with it. Used once.`,
-      cable: `Evolves the Pokémon that evolve by trade. Used once.`,
-      pocion: e => `${e===100?`Heals all the HP`:`Heals ${e}% of the HP`} a Pokémon has lost. Used at the gym, between battles, from HEAL in the lineup. Consumed.`,
-      mega: (e, n, q) => `Mega Evolves into ${e} the first time it enters the field and goes back to normal when it returns to the bench.${n&&q?` Changes its Ability to ${n}: ${q}`:``}`
-    }
-  }),
+var W = window.PR_IDIOMA.dicc("market"),
+  ig = window.PR_IDIOMA.dicc(`itemEffects`),
+  // Percent of a factor (0.15 → 15) and stat stages with their percent, for the item effects
+  pcg = e => Math.round(e * 100),
+  etg = e => ig().etapas(e, e * 50),
   ag = 24,
   og = `/items/`;
 
@@ -10612,64 +8909,64 @@ function fg(e, t = 3) {
 
 function pg(e) {
   let t = e.efecto,
-    n = ig().efecto;
+    n = ig();
   switch (t.k) {
     case `zidra`:
-      return n.zidra(Dr.zidra.cura);
+      return n.zidra(pcg(Dr.zidra.cura));
     case `ziuela`:
       return n.ziuela;
     case `lichi`:
-      return n.lichi(Dr.lichi.etapas, Dr.lichi.segundos);
+      return n.lichi(etg(Dr.lichi.etapas), Dr.lichi.segundos);
     case `aranja`:
       return n.aranja(Dr.aranja.ps);
     case `gonlan`:
-      return n.gonlan(Dr.gonlan.etapas, Dr.gonlan.segundos);
+      return n.gonlan(etg(Dr.gonlan.etapas), Dr.gonlan.segundos);
     case `aslac`:
-      return n.aslac(Dr.aslac.etapas, Dr.aslac.segundos);
+      return n.aslac(etg(Dr.aslac.etapas), Dr.aslac.segundos);
     case `resiste`:
       return t.tipo === `normal` ? n.resisteNormal : n.resiste(mr(t.tipo));
     case `mineral`:
-      return n.mineral(Dr.mineral - 1);
+      return n.mineral(pcg(Dr.mineral - 1));
     case `cintaFuerte`:
-      return n.cintaFuerte(Dr.cinta - 1);
+      return n.cintaFuerte(pcg(Dr.cinta - 1));
     case `gafas`:
-      return n.gafas(Dr.cinta - 1);
+      return n.gafas(pcg(Dr.cinta - 1));
     case `restos`:
       return n.restos(Dr.restos.espera, Dr.restos.porSegundo * 100);
     case `casco`:
-      return n.casco(Dr.casco);
+      return n.casco(pcg(Dr.casco));
     case `tipo`:
-      return n.tipo(mr(t.tipo), Dr.tipo - 1);
+      return n.tipo(mr(t.tipo), pcg(Dr.tipo - 1));
     case `banda`:
       return n.banda;
     case `experto`:
-      return n.experto(Dr.experto - 1);
+      return n.experto(pcg(Dr.experto - 1));
     case `vidasfera`:
-      return n.vidasfera(Dr.vidasfera.factor - 1, Dr.vidasfera.costo);
+      return n.vidasfera(pcg(Dr.vidasfera.factor - 1), pcg(Dr.vidasfera.costo));
     case `jaboca`:
-      return n.jaboca(Dr.jaboca);
+      return n.jaboca(pcg(Dr.jaboca));
     case `rowap`:
-      return n.rowap(Dr.jaboca);
+      return n.rowap(pcg(Dr.jaboca));
     case `rocaRey`:
-      return n.rocaRey(Dr.rocaRey);
+      return n.rocaRey(pcg(Dr.rocaRey));
     case `periscopio`:
-      return n.periscopio(Dr.periscopio);
+      return n.periscopio(pcg(Dr.periscopio));
     case `lupa`:
-      return n.lupa(.15);
+      return n.lupa(pcg(.15));
     case `cascabel`:
-      return n.cascabel(Dr.cascabel);
+      return n.cascabel(pcg(Dr.cascabel));
     case `botas`:
       return n.botas;
     case `seguro`:
-      return n.seguro(Dr.seguro.etapas, Dr.seguro.segundos);
+      return n.seguro(etg(Dr.seguro.etapas), Dr.seguro.segundos);
     case `seguroFallo`:
-      return n.seguroFallo(Dr.seguroFallo.etapas, Dr.seguroFallo.segundos);
+      return n.seguroFallo(etg(Dr.seguroFallo.etapas), Dr.seguroFallo.segundos);
     case `panuelo`:
-      return n.panuelo(Dr.eleccion - 1);
+      return n.panuelo(pcg(Dr.eleccion - 1));
     case `cintaEleccion`:
-      return n.cintaEleccion(Dr.eleccion - 1);
+      return n.cintaEleccion(pcg(Dr.eleccion - 1));
     case `gafasEleccion`:
-      return n.gafasEleccion(Dr.eleccion - 1);
+      return n.gafasEleccion(pcg(Dr.eleccion - 1));
     case `hueso`:
       return n.hueso;
     case `bolaLuminosa`:
@@ -10679,7 +8976,7 @@ function pg(e) {
     case `punoSuerte`:
       return n.punoSuerte;
     case `polvoVeloz`:
-      return n.polvoVeloz(Dr.polvoVeloz - 1);
+      return n.polvoVeloz;
     case `polvoMetal`:
       return n.polvoMetal;
     case `dinamax`:
@@ -10693,19 +8990,16 @@ function pg(e) {
     case `cable`:
       return n.cable;
     case `pocion`:
-      return n.pocion(t.cura);
+      return t.cura === 100 ? n.pocionTodo : n.pocion(t.cura);
     case `mega`: {
       let h = window.__PR_PASIVAS?.habilidadDeMega?.(t.mega);
-      return n.mega(t.nombreMega, h?.nombre, h?.que)
+      return h?.nombre && h?.que ? n.megaHabilidad(window.PR_IDIOMA.nombre(t.mega), h.nombre, h.que) : n.mega(window.PR_IDIOMA.nombre(t.mega))
     }
-    case `zTipo`: {
-      let en = document.documentElement.lang === `en`;
-      return n.zTipo(mr(t.tipo), en ? t.zEn : t.zEs)
-    }
-    case `zExclusivo`: {
-      let en = document.documentElement.lang === `en`;
-      return n.zExclusivo(en ? t.quienEn : t.quienEs, en ? t.ataqueEn : t.ataqueEs, en ? t.zEn : t.zEs)
-    }
+    case `zTipo`:
+      return n.zTipo(mr(t.tipo), window.PR_IDIOMA.seccion(`zMoves`).nombres.tipos[t.tipo]);
+    case `zExclusivo`:
+      // A regional form says its region ("forms": Alolan Raichu)
+      return n.zExclusivo(window.PR_IDIOMA.t(`forms.${t.especie}`) ?? window.PR_IDIOMA.nombre(t.especie), window.PR_IDIOMA.nombre(t.move), window.PR_IDIOMA.seccion(`zMoves`).nombres.exclusivos[e.id]);
     case `hierbaMental`:
       return n.hierbaMental;
     case `hierbaBlanca`:
@@ -10715,15 +9009,15 @@ function pg(e) {
     case `hierbaEspejo`:
       return n.hierbaEspejo;
     case `semillaElectro`:
-      return n.semillaElectro(Dr.semilla.etapas, Dr.semilla.segundos);
+      return n.semillaElectro(etg(Dr.semilla.etapas), Dr.semilla.segundos);
     case `semillaHierba`:
-      return n.semillaHierba(Dr.semilla.etapas, Dr.semilla.segundos);
+      return n.semillaHierba(etg(Dr.semilla.etapas), Dr.semilla.segundos);
     case `semillaNiebla`:
-      return n.semillaNiebla(Dr.semilla.etapas, Dr.semilla.segundos);
+      return n.semillaNiebla(etg(Dr.semilla.etapas), Dr.semilla.segundos);
     case `semillaPsique`:
-      return n.semillaPsique(Dr.semilla.etapas, Dr.semilla.segundos);
+      return n.semillaPsique(etg(Dr.semilla.etapas), Dr.semilla.segundos);
     case `gema`:
-      return n.gema(mr(t.tipo), Dr.gema - 1, Dr.gemaMedida - 1);
+      return pcg(Dr.gema - 1) === pcg(Dr.gemaMedida - 1) ? n.gema(mr(t.tipo), pcg(Dr.gema - 1)) : n.gemaDistinta(mr(t.tipo), pcg(Dr.gema - 1), pcg(Dr.gemaMedida - 1));
   }
 }
 var mg = e => ({
@@ -10908,7 +9202,7 @@ function Dg(e) {
     s = o?.hasta ?? r.nivel,
     c = Tg(r.dex, r.nivel, n.bloqueados(r.key), e => n.especieDe(e) !== void 0),
     l = e.estado.confirmando?.k === `subir` && e.estado.confirmando.hueco === t.hueco,
-    u = Eg().titulo(e.nombre(r.key).toUpperCase(), r.nivel, o ? o.hasta : null),
+    u = o ? Eg().tituloHasta(e.nombre(r.key).toUpperCase(), r.nivel, o.hasta) : Eg().titulo(e.nombre(r.key).toUpperCase(), r.nivel),
     d = l ? Eg().reglaConfirmar : Eg().reglaNormal,
     f = rm(`detalle-subir`),
     p = o ? D([Eg().soloUno, _(`caramelos`, 1)], () => e.subirUno(t.hueco), {
@@ -10938,7 +9232,7 @@ function Dg(e) {
 function Og(e, t, n, r, i) {
   let a = [];
   t.hueco !== null && a.push(Eg().seAbreMovimiento(dm(t.hueco))), t.evoluciona !== null && a.push(Eg().puedeEvolucionar(e.nombre(e.ctx.historia?.especieDe(t.evoluciona) ?? ``)));
-  let o = t.aprende.map(t => nn(t, e.ctx.manifest.movimientos[t]?.nombreEs));
+  let o = t.aprende.map(t => nn(t));
   o.length > 0 && a.push(Eg().aprende(o.join(`, `)));
   let s = t.nivel <= r,
     c = s ? k(`span`, {
@@ -11580,10 +9874,15 @@ function v_(e, t, n, r) {
 function y_(e, t, n, r, i) {
   let a = e.ctx.historia,
     o = a ? Ld(n.nivel, a.tope(), a.caramelos()) : null;
-  if (!o) return k(`span`, {
-    class: `subir no`,
-    "data-forma": `/ /`
-  }, n.nivel >= (a?.tope() ?? 0) ? z().tarjeta.alTope : z().tarjeta.sinCaramelos);
+  // "No candies" / "at the cap" stays hidden for now (user 15/12): kept in the code, not shown
+  if (!o) {
+    let tope = n.nivel >= (a?.tope() ?? 0);
+    return k(`span`, {
+      class: `subir no`,
+      "data-forma": `/ /`,
+      hidden: ``
+    }, tope ? z().tarjeta.alTope : z().tarjeta.sinCaramelos)
+  }
   let s = e.estado.confirmando,
     c = s?.k === `subir` && s.hueco === t,
     l = z().tarjeta,
@@ -11593,7 +9892,7 @@ function y_(e, t, n, r, i) {
       type: `button`,
       "data-forma": `/ /`,
       "data-foco": `sub:${t}`,
-      "aria-label": w().tira.subir(e.nombre(n.key), o.hasta, o.niveles)
+      "aria-label": w().tira.subir(o.niveles, e.nombre(n.key), o.hasta)
     }, ...u, i && !r ? k(`i`, {
       class: `punto-guia`,
       "aria-hidden": `true`
@@ -11619,7 +9918,7 @@ function x_(e, t, n, r, i) {
     },
     o = u_(e, a),
     s = r ? e.ctx.manifest.movimientos[r] : void 0,
-    c = i === void 0 ? s ? [k(`b`, {}, nn(r ?? ``, s.nombreEs)), k(`small`, {}, `${mr(s.tipo)} · ${lm[s.clase]??``}`)] : [k(`span`, {
+    c = i === void 0 ? s ? [k(`b`, {}, nn(r ?? ``)), k(`small`, {}, `${mr(s.tipo)} · ${lm[s.clase]??``}`)] : [k(`span`, {
       "aria-hidden": `true`
     }, `+`), k(`b`, {}, z().tarjeta.vacioElegi)] : [A(`candado`, 1), k(`b`, {}, i > 0 ? z().tarjeta.seAbre(i) : z().tarjeta.noAprendeMas)],
     l = i === void 0 ? s ? `` : ` vacio` : ` cerrado`,
@@ -11826,7 +10125,7 @@ var D_ = class {
       }
     };
     nombre = e => this.ctx.nombre(e);
-    movimiento = e => nn(e, this.ctx.manifest.movimientos[e]?.nombreEs);
+    movimiento = e => nn(e);
     abiertos = e => {
       let t = this.equipo().miembros[e]?.key;
       return t ? this.ctx.reglas().huecosDe?.(t) ?? F.movimientos : F.movimientos
@@ -11973,7 +10272,7 @@ var D_ = class {
       let n = Md(_d(t, this.nombre, e => {
         let t = this.ctx.manifest.movimientos[e];
         return t ? {
-          nombre: nn(e, t.nombreEs),
+          nombre: nn(e),
           tipo: t.tipo
         } : void 0
       }), {
@@ -12106,7 +10405,7 @@ var D_ = class {
       return e?.k === `pokemon` ? z().enLugarDe(this.nombre(e.key)) : e?.k === `objeto` ? z().quienLoLleva(z().clase[e.cual] ?? ``) : z().ayuda
     }
     cabecera() {
-      let e = [...(this.entrada.origen === `entrenamiento` ? [`HOME`, document.documentElement.lang === `en` ? `TRAINING` : `ENTRENAMIENTO`] : Hd(this.entrada.origen)).map((x, i) => i > 0 && typeof x == `string` ? {
+      let e = [...(this.entrada.origen === `entrenamiento` ? [`HOME`, K().entrenamiento] : Hd(this.entrada.origen)).map((x, i) => i > 0 && typeof x == `string` ? {
           texto: x,
           ir: () => this.salir()
         } : x), z().equipo],
@@ -12114,7 +10413,7 @@ var D_ = class {
         n = Sc({
           miga: e,
           derecha: [...t > 0 ? [this.chipPendientes(t)] : [], this.chip.el, ...this.ctx.historia ? [k(`span`, {
-            class: `chip-cab caramelos`,
+            class: `chip-cab recursos caramelos`,
             "data-forma": `/ /`
           }, _(`caramelos`, this.ctx.historia.caramelos(), {
             escala: 2
@@ -12224,7 +10523,7 @@ function A_(e, t) {
   let n = fe(e.modo, e.inicio);
   return n.map((r, i) => ({
     entrenador: r.entrenador,
-    nombre: Re[r.entrenador],
+    nombre: window.PR_IDIOMA.t(`trainers.${r.entrenador}`),
     etapa: r.etapa,
     modo: e.modo,
     lider: Ke(r.entrenador),
@@ -12305,7 +10604,7 @@ function z_() {
 
 function B_() {
   window.addEventListener(`vite:preloadError`, e => {
-    console.warn(`No bajó un pedazo del juego: hay una versión nueva`, e.payload), z_()
+    window.PR_CONSOLA.warn(`versionNueva`, null, e.payload), z_()
   })
 }
 var V_ = 15e3,
@@ -12363,7 +10662,7 @@ async function G_(e) {
       modulo: n
     }
   } catch (e) {
-    return console.error(`No se pudo armar la arena de la historia`, e), {
+    return window.PR_CONSOLA.error(`noArenaHistoria`, null, e), {
       texto: K_(e) ? I_() : v().carga.noArena
     }
   }
@@ -12497,447 +10796,9 @@ function tv(e, t = {}) {
     "data-foco": `ayuda`
   }, `?`), e, t).el
 }
-var nv = {
-  proximamente: `PRÓXIMAMENTE`,
-  bloqueo: {
-    conCuenta: `CON CUENTA`,
-    conStarters: `CON TUS STARTERS`,
-    enEncuentro: `EN ENCUENTRO`
-  },
-  porque: {
-    conCuenta: `Se juega con una cuenta: tus iniciales, tu colección y lo que ganas queda guardado.`,
-    conStarters: `Se abre cuando eliges tus iniciales.`,
-    enEncuentro: `Con un gimnasio o un desafío en curso no se puede usar: termina el encuentro primero.`
-  },
-  gimnasio: `GIMNASIO`,
-  cargandoProgreso: `Tu progreso todavía está cargando.`,
-  menu: `Menú`,
-  tusRecursos: `Tus recursos`,
-  campeon: `CAMPEÓN`,
-  altoMando: e => `ALTO MANDO ${e}/4`,
-  conAmigos: `COMBATE EN LÍNEA`,
-  entrenamiento: `ENTRENAMIENTO`,
-  amigos: `AMIGOS`,
-  enLinea: `EN LÍNEA`,
-  conectando: `CONECTANDO`,
-  desconectado: `DESCONECTADO`,
-  pronto: `PRONTO`,
-  detalleDeCuenta: {
-    conectando: `conectando…`,
-    desconectado: `desconectado · reconectar`,
-    cuenta: `cuenta`,
-    invitado: `invitado`
-  },
-  chipDeCuenta: {
-    desconectada: `Cuenta desconectada: reconectar`,
-    normal: `Tu cuenta`,
-    suCuenta: `TU CUENTA`,
-    sinUsername: `SIN NOMBRE DE USUARIO`
-  },
-  ajustes: `AJUSTES`,
-  comoSeJuega: `CÓMO SE JUEGA`,
-    tarjetas: {
-    pokedex: `POKÉDEX`,
-    atlas: `ATLAS`,
-    de151: `DE 151`,
-    disponibles: `DISPONIBLES`,
-    safari: `SAFARI`,
-    market: `TIENDA`,
-    misiones: `MISIONES`,
-    paraReclamar: `PARA RECLAMAR`,
-    logros: `LOGROS`,
-    de: e => `DE ${e}`
-  },
-  tirada: `TIRADA`,
-  tiradas: `TIRADAS`,
-  nParaReclamar: e => `${e} PARA RECLAMAR`,
-  sigue: {
-    pelear: `COMBATIR`,
-    elegirStarters: `ELEGIR INICIAL`,
-    armarEquipo: `ARMAR EQUIPO`,
-    continuar: e => `CONTINUAR · ${e}`,
-    pelearContra: e => `COMBATIR · ${e}`,
-    ruta: `RUTA`,
-    hoy: `HOY`,
-    conPremio: e => `/${e} CON PREMIO`,
-    sinPremio: `SIN PREMIO HOY · VUELVE MAÑANA`,
-    ganando: `GANANDO`,
-    listo: `LISTO`,
-    teConvienen: `RECOMENDADO`,
-    mas: `MÁS`,
-    jugaste: `JUGASTE`,
-    combateDeRuta: `COMBATE DE RUTA`,
-    ayudaDeRuta: e => `Un rival al azar. Ganando paga ${e.oroGanado} de oro y ${e.boletosGanados} boletos; perdiendo, ${e.oroPerdido} y ${e.boletosPerdidos}. Los primeros ${e.porDia} combates de cada día pagan; los hitos del gimnasio pagan siempre. Con el oro, caramelos en la TIENDA.`,
-    tuEquipo: `TU EQUIPO`,
-    listoN: e => `LISTO ${e}`,
-    barra: (e, t, n, r) => `Tu equipo nivel ${e}; listo desde ${t}; ${n} nivel ${r}`,
-    nivelDesconocido: ` NV ?`,
-    nivel: e => ` NV ${e}`,
-    proximo: (e, t) => `SIGUIENTE · ${e} · ${t}`,
-    empeza: `COMIENZA`,
-    eligiTusStarters: `ELIGE TU INICIAL`,
-    tresPokemon: `Tu primer Pokémon; el segundo se consigue en el Safari.`,
-    sigueMarca: `SIGUE`,
-    cargandoTuProgreso: `Cargando tu progreso…`,
-    gimnasios: `GIMNASIOS`,
-    ochoLideres: `OCHO LÍDERES`,
-    verGimnasio: `VER GIMNASIO`,
-    loQueSigue: `Lo que sigue`
-  },
-  primerosPasos: {
-    titulo: `PRIMEROS PASOS`,
-    pasos: {
-      starters: `ELIGE TU INICIAL`,
-      ruta: `JUEGA UN COMBATE DE RUTA`,
-      market: `COMPRA CARAMELOS EN LA TIENDA`,
-      subir: `SUBE UN POKÉMON CON ▲`,
-      safari: `TIRA EN EL SAFARI`,
-      medalla: `VENCE A BROCK`
-    },
-    etiqueta: (e, t) => `Primeros pasos: ${e} de ${t}`
-  },
-  bienvenida: {
-    titulo: `¡TU EQUIPO ESTÁ LISTO!`,
-    pasos: [{
-      donde: `RUTA`,
-      que: `Combate en la ruta para ganar oro y boletos.`
-    }, {
-      donde: `TIENDA`,
-      que: `Con el oro, compra caramelos y objetos para mejorar a tus Pokémon.`
-    }, {
-      donde: `SAFARI`,
-      que: `Con los boletos, tira en el Safari para conseguir Pokémon nuevos.`
-    }],
-    meta: `Cuando estés fuerte, desafía al gimnasio y gana medallas.`,
-    jugarRuta: `JUGAR UNA RUTA`
-  },
-  tuEquipo: {
-    titulo: `TU EQUIPO`,
-    etiqueta: `Tu equipo`,
-    editar: `EDITAR`,
-    fijo: `FIJO HASTA TERMINAR EL ENCUENTRO`,
-    fijoEtiqueta: `Tu equipo, fijo hasta terminar el encuentro`,
-    anterior: `Equipo anterior`,
-    siguiente: `Equipo siguiente`,
-    equipoNDeM: (e, t) => `Equipo ${e} de ${t}`,
-    sale: (e, t) => `${e} SALE ${t}.º`,
-    pasaAl: e => `PASA AL ${e}.º`,
-    soltarSobreOtro: `SUELTA SOBRE OTRO · ESC CANCELA`,
-    soltar: e => `SUELTA: ${e} · ESC CANCELA`,
-    guardando: `GUARDANDO…`,
-    activoGuardado: e => `ACTIVO: ${e} · GUARDADO`,
-    ordenGuardado: `ORDEN GUARDADO`
-  },
-  pokedex: {
-    tenidas: (e, t) => `${e} DE ${t}`,
-    deTotal: (e, t) => `${e} DE ${t}`,
-    hitoTitulo: `Legendario: un hito de la historia`,
-    hito: `HITO`,
-    alola: `ALOLA`,
-    galar: `GALAR`,
-    hisui: `HISUI`,
-    paldea: `PALDEA`,
-    mega: `MEGA`,
-    gigamax: `GIGA`,
-    ninguno: `Ningún Pokémon con ese nombre o número`,
-    todos: `TODOS`,
-    especiales: `ESPECIALES`,
-    regionales: `REGIONALES`,
-    buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
-    buscarEtiqueta: `buscar`,
-    enSombra: [`EN SOMBRA: LOS QUE TE FALTAN`, `TÓCALOS PARA VER DÓNDE SE CONSIGUEN`],
-    soloMirar: `SOLO PARA MIRAR`,
-    fuera: `FUERA`,
-    fueraDeLaArena: `NO JUGABLE: solo aprendería Transformación, que aún no está en el juego.`,
-    statsBase: `ESTADÍSTICAS BASE`,
-    movimientosDelSet: `CONJUNTO DE MOVIMIENTOS`,
-    enTuEquipo: `EN TU EQUIPO`,
-    habilitarShiny: `HABILITAR SHINY`,
-    deshabilitarShiny: `DESHABILITAR SHINY`,
-    deDondeSale: `CÓMO CONSEGUIRLO`
-  },
-  atlas: {
-    deTotal: (e, t) => `${e} DE ${t}`,
-    ninguno: `Ningún movimiento o habilidad con ese filtro`,
-    todos: `TODOS`,
-    habilidad: `HABILIDADES`,
-    especial: `ESPECIALES`,
-    buscar: `BUSCAR POR NOMBRE O Nº DE POKÉMON`,
-    buscarEtiqueta: `buscar en el atlas`,
-    soloMirar: [`MOVIMIENTOS Y HABILIDADES DEL JUEGO`, `TÓCALOS PARA VER QUIÉN LOS APRENDE`],
-    aprenden: `LO APRENDEN`,
-    estadoZ: `EFECTOS`,
-    poderZ: `PODER`,
-    nivel: e => `Nv. ${e}`,
-    sinNivel: `—`,
-    habilidadTag: `HABILIDAD`,
-    gigamaxTag: `GIGAMAX`,
-    dinamaxTag: `DINAMAX`,
-    zTag: `Z`,
-    tipo: `TIPO`
-  },
-  principal: {
-    cargandoTuEquipo: `Cargando tu equipo…`,
-    sinEquipo: `SIN EQUIPO`,
-    saleDeStarters: `Tu equipo comienza con tus iniciales: elígelos para comenzar.`,
-    equipoFijo: `Con un encuentro en curso el equipo queda fijo hasta terminarlo.`,
-    yaNoEsta: `Ese Pokémon ya no está en tu equipo.`
-  },
-  sala: {
-    usarEnLaSala: `USAR EN LA SALA`,
-    necesitasCuenta: `Necesitas cuenta para jugar con tu colección.`,
-    cargandoColeccion: `Cargando tu colección…`,
-    armaUnEquipo: `Arma un equipo de 3 con tu colección (EDITAR).`,
-    cargandoEquipos: `Cargando tus equipos…`,
-    equipoLibre: e => `Tu equipo libre: ${e}`
-  }
-};
 
-function rv(e) {
-  let t = e % 100;
-  return t >= 11 && t <= 13 ? `${e}th` : `${e}${{1:`st`,2:`nd`,3:`rd`}[e%10]??`
-  th`}`
-}
-var K = y(nv, {
-    proximamente: `COMING SOON`,
-    bloqueo: {
-      conCuenta: `WITH ACCOUNT`,
-      conStarters: `WITH YOUR STARTERS`,
-      enEncuentro: `IN ENCOUNTER`
-    },
-    porque: {
-      conCuenta: `Play with an account: your starters, your collection and what you win are saved.`,
-      conStarters: `Opens when you choose your starters.`,
-      enEncuentro: `With a gym or challenge in progress you can't use this: finish the encounter first.`
-    },
-    gimnasio: `GYM`,
-    cargandoProgreso: `Your progress is still loading.`,
-    menu: `Menu`,
-    tusRecursos: `Your resources`,
-    campeon: `CHAMPION`,
-    altoMando: e => `ELITE FOUR ${e}/4`,
-    conAmigos: `ONLINE BATTLE`,
-    entrenamiento: `TRAINING`,
-    amigos: `FRIENDS`,
-    enLinea: `ONLINE`,
-    conectando: `CONNECTING`,
-    desconectado: `DISCONNECTED`,
-    pronto: `SOON`,
-    detalleDeCuenta: {
-      conectando: `connecting…`,
-      desconectado: `disconnected · reconnect`,
-      cuenta: `account`,
-      invitado: `guest`
-    },
-    chipDeCuenta: {
-      desconectada: `Account disconnected: reconnect`,
-      normal: `Your account`,
-      suCuenta: `YOUR ACCOUNT`,
-      sinUsername: `NO USERNAME`
-    },
-    ajustes: `SETTINGS`,
-    comoSeJuega: `HOW TO PLAY`,
-    tarjetas: {
-      pokedex: `POKÉDEX`,
-      atlas: `ATLAS`,
-      de151: `OF 151`,
-      disponibles: `AVAILABLE`,
-      safari: `SAFARI`,
-      market: `SHOP`,
-      misiones: `MISSIONS`,
-      paraReclamar: `TO CLAIM`,
-      logros: `ACHIEVEMENTS`,
-      de: e => `OF ${e}`
-    },
-    tirada: `ROLL`,
-    tiradas: `ROLLS`,
-    nParaReclamar: e => `${e} TO CLAIM`,
-    sigue: {
-      pelear: `FIGHT`,
-      elegirStarters: `CHOOSE STARTER`,
-      armarEquipo: `BUILD TEAM`,
-      continuar: e => `CONTINUE · ${e}`,
-      pelearContra: e => `FIGHT · ${e}`,
-      ruta: `ROUTE`,
-      hoy: `TODAY`,
-      conPremio: e => `/${e} REWARDED`,
-      sinPremio: `NO REWARD TODAY · RESETS AT 21 H`,
-      ganando: `EARNING`,
-      listo: `READY`,
-      teConvienen: `RECOMMENDED`,
-      mas: `MORE`,
-      jugaste: `PLAYED`,
-      combateDeRuta: `ROUTE BATTLE`,
-      ayudaDeRuta: e => `A random rival. Winning pays ${e.oroGanado} gold and ${e.boletosGanados} tickets; losing, ${e.oroPerdido} and ${e.boletosPerdidos}. The first ${e.porDia} battles of each day pay; gym milestones always pay. Spend the gold on candies in the SHOP.`,
-      tuEquipo: `YOUR TEAM`,
-      listoN: e => `READY ${e}`,
-      barra: (e, t, n, r) => `Your team level ${e}; ready from ${t}; ${n} level ${r}`,
-      nivelDesconocido: ` LV ?`,
-      nivel: e => ` LV ${e}`,
-      proximo: (e, t) => `NEXT · ${e} · ${t}`,
-      empeza: `START`,
-      eligiTusStarters: `CHOOSE YOUR STARTER`,
-      tresPokemon: `Your first Pokémon; the second comes from the Safari.`,
-      sigueMarca: `NEXT`,
-      cargandoTuProgreso: `Loading your progress…`,
-      gimnasios: `GYMS`,
-      ochoLideres: `EIGHT LEADERS`,
-      verGimnasio: `VIEW GYM`,
-      loQueSigue: `What's next`
-    },
-    primerosPasos: {
-      titulo: `FIRST STEPS`,
-      pasos: {
-        starters: `CHOOSE YOUR STARTER`,
-        ruta: `PLAY A ROUTE BATTLE`,
-        market: `BUY CANDIES AT THE SHOP`,
-        subir: `LEVEL UP A POKÉMON WITH ▲`,
-        safari: `ROLL AT THE SAFARI`,
-        medalla: `BEAT BROCK`
-      },
-      etiqueta: (e, t) => `First steps: ${e} of ${t}`
-    },
-    bienvenida: {
-      titulo: `YOUR TEAM IS READY!`,
-      pasos: [{
-        donde: `ROUTE`,
-        que: `Battle on the route to earn gold and tickets.`
-      }, {
-        donde: `SHOP`,
-        que: `With gold, buy candies and items to improve your Pokémon.`
-      }, {
-        donde: `SAFARI`,
-        que: `With tickets, roll at the Safari to get new Pokémon.`
-      }],
-      meta: `When you're strong, challenge the gym and win badges.`,
-      jugarRuta: `PLAY A ROUTE`
-    },
-    tuEquipo: {
-      titulo: `YOUR TEAM`,
-      etiqueta: `Your team`,
-      editar: `EDIT`,
-      fijo: `LOCKED UNTIL THE ENCOUNTER ENDS`,
-      fijoEtiqueta: `Your team, locked until the encounter ends`,
-      anterior: `Previous team`,
-      siguiente: `Next team`,
-      equipoNDeM: (e, t) => `Team ${e} of ${t}`,
-      sale: (e, t) => `${e} GOES ${rv(t).toUpperCase()}`,
-      pasaAl: e => `MOVES TO ${rv(e).toUpperCase()}`,
-      soltarSobreOtro: `DROP ON ANOTHER · ESC CANCELS`,
-      soltar: e => `DROP: ${e} · ESC CANCELS`,
-      guardando: `SAVING…`,
-      activoGuardado: e => `ACTIVE: ${e} · SAVED`,
-      ordenGuardado: `ORDER SAVED`
-    },
-    pokedex: {
-      tenidas: (e, t) => `${e} OF ${t}`,
-      deTotal: (e, t) => `${e} OF ${t}`,
-      hitoTitulo: `legendary: a story milestone`,
-      hito: `GOAL`,
-      alola: `ALOLA`,
-      galar: `GALAR`,
-      hisui: `HISUI`,
-      paldea: `PALDEA`,
-      mega: `MEGA`,
-      gigamax: `GIGA`,
-      ninguno: `No Pokémon with that name or number`,
-      todos: `ALL`,
-      especiales: `SPECIALS`,
-      regionales: `REGIONALS`,
-      buscar: `SEARCH BY NAME OR POKÉMON NO.`,
-      buscarEtiqueta: `search`,
-      enSombra: [`IN SHADOW: THE ONES YOU'RE MISSING`, `TAP THEM TO SEE WHERE TO GET THEM`],
-      soloMirar: `VIEW ONLY`,
-      fuera: `OUT`,
-      fueraDeLaArena: `NOT PLAYABLE: it would only learn Transform, which isn't in the game yet.`,
-      statsBase: `BASE STATS`,
-      movimientosDelSet: `MOVE SET`,
-      enTuEquipo: `IN YOUR TEAM`,
-      habilitarShiny: `ENABLE SHINY`,
-      deshabilitarShiny: `DISABLE SHINY`,
-      deDondeSale: `HOW TO GET IT`
-    },
-    atlas: {
-      deTotal: (e, t) => `${e} OF ${t}`,
-      ninguno: `No move or ability matches that filter`,
-      todos: `ALL`,
-      habilidad: `ABILITIES`,
-      especial: `SPECIALS`,
-      buscar: `SEARCH BY NAME OR POKÉMON NO.`,
-      buscarEtiqueta: `search the atlas`,
-      soloMirar: [`MOVES AND ABILITIES ON THE ROSTER`, `TAP THEM TO SEE WHO LEARNS THEM`],
-      aprenden: `LEARNED BY`,
-      estadoZ: `EFFECTS`,
-      poderZ: `POWER`,
-      nivel: e => `Lv. ${e}`,
-      sinNivel: `—`,
-      habilidadTag: `ABILITY`,
-      gigamaxTag: `GIGANTAMAX`,
-      dinamaxTag: `DYNAMAX`,
-      zTag: `Z`,
-      tipo: `TYPE`
-    },
-    principal: {
-      cargandoTuEquipo: `Loading your team…`,
-      sinEquipo: `NO TEAM`,
-      saleDeStarters: `Your team comes from your starters: choose them to begin.`,
-      equipoFijo: `With an encounter in progress the team stays locked until it ends.`,
-      yaNoEsta: `That Pokémon is no longer on your team.`
-    },
-    sala: {
-      usarEnLaSala: `USE IN THE ROOM`,
-      necesitasCuenta: `You need an account to play with your collection.`,
-      cargandoColeccion: `Loading your collection…`,
-      armaUnEquipo: `Build a team of 3 from your collection (EDIT).`,
-      cargandoEquipos: `Loading your teams…`,
-      equipoLibre: e => `Your free team: ${e}`
-    }
-  }),
-  iv = y({
-    numeros: [`Ninguna`, `Una`, `Dos`, `Tres`, `Cuatro`, `Cinco`],
-    entrenamiento: {
-      titulo: `Entrenamiento`,
-      frase: `Un banco con un muñeco para probar tus movimientos y tu equipo sin apuro, antes de combatir de verdad.`
-    },
-    safari: {
-      titulo: `Safari`,
-      frase: `Tiradas con boletos para conseguir Pokémon nuevos de las zonas que ya abriste, con las chances a la vista. Los repetidos te dan oro y suben de nivel al tuyo si está más bajo.`
-    },
-    market: {
-      titulo: `Tienda`,
-      frase: `Bayas y consumibles para el combate, objetos para equipar a cada Pokémon y cosméticos que no tocan el balance, con monedas del juego.`
-    },
-    misiones: {
-      titulo: `Misiones`,
-      frase: (e, t) => `${e} misiones por día (ganar combates, conectar movimientos supereficaces, jugar con el tipo del día) y ${t} semanales (un líder, un combate con un amigo, un 2v2) que dan boletos.`
-    },
-    logros: {
-      titulo: `Logros`,
-      frase: `Logros para siempre (tu Pokédex, tus combates, tus evoluciones) que dan boletos, y los cinco legendarios que se abren con los hitos de la historia.`
-    }
-  }, {
-    numeros: [`No`, `One`, `Two`, `Three`, `Four`, `Five`],
-    entrenamiento: {
-      titulo: `Training`,
-      frase: `A bench with a dummy to test your moves and your team at your own pace, before fighting for real.`
-    },
-    safari: {
-      titulo: `Safari`,
-      frase: `Ticket rolls to get new Pokémon from the zones you've already opened, with the odds in plain sight. Duplicates give you gold and level yours up if it is lower.`
-    },
-    market: {
-      titulo: `Shop`,
-      frase: `Berries and consumables for battle, items to equip on each Pokémon and cosmetics that don't touch the balance, bought with in-game coins.`
-    },
-    misiones: {
-      titulo: `Missions`,
-      frase: (e, t) => `${e} missions per day (win battles, land super effective hits, play with the type of the day) and ${t} weekly ones (a leader, a battle with a friend, a 2v2) that give tickets.`
-    },
-    logros: {
-      titulo: `Achievements`,
-      frase: `Lifetime achievements (your Pokédex, your battles, your evolutions) that give tickets, and the five legendaries unlocked by story milestones.`
-    }
-  });
+var K = window.PR_IDIOMA.dicc("hub"),
+  iv = window.PR_IDIOMA.dicc("hubCards");
 
 function av(e, t) {
   let n = K().sigue;
@@ -13152,8 +11013,9 @@ function gv(e, t, n, r) {
       clase: `ruta-heroe${l?` recomendada`:``}`
     }) : null;
   let PEP = e.tipo === `lista` && r.eventos && !c ? window.__PR_EVENTOS?.pendiente() : null,
-    PEVt = e.tipo === `lista` && r.eventos ? PEP?.titulo.toUpperCase() ?? (e.medallas?.campeon ? q().despues.titulo : null) : null,
-    PEV = PEVt ? D(PEVt, r.eventos, {
+    PEVhay = e.tipo === `lista` && r.eventos && (PEP || e.medallas?.campeon),
+    PEVt = PEP ? PEP.titulo.toUpperCase() : q().despues.titulo,
+    PEV = PEVhay ? D(PEVt, r.eventos, {
       rol: `primario`,
       grande: !0,
       tecla: PEP ? `ENTER` : `V`,
@@ -13180,7 +11042,7 @@ function _v(e, t, n, r) {
     }, Vp(prD ? window.__PR_DEFENSA.retador().id : `rojo`, 2)), k(`span`, {
       class: `vs-heroe px32 txt-duro`,
       "aria-hidden": `true`
-    }, `VS`), k(`div`, {
+    }, K().vs), k(`div`, {
       class: `vs-jefe`,
       "aria-hidden": `true`
     }, Vp(prD ? `rojo` : e.sigue.jefe, 2, !0))] : [];
@@ -13325,7 +11187,7 @@ function jv(e, t) {
     class: `titular cromo vacio${i}`,
     "data-slot": String(e.slot),
     "data-tam": `tira`
-  }, xv(`tira`), Av(`retrato-tira`, w().tira.huecoLibre(e.slot + 1, r !== void 0), r, k(`span`, {
+  }, xv(`tira`), Av(`retrato-tira`, (r !== void 0 ? w().tira.huecoLibreElegir : w().tira.huecoLibre)(e.slot + 1), r, k(`span`, {
     class: `mas-tira`
   }, r ? w().tira.elegir : w().tira.libre)));
   let a = `${w().nivelDe(n.nombre,n.nivel)}${r?w().tira.abrirEnEquipo:``}`;
@@ -13363,7 +11225,7 @@ function Fv(e, t, n) {
     let i = r ? Yt(r) : void 0,
       a = t === `equipable` ? w().tira.sinObjeto : w().tira.sinBaya,
       o = n.soloLectura || !n.alTocarObjeto ? void 0 : () => n.alTocarObjeto?.(e, t),
-      s = `${i?.nombre??a}${o?i?w().tira.cambiar:w().tira.equipar:``}`;
+      s = o ? i ? w().tira.cambiar(an(i)) : w().tira.equipar(a) : i ? an(i) : a;
     return Av(`obj-tira${i?``:` libre`}`, s, o, fg(i?.id, 1) ?? k(`span`, {
       class: `hueco-libre`,
       "aria-hidden": `true`
@@ -13381,7 +11243,7 @@ function Iv(e, t, n) {
   }, ...(t.movimientos ?? []).map((i, a) => {
     let o = n.soloLectura || !n.alTocarMovimiento ? void 0 : () => n.alTocarMovimiento?.(e, a),
       s = !i && a === r,
-      c = Av(`mov-tira${i?``:` libre`}${s?` guia`:``}`, i ? `${i.nombre}, ${mr(i.tipo)}` : w().tira.huecoLibre(a + 1, !1), o, k(`span`, {}, i ? i.nombre : s ? w().tira.huecoLibreMarca : `—`), s && t.guia?.principal ? Sd() : null);
+      c = Av(`mov-tira${i?``:` libre`}${s?` guia`:``}`, i ? `${i.nombre}, ${mr(i.tipo)}` : w().tira.huecoLibre(a + 1), o, k(`span`, {}, i ? i.nombre : s ? w().tira.huecoLibreMarca : `—`), s && t.guia?.principal ? Sd() : null);
     return i && (c.dataset.tipo = i.tipo), c
   }))
 }
@@ -13664,235 +11526,7 @@ function $v(e, t, n = {}) {
     repintar: a
   }), i), e.append(r.el), e.classList.add(`con-tira`), a
 }
-var q = y({
-    miga: {
-      home: `INICIO`,
-      gimnasio: `GIMNASIO`,
-      starters: `STARTERS`
-    },
-    starters: {
-      titulo: `ELIGE TU PRIMER POKÉMON`,
-      nota: e => `Comienza a nivel ${e} y sube con caramelos. El segundo se consigue en el Safari con lo que ganes en la ruta.`,
-      sacarlo: `toca para sacarlo`,
-      elegirlo: `toca para elegirlo`,
-      lineaEvolutiva: `LÍNEA EVOLUTIVA`,
-      formaBase: `INICIAL`,
-      arrancaCon: e => `COMIENZA CON · NV ${e}`,
-      seAbre: e => `SE ABRE A NV ${e}`,
-      nv: e => `NV ${e}`,
-      empezando: `COMENZANDO…`,
-      empezar: `COMENZAR CON ESTE`,
-      elegiUno: `ELIGE UNO`,
-      tus3: `TU INICIAL`,
-      falta: `Elige tu inicial.`,
-      lista: `Listo: este es tu primer Pokémon.`
-    },
-    rutas: {
-      cargando: `CARGANDO TU PROGRESO…`,
-      conectando: `Conectando con tu cuenta.`
-    },
-    ficha: {
-      ganarlePaga: `Ganarle paga`,
-      seVeAlEnfrentarlo: `Se ve al enfrentarlo`,
-      pokemonDelRival: (e, t, n) => `${e}, nivel ${t}, ${n.join(` y `)}`,
-      ganado: `GANADO`,
-      sigue: `SIGUE`,
-      meta: `META`,
-      campeon: `CAMPEÓN`,
-      lider: `LÍDER`,
-      saca: e => `Saca 3 de sus ${e} según tu equipo.`,
-      sacaVisible: e => `ELIGE 3 DE SUS ${e} SEGÚN TU EQUIPO`,
-      ariaSigue: `, sigue`,
-      ariaGanado: `, ganado`,
-      ariaGanada: `, ganada`,
-      nv: `NV`
-    },
-    cabeza: {
-      ligaAbrio: `LA LIGA ABRIÓ`,
-      ligaAbre: `SE ABRE CON LA LIGA`,
-      medallaAbrio: `ESTA MEDALLA ABRIÓ`,
-      medallaAbre: `SE ABRE CON LA MEDALLA`,
-      combatesPorRival: e => `${e} COMBATES · UNA ARENA POR RIVAL`,
-      ganada: `GANADA`,
-      premioDelEncuentro: `PREMIO DEL ENCUENTRO`,
-      marcaLiga: e => `LIGA POKÉMON · ${e} COMBATES SEGUIDOS`,
-      marcaGimnasio: (e, t, n) => `GIMNASIO ${e} DE 8 · TIPO ${t} · ARENA ${n}`,
-      altoMandoYCampeon: `ALTO MANDO Y CAMPEÓN`,
-      marcaVuelta: `DESAFÍOS DEL CAMPEÓN`,
-      marcaDesafio: `DESAFÍOS DEL CAMPEÓN`,
-      combateDe: (e, t) => `COMBATE ${e} DE ${t}: `
-    },
-    ruta: {
-      listo: `LISTO`,
-      sinPremio: `SIN PREMIO`,
-      sigue: `SIGUE`,
-      vuelveALas21: `VUELVE MAÑANA`,
-      ganando: `GANANDO`,
-      conviene: `· RECOMENDADO`,
-      unRival: `UN RIVAL AL AZAR · A TU NIVEL`,
-      jugaste: `JUGASTE`,
-      hoy: `HOY`,
-      conPremio: e => `/${e} CON PREMIO`,
-      ruta: `RUTA`,
-      combateDeRuta: `COMBATE DE RUTA`,
-      fRivales: `RIVALES:`,
-      fNivel: `A TU NIVEL`,
-      fGanando: `GANANDO:`,
-      fPremio: `PREMIO:`,
-      fJugaste: `JUGASTE:`,
-      fConvienen: `RECOMENDADO:`,
-      fPremiosHoy: `PREMIOS HOY:`
-    },
-    gimnasio: {
-      necesita3: `TU EQUIPO ACTIVO ESTÁ VACÍO: ÁRMALO CON A`,
-      pelea: `Tu equipo activo combate, en su orden de salida. Eliges los tres en EQUIPO.`,
-      detalle: e => `${e} Perder cierra el encuentro y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez; la medalla paga los caramelos. Durante el encuentro tu equipo queda fijo: se elige antes de comenzar. La ruta no avanza la escalera: paga oro y boletos.`,
-      aMedias: `ENCUENTRO A MEDIAS · CONTINÚAS DESDE DONDE LO DEJASTE, CON LA VIDA QUE TENÍAN`,
-      perderVuelve: `PERDER VUELVE A LORELEI`,
-      perderCierra: `PERDER CIERRA EL ENCUENTRO`,
-      sacaTres: ``,
-      reglas: (e, t, n) => `${e} COMBATES SEGUIDOS · RECUPERAS LA MITAD DE LO PERDIDO ENTRE COMBATES · ${t}${n}`,
-      reglasDelEncuentro: `Reglas del encuentro`,
-      armarEquipo: `ARMAR EQUIPO`,
-      continuar: e => `CONTINUAR · ${e}`,
-      empezarCon: e => `COMENZAR CON ${e}`,
-      tusRecursos: `Tus recursos`,
-      campeon: `CAMPEÓN`,
-      altoMando: e => `ALTO MANDO ${e}/4`,
-      sinStarters: `Todavía no elegiste tus iniciales.`,
-      cargando: `Cargando tu progreso…`,
-      deVida: e => `${e}% de vida`,
-      despuesDeBlue: `DESPUÉS DE BLUE`,
-      volverAlEncuentro: `VOLVER AL ENCUENTRO`,
-      perderCierraLaRun: `Perder reinicia el desafío (la vuelta vuelve a Brock, el desafío a Lorelei) y cobras lo jugado.`
-    },
-    despues: {
-      armaTuEquipo: `Arma tu equipo antes: faltan titulares.`,
-      jugar: `JUGAR`,
-      cintaGanada: `CINTA GANADA`,
-      boletos: e => `+${e} BOLETOS`,
-      pagaDeSiempre: `PAGA LO DE SIEMPRE`,
-      laPrimeraVez: `LA PRIMERA VEZ`,
-      completada: `COMPLETADA`,
-      sinPremio: `SIN PREMIO`,
-      titulo: `DESAFÍOS DEL CAMPEÓN`,
-      etiqueta: `UNA REGLA POR VEZ · TUS POKÉMON COMBATEN AL TOPE DE CADA RIVAL · LOS DESAFÍOS SON LA LIGA`
-    }
-  }, {
-    miga: {
-      home: `HOME`,
-      gimnasio: `GYM`,
-      starters: `STARTERS`
-    },
-    starters: {
-      titulo: `PICK YOUR FIRST POKÉMON`,
-      nota: e => `It starts at level ${e} and levels up with candies. Your second one comes from the Safari with what you earn on the route.`,
-      sacarlo: `tap to remove it`,
-      elegirlo: `tap to pick it`,
-      lineaEvolutiva: `EVOLUTION LINE`,
-      formaBase: `BASE`,
-      arrancaCon: e => `STARTS WITH · LV ${e}`,
-      seAbre: e => `OPENS AT LV ${e}`,
-      nv: e => `LV ${e}`,
-      empezando: `STARTING…`,
-      empezar: `START WITH THIS ONE`,
-      elegiUno: `PICK ONE`,
-      tus3: `YOUR STARTER`,
-      falta: `Pick your starter.`,
-      lista: `Done: this is your first Pokémon.`
-    },
-    rutas: {
-      cargando: `LOADING YOUR PROGRESS…`,
-      conectando: `Connecting to your account.`
-    },
-    ficha: {
-      ganarlePaga: `Winning pays`,
-      seVeAlEnfrentarlo: `Revealed when you face it`,
-      pokemonDelRival: (e, t, n) => `${e}, level ${t}, ${n.join(` and `)}`,
-      ganado: `WON`,
-      sigue: `NEXT`,
-      meta: `GOAL`,
-      campeon: `CHAMPION`,
-      lider: `LEADER`,
-      saca: e => `Brings 3 of its ${e} depending on your team.`,
-      sacaVisible: e => `PICKS 3 OF ITS ${e} BASED ON YOUR TEAM`,
-      ariaSigue: `, next`,
-      ariaGanado: `, won`,
-      ariaGanada: `, won`,
-      nv: `LV`
-    },
-    cabeza: {
-      ligaAbrio: `THE LEAGUE OPENED`,
-      ligaAbre: `OPENS WITH THE LEAGUE`,
-      medallaAbrio: `THIS BADGE OPENED`,
-      medallaAbre: `OPENS WITH THE BADGE`,
-      combatesPorRival: e => `${e} BATTLES · ONE ARENA PER RIVAL`,
-      ganada: `WON`,
-      premioDelEncuentro: `ENCOUNTER REWARD`,
-      marcaLiga: e => `POKÉMON LEAGUE · ${e} BATTLES IN A ROW`,
-      marcaGimnasio: (e, t, n) => `GYM ${e} OF 8 · ${t} TYPE · ${n} ARENA`,
-      altoMandoYCampeon: `ELITE FOUR AND CHAMPION`,
-      marcaVuelta: `CHAMPION CHALLENGES`,
-      marcaDesafio: `CHAMPION CHALLENGES`,
-      combateDe: (e, t) => `BATTLE ${e} OF ${t}: `
-    },
-    ruta: {
-      listo: `READY`,
-      sinPremio: `NO REWARD`,
-      sigue: `NEXT`,
-      vuelveALas21: `COME BACK TOMORROW`,
-      ganando: `ON A WIN`,
-      conviene: `· RECOMMENDED`,
-      unRival: `A RANDOM RIVAL · AT YOUR LEVEL`,
-      jugaste: `PLAYED`,
-      hoy: `TODAY`,
-      conPremio: e => `/${e} WITH REWARD`,
-      ruta: `ROUTE`,
-      combateDeRuta: `ROUTE BATTLE`,
-      fRivales: `RIVALS:`,
-      fNivel: `AT YOUR LEVEL`,
-      fGanando: `ON A WIN:`,
-      fPremio: `REWARD:`,
-      fJugaste: `PLAYED:`,
-      fConvienen: `RECOMMENDED:`,
-      fPremiosHoy: `REWARDS TODAY:`
-    },
-    gimnasio: {
-      necesita3: `YOUR ACTIVE TEAM IS EMPTY: BUILD IT WITH A`,
-      pelea: `Your active team fights, in its sending order. You pick the three in TEAM.`,
-      detalle: e => `${e} Losing ends the encounter and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the candies. During the encounter your team is locked: pick it before starting. Routes don't advance the ladder: they pay gold and tickets.`,
-      aMedias: `ENCOUNTER IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH THEIR CURRENT HP`,
-      perderVuelve: `LOSING SENDS YOU BACK TO LORELEI`,
-      perderCierra: `LOSING ENDS THE ENCOUNTER`,
-      sacaTres: ``,
-      reglas: (e, t, n) => `${e} BATTLES IN A ROW · YOU RECOVER HALF OF WHAT YOU LOST BETWEEN BATTLES · ${t}${n}`,
-      reglasDelEncuentro: `Encounter rules`,
-      armarEquipo: `BUILD TEAM`,
-      continuar: e => `CONTINUE · ${e}`,
-      empezarCon: e => `START WITH ${e}`,
-      tusRecursos: `Your resources`,
-      campeon: `CHAMPION`,
-      altoMando: e => `ELITE FOUR ${e}/4`,
-      sinStarters: `You haven't picked your starters yet.`,
-      cargando: `Loading your progress…`,
-      deVida: e => `${e}% HP`,
-      despuesDeBlue: `AFTER BLUE`,
-      volverAlEncuentro: `BACK TO THE ENCOUNTER`,
-      perderCierraLaRun: `Losing resets the challenge (the full run goes back to Brock, a challenge to Lorelei) and you keep what you earned.`
-    },
-    despues: {
-      armaTuEquipo: `Build your team first: you're missing lineup Pokémon.`,
-      jugar: `PLAY`,
-      cintaGanada: `RIBBON WON`,
-      boletos: e => `+${e} TICKETS`,
-      pagaDeSiempre: `PAYS AS USUAL`,
-      laPrimeraVez: `THE FIRST TIME`,
-      completada: `COMPLETED`,
-      sinPremio: `NO REWARD`,
-      titulo: `CHAMPION CHALLENGES`,
-      etiqueta: `ONE RULE AT A TIME · YOUR POKÉMON FIGHT AT EACH RIVAL'S CAP · THE CHALLENGES ARE THE LEAGUE`
-    }
-  }),
+var q = window.PR_IDIOMA.dicc("routes"),
   ey = [`rock`, `water`, `electric`, `grass`, `poison`, `psychic`, `fire`, `ground`, `ice`, `fighting`, `ghost`, `dragon`, `normal`],
   ty = e => be().medallas[e - 1] ?? null,
   ny = e => {
@@ -13975,7 +11609,7 @@ function my(e, t, n) {
     class: `pk-rival`,
     "data-tipo": r[0],
     role: `img`,
-    "aria-label": q().ficha.pokemonDelRival(t.nombre(e.especie), e.nivel, r.map(mr))
+    "aria-label": q().ficha.pokemonDelRival(t.nombre(e.especie), e.nivel, window.PR_IDIOMA.unir(r.map(mr)))
   }, jp(e.especie, `rival`, py), k(`span`, {
     class: `nv-pk`
   }, k(`small`, {}, q().ficha.nv), k(`b`, {
@@ -14325,7 +11959,7 @@ var Ay = class {
         r = this.listo,
         i = v().final,
         PD = window.__PR_DEFENSA?.activa(),
-        a = e.evento ? (t ? Ey(document.documentElement.lang === `en` ? `CONTINUE` : `CONTINUAR`, () => e.salir()) : Ey(i.reintentar, () => e.otraVez())) : PD ? Ey(window.__PR_DEFENSA.boton(), () => window.__PR_DEFENSA.pelear(() => e.otraVez())) : r ? Ey(i.pelear(e.guia?.jefe ?? ``), () => e.pelear()) : Ey(n ? i.otraRuta : i.reintentar, () => e.otraVez()),
+        a = e.evento ? (t ? Ey(i.continuar, () => e.salir()) : Ey(i.reintentar, () => e.otraVez())) : PD ? Ey(window.__PR_DEFENSA.boton(), () => window.__PR_DEFENSA.pelear(() => e.otraVez())) : r ? Ey(i.pelear(e.guia?.jefe ?? ``), () => e.pelear()) : Ey(n ? i.otraRuta : i.reintentar, () => e.otraVez()),
         o = !e.evento && (r || PD) ? Ty(i.otraRuta, null, () => e.otraVez()) : null,
         s = r && !PD ? k(`b`, {
           class: `listo-final`
@@ -14831,7 +12465,7 @@ function sb(e, t, n) {
     case `movimientoNuevo`:
       return {
         // Short on purpose ("+55 MOVES"): the long text got cut on the team cards
-        texto: document.documentElement.lang === `en` ? `+${e.n} ${e.n===1?`MOVE`:`MOVES`}` : `+${e.n} ${e.n===1?`MOVIMIENTO`:`MOVIMIENTOS`}`, principal: n, foco: {
+        texto: z().tarjeta.masMovimientos(e.n), principal: n, foco: {
           k: `movimiento`,
           hueco: r.hueco,
           mov: 0
@@ -14897,14 +12531,14 @@ function cb(e, t, n) {
       hueco: c.hueco,
       cual: `baya`,
       objeto: o.objeto,
-      objetoNombre: o.nombre,
+      objetoNombre: prNombreObjeto(o),
       nombre: c.nombre
     } : !c.conEquipable && s ? {
       k: `equipar`,
       hueco: c.hueco,
       cual: s.clase,
       objeto: s.objeto,
-      objetoNombre: s.nombre,
+      objetoNombre: prNombreObjeto(s),
       nombre: c.nombre
     } : !a && t.caramelos > 0 && c.nivel < t.tope ? {
       k: `subir`,
@@ -15023,7 +12657,7 @@ function hb(e) {
     estado: pb(Gy(mb(e), ponerSetsDelEquipo(e.equipos.miembros(), t, e.historia.estado?.equipos), r.progreso, e.nombre, t => {
       let n = e.manifest.movimientos[t];
       return n ? {
-        nombre: nn(t, n.nombreEs),
+        nombre: nn(t),
         tipo: n.tipo
       } : null
     })),
@@ -15043,7 +12677,7 @@ function gb(e, t, n, r, i) {
   let c = Md(_d(o, e.nombre, t => {
     let n = e.manifest.movimientos[t];
     return n ? {
-      nombre: nn(t, n.nombreEs),
+      nombre: nn(t),
       tipo: n.tipo
     } : void 0
   }), {
@@ -15127,7 +12761,7 @@ var vb = 4e3,
       let r = n.tipo === `jugado` ? this.d.historia.estado?.recompensas ?? null : null,
         i = n.tipo === `jugado` && n.rival ? {
           id: n.rival,
-          nombre: n.extra?.length ? [n.rival, ...n.extra].map(e => me(e)).join(document.documentElement.lang === `en` ? ` & ` : ` y `) : me(n.rival),
+          nombre: n.extra?.length ? window.PR_IDIOMA.unir([n.rival, ...n.extra].map(e => me(e))) : me(n.rival),
           extra: n.extra ?? []
         } : null;
       this.mostrar(new Ay({
@@ -15204,13 +12838,13 @@ var vb = 4e3,
       if (!n?.progreso) return;
       let PEc = t === 0 && !n.run ? window.__PR_EVENTOS?.pendiente() : null;
       if (PEc) {
-        let en = document.documentElement.lang === `en`,
+        let x = K().gimnasioCerrado,
           c = document.querySelector(`.escenario`) ?? document.body,
           M = null;
         M = Ec(c, {
-          titulo: en ? `GYM CLOSED` : `GIMNASIO CERRADO`,
-          cuerpo: [k(`p`, {}, en ? `The gym is closed until you finish: ${PEc.titulo}.` : `El gimnasio está cerrado hasta que termines: ${PEc.titulo}.`)],
-          acciones: [D(en ? `GO TO EVENT` : `IR AL EVENTO`, () => {
+          titulo: x.titulo,
+          cuerpo: [k(`p`, {}, x.cuerpo(PEc.titulo))],
+          acciones: [D(x.irAlEvento, () => {
             M.cerrar(), this.d.alHub(), setTimeout(() => document.querySelector(`[data-foco=eventos]`)?.click(), 400)
           }, {
             rol: `primario`,
@@ -15288,7 +12922,7 @@ var vb = 4e3,
             }
           })
         } catch (o) {
-          console.error(`No se pudo abrir el combate de la historia`, o), a = {
+          window.PR_CONSOLA.error(`noCombateHistoria`, null, o), a = {
             tipo: `noSeAbrio`,
             texto: v().carga.noArena,
             motivo: `carga`
@@ -15451,8 +13085,7 @@ var Tb = {
   get lugares() {
     return (window.__PR_EQUIPO?.tope() ?? 3)
   },
-  favoritos: 2,
-  nombreDeStarters: `Starters`
+  favoritos: 2
 };
 
 function Eb(e) {
@@ -15460,7 +13093,7 @@ function Eb(e) {
   // Empty collection (e.g. hardcore): stay in the story editor, do not fall back to the free one/entire dex
   return {
     equipos: [{
-      nombre: Tb.nombreDeStarters,
+      nombre: K().primerEquipo,
       lugares: t
     }],
     activo: 0,
@@ -15826,203 +13459,7 @@ function Hb(e) {
 }
 var Ub = e => 1 << Ib.indexOf(e);
 Rb.reduce((e, t) => e | Ub(t), 0), Ub(`lider`) | Ub(`amigo`) | Ub(`dosVsDos`);
-var J = y({
-    misiones: {
-      recursos: `Tus recursos`,
-      misiones: `MISIONES`,
-      logros: `LOGROS`,
-      cargando: `Cargando…`,
-      sinStarters: `Todavía no elegiste tus iniciales.`,
-      diarias: `DIARIAS`,
-      semanales: `SEMANALES`,
-      renuevanEn: e => `SE RENUEVAN EN ${e}`,
-      tipoDeHoy: `EL TIPO DE HOY`,
-      notaTipo: `La diaria de tipo es la misma para todos.`,
-      notaSemanales: `Las semanales suman al terminar una PARTIDA ONLINE entrando con tu cuenta.`,
-      notaBoletos: `Los boletos van al SAFARI.`,
-      paraSiempre: `PARA SIEMPRE`,
-      legendarios: `LEGENDARIOS`,
-      notaLegendarios: `Selecciona uno disponible para enfrentarlo. Si lo derrotas, será tuyo. Si ya lo has capturado, puedes volver a enfrentarlo sin recompensa.`,
-      paradoja: `PARADOJAS`,
-      notaParadoja: `Selecciona uno disponible para enfrentarlo con tu equipo de 3. Si lo derrotas, será tuyo y perderás a los 3 Pokémon de tu equipo. Si ya lo has capturado, puedes volver a enfrentarlo con cualquier equipo, sin recompensa.`,
-      reclamar: `RECLAMAR`,
-      cobrada: `COBRADA`,
-      cobraste: e => `COBRASTE ${e} ${e===1?`BOLETO`:`BOLETOS`}.`,
-      capturado: `CAPTURADO`,
-      enfrentar: e => `ENFRENTAR · NV ${e}`,
-      abierto: e => `DISPONIBLE · NV ${e}`,
-      enfrentarA: (e, t) => `Enfrentar a ${e}, nivel ${t}`,
-      revanchaA: (e, t) => `Volver a enfrentar a ${e}, nivel ${t}, sin recompensa`,
-      tipo: e => `JUEGA CON UN POKÉMON ${e}`,
-      titulos: {
-        ganar: `GANA UN COMBATE`,
-        superEficaces: `3 GOLPES SÚPER EFICACES`,
-        lider: `UN LÍDER SIN EVOLUCIONAR`,
-        pokedex25: `POKÉDEX 25`,
-        pokedex50: `POKÉDEX 50`,
-        pokedex100: `POKÉDEX 100`,
-        combates100: `100 COMBATES`,
-        evoluciones10: `10 EVOLUCIONES`,
-        amigo: `JUEGA CON UN AMIGO`,
-        dosVsDos: `JUEGA UN 2V2`
-      },
-      textos: {
-        ganar: `Cualquiera: gimnasio, combate de ruta o legendario.`,
-        superEficaces: `Conecta golpes súper eficaces contra el tipo débil a tus movimientos.`,
-        tipo: `Un combate con un titular de ese tipo (cambia todos los días).`,
-        lider: `Derrota a un líder, a la Elite o a Blue con titulares que todavía no evolucionaron.`,
-        pokedex25: `Consigue 25 especies en tu Pokédex.`,
-        pokedex50: `Consigue 50 especies en tu Pokédex.`,
-        pokedex100: `Consigue 100 especies en tu Pokédex.`,
-        combates100: `Juega 100 combates de gimnasio, de ruta o legendarios, ganados o perdidos.`,
-        evoluciones10: `Haz evolucionar 10 Pokémon de tu colección.`,
-        amigo: `Una PARTIDA ONLINE con un amigo de tu lista, de rival o de compañero.`,
-        dosVsDos: `Una PARTIDA ONLINE de 2 contra 2 (los lugares vacíos los juega un bot).`
-      },
-      tiempo: {
-        dias: (e, t) => `${e} D ${t} H`,
-        horas: (e, t) => `${e} H ${t} MIN`,
-        minutos: e => `${e} MIN`
-      },
-      de: (e, t) => `${e} de ${t}`
-    },
-    safari: {
-      recursos: `Tus recursos`,
-      shinyAviso: `¡¡SHINY!!`,
-      abriendo: `Abriendo el safari…`,
-      zona: `ZONA SAFARI`,
-      tirar: e => `TIRAR ${e}`,
-      elPool: `POKÉMON DISPONIBLES`,
-      todos: `¡LOS TIENES TODOS!`,
-      faltan: (e, t) => `TE FALTAN ${e} DE ${t}`,
-      regla: (e, t) => `NV ${e} · ${t}% INTERMEDIOS`,
-      reglaSinIntermedias: e => `NV ${e} · INTERMEDIOS CON 2 MEDALLAS`,
-      poolDeHoy: `Pokémon disponibles`,
-      faltaUno: `Te falta uno`,
-      intermedio: `, intermedio`,
-      cartelShiny: `¡SHINY!`,
-      salioShiny: `¡Salió un shiny!`,
-      intermediaTitulo: e => `INTERMEDIOS · ${e}% POR TIRADA`,
-      intermediaTexto: `Evoluciones intermedias (Charmeleon, Ivysaur…). Cada tirada es pura suerte, también las de TIRAR 10.`,
-      intermediaDesde: `INTERMEDIOS · DESDE LA 2.ª MEDALLA`,
-      intermediaDesdeTexto: `Con la 2.ª medalla también aparecen evoluciones intermedias, al azar.`,
-      nivelTitulo: e => `ENTRAN A NV ${e}`,
-      nivelTexto: `El Pokémon que obtienes entra a la mitad de tu nivel máximo: súbelo con caramelos para llevarlo a tu nivel máximo.`,
-      repetido: e => `Cada repetido te da ${e} de oro. Si el tuyo está más bajo, sube a ese nivel.`,
-      marca: {
-        shinyNuevo: `¡SHINY NUEVO!`,
-        tuyoBrilla: `¡AHORA BRILLA!`,
-        oro: e => `+${e} ORO`,
-        intermediaNueva: `¡INTERMEDIA NUEVA!`,
-        nuevo: `¡NUEVO!`
-      },
-      linea: {
-        salioShiny: `¡SALIÓ UN SHINY! BRILLA PARA SIEMPRE. `,
-        salieronShiny: e => `¡SALIERON ${e} SHINY! BRILLAN PARA SIEMPRE. `,
-        nuevos: e => `¡${e} ${e===1?`POKÉMON NUEVO`:`POKÉMON NUEVOS`} EN TU COLECCIÓN!`,
-        todosRepetidos: e => `TODOS REPETIDOS: +${e} ORO.`,
-        subieron: (e, t) => `TODOS REPETIDOS: +${e} ORO. ${t === 1 ? `UNO SUBIÓ` : `${t} SUBIERON`} DE NIVEL.`
-      }
-    }
-  }, {
-    misiones: {
-      recursos: `Your resources`,
-      misiones: `MISSIONS`,
-      logros: `ACHIEVEMENTS`,
-      cargando: `Loading…`,
-      sinStarters: `You haven't picked your starters yet.`,
-      diarias: `DAILY`,
-      semanales: `WEEKLY`,
-      renuevanEn: e => `RESETS IN ${e}`,
-      tipoDeHoy: `TODAY'S TYPE`,
-      notaTipo: `The daily type mission is the same for everyone.`,
-      notaSemanales: `Weekly missions count when you finish an ONLINE MATCH signed in to your account.`,
-      notaBoletos: `Tickets go to the SAFARI.`,
-      paraSiempre: `FOREVER`,
-      legendarios: `LEGENDARIES`,
-      notaLegendarios: `Select an available one to challenge it. If you defeat it, it's yours. If you've already caught it, you can challenge it again with no reward.`,
-      paradoja: `PARADOX`,
-      notaParadoja: `Select an available one to challenge it with your team of 3. If you defeat it, it's yours and you lose the 3 Pokémon of your team. If you've already caught it, you can challenge it again with any team, with no reward.`,
-      reclamar: `CLAIM`,
-      cobrada: `CLAIMED`,
-      cobraste: e => `CLAIMED ${e} ${e===1?`TICKET`:`TICKETS`}.`,
-      capturado: `CAUGHT`,
-      enfrentar: e => `CHALLENGE · LV ${e}`,
-      abierto: e => `AVAILABLE · LV ${e}`,
-      enfrentarA: (e, t) => `Challenge ${e}, level ${t}`,
-      revanchaA: (e, t) => `Challenge ${e} again, level ${t}, no reward`,
-      tipo: e => `PLAY WITH A ${e} POKÉMON`,
-      titulos: {
-        ganar: `WIN A BATTLE`,
-        superEficaces: `3 SUPER EFFECTIVE HITS`,
-        lider: `BEAT A LEADER UNEVOLVED`,
-        pokedex25: `POKÉDEX 25`,
-        pokedex50: `POKÉDEX 50`,
-        pokedex100: `POKÉDEX 100`,
-        combates100: `100 BATTLES`,
-        evoluciones10: `10 EVOLUTIONS`,
-        amigo: `PLAY WITH A FRIEND`,
-        dosVsDos: `PLAY A 2V2`
-      },
-      textos: {
-        ganar: `Any: gym, route battle or legendary.`,
-        superEficaces: `Land super-effective hits on the type weak to your moves.`,
-        tipo: `A battle with a team member of that type (changes every day).`,
-        lider: `Beat a leader, the Elite Four or Blue with team members that haven't evolved yet.`,
-        pokedex25: `Have 25 species in your Pokédex.`,
-        pokedex50: `Have 50 species in your Pokédex.`,
-        pokedex100: `Have 100 species in your Pokédex.`,
-        combates100: `Play 100 gym, route or legendary battles, won or lost.`,
-        evoluciones10: `Make 10 Pokémon from your collection evolve.`,
-        amigo: `An ONLINE MATCH with a friend from your list, as opponent or partner.`,
-        dosVsDos: `An ONLINE 2 vs 2 MATCH (bots fill the empty spots).`
-      },
-      tiempo: {
-        dias: (e, t) => `${e} D ${t} H`,
-        horas: (e, t) => `${e} H ${t} MIN`,
-        minutos: e => `${e} MIN`
-      },
-      de: (e, t) => `${e} of ${t}`
-    },
-    safari: {
-      recursos: `Your resources`,
-      shinyAviso: `SHINY!!`,
-      abriendo: `Opening the safari…`,
-      zona: `SAFARI ZONE`,
-      tirar: e => `THROW ${e}`,
-      elPool: `AVAILABLE POKÉMON`,
-      todos: `YOU HAVE THEM ALL!`,
-      faltan: (e, t) => `MISSING ${e} OF ${t}`,
-      regla: (e, t) => `LV ${e} · ${t}% INTERMEDIATES`,
-      reglaSinIntermedias: e => `LV ${e} · INTERMEDIATES AT 2 BADGES`,
-      poolDeHoy: `Available Pokémon`,
-      faltaUno: `Missing one`,
-      intermedio: `, intermediate`,
-      cartelShiny: `SHINY!`,
-      salioShiny: `A shiny came out!`,
-      intermediaTitulo: e => `INTERMEDIATES · ${e}% PER THROW`,
-      intermediaTexto: `Intermediate evolutions (Charmeleon, Ivysaur…). Every throw is pure luck, THROW 10 included.`,
-      intermediaDesde: `INTERMEDIATES · FROM THE 2ND BADGE`,
-      intermediaDesdeTexto: `From the 2nd badge, intermediate evolutions show up too, at random.`,
-      nivelTitulo: e => `ENTER AT LV ${e}`,
-      nivelTexto: `The Pokémon you get enters at half your maximum level: raise it with candies to bring it to your maximum level.`,
-      repetido: e => `Each duplicate gives you ${e} gold. If yours is lower, it rises to that level.`,
-      marca: {
-        shinyNuevo: `NEW SHINY!`,
-        tuyoBrilla: `NOW IT SHINES!`,
-        oro: e => `+${e} GOLD`,
-        intermediaNueva: `NEW INTERMEDIATE!`,
-        nuevo: `NEW!`
-      },
-      linea: {
-        salioShiny: `A SHINY CAME OUT! IT SHINES FOREVER. `,
-        salieronShiny: e => `${e} SHINIES CAME OUT! THEY SHINE FOREVER. `,
-        nuevos: e => `${e} NEW POKÉMON IN YOUR COLLECTION!`,
-        todosRepetidos: e => `ALL DUPLICATES: +${e} GOLD.`,
-        subieron: (e, t) => `ALL DUPLICATES: +${e} GOLD. ${t === 1 ? `ONE ROSE` : `${t} ROSE`} IN LEVEL.`
-      }
-    }
-  }),
+var J = window.PR_IDIOMA.dicc("notices"),
   Wb = 3;
 
 function Gb(e, t, n) {
@@ -16108,7 +13545,7 @@ function ex(e, t) {
     o = n ? i ? a.ligaAbrio : a.ligaAbre : i ? a.medallaAbrio : a.medallaAbre;
   return k(`p`, {
     class: `se-abre`
-  }, k(`b`, {}, `${o}: `), ve(r, sy))
+  }, k(`b`, {}, a.rotulo(o)), ve(r, sy))
 }
 
 function tx(e, t) {
@@ -16277,8 +13714,7 @@ function ux(e, t) {
     a = Ge(t.progreso.desafios ?? 0, e),
     o = lx(e, t),
     s = pr(r.jugar, () => t.jugar(e), `chico`),
-    PT = !!window.__PR_TORNEO?.es(e),
-    en = document.documentElement.lang === `en`;
+    PT = !!window.__PR_TORNEO?.es(e);
   return s.append(T(String(e === 7 ? 6 : e >= 8 ? e - 1 : e))), s.dataset.foco = `modo:${e}`, s.disabled = o !== null, k(`div`, {
     class: `fila-modo${a?` ganada`:``}${e===1?` vuelta`:``}`,
     "data-forma": `/8 /8`
@@ -16290,7 +13726,7 @@ function ux(e, t) {
     class: o ? `falta` : void 0
   }, o ?? i.regla)), k(`span`, {
     class: `paga-modo`
-  }, PT ? `+${window.__PR_TORNEO.premio} ` + (en ? `GOLD` : `ORO`) : a ? r.completada : We(e) === `ultima` ? `+5000 ` + (en ? `GOLD` : `ORO`) : r.boletos(n.boletos), k(`small`, {}, PT ? (en ? `EVERY TIME` : `CADA VEZ`) : a ? r.sinPremio : r.laPrimeraVez)), s)
+  }, PT ? r.oro(window.__PR_TORNEO.premio) : a ? r.completada : We(e) === `ultima` ? r.oro(5e3) : r.boletos(n.boletos), k(`small`, {}, PT ? r.cadaVez : a ? r.sinPremio : r.laPrimeraVez)), s)
 }
 
 function PRfm(M, i, j, tk, sin) {
@@ -16348,10 +13784,9 @@ function mx(e, t) {
     linea: n.aMedias,
     detalle: r
   };
-  let i = e.pasos > 3 ? n.perderVuelve : n.perderCierra,
-    a = e.pasos > 3 ? n.sacaTres : ``;
+  let i = e.pasos > 3 ? n.perderVuelve : n.perderCierra;
   return {
-    linea: n.reglas(e.pasos, i, a),
+    linea: n.reglas(e.pasos, i),
     detalle: r
   }
 }
@@ -16408,7 +13843,7 @@ var vx = {
       }, _t({
         modo: `lectura`
       }), ge(`banda-gimnasio`), Sc({
-        miga: [q().miga.home, q().miga.gimnasio],
+        miga: [`HOME`, q().miga.gimnasio],
         derecha: [this.recursos, Cc(() => e.volver())]
       }), this.cuerpo), this.tuEquipo = Xv(e.tira(), e.accionesDeTira({
         el: this.el,
@@ -16527,7 +13962,7 @@ var vx = {
         de: 8
       }), ...i ? [k(`span`, {
         class: `etapa-cab`
-      }, i)] : [], _(`caramelos`, t.caramelos), _(`oro`, t.oro), _(`boletos`, t.boletos))
+      }, i)] : [], ...PRbarra([`pociones`, `superpociones`, `hiperpociones`], this.o.historia.estado))
     }
     vidasEnLaTira(e) {
       e && nb(this.o.lugares(), this.o.historia.estado?.run ?? null).forEach((t, n) => {
@@ -16573,12 +14008,12 @@ var vx = {
         tecla: `D`,
         clase: `despues-gimnasio`
       }), `despues`) : i?.guia.nivel ? fv(i.guia.nivel, i.jefe) : null;
-      let PRen = document.documentElement.lang === `en`,
-        PRs = t.enRun && t.modo > 0 && window.__PR_DESAFIO ? px(D(PRen ? `QUIT CHALLENGE` : `SALIR DEL DESAFÍO`, () => {
+      let PRd = q().despues,
+        PRs = t.enRun && t.modo > 0 && window.__PR_DESAFIO ? px(D(PRd.salirDelDesafio, () => {
           let M = Ec(document.querySelector(`.escenario`) ?? document.body, {
-            titulo: PRen ? `QUIT CHALLENGE` : `SALIR DEL DESAFÍO`,
-            cuerpo: [k(`p`, {}, PRen ? `You lose this challenge's progress: next time it starts over. What you already earned stays.` : `Se pierde el avance de este desafío: la próxima vez comienza de nuevo. Lo que ya cobraste queda.`)],
-            acciones: [px(D(PRen ? `QUIT` : `SALIR`, () => {
+            titulo: PRd.salirDelDesafio,
+            cuerpo: [k(`p`, {}, PRd.salirDelDesafioTexto)],
+            acciones: [px(D(PRd.salir, () => {
               M.cerrar(), this.o.salirDesafio().then(() => this.o.volver())
             }, {
               rol: `primario`,
@@ -16705,8 +14140,9 @@ var vx = {
         preventScroll: !0
       })
     }
-    pintarRecursos(e) {
-      this.recursos.hidden = !e, e && this.recursos.replaceChildren(_(`oro`, e.oro), _(`boletos`, e.boletos))
+    // Missions and achievements: no resource bar (user 15/12)
+    pintarRecursos() {
+      this.recursos.hidden = !0
     }
     fila(e, t, n) {
       let {
@@ -17116,7 +14552,7 @@ function tS(e) {
   if (r > 0) return `${i}${t.nuevos(r)}`;
   let a = e.reduce((e, t) => e + (eS(t) ? t.oro : 0), 0),
     o = e.filter(e => typeof e.desde === `number`).length;
-  return i.trim() || (o > 0 ? t.subieron(a, o) : t.todosRepetidos(a))
+  return i.trim() || (o > 0 ? t.subieron(a, t.subieronNivel(o)) : t.todosRepetidos(a))
 }
 
 function nS(e, t) {
@@ -17182,7 +14618,7 @@ var cS = e => new Promise(t => setTimeout(t, e)),
       this.el = k(`div`, {
         class: `escenario historia-c safari-pantalla`
       }, qx(), Sc({
-        miga: [`HOME`, `SAFARI`],
+        miga: [`HOME`, K().tarjetas.safari],
         derecha: [this.recursos, t]
       }), this.escena, this.lado, this.linea), this.soltar = e.historia.alCambiar(() => this.pintar()), this.pintar(), e.historia.pedir({
         t: `verSafari`
@@ -17253,7 +14689,7 @@ var cS = e => new Promise(t => setTimeout(t, e)),
       })
     }
     pintarRecursos(e) {
-      this.recursos.hidden = !e, e && this.recursos.replaceChildren(_(`caramelos`, e.caramelos), _(`oro`, e.oro), _(`boletos`, e.boletos))
+      this.recursos.hidden = !e, e && this.recursos.replaceChildren(...PRbarra([`boletos`, `repelentes`, `superrepelentes`], this.o.historia.estado))
     }
     piezasDeEscena(e, t) {
       let n = this.tirando ? ` tirando` : this.abriendo ? ` abierta` : ``,
@@ -17434,7 +14870,7 @@ function bS(e, t) {
 function xS(e, t = 3) {
   if (e.length === 0) return W().loUsan.nadie;
   let n = e.slice(0, t).join(`, `);
-  return W().loUsan.usan(n, Math.max(0, e.length - t))
+  return e.length > t ? W().loUsan.usanYMas(n, e.length - t) : W().loUsan.usan(n)
 }
 var SS = 255;
 
@@ -17469,19 +14905,15 @@ function jS(e) {
 }
 
 function MS() {
-  return W().textoDelBoleto()
+  return W().textoDelBoleto
 }
 
 function NS() {
-  let {
-    precio: e,
-    tope: t
-  } = g.carameloEnMarket;
-  return W().textoDelCaramelo(e, e * t)
+  return W().textoDelCaramelo
 }
 
 function PS() {
-  return W().textoDelPolvo()
+  return W().textoDelPolvo
 }
 var FS = class e {
     el;
@@ -17639,8 +15071,7 @@ var FS = class e {
       return t ? this.oferta(t) : null
     }
     pintar() {
-      let e = this.estado()?.progreso;
-      this.recursos.replaceChildren(_(`caramelos`, e?.caramelos ?? 0), _(`oro`, e?.oro ?? 0), _(`boletos`, e?.boletos ?? 0));
+      this.recursos.replaceChildren(...PRbarra([`oro`, `caramelos`, `boletos`, `repelentes`, `superrepelentes`], this.estado()));
       let t = document.activeElement?.dataset.foco;
       this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS)), this.carta(this.ofertaDe(SRP))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
       let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
@@ -18052,7 +15483,7 @@ function zS(e, t) {
       "data-tipo": r
     }, k(`i`, {
       class: `tipo-punto`
-    }), k(`span`, {}, nn(e, n?.nombreEs)))
+    }), k(`span`, {}, nn(e)))
   }))
 }
 var BS = e => `#${String(e%1e3).padStart(3,`0`)}`,
@@ -18148,7 +15579,7 @@ var qS = {
       }, _t({
         modo: `lectura`
       }), Sc({
-        miga: [r.miga.home, r.miga.gimnasio, r.miga.starters],
+        miga: [`HOME`, r.miga.gimnasio, r.miga.starters],
         derecha: n ? [n] : []
       }), k(`div`, {
         class: `titulo-starters`
@@ -18505,7 +15936,7 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
     mostrar(e) {
       window.__PR_FONDO?.publico?.(true), window.__PR_FONDO?.poner(null);
       let t = this.d.historia.estado;
-      return t?.cargada ? t.progreso === null && e !== `starters` ? this.redirigir(`starters`) : t.progreso !== null && e === `starters` ? this.redirigir(`historia`) : e === `starters` ? this.starters() : e === `entrenamiento` || e === `laboratorio` || e === `enRed` ? this.modulo(e) : e === `safari` ? this.safari() : e === `misiones` || e === `logros` ? this.misiones(e) : e === `market` ? t.run ? this.redirigir(`hub`) : this.pantallaMarket() : this.pantallaGimnasio() : this.esperando(e)
+      return t?.cargada ? t.progreso === null && e !== `starters` ? this.redirigir(`starters`) : t.progreso !== null && e === `starters` ? this.redirigir(`historia`) : e === `starters` ? this.starters() : e === `entrenamiento` || e === `laboratorio` || e === `enRed` ? this.modulo(e) : e === `safari` ? t.run ? this.redirigir(`hub`) : this.safari() : e === `misiones` || e === `logros` ? this.misiones(e) : e === `market` ? t.run ? this.redirigir(`hub`) : this.pantallaMarket() : this.pantallaGimnasio() : this.esperando(e)
     }
     modulo(e) {
       let t = Uy(`lista`, this.d.historia.estado),
@@ -18592,7 +16023,6 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
         m = null,
         EV = window.__PR_EVENTOS,
         PE = EV?.pendiente(),
-        en = document.documentElement.lang === `en`,
         J = n => {
           m?.cerrar(), this.combates.evento(t, n)
         },
@@ -18623,10 +16053,10 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
         // TOURNAMENTS, before the story events
         L && window.__PR_TORNEO && L.append(k(`div`, {
           class: `titulo-misiones`
-        }, en ? `TOURNAMENTS` : `TORNEOS`), ...Ve.map((e, t) => t).filter(e => window.__PR_TORNEO.es(e)).map(e => ux(e, DX)));
+        }, q().despues.torneos), ...Ve.map((e, t) => t).filter(e => window.__PR_TORNEO.es(e)).map(e => ux(e, DX)));
         L && TE.length && (L.append(k(`div`, {
           class: `titulo-misiones`
-        }, en ? `STORY EVENTS` : `EVENTOS DE LA HISTORIA`)), TE.forEach(V => V.misiones.forEach(M => L.append(PRfm(M, 0, J, !1, t.length < 1)))))
+        }, q().despues.eventosDeLaHistoria)), TE.forEach(V => V.misiones.forEach(M => L.append(PRfm(M, 0, J, !1, t.length < 1)))))
       }
       m = Ec(c, {
         titulo: PE ? PE.titulo : q().despues.titulo,
@@ -18991,7 +16421,7 @@ var MC = class {
         escalaDex: e.escalaDex,
         url: t ? await OC(r, i) : i
       }
-    }).catch(t => (console.warn(`sin sprite para ${e}`, t), this.defs.delete(n), null)), this.defs.set(n, r)), r
+    }).catch(t => (window.PR_CONSOLA.warn(`sinSprite`, [e], t), this.defs.delete(n), null)), this.defs.set(n, r)), r
   }
   async activar(e) {
     let t = await this.def(e.dataset.key ?? ``, e.dataset.shiny === `1`);
@@ -19079,7 +16509,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.3.1`,
+var FC = `V1.4.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -19088,7 +16518,7 @@ var FC = `V1.3.1`,
   RC = `venusaur.charizard.blastoise.butterfree.beedrill.pidgeot.raticate.fearow.arbok.raichu.sandslash.nidoqueen.nidoking.clefable.ninetales.wigglytuff.golbat.vileplume.parasect.venomoth.dugtrio.persian.golduck.primeape.arcanine.poliwrath.alakazam.machamp.victreebel.tentacruel.golem.rapidash.slowbro.magneton.farfetchd.dodrio.dewgong.muk.cloyster.gengar.onix.hypno.kingler.electrode.exeggutor.marowak.hitmonlee.hitmonchan.lickitung.weezing.rhydon.chansey.tangela.kangaskhan.seadra.seaking.starmie.mr-mime.scyther.jynx.electabuzz.magmar.pinsir.tauros.gyarados.lapras.vaporeon.jolteon.flareon.porygon.omastar.kabutops.aerodactyl.snorlax.articuno.zapdos.moltres.dragonite.mewtwo.mew`.split(`.`);
 
 function zC(e, t, n = RC) {
-  if (!Number.isInteger(e) || e < 0 || e > n.length) throw Error(`No se pueden elegir ${e} de ${n.length}`);
+  if (!Number.isInteger(e) || e < 0 || e > n.length) throw Error(window.PR_CONSOLA.texto(`noSePuedenElegir`, [e, n.length]));
   let r = [...n],
     i = [];
   for (let n = 0; n < e; n++) {
@@ -19658,7 +17088,7 @@ function sw(e) {
       etiqueta: e.nombre
     });
   return n.setAttribute(`aria-pressed`, String(t)), e.bloqueado && n.setAttribute(`aria-disabled`, `true`), k(`div`, {
-    class: `fila-ajuste`
+    class: `fila-ajuste${e.clase?` ${e.clase}`:``}`
   }, k(`div`, {
     class: `texto-ajuste`
   }, k(`b`, {}, e.nombre), k(`span`, {}, e.bloqueado ?? e.que)), n)
@@ -19718,7 +17148,8 @@ function cw(e, t) {
       nombre: w().ajustes.camaraLenta,
       prendido: localStorage.getItem(`pr.camaraLenta`) !== `0`,
       cambiar: e => localStorage.setItem(`pr.camaraLenta`, e ? `1` : `0`),
-      que: w().ajustes.camaraLentaQue
+      que: w().ajustes.camaraLentaQue,
+      clase: `camara-lenta`
     }), ...(window.__PR_SALIR_JUEGO?.ajuste ? (a => [k(`div`, {
       class: `fila-ajuste salir-juego`
     }, k(`div`, {
@@ -19784,147 +17215,7 @@ Object.assign(window.__PR_UI, {
     no: w().no
   })
 });
-var X = y({
-    busqueda: {
-      codigo: `CÓDIGO`,
-      apodo: `NOMBRE DE USUARIO`
-    },
-    copiar: `COPIAR`,
-    copiado: `COPIADO`,
-    guardar: `GUARDAR`,
-    entrar: `ENTRAR`,
-    invitar: `INVITAR`,
-    agregar: `AGREGAR`,
-    agregarAmigo: `AGREGAR AMIGO`,
-    eliminar: `ELIMINAR`,
-    bloquear: `BLOQUEAR`,
-    desbloquear: `DESBLOQUEAR`,
-    aceptar: `ACEPTAR`,
-    rechazar: `RECHAZAR`,
-    cancelar: `CANCELAR`,
-    cambiarUsername: `CAMBIAR NOMBRE DE USUARIO`,
-    cambiarUsernameEn: e => `CAMBIAR NOMBRE DE USUARIO EN ${e}`,
-    borrarCuenta: `BORRAR CUENTA`,
-    borrar: `BORRAR`,
-    salir: `SALIR`,
-    reconectar: `RECONECTAR`,
-    usuario: `NOMBRE DE USUARIO`,
-    tuCodigo: `tu código de amigo`,
-    codigoOUsername: `código o nombre de usuario del amigo`,
-    eligeUsername: `ELIGE TU NOMBRE DE USUARIO`,
-    usernameDeCuenta: `nombre de usuario de la cuenta`,
-    usernameNuevo: `NUEVO NOMBRE`,
-    usernameNuevoAria: `nombre de usuario nuevo`,
-    usernameExacto: `NOMBRE DE USUARIO EXACTO`,
-    tuUsername: `TU NOMBRE DE USUARIO`,
-    apodoAria: `nombre de usuario`,
-    loVenTusRivales: `LO VEN TUS RIVALES EN LAS SALAS`,
-    alertaBorrar: `¿Estás seguro?`,
-    confirmarA: (e, t) => `¿${e} A ${t}?`,
-    opciones: {
-      cerrar: e => `Cerrar las opciones de ${e}`,
-      mas: e => `Más opciones de ${e}`
-    },
-    invitaASala: e => `te invita a su sala ${e}`,
-    modo: {
-      dos: `2 VS 2`,
-      uno: `1 VS 1`
-    },
-    tituloCuenta: `Cuenta`,
-    tituloAmigos: `Amigos`,
-    cuenta: `CUENTA`,
-    amigos: `AMIGOS`,
-    solicitudes: `SOLICITUDES`,
-    enviadas: `ENVIADAS`,
-    bloqueados: `BLOQUEADOS`,
-    esperando: `ESPERANDO`,
-    conectando: `CONECTANDO…`,
-    noContesto: `LA CUENTA NO CONTESTÓ`,
-    desconectado: `DESCONECTADO`,
-    sinAmigos: `Todavía no tienes amigos: comparte tu código o búscalos por nombre de usuario.`,
-    sinAmigosSala: `Todavía no tienes amigos: agrega uno con su código.`,
-    enLineaDe: (e, t) => `${e} EN LÍNEA DE ${t}`,
-    cuentasNoEstan: `LAS CUENTAS TODAVÍA NO ESTÁN EN ESTA VERSIÓN`,
-    entrarCon: `ENTRAR CON`,
-    conProveedor: e => `CON ${e}`,
-    tuCuenta: `tu cuenta`,
-    notaConCuenta: `Con cuenta guardas tu colección y tus amigos en cualquier ordenador, ves quién está en línea y lo invitas a tu sala.`,
-    notaVersion: `Las cuentas todavía no están en esta versión: muy pronto vas a poder sumar amigos e invitarlos a tu sala.`,
-    notaSumar: `Con cuenta sumas amigos, ves quién está en línea y los invitas a tu sala con un clic.`,
-    elegiUsername: `Ingresa tu nombre de usuario: así te verán tus amigos.`,
-    codigoDeSala: `Este es el código de sala: pásaselo a tu amigo para que entre.`,
-    invitaSala: `INVITA A TUS AMIGOS`
-  }, {
-    busqueda: {
-      codigo: `CODE`,
-      apodo: `USERNAME`
-    },
-    copiar: `COPY`,
-    copiado: `COPIED`,
-    guardar: `SAVE`,
-    entrar: `ENTER`,
-    invitar: `INVITE`,
-    agregar: `ADD`,
-    agregarAmigo: `ADD FRIEND`,
-    eliminar: `REMOVE`,
-    bloquear: `BLOCK`,
-    desbloquear: `UNBLOCK`,
-    aceptar: `ACCEPT`,
-    rechazar: `DECLINE`,
-    cancelar: `CANCEL`,
-    cambiarUsername: `CHANGE USERNAME`,
-    cambiarUsernameEn: e => `CHANGE USERNAME IN ${e}`,
-    borrarCuenta: `DELETE ACCOUNT`,
-    borrar: `DELETE`,
-    salir: `LOG OUT`,
-    reconectar: `RECONNECT`,
-    usuario: `USERNAME`,
-    tuCodigo: `your friend code`,
-    codigoOUsername: `friend code or username`,
-    eligeUsername: `CHOOSE YOUR USERNAME`,
-    usernameDeCuenta: `account username`,
-    usernameNuevo: `NEW USERNAME`,
-    usernameNuevoAria: `new username`,
-    usernameExacto: `EXACT USERNAME`,
-    tuUsername: `YOUR USERNAME`,
-    apodoAria: `username`,
-    loVenTusRivales: `YOUR RIVALS SEE IT IN THE ROOMS`,
-    alertaBorrar: `Are you sure?`,
-    confirmarA: (e, t) => `${e} ${t}?`,
-    opciones: {
-      cerrar: e => `Close the options for ${e}`,
-      mas: e => `More options for ${e}`
-    },
-    invitaASala: e => `invites you to their room ${e}`,
-    modo: {
-      dos: `2 VS 2`,
-      uno: `1 VS 1`
-    },
-    tituloCuenta: `Account`,
-    tituloAmigos: `Friends`,
-    cuenta: `ACCOUNT`,
-    amigos: `FRIENDS`,
-    solicitudes: `REQUESTS`,
-    enviadas: `SENT`,
-    bloqueados: `BLOCKED`,
-    esperando: `WAITING`,
-    conectando: `CONNECTING…`,
-    noContesto: `THE ACCOUNT DIDN'T RESPOND`,
-    desconectado: `DISCONNECTED`,
-    sinAmigos: `No friends yet: share your code or search for them by username.`,
-    sinAmigosSala: `No friends yet: add one with their code.`,
-    enLineaDe: (e, t) => `${e} ONLINE OF ${t}`,
-    cuentasNoEstan: `ACCOUNTS ARE NOT IN THIS VERSION YET`,
-    entrarCon: `SIGN IN WITH`,
-    conProveedor: e => `WITH ${e}`,
-    tuCuenta: `your account`,
-    notaConCuenta: `With an account you keep your collection and friends on any computer, see who's online and invite them to your room.`,
-    notaVersion: `Accounts aren't in this version yet: soon you'll be able to add friends and invite them to your room.`,
-    notaSumar: `With an account you add friends, see who's online and invite them to your room with one click.`,
-    elegiUsername: `Choose your username: it's how your friends see you.`,
-    codigoDeSala: `This is the room code: give it to your friend so they can join.`,
-    invitaSala: `INVITE YOUR FRIENDS`
-  }),
+var X = window.PR_IDIOMA.dicc("account"),
   dw = [{
     id: `google`,
     texto: `GOOGLE`
@@ -19966,7 +17257,7 @@ function gw(e, t, n, r) {
     "data-forma": `/ /`
   }, k(`span`, {
     class: `texto-inv`
-  }, k(`b`, {}, e.de.apodo), ` ${i.invitaASala(e.modo===`2v2`?i.modo.dos:i.modo.uno)}`, k(`small`, {}, `${Math.max(0,Math.ceil((e.vence-t)/1e3))} s`)), pr(i.entrar, () => n(e.sala), `chico`), O(`✕`, () => r(e.sala), `chico cerrar-inv`))))
+  }, k(`b`, {}, e.de.apodo), ` ${i.invitaASala(e.modo===`2v2`?i.modo.dos:i.modo.uno)}`, k(`small`, {}, i.segundos(Math.max(0,Math.ceil((e.vence-t)/1e3))))), pr(i.entrar, () => n(e.sala), `chico`), O(`✕`, () => r(e.sala), `chico cerrar-inv`))))
 }
 
 function _w(e, t, n) {
@@ -20457,13 +17748,7 @@ function zw(e, t) {
   let [n, ...r] = t;
   n && Rw(e, n, r.length > 0 ? () => zw(e, r) : void 0)
 }
-var Bw = y({
-    titulo: `EL JUEGO VA LENTO`,
-    lineas: [`Este navegador dibuja por software, sin la tarjeta de video: el juego va a ir lento, sobre todo en el combate.`, `Para activar la aceleración en Chrome, Edge u Opera:`, `Configuración → Sistema → «Usar aceleración de gráficos cuando esté disponible». Después, reinicia el navegador.`]
-  }, {
-    titulo: `THE GAME RUNS SLOW`,
-    lineas: [`This browser draws in software, without the graphics card: the game will run slowly, especially in battle.`, `To turn on acceleration in Chrome, Edge or Opera:`, `Settings → System → “Use graphics acceleration when available”. Then restart the browser.`]
-  }),
+var Bw = window.PR_IDIOMA.dicc("slowBrowser"),
   Vw = /microsoft basic render driver|swiftshader|llvmpipe|softpipe|software rasterizer|mesa offscreen/i;
 
 function Hw(e) {
@@ -20618,9 +17903,10 @@ function eT(e, t) {
 }
 
 function tT(e, t) {
+  // A mark next to a resource (SAFARI: ticket icon + rolls) keeps the resource's icon
   if (t.marca) return k(`span`, {
     class: `lado-cinta`
-  }, k(`span`, {
+  }, e.num && typeof e.num == `object` ? we(e.num.recurso) : null, k(`span`, {
     class: `marca-cinta`,
     "data-forma": `/ /`
   }, t.marca));
@@ -20800,8 +18086,9 @@ function lT(e) {
   }
 }
 
-function uT(e, t) {
-  return t ? e.id === `safari` && t.tiradas > 0 ? {
+// The SAFARI roll mark only before the first badge (the "roll 10 times" mission); after that, the ticket count
+function uT(e, t, primera) {
+  return t ? e.id === `safari` && primera && t.tiradas > 0 ? {
     marca: ob(t.tiradas, K().tirada, K().tiradas)
   } : e.id === `misiones` && t.misiones > 0 ? {
     marca: K().nParaReclamar(t.misiones)
@@ -20813,13 +18100,14 @@ function uT(e, t) {
 function dT(e, t, n, r) {
   let i = gT(e.cuenta),
     PM = e.historia.tipo === `lista` ? e.historia.medallas.kanto : e.historia.tipo === `cargando` ? 99 : 0,
-    PEn = document.documentElement.lang === `en`,
-    PB = m => PM >= m ? void 0 : PEn ? `WITH ${m} BADGE${m>1?`S`:``}` : `CON ${m} MEDALLA${m>1?`S`:``}`,
+    PB = m => PM >= m ? void 0 : K().conMedallas(m),
     PC = (m, nom, lider) => PM >= m ? null : () => void 0,
-    PL = PEn ? `LABORATORY` : `LABORATORIO`,
+    PL = K().laboratorio,
     // Gym or challenge in progress (run): same criterion as the fixed team. Elite Four releases
-    // the run between leaders, so there you can go to the shop / lab / training.
+    // the run between leaders, so there you can go to the shop / safari / lab / training.
     PE = e.historia.tipo === `lista` && e.historia.sigue.enRun,
+    // Cards of the menu that lock during a run (the safari levels Pokémon up too)
+    PEcarta = t => PE && (t.id === `market` || t.id === `safari`),
     PEb = PE ? K().bloqueo.enEncuentro : void 0,
     PEnull = () => void 0;
   return k(`nav`, {
@@ -20827,12 +18115,12 @@ function dT(e, t, n, r) {
     "aria-label": K().menu
   }, ...eT(e.historia, t).flatMap(t => {
     // In an encounter: same empty click as lab/training (lock + cursor, no modal).
-    let carta = PE && t.id === `market` ? {
+    let carta = PEcarta(t) ? {
       ...t,
       bloqueo: t.bloqueo || PEb,
       proximo: void 0
     } : t,
-      n = nT(carta, PE && t.id === `market` ? PEnull : r.accionDe(carta), uT(carta, e.guia));
+      n = nT(carta, PEcarta(t) ? PEnull : r.accionDe(carta), PEcarta(t) ? {} : uT(carta, e.guia, PM === 0));
     // Order: ... Market, Laboratory, Training, then Missions and Achievements at the end
     return t.id === `market` ? [n, ...(r.laboratorio ? [nT({
       id: `laboratorio`,
@@ -20865,6 +18153,26 @@ function pT(e, t, n, r) {
   return i.dataset.foco = r, i
 }
 
+// Header resource bar (user 15/12): each screen shows only what it needs there, in its order. The values
+// come from the profile (progreso) and the potions from the inventory. Badges go apart (with the title).
+function PRbarra(lista, estado) {
+  let p = estado?.progreso ?? {},
+    inv = id => estado?.inventario?.find(x => x.objeto === id)?.cantidad ?? 0,
+    v = {
+      oro: p.oro ?? 0,
+      caramelos: p.caramelos ?? 0,
+      boletos: p.boletos ?? 0,
+      repelentes: p.repelentes | 0,
+      superrepelentes: p.superrepelentes | 0,
+      pociones: inv(99),
+      superpociones: inv(100),
+      hiperpociones: inv(101),
+      // Same count as the shop's Iris Dust card: shiny Pokémon in the collection
+      shiny: estado?.coleccion?.filter(x => x.shiny).length ?? 0
+    };
+  return lista.map(k => _(k, v[k]))
+}
+
 function mT(e) {
   let t = _(`medallas`, e.kanto, {
     de: 8
@@ -20884,7 +18192,7 @@ function hT(e) {
     "data-forma": `/ /`,
     role: `group`,
     "aria-label": K().tusRecursos
-  }, ...mT(e.medallas), _(`caramelos`, t.caramelos), _(`oro`, t.oro), _(`boletos`, t.boletos))]
+  }, ...mT(e.medallas), _(`oro`, t.oro), _(`caramelos`, t.caramelos), _(`boletos`, t.boletos))]
 }
 
 function gT(e) {
@@ -20903,9 +18211,11 @@ function gT(e) {
   }
 }
 
+// Grey note after the name only when something is off (connecting, disconnected, guest); a ready account
+// shows just its name, like the bar's other buttons (user 15/12)
 function _T(e) {
   let t = K().detalleDeCuenta;
-  return e.tipo === `conectando` ? t.conectando : e.tipo === `desconectada` ? t.desconectado : e.tipo === `lista` ? e.proveedor ?? t.cuenta : t.invitado
+  return e.tipo === `conectando` ? t.conectando : e.tipo === `desconectada` ? t.desconectado : e.tipo === `lista` ? null : t.invitado
 }
 
 function vT(e, t) {
@@ -20916,9 +18226,9 @@ function vT(e, t) {
       "data-forma": `/ /`,
       "data-foco": `usuario`,
       "aria-label": e.tipo === `desconectada` ? K().chipDeCuenta.desconectada : K().chipDeCuenta.normal
-    }, A(`persona`, 1), e.apodo || (e.tipo === `conectando` || e.tipo === `desconectada` ? K().chipDeCuenta.suCuenta : K().chipDeCuenta.sinUsername), k(`span`, {
+    }, A(`persona`, 1), (e.apodo || (e.tipo === `conectando` || e.tipo === `desconectada` ? K().chipDeCuenta.suCuenta : K().chipDeCuenta.sinUsername)).toUpperCase(), _T(e) ? k(`span`, {
       class: `gris`
-    }, `· ${_T(e)}`));
+    }, `· ${_T(e)}`) : null);
   return r.addEventListener(`click`, e.tipo === `desconectada` ? t.reconectar : t.usuario), n.push(r), n
 }
 
@@ -20928,8 +18238,8 @@ function PRonline(e) {
     type: `button`,
     "data-forma": `/ /`,
     "data-foco": `online`,
-    "aria-label": document.documentElement.lang === `en` ? `Network battle` : `Combate en red`
-  }, A(`red`, 1), document.documentElement.lang === `en` ? `NETWORK BATTLE` : `COMBATE EN RED`);
+    "aria-label": K().combateEnRedEtiqueta
+  }, A(`red`, 1), K().combateEnRed);
   // Always visible. It is disabled only once the check says a battle cannot be hosted here
   // (exe: never; browser: serve-network.py is not running). Hiding it made it pop in late.
   let prRed = window.__PR_RED,
@@ -21380,7 +18690,7 @@ function XT(e) {
   let t = document.createElement(`canvas`);
   t.width = e.ancho, t.height = e.alto;
   let n = t.getContext(`2d`);
-  if (!n) throw Error(`Sin contexto 2D para el arte por código`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoArte`));
   return n.putImageData(new ImageData(new Uint8ClampedArray(e.datos), e.ancho, e.alto), 0, 0), t
 }
 var ZT = new Map;
@@ -21474,301 +18784,7 @@ function nE(e, t) {
     class: `fichas-arena`
   }, ...n))
 }
-var Q = y({
-    pantalla: {
-      miga: `COMBATE EN LÍNEA`,
-      salirDeLaSala: `SALIR DE LA SALA`,
-      codigoAria: `código de la sala`,
-      codigoPlaceholder: `6 LETRAS`,
-      enlaceRoto: `El enlace de la sala no es válido: pídele otro a tu amigo o escribe el código.`,
-      crearSala: `CREAR SALA`,
-      formato: `FORMATO`,
-      entras: `ENTRAS CON `,
-      cargandoEquipos: `CARGANDO TUS EQUIPOS…`,
-      primeroArma: `PRIMERO ARMA TU EQUIPO`,
-      unirse: {
-        titulo: `¿TIENES UN CÓDIGO?`,
-        ayuda: `Pídeselo a quien armó la sala, o abre el enlace que te pasó.`,
-        codigo: `CÓDIGO DE LA SALA`,
-        unirme: `UNIRME`
-      },
-      visibilidad: `SALA`,
-      privada: `PRIVADA`,
-      publica: `PÚBLICA`,
-      lineaPrivada: `Entran solo con el código o el enlace.`,
-      lineaPublica: `Se consigue en el listado: se puede sumar cualquiera.`,
-      publicas: {
-        titulo: `SALAS PÚBLICAS`,
-        seActualiza: `SE ACTUALIZA SOLO`,
-        buscando: `BUSCANDO SALAS…`,
-        conectando: `CONECTANDO…`,
-        sinConexion: `Sin conexión con el servidor. Vuelve a entrar para reintentar.`,
-        vacio: `No hay salas públicas abiertas ahora. Crea una PÚBLICA para que te encuentren.`,
-        esperando: `ESPERANDO`,
-        jugando: `JUGANDO`,
-        entrar: `ENTRAR`,
-        mirar: `MIRAR`,
-        cabeceras: {
-          formato: `FORMATO`,
-          arena: `ARENA`,
-          dueno: `DUEÑO`,
-          lugares: `LUGARES`,
-          estado: `ESTADO`
-        },
-        aria: (e, t, n, r, i, a, o) => `sala ${e} ${t} de ${r}, arena ${n}, ${i} de ${a} lugares, ${o}`
-      }
-    },
-    equipo: {
-      crear: `CREAR`,
-      editar: `EDITAR`,
-      cargando: `CARGANDO…`,
-      sinEquipo: `SIN EQUIPO`,
-      numero: e => `EQUIPO ${e}`,
-      sinEquipoDelModo: {
-        libre: `AÚN NO TIENES UN EQUIPO LIBRE ARMADO`,
-        competitivo: `AÚN NO TIENES UN EQUIPO DE TU COLECCIÓN LISTO`
-      },
-      favoritoSiguiente: `equipo favorito siguiente`,
-      favoritoAnterior: `equipo favorito anterior`,
-      posicion: (e, t) => `${e} DE ${t}`,
-      tuEquipo: e => `TU EQUIPO · ${e}`,
-      etiqueta: `Tu equipo`,
-      modo: {
-        competitivo: `COMPETITIVO`,
-        libre: `LIBRE`
-      },
-      aceptadoConMarca: `✓ EQUIPO ENVIADO · MARCA LISTO`,
-      aceptadoMandado: `✓ EQUIPO ENVIADO`,
-      aceptado: `✓ ACEPTADO POR LA SALA`,
-      mandando: `MANDANDO TU EQUIPO…`,
-      rechazadoAnterior: `Rechazado: la sala sigue con tu equipo anterior.`,
-      rechazado: `Rechazado: elige otro o edítalo.`,
-      previa: `ENTRAS CON ESTE EQUIPO`
-    },
-    lobby: {
-      campoAgregarAria: `código de amigo para agregar`,
-      lados: [`LADO 1`, `LADO 2`],
-      tuLado: `TU LADO`,
-      enEspera: `EN ESPERA`,
-      jugadores: (e, t) => `JUGADORES · ${e} DE ${t}`,
-      siNadieEntra: `SI NADIE ENTRA`,
-      nivelDelBot: `el nivel del bot que ocupa los lugares libres al comenzar`,
-      cuentaAria: `nombre de usuario de una cuenta`,
-      vos: `TÚ`,
-      cuenta: `CUENTA`,
-      dueno: `DUEÑO`,
-      listo: `LISTO`,
-      equipoOk: `EQUIPO ✓`,
-      armando: `ARMANDO`,
-      conEquipo: `CON EQUIPO`,
-      echar: `ECHAR`,
-      irAca: `IR AQUÍ`,
-      irAcaAyuda: `pasarte a este lado`,
-      aEspera: `A ESPERA`,
-      aEsperaAyuda: `pasar a la espera: le dejas el lugar a otro`,
-      fin: `FIN`,
-      volviendoALaSala: `Volviendo a la sala…`,
-      preparandoElCombate: `PREPARANDO EL COMBATE`,
-      esperandoAlServidor: `Esperando al servidor…`,
-      conectando: `CONECTANDO`,
-      buscandoElServidor: `Buscando el servidor…`,
-      conectado: `CONECTADO`,
-      creandoLaSala: `Creando la sala…`,
-      buscandoLaSala: e => `Buscando la sala ${e}…`,
-      entrandoA: e => `Entrando a ${e}…`,
-      fueraDeLaSala: `FUERA DE LA SALA`,
-      sinConexion: `SIN CONEXIÓN`,
-      seCortoLaConexion: `Se cortó la conexión.`,
-      preparandoLaArena: `PREPARANDO LA ARENA`,
-      cargandoLaArena: `Cargando la arena…`,
-      arenaNoCargo: `No se pudo cargar la arena del combate en red.`,
-      sala: `SALA`,
-      salaDelCodigo: e => `SALA ${e}`,
-      codigoDeLaSala: `CÓDIGO DE LA SALA`,
-      pokemonPorJugador: e => `${e} POKÉMON POR JUGADOR`,
-      serieAria: (e, t) => `serie: tú ${e}, el rival ${t}`,
-      serie: (e, t) => `SERIE ${e} – ${t}`,
-      esperaNota: `Estás en la sala de espera. Ocupa un sitio libre con IR AQUÍ. Si la partida comienza sin ti, la verás como espectador.`,
-      salaPublica: `SALA PÚBLICA`,
-      salaPrivada: `SALA PRIVADA`
-    },
-    codigo: {
-      nuevo: `CÓDIGO NUEVO`,
-      copiado: `ENLACE COPIADO`,
-      copiar: `COPIAR ENLACE`,
-      aria: e => `código de la sala ${e}`,
-      fallo: `No se pudo copiar: selecciona el código y cópialo a mano.`,
-      cambioDeNivel: `Al cambiar el nivel del bot se crea una sala nueva. Vuelve a compartir el enlace.`
-    },
-    arranque: {
-      empezar: `COMENZAR`,
-      listo: `LISTO`,
-      listoMarcado: `LISTO ✓`
-    },
-    empezar: {
-      jugadores: e => `${e} JUGADORES`,
-      rechazadoEditalo: `TU EQUIPO FUE RECHAZADO: EDÍTALO`,
-      esperandoQueAcepte: `ESPERANDO QUE LA SALA ACEPTE TU EQUIPO`,
-      faltaListo: e => `FALTA LISTO: ${e}`,
-      marcaTuListo: `COMENZAR también marca tu LISTO.`,
-      marcaTuListoCon: e => `COMENZAR también marca tu LISTO: ${e} ya está listo.`,
-      marcaTuListoTodos: `COMENZAR también marca tu LISTO: ya están todos listos.`,
-      marcaListo: `Marca LISTO para que el dueño pueda comenzar.`,
-      esperandoA: e => `Esperando que ${e} empiece.`,
-      esperandoAlDueno: `Esperando que el dueño empiece.`
-    },
-    previa: {
-      entrar: `ENTRAR`,
-      sinEquipoDeEsteTipo: `SIN EQUIPO DE ESTE TIPO`
-    }
-  }, {
-    pantalla: {
-      miga: `ONLINE BATTLE`,
-      salirDeLaSala: `LEAVE THE ROOM`,
-      codigoAria: `room code`,
-      codigoPlaceholder: `6 LETTERS`,
-      enlaceRoto: `That room link isn't valid: ask your friend for another or type the code.`,
-      crearSala: `CREATE ROOM`,
-      formato: `FORMAT`,
-      entras: `YOU JOIN WITH `,
-      cargandoEquipos: `LOADING YOUR TEAMS…`,
-      primeroArma: `BUILD YOUR TEAM FIRST`,
-      unirse: {
-        titulo: `HAVE A CODE?`,
-        ayuda: `Ask whoever made the room, or open the link they sent you.`,
-        codigo: `ROOM CODE`,
-        unirme: `JOIN`
-      },
-      visibilidad: `ROOM`,
-      privada: `PRIVATE`,
-      publica: `PUBLIC`,
-      lineaPrivada: `Only with the code or the link.`,
-      lineaPublica: `Listed: anyone can join.`,
-      publicas: {
-        titulo: `PUBLIC ROOMS`,
-        seActualiza: `UPDATES BY ITSELF`,
-        buscando: `LOOKING FOR ROOMS…`,
-        conectando: `CONNECTING…`,
-        sinConexion: `No connection to the server. Come back in to retry.`,
-        vacio: `No public rooms open right now. Create a PUBLIC one so others find you.`,
-        esperando: `WAITING`,
-        jugando: `PLAYING`,
-        entrar: `JOIN`,
-        mirar: `WATCH`,
-        cabeceras: {
-          formato: `FORMAT`,
-          arena: `ARENA`,
-          dueno: `OWNER`,
-          lugares: `SEATS`,
-          estado: `STATUS`
-        },
-        aria: (e, t, n, r, i, a, o) => `${e} ${t} room by ${r}, ${n} arena, ${i} of ${a} seats, ${o}`
-      }
-    },
-    equipo: {
-      crear: `CREATE`,
-      editar: `EDIT`,
-      cargando: `LOADING…`,
-      sinEquipo: `NO TEAM`,
-      numero: e => `TEAM ${e}`,
-      sinEquipoDelModo: {
-        libre: `NO FREE TEAM BUILT YET`,
-        competitivo: `NO COLLECTION TEAM READY YET`
-      },
-      favoritoSiguiente: `next favorite team`,
-      favoritoAnterior: `previous favorite team`,
-      posicion: (e, t) => `${e} OF ${t}`,
-      tuEquipo: e => `YOUR TEAM · ${e}`,
-      etiqueta: `Your team`,
-      modo: {
-        competitivo: `COMPETITIVE`,
-        libre: `FREE`
-      },
-      aceptadoConMarca: `✓ TEAM SENT · MARK READY`,
-      aceptadoMandado: `✓ TEAM SENT`,
-      aceptado: `✓ ACCEPTED BY THE ROOM`,
-      mandando: `SENDING YOUR TEAM…`,
-      rechazadoAnterior: `Rejected: the room keeps your previous team.`,
-      rechazado: `Rejected: pick another one or edit it.`,
-      previa: `YOU JOIN WITH THIS TEAM`
-    },
-    lobby: {
-      campoAgregarAria: `friend code to add`,
-      lados: [`SIDE 1`, `SIDE 2`],
-      tuLado: `YOUR SIDE`,
-      enEspera: `WAITING`,
-      jugadores: (e, t) => `PLAYERS · ${e} OF ${t}`,
-      siNadieEntra: `IF NO ONE JOINS`,
-      nivelDelBot: `the bot level that fills the empty seats when you start`,
-      cuentaAria: `username of an account`,
-      vos: `YOU`,
-      cuenta: `ACCOUNT`,
-      dueno: `OWNER`,
-      listo: `READY`,
-      equipoOk: `TEAM ✓`,
-      armando: `BUILDING`,
-      conEquipo: `TEAM READY`,
-      echar: `KICK`,
-      irAca: `GO HERE`,
-      irAcaAyuda: `move to this side`,
-      aEspera: `SIT OUT`,
-      aEsperaAyuda: `sit out: you leave your seat to someone else`,
-      fin: `END`,
-      volviendoALaSala: `Back to the room…`,
-      preparandoElCombate: `PREPARING THE BATTLE`,
-      esperandoAlServidor: `Waiting for the server…`,
-      conectando: `CONNECTING`,
-      buscandoElServidor: `Looking for the server…`,
-      conectado: `CONNECTED`,
-      creandoLaSala: `Creating the room…`,
-      buscandoLaSala: e => `Looking for room ${e}…`,
-      entrandoA: e => `Joining ${e}…`,
-      fueraDeLaSala: `OUT OF THE ROOM`,
-      sinConexion: `NO CONNECTION`,
-      seCortoLaConexion: `The connection dropped.`,
-      preparandoLaArena: `PREPARING THE ARENA`,
-      cargandoLaArena: `Loading the arena…`,
-      arenaNoCargo: `Couldn't load the arena for this online match.`,
-      sala: `ROOM`,
-      salaDelCodigo: e => `ROOM ${e}`,
-      codigoDeLaSala: `ROOM CODE`,
-      pokemonPorJugador: e => `${e} POKÉMON PER PLAYER`,
-      serieAria: (e, t) => `series: you ${e}, rival ${t}`,
-      serie: (e, t) => `SERIES ${e} – ${t}`,
-      esperaNota: `Waiting list: take a free seat with GO HERE. If they start without you, you watch.`,
-      salaPublica: `PUBLIC ROOM`,
-      salaPrivada: `PRIVATE ROOM`
-    },
-    codigo: {
-      nuevo: `NEW CODE`,
-      copiado: `LINK COPIED`,
-      copiar: `COPY LINK`,
-      aria: e => `room code ${e}`,
-      fallo: `Couldn't copy: select the code and copy it by hand.`,
-      cambioDeNivel: `Changing the bot level makes a new room: send the link again.`
-    },
-    arranque: {
-      empezar: `START`,
-      listo: `READY`,
-      listoMarcado: `READY ✓`
-    },
-    empezar: {
-      jugadores: e => `${e} PLAYERS`,
-      rechazadoEditalo: `YOUR TEAM WAS REJECTED: EDIT IT`,
-      esperandoQueAcepte: `WAITING FOR THE ROOM TO ACCEPT YOUR TEAM`,
-      faltaListo: e => `NOT READY: ${e}`,
-      marcaTuListo: `START also marks you READY.`,
-      marcaTuListoCon: e => `START also marks you READY: ${e} is ready already.`,
-      marcaTuListoTodos: `START also marks you READY: everyone is ready already.`,
-      marcaListo: `Mark READY so the owner can start.`,
-      esperandoA: e => `Waiting for ${e} to start.`,
-      esperandoAlDueno: `Waiting for the owner to start.`
-    },
-    previa: {
-      entrar: `JOIN`,
-      sinEquipoDeEsteTipo: `NO TEAM OF THIS TYPE`
-    }
-  }),
+var Q = window.PR_IDIOMA.dicc("lobby"),
   rE = 50,
   iE = {
     get libre() {
@@ -22044,7 +19060,7 @@ function EE(e, t) {
 }
 
 function DE(e, t) {
-  e && Promise.all([S(() => import(`/js/game/network-battle-scene.js`).then(e => e.n), __vite__mapDeps([445, 3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 446, 434, 422, 110, 53, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31])), S(() => import(`/js/game/manifest.js`).then(e => e.a), __vite__mapDeps([5, 3, 1, 6]))]).then(async ([n, r]) => n.calentarEnLaSala(await r.loadManifest(), e, t)).catch(e => console.warn(`No se pudo calentar el catálogo en la sala`, e))
+  e && Promise.all([S(() => import(`/js/game/network-battle-scene.js`).then(e => e.n), __vite__mapDeps([445, 3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 446, 434, 422, 110, 53, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31])), S(() => import(`/js/game/manifest.js`).then(e => e.a), __vite__mapDeps([5, 3, 1, 6]))]).then(async ([n, r]) => n.calentarEnLaSala(await r.loadManifest(), e, t)).catch(e => window.PR_CONSOLA.warn(`noCalentarCatalogo`, null, e))
 }
 
 function OE() {
@@ -22549,7 +19565,7 @@ var BE = 2500,
       }), __vite__mapDeps([451, 3, 434, 1, 4, 435, 110, 422, 6, 436, 53, 437, 51, 438, 5, 2, 7, 8, 9, 10, 446, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31, 452, 50, 55, 49, 197, 442, 453, 441, 443, 121, 445, 454])).then(e => {
         e && (this.terminado ? e.cerrar() : this.arena = e)
       }).catch(e => {
-        i(), console.error(`No se pudo armar la arena en red`, e), this.salirAHome(Q().lobby.arenaNoCargo)
+        i(), window.PR_CONSOLA.error(`noArenaRed`, null, e), this.salirAHome(Q().lobby.arenaNoCargo)
       })
     }
     volverALaSala(e) {
@@ -23422,7 +20438,7 @@ function MD(e) {
     o = t => {
       let n = e.manifest.movimientos[t];
       return n ? {
-        nombre: nn(t, n.nombreEs),
+        nombre: nn(t),
         tipo: n.tipo
       } : null
     };
@@ -23498,7 +20514,7 @@ function FD(e, t, n, r) {
   let o = Md(_d(r, e.nombre, t => {
     let n = e.manifest.movimientos[t];
     return n ? {
-      nombre: nn(t, n.nombreEs),
+      nombre: nn(t),
       tipo: n.tipo
     } : void 0
   }), {
@@ -23556,8 +20572,9 @@ function PRe(e) {
     ponerPantalla: t => e.ponerPantalla(t),
     alHub: () => e.ir(`hub`),
     alEnRed: () => e.ir(`enRed`),
+    // The same stadium as the gym's (tinted with the screen's color, darkened and striped)
     fondo: () => _t({
-      modo: `apagado`
+      modo: `lectura`
     }),
     cabecera: e => Sc(e),
     volver: e => Cc(e),
@@ -23595,7 +20612,7 @@ function PRe(e) {
     movimiento: t => {
       let n = e.manifest.movimientos[t];
       return n ? {
-        nombre: nn(t, n.nombreEs),
+        nombre: nn(t),
         tipo: n.tipo
       } : null
     },
@@ -23732,113 +20749,7 @@ function GD(e, t, n) {
   if (t.key === `Enter` && !(r instanceof HTMLButtonElement)) return window.__PR_EVENTOS?.pendiente() ? i(`eventos`) : i(`pelear`);
   go(n.el, t.key, r) && t.preventDefault()
 }
-var $ = y({
-    titulo: `CÓMO SE JUEGA`,
-    moverse: {
-      titulo: `MOVERSE`,
-      mover: e => e ? `Muévete (también con ${e})` : `Muévete`,
-      esquivar: e => `Esquivar: una cada ${e} s; guárdala para cuando más la necesites`,
-      saltar: `Saltar: pasas por encima de lo que va por el piso (gasta energía)`
-    },
-    atacar: {
-      titulo: `ATACAR`,
-      o: ` o `,
-      rueda: `RUEDA`,
-      elegir: `Elige el movimiento`,
-      botonDerecho: `BOTÓN DERECHO`,
-      apuntar: `Manténlo apretado para apuntar; suéltalo para lanzar`,
-      botonIzquierdo: `BOTÓN IZQUIERDO`,
-      cancelar: `Mientras apuntas, cancela`,
-      nota: `Algunos movimientos se vuelven a activar soltando de nuevo (picar, emerger).`
-    },
-    cambiar: {
-      titulo: `CAMBIAR DE POKÉMON`,
-      elegir: `Elige a quién sacar`,
-      toqueDe: `Toca `,
-      alElegido: `Saca al elegido`,
-      manteniendo: e => `Manteniendo ${e}: lo tiras al punto del ratón`,
-      nota: `Puedes cambiar en cualquier momento, excepto a mitad de un movimiento. Mientras vuelve a la bola recibe golpes. El que queda debilitado no vuelve.`
-    },
-    camara: {
-      titulo: `CÁMARA`,
-      punto: `PUNTO`,
-      coma: `COMA`,
-      zoom: `Acerca y aleja la cámara alrededor de tu Pokémon`,
-      descansar: `Descansar: recuperas PP, pero quedas expuesto`
-    },
-    rango: ` a `,
-    tecladoYMouse: `Se juega con teclado y ratón.`,
-    ajustes: `AJUSTES`,
-    mecanicas: [{
-      titulo: `RUTA`,
-      texto: `Combate rivales al azar para ganar oro{oro} y boletos de Safari{boletos}.`
-    }, {
-      titulo: `GIMNASIOS`,
-      texto: `Vence a los líderes para subir el tope de nivel y el tamaño del equipo.`
-    }, {
-      titulo: `SAFARI`,
-      texto: `Gasta boletos{boletos} para conseguir Pokémon nuevos.`
-    }, {
-      titulo: `TIENDA`,
-      texto: `Gasta el oro{oro} en caramelos{caramelos} para subir de nivel a tus Pokémon.`
-    }, {
-      titulo: `LABORATORIO`,
-      texto: `Consigue formas de otras regiones y bebés de las líneas que ya tienes.`
-    }]
-  }, {
-    titulo: `HOW TO PLAY`,
-    moverse: {
-      titulo: `MOVE`,
-      mover: e => e ? `Move around (${e} work too)` : `Move around`,
-      esquivar: e => `Dodge: one every ${e} s; save it for when you need it most`,
-      saltar: `Jump: clear what travels along the ground (uses energy)`
-    },
-    atacar: {
-      titulo: `ATTACK`,
-      o: ` or `,
-      rueda: `WHEEL`,
-      elegir: `Choose the move`,
-      botonDerecho: `RIGHT BUTTON`,
-      apuntar: `Hold to aim; release to fire`,
-      botonIzquierdo: `LEFT BUTTON`,
-      cancelar: `While aiming, cancel`,
-      nota: `Some moves trigger again when you release a second time (dig, resurface).`
-    },
-    cambiar: {
-      titulo: `SWITCH POKÉMON`,
-      elegir: `Choose who to send out`,
-      toqueDe: `Tap `,
-      alElegido: `Send out the chosen one`,
-      manteniendo: e => `Holding ${e}: throw them to the mouse point`,
-      nota: `You can switch at any time, except mid-move. While it returns to the ball it takes hits. A fainted Pokémon doesn't come back.`
-    },
-    camara: {
-      titulo: `CAMERA`,
-      punto: `PERIOD`,
-      coma: `COMMA`,
-      zoom: `Zoom in and out around your Pokémon`,
-      descansar: `Rest: recover PP, but you stay exposed`
-    },
-    rango: ` to `,
-    tecladoYMouse: `Played with keyboard and mouse.`,
-    ajustes: `SETTINGS`,
-    mecanicas: [{
-      titulo: `ROUTE`,
-      texto: `Fight random rivals to earn gold{oro} and Safari tickets{boletos}.`
-    }, {
-      titulo: `GYMS`,
-      texto: `Beat the leaders to raise your level cap and team size.`
-    }, {
-      titulo: `SAFARI`,
-      texto: `Spend tickets{boletos} to get new Pokémon.`
-    }, {
-      titulo: `SHOP`,
-      texto: `Spend gold{oro} on candies{caramelos} to level up your Pokémon.`
-    }, {
-      titulo: `LAB`,
-      texto: `Get regional forms and babies from lines you already have.`
-    }]
-  }),
+var $ = window.PR_IDIOMA.dicc("howToPlay"),
   KD = e => T(e, `raton`),
   qD = (e, t = R(e)) => T(t, ``, e === `esquivar` || e === `sacar` ? e : null);
 
@@ -23866,18 +20777,24 @@ function ZD(e, t, ...n) {
 }
 
 function prGrupoMec(e) {
-  // {oro} / {boletos} / {caramelos} in the text are replaced by the resource's icon
+  // {oro} / {boletos} / {caramelos} in the text are replaced by the resource's icon. A text with them is a
+  // function in the language section (they look like variables): it gets the same marks back, then they are cut
+  let t = typeof e.texto == `function` ? e.texto({
+    oro: `{oro}`,
+    boletos: `{boletos}`,
+    caramelos: `{caramelos}`
+  }) : e.texto;
   return k(`section`, {
     class: `grupo-teclas grupo-mec`,
     "data-forma": `/16 /16`
   }, k(`h3`, {}, e.titulo), k(`p`, {
     class: `mec-txt`
-  }, ...e.texto.split(/\{(\w+)\}/).map((s, i) => i % 2 ? we(s) : s)))
+  }, ...t.split(/\{(\w+)\}/).map((s, i) => i % 2 ? we(s) : s)))
 }
 
 function QD() {
   let e = Vs();
-  return ZD($().moverse.titulo, `grupo-grande`, YD(e.principales.map(e => T(e, ``, null)), $().moverse.mover(e.otras)), YD([qD(`esquivar`)], $().moverse.esquivar(zt.dash.cooldown)), YD([qD(`saltar`)], $().moverse.saltar))
+  return ZD($().moverse.titulo, `grupo-grande`, YD(e.principales.map(e => T(e, ``, null)), e.otras ? $().moverse.moverCon(e.otras) : $().moverse.mover), YD([qD(`esquivar`)], $().moverse.esquivar(zt.dash.cooldown)), YD([qD(`saltar`)], $().moverse.saltar))
 }
 
 function $D() {
@@ -23986,32 +20903,28 @@ function prPadre(d) {
 // How to obtain what is not from Kanto: megas; if it evolves from another, from which and how; babies;
 // regional forms that do not evolve from anyone. Kanto: the usual (et)
 function prOrigenExtra(d, nom) {
-  let en = document.documentElement.lang === `en`;
-  if (d >= 9e3) {
-    let base = nom(d - 9e3);
-    return en ? `Gigantamaxes from ${base} with the Dynamax Band.` : `Gigamaxiza de ${base} con la Banda Dinamax.`
-  }
+  let L = be().lecturas;
+  if (d >= 9e3) return L.gigamaxizaDe(nom(d - 9e3));
   if (d >= 7e3) {
     let M = window.__PR_MEGA_COMBATE,
       pid = M?.piedraDe?.(d),
       o = pid != null ? Zt.find(e => e.id === pid) : null,
       base = pid != null ? M.piedra(pid)?.base : null;
-    if (o && base) return en ? `Mega Evolves from ${nom(base)} with the ${an(o)}.` : `Megaevoluciona de ${nom(base)} con la ${an(o)}.`;
-    return en ? `Mega Evolution: it appears when it Mega Evolves in battle holding its Mega Stone.` : `Megaevolución: aparece al megaevolucionar en combate con su megapiedra.`
+    if (o && base) return L.megaevolucionaDe(nom(base), an(o));
+    return L.megaevolucion
   }
   if (d <= 151) return null;
   let p = prPadre(d);
   if (p) {
-    let L = be().lecturas,
-      o = p.ev,
+    let o = p.ev,
       de = nom(p.de);
     return o.nivel !== void 0 ? L.evolucionaPorNivel(de, o.nivel) : o.piedra ? L.evolucionaConPiedra(de, L.piedras[o.piedra] ?? o.piedra) : L.evolucionaPorCambio(de)
   }
-  if (window.__PR_MISIONES?.especies?.bebes?.includes(d)) return en ? `It hatches at the Daycare: leave one of its family with a Ditto.` : `Sale del centro de crianza: deja a uno de su familia con un Ditto.`;
+  if (window.__PR_MISIONES?.especies?.bebes?.includes(d)) return L.saleDeCrianza;
   // Convergent Pokémon: their own species, got by trading the Kanto one they converge with
   let conv = { 948: 72, 949: 73, 960: 50, 961: 51 }[d];
-  if (conv) return en ? `Convergent species: you get it by trading ${nom(conv)}.` : `Especie convergente: se consigue intercambiando a ${nom(conv)}.`;
-  if (d > 1e3 && d < 7e3) return en ? `Regional form: you get it by trading its Kanto form.` : `Forma regional: se consigue intercambiando su forma de Kanto.`;
+  if (conv) return L.especieConvergente(nom(conv));
+  if (d > 1e3 && d < 7e3) return L.formaRegional;
   return null
 }
 
@@ -24146,7 +21059,14 @@ function cO(e) {
     e.key === `Escape` && m.value ? (e.stopPropagation(), m.value = ``, m.dispatchEvent(new Event(`input`))) : e.key === `ArrowDown` && (e.preventDefault(), a.querySelector(`[data-foco]`)?.focus())
   });
   let ee = Cc(e.volver),
-    ea = e.ir ? prChipDexAtlas(`pokemon`, e.ir) : null;
+    ea = e.ir ? prChipDexAtlas(`pokemon`, e.ir) : null,
+    // Header resource bar: shiny count, only with a profile
+    eb = e.estado?.progreso ? k(`span`, {
+      class: `chip-cab recursos`,
+      "data-forma": `/ /`,
+      role: `group`,
+      "aria-label": K().tusRecursos
+    }, ...PRbarra([`shiny`], e.estado)) : null;
   e.cuenta && (e.cuenta.repintar = () => {
     u(), d()
   });
@@ -24156,7 +21076,7 @@ function cO(e) {
     class: `fondo-hub`
   }), Sc({
     miga: [yc, K().tarjetas.pokedex],
-    derecha: [ea, ee].filter(Boolean)
+    derecha: [eb, ea, ee].filter(Boolean)
   }), k(`div`, {
     class: `barra-dex`
   }, k(`label`, {
@@ -24307,19 +21227,12 @@ function prAtlasStats(manifest, id) {
 
 // Atlas: a regional form (or a species of another region, like the Pokédex tags) shows its region in
 // parentheses, e.g. "Mr. Mime (Galar)", "Mr. Rime (Galar)"
-var prFormasTauros = {
-  combat: [`Combatiente`, `Combat`],
-  blaze: [`Ardiente`, `Blaze`],
-  aqua: [`Acuática`, `Aqua`]
-};
-
 function prAtlasNombre(nombre, key) {
   let reg = prReg(key);
   if (!reg) return nombre;
-  let m = key.match(/-(combat|blaze|aqua)$/),
-    region = reg[0].toUpperCase() + reg.slice(1),
-    forma = m ? ` ${prFormasTauros[m[1]][St() === `en` ? 1 : 0]}` : ``;
-  return `${nombre} (${region}${forma})`
+  let a = K().atlas,
+    m = key.match(/-(combat|blaze|aqua)$/);
+  return a.formaRegional(nombre, m ? `${a.regiones[reg]} ${a.formasTauros[m[1]]}` : a.regiones[reg])
 }
 
 // Atlas: "learned by" only lists species already seen (in your Pokédex). With none, a placeholder row.
@@ -24409,7 +21322,7 @@ function prAtlasItems(e, t) {
     n.push({
       kind: `mov`,
       id: i,
-      nombre: nn(i, s.nombreEs),
+      nombre: nn(i),
       tipo: s.tipo ?? `normal`,
       clase: s.clase ?? ``,
       que: t.que,
@@ -24428,7 +21341,7 @@ function prAtlasItems(e, t) {
         que: ``,
         cuando: ``
       },
-      s = i.nombre?.(a) || a;
+      s = i.nombre?.(a) ?? a;
     n.push({
       kind: `hab`,
       id: a,
@@ -24506,7 +21419,7 @@ function prAtlasItems(e, t) {
       tablaZ: f.tablaZ || [],
       aprenden: f.aprenden || []
     });
-  return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, St() === `en` ? `en` : `es`)), n
+  return n.sort((e, t) => t.poder - e.poder || t.espera - e.espera || t.aviso - e.aviso || e.nombre.localeCompare(t.nombre, window.PR_IDIOMA.codigo())), n
 }
 
 // Long lists of the Atlas panel (LEARNED BY, Z moves): with the gamepad they get the focus and the
@@ -24790,6 +21703,7 @@ function hO(e) {
       sprites: e.sprites,
       volver: () => e.ir(`hub`),
       ir: t => e.ir(t),
+      estado: e.historia.estado,
       ...t ? {
         cuenta: t
       } : {}
@@ -24888,7 +21802,7 @@ var xO = class {
   cuentaResuelta = !1;
   usernameSinRespuesta = !1;
   constructor(e) {
-    this.app = e.app, this.arenaEl = e.arenaEl, this.manifest = e.manifest, this.tablas = e.tablas, this.reglas = e.reglas, this.catalogo = e.catalogo, this.nombre = t => sn(t, e.manifest.pokemon[t]?.nombreEs), this.tipo = t => e.manifest.pokemon[t]?.tipos[0] ?? `normal`, this.misEquipos = new Ml({
+    this.app = e.app, this.arenaEl = e.arenaEl, this.manifest = e.manifest, this.tablas = e.tablas, this.reglas = e.reglas, this.catalogo = e.catalogo, this.nombre = t => sn(t), this.tipo = t => e.manifest.pokemon[t]?.tipos[0] ?? `normal`, this.misEquipos = new Ml({
       almacen: p,
       reglas: e.reglas,
       porDefecto: () => gl(za(Nt, e.reglas))
@@ -24999,7 +21913,7 @@ var xO = class {
   sesionDeArena() {
     let e = document.getElementById(`juego`),
       t = document.getElementById(`arena-hud`);
-    if (!e || !t) throw Error(`Faltan #juego o #arena-hud`);
+    if (!e || !t) throw Error(window.PR_CONSOLA.texto(`faltanJuegoHud`));
     this.sesionArena ??= S(() => import(`/js/game/arena.js`).then(n => n.crearSesionDeArena(e, this.manifest, t)), __vite__mapDeps([455, 3, 434, 1, 4, 422, 110, 436, 53, 437, 2, 5, 6, 7, 8, 9, 10, 446, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31, 452, 51, 50, 55, 49, 197, 442, 453, 439]));
     let n = this.sesionArena;
     return n.catch(() => {
@@ -25039,7 +21953,7 @@ var wO = null;
 async function TO() {
   let e = document.getElementById(`app`),
     t = document.getElementById(`arena`);
-  if (!e || !t) throw Error(`Faltan #app o #arena`);
+  if (!e || !t) throw Error(window.PR_CONSOLA.texto(`faltanAppArena`));
   let r = Oi(w().carga.cargandoElJuego);
   e.replaceChildren(r.el), br(r.el), E(r.el);
   let [i, a] = await Promise.all([fn(), pi()]);
@@ -25065,7 +21979,7 @@ async function TO() {
 }
 
 function EO(e) {
-  console.error(e);
+  window.PR_CONSOLA.error(null, null, e);
   let t = document.getElementById(`app`);
   if (!t) return;
   let n = Oi(``);

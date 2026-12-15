@@ -46,7 +46,7 @@ function a(e, n) {
 
 function o(e, t) {
   let n = e[0];
-  if (!n) throw Error(`emisionEn: historia vacía`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`historiaVacia`));
   if (t <= n.t) return n;
   for (let n = 1; n < e.length; n++) {
     let r = e[n],

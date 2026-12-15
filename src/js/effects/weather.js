@@ -1,4 +1,3 @@
-import { a as idioma } from "/js/game/language.js";
 import { t as texturas } from "/js/game/textures.js";
 import { ja as pantalla, bo as arenaMundo } from "/js/rules/regions.js";
 
@@ -398,12 +397,12 @@ export function cruzar(actor, destino, modo) {
   if (!ctx || !A || !A.cast || !actor) return false;
   if (modo === "teletransporte") {
     // No range limit: it goes to the platform found, whatever the distance
-    var tp = { id: "teleport", nombreEs: "Teletransporte", tipo: "psychic", clase: "estado", familia: "teletransporte", alcance: 1e5 };
+    var tp = { id: "teleport", tipo: "psychic", clase: "estado", familia: "teletransporte", alcance: 1e5 };
     if (!A.cast(ctx, actor, tp, destino)) return false;
     sonarCruce("psiquico");
     return true;
   }
-  var dig = { id: "dig", nombreEs: "Excavar", tipo: "ground", clase: "fisico", familia: "excavar", poder: 0, radio: 0 };
+  var dig = { id: "dig", tipo: "ground", clase: "fisico", familia: "excavar", poder: 0, radio: 0 };
   if (!A.cast(ctx, actor, dig, destino)) return false;
   sonarCruce("temblor");
   var p = actor.salidaEnCurso;
@@ -525,7 +524,7 @@ export function avisoGravedad(ctx, actor) {
   var ahora = performance.now();
   if (ahora - (actor.__avisoGravedad || 0) < 1500) return;
   actor.__avisoGravedad = ahora;
-  cartelPendiente(ctx, actor, idioma("¡Gravedad!", "Gravity!")(), COLOR_GRAVEDAD);
+  cartelPendiente(ctx, actor, window.PR_IDIOMA.t(`battle.cartelGravedad`) || ``, COLOR_GRAVEDAD);
 }
 
 export function ignoraObjetos() {
@@ -2280,21 +2279,25 @@ function conviene(id, args) {
 // Banner for each weather (the same as its attack's), in its type's color: Water, Fire,
 // Ice, Rock, Fairy and Electric (the --t-* ones in the CSS)
 // Colors = --t-* from the CSS (Grass / Psychic like the other weathers)
+// Banner texts: src/languages, section "fields" ("empieza"); here, only the color
+function textoCampo(cual) {
+  return window.PR_IDIOMA.t("fields." + cual + ".empieza") || "";
+}
 var CARTEL = {
-  lluvia: ["Ha empezado a llover", "It started to rain", 6852848],
-  sol: ["El sol aprieta", "The sunlight turned harsh", 15761456],
-  nieve: ["Empezó a nevar", "It started to snow", 10016984],
-  arena: ["Se levantó una tormenta de arena", "A sandstorm kicked up", 12099640],
+  lluvia: 6852848,
+  sol: 15761456,
+  nieve: 10016984,
+  arena: 12099640,
   // Colors = --t-electric / --t-grass / --t-psychic / --t-fairy
-  electrico: ["Se ha formado un campo de corriente eléctrica", "A field of electric current has formed", 16306224],
-  templado: ["El terreno se ha cubierto de hierba", "The ground became covered with grass", 7913552],
-  psiquico: ["Se ha creado un campo extraño", "A strange field was created", 16275600],
-  niebla: ["Se levantó una niebla espesa", "A thick mist rolled in", 15636908],
+  electrico: 16306224,
+  templado: 7913552,
+  psiquico: 16275600,
+  niebla: 15636908,
   // Rooms / gravity (psychic color). Same banner whether set by an attack, Max or a passive.
-  raro: ["¡Se han alterado las dimensiones!", "The dimensions were twisted!", 16275600],
-  extrana: ["La Defensa y la Defensa Especial se invierten", "Defense and Special Defense are swapped", 16275600],
-  magica: ["Los objetos pierden su efecto", "Held items lose their effects", 16275600],
-  gravedad: ["¡La gravedad se ha intensificado!", "Gravity intensified!", 16275600]
+  raro: 16275600,
+  extrana: 16275600,
+  magica: 16275600,
+  gravedad: 16275600
 };
 
 // On a map that already has fog (the graveyard), Misty Surge's would be redundant
@@ -2326,7 +2329,7 @@ function prenderPendiente(ctx) {
   ctx.climaPendiente = null;
   if (!p.actor.isAlive || p.actor.isRetired) return;
   poner(ctx, p.cual, p.actor);
-  cartel(ctx, p.actor, idioma(CARTEL[p.cual][0], CARTEL[p.cual][1])(), CARTEL[p.cual][2]);
+  cartel(ctx, p.actor, textoCampo(p.cual), CARTEL[p.cual]);
 }
 
 // Passive banners (Imposter, Trace…): like the weather, shown on the first tick, in
@@ -2347,7 +2350,7 @@ function mostrarCarteles(ctx) {
 // Floating weather notice (same text/color as the attack). Dynamax uses it when setting Max weather.
 function avisarClima(ctx, actor, id) {
   if (!ctx || !actor || !CARTEL[id]) return;
-  cartel(ctx, actor, idioma(CARTEL[id][0], CARTEL[id][1])(), CARTEL[id][2]);
+  cartel(ctx, actor, textoCampo(id), CARTEL[id]);
 }
 
 if (typeof window !== "undefined") window.__PR_CLIMA = {
@@ -2369,10 +2372,10 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   tick: tick
 };
 
-// opts.textoDe(caster) → optional string (a different banner per caster, if needed)
-export function ataque(id, cual, textoEs, textoEn, color, opts) {
-  var texto = idioma(textoEs, textoEn);
+// The banner is the field's ("empieza"); without a field (Defog), opts.texto is its key in the language files
+export function ataque(id, cual, color, opts) {
   opts = opts || {};
+  var texto = function () { return cual ? textoCampo(cual) : window.PR_IDIOMA.t(opts.texto) || ""; };
   function cast(ctx, caster) {
     if (!caster.isAlive || caster.isRetired) return false;
     if (cual) poner(ctx, cual, caster);
@@ -2380,7 +2383,7 @@ export function ataque(id, cual, textoEs, textoEn, color, opts) {
     try {
       var p = caster.bodyScreenPoint || caster.feetScreenPoint || { x: 0, y: 0 };
       var s = caster.depthScale || 1;
-      var msg = opts.textoDe ? opts.textoDe(caster) : texto();
+      var msg = texto();
       ctx.fx.floatingText({ x: p.x, y: p.y - 28 * s }, msg, color, s * 0.9);
     } catch (e) {}
     try { caster.playOnce && caster.playOnce("Charge", "Pose", "Attack"); } catch (e) {}

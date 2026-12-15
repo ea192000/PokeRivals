@@ -1655,7 +1655,7 @@ var cr = 1.5,
   lr = 2 / 3;
 
 function ur(e) {
-  if (!Number.isInteger(e) || e < 1 || e > 100) throw Error(`Nivel inválido: ${e}`);
+  if (!Number.isInteger(e) || e < 1 || e > 100) throw Error(window.PR_CONSOLA.texto(`nivelInvalido`, [e]));
   return e
 }
 

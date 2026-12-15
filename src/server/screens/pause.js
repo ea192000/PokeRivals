@@ -8,23 +8,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      titulo: "PAUSA", texto: "La partida está en pausa.", continuar: "CONTINUAR",
-      tituloRed: "MENÚ", textoRed: "El combate NO se pausa: tu rival sigue jugando.",
-      combate: { salir: "SALIR", aviso: "Salir cuenta como derrota." },
-      tutorial: { salir: "SALIR DEL TUTORIAL", aviso: "Vas directo a elegir tu inicial." },
-      libre: { salir: "SALIR", aviso: "" },
-    },
-    en: {
-      titulo: "PAUSE", texto: "The battle is paused.", continuar: "CONTINUE",
-      tituloRed: "MENU", textoRed: "The battle is NOT paused: your rival keeps playing.",
-      combate: { salir: "LEAVE", aviso: "Leaving counts as a loss." },
-      tutorial: { salir: "SKIP TUTORIAL", aviso: "You go straight to picking your starter." },
-      libre: { salir: "LEAVE", aviso: "" },
-    },
-  };
-  function textos() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }
+  var textos = window.PR_IDIOMA.dicc("pause");
 
   var combate = null; // { jugando: () => bool, salir: () => void, tipo }
   var cuadro = null;
@@ -98,7 +82,7 @@
   function opcionesPausa(ui, contenedor) {
     var caja = el("div", "opciones-pausa");
     var A = ui.textosAjustes && ui.textosAjustes();
-    var siNo = ui.siNo ? ui.siNo() : { si: "SÍ", no: "NO" };
+    var siNo = ui.siNo ? ui.siNo() : window.PR_IDIOMA.seccion("common");
     if (A && ui.sonidoPrendido && ui.ponerSonido) {
       caja.appendChild(filaSiNo(ui, A.sonido, A.sonidoQue, ui.sonidoPrendido, ui.ponerSonido, siNo));
     }

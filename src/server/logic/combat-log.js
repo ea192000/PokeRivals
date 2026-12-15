@@ -6,145 +6,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      titulo: "REGISTRO DE COMBATE",
-      fila: "REGISTRO DE COMBATE",
-      filaQue: "Lo que pasó en el combate hasta ahora.",
-      ver: "VER REGISTRO",
-      ultimoCombate: "ÚLTIMO COMBATE",
-      sinCombate: "Todavía no hay ninguno.",
-      contra: " contra ",
-      en: function (z) { return ", en " + z; },
-      gana: function (n) { return "Victoria de " + n; },
-      empate: "Empate",
-      desconecto: function (a, b) { return a + " se desconectó · Victoria de " + b; },
-      abandono: function (a) { return a + " salió del combate"; },
-      vacio: "Todavía no pasó nada.",
-      inicio: function (a, b, z) { return "Comienza el combate: " + a + " contra " + b + (z ? ", en la arena " + z : ""); },
-      y: " y ",
-      rival: "el rival",
-      usa: function (m) { return "Usó " + m; },
-      dano: function (m, n, x) { return m + ": " + n + " de daño a " + x; },
-      golpes: function (n) { return n + " golpes"; },
-      superEficaz: "súper eficaz",
-      pocoEficaz: "poco eficaz",
-      dash: "Hizo un dash",
-      entra: "Entró al campo",
-      sale: "Volvió al banco",
-      ko: "Se debilitó",
-      inmune: "Fue inmune al golpe",
-      inmuneA: function (m, x) { return "Fue inmune a " + m + (x ? " de " + x : ""); },
-      resiste: "Aguantó el golpe",
-      desperto: "Se despertó",
-      cura: function (n) { return "Recuperó " + n + " PS"; },
-      objeto: function (o) { return "Activó " + o; },
-      etapa: function (s, c) { return s + (c > 0 ? " subió " : " bajó ") + Math.abs(c); },
-      zona: function (n, cual) { return "Recibió " + n + " de daño" + (cual ? " (" + cual + ")" : ""); },
-      zonas: { lava: "lava", cerco: "cerco", quemadura: "quemadura", veneno: "veneno" },
-      // Weather, terrain and room: [when it starts (the move's own banner, js/attacks), when it ends]
-      campos: {
-        sol: ["El sol aprieta", "El sol dejó de apretar"],
-        lluvia: ["Ha empezado a llover", "Dejó de llover"],
-        arena: ["Se levantó una tormenta de arena", "La tormenta de arena amainó"],
-        nieve: ["Empezó a nevar", "Dejó de nevar"],
-        electrico: ["Se ha formado un campo de corriente eléctrica", "El Campo Eléctrico se desvaneció"],
-        templado: ["El terreno se ha cubierto de hierba", "El Campo de Hierba se desvaneció"],
-        psiquico: ["Se ha creado un campo extraño", "El Campo Psíquico se desvaneció"],
-        niebla: ["Se levantó una niebla espesa", "El Campo de Niebla se desvaneció"],
-        raro: ["¡Se han alterado las dimensiones!", "Terminó el Espacio Raro"],
-        extrana: ["La Defensa y la Defensa Especial se invierten", "Terminó la Zona Extraña"],
-        magica: ["Los objetos pierden su efecto", "Terminó la Zona Mágica"],
-        gravedad: ["¡La gravedad se ha intensificado!", "La gravedad volvió a la normalidad"],
-      },
-      critico: "crítico",
-      menores: {
-        falla: "Falló el ataque", anulado: "Le anularon un movimiento", cegado: "Precisión bajó", enfocado: "Se concentró",
-        enfurecido: "Se enfureció", trabado: "No puede huir", atrapado: "Quedó atrapado", revelados: "Reveló a los rivales",
-        aturdido: "Quedó aturdido", ralentizado: "Se ralentizó", fijado: "Fijó el blanco", racha: "Está en racha",
-        cargado: "Se cargó", aguanta: "Aguanta los golpes", relaja: "Se relaja",
-      },
-      mofaBloquea: "No pudo atacar por la Mofa",
-      bloqueado: "El movimiento quedó bloqueado",
-      sinEfecto: "No le afectó",
-      estados: {
-        quemadura: "Se quemó", congelado: "Quedó congelado", veneno: "Se envenenó",
-        "veneno-grave": "Quedó gravemente envenenado", mofa: "Cayó en la Mofa", paralisis: "Quedó paralizado",
-        confusion: "Quedó confundido", sueno: "Se durmió", gmax: "Recibió un efecto G-Max",
-      },
-      estado: function (c) { return "Estado: " + c; },
-      stats: { ataque: "Ataque", defensa: "Defensa", ataqueEspecial: "At. Esp.", defensaEspecial: "Def. Esp.", velocidad: "Velocidad", precision: "Precisión", evasion: "Evasión" },
-    },
-    en: {
-      titulo: "COMBAT LOG",
-      fila: "COMBAT LOG",
-      filaQue: "What happened in the battle so far.",
-      ver: "VIEW LOG",
-      ultimoCombate: "LAST BATTLE",
-      sinCombate: "None yet.",
-      contra: " vs ",
-      en: function (z) { return ", in " + z; },
-      gana: function (n) { return "Victory for " + n; },
-      empate: "Draw",
-      desconecto: function (a, b) { return a + " disconnected · Victory for " + b; },
-      abandono: function (a) { return a + " left the battle"; },
-      vacio: "Nothing has happened yet.",
-      inicio: function (a, b, z) { return "The battle begins: " + a + " vs " + b + (z ? ", in the " + z + " arena" : ""); },
-      y: " and ",
-      rival: "the rival",
-      usa: function (m) { return "Used " + m; },
-      dano: function (m, n, x) { return m + ": " + n + " damage to " + x; },
-      golpes: function (n) { return n + " hits"; },
-      superEficaz: "super effective",
-      pocoEficaz: "not very effective",
-      dash: "Dashed",
-      entra: "Entered the field",
-      sale: "Went back to the bench",
-      ko: "Fainted",
-      inmune: "Was immune to the hit",
-      inmuneA: function (m, x) { return "Was immune to " + (x ? x + "'s " : "") + m; },
-      resiste: "Endured the hit",
-      desperto: "Woke up",
-      cura: function (n) { return "Recovered " + n + " HP"; },
-      objeto: function (o) { return "Activated " + o; },
-      etapa: function (s, c) { return s + (c > 0 ? " rose " : " fell ") + Math.abs(c); },
-      zona: function (n, cual) { return "Took " + n + " damage" + (cual ? " (" + cual + ")" : ""); },
-      zonas: { lava: "lava", cerco: "fence", quemadura: "burn", veneno: "poison" },
-      campos: {
-        sol: ["The sunlight turned harsh", "The harsh sunlight faded"],
-        lluvia: ["It started to rain", "The rain stopped"],
-        arena: ["A sandstorm kicked up", "The sandstorm subsided"],
-        nieve: ["It started to snow", "The snow stopped"],
-        electrico: ["A field of electric current has formed", "Electric Terrain faded"],
-        templado: ["The ground became covered with grass", "Grassy Terrain faded"],
-        psiquico: ["A strange field was created", "Psychic Terrain faded"],
-        niebla: ["A thick mist rolled in", "Misty Terrain faded"],
-        raro: ["The dimensions were twisted!", "Trick Room ended"],
-        extrana: ["Defense and Special Defense are swapped", "Wonder Room ended"],
-        magica: ["Held items lose their effects", "Magic Room ended"],
-        gravedad: ["Gravity intensified!", "Gravity returned to normal"],
-      },
-      critico: "critical",
-      menores: {
-        falla: "The attack missed", anulado: "A move was disabled", cegado: "Accuracy fell", enfocado: "Focused",
-        enfurecido: "Became enraged", trabado: "Can't escape", atrapado: "Got trapped", revelados: "Revealed the foes",
-        aturdido: "Got stunned", ralentizado: "Got slowed", fijado: "Locked on", racha: "Is on a roll",
-        cargado: "Got charged", aguanta: "Is enduring", relaja: "Is slacking off",
-      },
-      mofaBloquea: "Couldn't attack because of the Taunt",
-      bloqueado: "The move was blocked",
-      sinEfecto: "It had no effect",
-      estados: {
-        quemadura: "Was burned", congelado: "Was frozen", veneno: "Was poisoned",
-        "veneno-grave": "Was badly poisoned", mofa: "Fell for the Taunt", paralisis: "Was paralyzed",
-        confusion: "Became confused", sueno: "Fell asleep", gmax: "Took a G-Max effect",
-      },
-      estado: function (c) { return "Status: " + c; },
-      stats: { ataque: "Attack", defensa: "Defense", ataqueEspecial: "Sp. Atk", defensaEspecial: "Sp. Def", velocidad: "Speed", precision: "Accuracy", evasion: "Evasion" },
-    },
-  };
-  function lang() { return document.documentElement.lang === "en" ? "en" : "es"; }
-  function tx() { return TEXTOS[lang()]; }
+  var tx = window.PR_IDIOMA.dicc("combatLog");
 
   // Hits of the same move on the same target closer than this (seconds of battle) are one line (multi-hit moves);
   // heals and zone damage of the same Pokémon too (Leftovers, lava ticks)
@@ -170,8 +32,8 @@
     reg.actores.push({
       lado: lado === 1 ? 1 : 0,
       key: actor.key || "",
-      es: d.nombreEs || d.nombre || actor.key || "?",
-      en: d.nombre || actor.key || "?",
+      // Key of its name (PR_IDIOMA.nombre): the text is built when the log is shown
+      n: d.clave || actor.key || "",
       shiny: !!(actor.shiny || d.shiny),
     });
     i = reg.actores.length - 1;
@@ -224,9 +86,7 @@
     // Current picture and name (Mega, Gigamax, Ditto transformed…)
     datos.k = claveForma(actor) || reg.actores[a].key;
     var d = actor.data || {}, rec = reg.actores[a];
-    var es = d.nombreEs || d.nombre, en = d.nombre || d.nombreEs;
-    if (es && es !== rec.es) datos.ne = es;
-    if (en && en !== rec.en) datos.nn = en;
+    if (d.clave && d.clave !== (rec.n || rec.key)) datos.nf = d.clave;
     // Life left at that moment (0-100), for the bar under the picture
     if (actor.maxHp > 0) datos.v = Math.max(0, Math.min(100, Math.round(actor.hp / actor.maxHp * 100)));
     meter(datos);
@@ -340,14 +200,14 @@
           if (e.a) anotar(e.a, { t: e.tipo });
           break;
         case "z-move":
-          if (e.a && e.texto) anotar(e.a, { t: "texto", es: e.texto, en: e.texto });
+          if (e.a) anotar(e.a, { t: "z", z: e.z || null });
           break;
         case "pasiva":
-          if (e.a) anotar(e.a, { t: "texto", es: e.es || e.texto || "", en: e.en || e.texto || "" });
+          if (e.a && e.c) anotar(e.a, { t: "aviso", c: e.c, w: guardarValores(e.v) });
           break;
       }
     } catch (err) {
-      console.warn("[REGISTRO] evento", e && e.tipo, err);
+      window.PR_CONSOLA.warn("registroEvento", null, e && e.tipo, err);
     }
   }
 
@@ -380,9 +240,10 @@
     if (despuesDelFin()) return;
     meter({ t: "campo", a: -3, s: reloj(), c: id, on: on });
   }
+  // Weather, terrain and room: src/languages, section "fields" (the same banner the battle shows)
   function textoCampo(r, x) {
-    var par = tx().campos[x.c];
-    return par ? par[x.on ? 0 : 1] : x.c;
+    var f = window.PR_IDIOMA.seccion("fields")[x.c];
+    return f ? (x.on ? f.empieza : f.termina) : x.c;
   }
 
   // ---- End of the battle: a centred line (a: -1, no Pokémon) ----
@@ -399,7 +260,7 @@
           var res = this.resultado ? this.resultado() : null;
           anotarFin({ f: res && res.empate ? "empate" : "gana", g: res && res.ganador != null ? res.ganador : null });
         }
-      } catch (e) { console.warn("[REGISTRO] fin", e); }
+      } catch (e) { window.PR_CONSOLA.warn("registroFin", null, e); }
       return r;
     };
   }
@@ -453,7 +314,7 @@
       if (u && u.x === x && u.nv === nivel && reg.entradas[reg.entradas.length - 1] === u) { u.r = (u.r || 0) + 1; return; }
       reg.cuantosTec = (reg.cuantosTec || 0) + 1;
       if (reg.cuantosTec > TEC_MAX) return;
-      if (reg.cuantosTec === TEC_MAX) x = "(tope de " + TEC_MAX + " líneas técnicas) " + x;
+      if (reg.cuantosTec === TEC_MAX) x = window.PR_IDIOMA.armar("combatLog.topeTecnicas", [TEC_MAX]) + " " + x;
       reg.ultTec = { t: "tec", a: -2, s: reloj(), nv: nivel, x: x };
       reg.entradas.push(reg.ultTec);
     } catch (e) {
@@ -493,7 +354,7 @@
   var CLAVE = "pr.registroCombate";
   var cargado = false;
   function guardar(r) {
-    try { if (r && r.entradas.length) localStorage.setItem(CLAVE, JSON.stringify(r)); } catch (e) { console.warn("[REGISTRO] guardar", e); }
+    try { if (r && r.entradas.length) localStorage.setItem(CLAVE, JSON.stringify(r)); } catch (e) { window.PR_CONSOLA.warn("registroGuardar", null, e); }
   }
   var programado = false;
   function guardarLuego() {
@@ -560,9 +421,9 @@
           anotar(actor, { t: "entra" });
           // Mega Evolution happens just before (megas.js): its banner text is still waiting for the next tick
           var av = actor.__megaAviso;
-          if (av) anotar(actor, { t: "texto", es: av.es, en: av.en, mega: 1 });
+          if (av) anotar(actor, { t: "aviso", c: av.c, w: guardarValores(av.v) });
         }
-      } catch (e) { console.warn("[REGISTRO] entrada", e); }
+      } catch (e) { window.PR_CONSOLA.warn("registroEntrada", null, e); }
       return entrar ? entrar.apply(this, arguments) : undefined;
     };
     P.alEmpezarCambio = function (actor) {
@@ -578,15 +439,35 @@
   }
   if (!envolver()) document.addEventListener("DOMContentLoaded", envolver);
 
-  // Ability banners (battle-passives.js cartel): they come with both languages
-  function cartel(ctx, actor, es, en) {
+  // Ability banners (battle-passives.js cartel): a key of src/languages "banners" (c) and its values (w; v is the life).
+  // Pokémon, items and moves are kept by their number or id, so the text is built in the language of the moment.
+  function cartel(ctx, actor, clave, valores) {
     if (!reg || !actor || ctx !== reg.ctx) return;
-    anotar(actor, { t: "texto", es: es || "", en: en || es || "" });
+    anotar(actor, { t: "aviso", c: clave, w: guardarValores(valores) });
+  }
+  function guardarValores(valores) {
+    return (valores || []).map(function (v) {
+      if (v === null || typeof v !== "object") return v;
+      if ("poke" in v) return { a: idActor(v.poke) };
+      if ("objeto" in v) return { o: v.objeto ? v.objeto.id : null };
+      if ("mov" in v) return { m: (v.mov && v.mov.id) || "" };
+      return v; // passive, types and slot: already ids
+    });
+  }
+  function textoAviso(r, x) {
+    var P = window.__PR_PASIVAS_COMBATE;
+    var valores = (x.w || []).map(function (v) {
+      if (v === null || typeof v !== "object") return v;
+      if ("a" in v) return v.a >= 0 ? nombreEntrada(r, v.a) : "";
+      if ("o" in v) return v.o === null ? "" : nombreObjeto(v.o);
+      if ("m" in v) return nombreMov(v.m);
+      return P && P.nombrarValor ? P.nombrarValor(v) : "";
+    });
+    return window.PR_IDIOMA.armar("banners." + x.c, valores) || "";
   }
 
   // ---- Names ----
   var nombresObjeto = null;
-  var textosJuego = {};
   function cargarNombres() {
     if (nombresObjeto) return;
     nombresObjeto = {};
@@ -594,12 +475,7 @@
       var lista = m[0].t || [], nombre = m[1].r;
       nombresObjeto.lista = lista;
       nombresObjeto.nombre = nombre;
-    }).catch(function (e) { console.warn("[REGISTRO] nombres de objetos", e); });
-    // Trainer names (end-summary.js H().entrenadores) and arena names (hud-stages.js Ht().mapas), in the chosen language
-    Promise.all([import("/js/game/end-summary.js"), import("/js/game/hud-stages.js")]).then(function (m) {
-      textosJuego.entrenadores = function () { var t = m[0].H(); return (t && t.entrenadores) || {}; };
-      textosJuego.mapas = function () { var t = m[1].Ht(); return (t && t.mapas) || {}; };
-    }).catch(function (e) { console.warn("[REGISTRO] nombres de entrenadores y arenas", e); });
+    }).catch(function (e) { window.PR_CONSOLA.warn("registroObjetos", null, e); });
   }
   cargarNombres();
   function nombreObjeto(id) {
@@ -608,19 +484,15 @@
     try { return nombresObjeto.nombre ? nombresObjeto.nombre(o) : o.nombre; } catch (e) { return o.nombre; }
   }
   function nombreMov(id) {
-    var f = window.__PR_FICHAS && window.__PR_FICHAS[id];
-    var bonito = String(id || "").split("-").map(function (p) { return p ? p.charAt(0).toUpperCase() + p.slice(1) : ""; }).join(" ");
-    if (!f) return bonito;
-    return (lang() === "en" ? f.nombre : f.nombreEs || f.nombre) || bonito;
+    return window.PR_IDIOMA.nombre(id || "");
   }
   function nombreActor(r, i) {
     var a = r.actores[i];
-    return a ? (lang() === "en" ? a.en : a.es) : "?";
+    return a ? window.PR_IDIOMA.nombre(a.n || a.key) : "?";
   }
   // Name in one line: the form it had then (Mega…), if it is not the one it was first seen with
   function nombreDe(r, x) {
-    var f = lang() === "en" ? x.nn : x.ne;
-    return f || nombreActor(r, x.a);
+    return x.nf ? window.PR_IDIOMA.nombre(x.nf) : nombreActor(r, x.a);
   }
   // Name of another Pokémon (a target) by its latest form in the log
   function nombreEntrada(r, i) {
@@ -631,23 +503,29 @@
     return nombreActor(r, i);
   }
 
+  // Label from a text table; a key the table does not have gets the fallback (an empty text stays empty)
+  function de(tabla, k, respaldo) {
+    var v = tabla[k];
+    return v === undefined ? respaldo : v;
+  }
   // Each player by the trainer they use (the player is Red offline; in a network battle, the one they picked):
-  // "Red and Misty", "Blue and Brock". Red is not in the game's translated list; it is the same in both languages.
-  var SIN_LISTA = { rojo: "Red" };
+  // "Red and Misty", "Blue and Brock"
+  function nombreEntrenador(k) {
+    // Trainer names: section "trainers"
+    var E = window.PR_IDIOMA.seccion("trainers") || {};
+    k = k || "";
+    return de(E, k, k ? k.charAt(0).toUpperCase() + k.slice(1) : "");
+  }
   function nombresLado(ini, lado) {
-    var t = tx(), E = textosJuego.entrenadores ? textosJuego.entrenadores() : {};
-    var n = (ini.lados[lado] || []).map(function (j) {
-      var k = j.skin || "";
-      return E[k] || SIN_LISTA[k] || (k ? k.charAt(0).toUpperCase() + k.slice(1) : "");
-    }).filter(Boolean);
-    return n.length ? n.join(t.y) : t.rival;
+    var t = tx();
+    var n = (ini.lados[lado] || []).map(function (j) { return nombreEntrenador(j.skin); }).filter(Boolean);
+    return n.length ? window.PR_IDIOMA.unir(n) : t.rival;
   }
   // The local player's trainer name (who leaves from the pause)
   function nombreLocal(ini) {
-    var E = textosJuego.entrenadores ? textosJuego.entrenadores() : {};
     for (var l = 0; l < 2; l++) {
       var j = (ini.lados[l] || []).find(function (x) { return x.local; });
-      if (j) return E[j.skin] || SIN_LISTA[j.skin] || j.skin;
+      if (j) return nombreEntrenador(j.skin);
     }
     return nombresLado(ini, 0);
   }
@@ -658,8 +536,8 @@
     if (x.f === "abandono") return t.abandono(nombreLocal(ini));
     var gana = x.g === 0 || x.g === 1 ? nombresLado(ini, x.g) : t.rival;
     if (x.f === "desconecto") {
-      var E = textosJuego.entrenadores ? textosJuego.entrenadores() : {};
-      var quien = (x.q || []).map(function (k) { return E[k] || SIN_LISTA[k] || k; }).filter(Boolean).join(t.y);
+      var quien = (x.q || []).map(nombreEntrenador).filter(Boolean);
+      quien = window.PR_IDIOMA.unir(quien);
       return t.desconecto(quien || nombresLado(ini, x.g === 0 ? 1 : 0), gana);
     }
     return t.gana(gana);
@@ -670,18 +548,18 @@
     return z ? tx().en(z) : "";
   }
   function nombreArena(ini) {
-    var M = textosJuego.mapas ? textosJuego.mapas() : {};
+    var M = window.PR_IDIOMA.seccion("arenas") || {};
     var z = M[ini.mapa] || "";
     // The game writes them in capitals (HUD): in a sentence, only the first letter
     return z ? z.charAt(0) + z.slice(1).toLowerCase() : "";
   }
   function textoInicio(ini) {
     if (!ini || !ini.lados) return "";
-    var M = textosJuego.mapas ? textosJuego.mapas() : {};
+    var M = window.PR_IDIOMA.seccion("arenas") || {};
     var z = M[ini.mapa] || "";
     // The game writes them in capitals (HUD): in a sentence, only the first letter
     if (z) z = z.charAt(0) + z.slice(1).toLowerCase();
-    return tx().inicio(nombresLado(ini, 0), nombresLado(ini, 1), z);
+    return z ? tx().inicioEnArena(nombresLado(ini, 0), nombresLado(ini, 1), z) : tx().inicio(nombresLado(ini, 0), nombresLado(ini, 1));
   }
 
   // ---- Text of one line ----
@@ -694,19 +572,22 @@
       case "entra": return t.entra;
       case "sale": return t.sale;
       case "ko": return t.ko;
-      case "inmune": return x.m ? t.inmuneA(nombreMov(x.m), x.b >= 0 ? nombreEntrada(r, x.b) : "") : t.inmune;
+      case "inmune": return x.m ? (x.b >= 0 ? t.inmuneADe(nombreMov(x.m), nombreEntrada(r, x.b)) : t.inmuneA(nombreMov(x.m))) : t.inmune;
       case "resiste": return t.resiste;
       case "desperto": return t.desperto;
       case "cura": return t.cura(x.n);
-      case "menor": return t.menores[x.c] || x.c;
+      case "menor": return de(t.menores, x.c, x.c);
       case "mofa-bloquea": return t.mofaBloquea;
       case "bloqueado": return t.bloqueado;
       case "sin-efecto": return t.sinEfecto;
       case "objeto": return t.objeto(nombreObjeto(x.o));
-      case "etapa": return t.etapa(t.stats[x.st] || x.st, x.c);
-      case "zona": return t.zona(x.n, x.z ? t.zonas[x.z] || x.z : "");
-      case "estado": return t.estados[x.c] || t.estado(x.c);
-      case "texto": return lang() === "en" ? x.en || x.es : x.es || x.en;
+      case "etapa": return (x.c > 0 ? t.etapaSube : t.etapaBaja)(de(t.stats, x.st, x.st), Math.abs(x.c));
+      case "zona": return x.z ? t.zonaPor(x.n, de(t.zonas, x.z, x.z)) : t.zona(x.n);
+      case "estado": return de(t.estados, x.c, t.estado(x.c));
+      case "aviso": return textoAviso(r, x);
+      // Z move: its name (zMoves.nombres) in the label; "texto": logs saved before, with the label already written
+      case "z": return window.PR_IDIOMA.armar("zMoves.rotulo", [(x.z && window.PR_IDIOMA.t("zMoves.nombres." + x.z)) || window.PR_IDIOMA.t("zMoves.generico") || ""]) || "";
+      case "texto": return x.es || x.en || "";
     }
     return x.t;
   }
@@ -722,10 +603,10 @@
   }
   function lineaEntera(r, x) {
     var e = extras(x);
-    return linea(r, x) + (e.length ? " (" + e.join(", ") + ")" : "");
+    return linea(r, x) + (e.length ? " " + tx().extras(e.join(", ")) : "");
   }
   // Which lines are about losing / KO (colour only)
-  var CLASE = { ko: "malo", sale: "neutro", entra: "neutro", dano: "dano", usa: "usa", texto: "pasiva", objeto: "objeto", cura: "cura", estado: "malo", zona: "malo", menor: "malo" };
+  var CLASE = { ko: "malo", sale: "neutro", entra: "neutro", dano: "dano", usa: "usa", texto: "pasiva", aviso: "pasiva", objeto: "objeto", cura: "cura", estado: "malo", zona: "malo", menor: "malo" };
 
   function el(tag, clase, texto) {
     var n = document.createElement(tag);
@@ -797,7 +678,7 @@
       }
       var li = el("li", "registro-linea " + (CLASE[x.t] || ""), linea(r, x));
       var e = extras(x);
-      if (e.length) li.appendChild(el("span", "registro-extra", "(" + e.join(", ") + ")"));
+      if (e.length) li.appendChild(el("span", "registro-extra", tx().extras(e.join(", "))));
       g.ul.appendChild(li);
       // The bar shows the life at the group's latest line
       if (x.v != null) vida(g.barra, x.v);

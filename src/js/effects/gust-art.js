@@ -166,7 +166,7 @@ function f() {
     let t = document.createElement(`canvas`);
     t.width = 28, t.height = 14;
     let n = t.getContext(`2d`);
-    if (!n) throw Error(`Sin contexto 2D para generar la hoja`);
+    if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoHoja`));
     n.filter = `blur(0.6px)`;
     let r = n.createLinearGradient(0, 0, 0, 14);
     r.addColorStop(0, `rgba(255,255,255,1)`), r.addColorStop(1, `rgba(175,175,175,1)`), n.beginPath(), n.moveTo(2, 7), n.quadraticCurveTo(14, -14 * .2, 26, 7), n.quadraticCurveTo(14, 16.8, 2, 7), n.closePath(), n.fillStyle = r, n.fill(), d = e.from(t), d.source.scaleMode = `linear`

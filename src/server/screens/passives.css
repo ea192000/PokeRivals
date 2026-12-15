@@ -4,7 +4,7 @@
    style of the empty item slot. Same z-index as the Pokémon button and the attacks: it comes after the
    first in the DOM (so the whole button is clickable) and before the attacks (so the
    SWITCHING / NEW SLOT banner above an attack shows in full). The width is set by
-   pasivas-ui.js so that it ends before the level-up button. */
+   passives-ui.js so that it ends at the middle of the right attack (or before the level-up button). */
 .tj .pr-pasiva {
   z-index: 5;
   position: absolute;
@@ -22,8 +22,9 @@
   line-height: 13px;
   letter-spacing: .4px;
   white-space: nowrap;
-  background: #0b0d12b3;
-  --acento: #4a5263;
+  /* Same colors as the editor's ability list: unselected like a row there, selected like the equipped one */
+  background: color-mix(in srgb, var(--hab) 30%, var(--panel-solido));
+  --acento: color-mix(in srgb, var(--hab) 50%, var(--fondo));
   color: #c3c8d4;
 }
 /* Oxanium reserves 6 px above and 2 below the baseline: without letters with tails the text looks ~1.5 px
@@ -36,12 +37,12 @@
   text-overflow: ellipsis;
   text-align: center;
 }
-.tj .pr-pasiva:hover,
 .tj .pr-pasiva.marcado {
-  --acento: var(--cian);
+  --acento: var(--gris);
+  opacity: .8;
 }
-.tj .pr-pasiva.marcado {
-  filter: drop-shadow(0 0 1px var(--cian));
+.tj .pr-pasiva:hover {
+  --acento: var(--cian);
 }
 .tj .pr-pasiva:disabled {
   cursor: progress;

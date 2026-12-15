@@ -69,7 +69,7 @@ function l(t) {
   let n = document.createElement(`canvas`);
   n.width = 64, n.height = 64;
   let i = n.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para generar las esquirlas de hielo`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoEsquirlas`));
   let a = t.map(([e, t]) => [e * 64, t * 64]),
     o = a.reduce((e, [t]) => e + t, 0) / a.length,
     s = a.reduce((e, [, t]) => e + t, 0) / a.length,

@@ -11,6 +11,8 @@
     <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2?v=40648ec4" as="font" type="font/woff2" crossorigin />
     <!-- the background and text of the first frame, before the game downloads (the real loading screen is carga.ts) -->
     <link rel="stylesheet" href="css/startup.css?v=84c311d4" />
+    <!-- the player's language (src/languages), before every other script -->
+    <script src="server/logic/language-files.js"></script>
     <!-- local server: game data, emulated server and profiles menu (before the game) -->
     <script src="server/logic/console.js"></script>
     <script src="server/data/new-arenas.js"></script>
@@ -100,9 +102,9 @@
   </head>
   <body>
     <!-- PokeRivals: login → hub → gym, route, room with friends; carga.ts takes over the screen as soon as the game downloads. -->
-    <main id="app"><p class="arranque">Cargando PokeRivals…</p></main>
+    <main id="app"><p class="arranque"></p></main>
     <!-- the "Loading…" text in the player's language (nothing inline: CSP) -->
-    <script src="js/startup.js?v=c53d8fee"></script>
+    <script src="js/startup.js?v=b6466894"></script>
     <section id="arena" hidden>
       <div id="juego"></div>
       <div id="arena-hud"></div>

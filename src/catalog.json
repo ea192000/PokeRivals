@@ -8,409 +8,247 @@
    "frase": "Son los golpes de todos los días del que pelea de cerca: cortos, rápidos, baratos. Se usan después de entrar con una embestida o cuando el rival viene hacia ti.",
    "movimientos": [
     {
-     "id": "fire-punch",
-     "que": "Das un puñetazo ardiente: te adelantas un poco y golpeas con 58 de alcance. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Utilízalo cuerpo a cuerpo: puede quemar al rival."
+     "id": "fire-punch"
     },
     {
-     "id": "thunder-punch",
-     "que": "Das un puñetazo eléctrico: te adelantas un poco y golpeas con 58 de alcance. Tiene un 10% de probabilidad de paralizar.",
-     "cuando": "Utilízalo cuerpo a cuerpo: puede paralizar al rival."
+     "id": "thunder-punch"
     },
     {
-     "id": "ice-punch",
-     "que": "Das un puñetazo helado: te adelantas un poco y golpeas con 58 de alcance. Tiene un 10% de probabilidad de congelar.",
-     "cuando": "Utilízalo cuerpo a cuerpo: puede congelar al rival."
+     "id": "ice-punch"
     },
     {
-     "id": "poison-jab",
-     "que": "Das una estocada de veneno: te adelantas un poco y golpeas con 58 de alcance. Tiene un 30% de probabilidad de envenenar.",
-     "cuando": "Utilízalo de cerca: si envenena al rival, el daño sigue después del impacto."
+     "id": "poison-jab"
     },
     {
-     "id": "x-scissor",
-     "que": "Te adelantas un poco y das un tajo ancho en forma de X.",
-     "cuando": "Utilízalo cuando el rival se mueve de costado: la forma en X hace más fácil acertar."
+     "id": "x-scissor"
     },
     {
-     "id": "tackle",
-     "que": "Te lanzas de cuerpo entero y te adelantas 40. Tiene 2 cargas: puedes usarlo dos veces seguidas y después una vez cada 3,5 s.",
-     "cuando": "El golpe del nivel 5: gasta la segunda carga cuando el rival quede muy cerca de ti."
+     "id": "tackle"
     },
     {
-     "id": "scratch",
-     "que": "Das tres zarpazos seguidos en un abanico corto, cada uno con un tercio del daño, casi sin aviso.",
-     "cuando": "Utilízalo cuerpo a cuerpo: el abanico hace más fácil acertar."
+     "id": "scratch"
     },
     {
-     "id": "fury-swipes",
-     "que": "Das de 2 a 5 golpes de garras seguidos en 1 s. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Utilízalo contra los que no pueden alejarse: con suerte conectas cinco."
+     "id": "fury-swipes"
     },
     {
-     "id": "vine-whip",
-     "que": "Lanzas una liana que llega hasta 120 sin que te muevas y arrastra al rival 34 hacia ti.",
-     "cuando": "Utilízalo para traer al rival que se mantiene lejos a tu rango de golpe. Los tirones seguidos se acortan."
+     "id": "vine-whip"
     },
     {
-     "id": "bite",
-     "que": "Muerdes al rival más cercano, con aviso corto. Tiene un 30% de probabilidad de aturdirlo.",
-     "cuando": "Utilízalo de cerca y de frente: es el golpe temprano de los que muerden o tienen colmillos."
+     "id": "bite"
     },
     {
-     "id": "double-kick",
-     "que": "Realizas dos patadas seguidas en un abanico angosto, casi sin aviso.",
-     "cuando": "Utilízalo cuerpo a cuerpo: es el movimiento de Lucha de nivel bajo y rinde mejor contra Normal y Roca."
+     "id": "double-kick"
     },
     {
-     "id": "karate-chop",
-     "que": "Golpeas con el canto de la mano en una estocada corta. 1 de cada 4 es crítico (+50%). Tiene 2 cargas.",
-     "cuando": "Utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "karate-chop"
     },
     {
-     "id": "low-kick",
-     "que": "Barres a ras del suelo en un abanico ancho. Tiene un 30% de probabilidad de aturdir. No toca a quien vuela o salta.",
-     "cuando": "Utilízalo contra el rival que se te acerca por un costado: hace más fácil acertar."
+     "id": "low-kick"
     },
     {
-     "id": "astonish",
-     "que": "Le echas encima al rival un susto de humo, casi sin aviso. Tiene un 30% de probabilidad de aturdir. Tiene 2 cargas.",
-     "cuando": "Es un golpe temprano, corto y rápido: utilízalo para interrumpir lo que está preparando el rival."
+     "id": "astonish"
     },
     {
-     "id": "pursuit",
-     "que": "Te adelantas y golpeas con 22 de alcance. Hace el doble de daño al rival que te da la espalda.",
-     "cuando": "Utilízalo contra el rival que huye: si se da vuelta para irse, le duele el doble."
+     "id": "pursuit"
     },
     {
-     "id": "bug-bite",
-     "que": "Muerdes al rival más cercano con una mordida de bicho, con aviso corto. Si no llevas consumible, te quedas con el del rival.",
-     "cuando": "Utilízalo de cerca como golpe temprano de bicho; también sirve para quitarle el consumible al rival."
+     "id": "bug-bite"
     },
     {
-     "id": "metal-claw",
-     "que": "Golpeas con garras de acero, casi sin aviso. Tiene un 10% de probabilidad de aumentarte 1 nivel (+50%) el Ataque durante 4 s.",
-     "cuando": "Utilízalo de cerca como golpe de Acero. A veces aumenta tu Ataque."
+     "id": "metal-claw"
     },
     {
-     "id": "pound",
-     "que": "Das un golpe de palma corto, casi sin aviso. Tiene 2 cargas.",
-     "cuando": "Es un golpe básico cuerpo a cuerpo: utilízalo de cerca para ir sumando daño."
+     "id": "pound"
     },
     {
-     "id": "stomp",
-     "que": "Das un salto corto, caes con la pata y la onda corre por el suelo. Tiene un 30% de probabilidad de aturdir.",
-     "cuando": "Utilízalo para cortarle lo que está preparando al rival que tienes muy cerca."
+     "id": "stomp"
     },
     {
-     "id": "slam",
-     "que": "Das un golpe fuerte con la cola o el cuerpo, con aviso largo de 0,45 s, pero si entra empuja lejos al rival.",
-     "cuando": "Lánzalo cuando el rival está cargando algo o recién gastó la esquiva."
+     "id": "slam"
     },
     {
-     "id": "horn-attack",
-     "que": "Das una estocada de cuerno larga y fina hacia el frente.",
-     "cuando": "Utilízalo cuando el rival está justo delante de ti: el cuerno tiene buen alcance."
+     "id": "horn-attack"
     },
     {
-     "id": "slash",
-     "que": "Das un tajo enorme en un abanico ancho. 1 de cada 4 es crítico (+50%).",
-     "cuando": "El abanico hace más fácil acertar. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "slash"
     },
     {
-     "id": "fury-attack",
-     "que": "Das de 2 a 5 zarpazos seguidos en 1 s. Lo más habitual es conectar 2 o 3. Tiene 2 cargas: puedes usarlo dos veces seguidas y después una vez cada 2,2 s.",
-     "cuando": "Utilízalo cuerpo a cuerpo: cuando puedas mantener al rival cerca durante la ráfaga."
+     "id": "fury-attack"
     },
     {
-     "id": "double-slap",
-     "que": "Das de 2 a 5 bofetadas seguidas en 1 s. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Es una ráfaga de golpes cortos con las manos: utilízalo de cerca y sin interrupciones."
+     "id": "double-slap"
     },
     {
-     "id": "rage",
-     "que": "Das un golpe pequeño y rápido que te enfurece 8 s. Cada golpe que recibes durante ese tiempo te sube 1 nivel (+50%) el Ataque durante 4 s.",
-     "cuando": "Utilízalo cuando vayas a recibir un golpe: el daño que recibas aumenta tu fuerza para poder devolverlo."
+     "id": "rage"
     },
     {
-     "id": "fire-fang",
-     "que": "Das una mordida de fuego. Tiene un 10% de probabilidad de quemar y un 10% de probabilidad de aturdir.",
-     "cuando": "Utilízalo de cerca y de frente: es una mordida de Fuego."
+     "id": "fire-fang"
     },
     {
-     "id": "ice-fang",
-     "que": "Das una mordida de hielo. Tiene un 10% de probabilidad de congelar y un 10% de probabilidad de aturdir.",
-     "cuando": "Utilízalo contra los Dragón, Planta y Volador que se te pegan."
+     "id": "ice-fang"
     },
     {
-     "id": "thunder-fang",
-     "que": "Das una mordida eléctrica. Tiene un 10% de probabilidad de paralizar y un 10% de probabilidad de aturdir.",
-     "cuando": "Utilízalo contra los de Agua y Volador: la parálisis te deja alcanzarlos."
+     "id": "thunder-fang"
     },
     {
-     "id": "zen-headbutt",
-     "que": "Das un cabezazo con casco de energía psíquica. Tiene un 20% de probabilidad de aturdir.",
-     "cuando": "Es un golpe psíquico cuerpo a cuerpo: utilízalo de cerca."
+     "id": "zen-headbutt"
     },
     {
-     "id": "assurance",
-     "que": "Te adelantas mucho y golpeas: hace el doble de daño al rival que recibió daño hace menos de 1,5 s.",
-     "cuando": "Es un remate: utilízalo justo después de otro golpe tuyo o de tu compañero."
+     "id": "assurance"
     },
     {
-     "id": "brick-break",
-     "que": "Golpeas de canto con la mano cargada de energía. Aturde al rival 0,34 s y, si impacta, rompe sus pantallas defensivas.",
-     "cuando": "Utilízalo contra alguien que se esconda detrás de pantallas defensivas."
+     "id": "brick-break"
     },
     {
-     "id": "crabhammer",
-     "que": "Golpeas con una pinza gigante, con aviso corto de 0,2 s. 1 de cada 4 inflige un 50% más.",
-     "cuando": "Es un golpe pesado de Agua: utilízalo cuando quieras conectar rápido."
+     "id": "crabhammer"
     },
     {
-     "id": "crunch",
-     "que": "Atacas con fauces de humo que muerden y retienen al rival. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la Defensa al rival durante 8 s.",
-     "cuando": "Utilízalo para que el rival no se te escape: casi no lo empuja."
+     "id": "crunch"
     },
     {
-     "id": "headbutt",
-     "que": "Das un cabezazo rápido. Tiene un 30% de probabilidad de aturdir al rival 0,35 s y hacerlo retroceder.",
-     "cuando": "Es un golpe Normal fácil de anticipar: lo aprende casi cualquier Pokémon."
+     "id": "headbutt"
     },
     {
-     "id": "lick",
-     "que": "Lames al rival de abajo arriba con la lengua. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Hace poco daño, pero la parálisis vale más que el golpe: el rival queda 5 s más lento y a veces no actúa."
+     "id": "lick"
     },
     {
-     "id": "sucker-punch",
-     "que": "Das un puñetazo de sombra casi sin aviso. Si el rival está atacando, hace un 50% más de daño y lo aturde 0,5 s. Si no, solo inflige el 60% del daño.",
-     "cuando": "Utilízalo para interrumpir el aviso de un movimiento fuerte del rival."
+     "id": "sucker-punch"
     },
     {
-     "id": "mach-punch",
-     "que": "Das un puño muy rápido, con 0,08 s de aviso y 0,1 s de avance.",
-     "cuando": "Utilízalo para rematar o interrumpir. Es una embestida corta."
+     "id": "mach-punch"
     },
     {
-     "id": "close-combat",
-     "que": "Lanzas una ráfaga de 3 puños cuerpo a cuerpo. Al terminar te disminuye 1 nivel (-33%) la Defensa y la Defensa Especial durante 8 s.",
-     "cuando": "Tu golpe grande cuando ya estás muy cerca; no lo lances de lejos."
+     "id": "close-combat"
     },
     {
-     "id": "superpower",
-     "que": "Das dos puños que lanzan al rival 110 de distancia y quedas 0,8 s fuera de combate. Si conecta, te disminuye 1 nivel (-33%) el Ataque y la Defensa durante 8 s. Ignora barreras de protección.",
-     "cuando": "Utilízalo para apartar a alguien o lanzarlo contra la pared. Si te golpean durante el aviso, se cancela."
+     "id": "superpower"
     },
     {
-     "id": "power-whip",
-     "que": "Barres con una liana un abanico de 153° y 98 de radio, con aviso largo de 0,45 s. Aturde al rival 0,38 s.",
-     "cuando": "Utilízalo cuando tienes al rival delante pero no exactamente en línea."
+     "id": "power-whip"
     },
     {
-     "id": "iron-tail",
-     "que": "Das un coletazo en abanico que empuja al rival 60 de distancia. Tiene un 30% de probabilidad de disminuirle 1 nivel (-33%) la Defensa durante 8 s.",
-     "cuando": "Utilízalo para apartar al rival que tienes muy cerca."
+     "id": "iron-tail"
     },
     {
-     "id": "dragon-tail",
-     "que": "Das un coletazo que arroja al rival 180 de distancia. Ignora barreras de protección.",
-     "cuando": "Hace poco daño, pero te da espacio: utilízalo si peleas a distancia y necesitas apartar al rival."
+     "id": "dragon-tail"
     },
     {
-     "id": "bullet-punch",
-     "que": "Das un puño rápido casi sin aviso con 20 de alcance.",
-     "cuando": "Utilízalo para rematar: este golpe de Acero sale antes que el movimiento del rival."
+     "id": "bullet-punch"
     },
     {
-     "id": "cross-chop",
-     "que": "Das un golpe de karate en cruz, muy fuerte pero con aviso largo y solo 30 de alcance.",
-     "cuando": "Utilízalo contra el rival que quedó quieto o aturdido: si te ve venir, lo esquiva."
+     "id": "cross-chop"
     },
     {
-     "id": "cross-poison",
-     "que": "Das un tajo en cruz venenoso con 38 de alcance. Tiene un 10% de probabilidad de envenenar.",
-     "cuando": "Utilízalo de cerca: es un corte de Veneno que puede envenenar al rival."
+     "id": "cross-poison"
     },
     {
-     "id": "dynamic-punch",
-     "que": "Das un puño enorme con aviso largo y 58 de alcance. Si conecta, confunde siempre.",
-     "cuando": "Es lento de utilizar: el rival que lo recibe queda con los controles girados."
+     "id": "dynamic-punch"
     },
     {
-     "id": "fury-cutter",
-     "que": "Das un tajo sin aviso que se recarga en 1,1 s. Cada vez que conecta seguido duplica su daño, hasta ×4. Si fallas o pasan más de 3 s entre golpes, vuelve a empezar.",
-     "cuando": "Utilízalo cuerpo a cuerpo y sin parar: la racha es lo que golpea."
+     "id": "fury-cutter"
     },
     {
-     "id": "iron-head",
-     "que": "Das un cabezazo de acero con 22 de alcance. Tiene un 30% de probabilidad de aturdir.",
-     "cuando": "Utilízalo cuerpo a cuerpo: es un cabezazo fuerte que puede dejar aturdido al rival."
+     "id": "iron-head"
     },
     {
-     "id": "reversal",
-     "que": "Te lanzas de cuerpo entero con 24 de alcance. Cuanta menos vida te queda, más daño hace.",
-     "cuando": "Utilízalo cuando te quede poca vida: es tu golpe más fuerte."
+     "id": "reversal"
     },
     {
-     "id": "rock-smash",
-     "que": "Das un golpe corto con 20 de alcance. Tiene un 50% de probabilidad de disminuirle 1 nivel (-33%) la Defensa al rival durante 4 s.",
-     "cuando": "Hace poco daño, pero ablanda al rival para el golpe fuerte que viene después."
+     "id": "rock-smash"
     },
     {
-     "id": "steel-wing",
-     "que": "Das un aletazo de acero con 40 de alcance. Tiene un 10% de probabilidad de aumentarte 1 nivel (+50%) la Defensa durante 4 s.",
-     "cuando": "Utilízalo de cerca: es el golpe corto de los voladores."
+     "id": "steel-wing"
     },
     {
-     "id": "triple-kick",
-     "que": "Realizas tres patadas seguidas, casi sin aviso.",
-     "cuando": "Utilízalo cuerpo a cuerpo: si conectan las tres, suma bien."
+     "id": "triple-kick"
     },
     {
-     "id": "rapid-spin",
-     "que": "Giras en el sitio con un radio de 46 y empujas al rival que está muy cerca. Aumenta tu Velocidad en 1 nivel (+50%) durante 4 s.",
-     "cuando": "Utilízalo para apartar al rival que tienes muy cerca y salir más rápido."
+     "id": "rapid-spin"
     },
     {
-     "id": "thief",
-     "que": "Golpeas y, si no llevas objeto, te quedas con el del rival durante el combate.",
-     "cuando": "Utilízalo cuando el rival lleva objeto y tú no."
+     "id": "thief"
     },
     {
-     "id": "covet",
-     "que": "Golpeas y, si no llevas consumible, te quedas con el del rival.",
-     "cuando": "Utilízalo cuando el rival lleva consumible y tú no."
+     "id": "covet"
     },
     {
-     "id": "splash",
-     "que": "Saltas en el sitio. No hace daño.",
-     "cuando": "Utilízalo solo si no tienes otro movimiento."
+     "id": "splash"
     },
     {
-     "id": "cut",
-     "que": "Das un tajo en un arco de 45° con 34 de alcance.",
-     "cuando": "Su arco es estrecho: utilízalo contra el rival que está justo delante de ti."
+     "id": "cut"
     },
     {
-     "id": "mega-punch",
-     "que": "Das un puñetazo con 70 de alcance y un aviso de 0,45 s.",
-     "cuando": "Utilízalo cuerpo a cuerpo contra un rival que no se mueva: el aviso le da tiempo a esquivar."
+     "id": "mega-punch"
     },
     {
-     "id": "mega-kick",
-     "que": "Das una patada en cono con 70 de alcance y un aviso de 0,45 s.",
-     "cuando": "Utilízalo cuerpo a cuerpo contra un rival que no se mueva: el aviso le da tiempo a esquivar."
+     "id": "mega-kick"
     },
     {
-     "id": "hyper-fang",
-     "que": "Das una mordida con 18 de alcance. Tiene un 10% de probabilidad de empujar al rival por el aire 40 de distancia.",
-     "cuando": "Tiene muy poco alcance: utilízalo pegado al rival."
+     "id": "hyper-fang"
     },
     {
-     "id": "dizzy-punch",
-     "que": "Das un puñetazo con 34 de alcance y 24 de radio. Tiene un 20% de probabilidad de confundir. El aviso dura 0,45 s.",
-     "cuando": "Utilízalo cuerpo a cuerpo: puede confundir al rival."
+     "id": "dizzy-punch"
     },
     {
-     "id": "leech-life",
-     "que": "Te lanzas de cuerpo entero y te adelantas 40: hace daño y te cura la mitad.",
-     "cuando": "Utilízalo para sostenerte peleando de cerca."
+     "id": "leech-life"
     },
     {
-     "id": "comet-punch",
-     "que": "Das de 2 a 5 puñetazos seguidos en 1 s. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Es una ráfaga de golpes cortos con las manos: utilízalo de cerca y sin interrupciones."
+     "id": "comet-punch"
     },
     {
-     "id": "super-fang",
-     "que": "Das una mordida con 14 de alcance y un aviso de 0,75 s. Le quita al rival la mitad de la vida que le queda.",
-     "cuando": "Utilízalo contra rivales con mucha vida: cuanta más vida le queda al rival, más le quita."
+     "id": "super-fang"
     },
     {
-     "id": "flail",
-     "que": "Das una cachetada con 40 de alcance. Cuanta menos vida te queda, más daño hace.",
-     "cuando": "Utilízalo cuando te quede poca vida: es tu golpe más fuerte."
+     "id": "flail"
     },
     {
-     "id": "focus-punch",
-     "que": "Cargas un puño durante 0,9 s y golpeas con 58 de alcance. Si te golpean durante la carga, se cancela.",
-     "cuando": "Utilízalo solo cuando el rival no te puede tocar: porque está lejos, dormido o paralizado."
+     "id": "focus-punch"
     },
     {
-     "id": "arm-thrust",
-     "que": "Das de 2 a 5 palmadas rectas seguidas, sin aviso. Cada una empuja al rival y te hace avanzar un paso. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Utilízalo cuerpo a cuerpo: la serie completa golpea como un movimiento fuerte."
+     "id": "arm-thrust"
     },
     {
-     "id": "blaze-kick",
-     "que": "Das una zancada corta y una patada en media luna de fuego con 50 de alcance y un abanico de 90°, con aviso corto. 1 de cada 4 es crítico (+50%). Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Es un golpe de Fuego cuerpo a cuerpo, rápido y fuerte. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "blaze-kick"
     },
     {
-     "id": "crush-claw",
-     "que": "Das una zancada corta y tres zarpazos verticales con 50 de alcance, con aviso corto. Tiene un 50% de probabilidad de disminuirle 1 nivel (-33%) la Defensa al rival durante 4 s.",
-     "cuando": "Utilízalo contra el rival que pelea cuerpo a cuerpo: después, tus movimientos físicos hacen más daño."
+     "id": "crush-claw"
     },
     {
-     "id": "dragon-claw",
-     "que": "Das una zancada corta y tres zarpazos en un abanico ancho con 46 de alcance y 122° de amplitud, con aviso corto.",
-     "cuando": "Es el golpe físico habitual de Dragón: utilízalo cuerpo a cuerpo, el abanico hace más fácil acertar."
+     "id": "dragon-claw"
     },
     {
-     "id": "knock-off",
-     "que": "Das un manotazo siniestro ancho con 46 de alcance, con aviso corto. Hace un 50% más de daño si el rival lleva un objeto, y se lo quita durante el resto del combate.",
-     "cuando": "Utilízalo contra quien lleva un objeto: le haces más daño y lo dejas sin su ventaja."
+     "id": "knock-off"
     },
     {
-     "id": "meteor-mash",
-     "que": "Das una zancada y un puño de acero con 58 de alcance, con aviso corto. Tiene un 20% de probabilidad de aumentarte 1 nivel (+50%) el Ataque durante 8 s.",
-     "cuando": "Es el puño fuerte de Acero y sale rápido: utilízalo para pelear cuerpo a cuerpo."
+     "id": "meteor-mash"
     },
     {
-     "id": "needle-arm",
-     "que": "Barres en abanico delante de ti con un brazo de púas, con 46 de alcance y aviso corto. Tiene un 30% de probabilidad de hacer retroceder al rival (queda aturdido más tiempo).",
-     "cuando": "El abanico hace más fácil acertar y puede cortarle al rival el movimiento que está cargando."
+     "id": "needle-arm"
     },
     {
-     "id": "payback",
-     "que": "Das un gancho de humo instantáneo con 42 de alcance. Hace el doble de daño si te golpearon en los últimos 1,5 s.",
-     "cuando": "Utilízalo justo después de recibir un golpe: se lo devuelves al doble."
+     "id": "payback"
     },
     {
-     "id": "poison-tail",
-     "que": "Das un coletazo instantáneo de veneno con 34 de alcance, o más según el tamaño. 1 de cada 4 es crítico (+50%). Tiene un 10% de probabilidad de envenenar.",
-     "cuando": "Es un golpe rápido: utilízalo entre tus movimientos fuertes."
+     "id": "poison-tail"
     },
     {
-     "id": "sky-uppercut",
-     "que": "Das un gancho de abajo hacia arriba con un paso corto. También golpea a quien está en el aire (saltando o volando) y levanta medio segundo a quien está en el suelo.",
-     "cuando": "Utilízalo contra quien salta para esquivar. De cerca, te da tiempo para el siguiente golpe."
+     "id": "sky-uppercut"
     },
     {
-     "id": "scale-shot",
-     "que": "Lanzas de 2 a 5 escamas seguidas con 200 de alcance. Si conectas, aumenta tu Velocidad en 1 nivel (+50%) y disminuye tu Defensa en 1 nivel (-33%) durante 8 s. Tiene 2 cargas.",
-     "cuando": "Cuanto más cerca estés, más escamas aciertan."
+     "id": "scale-shot"
     },
     {
-     "id": "gyro-ball",
-     "que": "Golpeas a todos en un radio de 50 a tu alrededor. El poder es 25 veces la Velocidad del rival dividida por la tuya, más 1, de 1 a 150.",
-     "cuando": "Utilízalo si eres más lento que el rival: cuanto mayor sea la diferencia, más daño hace."
+     "id": "gyro-ball"
     },
     {
-     "id": "smart-strike",
-     "que": "Te lanzas en una embestida de cuerno con 100 de alcance que no falla por la precisión.",
-     "cuando": "Utilízalo a media distancia: las barreras de protección y la esquiva del rival siguen valiendo."
+     "id": "smart-strike"
     },
     {
-     "id": "shadow-claw",
-     "que": "Das una zancada corta y tres zarpazos de Fantasma con 46 de alcance y 122° de amplitud, con aviso corto. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Es el golpe físico habitual de Fantasma: utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "shadow-claw"
     },
     {
-     "id": "night-slash",
-    "que": "Das una zancada corta y golpeas en un abanico de 122° con 46 de alcance, tras un aviso corto. 1 de cada 4 golpes es crítico (+50% de daño).",
-     "cuando": "Utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
+     "id": "night-slash"
     }
    ]
   },
@@ -421,229 +259,139 @@
    "frase": "Todas arrancan con un aviso cortable, después no las frenan, y al conectar dan impulso. Las usa el que pelea de cerca para entrar. Si fallas, quedas tirado al final del recorrido.",
    "movimientos": [
     {
-     "id": "double-edge",
-     "que": "Te lanzas en una carrera recta a toda velocidad, con 210 de alcance y aviso corto de 0,2 s. Te haces un tercio del daño infligido.",
-     "cuando": "Es una embestida larga que solo avanza en línea recta. Utilízala cuando el rival acaba de gastar su esquiva."
+     "id": "double-edge"
     },
     {
-     "id": "last-resort",
-     "que": "Te lanzas en una embestida Normal con 130 de alcance. Solo puedes usarla si el resto de tus movimientos están en espera, o si es el único.",
-     "cuando": "Utilízalo cuando no te queda otro movimiento: es tu remate."
+     "id": "last-resort"
     },
     {
-     "id": "flare-blitz",
-     "que": "Te lanzas envuelto en fuego en una carrera recta a toda velocidad, con 170 de alcance y aviso corto de 0,2 s. Te haces una parte del daño infligido como retroceso. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Arremetida de Fuego potente que también te hiere: utilízala cuando te convenga intercambiar daño."
+     "id": "flare-blitz"
     },
     {
-     "id": "wild-charge",
-     "que": "Te lanzas en una carrera recta y rápida con 160 de alcance. Te haces un cuarto del daño infligido.",
-     "cuando": "Utilízalo para entrar rápido en línea recta desde 160 de distancia, aunque te hagas daño."
+     "id": "wild-charge"
     },
     {
-     "id": "drill-peck",
-     "que": "Te lanzas en una arremetida corta y rápida de taladro con 120 de alcance, sin retroceso.",
-     "cuando": "Utilízalo seguido: puedes repetir la arremetida sin hacerte daño."
+     "id": "drill-peck"
     },
     {
-     "id": "flame-charge",
-     "que": "Das un golpe en carrera corta con 130 de alcance que deja el suelo ardiendo y, si pega, te sube 1 nivel (+50%) la Velocidad durante 8 s. Tiene 2 cargas.",
-     "cuando": "Utilízalo para empezar la pelea: cada acierto te hace más rápido."
+     "id": "flame-charge"
     },
     {
-     "id": "take-down",
-     "que": "Te lanzas en una carrera recta a toda velocidad con 180 de alcance. Te haces un cuarto del daño infligido.",
-     "cuando": "Utilízalo en línea recta: cuando el rival no puede esquivar."
+     "id": "take-down"
     },
     {
-     "id": "rollout",
-     "que": "Te haces bola y ruedas en línea recta con 150 de alcance. Cada golpe seguido antes de 4 s hace el doble de daño que el anterior, hasta 4 veces. Si fallas, se corta la racha.",
-     "cuando": "El primero casi no duele: encadénalos sin fallar, el tercero ya golpea fuerte."
+     "id": "rollout"
     },
     {
-     "id": "flame-wheel",
-     "que": "Te lanzas envuelto en fuego, con 140 de alcance. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Utilízalo para entrar desde media distancia: es una arremetida de Fuego."
+     "id": "flame-wheel"
     },
     {
-     "id": "spark",
-     "que": "Te lanzas en una carrera eléctrica rápida con 140 de alcance, sin retroceso. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Utilízalo para entrar y dejar lento al rival: con la parálisis no se te escapa."
+     "id": "spark"
     },
     {
-     "id": "megahorn",
-     "que": "Te lanzas en una embestida de cuerno corta y pesada con 110 de alcance que empuja al rival 76 de distancia y lo aturde 0,3 s.",
-     "cuando": "Utilízalo para entrar y dejar al rival quieto un instante para seguir atacando."
+     "id": "megahorn"
     },
     {
-     "id": "brave-bird",
-     "que": "Te lanzas en picada con 190 de alcance: los peligros del suelo te pasan por debajo y te haces un tercio del daño infligido como retroceso.",
-     "cuando": "Utilízalo para entrar por encima de zonas peligrosas en el suelo."
+     "id": "brave-bird"
     },
     {
-     "id": "outrage",
-     "que": "Te lanzas con 180 de alcance y das 3 golpes seguidos al primero que tocas. Al terminar quedas confundido 1 s.",
-     "cuando": "Hace un daño enorme si entra. El costo es el segundo de confusión después."
+     "id": "outrage"
     },
     {
-     "id": "play-rough",
-     "que": "Te lanzas con 90 de alcance y al llegar das tres golpes seguidos. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) el Ataque al rival durante 8 s.",
-     "cuando": "Es una arremetida corta de tipo Hada: utilízalo de cerca, hace buen daño."
+     "id": "play-rough"
     },
     {
-     "id": "raging-bull",
-     "que": "Te lanzas en línea recta con una embestida de 140 de alcance y aviso corto de 0,2 s. Si impacta y afecta al rival, rompe sus pantallas defensivas. Su tipo cambia según la forma que la use. No recibes retroceso.",
-     "cuando": "Utilízalo contra alguien que se esconda detrás de pantallas defensivas."
+     "id": "raging-bull"
     },
     {
-     "id": "high-horsepower",
-     "que": "Te lanzas en una carrera recta a toda velocidad, con 110 de alcance y aviso corto de 0,2 s.",
-     "cuando": "Utilízalo en línea recta: cuando el rival no puede esquivar."
+     "id": "high-horsepower"
     },
     {
-     "id": "toxic-spikes",
-     "que": "Siembras púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda envenenado; a la tercera pisada, gravemente. Veneno y Acero no las sufren.",
-     "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
+     "id": "toxic-spikes"
     },
     {
-     "id": "venoshock",
-     "que": "Lanzas un disparo de veneno de 440 de velocidad y 190 de alcance. Hace el doble de daño si el rival está envenenado.",
-     "cuando": "Envenena primero al rival y después utilízalo para aprovecharlo."
+     "id": "venoshock"
     },
     {
-     "id": "liquidation",
-     "que": "Te lanzas con una embestida de agua de 140 de alcance y un aviso de 0,4 s. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la Defensa al rival durante 8 s.",
-     "cuando": "Utilízalo antes de tu golpe fuerte para intentar debilitar la Defensa del rival."
+     "id": "liquidation"
     },
     {
-     "id": "wave-crash",
-     "que": "Te lanzas con una embestida de agua de 170 de alcance y aviso corto de 0,2 s. Recibes como retroceso un tercio del daño infligido.",
-     "cuando": "Utilízalo cuando te conviene intercambiar daño: golpea fuerte, pero también te hiere."
+     "id": "wave-crash"
     },
     {
-     "id": "aqua-jet",
-     "que": "Te lanzas como un torpedo con 140 de alcance, casi sin aviso. Tiene 2 cargas.",
-     "cuando": "Utilízalo cuando necesites un golpe rápido: hace poco daño, pero conecta."
+     "id": "aqua-jet"
     },
     {
-     "id": "body-slam",
-     "que": "Das un salto corto de 80 de alcance y caes con el cuerpo encima del rival. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Utilízalo para entrar de cerca: lo más valioso es la parálisis."
+     "id": "body-slam"
     },
     {
-     "id": "extreme-speed",
-     "que": "Te lanzas en una embestida extremadamente rápida de 200 de alcance en 0,1 s: desapareces y reapareces cuerpo a cuerpo.",
-     "cuando": "Utilízalo cuando necesites llegar al rival: casi no tiene tiempo de reaccionar."
+     "id": "extreme-speed"
     },
     {
-     "id": "aerial-ace",
-     "que": "Lanzas un movimiento que no falla: atrapa al rival en un cono y lo persigue. El rival no puede esquivarlo, pero sí puede saltarlo.",
-     "cuando": "Utilízalo contra quien esquiva con embestidas todo el tiempo."
+     "id": "aerial-ace"
     },
     {
-     "id": "supercell-slam",
-     "que": "Saltas a un punto de 170 de alcance y caes con un aplastón en un radio de 46. Si no caes sobre nadie, te lastimas.",
-     "cuando": "Como golpea en área, apunta al suelo donde va a estar el rival, no donde está."
+     "id": "supercell-slam"
     },
     {
-     "id": "bounce",
-     "que": "Das un salto alto a un punto de 150 de alcance y 0,7 s en el aire. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Utilízalo para entrar por el aire: mientras subes, los peligros del suelo no te tocan."
+     "id": "bounce"
     },
     {
-     "id": "triple-dive",
-     "que": "Das tres saltos seguidos en el sitio: cada aterrizaje golpea con Agua a tu alrededor en un radio de 56.",
-     "cuando": "Utilízalo con el rival pegado a ti: si se aleja, no le llega."
+     "id": "triple-dive"
     },
     {
-     "id": "high-jump-kick",
-     "que": "Das un salto de 190 de alcance y un rodillazo en un radio de 34. Si no golpea a nadie, pierdes un cuarto de tu vida.",
-     "cuando": "Utilízalo solo si estás seguro de acertar: es muy fuerte, pero fallar duele."
+     "id": "high-jump-kick"
     },
     {
-     "id": "phantom-force",
-     "que": "Te hundes en tu sombra 0,6 s y te vuelves intocable. Luego reapareces detrás del punto con un golpe de garras. Ignora barreras de protección.",
-     "cuando": "Utilízalo para entrar y escapar a la vez, pero el rival ve la sombra viajar."
+     "id": "phantom-force"
     },
     {
-     "id": "surf",
-     "que": "Lanzas una ola ancha que avanza con 190 de alcance y vas montado en ella hasta la mitad del recorrido.",
-     "cuando": "Utilízalo para avanzar mientras barres a todos los que se crucen en su línea."
+     "id": "surf"
     },
     {
-     "id": "feint-attack",
-     "que": "Lanzas un movimiento que no falla: atrapa al rival en un cono de 80 de alcance y lo persigue. El rival no puede esquivarlo, pero sí puede saltarlo.",
-     "cuando": "Utilízalo contra quien esquiva todo el tiempo: es un golpe siniestro que no falla."
+     "id": "feint-attack"
     },
     {
-     "id": "lunge",
-     "que": "Te lanzas en una carrera de 120 de alcance que siempre le disminuye 1 nivel (-33%) el Ataque al rival que golpea durante 4 s.",
-     "cuando": "Utilízalo para entrar y hacer que el rival golpee menos: bueno contra los que atacan fuerte de cerca."
+     "id": "lunge"
     },
     {
-     "id": "strength",
-     "que": "Te lanzas de cuerpo entero, te adelantas 40 y empujas al rival por el aire 40 de distancia.",
-     "cuando": "Utilízalo para apartar al rival que tienes encima."
+     "id": "strength"
     },
     {
-     "id": "leaf-blade",
-     "que": "Das un corte de 78 de alcance. 1 de cada 2 es crítico (+50%).",
-     "cuando": "Utilízalo cuando el rival esté en línea recta y no pueda esquivar."
+     "id": "leaf-blade"
     },
     {
-     "id": "jump-kick",
-     "que": "Das un salto de 130 de alcance y un rodillazo en un radio de 28. Si no golpea a nadie, pierdes un cuarto de tu vida.",
-     "cuando": "Utilízalo solo si estás seguro de acertar: es muy fuerte, pero fallar duele."
+     "id": "jump-kick"
     },
     {
-     "id": "volt-tackle",
-     "que": "Te lanzas de cuerpo entero y te adelantas 116. Te haces un tercio del daño infligido. Tiene un 10% de probabilidad de paralizar.",
-     "cuando": "Utilízalo para entrar rápido desde media distancia, aunque recibes retroceso."
+     "id": "volt-tackle"
     },
     {
-     "id": "thrash",
-     "que": "Te lanzas con 120 de alcance y das 3 golpes seguidos al primer rival que tocas. Al terminar quedas confundido 1 s.",
-     "cuando": "Hace un daño enorme si entra. El costo es el segundo de confusión que viene después."
+     "id": "thrash"
     },
     {
-     "id": "sky-attack",
-     "que": "Cargas 0,5 s y te lanzas en línea recta con 300 de alcance. 1 de cada 4 es crítico (+50%). Tiene un 30% de probabilidad de empujar al rival por el aire 40 de distancia.",
-     "cuando": "Utilízalo cuando el rival esté en línea recta y no pueda esquivar."
+     "id": "sky-attack"
     },
     {
-     "id": "meteor-assault",
-     "que": "Te lanzas en una carrera recta de 220 de alcance. Al chocar, te quedas quieto un instante y quedas confundido 2 s.",
-     "cuando": "Utilízalo cuando el rival esté en línea recta y no pueda esquivar."
+     "id": "meteor-assault"
     },
     {
-     "id": "facade",
-     "que": "Das un salto corto de 80 de alcance y caes con el cuerpo encima del rival. Hace el doble de daño si estás quemado, envenenado o paralizado, y la quemadura no reduce su daño.",
-     "cuando": "Utilízalo cuando tienes un estado: con veneno o quemadura es de tus golpes más fuertes."
+     "id": "facade"
     },
     {
-     "id": "magical-leaf",
-     "que": "Lanzas un movimiento que no falla: hojas de luz atrapan al rival en un cono de 150 de alcance y lo persiguen. El rival no puede esquivarlo, pero sí puede saltarlo.",
-     "cuando": "Utilízalo contra quien esquiva todo el tiempo, cuando no pueda saltar."
+     "id": "magical-leaf"
     },
     {
-     "id": "pounce",
-     "que": "Te agachas y das un salto bajo de 110 de alcance: caes en un radio de 28 y le disminuyes 1 nivel (-33%) la Velocidad durante 4 s a quien pisas. Mientras estás en el aire, los peligros del suelo no te tocan.",
-     "cuando": "Utilízalo para alcanzar al rival que se aleja y dejarlo más lento. Si te ve agacharte, lo esquiva."
+     "id": "pounce"
     },
     {
-     "id": "shadow-punch",
-     "que": "Lanzas un movimiento que no falla: tu sombra corre por el suelo hasta el rival que está en un cono de 104 de alcance y el puño sale desde abajo. El rival no puede esquivarlo, pero sí puede saltarlo.",
-     "cuando": "Utilízalo contra quien esquiva todo el tiempo. No sirve contra quien vuela."
+     "id": "shadow-punch"
     },
     {
-     "id": "shock-wave",
-     "que": "Lanzas un movimiento que no falla: una descarga atrapa al rival en un cono de 125 de alcance y repta por el suelo hasta alcanzarlo. El rival no puede esquivarlo, pero sí puede saltarlo.",
-     "cuando": "Utilízalo contra quien esquiva todo el tiempo. No sirve contra quien vuela."
+     "id": "shock-wave"
     },
     {
-     "id": "wood-hammer",
-     "que": "Te alzas 0,45 s (puedes caminar y apuntar), saltas hasta 90 de alcance y caes con todo en un radio de 42: golpea a quien está en el suelo. Te haces un tercio del daño infligido. Mientras estás en el aire, los peligros del suelo no te tocan.",
-     "cuando": "Utilízalo para entrar con un golpe fuerte de Planta: si fallas, no te cuesta vida; si conecta, sí."
+     "id": "wood-hammer"
     }
    ]
   },
@@ -654,69 +402,43 @@
    "frase": "Para entrar y salir: escapes y entradas que además pegan.",
    "movimientos": [
     {
-     "id": "quick-attack",
-     "que": "Das una estocada de 120 de alcance casi instantánea. Si no toca a nadie, llegas igual al final. Tiene 2 cargas.",
-     "cuando": "Es a la vez el golpe rápido y la salida de emergencia. No bloquea las otras embestidas."
+     "id": "quick-attack"
     },
     {
-     "id": "u-turn",
-     "que": "Golpeas y, sin frenar, retrocedes 100 de distancia.",
-     "cuando": "Golpea y aléjate en un solo movimiento: ideal si no quieres quedarte a corta distancia del rival."
+     "id": "u-turn"
     },
     {
-     "id": "flip-turn",
-     "que": "Golpeas y, sin frenar, retrocedes 100 de distancia.",
-     "cuando": "Golpea y aléjate en un solo movimiento: ideal si no quieres quedarte a corta distancia del rival."
+     "id": "flip-turn"
     },
     {
-     "id": "dig",
-     "que": "Te hundes en la tierra y te vuelves intocable (excepto por temblores). Avanzas oculto y emerges golpeando a tu alrededor en un radio pequeño de unos 33.",
-     "cuando": "Utilízalo para escapar y atacar a la vez, pero el rival ve por dónde vas."
+     "id": "dig"
     },
     {
-     "id": "dive",
-     "que": "Te sumerges en el agua y te vuelves intocable (excepto por temblores). Avanzas oculto y emerges golpeando a tu alrededor en un radio pequeño de unos 33.",
-     "cuando": "Utilízalo para escapar y atacar a la vez, pero el rival ve por dónde vas."
+     "id": "dive"
     },
     {
-     "id": "fly",
-     "que": "Subes y los peligros del suelo no te tocan; luego te mueves y caes golpeando a tu alrededor en un radio pequeño de 42.",
-     "cuando": "Sales del suelo hacia arriba: los proyectiles aún pueden alcanzarte."
+     "id": "fly"
     },
     {
-     "id": "teleport",
-     "que": "Desapareces 0,12 s y apareces en el punto apuntado de hasta 320 de alcance. No hace daño.",
-     "cuando": "Utilízalo para salir si peleas a distancia y un rival cuerpo a cuerpo te alcanzó."
+     "id": "teleport"
     },
     {
-     "id": "agility",
-     "que": "Aumenta tu Velocidad en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo para huir o perseguir: sube tu estadística de Velocidad."
+     "id": "agility"
     },
     {
-     "id": "peck",
-     "que": "Te adelantas 62 de golpe y picas al rival con 22 de alcance, casi sin aviso. Tiene 2 cargas.",
-     "cuando": "Utilízalo para entrar, golpear y volver a entrar rápido."
+     "id": "peck"
     },
     {
-     "id": "wing-attack",
-     "que": "Avanzas con las alas abiertas y golpeas en una zona ancha, con aviso corto.",
-     "cuando": "Entras y golpeas en el mismo movimiento. El abanico hace más fácil acertar."
+     "id": "wing-attack"
     },
     {
-     "id": "double-team",
-     "que": "Recargas la esquiva al instante.",
-     "cuando": "Utilízalo justo después de esquivar, si necesitas otra esquiva."
+     "id": "double-team"
     },
     {
-     "id": "dragon-ascent",
-     "que": "Subes envuelto en un aura de dragón, te mueves y caes golpeando en un radio de 48 a tu alrededor. Si conecta, te disminuye 1 nivel (-33%) la Defensa y la Defensa Especial durante 8 s.",
-     "cuando": "Utilízalo para golpear fuerte en un área ancha. Mientras estás arriba, los proyectiles aún pueden alcanzarte."
+     "id": "dragon-ascent"
     },
     {
-     "id": "shadow-force",
-     "que": "Desapareces 1,2 s y te vuelves intocable. A los 0,6 s se abre una grieta donde vas a reaparecer, y sales con un zarpazo en un radio de 44. Ignora barreras de protección.",
-     "cuando": "El rival ve la grieta 0,6 s antes: apunta adonde va a estar el rival."
+     "id": "shadow-force"
     }
    ]
   },
@@ -727,144 +449,88 @@
    "frase": "Se cargan quietos (aviso), después salen casi al instante y pegan al primero de la línea. Se esquivan durante la carga, no después. Son el daño principal de los que pelean de lejos.",
    "movimientos": [
     {
-     "id": "flamethrower",
-     "que": "Lanzas un chorro de fuego de 190 de alcance que puedes seguir redirigiendo durante los 0,75 s que dura. Se abre en la punta. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Puedes redirigirlo mientras se lanza: útil contra rivales que se mueven de costado. Te deja quieto mientras echas fuego."
+     "id": "flamethrower"
     },
     {
-     "id": "ice-beam",
-     "que": "Lanzas un rayo largo y estrecho de 250 de alcance, con aviso largo de 0,45 s. Tiene un 10% de probabilidad de congelar.",
-     "cuando": "Utilízalo contra el rival quieto o que viene de frente."
+     "id": "ice-beam"
     },
     {
-     "id": "scald",
-     "que": "Lanzas un chorro hirviendo de 230 de alcance. Tiene un 30% de probabilidad de quemar.",
-     "cuando": "La quemadura disminuye el daño físico del rival: utilízalo contra rivales cuerpo a cuerpo."
+     "id": "scald"
     },
     {
-     "id": "flash-cannon",
-     "que": "Lanzas un haz de luz de 260 de alcance. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Utilízalo para atacar a distancia con un haz de acero de largo alcance."
+     "id": "flash-cannon"
     },
     {
-     "id": "psybeam",
-     "que": "Lanzas un rayo psíquico corto de 240 de alcance. Tiene un 10% de probabilidad de confundir durante 3 s con controles invertidos.",
-     "cuando": "Utilízalo por la confusión: es lo que más molesta al rival."
+     "id": "psybeam"
     },
     {
-     "id": "bubble-beam",
-     "que": "Lanzas un chorro lento de burbujas en línea con 220 de alcance. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Velocidad al rival durante 8 s.",
-     "cuando": "Utilízalo contra el rival que viene de frente: es un chorro de agua de potencia media."
+     "id": "bubble-beam"
     },
     {
-     "id": "aurora-beam",
-     "que": "Lanzas un rayo rápido y estrecho de luz fría con 240 de alcance. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) el Ataque al rival durante 8 s.",
-     "cuando": "Utilízalo temprano contra quien golpea fuerte de cerca: puede disminuirle el Ataque."
+     "id": "aurora-beam"
     },
     {
-     "id": "power-gem",
-     "que": "Lanzas un haz de luz angosto y largo, en forma de gema, con 245 de alcance.",
-     "cuando": "Utilízalo de lejos contra el rival quieto o que avanza de frente: es un movimiento especial fuerte de Roca."
+     "id": "power-gem"
     },
     {
-     "id": "charge-beam",
-     "que": "Lanzas un rayo fino y rápido de 230 de alcance. Tiene un 70% de probabilidad de aumentarte 1 nivel (+50%) el Ataque Especial durante 4 s.",
-     "cuando": "Lánzalo temprano: cada uno que entra deja más fuertes los que siguen."
+     "id": "charge-beam"
     },
     {
-     "id": "electro-ball",
-     "que": "Lanzas una bola eléctrica de 220 de alcance. El poder es 25 veces tu Velocidad dividida por la del rival, más 1, de 1 a 150.",
-     "cuando": "Utilízalo si eres más rápido que el rival: cuanto mayor sea la diferencia, más daño hace."
+     "id": "electro-ball"
     },
     {
-     "id": "extrasensory",
-     "que": "Creas a distancia un círculo que se cierra, con 220 de alcance. Quien queda dentro tiembla en el sitio y recibe el golpe, sin ser lanzado. Tiene un 10% de probabilidad de aturdir.",
-     "cuando": "Apunta a donde estará el rival cuando se cierre el círculo."
+     "id": "extrasensory"
     },
     {
-     "id": "dragon-breath",
-     "que": "Lanzas un aliento corto, ancho y lento con 150 de alcance. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Utilízalo a media distancia contra el rival que te viene a buscar: la parálisis lo ralentiza."
+     "id": "dragon-breath"
     },
     {
-     "id": "silver-wind",
-     "que": "Lanzas una ráfaga plateada recta de 220 de alcance. Tiene un 10% de probabilidad de aumentarte las cinco estadísticas en 1 nivel (+50%) durante 4 s.",
-     "cuando": "Utilízalo a distancia. Si entra la subida de estadísticas, la pelea se inclina a tu favor."
+     "id": "silver-wind"
     },
     {
-     "id": "disarming-voice",
-     "que": "Atacas con un cono de sonido de 90° y un radio de 118 delante de ti. Empuja 28 de distancia a quien golpea.",
-     "cuando": "Utilízalo como movimiento de Hada de cerca: alcanza a todos los que tengas enfrente."
+     "id": "disarming-voice"
     },
     {
-     "id": "alluring-voice",
-     "que": "Atacas con un cono de sonido de un radio de 118 delante de ti. Si el rival tiene alguna estadística subida, lo confunde.",
-     "cuando": "Utilízalo contra el rival que se potenció: le haces daño de Hada y lo confundes."
+     "id": "alluring-voice"
     },
     {
-     "id": "dragon-pulse",
-     "que": "Lanzas un haz recto de 240 de alcance. Empuja al rival 42 de distancia.",
-     "cuando": "Utilízalo cuando no confías en tu puntería fina: es un haz recto y fiable."
+     "id": "dragon-pulse"
     },
     {
-     "id": "solar-beam",
-     "que": "Cargas durante 1 s y luego lanzas un rayo de 280 de alcance que se mantiene activo durante 0,7 s. La carga se puede interrumpir.",
-     "cuando": "Utilízalo solo cuando el rival está dormido o lejos: si te golpean mientras cargas, se cancela."
+     "id": "solar-beam"
     },
     {
-     "id": "hyper-beam",
-     "que": "Lanzas un rayo muy potente. Después quedas 1,5 s sin poder hacer nada.",
-     "cuando": "Utilízalo para rematar. Nunca si el rival está a punto de atacarte de cerca."
+     "id": "hyper-beam"
     },
     {
-     "id": "giga-impact",
-     "que": "Te lanzas en una embestida Normal muy fuerte con 150 de alcance. Después quedas 1,5 s sin poder hacer nada.",
-     "cuando": "Utilízalo para rematar. Nunca si el rival está a punto de atacarte de cerca."
+     "id": "giga-impact"
     },
     {
-     "id": "aeroblast",
-     "que": "Lanzas un haz de aire muy largo de 280 de alcance, extremadamente rápido, con aviso largo.",
-     "cuando": "Utilízalo desde lejos, cuando el rival está quieto: es un haz de tipo Volador."
+     "id": "aeroblast"
     },
     {
-     "id": "hydro-pump",
-     "que": "Lanzas un chorro de agua largo y fuerte con 270 de alcance, con aviso largo.",
-     "cuando": "Lánzalo cuando el rival no pueda esquivar: es el rayo fuerte del tipo Agua."
+     "id": "hydro-pump"
     },
     {
-     "id": "draining-kiss",
-     "que": "Lanzas un beso de hebras rosas con 170 de alcance, un radio de 22 y un aviso de 0,3 s: hace daño y te curas el 75% del daño infligido.",
-     "cuando": "Utilízalo para sostenerte peleando a media distancia: cada golpe te devuelve vida."
+     "id": "draining-kiss"
     },
     {
-     "id": "luster-purge",
-     "que": "Lanzas un haz de luz de 260 de alcance con aviso largo de 0,45 s. Tiene un 50% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Cada golpe deja al rival más expuesto a tu siguiente movimiento especial."
+     "id": "luster-purge"
     },
     {
-     "id": "overheat",
-     "que": "Tras un aviso largo de 0,82 s, lanzas una columna gruesa de fuego de 950 de velocidad y 210 de alcance. Si conecta, te disminuye 2 niveles (-50%) el Ataque Especial durante 8 s.",
-     "cuando": "Tu golpe fuerte para abrir la pelea: el segundo hace mucho menos daño. Después, cambia de Pokémon o usa movimientos físicos."
+     "id": "overheat"
     },
     {
-     "id": "roar-of-time",
-     "que": "Tras un aviso largo de 0,84 s, lanzas una onda que dobla el tiempo, de 270 de alcance. Ralentiza 1 s al rival que golpea. Después quedas 1,5 s sin poder hacer nada.",
-     "cuando": "La ralentización deja al rival a tiro de tu siguiente golpe."
+     "id": "roar-of-time"
     },
     {
-     "id": "signal-beam",
-     "que": "Lanzas un haz fino de 240 de alcance que parpadea con pulsos de luz. Tiene un 10% de probabilidad de confundir. No toca a quien vuela.",
-     "cuando": "Utilízalo a media distancia: es un movimiento especial de Bicho largo y fácil de acertar."
+     "id": "signal-beam"
     },
     {
-     "id": "spacial-rend",
-     "que": "Abres una grieta fina en el espacio que cruza toda la arena con 420 de alcance casi al instante, con aviso de 0,32 s. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Una vez que sale no se esquiva caminando: el rival tiene que salir de la línea durante el aviso."
+     "id": "spacial-rend"
     },
     {
-     "id": "struggle-bug",
-     "que": "Lanzas una ráfaga entrecortada en un cono corto y ancho, con 80 de alcance y 110° de amplitud, que golpea a todos los que están delante y les disminuye 1 nivel (-33%) el Ataque Especial durante 4 s.",
-     "cuando": "Utilízalo contra los atacantes especiales que se te acercan: hace poco daño, pero los debilita."
+     "id": "struggle-bug"
     }
    ]
   },
@@ -875,354 +541,214 @@
    "frase": "Viajan por el aire y se pueden esquivar: el daño a distancia de todos los días.",
    "movimientos": [
     {
-     "id": "shadow-ball",
-     "que": "Lanzas una bola rápida de 760 de velocidad y 300 de alcance. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Utilízalo a media y larga distancia: es un proyectil largo, repetible y fiable."
+     "id": "shadow-ball"
     },
     {
-     "id": "ice-shard",
-     "que": "Lanzas tres esquirlas casi instantáneas de 900 de velocidad.",
-     "cuando": "Utilízalo para rematar o interrumpir desde lejos: hace poco daño, pero es seguro."
+     "id": "ice-shard"
     },
     {
-     "id": "razor-leaf",
-     "que": "Lanzas seis hojas en abanico cerrado hacia donde apuntas.",
-     "cuando": "Utilízalo bien apuntado: así es un disparo seguro que entra entero hasta el final."
+     "id": "razor-leaf"
     },
     {
-     "id": "water-gun",
-     "que": "Lanzas un chorro corto y recto de 640 de velocidad. Tiene 3 cargas: puedes usarlo tres veces seguidas y después una vez cada 6 s.",
-     "cuando": "Es el disparo del nivel 5: no uses todas las cargas juntas, guarda una para rematar."
+     "id": "water-gun"
     },
     {
-     "id": "ember",
-     "que": "Lanzas una brasa recta de 560 de velocidad. Tiene un 10% de probabilidad de quemar. Tiene 2 cargas.",
-     "cuando": "Utilízalo para quemar al rival: la quemadura le disminuye el daño físico."
+     "id": "ember"
     },
     {
-     "id": "thunder-shock",
-     "que": "Lanzas una descarga muy rápida de 1000 de velocidad y 220 de alcance. Tiene un 10% de probabilidad de paralizar. Tiene 2 cargas.",
-     "cuando": "De cerca casi no se esquiva: es un buen proyectil eléctrico temprano."
+     "id": "thunder-shock"
     },
     {
-     "id": "bubble",
-     "que": "Lanzas una burbuja lenta de 300 de velocidad. Al rival que toca le disminuye 1 nivel (-33%) la Velocidad durante 4 s.",
-     "cuando": "Como es lenta, apunta adonde va el rival: el freno te ayuda a alcanzarlo."
+     "id": "bubble"
     },
     {
-     "id": "confusion",
-     "que": "Lanzas un orbe psíquico recto de 700 de velocidad. Tiene un 10% de probabilidad de confundir. Tiene 2 cargas.",
-     "cuando": "Utilízalo para atacar desde lejos con un proyectil psíquico."
+     "id": "confusion"
     },
     {
-     "id": "swift",
-     "que": "Lanzas un racimo de estrellas rápido de 950 de velocidad y 220 de alcance, casi sin aviso. Tiene 2 cargas.",
-     "cuando": "Utilízalo cuando necesites acertar: es un disparo que casi no falla."
+     "id": "swift"
     },
     {
-     "id": "mud-slap",
-     "que": "Lanzas una masa de barro rápida. Al rival que toca le disminuye 1 nivel la precisión durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles. Tiene 2 cargas.",
-     "cuando": "No es por el daño: es para que el rival falle su golpe fuerte."
+     "id": "mud-slap"
     },
     {
-     "id": "smog",
-     "que": "Lanzas una nube de gas ancha y lenta, de 340 de velocidad. Tiene un 40% de probabilidad de envenenar.",
-     "cuando": "Se esquiva caminando: utilízalo de cerca o contra el rival que está cargando."
+     "id": "smog"
     },
     {
-     "id": "twister",
-     "que": "Lanzas un remolino que viaja en línea recta. Hace el doble de daño a quien está en el aire y tiene un 20% de probabilidad de aturdir.",
-     "cuando": "Utilízalo contra los que saltan o vuelan para esquivar."
+     "id": "twister"
     },
     {
-     "id": "water-pulse",
-     "que": "Lanzas un pulso de agua recto de 620 de velocidad. Tiene un 20% de probabilidad de confundir.",
-     "cuando": "Utilízalo como proyectil de Agua a media distancia: puede marear al rival."
+     "id": "water-pulse"
     },
     {
-     "id": "fire-spin",
-     "que": "Lanzas una bola de fuego lenta de 480 de velocidad que, al tocar al rival, lo encierra en una espiral de fuego: lo quema de 1 a 3 veces y lo ralentiza mientras dura.",
-     "cuando": "Lánzalo de cerca: si entra, el rival queda lento y perdiendo vida."
+     "id": "fire-spin"
     },
     {
-     "id": "night-shade",
-     "que": "La sombra sube desde tu Pokémon y cae sobre el punto apuntado, con aviso corto y 240 de alcance. El daño es igual a tu nivel.",
-     "cuando": "Hace el mismo daño a todos: útil si tu Ataque Especial es bajo."
+     "id": "night-shade"
     },
     {
-     "id": "sludge",
-     "que": "Lanzas una masa de veneno recta de 520 de velocidad. Tiene un 30% de probabilidad de envenenar.",
-     "cuando": "Utilízalo como proyectil de Veneno a distancia para envenenar al rival mientras se acerca."
+     "id": "sludge"
     },
     {
-     "id": "ancient-power",
-     "que": "Lanzas una roca con runas que viaja recto. Tiene un 10% de probabilidad de aumentarte las cinco estadísticas en 1 nivel (+50%) durante 4 s.",
-     "cuando": "Utilízalo como un disparo con premio: si entra la subida, la pelea se da vuelta."
+     "id": "ancient-power"
     },
     {
-     "id": "dragon-rage",
-     "que": "Lanzas una bola de fuego azul que golpea siempre 40, sin importar el Ataque ni la Defensa. Un Pokémon de tipo Hada no la recibe.",
-     "cuando": "Temprano hace mucho daño: a nivel bajo, 40 es media vida."
+     "id": "dragon-rage"
     },
     {
-     "id": "vacuum-wave",
-     "que": "Lanzas un puño de aire que sale sin aviso y vuela rápido, con 900 de velocidad y alcance corto.",
-     "cuando": "Utilízalo para cortarle la carga al rival o rematar: no tiene aviso."
+     "id": "vacuum-wave"
     },
     {
-     "id": "hex",
-     "que": "Lanzas una ola fantasma angosta que barre en línea recta delante de ti y hace el doble de daño a quien tenga un estado negativo.",
-     "cuando": "Aplícale un estado negativo al rival y después usa esto para aprovecharlo."
+     "id": "hex"
     },
     {
-     "id": "mud-shot",
-     "que": "Lanzas una bola de barro recta. Al rival que toca siempre le disminuye 1 nivel (-33%) la Velocidad durante 8 s. Tiene 2 cargas.",
-     "cuando": "Utilízalo si el rival se escapa o para escaparte del que te persigue."
+     "id": "mud-shot"
     },
     {
-     "id": "scorching-sands",
-     "que": "Lanzas un cono de arena ardiente delante de ti, con 110 de radio. Tiene un 30% de probabilidad de quemar.",
-     "cuando": "Utilízalo para quemar a un atacante físico."
+     "id": "scorching-sands"
     },
     {
-     "id": "incinerate",
-     "que": "Lanzas una ráfaga de fuego ancha: es muy fácil acertar. Si el rival lleva consumible, se quema y se pierde.",
-     "cuando": "Utilízalo como disparo de Fuego seguro: además le saca el consumible al rival para que no se salve con él."
+     "id": "incinerate"
     },
     {
-     "id": "mystical-fire",
-     "que": "Lanzas una llama mágica recta que siempre le disminuye 1 nivel (-33%) el Ataque Especial al rival que toca durante 4 s.",
-     "cuando": "Utilízalo contra rivales a distancia: cada llama que entra le quita daño al rival."
+     "id": "mystical-fire"
     },
     {
-     "id": "poison-sting",
-     "que": "Lanzas un aguijón extremadamente rápido. Tiene un 30% de probabilidad de envenenar.",
-     "cuando": "No es por el daño: es para envenenar."
+     "id": "poison-sting"
     },
     {
-     "id": "air-slash",
-     "que": "Lanzas cinco cuchillas en abanico. Tiene un 30% de probabilidad de aturdir 0,35 s.",
-     "cuando": "De cerca entra entero. De lejos, un tercio. El abanico hace más fácil acertar."
+     "id": "air-slash"
     },
     {
-     "id": "tri-attack",
-     "que": "Lanzas tres orbes que se cierran. Tiene un 20% de probabilidad de quemar, paralizar o congelar al azar.",
-     "cuando": "Utilízalo por el efecto sorpresa, pero de lejos hay que apuntar fino."
+     "id": "tri-attack"
     },
     {
-     "id": "energy-ball",
-     "que": "Lanzas una bola verde de 620 de velocidad que explota en un radio de 30. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Proyectil de Planta sin tiempo de carga: utilízalo para atacar a distancia."
+     "id": "energy-ball"
     },
     {
-     "id": "psyshock",
-     "que": "Lanzas tres esquirlas psíquicas que hacen daño según la Defensa física del rival.",
-     "cuando": "Utilízalo contra rivales con mucha Defensa Especial: calcula el daño con Defensa."
+     "id": "psyshock"
     },
     {
-     "id": "moonblast",
-     "que": "Lanzas un orbe de 640 de velocidad que explota en un radio de 34. Tiene un 30% de probabilidad de disminuirle 1 nivel (-33%) el Ataque Especial al rival durante 8 s.",
-     "cuando": "Utilízalo contra rivales a distancia: le disminuye el daño al rival. El estallido lo alcanza aunque esquive el orbe."
+     "id": "moonblast"
     },
     {
-     "id": "focus-blast",
-     "que": "Lanzas una bola grande y lenta de 520 de velocidad que explota en un radio de 55 y tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Solo contra rivales quietos, dormidos o en recuperación: se esquiva caminando."
+     "id": "focus-blast"
     },
     {
-     "id": "aura-sphere",
-     "que": "Lanzas una bola rápida que corrige su trayectoria levemente hacia el rival. Caminar no la esquiva, pero una embestida a tiempo sí.",
-     "cuando": "Utilízalo como movimiento especial de Lucha fiable para atacar a distancia."
+     "id": "aura-sphere"
     },
     {
-     "id": "mega-drain",
-     "que": "Te fijas 0,3 s al rival, le haces daño y te curas la mitad.",
-     "cuando": "Utilízalo para sostenerte peleando de lejos. Se corta si el rival sale del alcance o si te golpea con una embestida."
+     "id": "mega-drain"
     },
     {
-     "id": "absorb",
-     "que": "Marcas un punto a hasta 150 de alcance, con un radio de 18: hace daño y te cura la mitad.",
-     "cuando": "Es un sostén temprano a distancia: utilízalo para ir recuperando vida."
+     "id": "absorb"
     },
     {
-     "id": "giga-drain",
-     "que": "Marcas un punto a hasta 180 de alcance, con un radio de 26: hace daño y te cura la mitad.",
-     "cuando": "Es un sostén fuerte de Planta: hace daño y te mantiene en pie."
+     "id": "giga-drain"
     },
     {
-     "id": "gust",
-     "que": "Lanzas un tornado pequeño y lento. Al primero que toca lo deja en el aire 1 s sin poder actuar.",
-     "cuando": "No es por el daño: sirve para cortar una entrada o abrir la ventana de un golpe grande."
+     "id": "gust"
     },
     {
-     "id": "hurricane",
-     "que": "Lanzas un gran torbellino lento: levanta al rival. Tiene un 30% de probabilidad de confundir.",
-     "cuando": "Es un movimiento de viento potente: tiene aviso, pero hace daño de verdad."
+     "id": "hurricane"
     },
     {
-     "id": "rock-throw",
-     "que": "Lanzas una roca en arco que cae en el punto apuntado con 190 de alcance y un radio de 24.",
-     "cuando": "Es un disparo por elevación: pasa por encima de lo que haya en el camino."
+     "id": "rock-throw"
     },
     {
-     "id": "sludge-bomb",
-     "que": "Lanzas lodo en un arco alto que cae en un radio de 44. Tiene un 30% de probabilidad de envenenar. Deja un charco que envenena al que lo pisa.",
-     "cuando": "Apunta adonde el rival va a estar o adonde tiene que pasar."
+     "id": "sludge-bomb"
     },
     {
-     "id": "fire-blast",
-     "que": "Lanzas un símbolo de fuego (大) que avanza de frente con 240 de alcance y 560 de velocidad. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Utilízalo contra el rival que no puede moverse: dormido, levantado o cargando un movimiento."
+     "id": "fire-blast"
     },
     {
-     "id": "hidden-power",
-     "que": "Lanzas una bola rápida de 720 de velocidad y 230 de alcance.",
-     "cuando": "Disparo de reserva: utilízalo si no tienes otro proyectil."
+     "id": "hidden-power"
     },
     {
-     "id": "octazooka",
-     "que": "Lanzas un chorro de tinta de 210 de alcance que explota. Tiene un 50% de probabilidad de disminuirle 1 nivel la precisión al que lo recibe durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
-     "cuando": "Utilízalo para que el rival falle sus próximos movimientos."
+     "id": "octazooka"
     },
     {
-     "id": "present",
-     "que": "Lanzas una caja lenta de 430 de velocidad que puede curar al rival o explotar con un daño al azar (40, 80 o 120).",
-     "cuando": "Una apuesta: utilízala cuando no te importe regalarle un poco de vida al rival."
+     "id": "present"
     },
     {
-     "id": "smack-down",
-     "que": "Lanzas una roca recta de 620 de velocidad y 210 de alcance. Derriba al que está en el aire.",
-     "cuando": "Utilízalo contra el que salta o vuela para esquivar."
+     "id": "smack-down"
     },
     {
-     "id": "whirlpool",
-     "que": "Lanzas un remolino lento de 480 de velocidad que, al tocar al rival, lo atrapa: le quita vida de 1 a 3 veces y lo ralentiza mientras dura.",
-     "cuando": "Utilízalo para que el rival no se escape: atrapado, es blanco fácil del golpe que sigue."
+     "id": "whirlpool"
     },
     {
-     "id": "zap-cannon",
-     "que": "Lanzas una bola eléctrica lenta de 470 de velocidad, muy fuerte y con aviso largo. Si conecta, paraliza siempre.",
-     "cuando": "Difícil de acertar: utilízala de cerca o cuando el rival no pueda moverse."
+     "id": "zap-cannon"
     },
     {
-     "id": "volt-switch",
-     "que": "Lanzas un disparo eléctrico extremadamente rápido, de 1100 de velocidad y sin aviso. Después de usarlo, saltas hacia atrás.",
-     "cuando": "Utilízalo de lejos para pegar y despegarte en un solo movimiento."
+     "id": "volt-switch"
     },
     {
-     "id": "seed-bomb",
-     "que": "Lanzas una semilla en arco que cae en un radio de 36, con 220 de alcance.",
-     "cuando": "Apunta adonde el rival va a estar cuando caiga."
+     "id": "seed-bomb"
     },
     {
-     "id": "bone-club",
-     "que": "Lanzas un hueso recto con 220 de alcance. Tiene un 10% de probabilidad de empujar al rival por el aire 40 de distancia.",
-     "cuando": "Es un golpe a media distancia y es uno solo: apunta bien."
+     "id": "bone-club"
     },
     {
-     "id": "twineedle",
-     "que": "Lanzas dos aguijones seguidos, un poco abiertos, con 160 de alcance. Cada uno tiene un 20% de probabilidad de envenenar.",
-     "cuando": "No es solo por el daño: son dos oportunidades de envenenar."
+     "id": "twineedle"
     },
     {
-     "id": "bonemerang",
-     "que": "Lanzas un hueso que llega a 160 de alcance y vuelve. Golpea a la ida y a la vuelta.",
-     "cuando": "Apunta en línea: si el rival sigue en el camino, pega dos veces."
+     "id": "bonemerang"
     },
     {
-     "id": "pin-missile",
-     "que": "Lanzas de 2 a 5 aguijones seguidos, un poco abiertos, con 175 de alcance. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Apunta bien al frente: cada aguijón que entra suma."
+     "id": "pin-missile"
     },
     {
-     "id": "icicle-spear",
-     "que": "Lanzas de 2 a 5 carámbanos seguidos con 210 de alcance, cada uno desde un punto un poco distinto. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Utilízalo de cerca: cuanto más cerca estés, más carámbanos entran."
+     "id": "icicle-spear"
     },
     {
-     "id": "spike-cannon",
-     "que": "Lanzas de 2 a 5 clavos seguidos con 200 de alcance, cada uno desde un punto un poco distinto. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Utilízalo de cerca: cuanto más cerca estés, más clavos entran."
+     "id": "spike-cannon"
     },
     {
-     "id": "rock-blast",
-     "que": "Lanzas de 2 a 5 rocas en arco que caen en el punto apuntado, con 190 de alcance y un radio de 24. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Es un disparo por elevación: pasa por encima de lo que haya en el camino."
+     "id": "rock-blast"
     },
     {
-     "id": "barrage",
-     "que": "Lanzas de 2 a 5 huevos en arco que caen en el punto apuntado, con 190 de alcance y un radio de 24. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Es un disparo por elevación: pasa por encima de lo que haya en el camino."
+     "id": "barrage"
     },
     {
-     "id": "shadow-bone",
-     "que": "Lanzas un hueso de sombra recto con 220 de alcance. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la Defensa al rival durante 8 s.",
-     "cuando": "Es un golpe a media distancia y es uno solo: apunta bien."
+     "id": "shadow-bone"
     },
     {
-     "id": "psywave",
-     "que": "Lanzas ondas psíquicas con 160 de alcance. El daño es al azar, entre la mitad y una vez y media tu nivel.",
-     "cuando": "El daño no depende de tu Ataque Especial: útil si es bajo."
+     "id": "psywave"
     },
     {
-     "id": "pay-day",
-     "que": "Lanzas una moneda que golpea al primero que toca. Cada vez que lo usas, añade 1 de oro a la recompensa del combate.",
-     "cuando": "Utilízalo para ganar más oro."
+     "id": "pay-day"
     },
     {
-     "id": "psystrike",
-     "que": "Creas una onda psíquica lenta de 200 de velocidad y 300 de alcance que explota en un radio de 50 al llegar al punto o al chocar con alguien. Hace daño según la Defensa del rival.",
-     "cuando": "Utilízalo contra rivales con mucha Defensa Especial: calcula el daño con Defensa, y el área alcanza aunque no le pegues de lleno."
+     "id": "psystrike"
     },
     {
-     "id": "bone-rush",
-     "que": "Lanzas de 2 a 5 huesos seguidos, un poco abiertos, con 175 de alcance. Lo más habitual es conectar 2 o 3.",
-     "cuando": "Apunta bien al frente: cada hueso que entra suma."
+     "id": "bone-rush"
     },
     {
-     "id": "air-cutter",
-     "que": "Lanzas tres hoces de viento en espiral de 700 de velocidad y 200 de alcance. Cada una hace la mitad del daño y conectan hasta dos. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Es el movimiento especial Volador de media distancia: contra el rival que se mueve de costado, alguna hoz conecta."
+     "id": "air-cutter"
     },
     {
-     "id": "attack-order",
-     "que": "Lanzas un enjambre de 560 de velocidad y 200 de alcance que atrapa al rival en un cono, lo envuelve 0,6 s y lo pica tres veces. Cada picadura hace un tercio del daño: las tres juntas hacen el daño completo. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Caminar o saltar no lo evita; una embestida a tiempo, sí. Utilízalo cuando el rival ya gastó su esquiva."
+     "id": "attack-order"
     },
     {
-     "id": "bullet-seed",
-     "que": "Disparas de 2 a 5 semillas seguidas, una cada 0,16 s. Cada semilla se esquiva por separado.",
-     "cuando": "Utilízalo contra el rival que se queda quieto: con suerte conectas cinco."
+     "id": "bullet-seed"
     },
     {
-     "id": "flame-burst",
-     "que": "Lanzas un cohete rápido de 680 de velocidad y 210 de alcance que explota en un radio de 35 al chocar o al llegar al punto: también golpea a los que están al lado. No quema.",
-     "cuando": "Apunta al suelo junto al rival que esquiva: la explosión lo alcanza igual."
+     "id": "flame-burst"
     },
     {
-     "id": "hydro-cannon",
-     "que": "Tras un aviso largo de 0,81 s, lanzas una bala de agua de 950 de velocidad y 250 de alcance que explota en un radio de 40 al chocar o al llegar al punto. Después quedas 1,5 s sin poder hacer nada. También golpea a quien salta.",
-     "cuando": "La explosión alcanza aunque el rival se corra un poco. Si fallas, quedas expuesto."
+     "id": "hydro-cannon"
     },
     {
-     "id": "mist-ball",
-     "que": "Lanzas una bola de bruma de 600 de velocidad y 240 de alcance. Tiene un 50% de probabilidad de disminuirle 1 nivel (-33%) el Ataque Especial al rival durante 8 s.",
-     "cuando": "Utilízalo contra quien pelea de lejos: la mitad de las veces le reduce el daño."
+     "id": "mist-ball"
     },
     {
-     "id": "psycho-boost",
-     "que": "Lanzas una esfera rápida de 780 de velocidad y 250 de alcance, con aviso largo de 0,45 s. Si conecta, te disminuye 2 niveles (-50%) el Ataque Especial durante 8 s.",
-     "cuando": "Tu golpe fuerte para abrir la pelea: el segundo ya hace mucho menos daño."
+     "id": "psycho-boost"
     },
     {
-     "id": "psycho-cut",
-     "que": "Lanzas una cuchilla psíquica giratoria en línea recta, de 700 de velocidad y 300 de alcance. 1 de cada 4 es crítico (+50%).",
-     "cuando": "Utilízalo para golpear de lejos sin parar: es físico, de tipo Psíquico y rápido."
+     "id": "psycho-cut"
     },
     {
-     "id": "rock-wrecker",
-     "que": "Tras un aviso largo de 0,8 s, lanzas una roca enorme de 900 de velocidad y 240 de alcance que se parte en un radio de 38 al chocar o al llegar al punto. Empuja al rival y lo aturde 0,5 s. Después quedas 1,5 s sin poder hacer nada. También golpea a quien salta.",
-     "cuando": "Es un movimiento físico de tipo Roca. Si fallas, quedas expuesto."
+     "id": "rock-wrecker"
     }
    ]
   },
@@ -1233,109 +759,67 @@
    "frase": "Marcas un punto, aparece un aviso en el suelo y golpea a todo lo que esté dentro. Se esquivan saliendo del círculo. Apunta a donde estará el rival.",
    "movimientos": [
     {
-     "id": "thunderbolt",
-     "que": "Lanzas un relámpago sobre el punto elegido, con 230 de alcance y un radio de 37. Golpea a los 0,4 s y tiene un 10% de probabilidad de paralizar.",
-     "cuando": "Utilízalo para castigar rápido a distancia: casi no da tiempo a salir del área."
+     "id": "thunderbolt"
     },
     {
-     "id": "thunder",
-     "que": "Invocas una nube de tormenta que descarga en un radio de 85 a los 0,86 s. Tiene un 30% de probabilidad de paralizar.",
-     "cuando": "Tiene mucho aviso: utilízalo contra rivales que no pueden moverse."
+     "id": "thunder"
     },
     {
-     "id": "rock-slide",
-     "que": "Haces caer rocas en un área con un radio de 60. La primera cae a los 0,55 s. Tiene un 30% de probabilidad de aturdir durante 0,75 s. También golpea a quien vuela.",
-     "cuando": "Utilízalo contra voladores y para cortar el paso al que cruza."
+     "id": "rock-slide"
     },
     {
-     "id": "rock-tomb",
-     "que": "Clavas pilares en el suelo con un radio de 52 que le disminuyen 1 nivel (-33%) la Velocidad al rival durante 8 s. Tiene 2 cargas.",
-     "cuando": "Utilízalo para cortarle el camino al que entra o intenta escapar."
+     "id": "rock-tomb"
     },
     {
-     "id": "earth-power",
-     "que": "Haces una erupción en un radio de 45 a los 0,45 s. Sale del suelo: no toca al que salta o vuela. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Utilízalo como erupción de tierra a distancia: tiene un 10% de probabilidad de disminuirle la Defensa Especial al rival."
+     "id": "earth-power"
     },
     {
-     "id": "waterfall",
-     "que": "Creas una columna de agua en un punto a hasta 240 de alcance, con un radio de 31.",
-     "cuando": "Es un área de agua apuntada: pasa por encima de todo."
+     "id": "waterfall"
     },
     {
-     "id": "psychic",
-     "que": "Creas un círculo en el suelo con un radio de 30. A los 0,45 s atrapa al rival que esté dentro, lo levanta 1 s y lo lanza lejos. Ignora barreras de protección. Si recibes daño, lo sueltas. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Mientras tienes al rival atrapado, no puede escapar: es tu control principal. Quedas quieto mientras dura."
+     "id": "psychic"
     },
     {
-     "id": "electroweb",
-     "que": "Lanzas una red en arco que cae en un radio de 44 y le disminuye 1 nivel (-33%) la Velocidad al rival durante 8 s. Los Pokémon de tipo Tierra la ignoran. Tiene 2 cargas.",
-     "cuando": "Utilízalo para ralentizar al que viene y ganar tiempo."
+     "id": "electroweb"
     },
     {
-     "id": "future-sight",
-     "que": "Creas un círculo en el punto que apuntas, con 230 de alcance y un radio de 46: se cierra y golpea al que quede adentro.",
-     "cuando": "Apunta adonde va a estar el rival cuando se cierre."
+     "id": "future-sight"
     },
     {
-     "id": "icicle-crash",
-     "que": "Haces caer carámbanos en un área con un radio de 45 y 220 de alcance. Tiene un 30% de probabilidad de aturdir.",
-     "cuando": "Es un área de Hielo apuntada: utilízala cuando el rival se te viene encima."
+     "id": "icicle-crash"
     },
     {
-     "id": "sacred-fire",
-     "que": "Creas una columna de fuego sagrado en un punto a hasta 220 de alcance, con un radio de 46. Tiene un 50% de probabilidad de quemar.",
-     "cuando": "Es un área de Fuego apuntada: la quemadura es casi segura."
+     "id": "sacred-fire"
     },
     {
-     "id": "egg-bomb",
-     "que": "Lanzas un huevo en un arco alto que cae en un radio de 28.",
-     "cuando": "Apunta adonde el rival va a estar o adonde tiene que pasar."
+     "id": "egg-bomb"
     },
     {
-     "id": "dream-eater",
-     "que": "Envías una sombra por el suelo hasta el rival con 200 de alcance. Solo si está dormido, lo deja inmóvil 0,6 s, le hace daño y te curas la mitad. Te quedas quieto hasta que la sombra vuelve.",
-     "cuando": "Utilízalo después de dormir al rival."
+     "id": "dream-eater"
     },
     {
-     "id": "nightmare",
-     "que": "Envías una sombra por el suelo hasta el rival con 200 de alcance. Solo si está dormido, le quita el 25% de su vida máxima y lo despierta. Te quedas quieto hasta que la sombra vuelve.",
-     "cuando": "Utilízalo después de dormir al rival."
+     "id": "nightmare"
     },
     {
-     "id": "blast-burn",
-     "que": "Lanzas un reguero de fuego que corre hasta el punto elegido, con 230 de alcance, y levanta un anillo de llamas con un radio de 58 que se cierra en 0,55 s. Después quedas 1,5 s sin poder hacer nada. Golpea a quien salta, pero no a quien está bajo tierra.",
-     "cuando": "Se esquiva caminando hacia afuera: utilízalo contra el rival ralentizado o acorralado."
+     "id": "blast-burn"
     },
     {
-     "id": "dark-void",
-     "que": "Creas una mancha negra en el punto elegido, con 200 de alcance y un radio de 67, a los 0,6 s. 1 s después duerme 2,5 s a quien siga dentro; ningún tipo es inmune. Se evita esquivando, saltando o cambiando de Pokémon.",
-     "cuando": "Obliga al rival a salir o a gastar la esquiva: lánzala sobre el que está cargando un movimiento o acorralado."
+     "id": "dark-void"
     },
     {
-     "id": "doom-desire",
-     "que": "Colocas una mina de acero en el punto elegido, con 230 de alcance: marca un radio de 52 y explota a los 1,1 s. También golpea a quien está en el aire.",
-     "cuando": "Utilízalo para cerrarle una salida al rival. Si el rival ve la marca, sale caminando."
+     "id": "doom-desire"
     },
     {
-     "id": "frenzy-plant",
-     "que": "Lanzas un haz de raíces que rompe el suelo hasta el punto elegido, con 240 de alcance y aviso largo de 0,82 s. Después quedas 1,5 s sin poder hacer nada. No toca a quien salta.",
-     "cuando": "Utilízalo cuando el rival no puede saltar. Si fallas, quedas expuesto."
+     "id": "frenzy-plant"
     },
     {
-     "id": "judgment",
-     "que": "Juntas luz 0,45 s y caen del cielo columnas doradas en un radio de 80; la primera cae a los 0,78 s. Golpea una sola vez a cada rival.",
-     "cuando": "Apunta adonde va a estar el rival: cada columna se marca antes de caer."
+     "id": "judgment"
     },
     {
-     "id": "magma-storm",
-     "que": "Haces brotar una columna de magma en el punto elegido, con 220 de alcance y un radio de 36, a los 0,4 s. Golpea a quien pise el área y lo atrapa en el magma: lo quema de 1 a 3 veces, quitándole un 5% de su vida por segundo, y lo ralentiza mientras dura. No atrapa a quien salta o vuela.",
-     "cuando": "Apunta adonde va a estar el rival: atrapado, queda lento y perdiendo vida."
+     "id": "magma-storm"
     },
     {
-     "id": "water-spout",
-     "que": "Haces brotar seis géiseres en el punto elegido, con 210 de alcance y un radio de 66, a los 0,74 s. Cuanta más vida te queda, más daño hace.",
-     "cuando": "Utilízalo al empezar la pelea, antes de recibir daño: con poca vida pierde casi toda su fuerza."
+     "id": "water-spout"
     }
    ]
   },
@@ -1346,124 +830,76 @@
    "frase": "Pegan a todo lo que tengas cerca sin apuntar fino: para cuando te entraron.",
    "movimientos": [
     {
-     "id": "earthquake",
-     "que": "Golpea a todo el que pise el suelo en un radio de 110 a tu alrededor. Hace el doble de daño a quien está bajo tierra y no afecta a quien vuela.",
-     "cuando": "Utilízalo cuando te rodean o el rival está muy cerca. Se puede saltar."
+     "id": "earthquake"
     },
     {
-     "id": "bulldoze",
-     "que": "Provocas un temblor corto con un radio de 70 que además le disminuye 1 nivel (-33%) la Velocidad al rival durante 8 s. Tiene 2 cargas.",
-     "cuando": "Utilízalo si el rival se te viene encima o intenta escapar."
+     "id": "bulldoze"
     },
     {
-     "id": "discharge",
-     "que": "Lanzas una descarga en un radio de 80 a tu alrededor. Tiene un 30% de probabilidad de paralizar. Golpea también a quien vuela.",
-     "cuando": "Utilízalo cuando un rival cuerpo a cuerpo te ataca de cerca: haces daño y puedes paralizarlo sin apuntar."
+     "id": "discharge"
     },
     {
-     "id": "dark-pulse",
-     "que": "Atacas con anillos de humo a tu alrededor con un radio de 84, aviso corto de 0,2 s y un 20% de probabilidad de aturdir.",
-     "cuando": "Utilízalo para apartar a varios rivales sin necesidad de apuntar."
+     "id": "dark-pulse"
     },
     {
-     "id": "dazzling-gleam",
-     "que": "Atacas con un abanico de luz de 144° y un radio de 170 hacia donde apuntas.",
-     "cuando": "Casi no se esquiva de costado, hay que apuntar."
+     "id": "dazzling-gleam"
     },
     {
-     "id": "bug-buzz",
-     "que": "Atacas con un cono de sonido de 90° y un radio de 118. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Es un cono angosto: apunta bien al frente."
+     "id": "bug-buzz"
     },
     {
-     "id": "heat-wave",
-     "que": "Lanzas una ola de calor en abanico de 120° y un radio de 130 que empuja a los rivales. Tiene un 10% de probabilidad de quemar.",
-     "cuando": "Es un área de fuego ancha y corta: apunta al grupo."
+     "id": "heat-wave"
     },
     {
-     "id": "icy-wind",
-     "que": "Soplas un cono de 69° y un radio de 125 que empuja al rival 22 de distancia y le disminuye 1 nivel (-33%) la Velocidad durante 8 s. Tiene 2 cargas.",
-     "cuando": "Utilízalo para frenar al rival que entra y alejarte."
+     "id": "icy-wind"
     },
     {
-     "id": "acid",
-     "que": "Lanzas gotas en un cono corto de 120 de alcance. Tiene un 10% de probabilidad de disminuirle 1 nivel (-33%) la Defensa Especial al rival durante 8 s.",
-     "cuando": "Hace poco daño, pero es de área y alcanza a varios."
+     "id": "acid"
     },
     {
-     "id": "stone-edge",
-     "que": "Haces brotar pilares en línea de hasta 150 de alcance. Hace un 50% más de daño si golpeas al rival de espaldas. Se puede saltar.",
-     "cuando": "Utilízalo contra quien huye: ataca por detrás para hacer más daño."
+     "id": "stone-edge"
     },
     {
-     "id": "blizzard",
-     "que": "Creas una columna de tormenta que cruza toda la arena por la línea apuntada. Tiene un 10% de probabilidad de congelar.",
-     "cuando": "Se esquiva en el aviso (0,45 s), después no: utilízala cuando el rival no puede salir de la zona."
+     "id": "blizzard"
     },
     {
-     "id": "hyper-voice",
-     "que": "Atacas con un cono de sonido de un radio de 118 delante de ti.",
-     "cuando": "Es un área Normal de cerca: alcanza a todos los que tengas enfrente."
+     "id": "hyper-voice"
     },
     {
-     "id": "boomburst",
-     "que": "Atacas con una onda de sonido en un radio de 110 a tu alrededor. Si te golpean mientras lo cargas, se corta.",
-     "cuando": "Utilízalo cuando te rodean."
+     "id": "boomburst"
     },
     {
-     "id": "powder-snow",
-     "que": "Lanzas una ráfaga de nieve instantánea a tu alrededor con un radio de 100. Tiene un 10% de probabilidad de congelar.",
-     "cuando": "Utilízalo contra el rival que se te acerca."
+     "id": "powder-snow"
     },
     {
-     "id": "self-destruct",
-     "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan. Después quedas debilitado.",
-     "cuando": "Es un último recurso: utilízalo con poca vida y el rival encima."
+     "id": "self-destruct"
     },
     {
-     "id": "explosion",
-     "que": "Provocas una explosión enorme en un radio de 150 a tu alrededor: golpea a todos, también a los que vuelan. Después quedas debilitado.",
-     "cuando": "Es un último recurso: utilízalo con poca vida y varios rivales cerca."
+     "id": "explosion"
     },
     {
-     "id": "misty-explosion",
-     "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan. Con Campo de Niebla hace un 50% más de daño. Después quedas debilitado.",
-     "cuando": "Es un último recurso: mejor con Campo de Niebla y el rival encima."
+     "id": "misty-explosion"
     },
     {
-     "id": "brutal-swing",
-    "que": "Pegas alrededor con un radio de 50.",
-    "cuando": "Utilízalo si el rival se te viene encima o intenta escapar."
+     "id": "brutal-swing"
     },
     {
-     "id": "rolling-kick",
-     "que": "Pegas alrededor con un radio de 50. Tiene un 30% de probabilidad de empujar al rival por el aire 40 de distancia.",
-     "cuando": "Utilízalo si el rival se te viene encima."
+     "id": "rolling-kick"
     },
     {
-     "id": "sonic-boom",
-     "que": "Atacas con un cono de sonido de 90° y un radio de 118. Golpea siempre 20, sin importar el Ataque ni la Defensa.",
-     "cuando": "El daño no crece con el nivel. Un Fantasma no lo recibe."
+     "id": "sonic-boom"
     },
     {
-     "id": "seismic-toss",
-     "que": "Haces temblar el suelo en un radio de 80 a tu alrededor. El daño es igual a tu nivel. No afecta a quien vuela.",
-     "cuando": "Hace el mismo daño a todos: útil si tu Ataque es bajo."
+     "id": "seismic-toss"
     },
     {
-     "id": "petal-dance",
-     "que": "Bailas y giran 3 pétalos a tu alrededor con un radio de 50: cada uno puede golpear una vez. Al terminar quedas confundido 1,5 s.",
-     "cuando": "Hace un daño enorme si entra. El costo es la confusión después."
+     "id": "petal-dance"
     },
     {
-     "id": "eruption",
-     "que": "El suelo explota en un radio de 64 a tu alrededor a los 0,91 s. Cuanta más vida te queda, más daño hace. No afecta a quien vuela.",
-     "cuando": "Utilízalo cuando te rodean y tienes la vida alta. Con poca vida, conviene otro movimiento."
+     "id": "eruption"
     },
     {
-     "id": "seed-flare",
-     "que": "A los 0,3 s, una onda de luz golpea en un radio de 45 a tu alrededor y empuja hacia afuera. Tiene un 40% de probabilidad de disminuirle 2 niveles (-50%) la Defensa Especial al rival durante 8 s. No afecta a quien salta o vuela.",
-     "cuando": "Utilízalo cuando te rodean. Si el rival ve el aviso, sale caminando."
+     "id": "seed-flare"
     }
    ]
   },
@@ -1474,184 +910,112 @@
    "frase": "No hacen daño: frenan, duermen, paralizan o mueven al rival.",
    "movimientos": [
     {
-     "id": "thunder-wave",
-     "que": "Lanzas una onda a ras del suelo que paraliza al primero que toca (Eléctrico y Tierra inmunes).",
-     "cuando": "Utilízalo antes de entrar o si el rival intenta escapar: no toca al que salta."
+     "id": "thunder-wave"
     },
     {
-     "id": "toxic",
-     "que": "Lanzas una nube lenta que envenena gravemente: el daño crece cada segundo y llega a cerca del 44% en 6 s.",
-     "cuando": "Utilízalo contra rivales resistentes que aguanten mucho. Se esquiva caminando."
+     "id": "toxic"
     },
     {
-     "id": "will-o-wisp",
-     "que": "Lanzas tres llamas lentas que queman. El rival quemado hace la mitad de daño físico.",
-     "cuando": "Utilízalo contra rivales cuerpo a cuerpo: lento, apunta adonde va."
+     "id": "will-o-wisp"
     },
     {
-     "id": "taunt",
-     "que": "Lanzas un pulso rápido: el rival que alcanza no puede usar movimientos de estado durante 8 s.",
-     "cuando": "Utilízalo contra el que se cura, se protege o se ha subido las estadísticas."
+     "id": "taunt"
     },
     {
-     "id": "sleep-powder",
-     "que": "Lanzas una nube en un punto que duerme al rival 2,5 s. El rival despierta con el primer golpe. El tipo Planta es inmune.",
-     "cuando": "Duerme al rival para abrir una ventana a tu golpe más fuerte."
+     "id": "sleep-powder"
     },
     {
-     "id": "stun-spore",
-     "que": "Lanzas una nube en un punto que paraliza al rival 3 s. Los tipos Planta y Eléctrico son inmunes.",
-     "cuando": "Utilízalo para dejar quieto al rival que no se puede dormir."
+     "id": "stun-spore"
     },
     {
-     "id": "poison-powder",
-     "que": "Lanzas una nube en un punto que envenena al rival. Los tipos Planta, Veneno y Acero son inmunes.",
-     "cuando": "Utilízalo para hacerle daño poco a poco al rival que se queda en la zona."
+     "id": "poison-powder"
     },
     {
-     "id": "hypnosis",
-     "que": "Lanzas ondas lentas de 240 de velocidad que duermen al primero que tocan; nadie es inmune.",
-     "cuando": "Se esquiva caminando: utilízalo de cerca o cuando el rival está ocupado."
+     "id": "hypnosis"
     },
     {
-     "id": "scary-face",
-     "que": "Pones una cara aterradora en un cono corto de 90 de alcance que le disminuye 2 niveles (-50%) la Velocidad al rival durante 10 s.",
-     "cuando": "Es un freno fuerte: utilízalo si el rival intenta escapar o si tú quieres alejarte."
+     "id": "scary-face"
     },
     {
-     "id": "string-shot",
-     "que": "Lanzas un chorro corto de seda que le disminuye 2 niveles (-50%) la Velocidad al rival durante 10 s. La seda queda 1 s en el suelo.",
-     "cuando": "Utilízalo para ralentizar al rival y dejar una zona pegajosa en el camino."
+     "id": "string-shot"
     },
     {
-     "id": "roar",
-     "que": "Ruges en un cono de 108° y un radio de 112 que empuja a todos 160 de distancia, sin hacer daño.",
-     "cuando": "Utilízalo para apartar a dos o tres rivales. Se puede saltar."
+     "id": "roar"
     },
     {
-     "id": "whirlwind",
-     "que": "Soplas un cono de 108° y un radio de 90 que empuja a todos 160 de distancia, sin hacer daño.",
-     "cuando": "Utilízalo para apartar a dos o tres rivales. Se puede saltar."
+     "id": "whirlwind"
     },
     {
-     "id": "haze",
-     "que": "Creas niebla en un punto que borra todas las subidas y bajadas de estadísticas de quien la pise, incluido tú.",
-     "cuando": "Utilízalo contra quien se ha subido mucho las estadísticas."
+     "id": "haze"
     },
     {
-     "id": "circle-throw",
-     "que": "Agarras al rival a corta distancia, lo arrojas y lo empujas 180 de distancia. Ignora barreras de protección y rompe contraataques.",
-     "cuando": "Utilízalo cuando el rival espera un golpe o se protege."
+     "id": "circle-throw"
     },
     {
-     "id": "growl",
-     "que": "Gruñes en un cono corto con 100 de alcance y le disminuyes al rival 1 nivel (-33%) de Ataque durante 10 s.",
-     "cuando": "Utilízalo antes de que el rival entre cuerpo a cuerpo: así golpea menos."
+     "id": "growl"
     },
     {
-     "id": "tail-whip",
-     "que": "Mueves la cola en un cono corto con 100 de alcance y le disminuyes al rival 1 nivel (-33%) de Defensa durante 10 s.",
-     "cuando": "Utilízalo antes de tu golpe fuerte para que entre más fácil."
+     "id": "tail-whip"
     },
     {
-     "id": "leer",
-     "que": "Lanzas una mirada en un cono con 110 de alcance y le disminuyes al rival 1 nivel (-33%) de Defensa durante 10 s.",
-     "cuando": "Utilízalo antes de tu golpe fuerte para que entre más fácil."
+     "id": "leer"
     },
     {
-     "id": "bind",
-     "que": "Envuelves al rival con una raíz de 4 s que le impide caminar, esquivar y cambiar de Pokémon, aunque sí puede atacar. Si lo usas varias veces seguidas, cada raíz dura 1 s menos (como mínimo 1 s).",
-     "cuando": "Utilízalo para que el rival no se escape del golpe que viene."
+     "id": "bind"
     },
     {
-     "id": "screech",
-     "que": "Chillas en un cono y le disminuyes al rival 2 niveles (-50%) de Defensa durante 10 s.",
-     "cuando": "Utilízalo justo antes de tu golpe fuerte: el rival recibe mucho más daño."
+     "id": "screech"
     },
     {
-     "id": "charm",
-     "que": "Lanzas un encanto en un cono corto que le disminuye al rival 2 niveles (-50%) de Ataque durante 10 s.",
-     "cuando": "Utilízalo cuando el rival cuerpo a cuerpo ya viene hacia ti: así golpea bastante menos."
+     "id": "charm"
     },
     {
-     "id": "sand-attack",
-     "que": "Lanzas un abanico de tierra en forma de cono que le disminuye 1 nivel la precisión al rival durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
-     "cuando": "Utilízalo para que falle el golpe fuerte que el rival está por lanzarte."
+     "id": "sand-attack"
     },
     {
-     "id": "supersonic",
-     "que": "Lanzas ondas de sonido lentas de 200 de alcance que confunden al primero que tocan.",
-     "cuando": "El rival lo puede esquivar caminando: lánzalo de cerca."
+     "id": "supersonic"
     },
     {
-     "id": "confuse-ray",
-     "que": "Lanzas un orbe rápido que confunde al primero que toca. Nadie es inmune.",
-     "cuando": "Utilízalo para confundir de forma fiable, de lejos y cuando quieras."
+     "id": "confuse-ray"
     },
     {
-     "id": "disable",
-     "que": "Lanzas un pulso rápido que anula durante 10 s el último movimiento que usó el rival. Si el rival todavía no usó nada, no hace nada.",
-     "cuando": "Utilízalo después de que el rival use su mejor golpe: así no lo puede repetir."
+     "id": "disable"
     },
     {
-     "id": "poison-gas",
-     "que": "Lanzas una nube lenta y ancha que envenena al primero que toca. Veneno y Acero inmunes.",
-     "cuando": "Hace daño poco a poco: apunta adonde va el rival."
+     "id": "poison-gas"
     },
     {
-     "id": "cotton-spore",
-     "que": "Lanzas una nube de algodón con 170 de alcance y un radio de 52: a quien entra le disminuye 2 niveles (-50%) de Velocidad durante 10 s. Planta inmune.",
-     "cuando": "Utilízalo para ralentizar al rival rápido o al que viene a buscarte."
+     "id": "cotton-spore"
     },
     {
-     "id": "mean-look",
-     "que": "Lanzas una mirada rápida de 220 de alcance que traba al primero que toca durante 8 s: no puede cambiar ni esquivar. Fantasma inmune.",
-     "cuando": "Utilízalo para que el rival no se te escape del combate ni de tu golpe fuerte."
+     "id": "mean-look"
     },
     {
-     "id": "spider-web",
-     "que": "Lanzas una telaraña con 190 de alcance que traba al primero que toca durante 8 s: no puede cambiar ni esquivar. Fantasma inmune.",
-     "cuando": "Utilízalo para que el rival no se te escape del combate ni de tu golpe fuerte."
+     "id": "spider-web"
     },
     {
-     "id": "sweet-kiss",
-     "que": "Lanzas un beso lento con 200 de alcance que confunde al primero que toca.",
-     "cuando": "Es lento: lánzalo de cerca para confundir al rival."
+     "id": "sweet-kiss"
     },
     {
-     "id": "glare",
-     "que": "Lanzas una mirada en un cono corto con 90 de alcance que paraliza a quien alcanza (Eléctrico inmune).",
-     "cuando": "Utilízalo antes de entrar o si el rival intenta escapar."
+     "id": "glare"
     },
     {
-     "id": "sing",
-     "que": "Cantas en un radio de 80 durante 2 s y duermes durante 5 s a quien esté dentro o entre. El rival dormido despierta con el primer golpe.",
-     "cuando": "Utilízalo para dormir al rival y abrir una ventana a tu golpe más fuerte."
+     "id": "sing"
     },
     {
-     "id": "lovely-kiss",
-     "que": "Lanzas una nube lenta de 280 de velocidad que duerme al primero que toca. Nadie es inmune.",
-     "cuando": "El rival puede esquivarla caminando: lánzala de cerca o cuando el rival está ocupado."
+     "id": "lovely-kiss"
     },
     {
-     "id": "smokescreen",
-     "que": "Lanzas una nube lenta de 280 de velocidad que le disminuye 1 nivel la precisión a quien toca durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
-     "cuando": "Utilízalo para que falle el golpe fuerte que el rival está por lanzarte."
+     "id": "smokescreen"
     },
     {
-     "id": "kinesis",
-     "que": "Creas un círculo en el suelo con 160 de alcance y un radio de 36. A los 0,45 s, al que está dentro le disminuye 1 nivel la precisión durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
-     "cuando": "Utilízalo para que falle el golpe fuerte que el rival está por lanzarte."
+     "id": "kinesis"
     },
     {
-     "id": "perish-song",
-     "que": "Cantas y, al terminar, se pone una cuenta de 60 s sobre ti. Al llegar a cero, se debilitan todos los Pokémon del campo. Si te debilitas o sales del campo, la cuenta se va.",
-     "cuando": "Utilízalo cuando vas perdiendo y no te queda otra opción."
+     "id": "perish-song"
     },
     {
-     "id": "yawn",
-     "que": "Lanzas una bocanada lenta de 250 de velocidad. Quien la toca se duerme a los 2 s, salvo que esquive o cambie de Pokémon.",
-     "cuando": "Lánzalo de cerca: obliga al rival a gastar la esquiva o a cambiar."
+     "id": "yawn"
     }
    ]
   },
@@ -1662,269 +1026,163 @@
    "frase": "Para no recibir daño o recuperarlo.",
    "movimientos": [
     {
-     "id": "protect",
-     "que": "Durante 0,5 s bloqueas todos los golpes. Si bloqueas un golpe, recuperas 1 s de espera. Los agarres atraviesan el bloqueo.",
-     "cuando": "Hay que acertar el momento: utilízalo contra el golpe grande que ves venir, no de forma preventiva."
+     "id": "protect"
     },
     {
-     "id": "counter",
-     "que": "Adoptas una postura de 0,6 s con armadura: el primer golpe físico que recibes te hace devolver el doble de ese daño en un cono. Si nadie te golpea, quedas expuesto.",
-     "cuando": "Utilízalo contra rivales cuerpo a cuerpo que ya están muy cerca. Un agarre rompe la postura."
+     "id": "counter"
     },
     {
-     "id": "mirror-coat",
-     "que": "Adoptas una postura de 0,6 s con armadura: el primer golpe especial que recibes te hace devolver el doble de ese daño en un cono largo. Si nadie te golpea, quedas expuesto.",
-     "cuando": "Utilízalo contra rayos y proyectiles especiales."
+     "id": "mirror-coat"
     },
     {
-     "id": "substitute",
-     "que": "Pagas el 10% de tu vida y dejas en tu lugar un señuelo idéntico que recibe los golpes durante 8 s. Al salir quedas invisible para el rival 4 s. La invisibilidad se corta si atacas o si te golpean, pero no si solo te mueves.",
-     "cuando": "Utilízalo para desaparecer: el rival golpea al muñeco mientras te reubicas o atacas por la espalda."
+     "id": "substitute"
     },
     {
-     "id": "reflect",
-     "que": "Creas una barrera fija en el suelo: dentro recibes la mitad del daño físico durante 8 s. Algunos golpes del rival pueden romperla.",
-     "cuando": "Utilízalo como base: pelea desde adentro de la barrera y sal solo para castigar al rival."
+     "id": "reflect"
     },
     {
-     "id": "light-screen",
-     "que": "Creas una barrera fija en el suelo: dentro recibes la mitad del daño especial durante 8 s. Algunos golpes del rival pueden romperla.",
-     "cuando": "Utilízalo como base: pelea desde adentro de la barrera y sal solo para castigar al rival."
+     "id": "light-screen"
     },
     {
-     "id": "roost",
-     "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s. Mientras reposas pierdes el tipo Volador (Tierra te pega y puedes caer al vacío si la arena lo tiene).",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "roost"
     },
     {
-     "id": "recover",
-     "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "recover"
     },
     {
-     "id": "leech-seed",
-     "que": "Lanzas una semilla que se prende al rival: te cura un 5% de su vida por segundo durante 4 s. Planta inmune.",
-     "cuando": "Primero siembra, después pelea: la cura llega sola."
+     "id": "leech-seed"
     },
     {
-     "id": "stealth-rock",
-     "que": "Siembras esquirlas en un radio de 110 durante 8 s. Quien cruza la zona pierde vida según su debilidad a Roca. Si permanece ahí, sigue perdiendo vida.",
-     "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
+     "id": "stealth-rock"
     },
     {
-     "id": "milk-drink",
-     "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "milk-drink"
     },
     {
-     "id": "soft-boiled",
-     "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "soft-boiled"
     },
     {
-     "id": "flash",
-     "que": "Revelas durante 8 s a los rivales ocultos, también al que se escondió tras un señuelo.",
-     "cuando": "Utilízalo cuando no los ves: un destello los muestra."
+     "id": "flash"
     },
     {
-     "id": "moonlight",
-     "que": "Te curas el 50% de tu vida (75% con sol, 25% con lluvia, arena o nieve) mientras te quedas expuesto.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto. Funciona mejor con sol."
+     "id": "moonlight"
     },
     {
-     "id": "morning-sun",
-     "que": "Te curas el 50% de tu vida (75% con sol, 25% con lluvia, arena o nieve) mientras te quedas expuesto.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto. Funciona mejor con sol."
+     "id": "morning-sun"
     },
     {
-     "id": "synthesis",
-     "que": "Te curas el 50% de tu vida (75% con sol, 25% con lluvia, arena o nieve) mientras te quedas expuesto.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto. Funciona mejor con sol."
+     "id": "synthesis"
     },
     {
-     "id": "pain-split",
-     "que": "Lanzas un lazo lento con 200 de alcance que te une al primero que toca y reparte la vida entre los dos.",
-     "cuando": "Utilízalo cuando tienes poca vida y el rival tiene mucha."
+     "id": "pain-split"
     },
     {
-     "id": "spikes",
-     "que": "Siembras púas en un radio de 80 con 200 de alcance durante 12 s. Quien cruza la zona pierde un 10% de su vida y se frena 1 s. Si permanece ahí, sigue perdiendo vida.",
-     "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
+     "id": "spikes"
     },
     {
-     "id": "sunny-day",
-     "que": "Haces salir el sol durante 60 s. Los movimientos de Fuego infligen un 50% más de daño y los de Agua un 50% menos.",
-     "cuando": "Utilízalo cuando tu equipo usa Fuego o lleva un movimiento de carga solar: los movimientos que curan según el clima curan un 75%; nada se congela; el movimiento de carga solar inflige un 50% más de daño."
+     "id": "sunny-day"
     },
     {
-     "id": "rain-dance",
-     "que": "Haces llover durante 60 s. Los movimientos de Agua infligen un 50% más de daño y los de Fuego un 50% menos.",
-     "cuando": "Utilízalo cuando tu equipo usa Agua o quieres que los relámpagos caigan al instante: el movimiento de carga solar inflige la mitad del daño; los movimientos que curan según el clima curan un 25%."
+     "id": "rain-dance"
     },
     {
-     "id": "sandstorm",
-     "que": "Levantas una tormenta de arena durante 60 s. Cada 2 s inflige 1 de daño por cada 100 de vida máxima (mínimo 1) a quien no sea Roca, Tierra o Acero, y lo empuja hacia el lado contrario al de quien la lanzó.",
-     "cuando": "Utilízalo cuando tu equipo es Roca, Tierra o Acero y el rival no: los Roca ganan un 50% más de Defensa Especial; los movimientos que curan según el clima curan un 25%."
+     "id": "sandstorm"
     },
     {
-     "id": "snowscape",
-     "que": "Haces nevar durante 60 s. Los Pokémon de Hielo ganan un 50% más de Defensa.",
-     "cuando": "Utilízalo cuando tu equipo es de Hielo o quieres congelar con seguridad: los movimientos de Hielo con probabilidad de congelar congelan siempre; los movimientos que curan según el clima curan un 25%."
+     "id": "snowscape"
     },
     {
-     "id": "electric-terrain",
-     "que": "Electrificas el campo durante 60 s. Los movimientos Eléctricos infligen un 30% más de daño si el atacante está en el suelo.",
-     "cuando": "Utilízalo cuando tu equipo usa movimientos Eléctricos o tiene una habilidad que se beneficia de él."
+     "id": "electric-terrain"
     },
     {
-     "id": "grassy-terrain",
-     "que": "Cubres el campo de hierba durante 60 s. Los movimientos de Planta infligen un 30% más de daño si el atacante está en el suelo; los movimientos sísmicos, la mitad. La hierba cura a quien está en el suelo.",
-     "cuando": "Utilízalo cuando tu equipo usa Planta o pelea en el suelo."
+     "id": "grassy-terrain"
     },
     {
-     "id": "psychic-terrain",
-     "que": "Creas un campo psíquico durante 60 s. Los movimientos Psíquicos infligen un 30% más de daño si el atacante está en el suelo. En el suelo, un golpe no te corta el movimiento.",
-     "cuando": "Utilízalo cuando tu equipo usa movimientos Psíquicos o quieres proteger tus cargas."
+     "id": "psychic-terrain"
     },
     {
-     "id": "trick-room",
-     "que": "Creas un Espacio Raro durante 30 s. Invierte la velocidad de movimiento: los lentos corren como rápidos y al revés.",
-     "cuando": "Utilízalo si tu equipo es lento o quieres frenar a los rápidos."
+     "id": "trick-room"
     },
     {
-     "id": "wonder-room",
-     "que": "Creas una Zona Extraña durante 30 s. Intercambia la Defensa y la Defensa Especial de todos.",
-     "cuando": "Utilízalo si el rival defiende bien contra tu clase de movimiento (físico o especial) y mal contra la otra."
+     "id": "wonder-room"
     },
     {
-     "id": "magic-room",
-     "que": "Creas una Zona Mágica durante 30 s. Los objetos equipados y las bayas no hacen efecto.",
-     "cuando": "Utilízalo contra rivales que dependen de su objeto o si el tuyo te perjudica."
+     "id": "magic-room"
     },
     {
-     "id": "gravity",
-     "que": "Aumentas la gravedad durante 30 s. Nadie puede esquivar ni saltar; quien vuela o levita cuenta como si estuviera en el suelo. Anula los movimientos que requieren despegarse del suelo.",
-     "cuando": "Utilízalo para anclar a los rivales voladores o impedir esquivas y saltos."
+     "id": "gravity"
     },
     {
-     "id": "defog",
-     "que": "Quitas el clima, el terreno y la sala que haya en el campo.",
-     "cuando": "Utilízalo cuando el clima, el terreno o la sala te juegan en contra y no te conviene lo que queda."
+     "id": "defog"
     },
     {
-     "id": "transform",
-     "que": "Te transformas en el rival que tienes enfrente: copias su forma, sus movimientos, sus estadísticas (menos la vida), sus tipos y su habilidad. Dura hasta que vuelves a la Poké Ball.",
-     "cuando": "Utilízalo al entrar contra un rival fuerte, si no tienes una habilidad que te transforme: le peleas con sus propias armas."
+     "id": "transform"
     },
     {
-     "id": "reflect-type",
-     "que": "Copias el tipo del rival que tienes enfrente. Solo cambian tus tipos. Dura hasta que vuelves a la Poké Ball.",
-     "cuando": "Utilízalo cuando el tipo del rival te gana."
+     "id": "reflect-type"
     },
     {
-     "id": "slack-off",
-     "que": "Te curas el 50% de tu vida mientras te quedas expuesto durante 0,9 s. Después te mueves a la mitad de velocidad durante 8 s.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "slack-off"
     },
     {
-     "id": "rest",
-     "que": "Te curas toda la vida y te quitas los otros estados, pero te quedas dormido 8 s. Despiertas con el primer golpe.",
-     "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto."
+     "id": "rest"
     },
     {
-     "id": "bide",
-     "que": "Eliges hacia dónde y aguantas 1,2 s sin que se corte. Después te lanzas en línea recta con 180 de alcance y devuelves el doble del daño que recibiste.",
-     "cuando": "Utilízalo cuando el rival te está golpeando y no te puedes ir."
+     "id": "bide"
     },
     {
-     "id": "mist",
-     "que": "Cubres el campo de niebla durante 60 s: a distancia, los Pokémon quedan ocultos y quien está en el suelo no recibe estados negativos y recibe la mitad de daño de movimientos de tipo Dragón.",
-     "cuando": "Utilízalo contra rivales que dan estados negativos o usan movimientos de tipo Dragón, o si quieres esconderte."
+     "id": "mist"
     },
     {
-     "id": "endure",
-     "que": "Durante 4 s, ningún golpe te puede debilitar: te deja con 1 de vida.",
-     "cuando": "Utilízalo cuando te queda poca vida y el rival te va a golpear."
+     "id": "endure"
     },
     {
-     "id": "wish",
-     "que": "Pides un deseo donde estás: te quedas quieto 0,45 s (si te golpean, se corta) y a los 2 s cae una estrella que cura al aliado más cercano dentro de un radio de 30 el 50% de tu vida máxima.",
-     "cuando": "Quédate en el círculo o vuelve por la estrella: dura 5 s en el suelo."
+     "id": "wish"
     },
     {
-     "id": "leaf-storm",
-     "que": "Tras un aviso largo de 0,62 s, lanzas un golpe fuerte de Planta de 780 de velocidad y 230 de alcance. Si conecta, te disminuye 2 niveles (-50%) el Ataque Especial durante 8 s.",
-     "cuando": "Utilízalo como golpe fuerte para abrir la pelea: el segundo uso hace mucho menos daño. Después, cambia de Pokémon o usa movimientos físicos."
+     "id": "leaf-storm"
     },
     {
-     "id": "draco-meteor",
-     "que": "Marcas con un círculo el punto que apuntas, con 230 de alcance y 46 de radio. A los 0,45 s cae un meteoro durante 0,55 s y se rompe sobre él, golpeando una sola vez a todos los que estén dentro. Si conecta, te disminuye 2 niveles (-50%) el Ataque Especial durante 8 s.",
-     "cuando": "Apunta a donde estará el rival: el círculo muestra dónde cae. Después, cambia de Pokémon o usa movimientos físicos."
+     "id": "draco-meteor"
     },
     {
-     "id": "aqua-tail",
-     "que": "Das un coletazo en abanico envuelto en agua que empuja al rival 60 de distancia.",
-     "cuando": "Utilízalo para apartar al rival que tienes muy cerca con un golpe de agua."
+     "id": "aqua-tail"
     },
     {
-     "id": "muddy-water",
-     "que": "Lanzas una ola ancha de barro que avanza con 143 de alcance y vas montado en ella. Cada golpe tiene un 30% de probabilidad de disminuirle 1 nivel la precisión al rival durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
-     "cuando": "Utilízalo para barrer a todos los que se crucen en la línea de la ola y cegarlos con barro."
+     "id": "muddy-water"
     },
     {
-     "id": "steel-beam",
-     "que": "Tras 0,55 s de carga lanzas un haz de acero de 260 de alcance. Al dispararlo pierdes la mitad de tu vida máxima. No puedes usarlo con la mitad de la vida o menos.",
-     "cuando": "Tu golpe a distancia más fuerte: utilízalo cuando tengas más de la mitad de la vida y puedas perder esa mitad."
+     "id": "steel-beam"
     },
     {
-     "id": "fissure",
-     "que": "Tras 0,45 s quieto abres una grieta de 180 de alcance que avanza lenta y debilita de un golpe al primer rival que toca. Justo antes de atacar te disminuye la precisión al máximo (4 niveles) durante 10 s: tus golpes, incluido este, fallan 3 de cada 4 (75%). No afecta a quien vuela.",
-     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+     "id": "fissure"
     },
     {
-     "id": "guillotine",
-     "que": "Tras 1 s de carga cierras una pinza de 28 de alcance que debilita de un golpe al rival que atrapa. Justo antes de atacar te disminuye la precisión al máximo (4 niveles) durante 10 s: tus golpes, incluido este, fallan 3 de cada 4 (75%).",
-     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+     "id": "guillotine"
     },
     {
-     "id": "horn-drill",
-     "que": "Te lanzas en una embestida de cuerno de 110 de alcance y debilitas de un golpe al rival que alcanzas. Justo antes de atacar te disminuye la precisión al máximo (4 niveles) durante 10 s: tus golpes, incluido este, fallan 3 de cada 4 (75%). No afecta a quien vuela.",
-     "cuando": "Apuesta arriesgada: acierta pocas veces, pero debilita de un golpe."
+     "id": "horn-drill"
     },
     {
-     "id": "sheer-cold",
-     "que": "Marcas un círculo de 50 de radio y 220 de alcance que dura 8 s: quien se queda dentro se ralentiza y, a los 3,6 s, se congela. Si sigue congelado 1,5 s después, se debilita. Los de tipo Hielo son inmunes.",
-     "cuando": "Utilízalo para castigar al rival que se queda quieto en el círculo."
+     "id": "sheer-cold"
     },
     {
-     "id": "destiny-bond",
-     "que": "Te pones una marca durante 10 s. Si un rival te debilita con un golpe mientras dura, ese rival también se debilita.",
-     "cuando": "Utilízalo cuando estés por caer, para llevarte al rival contigo."
+     "id": "destiny-bond"
     },
     {
-     "id": "memento",
-     "que": "Tras 0,5 s de carga te debilitas y todos los rivales del campo pierden 2 niveles (-50%) de Ataque y de Ataque Especial durante 10 s.",
-     "cuando": "Utilízalo como último recurso, con poca vida, para dejar débiles a los rivales."
+     "id": "memento"
     },
     {
-     "id": "healing-wish",
-     "que": "Te quedas quieto 0,5 s (si te golpean, se corta) y te debilitas, dejando una zona de 36 de radio que dura 30 s. El primer aliado que entre recupera toda su vida y se cura de los estados.",
-     "cuando": "Utilízalo cuando estés por caer, para curar al compañero que entre."
+     "id": "healing-wish"
     },
     {
-     "id": "final-gambit",
-     "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan, con un daño igual a la vida que te queda. Después quedas debilitado.",
-     "cuando": "Cuanta más vida tengas, más daño hace: úsalo con la vida alta."
+     "id": "final-gambit"
     },
     {
-     "id": "mind-reader",
-     "que": "Recuperas tu precisión y, durante 10 s, tus movimientos especiales no fallan por la precisión baja.",
-     "cuando": "Utilízalo antes de un movimiento especial fuerte que no quieres que falle."
+     "id": "mind-reader"
     },
     {
-     "id": "lock-on",
-     "que": "Recuperas tu precisión y, durante 10 s, tus movimientos físicos no fallan por la precisión baja.",
-     "cuando": "Utilízalo antes de un movimiento físico fuerte que no quieres que falle."
+     "id": "lock-on"
     }
    ]
   },
@@ -1935,114 +1193,70 @@
    "frase": "Se bailan quietos (si te pegan antes de que entre, no sube) y duran 8 s. En combate +2 = ×1,41, el tope (+6) = ×2. Se apilan con pocos usos.",
    "movimientos": [
     {
-     "id": "swords-dance",
-     "que": "Aumenta tu Ataque en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo antes de entrar, lejos del rival, para que tu próximo golpe duela más."
+     "id": "swords-dance"
     },
     {
-     "id": "bulk-up",
-     "que": "Aumenta tu Ataque y tu Defensa en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo si peleas de cerca y recibes golpes."
+     "id": "bulk-up"
     },
     {
-     "id": "calm-mind",
-     "que": "Aumenta tu Ataque Especial y tu Defensa Especial en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo si combates de lejos con movimientos especiales."
+     "id": "calm-mind"
     },
     {
-     "id": "harden",
-     "que": "Aumenta tu Defensa en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar de cerca y no te puedes ir."
+     "id": "harden"
     },
     {
-     "id": "withdraw",
-     "que": "Aumenta tu Defensa en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar de cerca y no te puedes ir."
+     "id": "withdraw"
     },
     {
-     "id": "defense-curl",
-     "que": "Aumenta tu Defensa en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar de cerca y no te puedes ir."
+     "id": "defense-curl"
     },
     {
-     "id": "growth",
-     "que": "Aumenta tu Ataque y tu Ataque Especial en 1 nivel (+50%), o en 2 niveles (+100%) con sol, durante 10 s.",
-     "cuando": "Utilízalo si combinas golpes físicos y especiales."
+     "id": "growth"
     },
     {
-     "id": "focus-energy",
-     "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 10 s. No sube estadísticas.",
-     "cuando": "Actívalo antes de tu golpe más fuerte para buscar críticos."
+     "id": "focus-energy"
     },
     {
-     "id": "belly-drum",
-     "que": "Subes tu Ataque al máximo durante 10 s a cambio de la mitad de tu vida. Falla si tienes la mitad de la vida o menos.",
-     "cuando": "Utilízalo con la vida llena y lejos del rival; después, ataca."
+     "id": "belly-drum"
     },
     {
-     "id": "rock-polish",
-     "que": "Aumenta tu Velocidad en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo para huir o perseguir: sube tu estadística de Velocidad."
+     "id": "rock-polish"
     },
     {
-     "id": "work-up",
-     "que": "Aumenta tu Ataque y tu Ataque Especial en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo si combinas golpes físicos y especiales."
+     "id": "work-up"
     },
     {
-     "id": "sharpen",
-     "que": "Aumenta tu Ataque en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo antes de entrar, lejos del rival, para que tu próximo golpe duela más."
+     "id": "sharpen"
     },
     {
-     "id": "meditate",
-     "que": "Aumenta tu Ataque en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo antes de entrar, lejos del rival, para que tu próximo golpe duela más."
+     "id": "meditate"
     },
     {
-     "id": "amnesia",
-     "que": "Aumenta tu Defensa Especial en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar con movimientos especiales y no te puedes ir."
+     "id": "amnesia"
     },
     {
-     "id": "acid-armor",
-     "que": "Aumenta tu Defensa en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar de cerca y no te puedes ir."
+     "id": "acid-armor"
     },
     {
-     "id": "barrier",
-     "que": "Aumenta tu Defensa en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo cuando el rival te va a atacar de cerca y no te puedes ir."
+     "id": "barrier"
     },
     {
-     "id": "dragon-dance",
-     "que": "Aumenta tu Ataque y tu Velocidad en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo antes de entrar: tus golpes físicos duelen más y te mueves más rápido."
+     "id": "dragon-dance"
     },
     {
-     "id": "nasty-plot",
-     "que": "Aumenta tu Ataque Especial en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo si combates de lejos con movimientos especiales."
+     "id": "nasty-plot"
     },
     {
-     "id": "quiver-dance",
-     "que": "Aumenta tu Ataque Especial, tu Defensa Especial y tu Velocidad en 1 nivel (+50%) durante 10 s.",
-     "cuando": "Utilízalo si combates de lejos con movimientos especiales."
+     "id": "quiver-dance"
     },
     {
-     "id": "shell-smash",
-     "que": "Aumenta tu Ataque, tu Ataque Especial y tu Velocidad en 2 niveles (+100%) durante 10 s y disminuye tu Defensa y tu Defensa Especial en 1 nivel (-33%) durante 8 s.",
-     "cuando": "Utilízalo antes de entrar, lejos del rival, para que tu próximo golpe duela más."
+     "id": "shell-smash"
     },
     {
-     "id": "charge",
-     "que": "Aumenta tu Defensa Especial en 1 nivel (+50%) durante 10 s. Tu próximo movimiento Eléctrico con daño hace el doble si lo usas antes de 4 s.",
-     "cuando": "Actívalo antes de tu movimiento Eléctrico más fuerte: la carga se gasta con el primer movimiento Eléctrico que conecte."
+     "id": "charge"
     },
     {
-     "id": "iron-defense",
-     "que": "Aumenta tu Defensa en 2 niveles (+100%) durante 10 s.",
-     "cuando": "Utilízalo antes de que te alcance un rival con movimientos físicos."
+     "id": "iron-defense"
     }
    ]
   }

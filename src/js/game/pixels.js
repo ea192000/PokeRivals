@@ -26,7 +26,7 @@ function t(t) {
       }
     }
   } catch (e) {
-    console.error(`No se pudo leer el frame del sprite`, e)
+    window.PR_CONSOLA.error(`noFrameSprite`, null, e)
   }
   return e.set(t, r), r
 }

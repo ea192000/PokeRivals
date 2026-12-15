@@ -6,67 +6,9 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      inicio: "INICIO",
-      titulo: "ENTRENAMIENTO",
-      subtitulo: function (n) { return "SIN PREMIOS · TODOS A NV " + n + ", EL DE TU POKÉMON MÁS ALTO"; },
-      equipoRival: "EQUIPO RIVAL",
-      nivel: function (n) { return "NV " + n; },
-      arena: "ARENA",
-      anterior: "Arena anterior",
-      siguiente: "Arena siguiente",
-      configurar: "CONFIGURAR",
-      empezar: "COMENZAR ENTRENAMIENTO",
-      ver: "VER COMBATE",
-      multi: "COMBATE MULTIJUGADOR",
-      multiOff: "Activa MULTIJUGADOR en AJUSTES para usar los combates multijugador.",
-      config: "ENTRENAMIENTO",
-      dano: "ACTIVAR DAÑO",
-      danoQue: "Con NO, nadie pierde vida, ni tú ni el rival: cada golpe muestra su daño, pero la vida no baja.",
-      ia: "IA DEL RIVAL",
-      iaQue: "Ninguna: se queda quieto. Moverse: recorre la arena y esquiva sin atacar. Atacar: combate como la CPU.",
-      ias: { ninguna: "NINGUNA", moverse: "MOVERSE", atacar: "ATACAR" },
-      oponentes: "OPONENTES",
-      oponentesQue: "Individual: un rival. Doble: los primeros van con Blue y el resto con Brock. Con un solo Pokémon sigue habiendo un rival.",
-      modos: { individual: "INDIVIDUAL", doble: "DOBLE" },
-      equipo: "EQUIPO",
-      equipoQue: "Individual: manejas a todo tu equipo. Doble: los primeros los manejas tú y el resto va con Misty, un aliado de la CPU. Con un solo Pokémon no hay aliado.",
-      si: "SÍ",
-      no: "NO",
-    },
-    en: {
-      inicio: "HOME",
-      titulo: "TRAINING",
-      subtitulo: function (n) { return "NO REWARDS · EVERYONE AT LV " + n + ", YOUR HIGHEST POKÉMON'S"; },
-      equipoRival: "RIVAL TEAM",
-      nivel: function (n) { return "LV " + n; },
-      arena: "ARENA",
-      anterior: "Previous arena",
-      siguiente: "Next arena",
-      configurar: "SET UP",
-      empezar: "START TRAINING",
-      ver: "WATCH BATTLE",
-      multi: "MULTIPLAYER BATTLE",
-      multiOff: "Turn on MULTIPLAYER in SETTINGS to play with two people.",
-      config: "TRAINING",
-      dano: "ENABLE DAMAGE",
-      danoQue: "With NO, nobody loses HP, neither you nor the rival: each hit shows its damage, but HP doesn't go down.",
-      ia: "RIVAL AI",
-      iaQue: "None: stands still. Move: roams the arena and dodges without attacking. Attack: fights like the CPU.",
-      ias: { ninguna: "NONE", moverse: "MOVE", atacar: "ATTACK" },
-      oponentes: "OPPONENTS",
-      oponentesQue: "Single: one rival. Double: the first ones go with Blue and the rest with Brock. With only one Pokémon it stays one rival.",
-      modos: { individual: "SINGLE", doble: "DOUBLE" },
-      equipo: "TEAM",
-      equipoQue: "Single: you control your whole team. Double: you control the first ones and the rest go with Misty, a CPU ally. With only one Pokémon there is no ally.",
-      si: "YES",
-      no: "NO",
-    },
-  };
   var MOVIMIENTOS_POR_POKEMON = 4;
 
-  function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
+  var textos = window.PR_IDIOMA.dicc("trainingScreen");
 
   function el(tag, clase) {
     var n = document.createElement(tag);
@@ -129,7 +71,7 @@
 
     this.nivel = api.nivel();
     this.tiraRival = null;
-    var cab = api.cabecera({ miga: [t.inicio, t.titulo], derecha: [api.volver(function () { api.alHub(); })] });
+    var cab = api.cabecera({ miga: ["HOME", t.titulo], derecha: [api.volver(function () { api.alHub(); })] });
     this.subtitulo = el("p", "sub-entrenamiento", t.subtitulo(this.nivel));
     var banda = el("div", "banda-entrenamiento",
       el("h2", "px24 txt-duro", t.titulo),

@@ -1,14 +1,13 @@
 import { yt as emitir } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
 import { u as indicadorPropio } from "/js/game/indicator-shapes.js";
-import { a as idioma } from "/js/game/language.js";
 import { rarely, tieneFulminante } from "/js/effects/instant-kill.js";
 
 // Mind Reader and Lock-On: the user focuses on its target. The blindness it has is removed and, for 10 seconds, its attacks of the
 // class (Mind Reader: special; Lock-On: physical) do not miss because of blindness. That includes the instant-kill ones,
 // which do not blind it either (effects/instant-kill.js). Switching out ends it.
 var SEGUNDOS = 10,
-  AVISO = idioma(`¡Apunta sin fallar!`, `Aims without missing!`);
+  AVISO = () => window.PR_IDIOMA.t(`banners.apuntaSinFallar`) || ``;
 
 class Mira {
   constructor(ctx, caster, color) {

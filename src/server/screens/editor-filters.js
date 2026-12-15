@@ -10,23 +10,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      tipo: "TIPO", orden: "ORDEN", categoria: "CATEGORÍA", todos: "TODOS",
-      ordenes: { numero: "NÚMERO", nivel: "NIVEL", tipo: "TIPO", nombre: "NOMBRE", poder: "PODER", clase: "CLASE", aviso: "AVISO", espera: "ESPERA", cargas: "CARGAS" },
-      sube: "De menor a mayor", baja: "De mayor a menor",
-      buscar: "BUSCAR", buscarAria: "Buscar un movimiento", nada: "Ningún movimiento con ese filtro.",
-      buscarAriaObj: "Buscar un objeto o consumible", nadaObj: "Ningún objeto con ese nombre.",
-    },
-    en: {
-      tipo: "TYPE", orden: "SORT", categoria: "CATEGORY", todos: "ALL",
-      ordenes: { numero: "NUMBER", nivel: "LEVEL", tipo: "TYPE", nombre: "NAME", poder: "POWER", clase: "CLASS", aviso: "WINDUP", espera: "COOLDOWN", cargas: "CHARGES" },
-      sube: "Ascending", baja: "Descending",
-      buscar: "SEARCH", buscarAria: "Search a move", nada: "No move matches that filter.",
-      buscarAriaObj: "Search an item or consumable", nadaObj: "No item matches that name.",
-    },
-  };
-  function txt() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }
+  var txt = window.PR_IDIOMA.dicc("editorFilters");
 
   var TIPOS = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground",
     "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];

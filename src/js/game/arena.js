@@ -144,9 +144,9 @@ var Re = class {
     let {
       escena: r
     } = this.p, i = e.actorVisibleDe(this.rivalId ?? `bot`), a = n.congelada ? 0 : n.dtSeconds;
-    if (w(`cámara y arena`, () => this.antesDeLosActores(t, i, n.dtTicks, a, e)), !n.congelada)
+    if (w(`camaraYArena`, () => this.antesDeLosActores(t, i, n.dtTicks, a, e)), !n.congelada)
       for (let e of r.actors) e.update(n.dtTicks);
-    return this.p.tramo?.(`actores`), r.fx.camX = this.camX, r.fx.update(n.dtSeconds), this.p.tramo?.(`fx`), w(`proyección y escenario`, () => this.despuesDeLosEfectos(e, t, n.dtSeconds, a)), this.p.input.endFrame(), w(`hojas`, () => r.roster.subirUnaHoja()), r.roster.flush(), i
+    return this.p.tramo?.(`actores`), r.fx.camX = this.camX, r.fx.update(n.dtSeconds), this.p.tramo?.(`fx`), w(`proyeccionYEscenario`, () => this.despuesDeLosEfectos(e, t, n.dtSeconds, a)), this.p.input.endFrame(), w(`hojas`, () => r.roster.subirUnaHoja()), r.roster.flush(), i
   }
   antesDeLosActores(e, t, n, r, combate) {
     let {
@@ -219,9 +219,9 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
   bot2: `bot2`
 }) {
   let o = e => i.pokemon[e],
-    s = e => m(e, o(e)?.nombreEs),
+    s = e => m(e),
     c = e => o(e)?.tipos ?? [`normal`],
-    prMN = e => e.data?.dex >= 7e3 ? document.documentElement.lang === `en` ? e.data.nombre : e.data.nombreEs : s(e.key),
+    prMN = e => e.data?.dex >= 7e3 ? s(e.data.clave) : s(e.key),
     // Mega / transform / Orb / MissingNo. slot: the actor's live types; otherwise the dex ones.
     prMT = e => e.data?.dex >= 7e3 || e.__transformado || e.__teraExtra || e.__tiposDePuesto ? e.tipos : c(e.key),
     // Type boosted by Tera Shard/Orb (null if there is no tera or Magic Room cancels it).
@@ -324,7 +324,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
   }
   let prMovs = act => act.moves.map(mv => ({
       id: mv.id,
-      nombre: p(mv.id, mv.nombreEs),
+      nombre: p(mv.id),
       tipo: mv.tipo,
       ...y ? d(mv, act.esperaDe(mv.id), act.cargasGuardadas(mv.id)?.n ?? act.cargasDe(mv.id)) : {
         cooldown: 0,
@@ -508,7 +508,7 @@ var Ke = class {
       } = this.deps, {
         x: s,
         z: c
-      } = r.mando.mover, l = a.elegido(t), u = e => m(e, o.pokemon[e]?.nombreEs), d = t.equipo.flatMap((e, n) => n === t.activo ? [] : [{
+      } = r.mando.mover, l = a.elegido(t), u = e => m(e), d = t.equipo.flatMap((e, n) => n === t.activo ? [] : [{
         nombre: u(e.key),
         elegido: n === l,
         ko: e.ko
@@ -1097,7 +1097,7 @@ var $ = 1 / 60,
         try {
           this.cuadro(e.deltaTime)
         } catch (e) {
-          this.fallosDeCuadro++ % lt === 0 && console.error(`Error en el cuadro de la arena`, e), this.input.endFrame()
+          this.fallosDeCuadro++ % lt === 0 && window.PR_CONSOLA.error(`errorCuadroArena`, null, e), this.input.endFrame()
         }
       }), t.ticker.add(() => this.prMarca()), t.ticker.add(e => this.telemetria.cuadro(e, this.combate)), t.ticker.stop(), this.exponerEnDev()
     }
@@ -1201,7 +1201,7 @@ var $ = 1 / 60,
       return c && window.__PR_MULTIJUGADOR?.esDispositivo?.(c[id]) ? c[id] : null
     }
     async ensayarYPrecargar(e, t, n, r) {
-      let i = await this.ensayos.ensayarEnFila(e, t, r).catch(e => (console.warn(`No se pudo ensayar los efectos`, e), {
+      let i = await this.ensayos.ensayarEnFila(e, t, r).catch(e => (window.PR_CONSOLA.warn(`noEnsayoEfectos`, null, e), {
           hojasPorEspecie: new Map,
           movimientos: 0,
           sinLanzar: [],
@@ -1296,7 +1296,7 @@ var $ = 1 / 60,
       })();
       let a = r.jugador(L),
         o = r.actorVisibleDe(`local`) ?? r.actoresDe(`local`)[0];
-      if (!o || !a) throw Error(`El jugador local no tiene Pokémon`);
+      if (!o || !a) throw Error(window.PR_CONSOLA.texto(`jugadorSinPokemon`));
       Ne(this.escena.actors);
       // After a replay ends the keys still do nothing (no switch strip, no aim)
       let s = window.__PR_REPRO_ACTIVA ? this.leerMando(a, o) : this.marcarLento(this.leerMando(a, o), a, o),
@@ -1459,7 +1459,7 @@ var $ = 1 / 60,
           g.ult[id] !== s && (g.ult[id] = s, (g.ints[id] ??= []).push([p.k, JSON.parse(s)]))
         }
       } catch (e) {
-        console.warn(`[REPETICION] no se pudo grabar el tick`, p.k, e), this.prGrab = null
+        window.PR_CONSOLA.warn(`repeticionNoGraboTick`, null, p.k, e), this.prGrab = null
       }
     }
     // End of the fight: the recording is left for the end screen (GUARDAR REPETICIÓN, replay-files.js)
@@ -1555,7 +1555,7 @@ var $ = 1 / 60,
       let red = this.red,
         c = red?.chk[k];
       if (!c || c.yo === void 0 || c.otro === void 0) return;
-      if (c.yo !== c.otro) red.desync++, console.warn(`[EN RED] desfase en el tick ${k}`, c.yo, c.otro);
+      if (c.yo !== c.otro) red.desync++, window.PR_CONSOLA.warn(`redDesfase`, [k], c.yo, c.otro);
       delete red.chk[k]
     }
     // NETWORK BATTLE with the tab/window in the background: the browser throttles requestAnimationFrame and the
@@ -1584,7 +1584,7 @@ var $ = 1 / 60,
           try {
             this.cuadro(dt)
           } catch (e) {
-            this.fallosDeCuadro++ % lt === 0 && console.error(`Error en el cuadro de la arena (segundo plano)`, e), this.input.endFrame()
+            this.fallosDeCuadro++ % lt === 0 && window.PR_CONSOLA.error(`errorCuadroArenaFondo`, null, e), this.input.endFrame()
           }
         };
       try {
@@ -1894,8 +1894,9 @@ var $ = 1 / 60,
     sujetosCamara(combate) {
       // NETWORK BATTLE with two humans on this PC: the camera frames both of them
       // (the spectator frames the first two: local and bot)
-      // A replay against the CPU too: it is watched like a spectator (user 13/12/2026)
-      let y2 = this.red?.yo2 ?? (this.red?.espectador || window.__PR_REPRO_ACTIVA ? `bot` : null);
+      // A replay against the CPU too: it is watched like a spectator (user 13/12/2026), and WATCH BATTLE of the
+      // training, where nobody plays (localEsBot)
+      let y2 = this.red?.yo2 ?? (this.red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot ? `bot` : null);
       if (y2 && combate) {
         let y1 = this.red?.yo ?? `local`,
           a = combate.actorVisibleDe(y1) ?? combate.actoresDe(y1)[0],

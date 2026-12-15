@@ -108,7 +108,7 @@ function z(t, n) {
   let r = document.createElement(`canvas`);
   r.width = t, r.height = t;
   let i = r.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para las texturas del ácido`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoAcido`));
   let a = i.createImageData(t, t);
   for (let e = 0; e < t; e++)
     for (let r = 0; r < t; r++) {

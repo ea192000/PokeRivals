@@ -4,7 +4,7 @@ import {
 
 function t(e) {
   let t = e.proyectiles ?? e.fx?.projectiles;
-  if (!t) throw Error("contexto sin registro de proyectiles (ni `proyectiles` ni `fx`)");
+  if (!t) throw Error(window.PR_CONSOLA.texto(`sinRegistroProyectiles`));
   return t
 }
 

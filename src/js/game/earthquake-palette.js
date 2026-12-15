@@ -793,7 +793,7 @@ var _t = {
 
 function vt(e) {
   let t = et[e] ?? et[0];
-  if (!t) throw Error(`El Jardín no tiene matas`);
+  if (!t) throw Error(window.PR_CONSOLA.texto(`jardinSinMatas`));
   let n = T(_t.ancho, _t.alto),
     r = m(31312 + e * 97),
     i = _t.alto - 1,
@@ -2865,7 +2865,7 @@ function ra(e) {
     i = -1;
   for (let a = 0; a < e.alto; a++)
     for (let o = 0; o < e.ancho; o++) b(e, o, a) < 0 || (t = Math.min(t, o), n = Math.min(n, a), r = Math.max(r, o), i = Math.max(i, a));
-  if (r < 0) throw Error(`La estatua no tiene cuadro: la hoja vino vacía`);
+  if (r < 0) throw Error(window.PR_CONSOLA.texto(`estatuaSinCuadro`));
   let a = T(r - t + 1, i - n + 1);
   for (let o = n; o <= i; o++)
     for (let i = t; i <= r; i++) {
@@ -3099,7 +3099,7 @@ function Ta(e, t) {
 }
 async function Ea(e, t) {
   let n = t.porCodigo;
-  if (!n) throw Error(`El decorado ${t.carpeta} no es por código`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`decoradoNoPorCodigo`, [t.carpeta]));
   let r = {},
     i = {},
     a = (e, t, n) => {
@@ -3145,7 +3145,7 @@ async function Ea(e, t) {
     }
     let n = t.muros.find(e => e.sprite === r),
       s = n ? e.obstaculos[n.obstaculo] : void 0;
-    if (!s) throw Error(`El sprite ${r} no tiene muro en ${e.id}`);
+    if (!s) throw Error(window.PR_CONSOLA.texto(`spriteSinMuro`, [r, e.id]));
     let c = v(s.forma),
       l = Yi(i) ? await Oa(i, Math.round(c.xMax - c.xMin)) : Ri(i, c.xMax - c.xMin, s.forma);
     a(r, J(o(r), () => l.lienzo), {
@@ -3174,7 +3174,7 @@ async function Da() {
 }
 async function Oa(e, t) {
   let n = Xi(e);
-  if (!n) throw Error(`Estatua desconocida: ${e}`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`estatuaDesconocida`, [e]));
   let r = Ji[n.especie];
   return ma(t, na(ka(await _.load(f(`${d}${r.hoja}`))), n.especie, n.mira), r[n.mira].ojo)
 }
@@ -3184,7 +3184,7 @@ function ka(e) {
   t.width = e.width, t.height = e.height;
   let n = t.getContext(`2d`),
     r = e.source.resource;
-  if (!n || !r) throw Error(`No se pudo leer la imagen para el dibujo por código`);
+  if (!n || !r) throw Error(window.PR_CONSOLA.texto(`noImagenDibujo`));
   n.drawImage(r, 0, 0);
   let i = T(e.width, e.height);
   return i.datos.set(n.getImageData(0, 0, e.width, e.height).data), i
@@ -3365,7 +3365,7 @@ async function Xa(e = a) {
     c = {};
   return t.forEach(([e], t) => {
     let n = s[t];
-    if (!n) throw Error(`No se pudo cargar la capa de arena '${e}'`);
+    if (!n) throw Error(window.PR_CONSOLA.texto(`noCapaArena`, [e]));
     c[e] = n
   }), c
 }

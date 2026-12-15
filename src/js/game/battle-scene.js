@@ -1719,7 +1719,7 @@ void main() {
       for (let e of this.effects.splice(0)) try {
         e.destroy()
       } catch (e) {
-        console.error(`Error al destruir un efecto`, e)
+        window.PR_CONSOLA.error(`errorDestruirEfecto`, null, e)
       }
       // Lens (wet screen) and heat haze are screen filters; without clear() they
       // survive into the next battle and look "stuck" until their life runs out.
@@ -1797,13 +1797,13 @@ void main() {
         try {
           r = n.update(e)
         } catch (e) {
-          console.error(`Efecto descartado por error`, e)
+          window.PR_CONSOLA.error(`efectoDescartado`, null, e)
         }
         if (r) {
           try {
             n.destroy()
           } catch (e) {
-            console.error(`Error al destruir un efecto`, e)
+            window.PR_CONSOLA.error(`errorDestruirEfecto`, null, e)
           }
           this.effects.splice(t, 1)
         }
@@ -7288,7 +7288,7 @@ function ol(e, t) {
     case `etapa`: {
       let r = t.a;
       r.reproject();
-      let i = F().statCambio(F().stats[t.stat], t.cambio < 0, Math.abs(t.cambio));
+      let i = (t.cambio < 0 ? F().statBaja : F().statSube)[Math.min(Math.abs(t.cambio) || 1, 3) - 1](F().stats[t.stat]);
       n.floatingText(w(r), i, t.cambio < 0 ? 12174032 : 10485680, r.depthScale * .85), t.cambio < 0 ? Fc(e, r, t.stat) : Or(e, r);
       return
     }
@@ -7436,20 +7436,20 @@ var fl = class {
             if (s.has(t.id)) return void(this.quietos.has(t.id) || n.updateSinAtacar(i, a, e));
             n.update(i, a, e);
             let o = n.apuntando;
-            o && o !== r && gt(`aura del bot`, () => e.fx.add(new hs(e, a, () => n.apuntando === o ? o.move : null))), r = o
+            o && o !== r && gt(`auraDelBot`, () => e.fx.add(new hs(e, a, () => n.apuntando === o ? o.move : null))), r = o
           }
         }
       },
       oyente: {
         alAvanzarJugador: (e, t) => gt(`entrenador`, () => this.entrenadores.get(e)?.update(t)),
-        tirar: (t, n) => gt(`tiro de la bola`, () => this.entrenadores.get(t)?.tirar(n, () => {}, () => {
+        tirar: (t, n) => gt(`tiroDeLaBola`, () => this.entrenadores.get(t)?.tirar(n, () => {}, () => {
           this.ultimaApertura.set(t, this.reglas.reloj), fc(e, this.reglas.actorDe(t))
         })),
         retirar: (e, t, n) => gt(`retiro`, () => this.entrenadores.get(e)?.retirar(() => t.pos, () => {
           n?.()
         }, t)),
-        alKo: t => gt(`KO`, () => this.festejarKo(e, t)),
-        alSalir: (t, n) => gt(`estados del que sale`, () => pl(e, n))
+        alKo: t => gt(`ko`, () => this.festejarKo(e, t)),
+        alSalir: (t, n) => gt(`estadosDelQueSale`, () => pl(e, n))
       },
       semilla: r,
       retenerSalida: i
@@ -7711,7 +7711,7 @@ function xl(e) {
       try {
         o(e)
       } catch (e) {
-        console.warn(`No se pudo adelantar la compilación de un shader`, e)
+        window.PR_CONSOLA.warn(`noShader`, null, e)
       }
     };
   return {

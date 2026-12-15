@@ -465,7 +465,7 @@ function Me(t, n = R, r = Oe) {
     a = document.createElement(`canvas`);
   a.width = t, a.height = i;
   let o = a.getContext(`2d`);
-  if (!o) throw Error(`Sin contexto 2D para la Pokébola`);
+  if (!o) throw Error(window.PR_CONSOLA.texto(`sinContextoPokebola`));
   let s = o.createImageData(t, i);
   for (let e = 0; e < i; e++) {
     let i = Math.min(t - 1, Math.floor((e + .5) / n));

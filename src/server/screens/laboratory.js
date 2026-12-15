@@ -8,129 +8,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      inicio: "INICIO",
-      titulo: "LABORATORIO",
-      intercambio: "INTERCAMBIO PRODIGIOSO",
-      intercambioNota: "Envía un Pokémon que tenga forma regional y recibe una forma que todavía no tienes. El que envías sale de tu colección y de tus equipos; lo que tenía equipado vuelve al inventario.",
-      crianza: "CENTRO DE CRIANZA",
-      crianzaNota: function (n) { return "Deja un Pokémon de una línea con bebé y su pareja (un Ditto u otro de la misma línea): después de " + n + " combates o de 24 horas eclosiona el huevo. Mientras tanto ninguno de los dos puede combatir."; },
-      elegi: "ELIGE UN POKÉMON",
-      elegiDitto: "ELIGE UNA PAREJA",
-      tuPokemon: "TU POKÉMON",
-      ditto: "PAREJA",
-      primeroElPadre: "PRIMERO ELIGE TU POKÉMON",
-      huevo: "HUEVO",
-      huevoDe: function (n) { return "HUEVO DE " + n; },
-      sinHuevo: "Elige los dos para dejar el huevo.",
-      combates: function (a, b) { return a + "/" + b + " COMBATES"; },
-      listo: "¡LISTO PARA ECLOSIONAR!",
-      faltan: function (n) { return n === 1 ? "Te falta 1 forma de esta especie." : "Te faltan " + n + " formas de esta especie: vuelve una al azar."; },
-      mandar: "REALIZAR INTERCAMBIO",
-      quitar: "QUITAR",
-      dejar: "DEJAR EN LA GUARDERÍA",
-      eclosionar: "ECLOSIONAR",
-      enGimnasio: "Te encuentras en medio de un gimnasio: termínalo para usar el laboratorio.",
-      nadieIntercambio: "Ningún Pokémon tuyo tiene una forma regional que te falte.",
-      nadiePadre: "Ningún Pokémon tuyo puede criar un bebé que te falte.",
-      nadieDitto: "No tienes un Ditto ni otro Pokémon de esta línea libre. Ditto sale en el SAFARI.",
-      elegirTitulo: "ELIGE A QUIÉN",
-      bebe: function (n) { return "BEBÉ: " + n; },
-      formas: function (n) { return n === 1 ? "1 FORMA" : n + " FORMAS"; },
-      confirmarMandar: function (n) { return "¿Intercambias a " + n + "?"; },
-      confirmarMandarNota: "Sale de tu colección y de tus equipos. No se deshace.",
-      confirmarDejar: function (a, b) { return "¿Dejas a " + a + " y a " + b + " en la guardería?"; },
-      confirmarDejarNota: "No se pueden sacar hasta que eclosione el huevo.",
-      cancelar: "CANCELAR",
-      regiones: { 1: "Alola", 2: "Galar", 3: "Hisui", 4: "Paldea", 5: "Paldea", 6: "Paldea" },
-      llego: function (n, region) { return "¡LLEGÓ " + n.toUpperCase() + (region ? " DESDE " + region.toUpperCase() : "") + "!"; },
-      nacio: function (n) { return "¡NACIÓ " + n.toUpperCase() + "!"; },
-      nuevoDex: "NUEVO EN LA POKÉDEX",
-      nivel: function (n) { return "NV " + n; },
-      seguir: "CONTINUAR",
-      error: "No se pudo: inténtalo de nuevo.",
-      ultimos: "Son tus únicos Pokémon: consigue otro para combatir mientras esperas el huevo.",
-      huerto: "HUERTO",
-      baya: "PLANTA",
-      huertoNota: function (n) { return "Planta una baya, hierba o semilla que tengas sin equipar: cada " + n + " combates o 24 horas da otra igual, gratis. Después de cosechar, toca CULTIVAR otra vez. No se gasta: tócala para sacarla."; },
-      elegiBaya: "ELIGE QUÉ PLANTAR",
-      cultivar: "CULTIVAR",
-      cosechar: "COSECHAR",
-      sinBaya: "Toca CULTIVAR para plantarla.",
-      plantada: "Toca CULTIVAR para comenzar otra cosecha.",
-      bayaLista: "¡LISTA PARA COSECHAR!",
-      nadieBaya: "No tienes bayas, hierbas ni semillas sin equipar. Se compran en la TIENDA.",
-      elegirBaya: "ELIGE QUÉ PLANTAR",
-      cosechaste: function (n) { return "Cosechaste una " + n + "."; },
-      sacaste: function (n) { return "La " + n + " volvió al inventario."; },
-      lleno: function (n) { return "Ya tienes el máximo de " + n + ": usa o equipa alguna primero."; },
-      confirmarSacar: function (n) { return "¿Sacas la " + n + " del huerto?"; },
-      confirmarSacarNota: "Vuelve al inventario y se pierde lo que lleva cultivado.",
-      sacar: "SACAR",
-    },
-    en: {
-      inicio: "HOME",
-      titulo: "LABORATORY",
-      intercambio: "WONDER TRADE",
-      intercambioNota: "Send a Pokémon that has a regional form and you get back a form you don't have yet. The one you send leaves your collection and your teams; its held items go back to your bag.",
-      crianza: "DAY CARE",
-      crianzaNota: function (n) { return "Leave a Pokémon from a line with a baby and its partner (a Ditto or another one from the same line): after " + n + " battles or 24 hours the egg hatches. Until then neither of them can battle."; },
-      elegi: "CHOOSE A POKÉMON",
-      elegiDitto: "CHOOSE A PARTNER",
-      tuPokemon: "YOUR POKÉMON",
-      ditto: "PARTNER",
-      primeroElPadre: "CHOOSE YOUR POKÉMON FIRST",
-      huevo: "EGG",
-      huevoDe: function (n) { return n + " EGG"; },
-      sinHuevo: "Choose both to leave the egg.",
-      combates: function (a, b) { return a + "/" + b + " BATTLES"; },
-      listo: "READY TO HATCH!",
-      faltan: function (n) { return n === 1 ? "You're missing 1 form of this species." : "You're missing " + n + " forms of this species: you get one at random."; },
-      mandar: "DO THE TRADE",
-      quitar: "REMOVE",
-      dejar: "LEAVE AT DAY CARE",
-      eclosionar: "HATCH",
-      enGimnasio: "You're in the middle of a gym: finish it to use the laboratory.",
-      nadieIntercambio: "None of your Pokémon has a regional form you're missing.",
-      nadiePadre: "None of your Pokémon can breed a baby you're missing.",
-      nadieDitto: "You don't have a free Ditto or another Pokémon from this line. Ditto shows up at the SAFARI.",
-      elegirTitulo: "CHOOSE WHO",
-      bebe: function (n) { return "BABY: " + n; },
-      formas: function (n) { return n === 1 ? "1 FORM" : n + " FORMS"; },
-      confirmarMandar: function (n) { return "Trade " + n + "?"; },
-      confirmarMandarNota: "It leaves your collection and your teams. This can't be undone.",
-      confirmarDejar: function (a, b) { return "Leave " + a + " and " + b + " at the day care?"; },
-      confirmarDejarNota: "They can't be taken out until the egg hatches.",
-      cancelar: "CANCEL",
-      regiones: { 1: "Alola", 2: "Galar", 3: "Hisui", 4: "Paldea", 5: "Paldea", 6: "Paldea" },
-      llego: function (n, region) { return n.toUpperCase() + " ARRIVED" + (region ? " FROM " + region.toUpperCase() : "") + "!"; },
-      nacio: function (n) { return n.toUpperCase() + " HATCHED!"; },
-      nuevoDex: "NEW IN THE POKÉDEX",
-      nivel: function (n) { return "LV " + n; },
-      seguir: "CONTINUE",
-      error: "It didn't work: try again.",
-      ultimos: "They're your only Pokémon: get another one to battle while you wait for the egg.",
-      huerto: "GARDEN",
-      baya: "PLANT",
-      huertoNota: function (n) { return "Plant an unequipped berry, herb or seed: every " + n + " battles or 24 hours it gives you another one, for free. After harvesting, tap GROW again. It isn't used up: tap it to take it out."; },
-      elegiBaya: "CHOOSE WHAT TO PLANT",
-      cultivar: "GROW",
-      cosechar: "HARVEST",
-      sinBaya: "Tap GROW to plant it.",
-      plantada: "Tap GROW to start another harvest.",
-      bayaLista: "READY TO HARVEST!",
-      nadieBaya: "You have no unequipped berries, herbs or seeds. Buy them at the SHOP.",
-      elegirBaya: "CHOOSE WHAT TO PLANT",
-      cosechaste: function (n) { return "You harvested a " + n + "."; },
-      sacaste: function (n) { return "The " + n + " went back to your items."; },
-      lleno: function (n) { return "You already have the max of " + n + ": use or equip one first."; },
-      confirmarSacar: function (n) { return "Take the " + n + " out of the garden?"; },
-      confirmarSacarNota: "It goes back to your items and the growth so far is lost.",
-      sacar: "TAKE OUT",
-    },
-  };
-  function t() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
+  var t = window.PR_IDIOMA.dicc("laboratory");
 
   function el(tag, clase, attrs) {
     var e = document.createElement(tag);
@@ -183,7 +61,7 @@
     this.linea = el("p", "linea-lab", { "aria-live": "polite" });
     this.el = el("div", "escenario historia-c historia-lab", null,
       fondoLab(),
-      api.cabecera({ miga: [x.inicio, x.titulo], derecha: [api.volver(function () { api.alHub(); })] }),
+      api.cabecera({ miga: ["HOME", x.titulo], derecha: [api.volver(function () { api.alHub(); })] }),
       this.cuerpo, this.linea);
     api.montar(this.el);
     var soltar = api.historia.alCambiar(function () { if (!self.animando) self.pintar(); });
@@ -485,12 +363,12 @@
     var self = this;
     var x = t();
     var n = this.nombre(m.dex);
-    this.confirmar(x.intercambio, x.confirmarMandar(n), x.confirmarMandarNota, document.documentElement.lang === "en" ? "TRADE" : "INTERCAMBIAR", function () {
+    this.confirmar(x.intercambio, x.confirmarMandar(n), x.confirmarMandarNota, x.botonMandar, function () {
       var yaEnDex = self.lab.pokedex();
       var r = self.lab.intercambiar(m.slot);
       if (r.error) return self.decir(x.error);
       self.mandar = null;
-      self.animar("/items/poke-ball.png", r.dex, r.nivel, x.llego, r.shiny, yaEnDex.indexOf(r.dex) === -1);
+      self.animar("/items/poke-ball.png", r.dex, r.nivel, function (n, region) { return region ? x.llegoDesde(n, region) : x.llego(n); }, r.shiny, yaEnDex.indexOf(r.dex) === -1);
     });
   };
 
@@ -498,7 +376,7 @@
     if (!padre || !ditto) return;
     var self = this;
     var x = t();
-    this.confirmar(x.crianza, x.confirmarDejar(this.nombre(padre.dex), this.nombre(ditto.dex)), x.confirmarDejarNota, document.documentElement.lang === "en" ? "LEAVE" : "DEJAR", function () {
+    this.confirmar(x.crianza, x.confirmarDejar(this.nombre(padre.dex), this.nombre(ditto.dex)), x.confirmarDejarNota, x.botonDejar, function () {
       var r = self.lab.dejar(padre.slot, ditto.slot);
       if (r.error) return self.decir(r.error === "ultimos" ? x.ultimos : x.error);
       self.padre = self.ditto = null;

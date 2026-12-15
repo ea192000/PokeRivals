@@ -9,29 +9,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      entrar: "ENTRAR", nuevo: "NUEVO", volver: "VOLVER", nombre: "NOMBRE",
-      si: "SÍ, BORRAR", no: "NO", seguro: "¿Estás seguro?",
-      sinNombre: "Escribe un nombre.", yaExiste: "Ese perfil ya existe.",
-      lleno: function (n) { return "Máximo " + n + " perfiles."; },
-      borrar: function (n) { return "BORRAR " + n.toUpperCase(); },
-      hardcore: "MODO HARDCORE",
-      hardcoreTip: "Si un Pokémon se debilita, se pierde para siempre. No se puede desactivar después.",
-      hardcoreMarca: "hardcore"
-    },
-    en: {
-      entrar: "SIGN IN", nuevo: "NEW", volver: "BACK", nombre: "NAME",
-      si: "YES, DELETE", no: "NO", seguro: "Are you sure?",
-      sinNombre: "Type a name.", yaExiste: "That profile already exists.",
-      lleno: function (n) { return "Up to " + n + " profiles."; },
-      borrar: function (n) { return "DELETE " + n.toUpperCase(); },
-      hardcore: "HARDCORE MODE",
-      hardcoreTip: "If a Pokémon faints, it's gone forever. Can't be turned off later.",
-      hardcoreMarca: "hardcore"
-    },
-  };
-  function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
+  var textos = window.PR_IDIOMA.dicc("profileMenu");
 
   // Menu state: survives the game repainting the screen (language change)
   var estado = { elegido: null, creando: false, borrando: null, hardcore: false };
@@ -51,7 +29,7 @@
 
   function etiquetaPerfil(nombre, t) {
     if (window.__PR_PERFILES && window.__PR_PERFILES.hardcore && window.__PR_PERFILES.hardcore(nombre)) {
-      return nombre + " (" + t.hardcoreMarca + ")";
+      return t.marcaHardcore ? nombre + " " + t.marcaHardcore : nombre;
     }
     return nombre;
   }

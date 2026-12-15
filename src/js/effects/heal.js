@@ -164,7 +164,7 @@ function y() {
     let t = document.createElement(`canvas`);
     t.width = 34, t.height = 14;
     let n = t.getContext(`2d`);
-    if (!n) throw Error(`Sin contexto 2D para generar la pluma`);
+    if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoPluma`));
     n.filter = `blur(0.7px)`;
     let r = n.createLinearGradient(0, 0, 34, 0);
     r.addColorStop(0, `rgba(230,230,230,0)`), r.addColorStop(.2, `rgba(235,235,235,0.9)`), r.addColorStop(1, `rgba(255,255,255,1)`), n.beginPath(), n.moveTo(2, 7), n.quadraticCurveTo(15.3, -2.1, 32, 14 * .4), n.quadraticCurveTo(17, 14 * 1.15, 2, 7), n.closePath(), n.fillStyle = r, n.fill(), n.filter = `blur(0.4px)`, n.strokeStyle = `rgba(255,255,255,0.9)`, n.lineWidth = 1, n.beginPath(), n.moveTo(3, 7), n.quadraticCurveTo(17, 5.88, 31, 5.88), n.stroke(), v = e.from(t), v.source.scaleMode = `linear`

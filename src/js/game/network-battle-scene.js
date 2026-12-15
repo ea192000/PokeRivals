@@ -111,7 +111,7 @@ function h(e, r, o) {
           })
         } catch {}
       }
-    })().catch(e => console.warn(`No se pudo calentar el catálogo en la sala`, e)).finally(() => {
+    })().catch(e => window.PR_CONSOLA.warn(`noCalentarCatalogo`, null, e)).finally(() => {
       a.some(e => !p.has(e)) && (m = null)
     })
   }
@@ -158,7 +158,7 @@ async function v(e) {
     rapido: !0,
     topeMs: n(),
     progreso: t => e.progreso?.(m + t * (1 - m))
-  }).catch(e => (console.warn(`No se pudo ensayar el catálogo`, e), _()))), e.progreso?.(1), {
+  }).catch(e => (window.PR_CONSOLA.warn(`noEnsayoCatalogo`, null, e), _()))), e.progreso?.(1), {
     hojasPorEspecie: y.hojasPorEspecie,
     equipo: y.movimientos,
     conocidos: x,

@@ -79,15 +79,9 @@
     return abrir.apply(window, arguments);
   };
 
-  // ESC en el menú principal: confirmar y cerrar el programa (el hub llama a esto con el
-  // modal y los botones del juego)
-  var SALIR = {
-    es: { titulo: "SALIR", texto: "¿Querés cerrar PokeRivals?", salir: "SALIR DEL JUEGO", ajuste: "Cierra PokeRivals." },
-    en: { titulo: "QUIT", texto: "Do you want to close PokeRivals?", salir: "QUIT GAME", ajuste: "Closes PokeRivals." },
-  };
-  function textos() {
-    return document.documentElement.lang === "en" ? SALIR.en : SALIR.es;
-  }
+  // ESC in the main menu: confirm and close the program (the hub calls this with the game's
+  // modal and buttons). Injected before the page loads its language: the texts are read when used
+  function textos() { return window.PR_IDIOMA.seccion("desktopExit"); }
   window.__PR_SALIR_JUEGO = function (juego) {
     var t = textos();
     var texto = document.createElement("p");

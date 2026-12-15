@@ -36,7 +36,7 @@ function m(e, n) {
   let r = document.createElement(`canvas`);
   r.width = e, r.height = e;
   let i = r.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para generar las texturas del lodo`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoLodo`));
   n(i, e);
   let a = t.from(r);
   return a.source.scaleMode = `linear`, a
@@ -96,7 +96,7 @@ function x(e, n, r) {
   let i = document.createElement(`canvas`);
   i.width = e, i.height = n;
   let a = i.getContext(`2d`);
-  if (!a) throw Error(`Sin contexto 2D para generar las texturas de veneno`);
+  if (!a) throw Error(window.PR_CONSOLA.texto(`sinContextoVeneno`));
   r(a, e, n);
   let o = t.from(i);
   return o.source.scaleMode = `linear`, o

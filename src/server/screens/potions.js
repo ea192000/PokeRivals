@@ -4,21 +4,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      curar: "CURAR",
-      nombres: { 99: "Poción", 100: "Superpoción", 101: "Hiperpoción" },
-      cura: function (c) { return c === 100 ? "TODO" : "+" + c + "%"; },
-      aria: function (n) { return "Curar a " + n; },
-    },
-    en: {
-      curar: "HEAL",
-      nombres: { 99: "Potion", 100: "Super Potion", 101: "Hyper Potion" },
-      cura: function (c) { return c === 100 ? "ALL" : "+" + c + "%"; },
-      aria: function (n) { return "Heal " + n; },
-    },
-  };
-  function txt() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }
+  var txt = window.PR_IDIOMA.dicc("potions");
 
   function el(tag, clase, attrs) {
     var e = document.createElement(tag);
@@ -54,7 +40,7 @@
     tengo.forEach(function (p) {
       var b = el("button", "btn pr-pocion", {
         type: "button", role: "option", "data-forma": "/ /", "data-foco": "pocion:" + o.slot + ":" + p.id,
-      }, icono(p.id), el("span", "nom", null, t.nombres[p.id] || "#" + p.id), el("b", "cura", null, t.cura(p.cura)),
+      }, icono(p.id), el("span", "nom", null, window.PR_IDIOMA.seccion("items")[p.id] || "#" + p.id), el("b", "cura", null, p.cura === 100 ? t.curaTodo : t.cura(p.cura)),
         el("small", "cuantas", null, "×" + p.cantidad));
       b.addEventListener("click", function (e) {
         e.stopPropagation();

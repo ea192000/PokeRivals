@@ -6,103 +6,15 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      pestana: "ENTRENAMIENTO",
-      nota: "Se compran y se usan en el momento en un Pokémon de tu colección: las mentas cambian la naturaleza; las vitaminas y el Mochi Reinicio, el esfuerzo; el Parche Habilidad desbloquea otra habilidad.",
-      // Gym card, «SHOP:» list (end-summary.js)
-      gimnasio: { vitaminas: function (n) { return n + " vitaminas"; }, mentas: function (n) { return n + " mentas"; }, parche: "Parche Habilidad" },
-      stats: { ps: "PS", ataque: "Ataque", defensa: "Defensa", ataqueEspecial: "Ataque Especial", defensaEspecial: "Defensa Especial", velocidad: "Velocidad" },
-      vitaminas: { ps: "Más PS", ataque: "Proteína", defensa: "Hierro", ataqueEspecial: "Calcio", defensaEspecial: "Zinc", velocidad: "Carburante" },
-      menta: function (nat) { return "Menta " + nat; },
-      mochi: "Mochi Reinicio",
-      queSeCompra: function (nom) { return (/^(Menta|Proteína)/.test(nom) ? "la " : "el ") + nom; },
-      queSeCompraMochi: "el Mochi Reinicio",
-      etiqueta: { menta: "MENTA", vitamina: "VITAMINA", mochi: "ENTRENAMIENTO" },
-      efecto: {
-        menta: function (nat, mas, menos) {
-          return mas
-            ? "Cambia la naturaleza de un Pokémon de tu colección a " + nat + ": " + mas + " +10 % y " + menos + " −10 %. Se usa al comprarla."
-            : "Cambia la naturaleza de un Pokémon de tu colección a " + nat + ": no sube ni baja ninguna estadística. Se usa al comprarla.";
-        },
-        vitamina: function (stat, p) {
-          return "Suma " + p + " Puntos de Esfuerzo de " + stat + " a un Pokémon de tu colección. Se usa al comprarla.";
-        },
-        mochi: "Deja en 0 todos los Puntos de Esfuerzo de un Pokémon de tu colección. Se usa al comprarlo.",
-      },
-      cuantos: function (n) { return n > 0 ? (n === 1 ? "1 Pokémon puede usarlo." : n + " Pokémon pueden usarlo.") : "Ninguno de tu colección puede usarlo."; },
-      cuantas: "Cuántas vitaminas",
-      ninguno: "Ninguno de tu colección puede usarlo.",
-      elegiA: "Elige a quién.",
-      quien: "¿A QUIÉN?",
-      aQuien: function (obj, pk, p) { return "¿Usas " + obj + " en " + pk + " por " + p + " de oro?"; },
-      cambio: {
-        menta: function (antes, despues) { return "Su naturaleza pasa de " + antes + " a " + despues + "."; },
-        vitamina: function (n, stat, a, b) { return "Suma " + n + " de esfuerzo en " + stat + " (" + a + " → " + b + ")."; },
-        mochi: function (t) { return "Pierde sus " + t + " Puntos de Esfuerzo."; },
-      },
-      exito: {
-        menta: function (pk, nat) { return "¡" + pk + " ahora tiene naturaleza " + nat + "!"; },
-        vitamina: function (pk, n, stat) { return "¡" + pk + " sumó " + n + " de esfuerzo en " + stat + "!"; },
-        mochi: function (pk) { return "¡" + pk + " volvió a 0 de esfuerzo!"; },
-      },
-      yaNo: function (pk) { return pk + " ya no puede usarlo: no se cobró nada."; },
-      esfuerzo: "ESFUERZO",
-    },
-    en: {
-      pestana: "TRAINING",
-      nota: "Bought and used on the spot on a Pokémon of your collection: mints change the nature; vitamins and the Fresh-Start Mochi, the effort; the Ability Patch unlocks another ability.",
-      gimnasio: { vitaminas: function (n) { return n + " vitamins"; }, mentas: function (n) { return n + " mints"; }, parche: "Ability Patch" },
-      stats: { ps: "HP", ataque: "Attack", defensa: "Defense", ataqueEspecial: "Sp. Atk", defensaEspecial: "Sp. Def", velocidad: "Speed" },
-      vitaminas: { ps: "HP Up", ataque: "Protein", defensa: "Iron", ataqueEspecial: "Calcium", defensaEspecial: "Zinc", velocidad: "Carbos" },
-      menta: function (nat) { return nat + " Mint"; },
-      mochi: "Fresh-Start Mochi",
-      queSeCompra: function (nom) { return "the " + nom; },
-      queSeCompraMochi: "the Fresh-Start Mochi",
-      etiqueta: { menta: "MINT", vitamina: "VITAMIN", mochi: "TRAINING" },
-      efecto: {
-        menta: function (nat, mas, menos) {
-          return mas
-            ? "Changes the nature of a Pokémon of your collection to " + nat + ": " + mas + " +10% and " + menos + " −10%. Used on purchase."
-            : "Changes the nature of a Pokémon of your collection to " + nat + ": no stat goes up or down. Used on purchase.";
-        },
-        vitamina: function (stat, p) {
-          return "Adds " + p + " " + stat + " Effort Points to a Pokémon of your collection. Used on purchase.";
-        },
-        mochi: "Sets all the Effort Points of a Pokémon of your collection to 0. Used on purchase.",
-      },
-      cuantos: function (n) { return n > 0 ? (n === 1 ? "1 Pokémon can use it." : n + " Pokémon can use it.") : "None of your collection can use it."; },
-      cuantas: "How many vitamins",
-      ninguno: "None of your collection can use it.",
-      elegiA: "Choose who.",
-      quien: "WHO?",
-      aQuien: function (obj, pk, p) { return "Use " + obj + " on " + pk + " for " + p + " gold?"; },
-      cambio: {
-        menta: function (antes, despues) { return "Its nature goes from " + antes + " to " + despues + "."; },
-        vitamina: function (n, stat, a, b) { return "Adds " + n + " " + stat + " effort (" + a + " → " + b + ")."; },
-        mochi: function (t) { return "It loses its " + t + " Effort Points."; },
-      },
-      exito: {
-        menta: function (pk, nat) { return pk + " now has a " + nat + " nature!"; },
-        vitamina: function (pk, n, stat) { return pk + " gained " + n + " " + stat + " effort!"; },
-        mochi: function (pk) { return pk + " is back to 0 effort!"; },
-      },
-      yaNo: function (pk) { return pk + " can no longer use it: nothing was charged."; },
-      esfuerzo: "EFFORT",
-    },
-  };
-  function lang() { return document.documentElement.lang === "en" ? "en" : "es"; }
-  function tx() { return TEXTOS[lang()]; }
+  // Texts: src/languages, section "shopTraining". The names of the vitamins, mints and Mochi are items (section
+  // "items", by their negative ids) and the stats, section "stats".
+  var tx = window.PR_IDIOMA.dicc("shopTraining");
+  function stat(k) { return (window.PR_IDIOMA.seccion("stats") || {})[k] || k; }
   function N() { return window.__PR_NATURALEZAS; }
   function it(id) { return N() ? N().itemTienda(id) : null; }
-  function natNombre(id) { return N().nombre(id, lang()); }
+  function natNombre(id) { return N().nombre(id); }
 
-  function nombre(i) {
-    var t = tx();
-    if (i.k === "menta") return t.menta(natNombre(i.naturaleza));
-    if (i.k === "vitamina") return t.vitaminas[i.stat];
-    return t.mochi;
-  }
+  function nombre(i) { return window.PR_IDIOMA.t("items." + i.id) || ""; }
   function abierto(estado, i) {
     var med = estado && estado.progreso ? estado.progreso.medallas : 0;
     return !!(med & (1 << (i.desde - 1)));
@@ -122,7 +34,7 @@
     if (i.k === "menta") return c.menta(natNombre(x.naturaleza), natNombre(i.naturaleza));
     if (i.k === "vitamina") {
       var a = (x.ev && x.ev[i.stat]) | 0, n = N().vitaminasUtiles(x.ev, i.stat, cant || 1).suma;
-      return c.vitamina(n, tx().stats[i.stat], a, a + n);
+      return c.vitamina(n, stat(i.stat), a, a + n);
     }
     return c.mochi(N().total(x.ev));
   }
@@ -144,8 +56,8 @@
     gimnasio: function (medalla) {
       var t = tx().gimnasio, D = N() ? N().TIENDA.desde : {}, r = [];
       if (D.vitamina === medalla) r.push(t.vitaminas(N().idsGrandes().length - 1));
-      if (window.__PR_PASIVAS && window.__PR_PASIVAS.DESDE_PARCHE === medalla) r.push(t.parche);
-      if (D.mochi === medalla) r.push(tx().mochi);
+      if (window.__PR_PASIVAS && window.__PR_PARCHE && window.__PR_PASIVAS.DESDE_PARCHE === medalla) r.push(window.PR_IDIOMA.t("items." + window.__PR_PARCHE.ID) || "");
+      if (D.mochi === medalla) r.push(nombre(it(N().idsGrandes().filter(function (id) { return it(id).k === "mochi"; })[0])));
       if (D.menta === medalla) r.push(t.mentas(N().idsMentas().length));
       return r;
     },
@@ -172,18 +84,15 @@
       c.style.setProperty("--tipo", i.color);
       return c;
     },
-    queSeCompra: function (id) {
-      var i = it(id);
-      return i.k === "mochi" ? tx().queSeCompraMochi : tx().queSeCompra(nombre(i));
-    },
+    queSeCompra: function (id) { return window.PR_IDIOMA.conArticulo("items." + id, "definido"); },
     etiqueta: function (id) { return tx().etiqueta[it(id).k]; },
     efecto: function (id) {
       var i = it(id), t = tx();
       if (i.k === "menta") {
         var d = N().datos[i.naturaleza];
-        return t.efecto.menta(natNombre(i.naturaleza), d.mas ? t.stats[d.mas] : null, d.menos ? t.stats[d.menos] : null);
+        return d.mas ? t.efecto.menta(natNombre(i.naturaleza), stat(d.mas), stat(d.menos)) : t.efecto.mentaNeutra(natNombre(i.naturaleza));
       }
-      if (i.k === "vitamina") return t.efecto.vitamina(t.stats[i.stat], N().TIENDA.puntos);
+      if (i.k === "vitamina") return t.efecto.vitamina(stat(i.stat), N().TIENDA.puntos);
       return t.efecto.mochi;
     },
     cuantos: function (m, id) { return tx().cuantos(candidatos(m, it(id)).length); },
@@ -250,7 +159,7 @@
       var i = it(id), e = tx().exito, p = pendiente && pendiente.id === id && pendiente.slot === x.slot ? pendiente : null;
       pendiente = null;
       if (i.k === "menta") return e.menta(x.nombre, natNombre(i.naturaleza));
-      if (i.k === "vitamina") return e.vitamina(x.nombre, p ? p.n : N().TIENDA.puntos, tx().stats[i.stat]);
+      if (i.k === "vitamina") return e.vitamina(x.nombre, p ? p.n : N().TIENDA.puntos, stat(i.stat));
       return e.mochi(x.nombre);
     },
     fallo: function (x, r, generico) {

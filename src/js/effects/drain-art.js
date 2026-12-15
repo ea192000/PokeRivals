@@ -279,7 +279,7 @@ function S(e, n) {
   let r = document.createElement(`canvas`);
   r.width = e, r.height = e;
   let i = r.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para generar las texturas del drenaje`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoDrenaje`));
   n(i, e);
   let a = t.from(r);
   return a.source.scaleMode = `linear`, a

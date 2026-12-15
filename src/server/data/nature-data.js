@@ -7,29 +7,29 @@
   var STATS = ["ps", "ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"];
   var TOPE_STAT = 63;
   var TOPE_TOTAL = 127;
-  // Official names. Ids are the English names in lowercase.
+  // Ids are the official English names in lowercase. Names: src/languages, section "natures".
   var DATOS = {
-    lonely: { es: "Huraña", en: "Lonely", mas: "ataque", menos: "defensa" },
-    adamant: { es: "Firme", en: "Adamant", mas: "ataque", menos: "ataqueEspecial" },
-    naughty: { es: "Pícara", en: "Naughty", mas: "ataque", menos: "defensaEspecial" },
-    brave: { es: "Audaz", en: "Brave", mas: "ataque", menos: "velocidad" },
-    bold: { es: "Osada", en: "Bold", mas: "defensa", menos: "ataque" },
-    impish: { es: "Agitada", en: "Impish", mas: "defensa", menos: "ataqueEspecial" },
-    lax: { es: "Floja", en: "Lax", mas: "defensa", menos: "defensaEspecial" },
-    relaxed: { es: "Plácida", en: "Relaxed", mas: "defensa", menos: "velocidad" },
-    modest: { es: "Modesta", en: "Modest", mas: "ataqueEspecial", menos: "ataque" },
-    mild: { es: "Afable", en: "Mild", mas: "ataqueEspecial", menos: "defensa" },
-    rash: { es: "Alocada", en: "Rash", mas: "ataqueEspecial", menos: "defensaEspecial" },
-    quiet: { es: "Mansa", en: "Quiet", mas: "ataqueEspecial", menos: "velocidad" },
-    calm: { es: "Serena", en: "Calm", mas: "defensaEspecial", menos: "ataque" },
-    gentle: { es: "Amable", en: "Gentle", mas: "defensaEspecial", menos: "defensa" },
-    careful: { es: "Cauta", en: "Careful", mas: "defensaEspecial", menos: "ataqueEspecial" },
-    sassy: { es: "Grosera", en: "Sassy", mas: "defensaEspecial", menos: "velocidad" },
-    timid: { es: "Miedosa", en: "Timid", mas: "velocidad", menos: "ataque" },
-    hasty: { es: "Activa", en: "Hasty", mas: "velocidad", menos: "defensa" },
-    jolly: { es: "Alegre", en: "Jolly", mas: "velocidad", menos: "ataqueEspecial" },
-    naive: { es: "Ingenua", en: "Naive", mas: "velocidad", menos: "defensaEspecial" },
-    neutral: { es: "Neutra", en: "Neutral", mas: null, menos: null },
+    lonely: { mas: "ataque", menos: "defensa" },
+    adamant: { mas: "ataque", menos: "ataqueEspecial" },
+    naughty: { mas: "ataque", menos: "defensaEspecial" },
+    brave: { mas: "ataque", menos: "velocidad" },
+    bold: { mas: "defensa", menos: "ataque" },
+    impish: { mas: "defensa", menos: "ataqueEspecial" },
+    lax: { mas: "defensa", menos: "defensaEspecial" },
+    relaxed: { mas: "defensa", menos: "velocidad" },
+    modest: { mas: "ataqueEspecial", menos: "ataque" },
+    mild: { mas: "ataqueEspecial", menos: "defensa" },
+    rash: { mas: "ataqueEspecial", menos: "defensaEspecial" },
+    quiet: { mas: "ataqueEspecial", menos: "velocidad" },
+    calm: { mas: "defensaEspecial", menos: "ataque" },
+    gentle: { mas: "defensaEspecial", menos: "defensa" },
+    careful: { mas: "defensaEspecial", menos: "ataqueEspecial" },
+    sassy: { mas: "defensaEspecial", menos: "velocidad" },
+    timid: { mas: "velocidad", menos: "ataque" },
+    hasty: { mas: "velocidad", menos: "defensa" },
+    jolly: { mas: "velocidad", menos: "ataqueEspecial" },
+    naive: { mas: "velocidad", menos: "defensaEspecial" },
+    neutral: { mas: null, menos: null },
   };
   var IDS = Object.keys(DATOS);
 
@@ -126,7 +126,7 @@
   function aplicarACombatiente(actor, m) {
     if (!actor || !m || typeof m !== "object") return;
     var ok = evValido(m.ev) && valida(m.naturaleza);
-    if (!ok) console.error("[EV] Pokémon sin EV o naturaleza válidos:", m.key, m.ev, m.naturaleza);
+    if (!ok) window.PR_CONSOLA.error("sinEsfuerzoNaturaleza", null, m.key, m.ev, m.naturaleza);
     var ev = ok ? copiaEv(m.ev) : vacio();
     var nat = ok ? m.naturaleza : "neutral";
     actor.__ev = ev;
@@ -227,6 +227,6 @@
     evAzar: evAzar, evMaximo: evMaximo, fijo: fijo, multiplicadores: multiplicadores,
     puntaje: puntaje, participo: participo, statGanada: statGanada,
     aplicarACombatiente: aplicarACombatiente,
-    nombre: function (id, lang) { var d = DATOS[id]; return d ? d[lang === "en" ? "en" : "es"] : ""; },
+    nombre: function (id) { return valida(id) ? (window.PR_IDIOMA.seccion("natures") || {})[id] || "" : ""; },
   };
 })();

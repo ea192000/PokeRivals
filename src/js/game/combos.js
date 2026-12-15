@@ -87,7 +87,6 @@ function a(e, n) {
 }
 var o = {
     erika: {
-      nombre: `Somnífero → Rayo Solar`,
       pasos: [{
         movimiento: `sleep-powder`,
         precondicion: []
@@ -101,7 +100,6 @@ var o = {
       }]
     },
     koga: {
-      nombre: `Tóxico → Protección → kitear`,
       pasos: [{
         movimiento: `toxic`,
         precondicion: []
@@ -117,7 +115,6 @@ var o = {
       }]
     },
     sabrina: {
-      nombre: `Reflejo → Psíquico → Bola Sombra`,
       pasos: [{
         movimiento: `reflect`,
         precondicion: [{
@@ -135,7 +132,6 @@ var o = {
       }]
     },
     blaine: {
-      nombre: `Nitrocarga → Llamarada`,
       pasos: [{
         movimiento: `flame-charge`,
         precondicion: []

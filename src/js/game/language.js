@@ -1,54 +1,20 @@
-var e = [`es`, `en`],
-  t = `poketournament.idioma`,
-  n = e => e === `es` || e === `en`;
-
-function r(e) {
-  for (let t of e) {
-    let e = t.toLowerCase().split(`-`)[0];
-    if (e === `es`) return `es`;
-    if (e === `en`) return `en`
-  }
-  return `en`
-}
-
-function i() {
-  try {
-    return typeof window > `u` ? void 0 : window.localStorage
-  } catch {
-    return
-  }
-}
-
-function a() {
-  try {
-    let e = i()?.getItem(t);
-    return n(e) ? e : null
-  } catch {
-    return null
-  }
-}
+// The player's language. server/logic/language-files.js loads it (src/languages) before the game;
+// this module keeps the game's interface: list, current code, change and subscribers.
+var P = window.PR_IDIOMA,
+  e = P.lista(),
+  t = `poketournament.idioma`;
 
 function o(e) {
   try {
-    i()?.setItem(t, e)
+    window.localStorage.setItem(t, e)
   } catch {}
 }
-
-function s() {
-  return a() || (typeof window > `u` || typeof navigator > `u` ? `es` : r(navigator.languages?.length ? navigator.languages : [navigator.language ?? ``]))
-}
-var c = s(),
-  l = new Set;
-
-function u(e) {
-  typeof document < `u` && (document.documentElement.lang = e)
-}
-u(c);
-var d = () => c;
+var l = new Set;
+var d = () => P.codigo();
 
 function f(e) {
-  if (e !== c) {
-    c = e, o(e), u(e);
+  if (e !== P.codigo()) {
+    P.cambiar(e), o(e);
     for (let t of [...l]) t(e)
   }
 }
@@ -59,9 +25,6 @@ function p(e) {
   }
 }
 
-function m(e, t) {
-  return () => c === `en` ? t : e
-}
 export {
-  m as a, d as i, p as n, f as r, e as t
+  d as i, p as n, f as r, e as t
 };

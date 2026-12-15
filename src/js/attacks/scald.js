@@ -278,7 +278,7 @@ function z() {
   let t = document.createElement(`canvas`);
   t.width = L, t.height = L;
   let n = t.getContext(`2d`);
-  if (!n) throw Error(`Sin contexto 2D para generar la textura de vapor`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoVapor`));
   return V(n, L), R = e.from(t), R.source.scaleMode = `linear`, R
 }
 var B = [

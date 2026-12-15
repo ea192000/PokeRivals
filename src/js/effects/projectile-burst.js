@@ -79,7 +79,7 @@ var L = class extends D {
     constructor(e, t, n, r) {
       super(e, t, n);
       let i = M[n.id];
-      if (!i) throw Error(`${n.id} no es una ráfaga de proyectiles`);
+      if (!i) throw Error(window.PR_CONSOLA.texto(`noEsRafaga`, [n.id]));
       this.perfil = i, this.velocidad = n.velocidad ?? N.velocidad, this.alcance = n.alcance ?? N.alcance, this.radio = n.radio ?? N.radio, this.golpes = (sorteo => window.__PR_PASIVAS_COMBATE?.alMaximo?.(t, 5, sorteo) ?? sorteo)(P(o(e).siguiente())), this.dir = m(t.pos, r, a(t.direction)), this.lastAim = r, this.proyectiles = Array.from({
         length: this.golpes
       }, (e, r) => ({

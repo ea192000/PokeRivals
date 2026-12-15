@@ -20,11 +20,10 @@ var o = e({
     parsePokemonDetail: () => k,
     resolveAnimName: () => j,
     validarFichas: () => h
-  }),
-  s = `Correr tools/juego/exportar_sprites_web.py gen1`;
+  });
 async function c() {
   let e = await fetch(a(`${i}manifest.json`));
-  if (!e.ok) throw Error(`No se pudo cargar el manifest de sprites (${e.status})`);
+  if (!e.ok) throw Error(window.PR_CONSOLA.texto(`noManifest`, [e.status]));
   return m(await e.json())
 }
 var l = [`fisico`, `especial`, `estado`],
@@ -35,38 +34,42 @@ var l = [`fisico`, `especial`, `estado`],
 
 function m(e) {
   let t = e;
-  if (!p(t) || !p(t.pokemon)) throw Error(`manifest.json sin la clave 'pokemon'`);
-  if (!p(t.efectividad) || !p(t.movimientos)) throw Error(`manifest.json sin 'efectividad' o 'movimientos'. ${s}`);
+  if (!p(t) || !p(t.pokemon)) throw Error(window.PR_CONSOLA.texto(`manifestSinPokemon`));
+  if (!p(t.efectividad) || !p(t.movimientos)) throw Error(window.PR_CONSOLA.texto(`manifestSinEfectividad`));
   h(t.movimientos);
   for (let [e, n] of Object.entries(t.efectividad))
-    if (!p(n) || !Object.values(n).every(d)) throw Error(`manifest.json: efectividad de '${e}' inválida`);
-  return g(t.pokemon, t.movimientos), t
+    if (!p(n) || !Object.values(n).every(d)) throw Error(window.PR_CONSOLA.texto(`manifestEfectividad`, [e]));
+  g(t.pokemon, t.movimientos);
+  // Each entry knows its key: names come from the language files by key (PR_IDIOMA.nombre)
+  for (let [e, n] of Object.entries(t.pokemon)) n.clave = e;
+  for (let [e, n] of Object.entries(t.movimientos)) n.clave = e;
+  return t
 }
 
 function h(e) {
   for (let [t, n] of Object.entries(e)) {
-    if (!p(n) || typeof n.tipo != `string` || !l.includes(n.clase) || !d(n.poder)) throw Error(`manifest.json: ficha del movimiento '${t}' inválida (tipo, clase o poder)`);
-    if (n.sinAprendiz !== void 0 && typeof n.sinAprendiz != `boolean`) throw Error(`manifest.json: '${t}' sinAprendiz inválido`)
+    if (!p(n) || typeof n.tipo != `string` || !l.includes(n.clase) || !d(n.poder)) throw Error(window.PR_CONSOLA.texto(`manifestFicha`, [t]));
+    if (n.sinAprendiz !== void 0 && typeof n.sinAprendiz != `boolean`) throw Error(window.PR_CONSOLA.texto(`manifestSinAprendiz`, [t]))
   }
 }
 
 function g(e, t) {
   let r = new Set,
     // Movimientos reservados: hay código/ficha, pero todavía no hay especie que los aprenda.
-    // MissingNo. NUNCA los lista (no es “todo el catálogo”).
+    // MissingNo. NEVER lists them (it is not “the whole catalog”).
     i = new Set(Object.entries(t || {}).filter(([, e]) => e?.sinAprendiz === !0).map(([e]) => e));
   for (let [a, o] of Object.entries(e)) {
-    if (!_.test(a)) throw Error(`manifest.json: clave inválida '${a}'`);
-    if (!o || !Number.isInteger(o.dex) || typeof o.nombre != `string`) throw Error(`manifest.json: '${a}' sin dex o nombre`);
-    if (o.dex < 1 || o.dex > 9999 || r.has(o.dex)) throw Error(`manifest.json: '${a}' con dex ${o.dex} fuera del juego o repetido`);
-    if (r.add(o.dex), !p(o.stats) || !u.every(e => d(o.stats[e])) || !f(o.tipos)) throw Error(`manifest.json: '${a}' sin stats o tipos válidos`);
-    if (!n(o.arquetipo)) throw Error(`manifest.json: '${a}' sin arquetipo válido. ${s}`);
-    if (o.alturaM !== void 0 && !d(o.alturaM)) throw Error(`manifest.json: '${a}' con alturaM inválida`);
-    if (o.movimientosArena !== void 0 && !f(o.movimientosArena)) throw Error(`manifest.json: '${a}' con movimientosArena inválido`);
-    if (o.movimientosBasicos !== void 0 && !f(o.movimientosBasicos)) throw Error(`manifest.json: '${a}' con movimientosBasicos inválido`);
+    if (!_.test(a)) throw Error(window.PR_CONSOLA.texto(`manifestClave`, [a]));
+    if (!o || !Number.isInteger(o.dex) || typeof o.nombre != `string`) throw Error(window.PR_CONSOLA.texto(`manifestSinDex`, [a]));
+    if (o.dex < 1 || o.dex > 9999 || r.has(o.dex)) throw Error(window.PR_CONSOLA.texto(`manifestDex`, [a, o.dex]));
+    if (r.add(o.dex), !p(o.stats) || !u.every(e => d(o.stats[e])) || !f(o.tipos)) throw Error(window.PR_CONSOLA.texto(`manifestStats`, [a]));
+    if (!n(o.arquetipo)) throw Error(window.PR_CONSOLA.texto(`manifestArquetipo`, [a]));
+    if (o.alturaM !== void 0 && !d(o.alturaM)) throw Error(window.PR_CONSOLA.texto(`manifestAltura`, [a]));
+    if (o.movimientosArena !== void 0 && !f(o.movimientosArena)) throw Error(window.PR_CONSOLA.texto(`manifestMovArena`, [a]));
+    if (o.movimientosBasicos !== void 0 && !f(o.movimientosBasicos)) throw Error(window.PR_CONSOLA.texto(`manifestMovBasicos`, [a]));
     if (a === `missingno` && o.movimientosArena) {
       let e = o.movimientosArena.filter(e => i.has(e));
-      if (e.length) throw Error(`manifest.json: MissingNo. no puede listar sinAprendiz (${e.join(`, `)}). Son reservas hasta que exista quien los aprenda.`)
+      if (e.length) throw Error(window.PR_CONSOLA.texto(`manifestMissingNo`, [window.PR_IDIOMA.unir(e)]))
     }
   }
 }
@@ -83,12 +86,12 @@ function S(e) {
 var C = (e, t = !1) => t ? S(e.archivo) : e.archivo;
 
 function w(e) {
-  if (!_.test(e)) throw Error(`Clave de Pokémon inválida: '${e}'`);
+  if (!_.test(e)) throw Error(window.PR_CONSOLA.texto(`clavePokemon`, [e]));
   return a(`${i}pokemon/${e}.json`)
 }
 async function T(e) {
   let t = await fetch(w(e));
-  if (!t.ok) throw Error(`No se pudo cargar pokemon/${e}.json (${t.status}). ${s}`);
+  if (!t.ok) throw Error(window.PR_CONSOLA.texto(`noPokemonJson`, [e, t.status]));
   return k(await t.json(), e)
 }
 var E = (e, t) => Number.isInteger(e) && e > 0 && e <= t;
@@ -104,17 +107,17 @@ function O(e) {
 function k(e, t) {
   let n = e,
     r = `pokemon/${t}.json`;
-  if (!p(n) || !p(n.animaciones) || !p(n.alias)) throw Error(`${r}: sin animaciones o alias`);
-  if (!d(n.pies) || !d(n.sombra) || !f(n.creditos)) throw Error(`${r}: sin pies, sombra o créditos`);
-  if (!O(n.altoPx)) throw Error(`${r}: altoPx inválido`);
-  if (!O(n.anchoPx)) throw Error(`${r}: anchoPx inválido`);
-  if (n.sombraPx !== void 0 && !(Array.isArray(n.sombraPx) && n.sombraPx.every(d))) throw Error(`${r}: sombraPx inválido`);
+  if (!p(n) || !p(n.animaciones) || !p(n.alias)) throw Error(window.PR_CONSOLA.texto(`sinAnimaciones`, [r]));
+  if (!d(n.pies) || !d(n.sombra) || !f(n.creditos)) throw Error(window.PR_CONSOLA.texto(`sinPies`, [r]));
+  if (!O(n.altoPx)) throw Error(window.PR_CONSOLA.texto(`altoPx`, [r]));
+  if (!O(n.anchoPx)) throw Error(window.PR_CONSOLA.texto(`anchoPx`, [r]));
+  if (n.sombraPx !== void 0 && !(Array.isArray(n.sombraPx) && n.sombraPx.every(d))) throw Error(window.PR_CONSOLA.texto(`sombraPx`, [r]));
   // Forced scale in the Pokédex showcase (index.js activar); without it the scale is computed as always
-  if (n.escalaDex !== void 0 && !E(n.escalaDex, 8)) throw Error(`${r}: escalaDex inválida`);
+  if (n.escalaDex !== void 0 && !E(n.escalaDex, 8)) throw Error(window.PR_CONSOLA.texto(`escalaDex`, [r]));
   for (let [e, t] of Object.entries(n.animaciones))
-    if (!y.test(e) || !D(t)) throw Error(`${r}: hoja '${e}' inválida (nombre, ruta o medidas)`);
-  if (!Object.entries(n.alias).every(([e, t]) => y.test(e) && typeof t == `string` && y.test(t))) throw Error(`${r}: alias inválidos`);
-  if (!j(n, `Idle`)) throw Error(`${r}: sin animación Idle ni alias`);
+    if (!y.test(e) || !D(t)) throw Error(window.PR_CONSOLA.texto(`hojaInvalida`, [r, e]));
+  if (!Object.entries(n.alias).every(([e, t]) => y.test(e) && typeof t == `string` && y.test(t))) throw Error(window.PR_CONSOLA.texto(`aliasInvalidos`, [r]));
+  if (!j(n, `Idle`)) throw Error(window.PR_CONSOLA.texto(`sinIdle`, [r]));
   let {
     sombra: i,
     pies: a,

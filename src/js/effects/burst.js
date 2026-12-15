@@ -2,7 +2,6 @@ import { $ as rivales, v as golpear, gt as reglasDe, ht as nuevoId, yt as emitir
 import { r as alcanza } from "/js/game/indicator-shapes.js";
 import { t as texturas } from "/js/game/textures.js";
 import { dibujarEstallido } from "/js/effects/burst-visual.js";
-import { a as idioma } from "/js/game/language.js";
 import { rarely } from "/js/effects/instant-kill.js";
 
 // Explosion and Self-Destruct: like Discharge (discharge-*.js), charges for a moment standing still and hits
@@ -11,7 +10,7 @@ import { rarely } from "/js/effects/instant-kill.js";
 var CARGA = 0.45;
 var EMPUJE = 70;
 var ATURDE = 0.35;
-var HUMEDAD = idioma("¡La humedad lo impide!", "The dampness prevents it!");
+var HUMEDAD = () => window.PR_IDIOMA.t("banners.humedad") || "";
 // Official Z power of Final Gambit (its base power is 0)
 var PODER_Z_VIDA = 180;
 

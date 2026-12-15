@@ -14,6 +14,9 @@ Static checks:
   - every song named in music.js / event-data.js exists in music/
   - no minified-looking lines (longer than MAX_LINE) in js/css
   - no leftover temporary files
+  - language files (warnings, they don't stop the build): every language has the same keys as Spanish, no empty
+    texts, every {@reference} exists and is not circular, the same {variables} and references as Spanish, at most one
+    default language. A missing key shows nothing on screen (there is no fallback) and can break a screen.
 
 --browser needs Playwright (pip install playwright) and Microsoft Edge or Chrome installed.
 Exit code: 0 all good, 1 something failed.
@@ -40,10 +43,15 @@ RESERVED = ("break|case|catch|class|const|continue|debugger|default|delete|do|el
             "while|with|yield")
 
 problems = []
+warnings = []
 
 
 def fail(group, text):
     problems.append((group, text))
+
+
+def warn(group, text):
+    warnings.append((group, text))
 
 
 def read(path):
@@ -92,6 +100,9 @@ def check_syntax():
         text = alias_left.sub(r"\1__alias__\2", alias.sub("as __alias__", read(p)))
         tree = parser.parse(text.encode("utf-8"))
         if not tree.root_node.has_error:
+            missing = undeclared_exports(tree.root_node)
+            if missing:
+                fail("syntax", f"{rel(p)}: exports names it never declares: {', '.join(missing)}")
             continue
         lines = []
 
@@ -104,6 +115,52 @@ def check_syntax():
         walk(tree.root_node)
         fail("syntax", f"{rel(p)}: error near line {lines[0] if lines else '?'}")
     return f"{count} JS files"
+
+
+def undeclared_exports(root):
+    """Names in `export { a as b }` with no top-level declaration or import: the browser refuses the module."""
+    declared, exported = set(), []
+
+    def names_in(node):
+        if node.type in ("identifier", "shorthand_property_identifier_pattern"):
+            declared.add(node.text.decode("utf-8"))
+        for c in node.children:
+            if c.type not in ("=", "default_value") and not (node.type == "pair_pattern" and c == node.child_by_field_name("key")):
+                names_in(c) if c.type != "assignment_pattern" else names_in(c.child_by_field_name("left"))
+
+    def top(node):
+        if node.type in ("lexical_declaration", "variable_declaration"):
+            for d in node.named_children:
+                if d.type == "variable_declarator":
+                    names_in(d.child_by_field_name("name"))
+        elif node.type in ("function_declaration", "generator_function_declaration", "class_declaration"):
+            n = node.child_by_field_name("name")
+            if n:
+                declared.add(n.text.decode("utf-8"))
+        elif node.type == "import_statement":
+            for d in node.named_children:
+                if d.type == "import_clause":
+                    for c in d.named_children:
+                        if c.type == "identifier":
+                            declared.add(c.text.decode("utf-8"))
+                        elif c.type == "namespace_import":
+                            names_in(c)
+                        elif c.type == "named_imports":
+                            for spec in c.named_children:
+                                n = spec.child_by_field_name("alias") or spec.child_by_field_name("name")
+                                declared.add(n.text.decode("utf-8"))
+        elif node.type == "export_statement":
+            if node.child_by_field_name("source"):
+                return
+            for c in node.named_children:
+                if c.type == "export_clause":
+                    for spec in c.named_children:
+                        exported.append(spec.child_by_field_name("name").text.decode("utf-8"))
+                else:
+                    top(c)
+    for node in root.named_children:
+        top(node)
+    return sorted({n for n in exported if n not in declared and n != "__alias__"})
 
 
 EXPORT_LIST = re.compile(r"export\s*\{([^}]*)\}")
@@ -209,6 +266,94 @@ def check_music():
     return f"{len(names)} songs named in the code"
 
 
+LANG_REF = re.compile(r"\{@([A-Za-z_][\w.-]*)((?:\|\w+)*)\}")
+LANG_VAR = re.compile(r"\{(?!@)(\d+|[A-Za-z_]\w*)(?:\|\w+)*\}")
+# Each language's own data, not texts to compare (the grammatical gender of its words)
+LANG_OWN = ("genders.",)
+
+
+def flatten(v, prefix=""):
+    out = {}
+    if isinstance(v, dict):
+        for k, x in v.items():
+            out.update(flatten(x, f"{prefix}{k}."))
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            out.update(flatten(x, f"{prefix}{i}."))
+    else:
+        out[prefix[:-1]] = v
+    return out
+
+
+def check_languages():
+    folder = os.path.join(SRC, "languages")
+    try:
+        langs = json.loads(read(os.path.join(folder, "languages.json")))
+    except Exception as e:
+        warn("languages", f"languages/languages.json: {e}")
+        return "no list"
+    defaults = [c for c, d in langs.items() if d.get("predeterminado")]
+    if len(defaults) > 1:
+        warn("languages", f"more than one default language: {', '.join(defaults)}")
+    texts = {}
+    for code in langs:
+        path = os.path.join(folder, code + ".json")
+        if not os.path.exists(path):
+            warn("languages", f"{code}: listed in languages.json but languages/{code}.json does not exist")
+            continue
+        try:
+            texts[code] = flatten(json.loads(read(path)))
+        except Exception as e:
+            warn("languages", f"languages/{code}.json: {e}")
+    base = texts.get("es")
+    if base is None:
+        warn("languages", "languages/es.json (the reference language) is missing")
+        return "no reference"
+    count = 0
+    for code, t in texts.items():
+        test_only = langs[code].get("soloPrueba")  # the template: same keys, every text empty on purpose
+        for k in sorted(set(base) - set(t)):
+            if not k.startswith(LANG_OWN):
+                warn("languages", f"{code}: missing key {k}")
+        for k in sorted(set(t) - set(base)):
+            if not k.startswith(LANG_OWN):
+                warn("languages", f"{code}: extra key {k} (not in es)")
+        if test_only:
+            continue
+        for k, v in t.items():
+            if k.startswith(LANG_OWN):
+                continue
+            count += 1
+            if not isinstance(v, str):
+                continue
+            if not v.strip():
+                warn("languages", f"{code}: {k} is empty")
+            for m in LANG_REF.finditer(v):
+                seen, ref = [k], m.group(1)
+                while True:
+                    if ref in seen:
+                        warn("languages", f"{code}: {k} has a circular reference ({' -> '.join(seen + [ref])})")
+                        break
+                    # A word with plural forms ({"one", "other"}) is its forms: {@names.movimiento|plural}
+                    target = t.get(ref, t.get(ref + ".other"))
+                    if not isinstance(target, str):
+                        warn("languages", f"{code}: {k} points to {ref}, which does not exist")
+                        break
+                    seen.append(ref)
+                    nxt = LANG_REF.search(target)
+                    if not nxt:
+                        break
+                    ref = nxt.group(1)
+            b = base.get(k)
+            if code != "es" and isinstance(b, str):
+                if sorted(set(LANG_VAR.findall(v))) != sorted(set(LANG_VAR.findall(b))):
+                    warn("languages", f"{code}: {k} has other {{variables}} than es")
+                # The same references, as many times each
+                if sorted(m.group(1) for m in LANG_REF.finditer(v)) != sorted(m.group(1) for m in LANG_REF.finditer(b)):
+                    warn("languages", f"{code}: {k} uses other {{@references}} than es")
+    return f"{len(texts)} languages, {count} texts"
+
+
 def check_leftovers():
     for n in LEFTOVERS:
         if os.path.exists(os.path.join(SRC, n)):
@@ -290,6 +435,7 @@ def main():
     if not args.prebuild:
         steps.append(("Lines", check_lines))
     steps.append(("Leftovers", check_leftovers))
+    steps.append(("Languages", check_languages))
     if args.browser:
         steps.append(("Browser", check_browser))
     skipped = []
@@ -300,11 +446,19 @@ def main():
             skipped.append(title)
             print(f"{'FAIL' if args.prebuild else 'WARN'} {title}: skipped (python -m pip install tree-sitter tree-sitter-javascript)")
             continue
-        print(f"{'OK  ' if len(problems) == before else 'FAIL'} {title}: {detail}")
+        warned = [w for w in warnings if w[0] == "languages"] if title == "Languages" else []
+        print(f"{'FAIL' if len(problems) != before else 'WARN' if warned else 'OK  '} {title}: {detail}")
     if skipped:
         print(f"\nNot every check ran ({', '.join(skipped)}): install the libraries above for a full check.")
         if args.prebuild:
             return 1
+    if warnings:
+        # Warnings don't stop the build, but a missing text can leave a screen empty or broken: fix them first
+        print(f"\n{len(warnings)} warning(s) (the build goes on):")
+        for group, text in warnings[:60]:
+            print(f"  [{group}] {text}")
+        if len(warnings) > 60:
+            print(f"  ... and {len(warnings) - 60} more")
     if problems:
         print(f"\n{len(problems)} problem(s):")
         for group, text in problems[:60]:
@@ -312,7 +466,7 @@ def main():
         if len(problems) > 60:
             print(f"  ... and {len(problems) - 60} more")
         return 1
-    print("\nAll checks passed.")
+    print("\nAll checks passed." + (" (with warnings)" if warnings else ""))
     return 0
 
 

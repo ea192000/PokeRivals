@@ -168,7 +168,7 @@ var u = {
   d = i.length;
 
 function f(e) {
-  if (!Number.isFinite(e) || e < 1 || e > d) throw RangeError(`Habilidad fuera de [1, 6]: ${e}`);
+  if (!Number.isFinite(e) || e < 1 || e > d) throw RangeError(window.PR_CONSOLA.texto(`habilidadFuera`, [e]));
   let t = Math.floor(e),
     n = u[i[t - 1] ?? `T6`],
     r = u[i[Math.min(t, i.length - 1)] ?? `T6`],

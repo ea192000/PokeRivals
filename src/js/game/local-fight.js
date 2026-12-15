@@ -80,32 +80,34 @@ function T(e, t) {
 }
 
 function E(e, t) {
-  return e.t === `historiaLegendario` ? l(e.legendario, n[e.legendario].nombre) : t.rival.sinEntrenador ? t.rival.nombre : Array.isArray(t.rival.extra) && t.rival.extra.length ? [t.rival.entrenador, ...t.rival.extra.map(e => e.entrenador)].map(e => PRnom(e)).join(document.documentElement.lang === `en` ? ` & ` : ` y `) : PRnom(t.rival.entrenador) || t.rival.nombre
+  return e.t === `historiaLegendario` ? l(e.legendario, n[e.legendario].nombre) : t.rival.sinEntrenador ? t.rival.nombre : Array.isArray(t.rival.extra) && t.rival.extra.length ? window.PR_IDIOMA.unir([t.rival.entrenador, ...t.rival.extra.map(e => e.entrenador)].map(e => PRnom(e))) : PRnom(t.rival.entrenador) ?? t.rival.nombre
 }
 
-function D(e, t, n) {
+// yo: your trainer's name (Rojo against the CPU, the chosen one in a network battle)
+function D(e, t, n, yo) {
   return t.ganador !== e.ganador || t.motivo === `abandono` ? null : {
     propios: e.ko.propios,
     rivales: e.ko.rivales,
-    linea: `vs ${n} · ${o(e.ticks/60)}`
+    linea: u().contraLaCpu.lineaFin(yo, n, o(e.ticks / 60))
   }
 }
 
 // Spectator's final banner (network battle): side 0 (host) or side 1 wins, a draw, or it was cut
 function PRfinEspectador(red, fin) {
-  let en = document.documentElement.lang === `en`,
+  let x = u().contraLaCpu,
     nombres = Array.isArray(red.nombresLados) ? red.nombresLados : [],
-    lado = fin.ganador === 0 || fin.ganador === 1 ? String(nombres[fin.ganador] || (fin.ganador === 0 ? (en ? `HOST` : `ANFITRIÓN`) : (en ? `RIVAL` : `RIVAL`))).toUpperCase() : null;
+    gano = fin.ganador === 0 || fin.ganador === 1,
+    lado = gano ? String(nombres[fin.ganador] || (fin.ganador === 0 ? x.anfitrion : x.rival)).toUpperCase() : null;
   if (fin.motivo === `abandono`) return {
-    titulo: en ? `MATCH CUT SHORT` : `SE CORTÓ EL COMBATE`,
-    texto: en ? `A player left.` : `Alguien se fue.`
+    titulo: x.seCorto,
+    texto: x.alguienSeFue
   };
-  if (lado) return {
-    titulo: en ? `${lado} WINS` : `GANA ${lado}`,
+  if (gano) return {
+    titulo: x.gana(lado),
     texto: ``
   };
   return {
-    titulo: en ? `DRAW` : `EMPATE`,
+    titulo: x.empate,
     texto: ``
   }
 }
@@ -158,12 +160,12 @@ var k = class {
       progreso: e => t.estado(u().contraLaCpu.preparandoLosEfectos(Math.round(e * 100)), null),
       alSortearArena: e => t.detalle(u().contraLaCpu.arena(e.toUpperCase())),
       // NETWORK BATTLE: I have loaded, the other PC is still pending
-      alEsperarRival: () => t.estado(document.documentElement.lang === `en` ? `Waiting for the opponent…` : `Esperando al rival…`, null),
+      alEsperarRival: () => t.estado(u().contraLaCpu.esperandoAlRival, null),
       alArrancar: () => {
         this.estado === `cargando` && (this.estado = `jugando`, e.arena.app.hidden = !0, e.arena.el.hidden = !1)
       }
     }).catch(e => {
-      console.error(`No se pudo armar la pelea local de la historia`, e), this.falloDeCarga(s().carga.noArena)
+      window.PR_CONSOLA.error(`noPeleaHistoria`, null, e), this.falloDeCarga(s().carga.noArena)
     })
   }
   ponerSalir() {
@@ -313,7 +315,7 @@ var k = class {
       // SPECTATOR of a network battle: not "you won/lost", but who won. Same in a replay against the CPU (user
       // 13/12/2026): whoever watches it may not be who played it (apodoLocal: the name saved with the replay)
       mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : window.__PR_REPRO_ACTIVA ? PRfinEspectador({
-        nombresLados: [window.__PR_REPRO?.arranque?.apodoLocal || (document.documentElement.lang === `en` ? `PLAYER` : `JUGADOR`), E(this.o.pedido, this.o.arranque)]
+        nombresLados: [window.__PR_REPRO?.arranque?.apodoLocal || u().contraLaCpu.jugador, E(this.o.pedido, this.o.arranque)]
       }, t) : null,
       motivo: t.motivo,
       historia: n ?? void 0
@@ -321,12 +323,12 @@ var k = class {
       otra: null,
       salir: this.continuar,
       historia: !0
-    }, D(e, t, E(this.o.pedido, this.o.arranque)));
+    }, D(e, t, E(this.o.pedido, this.o.arranque), PRnom(this.o.arranque.red?.skinLocal ?? `rojo`)));
     // SAVE REPLAY next to CONTINUE (replay-files.js), won or lost
     try {
       window.__PR_REPETICION?.botonFinal?.(o, this.o.arranque)
     } catch (e) {
-      console.warn(`[REPETICION] botón del final`, e)
+      window.PR_CONSOLA.warn(`repeticionBotonFinal`, null, e)
     }
     M(o), o.querySelector(`[data-foco=primario]`)?.focus({
       preventScroll: !0

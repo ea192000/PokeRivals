@@ -1,6 +1,13 @@
 /* TRAINING screen (pantalla-entrenamiento.js). Same 960x540 canvas and the
    same pieces as "Watch gym": band, team strips and action row. */
 
+/* Its own color, not a gym's (emerald; the network battle is crimson) */
+.entrenamiento-pantalla {
+  --ctx: #1fae7a;
+  --ctx-osc: #0b3a29;
+  --ctx-texto: #1fae7a;
+}
+
 .entrenamiento-pantalla .banda-ctx {
   z-index: 1;
   width: 960px;

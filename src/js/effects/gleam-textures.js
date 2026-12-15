@@ -13,7 +13,7 @@ function i() {
   let i = document.createElement(`canvas`);
   i.width = r, i.height = r;
   let a = i.getContext(`2d`);
-  if (!a) throw Error(`Sin contexto 2D para generar el destello de Brillo Mágico`);
+  if (!a) throw Error(window.PR_CONSOLA.texto(`sinContextoDestello`));
   let o = a.createImageData(r, r);
   for (let e = 0; e < r; e++)
     for (let n = 0; n < r; n++) {

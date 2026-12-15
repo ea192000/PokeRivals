@@ -1438,7 +1438,7 @@ function tr(e, t, n) {
     titulo: r.fin.empate,
     texto: n === `tiempo` ? r.fin.seTermino : ``
   };
-  let i = e.jugadores.filter(e => e.ladoId === t).map(e => e.apodo).join(` ${r.yMayus} `),
+  let i = window.PR_IDIOMA.unir(e.jugadores.filter(e => e.ladoId === t).map(e => e.apodo)),
     a = n === `abandono` ? r.fin.otroLadoDejo : n === `tiempo` ? r.fin.seTermino : ``;
   return {
     titulo: i ? r.fin.gano(i.toUpperCase()) : r.fin.ganoElLado(t + 1),
@@ -1649,11 +1649,11 @@ function dr(e, t = 0) {
 function fr(e) {
   let t = e.jugadores.filter(t => !t.bot && t.jugadorId !== e.jugadorId).map(e => e.apodo),
     n = p();
-  return t.length > 0 ? n.carga.esperandoA(t.join(` ${n.y} `)) : n.carga.yaCasi
+  return t.length > 0 ? n.carga.esperandoA(window.PR_IDIOMA.unir(t)) : n.carga.yaCasi
 }
 
 function pr(e) {
-  return `${e.jugadores.filter(t=>t.ladoId===e.ladoId).map(e=>e.apodo).join(` ${p().y} `)} vs ${h(e)}`
+  return `${window.PR_IDIOMA.unir(e.jugadores.filter(t=>t.ladoId===e.ladoId).map(e=>e.apodo))} vs ${h(e)}`
 }
 var mr = e => {
   let t = p().carga;
@@ -1683,7 +1683,7 @@ function gr(e, t) {
     "aria-hidden": `true`
   }, ...n), T(`div`, {
     class: `apodos-carga dato10 txt-duro`
-  }, e.map(e => e.apodo.toUpperCase()).join(` ${p().yMayus} `)))
+  }, window.PR_IDIOMA.unir(e.map(e => e.apodo)).toUpperCase()))
 }
 
 function _r(e, t) {
@@ -3223,7 +3223,7 @@ async function Di(e, t) {
     topeMs: t,
     cancelado: () => e.cerrado() || e.partida.fin !== null,
     progreso: t => e.carga.paso(`efectos`, t)
-  }).catch(e => (console.warn(`No se pudo ensayar los efectos`, e), null));
+  }).catch(e => (window.PR_CONSOLA.warn(`noEnsayoEfectos`, null, e), null));
   return n ? n.hojasPorEspecie : new Map
 }
 async function Oi(e, t) {
@@ -3362,7 +3362,7 @@ var Mi = new Set([`aviso`, `lanzo`, `fase`]),
         alMedidor: e => {
           this.medir = e
         }
-      }).catch(e => console.error(`No se pudo arrancar la partida en red`, e))
+      }).catch(e => window.PR_CONSOLA.error(`noPartidaRed`, null, e))
     }
     get propioId() {
       return this.c.inicio.jugadorId
@@ -3431,7 +3431,7 @@ var Mi = new Set([`aviso`, `lanzo`, `fase`]),
           this.ladoDe.set(n, e.inicio.jugadores.find(e => e.jugadorId === r)?.ladoId ?? 0), t === r && (this.yaAparecieron.has(r) || this.entrenadores.get(r)?.tirar(n.pos, () => {}, () => {}), this.yaAparecieron.add(r))
         },
         estadosPorEvento: () => this.conEventosD2(),
-        alError: e => console.error(`No se pudo cargar un Pokémon de la partida`, e)
+        alError: e => window.PR_CONSOLA.error(`noPokemonPartida`, null, e)
       })
     }
     crearEspejo() {
@@ -3443,7 +3443,7 @@ var Mi = new Set([`aviso`, `lanzo`, `fase`]),
           let t = this.actores.pistaDe(e);
           return t === void 0 ? void 0 : Lr(this.partida.alDia(t))
         },
-        alError: e => console.error(`No se pudo dibujar un movimiento de la partida`, e),
+        alError: e => window.PR_CONSOLA.error(`noDibujoMovimiento`, null, e),
         alCortado: e => {
           e === this.actores.actorDe(this.propioId) && this.p.hud.avisar(be().hud.concentracionRota, Ii, `fuerte`)
         }
@@ -4000,7 +4000,7 @@ async function Xi(t, n, r) {
       autoDensity: !1
     }), c.ticker.stop();
     let e = await it(n);
-    if (o) throw Error(`se dejó la partida mientras cargaba`);
+    if (o) throw Error(window.PR_CONSOLA.texto(`dejoPartida`));
     return r.lienzo.appendChild(c.canvas), s(), u.paso(`efectos`), {
       app: c,
       recursos: e,

@@ -14,57 +14,7 @@
   var CLAVE = "pr.marcaMouse";
   try { window.__PR_MARCA_MOUSE = localStorage.getItem(CLAVE) !== "0"; } catch (e) { window.__PR_MARCA_MOUSE = true; }
 
-  var TEXTOS = {
-    es: {
-      pestanas: ["INTERFAZ", "SONIDO", "CONTROLES", "REGLAS", "MULTIJUGADOR"],
-      marca: "RESALTAR RATÓN",
-      marcaQue: "Un círculo en el piso marca dónde apunta el ratón. Con joystick no se muestra.",
-      si: "SÍ", no: "NO",
-      camara: "CÁMARA LENTA",
-      reducir: "REDUCIR DAÑO",
-      reducirQue: "Reduce el daño de cada golpe, tuyo y del rival. Los movimientos de daño fijo no se ven afectados.",
-      niveles: { deshabilitado: "DESHABILITADO", normal: "NORMAL", alta: "ALTA" },
-      dificultad: "DIFICULTAD",
-      dificultadQue: "Qué tan bien juegan los rivales: reaccionan, apuntan, esquivan y cambian de Pokémon.",
-      dificultades: { facil: "FÁCIL", normal: "NORMAL", dificil: "DIFÍCIL" },
-      velocidad: "VELOCIDAD",
-      velocidadQue: "Qué tan rápido corre el combate. Cambia todo por igual, también las esperas y el clima.",
-      velocidades: { rapida: "RÁPIDA", normal: "NORMAL", lenta: "LENTA" },
-      multiActivo: "ACTIVAR MULTIJUGADOR",
-      multiActivoQue: "Si está en NO, el juego funciona como siempre. Con SÍ, el Jugador 2 usa los controles y el bando de abajo.",
-      multiControles: "CONTROLES JUGADOR 2",
-      multiControlesQue: "Con qué juega el Jugador 2. El Jugador 1 usa lo que quede (teclado y ratón o mando).",
-      multiControlesOps: { teclado: "TECLADO Y RATÓN", mando: "JOYSTICK" },
-      multiBando: "BANDO JUGADOR 2",
-      multiBandoQue: "Rival: solo en Entrenamiento (1v1, 2v2, etc.). Aliado: en combates 2v1/2v2 de Entrenamiento o torneo doble.",
-      multiBandoOps: { rival: "RIVAL", aliado: "ALIADO" },
-    },
-    en: {
-      pestanas: ["INTERFACE", "SOUND", "CONTROLS", "RULES", "MULTIPLAYER"],
-      marca: "HIGHLIGHT MOUSE",
-      marcaQue: "A circle on the floor shows where the mouse points. Hidden when using a controller.",
-      si: "YES", no: "NO",
-      camara: "SLOW MOTION",
-      reducir: "REDUCE DAMAGE",
-      reducirQue: "Reduces the damage of every hit, yours and the rival's. Fixed-damage moves are not affected.",
-      niveles: { deshabilitado: "DISABLED", normal: "NORMAL", alta: "HIGH" },
-      dificultad: "DIFFICULTY",
-      dificultadQue: "How well rivals play: how they react, aim, dodge and switch Pokémon.",
-      dificultades: { facil: "EASY", normal: "NORMAL", dificil: "HARD" },
-      velocidad: "SPEED",
-      velocidadQue: "How fast battles run. Everything changes evenly, including cooldowns and weather.",
-      velocidades: { rapida: "FAST", normal: "NORMAL", lenta: "SLOW" },
-      multiActivo: "ENABLE MULTIPLAYER",
-      multiActivoQue: "With NO, the game works as usual. With YES, Player 2 uses the controls and side below.",
-      multiControles: "PLAYER 2 CONTROLS",
-      multiControlesQue: "What Player 2 uses. Player 1 gets the other (keyboard & mouse or controller).",
-      multiControlesOps: { teclado: "KEYBOARD & MOUSE", mando: "JOYSTICK" },
-      multiBando: "PLAYER 2 SIDE",
-      multiBandoQue: "Rival: Training only (1v1, 2v2, etc.). Ally: 2v1/2v2 Training or double tournament.",
-      multiBandoOps: { rival: "RIVAL", aliado: "ALLY" },
-    },
-  };
-  function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
+  var textos = window.PR_IDIOMA.dicc("settingsTabs");
 
   var ultima = 0;
 
@@ -212,11 +162,7 @@
     if (p < 1 || !idioma || !teclado) return;
     var pixel = filas[p - 1], sonido = filas[p + 1], efectos = filas[p + 2], musica = filas[p + 3];
     if (!sonido || !efectos || !musica || [sonido, efectos, musica].indexOf(idioma) >= 0) return;
-    var nombresCamara = [TEXTOS.es.camara, TEXTOS.en.camara];
-    var camara = filas.filter(function (f) {
-      var b = f.querySelector(".texto-ajuste b");
-      return b && nombresCamara.indexOf(b.textContent.trim()) >= 0;
-    })[0] || null;
+    var camara = filas.filter(function (f) { return f.classList.contains("camara-lenta"); })[0] || null;
     var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, teclado, mando, salir, camara];
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
@@ -300,7 +246,7 @@
     cambios.forEach(function (c) {
       c.addedNodes.forEach(function (n) {
         if (n.nodeType === 1 && n.classList.contains("velo-cuadro")) {
-          try { repartir(n); } catch (e) { console.warn("ajustes en pestañas", e); }
+          try { repartir(n); } catch (e) { window.PR_CONSOLA.warn("ajustesPestanas", null, e); }
         }
       });
     });

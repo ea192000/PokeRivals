@@ -109,7 +109,7 @@ var u = class {
     fase = 0;
     activo = !1;
     disparar(e) {
-      if (e.tabla.length !== 32) throw Error(`la tabla de onda tiene ${e.tabla.length} muestras, no 32`);
+      if (e.tabla.length !== 32) throw Error(window.PR_CONSOLA.texto(`tablaOnda`, [e.tabla.length]));
       this.registro = o(e.registro, 0, i), this.original = e.tabla.map(e => o(Math.round(e), 0, 15)), this.ajustarNivel(e.nivel), this.fase = 0, this.activo = !0
     }
     ajustarNivel(e) {
@@ -7742,7 +7742,7 @@ var Xe = Ye();
 
 function Ze(e) {
   let t = Xe[Math.round(e)];
-  if (t === void 0) throw Error(`nota fuera de rango: ${e}`);
+  if (t === void 0) throw Error(window.PR_CONSOLA.texto(`notaFueraRango`, [e]));
   return t
 }
 var Qe = {
@@ -7770,10 +7770,10 @@ var y = e => e.tempoEnMuestras ?? e.cuadrosPorFila * 735,
 
 function b(e, t, n, r) {
   let i = e ? tt[Number(e)] : r;
-  if (i === void 0) throw Error(`figura inválida: ${e}`);
+  if (i === void 0) throw Error(window.PR_CONSOLA.texto(`figuraInvalida`, [e]));
   let a = t ? i * 1.5 : i;
   for (let e of (n ?? ``).split(`&`).filter(Boolean)) a += b(e.replace(`.`, ``), e.endsWith(`.`) ? `.` : ``, ``, r);
-  if (!Number.isInteger(a)) throw Error(`la figura ${e}${t} no cae en una fila entera`);
+  if (!Number.isInteger(a)) throw Error(window.PR_CONSOLA.texto(`figuraNoEntera`, [e, t]));
   return a
 }
 var nt = String.raw`(\d+)?(\.)?((?:&\d+\.?)*)`,
@@ -7824,7 +7824,7 @@ function x(e, t = !1) {
   for (; r < e.length;) {
     rt.lastIndex = r;
     let i = rt.exec(e);
-    if (!i || !at(i, n, t)) throw Error(`MML inválido en ${r}: «${e.slice(r,r+12)}»`);
+    if (!i || !at(i, n, t)) throw Error(window.PR_CONSOLA.texto(`mmlInvalido`, [r, e.slice(r,r+12)]));
     r = rt.lastIndex
   }
   return n.eventos
@@ -7837,7 +7837,7 @@ function ot(e) {
 
 function st(e) {
   let t = y(e);
-  if (!Number.isInteger(t) || t <= 0) throw Error(`${e.nombre}: la fila tiene que durar un número entero de muestras (${t})`);
+  if (!Number.isInteger(t) || t <= 0) throw Error(window.PR_CONSOLA.texto(`filaNoEntera`, [e.nombre, t]));
   for (let [t, n] of [
       [`melodia`, e.melodia],
       [`armonia`, e.armonia],
@@ -7845,13 +7845,13 @@ function st(e) {
       [`bateria`, e.bateria]
     ]) {
     let r = ot(n);
-    if (r !== e.filas) throw Error(`${e.nombre}/${t}: dura ${r} filas y el loop ${e.filas}`)
+    if (r !== e.filas) throw Error(window.PR_CONSOLA.texto(`duracionLoop`, [e.nombre, t, r, e.filas]))
   }
 }
 
 function S(e, t) {
   let n = /^([a-g][+-]?)(\d)$/.exec(e);
-  if (!n) throw Error(`nota inválida: ${e}`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`notaInvalida`, [e]));
   return `o${n[2]} ${n[1]}${t}`
 }
 
@@ -7861,7 +7861,7 @@ function ct(e, t) {
 var lt = [`c`, `c+`, `d`, `d+`, `e`, `f`, `f+`, `g`, `g+`, `a`, `a+`, `b`];
 
 function ut(e, t) {
-  if (!Number.isInteger(e) || e < 12 || e > 119) throw Error(`nota MIDI inválida: ${e}`);
+  if (!Number.isInteger(e) || e < 12 || e > 119) throw Error(window.PR_CONSOLA.texto(`notaMidiInvalida`, [e]));
   return `o${Math.floor(e/12)-1} ${lt[e%12]??`c`}${t}`
 }
 
@@ -8008,7 +8008,7 @@ var E = 35,
 
 function q(e, t, n, r, i = W) {
   let a = Ct[e];
-  if (!a) throw Error(`acorde sin voces: ${e}`);
+  if (!a) throw Error(window.PR_CONSOLA.texto(`acordeSinVoces`, [e]));
   return {
     melodia: i,
     armonia: typeof n == `string` ? n : n(a),
@@ -8404,7 +8404,7 @@ function hn(e, t) {
     r = (t, r, i) => t.flatMap(t => {
       if (t.nota === null) return [];
       let a = r[t.instrumento];
-      if (!a) throw Error(`${e.nombre}/${i}: la orquesta no tiene el instrumento ${t.instrumento} (fila ${t.fila})`);
+      if (!a) throw Error(window.PR_CONSOLA.texto(`sinInstrumento`, [e.nombre, i, t.instrumento, t.fila]));
       let o = Ze(t.nota + 12 * (a.octava ?? 0));
       return [{
         inicio: t.fila * n,
@@ -8415,7 +8415,7 @@ function hn(e, t) {
     i = e.bateria.flatMap(r => {
       if (!r.golpe) return [];
       let i = t.bateria[r.golpe];
-      if (!i) throw Error(`${e.nombre}/bateria: el golpe «${r.golpe}» no está en el kit (fila ${r.fila})`);
+      if (!i) throw Error(window.PR_CONSOLA.texto(`sinGolpe`, [e.nombre, r.golpe, r.fila]));
       return [{
         inicio: r.fila * n,
         golpe: !0,

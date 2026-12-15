@@ -12,6 +12,10 @@
   "use strict";
 
   var CLAVE_ACTUAL = "pokerivals.cuentaLocal";
+  // The laboratory's marks ("HUEVO LISTO"): section "laboratory"
+  var TEXTOS_LAB = window.PR_IDIOMA.dicc("laboratory");
+  // Names given to new teams (the first one, the training rival's), set once in the language of that moment
+  var TEXTOS_EQUIPO = window.PR_IDIOMA.dicc("teams");
   var CLAVE_SERVIDOR = "pr.servidor";
   var PREFIJO = "pr-local:";
   var real = window.localStorage;
@@ -2245,7 +2249,7 @@
   // Lone Pokémon fight without a trainer; the ambush brings a second trainer (extra).
   // nivelEquipo: if the mission was already won, all (the extra too) come out at that level.
   ServidorLocal.prototype.equipoDeEvento = function (mision, nivelEquipo) {
-    var self = this, rv = mision.rival, lang = document.documentElement.lang === "en" ? "en" : "es";
+    var self = this, rv = mision.rival;
     var nivelDe = function (escrito) { return nivelEquipo > 0 ? nivelEquipo : escrito; };
     // clave: where its fixed EV and nature are (fixed-ev-data.js)
     var armar = function (lista, clave) {
@@ -2267,7 +2271,7 @@
     };
     var r = {
       entrenador: rv.pokemon ? "evento" : rv.entrenador,
-      nombre: rv.nombre[lang],
+      nombre: textosMision(buscarMision(mision.id).evento, mision).rival,
       equipo: armar(rv.equipo, "evento:" + mision.id),
       ia: { habilidad: rv.habilidad, personalidad: rv.personalidad },
     };
@@ -2567,7 +2571,7 @@
         var m = r.coleccion.filter(function (x) { return x.dex === dex; })[0];
         return m ? m.slot : 0;
       });
-      r.equipos = { equipos: [{ nombre: "RIVAL", lugares: lugares }], activo: 0, favoritos: [] };
+      r.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().rival, lugares: lugares }], activo: 0, favoritos: [] };
       r.inventario = [];
       c.rival = r;
     }
@@ -2683,7 +2687,7 @@
     var ia = { habilidad: 5, personalidad: "balanceado" };
     var salida = {
       entrenador: "azul",
-      nombre: "Blue",
+      nombre: window.PR_IDIOMA.t("trainers.azul"),
       equipo: equipo,
       ia: ia,
     };
@@ -3064,7 +3068,7 @@
     var asegurarEvNat = function (lista, lado) {
       (lista || []).forEach(function (m) {
         if (!m || typeof m !== "object" || (N.evValido(m.ev) && N.valida(m.naturaleza))) return;
-        console.error("[EV] " + lado + ": " + m.key + " llegó sin EV o naturaleza", m.ev, m.naturaleza);
+        window.PR_CONSOLA.error("llegoSinEsfuerzo", [lado, m.key], m.ev, m.naturaleza);
         var pk = self.manifest && self.manifest.pokemon[m.key];
         m.ev = red ? N.vacio() : N.evMaximo(pk && pk.stats);
         m.naturaleza = red ? "neutral" : N.azar();
@@ -3447,7 +3451,7 @@
         e.coleccion = dexes.map(function (d, i) {
           return { slot: i, dex: d, nivel: 5, movimientos: self.movimientosNuevos(d, 5) };
         });
-        e.equipos = { equipos: [{ nombre: "Starters", lugares: [0] }], activo: 0, favoritos: [] };
+        e.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().primero, lugares: [0] }], activo: 0, favoritos: [] };
         this.guardar();
         this.cola.push(this.mensajeHistoria(n));
         return true;
@@ -3642,7 +3646,7 @@
           var rivalRed = {
             entrenador: rd.skinBot || "azul",
             // Each PC sees the other as the rival: the name is sent by the room according to the point of view
-            nombre: rd.nombreRival || (rd.yo === "bot" ? rd.nombreLocal : rd.nombreBot) || (rd.yo === "bot" ? rd.skinLocal : rd.skinBot) || "Rival",
+            nombre: rd.nombreRival || (rd.yo === "bot" ? rd.nombreLocal : rd.nombreBot) || (rd.yo === "bot" ? rd.skinLocal : rd.skinBot) || TEXTOS_EQUIPO().rival,
             equipo: copiaRed(rd.bot),
             ia: iaRed,
           };
@@ -3808,7 +3812,8 @@
         return true;
 
       case "safari": {
-        if (!e.progreso) { this.cola.push(this.estadoSafari(n)); return true; }
+        // During an encounter the team is fixed: the safari levels Pokémon up, so it is closed (like the shop)
+        if (!e.progreso || e.run) { this.cola.push(this.estadoSafari(n)); return true; }
         var tiradas = msg.tiradas === 10 ? 10 : 1;
         var costo = tiradas * SAFARI.costoPorTirada;
         if (e.progreso.boletos < costo) { this.cola.push(this.estadoSafari(n)); return true; }
@@ -4075,7 +4080,7 @@
   // Notice in the browser console when the game uses something the local mode does not have
   function noImplementado(que, detalle) {
     try {
-      console.warn("%c[PokeRivals local]%c No implementado: " + que, "color:#19e3ff;font-weight:bold", "color:inherit", detalle === undefined ? "" : detalle);
+      window.PR_CONSOLA.warn("noImplementado", [que], detalle === undefined ? "" : detalle);
     } catch (e) { /* no console */ }
   }
 
@@ -4422,7 +4427,7 @@
     try {
       servidor.procesar(msg);
     } catch (err) {
-      console.error("[PokeRivals local] Error procesando '" + t + "'", msg, err);
+      window.PR_CONSOLA.error("errorProcesando", [t], msg, err);
       servidor.cola = [];
       return true;
     }
@@ -4740,21 +4745,30 @@
   };
 
   // Events (index: gold button on the start screen, missions box, closed gym)
-  function vistaMision(ev, mi, hechas, lang) {
-    var rv = mi.rival;
+  // Texts of an event and of its missions: src/languages, section "events"
+  function textosEvento(ev) {
+    var t = (window.PR_IDIOMA.seccion("events") || {})[ev.id] || {};
+    return { titulo: t.titulo || "", descripcion: t.descripcion || "", misiones: t.misiones || {} };
+  }
+  function textosMision(ev, mi) {
+    var t = textosEvento(ev).misiones[mi.id] || {};
+    return { titulo: t.titulo || "", descripcion: t.descripcion || "", rival: t.rival || "" };
+  }
+  function vistaMision(ev, mi, hechas) {
+    var rv = mi.rival, tm = textosMision(ev, mi);
     return {
-      id: mi.id, titulo: mi.titulo[lang], descripcion: mi.descripcion[lang], evento: ev.titulo[lang],
+      id: mi.id, titulo: tm.titulo, descripcion: tm.descripcion, evento: textosEvento(ev).titulo,
       completada: hechas.indexOf(mi.id) !== -1, boletos: BOLETOS_EVENTO,
-      rival: rv.nombre[lang], figura: rv.pokemon ? null : rv.entrenador,
+      rival: tm.rival, figura: rv.pokemon ? null : rv.entrenador,
       pokemon: rv.pokemon ? rv.equipo[0][0] : null,
       figuraExtra: (rv.extra || []).map(function (x) { return x.entrenador; }),
     };
   }
   function vistaEvento(ev, estado) {
-    var lang = document.documentElement.lang === "en" ? "en" : "es", hechas = misionesHechas(estado);
+    var hechas = misionesHechas(estado);
     return {
-      id: ev.id, titulo: ev.titulo[lang], descripcion: ev.descripcion[lang],
-      misiones: ev.misiones.map(function (mi) { return vistaMision(ev, mi, hechas, lang); }),
+      id: ev.id, titulo: textosEvento(ev).titulo, descripcion: textosEvento(ev).descripcion,
+      misiones: ev.misiones.map(function (mi) { return vistaMision(ev, mi, hechas); }),
     };
   }
   window.__PR_EVENTOS = {
@@ -4771,8 +4785,7 @@
     mision: function (id) {
       var s = servidorActivo, bm = buscarMision(id);
       if (!s || !bm) return null;
-      var lang = document.documentElement.lang === "en" ? "en" : "es";
-      return vistaMision(bm.evento, bm.mision, misionesHechas(s.estado), lang);
+      return vistaMision(bm.evento, bm.mision, misionesHechas(s.estado));
     },
   };
 
@@ -4795,9 +4808,8 @@
     },
     // LABORATORY banner on the start screen: the egg first, then the berry
     marca: function () {
-      var en = document.documentElement.lang === "en";
-      if (this.huevoListo()) return en ? "EGG READY" : "HUEVO LISTO";
-      if (this.bayaLista()) return en ? "BERRY READY" : "BAYA LISTA";
+      if (this.huevoListo()) return TEXTOS_LAB().huevoListoMarca;
+      if (this.bayaLista()) return TEXTOS_LAB().bayaListaMarca;
       return null;
     },
     // Pokédex numbers of those in the daycare (the editor does not offer them)
@@ -5051,16 +5063,16 @@
       // Unique name among the rival's teams (sets travel by name)
       var usados = {};
       rivales.forEach(function (x) { usados[String(x.nombre || "").toLowerCase()] = true; });
-      var base = String(eq.nombre || "RIVAL").slice(0, 24), nombre = base;
+      var base = String(eq.nombre || TEXTOS_EQUIPO().rival).slice(0, 24), nombre = base;
       for (var n = 2; usados[nombre.toLowerCase()]; n++) nombre = base.slice(0, 24 - String(n).length - 1).trim() + " " + n;
       s.copiaRival = { nombre: nombre, sets: sets };
       return { nombre: nombre, lugares: lugares, keys: keys, movimientos: movs };
     },
     nombreRival: function () {
-      if (!servidorActivo) return "RIVAL";
+      if (!servidorActivo) return TEXTOS_EQUIPO().rival;
       var r = servidorActivo.rivalEntrenamiento();
       var eq = r.equipos.equipos[r.equipos.activo || 0];
-      return eq && eq.nombre ? eq.nombre : "RIVAL";
+      return eq && eq.nombre ? eq.nombre : TEXTOS_EQUIPO().rival;
     },
     pasarRival: function (paso) {
       if (!servidorActivo) return;
@@ -5104,9 +5116,9 @@
   function idiomaDeIngreso() {
     try {
       var v = g0.call(real, "poketournament.idioma");
-      if (v === "es" || v === "en") return v;
+      if (v) return v;
     } catch (e) { /* no storage */ }
-    return document.documentElement.lang === "en" ? "en" : "es";
+    return window.PR_IDIOMA.codigo();
   }
 
   function esHardcore(nombre) {

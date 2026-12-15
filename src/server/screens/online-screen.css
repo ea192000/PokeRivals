@@ -7,6 +7,13 @@
   letter-spacing: 1px;
 }
 
+/* Its own color, not a gym's (crimson; training is emerald) */
+.online-pantalla {
+  --ctx: #e0303f;
+  --ctx-osc: #4a0f15;
+  --ctx-texto: #e0303f;
+}
+
 .online-pantalla .banda-ctx {
   z-index: 1;
   width: 960px;

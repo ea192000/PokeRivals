@@ -161,7 +161,7 @@ function s(e) {
 }
 
 function c(e, t, n, r = 50, i = n) {
-  if (!(n > 0)) throw Error(`Vida máxima inválida para '${e}': ${n}`);
+  if (!(n > 0)) throw Error(window.PR_CONSOLA.texto(`psMaximosInvalidos`, [e, n]));
   let a = {},
     c = {};
   for (let e of t) a[e.id] = e.ppArena, c[e.id] = 0;
@@ -225,7 +225,7 @@ function u(e) {
 }
 
 function d(e) {
-  if (e.ko) throw Error(`'${e.key}' está KO: no vuelve`);
+  if (e.ko) throw Error(window.PR_CONSOLA.texto(`estaKo`, [e.key]));
   return {
     hp: e.hp,
     pp: {
@@ -318,7 +318,7 @@ function g(e, t) {
 }
 
 function _(e, t, n) {
-  if (!e.equipo[t]) throw Error(`Slot inexistente: ${t}`);
+  if (!e.equipo[t]) throw Error(window.PR_CONSOLA.texto(`slotInexistente`, [t]));
   return {
     ...e,
     equipo: e.equipo.map((e, r) => r === t ? n : e)
@@ -326,7 +326,7 @@ function _(e, t, n) {
 }
 
 function v(e, t, n) {
-  if (n.length === 0 || n.length > i.equipoArmado) throw Error(`Equipo de ${n.length}: tiene que ser de 1 a ${i.equipoArmado}`);
+  if (n.length === 0 || n.length > i.equipoArmado) throw Error(window.PR_CONSOLA.texto(`equipoTamano`, [n.length, i.equipoArmado]));
   return {
     id: e,
     ladoId: t,
@@ -340,15 +340,15 @@ function v(e, t, n) {
 function y(e) {
   let t = new Set;
   for (let n of e) {
-    if (t.has(n.id)) throw Error(`Jugador repetido: ${n.id}`);
-    if (t.add(n.id), n.ladoId !== 0 && n.ladoId !== 1) throw Error(`Lado inválido para ${n.id}: ${n.ladoId}`)
+    if (t.has(n.id)) throw Error(window.PR_CONSOLA.texto(`jugadorRepetido`, [n.id]));
+    if (t.add(n.id), n.ladoId !== 0 && n.ladoId !== 1) throw Error(window.PR_CONSOLA.texto(`ladoInvalido`, [n.id, n.ladoId]))
   }
   let n = t => ({
       id: t,
       jugadores: e.filter(e => e.ladoId === t)
     }),
     r = [n(0), n(1)];
-  if (r.some(e => e.jugadores.length === 0)) throw Error(`Cada lado necesita al menos un jugador`);
+  if (r.some(e => e.jugadores.length === 0)) throw Error(window.PR_CONSOLA.texto(`ladoSinJugador`));
   return {
     lados: r
   }

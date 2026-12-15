@@ -13,7 +13,6 @@ import {
   p as ee
 } from "/js/game/trainers.js";
 import {
-  a as d,
   i as te,
   n as ne
 } from "/js/game/language.js";
@@ -711,21 +710,6 @@ var De = {
     dojo: me,
     cementerio: pe,
     nido: ve
-  },
-  Ae = {
-    estadio: `ESTÁNDAR`,
-    roca: `ROCA`,
-    agua: `AGUA`,
-    electrica: `ELÉCTRICA`,
-    planta: `PLANTA`,
-    veneno: `VENENO`,
-    psiquica: `PSÍQUICA`,
-    fuego: `FUEGO`,
-    tierra: `TIERRA`,
-    hielo: `HIELO`,
-    dojo: `DOJO`,
-    cementerio: `CEMENTERIO`,
-    nido: `NIDO`
   };
 
 // ARENAS NUEVAS (las 12 del online que se conservaron): sus datos viven en server/data/new-arenas.js
@@ -748,394 +732,11 @@ function Me(e) {
 function Ne(e) {
   return e.elegir(Oe) ?? `estadio`
 }
-var T = d({
-    resultado: {
-      ganaste: `¡GANASTE!`,
-      perdiste: `PERDISTE`,
-      empate: `EMPATE`
-    },
-    hud: {
-      nivel: `NV`,
-      sinCambios: `SIN CAMBIOS`,
-      cambiando: `CAMBIANDO`,
-      enCombate: `EN COMBATE · `,
-      cambioEn: `CAMBIO EN `,
-      listo: `LISTO`,
-      cambioA: `CAMBIO A`,
-      cambio: `CAMBIO`,
-      objetoActivado: e => `¡${e}!`,
-      arena: e => `ARENA · ${e}`,
-      clima: e => `CLIMA · ${{sol:`SOL`,lluvia:`LLUVIA`,arena:`TORMENTA DE ARENA`,nieve:`NIEVE`}[e] ?? e}`,
-      terreno: e => `TERRENO · ${{electrico:`CAMPO ELÉCTRICO`,templado:`CAMPO DE HIERBA`,psiquico:`CAMPO PSÍQUICO`,niebla:`CAMPO DE NIEBLA`}[e] ?? e}`,
-      sala: e => `SALA · ${{raro:`ESPACIO RARO`,extrana:`ZONA EXTRAÑA`,magica:`ZONA MÁGICA`,gravedad:`GRAVEDAD`}[e] ?? e}`,
-      concentracionRota: `¡Concentración rota!`,
-      sinVer: `sin ver`
-    },
-    pokebola: {
-      activo: `en la arena`,
-      banco: `en el banco`
-    },
-    esquiva: {
-      nombre: `ESQUIVA`,
-      lista: `LISTA`
-    },
-    tactil: {
-      salto: `SALTO`,
-      cancelar: `SUELTA AQUÍ PARA CANCELAR`,
-      girar: `GIRA EL TELÉFONO`,
-      horizontal: `Se juega en horizontal. La partida está en pausa.`,
-      horizontalEnRed: `Se juega en horizontal. La partida sigue: tu Pokémon queda quieto hasta que lo gires.`,
-      eligeOtro: `ELIGE OTRO: TOCA SU RETRATO`
-    },
-    decimal: `,`,
-    estados: {
-      quemadura: `QUE`,
-      gmax: `MAX`,
-      veneno: `ENV`,
-      venenoGrave: `TOX`,
-      paralisis: `PAR`,
-      sueno: `DOR`,
-      congelado: `HEL`,
-      confusion: `CNF`,
-      // Other timed effects (effect-icons.js, user decision 13/12/2026)
-      atadura: `ATA`,
-      aturdido: `ATD`,
-      ceguera: `CEG`,
-      bloqueo: `MOF`,
-      enamorado: `ENM`,
-      lento: `LEN`,
-      furia: `ENF`,
-      foco: `FOC`,
-      revelado: `REV`,
-      invisible: `INV`
-    },
-    etapas: {
-      ataque: `ATQ`,
-      defensa: `DEF`,
-      ataqueEspecial: `ATQ.E`,
-      defensaEspecial: `DEF.E`,
-      velocidad: `VEL`
-    },
-    pantalla: {
-      entrar: `PANTALLA COMPLETA`,
-      salir: `MODO VENTANA`,
-      arenaEntrar: `PANTALLA COMPLETA`,
-      arenaSalir: `VENTANA`
-    },
-    nivelDeBot: {
-      nombres: {
-        facil: `FÁCIL`,
-        normal: `NORMAL`,
-        dificil: `DIFÍCIL`
-      },
-      frases: {
-        facil: `Ataca poco y recibe más daño: para aprender los controles.`,
-        normal: `Apunta, esquiva a veces y cambia de Pokémon cuando le conviene.`,
-        dificil: `Apunta bien, esquiva lo que ve venir y castiga si te quedas quieto.`
-      }
-    },
-    otras: {
-      titulo: `Otras`,
-      frase: `Habilidades que la guía todavía no categoriza.`
-    },
-    mapas: {
-      ...Ae,
-      ...window.__PR_ARENAS_NUEVAS?.nombres
-    },
-    selectorDeArena: {
-      alAzar: `AL AZAR`,
-      titulo: `ARENA`,
-      laEligeElDueno: `LA ELIGE EL DUEÑO`
-    },
-    selectorDeCombate: {
-      titulo: `MODO`,
-      competitivo: `COMPETITIVO`,
-      libre: `LIBRE`,
-      lineaCompetitivo: `Tus Pokémon, a su nivel y con sus movimientos.`,
-      lineaLibre: `Los 150 a nivel 50, con equipos libres.`,
-      salaCompetitiva: `SALA COMPETITIVA`,
-      salaLibre: `SALA LIBRE`,
-      unoContraUno: `1 VS 1`,
-      dosContraDos: `2 VS 2`,
-      necesitasCuenta: `Necesitas cuenta para jugar con tu colección.`,
-      conCuenta: `CON CUENTA`,
-      conQuePokemon: `con qué Pokémon se juega`
-    },
-    contraLaCpu: {
-      cuenta: e => `SIGUE SOLO EN ${e} S`,
-      saltarPrueba: `SALTAR PRUEBA`,
-      saltarPruebaTitulo: `Saltar la prueba y elegir tus iniciales`,
-      volverAlHub: `Volver al hub`,
-      preparandoLaArena: `Preparando la arena`,
-      preparandoLosEfectos: e => `Preparando los efectos · ${e}%`,
-      arena: e => `ARENA · ${e}`,
-      errorDeCarga: `No se pudo cargar la arena. Revisa tu conexión e inténtalo de nuevo.`,
-      finDePrueba: `Ganes o pierdas, ahora eliges tus tres primeros Pokémon.`,
-      elegirStarters: `ELEGIR MI INICIAL`,
-      finDeMedicion: `La medición terminó.`,
-      otraIgual: `OTRA IGUAL`
-    }
-  }, {
-    resultado: {
-      ganaste: `YOU WIN!`,
-      perdiste: `YOU LOSE`,
-      empate: `DRAW`
-    },
-    hud: {
-      nivel: `LV`,
-      sinCambios: `NO SWITCHES`,
-      cambiando: `SWITCHING`,
-      enCombate: `IN COMBAT · `,
-      cambioEn: `SWITCH IN `,
-      listo: `READY`,
-      cambioA: `SWITCH TO`,
-      cambio: `SWITCH`,
-      objetoActivado: e => `${e}!`,
-      arena: e => `ARENA · ${e}`,
-      clima: e => `WEATHER · ${{sol:`SUN`,lluvia:`RAIN`,arena:`SANDSTORM`,nieve:`SNOW`}[e] ?? e}`,
-      terreno: e => `TERRAIN · ${{electrico:`ELECTRIC TERRAIN`,templado:`GRASSY TERRAIN`,psiquico:`PSYCHIC TERRAIN`,niebla:`MISTY TERRAIN`}[e] ?? e}`,
-      sala: e => `ROOM · ${{raro:`TRICK ROOM`,extrana:`WONDER ROOM`,magica:`MAGIC ROOM`,gravedad:`GRAVITY`}[e] ?? e}`,
-      concentracionRota: `Focus broken!`,
-      sinVer: `unseen`
-    },
-    pokebola: {
-      activo: `in the arena`,
-      banco: `on the bench`
-    },
-    esquiva: {
-      nombre: `DODGE`,
-      lista: `READY`
-    },
-    tactil: {
-      salto: `JUMP`,
-      cancelar: `RELEASE HERE TO CANCEL`,
-      girar: `ROTATE YOUR PHONE`,
-      horizontal: `Play in landscape. The match is paused.`,
-      horizontalEnRed: `Play in landscape. The match keeps going: your Pokémon stands still until you rotate.`,
-      eligeOtro: `PICK ANOTHER: TAP ITS PORTRAIT`
-    },
-    decimal: `.`,
-    estados: {
-      quemadura: `BRN`,
-      gmax: `MAX`,
-      veneno: `PSN`,
-      venenoGrave: `TOX`,
-      paralisis: `PAR`,
-      sueno: `SLP`,
-      congelado: `FRZ`,
-      confusion: `CNF`,
-      // Other timed effects (effect-icons.js, user decision 13/12/2026)
-      atadura: `ROT`,
-      aturdido: `STN`,
-      ceguera: `BLN`,
-      bloqueo: `TNT`,
-      enamorado: `ILV`,
-      lento: `SLW`,
-      furia: `RAG`,
-      foco: `FOC`,
-      revelado: `REV`,
-      invisible: `INV`
-    },
-    etapas: {
-      ataque: `ATK`,
-      defensa: `DEF`,
-      ataqueEspecial: `SPA`,
-      defensaEspecial: `SPD`,
-      velocidad: `SPE`
-    },
-    pantalla: {
-      entrar: `FULLSCREEN`,
-      salir: `WINDOW MODE`,
-      arenaEntrar: `FULLSCREEN`,
-      arenaSalir: `WINDOW`
-    },
-    nivelDeBot: {
-      nombres: {
-        facil: `EASY`,
-        normal: `NORMAL`,
-        dificil: `HARD`
-      },
-      frases: {
-        facil: `Uses few moves and takes hits: to learn the controls.`,
-        normal: `Aims, dodges sometimes and switches Pokémon when it suits it.`,
-        dificil: `Aims well, dodges what it sees coming and punishes you if you stand still.`
-      }
-    },
-    otras: {
-      titulo: `Other`,
-      frase: `Abilities the guide doesn't categorize yet.`
-    },
-    mapas: {
-      estadio: `DEFAULT`,
-      roca: `ROCK`,
-      agua: `WATER`,
-      electrica: `ELECTRIC`,
-      planta: `GRASS`,
-      veneno: `POISON`,
-      psiquica: `PSYCHIC`,
-      fuego: `FIRE`,
-      tierra: `GROUND`,
-      hielo: `ICE`,
-      dojo: `DOJO`,
-      cementerio: `GRAVEYARD`,
-      nido: `NEST`,
-      ...window.__PR_ARENAS_NUEVAS?.nombresEn
-    },
-    selectorDeArena: {
-      alAzar: `RANDOM`,
-      titulo: `ARENA`,
-      laEligeElDueno: `HOST PICKS`
-    },
-    selectorDeCombate: {
-      titulo: `MODE`,
-      competitivo: `COMPETITIVE`,
-      libre: `FREE`,
-      lineaCompetitivo: `Your Pokémon, at their level and with their moves.`,
-      lineaLibre: `All 150 at level 50, with free teams.`,
-      salaCompetitiva: `COMPETITIVE ROOM`,
-      salaLibre: `FREE ROOM`,
-      unoContraUno: `1 VS 1`,
-      dosContraDos: `2 VS 2`,
-      necesitasCuenta: `You need an account to play with your collection.`,
-      conCuenta: `WITH ACCOUNT`,
-      conQuePokemon: `which Pokémon you play with`
-    },
-    contraLaCpu: {
-      cuenta: e => `CONTINUES IN ${e} S`,
-      saltarPrueba: `SKIP PRACTICE`,
-      saltarPruebaTitulo: `Skip the practice match and choose your starters`,
-      volverAlHub: `Back to the hub`,
-      preparandoLaArena: `Preparing the arena`,
-      preparandoLosEfectos: e => `Preparing effects · ${e}%`,
-      arena: e => `ARENA · ${e}`,
-      errorDeCarga: `Couldn't load the arena. Check your connection and try again.`,
-      finDePrueba: `Win or lose, now you choose your first three Pokémon.`,
-      elegirStarters: `CHOOSE MY STARTER`,
-      finDeMedicion: `The benchmark finished.`,
-      otraIgual: `AGAIN`
-    }
-  }),
-  Pe = e => T().mapas[e],
+var T = window.PR_IDIOMA.dicc("match"),
+  // Arena names: section "arenas" (the classic ones and the new ones of server/data/new-arenas.js)
+  Pe = e => window.PR_IDIOMA.t(`arenas.${e}`) ?? void 0,
   Fe = e => T().nivelDeBot.nombres[e],
-  Ie = d({
-    conectado: `Mando conectado`,
-    desconectado: `Mando desconectado`,
-    eje: `EJE`,
-    fila: `MANDO`,
-    filaQue: `Qué botón hace cada cosa, la zona muerta de los sticks, invertir el apuntado y la vibración.`,
-    configurar: `CONFIGURAR`,
-    titulo: `CONTROLES DEL MANDO`,
-    sinMando: `Conecta un mando y pulsa cualquier botón para verlo aquí.`,
-    conMando: e => `Mando: ${e}`,
-    combate: `EN COMBATE`,
-    menus: `EN LOS MENÚS`,
-    opciones: `OPCIONES`,
-    acciones: {
-      mover: `Mover`,
-      apuntar: `Apuntar`,
-      mov1: `Movimiento 1`,
-      mov2: `Movimiento 2`,
-      mov3: `Movimiento 3`,
-      mov4: `Movimiento 4`,
-      esquivar: `Esquivar`,
-      saltar: `Saltar`,
-      cancelar: `Cancelar el tiro`,
-      bancoIzq: `Banco: anterior`,
-      bancoDer: `Banco: siguiente`,
-      sacar: `Sacar al elegido`,
-      pausa: `Pausa / salir`,
-      confirmar: `Confirmar`,
-      volver: `Volver`
-    },
-    cambiarAccion: (e, t) => `${e}: ${t}. Cambiar`,
-    apreta: `PULSA UN BOTÓN…`,
-    apretaQue: e => `Pulsa el botón para ${e.toLowerCase()} (ESC o 5 s sin tocar nada: se deja como estaba).`,
-    intercambio: (e, t) => `${e} pasó a ${t}.`,
-    asignado: (e, t) => `${e}: ${t}.`,
-    rechazo: {
-      reservado: `Ese botón no se puede usar.`,
-      cruzEnMenu: `La cruz navega los menús: elige otro botón.`
-    },
-    zona: `ZONA MUERTA`,
-    zonaQue: `Cuánto hay que inclinar los sticks antes de que cuenten.`,
-    zonas: {
-      baja: `BAJA`,
-      media: `MEDIA`,
-      alta: `ALTA`
-    },
-    invertirY: `INVERTIR EL APUNTADO`,
-    invertirYQue: `Arriba en el stick apunta hacia abajo.`,
-    vibracion: `VIBRACIÓN`,
-    vibracionQue: `Al recibir un golpe fuerte y al caer, si el mando y el navegador la tienen.`,
-    zurdo: `INTERCAMBIAR STICKS`,
-    zurdoQue: `Para zurdos: el derecho camina y el izquierdo apunta.`,
-    restablecer: `RESTABLECER`,
-    restablecido: `Todo volvió a los valores por defecto.`,
-    guia: {
-      moverse: (e, t, n, r) => `Camina con ${e}. ${t} salta y ${n} esquiva: una esquiva cada ${r} s, guárdala para cuando más la necesites.`,
-      atacar: e => `Mantén el botón de un movimiento, apunta con ${e} y suéltalo para lanzar. Sin apuntar, sale hacia donde miras.`,
-      cambiar: (e, t, n) => `${e} y ${t} eligen quién entra; al pulsar ${n} lo saca.`
-    }
-  }, {
-    conectado: `Controller connected`,
-    desconectado: `Controller disconnected`,
-    eje: `AXIS`,
-    fila: `CONTROLLER`,
-    filaQue: `Which button does what, stick dead zone, inverted aim and rumble.`,
-    configurar: `SET UP`,
-    titulo: `CONTROLLER SETTINGS`,
-    sinMando: `Connect a controller and press any button to see it here.`,
-    conMando: e => `Controller: ${e}`,
-    combate: `IN BATTLE`,
-    menus: `IN MENUS`,
-    opciones: `OPTIONS`,
-    acciones: {
-      mover: `Move`,
-      apuntar: `Aim`,
-      mov1: `Move 1`,
-      mov2: `Move 2`,
-      mov3: `Move 3`,
-      mov4: `Move 4`,
-      esquivar: `Dodge`,
-      saltar: `Jump`,
-      cancelar: `Cancel the shot`,
-      bancoIzq: `Bench: previous`,
-      bancoDer: `Bench: next`,
-      sacar: `Send out the pick`,
-      pausa: `Pause / leave`,
-      confirmar: `Confirm`,
-      volver: `Back`
-    },
-    cambiarAccion: (e, t) => `${e}: ${t}. Change`,
-    apreta: `PRESS A BUTTON…`,
-    apretaQue: e => `Press the button to ${e.toLowerCase()} (ESC or 5 s idle: it stays as it was).`,
-    intercambio: (e, t) => `${e} moved to ${t}.`,
-    asignado: (e, t) => `${e}: ${t}.`,
-    rechazo: {
-      reservado: `That button can't be used.`,
-      cruzEnMenu: `The d-pad moves through menus: pick another button.`
-    },
-    zona: `DEAD ZONE`,
-    zonaQue: `How far the sticks must tilt before they count.`,
-    zonas: {
-      baja: `LOW`,
-      media: `MEDIUM`,
-      alta: `HIGH`
-    },
-    invertirY: `INVERT AIM`,
-    invertirYQue: `Up on the stick aims down.`,
-    vibracion: `RUMBLE`,
-    vibracionQue: `On a heavy hit and when you faint, if the controller and browser support it.`,
-    zurdo: `SWAP STICKS`,
-    zurdoQue: `Left-handed: the right stick walks and the left one aims.`,
-    restablecer: `RESET`,
-    restablecido: `Everything is back to the defaults.`,
-    guia: {
-      moverse: (e, t, n, r) => `Walk with ${e}. ${t} jumps and ${n} dodges: one dodge every ${r} s, save it for what hurts.`,
-      atacar: e => `Hold a move's button, aim with ${e} and let go to throw. Without aiming, it goes where you're facing.`,
-      cambiar: (e, t, n) => `${e} and ${t} pick who goes out; a tap of ${n} sends it out.`
-    }
-  }),
+  Ie = window.PR_IDIOMA.dicc("gamepad"),
   E = {
     A: 0,
     B: 1,
@@ -1500,7 +1101,7 @@ var ht = 250,
       for (let e of [...this.oyentes.cuadro]) try {
         e(n, t)
       } catch (e) {
-        console.error(`Una pantalla falló al leer el mando`, e)
+        window.PR_CONSOLA.error(`pantallaMando`, null, e)
       }
     }
     usar(e, t) {
@@ -1955,7 +1556,7 @@ function $t(e, t, n) {
 }
 
 function G(e) {
-  return `${(Math.ceil(e*10)/10).toFixed(1).replace(`.`,T().decimal)} s`
+  return T().segundos(window.PR_IDIOMA.decimal((Math.ceil(e*10)/10).toFixed(1)))
 }
 
 function en(e, t) {
@@ -2146,223 +1747,7 @@ function dn(e, t, n, r = !1) {
     };
   return a(t), i
 }
-var fn = d({
-    dondeEstas: `Dónde estás`,
-    irAlHome: `Ir al home`,
-    volver: `VOLVER`,
-    cerrar: `CERRAR`,
-    si: `SÍ`,
-    no: `NO`,
-    siAccion: e => `SÍ, ${e}`,
-    ayuda: `ayuda`,
-    jugador: `Jugador`,
-    nv: `NV`,
-    nivelPalabra: `NIVEL`,
-    habilidad: `HABILIDAD`,
-    naturaleza: `NATURALEZA`,
-    esfuerzo: `ESFUERZO`,
-    esfuerzoMax: `MAX`,
-    nivelDe: (e, t) => `${e}, nivel ${t}`,
-    aviso: {
-      cerrar: `cerrar aviso`
-    },
-    guardado: {
-      nada: ``,
-      guardando: `GUARDANDO…`,
-      guardado: `GUARDADO`,
-      error: `NO SE GUARDÓ`,
-      reintentar: `REINTENTAR`
-    },
-    carga: {
-      servidorDormido: `El servidor se está levantando: falta poco.`,
-      reintentar: `REINTENTAR`,
-      volver: `VOLVER`,
-      cargandoElJuego: `Cargando el juego`,
-      noSePudo: `No se pudo cargar el juego. Revisa tu conexión y prueba de nuevo.`,
-      versionNueva: `Hay una versión nueva del juego: recarga la página (F5).`
-    },
-    celular: {
-      horizontal: `PokeRivals se juega con el teléfono acostado.`,
-      agrandar: `Agranda la ventana: el juego tiene una resolución de 960×540.`
-    },
-    legal: {
-      proyecto: `Proyecto de fans sin fines de lucro · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo / Creatures / GAME FREAK · `,
-      aviso: `Aviso legal`,
-      tecladoYMouse: `TECLADO Y RATÓN`,
-      paginaAviso: `static/legal-notice-es.html`,
-      paginaPrivacidad: `static/privacy-es.html`
-    },
-    recursos: {
-      nombre: {
-        caramelos: [`caramelo`, `caramelos`],
-        oro: [`de oro`, `de oro`],
-        boletos: [`boleto`, `boletos`],
-        medallas: [`medalla`, `medallas`]
-      },
-      visible: {
-        caramelos: [`CARAMELO`, `CARAMELOS`],
-        oro: [`ORO`, `ORO`],
-        boletos: [`BOLETO`, `BOLETOS`],
-        medallas: [`MEDALLA`, `MEDALLAS`]
-      },
-      progreso: (e, t, n) => `${e} de ${t} ${n}`
-    },
-    tira: {
-      tuEquipo: `Tu equipo`,
-      huecoLibre: (e, t) => `Hueco ${e} libre${t?`: elegir un Pokémon`:``}`,
-      elegir: `+ ELEGIR`,
-      libre: `LIBRE`,
-      abrirEnEquipo: `. Abrir en EQUIPO`,
-      sinObjeto: `Sin objeto`,
-      sinBaya: `Sin consumible`,
-      cambiar: `: cambiar`,
-      equipar: `: equipar`,
-      objeto: `OBJETO`,
-      baya: `BAYA`,
-      huecoLibreMarca: `HUECO LIBRE`,
-      puedeSubir: (e, t) => `${e} puede subir al nivel ${t}`,
-      seguro: e => `¿NV ${e}? SÍ`,
-      subir: (e, t, n) => `Subir a ${e} al nivel ${t} por ${n} caramelo${n===1?``:`s`}`
-    },
-    sonido: {
-      silenciar: `Silenciar todo (M)`,
-      activar: `Activar el sonido (M)`,
-      silenciarEfectos: `Silenciar los efectos`,
-      activarEfectos: `Activar los efectos`,
-      volumen: `Volumen de los efectos`,
-      musica: `Volumen de la música`,
-      callarMusica: `Silenciar la música`,
-      activarMusica: `Activar la música`
-    },
-    ajustes: {
-      titulo: `AJUSTES`,
-      camaraLenta: `CÁMARA LENTA`,
-      camaraLentaQue: `Al apuntar un movimiento listo o al elegir el cambio, la batalla se ralentiza y vuelve poco a poco a la normalidad.`,
-      sonido: `SONIDO`,
-      sonidoQue: `Todo el sonido del juego. La tecla M lo activa o lo silencia.`,
-      efectos: `EFECTOS`,
-      efectosQue: `Golpes, voces y menús. El icono del altavoz los silencia.`,
-      musica: `MÚSICA`,
-      musicaQue: `La música de los menús y los combates. El icono de la nota la silencia.`,
-      idioma: `IDIOMA`,
-      idiomaQue: `El idioma de todo el juego.`,
-      pixelExacto: `PÍXEL EXACTO`,
-      pixelExactoQue: `Solo escalas enteras: el pixel art sin suavizado, aunque el juego se verá más pequeño. Si tu ordenador va lento, también ayuda.`,
-      pantalla: `PANTALLA`,
-      pantallaQue: `El juego tiene una resolución de 960×540 y escala en enteros; F11 también sirve.`,
-      datos: `DATOS DE RENDIMIENTO`,
-      datosBloqueado: `Tu navegador pide no rastrear: no se envía nada.`,
-      datosQue: `Tiempos de cuadro, ping y cómo terminó cada partida, sin nombre, sin IP y sin sala: para que el juego vaya más fluido.`
-    }
-  }, {
-    dondeEstas: `Where you are`,
-    irAlHome: `Go to home`,
-    volver: `BACK`,
-    cerrar: `CLOSE`,
-    si: `YES`,
-    no: `NO`,
-    siAccion: e => `YES, ${e}`,
-    ayuda: `help`,
-    jugador: `Player`,
-    nv: `LV`,
-    nivelPalabra: `LEVEL`,
-    habilidad: `ABILITY`,
-    naturaleza: `NATURE`,
-    esfuerzo: `EFFORT`,
-    esfuerzoMax: `MAX`,
-    nivelDe: (e, t) => `${e}, level ${t}`,
-    aviso: {
-      cerrar: `close notice`
-    },
-    guardado: {
-      nada: ``,
-      guardando: `SAVING…`,
-      guardado: `SAVED`,
-      error: `NOT SAVED`,
-      reintentar: `RETRY`
-    },
-    carga: {
-      servidorDormido: `The server is starting up: almost ready.`,
-      reintentar: `RETRY`,
-      volver: `BACK`,
-      cargandoElJuego: `Loading the game`,
-      noSePudo: `Couldn't load the game. Check your connection and try again.`,
-      versionNueva: `There's a new version of the game: reload the page (F5).`
-    },
-    celular: {
-      horizontal: `PokeRivals is played with the phone sideways.`,
-      agrandar: `Make the window bigger: the game's resolution is 960×540.`
-    },
-    legal: {
-      proyecto: `Non-profit fan project · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo / Creatures / GAME FREAK · `,
-      aviso: `Legal notice`,
-      tecladoYMouse: `KEYBOARD & MOUSE`,
-      paginaAviso: `static/legal-notice-en.html`,
-      paginaPrivacidad: `static/privacy-en.html`
-    },
-    recursos: {
-      nombre: {
-        caramelos: [`candy`, `candies`],
-        oro: [`gold`, `gold`],
-        boletos: [`ticket`, `tickets`],
-        medallas: [`badge`, `badges`]
-      },
-      visible: {
-        caramelos: [`CANDY`, `CANDIES`],
-        oro: [`GOLD`, `GOLD`],
-        boletos: [`TICKET`, `TICKETS`],
-        medallas: [`BADGE`, `BADGES`]
-      },
-      progreso: (e, t, n) => `${e} of ${t} ${n}`
-    },
-    tira: {
-      tuEquipo: `Your team`,
-      huecoLibre: (e, t) => `Slot ${e} empty${t?`: choose a Pokémon`:``}`,
-      elegir: `+ PICK`,
-      libre: `EMPTY`,
-      abrirEnEquipo: `. Open in TEAM`,
-      sinObjeto: `No item`,
-      sinBaya: `No consumable`,
-      cambiar: `: change`,
-      equipar: `: equip`,
-      objeto: `ITEM`,
-      baya: `BERRY`,
-      huecoLibreMarca: `EMPTY SLOT`,
-      puedeSubir: (e, t) => `${e} can level up to ${t}`,
-      seguro: e => `LV ${e}? YES`,
-      subir: (e, t, n) => `Raise ${e} to level ${t} for ${n} ${n===1?`candy`:`candies`}`
-    },
-    sonido: {
-      silenciar: `Mute all sound (M)`,
-      activar: `Unmute sound (M)`,
-      silenciarEfectos: `Mute sound effects`,
-      activarEfectos: `Unmute sound effects`,
-      volumen: `Sound effects volume`,
-      musica: `Music volume`,
-      callarMusica: `Mute music`,
-      activarMusica: `Unmute music`
-    },
-    ajustes: {
-      titulo: `SETTINGS`,
-      camaraLenta: `SLOW MOTION`,
-      camaraLentaQue: `While aiming a ready move or choosing a switch, the battle slows down and gradually returns to normal.`,
-      sonido: `SOUND`,
-      sonidoQue: `All game audio. Press M to mute or unmute.`,
-      efectos: `EFFECTS`,
-      efectosQue: `Hits, cries and menus. The speaker icon mutes them.`,
-      musica: `MUSIC`,
-      musicaQue: `Menu and battle music. The note icon mutes it.`,
-      idioma: `LANGUAGE`,
-      idiomaQue: `The language of the whole game.`,
-      pixelExacto: `EXACT PIXEL`,
-      pixelExactoQue: `Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.`,
-      pantalla: `SCREEN`,
-      pantallaQue: `The game's resolution is 960×540 and it scales in whole steps; F11 works too.`,
-      datos: `PERFORMANCE DATA`,
-      datosBloqueado: `Your browser asks not to be tracked: nothing is sent.`,
-      datosQue: `Frame times, ping and how each match ended, with no name, no IP and no room: to keep the game running smoothly.`
-    }
-  }),
+var fn = window.PR_IDIOMA.dicc("ui"),
   q = {
     toleranciaAbajo: .04,
     toleranciaArriba: .02,
@@ -2520,174 +1905,21 @@ function Pn(e, t) {
     i = n.width / f.width;
   e.style.transform = `translate(${Math.round(n.left-r.left)}px, ${Math.round(n.top-r.top)}px) scale(${i})`
 }
-var Y = d({
-    errores: {
-      sinCuenta: `Entra con tu cuenta para usar amigos.`,
-      sesionVencida: `Tu sesión venció: se está renovando, prueba de nuevo.`,
-      cuentasNoDisponibles: `Las cuentas no están disponibles ahora. El juego sigue igual.`,
-      sinApodo: `Primero ingresa tu nombre de usuario.`,
-      apodoTomado: `Ese nombre de usuario ya lo tiene otra persona.`,
-      apodoInvalido: `Ese nombre de usuario no se puede usar.`,
-      cambioDeApodo: e => `Ya cambiaste el nombre de usuario hoy: vas a poder de nuevo en ${e}.`,
-      noEncontrado: `No encontramos a nadie con ese código o nombre de usuario.`,
-      maximoBloqueados: `Llegaste al máximo de bloqueados.`,
-      maximoAmigos: `Llegaron al máximo de 100 amigos.`,
-      bandejaLlena: `Esa persona tiene demasiadas solicitudes pendientes.`,
-      sinResponder: `Tienes 20 solicitudes sin responder: espera o cancela alguna.`,
-      demasiadasSolicitudes: `Demasiadas solicitudes seguidas: prueba en un rato.`,
-      loBloqueaste: `Lo bloqueaste: desbloquéalo primero.`,
-      amigoNoDisponible: `Ese amigo no está conectado o está en combate.`,
-      limiteInvitaciones: `Demasiadas invitaciones seguidas: espera un minuto.`,
-      ordenConDetalle: e => `No se puede: ${e}.`,
-      orden: `Eso no se puede hacer ahora.`,
-      flood: `Demasiadas acciones seguidas: espera un momento.`,
-      otro: `No se pudo hacer.`
-    },
-    invitacionEnviada: e => `Invitación enviada a ${e}.`,
-    tuAmigo: `tu amigo`,
-    estado: {
-      desconectado: `DESCONECTADO`,
-      conectado: `CONECTADO`,
-      enSala: `EN UNA SALA`,
-      enCombate: `EN COMBATE`
-    },
-    apodo: {
-      corto: `El nombre de usuario necesita 3 letras como mínimo.`,
-      largo: `El nombre de usuario puede tener 16 letras como máximo.`,
-      caracteres: `Solo letras, números, guion y guion bajo (sin espacios).`
-    },
-    codigo: {
-      largo: `El código de amigo tiene 8 caracteres.`,
-      inexistente: `Ese código no existe: no usa I, L, O, 0 ni 1.`
-    }
-  }, {
-    errores: {
-      sinCuenta: `Sign in with your account to use friends.`,
-      sesionVencida: `Your session expired: it's being renewed, try again.`,
-      cuentasNoDisponibles: `Accounts aren't available right now. The game keeps working.`,
-      sinApodo: `Choose your username first.`,
-      apodoTomado: `Someone else already has that username.`,
-      apodoInvalido: `That username can't be used.`,
-      cambioDeApodo: e => `You already changed your username today: you'll be able to again in ${e}.`,
-      noEncontrado: `We couldn't find anyone with that code or username.`,
-      maximoBloqueados: `You've reached the maximum of blocked users.`,
-      maximoAmigos: `The limit of 100 friends was reached.`,
-      bandejaLlena: `That person has too many pending requests.`,
-      sinResponder: `You have 20 unanswered requests: wait or cancel some.`,
-      demasiadasSolicitudes: `Too many requests in a row: try again in a while.`,
-      loBloqueaste: `You blocked them: unblock them first.`,
-      amigoNoDisponible: `That friend isn't online or is in a battle.`,
-      limiteInvitaciones: `Too many invitations in a row: wait a minute.`,
-      ordenConDetalle: e => `Can't do that: ${e}.`,
-      orden: `That can't be done right now.`,
-      flood: `Too many actions in a row: wait a moment.`,
-      otro: `Couldn't do that.`
-    },
-    invitacionEnviada: e => `Invitation sent to ${e}.`,
-    tuAmigo: `your friend`,
-    estado: {
-      desconectado: `OFFLINE`,
-      conectado: `ONLINE`,
-      enSala: `IN A ROOM`,
-      enCombate: `IN BATTLE`
-    },
-    apodo: {
-      corto: `The username needs at least 3 letters.`,
-      largo: `The username can have at most 16 letters.`,
-      caracteres: `Only letters, numbers, hyphen and underscore (no spaces).`
-    },
-    codigo: {
-      largo: `The friend code has 8 characters.`,
-      inexistente: `That code doesn't exist: it doesn't use I, L, O, 0 or 1.`
-    }
-  }),
-  X = d({
-    version: `Hay una versión nueva del juego: recarga la página.`,
-    malformado: `El servidor no entendió un mensaje y cortó la conexión.`,
-    flood: `Demasiados mensajes seguidos: el servidor cortó la conexión.`,
-    orden: `Esa acción no se puede hacer ahora.`,
-    salaInexistente: `No hay ninguna sala con ese código.`,
-    salaLlena: `La sala está llena.`,
-    esperaLlena: `La espera de la sala está llena.`,
-    asientoOcupado: `Ese lugar ya está ocupado.`,
-    equipoInvalido: `El servidor rechazó el equipo.`,
-    equipoInvalidoPor: e => `El servidor rechazó el equipo: ${e}.`,
-    noAnfitrion: `Solo el dueño de la sala puede hacer eso.`,
-    echado: `El dueño de la sala te sacó. No puedes volver a entrar a esa sala.`,
-    faltanListos: `Todavía hay jugadores que no están listos.`,
-    asientosVacios: `Faltan jugadores: hay lugares vacíos y la sala no usa bots.`,
-    nadieSentado: `No hay nadie sentado: toma un lugar para comenzar.`,
-    limiteSalas: `Ya abriste demasiadas salas: cierra alguna antes de crear otra.`,
-    limiteConexiones: `Demasiadas conexiones desde tu red.`,
-    inactivo: `La sala estuvo demasiado tiempo sin actividad y se cerró.`,
-    servidorLleno: `El servidor está lleno. Prueba en un rato.`,
-    reanudacion: `No se pudo volver a la partida: ya terminó o pasó el tiempo para volver.`,
-    reemplazado: `La partida siguió en otra pestaña o dispositivo.`,
-    token: `Tu sesión no es válida: vuelve a entrar con tu cuenta.`,
-    apodoCorto: `El nombre de usuario necesita 2 letras como mínimo.`,
-    apodoLargo: `El nombre de usuario puede tener 16 letras como máximo.`,
-    apodoLetras: `Solo letras, números, espacios, guion y guion bajo.`,
-    codigoLargo: `El código tiene 6 letras.`,
-    codigoNoExiste: `Ese código no existe: no usa I ni O.`,
-    juegaContra: (e, t) => `Esta sala juega ${e} contra ${e}: tu equipo tiene ${t}.`,
-    equipoNoSeManda: `Tu equipo no se puede mandar (revísalo en el armador).`,
-    elegiDeTuColeccion: e => `Esta sala juega ${e} contra ${e}: elige ${e} Pokémon de tu colección.`,
-    coleccionNoSeManda: `Tu equipo de la colección no se puede mandar.`,
-    asientoLibreConBot: e => `libre · bot ${e} si nadie entra`,
-    esperandoJugador: `esperando jugador`,
-    sinConexion: `No se pudo conectar con el servidor.`,
-    conexionCortada: `Se cortó la conexión con el servidor.`,
-    bot: e => `bot (${e})`
-  }, {
-    version: `There's a new version of the game: reload the page.`,
-    malformado: `The server didn't understand a message and closed the connection.`,
-    flood: `Too many messages in a row: the server closed the connection.`,
-    orden: `That can't be done right now.`,
-    salaInexistente: `There's no room with that code.`,
-    salaLlena: `The room is full.`,
-    esperaLlena: `The room's waiting list is full.`,
-    asientoOcupado: `That spot is already taken.`,
-    equipoInvalido: `The server rejected the team.`,
-    equipoInvalidoPor: e => `The server rejected the team: ${e}.`,
-    noAnfitrion: `Only the room's owner can do that.`,
-    echado: `The room's owner removed you. You can't rejoin that room.`,
-    faltanListos: `Some players aren't ready yet.`,
-    asientosVacios: `Players missing: there are empty spots and the room doesn't use bots.`,
-    nadieSentado: `Nobody is seated: take a spot to start.`,
-    limiteSalas: `You've opened too many rooms: close one before creating another.`,
-    limiteConexiones: `Too many connections from your network.`,
-    inactivo: `The room was idle for too long and closed.`,
-    servidorLleno: `The server is full. Try again in a while.`,
-    reanudacion: `Couldn't return to the match: it already ended or the time to return ran out.`,
-    reemplazado: `The match continued in another tab or device.`,
-    token: `Your session isn't valid: sign in to your account again.`,
-    apodoCorto: `Your username needs at least 2 letters.`,
-    apodoLargo: `Your username can have at most 16 letters.`,
-    apodoLetras: `Only letters, numbers, spaces, hyphens and underscores.`,
-    codigoLargo: `The code has 6 letters.`,
-    codigoNoExiste: `That code doesn't exist: it never uses I or O.`,
-    juegaContra: (e, t) => `This room plays ${e} vs ${e}: your team has ${t}.`,
-    equipoNoSeManda: `Your team can't be sent (check it in the team builder).`,
-    elegiDeTuColeccion: e => `This room plays ${e} vs ${e}: pick ${e} Pokémon from your collection.`,
-    coleccionNoSeManda: `Your collection team can't be sent.`,
-    asientoLibreConBot: e => `open · ${e} bot if nobody joins`,
-    esperandoJugador: `waiting for a player`,
-    sinConexion: `Couldn't connect to the server.`,
-    conexionCortada: `The connection to the server was lost.`,
-    bot: e => `bot (${e})`
-  }),
+var Y = window.PR_IDIOMA.dicc("friends"),
+  X = window.PR_IDIOMA.dicc("onlineRoom"),
+  // The online server answers in Spanish: each answer it sends -> its key in "serverMessages"
   Fn = {
-    "sal de la sala para cambiar el apodo": `leave the room to change your username`,
-    "ese código es el tuyo": `that code is yours`,
-    "sin sala": `you're not in a room`,
-    "ya está en tu sala": `they're already in your room`,
-    "ya lo invitaste": `you already invited them`,
-    "no se pudo empezar": `the match couldn't start`,
-    "la sala falló": `the room failed`,
-    "ya estás en una sala": `you're already in a room`,
-    "sala libre: envía el equipo entero": `free room: send your whole team`,
-    "sala competitiva: envía tus lugares": `competitive room: send your collection spots`,
-    "competitivo: juega 3 contra 3": `competitive: it's 3 vs 3`
+    "sal de la sala para cambiar el apodo": `salParaCambiarApodo`,
+    "ese código es el tuyo": `codigoTuyo`,
+    "sin sala": `sinSala`,
+    "ya está en tu sala": `yaEstaEnTuSala`,
+    "ya lo invitaste": `yaLoInvitaste`,
+    "no se pudo empezar": `noSePudoEmpezar`,
+    "la sala falló": `salaFallo`,
+    "ya estás en una sala": `yaEstasEnSala`,
+    "sala libre: envía el equipo entero": `salaLibreEquipo`,
+    "sala competitiva: envía tus lugares": `salaCompetitivaLugares`,
+    "competitivo: juega 3 contra 3": `competitivoTres`
   };
 
 function normalizarDetalleSala(e) {
@@ -2696,8 +1928,14 @@ function normalizarDetalleSala(e) {
     .replaceAll(`sala competitiva: mandá tus lugares`, `sala competitiva: envía tus lugares`);
 }
 
+// The language the online server writes its answers in: an unknown answer is shown as it comes only to players of that language
+var IDIOMA_DEL_SERVIDOR = `es`;
+
 function In(e) {
-  return e ? te() === `es` ? normalizarDetalleSala(e).replace(/apodo/g, `nombre de usuario`) : Fn[normalizarDetalleSala(e)] ?? null : null
+  if (!e) return null;
+  let t = normalizarDetalleSala(e),
+    n = Fn[t];
+  return n ? window.PR_IDIOMA.t(`serverMessages.${n}`) : te() === IDIOMA_DEL_SERVIDOR ? t.replace(/apodo/g, `nombre de usuario`) : null
 }
 var Ln = (e, t) => ({
     get texto() {
@@ -2720,7 +1958,7 @@ var Ln = (e, t) => ({
   Bn = new Set([`sinCuenta`, `sesionVencida`, `cuentasNoDisponibles`, `sinApodo`, `apodoTomado`, `apodoInvalido`, `cambioDeApodo`, `noEncontrado`, `limiteAmigos`, `limiteSolicitudes`, `demasiadasSolicitudes`, `loBloqueaste`, `amigoNoDisponible`, `limiteInvitaciones`]);
 
 function Vn(e) {
-  return e >= 3600 ? `${Math.ceil(e/3600)} h` : e >= 60 ? `${Math.ceil(e/60)} min` : `${Math.max(1,Math.ceil(e))} s`
+  return e >= 3600 ? T().horas(Math.ceil(e/3600)) : e >= 60 ? T().minutos(Math.ceil(e/60)) : T().segundos(Math.max(1,Math.ceil(e)))
 }
 
 function Hn(e, t) {
@@ -2943,14 +2181,14 @@ function nr(e, t) {
 }
 
 function rr(e) {
-  let t = e === void 0 ? null : te() === `es` ? normalizarDetalleSala(e) : In(e);
+  let t = e === void 0 ? null : In(e);
   return t ? X().equipoInvalidoPor(t) : X().equipoInvalido
 }
 var ir = new Set([`version`, `malformado`, `flood`, `echado`, `inactivo`, `limiteConexiones`, `reanudacion`, `reemplazado`, `token`]);
 
 function ar(e) {
   let t = e.trim().replace(/\s+/g, ` `);
-  return t.length < 2 ? {
+  return t.length < 3 ? {
     ok: !1,
     error: X().apodoCorto
   } : t.length > 16 ? {
@@ -3270,7 +2508,7 @@ var _r = (e, t) => t !== null && e.espera.some(e => e.jugadorId === t),
       }, r.onmessage = e => {
         if (this.socket !== r || typeof e.data != `string`) return;
         let t = i(e.data);
-        if (!t) console.warn(`mensaje del servidor que no respeta el protocolo: se ignora`);
+        if (!t) window.PR_CONSOLA.warn(`mensajeServidorProtocolo`, null);
         else {
           this.holaSinRespuesta = !1, t.t === `bienvenida` && (this.llave = t.reanudacion ?? null), this.poner(fr(this.estado, t));
           for (let e of this.oyentesDeMensajes) e(t)
@@ -3283,7 +2521,7 @@ var _r = (e, t) => t !== null && e.espera.some(e => e.jugadorId === t),
       let t = this.socket;
       if (!t || t.readyState !== vr) return !1;
       let n = r.safeParse(e);
-      return n.success ? (t.send(JSON.stringify(n.data)), !0) : (console.error(`mensaje propio fuera del protocolo: no se manda`, n.error.issues), !1)
+      return n.success ? (t.send(JSON.stringify(n.data)), !0) : (window.PR_CONSOLA.error(`mensajePropioProtocolo`, null, n.error.issues), !1)
     }
     accion(e) {
       return this.estado.error && !this.estado.fatal && this.poner({
@@ -3508,9 +2746,9 @@ function Sr(e, t = 3) {
     X: `currentColor`
   }, t, `icono`)
 }
-var Cr = `https://cafecito.app/ea192000`,
-  wr = `https://ko-fi.com/ea192000`,
-  Tr = e => e === `es` ? Cr : wr,
+// Each language's donation page is in src/languages/languages.json ("donar"); the rest use the international one
+var wr = `https://ko-fi.com/ea192000`,
+  Tr = e => window.PR_IDIOMA.datos(e)?.donar || wr,
   Er = 864e5,
   $ = {
     victoriasMinimas: 3,

@@ -60,372 +60,22 @@
     return { host: ["local"], guest: ["bot"] };
   }
 
-  var TEXTOS = {
-    es: {
-      inicio: "INICIO",
-      titulo: "COMBATE EN RED",
-      subtitulo: "SIN PREMIOS · RED LOCAL O MISMA PC",
-      entrenador: "TU ENTRENADOR",
-      entrenadorAnterior: "Entrenador anterior",
-      entrenadorSiguiente: "Entrenador siguiente",
-      arena: "ARENA",
-      arenaAnterior: "Arena anterior",
-      arenaSiguiente: "Arena siguiente",
-      hostear: "ALOJAR",
-      unirse: "UNIRSE",
-      hostearAccion: "ALOJAR PARTIDA",
-      unirseAccion: "UNIRSE A PARTIDA",
-      hostearQue: "Tu equipo abre la sala y espera a que alguien se una. Tú pones las reglas.",
-      unirseQue: "Escribe la IP de quien aloja la partida y su puerto. Las reglas las pone él: las verás al conectar.",
-      puerto: "PUERTO",
-      ip: "IP DEL ANFITRIÓN",
-      ipPista: "192.168.0.15",
-      ipNota: "Al abrir la sala, el anfitrión ve su IP en pantalla: pídesela. Si juegas en esta misma PC, escribe 127.0.0.1.",
-      puertoNotaInv: "El mismo que puso el anfitrión. Si no lo cambió, es 47800.",
-      reglas: "REGLAS",
-      mecanicas: "MECÁNICAS",
-      banlist: "VETADOS",
-      resumen: "RESUMEN DE LA SALA",
-      velocidad: "VELOCIDAD",
-      reducir: "REDUCIR DAÑO",
-      nivel: "NIVEL",
-      nivelQue: "Nivel forzado de todos los Pokémon, solo en este combate. ESTÁNDAR respeta el nivel de cada uno.",
-      estandar: "ESTÁNDAR",
-      cantidad: "POKÉMON",
-      cantidadQue: "Cuántos Pokémon pelea cada uno. EQUIPO: tantos como tenga el que lleve menos. 3: tres por jugador (en 2 contra 2, 6 por PC). 6: seis obligatorios; a quien le falten no puede estar LISTO.",
-      cantEquipo: "EQUIPO",
-      equipoBtn: "EDITAR",
-      equipoNoAbre: "No se pudo abrir el editor de equipo ahora.",
-      equipoTitulo: "TU EQUIPO",
-      equipoAnterior: "Equipo anterior",
-      equipoSiguiente: "Equipo siguiente",
-      equipoFijo: "Tu equipo está fijo hasta terminar el encuentro (gimnasio o evento en curso): no se puede editar ahora.",
-      equipoEnSala: "En la sala el equipo queda fijo: sal de la sala para editarlo.",
-      chat: "CHAT",
-      chatPista: "Escribe un mensaje…",
-      chatEnviar: "ENVIAR",
-      pocosN: function (n) { return "NECESITA " + n + " POKÉMON"; },
-      modo: "MODO",
-      modoQue: "1 contra 1, o 2 contra 2: el invitado es tu aliado (los dos contra el P2 de cada PC) o tu rival (cada P1 con el P2 de su PC). Si un P2 no está activado en esa PC, lo juega la CPU.",
-      modos: { "1v1": "1 VS 1", aliado: "2 VS 2 · ALIADOS", rival: "2 VS 2 · RIVALES" },
-      entrenador2: "ENTRENADOR 2 · P2 / CPU",
-      pocos: "NECESITA 2 POKÉMON O MÁS",
-      baneados: function (n) { return n + (n === 1 ? " POKÉMON" : " POKÉMON"); },
-      ninguno: "NINGUNO",
-      si: "SÍ",
-      no: "NO",
-      sinMega: "SIN MEGA",
-      sinDinamax: "SIN DINAMAX",
-      sinTera: "SIN TERA",
-      sinZ: "SIN CRISTALES Z",
-      sinObjetos: "SIN OBJETOS",
-      sinEv: "SIN PUNTOS DE ESFUERZO",
-      todoPermitido: "TODAS LAS MECÁNICAS",
-      velocidades: { rapida: "RÁPIDA", normal: "NORMAL", lenta: "LENTA" },
-      velocidadQue: "Qué tan rápido corre el combate. Cambia todo por igual, también las esperas y el clima.",
-      niveles: { deshabilitado: "DESHABILITADO", normal: "NORMAL", alta: "ALTA" },
-      reducirQue: "Reduce el daño de cada golpe, de los dos jugadores. Los movimientos de daño fijo no se ven afectados.",
-      tituloReglas: "REGLAS DE LA SALA",
-      tituloMecanicas: "MECÁNICAS PERMITIDAS",
-      permitida: "PERMITIDA",
-      prohibida: "PROHIBIDA",
-      mega: "MEGAEVOLUCIÓN",
-      megaQue: "Prohíbe las megaevoluciones en esta sala.",
-      dinamax: "DINAMAX",
-      dinamaxQue: "Prohíbe la Banda Dinamax en esta sala.",
-      tera: "TERACRISTALIZACIÓN",
-      teraQue: "Prohíbe el Teralito Astral y el Orbe Terastal en esta sala.",
-      z: "CRISTALES Z",
-      zQue: "Prohíbe los cristales Z en esta sala.",
-      objetos: "OBJETOS",
-      objetosQue: "Prohíbe todos los objetos del juego en esta sala.",
-      ev: "PUNTOS DE ESFUERZO",
-      evQue: "Prohíbe los Puntos de Esfuerzo en esta sala.",
-      tituloBanlist: "POKÉMON VETADOS",
-      buscar: "BUSCAR POR NOMBRE O NÚMERO",
-      baneadosTitulo: "VETADOS",
-      resultados: "RESULTADOS · TOCA PARA VETAR / PERMITIR",
-      sinBaneados: "Ninguno. Busca un Pokémon y tócalo para vetarlo.",
-      masResultados: "Hay más: escribe para filtrar.",
-      sinResultados: "Ninguno con ese nombre o número.",
-      restablecer: "RESTABLECER",
-      soloHost: "Solo el anfitrión elige esto.",
-      errorPuerto: "El puerto va de 1024 a 65535.",
-      errorIp: "Escribe una IP válida (por ejemplo 192.168.0.15) o 127.0.0.1.",
-      pendiente: "La conexión todavía no está lista en esta versión. Tu configuración quedó guardada.",
-      firewall: "Por este número se conectan los demás. Si no sabes cuál usar, deja 47800. La primera vez, si Windows pregunta, permite el acceso en redes privadas.",
-      arenaHost: "LA ARENA LA ELIGE EL ANFITRIÓN",
-      conectando: "Conectando…",
-      sala: "SALA",
-      tu: "TÚ",
-      rival: "RIVAL",
-      anfitrion: "ANFITRIÓN",
-      esperandoRival: "ESPERANDO…",
-      esperandoReglas: "ESPERANDO LAS REGLAS DEL ANFITRIÓN…",
-      listoTxt: "LISTO",
-      noListoTxt: "NO LISTO",
-      salir: "SALIR",
-      empezar: "EMPEZAR",
-      marcarListo: "LISTO",
-      quitarListo: "NO ESTOY LISTO",
-      pasaleIp: "Pásale esto al otro jugador (clic para copiar): ",
-      copiado: "¡COPIADO!",
-      conectadoA: "Conectado a ",
-      errorSinRele: "No se pudo abrir la sala. (En el navegador hace falta abrir el juego con serve.bat y que no use --no-network; en el juego de escritorio no.)",
-      errorSinAnfitrion: "No se pudo conectar. Revisa la IP y el puerto, y que el anfitrión ya haya abierto la sala.",
-      seCorto: "Se cortó la conexión.",
-      releOcupado: "Ya hay una sala abierta en ese puerto.",
-      puertoOcupado: "Ese puerto ya lo usa otro programa (¿otra sala abierta?). Prueba con otro puerto.",
-      releSinAnfitrion: "Nadie tiene una sala abierta en esa IP y puerto.",
-      releLlena: "La sala está llena.",
-      hostCayo: "El anfitrión cerró la sala.",
-      versionDistinta: function (v, yo) { return "Versiones distintas: el anfitrión tiene " + v + (yo ? " y tú " + yo : "") + ". Los dos tienen que tener exactamente el mismo juego."; },
-      equipoSinNada: "No tienes un equipo para combatir.",
-      prohibidoTuyo: function (l) { return "Tu equipo no cumple la sala: " + l; },
-      prohibidoRival: function (l) { return "El equipo del rival no cumple la sala: " + l; },
-      faltaListo: "Falta que el rival esté listo.",
-      combateProximo: "Empezando el combate…",
-      clave: "CLAVE",
-      clavePista: "OPCIONAL",
-      claveNota: "Opcional. Si pones una, solo entra quien la escriba. Vacía, entra cualquiera de tu red.",
-      claveNotaInv: "Solo si el anfitrión puso una: pídesela. Si no, déjala vacía.",
-      claveIncorrecta: "La clave no es correcta.",
-      expulsar: "EXPULSAR",
-      expulsado: "El anfitrión te expulsó de la sala.",
-      expulsaste: "Expulsaste al rival de la sala.",
-      espectar: "ESPECTAR",
-      espectarAccion: "ESPECTAR PARTIDA",
-      espectarQue: "Escribe la IP de quien aloja la partida y su puerto. Entras solo a mirar el combate, sin controlar nada, antes de que empiece.",
-      espectadorTitulo: "ESPECTADOR",
-      espectadorNota: "Solo miras: no ves los movimientos ni los Pokémon de reserva.",
-      espectadores: "ESPECTADORES",
-      expulsarEsp: "EXPULSAR",
-      esperandoInicio: "Esperando a que el anfitrión empiece el combate…",
-      enCurso: "El combate ya empezó: no se puede entrar.",
-      salaLlenaEsp: "Ya hay demasiados espectadores.",
-      ladoAliados: "RIVALES",
-      repeticiones: "REPETICIONES",
-      tituloRep: function (n, max) { return "REPETICIONES (" + n + "/" + max + ")"; },
-      guardarRep: "GUARDAR REPETICIONES",
-      repQue: "Cada combate que termina se guarda solo, juegues o mires. Guarda hasta 20: al llenarse se borra la más vieja. Se ven como espectador: solo puedes salir.",
-      repOtraCorta: "OTRA VERSIÓN",
-      repSi: "SÍ",
-      repNo: "NO",
-      reproducir: "REPRODUCIR",
-      eliminar: "ELIMINAR",
-      exportar: "EXPORTAR",
-      sinRepeticiones: "Todavía no hay repeticiones guardadas.",
-      repOtraVersion: "Es de otra versión del juego: puede fallar. Toca REPRODUCIR otra vez para verla.",
-      repError: "No se pudo cargar la repetición.",
-      repSinAlmacen: "Este equipo no deja guardar repeticiones.",
-      repGana: function (n) { return "GANA " + n; },
-      repEmpate: "EMPATE",
-      sinReglas: "Sin reglas",
-      objetoEn: function (n) { return "objeto en " + n; },
-      equipoInvalido: function (n) { return n + " (no válido)"; },
-      equipoRechazado: "El anfitrión rechazó tu equipo: tiene algo que el juego no permite.",
-      partidaInvalida: "La partida que envió el anfitrión no respeta las reglas de la sala.",
-    },
-    en: {
-      inicio: "HOME",
-      titulo: "NETWORK BATTLE",
-      subtitulo: "NO REWARDS · LOCAL NETWORK OR SAME PC",
-      entrenador: "YOUR TRAINER",
-      entrenadorAnterior: "Previous trainer",
-      entrenadorSiguiente: "Next trainer",
-      arena: "ARENA",
-      arenaAnterior: "Previous arena",
-      arenaSiguiente: "Next arena",
-      hostear: "HOST",
-      unirse: "JOIN",
-      hostearAccion: "HOST MATCH",
-      unirseAccion: "JOIN MATCH",
-      hostearQue: "Your machine opens the room and waits for someone to join. You set the rules.",
-      unirseQue: "Type the host's IP and port. The host sets the rules: you will see them on connecting.",
-      puerto: "PORT",
-      ip: "HOST IP",
-      ipPista: "192.168.0.15",
-      ipNota: "When hosting, the host sees their IP on screen: ask them for it. If you play on this same PC, type 127.0.0.1.",
-      puertoNotaInv: "The same one the host set. If they did not change it, it is 47800.",
-      reglas: "RULES",
-      mecanicas: "MECHANICS",
-      banlist: "BANLIST",
-      resumen: "ROOM SUMMARY",
-      velocidad: "SPEED",
-      reducir: "REDUCE DAMAGE",
-      nivel: "LEVEL",
-      nivelQue: "Level every Pokémon is forced to, this battle only. STANDARD keeps each one's own level.",
-      estandar: "STANDARD",
-      cantidad: "POKÉMON",
-      cantidadQue: "How many Pokémon each player fights with. TEAM: as many as the player with the smaller team has. 3: three per player (in 2 vs 2, 6 per PC). 6: six required; whoever is short can't be READY.",
-      cantEquipo: "TEAM",
-      equipoBtn: "EDIT",
-      equipoNoAbre: "The team editor can't be opened right now.",
-      equipoTitulo: "YOUR TEAM",
-      equipoAnterior: "Previous team",
-      equipoSiguiente: "Next team",
-      equipoFijo: "Your team is locked until the encounter ends (gym or event in progress): it can't be edited now.",
-      equipoEnSala: "The team is locked in the room: leave the room to edit it.",
-      chat: "CHAT",
-      chatPista: "Type a message…",
-      chatEnviar: "SEND",
-      pocosN: function (n) { return "NEEDS " + n + " POKÉMON"; },
-      modo: "MODE",
-      modoQue: "1 vs 1, or 2 vs 2: the guest is your ally (both of you against each PC's P2) or your rival (each P1 with their own PC's P2). If a P2 is not enabled on that PC, the CPU plays it.",
-      modos: { "1v1": "1 VS 1", aliado: "2 VS 2 · ALLIES", rival: "2 VS 2 · RIVALS" },
-      entrenador2: "TRAINER 2 · P2 / CPU",
-      pocos: "NEEDS 2 POKÉMON OR MORE",
-      baneados: function (n) { return n + " POKÉMON"; },
-      ninguno: "NONE",
-      si: "YES",
-      no: "NO",
-      sinMega: "NO MEGA",
-      sinDinamax: "NO DYNAMAX",
-      sinTera: "NO TERA",
-      sinZ: "NO Z-CRYSTALS",
-      sinObjetos: "NO ITEMS",
-      sinEv: "NO EFFORT POINTS",
-      todoPermitido: "ALL MECHANICS",
-      velocidades: { rapida: "FAST", normal: "NORMAL", lenta: "SLOW" },
-      velocidadQue: "How fast battles run. Everything changes evenly, including cooldowns and weather.",
-      niveles: { deshabilitado: "DISABLED", normal: "NORMAL", alta: "HIGH" },
-      reducirQue: "Reduces the damage of every hit, for both players. Fixed-damage moves are not affected.",
-      tituloReglas: "ROOM RULES",
-      tituloMecanicas: "ALLOWED MECHANICS",
-      permitida: "ALLOWED",
-      prohibida: "BANNED",
-      mega: "MEGA EVOLUTION",
-      megaQue: "Bans Mega Evolution in this room.",
-      dinamax: "DYNAMAX",
-      dinamaxQue: "Bans the Dynamax Band in this room.",
-      tera: "TERASTALLIZING",
-      teraQue: "Bans the Astral Tera Shard and the Tera Orb in this room.",
-      z: "Z-CRYSTALS",
-      zQue: "Bans Z-Crystals in this room.",
-      objetos: "ITEMS",
-      objetosQue: "Bans all items in this room.",
-      ev: "EFFORT POINTS",
-      evQue: "Bans Effort Points in this room.",
-      tituloBanlist: "POKÉMON BANLIST",
-      buscar: "SEARCH BY NAME OR NUMBER",
-      baneadosTitulo: "BANNED",
-      resultados: "RESULTS · TAP TO BAN / ALLOW",
-      sinBaneados: "None. Tap a Pokémon in the list to ban it.",
-      masResultados: "There are more: type to filter.",
-      sinResultados: "None with that name or number.",
-      restablecer: "RESET",
-      soloHost: "Only the host chooses this.",
-      errorPuerto: "The port goes from 1024 to 65535.",
-      errorIp: "Type a valid IP (for example 192.168.0.15) or 127.0.0.1.",
-      pendiente: "Connecting is not ready in this version yet. Your setup was saved.",
-      firewall: "Others connect through this number. If unsure, leave 47800. The first time, if Windows asks, allow access on private networks.",
-      arenaHost: "THE HOST CHOOSES THE ARENA",
-      conectando: "Connecting…",
-      sala: "ROOM",
-      tu: "YOU",
-      rival: "RIVAL",
-      anfitrion: "HOST",
-      esperandoRival: "WAITING…",
-      esperandoReglas: "WAITING FOR THE HOST'S RULES…",
-      listoTxt: "READY",
-      noListoTxt: "NOT READY",
-      salir: "LEAVE",
-      empezar: "START",
-      marcarListo: "READY",
-      quitarListo: "NOT READY",
-      pasaleIp: "Give this to the other player (click to copy): ",
-      copiado: "COPIED!",
-      conectadoA: "Connected to ",
-      errorSinRele: "Could not open the room. (In the browser, open the game with serve.bat without --no-network; the desktop game doesn't need it.)",
-      errorSinAnfitrion: "Could not connect. Check the IP and port, and that the host has already hosted.",
-      seCorto: "The connection was lost.",
-      releOcupado: "A room is already open on that port.",
-      puertoOcupado: "That port is already used by another program (another room open?). Try a different port.",
-      releSinAnfitrion: "Nobody is hosting at that IP and port.",
-      releLlena: "The room is full.",
-      hostCayo: "The host closed the room.",
-      versionDistinta: function (v, yo) { return "Different versions: the host has " + v + (yo ? " and you have " + yo : "") + ". Both must have exactly the same game."; },
-      equipoSinNada: "You have no team to fight with.",
-      prohibidoTuyo: function (l) { return "Your team breaks the room rules: " + l; },
-      prohibidoRival: function (l) { return "The rival's team breaks the room rules: " + l; },
-      faltaListo: "The rival is not ready yet.",
-      combateProximo: "Starting the battle…",
-      clave: "PASSWORD",
-      clavePista: "OPTIONAL",
-      claveNota: "Optional. If you set one, only those who type it can join. Empty, anyone on your network can.",
-      claveNotaInv: "Only if the host set one: ask them for it. If not, leave it empty.",
-      claveIncorrecta: "The password is not correct.",
-      expulsar: "KICK",
-      expulsado: "The host kicked you out of the room.",
-      expulsaste: "You kicked the rival out of the room.",
-      espectar: "SPECTATE",
-      espectarAccion: "SPECTATE MATCH",
-      espectarQue: "Type the host's IP and port. You only watch the battle, controlling nothing, before it starts.",
-      espectadorTitulo: "SPECTATOR",
-      espectadorNota: "You only watch: moves and reserve Pokémon are not shown.",
-      espectadores: "SPECTATORS",
-      expulsarEsp: "KICK",
-      esperandoInicio: "Waiting for the host to start the battle…",
-      enCurso: "The battle has already started: you can't join.",
-      salaLlenaEsp: "There are too many spectators already.",
-      ladoAliados: "RIVALS",
-      repeticiones: "REPLAYS",
-      tituloRep: function (n, max) { return "REPLAYS (" + n + "/" + max + ")"; },
-      guardarRep: "SAVE REPLAYS",
-      repQue: "Every battle that ends is saved by itself, whether you play or watch. Keeps up to 20: when full, the oldest is deleted. They play as a spectator: all you can do is leave.",
-      repOtraCorta: "OTHER VERSION",
-      repSi: "YES",
-      repNo: "NO",
-      reproducir: "PLAY",
-      eliminar: "DELETE",
-      exportar: "EXPORT",
-      sinRepeticiones: "No replays saved yet.",
-      repOtraVersion: "From another version of the game: it may fail. Press PLAY again to watch it.",
-      repError: "The replay could not be loaded.",
-      repSinAlmacen: "This device can't save replays.",
-      repGana: function (n) { return n + " WINS"; },
-      repEmpate: "DRAW",
-      sinReglas: "No rules",
-      objetoEn: function (n) { return "item on " + n; },
-      equipoInvalido: function (n) { return n + " (invalid)"; },
-      equipoRechazado: "The host rejected your team: it has something the game does not allow.",
-      partidaInvalida: "The battle the host sent does not follow the room rules.",
-    },
-  };
 
-  // Trainer names by language (same ones the rest of the game uses). Anything missing falls back to the id.
-  var NOMBRES_ENTRENADOR = {
-    es: {
-      azar: "AL AZAR",
-      rojo: "ROJO", azul: "AZUL", oak: "PROF. OAK",
-      camper: "CAMPISTA", hiker: "MONTAÑERO", swimmer: "NADADOR", picnicker: "DOMINGUERA", sailor: "MARINERO",
-      rocker: "ROCKER", ltsurge: "TTE. SURGE", beauty: "MODELO", lass: "CHICA", juggler: "MALABARISTA",
-      tamer: "DOMADOR", psychic: "MÉDIUM PSÍQUICO", channeler: "MÉDIUM", supernerd: "SUPERNERD",
-      burglar: "LADRÓN", rocketgrunt: "RECLUTA ROCKET", karateka: "MAESTRO KARATE",
-      bugcatcher: "CAZABICHOS", fisherman: "PESCADOR", engineer: "INGENIERO", birdkeeper: "PAJARERO",
-      scientist: "CIENTÍFICO", gentleman: "CABALLERO", pokemaniac: "POKÉMANÍACO", biker: "MOTERO", youngster: "JOVEN",
-    },
-    en: {
-      azar: "RANDOM",
-      rojo: "RED", azul: "BLUE", oak: "PROF. OAK",
-      camper: "CAMPER", hiker: "HIKER", swimmer: "SWIMMER", picnicker: "PICNICKER", sailor: "SAILOR",
-      rocker: "ROCKER", ltsurge: "LT. SURGE", beauty: "BEAUTY", lass: "LASS", juggler: "JUGGLER",
-      tamer: "TAMER", psychic: "PSYCHIC", channeler: "CHANNELER", supernerd: "SUPER NERD",
-      burglar: "BURGLAR", rocketgrunt: "ROCKET GRUNT", karateka: "KARATE MASTER",
-      bugcatcher: "BUG CATCHER", fisherman: "FISHERMAN", engineer: "ENGINEER", birdkeeper: "BIRD KEEPER",
-      scientist: "SCIENTIST", gentleman: "GENTLEMAN", pokemaniac: "POKÉ MANIAC", biker: "BIKER", youngster: "YOUNGSTER",
-    },
-  };
+  // Trainer name in capitals: section "trainers"; the selector's short forms ("PROF. OAK") are in
+  // onlineScreen.entrenadorCorto. Anything missing falls back to the id.
   function nombreEntrenador(id) {
-    var tabla = NOMBRES_ENTRENADOR[document.documentElement.lang === "en" ? "en" : "es"];
-    return tabla[id] || String(id || "").toUpperCase();
+    var corto = window.PR_IDIOMA.t("onlineScreen.entrenadorCorto." + id);
+    if (corto) return corto;
+    return String(window.PR_IDIOMA.t("trainers." + id) || id || "").toUpperCase();
   }
   // "azar" is a choice in the trainer selectors: it is shown with Red's picture and the real trainer is drawn
   // by the host when the battle is built (armarPartida), so both PCs see the same one.
   var AZAR = "azar";
   function figuraDe(id) { return id === AZAR ? "rojo" : id; }
 
-  function textos() { return document.documentElement.lang === "en" ? TEXTOS.en : TEXTOS.es; }
+  var textos = window.PR_IDIOMA.dicc("onlineScreen");
+  // Label of a rule value; a value with no label (unknown to this version) is shown as it is
+  function etiqueta(tabla, k) { var v = tabla[k]; return v === undefined ? k : v; }
 
   // GAME FINGERPRINT: the version label (V1.1.0) is changed by hand, so two different
   // copies may say the same. So that the battle does not desync, each PC computes a fingerprint
@@ -472,7 +122,7 @@
   function repAbrir() {
     if (repBase) return repBase;
     repBase = new Promise(function (ok, mal) {
-      if (!window.indexedDB) { mal(new Error("sin indexedDB")); return; }
+      if (!window.indexedDB) { mal(new Error(window.PR_CONSOLA.texto("sinIndexedDB"))); return; }
       var q = indexedDB.open("pr-repeticiones", 1);
       q.onupgradeneeded = function () {
         q.result.createObjectStore("meta", { keyPath: "id" });
@@ -670,7 +320,7 @@
     if (this.mapas().indexOf(this.c.arena) < 0) this.c.arena = this.mapas()[0];
     this.baneados();
 
-    var cab = api.cabecera({ miga: [t.inicio, t.titulo], derecha: [api.volver(function () { api.alHub(); })] });
+    var cab = api.cabecera({ miga: ["HOME", t.titulo], derecha: [api.volver(function () { api.alHub(); })] });
     var banda = el("div", "banda-online",
       el("h2", "px24 txt-duro", t.titulo),
       el("p", "sub-online", t.subtitulo));
@@ -977,7 +627,7 @@
   // The explanation goes in a "?" beside the title, next to the control (it used to be a line below, which took room)
   // Beside the title and not after the control, so the gamepad reaches it going down from the tabs
   Pantalla.prototype.fila = function (titulo, control, nota) {
-    var ayuda = nota && window.__PR_UI && window.__PR_UI.ayuda ? window.__PR_UI.ayuda(nota, { lado: "abajo", alinear: "izq" }) : null;
+    var ayuda = nota != null && window.__PR_UI && window.__PR_UI.ayuda ? window.__PR_UI.ayuda(nota, { lado: "abajo", alinear: "izq" }) : null;
     var self = this;
     var signo = ayuda && ayuda.querySelector(".signo-ayuda");
     if (signo) signo.addEventListener("keydown", function (e) {
@@ -1102,10 +752,10 @@
     };
     var n = d.baneados;
     var celdas = [
-      par(t.modo, t.modos[r.modo || "1v1"] || r.modo),
-      par(t.velocidad, t.velocidades[r.velocidad] || r.velocidad),
-      par(t.reducir, t.niveles[r.reducir] || r.reducir),
-      par(t.nivel, r.nivel === "estandar" ? t.estandar : "NV " + r.nivel),
+      par(t.modo, etiqueta(t.modos, r.modo || "1v1")),
+      par(t.velocidad, etiqueta(t.velocidades, r.velocidad)),
+      par(t.reducir, etiqueta(t.niveles, r.reducir)),
+      par(t.nivel, r.nivel === "estandar" ? t.estandar : t.nivelN(r.nivel)),
       par(t.cantidad, cantidadFija(r) ? String(cantidadFija(r)) : t.cantEquipo),
       par(t.mecanicas, prohibidas.length ? prohibidas.join(" · ") : t.todoPermitido),
       par(t.banlist, n ? t.baneados(n) : t.ninguno)];
@@ -1158,7 +808,7 @@
     if (!this.sala) return;
     var c = this.cajaChat();
     var abajo = c.msgs.scrollHeight - c.msgs.scrollTop - c.msgs.clientHeight < 28;
-    c.msgs.appendChild(el("div", "msg-chat", el("b", "nick-chat rol-" + rol, quien + ":"), " " + texto));
+    c.msgs.appendChild(el("div", "msg-chat", el("b", "nick-chat rol-" + rol, textos().rotulo(quien)), " " + texto));
     while (c.msgs.childNodes.length > CHAT_HISTORIA) c.msgs.removeChild(c.msgs.firstChild);
     if (abajo || rol === "host") c.msgs.scrollTop = c.msgs.scrollHeight;
   };
@@ -1543,7 +1193,7 @@
         if (guest[i].key !== mios[i].key || JSON.stringify(guest[i].movimientos) !== JSON.stringify(mios[i].movimientos)) return t.partidaInvalida;
         if (guest[i].naturaleza !== mios[i].naturaleza || JSON.stringify(N.copiaEv(guest[i].ev)) !== JSON.stringify(sinEv ? N.vacio() : N.copiaEv(mios[i].ev))) return t.partidaInvalida;
       }
-    } catch (e) { console.warn("[EN RED] no se pudo comprobar la partida", e); }
+    } catch (e) { window.PR_CONSOLA.warn("redNoComprobar", null, e); }
     return null;
   };
 
@@ -1883,7 +1533,7 @@
       // The battle ended without ever taking the connection (it did not start): close it, so the relay tells the
       // other PC and it does not stay «waiting for the opponent» forever
       if (!repro && partida.cola) {
-        console.warn("[EN RED] el combate terminó sin arrancar: se cierra la conexión");
+        window.PR_CONSOLA.warn("redSinArrancar", null);
         partida.cola = null;
         try { red.cerrar(); } catch (e) { /* already closed */ }
       }
@@ -1929,7 +1579,7 @@
         exportable: !!archivo,
       };
       return repGuardar(meta, { cfg: copia, ints: d.ints, archivo: archivo });
-    }).catch(function (e) { console.warn("[EN RED] no se pudo guardar la repetición", e); });
+    }).catch(function (e) { window.PR_CONSOLA.warn("redNoGuardarRepeticion", null, e); });
   };
 
   // Launches a saved replay (seen as a spectator; no network)
@@ -1968,8 +1618,8 @@
         var otra = huella !== null && m.huella !== huella;
         var res = otra ? t.repOtraCorta
           : m.ganador === 0 || m.ganador === 1 ? t.repGana(String(lados[m.ganador] || "?").toUpperCase()) : t.repEmpate;
-        var cuando = new Date(m.fecha).toLocaleString(document.documentElement.lang === "en" ? "en-GB" : "es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-        var que = [cuando, t.modos[m.modo] || m.modo, api.mapa(m.mapa), duracion(m.ticks)].join(" · ");
+        var cuando = new Date(m.fecha).toLocaleString(window.PR_IDIOMA.fechas(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        var que = [cuando, etiqueta(t.modos, m.modo), api.mapa(m.mapa), duracion(m.ticks)].join(" · ");
         var jugar = api.boton(t.reproducir, function () { self.reproducir(m); }, { chico: true });
         // EXPORT: downloads it as a .pkr file (only those saved since it exists keep the file)
         var exportar = api.boton(t.exportar, function () {
@@ -1995,7 +1645,7 @@
         borrar.dataset.foco = "rep-borrar-" + m.id;
         var fila = el("div", "fila-rep" + (otra ? " otra" : ""),
           el("div", "datos-rep",
-            el("div", "cabeza-rep", el("b", "nombres-rep", String(lados[0]) + " VS " + String(lados[1])), el("span", "res-rep", res)),
+            el("div", "cabeza-rep", el("b", "nombres-rep", t.repContra(String(lados[0]), String(lados[1]))), el("span", "res-rep", res)),
             el("span", "info-rep", que)),
           el("div", "botones-rep", jugar, exportar, borrar));
         // The Atlas row shape: straight, with only a small cut (the old "/ /" slant cut into the text)
@@ -2045,7 +1695,7 @@
       if (rec === null) return;
       if (!rec || !rec.cfg || !rec.ints) { self.avisar(t.repError, true); return; }
       self.lanzarRepeticion(meta, rec);
-    }).catch(function (e) { console.warn("[EN RED] repetición", e); self.avisar(t.repError, true); });
+    }).catch(function (e) { window.PR_CONSOLA.warn("redRepeticion", null, e); self.avisar(t.repError, true); });
   };
 
   Pantalla.prototype.tarjetaSala = function (titulo, perfil, estado, espejo, accion) {
@@ -2121,7 +1771,7 @@
     var t = textos();
     var s = this.sala;
     if (!s) return;
-    var estadoRival = !s.otro ? { texto: "…" } : (s.otro.listo ? { ok: true, texto: t.listoTxt } : { texto: t.noListoTxt });
+    var estadoRival = !s.otro ? { texto: t.hueco } : (s.otro.listo ? { ok: true, texto: t.listoTxt } : { texto: t.noListoTxt });
     var cartas = el("div", "cartas-sala",
       this.tarjetaSala(t.anfitrion, s.anfitrion || null, { texto: "" }, false),
       this.tarjetaSala(t.rival, s.otro || null, estadoRival, true));
@@ -2148,7 +1798,7 @@
   // "  ·  KEY: xxx" if my room has a key (empty if not)
   Pantalla.prototype.textoClave = function () {
     var c = this.c.clave || "";
-    return c ? "  ·  " + textos().clave + ": " + c : "";
+    return c ? textos().conClave(c) : "";
   };
 
   // Host: kicks whoever is in the room (notifies them and the relay cuts their connection)
@@ -2179,7 +1829,7 @@
     var estadoYo = s.host
       ? (misSobran.length || !mio.length ? { mal: true, texto: t.noListoTxt } : { ok: true, texto: t.listoTxt })
       : (s.yoListo ? { ok: true, texto: t.listoTxt } : { texto: t.noListoTxt });
-    var estadoOtro = !s.otro ? { texto: "…" }
+    var estadoOtro = !s.otro ? { texto: t.hueco }
       : s.host ? (suyoSobran.length ? { mal: true, texto: t.noListoTxt } : s.otro.listo ? { ok: true, texto: t.listoTxt } : { texto: t.noListoTxt })
       : { ok: true, texto: t.anfitrion };
 
@@ -2245,7 +1895,7 @@
     // Host: those watching, with their button to kick them
     var filaEsp = null;
     if (s.host && s.espectadores.length) {
-      filaEsp = el("div", "info-sala espectadores-sala", el("span", null, t.espectadores + ":"));
+      filaEsp = el("div", "info-sala espectadores-sala", el("span", null, t.rotulo(t.espectadores)));
       s.espectadores.forEach(function (x) {
         filaEsp.appendChild(el("span", "nombre-espectador", x.apodo || "—"));
         if (s.empezando) return;

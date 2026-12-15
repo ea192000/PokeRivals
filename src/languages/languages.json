@@ -1,0 +1,120 @@
+{
+  "es": {
+    "nombre": "Español",
+    "bandera": {
+      "grilla": [
+        "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY",
+        "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR"
+      ],
+      "paleta": {
+        "R": "#c60b1e",
+        "Y": "#ffc400"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-es.html",
+      "privacidad": "static/privacy-es.html"
+    },
+    "donar": "https://cafecito.app/ea192000",
+    "articulos": {
+      "indefinido": [
+        {
+          "genero": "f",
+          "articulo": "una"
+        },
+        {
+          "genero": "fp",
+          "articulo": "unas"
+        },
+        {
+          "genero": "mp",
+          "articulo": "unos"
+        },
+        {
+          "articulo": "un"
+        }
+      ],
+      "definido": [
+        {
+          "genero": "f",
+          "articulo": "la"
+        },
+        {
+          "genero": "fp",
+          "articulo": "las"
+        },
+        {
+          "genero": "mp",
+          "articulo": "los"
+        },
+        {
+          "articulo": "el"
+        }
+      ]
+    },
+    "ordinales": {
+      "other": "{0}.º"
+    },
+    "miles": ".",
+    "decimal": ",",
+    "fechas": "es-AR"
+  },
+  "en": {
+    "nombre": "English",
+    "predeterminado": true,
+    "bandera": {
+      "grilla": [
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW",
+        "RRRRRRRRRRRRRRR",
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW",
+        "WWWWWWWRWWWWWWW"
+      ],
+      "paleta": {
+        "W": "#f2f4f8",
+        "R": "#ce1126"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-en.html",
+      "privacidad": "static/privacy-en.html"
+    },
+    "donar": "https://ko-fi.com/ea192000",
+    "articulos": {
+      "indefinido": [
+        {
+          "si": "^[aeiou]",
+          "articulo": "an"
+        },
+        {
+          "articulo": "a"
+        }
+      ],
+      "definido": [
+        {
+          "articulo": "the"
+        }
+      ]
+    },
+    "ordinales": {
+      "one": "{0}st",
+      "two": "{0}nd",
+      "few": "{0}rd",
+      "other": "{0}th"
+    },
+    "miles": ",",
+    "decimal": ".",
+    "fechas": "en-GB"
+  }
+}

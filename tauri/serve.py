@@ -42,6 +42,10 @@ guests = {}
 
 
 class Server(http.server.ThreadingHTTPServer):
+    # A page load asks for dozens of files at once: with the default queue (5),
+    # Windows refuses some connections and the browser gets nothing.
+    request_queue_size = 128
+
     def handle_error(self, request, client_address):
         # The browser cuts the download if the page is refreshed while a large
         # file is still being sent. The file on disk stays intact.

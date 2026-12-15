@@ -38,77 +38,11 @@
     fairy: { clima: "niebla" }
   };
 
-  // Atlas cards (index.js, prAtlasItems): the official name of each Max move (es / en) and what it does here.
-  // Keep it in step with MAX_EFECTO above. Each card is [name, effect, when]; the line "applies when you cast…" is added by fichas().
-  var TIPOS_TXT = {
-    normal: ["Normal", "Normal"], fire: ["Fuego", "Fire"], water: ["Agua", "Water"], grass: ["Planta", "Grass"],
-    electric: ["Eléctrico", "Electric"], ice: ["Hielo", "Ice"], fighting: ["Lucha", "Fighting"],
-    poison: ["Veneno", "Poison"], ground: ["Tierra", "Ground"], flying: ["Volador", "Flying"],
-    psychic: ["Psíquico", "Psychic"], bug: ["Bicho", "Bug"], rock: ["Roca", "Rock"], ghost: ["Fantasma", "Ghost"],
-    dragon: ["Dragón", "Dragon"], dark: ["Siniestro", "Dark"], steel: ["Acero", "Steel"], fairy: ["Hada", "Fairy"]
-  };
-  var FICHAS = {
-    normal: [["Maxiataque", "Max Strike"],
-      ["Disminuyes 1 nivel (-33%) la Velocidad de todos los rivales durante 4 s.", "Lowers the Speed of all the foes by 1 stage (-33%) for 4 s."],
-      ["Utilízalo para frenar a los rivales rápidos.", "Use it to slow down fast foes."]],
-    fire: [["Maxignición", "Max Flare"],
-      ["Sol durante 60 s.", "Harsh sunlight for 60 s."],
-      ["Utilízalo si tu equipo usa movimientos de Fuego.", "Use it if your team uses Fire moves."]],
-    water: [["Maxichorro", "Max Geyser"],
-      ["Lluvia durante 60 s.", "Rain for 60 s."],
-      ["Utilízalo si tu equipo usa movimientos de Agua.", "Use it if your team uses Water moves."]],
-    grass: [["Maxiflora", "Max Overgrowth"],
-      ["Hierba durante 60 s.", "Grass for 60 s."],
-      ["Utilízalo si tu equipo usa movimientos de Planta.", "Use it if your team uses Grass moves."]],
-    electric: [["Maxitormenta", "Max Lightning"],
-      ["Electricidad durante 60 s.", "Electricity for 60 s."],
-      ["Utilízalo si tu equipo usa movimientos Eléctricos.", "Use it if your team uses Electric moves."]],
-    ice: [["Maxihelada", "Max Hailstorm"],
-      ["Nieve durante 60 s.", "Snow for 60 s."],
-      ["Utilízalo si tu equipo es de tipo Hielo.", "Use it if your team is Ice."]],
-    fighting: [["Maxipuño", "Max Knuckle"],
-      ["Aumenta tu Ataque y el de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Attack and your ally's by 1 stage (+50%) for 4 s."],
-      ["Utilízalo para que tus golpes y los de tu aliado hagan más daño.", "Use it so your hits and your ally's deal more damage."]],
-    poison: [["Maxiácido", "Max Ooze"],
-      ["Aumenta tu Ataque Especial y el de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Special Attack and your ally's by 1 stage (+50%) for 4 s."],
-      ["Utilízalo si tus movimientos son especiales.", "Use it if your moves are special."]],
-    ground: [["Maxitemblor", "Max Quake"],
-      ["Aumenta tu Defensa Especial y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Special Defense and your ally's by 1 stage (+50%) for 4 s."],
-      ["Utilízalo para aguantar mejor los movimientos especiales.", "Use it to withstand special moves better."]],
-    flying: [["Maxiciclón", "Max Airstream"],
-      ["Aumenta tu Velocidad y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Speed and your ally's by 1 stage (+50%) for 4 s."],
-      ["Utilízalo para perseguir o huir.", "Use it to chase or flee."]],
-    psychic: [["Maxionda", "Max Mindstorm"],
-      ["Campo psíquico durante 60 s.", "Psychic field for 60 s."],
-      ["Utilízalo si tu equipo usa movimientos Psíquicos.", "Use it if your team uses Psychic moves."]],
-    bug: [["Maxinsecto", "Max Flutterby"],
-      ["Disminuyes 1 nivel (-33%) el Ataque Especial de todos los rivales durante 4 s.", "Lowers the Special Attack of all the foes by 1 stage (-33%) for 4 s."],
-      ["Utilízalo contra rivales que atacan con movimientos especiales.", "Use it against foes that attack with special moves."]],
-    rock: [["Maxilito", "Max Rockfall"],
-      ["Tormenta de arena durante 60 s.", "Sandstorm for 60 s."],
-      ["Utilízalo si tu equipo es Roca, Tierra o Acero y el rival no.", "Use it if your team is Rock, Ground or Steel and the foe is not."]],
-    ghost: [["Maxiespectro", "Max Phantasm"],
-      ["Disminuyes 1 nivel (-33%) la Defensa de todos los rivales durante 4 s.", "Lowers the Defense of all the foes by 1 stage (-33%) for 4 s."],
-      ["Utilízalo para que tus movimientos físicos hagan más daño.", "Use it so your physical moves deal more damage."]],
-    dragon: [["Maxidraco", "Max Wyrmwind"],
-      ["Disminuyes 1 nivel (-33%) el Ataque de todos los rivales durante 4 s.", "Lowers the Attack of all the foes by 1 stage (-33%) for 4 s."],
-      ["Utilízalo contra rivales que atacan con movimientos físicos.", "Use it against foes that attack with physical moves."]],
-    dark: [["Maxisombra", "Max Darkness"],
-      ["Disminuyes 1 nivel (-33%) la Defensa Especial de todos los rivales durante 4 s.", "Lowers the Special Defense of all the foes by 1 stage (-33%) for 4 s."],
-      ["Utilízalo para que tus movimientos especiales hagan más daño.", "Use it so your special moves deal more damage."]],
-    steel: [["Maximetal", "Max Steelspike"],
-      ["Aumenta tu Defensa y la de tu aliado en 1 nivel (+50%) durante 4 s.", "Raises your Defense and your ally's by 1 stage (+50%) for 4 s."],
-      ["Utilízalo para aguantar mejor los movimientos físicos.", "Use it to withstand physical moves better."]],
-    fairy: [["Maxiestela", "Max Starfall"],
-      ["Niebla durante 60 s.", "Mist for 60 s."],
-      ["Utilízalo para impedir los estados negativos y los cambios de estadísticas.", "Use it to stop negative statuses and stat changes."]]
-  };
-  var FICHA_BARRERA = [["Maxibarrera", "Max Guard"],
-    ["Una barrera te protege de los golpes mientras lanzas el movimiento. Se aplica al lanzar un movimiento de estado durante el Dinamax.",
-      "A barrier protects you from hits while you cast the move. It applies when you cast a status move while Dynamaxed."],
-    ["Utilízalo para lanzar movimientos de estado sin recibir daño.", "Use it to cast status moves without taking damage."]];
 
-  function enIngles() { return document.documentElement.lang === "en"; }
+  function textoCartel(aviso) {
+    var PC = window.__PR_PASIVAS_COMBATE;
+    return PC && PC.textoCartel ? PC.textoCartel(aviso.c, aviso.v) : "";
+  }
 
   function llevaBanda(actor) {
     var eq = actor && actor.objetos && actor.objetos.equipable;
@@ -309,13 +243,10 @@
     if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
     // The notice uses the normal form's name (with the Gigamax the actor's name is already the form's)
     var datosAviso = formaBase && formaBase.data ? formaBase.data : actor.data;
-    actor.__dinamaxAviso = formaBase ? {
-      es: "¡" + ((datosAviso && (datosAviso.nombreEs || datosAviso.nombre)) || "Pokémon") + " gigamaxizó!",
-      en: ((datosAviso && (datosAviso.nombre || datosAviso.nombreEs)) || "Pokémon") + " Gigantamaxed!"
-    } : {
-      es: "¡" + ((actor.data && (actor.data.nombreEs || actor.data.nombre)) || "Pokémon") + " dinamaxizó!",
-      en: ((actor.data && (actor.data.nombre || actor.data.nombreEs)) || "Pokémon") + " Dynamaxed!"
-    };
+    // Banner key + values (battle-passives.js textoCartel)
+    actor.__dinamaxAviso = formaBase
+      ? { c: "gigamaxizo", v: [{ nombre: (datosAviso && datosAviso.clave) || actor.key }] }
+      : { c: "dinamaxizo", v: [{ nombre: (actor.data && actor.data.clave) || actor.key }] };
     return true;
   }
 
@@ -353,10 +284,7 @@
     d.achica = 0;
     // Make sure we start from Max size
     actor.sizeFactor = d.sizeMeta;
-    actor.__dinamaxSalida = {
-      es: "¡" + ((actor.data && (actor.data.nombreEs || actor.data.nombre)) || "Pokémon") + " volvió a la normalidad!",
-      en: ((actor.data && (actor.data.nombre || actor.data.nombreEs)) || "Pokémon") + " returned to normal!"
-    };
+    actor.__dinamaxSalida = { c: "normalidad", v: [{ nombre: (actor.data && actor.data.clave) || actor.key }] };
     if (ctx) d.ctx = ctx;
   }
 
@@ -369,7 +297,7 @@
         if (m.avisar) m.avisar(ctx, actor, texto);
         if (m.empezarCuenta) m.empezarCuenta(ctx, actor);
       }
-    }).catch(function (e) { console.warn("[dinamax] fx", e); });
+    }).catch(function (e) { window.PR_CONSOLA.warn("dinamaxFx", null, e); });
   }
 
   window.__PR_DINAMAX = {
@@ -382,16 +310,16 @@
 
     // For the Atlas: one card per Max move (the 18 damage types + the barrier of the status moves), in the language of the page
     fichas: function () {
-      var i = enIngles() ? 1 : 0;
-      var lista = Object.keys(FICHAS).map(function (tipo) {
-        var f = FICHAS[tipo];
-        var t = TIPOS_TXT[tipo][i];
-        var aplica = i
-          ? " It applies when you cast " + (/^[AEIOU]/.test(t) ? "an " : "a ") + t + "-type move while Dynamaxed."
-          : " Se aplica al lanzar un movimiento de tipo " + t + " durante el Dinamax.";
-        return { id: "max-" + tipo, tipo: tipo, nombre: f[0][i], que: f[1][i] + aplica, cuando: f[2][i] };
+      // Texts: section "maxMoves" (one card per type, kept in step with MAX_EFECTO, and the barrier)
+      var t = window.PR_IDIOMA.seccion("maxMoves");
+      var lista = Object.keys(t.tipos).map(function (tipo) {
+        var f = t.tipos[tipo] || {};
+        return {
+          id: "max-" + tipo, tipo: tipo, nombre: f.nombre,
+          que: f.que + " " + t.aplica({ ref: "types." + tipo }), cuando: f.cuando
+        };
       });
-      lista.push({ id: "max-guard", tipo: "normal", nombre: FICHA_BARRERA[0][i], que: FICHA_BARRERA[1][i], cuando: FICHA_BARRERA[2][i] });
+      lista.push({ id: "max-guard", tipo: "normal", nombre: t.barrera.nombre, que: t.barrera.que, cuando: t.barrera.cuando });
       return lista;
     },
 
@@ -426,13 +354,13 @@
         if (a.__dinamaxAviso) {
           var aviso = a.__dinamaxAviso;
           a.__dinamaxAviso = null;
-          var texto = document.documentElement.lang === "en" ? aviso.en : aviso.es;
-          if (ctx && ctx.fx) avisoFx(ctx, a, texto, false);
+          var textoA = textoCartel(aviso);
+          if (ctx && ctx.fx) avisoFx(ctx, a, textoA, false);
         }
         if (a.__dinamaxSalida) {
           var sal = a.__dinamaxSalida;
           a.__dinamaxSalida = null;
-          var textoS = document.documentElement.lang === "en" ? sal.en : sal.es;
+          var textoS = textoCartel(sal);
           if (ctx && ctx.fx) avisoFx(ctx, a, textoS, true);
         }
       });
@@ -471,7 +399,7 @@
               if (m.poner && a.isLocked && a.__dinamaxMove && !esDano(a.__dinamaxMove)) m.poner(ctx, a);
             }).catch(function (e) {
               a.__dinamaxBarreraPendiente = false;
-              console.warn("[dinamax] barrera", e);
+              window.PR_CONSOLA.warn("dinamaxBarrera", null, e);
             });
           }
         } else if (a.__dinamaxBarrera && (!a.isLocked || !a.__dinamaxMove || esDano(a.__dinamaxMove))) {

@@ -52,7 +52,7 @@ function y(e, t) {
 function b(e) {
   let t = new Map;
   return {
-    nombre: t => c(t, _(e, t)?.nombreEs),
+    nombre: t => c(t),
     tipos: t => _(e, t)?.tipos ?? [`normal`],
     movimientos: n => {
       let r = n.join(`,`),

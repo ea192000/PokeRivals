@@ -147,7 +147,7 @@ function d() {
   let t = document.createElement(`canvas`);
   t.width = 48, t.height = 48;
   let n = t.getContext(`2d`);
-  if (!n) throw Error(`Sin contexto 2D para generar la escama de Cola Dragón`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoEscama`));
   let r = 16.32,
     i = e => {
       n.beginPath(), n.moveTo(7.68 + e, 24 - r * .35), n.quadraticCurveTo(7.68 + e, 24 - r * 1.05 + e, 24, 24 - r * 1.05 + e), n.quadraticCurveTo(40.32 - e, 24 - r * 1.05 + e, 40.32 - e, 24 - r * .35), n.quadraticCurveTo(32.976 - e, 32.976, 24, 42.768 - e * 1.4), n.quadraticCurveTo(24 - r * .55 + e, 32.976, 7.68 + e, 24 - r * .35), n.closePath()

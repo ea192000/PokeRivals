@@ -82,7 +82,7 @@
       actor.__spriteMissing = sprite;
       actor.__tiposDePuesto = true;
     } catch (e) {
-      console.warn("[megas] no se pudo preparar", sprite, e);
+      window.PR_CONSOLA.warn("megasNoPreparar", null, sprite, e);
     }
   }
 
@@ -133,7 +133,7 @@
           }
           actor.__sustituto = doll;
         } catch (e) {
-          console.warn("[sustituto] no se pudo preparar", e);
+          window.PR_CONSOLA.warn("sustitutoNoPreparar", null, e);
         }
       }
       // Dynamax Band on a Pokémon with a Gigamax form: it is prepared like a mega and used when it Dynamaxes
@@ -150,7 +150,7 @@
           actor.__gmaxTuyo = !!esTuyo;
           actor.__gmaxShiny = !!def.shiny;
         } catch (e) {
-          console.warn("[gigamax] no se pudo preparar", gk, e);
+          window.PR_CONSOLA.warn("gigamaxNoPreparar", null, gk, e);
         }
         return;
       }
@@ -169,7 +169,7 @@
         actor.__megaTuyo = !!esTuyo;
         actor.__megaShiny = !!def.shiny;
       } catch (e) {
-        console.warn("[megas] no se pudo preparar", p.key, e);
+        window.PR_CONSOLA.warn("megasNoPreparar", null, p.key, e);
       }
     },
 
@@ -186,11 +186,9 @@
       actor.transformarEn(mega);
       var d = mega.data;
       // The first one enters while the fight is being set up: the notice comes out on the first tick (below)
-      actor.__megaAviso = {
-        es: "¡" + (b.nombreEs || b.nombre) + " ha megaevolucionado en " + (d.nombreEs || d.nombre) + "!",
-        en: (b.nombre || b.nombreEs) + " has Mega Evolved into " + (d.nombre || d.nombreEs) + "!",
-      };
-      actor.data = Object.assign({}, actor.data, { nombre: d.nombre, nombreEs: d.nombreEs, dex: d.dex, stats: d.stats, tipos: d.tipos });
+      // Banner key + values (battle-passives.js textoCartel), like the passives' banners
+      actor.__megaAviso = { c: "mega", v: [{ nombre: b.clave || actor.key }, { nombre: d.clave }] };
+      actor.data = Object.assign({}, actor.data, { nombre: d.nombre, clave: d.clave, dex: d.dex, stats: d.stats, tipos: d.tipos });
       actor.stats = d.stats;
       actor.tipos = d.tipos;
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alMega(actor, d.dex);
@@ -206,9 +204,10 @@
         if (!a || !a.__megaAviso || !a.isAlive || a.isRetired) return;
         var aviso = a.__megaAviso;
         a.__megaAviso = null;
-        var texto = document.documentElement.lang === "en" ? aviso.en : aviso.es;
+        var PC = window.__PR_PASIVAS_COMBATE;
+        var texto = PC && PC.textoCartel ? PC.textoCartel(aviso.c, aviso.v) : "";
         import("/js/game/mega-evolution.js").then(function (m) { m.avisar(ctx, a, texto); })
-          .catch(function (e) { console.warn("[megas] aviso", e); });
+          .catch(function (e) { window.PR_CONSOLA.warn("megasAviso", null, e); });
       });
     },
 
@@ -225,7 +224,7 @@
       // Like the mega: name and Pokédex number of the form (cry, HUD name and portrait). Stats and types stay the same:
       // the extra life comes from the Dynamax
       var d = gmax.data || {};
-      actor.data = Object.assign({}, actor.data, { nombre: d.nombre, nombreEs: d.nombreEs, dex: d.dex });
+      actor.data = Object.assign({}, actor.data, { nombre: d.nombre, clave: d.clave, dex: d.dex });
       if (actor.__gmaxTuyo && window.__PR_MEGAS && gmax.data) window.__PR_MEGAS.registrar(gmax.data.dex, actor.__gmaxShiny);
       return antes;
     },

@@ -6,29 +6,7 @@
 (function () {
   "use strict";
 
-  var TEXTOS = {
-    es: {
-      titulo: function (pk) { return "HABILIDAD · " + pk; },
-      regla: "Es de este equipo: en otros equipos puede llevar otra.",
-      boton: function (pk, p) { return "Habilidad de " + pk + ": " + p + ". Cambiarla"; },
-      buscar: "BUSCAR", buscarAria: "Buscar una habilidad",
-      nada: "Ninguna habilidad con ese nombre.",
-      puesta: "PUESTA", sale: "SALE", entra: "ENTRA",
-      cuando: function (t) { return "Cuándo: " + t; },
-      seObtienen: "SE OBTIENEN CON PARCHE HABILIDAD",
-    },
-    en: {
-      titulo: function (pk) { return "ABILITY · " + pk; },
-      regla: "It belongs to this team: other teams can carry a different one.",
-      boton: function (pk, p) { return pk + "'s ability: " + p + ". Change it"; },
-      buscar: "SEARCH", buscarAria: "Search an ability",
-      nada: "No ability with that name.",
-      puesta: "SET", sale: "OUT", entra: "IN",
-      cuando: function (t) { return "When: " + t; },
-      seObtienen: "OBTAINED WITH ABILITY PATCH",
-    },
-  };
-  function tx() { return TEXTOS[document.documentElement.lang === "en" ? "en" : "es"]; }
+  var tx = window.PR_IDIOMA.dicc("passivesScreen");
   function P() { return window.__PR_PASIVAS; }
   function SRV() { return window.__PR_PASIVAS_SRV; }
   function formar(n) { if (window.__PR_UI && window.__PR_UI.formar && n.isConnected) window.__PR_UI.formar(n); }
@@ -49,11 +27,20 @@
   // ---------- Card button ----------
 
   var MARGEN = 6;
-  // The width reaches the level-up button (or the NEW banner, if further left)
+  // Left edge of el inside the card (offsets up to the .tj)
+  function izquierda(el, tj) {
+    var x = 0;
+    for (var p = el; p && p !== tj; p = p.offsetParent) x += p.offsetLeft;
+    return x;
+  }
+  // The width reaches the middle of the right attack (it starts at the middle of the left one: user 15/12),
+  // or the level-up button / NEW banner if they are further left
   function ajustar(b) {
     var tj = b.closest(".tj");
     if (!tj) return;
     var limite = tj.clientWidth - 10;
+    var derecha = tj.querySelectorAll(".tj-movs .mv-caja")[1];
+    if (derecha && derecha.offsetParent) limite = Math.min(limite, izquierda(derecha, tj) + derecha.offsetWidth / 2 + MARGEN);
     [".subir", ".marca.nuevos-tj"].forEach(function (sel) {
       var x = tj.querySelector(sel);
       if (x && x.offsetParent) limite = Math.min(limite, x.offsetLeft);
@@ -227,7 +214,7 @@
     if (!id) return null;
     var nom = P().nombre(id);
     return el("div", "seccion-dex pr-hab-dex", null,
-      el("span", "etiqueta", null, document.documentElement.lang === "en" ? "MAIN ABILITY" : "HABILIDAD PRINCIPAL"),
+      el("span", "etiqueta", null, tx().principal),
       el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", null,
         el("i", "tipo-punto"), el("span", null, null, nom), el("i", "tipo-punto"))));
   }
@@ -243,37 +230,9 @@
   // The market (FS in index.js) calls here when the card is the patch's (id PARCHE).
 
   var PARCHE = -3;
-  var TEXTOS_PARCHE = {
-    es: {
-      nombre: "Parche Habilidad",
-      queSeCompra: "el Parche Habilidad",
-      etiqueta: "HABILIDADES",
-      efecto: function () { return "Le desbloquea otra habilidad al azar a un Pokémon de tu colección, que la puede elegir desde el equipo. Se usa al comprarlo."; },
-      cuantos: function (n) { return n > 0 ? (n === 1 ? "1 Pokémon puede aprender otra habilidad." : n + " Pokémon pueden aprender otra habilidad.") : "Ninguno puede aprender otra habilidad."; },
-      ninguno: "Todos tus Pokémon ya tienen todas sus habilidades.",
-      elegiA: "Elige a quién.",
-      quien: "¿A QUIÉN?",
-      aQuien: function (pk, p) { return "¿Usas el Parche Habilidad en " + pk + " por " + p + " de oro?"; },
-      noSeDeshace: "Aprende una habilidad nueva al azar de las que le faltan.",
-      aprendio: function (pk, h) { return "¡" + pk + " ha aprendido la habilidad " + h + "!"; },
-      yaTiene: function (pk) { return pk + " ya tiene todas sus habilidades: no se cobró nada."; },
-    },
-    en: {
-      nombre: "Ability Patch",
-      queSeCompra: "the Ability Patch",
-      etiqueta: "ABILITIES",
-      efecto: function () { return "Unlocks another random ability for a Pokémon in your collection, which it can pick from the team. Used on purchase."; },
-      cuantos: function (n) { return n > 0 ? (n === 1 ? "1 Pokémon can learn another ability." : n + " Pokémon can learn another ability.") : "None can learn another ability."; },
-      ninguno: "All your Pokémon already have all their abilities.",
-      elegiA: "Choose who.",
-      quien: "WHO?",
-      aQuien: function (pk, p) { return "Use the Ability Patch on " + pk + " for " + p + " gold?"; },
-      noSeDeshace: "It learns a random new ability among the ones it is missing.",
-      aprendio: function (pk, h) { return pk + " learned the ability " + h + "!"; },
-      yaTiene: function (pk) { return pk + " already has all its abilities: nothing was charged."; },
-    },
-  };
-  function tp() { return TEXTOS_PARCHE[document.documentElement.lang === "en" ? "en" : "es"]; }
+  // Texts: src/languages, section "abilityPatch"; its name is an item (section "items", id PARCHE)
+  var tp = window.PR_IDIOMA.dicc("abilityPatch");
+  var REF_PARCHE = "items." + PARCHE;
   function precio() { return P() ? P().PRECIO_PARCHE : 500; }
 
   // Those in the collection that still have something left to unlock (like yS: higher level first)
@@ -294,11 +253,11 @@
     ID: PARCHE,
     oferta: function (estado) {
       var desde = P() ? P().DESDE_PARCHE : 5, med = estado && estado.progreso ? estado.progreso.medallas : 0;
-      return { id: PARCHE, nombre: tp().nombre, o: null, precio: precio(), cantidad: 1, abierto: !!(med & (1 << (desde - 1))), tiene: 0, desde: desde };
+      return { id: PARCHE, nombre: window.PR_IDIOMA.t(REF_PARCHE) || "", o: null, precio: precio(), cantidad: 1, abierto: !!(med & (1 << (desde - 1))), tiene: 0, desde: desde };
     },
-    queSeCompra: function () { return tp().queSeCompra; },
+    queSeCompra: function () { return window.PR_IDIOMA.conArticulo(REF_PARCHE, "definido"); },
     etiqueta: function () { return tp().etiqueta; },
-    efecto: function () { return tp().efecto(); },
+    efecto: function () { return tp().efecto; },
     cuantos: function (m) { return tp().cuantos(candidatos(m).length); },
     // Why it cannot be bought now (or null); the market already checked the gold
     traba: function (m) {
@@ -342,10 +301,10 @@
         m.comprar(oferta, costo, x);
       });
       var cuadro = h.Ec(m.el, {
-        titulo: t.nombre.toUpperCase(),
+        titulo: (window.PR_IDIOMA.t(REF_PARCHE) || "").toUpperCase(),
         clase: "cuadro-compra",
         cuerpo: [
-          h.k("div", { class: "fila-compra" }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS, !!x.shiny), h.k("p", {}, t.aQuien(x.nombre, costo))),
+          h.k("div", { class: "fila-compra" }, h.jp((window.__PR_SPRITE_KEY && window.__PR_SPRITE_KEY(x)) || x.key, "frente", h.DS, !!x.shiny), h.k("p", {}, t.aQuien({ ref: REF_PARCHE }, x.nombre, costo))),
           h.k("p", { class: "nota" }, c.teQuedan(oro - costo) + " " + t.noSeDeshace),
         ],
         acciones: [boton],

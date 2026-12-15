@@ -3,14 +3,6 @@
 (function () {
   "use strict";
 
-  var TIPOS_TXT = {
-    normal: ["Normal", "Normal"], fire: ["Fuego", "Fire"], water: ["Agua", "Water"], grass: ["Planta", "Grass"],
-    electric: ["Eléctrico", "Electric"], ice: ["Hielo", "Ice"], fighting: ["Lucha", "Fighting"],
-    poison: ["Veneno", "Poison"], ground: ["Tierra", "Ground"], flying: ["Volador", "Flying"],
-    psychic: ["Psíquico", "Psychic"], bug: ["Bicho", "Bug"], rock: ["Roca", "Rock"], ghost: ["Fantasma", "Ghost"],
-    dragon: ["Dragón", "Dragon"], dark: ["Siniestro", "Dark"], steel: ["Acero", "Steel"], fairy: ["Hada", "Fairy"]
-  };
-
   // Official Z-power table (wiki). Exceptions that exist on the roster.
   var EXCEPCION_POTENCIA = {
     hex: 160,
@@ -136,9 +128,8 @@
     "healing-wish": { k: "noop" }
   };
 
-  function enIngles() {
-    return document.documentElement.lang === "en";
-  }
+  // Texts: src/languages, section "zMoves"; attack and Pokémon names by key (PR_IDIOMA.nombre)
+  function tz() { return window.PR_IDIOMA.seccion("zMoves"); }
 
   function keyBase(actor) {
     var k = (actor && actor.key) || "";
@@ -217,10 +208,14 @@
     return (move.poder | 0) > 0 || (move.danoFijo != null && move.danoFijo !== 0);
   }
 
-  function nombreZ(cristal, en) {
-    var ef = cristal && cristal.efecto;
-    if (!ef) return en ? "Z-Move" : "Movimiento Z";
-    return en ? (ef.zEn || ef.zEs || "Z-Move") : (ef.zEs || ef.zEn || "Movimiento Z");
+  // Key of the Z move's name in zMoves.nombres ("tipos.fire", "exclusivos.155"), or null
+  function claveZ(cristal) {
+    var ef = (cristal && cristal.efecto) || {};
+    return ef.k === "zExclusivo" ? "exclusivos." + cristal.id : ef.k === "zTipo" ? "tipos." + ef.tipo : null;
+  }
+  function nombreZ(cristal) {
+    var k = claveZ(cristal);
+    return (k && window.PR_IDIOMA.t("zMoves.nombres." + k)) || tz().generico;
   }
 
   function factorDe(move, cristal) {
@@ -344,9 +339,7 @@
 
   function fxZ(ctx, actor, cristal) {
     if (!ctx || !actor) return;
-    var en = enIngles();
-    var nom = nombreZ(cristal, en);
-    var texto = en ? ("Z-Move: " + nom) : ("Movimiento Z: " + nom);
+    var rotulo = tz().rotulo(nombreZ(cristal));
     var tipo = (cristal.efecto && cristal.efecto.tipo) || "normal";
     if (cristal.efecto && cristal.efecto.k === "zExclusivo") {
       if (cristal.efecto.move === "psychic") tipo = "psychic";
@@ -354,7 +347,7 @@
       else tipo = "electric";
     }
     if (!ctx.eventos) return;
-    ctx.eventos.emitir({ tipo: "z-move", a: actor, texto: texto, tipoAura: tipo });
+    ctx.eventos.emitir({ tipo: "z-move", a: actor, texto: rotulo, z: claveZ(cristal), tipoAura: tipo });
   }
 
   // Before cast (battle-scene): reserve the Z for this cast so damage factor is ready if the hit is instant.
@@ -418,7 +411,6 @@
 
   // Atlas cards (index.js). Type crystals: informative, no learners. Exclusives: list the species.
   function fichas() {
-    var i = enIngles() ? 1 : 0;
     var out = [];
     // Pull crystal definitions from the item catalog if present
     var items = (window.__PR_OBJETOS || window.__PR_ITEMS || null);
@@ -427,251 +419,120 @@
       // catalog is a module; battle already loaded objeto data onto actors. Build from known ids.
       lista = null;
     }
-    // Hardcoded parallel to catalog.js 137–160 (names + effect text)
+    // Type crystals (catalog.js 137–154): [item id, type]. Names: items and zMoves.nombres.tipos
     var TIPO = [
-      [137, "Normastal Z", "Normalium Z", "normal", "Carrera arrolladora", "Breakneck Blitz"],
-      [138, "Pirostal Z", "Firium Z", "fire", "Hecatombe pírica", "Inferno Overdrive"],
-      [139, "Hidrostal Z", "Waterium Z", "water", "Hidrovórtice abisal", "Hydro Vortex"],
-      [140, "Fitostal Z", "Grassium Z", "grass", "Megatón floral", "Bloom Doom"],
-      [141, "Electrostal Z", "Electrium Z", "electric", "Gigavoltio destructor", "Gigavolt Havoc"],
-      [142, "Criostal Z", "Icium Z", "ice", "Crioaliento despiadado", "Subzero Slammer"],
-      [143, "Lizastal Z", "Fightinium Z", "fighting", "Ráfaga demoledora", "All-Out Pummeling"],
-      [144, "Toxistal Z", "Poisonium Z", "poison", "Diluvio corrosivo", "Acid Downpour"],
-      [145, "Geostal Z", "Groundium Z", "ground", "Barrena telúrica", "Tectonic Rage"],
-      [146, "Aerostal Z", "Flyinium Z", "flying", "Picado supersónico", "Supersonic Skystrike"],
-      [147, "Psicostal Z", "Psychium Z", "psychic", "Disruptor psíquico", "Shattered Psyche"],
-      [148, "Insectostal Z", "Buginium Z", "bug", "Guadaña sedosa", "Savage Spin-Out"],
-      [149, "Litostal Z", "Rockium Z", "rock", "Aplastamiento gigalítico", "Continental Crush"],
-      [150, "Espectrostal Z", "Ghostium Z", "ghost", "Presa espectral", "Never-Ending Nightmare"],
-      [151, "Dracostal Z", "Dragonium Z", "dragon", "Dracoaliento devastador", "Devastating Drake"],
-      [152, "Nictostal Z", "Darkinium Z", "dark", "Agujero negro aniquilador", "Black Hole Eclipse"],
-      [153, "Metalostal Z", "Steelium Z", "steel", "Hélice trepanadora", "Corkscrew Crash"],
-      [154, "Feeristal Z", "Fairium Z", "fairy", "Arrumaco sideral", "Twinkle Tackle"]
+      [137, "normal"],
+      [138, "fire"],
+      [139, "water"],
+      [140, "grass"],
+      [141, "electric"],
+      [142, "ice"],
+      [143, "fighting"],
+      [144, "poison"],
+      [145, "ground"],
+      [146, "flying"],
+      [147, "psychic"],
+      [148, "bug"],
+      [149, "rock"],
+      [150, "ghost"],
+      [151, "dragon"],
+      [152, "dark"],
+      [153, "steel"],
+      [154, "fairy"]
     ];
-    // Status table rows: [ataqueEs, ataqueEn, efectoEs, efectoEn]. One move per row for the Atlas table.
+    // Status table of each type: the moves, one per row; the effect is the one BONUS_ESTADO gives (EXTRA: moves
+    // without a stat bonus). A move nobody learns yet (sinAprendiz) stays out.
     var F = window.__PR_FICHAS || {};
-    var reservado = {};
-    Object.keys(F).forEach(function (id) { if (F[id] && F[id].sinAprendiz) reservado[F[id].nombreEs] = true; });
-    function filasEstado(rows) {
-      return (rows || []).filter(function (r) { return !reservado[r[0]]; }).map(function (r) {
-        return { ataque: i ? r[1] : r[0], efecto: i ? r[3] : r[2] };
+    var ESTADO_TIPO = {
+      normal: ["sharpen", "work-up", "screech", "tail-whip", "leer", "splash", "pain-split", "harden", "growl", "roar", "growth", "reflect-type", "mind-reader", "wish", "glare", "mean-look", "whirlwind", "lovely-kiss", "yawn", "sing", "scary-face", "lock-on", "supersonic", "flash", "smokescreen", "focus-energy", "defense-curl", "endure", "soft-boiled", "disable", "milk-drink", "perish-song", "swords-dance", "double-team", "protect", "recover", "slack-off", "shell-smash", "morning-sun", "substitute", "belly-drum", "transform", "self-destruct", "explosion"],
+      fire: ["sunny-day", "will-o-wisp"],
+      water: ["rain-dance", "withdraw"],
+      grass: ["grassy-terrain", "stun-spore", "sleep-powder", "leech-seed", "cotton-spore", "synthesis"],
+      electric: ["electric-terrain", "charge", "thunder-wave"],
+      ice: ["snowscape", "haze"],
+      fighting: ["bulk-up", "final-gambit"],
+      poison: ["poison-gas", "poison-powder", "toxic", "toxic-spikes", "acid-armor"],
+      ground: ["spikes", "sand-attack"],
+      flying: ["defog", "roost"],
+      psychic: ["meditate", "reflect", "psychic-terrain", "gravity", "light-screen", "wonder-room", "magic-room", "hypnosis", "kinesis", "trick-room", "agility", "amnesia", "barrier", "rest", "calm-mind", "teleport"],
+      bug: ["string-shot", "spider-web", "quiver-dance"],
+      rock: ["sandstorm", "stealth-rock", "rock-polish"],
+      ghost: ["confuse-ray", "destiny-bond"],
+      dragon: ["dragon-dance"],
+      dark: ["taunt", "dark-void", "nasty-plot", "memento"],
+      steel: ["iron-defense"],
+      fairy: ["sweet-kiss", "mist", "charm", "moonlight", "misty-explosion"]
+    };
+    var EXTRA = {
+      "self-destruct": ["noDebilita"],
+      explosion: ["noDebilita"],
+      "misty-explosion": ["noDebilita"],
+      "final-gambit": ["poder", 180, "noDebilita"]
+    };
+    var t = tz(), stats = window.PR_IDIOMA.seccion("stats"), tipos = window.PR_IDIOMA.seccion("types");
+    function efectoDe(id) {
+      var ex = EXTRA[id];
+      if (ex) return ex[0] === "poder" ? t.efectos.y(t.efectos.poder(ex[1]), t.efectos[ex[2]]) : t.efectos[ex[0]];
+      var b = BONUS_ESTADO[id] || {};
+      if (b.k === "stat") return t.efectos.stat(b.n, stats[b.stat]);
+      return t.efectos[{ esquiva: "esquiva", precision: "ceguera", borra: "bajadas", cura: "cura", destino: "aliado", legado: "legado" }[b.k]] || "";
+    }
+    function filasEstado(ids) {
+      return (ids || []).filter(function (id) { return !(F[id] && F[id].sinAprendiz); }).map(function (id) {
+        return { ataque: window.PR_IDIOMA.nombre(id), efecto: efectoDe(id) };
       });
     }
-    var ESTADO_TIPO = {
-      normal: [
-        ["Afilar", "Sharpen", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Avivar", "Work Up", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Chirrido", "Screech", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Látigo", "Tail Whip", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Malicioso", "Leer", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Salpicadura", "Splash", "+3 Ataque por 10 s", "+3 Attack for 10 s"],
-        ["Divide Dolor", "Pain Split", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Fortaleza", "Harden", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Gruñido", "Growl", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Rugido", "Roar", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Desarrollo", "Growth", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Clonatipo", "Reflect Type", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Telépata", "Mind Reader", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Deseo", "Wish", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Deslumbrar", "Glare", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Mal de Ojo", "Mean Look", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Remolino", "Whirlwind", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Beso Amoroso", "Lovely Kiss", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Bostezo", "Yawn", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Canto", "Sing", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Cara Susto", "Scary Face", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Fijar Blanco", "Lock-On", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Supersónico", "Supersonic", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Destello", "Flash", "Recarga la esquiva", "Reset dodge"],
-        ["Pantalla de Humo", "Smokescreen", "Recarga la esquiva", "Reset dodge"],
-        ["Foco Energía", "Focus Energy", "Elimina la ceguera", "Removes blindness"],
-        ["Rizo Defensa", "Defense Curl", "Elimina la ceguera", "Removes blindness"],
-        ["Aguante", "Endure", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Amortiguador", "Soft-Boiled", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Anulación", "Disable", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Batido", "Milk Drink", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Canto Mortal", "Perish Song", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Danza Espada", "Swords Dance", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Doble Equipo", "Double Team", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Protección", "Protect", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Recuperación", "Recover", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Relajo", "Slack Off", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Rompecoraza", "Shell Smash", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Sol Matinal", "Morning Sun", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Sustituto", "Substitute", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Tambor", "Belly Drum", "Cura toda la vida", "Heal to full HP"],
-        ["Transformación", "Transform", "Cura toda la vida", "Heal to full HP"],
-        ["Autodestrucción", "Self-Destruct", "No te debilita", "You don't faint"],
-        ["Explosión", "Explosion", "No te debilita", "You don't faint"]
-      ],
-      fire: [
-        ["Día Soleado", "Sunny Day", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Fuego Fatuo", "Will-O-Wisp", "+1 Ataque por 10 s", "+1 Attack for 10 s"]
-      ],
-      water: [
-        ["Danza Lluvia", "Rain Dance", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Refugio", "Withdraw", "+1 Defensa por 10 s", "+1 Defense for 10 s"]
-      ],
-      grass: [
-        ["Campo de Hierba", "Grassy Terrain", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Paralizador", "Stun Spore", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Somnífero", "Sleep Powder", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Drenadoras", "Leech Seed", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Esporagodón", "Cotton Spore", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Fotosíntesis", "Synthesis", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      electric: [
-        ["Campo Eléctrico", "Electric Terrain", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Carga", "Charge", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Onda Trueno", "Thunder Wave", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"]
-      ],
-      ice: [
-        ["Paisaje Nevado", "Snowscape", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Niebla", "Haze", "Cura toda la vida", "Heal to full HP"]
-      ],
-      fighting: [
-        ["Corpulencia", "Bulk Up", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Sacrificio", "Final Gambit", "Poder 180 | No te debilita", "Power 180 | You don't faint"]
-      ],
-      poison: [
-        ["Gas Venenoso", "Poison Gas", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Polvo Veneno", "Poison Powder", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Tóxico", "Toxic", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Púas Tóxicas", "Toxic Spikes", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Armadura Ácida", "Acid Armor", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      ground: [
-        ["Púas", "Spikes", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Ataque Arena", "Sand Attack", "Recarga la esquiva", "Reset dodge"]
-      ],
-      flying: [
-        ["Despejar", "Defog", "Elimina la ceguera", "Removes blindness"],
-        ["Respiro", "Roost", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      psychic: [
-        ["Meditación", "Meditate", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Reflejo", "Reflect", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Campo Psíquico", "Psychic Terrain", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Gravedad", "Gravity", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Pantalla de Luz", "Light Screen", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Zona Extraña", "Wonder Room", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Zona Mágica", "Magic Room", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Hipnosis", "Hypnosis", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Kinético", "Kinesis", "Recarga la esquiva", "Reset dodge"],
-        ["Espacio Raro", "Trick Room", "Elimina la ceguera", "Removes blindness"],
-        ["Agilidad", "Agility", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Amnesia", "Amnesia", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Barrera", "Barrier", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Descanso", "Rest", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Paz Mental", "Calm Mind", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Teletransporte", "Teleport", "Cura toda la vida", "Heal to full HP"]
-      ],
-      bug: [
-        ["Disparo Demora", "String Shot", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Telaraña", "Spider Web", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Danza Aleteo", "Quiver Dance", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      rock: [
-        ["Tormenta de Arena", "Sandstorm", "+1 Velocidad por 10 s", "+1 Speed for 10 s"],
-        ["Trampa Rocas", "Stealth Rock", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Pulimento", "Rock Polish", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      ghost: [
-        ["Rayo Confuso", "Confuse Ray", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Mismo Destino", "Destiny Bond", "Afecta al aliado", "Affects the ally"]
-      ],
-      dragon: [
-        ["Danza Dragón", "Dragon Dance", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      dark: [
-        ["Mofa", "Taunt", "+1 Ataque por 10 s", "+1 Attack for 10 s"],
-        ["Brecha Negra", "Dark Void", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Maquinación", "Nasty Plot", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Legado", "Memento", "Deja una zona de curación", "Leaves a healing zone"]
-      ],
-      steel: [
-        ["Defensa Férrea", "Iron Defense", "Elimina bajadas de estadísticas", "Removes stat drops"]
-      ],
-      fairy: [
-        ["Beso Dulce", "Sweet Kiss", "+1 Ataque Especial por 10 s", "+1 Sp. Atk for 10 s"],
-        ["Campo de Niebla", "Mist", "+1 Defensa Especial por 10 s", "+1 Sp. Def for 10 s"],
-        ["Encanto", "Charm", "+1 Defensa por 10 s", "+1 Defense for 10 s"],
-        ["Luz Lunar", "Moonlight", "Elimina bajadas de estadísticas", "Removes stat drops"],
-        ["Bruma Explosiva", "Misty Explosion", "No te debilita", "You don't faint"]
-      ]
-    };
     // Atlas POWER table: base power of the damaging move → its Z power (same as potenciaTabla)
     var TABLA_Z = [
-      ["Hasta 55", "Up to 55", "100"], ["60–65", "60–65", "120"], ["70–75", "70–75", "140"],
-      ["80–85", "80–85", "160"], ["90–95", "90–95", "175"], ["100", "100", "180"],
-      ["105–110", "105–110", "185"], ["115–125", "115–125", "190"], ["130", "130", "195"],
-      ["135 o más", "135 or more", "200"]
+      [t.tabla.hasta(55), "100"], ["60–65", "120"], ["70–75", "140"], ["80–85", "160"], ["90–95", "175"],
+      ["100", "180"], ["105–110", "185"], ["115–125", "190"], ["130", "195"], [t.tabla.oMas(135), "200"]
     ];
     TIPO.forEach(function (row) {
-      var tipo = row[3];
-      var t = TIPOS_TXT[tipo][i];
-      var cristal = i ? row[2] : row[1];
-      var zNom = i ? row[5] : row[4];
-      var que = i
-        ? ("Powers up a physical or special " + t + "-type move once per battle. The move stays the same, but its power changes according to the POWER table.")
-        : ("Potencia un movimiento físico o especial de tipo " + t + " una vez por combate. El movimiento sigue siendo el mismo, pero su poder cambia según la tabla de PODER.");
+      var tipo = row[1];
       var efectos = filasEstado(ESTADO_TIPO[tipo]);
-      if (efectos.length) que += i
-        ? " Some moves also gain extra effects, described in the EFFECTS table."
-        : " Algunos movimientos ganan efectos adicionales, que se describen en la tabla de EFECTOS.";
-      var cuando = i
-        ? ("Use it with the " + t + "-type Z-Crystal equipped, once per battle.")
-        : ("Utilízalo con el cristal Z de tipo " + t + " equipado, una vez por combate.");
       out.push({
         id: "z-" + tipo,
         tipo: tipo,
-        nombre: zNom,
-        que: que,
-        cuando: cuando,
+        nombre: t.nombres.tipos[tipo],
+        que: t.que(tipos[tipo]) + (efectos.length ? " " + t.extra : ""),
+        cuando: t.cuando(tipos[tipo]),
         estado: efectos,
-        tablaZ: TABLA_Z.map(function (f) { return { ataque: f[i], efecto: f[2] }; }),
+        tablaZ: TABLA_Z.map(function (f) { return { ataque: f[0], efecto: f[1] }; }),
         aprenden: [],
-        cristal: cristal
+        cristal: window.PR_IDIOMA.seccion("items")[row[0]]
       });
     });
-    // Exclusives: title = Z-Move name; status table = the required move → effect
+    // Exclusives (catalog.js 155–160): [item id, type, species, dex, move, Z power or null, stat boost or null].
+    // Title = Z-Move name; status table = the required move → effect
     var EX = [
-      [155, "Pikavoltio letal", "Catastropika", "electric", "pikachu", 25, "Pikastal Z", "Pikanium Z",
-        ["Placaje Eléctrico", "Volt Tackle", "Poder 210", "Power 210"]],
-      [156, "Gigarrayo fulminante", "10,000,000 Volt Thunderbolt", "electric", "pikachu", 25, "Ash-Pikastal Z", "Pikashunium Z",
-        ["Rayo", "Thunderbolt", "Poder 195", "Power 195"]],
-      [157, "Surfeo galvánico", "Stoked Sparksurfer", "electric", "raichu-alola", 1026, "Alo-Raistal Z", "Aloraichium Z",
-        ["Rayo", "Thunderbolt", "Poder 175", "Power 175"]],
-      [158, "Supernova original", "Genesis Supernova", "psychic", "mew", 151, "Mewstal Z", "Mewnium Z",
-        ["Psíquico", "Psychic", "Poder 185", "Power 185"]],
-      [159, "Novena potencia", "Extreme Evoboost", "normal", "eevee", 133, "Eeveestal Z", "Eevium Z",
-        ["Último Recurso", "Last Resort", "+2 a las 5 estadísticas por 10 s", "+2 to all 5 stats for 10 s"]],
-      [160, "Arrojo intempestivo", "Pulverizing Pancake", "normal", "snorlax", 143, "Snorlastal Z", "Snorlium Z",
-        ["Gigaimpacto", "Giga Impact", "Poder 210", "Power 210"]]
+      [155, "electric", "pikachu", 25, "volt-tackle", 210, null],
+      [156, "electric", "pikachu", 25, "thunderbolt", 195, null],
+      [157, "electric", "raichu-alola", 1026, "thunderbolt", 175, null],
+      [158, "psychic", "mew", 151, "psychic", 185, null],
+      [159, "normal", "eevee", 133, "last-resort", null, 2],
+      [160, "normal", "snorlax", 143, "giga-impact", 210, null]
     ];
     EX.forEach(function (row) {
-      var aprenden = [{ key: row[4], dex: row[5], nivel: null }];
+      var aprenden = [{ key: row[2], dex: row[3], nivel: null }];
       var MC = window.__PR_MEGA_COMBATE;
       if (MC && MC.formasParaAtlas) {
-        MC.formasParaAtlas(row[5]).forEach(function (f) {
+        MC.formasParaAtlas(row[3]).forEach(function (f) {
           if (aprenden.some(function (a) { return a.key === f.key; })) return;
           aprenden.push({ key: f.key, dex: f.dex, nivel: null });
         });
       }
-      var cristal = i ? row[7] : row[6];
       out.push({
         id: "z-ex-" + row[0],
-        tipo: row[3],
-        nombre: i ? row[2] : row[1],
-        que: i
-          ? "Exclusive Z-Move. Once per battle."
-          : "Movimiento Z exclusivo. Una vez por combate.",
-        cuando: i
-          ? "Use it with its exclusive Z-Crystal equipped. Only that species and move, once per battle."
-          : "Utilízalo con su cristal Z exclusivo equipado. Solo esa especie y ese movimiento, una vez por combate.",
-        estado: filasEstado([row[8]]),
+        tipo: row[1],
+        nombre: t.nombres.exclusivos[row[0]],
+        que: t.exclusivo.que,
+        cuando: t.exclusivo.cuando,
+        estado: F[row[4]] && F[row[4]].sinAprendiz ? [] : [{
+          ataque: window.PR_IDIOMA.nombre(row[4]),
+          efecto: row[5] ? t.efectos.poder(row[5]) : t.efectos.todas(row[6])
+        }],
         aprenden: aprenden,
-        cristal: cristal
+        cristal: window.PR_IDIOMA.seccion("items")[row[0]]
       });
     });
     return out;

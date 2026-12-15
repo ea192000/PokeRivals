@@ -16,82 +16,19 @@
   var FOCO_S = 12;            // Foco Energía (An.segundos)
   var ENAMORAR_S = 6;         // Cute Charm (battle-passives.js, ENAMORADO)
 
-  // Atlas cards (index.js, prAtlasItems): the official name of each G-Max move (es / en) and what it does here.
-  // Keep it in step with LANZAMIENTO / POR_GOLPE below.
-  var FICHAS = {
-    3: { nombre: ["Gigalianas", "G-Max Vine Lash"],
-      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Planta inmune. Se aplica al acertar un movimiento de tipo Planta con la forma Gigamax.",
-        "The foes lose 5% of their HP every 1.5 s for 6 s. Grass immune. It applies when you land a Grass-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para seguir dañando sin golpear.",
-        "Use it to keep damaging without hitting."] },
-    6: { nombre: ["Gigallamarada", "G-Max Wildfire"],
-      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Fuego inmune. Se aplica al acertar un movimiento de tipo Fuego con la forma Gigamax.",
-        "The foes lose 5% of their HP every 1.5 s for 6 s. Fire immune. It applies when you land a Fire-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para seguir dañando sin golpear.",
-        "Use it to keep damaging without hitting."] },
-    9: { nombre: ["Gigacañonazo", "G-Max Cannonade"],
-      que: ["Los rivales pierden un 5% de su vida cada 1,5 s durante 6 s. Agua inmune. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
-        "The foes lose 5% of their HP every 1.5 s for 6 s. Water immune. It applies when you land a Water-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para seguir dañando sin golpear.",
-        "Use it to keep damaging without hitting."] },
-    12: { nombre: ["Gigaestupor", "G-Max Befuddle"],
-      que: ["Cada rival recibe un estado negativo al azar. Se aplica al acertar un movimiento de tipo Bicho con la forma Gigamax.",
-        "Each foe gets a random negative status. It applies when you land a Bug-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para debilitar a todos los rivales a la vez.",
-        "Use it to weaken all the foes at once."] },
-    25: { nombre: ["Gigatronada", "G-Max Volt Crash"],
-      que: ["Paralizas a los rivales. Eléctrico inmune. Se aplica al acertar un movimiento de tipo Eléctrico con la forma Gigamax.",
-        "You paralyze the foes. Electric immune. It applies when you land an Electric-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para frenar a todos los rivales a la vez.",
-        "Use it to slow all the foes down at once."] },
-    52: { nombre: ["Gigamonedas", "G-Max Gold Rush"],
-      que: ["Confundes a los rivales. Cada golpe añade 1 de oro a la recompensa del combate. Se aplica al acertar un movimiento de tipo Normal con la forma Gigamax.",
-        "You confuse the foes. Every hit adds 1 gold to the battle's reward. It applies when you land a Normal-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para confundir a todos y ganar más oro.",
-        "Use it to confuse everyone and earn more gold."] },
-    68: { nombre: ["Gigapuñición", "G-Max Chi Strike"],
-      que: ["Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 12 s. Tu aliado recibe lo mismo. Se aplica al acertar un movimiento de tipo Lucha con la forma Gigamax.",
-        "Your next damaging hit is a crit (+50%) if you use it within 12 s. Your ally gets the same. It applies when you land a Fighting-type move with your Gigantamax form."],
-      cuando: ["Utilízalo antes de tu golpe más fuerte para buscar críticos.",
-        "Use it before your strongest hit to fish for crits."] },
-    94: { nombre: ["Gigaaparición", "G-Max Terror"],
-      que: ["Los rivales quedan trabados 8 s: no pueden cambiar ni esquivar. Fantasma inmune. Se aplica al acertar un movimiento de tipo Fantasma con la forma Gigamax.",
-        "The foes are locked for 8 s: they can't switch or dodge. Ghost immune. It applies when you land a Ghost-type move with your Gigantamax form."],
-      cuando: ["Utilízalo para que no se te escapen del combate ni de tu golpe fuerte.",
-        "Use it so they can't escape the battle or your strong hit."] },
-    99: { nombre: ["Gigaespuma", "G-Max Foam Burst"],
-      que: ["Disminuyes 2 niveles (-50%) la Velocidad de todos los rivales durante 4 s. Se aplica al acertar un movimiento de tipo Agua con la forma Gigamax.",
-        "Lowers the Speed of all the foes by 2 stages (-50%) for 4 s. It applies when you land a Water-type move with your Gigantamax form."],
-      cuando: ["Utilízalo contra rivales rápidos.",
-        "Use it against fast foes."] },
-    131: { nombre: ["Gigamelodía", "G-Max Resonance"],
-      que: ["Creas una barrera fija en el suelo: dentro recibes la mitad del daño físico y del especial durante 8 s. Algunos golpes del rival pueden romperla. Se crea al acertar un movimiento de tipo Hielo con la forma Gigamax.",
-        "You create a fixed barrier on the floor: inside it you take half physical and special damage for 8 s. Some of the rival's hits can break it. It is created when you land an Ice-type move with your Gigantamax form."],
-      cuando: ["Es tu casa: pelea desde adentro y sal solo para castigar.",
-        "Your \"home\": fight from inside and step out only to punish."] },
-    133: { nombre: ["Gigaternura", "G-Max Cuddle"],
-      que: ["Los rivales se enamoran y no pueden atacar por 6 s. Se aplica al acertar un movimiento de tipo Normal con la forma Gigamax.",
-        "The foes fall in love and cannot attack for 6 s. It applies when you land a Normal-type move with your Gigantamax form."],
-      cuando: ["Utilízalo cuando necesites un respiro.",
-        "Use it when you need a breather."] },
-    143: { nombre: ["Gigarreciclaje", "G-Max Replenish"],
-      que: ["Tu baya ya consumida y la de tu aliado vuelven con un 50% de probabilidad. Se aplica al acertar un movimiento de tipo Normal con la forma Gigamax.",
-        "Your consumed berry and your ally's come back with a 50% chance. It applies when you land a Normal-type move with your Gigantamax form."],
-      cuando: ["Utilízalo si llevas una baya que quieres recuperar.",
-        "Use it if you hold a berry you want to get back."] }
-  };
-
-  function en() { return document.documentElement.lang === "en"; }
+  // Atlas cards (index.js, prAtlasItems): section "gmaxMoves" of the language files, the official name of each
+  // G-Max move and what it does here. Keep it in step with LANZAMIENTO / POR_GOLPE below.
   // The loading rehearsal (ctx.ensayo) must not take draws from the network battle's seeded stream
   function azar(ctx) { var f = !(ctx && ctx.ensayo) && window.__PR_AZAR_SIM; return f ? f() : Math.random(); }
 
-  function cartel(ctx, actor, es, ingles, color) {
-    if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, en() ? ingles : es, color || COLOR);
+  // clave: the banner's text in the section "banners"
+  function cartel(ctx, actor, clave, color) {
+    if (window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, window.PR_IDIOMA.t("banners." + clave) || "", color || COLOR);
   }
 
   // Short notice on the one that casts it, so the player knows the extra effect is from the Gigamax
   function avisar(ctx, atacante) {
-    cartel(ctx, atacante, "¡Efecto G-Max!", "G-Max effect!", COLOR);
+    cartel(ctx, atacante, "efectoGmax", COLOR);
   }
 
   function evento(ctx, actor, cual) {
@@ -133,9 +70,9 @@
       cargarCupulas().then(function (mods) {
         ["reflect", "light-screen"].forEach(function (id, i) {
           var move = Object.assign({ id: id }, (window.__PR_FICHAS && window.__PR_FICHAS[id]) || {});
-          try { mods[i].default.cast(ctx, a, move, null); } catch (e) { console.warn("[gigamax] cúpula", id, e); }
+          try { mods[i].default.cast(ctx, a, move, null); } catch (e) { window.PR_CONSOLA.warn("gigamaxCupula", null, id, e); }
         });
-      }).catch(function (e) { console.warn("[gigamax] cúpulas", e); });
+      }).catch(function (e) { window.PR_CONSOLA.warn("gigamaxCupulas", null, e); });
     },
     // Volt Crash (Pikachu): paralyzes the rivals
     25: function (ctx, a) {
@@ -203,7 +140,7 @@
       } catch (e) { /* only sound */ }
       import("/js/attacks/pay-day.js").then(function (m) {
         if (ctx && ctx.fx && defensor.bodyScreenPoint) ctx.fx.add(new m.MonedaRebote(ctx, defensor, a));
-      }).catch(function (e) { console.warn("[gigamax] moneda", e); });
+      }).catch(function (e) { window.PR_CONSOLA.warn("gigamaxMoneda", null, e); });
     }
   };
 
@@ -212,15 +149,16 @@
 
     // For the Atlas: one card per G-Max effect, in the language of the page
     fichas: function () {
-      var i = en() ? 1 : 0;
-      return Object.keys(FICHAS).map(function (dex) {
-        var f = FICHAS[dex];
+      // Texts: section "gmaxMoves", by Pokédex number
+      var t = window.PR_IDIOMA.seccion("gmaxMoves");
+      return Object.keys(t).map(function (dex) {
+        var f = t[dex];
         return {
           dex: 9000 + Number(dex),
           tipo: TIPO[dex],
-          nombre: f.nombre[i],
-          que: f.que[i],
-          cuando: f.cuando[i]
+          nombre: f.nombre,
+          que: f.que,
+          cuando: f.cuando
         };
       });
     },

@@ -141,7 +141,7 @@ function p(e, n) {
   let r = document.createElement(`canvas`);
   r.width = u, r.height = u;
   let i = r.getContext(`2d`);
-  if (!i) throw Error(`Sin contexto 2D para generar ${n} de Carantoña`);
+  if (!i) throw Error(window.PR_CONSOLA.texto(`sinContextoCarantona`, [n]));
   i.fillStyle = `#ffffff`, i.filter = `blur(9px)`, i.globalAlpha = .55, e(i), i.fill(), i.filter = `blur(2px)`, i.globalAlpha = .85, e(i), i.fill(), i.filter = `blur(4px)`, i.globalAlpha = 1, i.save(), i.translate(u / 2, u / 2), i.scale(.55, .55), i.translate(-48, -48), e(i), i.fill(), i.restore();
   let a = t.from(r);
   return a.source.scaleMode = `linear`, a
@@ -152,7 +152,7 @@ function m() {
     let t = u / 2,
       n = u * .3;
     e.beginPath(), e.moveTo(t, 75.36), e.bezierCurveTo(t - n * 1.45, 49.44, t - n * .85, t - n * 1.05, t, t - n * .42), e.bezierCurveTo(72.47999999999999, t - n * 1.05, 89.75999999999999, 49.44, t, 75.36), e.closePath()
-  }, `el corazón`), d)
+  }, window.PR_CONSOLA.texto(`corazon`)), d)
 }
 
 function h() {

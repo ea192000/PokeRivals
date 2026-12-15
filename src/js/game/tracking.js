@@ -234,9 +234,6 @@ import {
   minaApi as PRrec_mina
 } from "/js/game/new-arenas-recipes.js";
 import {
-  a as PRI_idi_a
-} from "/js/game/language.js";
-import {
   u as PRI_emb_u,
   d as PRI_emb_d,
   p as PRI_emb_p,
@@ -1011,7 +1008,7 @@ async function Rr(e, t) {
     r = arenaLayers(n);
   let i = t ? Object.fromEntries(t.map(e => {
       let t = r[e];
-      if (!t) throw Error(`Las capas de ${n} no traen '${e}'`);
+      if (!t) throw Error(window.PR_CONSOLA.texto(`capasSinPieza`, [n, e]));
       return [e, t]
     })) : r,
     a = Object.keys(i),
@@ -1019,7 +1016,7 @@ async function Rr(e, t) {
     s = {};
   return a.forEach((e, t) => {
     let r = o[t];
-    if (!r) throw Error(`No se pudo cargar la imagen ${e} de ${n}`);
+    if (!r) throw Error(window.PR_CONSOLA.texto(`noImagen`, [e, n]));
     r.source.scaleMode = `nearest`, s[e] = r
   }), {
     piezas: i,
@@ -1029,7 +1026,7 @@ async function Rr(e, t) {
 
 function k(e, t) {
   let n = e.texturas[t];
-  if (!n) throw Error(`Falta la pieza '${t}' en el arte de la arena`);
+  if (!n) throw Error(window.PR_CONSOLA.texto(`faltaPieza`, [t]));
   return n
 }
 
@@ -2005,7 +2002,7 @@ var fi = {
     constructor(e, t, n, r) {
       let i = t.map(t => {
           let n = e.obstaculos[t];
-          if (!n || n.tipo !== `muro`) throw Error(`El pilar ${t} no es un muro del mapa ${e.id}`);
+          if (!n || n.tipo !== `muro`) throw Error(window.PR_CONSOLA.texto(`pilarNoMuro`, [t, e.id]));
           return Tt(n.forma)
         }),
         a = [];
@@ -4077,7 +4074,7 @@ var Oa = .32,
     constructor(e, t, n, r, i) {
       t.forEach((t, a) => {
         let o = e.obstaculos[t.obstaculo];
-        if (!o || o.tipo !== `muro` && o.tipo !== `cerco`) throw Error(`El muro ${t.sprite} no apunta a un muro del mapa ${e.id}`);
+        if (!o || o.tipo !== `muro` && o.tipo !== `cerco`) throw Error(window.PR_CONSOLA.texto(`muroNoApunta`, [t.sprite, e.id]));
         let s = k(n, t.sprite),
           c = n.piezas[t.sprite]?.pieX ?? s.width / 2,
           l = new w(s);
@@ -4222,7 +4219,7 @@ var ja = 14,
     agregarCapa(e, t) {
       let n = k(e, t),
         r = e.piezas[t];
-      if (r?.x0 === void 0 || r.zMax === void 0) throw Error(`La capa ${t} no dice dónde va (x0, zMax)`);
+      if (r?.x0 === void 0 || r.zMax === void 0) throw Error(window.PR_CONSOLA.texto(`capaSinLugar`, [t]));
       this.agregarMalla(n, [F(r.x0, r.x0 + n.width, r.zMax - n.height, r.zMax)])
     }
     agregarMalla(e, t) {
@@ -4349,7 +4346,7 @@ function PRsoltarTexturas() {
     let t = new URL(e, location.href);
     for (let n of new Set([e, t.href, t.pathname + t.search])) delete xt.loader.promiseCache[n], xt.cache.has(n) && xt.cache.remove(n)
   } catch (t) {
-    console.warn(`No se pudo sacar de la caché`, e, t)
+    window.PR_CONSOLA.warn(`noCache`, null, e, t)
   }
   return Promise.resolve()
 }
@@ -4620,7 +4617,8 @@ var Xa = class {
         el.hidden = !0, el.textContent = ``;
         return
       }
-      let n = fn(fila.id) + (fila.queda > 0 ? ` · ${Math.ceil(fila.queda)}` : ``);
+      // The field's name: section "fields"
+      let n = fn(window.PR_IDIOMA.t(`fields.${fila.id}.nombre`) ?? fila.id) + (fila.queda > 0 ? ` · ${Math.ceil(fila.queda)}` : ``);
       el.hidden = !1, el.textContent !== n && (el.textContent = n)
     };
     chip(this.climaEl, h.clima, m && m.clima);
@@ -5053,7 +5051,7 @@ function io(e, t, n) {
   let r = no(t, n.lanzar);
   if (t.isLocked) t.pedirSalida();
   else if (r && bt(e.ctx, t, r, n.lanzar.punto)) return r;
-  else r && pe() && t.isAlive && t.ppOf(r.id) <= 0 && e.hud.avisar(un().sinPp(me(r.id, r.nombreEs)));
+  else r && pe() && t.isAlive && t.ppOf(r.id) <= 0 && e.hud.avisar(un().sinPp(me(r.id)));
   return null
 }
 
@@ -7404,17 +7402,7 @@ var PR_seg_Cp = class {
 };
 
 /* seguimiento-con-pegamento.js::yc */
-var PR_seg_yc = PRI_idi_a({
-  salas: {
-    velocidad: `VELOCIDAD`,
-    defensa: `DEFENSA`
-  }
-}, {
-  salas: {
-    velocidad: `SPEED`,
-    defensa: `DEFENSE`
-  }
-});
+var PR_seg_yc = window.PR_IDIOMA.dicc(`roomSigns`);
 
 /* seguimiento-con-pegamento.js::gc */
 function PR_seg_gc(e) {

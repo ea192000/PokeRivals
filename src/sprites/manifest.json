@@ -365,7 +365,6 @@
   },
   "movimientos": {
     "shadow-ball": {
-      "nombreEs": "Bola Sombra",
       "tipo": "ghost",
       "clase": "especial",
       "poder": 80,
@@ -373,7 +372,6 @@
       "pp": 15
     },
     "outrage": {
-      "nombreEs": "Enfado",
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 120,
@@ -381,7 +379,6 @@
       "pp": 10
     },
     "fly": {
-      "nombreEs": "Vuelo",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 90,
@@ -389,7 +386,6 @@
       "pp": 15
     },
     "dig": {
-      "nombreEs": "Excavar",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 80,
@@ -397,7 +393,6 @@
       "pp": 10
     },
     "earthquake": {
-      "nombreEs": "Terremoto",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 100,
@@ -405,7 +400,6 @@
       "pp": 10
     },
     "iron-tail": {
-      "nombreEs": "Cola Férrea",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 100,
@@ -413,7 +407,6 @@
       "pp": 15
     },
     "waterfall": {
-      "nombreEs": "Cascada",
       "tipo": "water",
       "clase": "fisico",
       "poder": 80,
@@ -421,7 +414,6 @@
       "pp": 15
     },
     "flamethrower": {
-      "nombreEs": "Lanzallamas",
       "tipo": "fire",
       "clase": "especial",
       "poder": 90,
@@ -429,7 +421,6 @@
       "pp": 15
     },
     "flare-blitz": {
-      "nombreEs": "Envite Ígneo",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 120,
@@ -437,7 +428,6 @@
       "pp": 15
     },
     "ice-beam": {
-      "nombreEs": "Rayo Hielo",
       "tipo": "ice",
       "clase": "especial",
       "poder": 90,
@@ -445,7 +435,6 @@
       "pp": 10
     },
     "ice-punch": {
-      "nombreEs": "Puño Hielo",
       "tipo": "ice",
       "clase": "fisico",
       "poder": 75,
@@ -453,7 +442,6 @@
       "pp": 15
     },
     "fire-punch": {
-      "nombreEs": "Puño Fuego",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 75,
@@ -461,7 +449,6 @@
       "pp": 15
     },
     "thunder-punch": {
-      "nombreEs": "Puño Trueno",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 75,
@@ -469,7 +456,6 @@
       "pp": 15
     },
     "fire-blast": {
-      "nombreEs": "Llamarada",
       "tipo": "fire",
       "clase": "especial",
       "poder": 110,
@@ -477,7 +463,6 @@
       "pp": 5
     },
     "rock-slide": {
-      "nombreEs": "Avalancha",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 75,
@@ -485,7 +470,6 @@
       "pp": 10
     },
     "drill-peck": {
-      "nombreEs": "Pico Taladro",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 80,
@@ -493,7 +477,6 @@
       "pp": 20
     },
     "thunderbolt": {
-      "nombreEs": "Rayo",
       "tipo": "electric",
       "clase": "especial",
       "poder": 90,
@@ -501,7 +484,6 @@
       "pp": 15
     },
     "thunder": {
-      "nombreEs": "Trueno",
       "tipo": "electric",
       "clase": "especial",
       "poder": 110,
@@ -509,7 +491,6 @@
       "pp": 10
     },
     "flash-cannon": {
-      "nombreEs": "Cañón Resplandor",
       "tipo": "steel",
       "clase": "especial",
       "poder": 80,
@@ -517,7 +498,6 @@
       "pp": 10
     },
     "surf": {
-      "nombreEs": "Surf",
       "tipo": "water",
       "clase": "especial",
       "poder": 90,
@@ -525,7 +505,6 @@
       "pp": 15
     },
     "scald": {
-      "nombreEs": "Escaldar",
       "tipo": "water",
       "clase": "especial",
       "poder": 80,
@@ -533,7 +512,6 @@
       "pp": 15
     },
     "psychic": {
-      "nombreEs": "Psíquico",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 90,
@@ -541,7 +519,6 @@
       "pp": 10
     },
     "mega-drain": {
-      "nombreEs": "Megaagotar",
       "tipo": "grass",
       "clase": "especial",
       "poder": 40,
@@ -549,7 +526,6 @@
       "pp": 15
     },
     "sludge-bomb": {
-      "nombreEs": "Bomba Lodo",
       "tipo": "poison",
       "clase": "especial",
       "poder": 90,
@@ -557,7 +533,6 @@
       "pp": 10
     },
     "poison-jab": {
-      "nombreEs": "Puya Nociva",
       "tipo": "poison",
       "clase": "fisico",
       "poder": 80,
@@ -565,7 +540,6 @@
       "pp": 20
     },
     "dragon-tail": {
-      "nombreEs": "Cola Dragón",
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 60,
@@ -573,7 +547,6 @@
       "pp": 10
     },
     "sucker-punch": {
-      "nombreEs": "Golpe Bajo",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 70,
@@ -581,7 +554,6 @@
       "pp": 5
     },
     "crunch": {
-      "nombreEs": "Triturar",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 80,
@@ -589,7 +561,6 @@
       "pp": 15
     },
     "x-scissor": {
-      "nombreEs": "Tijera X",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
@@ -597,7 +568,6 @@
       "pp": 15
     },
     "dazzling-gleam": {
-      "nombreEs": "Brillo Mágico",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 80,
@@ -605,7 +575,6 @@
       "pp": 10
     },
     "u-turn": {
-      "nombreEs": "Ida y Vuelta",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 70,
@@ -613,7 +582,6 @@
       "pp": 20
     },
     "air-slash": {
-      "nombreEs": "Tajo Aéreo",
       "tipo": "flying",
       "clase": "especial",
       "poder": 75,
@@ -621,7 +589,6 @@
       "pp": 15
     },
     "teleport": {
-      "nombreEs": "Teletransporte",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -629,7 +596,6 @@
       "pp": 20
     },
     "brick-break": {
-      "nombreEs": "Demolición",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 75,
@@ -637,7 +603,6 @@
       "pp": 15
     },
     "hyper-beam": {
-      "nombreEs": "Hiperrayo",
       "tipo": "normal",
       "clase": "especial",
       "poder": 150,
@@ -645,7 +610,6 @@
       "pp": 5
     },
     "superpower": {
-      "nombreEs": "Fuerza Bruta",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 120,
@@ -653,7 +617,6 @@
       "pp": 5
     },
     "double-edge": {
-      "nombreEs": "Doble Filo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 120,
@@ -661,7 +624,6 @@
       "pp": 15
     },
     "headbutt": {
-      "nombreEs": "Golpe Cabeza",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
@@ -669,7 +631,6 @@
       "pp": 15
     },
     "tri-attack": {
-      "nombreEs": "Triataque",
       "tipo": "normal",
       "clase": "especial",
       "poder": 80,
@@ -677,7 +638,6 @@
       "pp": 10
     },
     "gust": {
-      "nombreEs": "Tornado",
       "tipo": "flying",
       "clase": "especial",
       "poder": 40,
@@ -685,7 +645,6 @@
       "pp": 35
     },
     "protect": {
-      "nombreEs": "Protección",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -693,7 +652,6 @@
       "pp": 10
     },
     "substitute": {
-      "nombreEs": "Sustituto",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -701,7 +659,6 @@
       "pp": 10
     },
     "roost": {
-      "nombreEs": "Respiro",
       "tipo": "flying",
       "clase": "estado",
       "poder": 0,
@@ -709,7 +666,6 @@
       "pp": 5
     },
     "recover": {
-      "nombreEs": "Recuperación",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -717,7 +673,6 @@
       "pp": 5
     },
     "crabhammer": {
-      "nombreEs": "Martillazo",
       "tipo": "water",
       "clase": "fisico",
       "poder": 100,
@@ -725,7 +680,6 @@
       "pp": 10
     },
     "ice-shard": {
-      "nombreEs": "Esquirla Helada",
       "tipo": "ice",
       "clase": "fisico",
       "poder": 40,
@@ -733,7 +687,6 @@
       "pp": 30
     },
     "blizzard": {
-      "nombreEs": "Ventisca",
       "tipo": "ice",
       "clase": "especial",
       "poder": 110,
@@ -741,7 +694,6 @@
       "pp": 5
     },
     "rock-throw": {
-      "nombreEs": "Lanzarrocas",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 50,
@@ -749,7 +701,6 @@
       "pp": 15
     },
     "stealth-rock": {
-      "nombreEs": "Trampa Rocas",
       "tipo": "rock",
       "clase": "estado",
       "poder": 0,
@@ -757,7 +708,6 @@
       "pp": 20
     },
     "reflect": {
-      "nombreEs": "Reflejo",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -765,7 +715,6 @@
       "pp": 20
     },
     "light-screen": {
-      "nombreEs": "Pantalla de Luz",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -773,7 +722,6 @@
       "pp": 30
     },
     "lick": {
-      "nombreEs": "Lengüetazo",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 30,
@@ -781,7 +729,6 @@
       "pp": 30
     },
     "psybeam": {
-      "nombreEs": "Psicorrayo",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 65,
@@ -789,7 +736,6 @@
       "pp": 20
     },
     "poison-sting": {
-      "nombreEs": "Picotazo Veneno",
       "tipo": "poison",
       "clase": "fisico",
       "poder": 15,
@@ -797,7 +743,6 @@
       "pp": 35
     },
     "acid": {
-      "nombreEs": "Ácido",
       "tipo": "poison",
       "clase": "especial",
       "poder": 40,
@@ -805,7 +750,6 @@
       "pp": 30
     },
     "razor-leaf": {
-      "nombreEs": "Hoja Afilada",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 55,
@@ -813,7 +757,6 @@
       "pp": 25
     },
     "dark-pulse": {
-      "nombreEs": "Pulso Umbrío",
       "tipo": "dark",
       "clase": "especial",
       "poder": 80,
@@ -821,7 +764,6 @@
       "pp": 15
     },
     "dragon-pulse": {
-      "nombreEs": "Pulso Dragón",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 85,
@@ -829,7 +771,6 @@
       "pp": 10
     },
     "moonblast": {
-      "nombreEs": "Fuerza Lunar",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 95,
@@ -837,7 +778,6 @@
       "pp": 15
     },
     "play-rough": {
-      "nombreEs": "Carantoña",
       "tipo": "fairy",
       "clase": "fisico",
       "poder": 90,
@@ -845,7 +785,6 @@
       "pp": 10
     },
     "power-whip": {
-      "nombreEs": "Latigazo",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 120,
@@ -853,7 +792,6 @@
       "pp": 10
     },
     "solar-beam": {
-      "nombreEs": "Rayo Solar",
       "tipo": "grass",
       "clase": "especial",
       "poder": 120,
@@ -861,7 +799,6 @@
       "pp": 10
     },
     "bug-buzz": {
-      "nombreEs": "Zumbido",
       "tipo": "bug",
       "clase": "especial",
       "poder": 90,
@@ -869,7 +806,6 @@
       "pp": 10
     },
     "swords-dance": {
-      "nombreEs": "Danza Espada",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -877,7 +813,6 @@
       "pp": 20
     },
     "bulk-up": {
-      "nombreEs": "Corpulencia",
       "tipo": "fighting",
       "clase": "estado",
       "poder": 0,
@@ -885,7 +820,6 @@
       "pp": 20
     },
     "calm-mind": {
-      "nombreEs": "Paz Mental",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -893,7 +827,6 @@
       "pp": 20
     },
     "agility": {
-      "nombreEs": "Agilidad",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -901,7 +834,6 @@
       "pp": 30
     },
     "sleep-powder": {
-      "nombreEs": "Somnífero",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -909,7 +841,6 @@
       "pp": 15
     },
     "leech-seed": {
-      "nombreEs": "Drenadoras",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -917,7 +848,6 @@
       "pp": 10
     },
     "haze": {
-      "nombreEs": "Niebla",
       "tipo": "ice",
       "clase": "estado",
       "poder": 0,
@@ -925,7 +855,6 @@
       "pp": 30
     },
     "thunder-wave": {
-      "nombreEs": "Onda Trueno",
       "tipo": "electric",
       "clase": "estado",
       "poder": 0,
@@ -933,7 +862,6 @@
       "pp": 20
     },
     "will-o-wisp": {
-      "nombreEs": "Fuego Fatuo",
       "tipo": "fire",
       "clase": "estado",
       "poder": 0,
@@ -941,7 +869,6 @@
       "pp": 15
     },
     "taunt": {
-      "nombreEs": "Mofa",
       "tipo": "dark",
       "clase": "estado",
       "poder": 0,
@@ -949,7 +876,6 @@
       "pp": 20
     },
     "toxic": {
-      "nombreEs": "Tóxico",
       "tipo": "poison",
       "clase": "estado",
       "poder": 0,
@@ -957,7 +883,6 @@
       "pp": 10
     },
     "body-slam": {
-      "nombreEs": "Golpe Cuerpo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 85,
@@ -965,7 +890,6 @@
       "pp": 15
     },
     "quick-attack": {
-      "nombreEs": "Ataque Rápido",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
@@ -973,7 +897,6 @@
       "pp": 30
     },
     "extreme-speed": {
-      "nombreEs": "Velocidad Extrema",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -981,7 +904,6 @@
       "pp": 5
     },
     "phantom-force": {
-      "nombreEs": "Golpe Fantasma",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 90,
@@ -989,7 +911,6 @@
       "pp": 10
     },
     "mach-punch": {
-      "nombreEs": "Ultrapuño",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 40,
@@ -997,7 +918,6 @@
       "pp": 30
     },
     "high-jump-kick": {
-      "nombreEs": "Patada Salto Alta",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 130,
@@ -1005,7 +925,6 @@
       "pp": 10
     },
     "wild-charge": {
-      "nombreEs": "Voltio Cruel",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 90,
@@ -1013,7 +932,6 @@
       "pp": 15
     },
     "supercell-slam": {
-      "nombreEs": "Plancha Voltaica",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 100,
@@ -1021,7 +939,6 @@
       "pp": 15
     },
     "discharge": {
-      "nombreEs": "Chispazo",
       "tipo": "electric",
       "clase": "especial",
       "poder": 80,
@@ -1029,7 +946,6 @@
       "pp": 15
     },
     "aqua-jet": {
-      "nombreEs": "Acua Jet",
       "tipo": "water",
       "clase": "fisico",
       "poder": 40,
@@ -1037,7 +953,6 @@
       "pp": 20
     },
     "dive": {
-      "nombreEs": "Buceo",
       "tipo": "water",
       "clase": "fisico",
       "poder": 80,
@@ -1045,7 +960,6 @@
       "pp": 10
     },
     "flip-turn": {
-      "nombreEs": "Viraje",
       "tipo": "water",
       "clase": "fisico",
       "poder": 60,
@@ -1053,7 +967,6 @@
       "pp": 20
     },
     "flame-charge": {
-      "nombreEs": "Nitrocarga",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 50,
@@ -1061,7 +974,6 @@
       "pp": 20
     },
     "aerial-ace": {
-      "nombreEs": "Golpe Aéreo",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 60,
@@ -1069,7 +981,6 @@
       "pp": 20
     },
     "bounce": {
-      "nombreEs": "Bote",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 85,
@@ -1077,7 +988,6 @@
       "pp": 5
     },
     "icy-wind": {
-      "nombreEs": "Viento Hielo",
       "tipo": "ice",
       "clase": "especial",
       "poder": 55,
@@ -1085,7 +995,6 @@
       "pp": 15
     },
     "bulldoze": {
-      "nombreEs": "Terratemblor",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 60,
@@ -1093,7 +1002,6 @@
       "pp": 20
     },
     "rock-tomb": {
-      "nombreEs": "Tumba Rocas",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 60,
@@ -1101,7 +1009,6 @@
       "pp": 15
     },
     "roar": {
-      "nombreEs": "Rugido",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1109,7 +1016,6 @@
       "pp": 20
     },
     "whirlwind": {
-      "nombreEs": "Remolino",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1117,7 +1023,6 @@
       "pp": 20
     },
     "circle-throw": {
-      "nombreEs": "Llave Giro",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 60,
@@ -1125,7 +1030,6 @@
       "pp": 10
     },
     "counter": {
-      "nombreEs": "Contraataque",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 0,
@@ -1133,7 +1037,6 @@
       "pp": 20
     },
     "mirror-coat": {
-      "nombreEs": "Manto Espejo",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 0,
@@ -1141,7 +1044,6 @@
       "pp": 20
     },
     "scary-face": {
-      "nombreEs": "Cara Susto",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1149,7 +1051,6 @@
       "pp": 10
     },
     "electroweb": {
-      "nombreEs": "Electrotela",
       "tipo": "electric",
       "clase": "especial",
       "poder": 55,
@@ -1157,7 +1058,6 @@
       "pp": 15
     },
     "string-shot": {
-      "nombreEs": "Disparo Demora",
       "tipo": "bug",
       "clase": "estado",
       "poder": 0,
@@ -1165,7 +1065,6 @@
       "pp": 40
     },
     "stun-spore": {
-      "nombreEs": "Paralizador",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -1173,7 +1072,6 @@
       "pp": 30
     },
     "stone-edge": {
-      "nombreEs": "Roca Afilada",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 100,
@@ -1181,7 +1079,6 @@
       "pp": 5
     },
     "close-combat": {
-      "nombreEs": "A Bocajarro",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 120,
@@ -1189,7 +1086,6 @@
       "pp": 5
     },
     "megahorn": {
-      "nombreEs": "Megacuerno",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 120,
@@ -1197,7 +1093,6 @@
       "pp": 10
     },
     "brave-bird": {
-      "nombreEs": "Pájaro Osado",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 120,
@@ -1205,7 +1100,6 @@
       "pp": 15
     },
     "hurricane": {
-      "nombreEs": "Vendaval",
       "tipo": "flying",
       "clase": "especial",
       "poder": 110,
@@ -1213,7 +1107,6 @@
       "pp": 10
     },
     "heat-wave": {
-      "nombreEs": "Onda Ígnea",
       "tipo": "fire",
       "clase": "especial",
       "poder": 95,
@@ -1221,7 +1114,6 @@
       "pp": 10
     },
     "energy-ball": {
-      "nombreEs": "Energibola",
       "tipo": "grass",
       "clase": "especial",
       "poder": 90,
@@ -1229,7 +1121,6 @@
       "pp": 10
     },
     "psyshock": {
-      "nombreEs": "Psicocarga",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 80,
@@ -1237,7 +1128,6 @@
       "pp": 10
     },
     "focus-blast": {
-      "nombreEs": "Onda Certera",
       "tipo": "fighting",
       "clase": "especial",
       "poder": 120,
@@ -1245,7 +1135,6 @@
       "pp": 5
     },
     "earth-power": {
-      "nombreEs": "Tierra Viva",
       "tipo": "ground",
       "clase": "especial",
       "poder": 90,
@@ -1253,7 +1142,6 @@
       "pp": 10
     },
     "aura-sphere": {
-      "nombreEs": "Esfera Aural",
       "tipo": "fighting",
       "clase": "especial",
       "poder": 80,
@@ -1261,7 +1149,6 @@
       "pp": 20
     },
     "tackle": {
-      "nombreEs": "Placaje",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
@@ -1269,7 +1156,6 @@
       "pp": 35
     },
     "scratch": {
-      "nombreEs": "Arañazo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
@@ -1277,7 +1163,6 @@
       "pp": 35
     },
     "water-gun": {
-      "nombreEs": "Pistola Agua",
       "tipo": "water",
       "clase": "especial",
       "poder": 40,
@@ -1285,7 +1170,6 @@
       "pp": 25
     },
     "ember": {
-      "nombreEs": "Ascuas",
       "tipo": "fire",
       "clase": "especial",
       "poder": 40,
@@ -1293,7 +1177,6 @@
       "pp": 25
     },
     "thunder-shock": {
-      "nombreEs": "Impactrueno",
       "tipo": "electric",
       "clase": "especial",
       "poder": 40,
@@ -1301,7 +1184,6 @@
       "pp": 30
     },
     "vine-whip": {
-      "nombreEs": "Látigo Cepa",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 45,
@@ -1309,7 +1191,6 @@
       "pp": 25
     },
     "fury-swipes": {
-      "nombreEs": "Golpes Furia",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 18,
@@ -1317,7 +1198,6 @@
       "pp": 15
     },
     "peck": {
-      "nombreEs": "Picotazo",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 35,
@@ -1325,7 +1205,6 @@
       "pp": 35
     },
     "bubble": {
-      "nombreEs": "Burbuja",
       "tipo": "water",
       "clase": "especial",
       "poder": 40,
@@ -1333,7 +1212,6 @@
       "pp": 30
     },
     "growl": {
-      "nombreEs": "Gruñido",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1341,7 +1219,6 @@
       "pp": 40
     },
     "tail-whip": {
-      "nombreEs": "Látigo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1349,7 +1226,6 @@
       "pp": 30
     },
     "bind": {
-      "nombreEs": "Atadura",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
@@ -1357,7 +1233,6 @@
       "pp": 20
     },
     "bite": {
-      "nombreEs": "Mordisco",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
@@ -1365,7 +1240,6 @@
       "pp": 25
     },
     "confusion": {
-      "nombreEs": "Confusión",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 50,
@@ -1373,7 +1247,6 @@
       "pp": 25
     },
     "hypnosis": {
-      "nombreEs": "Hipnosis",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -1381,7 +1254,6 @@
       "pp": 20
     },
     "leer": {
-      "nombreEs": "Malicioso",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1389,7 +1261,6 @@
       "pp": 30
     },
     "swift": {
-      "nombreEs": "Meteoros",
       "tipo": "normal",
       "clase": "especial",
       "poder": 60,
@@ -1397,7 +1268,6 @@
       "pp": 20
     },
     "poison-powder": {
-      "nombreEs": "Polvo Veneno",
       "tipo": "poison",
       "clase": "estado",
       "poder": 0,
@@ -1405,7 +1275,6 @@
       "pp": 35
     },
     "double-kick": {
-      "nombreEs": "Doble Patada",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 30,
@@ -1413,7 +1282,6 @@
       "pp": 30
     },
     "wing-attack": {
-      "nombreEs": "Ataque Ala",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 60,
@@ -1421,7 +1289,6 @@
       "pp": 35
     },
     "bubble-beam": {
-      "nombreEs": "Rayo Burbuja",
       "tipo": "water",
       "clase": "especial",
       "poder": 65,
@@ -1429,7 +1296,6 @@
       "pp": 20
     },
     "aurora-beam": {
-      "nombreEs": "Rayo Aurora",
       "tipo": "ice",
       "clase": "especial",
       "poder": 65,
@@ -1437,7 +1303,6 @@
       "pp": 20
     },
     "karate-chop": {
-      "nombreEs": "Golpe Kárate",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 50,
@@ -1445,7 +1310,6 @@
       "pp": 25
     },
     "low-kick": {
-      "nombreEs": "Patada Baja",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 50,
@@ -1453,7 +1317,6 @@
       "pp": 20
     },
     "astonish": {
-      "nombreEs": "Impresionar",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 30,
@@ -1461,7 +1324,6 @@
       "pp": 15
     },
     "absorb": {
-      "nombreEs": "Absorber",
       "tipo": "grass",
       "clase": "especial",
       "poder": 20,
@@ -1469,7 +1331,6 @@
       "pp": 25
     },
     "mud-slap": {
-      "nombreEs": "Bofetón Lodo",
       "tipo": "ground",
       "clase": "especial",
       "poder": 20,
@@ -1477,7 +1338,6 @@
       "pp": 10
     },
     "smog": {
-      "nombreEs": "Polución",
       "tipo": "poison",
       "clase": "especial",
       "poder": 30,
@@ -1485,7 +1345,6 @@
       "pp": 20
     },
     "twister": {
-      "nombreEs": "Ciclón",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 40,
@@ -1493,7 +1352,6 @@
       "pp": 20
     },
     "pursuit": {
-      "nombreEs": "Persecución",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 40,
@@ -1501,7 +1359,6 @@
       "pp": 20
     },
     "bug-bite": {
-      "nombreEs": "Picadura",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 60,
@@ -1509,7 +1366,6 @@
       "pp": 20
     },
     "metal-claw": {
-      "nombreEs": "Garra Metal",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 50,
@@ -1517,7 +1373,6 @@
       "pp": 35
     },
     "screech": {
-      "nombreEs": "Chirrido",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1525,7 +1380,6 @@
       "pp": 40
     },
     "charm": {
-      "nombreEs": "Encanto",
       "tipo": "fairy",
       "clase": "estado",
       "poder": 0,
@@ -1533,7 +1387,6 @@
       "pp": 20
     },
     "sand-attack": {
-      "nombreEs": "Ataque Arena",
       "tipo": "ground",
       "clase": "estado",
       "poder": 0,
@@ -1541,7 +1394,6 @@
       "pp": 15
     },
     "supersonic": {
-      "nombreEs": "Supersónico",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1549,7 +1401,6 @@
       "pp": 20
     },
     "confuse-ray": {
-      "nombreEs": "Rayo Confuso",
       "tipo": "ghost",
       "clase": "estado",
       "poder": 0,
@@ -1557,7 +1408,6 @@
       "pp": 10
     },
     "disable": {
-      "nombreEs": "Anulación",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1565,7 +1415,6 @@
       "pp": 20
     },
     "poison-gas": {
-      "nombreEs": "Gas Venenoso",
       "tipo": "poison",
       "clase": "estado",
       "poder": 0,
@@ -1573,7 +1422,6 @@
       "pp": 40
     },
     "harden": {
-      "nombreEs": "Fortaleza",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1581,7 +1429,6 @@
       "pp": 30
     },
     "withdraw": {
-      "nombreEs": "Refugio",
       "tipo": "water",
       "clase": "estado",
       "poder": 0,
@@ -1589,7 +1436,6 @@
       "pp": 40
     },
     "defense-curl": {
-      "nombreEs": "Rizo Defensa",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1597,7 +1443,6 @@
       "pp": 40
     },
     "growth": {
-      "nombreEs": "Desarrollo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1605,7 +1450,6 @@
       "pp": 20
     },
     "focus-energy": {
-      "nombreEs": "Foco Energía",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -1613,7 +1457,6 @@
       "pp": 30
     },
     "take-down": {
-      "nombreEs": "Derribo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 90,
@@ -1621,7 +1464,6 @@
       "pp": 20
     },
     "rollout": {
-      "nombreEs": "Rodar",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 30,
@@ -1629,7 +1471,6 @@
       "pp": 20
     },
     "pound": {
-      "nombreEs": "Destructor",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
@@ -1637,7 +1478,6 @@
       "pp": 35
     },
     "stomp": {
-      "nombreEs": "Pisotón",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 65,
@@ -1645,7 +1485,6 @@
       "pp": 20
     },
     "slam": {
-      "nombreEs": "Atizar",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -1653,7 +1492,6 @@
       "pp": 20
     },
     "horn-attack": {
-      "nombreEs": "Cornada",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 65,
@@ -1661,7 +1499,6 @@
       "pp": 25
     },
     "slash": {
-      "nombreEs": "Cuchillada",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
@@ -1669,7 +1506,6 @@
       "pp": 20
     },
     "fury-attack": {
-      "nombreEs": "Ataque Furia",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
@@ -1677,7 +1513,6 @@
       "pp": 20
     },
     "double-slap": {
-      "nombreEs": "Doble Bofetón",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
@@ -1685,7 +1520,6 @@
       "pp": 10
     },
     "rage": {
-      "nombreEs": "Furia",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 20,
@@ -1693,7 +1527,6 @@
       "pp": 20
     },
     "water-pulse": {
-      "nombreEs": "Hidropulso",
       "tipo": "water",
       "clase": "especial",
       "poder": 60,
@@ -1701,7 +1534,6 @@
       "pp": 20
     },
     "flame-wheel": {
-      "nombreEs": "Rueda Fuego",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 60,
@@ -1709,7 +1541,6 @@
       "pp": 25
     },
     "spark": {
-      "nombreEs": "Chispa",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 65,
@@ -1717,7 +1548,6 @@
       "pp": 20
     },
     "fire-fang": {
-      "nombreEs": "Colmillo Ígneo",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 65,
@@ -1725,7 +1555,6 @@
       "pp": 15
     },
     "ice-fang": {
-      "nombreEs": "Colmillo Hielo",
       "tipo": "ice",
       "clase": "fisico",
       "poder": 65,
@@ -1733,7 +1562,6 @@
       "pp": 15
     },
     "thunder-fang": {
-      "nombreEs": "Colmillo Rayo",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 65,
@@ -1741,7 +1569,6 @@
       "pp": 15
     },
     "zen-headbutt": {
-      "nombreEs": "Cabezazo Zen",
       "tipo": "psychic",
       "clase": "fisico",
       "poder": 80,
@@ -1749,7 +1576,6 @@
       "pp": 15
     },
     "assurance": {
-      "nombreEs": "Buena Baza",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
@@ -1757,7 +1583,6 @@
       "pp": 10
     },
     "fire-spin": {
-      "nombreEs": "Giro Fuego",
       "tipo": "fire",
       "clase": "especial",
       "poder": 35,
@@ -1765,7 +1590,6 @@
       "pp": 15
     },
     "night-shade": {
-      "nombreEs": "Tinieblas",
       "tipo": "ghost",
       "clase": "especial",
       "poder": 60,
@@ -1773,7 +1597,6 @@
       "pp": 15
     },
     "sludge": {
-      "nombreEs": "Residuos",
       "tipo": "poison",
       "clase": "especial",
       "poder": 65,
@@ -1781,7 +1604,6 @@
       "pp": 20
     },
     "ancient-power": {
-      "nombreEs": "Poder Pasado",
       "tipo": "rock",
       "clase": "especial",
       "poder": 60,
@@ -1789,7 +1611,6 @@
       "pp": 5
     },
     "power-gem": {
-      "nombreEs": "Joya de Luz",
       "tipo": "rock",
       "clase": "especial",
       "poder": 80,
@@ -1797,7 +1618,6 @@
       "pp": 20
     },
     "silver-wind": {
-      "nombreEs": "Viento Plata",
       "tipo": "bug",
       "clase": "especial",
       "poder": 60,
@@ -1805,7 +1625,6 @@
       "pp": 5
     },
     "disarming-voice": {
-      "nombreEs": "Voz Cautivadora",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 40,
@@ -1813,7 +1632,6 @@
       "pp": 15
     },
     "dragon-rage": {
-      "nombreEs": "Furia Dragón",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 40,
@@ -1821,7 +1639,6 @@
       "pp": 10
     },
     "dragon-breath": {
-      "nombreEs": "Dragoaliento",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 60,
@@ -1829,7 +1646,6 @@
       "pp": 20
     },
     "vacuum-wave": {
-      "nombreEs": "Onda Vacío",
       "tipo": "fighting",
       "clase": "especial",
       "poder": 40,
@@ -1837,7 +1653,6 @@
       "pp": 30
     },
     "hex": {
-      "nombreEs": "Infortunio",
       "tipo": "ghost",
       "clase": "especial",
       "poder": 65,
@@ -1845,7 +1660,6 @@
       "pp": 10
     },
     "extrasensory": {
-      "nombreEs": "Paranormal",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 80,
@@ -1853,7 +1667,6 @@
       "pp": 20
     },
     "giga-drain": {
-      "nombreEs": "Gigadrenado",
       "tipo": "grass",
       "clase": "especial",
       "poder": 75,
@@ -1861,7 +1674,6 @@
       "pp": 10
     },
     "charge-beam": {
-      "nombreEs": "Rayo Carga",
       "tipo": "electric",
       "clase": "especial",
       "poder": 50,
@@ -1869,7 +1681,6 @@
       "pp": 10
     },
     "mud-shot": {
-      "nombreEs": "Disparo Lodo",
       "tipo": "ground",
       "clase": "especial",
       "poder": 55,
@@ -1877,7 +1688,6 @@
       "pp": 15
     },
     "incinerate": {
-      "nombreEs": "Calcinación",
       "tipo": "fire",
       "clase": "especial",
       "poder": 60,
@@ -1885,7 +1695,6 @@
       "pp": 15
     },
     "mystical-fire": {
-      "nombreEs": "Llama Embrujada",
       "tipo": "fire",
       "clase": "especial",
       "poder": 75,
@@ -1893,7 +1702,6 @@
       "pp": 10
     },
     "triple-kick": {
-      "nombreEs": "Triple Patada",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 10,
@@ -1901,7 +1709,6 @@
       "pp": 10
     },
     "rock-smash": {
-      "nombreEs": "Golpe Roca",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 40,
@@ -1909,7 +1716,6 @@
       "pp": 15
     },
     "dynamic-punch": {
-      "nombreEs": "Puño Dinámico",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
@@ -1917,7 +1723,6 @@
       "pp": 5
     },
     "cross-chop": {
-      "nombreEs": "Tajo Cruzado",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
@@ -1925,7 +1730,6 @@
       "pp": 5
     },
     "reversal": {
-      "nombreEs": "Inversión",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 0,
@@ -1933,7 +1737,6 @@
       "pp": 15
     },
     "steel-wing": {
-      "nombreEs": "Ala de Acero",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 70,
@@ -1941,7 +1744,6 @@
       "pp": 25
     },
     "feint-attack": {
-      "nombreEs": "Finta",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
@@ -1949,7 +1751,6 @@
       "pp": 20
     },
     "fury-cutter": {
-      "nombreEs": "Corte Furia",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 40,
@@ -1957,7 +1758,6 @@
       "pp": 20
     },
     "rapid-spin": {
-      "nombreEs": "Giro Rápido",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 50,
@@ -1965,7 +1765,6 @@
       "pp": 40
     },
     "sacred-fire": {
-      "nombreEs": "Fuego Sagrado",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 100,
@@ -1974,7 +1773,6 @@
       "sinAprendiz": true
     },
     "aeroblast": {
-      "nombreEs": "Aerochorro",
       "tipo": "flying",
       "clase": "especial",
       "poder": 100,
@@ -1983,7 +1781,6 @@
       "sinAprendiz": true
     },
     "octazooka": {
-      "nombreEs": "Pulpocañón",
       "tipo": "water",
       "clase": "especial",
       "poder": 65,
@@ -1991,7 +1788,6 @@
       "pp": 10
     },
     "zap-cannon": {
-      "nombreEs": "Electrocañón",
       "tipo": "electric",
       "clase": "especial",
       "poder": 120,
@@ -1999,7 +1795,6 @@
       "pp": 5
     },
     "hidden-power": {
-      "nombreEs": "Poder Oculto",
       "tipo": "normal",
       "clase": "especial",
       "poder": 60,
@@ -2007,7 +1802,6 @@
       "pp": 15
     },
     "whirlpool": {
-      "nombreEs": "Torbellino",
       "tipo": "water",
       "clase": "especial",
       "poder": 35,
@@ -2015,7 +1809,6 @@
       "pp": 15
     },
     "powder-snow": {
-      "nombreEs": "Nieve Polvo",
       "tipo": "ice",
       "clase": "especial",
       "poder": 40,
@@ -2023,7 +1816,6 @@
       "pp": 25
     },
     "future-sight": {
-      "nombreEs": "Premonición",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 120,
@@ -2031,7 +1823,6 @@
       "pp": 10
     },
     "milk-drink": {
-      "nombreEs": "Batido",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2040,7 +1831,6 @@
       "sinAprendiz": true
     },
     "soft-boiled": {
-      "nombreEs": "Amortiguador",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2048,7 +1838,6 @@
       "pp": 5
     },
     "flash": {
-      "nombreEs": "Destello",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2056,7 +1845,6 @@
       "pp": 20
     },
     "synthesis": {
-      "nombreEs": "Fotosíntesis",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -2064,7 +1852,6 @@
       "pp": 5
     },
     "morning-sun": {
-      "nombreEs": "Sol Matinal",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2072,7 +1859,6 @@
       "pp": 5
     },
     "moonlight": {
-      "nombreEs": "Luz Lunar",
       "tipo": "fairy",
       "clase": "estado",
       "poder": 0,
@@ -2080,7 +1866,6 @@
       "pp": 5
     },
     "belly-drum": {
-      "nombreEs": "Tambor",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2088,7 +1873,6 @@
       "pp": 10
     },
     "pain-split": {
-      "nombreEs": "Divide Dolor",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2096,7 +1880,6 @@
       "pp": 20
     },
     "sweet-kiss": {
-      "nombreEs": "Beso Dulce",
       "tipo": "fairy",
       "clase": "estado",
       "poder": 0,
@@ -2104,7 +1887,6 @@
       "pp": 10
     },
     "cotton-spore": {
-      "nombreEs": "Esporagodón",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -2113,7 +1895,6 @@
       "sinAprendiz": true
     },
     "mean-look": {
-      "nombreEs": "Mal de Ojo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2121,7 +1902,6 @@
       "pp": 5
     },
     "spider-web": {
-      "nombreEs": "Telaraña",
       "tipo": "bug",
       "clase": "estado",
       "poder": 0,
@@ -2130,7 +1910,6 @@
       "sinAprendiz": true
     },
     "spikes": {
-      "nombreEs": "Púas",
       "tipo": "ground",
       "clase": "estado",
       "poder": 0,
@@ -2138,7 +1917,6 @@
       "pp": 20
     },
     "present": {
-      "nombreEs": "Presente",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -2146,7 +1924,6 @@
       "pp": 15
     },
     "iron-head": {
-      "nombreEs": "Cabeza de Hierro",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 80,
@@ -2154,7 +1931,6 @@
       "pp": 15
     },
     "cross-poison": {
-      "nombreEs": "Veneno X",
       "tipo": "poison",
       "clase": "fisico",
       "poder": 70,
@@ -2162,7 +1938,6 @@
       "pp": 20
     },
     "lunge": {
-      "nombreEs": "Plancha",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
@@ -2170,7 +1945,6 @@
       "pp": 15
     },
     "bullet-punch": {
-      "nombreEs": "Puño Bala",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 40,
@@ -2178,7 +1952,6 @@
       "pp": 30
     },
     "hydro-pump": {
-      "nombreEs": "Hidrobomba",
       "tipo": "water",
       "clase": "especial",
       "poder": 110,
@@ -2186,7 +1959,6 @@
       "pp": 5
     },
     "icicle-crash": {
-      "nombreEs": "Chuzos",
       "tipo": "ice",
       "clase": "fisico",
       "poder": 85,
@@ -2194,7 +1966,6 @@
       "pp": 10
     },
     "smack-down": {
-      "nombreEs": "Antiaéreo",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 50,
@@ -2202,7 +1973,6 @@
       "pp": 15
     },
     "seed-bomb": {
-      "nombreEs": "Bomba Germen",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 80,
@@ -2210,7 +1980,6 @@
       "pp": 15
     },
     "volt-switch": {
-      "nombreEs": "Voltiocambio",
       "tipo": "electric",
       "clase": "especial",
       "poder": 70,
@@ -2218,7 +1987,6 @@
       "pp": 20
     },
     "hyper-voice": {
-      "nombreEs": "Vozarrón",
       "tipo": "normal",
       "clase": "especial",
       "poder": 90,
@@ -2226,7 +1994,6 @@
       "pp": 10
     },
     "sunny-day": {
-      "nombreEs": "Día Soleado",
       "tipo": "fire",
       "clase": "estado",
       "poder": 0,
@@ -2234,7 +2001,6 @@
       "pp": 5
     },
     "rain-dance": {
-      "nombreEs": "Danza Lluvia",
       "tipo": "water",
       "clase": "estado",
       "poder": 0,
@@ -2242,7 +2008,6 @@
       "pp": 5
     },
     "sandstorm": {
-      "nombreEs": "Tormenta de Arena",
       "tipo": "rock",
       "clase": "estado",
       "poder": 0,
@@ -2250,7 +2015,6 @@
       "pp": 5
     },
     "snowscape": {
-      "nombreEs": "Paisaje Nevado",
       "tipo": "ice",
       "clase": "estado",
       "poder": 0,
@@ -2258,7 +2022,6 @@
       "pp": 5
     },
     "defog": {
-      "nombreEs": "Despejar",
       "tipo": "flying",
       "clase": "estado",
       "poder": 0,
@@ -2266,7 +2029,6 @@
       "pp": 5
     },
     "transform": {
-      "nombreEs": "Transformación",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2274,7 +2036,6 @@
       "pp": 10
     },
     "self-destruct": {
-      "nombreEs": "Autodestrucción",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 200,
@@ -2282,7 +2043,6 @@
       "pp": 5
     },
     "explosion": {
-      "nombreEs": "Explosión",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 250,
@@ -2290,7 +2050,6 @@
       "pp": 5
     },
     "thief": {
-      "nombreEs": "Ladrón",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
@@ -2298,7 +2057,6 @@
       "pp": 25
     },
     "covet": {
-      "nombreEs": "Antojo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 60,
@@ -2306,7 +2064,6 @@
       "pp": 25
     },
     "rock-polish": {
-      "nombreEs": "Pulimento",
       "tipo": "rock",
       "clase": "estado",
       "poder": 0,
@@ -2314,7 +2071,6 @@
       "pp": 20
     },
     "work-up": {
-      "nombreEs": "Avivar",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2322,7 +2078,6 @@
       "pp": 30
     },
     "sharpen": {
-      "nombreEs": "Afilar",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2330,7 +2085,6 @@
       "pp": 30
     },
     "meditate": {
-      "nombreEs": "Meditación",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2338,7 +2092,6 @@
       "pp": 40
     },
     "amnesia": {
-      "nombreEs": "Amnesia",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2346,7 +2099,6 @@
       "pp": 20
     },
     "acid-armor": {
-      "nombreEs": "Armadura Ácida",
       "tipo": "poison",
       "clase": "estado",
       "poder": 0,
@@ -2354,7 +2106,6 @@
       "pp": 20
     },
     "barrier": {
-      "nombreEs": "Barrera",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2362,7 +2113,6 @@
       "pp": 20
     },
     "dragon-dance": {
-      "nombreEs": "Danza Dragón",
       "tipo": "dragon",
       "clase": "estado",
       "poder": 0,
@@ -2370,7 +2120,6 @@
       "pp": 20
     },
     "nasty-plot": {
-      "nombreEs": "Maquinación",
       "tipo": "dark",
       "clase": "estado",
       "poder": 0,
@@ -2378,7 +2127,6 @@
       "pp": 20
     },
     "quiver-dance": {
-      "nombreEs": "Danza Aleteo",
       "tipo": "bug",
       "clase": "estado",
       "poder": 0,
@@ -2386,7 +2134,6 @@
       "pp": 20
     },
     "shell-smash": {
-      "nombreEs": "Rompecoraza",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2394,7 +2141,6 @@
       "pp": 15
     },
     "splash": {
-      "nombreEs": "Salpicadura",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2402,7 +2148,6 @@
       "pp": 40
     },
     "cut": {
-      "nombreEs": "Corte",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 50,
@@ -2410,7 +2155,6 @@
       "pp": 30
     },
     "strength": {
-      "nombreEs": "Fuerza",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -2418,7 +2162,6 @@
       "pp": 15
     },
     "mega-punch": {
-      "nombreEs": "Megapuño",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -2426,7 +2169,6 @@
       "pp": 20
     },
     "leaf-blade": {
-      "nombreEs": "Hoja Aguda",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 90,
@@ -2434,7 +2176,6 @@
       "pp": 15
     },
     "brutal-swing": {
-      "nombreEs": "Giro Vil",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
@@ -2442,7 +2183,6 @@
       "pp": 20
     },
     "egg-bomb": {
-      "nombreEs": "Bomba Huevo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 100,
@@ -2450,7 +2190,6 @@
       "pp": 10
     },
     "mega-kick": {
-      "nombreEs": "Megapatada",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 120,
@@ -2458,7 +2197,6 @@
       "pp": 5
     },
     "jump-kick": {
-      "nombreEs": "Patada Salto",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
@@ -2466,7 +2204,6 @@
       "pp": 10
     },
     "rolling-kick": {
-      "nombreEs": "Patada Giro",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 60,
@@ -2474,7 +2211,6 @@
       "pp": 15
     },
     "hyper-fang": {
-      "nombreEs": "Hipercolmillo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
@@ -2482,7 +2218,6 @@
       "pp": 15
     },
     "dizzy-punch": {
-      "nombreEs": "Puño Mareo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
@@ -2490,7 +2225,6 @@
       "pp": 10
     },
     "leech-life": {
-      "nombreEs": "Chupavidas",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
@@ -2498,7 +2232,6 @@
       "pp": 10
     },
     "volt-tackle": {
-      "nombreEs": "Placaje Eléctrico",
       "tipo": "electric",
       "clase": "fisico",
       "poder": 120,
@@ -2506,7 +2239,6 @@
       "pp": 15
     },
     "sonic-boom": {
-      "nombreEs": "Bomba Sónica",
       "tipo": "normal",
       "clase": "especial",
       "poder": 20,
@@ -2514,7 +2246,6 @@
       "pp": 20
     },
     "bone-club": {
-      "nombreEs": "Hueso Palo",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 65,
@@ -2522,7 +2253,6 @@
       "pp": 20
     },
     "twineedle": {
-      "nombreEs": "Doble Ataque",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 25,
@@ -2530,7 +2260,6 @@
       "pp": 20
     },
     "bonemerang": {
-      "nombreEs": "Huesomerang",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 50,
@@ -2538,7 +2267,6 @@
       "pp": 10
     },
     "comet-punch": {
-      "nombreEs": "Puño Cometa",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 18,
@@ -2546,7 +2274,6 @@
       "pp": 15
     },
     "pin-missile": {
-      "nombreEs": "Pin Misil",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 25,
@@ -2554,7 +2281,6 @@
       "pp": 20
     },
     "icicle-spear": {
-      "nombreEs": "Carámbano",
       "tipo": "ice",
       "clase": "fisico",
       "poder": 25,
@@ -2562,7 +2288,6 @@
       "pp": 30
     },
     "spike-cannon": {
-      "nombreEs": "Clavo Cañón",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 20,
@@ -2570,7 +2295,6 @@
       "pp": 15
     },
     "rock-blast": {
-      "nombreEs": "Pedrada",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 25,
@@ -2578,7 +2302,6 @@
       "pp": 10
     },
     "barrage": {
-      "nombreEs": "Bombardeo",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
@@ -2586,7 +2309,6 @@
       "pp": 20
     },
     "shadow-bone": {
-      "nombreEs": "Hueso Sombrío",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 85,
@@ -2594,7 +2316,6 @@
       "pp": 10
     },
     "glare": {
-      "nombreEs": "Deslumbrar",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2602,7 +2323,6 @@
       "pp": 30
     },
     "sing": {
-      "nombreEs": "Canto",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2610,7 +2330,6 @@
       "pp": 15
     },
     "lovely-kiss": {
-      "nombreEs": "Beso Amoroso",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2618,7 +2337,6 @@
       "pp": 10
     },
     "slack-off": {
-      "nombreEs": "Relajo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2626,7 +2344,6 @@
       "pp": 5
     },
     "smokescreen": {
-      "nombreEs": "Pantalla de Humo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2634,7 +2351,6 @@
       "pp": 20
     },
     "kinesis": {
-      "nombreEs": "Kinético",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2642,7 +2358,6 @@
       "pp": 15
     },
     "double-team": {
-      "nombreEs": "Doble Equipo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2650,7 +2365,6 @@
       "pp": 15
     },
     "rest": {
-      "nombreEs": "Descanso",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2658,7 +2372,6 @@
       "pp": 5
     },
     "seismic-toss": {
-      "nombreEs": "Movimiento Sísmico",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 0,
@@ -2666,7 +2379,6 @@
       "pp": 20
     },
     "psywave": {
-      "nombreEs": "Psicoonda",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 0,
@@ -2674,7 +2386,6 @@
       "pp": 15
     },
     "super-fang": {
-      "nombreEs": "Superdiente",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
@@ -2682,7 +2393,6 @@
       "pp": 10
     },
     "flail": {
-      "nombreEs": "Azote",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
@@ -2690,7 +2400,6 @@
       "pp": 15
     },
     "pay-day": {
-      "nombreEs": "Día de Pago",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
@@ -2698,7 +2407,6 @@
       "pp": 20
     },
     "thrash": {
-      "nombreEs": "Saña",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 120,
@@ -2706,7 +2414,6 @@
       "pp": 10
     },
     "petal-dance": {
-      "nombreEs": "Danza Pétalo",
       "tipo": "grass",
       "clase": "especial",
       "poder": 120,
@@ -2714,7 +2421,6 @@
       "pp": 10
     },
     "dream-eater": {
-      "nombreEs": "Comesueños",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 100,
@@ -2722,7 +2428,6 @@
       "pp": 15
     },
     "sky-attack": {
-      "nombreEs": "Ataque Aéreo",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 140,
@@ -2730,7 +2435,6 @@
       "pp": 5
     },
     "meteor-assault": {
-      "nombreEs": "Asalto Estelar",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 150,
@@ -2738,7 +2442,6 @@
       "pp": 5
     },
     "psystrike": {
-      "nombreEs": "Onda Mental",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 100,
@@ -2746,7 +2449,6 @@
       "pp": 10
     },
     "focus-punch": {
-      "nombreEs": "Puño Certero",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 150,
@@ -2754,7 +2456,6 @@
       "pp": 20
     },
     "bide": {
-      "nombreEs": "Venganza",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
@@ -2762,7 +2463,6 @@
       "pp": 10
     },
     "perish-song": {
-      "nombreEs": "Canto Mortal",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2770,7 +2470,6 @@
       "pp": 5
     },
     "mist": {
-      "nombreEs": "Campo de Niebla",
       "tipo": "fairy",
       "clase": "estado",
       "poder": 0,
@@ -2778,7 +2477,6 @@
       "pp": 30
     },
     "bone-rush": {
-      "nombreEs": "Ataque Óseo",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 25,
@@ -2786,7 +2484,6 @@
       "pp": 10
     },
     "endure": {
-      "nombreEs": "Aguante",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -2794,7 +2491,6 @@
       "pp": 10
     },
     "nightmare": {
-      "nombreEs": "Pesadilla",
       "tipo": "ghost",
       "clase": "especial",
       "poder": 0,
@@ -2802,7 +2498,6 @@
       "pp": 15
     },
     "electric-terrain": {
-      "nombreEs": "Campo Eléctrico",
       "tipo": "electric",
       "clase": "estado",
       "poder": 0,
@@ -2810,7 +2505,6 @@
       "pp": 5
     },
     "grassy-terrain": {
-      "nombreEs": "Campo de Hierba",
       "tipo": "grass",
       "clase": "estado",
       "poder": 0,
@@ -2818,7 +2512,6 @@
       "pp": 5
     },
     "psychic-terrain": {
-      "nombreEs": "Campo Psíquico",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2826,7 +2519,6 @@
       "pp": 5
     },
     "trick-room": {
-      "nombreEs": "Espacio Raro",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2834,7 +2526,6 @@
       "pp": 5
     },
     "wonder-room": {
-      "nombreEs": "Zona Extraña",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2842,7 +2533,6 @@
       "pp": 5
     },
     "magic-room": {
-      "nombreEs": "Zona Mágica",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2850,7 +2540,6 @@
       "pp": 5
     },
     "gravity": {
-      "nombreEs": "Gravedad",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -2858,7 +2547,6 @@
       "pp": 5
     },
     "liquidation": {
-      "nombreEs": "Hidroariete",
       "tipo": "water",
       "clase": "fisico",
       "poder": 85,
@@ -2866,7 +2554,6 @@
       "pp": 10
     },
     "wave-crash": {
-      "nombreEs": "Envite Acuático",
       "tipo": "water",
       "clase": "fisico",
       "poder": 120,
@@ -2874,7 +2561,6 @@
       "pp": 10
     },
     "raging-bull": {
-      "nombreEs": "Furia Taurina",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 90,
@@ -2882,7 +2568,6 @@
       "pp": 10
     },
     "air-cutter": {
-      "nombreEs": "Aire Afilado",
       "tipo": "flying",
       "clase": "especial",
       "poder": 60,
@@ -2890,7 +2575,6 @@
       "pp": 25
     },
     "arm-thrust": {
-      "nombreEs": "Empujón",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 15,
@@ -2899,7 +2583,6 @@
       "sinAprendiz": true
     },
     "attack-order": {
-      "nombreEs": "Al Ataque",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 90,
@@ -2908,7 +2591,6 @@
       "sinAprendiz": true
     },
     "blast-burn": {
-      "nombreEs": "Anillo Ígneo",
       "tipo": "fire",
       "clase": "especial",
       "poder": 150,
@@ -2916,7 +2598,6 @@
       "pp": 5
     },
     "blaze-kick": {
-      "nombreEs": "Patada Ígnea",
       "tipo": "fire",
       "clase": "fisico",
       "poder": 85,
@@ -2924,7 +2605,6 @@
       "pp": 10
     },
     "bullet-seed": {
-      "nombreEs": "Semilladora",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 25,
@@ -2932,7 +2612,6 @@
       "pp": 30
     },
     "charge": {
-      "nombreEs": "Carga",
       "tipo": "electric",
       "clase": "estado",
       "poder": 0,
@@ -2940,7 +2619,6 @@
       "pp": 20
     },
     "crush-claw": {
-      "nombreEs": "Garra Brutal",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 75,
@@ -2948,7 +2626,6 @@
       "pp": 10
     },
     "dark-void": {
-      "nombreEs": "Brecha Negra",
       "tipo": "dark",
       "clase": "estado",
       "poder": 0,
@@ -2957,7 +2634,6 @@
       "sinAprendiz": true
     },
     "doom-desire": {
-      "nombreEs": "Deseo Oculto",
       "tipo": "steel",
       "clase": "especial",
       "poder": 140,
@@ -2966,7 +2642,6 @@
       "sinAprendiz": true
     },
     "dragon-ascent": {
-      "nombreEs": "Ascenso Draco",
       "tipo": "flying",
       "clase": "fisico",
       "poder": 120,
@@ -2975,7 +2650,6 @@
       "sinAprendiz": true
     },
     "dragon-claw": {
-      "nombreEs": "Garra Dragón",
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 80,
@@ -2983,7 +2657,6 @@
       "pp": 15
     },
     "draining-kiss": {
-      "nombreEs": "Beso Drenaje",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 50,
@@ -2991,7 +2664,6 @@
       "pp": 10
     },
     "eruption": {
-      "nombreEs": "Estallido",
       "tipo": "fire",
       "clase": "especial",
       "poder": 150,
@@ -3000,7 +2672,6 @@
       "sinAprendiz": true
     },
     "facade": {
-      "nombreEs": "Fachada",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
@@ -3008,7 +2679,6 @@
       "pp": 20
     },
     "flame-burst": {
-      "nombreEs": "Pirotecnia",
       "tipo": "fire",
       "clase": "especial",
       "poder": 70,
@@ -3016,7 +2686,6 @@
       "pp": 15
     },
     "frenzy-plant": {
-      "nombreEs": "Planta Feroz",
       "tipo": "grass",
       "clase": "especial",
       "poder": 150,
@@ -3024,7 +2693,6 @@
       "pp": 5
     },
     "hydro-cannon": {
-      "nombreEs": "Hidrocañón",
       "tipo": "water",
       "clase": "especial",
       "poder": 150,
@@ -3032,7 +2700,6 @@
       "pp": 5
     },
     "iron-defense": {
-      "nombreEs": "Defensa Férrea",
       "tipo": "steel",
       "clase": "estado",
       "poder": 0,
@@ -3040,7 +2707,6 @@
       "pp": 15
     },
     "judgment": {
-      "nombreEs": "Sentencia",
       "tipo": "normal",
       "clase": "especial",
       "poder": 100,
@@ -3049,7 +2715,6 @@
       "sinAprendiz": true
     },
     "knock-off": {
-      "nombreEs": "Desarme",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 65,
@@ -3057,7 +2722,6 @@
       "pp": 20
     },
     "luster-purge": {
-      "nombreEs": "Resplandor",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 95,
@@ -3066,7 +2730,6 @@
       "sinAprendiz": true
     },
     "magical-leaf": {
-      "nombreEs": "Hoja Mágica",
       "tipo": "grass",
       "clase": "especial",
       "poder": 60,
@@ -3074,7 +2737,6 @@
       "pp": 20
     },
     "magma-storm": {
-      "nombreEs": "Lluvia Ígnea",
       "tipo": "fire",
       "clase": "especial",
       "poder": 100,
@@ -3083,7 +2745,6 @@
       "sinAprendiz": true
     },
     "meteor-mash": {
-      "nombreEs": "Puño Meteoro",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 90,
@@ -3091,7 +2752,6 @@
       "pp": 10
     },
     "mist-ball": {
-      "nombreEs": "Bola Neblina",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 95,
@@ -3100,7 +2760,6 @@
       "sinAprendiz": true
     },
     "needle-arm": {
-      "nombreEs": "Brazo Pincho",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 60,
@@ -3109,7 +2768,6 @@
       "sinAprendiz": true
     },
     "overheat": {
-      "nombreEs": "Sofoco",
       "tipo": "fire",
       "clase": "especial",
       "poder": 130,
@@ -3117,7 +2775,6 @@
       "pp": 5
     },
     "payback": {
-      "nombreEs": "Vendetta",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 50,
@@ -3125,7 +2782,6 @@
       "pp": 10
     },
     "poison-tail": {
-      "nombreEs": "Cola Veneno",
       "tipo": "poison",
       "clase": "fisico",
       "poder": 50,
@@ -3133,7 +2789,6 @@
       "pp": 25
     },
     "pounce": {
-      "nombreEs": "Brinco",
       "tipo": "bug",
       "clase": "fisico",
       "poder": 50,
@@ -3141,7 +2796,6 @@
       "pp": 20
     },
     "psycho-boost": {
-      "nombreEs": "Psicoataque",
       "tipo": "psychic",
       "clase": "especial",
       "poder": 140,
@@ -3150,7 +2804,6 @@
       "sinAprendiz": true
     },
     "psycho-cut": {
-      "nombreEs": "Psicocorte",
       "tipo": "psychic",
       "clase": "fisico",
       "poder": 70,
@@ -3158,7 +2811,6 @@
       "pp": 20
     },
     "roar-of-time": {
-      "nombreEs": "Distorsión",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 150,
@@ -3167,7 +2819,6 @@
       "sinAprendiz": true
     },
     "rock-wrecker": {
-      "nombreEs": "Romperrocas",
       "tipo": "rock",
       "clase": "fisico",
       "poder": 150,
@@ -3175,7 +2826,6 @@
       "pp": 5
     },
     "seed-flare": {
-      "nombreEs": "Fulgor Semilla",
       "tipo": "grass",
       "clase": "especial",
       "poder": 120,
@@ -3184,7 +2834,6 @@
       "sinAprendiz": true
     },
     "shadow-force": {
-      "nombreEs": "Golpe Umbrío",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 120,
@@ -3193,7 +2842,6 @@
       "sinAprendiz": true
     },
     "shadow-punch": {
-      "nombreEs": "Puño Sombra",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 60,
@@ -3201,7 +2849,6 @@
       "pp": 20
     },
     "shock-wave": {
-      "nombreEs": "Onda Voltio",
       "tipo": "electric",
       "clase": "especial",
       "poder": 60,
@@ -3209,7 +2856,6 @@
       "pp": 20
     },
     "signal-beam": {
-      "nombreEs": "Rayo Señal",
       "tipo": "bug",
       "clase": "especial",
       "poder": 75,
@@ -3217,7 +2863,6 @@
       "pp": 15
     },
     "sky-uppercut": {
-      "nombreEs": "Gancho Alto",
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 85,
@@ -3225,7 +2870,6 @@
       "pp": 15
     },
     "spacial-rend": {
-      "nombreEs": "Corte Vacío",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 100,
@@ -3234,7 +2878,6 @@
       "sinAprendiz": true
     },
     "struggle-bug": {
-      "nombreEs": "Estoicismo",
       "tipo": "bug",
       "clase": "especial",
       "poder": 50,
@@ -3242,7 +2885,6 @@
       "pp": 20
     },
     "water-spout": {
-      "nombreEs": "Salpicar",
       "tipo": "water",
       "clase": "especial",
       "poder": 150,
@@ -3250,7 +2892,6 @@
       "pp": 5
     },
     "wood-hammer": {
-      "nombreEs": "Mazazo",
       "tipo": "grass",
       "clase": "fisico",
       "poder": 120,
@@ -3258,7 +2899,6 @@
       "pp": 15
     },
     "yawn": {
-      "nombreEs": "Bostezo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -3266,7 +2906,6 @@
       "pp": 10
     },
     "wish": {
-      "nombreEs": "Deseo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -3274,7 +2913,6 @@
       "pp": 10
     },
     "leaf-storm": {
-      "nombreEs": "Lluevehojas",
       "tipo": "grass",
       "clase": "especial",
       "poder": 130,
@@ -3282,7 +2920,6 @@
       "pp": 5
     },
     "draco-meteor": {
-      "nombreEs": "Cometa Draco",
       "tipo": "dragon",
       "clase": "especial",
       "poder": 130,
@@ -3290,7 +2927,6 @@
       "pp": 5
     },
     "aqua-tail": {
-      "nombreEs": "Acua Cola",
       "tipo": "water",
       "clase": "fisico",
       "poder": 90,
@@ -3298,7 +2934,6 @@
       "pp": 10
     },
     "muddy-water": {
-      "nombreEs": "Agua Lodosa",
       "tipo": "water",
       "clase": "especial",
       "poder": 90,
@@ -3306,7 +2941,6 @@
       "pp": 10
     },
     "steel-beam": {
-      "nombreEs": "Metaláser",
       "tipo": "steel",
       "clase": "especial",
       "poder": 140,
@@ -3314,7 +2948,6 @@
       "pp": 5
     },
     "fissure": {
-      "nombreEs": "Fisura",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 0,
@@ -3322,7 +2955,6 @@
       "pp": 5
     },
     "guillotine": {
-      "nombreEs": "Guillotina",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
@@ -3330,7 +2962,6 @@
       "pp": 5
     },
     "horn-drill": {
-      "nombreEs": "Perforador",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
@@ -3338,7 +2969,6 @@
       "pp": 5
     },
     "sheer-cold": {
-      "nombreEs": "Frío Polar",
       "tipo": "ice",
       "clase": "especial",
       "poder": 0,
@@ -3346,7 +2976,6 @@
       "pp": 5
     },
     "destiny-bond": {
-      "nombreEs": "Mismo Destino",
       "tipo": "ghost",
       "clase": "estado",
       "poder": 0,
@@ -3354,7 +2983,6 @@
       "pp": 5
     },
     "memento": {
-      "nombreEs": "Legado",
       "tipo": "dark",
       "clase": "estado",
       "poder": 0,
@@ -3362,7 +2990,6 @@
       "pp": 10
     },
     "healing-wish": {
-      "nombreEs": "Deseo Cura",
       "tipo": "psychic",
       "clase": "estado",
       "poder": 0,
@@ -3370,7 +2997,6 @@
       "pp": 10
     },
     "final-gambit": {
-      "nombreEs": "Sacrificio",
       "tipo": "fighting",
       "clase": "especial",
       "poder": 0,
@@ -3378,7 +3004,6 @@
       "pp": 5
     },
     "mind-reader": {
-      "nombreEs": "Telépata",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -3386,7 +3011,6 @@
       "pp": 5
     },
     "lock-on": {
-      "nombreEs": "Fijar Blanco",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -3394,7 +3018,6 @@
       "pp": 5
     },
     "alluring-voice": {
-      "nombreEs": "Canto Encantador",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 80,
@@ -3402,7 +3025,6 @@
       "pp": 10
     },
     "scale-shot": {
-      "nombreEs": "Ráfaga Escamas",
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 25,
@@ -3410,7 +3032,6 @@
       "pp": 20
     },
     "gyro-ball": {
-      "nombreEs": "Giro Bola",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 150,
@@ -3418,7 +3039,6 @@
       "pp": 5
     },
     "smart-strike": {
-      "nombreEs": "Cuerno Certero",
       "tipo": "steel",
       "clase": "fisico",
       "poder": 70,
@@ -3426,7 +3046,6 @@
       "pp": 10
     },
     "shadow-claw": {
-      "nombreEs": "Garra Umbría",
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 70,
@@ -3434,7 +3053,6 @@
       "pp": 15
     },
     "night-slash": {
-      "nombreEs": "Tajo Umbrío",
       "tipo": "dark",
       "clase": "fisico",
       "poder": 70,
@@ -3442,7 +3060,6 @@
       "pp": 15
     },
     "last-resort": {
-      "nombreEs": "Último Recurso",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 140,
@@ -3450,7 +3067,6 @@
       "pp": 5
     },
     "giga-impact": {
-      "nombreEs": "Gigaimpacto",
       "tipo": "normal",
       "clase": "fisico",
       "poder": 150,
@@ -3458,7 +3074,6 @@
       "pp": 5
     },
     "triple-dive": {
-      "nombreEs": "Triple Inmersión",
       "tipo": "water",
       "clase": "fisico",
       "poder": 30,
@@ -3466,7 +3081,6 @@
       "pp": 10
     },
     "reflect-type": {
-      "nombreEs": "Clonatipo",
       "tipo": "normal",
       "clase": "estado",
       "poder": 0,
@@ -3474,7 +3088,6 @@
       "pp": 15
     },
     "boomburst": {
-      "nombreEs": "Estruendo",
       "tipo": "normal",
       "clase": "especial",
       "poder": 140,
@@ -3482,7 +3095,6 @@
       "pp": 10
     },
     "electro-ball": {
-      "nombreEs": "Bola Voltio",
       "tipo": "electric",
       "clase": "especial",
       "poder": 150,
@@ -3490,7 +3102,6 @@
       "pp": 10
     },
     "scorching-sands": {
-      "nombreEs": "Arenas Ardientes",
       "tipo": "ground",
       "clase": "especial",
       "poder": 70,
@@ -3498,7 +3109,6 @@
       "pp": 10
     },
     "high-horsepower": {
-      "nombreEs": "Fuerza Equina",
       "tipo": "ground",
       "clase": "fisico",
       "poder": 95,
@@ -3506,7 +3116,6 @@
       "pp": 10
     },
     "toxic-spikes": {
-      "nombreEs": "Púas Tóxicas",
       "tipo": "poison",
       "clase": "estado",
       "poder": 0,
@@ -3514,7 +3123,6 @@
       "pp": 20
     },
     "venoshock": {
-      "nombreEs": "Carga Tóxica",
       "tipo": "poison",
       "clase": "especial",
       "poder": 65,
@@ -3522,7 +3130,6 @@
       "pp": 10
     },
     "misty-explosion": {
-      "nombreEs": "Bruma Explosiva",
       "tipo": "fairy",
       "clase": "especial",
       "poder": 100,
@@ -3547,7 +3154,6 @@
         "velocidad": 45
       },
       "arquetipo": "controlador",
-      "nombreEs": "Bulbasaur",
       "alturaM": 0.7,
       "movimientosArena": [
         "leaf-storm",
@@ -3638,7 +3244,6 @@
         "velocidad": 60
       },
       "arquetipo": "controlador",
-      "nombreEs": "Ivysaur",
       "alturaM": 1.0,
       "movimientosArena": [
         "leaf-storm",
@@ -3730,7 +3335,6 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "nombreEs": "Venusaur",
       "alturaM": 2.0,
       "movimientosArena": [
         "leaf-storm",
@@ -3830,7 +3434,6 @@
         "velocidad": 65
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Charmander",
       "alturaM": 0.6,
       "movimientosArena": [
         "outrage",
@@ -3948,7 +3551,6 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "nombreEs": "Charmeleon",
       "alturaM": 1.1,
       "movimientosArena": [
         "outrage",
@@ -4067,7 +3669,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Charizard",
       "alturaM": 1.7,
       "movimientosArena": [
         "outrage",
@@ -4207,7 +3808,6 @@
         "velocidad": 43
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Squirtle",
       "alturaM": 0.5,
       "movimientosArena": [
         "aqua-tail",
@@ -4320,7 +3920,6 @@
         "velocidad": 58
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Wartortle",
       "alturaM": 1.0,
       "movimientosArena": [
         "aqua-tail",
@@ -4433,7 +4032,6 @@
         "velocidad": 78
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Blastoise",
       "alturaM": 1.6,
       "movimientosArena": [
         "aqua-tail",
@@ -4561,7 +4159,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Caterpie",
       "alturaM": 0.3,
       "movimientosArena": [
         "electroweb",
@@ -4589,7 +4186,6 @@
         "velocidad": 30
       },
       "arquetipo": "controlador",
-      "nombreEs": "Metapod",
       "alturaM": 0.7,
       "movimientosArena": [
         "electroweb",
@@ -4621,7 +4217,6 @@
         "velocidad": 70
       },
       "arquetipo": "controlador",
-      "nombreEs": "Butterfree",
       "alturaM": 1.1,
       "movimientosArena": [
         "shadow-ball",
@@ -4717,7 +4312,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Weedle",
       "alturaM": 0.3,
       "movimientosArena": [
         "poison-sting",
@@ -4746,7 +4340,6 @@
         "velocidad": 35
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Kakuna",
       "alturaM": 0.6,
       "movimientosArena": [
         "poison-sting",
@@ -4778,7 +4371,6 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "nombreEs": "Beedrill",
       "alturaM": 1.0,
       "movimientosArena": [
         "outrage",
@@ -4877,7 +4469,6 @@
         "velocidad": 56
       },
       "arquetipo": "melee",
-      "nombreEs": "Pidgey",
       "alturaM": 0.3,
       "movimientosArena": [
         "fly",
@@ -4952,7 +4543,6 @@
         "velocidad": 71
       },
       "arquetipo": "melee",
-      "nombreEs": "Pidgeotto",
       "alturaM": 1.1,
       "movimientosArena": [
         "fly",
@@ -5027,7 +4617,6 @@
         "velocidad": 101
       },
       "arquetipo": "speedster",
-      "nombreEs": "Pidgeot",
       "alturaM": 1.5,
       "movimientosArena": [
         "fly",
@@ -5103,7 +4692,6 @@
         "velocidad": 72
       },
       "arquetipo": "melee",
-      "nombreEs": "Rattata",
       "alturaM": 0.3,
       "movimientosArena": [
         "final-gambit",
@@ -5203,7 +4791,6 @@
         "velocidad": 97
       },
       "arquetipo": "melee",
-      "nombreEs": "Raticate",
       "alturaM": 0.7,
       "movimientosArena": [
         "final-gambit",
@@ -5310,7 +4897,6 @@
         "velocidad": 70
       },
       "arquetipo": "melee",
-      "nombreEs": "Spearow",
       "alturaM": 0.3,
       "movimientosArena": [
         "fly",
@@ -5392,7 +4978,6 @@
         "velocidad": 100
       },
       "arquetipo": "speedster",
-      "nombreEs": "Fearow",
       "alturaM": 1.2,
       "movimientosArena": [
         "fly",
@@ -5475,7 +5060,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Ekans",
       "alturaM": 2.0,
       "movimientosArena": [
         "aqua-tail",
@@ -5570,7 +5154,6 @@
         "velocidad": 80
       },
       "arquetipo": "melee",
-      "nombreEs": "Arbok",
       "alturaM": 3.5,
       "movimientosArena": [
         "aqua-tail",
@@ -5671,7 +5254,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Pikachu",
       "alturaM": 0.4,
       "movimientosArena": [
         "dig",
@@ -5783,7 +5365,6 @@
         "velocidad": 110
       },
       "arquetipo": "speedster",
-      "nombreEs": "Raichu",
       "alturaM": 0.8,
       "movimientosArena": [
         "dig",
@@ -5900,7 +5481,6 @@
         "velocidad": 40
       },
       "arquetipo": "melee",
-      "nombreEs": "Sandshrew",
       "alturaM": 0.6,
       "movimientosArena": [
         "dig",
@@ -6004,7 +5584,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Sandslash",
       "alturaM": 1.0,
       "movimientosArena": [
         "dig",
@@ -6111,7 +5690,6 @@
         "velocidad": 41
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Nidoran♀",
       "alturaM": 0.4,
       "movimientosArena": [
         "dig",
@@ -6205,7 +5783,6 @@
         "velocidad": 56
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Nidorina",
       "alturaM": 0.8,
       "movimientosArena": [
         "dig",
@@ -6305,7 +5882,6 @@
         "velocidad": 76
       },
       "arquetipo": "melee",
-      "nombreEs": "Nidoqueen",
       "alturaM": 1.3,
       "movimientosArena": [
         "aqua-tail",
@@ -6449,7 +6025,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Nidoran♂",
       "alturaM": 0.5,
       "movimientosArena": [
         "horn-drill",
@@ -6542,7 +6117,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Nidorino",
       "alturaM": 0.9,
       "movimientosArena": [
         "horn-drill",
@@ -6640,7 +6214,6 @@
         "velocidad": 85
       },
       "arquetipo": "melee",
-      "nombreEs": "Nidoking",
       "alturaM": 1.4,
       "movimientosArena": [
         "horn-drill",
@@ -6783,7 +6356,6 @@
         "velocidad": 35
       },
       "arquetipo": "controlador",
-      "nombreEs": "Clefairy",
       "alturaM": 0.6,
       "movimientosArena": [
         "healing-wish",
@@ -6927,7 +6499,6 @@
         "velocidad": 60
       },
       "arquetipo": "controlador",
-      "nombreEs": "Clefable",
       "alturaM": 1.3,
       "movimientosArena": [
         "healing-wish",
@@ -7076,7 +6647,6 @@
         "velocidad": 65
       },
       "arquetipo": "controlador",
-      "nombreEs": "Vulpix",
       "alturaM": 0.6,
       "movimientosArena": [
         "memento",
@@ -7169,7 +6739,6 @@
         "velocidad": 100
       },
       "arquetipo": "speedster",
-      "nombreEs": "Ninetales",
       "alturaM": 1.1,
       "movimientosArena": [
         "memento",
@@ -7273,7 +6842,6 @@
         "velocidad": 20
       },
       "arquetipo": "rango",
-      "nombreEs": "Jigglypuff",
       "alturaM": 0.5,
       "movimientosArena": [
         "shadow-ball",
@@ -7415,7 +6983,6 @@
         "velocidad": 45
       },
       "arquetipo": "tanque",
-      "nombreEs": "Wigglytuff",
       "alturaM": 1.0,
       "movimientosArena": [
         "shadow-ball",
@@ -7561,7 +7128,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Zubat",
       "alturaM": 0.8,
       "movimientosArena": [
         "shadow-ball",
@@ -7656,7 +7222,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Golbat",
       "alturaM": 1.6,
       "movimientosArena": [
         "shadow-ball",
@@ -7757,7 +7322,6 @@
         "velocidad": 30
       },
       "arquetipo": "controlador",
-      "nombreEs": "Oddish",
       "alturaM": 0.5,
       "movimientosArena": [
         "leaf-storm",
@@ -7831,7 +7395,6 @@
         "velocidad": 40
       },
       "arquetipo": "controlador",
-      "nombreEs": "Gloom",
       "alturaM": 0.8,
       "movimientosArena": [
         "leaf-storm",
@@ -7905,7 +7468,6 @@
         "velocidad": 50
       },
       "arquetipo": "controlador",
-      "nombreEs": "Vileplume",
       "alturaM": 1.2,
       "movimientosArena": [
         "leaf-storm",
@@ -7982,7 +7544,6 @@
         "velocidad": 25
       },
       "arquetipo": "melee",
-      "nombreEs": "Paras",
       "alturaM": 0.3,
       "movimientosArena": [
         "dig",
@@ -8077,7 +7638,6 @@
         "velocidad": 30
       },
       "arquetipo": "melee",
-      "nombreEs": "Parasect",
       "alturaM": 1.0,
       "movimientosArena": [
         "dig",
@@ -8174,7 +7734,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Venonat",
       "alturaM": 1.0,
       "movimientosArena": [
         "psychic",
@@ -8260,7 +7819,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Venomoth",
       "alturaM": 1.5,
       "movimientosArena": [
         "psychic",
@@ -8362,7 +7920,6 @@
         "velocidad": 95
       },
       "arquetipo": "melee",
-      "nombreEs": "Diglett",
       "alturaM": 0.2,
       "movimientosArena": [
         "fissure",
@@ -8454,7 +8011,6 @@
         "velocidad": 120
       },
       "arquetipo": "speedster",
-      "nombreEs": "Dugtrio",
       "alturaM": 0.7,
       "movimientosArena": [
         "fissure",
@@ -8551,7 +8107,6 @@
         "velocidad": 90
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Meowth",
       "alturaM": 0.4,
       "movimientosArena": [
         "shadow-ball",
@@ -8664,7 +8219,6 @@
         "velocidad": 115
       },
       "arquetipo": "speedster",
-      "nombreEs": "Persian",
       "alturaM": 1.0,
       "movimientosArena": [
         "shadow-ball",
@@ -8780,7 +8334,6 @@
         "velocidad": 55
       },
       "arquetipo": "controlador",
-      "nombreEs": "Psyduck",
       "alturaM": 0.8,
       "movimientosArena": [
         "aqua-tail",
@@ -8902,7 +8455,6 @@
         "velocidad": 85
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Golduck",
       "alturaM": 1.7,
       "movimientosArena": [
         "aqua-tail",
@@ -9033,7 +8585,6 @@
         "velocidad": 70
       },
       "arquetipo": "melee",
-      "nombreEs": "Mankey",
       "alturaM": 0.5,
       "movimientosArena": [
         "final-gambit",
@@ -9150,7 +8701,6 @@
         "velocidad": 95
       },
       "arquetipo": "melee",
-      "nombreEs": "Primeape",
       "alturaM": 1.0,
       "movimientosArena": [
         "final-gambit",
@@ -9270,7 +8820,6 @@
         "velocidad": 60
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Growlithe",
       "alturaM": 0.7,
       "movimientosArena": [
         "outrage",
@@ -9364,7 +8913,6 @@
         "velocidad": 95
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Arcanine",
       "alturaM": 1.9,
       "movimientosArena": [
         "outrage",
@@ -9469,7 +9017,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Poliwag",
       "alturaM": 0.6,
       "movimientosArena": [
         "mind-reader",
@@ -9557,7 +9104,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Poliwhirl",
       "alturaM": 1.0,
       "movimientosArena": [
         "mind-reader",
@@ -9656,7 +9202,6 @@
         "velocidad": 70
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Poliwrath",
       "alturaM": 1.3,
       "movimientosArena": [
         "mind-reader",
@@ -9774,7 +9319,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Abra",
       "alturaM": 0.9,
       "movimientosArena": [
         "shadow-ball",
@@ -9859,7 +9403,6 @@
         "velocidad": 105
       },
       "arquetipo": "rango",
-      "nombreEs": "Kadabra",
       "alturaM": 1.3,
       "movimientosArena": [
         "shadow-ball",
@@ -9956,7 +9499,6 @@
         "velocidad": 120
       },
       "arquetipo": "rango",
-      "nombreEs": "Alakazam",
       "alturaM": 1.5,
       "movimientosArena": [
         "shadow-ball",
@@ -10057,7 +9599,6 @@
         "velocidad": 35
       },
       "arquetipo": "melee",
-      "nombreEs": "Machop",
       "alturaM": 0.8,
       "movimientosArena": [
         "dig",
@@ -10153,7 +9694,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Machoke",
       "alturaM": 1.5,
       "movimientosArena": [
         "dig",
@@ -10249,7 +9789,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Machamp",
       "alturaM": 1.6,
       "movimientosArena": [
         "dig",
@@ -10354,7 +9893,6 @@
         "velocidad": 40
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Bellsprout",
       "alturaM": 0.7,
       "movimientosArena": [
         "leaf-storm",
@@ -10433,7 +9971,6 @@
         "velocidad": 55
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Weepinbell",
       "alturaM": 1.0,
       "movimientosArena": [
         "leaf-storm",
@@ -10518,7 +10055,6 @@
         "velocidad": 70
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Victreebel",
       "alturaM": 1.7,
       "movimientosArena": [
         "leaf-storm",
@@ -10607,7 +10143,6 @@
         "velocidad": 70
       },
       "arquetipo": "tanque",
-      "nombreEs": "Tentacool",
       "alturaM": 0.9,
       "movimientosArena": [
         "muddy-water",
@@ -10707,7 +10242,6 @@
         "velocidad": 100
       },
       "arquetipo": "speedster",
-      "nombreEs": "Tentacruel",
       "alturaM": 1.6,
       "movimientosArena": [
         "muddy-water",
@@ -10811,7 +10345,6 @@
         "velocidad": 20
       },
       "arquetipo": "melee",
-      "nombreEs": "Geodude",
       "alturaM": 0.4,
       "movimientosArena": [
         "dig",
@@ -10905,7 +10438,6 @@
         "velocidad": 35
       },
       "arquetipo": "melee",
-      "nombreEs": "Graveler",
       "alturaM": 1.0,
       "movimientosArena": [
         "dig",
@@ -11001,7 +10533,6 @@
         "velocidad": 45
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Golem",
       "alturaM": 1.4,
       "movimientosArena": [
         "dig",
@@ -11101,7 +10632,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Ponyta",
       "alturaM": 1.0,
       "movimientosArena": [
         "iron-tail",
@@ -11188,7 +10718,6 @@
         "velocidad": 105
       },
       "arquetipo": "speedster",
-      "nombreEs": "Rapidash",
       "alturaM": 1.7,
       "movimientosArena": [
         "iron-tail",
@@ -11286,7 +10815,6 @@
         "velocidad": 15
       },
       "arquetipo": "melee",
-      "nombreEs": "Slowpoke",
       "alturaM": 1.2,
       "movimientosArena": [
         "aqua-tail",
@@ -11399,7 +10927,6 @@
         "velocidad": 30
       },
       "arquetipo": "controlador",
-      "nombreEs": "Slowbro",
       "alturaM": 1.6,
       "movimientosArena": [
         "aqua-tail",
@@ -11533,7 +11060,6 @@
         "velocidad": 45
       },
       "arquetipo": "controlador",
-      "nombreEs": "Magnemite",
       "alturaM": 0.3,
       "movimientosArena": [
         "lock-on",
@@ -11618,7 +11144,6 @@
         "velocidad": 70
       },
       "arquetipo": "controlador",
-      "nombreEs": "Magneton",
       "alturaM": 1.0,
       "movimientosArena": [
         "lock-on",
@@ -11706,7 +11231,6 @@
         "velocidad": 60
       },
       "arquetipo": "melee",
-      "nombreEs": "Farfetch’d",
       "alturaM": 0.8,
       "movimientosArena": [
         "final-gambit",
@@ -11797,7 +11321,6 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "nombreEs": "Doduo",
       "alturaM": 1.4,
       "movimientosArena": [
         "fly",
@@ -11883,7 +11406,6 @@
         "velocidad": 110
       },
       "arquetipo": "speedster",
-      "nombreEs": "Dodrio",
       "alturaM": 1.8,
       "movimientosArena": [
         "fly",
@@ -11974,7 +11496,6 @@
         "velocidad": 45
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Seel",
       "alturaM": 1.1,
       "movimientosArena": [
         "aqua-tail",
@@ -12058,7 +11579,6 @@
         "velocidad": 70
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Dewgong",
       "alturaM": 1.7,
       "movimientosArena": [
         "sheer-cold",
@@ -12148,7 +11668,6 @@
         "velocidad": 25
       },
       "arquetipo": "melee",
-      "nombreEs": "Grimer",
       "alturaM": 0.9,
       "movimientosArena": [
         "memento",
@@ -12248,7 +11767,6 @@
         "velocidad": 50
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Muk",
       "alturaM": 1.2,
       "movimientosArena": [
         "memento",
@@ -12361,7 +11879,6 @@
         "velocidad": 40
       },
       "arquetipo": "melee",
-      "nombreEs": "Shellder",
       "alturaM": 0.3,
       "movimientosArena": [
         "waterfall",
@@ -12448,7 +11965,6 @@
         "velocidad": 70
       },
       "arquetipo": "tanque",
-      "nombreEs": "Cloyster",
       "alturaM": 1.5,
       "movimientosArena": [
         "waterfall",
@@ -12546,7 +12062,6 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "nombreEs": "Gastly",
       "alturaM": 1.3,
       "movimientosArena": [
         "destiny-bond",
@@ -12640,7 +12155,6 @@
         "velocidad": 95
       },
       "arquetipo": "rango",
-      "nombreEs": "Haunter",
       "alturaM": 1.6,
       "movimientosArena": [
         "destiny-bond",
@@ -12739,7 +12253,6 @@
         "velocidad": 110
       },
       "arquetipo": "rango",
-      "nombreEs": "Gengar",
       "alturaM": 1.5,
       "movimientosArena": [
         "destiny-bond",
@@ -12854,7 +12367,6 @@
         "velocidad": 70
       },
       "arquetipo": "tanque",
-      "nombreEs": "Onix",
       "alturaM": 8.8,
       "movimientosArena": [
         "dig",
@@ -12949,7 +12461,6 @@
         "velocidad": 42
       },
       "arquetipo": "rango",
-      "nombreEs": "Drowzee",
       "alturaM": 1.0,
       "movimientosArena": [
         "mind-reader",
@@ -13049,7 +12560,6 @@
         "velocidad": 67
       },
       "arquetipo": "rango",
-      "nombreEs": "Hypno",
       "alturaM": 1.6,
       "movimientosArena": [
         "mind-reader",
@@ -13156,7 +12666,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Krabby",
       "alturaM": 0.4,
       "movimientosArena": [
         "guillotine",
@@ -13251,7 +12760,6 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "nombreEs": "Kingler",
       "alturaM": 1.3,
       "movimientosArena": [
         "guillotine",
@@ -13350,7 +12858,6 @@
         "velocidad": 100
       },
       "arquetipo": "speedster",
-      "nombreEs": "Voltorb",
       "alturaM": 0.5,
       "movimientosArena": [
         "thunderbolt",
@@ -13428,7 +12935,6 @@
         "velocidad": 150
       },
       "arquetipo": "speedster",
-      "nombreEs": "Electrode",
       "alturaM": 1.2,
       "movimientosArena": [
         "thunderbolt",
@@ -13511,7 +13017,6 @@
         "velocidad": 40
       },
       "arquetipo": "controlador",
-      "nombreEs": "Exeggcute",
       "alturaM": 0.4,
       "movimientosArena": [
         "leaf-storm",
@@ -13601,7 +13106,6 @@
         "velocidad": 55
       },
       "arquetipo": "controlador",
-      "nombreEs": "Exeggutor",
       "alturaM": 2.0,
       "movimientosArena": [
         "leaf-storm",
@@ -13707,7 +13211,6 @@
         "velocidad": 35
       },
       "arquetipo": "melee",
-      "nombreEs": "Cubone",
       "alturaM": 0.4,
       "movimientosArena": [
         "dig",
@@ -13815,7 +13318,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Marowak",
       "alturaM": 1.0,
       "movimientosArena": [
         "outrage",
@@ -13929,7 +13431,6 @@
         "velocidad": 87
       },
       "arquetipo": "melee",
-      "nombreEs": "Hitmonlee",
       "alturaM": 1.5,
       "movimientosArena": [
         "mind-reader",
@@ -14026,7 +13527,6 @@
         "velocidad": 76
       },
       "arquetipo": "melee",
-      "nombreEs": "Hitmonchan",
       "alturaM": 1.4,
       "movimientosArena": [
         "mind-reader",
@@ -14122,7 +13622,6 @@
         "velocidad": 30
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Lickitung",
       "alturaM": 1.2,
       "movimientosArena": [
         "aqua-tail",
@@ -14244,7 +13743,6 @@
         "velocidad": 35
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Koffing",
       "alturaM": 0.6,
       "movimientosArena": [
         "destiny-bond",
@@ -14326,7 +13824,6 @@
         "velocidad": 60
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Weezing",
       "alturaM": 1.2,
       "movimientosArena": [
         "destiny-bond",
@@ -14412,7 +13909,6 @@
         "velocidad": 25
       },
       "arquetipo": "melee",
-      "nombreEs": "Rhyhorn",
       "alturaM": 1.0,
       "movimientosArena": [
         "horn-drill",
@@ -14532,7 +14028,6 @@
         "velocidad": 40
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Rhydon",
       "alturaM": 1.9,
       "movimientosArena": [
         "horn-drill",
@@ -14678,7 +14173,6 @@
         "velocidad": 50
       },
       "arquetipo": "tanque",
-      "nombreEs": "Chansey",
       "alturaM": 1.1,
       "movimientosArena": [
         "healing-wish",
@@ -14812,7 +14306,6 @@
         "velocidad": 60
       },
       "arquetipo": "controlador",
-      "nombreEs": "Tangela",
       "alturaM": 1.0,
       "movimientosArena": [
         "leaf-storm",
@@ -14896,7 +14389,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Kangaskhan",
       "alturaM": 2.2,
       "movimientosArena": [
         "aqua-tail",
@@ -15024,7 +14516,6 @@
         "velocidad": 60
       },
       "arquetipo": "controlador",
-      "nombreEs": "Horsea",
       "alturaM": 0.4,
       "movimientosArena": [
         "muddy-water",
@@ -15111,7 +14602,6 @@
         "velocidad": 85
       },
       "arquetipo": "controlador",
-      "nombreEs": "Seadra",
       "alturaM": 1.2,
       "movimientosArena": [
         "muddy-water",
@@ -15201,7 +14691,6 @@
         "velocidad": 63
       },
       "arquetipo": "melee",
-      "nombreEs": "Goldeen",
       "alturaM": 0.6,
       "movimientosArena": [
         "horn-drill",
@@ -15290,7 +14779,6 @@
         "velocidad": 68
       },
       "arquetipo": "melee",
-      "nombreEs": "Seaking",
       "alturaM": 1.3,
       "movimientosArena": [
         "horn-drill",
@@ -15381,7 +14869,6 @@
         "velocidad": 85
       },
       "arquetipo": "controlador",
-      "nombreEs": "Staryu",
       "alturaM": 0.8,
       "movimientosArena": [
         "waterfall",
@@ -15479,7 +14966,6 @@
         "velocidad": 115
       },
       "arquetipo": "speedster",
-      "nombreEs": "Starmie",
       "alturaM": 1.1,
       "movimientosArena": [
         "waterfall",
@@ -15594,7 +15080,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Mr. Mime",
       "alturaM": 1.3,
       "movimientosArena": [
         "healing-wish",
@@ -15714,7 +15199,6 @@
         "velocidad": 105
       },
       "arquetipo": "melee",
-      "nombreEs": "Scyther",
       "alturaM": 1.5,
       "movimientosArena": [
         "x-scissor",
@@ -15808,7 +15292,6 @@
         "velocidad": 95
       },
       "arquetipo": "rango",
-      "nombreEs": "Jynx",
       "alturaM": 1.4,
       "movimientosArena": [
         "shadow-ball",
@@ -15919,7 +15402,6 @@
         "velocidad": 105
       },
       "arquetipo": "speedster",
-      "nombreEs": "Electabuzz",
       "alturaM": 1.1,
       "movimientosArena": [
         "iron-tail",
@@ -16022,7 +15504,6 @@
         "velocidad": 93
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Magmar",
       "alturaM": 1.3,
       "movimientosArena": [
         "iron-tail",
@@ -16129,7 +15610,6 @@
         "velocidad": 85
       },
       "arquetipo": "melee",
-      "nombreEs": "Pinsir",
       "alturaM": 1.5,
       "movimientosArena": [
         "guillotine",
@@ -16223,7 +15703,6 @@
         "velocidad": 110
       },
       "arquetipo": "speedster",
-      "nombreEs": "Tauros",
       "alturaM": 1.4,
       "movimientosArena": [
         "shadow-ball",
@@ -16326,7 +15805,6 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "nombreEs": "Magikarp",
       "alturaM": 0.9,
       "movimientosArena": [
         "bounce",
@@ -16356,7 +15834,6 @@
         "velocidad": 81
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Gyarados",
       "alturaM": 6.5,
       "movimientosArena": [
         "aqua-tail",
@@ -16470,7 +15947,6 @@
         "velocidad": 60
       },
       "arquetipo": "tanque",
-      "nombreEs": "Lapras",
       "alturaM": 2.5,
       "movimientosArena": [
         "fissure",
@@ -16582,7 +16058,6 @@
         "velocidad": 48
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Ditto",
       "alturaM": 0.3,
       "movimientosArena": [
         "transform",
@@ -16604,7 +16079,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Eevee",
       "alturaM": 0.3,
       "movimientosArena": [
         "shadow-ball",
@@ -16680,7 +16154,6 @@
         "velocidad": 65
       },
       "arquetipo": "tanque",
-      "nombreEs": "Vaporeon",
       "alturaM": 1.0,
       "movimientosArena": [
         "aqua-tail",
@@ -16789,7 +16262,6 @@
         "velocidad": 130
       },
       "arquetipo": "speedster",
-      "nombreEs": "Jolteon",
       "alturaM": 0.8,
       "movimientosArena": [
         "shadow-ball",
@@ -16892,7 +16364,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Flareon",
       "alturaM": 0.9,
       "movimientosArena": [
         "shadow-ball",
@@ -17001,7 +16472,6 @@
         "velocidad": 40
       },
       "arquetipo": "controlador",
-      "nombreEs": "Porygon",
       "alturaM": 0.8,
       "movimientosArena": [
         "lock-on",
@@ -17096,7 +16566,6 @@
         "velocidad": 35
       },
       "arquetipo": "controlador",
-      "nombreEs": "Omanyte",
       "alturaM": 0.4,
       "movimientosArena": [
         "muddy-water",
@@ -17198,7 +16667,6 @@
         "velocidad": 55
       },
       "arquetipo": "controlador",
-      "nombreEs": "Omastar",
       "alturaM": 1.0,
       "movimientosArena": [
         "muddy-water",
@@ -17308,7 +16776,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Kabuto",
       "alturaM": 0.5,
       "movimientosArena": [
         "dig",
@@ -17414,7 +16881,6 @@
         "velocidad": 80
       },
       "arquetipo": "melee",
-      "nombreEs": "Kabutops",
       "alturaM": 1.3,
       "movimientosArena": [
         "aqua-tail",
@@ -17538,7 +17004,6 @@
         "velocidad": 130
       },
       "arquetipo": "speedster",
-      "nombreEs": "Aerodactyl",
       "alturaM": 1.8,
       "movimientosArena": [
         "aqua-tail",
@@ -17648,7 +17113,6 @@
         "velocidad": 30
       },
       "arquetipo": "tanque",
-      "nombreEs": "Snorlax",
       "alturaM": 2.1,
       "movimientosArena": [
         "fissure",
@@ -17778,7 +17242,6 @@
         "velocidad": 85
       },
       "arquetipo": "tanque",
-      "nombreEs": "Articuno",
       "alturaM": 1.7,
       "movimientosArena": [
         "sheer-cold",
@@ -17872,7 +17335,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Zapdos",
       "alturaM": 1.6,
       "movimientosArena": [
         "fly",
@@ -17966,7 +17428,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Moltres",
       "alturaM": 2.0,
       "movimientosArena": [
         "fly",
@@ -18059,7 +17520,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Dratini",
       "alturaM": 1.8,
       "movimientosArena": [
         "aqua-tail",
@@ -18160,7 +17620,6 @@
         "velocidad": 70
       },
       "arquetipo": "melee",
-      "nombreEs": "Dragonair",
       "alturaM": 4.0,
       "movimientosArena": [
         "aqua-tail",
@@ -18263,7 +17722,6 @@
         "velocidad": 80
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Dragonite",
       "alturaM": 2.2,
       "movimientosArena": [
         "aqua-tail",
@@ -18406,7 +17864,6 @@
         "velocidad": 130
       },
       "arquetipo": "rango",
-      "nombreEs": "Mewtwo",
       "alturaM": 2.0,
       "movimientosArena": [
         "aqua-tail",
@@ -18562,7 +18019,6 @@
         "velocidad": 100
       },
       "arquetipo": "speedster",
-      "nombreEs": "Mew",
       "alturaM": 0.4,
       "movimientosArena": [
         "aqua-tail",
@@ -18870,7 +18326,6 @@
         "velocidad": 130
       },
       "arquetipo": "speedster",
-      "nombreEs": "Crobat",
       "alturaM": 1.8,
       "movimientosArena": [
         "shadow-ball",
@@ -18976,7 +18431,6 @@
         "velocidad": 60
       },
       "arquetipo": "rango",
-      "nombreEs": "Pichu",
       "alturaM": 0.3,
       "movimientosArena": [
         "iron-tail",
@@ -19070,7 +18524,6 @@
         "velocidad": 15
       },
       "arquetipo": "controlador",
-      "nombreEs": "Cleffa",
       "alturaM": 0.3,
       "movimientosArena": [
         "shadow-ball",
@@ -19181,7 +18634,6 @@
         "velocidad": 15
       },
       "arquetipo": "controlador",
-      "nombreEs": "Igglybuff",
       "alturaM": 0.3,
       "movimientosArena": [
         "shadow-ball",
@@ -19287,7 +18739,6 @@
         "velocidad": 50
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Bellossom",
       "alturaM": 0.4,
       "movimientosArena": [
         "leaf-storm",
@@ -19365,7 +18816,6 @@
         "velocidad": 70
       },
       "arquetipo": "controlador",
-      "nombreEs": "Politoed",
       "alturaM": 1.1,
       "movimientosArena": [
         "mind-reader",
@@ -19473,7 +18923,6 @@
         "velocidad": 110
       },
       "arquetipo": "rango",
-      "nombreEs": "Espeon",
       "alturaM": 0.9,
       "movimientosArena": [
         "shadow-ball",
@@ -19580,7 +19029,6 @@
         "velocidad": 65
       },
       "arquetipo": "tanque",
-      "nombreEs": "Umbreon",
       "alturaM": 1.0,
       "movimientosArena": [
         "shadow-ball",
@@ -19688,7 +19136,6 @@
         "velocidad": 30
       },
       "arquetipo": "controlador",
-      "nombreEs": "Slowking",
       "alturaM": 2.0,
       "movimientosArena": [
         "aqua-tail",
@@ -19825,7 +19272,6 @@
         "velocidad": 30
       },
       "arquetipo": "tanque",
-      "nombreEs": "Steelix",
       "alturaM": 9.2,
       "movimientosArena": [
         "aqua-tail",
@@ -19935,7 +19381,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Scizor",
       "alturaM": 1.8,
       "movimientosArena": [
         "steel-beam",
@@ -20040,7 +19485,6 @@
         "velocidad": 85
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Kingdra",
       "alturaM": 1.8,
       "movimientosArena": [
         "muddy-water",
@@ -20136,7 +19580,6 @@
         "velocidad": 60
       },
       "arquetipo": "controlador",
-      "nombreEs": "Porygon2",
       "alturaM": 0.6,
       "movimientosArena": [
         "lock-on",
@@ -20232,7 +19675,6 @@
         "velocidad": 35
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Tyrogue",
       "alturaM": 0.7,
       "movimientosArena": [
         "mind-reader",
@@ -20302,7 +19744,6 @@
         "velocidad": 70
       },
       "arquetipo": "melee",
-      "nombreEs": "Hitmontop",
       "alturaM": 1.4,
       "movimientosArena": [
         "mind-reader",
@@ -20392,7 +19833,6 @@
         "velocidad": 65
       },
       "arquetipo": "controlador",
-      "nombreEs": "Smoochum",
       "alturaM": 0.4,
       "movimientosArena": [
         "shadow-ball",
@@ -20474,7 +19914,6 @@
         "velocidad": 95
       },
       "arquetipo": "rango",
-      "nombreEs": "Elekid",
       "alturaM": 0.6,
       "movimientosArena": [
         "ice-punch",
@@ -20566,7 +20005,6 @@
         "velocidad": 83
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Magby",
       "alturaM": 0.7,
       "movimientosArena": [
         "iron-tail",
@@ -20660,7 +20098,6 @@
         "velocidad": 55
       },
       "arquetipo": "tanque",
-      "nombreEs": "Blissey",
       "alturaM": 1.5,
       "movimientosArena": [
         "healing-wish",
@@ -20796,7 +20233,6 @@
         "velocidad": 80
       },
       "arquetipo": "rango",
-      "nombreEs": "MissingNo.",
       "alturaM": 0.5,
       "movimientosArena": [
         "absorb",
@@ -21179,7 +20615,6 @@
         "velocidad": 60
       },
       "arquetipo": "rango",
-      "nombreEs": "Magnezone",
       "alturaM": 1.2,
       "movimientosArena": [
         "lock-on",
@@ -21271,7 +20706,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Lickilicky",
       "alturaM": 1.7,
       "movimientosArena": [
         "aqua-tail",
@@ -21399,7 +20833,6 @@
         "velocidad": 40
       },
       "arquetipo": "melee",
-      "nombreEs": "Rhyperior",
       "alturaM": 2.4,
       "movimientosArena": [
         "horn-drill",
@@ -21549,7 +20982,6 @@
         "velocidad": 50
       },
       "arquetipo": "rango",
-      "nombreEs": "Tangrowth",
       "alturaM": 2.0,
       "movimientosArena": [
         "leaf-storm",
@@ -21646,7 +21078,6 @@
         "velocidad": 95
       },
       "arquetipo": "melee",
-      "nombreEs": "Electivire",
       "alturaM": 1.8,
       "movimientosArena": [
         "iron-tail",
@@ -21755,7 +21186,6 @@
         "velocidad": 83
       },
       "arquetipo": "rango",
-      "nombreEs": "Magmortar",
       "alturaM": 1.6,
       "movimientosArena": [
         "iron-tail",
@@ -21870,7 +21300,6 @@
         "velocidad": 95
       },
       "arquetipo": "melee",
-      "nombreEs": "Leafeon",
       "alturaM": 1.0,
       "movimientosArena": [
         "leaf-storm",
@@ -21971,7 +21400,6 @@
         "velocidad": 65
       },
       "arquetipo": "rango",
-      "nombreEs": "Glaceon",
       "alturaM": 0.8,
       "movimientosArena": [
         "aqua-tail",
@@ -22070,7 +21498,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Porygon-Z",
       "alturaM": 0.9,
       "movimientosArena": [
         "lock-on",
@@ -22168,7 +21595,6 @@
         "velocidad": 60
       },
       "arquetipo": "rango",
-      "nombreEs": "Sylveon",
       "alturaM": 1.0,
       "movimientosArena": [
         "shadow-ball",
@@ -22263,7 +21689,6 @@
         "velocidad": 85
       },
       "arquetipo": "melee",
-      "nombreEs": "Kleavor",
       "alturaM": 1.8,
       "movimientosArena": [
         "x-scissor",
@@ -22365,7 +21790,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Annihilape",
       "alturaM": 1.2,
       "movimientosArena": [
         "final-gambit",
@@ -22490,7 +21914,6 @@
         "velocidad": 60
       },
       "arquetipo": "rango",
-      "nombreEs": "Mime Jr.",
       "alturaM": 0.6,
       "movimientosArena": [
         "healing-wish",
@@ -22580,7 +22003,6 @@
         "velocidad": 30
       },
       "arquetipo": "rango",
-      "nombreEs": "Happiny",
       "alturaM": 0.6,
       "movimientosArena": [
         "protect",
@@ -22660,7 +22082,6 @@
         "velocidad": 5
       },
       "arquetipo": "melee",
-      "nombreEs": "Munchlax",
       "alturaM": 0.6,
       "movimientosArena": [
         "fissure",
@@ -22767,7 +22188,6 @@
         "velocidad": 72
       },
       "arquetipo": "melee",
-      "nombreEs": "Rattata (Alola)",
       "alturaM": 0.3,
       "movimientosArena": [
         "final-gambit",
@@ -22840,7 +22260,6 @@
         "velocidad": 77
       },
       "arquetipo": "melee",
-      "nombreEs": "Raticate (Alola)",
       "alturaM": 0.7,
       "movimientosArena": [
         "final-gambit",
@@ -22921,7 +22340,6 @@
         "velocidad": 110
       },
       "arquetipo": "rango",
-      "nombreEs": "Raichu (Alola)",
       "alturaM": 0.7,
       "movimientosArena": [
         "agility",
@@ -23023,7 +22441,6 @@
         "velocidad": 40
       },
       "arquetipo": "melee",
-      "nombreEs": "Sandshrew (Alola)",
       "alturaM": 0.7,
       "movimientosArena": [
         "aqua-tail",
@@ -23122,7 +22539,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Sandslash (Alola)",
       "alturaM": 1.2,
       "movimientosArena": [
         "aqua-tail",
@@ -23225,7 +22641,6 @@
         "velocidad": 65
       },
       "arquetipo": "rango",
-      "nombreEs": "Vulpix (Alola)",
       "alturaM": 0.6,
       "movimientosArena": [
         "sheer-cold",
@@ -23313,7 +22728,6 @@
         "velocidad": 109
       },
       "arquetipo": "rango",
-      "nombreEs": "Ninetales (Alola)",
       "alturaM": 1.1,
       "movimientosArena": [
         "sheer-cold",
@@ -23408,7 +22822,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Diglett (Alola)",
       "alturaM": 0.2,
       "movimientosArena": [
         "fissure",
@@ -23502,7 +22915,6 @@
         "velocidad": 110
       },
       "arquetipo": "melee",
-      "nombreEs": "Dugtrio (Alola)",
       "alturaM": 0.7,
       "movimientosArena": [
         "fissure",
@@ -23601,7 +23013,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Meowth (Alola)",
       "alturaM": 0.4,
       "movimientosArena": [
         "aerial-ace",
@@ -23697,7 +23108,6 @@
         "velocidad": 115
       },
       "arquetipo": "rango",
-      "nombreEs": "Persian (Alola)",
       "alturaM": 1.1,
       "movimientosArena": [
         "aerial-ace",
@@ -23799,7 +23209,6 @@
         "velocidad": 20
       },
       "arquetipo": "melee",
-      "nombreEs": "Geodude (Alola)",
       "alturaM": 0.4,
       "movimientosArena": [
         "body-slam",
@@ -23891,7 +23300,6 @@
         "velocidad": 35
       },
       "arquetipo": "melee",
-      "nombreEs": "Graveler (Alola)",
       "alturaM": 1.0,
       "movimientosArena": [
         "body-slam",
@@ -23987,7 +23395,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Golem (Alola)",
       "alturaM": 1.7,
       "movimientosArena": [
         "body-slam",
@@ -24088,7 +23495,6 @@
         "velocidad": 25
       },
       "arquetipo": "melee",
-      "nombreEs": "Grimer (Alola)",
       "alturaM": 0.7,
       "movimientosArena": [
         "memento",
@@ -24185,7 +23591,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Muk (Alola)",
       "alturaM": 1.0,
       "movimientosArena": [
         "memento",
@@ -24287,7 +23692,6 @@
         "velocidad": 45
       },
       "arquetipo": "rango",
-      "nombreEs": "Exeggutor (Alola)",
       "alturaM": 10.9,
       "movimientosArena": [
         "leaf-storm",
@@ -24386,7 +23790,6 @@
         "velocidad": 45
       },
       "arquetipo": "melee",
-      "nombreEs": "Marowak (Alola)",
       "alturaM": 1.0,
       "movimientosArena": [
         "aerial-ace",
@@ -24496,7 +23899,6 @@
         "velocidad": 40
       },
       "arquetipo": "melee",
-      "nombreEs": "Meowth (Galar)",
       "alturaM": 0.4,
       "movimientosArena": [
         "steel-beam",
@@ -24591,7 +23993,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Ponyta (Galar)",
       "alturaM": 0.8,
       "movimientosArena": [
         "healing-wish",
@@ -24661,7 +24062,6 @@
         "velocidad": 105
       },
       "arquetipo": "melee",
-      "nombreEs": "Rapidash (Galar)",
       "alturaM": 1.7,
       "movimientosArena": [
         "healing-wish",
@@ -24743,7 +24143,6 @@
         "velocidad": 15
       },
       "arquetipo": "melee",
-      "nombreEs": "Slowpoke (Galar)",
       "alturaM": 1.2,
       "movimientosArena": [
         "acid",
@@ -24833,7 +24232,6 @@
         "velocidad": 30
       },
       "arquetipo": "melee",
-      "nombreEs": "Slowbro (Galar)",
       "alturaM": 1.6,
       "movimientosArena": [
         "muddy-water",
@@ -24951,7 +24349,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Farfetch’d (Galar)",
       "alturaM": 0.8,
       "movimientosArena": [
         "final-gambit",
@@ -25021,7 +24418,6 @@
         "velocidad": 60
       },
       "arquetipo": "melee",
-      "nombreEs": "Weezing (Galar)",
       "alturaM": 3.0,
       "movimientosArena": [
         "destiny-bond",
@@ -25103,7 +24499,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Mr. Mime (Galar)",
       "alturaM": 1.4,
       "movimientosArena": [
         "blizzard",
@@ -25198,7 +24593,6 @@
         "velocidad": 95
       },
       "arquetipo": "rango",
-      "nombreEs": "Articuno (Galar)",
       "alturaM": 1.7,
       "movimientosArena": [
         "mind-reader",
@@ -25264,7 +24658,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Zapdos (Galar)",
       "alturaM": 1.6,
       "movimientosArena": [
         "aerial-ace",
@@ -25333,7 +24726,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Moltres (Galar)",
       "alturaM": 2.0,
       "movimientosArena": [
         "memento",
@@ -25399,7 +24791,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Growlithe (Hisui)",
       "alturaM": 0.8,
       "movimientosArena": [
         "aerial-ace",
@@ -25484,7 +24875,6 @@
         "velocidad": 90
       },
       "arquetipo": "melee",
-      "nombreEs": "Arcanine (Hisui)",
       "alturaM": 2.0,
       "movimientosArena": [
         "aerial-ace",
@@ -25579,7 +24969,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Voltorb (Hisui)",
       "alturaM": 0.5,
       "movimientosArena": [
         "leaf-storm",
@@ -25652,7 +25041,6 @@
         "velocidad": 150
       },
       "arquetipo": "rango",
-      "nombreEs": "Electrode (Hisui)",
       "alturaM": 1.2,
       "movimientosArena": [
         "leaf-storm",
@@ -25728,7 +25116,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Tauros (Paldea)",
       "alturaM": 1.4,
       "movimientosArena": [
         "body-slam",
@@ -25796,7 +25183,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Tauros (Paldea)",
       "alturaM": 1.4,
       "movimientosArena": [
         "body-slam",
@@ -25868,7 +25254,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Tauros (Paldea)",
       "alturaM": 1.4,
       "movimientosArena": [
         "aqua-jet",
@@ -25939,7 +25324,6 @@
         "velocidad": 50
       },
       "arquetipo": "melee",
-      "nombreEs": "Perrserker",
       "alturaM": 0.8,
       "movimientosArena": [
         "steel-beam",
@@ -26038,7 +25422,6 @@
         "velocidad": 80
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Venusaur",
       "alturaM": 2.4,
       "movimientosArena": [
         "leaf-storm",
@@ -26139,7 +25522,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Charizard X",
       "alturaM": 1.7,
       "movimientosArena": [
         "outrage",
@@ -26280,7 +25662,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Charizard Y",
       "alturaM": 1.7,
       "movimientosArena": [
         "outrage",
@@ -26420,7 +25801,6 @@
         "velocidad": 78
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Blastoise",
       "alturaM": 1.6,
       "movimientosArena": [
         "aqua-tail",
@@ -26549,7 +25929,6 @@
         "velocidad": 145
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Beedrill",
       "alturaM": 1.4,
       "movimientosArena": [
         "outrage",
@@ -26648,7 +26027,6 @@
         "velocidad": 121
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Pidgeot",
       "alturaM": 2.2,
       "movimientosArena": [
         "fly",
@@ -26724,7 +26102,6 @@
         "velocidad": 150
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Alakazam",
       "alturaM": 1.2,
       "movimientosArena": [
         "shadow-ball",
@@ -26826,7 +26203,6 @@
         "velocidad": 30
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Slowbro",
       "alturaM": 2.0,
       "movimientosArena": [
         "aqua-tail",
@@ -26960,7 +26336,6 @@
         "velocidad": 130
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Gengar",
       "alturaM": 1.4,
       "movimientosArena": [
         "destiny-bond",
@@ -27074,7 +26449,6 @@
         "velocidad": 100
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Kangaskhan",
       "alturaM": 2.2,
       "movimientosArena": [
         "aqua-tail",
@@ -27203,7 +26577,6 @@
         "velocidad": 105
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Pinsir",
       "alturaM": 1.7,
       "movimientosArena": [
         "guillotine",
@@ -27298,7 +26671,6 @@
         "velocidad": 81
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Gyarados",
       "alturaM": 6.5,
       "movimientosArena": [
         "aqua-tail",
@@ -27412,7 +26784,6 @@
         "velocidad": 150
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Aerodactyl",
       "alturaM": 2.1,
       "movimientosArena": [
         "aqua-tail",
@@ -27523,7 +26894,6 @@
         "velocidad": 130
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Mewtwo X",
       "alturaM": 2.3,
       "movimientosArena": [
         "aqua-tail",
@@ -27679,7 +27049,6 @@
         "velocidad": 140
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Mewtwo Y",
       "alturaM": 1.5,
       "movimientosArena": [
         "aqua-tail",
@@ -27835,7 +27204,6 @@
         "velocidad": 65
       },
       "arquetipo": "melee",
-      "nombreEs": "Sirfetch’d",
       "alturaM": 0.8,
       "movimientosArena": [
         "final-gambit",
@@ -27908,7 +27276,6 @@
         "velocidad": 30
       },
       "arquetipo": "rango",
-      "nombreEs": "Slowking (Galar)",
       "alturaM": 1.8,
       "movimientosArena": [
         "muddy-water",
@@ -28021,7 +27388,6 @@
         "velocidad": 30
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Steelix",
       "alturaM": 10.5,
       "movimientosArena": [
         "aqua-tail",
@@ -28131,7 +27497,6 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Scizor",
       "alturaM": 2.0,
       "movimientosArena": [
         "steel-beam",
@@ -28235,7 +27600,6 @@
         "velocidad": 110
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Raichu X",
       "alturaM": 0.8,
       "movimientosArena": [
         "dig",
@@ -28352,7 +27716,6 @@
         "velocidad": 130
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Raichu Y",
       "alturaM": 1.2,
       "movimientosArena": [
         "dig",
@@ -28470,7 +27833,6 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Clefable",
       "alturaM": 1.5,
       "movimientosArena": [
         "healing-wish",
@@ -28620,7 +27982,6 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Victreebel",
       "alturaM": 2.0,
       "movimientosArena": [
         "leaf-storm",
@@ -28709,7 +28070,6 @@
         "velocidad": 120
       },
       "arquetipo": "melee",
-      "nombreEs": "Mega-Starmie",
       "alturaM": 1.3,
       "movimientosArena": [
         "waterfall",
@@ -28824,7 +28184,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Mega-Dragonite",
       "alturaM": 2.4,
       "movimientosArena": [
         "aqua-tail",
@@ -28968,7 +28327,6 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "nombreEs": "Mr. Rime",
       "alturaM": 1.5,
       "movimientosArena": [
         "blizzard",
@@ -29065,7 +28423,6 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "nombreEs": "Venusaur Gigamax",
       "alturaM": 2.0,
       "movimientosArena": [
         "leaf-storm",
@@ -29166,7 +28523,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Charizard Gigamax",
       "alturaM": 1.7,
       "movimientosArena": [
         "outrage",
@@ -29306,7 +28662,6 @@
         "velocidad": 78
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Blastoise Gigamax",
       "alturaM": 1.6,
       "movimientosArena": [
         "aqua-tail",
@@ -29435,7 +28790,6 @@
         "velocidad": 70
       },
       "arquetipo": "controlador",
-      "nombreEs": "Butterfree Gigamax",
       "alturaM": 1.1,
       "movimientosArena": [
         "shadow-ball",
@@ -29530,7 +28884,6 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "nombreEs": "Pikachu Gigamax",
       "alturaM": 0.4,
       "movimientosArena": [
         "dig",
@@ -29642,7 +28995,6 @@
         "velocidad": 90
       },
       "arquetipo": "bruiser",
-      "nombreEs": "Meowth Gigamax",
       "alturaM": 0.4,
       "movimientosArena": [
         "shadow-ball",
@@ -29755,7 +29107,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Machamp Gigamax",
       "alturaM": 1.6,
       "movimientosArena": [
         "dig",
@@ -29860,7 +29211,6 @@
         "velocidad": 110
       },
       "arquetipo": "rango",
-      "nombreEs": "Gengar Gigamax",
       "alturaM": 1.5,
       "movimientosArena": [
         "destiny-bond",
@@ -29974,7 +29324,6 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "nombreEs": "Kingler Gigamax",
       "alturaM": 1.3,
       "movimientosArena": [
         "guillotine",
@@ -30074,7 +29423,6 @@
         "velocidad": 60
       },
       "arquetipo": "tanque",
-      "nombreEs": "Lapras Gigamax",
       "alturaM": 2.5,
       "movimientosArena": [
         "fissure",
@@ -30186,7 +29534,6 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "nombreEs": "Eevee Gigamax",
       "alturaM": 0.3,
       "movimientosArena": [
         "shadow-ball",
@@ -30262,7 +29609,6 @@
         "velocidad": 30
       },
       "arquetipo": "tanque",
-      "nombreEs": "Snorlax Gigamax",
       "alturaM": 2.1,
       "movimientosArena": [
         "fissure",
@@ -30391,7 +29737,6 @@
         "velocidad": 95
       },
       "arquetipo": "melee",
-      "nombreEs": "Wiglett",
       "alturaM": 1.2,
       "movimientosArena": [
         "sand-attack",
@@ -30456,7 +29801,6 @@
         "velocidad": 120
       },
       "arquetipo": "melee",
-      "nombreEs": "Wugtrio",
       "alturaM": 1.2,
       "movimientosArena": [
         "sand-attack",
@@ -30526,7 +29870,6 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "nombreEs": "Toedscool",
       "alturaM": 0.9,
       "movimientosArena": [
         "mud-slap",
@@ -30614,7 +29957,6 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "nombreEs": "Toedscruel",
       "alturaM": 1.9,
       "movimientosArena": [
         "mud-slap",
@@ -30705,7 +30047,6 @@
         "velocidad": 111
       },
       "arquetipo": "melee",
-      "nombreEs": "Colagrito",
       "alturaM": 1.2,
       "movimientosArena": [
         "disable",
@@ -30799,7 +30140,6 @@
         "velocidad": 101
       },
       "arquetipo": "rango",
-      "nombreEs": "Pelarena",
       "alturaM": 2.3,
       "movimientosArena": [
         "electric-terrain",

@@ -279,8 +279,8 @@ function c(e, t) {
   return t.map(t => {
     let n = e[t],
       r = o[t];
-    if (!n) throw Error(`El manifest no trae la ficha del movimiento '${t}'`);
-    if (!r) throw Error(`No hay reglas de arena para '${t}'`);
+    if (!n) throw Error(window.PR_CONSOLA.texto(`manifestSinFichaMovimiento`, [t]));
+    if (!r) throw Error(window.PR_CONSOLA.texto(`sinReglasArena`, [t]));
     let a = i().cooldown;
     return {
       id: t,
@@ -4249,9 +4249,13 @@ var M = `modulepreload`,
     semilla: 50,
     gema: 75
   },
-  G = (e, t, n, r) => ({
+  // Item names: src/languages, section "items" (by id), in the current language
+  prConNombre = e => (e.forEach(t => Object.defineProperty(t, `nombre`, {
+    get: () => window.PR_IDIOMA.seccion(`items`)[t.id] ?? ``,
+    enumerable: !0
+  })), e),
+  G = (e, n, r) => ({
     id: e,
-    nombre: t,
     clase: `baya`,
     efecto: n,
     precio: r,
@@ -4260,9 +4264,8 @@ var M = `modulepreload`,
   }),
   // Herb / seed / gem (shop tab CONSUMIBLES). Herbs from badge 2, seeds from 4, gems from 6.
   // Herbs and seeds are cultivable.
-  prConsumible = (e, t, efecto, precio, desde, cultivable = !1) => ({
+  prConsumible = (e, efecto, precio, desde, cultivable = !1) => ({
     id: e,
-    nombre: t,
     clase: `consumible`,
     efecto,
     precio,
@@ -4273,24 +4276,21 @@ var M = `modulepreload`,
     } : {}
   }),
   // Z crystal (shop tab CRISTALES). `desde: 13` = after League. One of each; exhausts in battle, not destroyed.
-  prCristalTipo = (e, t, tipo, zEs, zEn) => ({
+  // Z-Move names: src/languages, section "zMoves" (by type, or by item id for the exclusive ones)
+  prCristalTipo = (e, tipo) => ({
     id: e,
-    nombre: t,
     clase: `cristal`,
     efecto: {
       k: `zTipo`,
-      tipo,
-      zEs,
-      zEn
+      tipo
     },
     precio: W.cristalTipo,
     desde: 13,
     max: 1,
     exclusivo: !0
   }),
-  prCristalEx = (e, t, efecto) => ({
+  prCristalEx = (e, efecto) => ({
     id: e,
-    nombre: t,
     clase: `cristal`,
     efecto: {
       k: `zExclusivo`,
@@ -4303,9 +4303,8 @@ var M = `modulepreload`,
   }),
   // Policies share the ÚNICOS tab and the consumable slot. Price 250, cap 20,
   // equipable price step. desde 5 = Soul Badge. Boots are 200, same badge.
-  prSeguro = (e, t, k) => ({
+  prSeguro = (e, k) => ({
     id: e,
-    nombre: t,
     clase: `cristal`,
     efecto: {
       k
@@ -4313,179 +4312,176 @@ var M = `modulepreload`,
     precio: W.seguro,
     desde: V
   }),
-  K = (e, t, n, r, i) => ({
+  K = (e, n, r, i) => ({
     id: e,
-    nombre: t,
     clase: `equipable`,
     efecto: n,
     precio: r,
     desde: i
   }),
-  q = (e, t, n, r) => ({
+  q = (e, n, r) => ({
     id: e,
-    nombre: t,
     clase: `evolucion`,
     efecto: n,
     precio: W.piedra,
     desde: r
   }),
   J = [
-    [`fire`, `Baya Caoca`],
-    [`water`, `Baya Pasio`],
-    [`electric`, `Baya Gualot`],
-    [`grass`, `Baya Tamar`],
-    [`ice`, `Baya Rimoya`],
-    [`fighting`, `Baya Pomaro`],
-    [`poison`, `Baya Kebia`],
-    [`ground`, `Baya Acardo`],
-    [`flying`, `Baya Kouba`],
-    [`psychic`, `Baya Payapa`],
-    [`bug`, `Baya Yecana`],
-    [`rock`, `Baya Alcho`],
-    [`ghost`, `Baya Drasi`],
-    [`dragon`, `Baya Anjiro`],
-    [`dark`, `Baya Dillo`],
-    [`steel`, `Baya Baribá`],
-    [`fairy`, `Baya Hibis`]
+    `fire`,
+    `water`,
+    `electric`,
+    `grass`,
+    `ice`,
+    `fighting`,
+    `poison`,
+    `ground`,
+    `flying`,
+    `psychic`,
+    `bug`,
+    `rock`,
+    `ghost`,
+    `dragon`,
+    `dark`,
+    `steel`,
+    `fairy`
   ],
   Y = [
-    [`normal`, `Pañuelo Seda`],
-    [`fire`, `Carbón`],
-    [`water`, `Agua Mística`],
-    [`electric`, `Imán`],
-    [`grass`, `Semilla Milagro`],
-    [`ice`, `Antiderretir`],
-    [`fighting`, `Cinturón Negro`],
-    [`poison`, `Flecha Venenosa`],
-    [`ground`, `Arena Fina`],
-    [`flying`, `Pico Afilado`],
-    [`psychic`, `Cuchara Torcida`],
-    [`bug`, `Polvo Plata`],
-    [`rock`, `Piedra Dura`],
-    [`ghost`, `Hechizo`],
-    [`dragon`, `Colmillo Dragón`],
-    [`dark`, `Gafas de Sol`],
-    [`steel`, `Revestimiento Metálico`],
-    [`fairy`, `Pluma Feérica`]
+    `normal`,
+    `fire`,
+    `water`,
+    `electric`,
+    `grass`,
+    `ice`,
+    `fighting`,
+    `poison`,
+    `ground`,
+    `flying`,
+    `psychic`,
+    `bug`,
+    `rock`,
+    `ghost`,
+    `dragon`,
+    `dark`,
+    `steel`,
+    `fairy`
   ],
   X = 4,
   Z = 50,
-  Q = [G(1, `Baya Zidra`, {
+  Q = prConNombre([G(1, {
     k: `zidra`
-  }, W.zidra), G(2, `Baya Ziuela`, {
+  }, W.zidra), G(2, {
     k: `ziuela`
-  }, W.ziuela), G(3, `Baya Lichi`, {
+  }, W.ziuela), G(3, {
     k: `lichi`
-  }, W.lichi), G(21, `Baya Aranja`, {
+  }, W.lichi), G(21, {
     k: `aranja`
-  }, W.aranja), G(22, `Baya Gonlan`, {
+  }, W.aranja), G(22, {
     k: `gonlan`
-  }, W.gonlan), G(23, `Baya Aslac`, {
+  }, W.gonlan), G(23, {
     k: `aslac`
-  }, W.aslac), G(25, `Baya Jaboca`, {
+  }, W.aslac), G(25, {
     k: `jaboca`
-  }, W.jaboca), G(26, `Baya Rowap`, {
+  }, W.jaboca), G(26, {
     k: `rowap`
-  }, W.jaboca), G(24, `Baya Chilan`, {
+  }, W.jaboca), G(24, {
     k: `resiste`,
     tipo: `normal`
-  }, W.resiste), ...J.map(([e, t], n) => G(X + n, t, {
+  }, W.resiste), ...J.map((e, n) => G(X + n, {
     k: `resiste`,
     tipo: e
-  }, W.resiste)), K(40, `Mineral Evolutivo`, {
+  }, W.resiste)), K(40, {
     k: `mineral`
-  }, W.mineral, R), K(41, `Cinta Fuerte`, {
+  }, W.mineral, R), K(41, {
     k: `cintaFuerte`
-  }, W.cinta, z), K(42, `Gafas Especiales`, {
+  }, W.cinta, z), K(42, {
     k: `gafas`
-  }, W.cinta, z), K(43, `Restos`, {
+  }, W.cinta, z), K(43, {
     k: `restos`
-  }, W.restos, z), K(44, `Casco Dentado`, {
+  }, W.restos, z), K(44, {
     k: `casco`
-  }, W.casco, ne), K(45, `Banda Focus`, {
+  }, W.casco, ne), K(45, {
     k: `banda`
-  }, W.banda, V), K(46, `Cinta Experto`, {
+  }, W.banda, V), K(46, {
     k: `experto`
-  }, W.experto, H), K(47, `Vidasfera`, {
+  }, W.experto, H), K(47, {
     k: `vidasfera`
-  }, W.vidasfera, U), K(48, `Roca del Rey`, {
+  }, W.vidasfera, U), K(48, {
     k: `rocaRey`
-  }, W.rocaRey, ne), K(49, `Periscopio`, {
+  }, W.rocaRey, ne), K(49, {
     k: `periscopio`
-  }, W.periscopio, ne), K(69, `Lupa`, {
+  }, W.periscopio, ne), K(69, {
     k: `lupa`
-  }, W.lupa, ne), K(68, `Cascabel Concha`, {
+  }, W.lupa, ne), K(68, {
     k: `cascabel`
-  }, W.cascabel, V), K(70, `Botas Gruesas`, {
+  }, W.cascabel, V), K(70, {
     k: `botas`
-  }, W.botas, V), K(71, `Pañuelo Elección`, {
+  }, W.botas, V), K(71, {
     k: `panuelo`
-  }, W.eleccion, U), K(72, `Cinta Elección`, {
+  }, W.eleccion, U), K(72, {
     k: `cintaEleccion`
-  }, W.eleccion, U), K(73, `Gafas Elección`, {
+  }, W.eleccion, U), K(73, {
     k: `gafasEleccion`
-  }, W.eleccion, U), ...Y.map(([e, t], n) => K(Z + n, t, {
+  }, W.eleccion, U), ...Y.map((e, n) => K(Z + n, {
     k: `tipo`,
     tipo: e
-  }, W.tipo, B)), q(80, `Piedra Fuego`, {
+  }, W.tipo, B)), q(80, {
     k: `piedra`,
     piedra: `fuego`
-  }, B), q(81, `Piedra Agua`, {
+  }, B), q(81, {
     k: `piedra`,
     piedra: `agua`
-  }, B), q(82, `Piedra Trueno`, {
+  }, B), q(82, {
     k: `piedra`,
     piedra: `trueno`
-  }, B), q(83, `Piedra Hoja`, {
+  }, B), q(83, {
     k: `piedra`,
     piedra: `hoja`
-  }, B), q(84, `Piedra Lunar`, {
+  }, B), q(84, {
     k: `piedra`,
     piedra: `luna`
-  }, z), q(86, `Piedra Solar`, {
+  }, z), q(86, {
     k: `piedra`,
     piedra: `sol`
-  }, B), q(87, `Piedra Alba`, {
+  }, B), q(87, {
     k: `piedra`,
     piedra: `alba`
-  }, B), q(88, `Piedra Hielo`, {
+  }, B), q(88, {
     k: `piedra`,
     piedra: `hielo`
-  }, B), q(85, `Cable Link`, {
+  }, B), q(85, {
     k: `cable`
-  }, B), q(89, `Roca del Rey`, {
+  }, B), q(89, {
     k: `piedra`,
     piedra: `rey`
-  }, B), q(90, `Revestimiento Metálico`, {
+  }, B), q(90, {
     k: `piedra`,
     piedra: `metal`
-  }, B), q(91, `Escama Dragón`, {
+  }, B), q(91, {
     k: `piedra`,
     piedra: `escama`
-  }, B), q(92, `Mejora`, {
+  }, B), q(92, {
     k: `piedra`,
     piedra: `mejora`
-  }, B), q(93, `Cascabel Alivio`, {
+  }, B), q(93, {
     k: `piedra`,
     piedra: `cascabel`
-  }, B), q(94, `Protector`, {
+  }, B), q(94, {
     k: `piedra`,
     piedra: `protector`
-  }, B), q(95, `Electrizador`, {
+  }, B), q(95, {
     k: `piedra`,
     piedra: `electrizador`
-  }, B), q(96, `Magmatizador`, {
+  }, B), q(96, {
     k: `piedra`,
     piedra: `magmatizador`
-  }, B), q(97, `Disco Extraño`, {
+  }, B), q(97, {
     k: `piedra`,
     piedra: `disco`
-  }, B), q(98, `Mineral Negro`, {
+  }, B), q(98, {
     k: `piedra`,
     piedra: `negro`
   }, B), {
     id: 99,
-    nombre: `Poción`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,
@@ -4495,7 +4491,6 @@ var M = `modulepreload`,
     desde: 0
   }, {
     id: 100,
-    nombre: `Superpoción`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,
@@ -4505,7 +4500,6 @@ var M = `modulepreload`,
     desde: 0
   }, {
     id: 101,
-    nombre: `Hiperpoción`,
     clase: `pocion`,
     efecto: {
       k: `pocion`,
@@ -4514,343 +4508,296 @@ var M = `modulepreload`,
     precio: 100,
     desde: 0
   }, {
-    ...K(118, `Hueso Grueso`, {
+    ...K(118, {
       k: `hueso`,
       especies: [104, 105, 1105]
     }, W.exclusivo, B),
     max: 1
   }, {
-    ...K(119, `Bola Luminosa`, {
+    ...K(119, {
       k: `bolaLuminosa`,
       especies: [25]
     }, W.exclusivo, B),
     max: 1
   }, {
-    ...K(120, `Puerro`, {
+    ...K(120, {
       k: `puerro`,
       especies: [83, 2083, 865]
     }, W.exclusivo, B),
     max: 1
   }, {
-    ...K(121, `Puño Suerte`, {
+    ...K(121, {
       k: `punoSuerte`,
       especies: [113]
     }, W.exclusivo, B),
     max: 1
   }, {
-    ...K(122, `Polvo Veloz`, {
+    ...K(122, {
       k: `polvoVeloz`,
       especies: [132]
     }, W.exclusivo, B),
     max: 1
   }, {
-    ...K(123, `Polvo Metálico`, {
+    ...K(123, {
       k: `polvoMetal`,
       especies: [132]
     }, W.exclusivo, B),
     max: 1
   }, {
     id: 103,
-    nombre: `Venusaurita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 3,
-      mega: `venusaur-mega`,
-      nombreMega: `Mega-Venusaur`
+      mega: `venusaur-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 104,
-    nombre: `Charizardita X`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 6,
-      mega: `charizard-mega-x`,
-      nombreMega: `Mega-Charizard X`
+      mega: `charizard-mega-x`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 105,
-    nombre: `Charizardita Y`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 6,
-      mega: `charizard-mega-y`,
-      nombreMega: `Mega-Charizard Y`
+      mega: `charizard-mega-y`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 106,
-    nombre: `Blastoisita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 9,
-      mega: `blastoise-mega`,
-      nombreMega: `Mega-Blastoise`
+      mega: `blastoise-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 107,
-    nombre: `Beedrillita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 15,
-      mega: `beedrill-mega`,
-      nombreMega: `Mega-Beedrill`
+      mega: `beedrill-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 108,
-    nombre: `Pidgeotita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 18,
-      mega: `pidgeot-mega`,
-      nombreMega: `Mega-Pidgeot`
+      mega: `pidgeot-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 109,
-    nombre: `Alakazamita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 65,
-      mega: `alakazam-mega`,
-      nombreMega: `Mega-Alakazam`
+      mega: `alakazam-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 110,
-    nombre: `Slowbronita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 80,
-      mega: `slowbro-mega`,
-      nombreMega: `Mega-Slowbro`
+      mega: `slowbro-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 111,
-    nombre: `Gengarita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 94,
-      mega: `gengar-mega`,
-      nombreMega: `Mega-Gengar`
+      mega: `gengar-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 112,
-    nombre: `Kangaskhanita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 115,
-      mega: `kangaskhan-mega`,
-      nombreMega: `Mega-Kangaskhan`
+      mega: `kangaskhan-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 113,
-    nombre: `Pinsirita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 127,
-      mega: `pinsir-mega`,
-      nombreMega: `Mega-Pinsir`
+      mega: `pinsir-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 114,
-    nombre: `Gyaradosita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 130,
-      mega: `gyarados-mega`,
-      nombreMega: `Mega-Gyarados`
+      mega: `gyarados-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 115,
-    nombre: `Aerodactylita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 142,
-      mega: `aerodactyl-mega`,
-      nombreMega: `Mega-Aerodactyl`
+      mega: `aerodactyl-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 116,
-    nombre: `Mewtwoita X`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 150,
-      mega: `mewtwo-mega-x`,
-      nombreMega: `Mega-Mewtwo X`
+      mega: `mewtwo-mega-x`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 117,
-    nombre: `Mewtwoita Y`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 150,
-      mega: `mewtwo-mega-y`,
-      nombreMega: `Mega-Mewtwo Y`
+      mega: `mewtwo-mega-y`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 126,
-    nombre: `Steelixita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 208,
-      mega: `steelix-mega`,
-      nombreMega: `Mega-Steelix`
+      mega: `steelix-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 127,
-    nombre: `Scizorita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 212,
-      mega: `scizor-mega`,
-      nombreMega: `Mega-Scizor`
+      mega: `scizor-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 128,
-    nombre: `Raichunita X`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 26,
-      mega: `raichu-mega-x`,
-      nombreMega: `Mega-Raichu X`
+      mega: `raichu-mega-x`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 129,
-    nombre: `Raichunita Y`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 26,
-      mega: `raichu-mega-y`,
-      nombreMega: `Mega-Raichu Y`
+      mega: `raichu-mega-y`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 130,
-    nombre: `Clefablita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 36,
-      mega: `clefable-mega`,
-      nombreMega: `Mega-Clefable`
+      mega: `clefable-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 131,
-    nombre: `Victreebelita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 71,
-      mega: `victreebel-mega`,
-      nombreMega: `Mega-Victreebel`
+      mega: `victreebel-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 132,
-    nombre: `Starmita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 121,
-      mega: `starmie-mega`,
-      nombreMega: `Mega-Starmie`
+      mega: `starmie-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 133,
-    nombre: `Dragonitita`,
     clase: `equipable`,
     efecto: {
       k: `mega`,
       base: 149,
-      mega: `dragonite-mega`,
-      nombreMega: `Mega-Dragonite`
+      mega: `dragonite-mega`
     },
     precio: 1000,
     desde: 13,
     max: 1
   }, {
     id: 134,
-    nombre: `Banda Dinamax`,
     clase: `equipable`,
     efecto: {
       k: `dinamax`
@@ -4860,7 +4807,6 @@ var M = `modulepreload`,
     max: 1
   }, {
     id: 135,
-    nombre: `Teralito Astral`,
     clase: `equipable`,
     efecto: {
       k: `teraNatural`
@@ -4870,7 +4816,6 @@ var M = `modulepreload`,
     max: 1
   }, {
     id: 136,
-    nombre: `Orbe Terastal`,
     clase: `equipable`,
     efecto: {
       k: `teraAstral`
@@ -4880,120 +4825,84 @@ var M = `modulepreload`,
     max: 1
   },
   // Consumibles 161–186: herbs/seeds (big) + type gems (compact). Icons: 161…186.png
-  prConsumible(161, `Hierba Mental`, {
+  prConsumible(161, {
     k: `hierbaMental`
-  }, W.hierba, 2, !0), prConsumible(162, `Hierba Blanca`, {
+  }, W.hierba, 2, !0), prConsumible(162, {
     k: `hierbaBlanca`
-  }, W.hierba, 2, !0), prConsumible(163, `Hierba Poder`, {
+  }, W.hierba, 2, !0), prConsumible(163, {
     k: `hierbaPoder`
-  }, W.hierba, 2, !0), prConsumible(164, `Hierba Espejo`, {
+  }, W.hierba, 2, !0), prConsumible(164, {
     k: `hierbaEspejo`
-  }, W.hierba, 2, !0), prConsumible(165, `Semilla Electro`, {
+  }, W.hierba, 2, !0), prConsumible(165, {
     k: `semillaElectro`
-  }, W.semilla, 4, !0), prConsumible(166, `Semilla Hierba`, {
+  }, W.semilla, 4, !0), prConsumible(166, {
     k: `semillaHierba`
-  }, W.semilla, 4, !0), prConsumible(167, `Semilla Niebla`, {
+  }, W.semilla, 4, !0), prConsumible(167, {
     k: `semillaNiebla`
-  }, W.semilla, 4, !0), prConsumible(168, `Semilla Psique`, {
+  }, W.semilla, 4, !0), prConsumible(168, {
     k: `semillaPsique`
-  }, W.semilla, 4, !0), ...[[`normal`, `Gema Normal`], [`fire`, `Gema Fuego`], [`water`, `Gema Agua`], [`electric`, `Gema Eléctrica`], [`grass`, `Gema Planta`], [`ice`, `Gema Hielo`], [`fighting`, `Gema Lucha`], [`poison`, `Gema Veneno`], [`ground`, `Gema Tierra`], [`flying`, `Gema Voladora`], [`psychic`, `Gema Psíquica`], [`bug`, `Gema Bicho`], [`rock`, `Gema Roca`], [`ghost`, `Gema Fantasma`], [`dragon`, `Gema Dragón`], [`dark`, `Gema Siniestra`], [`steel`, `Gema Acero`], [`fairy`, `Gema Hada`]].map(([tipo, nom], i) => prConsumible(169 + i, nom, {
+  }, W.semilla, 4, !0), ...[`normal`, `fire`, `water`, `electric`, `grass`, `ice`, `fighting`, `poison`, `ground`, `flying`, `psychic`, `bug`, `rock`, `ghost`, `dragon`, `dark`, `steel`, `fairy`].map((tipo, i) => prConsumible(169 + i, {
     k: `gema`,
     tipo
   }, W.gema, 6)),
   // Z crystals 137–160 (do not reuse lower ids). Icons: src/items/137.png…160.png
-  prCristalTipo(137, `Normastal Z`, `normal`, `Carrera arrolladora`, `Breakneck Blitz`),
-  prCristalTipo(138, `Pirostal Z`, `fire`, `Hecatombe pírica`, `Inferno Overdrive`),
-  prCristalTipo(139, `Hidrostal Z`, `water`, `Hidrovórtice abisal`, `Hydro Vortex`),
-  prCristalTipo(140, `Fitostal Z`, `grass`, `Megatón floral`, `Bloom Doom`),
-  prCristalTipo(141, `Electrostal Z`, `electric`, `Gigavoltio destructor`, `Gigavolt Havoc`),
-  prCristalTipo(142, `Criostal Z`, `ice`, `Crioaliento despiadado`, `Subzero Slammer`),
-  prCristalTipo(143, `Lizastal Z`, `fighting`, `Ráfaga demoledora`, `All-Out Pummeling`),
-  prCristalTipo(144, `Toxistal Z`, `poison`, `Diluvio corrosivo`, `Acid Downpour`),
-  prCristalTipo(145, `Geostal Z`, `ground`, `Barrena telúrica`, `Tectonic Rage`),
-  prCristalTipo(146, `Aerostal Z`, `flying`, `Picado supersónico`, `Supersonic Skystrike`),
-  prCristalTipo(147, `Psicostal Z`, `psychic`, `Disruptor psíquico`, `Shattered Psyche`),
-  prCristalTipo(148, `Insectostal Z`, `bug`, `Guadaña sedosa`, `Savage Spin-Out`),
-  prCristalTipo(149, `Litostal Z`, `rock`, `Aplastamiento gigalítico`, `Continental Crush`),
-  prCristalTipo(150, `Espectrostal Z`, `ghost`, `Presa espectral`, `Never-Ending Nightmare`),
-  prCristalTipo(151, `Dracostal Z`, `dragon`, `Dracoaliento devastador`, `Devastating Drake`),
-  prCristalTipo(152, `Nictostal Z`, `dark`, `Agujero negro aniquilador`, `Black Hole Eclipse`),
-  prCristalTipo(153, `Metalostal Z`, `steel`, `Hélice trepanadora`, `Corkscrew Crash`),
-  prCristalTipo(154, `Feeristal Z`, `fairy`, `Arrumaco sideral`, `Twinkle Tackle`),
-  prCristalEx(155, `Pikastal Z`, {
+  prCristalTipo(137, `normal`),
+  prCristalTipo(138, `fire`),
+  prCristalTipo(139, `water`),
+  prCristalTipo(140, `grass`),
+  prCristalTipo(141, `electric`),
+  prCristalTipo(142, `ice`),
+  prCristalTipo(143, `fighting`),
+  prCristalTipo(144, `poison`),
+  prCristalTipo(145, `ground`),
+  prCristalTipo(146, `flying`),
+  prCristalTipo(147, `psychic`),
+  prCristalTipo(148, `bug`),
+  prCristalTipo(149, `rock`),
+  prCristalTipo(150, `ghost`),
+  prCristalTipo(151, `dragon`),
+  prCristalTipo(152, `dark`),
+  prCristalTipo(153, `steel`),
+  prCristalTipo(154, `fairy`),
+  prCristalEx(155, {
     especie: `pikachu`,
     dex: 25,
     move: `volt-tackle`,
-    potencia: 210,
-    quienEs: `Pikachu`,
-    quienEn: `Pikachu`,
-    ataqueEs: `Placaje Eléctrico`,
-    ataqueEn: `Volt Tackle`,
-    zEs: `Pikavoltio letal`,
-    zEn: `Catastropika`
+    potencia: 210
   }),
-  prCristalEx(156, `Ash-Pikastal Z`, {
+  prCristalEx(156, {
     especie: `pikachu`,
     dex: 25,
     move: `thunderbolt`,
-    potencia: 195,
-    quienEs: `Pikachu`,
-    quienEn: `Pikachu`,
-    ataqueEs: `Rayo`,
-    ataqueEn: `Thunderbolt`,
-    zEs: `Gigarrayo fulminante`,
-    zEn: `10,000,000 Volt Thunderbolt`
+    potencia: 195
   }),
-  prCristalEx(157, `Alo-Raistal Z`, {
+  prCristalEx(157, {
     especie: `raichu-alola`,
     dex: 1026,
     move: `thunderbolt`,
-    potencia: 175,
-    quienEs: `Raichu de Alola`,
-    quienEn: `Alolan Raichu`,
-    ataqueEs: `Rayo`,
-    ataqueEn: `Thunderbolt`,
-    zEs: `Surfeo galvánico`,
-    zEn: `Stoked Sparksurfer`
+    potencia: 175
   }),
-  prCristalEx(158, `Mewstal Z`, {
+  prCristalEx(158, {
     especie: `mew`,
     dex: 151,
     move: `psychic`,
-    potencia: 185,
-    quienEs: `Mew`,
-    quienEn: `Mew`,
-    ataqueEs: `Psíquico`,
-    ataqueEn: `Psychic`,
-    zEs: `Supernova original`,
-    zEn: `Genesis Supernova`
+    potencia: 185
   }),
-  prCristalEx(159, `Eeveestal Z`, {
+  prCristalEx(159, {
     especie: `eevee`,
     dex: 133,
     move: `last-resort`,
-    boost: 2,
-    quienEs: `Eevee`,
-    quienEn: `Eevee`,
-    ataqueEs: `Último Recurso`,
-    ataqueEn: `Last Resort`,
-    zEs: `Novena potencia`,
-    zEn: `Extreme Evoboost`
+    boost: 2
   }),
-  prCristalEx(160, `Snorlastal Z`, {
+  prCristalEx(160, {
     especie: `snorlax`,
     dex: 143,
     move: `giga-impact`,
-    potencia: 210,
-    quienEs: `Snorlax`,
-    quienEn: `Snorlax`,
-    ataqueEs: `Gigaimpacto`,
-    ataqueEn: `Giga Impact`,
-    zEs: `Arrojo intempestivo`,
-    zEn: `Pulverizing Pancake`
+    potencia: 210
   }),
   // Policies 187–188. Icons: src/items/187.png (Weakness Policy), 188.png (Blunder Policy).
-  prSeguro(187, `Seguro Debilidad`, `seguro`),
-  prSeguro(188, `Seguro Fallo`, `seguroFallo`)],
+  prSeguro(187, `seguro`),
+  prSeguro(188, `seguroFallo`)]),
   $ = new Map(Q.map(e => [e.id, e]));
 
 function re(e) {

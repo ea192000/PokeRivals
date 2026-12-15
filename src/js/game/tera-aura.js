@@ -373,7 +373,6 @@ export function tick(ctx, actores, dt) {
   var tex = texturas();
   var lista = actores || [];
   var activos = new Set();
-  var en = document.documentElement.lang === `en`;
 
   // Entry notices (queue from alEntrar passives), when the FX is already ready.
   for (var j = 0; j < lista.length; j++) {
@@ -381,7 +380,7 @@ export function tick(ctx, actores, dt) {
     if (!act || !act.__teraAviso || !vivo(act)) continue;
     var av = act.__teraAviso;
     act.__teraAviso = null;
-    avisar(ctx, act, en ? av.en : av.es, av.tipo);
+    avisar(ctx, act, PC.textoCartel(av.c, av.v), av.tipo);
   }
 
   for (var i = 0; i < lista.length; i++) {
