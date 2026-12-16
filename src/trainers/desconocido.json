@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fuente": "showdown/unknown.png",
+ "altura": 70,
+ "escala": 1.3333,
+ "cuadro": {
+  "ancho": 42,
+  "alto": 72
+ },
+ "pies": {
+  "x": 23,
+  "y": 70
+ },
+ "filas": {
+  "conBola": 0,
+  "sinBola": 1
+ },
+ "cuadros": [
+  {
+   "columna": 0,
+   "hoja": 1,
+   "bola": false,
+   "mano": {
+    "x": 4,
+    "y": 40
+   },
+   "salida": {
+    "x": 4,
+    "y": 40
+   }
+  }
+ ],
+ "poses": {
+  "quieto": [
+   0
+  ],
+  "tira": [
+   0
+  ],
+  "levanta": [
+   0
+  ],
+  "festeja": [
+   0
+  ],
+  "lamenta": [
+   0
+  ]
+ },
+ "suelta": 0,
+ "faltan": [
+  "tira",
+  "levanta",
+  "festeja",
+  "lamenta"
+ ]
+}

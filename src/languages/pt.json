@@ -56,7 +56,7 @@
       "poder": "PODER",
       "clase": "CLASSE",
       "aviso": "AVISO",
-      "espera": "ESPERA",
+      "espera": "RECARGA",
       "cargas": "CARGAS"
     },
     "sube": "Do menor ao maior",
@@ -94,7 +94,7 @@
       "dificil": "DIFÍCIL"
     },
     "velocidad": "VELOCIDADE",
-    "velocidadQue": "Quão rápido a batalha corre. Muda tudo por igual, inclusive as esperas e o clima.",
+    "velocidadQue": "Quão rápido a batalha corre. Muda tudo por igual, inclusive as recargas e o clima.",
     "velocidades": {
       "rapida": "RÁPIDA",
       "normal": "{@common.normal}",
@@ -117,7 +117,7 @@
   },
   "trainingScreen": {
     "titulo": "{@names.entrenamiento}",
-    "subtitulo": "SEM PRÊMIOS · TODOS NO {@common.nivel} DO SEU {@names.pokemon|mayus} MAIS ALTO",
+    "subtitulo": "SEM PRÊMIOS · VOCÊ MONTA A EQUIPE RIVAL COM OS {@names.pokemon|mayus} QUE CAPTUROU · O NÍVEL DELA É O DO SEU {@names.pokemon|mayus} DE NÍVEL MAIS ALTO: {@common.nivel}",
     "equipoRival": "{@trainingScreen.equipo} {@common.rival}",
     "nivel": "{@common.nivel}",
     "arena": "ARENA",
@@ -147,7 +147,13 @@
     "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Individual: você controla toda a sua equipe. Dupla: você controla os primeiros e o resto vai com {@trainers.misty}, uma aliada da {@common.cpu}. Com um só {@names.pokemon}, não há aliado.",
     "si": "{@common.si}",
-    "no": "{@common.no}"
+    "no": "{@common.no}",
+    "jugador1": "{@names.jugador1}",
+    "jugador2": "{@names.jugador2}",
+    "cpu": "{@common.cpu}",
+    "pestanaConfig": "CONFIGURAÇÃO",
+    "pestanaMulti": "{@names.multijugador}",
+    "faltaDoble": "Em dupla, cada lado precisa de pelo menos 2 {@names.pokemon}."
   },
   "common": {
     "si": "SIM",
@@ -488,7 +494,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "SEM PRÊMIOS · REDE LOCAL OU MESMO PC",
+    "subtitulo": "REDE LOCAL",
     "entrenador": "SEU TREINADOR",
     "entrenadorAnterior": "Treinador anterior",
     "entrenadorSiguiente": "Próximo treinador",
@@ -525,7 +531,7 @@
     "equipoAnterior": "Equipe anterior",
     "equipoSiguiente": "Próxima equipe",
     "equipoFijo": "Sua equipe fica fixa até o fim do encontro (Ginásio ou evento em andamento): não dá para editá-la agora.",
-    "equipoEnSala": "Na sala, a equipe fica fixa: saia da sala para editá-la.",
+    "equipoEnSala": "Você está pronto: toque em {@onlineScreen.quitarListo} para trocar a equipe.",
     "chat": "CHAT",
     "chatPista": "Digite uma mensagem…",
     "chatEnviar": "ENVIAR",
@@ -540,6 +546,7 @@
     "entrenador2": "TREINADOR 2 · P2 / CPU",
     "pocos": "PRECISA DE 2 {@names.pokemon|mayus} OU MAIS",
     "baneados": "{0} {@names.pokemon|mayus}",
+    "yMas": "{@guide.cartel.mas}",
     "ninguno": "NENHUM",
     "si": "{@common.si}",
     "no": "{@common.no}",
@@ -562,8 +569,6 @@
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "reducirQue": "Reduz o dano de cada golpe, dos dois jogadores. Os {@names.movimiento|plural} de dano fixo não são afetados.",
-    "tituloReglas": "REGRAS DA SALA",
-    "tituloMecanicas": "MECÂNICAS PERMITIDAS",
     "permitida": "PERMITIDA",
     "prohibida": "PROIBIDA",
     "mega": "MEGAEVOLUÇÃO",
@@ -578,7 +583,6 @@
     "objetosQue": "Proíbe todos os itens do jogo nesta sala.",
     "ev": "PONTOS DE ESFORÇO",
     "evQue": "Proíbe os Pontos de Esforço nesta sala.",
-    "tituloBanlist": "{@names.pokemon|mayus} VETADOS",
     "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RESULTADOS · TOQUE PARA VETAR / PERMITIR",
@@ -605,7 +609,7 @@
     "empezar": "COMEÇAR",
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NÃO ESTOU PRONTO",
-    "pasaleIp": "Passe isto ao outro jogador (clique para copiar): ",
+    "pasaleIp": "Passe seu IP e porta ao outro jogador (clique para copiar): ",
     "copiado": "COPIADO!",
     "conectadoA": "Conectado a ",
     "errorSinRele": "Não foi possível abrir a sala. (No navegador, é preciso abrir o jogo com serve.bat sem usar --no-network. No jogo de desktop, não.)",
@@ -653,6 +657,7 @@
     "repNo": "{@common.no}",
     "reproducir": "REPRODUZIR",
     "eliminar": "EXCLUIR",
+    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORTAR",
     "sinRepeticiones": "Ainda não há replays salvos.",
     "repOtraVersion": "É de outra versão do jogo: pode falhar. Toque em {@onlineScreen.reproducir} de novo para ver.",
@@ -670,7 +675,8 @@
       "azar": "{@match.selectorDeArena.alAzar}",
       "oak": "PROF. OAK",
       "ltsurge": "LT. SURGE"
-    }
+    },
+    "configurar": "{@trainingScreen.configurar}"
   },
   "passives": {
     "adaptability": {
@@ -3625,7 +3631,7 @@
     "ftue": {
       "moverse": {
         "titulo": "MOVER-SE",
-        "texto": "Ande com {0}, pule com {1} e esquive com {2}: uma esquiva a cada {3} s, guarde-a para quando mais precisar."
+        "texto": "Ande com {0}, pule com {1} e esquive com {2}: uma esquiva a cada poucos segundos, guarde-a para quando mais precisar."
       },
       "atacar": {
         "titulo": "{@trainingScreen.ias.atacar}",
@@ -3657,7 +3663,7 @@
       "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
-        "moverse": "Apoie o polegar esquerdo e arraste-o para andar. {@match.tactil.salto} pula e {@match.esquiva.nombre} esquiva: uma esquiva a cada {0} s, guarde-a para quando mais precisar.",
+        "moverse": "Apoie o polegar esquerdo e arraste-o para andar. {@match.tactil.salto} pula e {@match.esquiva.nombre} esquiva: uma esquiva a cada poucos segundos, guarde-a para quando mais precisar.",
         "atacar": "Mantenha o dedo em um {@names.movimiento}, arraste-o para mirar e solte para lançar. Um toque curto o lança para onde você está olhando.",
         "cambiar": "Toque em um retrato no canto superior direito para enviá-lo, ou arraste-o até a arena para escolher onde ele cai."
       }
@@ -3898,7 +3904,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Mova-se",
       "moverCon": "Mova-se (também com {0})",
-      "esquivar": "Esquivar: uma a cada {0} s; guarde para quando mais precisar",
+      "esquivar": "Esquivar: uma a cada poucos segundos; guarde para quando mais precisar",
       "saltar": "Pular: você passa por cima do que vem pelo chão (gasta energia)"
     },
     "atacar": {
@@ -4871,7 +4877,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Tudo voltou ao padrão.",
     "guia": {
-      "moverse": "Ande com {0}. {1} pula e {2} esquiva: uma esquiva a cada {3} s, guarde-a para quando mais precisar.",
+      "moverse": "Ande com {0}. {1} pula e {2} esquiva: uma esquiva a cada poucos segundos, guarde-a para quando mais precisar.",
       "atacar": "Segure o botão de um {@names.movimiento}, mire com {0} e solte para lançar. Sem mirar, sai para onde você olha.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
@@ -5109,7 +5115,8 @@
     "faltas": {
       "sinObjetos": "Neste desafio nenhum {@names.pokemon} da sua equipe pode segurar itens.",
       "sinEvolucionar": "Neste desafio toda a sua equipe precisa ainda poder evoluir.",
-      "monotipo": "Neste desafio toda a sua equipe precisa compartilhar um tipo."
+      "monotipo": "Neste desafio toda a sua equipe precisa compartilhar um tipo.",
+      "torneoDobles": "Neste desafio você precisa de pelo menos 2 {@names.pokemon} na sua equipe."
     },
     "comoSeAbre": {
       "articuno": "Vença {@trainers.blaine}",
@@ -6050,7 +6057,7 @@
       "cuando": "É uma investida longa que só avança em linha reta. Use quando o rival tiver acabado de gastar a esquiva."
     },
     "last-resort": {
-      "que": "Você se lança numa investida do tipo {@types.normal} com 130 de alcance. Só pode usá-la se o resto dos seus {@names.movimiento|plural} estiver em espera, ou se for o único.",
+      "que": "Você se lança numa investida do tipo {@types.normal} com 130 de alcance. Só pode usá-la se o resto dos seus {@names.movimiento|plural} estiver recarregando, ou se for o único.",
       "cuando": "Use quando não tiver outro {@names.movimiento}: é seu arremate."
     },
     "flare-blitz": {
@@ -6266,8 +6273,8 @@
       "cuando": "Você entra e golpeia no mesmo {@names.movimiento}. O leque facilita acertar."
     },
     "double-team": {
-      "que": "Você recarrega o desvio na hora.",
-      "cuando": "Use logo depois de desviar, se precisar de outro desvio."
+      "que": "Você recarrega a esquiva na hora.",
+      "cuando": "Use logo depois de esquivar, se precisar de outra esquiva."
     },
     "dragon-ascent": {
       "que": "Você sobe envolto numa aura de dragão, se move e cai golpeando num raio de 48 ao seu redor. Se acertar, reduz em 1 nível (-33%) sua {@stats.defensa} e sua {@stats.defensaEspecial} por 8 s.",
@@ -6994,7 +7001,7 @@
       "cuando": "Lance de perto: obriga o rival a gastar a esquiva ou a trocar."
     },
     "protect": {
-      "que": "Por 0,5 s você bloqueia todos os golpes. Se bloquear um golpe, recupera 1 s de espera. Agarrões atravessam o bloqueio.",
+      "que": "Por 0,5 s você bloqueia todos os golpes. Se bloquear um golpe, recupera 1 s de recarga. Agarrões atravessam o bloqueio.",
       "cuando": "É preciso acertar o momento: use contra o golpe grande que você vê chegando, não por precaução."
     },
     "counter": {
@@ -7094,7 +7101,7 @@
       "cuando": "Use quando sua equipe usa {@names.movimiento|plural} do tipo {@types.psychic} ou você quer proteger suas cargas."
     },
     "trick-room": {
-      "que": "Você cria {@moves.trick-room} por 30 s. Inverte a velocidade de movimento: os lentos correm como os rápidos e vice-versa.",
+      "que": "Você cria {@moves.trick-room} por 30 s. Inverte a velocidade de movimento e a recarga da esquiva: os lentos são tratados como os rápidos e vice-versa.",
       "cuando": "Use se sua equipe é lenta ou você quer frear os rápidos."
     },
     "wonder-room": {

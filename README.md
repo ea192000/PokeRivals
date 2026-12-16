@@ -125,9 +125,7 @@ the Kanto Pokémon and their families:
 **What the goal is.** The game's mechanics are in place and the game is in a much
 better state than when this project started. From here on, the aim is:
 
-- **Translations.** Move every text into language files, so the game can be
-  played in the main European languages (English, French, Italian, German and
-  Spanish) and possibly Japanese. Today it is available in Spanish and English.
+- **More languages.** The game is in six languages; Japanese may come later.
 - **Fixing bugs** as they show up, so everything that already exists works
   correctly.
 - New content or mechanics are not planned.
@@ -201,7 +199,7 @@ Added in this version:
 
 Controls can be used with the keyboard and mouse or with a controller; the mouse
 aim and cancel buttons can be remapped from Settings and the pause menu. The
-game is available in Spanish and English.
+game is available in English, Spanish, German, French, Italian and Portuguese.
 
 ## Status
 
@@ -353,7 +351,8 @@ pokerivals/
 │   ├── music/           Music
 │   ├── cries/           Pokémon sounds
 │   ├── fonts/           Fonts
-│   ├── static/          Legal notice and privacy policy pages (ES / EN)
+│   ├── languages/       Game texts, one file per language
+│   ├── static/          Legal notice and privacy policy pages, one per language
 │   ├── index.html       Game entry point
 │   ├── favicon.svg, favicon-32.png   Browser icon
 │   └── catalog.json     Catalog text and data

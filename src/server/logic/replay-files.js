@@ -257,6 +257,8 @@
   window.__PR_REPETICION = {
     botonFinal: botonFinal,
     filaCuenta: filaCuenta,
+    // VIEW REPLAY from elsewhere (TRAINING, training-screen.js): asks for the file and plays it, like the ACCOUNT row
+    elegir: elegirArchivo,
     lanzarPendiente: lanzarPendiente,
     armar: armar, // also online-screen.js: network replays keep their file for EXPORT
     bajar: bajar,

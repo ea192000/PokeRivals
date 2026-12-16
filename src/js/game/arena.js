@@ -341,7 +341,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       disp: controles[p2Id],
       movimientos: prMovs(actP2),
       seleccionado: actP2.selected,
-      esquiva: prEsquiva(actP2, l.dash.cooldown)
+      esquiva: prEsquiva(actP2)
     })
   }
   return {
@@ -364,7 +364,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       enCombate: e.enCombate(t.id),
       cambiando: !!e.cambioDe(t.id)
     },
-    esquiva: prEsquiva(n, l.dash.cooldown),
+    esquiva: prEsquiva(n),
     multi: multi,
     dispP1: multi && prEsDisp(controles.local) ? controles.local : null,
     p2: p2
@@ -794,7 +794,9 @@ function Q(e, t, n) {
 }
 
 // Dodge for the HUD. With Choice Scarf there is an extra charge: while it lasts, the dodge is not shown while waiting
-function prEsquiva(n, total) {
+// The bar fills with the fighter's own recharge (by its Speed, curves.js esquivaTotal)
+function prEsquiva(n) {
+  let total = n.esquivaTotal;
   let max = 1 + (n.dashExtraMax ?? 0);
   if (window.__PR_CLIMA?.sinEsquiva?.(n) || window.__PR_PASIVAS_COMBATE?.bloqueaEsquiva?.(n) || window.__PR_CLIMA?.bloqueaEsquivaYSalto?.(n)) return {
     cooldown: total,

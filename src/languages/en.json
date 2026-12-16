@@ -117,7 +117,7 @@
   },
   "trainingScreen": {
     "titulo": "{@names.entrenamiento}",
-    "subtitulo": "NO REWARDS · EVERYONE AT {@common.nivel}, YOUR HIGHEST {@names.pokemon|mayus}'S",
+    "subtitulo": "NO REWARDS · YOU BUILD THE RIVAL TEAM WITH THE {@names.pokemon|mayus} YOU CAUGHT · ITS LEVEL IS THAT OF YOUR HIGHEST-LEVEL {@names.pokemon|mayus}: {@common.nivel}",
     "equipoRival": "{@common.rival} {@trainingScreen.equipo}",
     "nivel": "{@common.nivel}",
     "arena": "ARENA",
@@ -147,7 +147,13 @@
     "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Single: you control your whole team. Double: you control the first ones and the rest go with {@trainers.misty}, a {@common.cpu} ally. With only one {@names.pokemon} there is no ally.",
     "si": "{@common.si}",
-    "no": "{@common.no}"
+    "no": "{@common.no}",
+    "jugador1": "{@names.jugador1}",
+    "jugador2": "{@names.jugador2}",
+    "cpu": "{@common.cpu}",
+    "pestanaConfig": "SETUP",
+    "pestanaMulti": "{@names.multijugador}",
+    "faltaDoble": "In double, each side needs at least 2 {@names.pokemon}."
   },
   "common": {
     "si": "YES",
@@ -488,7 +494,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "NO REWARDS · LOCAL NETWORK OR SAME PC",
+    "subtitulo": "LOCAL NETWORK",
     "entrenador": "YOUR TRAINER",
     "entrenadorAnterior": "Previous trainer",
     "entrenadorSiguiente": "Next trainer",
@@ -525,7 +531,7 @@
     "equipoAnterior": "Previous team",
     "equipoSiguiente": "Next team",
     "equipoFijo": "Your team is locked until the encounter ends (gym or event in progress): it can't be edited now.",
-    "equipoEnSala": "The team is locked in the room: leave the room to edit it.",
+    "equipoEnSala": "You are ready: press {@onlineScreen.quitarListo} to change the team.",
     "chat": "CHAT",
     "chatPista": "Type a message…",
     "chatEnviar": "SEND",
@@ -540,6 +546,7 @@
     "entrenador2": "TRAINER 2 · P2 / CPU",
     "pocos": "NEEDS 2 {@names.pokemon|mayus} OR MORE",
     "baneados": "{0} {@names.pokemon|mayus}",
+    "yMas": "{@guide.cartel.mas}",
     "ninguno": "NONE",
     "si": "{@common.si}",
     "no": "{@common.no}",
@@ -562,8 +569,6 @@
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "reducirQue": "Reduces the damage of every hit, for both players. Fixed-damage {@names.movimiento|plural} are not affected.",
-    "tituloReglas": "ROOM RULES",
-    "tituloMecanicas": "ALLOWED MECHANICS",
     "permitida": "ALLOWED",
     "prohibida": "BANNED",
     "mega": "MEGA EVOLUTION",
@@ -578,7 +583,6 @@
     "objetosQue": "Bans all items in this room.",
     "ev": "EFFORT POINTS",
     "evQue": "Bans Effort Points in this room.",
-    "tituloBanlist": "{@names.pokemon|mayus} BANLIST",
     "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RESULTS · TAP TO BAN / ALLOW",
@@ -605,7 +609,7 @@
     "empezar": "START",
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NOT READY",
-    "pasaleIp": "Give this to the other player (click to copy): ",
+    "pasaleIp": "Give your IP and port to the other player (click to copy): ",
     "copiado": "COPIED!",
     "conectadoA": "Connected to ",
     "errorSinRele": "Could not open the room. (In the browser, open the game with serve.bat without --no-network; the desktop game doesn't need it.)",
@@ -653,6 +657,7 @@
     "repNo": "{@common.no}",
     "reproducir": "PLAY",
     "eliminar": "DELETE",
+    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORT",
     "sinRepeticiones": "No replays saved yet.",
     "repOtraVersion": "From another version of the game: it may fail. Press {@onlineScreen.reproducir} again to watch it.",
@@ -670,7 +675,8 @@
       "azar": "{@match.selectorDeArena.alAzar}",
       "oak": "PROF. OAK",
       "ltsurge": "LT. SURGE"
-    }
+    },
+    "configurar": "{@trainingScreen.configurar}"
   },
   "passives": {
     "adaptability": {
@@ -1120,7 +1126,7 @@
     },
     "pressure": {
       "nombre": "Pressure",
-      "que": "While you are on the field, the rival's {@names.movimiento|plural} take 50% longer to recharge.",
+      "que": "While you are on the field, the rival's {@names.movimiento|plural} have 50% longer cooldowns.",
       "cuando": "Pick it so the rival attacks less often."
     },
     "protosynthesis": {
@@ -1190,7 +1196,7 @@
     },
     "sand-veil": {
       "nombre": "Sand Veil",
-      "que": "In a {@fields.arena.nombre|minus} or in an arena with dirt, your dodge recharges twice as fast and the {@fields.arena.nombre|minus} doesn't take your {@stats.ps}.",
+      "que": "In a {@fields.arena.nombre|minus} or in an arena with dirt, your dodge's cooldown runs twice as fast and the {@fields.arena.nombre|minus} doesn't take your {@stats.ps}.",
       "cuando": "{@passives.sand-force.cuando}"
     },
     "scrappy": {
@@ -1255,7 +1261,7 @@
     },
     "snow-cloak": {
       "nombre": "Snow Cloak",
-      "que": "In {@fields.nieve.nombre|minus} or in an arena with ice, your dodge recharges twice as fast.",
+      "que": "In {@fields.nieve.nombre|minus} or in an arena with ice, your dodge's cooldown runs twice as fast.",
       "cuando": "{@passives.slush-rush.cuando}"
     },
     "snow-warning": {
@@ -1330,7 +1336,7 @@
     },
     "tangled-feet": {
       "nombre": "Tangled Feet",
-      "que": "When you become {@statuses.confusion.afectado}, your dodge recharges instantly.",
+      "que": "When you become {@statuses.confusion.afectado}, your dodge's cooldown resets instantly.",
       "cuando": "{@passives.own-tempo.cuando}"
     },
     "tangling-hair": {
@@ -3039,7 +3045,7 @@
     "efectos": {
       "stat": "+{0} {1} for 10 s",
       "todas": "+{0} to all 5 stats for 10 s",
-      "esquiva": "Resets dodge",
+      "esquiva": "Resets dodge cooldown",
       "ceguera": "Removes blindness",
       "bajadas": "Removes stat drops",
       "cura": "Heals all {@stats.ps}",
@@ -3625,7 +3631,7 @@
     "ftue": {
       "moverse": {
         "titulo": "MOVE",
-        "texto": "Walk with {0}, jump with {1} and dodge with {2}: one dodge every {3} s, save it for when you need it most."
+        "texto": "Walk with {0}, jump with {1} and dodge with {2}: one dodge every few seconds, save it for when you need it most."
       },
       "atacar": {
         "titulo": "{@trainingScreen.ias.atacar}",
@@ -3657,7 +3663,7 @@
       "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
-        "moverse": "Rest your left thumb and drag it to walk. {@match.tactil.salto} jumps and {@match.esquiva.nombre} dodges: one dodge every {0} s, save it for when you need it most.",
+        "moverse": "Rest your left thumb and drag it to walk. {@match.tactil.salto} jumps and {@match.esquiva.nombre} dodges: one dodge every few seconds, save it for when you need it most.",
         "atacar": "Rest a finger on a {@names.movimiento}, drag it to aim and lift it to throw. A short tap throws it where you're facing.",
         "cambiar": "Tap a portrait at the top right to send it out, or drag it onto the arena to pick where it lands."
       }
@@ -3898,7 +3904,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Move around",
       "moverCon": "Move around ({0} work too)",
-      "esquivar": "Dodge: one every {0} s; save it for when you need it most",
+      "esquivar": "Dodge: one every few seconds; save it for when you need it most",
       "saltar": "Jump: clear what travels along the ground (uses energy)"
     },
     "atacar": {
@@ -4871,7 +4877,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Everything is back to the defaults.",
     "guia": {
-      "moverse": "Walk with {0}. {1} jumps and {2} dodges: one dodge every {3} s, save it for when you need it most.",
+      "moverse": "Walk with {0}. {1} jumps and {2} dodges: one dodge every few seconds, save it for when you need it most.",
       "atacar": "Hold a {@names.movimiento}'s button, aim with {0} and let go to throw. Without aiming, it goes where you're facing.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
@@ -5109,7 +5115,8 @@
     "faltas": {
       "sinObjetos": "For this challenge no {@names.pokemon} on your roster can hold items.",
       "sinEvolucionar": "For this challenge your whole roster must still be able to evolve.",
-      "monotipo": "For this challenge your whole roster must share a type."
+      "monotipo": "For this challenge your whole roster must share a type.",
+      "torneoDobles": "For this challenge you need at least 2 {@names.pokemon} on your roster."
     },
     "comoSeAbre": {
       "articuno": "Beat {@trainers.blaine}",
@@ -5906,7 +5913,7 @@
       "cuando": "It's slow to use: the rival that takes it ends up with reversed controls."
     },
     "fury-cutter": {
-      "que": "You make a slash with no wind-up that recharges in 1.1 s. Each time it lands in a row it doubles its damage, up to ×4. If you miss or more than 3 s pass between hits, it starts over.",
+      "que": "You make a slash with no wind-up and a 1.1 s cooldown. Each time it lands in a row it doubles its damage, up to ×4. If you miss or more than 3 s pass between hits, it starts over.",
       "cuando": "Use it up close and nonstop: the streak is what hits."
     },
     "iron-head": {
@@ -6266,7 +6273,7 @@
       "cuando": "You enter and hit in the same {@names.movimiento}. The fan makes it easier to land."
     },
     "double-team": {
-      "que": "You recharge your dodge instantly.",
+      "que": "You reset your dodge's cooldown instantly.",
       "cuando": "Use it right after dodging, if you need another dodge."
     },
     "dragon-ascent": {
@@ -7094,7 +7101,7 @@
       "cuando": "Use it when your team uses {@types.psychic}-type {@names.movimiento|plural} or you want to protect your charges."
     },
     "trick-room": {
-      "que": "You create {@moves.trick-room} for 30 s. It inverts movement speed: slow ones run like fast ones and vice versa.",
+      "que": "You create {@moves.trick-room} for 30 s. It inverts movement speed and dodge cooldown: slow ones are treated as fast ones and vice versa.",
       "cuando": "Use it if your team is slow or you want to slow down the fast ones."
     },
     "wonder-room": {

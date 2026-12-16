@@ -362,18 +362,26 @@ var BAJO_TIERRA = { diglett: 1, dugtrio: 1, "diglett-alola": 1, "dugtrio-alola":
 function bajoTierra(a) {
   return !!a && !!BAJO_TIERRA[String(a.__transformado || a.key || "").replace(/-(gmax|mega(-[xy])?)$/, "")];
 }
-// By their shape they cannot jump: the underground movers and the cocoons. The cocoons cannot dodge either (the
-// Diglett family can: they are the fastest). Gravity / No Guard banners are not shown for what they cannot do anyway
-var SIN_SALTO = { metapod: 1, kakuna: 1 };
-var SIN_ESQUIVA = { metapod: 1, kakuna: 1 };
+// By their shape the underground movers cannot jump (the Diglett family can dodge: they are the fastest). The cocoons
+// and Magikarp cannot dodge (the cocoons do jump: they already hop when they walk). Gravity / No Guard banners are not
+// shown for what they cannot do anyway
+var CAPULLOS = { metapod: 1, kakuna: 1 };
+var SIN_ESQUIVA = { metapod: 1, kakuna: 1, magikarp: 1 };
 function especieBase(a) {
   return String((a && (a.__transformado || a.key)) || "").replace(/-(gmax|mega(-[xy])?)$/, "");
 }
 export function sinSalto(a) {
-  return !!a && (bajoTierra(a) || !!SIN_SALTO[especieBase(a)]);
+  return !!a && bajoTierra(a);
 }
 export function sinEsquiva(a) {
   return !!a && !!SIN_ESQUIVA[especieBase(a)];
+}
+// Ghosts: the Gastly family (its Mega and Gigantamax too, also Dynamaxed) goes through walls, fences, planters and the
+// other solid props of every arena. Not the arena's border, holes or the void, nor what lies on the floor
+// (regions.js no, option atraviesa). If it stops inside one, it drifts out on its own (curves.js salirDelMuro)
+var ATRAVIESA_MUROS = { gastly: 1, haunter: 1, gengar: 1 };
+export function atraviesaMuros(a) {
+  return !!a && !!ATRAVIESA_MUROS[especieBase(a)];
 }
 // Void arenas (Nest, Collapse): walking against the edge of a platform they reach the next one in that direction
 // (curves.js empujarBorde). The Diglett family digs under it; Kadabra and Alakazam teleport
@@ -420,9 +428,9 @@ export function cruzar(actor, destino, modo) {
   };
   return true;
 }
-// No wind moves them: underground movers, the cocoons (they cannot jump back) and Dynamax / Gigantamax (dynamax.js __dinamax)
+// No wind moves them: underground movers, the cocoons and Dynamax / Gigantamax (dynamax.js __dinamax)
 function sinViento(a) {
-  return !!a && (bajoTierra(a) || !!SIN_SALTO[especieBase(a)] || !!a.__dinamax);
+  return !!a && (bajoTierra(a) || !!CAPULLOS[especieBase(a)] || !!a.__dinamax);
 }
 export function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
@@ -2362,7 +2370,7 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   enSuelo: enSuelo, pisa: pisa, flota: flota, bajoTierra: bajoTierra, sinViento: sinViento, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
   goteo: goteo, goteoCada: function () { return GOTEO_CADA; },
   factorVelocidad: factorVelocidad,
-  bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, bloqueaMovimiento: bloqueaMovimiento, sinSalto: sinSalto, sinEsquiva: sinEsquiva, cruzaBordes: cruzaBordes, cruzar: cruzar, avisoGravedad: avisoGravedad,
+  bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, bloqueaMovimiento: bloqueaMovimiento, sinSalto: sinSalto, sinEsquiva: sinEsquiva, atraviesaMuros: atraviesaMuros, cruzaBordes: cruzaBordes, cruzar: cruzar, avisoGravedad: avisoGravedad,
   ignoraObjetos: ignoraObjetos,
   empujeArena: empujeArena,
   factorDano: factorDano,

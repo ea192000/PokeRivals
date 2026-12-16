@@ -915,6 +915,8 @@ function Qe(e, t, n, r) {
 function $e(e, t, n, r, i = {}) {
   let a = y(e, n),
     o = e.obstaculos.length === 0 ? [] : Qe(e, t, r, i.sobreHoyos ?? !1);
+  // Ghosts (weather.js atraviesaMuros): only the holes stop them
+  i.atraviesa && (o = o.filter(e => e.tipo === `hoyo`));
   if (o.length === 0) return a;
   let s = a.x - t.x,
     c = a.z - t.z,

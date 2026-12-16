@@ -369,7 +369,7 @@ function Nt(e) {
 }
 
 function Pt(e) {
-  return !e.bloqueado && !e.debilitado && !e.trabado && e.enElSuelo && e.cooldown <= 0 && e.energia >= E.costo
+  return !e.bloqueado && !e.debilitado && !e.trabado && e.enElSuelo && e.cooldown <= 0 && e.energia >= e.costo
 }
 
 function Ft(e) {
@@ -796,6 +796,13 @@ function prLlevaBotas(a) {
 }
 // Grietas del hielo: el volador pasa por encima (volantesSobreHoyos). Las botas también.
 // El vacío del nido sigue tragándolos.
+// Ghosts go through walls, fences and planters (weather.js atraviesaMuros)
+function prAtraviesa(a) {
+  return !!window.__PR_CLIMA?.atraviesaMuros?.(a)
+}
+// Speed (px/s) at which a ghost left inside a wall drifts out of it
+var prSalidaDelMuro = 90;
+
 function prSobreHoyos(a, extra) {
   return !!(extra || a.porArriba || (a.mapa?.volantesSobreHoyos && prLlevaBotas(a)))
 }
@@ -1855,7 +1862,36 @@ var Yn = {
       }, this.pedidoEnHielo = {
         x: 0,
         z: 0
-      }))), this.mapa.viento && this.soplarViento(e), this.soplarArena(e), this.mapa.abismo && this.verSiCae(), this.mapa.avisos && this.pasoDeHorario(e), this.mapa.obstaculos.length > 0 && (this.pisarLava(e), this.pisarZonas(e))
+      }))), this.mapa.viento && this.soplarViento(e), this.soplarArena(e), this.salirDelMuro(e, t), this.mapa.abismo && this.verSiCae(), this.mapa.avisos && this.pasoDeHorario(e), this.mapa.obstaculos.length > 0 && (this.pisarLava(e), this.pisarZonas(e))
+    }
+    // Ghost inside a wall, fence or planter and not walking (stopped, asleep, stunned…): it drifts out, as if it walked
+    // out, toward where it was going (walking, dodging or pushed): the first free spot that way; if there is none, the
+    // nearest one. Walking, it keeps going through
+    salirDelMuro(e, camina) {
+      let u = this.__posAntMuro;
+      if (this.__posAntMuro = { x: this.x, z: this.z }, u && !this.__salidaMuro) {
+        let dx = this.x - u.x, dz = this.z - u.z, l = Math.hypot(dx, dz);
+        l > .5 && (this.__dirMuro = { x: dx / l, z: dz / l })
+      }
+      if (!(e > 0) || camina || this.fainted || this.retired || this.__cruce || this.jumping || this.estado !== `suelo` || !(this.mapa.obstaculos.length > 0) || !prAtraviesa(this)) return void(this.__salidaMuro = null);
+      let o = Ne(this.mapa, this.pos, x.bodyRadius);
+      if (!o || o.tipo === `hoyo`) return void(this.__salidaMuro = null);
+      let d = this.__salidaMuro || (this.__salidaMuro = this.salidaDelMuro()),
+        dx = d.x - this.x,
+        dz = d.z - this.z,
+        l = Math.hypot(dx, dz),
+        p = prSalidaDelMuro * e;
+      if (!(l > 0)) return void(this.__salidaMuro = null);
+      l <= p ? (this.x = d.x, this.z = d.z) : (this.x += dx / l * p, this.z += dz / l * p), this.__posAntMuro = { x: this.x, z: this.z }
+    }
+    salidaDelMuro() {
+      let m = this.mapa, d = this.__dirMuro;
+      if (d) for (let s = 4; s <= 400; s += 4) {
+        let q = { x: this.x + d.x * s, z: this.z + d.z * s };
+        if (q.x < -m.halfWidth || q.x > m.halfWidth || q.z < 0 || q.z > m.depth) break;
+        if (pe(m, q, x.bodyRadius)) return q
+      }
+      return be(m, this.pos, x.bodyRadius)
     }
     pasoDeHorario(e) {
       if (this.fainted || this.retired || this.estado !== `suelo`) return;
@@ -1901,7 +1937,8 @@ var Yn = {
       // Crossing to another platform (empujarBorde): it does not walk meanwhile
       if (this.__cruce) return this.pos;
       let n = y(this.mapa, this.pos, e, x.bodyRadius, {
-          sobreHoyos: prSobreHoyos(this, this.jumping)
+          sobreHoyos: prSobreHoyos(this, this.jumping),
+          atraviesa: prAtraviesa(this)
         }),
         r = Math.hypot(e.x - this.x, e.z - this.z),
         i = Math.hypot(n.x - this.x, n.z - this.z);
@@ -2023,7 +2060,7 @@ var Yn = {
       if (this.fainted || this.retired) return;
       let t = this.estado === `suelo`;
       this.pisarGas(t && !this.jumping, e);
-      let n = _n(this.mapa, this.graciaDeCerco, this.pos, x.bodyRadius, e, t);
+      let n = _n(this.mapa, this.graciaDeCerco, this.pos, x.bodyRadius, e, t && !prAtraviesa(this));
       if (this.graciaDeCerco = n.gracia, n.empuje && (this.x = n.empuje.x, this.z = n.empuje.z, n.dano)) {
         let e = n.sinDano || window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(this, `cerco`) ? 0 : this.takeStatusDamage(vn(this.maxHp));
         if (j(`contactosCerco`), j(`danoDeCerco`, e), this.alTocarCerco?.(e), this.fainted) return
@@ -2069,7 +2106,8 @@ var Yn = {
         x: this.x + v.x * e,
         z: this.z + v.z * e
       }, x.bodyRadius, {
-        sobreHoyos: prSobreHoyos(this, this.jumping || this.estado === `aire` || this.mapa.abismo === !0)
+        sobreHoyos: prSobreHoyos(this, this.jumping || this.estado === `aire` || this.mapa.abismo === !0),
+        atraviesa: prAtraviesa(this)
       });
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
@@ -2236,7 +2274,8 @@ var Yn = {
         trabado: this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0,
         enElSuelo: this.estado === `suelo`,
         cooldown: this.jumpCooldownLeft,
-        energia: this.energia
+        energia: this.energia,
+        costo: this.costoSalto
       })
     }
     derribar(e) {
@@ -2248,22 +2287,30 @@ var Yn = {
     get isJumping() {
       return this.jumping
     }
+    // Share of the energy bar a jump takes: by max HP (nature-data.js costoSalto), set when the fight is built
+    get costoSalto() {
+      return this.__costoSalto ?? window.__PR_NATURALEZAS?.costoSalto(this.maxHp, this.nivel) ?? E.costo
+    }
     startJump() {
-      this.energia = Math.max(0, this.energia - E.costo), this.jumpCooldownLeft = E.cooldown, this.jumping = !0, A(`saltos`), this.drawBars()
+      this.energia = Math.max(0, this.energia - this.costoSalto), this.jumpCooldownLeft = E.cooldown, this.jumping = !0, A(`saltos`), this.drawBars()
     }
     endJump() {
       if (this.jumping = !1, !this.porArriba) {
         if (ue(this.mapa, this.pos)) this.caeAlAbismo = !0;
         else if (this.mapa.volantesSobreHoyos && prLlevaBotas(this)) return;
-        else if (this.mapa.obstaculos.length > 0 && !pe(this.mapa, this.pos, x.bodyRadius)) {
+        else if (this.mapa.obstaculos.length > 0 && !prAtraviesa(this) && !pe(this.mapa, this.pos, x.bodyRadius)) {
           let e = be(this.mapa, this.pos, x.bodyRadius);
           this.x = e.x, this.z = e.z
         }
       }
     }
+    // Seconds the dodge takes to recharge: by Speed (nature-data.js esquivaSegundos), set when the fight is built
+    get esquivaTotal() {
+      return this.__esquivaTotal ?? x.dash.cooldown
+    }
     startDash() {
       // Choice Scarf: if the dodge is on cooldown, the extra one is spent
-      this.dashCooldownLeft > 0 && prDashExtraActiva(this) ? this.dashExtra-- : this.dashCooldownLeft = x.dash.cooldown, A(`esquivas`), this.drawBars()
+      this.dashCooldownLeft > 0 && prDashExtraActiva(this) ? this.dashExtra-- : this.dashCooldownLeft = this.esquivaTotal, A(`esquivas`), this.drawBars()
     }
     takeHit(e, t, n = x.knockback, r = x.hitStun) {
       if (this.fainted || this.invulnerableLeft > 0) return 0;
@@ -2283,7 +2330,8 @@ var Yn = {
           x: this.x + (this.x - t.x) / s * o.empuje,
           z: this.z + (this.z - t.z) / s * o.empuje
         }, x.bodyRadius, {
-          sobreHoyos: prSobreHoyos(this, !1)
+          sobreHoyos: prSobreHoyos(this, !1),
+          atraviesa: prAtraviesa(this)
         });
       this.x = c.x, this.z = c.z;
       // Steadfast: their cast was interrupted. Each hit's normal knockback does not count.
@@ -2397,10 +2445,11 @@ var Yn = {
       } : F(this.idleName, !0)), this.refreshTexture()
     }
     tickTimers(e) {
-      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
+      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e * (window.__PR_NATURALEZAS?.ritmoEsquiva?.(this) ?? 1)), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
     }
     tickEnergy(e) {
-      this.energia = Math.min(1, this.energia + x.energyRegen * e), this.drawBars()
+      // The bar does not refill in the air: only from the landing on
+      this.jumping || (this.energia = Math.min(1, this.energia + x.energyRegen * e)), this.drawBars()
     }
     tickRest(e) {
       this.isResting ? (this.restTimer += e, !(this.restTimer < x.restPpEvery) && (this.restTimer -= x.restPpEvery, this.recursos.recuperarPp(this.moves))) : this.restTimer = 0

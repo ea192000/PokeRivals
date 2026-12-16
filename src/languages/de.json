@@ -117,7 +117,7 @@
   },
   "trainingScreen": {
     "titulo": "{@names.entrenamiento}",
-    "subtitulo": "KEINE PREISE · ALLE AUF {@common.nivel}, WIE DEIN HÖCHSTES {@names.pokemon|mayus}",
+    "subtitulo": "KEINE PREISE · DAS GEGNERTEAM STELLST DU AUS DEINEN GEFANGENEN {@names.pokemon|mayus} ZUSAMMEN · SEIN LEVEL IST DAS DEINES {@names.pokemon|mayus} MIT DEM HÖCHSTEN LEVEL: {@common.nivel}",
     "equipoRival": "{@common.rival}-{@trainingScreen.equipo}",
     "nivel": "{@common.nivel}",
     "arena": "KAMPFFELD",
@@ -147,7 +147,13 @@
     "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Einzel: Du steuerst dein ganzes Team. Doppel: Die ersten steuerst du, der Rest geht an {@trainers.misty}, eine Verbündete der {@common.cpu}. Mit nur einem {@names.pokemon} gibt es keinen Verbündeten.",
     "si": "{@common.si}",
-    "no": "{@common.no}"
+    "no": "{@common.no}",
+    "jugador1": "{@names.jugador1}",
+    "jugador2": "{@names.jugador2}",
+    "cpu": "{@common.cpu}",
+    "pestanaConfig": "EINSTELLUNGEN",
+    "pestanaMulti": "{@names.multijugador}",
+    "faltaDoble": "Im Doppel braucht jede Seite mindestens 2 {@names.pokemon}."
   },
   "common": {
     "si": "JA",
@@ -488,7 +494,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "KEINE PREISE · LOKALES NETZ ODER GLEICHER PC",
+    "subtitulo": "LOKALES NETZ",
     "entrenador": "DEIN TRAINER",
     "entrenadorAnterior": "Vorheriger Trainer",
     "entrenadorSiguiente": "Nächster Trainer",
@@ -525,7 +531,7 @@
     "equipoAnterior": "Vorheriges Team",
     "equipoSiguiente": "Nächstes Team",
     "equipoFijo": "Dein Team ist bis zum Ende der Begegnung gesperrt (Arena oder Event läuft): Es kann jetzt nicht bearbeitet werden.",
-    "equipoEnSala": "Im Raum ist das Team gesperrt: Verlasse den Raum, um es zu bearbeiten.",
+    "equipoEnSala": "Du bist bereit: Drücke {@onlineScreen.quitarListo}, um das Team zu ändern.",
     "chat": "CHAT",
     "chatPista": "Schreib eine Nachricht…",
     "chatEnviar": "SENDEN",
@@ -540,6 +546,7 @@
     "entrenador2": "TRAINER 2 · P2 / CPU",
     "pocos": "BRAUCHT 2 {@names.pokemon|mayus} ODER MEHR",
     "baneados": "{0} {@names.pokemon|mayus}",
+    "yMas": "{@guide.cartel.mas}",
     "ninguno": "KEINE",
     "si": "{@common.si}",
     "no": "{@common.no}",
@@ -562,8 +569,6 @@
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "reducirQue": "Senkt den Schaden jedes Treffers, für beide Spieler. {@names.movimiento|plural} mit festem Schaden sind nicht betroffen.",
-    "tituloReglas": "RAUMREGELN",
-    "tituloMecanicas": "ERLAUBTE MECHANIKEN",
     "permitida": "ERLAUBT",
     "prohibida": "VERBOTEN",
     "mega": "MEGA-ENTWICKLUNG",
@@ -578,7 +583,6 @@
     "objetosQue": "Verbietet alle Items des Spiels in diesem Raum.",
     "ev": "FLEISS-PUNKTE",
     "evQue": "Verbietet Fleiß-Punkte in diesem Raum.",
-    "tituloBanlist": "GESPERRTE {@names.pokemon|mayus}",
     "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "ERGEBNISSE · TIPPEN ZUM SPERREN / ERLAUBEN",
@@ -605,7 +609,7 @@
     "empezar": "STARTEN",
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NICHT BEREIT",
-    "pasaleIp": "Gib das dem anderen Spieler (Klick zum Kopieren): ",
+    "pasaleIp": "Gib deine IP und deinen Port dem anderen Spieler (Klick zum Kopieren): ",
     "copiado": "KOPIERT!",
     "conectadoA": "Verbunden mit ",
     "errorSinRele": "Der Raum konnte nicht geöffnet werden. (Im Browser das Spiel mit serve.bat ohne --no-network öffnen. Im Desktop-Spiel ist das nicht nötig.)",
@@ -653,6 +657,7 @@
     "repNo": "{@common.no}",
     "reproducir": "ABSPIELEN",
     "eliminar": "LÖSCHEN",
+    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORTIEREN",
     "sinRepeticiones": "Noch keine Aufnahmen gespeichert.",
     "repOtraVersion": "Aus einer anderen Spielversion: Es kann Fehler geben. Tippe erneut auf {@onlineScreen.reproducir}, um sie anzusehen.",
@@ -670,7 +675,8 @@
       "azar": "{@match.selectorDeArena.alAzar}",
       "oak": "PROF. EICH",
       "ltsurge": "MAJOR BOB"
-    }
+    },
+    "configurar": "{@trainingScreen.configurar}"
   },
   "passives": {
     "adaptability": {
@@ -1120,7 +1126,7 @@
     },
     "pressure": {
       "nombre": "Erzwinger",
-      "que": "Solange du auf dem Feld bist, brauchen die {@names.movimiento|plural} des Gegners 50% länger zum Aufladen.",
+      "que": "Solange du auf dem Feld bist, haben die {@names.movimiento|plural} des Gegners 50% längere Abklingzeiten.",
       "cuando": "Wähle sie, damit der Gegner seltener angreift."
     },
     "protosynthesis": {
@@ -1190,7 +1196,7 @@
     },
     "sand-veil": {
       "nombre": "Sandschleier",
-      "que": "Bei {@fields.arena.nombre} oder auf einem Kampffeld mit Erde lädt dein Ausweichen doppelt so schnell auf, und der {@fields.arena.nombre} kostet dich keine {@stats.ps}.",
+      "que": "Bei {@fields.arena.nombre} oder auf einem Kampffeld mit Erde läuft die Abklingzeit deines Ausweichens doppelt so schnell ab, und der {@fields.arena.nombre} kostet dich keine {@stats.ps}.",
       "cuando": "{@passives.sand-force.cuando}"
     },
     "scrappy": {
@@ -1255,7 +1261,7 @@
     },
     "snow-cloak": {
       "nombre": "Schneemantel",
-      "que": "Bei {@fields.nieve.nombre} oder auf einem Kampffeld mit Eis lädt dein Ausweichen doppelt so schnell auf.",
+      "que": "Bei {@fields.nieve.nombre} oder auf einem Kampffeld mit Eis läuft die Abklingzeit deines Ausweichens doppelt so schnell ab.",
       "cuando": "{@passives.slush-rush.cuando}"
     },
     "snow-warning": {
@@ -1330,7 +1336,7 @@
     },
     "tangled-feet": {
       "nombre": "Fußangel",
-      "que": "Wirst du {@statuses.confusion.afectado}, lädt dein Ausweichen sofort auf.",
+      "que": "Wirst du {@statuses.confusion.afectado}, endet die Abklingzeit deines Ausweichens sofort.",
       "cuando": "{@passives.own-tempo.cuando}"
     },
     "tangling-hair": {
@@ -3039,7 +3045,7 @@
     "efectos": {
       "stat": "+{0} {1} für 10 s",
       "todas": "+{0} auf alle 5 Statuswerte für 10 s",
-      "esquiva": "Lädt Ausweichen neu",
+      "esquiva": "Beendet Ausweich-Abklingzeit",
       "ceguera": "Hebt Blindheit auf",
       "bajadas": "Hebt Wertsenkungen auf",
       "cura": "Heilt alle {@stats.ps}",
@@ -3625,7 +3631,7 @@
     "ftue": {
       "moverse": {
         "titulo": "BEWEGEN",
-        "texto": "Lauf mit {0}, spring mit {1} und weich mit {2} aus: ein Ausweichen alle {3} s, heb es dir für den wichtigsten Moment auf."
+        "texto": "Lauf mit {0}, spring mit {1} und weich mit {2} aus: ein Ausweichen alle paar Sekunden, heb es dir für den wichtigsten Moment auf."
       },
       "atacar": {
         "titulo": "{@trainingScreen.ias.atacar}",
@@ -3657,7 +3663,7 @@
       "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
-        "moverse": "Leg den linken Daumen auf und zieh ihn, um zu laufen. {@match.tactil.salto} springt und {@match.esquiva.nombre} weicht aus: ein Ausweichen alle {0} s, heb es dir für den wichtigsten Moment auf.",
+        "moverse": "Leg den linken Daumen auf und zieh ihn, um zu laufen. {@match.tactil.salto} springt und {@match.esquiva.nombre} weicht aus: ein Ausweichen alle paar Sekunden, heb es dir für den wichtigsten Moment auf.",
         "atacar": "Halte den Finger auf einer {@names.movimiento}, zieh ihn zum Zielen und lass los zum Werfen. Kurzes Tippen wirft sie in Blickrichtung.",
         "cambiar": "Tippe oben rechts auf ein Porträt, um es zu schicken, oder zieh es auf das Kampffeld, um zu wählen, wo es landet."
       }
@@ -3898,7 +3904,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Bewegen",
       "moverCon": "Bewegen (auch mit {0})",
-      "esquivar": "Ausweichen: einmal alle {0} s. Heb es dir für den wichtigsten Moment auf",
+      "esquivar": "Ausweichen: einmal alle paar Sekunden. Heb es dir für den wichtigsten Moment auf",
       "saltar": "Springen: über das, was am Boden kommt (kostet Energie)"
     },
     "atacar": {
@@ -4871,7 +4877,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Alles ist wieder auf Standard.",
     "guia": {
-      "moverse": "Laufe mit {0}. {1} springt und {2} weicht aus: ein Ausweichen alle {3} s, heb es dir für den Moment auf, in dem du es am meisten brauchst.",
+      "moverse": "Laufe mit {0}. {1} springt und {2} weicht aus: ein Ausweichen alle paar Sekunden, heb es dir für den Moment auf, in dem du es am meisten brauchst.",
       "atacar": "Halte die Taste einer {@names.movimiento}, ziele mit {0} und lass los, um sie einzusetzen. Ohne Zielen geht sie in Blickrichtung.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
@@ -5109,7 +5115,8 @@
     "faltas": {
       "sinObjetos": "Für diese Herausforderung darf kein {@names.pokemon} deines Teams Items tragen.",
       "sinEvolucionar": "Für diese Herausforderung muss sich dein ganzes Team noch entwickeln können.",
-      "monotipo": "Für diese Herausforderung muss dein ganzes Team einen Typ teilen."
+      "monotipo": "Für diese Herausforderung muss dein ganzes Team einen Typ teilen.",
+      "torneoDobles": "Für diese Herausforderung brauchst du mindestens 2 {@names.pokemon} in deinem Team."
     },
     "comoSeAbre": {
       "articuno": "Besiege {@trainers.blaine}",
@@ -5906,7 +5913,7 @@
       "cuando": "Langsam im Einsatz: Wer getroffen wird, hat eine umgekehrte Steuerung."
     },
     "fury-cutter": {
-      "que": "Ein Hieb ohne Vorwarnung, der in 1,1 s nachlädt. Jeder Treffer in Folge verdoppelt den Schaden, bis ×4. Verfehlst du oder vergehen mehr als 3 s zwischen Treffern, beginnt es von vorn.",
+      "que": "Ein Hieb ohne Vorwarnung und mit 1,1 s Abklingzeit. Jeder Treffer in Folge verdoppelt den Schaden, bis ×4. Verfehlst du oder vergehen mehr als 3 s zwischen Treffern, beginnt es von vorn.",
       "cuando": "Setze sie im Nahkampf pausenlos ein: Die Serie macht den Schaden."
     },
     "iron-head": {
@@ -6266,7 +6273,7 @@
       "cuando": "Du rückst vor und triffst in derselben {@names.movimiento}. Der Fächer macht Treffen leichter."
     },
     "double-team": {
-      "que": "Du lädst dein Ausweichen sofort wieder auf.",
+      "que": "Die Abklingzeit deines Ausweichens endet sofort.",
       "cuando": "Nutze sie direkt nach dem Ausweichen, wenn du noch ein Ausweichen brauchst."
     },
     "dragon-ascent": {
@@ -7094,7 +7101,7 @@
       "cuando": "Setze es ein, wenn dein Team {@names.movimiento|plural} vom Typ {@types.psychic} nutzt oder du deine Aufladungen schützen willst."
     },
     "trick-room": {
-      "que": "Du erzeugst 30 s lang {@moves.trick-room}. Das Lauftempo kehrt sich um: Langsame laufen wie Schnelle und umgekehrt.",
+      "que": "Du erzeugst 30 s lang {@moves.trick-room}. Lauftempo und Abklingzeit des Ausweichens kehren sich um: Langsame gelten als schnell und umgekehrt.",
       "cuando": "Setze es ein, wenn dein Team langsam ist oder du schnelle Gegner bremsen willst."
     },
     "wonder-room": {

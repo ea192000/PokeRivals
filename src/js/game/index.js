@@ -323,7 +323,8 @@ import {
   y as A,
   yt as yr,
   z as br,
-  zt as xr
+  zt as xr,
+  pt as pokebolaPR
 } from "/js/game/hud-stages.js";
 import {
   t as Sr
@@ -1740,6 +1741,8 @@ var va = class {
     let especie = e.startsWith(`missingno-`) || e === `sustituto` ? `missingno` : e;
     let i = this.manifest.pokemon[this.resolveKey(especie) ?? ``];
     if (!i) throw Error(window.PR_CONSOLA.texto(`manifestSinClaveExportar`, [e]));
+    // The HP extremes of the game for the jump cost (nature-data.js costoSalto)
+    window.__PR_NATURALEZAS?.conocerEspecies(this.manifest.pokemon);
     let a = Ut(this.manifest.movimientos, t ?? Mi(especie, i, this.tablas)),
       [o] = await Promise.all([this.detail(e), ca(a.map(e => e.id))]),
       s = {
@@ -3079,7 +3082,7 @@ function $s() {
     ...t,
     moverse: {
       titulo: e.moverse.titulo,
-      texto: e.tactil.moverse(zt.dash.cooldown),
+      texto: e.tactil.moverse,
       teclas: n
     },
     atacar: {
@@ -3104,7 +3107,7 @@ function ec() {
     ...n,
     moverse: {
       titulo: e.moverse.titulo,
-      texto: t.moverse(Un(`mover`), Un(`saltar`), Un(`esquivar`), zt.dash.cooldown),
+      texto: t.moverse(Un(`mover`), Un(`saltar`), Un(`esquivar`)),
       teclas: () => [r(`mover`), r(`saltar`), r(`esquivar`)]
     },
     atacar: {
@@ -3125,7 +3128,7 @@ function tc() {
   return {
     moverse: {
       titulo: e.moverse.titulo,
-      texto: e.moverse.texto(Hs(), R(`saltar`).toUpperCase(), R(`esquivar`).toUpperCase(), zt.dash.cooldown),
+      texto: e.moverse.texto(Hs(), R(`saltar`).toUpperCase(), R(`esquivar`).toUpperCase()),
       teclas: () => [...Qs(), T(R(`saltar`), ``, null), T(R(`esquivar`), ``, `esquivar`)]
     },
     atacar: {
@@ -7027,7 +7030,8 @@ function Vp(e = `rojo`, t = Lp, n = !1) {
   let r = k(`span`, {
       class: `figura-entrenador${n?` espejo`:``}`
     }),
-    i = Wf[e];
+    // "desconocido" (a silhouette with a question mark) is not a playable trainer: it only pictures RANDOM
+    i = e === `desconocido` ? e : Wf[e];
   return Pp(i).then(e => {
     let n = e.poses.quieto[0] ?? 0;
     r.append(Dp(cn(`${Kf}${i}.png`), n * e.cuadro.ancho, e.filas.conBola * e.cuadro.alto, e.cuadro.ancho, e.cuadro.alto, t))
@@ -16560,7 +16564,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.4.1`,
+var FC = `V1.4.2`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -20627,9 +20631,11 @@ function PRe(e) {
     ponerPantalla: t => e.ponerPantalla(t),
     alHub: () => e.ir(`hub`),
     alEnRed: () => e.ir(`enRed`),
-    // The same stadium as the gym's (tinted with the screen's color, darkened and striped)
-    fondo: () => _t({
-      modo: `lectura`
+    // The same stadium as the gym's (tinted with the screen's color, darkened and striped); { modo: `natural` }
+    // gives it as it is (training's arena preview)
+    fondo: o => _t({
+      modo: `lectura`,
+      ...o
     }),
     cabecera: e => Sc(e),
     volver: e => Cc(e),
@@ -20637,7 +20643,7 @@ function PRe(e) {
     modal: Ec,
     tira: Xv,
     formar: E,
-    tuEquipo: t => $v(t, e.rutas.combates.tiraDelFinal(`entrenamiento`)),
+    tuEquipo: (t, o) => $v(t, e.rutas.combates.tiraDelFinal(`entrenamiento`), o),
     titulares: () => AD(e),
     nivel: t,
     entrenar: (t, n, v, multi) => e.rutas.combates.entrenar(t, n, v, multi),
@@ -20689,6 +20695,9 @@ function PRe(e) {
     },
     entrenadores: () => Object.keys(Wf),
     entrenador: (t, n, r) => Vp(t, n, r === !0),
+    pokebola: (t, n) => pokebolaPR({ ko: t === !0 }, n),
+    // Name with the region of a regional form, like the Atlas: "Zapdos (Galar)"
+    nombreRegional: t => prAtlasNombre(e.nombre(t), t),
     sprite: (t, n, r) => jp(t, `frente`, n, r === !0),
     cromo: Tv,
     keyDe: t => e.codigos.especieDe(t),
@@ -20849,7 +20858,7 @@ function prGrupoMec(e) {
 
 function QD() {
   let e = Vs();
-  return ZD($().moverse.titulo, `grupo-grande`, YD(e.principales.map(e => T(e, ``, null)), e.otras ? $().moverse.moverCon(e.otras) : $().moverse.mover), YD([qD(`esquivar`)], $().moverse.esquivar(zt.dash.cooldown)), YD([qD(`saltar`)], $().moverse.saltar))
+  return ZD($().moverse.titulo, `grupo-grande`, YD(e.principales.map(e => T(e, ``, null)), e.otras ? $().moverse.moverCon(e.otras) : $().moverse.mover), YD([qD(`esquivar`)], $().moverse.esquivar), YD([qD(`saltar`)], $().moverse.saltar))
 }
 
 function $D() {

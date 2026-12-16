@@ -47,6 +47,7 @@
   line-height: 11px;
   color: var(--claro);
   text-shadow: 1px 1px #000;
+  max-width: 860px; /* the tab's help may take 2 lines */
 }
 
 /* The two blocks: your trainer on the left, HOST / JOIN on the right */
@@ -73,11 +74,13 @@
   padding: 12px 16px 14px;
 }
 
+/* Shorter than the trainer's: the action row goes below it (its buttons end where the left block does) */
 .online-pantalla .bloque-modo {
   left: 308px;
   width: 628px;
+  height: 330px;
   gap: 14px;
-  padding: 14px 24px 18px;
+  padding: 14px 24px 24px;
 }
 
 .online-pantalla .ti {
@@ -151,26 +154,23 @@
   justify-content: center;
 }
 
-/* HOST / JOIN tabs (the chosen one in cyan, like SETTINGS') */
+/* HOST / JOIN tabs: the same as SETTINGS' (.cuadro-ajustes .pest in settings-tabs.css) */
 .online-pantalla .pestanas-online {
   display: flex;
-  gap: 0;
-}
-
-/* The slanted tabs overlap a little (like the shop's) so the wider padding still fits */
-.online-pantalla .modo-online + .modo-online {
-  margin-left: -6px;
+  gap: 2px;
 }
 
 .online-pantalla .modo-online {
   --acento: #2f3544;
-  height: 28px;
-  min-width: 136px;
-  padding: 0 18px; /* the slanted edge would otherwise run over the text and the Q / E key */
-  justify-content: center;
+  height: 20px;
+  padding: 0 12px;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--dato);
   font-weight: 900;
-  font-size: var(--tx-subtitulo);
-  letter-spacing: 1px;
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+  white-space: nowrap;
   background: #0b0d12cc;
 }
 
@@ -220,46 +220,72 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: 4px;
-  padding: 8px;
+  gap: 8px;
+  padding: 14px 8px 8px; /* more on top: the first row's tag sticks out upwards */
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--linea) transparent;
-  scrollbar-gutter: stable;
 }
 
-/* Each replay like an Atlas move row */
+/* Each replay like an Atlas row: chosen with a click, the actions go in the row below. Same colors: the
+   background at 30 % (42 % when chosen, with a light border), cyan border on hover; from another version, gray */
 .online-pantalla .fila-rep {
-  --acento: color-mix(in srgb, var(--cian) 45%, var(--fondo));
+  --tono: var(--cian);
+  --acento: color-mix(in srgb, var(--tono) 50%, var(--fondo));
   display: flex;
   flex: none;
-  align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  padding: 4px 18px 4px 14px;
-  box-sizing: border-box;
-  background: color-mix(in srgb, var(--cian) 16%, var(--panel-solido));
-}
-
-/* From another version: gray */
-.online-pantalla .fila-rep.otra {
-  --acento: var(--linea);
-  background: var(--panel-solido);
-}
-
-.online-pantalla .datos-rep {
-  display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+  justify-content: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: left;
+  background: color-mix(in srgb, var(--tono) 30%, var(--panel-solido));
+}
+
+.online-pantalla .fila-rep.otra {
+  --tono: var(--linea);
+}
+
+.online-pantalla .fila-rep:hover,
+.online-pantalla .fila-rep:focus-visible {
+  --acento: var(--cian);
+  outline: none;
+}
+
+/* Chosen: the same background, a bit lighter, and a light border */
+.online-pantalla .fila-rep.elegida {
+  --acento: var(--claro);
+  background: color-mix(in srgb, var(--claro) 12%, color-mix(in srgb, var(--tono) 30%, var(--panel-solido)));
+}
+
+/* Title + SAVE REPLAYS on one row */
+.online-pantalla .cab-rep {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .online-pantalla .cabeza-rep {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+}
+
+/* Row + tag (the tag sticks out of the top right corner, like in the team editor) */
+.online-pantalla .lista-rep > .caja {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+/* The team editor's tag (.marca, index.css), in red: it may fail with this version */
+.online-pantalla .marca.otra-version {
+  background: var(--magenta);
+  --acento: var(--magenta);
 }
 
 .online-pantalla .nombres-rep {
@@ -280,14 +306,10 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--dato);
-  font-weight: 900;
-  font-size: var(--tx-dato);
-  letter-spacing: 1px;
-  color: var(--cian);
-}
-
-.online-pantalla .fila-rep.otra .res-rep {
-  color: var(--magenta);
+  font-weight: 800;
+  font-size: var(--tx-cuerpo);
+  letter-spacing: .6px;
+  color: var(--claro);
 }
 
 .online-pantalla .info-rep {
@@ -297,20 +319,6 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.online-pantalla .botones-rep {
-  display: flex;
-  flex: none;
-  gap: 8px;
-}
-
-.online-pantalla .que-online {
-  margin: 0;
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  line-height: 1.45;
-  color: var(--gris);
 }
 
 .online-pantalla .fila-online {
@@ -363,20 +371,27 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   width: 200px;
 }
 
+/* KICK goes under the pokéballs, as wide as them */
 .online-pantalla .tarjeta-sala .expulsar-online {
-  flex: none;
-  margin-left: auto;
-  margin-right: 22px; /* the card has a slanted right border: without this the button ends up stuck to it */
+  justify-content: center;
 }
 
-.online-pantalla .espectadores-sala {
+/* SPECTATORS in the room's summary (host): each name with its KICK */
+.online-pantalla .esp-resumen .lista-esp {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 4px 8px;
 }
 
-.online-pantalla .espectadores-sala .nombre-espectador {
+.online-pantalla .esp-resumen .uno-esp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.online-pantalla .esp-resumen .nombre-espectador {
   color: var(--cian);
 }
 
@@ -404,6 +419,52 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   gap: 10px 14px;
   padding: 10px 16px;
   background: var(--fondo);
+}
+
+/* HOST tab: two boxes (the five settings, then MECHANICS and BANNED); the second takes what is left of the block */
+.online-pantalla .cuerpo-modo-online > .resumen-online {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  background: none;
+}
+
+.online-pantalla .resumen-tabla {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 10px 16px;
+}
+
+.online-pantalla .resumen-extra {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px;
+}
+
+.online-pantalla .resumen-extra .dato-resumen {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.online-pantalla .resumen-extra .dato-resumen .etq {
+  min-width: 96px;
+}
+
+/* MECHANICS and BANNED may take several lines (BANNED with the names) */
+.online-pantalla .resumen-extra .dato-resumen b {
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.online-pantalla .resumen-extra {
+  overflow: hidden;
 }
 
 .online-pantalla .dato-resumen {
@@ -444,30 +505,29 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   grid-column: 1 / -1;
 }
 
-/* Actions: big main button and the setup ones beside it, like in TRAINING */
+/* Actions: loose, outside the blocks, under the right one; the buttons end at the left block's bottom. Each as wide
+   as TRAINING's (a quarter of its row) */
 .online-pantalla .acciones-online {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: auto;
+  z-index: 6;
+  position: absolute;
+  top: 478px;
+  left: 308px;
+  width: 628px;
   height: 34px;
-  flex: none;
-}
-
-.online-pantalla .acciones-online .btn-principal {
-  justify-content: center;
-  flex: none;
-  width: 190px; /* same in HOST, JOIN and SPECTATE: switching tabs does not move the button bar */
-  min-width: 0;
-}
-
-.online-pantalla .acciones-online .config-online {
-  flex: none;
-}
-
-.online-pantalla .botones-config-online {
   display: flex;
+  align-items: flex-end;
   gap: 10px;
+}
+
+.online-pantalla .acciones-online[hidden] {
+  display: none;
+}
+
+.online-pantalla .acciones-online > button {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - 20px) / 3);
+  min-width: 0;
+  justify-content: center;
 }
 
 .online-pantalla .config-online {
@@ -485,7 +545,10 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
 }
 
 .online-pantalla .aviso-online {
-  min-height: 12px;
+  position: absolute;
+  z-index: 6;
+  left: 24px;
+  top: 524px;
   margin: 0;
   font-weight: 800;
   font-size: var(--tx-dato);
@@ -517,6 +580,12 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   color: var(--cian);
 }
 
+/* The tab fills the box (its height is the tallest tab's): the banned list takes what is left */
+.cuadro-online .panel-ajustes {
+  flex: 1;
+  min-height: 0;
+}
+
 .cuadro-online .barra-banlist {
   display: flex;
   align-items: center;
@@ -528,11 +597,37 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   height: 26px;
 }
 
+/* RESET: tucked a little under the search field's slant, so its text has room (also in longer languages) */
+.cuadro-online .barra-banlist .restablecer-online {
+  height: 26px;
+  min-width: 120px;
+  margin-left: -6px;
+}
+
+.cuadro-online .cab-banlist {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cuadro-online .cab-banlist .ti {
+  flex: none;
+}
+
+.cuadro-online .cab-banlist .nota-online {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+}
+
 .cuadro-online .lista-banlist {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  max-height: 210px;
+  flex: 1 1 0;
+  min-height: 0;
+  align-content: start;
   padding: 2px;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -577,10 +672,26 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 76px;
-  padding: 6px 14px 6px 34px;
+  height: 90px;
+  padding: 6px 14px;
   box-sizing: border-box;
   background: var(--fondo);
+}
+
+/* On the right: the team's pokéballs (2 rows of 3) and, for the host, KICK under them */
+.online-pantalla .lado-sala {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: 6px;
+}
+
+.online-pantalla .bolas-sala {
+  display: grid;
+  grid-template-columns: repeat(3, 24px);
+  gap: 6px 8px;
 }
 
 .online-pantalla .tarjeta-sala.vacia {
@@ -652,15 +763,13 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   color: var(--claro);
 }
 
-.online-pantalla .acciones-sala .btn-principal { min-width: 150px; width: auto; }
-/* The room's buttons keep the normal padding (they were squeezed when TEAM was among them) */
 
 /* Room: narrow summary (left) + chat (right) */
 .online-pantalla .zona-sala {
   display: flex;
   gap: 12px;
   align-items: stretch;
-  height: 134px;
+  flex: 1;
   min-height: 0;
 }
 

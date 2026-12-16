@@ -1837,7 +1837,10 @@ function Ei(e, t, n, r = !1, i) {
   return Ie(e, t, {
     x: t.x + n.x / a * o,
     z: t.z + n.z / a * o
-  }, S.bodyRadius)
+  }, S.bodyRadius, {
+    // Ghosts dodge through walls (weather.js atraviesaMuros)
+    atraviesa: !!window.__PR_CLIMA?.atraviesaMuros?.(i)
+  })
 }
 var Di = .9;
 

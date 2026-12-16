@@ -56,7 +56,7 @@
       "poder": "POTENZA",
       "clase": "CLASSE",
       "aviso": "PREAVVISO",
-      "espera": "ATTESA",
+      "espera": "RICARICA",
       "cargas": "CARICHE"
     },
     "sube": "Crescente",
@@ -94,7 +94,7 @@
       "dificil": "DIFFICILE"
     },
     "velocidad": "VELOCITÀ",
-    "velocidadQue": "Quanto è veloce la lotta. Cambia tutto allo stesso modo, anche attese e meteo.",
+    "velocidadQue": "Quanto è veloce la lotta. Cambia tutto allo stesso modo, anche ricariche e meteo.",
     "velocidades": {
       "rapida": "RAPIDA",
       "normal": "{@common.normal}",
@@ -117,7 +117,7 @@
   },
   "trainingScreen": {
     "titulo": "{@names.entrenamiento}",
-    "subtitulo": "NESSUN PREMIO · TUTTI A {@common.nivel}, QUELLO DEL TUO {@names.pokemon|mayus} PIÙ ALTO",
+    "subtitulo": "NESSUN PREMIO · LA SQUADRA AVVERSARIA LA FORMI CON I {@names.pokemon|mayus} CHE HAI CATTURATO · IL SUO LIVELLO È QUELLO DEL TUO {@names.pokemon|mayus} PIÙ ALTO: {@common.nivel}",
     "equipoRival": "{@trainingScreen.equipo} {@common.rival}",
     "nivel": "{@common.nivel}",
     "arena": "ARENA",
@@ -147,7 +147,13 @@
     "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Singola: controlli tutta la squadra. Doppia: controlli i primi e gli altri vanno con {@trainers.misty}, alleata della {@common.cpu}. Con un solo {@names.pokemon} non c'è alleato.",
     "si": "{@common.si}",
-    "no": "{@common.no}"
+    "no": "{@common.no}",
+    "jugador1": "{@names.jugador1}",
+    "jugador2": "{@names.jugador2}",
+    "cpu": "{@common.cpu}",
+    "pestanaConfig": "CONFIGURAZIONE",
+    "pestanaMulti": "{@names.multijugador}",
+    "faltaDoble": "In doppia, ogni lato ha bisogno di almeno 2 {@names.pokemon}."
   },
   "common": {
     "si": "SÌ",
@@ -488,7 +494,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "SENZA PREMI · RETE LOCALE O STESSO PC",
+    "subtitulo": "RETE LOCALE",
     "entrenador": "IL TUO ALLENATORE",
     "entrenadorAnterior": "Allenatore precedente",
     "entrenadorSiguiente": "Allenatore successivo",
@@ -525,7 +531,7 @@
     "equipoAnterior": "Squadra precedente",
     "equipoSiguiente": "Squadra successiva",
     "equipoFijo": "La tua squadra è bloccata fino alla fine dello scontro (Palestra o evento in corso): ora non si può modificare.",
-    "equipoEnSala": "Nella stanza la squadra è bloccata: esci dalla stanza per modificarla.",
+    "equipoEnSala": "Sei pronto: premi {@onlineScreen.quitarListo} per cambiare squadra.",
     "chat": "CHAT",
     "chatPista": "Scrivi un messaggio…",
     "chatEnviar": "INVIA",
@@ -540,6 +546,7 @@
     "entrenador2": "ALLENATORE 2 · P2 / CPU",
     "pocos": "SERVONO 2 {@names.pokemon|mayus} O PIÙ",
     "baneados": "{0} {@names.pokemon|mayus}",
+    "yMas": "{@guide.cartel.mas}",
     "ninguno": "NESSUNO",
     "si": "{@common.si}",
     "no": "{@common.no}",
@@ -562,8 +569,6 @@
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "reducirQue": "Riduce il danno di ogni colpo, per entrambi i giocatori. Le {@names.movimiento|plural} a danno fisso non ne risentono.",
-    "tituloReglas": "REGOLE DELLA STANZA",
-    "tituloMecanicas": "MECCANICHE CONSENTITE",
     "permitida": "CONSENTITA",
     "prohibida": "VIETATA",
     "mega": "MEGAEVOLUZIONE",
@@ -578,7 +583,6 @@
     "objetosQue": "Vieta tutti gli strumenti del gioco in questa stanza.",
     "ev": "PUNTI ALLENAMENTO",
     "evQue": "Vieta i Punti Allenamento in questa stanza.",
-    "tituloBanlist": "{@names.pokemon|mayus} VIETATI",
     "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RISULTATI · TOCCA PER VIETARE / CONSENTIRE",
@@ -605,7 +609,7 @@
     "empezar": "INIZIA",
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NON SONO PRONTO",
-    "pasaleIp": "Passa questo all'altro giocatore (clic per copiare): ",
+    "pasaleIp": "Passa il tuo IP e la tua porta all'altro giocatore (clic per copiare): ",
     "copiado": "COPIATO!",
     "conectadoA": "Connesso a ",
     "errorSinRele": "Impossibile aprire la stanza. (Nel browser serve aprire il gioco con serve.bat senza --no-network. Nel gioco desktop no.)",
@@ -653,6 +657,7 @@
     "repNo": "{@common.no}",
     "reproducir": "RIPRODUCI",
     "eliminar": "ELIMINA",
+    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "ESPORTA",
     "sinRepeticiones": "Non ci sono ancora replay salvati.",
     "repOtraVersion": "È di un'altra versione del gioco: può dare errori. Premi di nuovo {@onlineScreen.reproducir} per vederlo.",
@@ -670,7 +675,8 @@
       "azar": "{@match.selectorDeArena.alAzar}",
       "oak": "PROF. OAK",
       "ltsurge": "LT. SURGE"
-    }
+    },
+    "configurar": "{@trainingScreen.configurar}"
   },
   "passives": {
     "adaptability": {
@@ -3625,7 +3631,7 @@
     "ftue": {
       "moverse": {
         "titulo": "MUOVITI",
-        "texto": "Cammina con {0}, salta con {1} e schiva con {2}: una schivata ogni {3} s, tienila per quando ti serve di più."
+        "texto": "Cammina con {0}, salta con {1} e schiva con {2}: una schivata ogni pochi secondi, tienila per quando ti serve di più."
       },
       "atacar": {
         "titulo": "{@trainingScreen.ias.atacar}",
@@ -3657,7 +3663,7 @@
       "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
-        "moverse": "Appoggia il pollice sinistro e trascinalo per camminare. {@match.tactil.salto} salta e {@match.esquiva.nombre} schiva: una schivata ogni {0} s, tienila per quando ti serve di più.",
+        "moverse": "Appoggia il pollice sinistro e trascinalo per camminare. {@match.tactil.salto} salta e {@match.esquiva.nombre} schiva: una schivata ogni pochi secondi, tienila per quando ti serve di più.",
         "atacar": "Tieni il dito su una {@names.movimiento}, trascinalo per mirare e sollevalo per lanciarla. Un tocco breve la lancia dove guardi.",
         "cambiar": "Tocca un ritratto in alto a destra per mandarlo in campo, o trascinalo nell'arena per scegliere dove arriva."
       }
@@ -3898,7 +3904,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Muoviti",
       "moverCon": "Muoviti (anche con {0})",
-      "esquivar": "Schivata: una ogni {0} s. Tienila per quando ti serve di più",
+      "esquivar": "Schivata: una ogni pochi secondi. Tienila per quando ti serve di più",
       "saltar": "Salto: superi ciò che corre sul terreno (consuma energia)"
     },
     "atacar": {
@@ -4871,7 +4877,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Tutto è tornato ai valori predefiniti.",
     "guia": {
-      "moverse": "Cammina con {0}. {1} salta e {2} schiva: una schivata ogni {3} s, tienila per quando ti serve di più.",
+      "moverse": "Cammina con {0}. {1} salta e {2} schiva: una schivata ogni pochi secondi, tienila per quando ti serve di più.",
       "atacar": "Tieni premuto il pulsante di una {@names.movimiento}, mira con {0} e rilascialo per lanciarla. Senza mirare, va dove guardi.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
@@ -5109,7 +5115,8 @@
     "faltas": {
       "sinObjetos": "Per questa sfida nessun {@names.pokemon} della tua squadra può tenere strumenti.",
       "sinEvolucionar": "Per questa sfida tutta la tua squadra deve potersi ancora evolvere.",
-      "monotipo": "Per questa sfida tutta la tua squadra deve condividere un tipo."
+      "monotipo": "Per questa sfida tutta la tua squadra deve condividere un tipo.",
+      "torneoDobles": "Per questa sfida ti servono almeno 2 {@names.pokemon} nella tua squadra."
     },
     "comoSeAbre": {
       "articuno": "Sconfiggi {@trainers.blaine}",
@@ -6994,7 +7001,7 @@
       "cuando": "Lanciala da vicino: costringe l'avversario a usare la schivata o a cambiare."
     },
     "protect": {
-      "que": "Per 0,5 s blocchi tutti i colpi. Se blocchi un colpo, recuperi 1 s di attesa. Le prese superano il blocco.",
+      "que": "Per 0,5 s blocchi tutti i colpi. Se blocchi un colpo, recuperi 1 s di ricarica. Le prese superano il blocco.",
       "cuando": "Serve il tempismo giusto: usala contro il colpo forte che vedi arrivare, non in anticipo."
     },
     "counter": {
@@ -7094,7 +7101,7 @@
       "cuando": "Usala se la tua squadra usa {@names.movimiento|plural} di tipo {@types.psychic} o vuoi proteggere le tue cariche."
     },
     "trick-room": {
-      "que": "Attivi {@moves.trick-room} per 30 s. Inverte la velocità di movimento: i lenti corrono come i veloci e viceversa.",
+      "que": "Attivi {@moves.trick-room} per 30 s. Inverte la velocità di movimento e la ricarica della schivata: i lenti sono trattati come i veloci e viceversa.",
       "cuando": "Usala se la tua squadra è lenta o vuoi frenare i più veloci."
     },
     "wonder-room": {

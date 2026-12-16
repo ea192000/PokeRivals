@@ -257,9 +257,10 @@ var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
   Ae = (e, t) => t > 0 && !!(e & 1 << ke(t)),
   j = e => k(e) === `sinRecuperacion`;
 
+// The team rule a mode asks for that is not met (key of gym.faltas), or null. Doubles tournament: at least 2 Pokémon
 function je(e, t) {
   let n = k(e);
-  return n === `sinObjetos` && t.some(e => e.conObjeto) ? `sinObjetos` : n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
+  return n === `torneoDobles` && t.length < 2 ? `torneoDobles` : n === `sinObjetos` && t.some(e => e.conObjeto) ? `sinObjetos` : n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
 }
 var Ne = `rod.abe.falkner.bugcatcher.twins.bugsy.carrie.victoria.whitney.sage.medium.morty.yoshi.lao.chuck.huey.gentleman.jasmine.skier.boarder.pryce.acetrainer.acetrainerf.clair.will.koga2.bruno2.karen.lance2`.split(`.`),
   Pe = `rojo`,

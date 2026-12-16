@@ -56,7 +56,7 @@
       "poder": "POTENCIA",
       "clase": "CLASE",
       "aviso": "AVISO",
-      "espera": "ESPERA",
+      "espera": "RECARGA",
       "cargas": "CARGAS"
     },
     "sube": "De menor a mayor",
@@ -94,7 +94,7 @@
       "dificil": "DIFÍCIL"
     },
     "velocidad": "VELOCIDAD",
-    "velocidadQue": "Qué tan rápido corre el combate. Cambia todo por igual, también las esperas y el clima.",
+    "velocidadQue": "Qué tan rápido corre el combate. Cambia todo por igual, también las recargas y el clima.",
     "velocidades": {
       "rapida": "RÁPIDA",
       "normal": "{@common.normal}",
@@ -117,7 +117,7 @@
   },
   "trainingScreen": {
     "titulo": "{@names.entrenamiento}",
-    "subtitulo": "SIN PREMIOS · TODOS A {@common.nivel}, EL DE TU {@names.pokemon|mayus} MÁS ALTO",
+    "subtitulo": "SIN PREMIOS · EL EQUIPO RIVAL LO ARMAS CON LOS {@names.pokemon|mayus} QUE CAPTURASTE · SU NIVEL ES EL DE TU {@names.pokemon|mayus} CON MÁS NIVEL: {@common.nivel}",
     "equipoRival": "{@trainingScreen.equipo} {@common.rival}",
     "nivel": "{@common.nivel}",
     "arena": "ARENA",
@@ -147,7 +147,13 @@
     "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Individual: manejas a todo tu equipo. Doble: los primeros los manejas tú y el resto va con {@trainers.misty}, una aliada de la {@common.cpu}. Con un solo {@names.pokemon} no hay aliado.",
     "si": "{@common.si}",
-    "no": "{@common.no}"
+    "no": "{@common.no}",
+    "jugador1": "{@names.jugador1}",
+    "jugador2": "{@names.jugador2}",
+    "cpu": "{@common.cpu}",
+    "pestanaConfig": "CONFIGURACIÓN",
+    "pestanaMulti": "{@names.multijugador}",
+    "faltaDoble": "En doble, cada lado necesita al menos 2 {@names.pokemon}."
   },
   "common": {
     "si": "SÍ",
@@ -488,7 +494,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "SIN PREMIOS · RED LOCAL O MISMA PC",
+    "subtitulo": "RED LOCAL",
     "entrenador": "TU ENTRENADOR",
     "entrenadorAnterior": "Entrenador anterior",
     "entrenadorSiguiente": "Entrenador siguiente",
@@ -525,7 +531,7 @@
     "equipoAnterior": "Equipo anterior",
     "equipoSiguiente": "Equipo siguiente",
     "equipoFijo": "Tu equipo está fijo hasta terminar el encuentro (gimnasio o evento en curso): no se puede editar ahora.",
-    "equipoEnSala": "En la sala el equipo queda fijo: sal de la sala para editarlo.",
+    "equipoEnSala": "Estás listo: toca {@onlineScreen.quitarListo} para cambiar el equipo.",
     "chat": "CHAT",
     "chatPista": "Escribe un mensaje…",
     "chatEnviar": "ENVIAR",
@@ -540,6 +546,7 @@
     "entrenador2": "ENTRENADOR 2 · P2 / CPU",
     "pocos": "NECESITA 2 {@names.pokemon|mayus} O MÁS",
     "baneados": "{0} {@names.pokemon|mayus}",
+    "yMas": "{@guide.cartel.mas}",
     "ninguno": "NINGUNO",
     "si": "{@common.si}",
     "no": "{@common.no}",
@@ -562,8 +569,6 @@
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "reducirQue": "Reduce el daño de cada golpe, de los dos jugadores. Los {@names.movimiento|plural} de daño fijo no se ven afectados.",
-    "tituloReglas": "REGLAS DE LA SALA",
-    "tituloMecanicas": "MECÁNICAS PERMITIDAS",
     "permitida": "PERMITIDA",
     "prohibida": "PROHIBIDA",
     "mega": "MEGAEVOLUCIÓN",
@@ -578,7 +583,6 @@
     "objetosQue": "Prohíbe todos los objetos del juego en esta sala.",
     "ev": "PUNTOS DE ESFUERZO",
     "evQue": "Prohíbe los Puntos de Esfuerzo en esta sala.",
-    "tituloBanlist": "{@names.pokemon|mayus} VETADOS",
     "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RESULTADOS · TOCA PARA VETAR / PERMITIR",
@@ -605,7 +609,7 @@
     "empezar": "EMPEZAR",
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NO ESTOY LISTO",
-    "pasaleIp": "Pásale esto al otro jugador (clic para copiar): ",
+    "pasaleIp": "Pásale tu IP y puerto al otro jugador (clic para copiar): ",
     "copiado": "¡COPIADO!",
     "conectadoA": "Conectado a ",
     "errorSinRele": "No se pudo abrir la sala. (En el navegador hay que abrir el juego con serve.bat y sin --no-network. En el juego de escritorio no hace falta.)",
@@ -653,6 +657,7 @@
     "repNo": "{@common.no}",
     "reproducir": "REPRODUCIR",
     "eliminar": "ELIMINAR",
+    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORTAR",
     "sinRepeticiones": "Todavía no hay repeticiones guardadas.",
     "repOtraVersion": "Es de otra versión del juego: puede fallar. Toca {@onlineScreen.reproducir} otra vez para verla.",
@@ -670,7 +675,8 @@
       "azar": "{@match.selectorDeArena.alAzar}",
       "oak": "PROF. OAK",
       "ltsurge": "TTE. SURGE"
-    }
+    },
+    "configurar": "{@trainingScreen.configurar}"
   },
   "passives": {
     "adaptability": {
@@ -3824,7 +3830,7 @@
     "ftue": {
       "moverse": {
         "titulo": "MOVERTE",
-        "texto": "Camina con {0}, salta con {1} y esquiva con {2}: una esquiva cada {3} s, guárdala para cuando más la necesites."
+        "texto": "Camina con {0}, salta con {1} y esquiva con {2}: una esquiva cada pocos segundos, guárdala para cuando más la necesites."
       },
       "atacar": {
         "titulo": "{@trainingScreen.ias.atacar}",
@@ -3856,7 +3862,7 @@
       "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
-        "moverse": "Apoya el pulgar izquierdo y arrástralo para caminar. {@match.tactil.salto} salta y {@match.esquiva.nombre} esquiva: una esquiva cada {0} s, guárdala para cuando más la necesites.",
+        "moverse": "Apoya el pulgar izquierdo y arrástralo para caminar. {@match.tactil.salto} salta y {@match.esquiva.nombre} esquiva: una esquiva cada pocos segundos, guárdala para cuando más la necesites.",
         "atacar": "Mantén el dedo en un {@names.movimiento}, arrástralo para apuntar y suéltalo para lanzar. Una pulsación corta lo lanza hacia donde miras.",
         "cambiar": "Toca un retrato de arriba a la derecha para sacarlo, o arrástralo a la arena para elegir dónde cae."
       }
@@ -4097,7 +4103,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Muévete",
       "moverCon": "Muévete (también con {0})",
-      "esquivar": "Esquivar: una cada {0} s. Guárdala para cuando más la necesites",
+      "esquivar": "Esquivar: una cada pocos segundos. Guárdala para cuando más la necesites",
       "saltar": "Saltar: pasas por encima de lo que va por el suelo (gasta energía)"
     },
     "atacar": {
@@ -5070,7 +5076,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Todo volvió a los valores por defecto.",
     "guia": {
-      "moverse": "Camina con {0}. {1} salta y {2} esquiva: una esquiva cada {3} s, guárdala para cuando más la necesites.",
+      "moverse": "Camina con {0}. {1} salta y {2} esquiva: una esquiva cada pocos segundos, guárdala para cuando más la necesites.",
       "atacar": "Mantén el botón de un {@names.movimiento}, apunta con {0} y suéltalo para lanzar. Sin apuntar, sale hacia donde miras.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
@@ -5308,7 +5314,8 @@
     "faltas": {
       "sinObjetos": "Para este desafío ningún {@names.pokemon} de tu equipo puede llevar objetos.",
       "sinEvolucionar": "Para este desafío todo tu equipo tiene que poder evolucionar todavía.",
-      "monotipo": "Para este desafío todo tu equipo tiene que compartir un tipo."
+      "monotipo": "Para este desafío todo tu equipo tiene que compartir un tipo.",
+      "torneoDobles": "Para este desafío necesitas al menos 2 {@names.pokemon} en tu equipo."
     },
     "comoSeAbre": {
       "articuno": "Vence a {@trainers.blaine}",
@@ -6249,7 +6256,7 @@
       "cuando": "Es una embestida larga que solo avanza en línea recta. Utilízala cuando el rival acaba de gastar su esquiva."
     },
     "last-resort": {
-      "que": "Te lanzas en una embestida de tipo {@types.normal} con 130 de alcance. Solo puedes usarla si el resto de tus {@names.movimiento|plural} están en espera, o si es el único.",
+      "que": "Te lanzas en una embestida de tipo {@types.normal} con 130 de alcance. Solo puedes usarla si el resto de tus {@names.movimiento|plural} se están recargando, o si es el único.",
       "cuando": "Utilízalo cuando no te queda otro {@names.movimiento}: es tu remate."
     },
     "flare-blitz": {
@@ -7193,7 +7200,7 @@
       "cuando": "Lánzalo de cerca: obliga al rival a gastar la esquiva o a cambiar."
     },
     "protect": {
-      "que": "Durante 0,5 s bloqueas todos los golpes. Si bloqueas un golpe, recuperas 1 s de espera. Los agarres atraviesan el bloqueo.",
+      "que": "Durante 0,5 s bloqueas todos los golpes. Si bloqueas un golpe, recuperas 1 s de recarga. Los agarres atraviesan el bloqueo.",
       "cuando": "Hay que acertar el momento: utilízalo contra el golpe grande que ves venir, no de forma preventiva."
     },
     "counter": {
@@ -7293,7 +7300,7 @@
       "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.psychic} o quieres proteger tus cargas."
     },
     "trick-room": {
-      "que": "Creas un {@moves.trick-room} durante 30 s. Invierte la velocidad de movimiento: los lentos corren como rápidos y al revés.",
+      "que": "Creas un {@moves.trick-room} durante 30 s. Invierte la velocidad de movimiento y la recarga de la esquiva: los lentos son tratados como rápidos y al revés.",
       "cuando": "Utilízalo si tu equipo es lento o quieres frenar a los rápidos."
     },
     "wonder-room": {

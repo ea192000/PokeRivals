@@ -5418,7 +5418,8 @@ button {
   color: var(--gris)
 }
 
-.equipo-unico .marca {
+.equipo-unico .marca,
+.online-pantalla .marca {
   font-family: var(--dato);
   background: var(--cian);
   --acento: var(--cian);
@@ -6095,11 +6096,13 @@ button {
   top: 62px
 }
 
-.equipo-unico .caja {
+.equipo-unico .caja,
+.online-pantalla .caja {
   position: relative
 }
 
-.equipo-unico .caja>.marca {
+.equipo-unico .caja>.marca,
+.online-pantalla .caja>.marca {
   z-index: 9;
   position: absolute;
   top: -7px;

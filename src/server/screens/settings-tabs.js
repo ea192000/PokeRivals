@@ -8,6 +8,8 @@
 //   outside the tabs.
 // - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena.js, prMarca); it is stored
 //   in pr.marcaMouse ("0" = off).
+// - window.__PR_AJUSTES_PESTANAS: the tab bar and the MULTIPLAYER rows, also used by TRAINING's SET UP
+//   (training-screen.js), so both places change the same options.
 (function () {
   "use strict";
 
@@ -16,7 +18,8 @@
 
   var textos = window.PR_IDIOMA.dicc("settingsTabs");
 
-  var ultima = 0;
+  // The last tab chosen in SETTINGS (the next time it opens there)
+  var memoriaAjustes = { i: 0 };
 
   function el(tag, clase, attrs) {
     var n = document.createElement(tag);
@@ -105,13 +108,16 @@
       R.velocidad, R.ponerVelocidad);
   }
 
-  function panelMultijugador(ui) {
+  // avisar (optional): called after any change, for the screen that shows them to repaint
+  function panelMultijugador(ui, avisar) {
     var M = window.__PR_MULTIJUGADOR;
     if (!M) return [];
     var t = textos();
     var dependientes = [];
+    var cambio = function () { if (typeof avisar === "function") avisar(); };
     var alCambiarActivo = function () {
       dependientes.forEach(function (f) { if (f && f._prRepintar) f._prRepintar(); });
+      cambio();
     };
     var activo = filaOpciones(ui, t.multiActivo, t.multiActivoQue, ["si", "no"],
       { si: t.si, no: t.no },
@@ -122,12 +128,12 @@
       ["teclado", "mando"], t.multiControlesOps,
       function () { return M.controlesP2(); },
       function (id) { M.ponerControlesP2(id); },
-      { apagado: function () { return !M.activo(); } });
+      { apagado: function () { return !M.activo(); }, alCambiar: cambio });
     var bando = filaOpciones(ui, t.multiBando, t.multiBandoQue,
       ["rival", "aliado"], t.multiBandoOps,
       function () { return M.bandoP2(); },
       function (id) { M.ponerBandoP2(id); },
-      { apagado: function () { return !M.activo(); } });
+      { apagado: function () { return !M.activo(); }, alCambiar: cambio });
     dependientes.push(controles, bando);
     return [activo, controles, bando];
   }
@@ -175,18 +181,24 @@
     ].map(function (g) { return g.filter(Boolean); });
 
     cuerpo.dataset.prPestanas = "1";
-    var t = textos();
+    if (salir) salirAlPie(ui, velo, salir);
+    ponerPestanas(ui, velo, cuerpo, textos().pestanas, grupos, memoriaAjustes);
+  }
+
+  // Splits a modal's body into tabs: nombres (one per group), grupos (the rows of each). Q / E (gamepad L / R) and the
+  // arrows on the bar change tab. memoria.i: the tab to open with, updated on choosing
+  function ponerPestanas(ui, velo, cuerpo, nombres, grupos, memoria) {
     var barra = el("div", "pestanas pestanas-ajustes", { role: "tablist", "data-hombros": "1" });
     var paneles = grupos.map(function (g) {
       var d = el("div", "panel-ajustes", { role: "tabpanel" });
       g.forEach(function (f) { d.appendChild(f); });
       return d;
     });
-    var botones = t.pestanas.map(function (nombre, i) {
+    var botones = nombres.map(function (nombre, i) {
       var b = el("button", "pest", { type: "button", role: "tab", "data-forma": "/ /" });
       b.textContent = nombre;
       // Q / E (gamepad L / R) hint on the first and last tab
-      var tecla = i === 0 ? "Q" : i === t.pestanas.length - 1 ? "E" : null;
+      var tecla = i === 0 ? "Q" : i === nombres.length - 1 ? "E" : null;
       if (tecla) {
         var kb = el("span", "kbd", { "data-forma": "/8 /8", "data-accion-mando": "hombro" });
         var tx = el("span", "rotulo-tecla"); tx.textContent = tecla;
@@ -199,7 +211,7 @@
         if (!paso) return;
         e.preventDefault();
         elegir((i + paso + botones.length) % botones.length);
-        botones[ultima].focus({ preventScroll: true });
+        botones[memoria.i].focus({ preventScroll: true });
       });
       barra.appendChild(b);
       return b;
@@ -209,9 +221,9 @@
       var k = e.key.toLowerCase();
       if ((k !== "q" && k !== "e") || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLInputElement && e.target.type !== "range")) return;
       if (document.querySelectorAll(".velo-cuadro").length > 1) return;
-      var j = Math.max(0, Math.min(botones.length - 1, ultima + (k === "q" ? -1 : 1)));
+      var j = Math.max(0, Math.min(botones.length - 1, memoria.i + (k === "q" ? -1 : 1)));
       e.preventDefault();
-      if (j === ultima) return;
+      if (j === memoria.i) return;
       var a = document.activeElement;
       elegir(j);
       // The focus follows if it was on a tab or stayed in the hidden panel
@@ -220,18 +232,21 @@
     var cajon = el("div", "paneles-ajustes");
     paneles.forEach(function (d) { cajon.appendChild(d); });
     cuerpo.replaceChildren(barra, cajon);
-    if (salir) salirAlPie(ui, velo, salir);
 
-    // The height of the longest, so the box does not jump when changing tabs
+    // The height of the longest, so the box does not jump when changing tabs. Exact height rounded up (offsetHeight
+    // rounds a 167.4 down, and the centered box then moves 1 px on changing tab); the rect is divided by the screen's
+    // scale
     var alto = 0;
     paneles.forEach(function (d) {
       paneles.forEach(function (o) { o.hidden = o !== d; });
-      alto = Math.max(alto, d.offsetHeight);
+      var r = d.getBoundingClientRect();
+      var escala = d.offsetWidth ? r.width / d.offsetWidth : 1;
+      alto = Math.max(alto, Math.ceil(r.height / (escala || 1)));
     });
     if (alto) cajon.style.minHeight = alto + "px";
 
     function elegir(i) {
-      ultima = i;
+      memoria.i = i;
       paneles.forEach(function (d, k) { d.hidden = k !== i; });
       botones.forEach(function (b, k) {
         b.classList.toggle("activa", k === i);
@@ -239,8 +254,15 @@
       });
       ui.formar(velo);
     }
-    elegir(Math.min(ultima, paneles.length - 1));
+    elegir(Math.min(memoria.i, paneles.length - 1));
   }
+
+  window.__PR_AJUSTES_PESTANAS = {
+    pestanas: function (velo, cuerpo, nombres, grupos, memoria) {
+      ponerPestanas(window.__PR_UI, velo, cuerpo, nombres, grupos, memoria);
+    },
+    multijugador: function (avisar) { return panelMultijugador(window.__PR_UI, avisar); },
+  };
 
   new MutationObserver(function (cambios) {
     cambios.forEach(function (c) {

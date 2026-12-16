@@ -136,6 +136,60 @@
     var n = actor.nivel > 0 ? actor.nivel : 50;
     actor.maxHp = Math.floor((2 * base + 31 + ev.ps) * n / 100) + n + 10;
     actor.hp = actor.maxHp;
+    // Before any boss reinforcement: only the species, the level and the HP EV count (Transform and Mega keep the HP)
+    actor.__costoSalto = costoSalto(actor.maxHp, n);
+    // With the form it enters the fight with: Mega Evolution or Transform do not change it afterwards
+    var vel = actor.stats && actor.stats.velocidad > 0 ? actor.stats.velocidad : 1;
+    actor.__esquivaTotal = esquivaSegundos(statReal("velocidad", vel, n, ev.velocidad, nat), n);
+  }
+
+  // ---- Jump cost: the more max HP, the more of the energy bar a jump takes ----
+  // Rule of three between the extremes of the game at the fighter's level: the species with the least base HP and no
+  // EV spends SALTO.piso, the one with the most base HP and every HP EV (TOPE_STAT) spends the whole bar. The extremes
+  // come from the species data (crearActor in index.js passes it), so a new species moves them by itself.
+  // Gigantamax forms do not count (Dynamax cannot jump), nor MissingNo. The bar does not refill in the air (curves.js).
+  var SALTO = { piso: 0.05 };
+  var psExtremos = null, velExtremos = null, especiesVistas = null;
+  function conocerEspecies(pokemon) {
+    if (!pokemon || pokemon === especiesVistas) return;
+    var ps = { min: Infinity, max: 0 }, vel = { min: Infinity, max: 0 };
+    function medir(r, v) { if (v > 0) { r.min = Math.min(r.min, v); r.max = Math.max(r.max, v); } }
+    Object.keys(pokemon).forEach(function (k) {
+      var st = pokemon[k] && pokemon[k].stats;
+      if (!st || k === "missingno" || /-gmax$/.test(k)) return;
+      medir(ps, st.ps);
+      medir(vel, st.velocidad);
+    });
+    if (ps.max > 0 && vel.max > 0) { psExtremos = ps; velExtremos = vel; especiesVistas = pokemon; }
+  }
+  // Share of the bar a jump takes with that max HP at that level (null until the species data is known)
+  function costoSalto(maxHp, nivel) {
+    if (!psExtremos) return null;
+    var bajo = statReal("ps", psExtremos.min, nivel, 0), alto = statReal("ps", psExtremos.max, nivel, TOPE_STAT);
+    var t = alto > bajo ? (maxHp - bajo) / (alto - bajo) : 1;
+    return Math.max(SALTO.piso, Math.min(1, t));
+  }
+
+  // ---- Dodge recharge: the faster the Pokémon, the sooner its dodge comes back ----
+  // One straight line between the extremes of the game at the fighter's level, without nature: the species with the
+  // least base Speed and no EV waits ESQUIVA.lento seconds, the one with the most base Speed and every Speed EV
+  // (TOPE_STAT) waits ESQUIVA.rapido. The fighter's own Speed does count its nature, so it can land a bit outside.
+  // Speed changes in battle (stages, abilities, items, paralysis) do not count; what recharges the dodge itself
+  // (Sand Veil, Snow Cloak, Tangled Feet, Double Team, Z effect, Choice Scarf's extra dodge) works on top of it.
+  var ESQUIVA = { lento: 12, rapido: 4 };
+  // Seconds of recharge with that Speed at that level (null until the species data is known)
+  function esquivaSegundos(velocidad, nivel) {
+    if (!velExtremos) return null;
+    var bajo = statReal("velocidad", velExtremos.min, nivel, 0), alto = statReal("velocidad", velExtremos.max, nivel, TOPE_STAT);
+    var t = alto > bajo ? (velocidad - bajo) / (alto - bajo) : 0;
+    return ESQUIVA.lento - (ESQUIVA.lento - ESQUIVA.rapido) * t;
+  }
+  // Trick Room turns the line around while it lasts: each fighter recharges as if it were at the mirrored point
+  // (the slowest as the fastest and back). The recharge just runs at another pace, so the bar keeps its total.
+  function ritmoEsquiva(actor) {
+    var C = window.__PR_CLIMA, total = actor && actor.__esquivaTotal;
+    if (!(total > 0) || !(C && C.hay && C.hay("raro"))) return 1;
+    return total / Math.max(0.5, ESQUIVA.lento + ESQUIVA.rapido - total);
   }
 
   // Real stat of a team member out of battle (team editor): the same formulas as the fight
@@ -226,7 +280,7 @@
     valida: valida, vacio: vacio, total: total, evValido: evValido, copiaEv: copiaEv, azar: azar,
     evAzar: evAzar, evMaximo: evMaximo, fijo: fijo, multiplicadores: multiplicadores,
     puntaje: puntaje, participo: participo, statGanada: statGanada,
-    aplicarACombatiente: aplicarACombatiente,
+    aplicarACombatiente: aplicarACombatiente, conocerEspecies: conocerEspecies, costoSalto: costoSalto, ritmoEsquiva: ritmoEsquiva,
     nombre: function (id) { return valida(id) ? (window.PR_IDIOMA.seccion("natures") || {})[id] || "" : ""; },
   };
 })();

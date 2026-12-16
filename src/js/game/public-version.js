@@ -40,6 +40,8 @@ var r, i = () => r ??= {
   "trainers/camper.png": `0d56a1c1`,
   "trainers/channeler.json": `312004c4`,
   "trainers/channeler.png": `a3060549`,
+  "trainers/desconocido.json": `c43d4b92`,
+  "trainers/desconocido.png": `b8a16ee6`,
   "trainers/engineer.json": `6c5046bc`,
   "trainers/engineer.png": `a113aadc`,
   "trainers/erika.json": `604ba0ef`,
