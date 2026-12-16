@@ -4521,14 +4521,17 @@ var ls = class {
       // Then it picks, among several random points of its own zone, the one farthest from the rivals, so nobody
       // can wait at the landing spot with a ranged attack. The "near" radius and the number of tries grow with
       // its level. The same clamp the human aim uses (Wn) keeps it inside the zone and out of obstacles.
-      let rivales = this.arena.filter(a => a.isAlive && (this.ladoDeActor.get(a) ?? t.def.ladoId) !== t.def.ladoId).map(a => a.pos),
+      // At the top level (alejaSalida 1) it never falls back to the usual point, even with the rivals far away:
+      // it always throws to the random point farthest from them, so the landing spot cannot be predicted.
+      let siempre = lejos >= 1,
+        rivales = this.arena.filter(a => a.isAlive && (this.ladoDeActor.get(a) ?? t.def.ladoId) !== t.def.ladoId).map(a => a.pos),
         cerca = 80 + 120 * lejos,
         lejosDe = p => rivales.length ? Math.min(...rivales.map(r => Math.hypot(r.x - p.x, r.z - p.z))) : 1 / 0;
-      if (lejosDe(base) >= cerca) return base;
+      if (!siempre && lejosDe(base) >= cerca) return base;
       let medio = this.mapa.halfWidth / 3,
         intentos = 2 + Math.round(lejos * 6),
         mejor = base,
-        dist = lejosDe(base);
+        dist = siempre ? -1 : lejosDe(base);
       for (let i = 0; i < intentos; i++) {
         let p = Wn({
             x: base.x + (this.azar.siguiente() * 2 - 1) * medio,

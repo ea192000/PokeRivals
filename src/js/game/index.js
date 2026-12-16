@@ -5267,28 +5267,32 @@ function prConsejosHub(e) {
     s = [],
     c = [],
     l = [],
-    u = [];
+    u = [],
+    h = [],
+    m = [],
+    v = [];
   for (let r of e.titulares) {
     let d = r.nombre.toUpperCase();
-    at(r.nivel) > r.movimientos && s.push({
-      texto: t.huecoLibre(d),
-      accion: !0
-    });
-    if (r.nuevos > 0) {
-      let e = r.nuevos;
-      s.push({
-        texto: t.movimientosNuevos(d, e),
-        accion: !0
-      })
-    }
-    r.evoluciona && s.push({
-      texto: `${d} ${t.puedeEvolucionar}`,
-      accion: !0
-    });
+    at(r.nivel) > r.movimientos && h.push(d);
+    r.nuevos > 0 && m.push([d, r.nuevos]);
+    r.evoluciona && v.push(d);
     !r.conBaya && a && c.push(d);
     !r.conEquipable && o && l.push(d);
     !i && e.caramelos > 0 && r.nivel < e.tope && u.push(d)
   }
+  // Free move slots, new moves and evolutions go in one line each however many: "DRAGONITE AND 2 MORE…"
+  h.length && s.push({
+    texto: h.length === 1 ? t.huecoLibre(h[0]) : t.huecoLibreVarios(h[0], h.length - 1),
+    accion: !0
+  });
+  m.length && s.push({
+    texto: m.length === 1 ? t.movimientosNuevos(m[0][1], m[0][0]) : t.movimientosNuevosVarios(m[0][0], m.length - 1),
+    accion: !0
+  });
+  v.length && s.push({
+    texto: v.length === 1 ? `${v[0]} ${t.puedeEvolucionar}` : t.puedeEvolucionarVarios(v[0], v.length - 1),
+    accion: !0
+  });
   return a && c.length && s.push({
     texto: t.equipar(prNombreObjeto(a).toUpperCase(), prNombres(c)),
     accion: !0
@@ -10972,7 +10976,7 @@ function fv(e, t) {
 function pv(e) {
   let t = e.consejo;
   return k(`p`, {
-    class: `consejo-guia${t.accion?``:` quieto`}`
+    class: `consejo-guia${t.mal?` mal`:t.accion?``:` quieto`}`
   }, t.accion ? A(`flecha`, 1) : null, t.texto, t.detalle ? k(`span`, {
     class: `gris`
   }, ` · ${t.detalle}`) : null)
@@ -11062,6 +11066,8 @@ function gv(e, t, n, r) {
       clase: `pelear-heroe`
     });
   o.dataset.foco = `pelear`, i.accion || (o.disabled = !0);
+  // A starter above the level cap: the gym / League button stays off (the red line on the left says why)
+  i.accion === `pelear` && !PD && n?.excedidos && (o.disabled = !0, o.querySelector(`.kbd`)?.remove());
   let s = e.tipo === `lista` || e.tipo === `sinCuenta`,
     c = e.tipo === `lista` && e.sigue.enRun,
     l = n?.guia.principal.k === `ruta`,
@@ -12046,7 +12052,7 @@ var Ay = class {
       })
     }
     get listo() {
-      return !this.d.evento && this.d.resultado !== `noSeAbrio` && this.d.guia?.guia.ruta.estado === `listo`
+      return !this.d.evento && this.d.resultado !== `noSeAbrio` && this.d.guia?.guia.ruta.estado === `listo` && !this.d.guia?.excedidos
     }
     teclado(e) {
       if (!(e.ctrlKey || e.altKey || e.metaKey) && !ht(this.cafecito, e)) {
@@ -12607,9 +12613,29 @@ var lb = (e, t) => {
   return n && `n` in n ? n.n : 0
 };
 
+// Gym and League fights: a starter above the level cap of your badges (e.g. a legendary caught at 50 before a gym
+// capped at 40) cannot fight. The Champion is free, and a run already started keeps its team.
+function prExcedidos(e) {
+  if (e.enRun || By(ot(e.progreso.medallas)).campeon) return [];
+  let t = $e(e.progreso.medallas),
+    n = e.titulares.filter(n => n && n.nivel > t).map(n => e.nombre(n.key).toUpperCase());
+  // One line however many there are: "DRAGONITE AND 5 MORE CAN'T FIGHT…"
+  return n.length === 0 ? [] : [n.length === 1 ? L().guia.superaTope(t, n[0]) : L().guia.superaTopeVarios(t, n[0], n.length - 1)]
+}
+// Hub hints: at most this many lines; past that, the last one says "AND N MORE" (the list does not fit)
+var prMaxConsejos = 9;
+
+function prRecortarConsejos(e) {
+  return e.length <= prMaxConsejos ? e : [...e.slice(0, prMaxConsejos - 1), {
+    texto: L().cartel.mas(e.length - prMaxConsejos + 1),
+    accion: !0
+  }]
+}
+
 function ub(e) {
   let t = ab(e),
     n = Ju(t),
+    PX = prExcedidos(e),
     r = e.progreso,
     i = ed({
       medallas: r.medallas,
@@ -12623,7 +12649,12 @@ function ub(e) {
   return {
     guia: n,
     consejo: Xu(n, t.jefe.nombre),
-    consejos: prConsejosHub(t),
+    consejos: prRecortarConsejos([...PX.map(e => ({
+      texto: e,
+      accion: !0,
+      mal: !0
+    })), ...prConsejosHub(t)]),
+    excedidos: PX.length,
     jefe: t.jefe.nombre.toUpperCase(),
     tira: cb(n, t, e.titulares.length),
     tiradas: lb(n.marcas, `tiradas`),
@@ -12890,6 +12921,8 @@ var vb = 4e3,
     async encuentro(e, t = 0) {
       let n = this.d.historia.estado;
       if (!n?.progreso) return;
+      // A starter above the level cap cannot start a gym / League fight (the buttons are already off)
+      if (t === 0 && !n.run && this.d.guia()?.excedidos) return;
       let PEc = t === 0 && !n.run ? window.__PR_EVENTOS?.pendiente() : null;
       if (PEc) {
         let x = K().gimnasioCerrado,
@@ -14052,6 +14085,7 @@ var vx = {
         clase: r ? `` : `armar`
       }), `primario`);
       !t.enRun && window.__PR_DEFENSA?.activa() && (a.disabled = !0);
+      !t.enRun && r && this.o.guia?.()?.excedidos && (a.disabled = !0);
       let o = r && i?.guia.principal.k === `ruta`,
         s = px(D([we(`boletos`), q().ruta.combateDeRuta], () => this.o.ruta(n), {
           tecla: `R`,
@@ -16564,7 +16598,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.4.2`,
+var FC = `V1.4.3`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r

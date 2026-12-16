@@ -1801,7 +1801,8 @@ button {
   color: var(--cian)
 }
 
-.aviso-amigos.error {
+.aviso-amigos.error,
+.consejo-guia.mal {
   color: var(--magenta)
 }
 

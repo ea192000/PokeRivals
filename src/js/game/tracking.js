@@ -1090,8 +1090,10 @@ var A = {
       }));
       this.trazo.clear();
       let r = new Set;
-      for (let i of n) {
-        if (!i.isAlive || !i.container.visible) continue;
+      // A Substitute doll is not in the actor list: it gets its float ring too (without it, it gave the trick away).
+      // A body nobody sees (alpha 0, e.g. the real one behind a Substitute for the rival) gets no ring or wake.
+      for (let i of [...n, ...n.map(a => a.__senuelo).filter(a => a && !a.isRetired)]) {
+        if (!i.isAlive || !i.container.visible || i.container.alpha <= 0) continue;
         r.add(i);
         // Dynamax / Gigamax swim instead of using the float ring (visual only; speed keeps the base rule)
         let n = de(this.mapa, i),
@@ -1221,6 +1223,7 @@ var A = {
         s = r.y - e.lineaDeFlotacion * i,
         c = Math.max(1, Math.round(i * 1.5)),
         l = Math.floor(this.reloj * Vr.titila);
+      t.atras.alpha = t.adelante.alpha = e.container.alpha;
       t.atras.zIndex = e.container.zIndex - 4e-4, t.adelante.zIndex = e.container.zIndex + 4e-4, t.atras.clear(), t.adelante.clear();
       for (let e = 0; e < Vr.puntos; e++) {
         let n = e / Vr.puntos * Math.PI * 2,
@@ -1237,6 +1240,7 @@ var A = {
       if (t.flotadorAtras.visible = t.flotadorAdelante.visible = n, !n) return;
       let r = e.feetScreenPoint,
         i = e.depthScale;
+      t.flotadorAtras.alpha = t.flotadorAdelante.alpha = e.container.alpha;
       t.flotadorAtras.zIndex = e.container.zIndex - 4e-4, t.flotadorAdelante.zIndex = e.container.zIndex + 4e-4;
       for (let e of [t.flotadorAtras, t.flotadorAdelante]) e.scale.set(i), e.position.set(r.x, Math.round(r.y - i))
     }

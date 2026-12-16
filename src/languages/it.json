@@ -3673,10 +3673,15 @@
       "venceA": "BATTI {0}",
       "venceALosLideres": "BATTI I CAPOPALESTRA",
       "convierteteEnMaestro": "DIVENTA {@names.campeon|mayus}",
-      "movimientosNuevos": "NUOVE {@names.movimiento|plural|mayus}",
+      "movimientosNuevos": {
+        "one": "{1} HA UNA NUOVA {@names.movimiento|mayus}",
+        "other": "{1} HA {0} NUOVE {@names.movimiento|plural|mayus}"
+      },
+      "movimientosNuevosVarios": "{0} E ALTRI {1} {@names.pokemon|mayus} HANNO NUOVE {@names.movimiento|plural|mayus}",
       "o": " O ",
       "tusPokemon": "I TUOI {@names.pokemon|mayus}",
       "huecoLibre": "{0} HA UNO SLOT {@names.movimiento|mayus} LIBERO",
+      "huecoLibreVarios": "{0} E ALTRI {1} {@names.pokemon|mayus} HANNO UNO SLOT {@names.movimiento|mayus} LIBERO",
       "equipar": "DAI {0} A {1}",
       "subir": "FAI CRESCERE {0} CON ▲",
       "market": {
@@ -3689,6 +3694,8 @@
       "rutaSinPago": "OGGI IL PERCORSO NON PAGA PIÙ",
       "rutaSinPagoDetalle": "TORNA DOMANI",
       "listoPara": "PRONTO PER {0}",
+      "superaTope": "{1} NON PUÒ LOTTARE: SUPERA IL {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} E ALTRI {2} {@names.pokemon|mayus} NON POSSONO LOTTARE: SUPERANO IL {@gym.lecturas.tope}",
       "equiparBaya": "DAI {@names.baya|mayus}",
       "equiparHierba": "DAI ERBA",
       "equiparSemilla": "DAI SEME",
@@ -3696,7 +3703,8 @@
       "equiparCorto": "EQUIPAGGIA",
       "huecoLibreMarca": "SLOT LIBERO",
       "movimientoNuevo": "NUOVA {@names.movimiento|mayus}",
-      "puedeEvolucionar": "SI EVOLVE"
+      "puedeEvolucionar": "PUÒ EVOLVERSI",
+      "puedeEvolucionarVarios": "{0} E ALTRI {1} {@names.pokemon|mayus} POSSONO EVOLVERSI"
     },
     "cartel": {
       "cabeza": "NUOVE {@names.movimiento|plural|mayus} · {0} · {1}",
@@ -5105,7 +5113,7 @@
       },
       "torneoDobles": {
         "nombre": "Torneo doppio",
-        "regla": "8 lotte 2 contro 2 con {@trainers.azul} al tuo fianco, contro un Capopalestra e un Allenatore a caso. I primi 3 li controlli tu, il resto {@trainers.azul}. Ti curi al 100% tra una lotta e l'altra."
+        "regla": "8 lotte 2 contro 2 con {@trainers.azul}: i primi 3 li controlli tu, il resto {@trainers.azul}. Ti curi al 100% tra una lotta e l'altra."
       },
       "torneoIndividual": {
         "nombre": "Torneo singolo",

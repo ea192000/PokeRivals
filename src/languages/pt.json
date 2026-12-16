@@ -3673,10 +3673,15 @@
       "venceA": "VENÇA {0}",
       "venceALosLideres": "DERROTE OS LÍDERES",
       "convierteteEnMaestro": "TORNE-SE {@names.campeon|mayus}",
-      "movimientosNuevos": "{@names.movimiento|plural|mayus} NOVOS",
+      "movimientosNuevos": {
+        "one": "{1} TEM UM {@names.movimiento|mayus} NOVO",
+        "other": "{1} TEM {0} {@names.movimiento|plural|mayus} NOVOS"
+      },
+      "movimientosNuevosVarios": "{0} E MAIS {1} {@names.pokemon|mayus} TÊM {@names.movimiento|plural|mayus} NOVOS",
       "o": " OU ",
       "tusPokemon": "SEUS {@names.pokemon|mayus}",
       "huecoLibre": "{0} TEM UM ESPAÇO DE {@names.movimiento|mayus} LIVRE",
+      "huecoLibreVarios": "{0} E MAIS {1} {@names.pokemon|mayus} TÊM UM ESPAÇO DE {@names.movimiento|mayus} LIVRE",
       "equipar": "DÊ {0} A {1}",
       "subir": "SUBA O NÍVEL DE {0} COM ▲",
       "market": {
@@ -3689,6 +3694,8 @@
       "rutaSinPago": "A ROTA NÃO PAGA MAIS HOJE",
       "rutaSinPagoDetalle": "VOLTE AMANHÃ",
       "listoPara": "PRONTO PARA {0}",
+      "superaTope": "{1} NÃO PODE BATALHAR: ACIMA DO {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} E MAIS {2} {@names.pokemon|mayus} NÃO PODEM BATALHAR: ACIMA DO {@gym.lecturas.tope}",
       "equiparBaya": "DAR {@names.baya|mayus}",
       "equiparHierba": "DAR ERVA",
       "equiparSemilla": "DAR SEMENTE",
@@ -3696,7 +3703,8 @@
       "equiparCorto": "EQUIPAR",
       "huecoLibreMarca": "ESPAÇO LIVRE",
       "movimientoNuevo": "{@names.movimiento|mayus} NOVO",
-      "puedeEvolucionar": "EVOLUI"
+      "puedeEvolucionar": "PODE EVOLUIR",
+      "puedeEvolucionarVarios": "{0} E MAIS {1} {@names.pokemon|mayus} PODEM EVOLUIR"
     },
     "cartel": {
       "cabeza": "{@names.movimiento|plural|mayus} NOVOS · {0} · {1}",
@@ -5105,7 +5113,7 @@
       },
       "torneoDobles": {
         "nombre": "Torneio de duplas",
-        "regla": "8 batalhas 2 contra 2 com {@trainers.azul} ao seu lado, contra um líder e um Treinador aleatórios. Você controla seus 3 primeiros e {@trainers.azul}, o resto. Você se cura 100% entre batalhas."
+        "regla": "8 batalhas 2 contra 2 com {@trainers.azul}: você controla seus 3 primeiros e {@trainers.azul}, o resto. Você se cura 100% entre batalhas."
       },
       "torneoIndividual": {
         "nombre": "Torneio individual",

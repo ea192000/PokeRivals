@@ -3872,10 +3872,15 @@
       "venceA": "VENCE A {0}",
       "venceALosLideres": "DERROTA A LOS LÍDERES",
       "convierteteEnMaestro": "CONVIÉRTETE EN {@names.campeon|mayus}",
-      "movimientosNuevos": "{@names.movimiento|plural|mayus} NUEVOS",
+      "movimientosNuevos": {
+        "one": "{1} TIENE UN {@names.movimiento|mayus} NUEVO",
+        "other": "{1} TIENE {0} {@names.movimiento|plural|mayus} NUEVOS"
+      },
+      "movimientosNuevosVarios": "{0} Y {1} {@names.pokemon|mayus} MÁS TIENEN {@names.movimiento|plural|mayus} NUEVOS",
       "o": " O ",
       "tusPokemon": "TUS {@names.pokemon|mayus}",
       "huecoLibre": "{0} TIENE UN HUECO DE {@names.movimiento|mayus} LIBRE",
+      "huecoLibreVarios": "{0} Y {1} {@names.pokemon|mayus} MÁS TIENEN UN HUECO DE {@names.movimiento|mayus} LIBRE",
       "equipar": "EQUIPA {0} A {1}",
       "subir": "SUBE A {0} CON ▲",
       "market": {
@@ -3888,6 +3893,8 @@
       "rutaSinPago": "LA RUTA YA NO PAGA HOY",
       "rutaSinPagoDetalle": "VUELVE MAÑANA",
       "listoPara": "LISTO PARA {0}",
+      "superaTope": "{1} NO PUEDE COMBATIR: SUPERA EL {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} Y {2} {@names.pokemon|mayus} MÁS NO PUEDEN COMBATIR: SUPERAN EL {@gym.lecturas.tope}",
       "equiparBaya": "EQUIPAR {@names.baya|mayus}",
       "equiparHierba": "EQUIPAR HIERBA",
       "equiparSemilla": "EQUIPAR SEMILLA",
@@ -3895,7 +3902,8 @@
       "equiparCorto": "EQUIPAR",
       "huecoLibreMarca": "HUECO LIBRE",
       "movimientoNuevo": "{@names.movimiento|mayus} NUEVO",
-      "puedeEvolucionar": "EVOLUCIONA"
+      "puedeEvolucionar": "PUEDE EVOLUCIONAR",
+      "puedeEvolucionarVarios": "{0} Y {1} {@names.pokemon|mayus} MÁS PUEDEN EVOLUCIONAR"
     },
     "cartel": {
       "cabeza": "{@names.movimiento|plural|mayus} NUEVOS · {0} · {1}",
@@ -4094,7 +4102,7 @@
       "completada": "COMPLETADA",
       "sinPremio": "{@routes.ruta.sinPremio}",
       "titulo": "{@routes.cabeza.marcaVuelta}",
-      "etiqueta": "UNA REGLA POR VEZ · TUS {@names.pokemon|mayus} COMBATEN AL TOPE DE CADA RIVAL · LOS DESAFÍOS SON LA {@names.liga|mayus}"
+      "etiqueta": "UNA REGLA POR VEZ · TUS {@names.pokemon|mayus} COMBATEN AL LÍMITE DE CADA RIVAL · LOS DESAFÍOS SON LA {@names.liga|mayus}"
     }
   },
   "howToPlay": {
@@ -4141,7 +4149,7 @@
       },
       {
         "titulo": "{@hub.sigue.gimnasios}",
-        "texto": "Vence a los líderes para subir el tope de nivel y el tamaño del equipo."
+        "texto": "Vence a los líderes para subir el límite de nivel y el tamaño del equipo."
       },
       {
         "titulo": "{@names.safari}",
@@ -4258,7 +4266,7 @@
       "elegiSigue": "ELIGE EL QUE SIGUE",
       "subiendo": "SUBIENDO…",
       "seguro": "¿SEGURO? NV {0} ·",
-      "alTope": "AL TOPE",
+      "alTope": "AL LÍMITE",
       "sinCaramelos": "SIN {@names.caramelo|plural|mayus}",
       "seAbre": "{@routes.starters.seAbre}",
       "noAprendeMas": "NO APRENDE MÁS",
@@ -5276,8 +5284,8 @@
         "regla": "Los 29 combates seguidos, de {@trainers.brock} a {@trainers.azul}. Perder vuelve a {@trainers.brock}."
       },
       "tope5": {
-        "nombre": "Tope −5",
-        "regla": "Tus {@names.pokemon} combaten {topeMenos} niveles por debajo del tope de cada rival."
+        "nombre": "Límite −5",
+        "regla": "Tus {@names.pokemon} combaten {topeMenos} niveles por debajo del límite de cada rival."
       },
       "sinObjetos": {
         "nombre": "Sin objetos",
@@ -5304,7 +5312,7 @@
       },
       "torneoDobles": {
         "nombre": "Torneo dobles",
-        "regla": "8 combates 2 contra 2 con {@trainers.azul} a tu lado, contra un líder y un entrenador al azar. Tus 3 primeros los manejas tú y el resto, {@trainers.azul}. Te curas al 100% entre combates."
+        "regla": "8 combates 2 contra 2 con {@trainers.azul}: tú manejas tus 3 primeros y {@trainers.azul}, el resto. Te curas al 100% entre combates."
       },
       "torneoIndividual": {
         "nombre": "Torneo individual",
@@ -5377,7 +5385,7 @@
         "other": "Se consigue en el Safari con {0} medallas."
       },
       "vueltaYDesafios": "LA VUELTA COMPLETA Y LOS 6 DESAFÍOS",
-      "tope": "TOPE NV {0}",
+      "tope": "LÍMITE NV {0}",
       "hueco": "{0|ordinal|mayus} {@names.movimiento|mayus}",
       "lugarEquipo": "{0|ordinal|mayus} {@names.pokemon|mayus} EN EL {@trainingScreen.equipo}",
       "abreMenu": {
@@ -5408,7 +5416,7 @@
       "legendario": "LEGENDARIO: {0}",
       "sinPago": {
         "abandono": "Dejaste el combate: no paga.",
-        "tope": "Llegaste al tope de combates que pagan hoy.",
+        "tope": "Llegaste al límite de combates que pagan hoy.",
         "base": "La cuenta no contestó a tiempo: lo cobrado llega en un rato."
       },
       "caramelos": {
@@ -5462,7 +5470,7 @@
     },
     "subida": {
       "sinCaramelos": "{@teamEditor.tarjeta.sinCaramelos}",
-      "todosAlTope": "TODOS AL TOPE NV {0}"
+      "todosAlTope": "TODOS AL LÍMITE NV {0}"
     },
     "delHub": {
       "encuentroEnCurso": "ENCUENTRO EN CURSO · {0} DE {1}",
@@ -5558,7 +5566,7 @@
       "siguiente": "SIGUIENTE · {0}",
       "subirDeNivel": "SUBIR DE NIVEL",
       "seAbrio": "SE ABRIÓ: ",
-      "topeDeNivel": "TOPE DE NIVEL"
+      "topeDeNivel": "LÍMITE DE NIVEL"
     }
   },
   "donate": {
@@ -5762,7 +5770,7 @@
       "precision": "{@stats.precision}",
       "evasion": "{@stats.evasion}"
     },
-    "topeTecnicas": "(tope de {0} líneas técnicas)"
+    "topeTecnicas": "(límite de {0} líneas técnicas)"
   },
   "maxMoves": {
     "tipos": {

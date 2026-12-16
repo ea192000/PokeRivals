@@ -3673,10 +3673,15 @@
       "venceA": "BATS {0}",
       "venceALosLideres": "BATS LES CHAMPIONS",
       "convierteteEnMaestro": "DEVIENS {@names.campeon|mayus}",
-      "movimientosNuevos": "NOUVELLES {@names.movimiento|plural|mayus}",
+      "movimientosNuevos": {
+        "one": "{1} A UNE NOUVELLE {@names.movimiento|mayus}",
+        "other": "{1} A {0} NOUVELLES {@names.movimiento|plural|mayus}"
+      },
+      "movimientosNuevosVarios": "{0} ET {1} AUTRES {@names.pokemon|mayus} ONT DE NOUVELLES {@names.movimiento|plural|mayus}",
       "o": " OU ",
       "tusPokemon": "TES {@names.pokemon|mayus}",
       "huecoLibre": "{0} A UN EMPLACEMENT DE {@names.movimiento|mayus} LIBRE",
+      "huecoLibreVarios": "{0} ET {1} AUTRES {@names.pokemon|mayus} ONT UN EMPLACEMENT DE {@names.movimiento|mayus} LIBRE",
       "equipar": "DONNE {0} À {1}",
       "subir": "MONTE {0} AVEC ▲",
       "market": {
@@ -3689,6 +3694,8 @@
       "rutaSinPago": "LA ROUTE NE PAIE PLUS AUJOURD'HUI",
       "rutaSinPagoDetalle": "REVIENS DEMAIN",
       "listoPara": "PRÊT POUR {0}",
+      "superaTope": "{1} NE PEUT PAS COMBATTRE : AU-DESSUS DU {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} ET {2} AUTRES {@names.pokemon|mayus} NE PEUVENT PAS COMBATTRE : AU-DESSUS DU {@gym.lecturas.tope}",
       "equiparBaya": "ÉQUIPER {@names.baya|mayus}",
       "equiparHierba": "ÉQUIPER HERBE",
       "equiparSemilla": "ÉQUIPER GRAINE",
@@ -3696,7 +3703,8 @@
       "equiparCorto": "ÉQUIPER",
       "huecoLibreMarca": "CASE LIBRE",
       "movimientoNuevo": "NOUVELLE {@names.movimiento|mayus}",
-      "puedeEvolucionar": "ÉVOLUE"
+      "puedeEvolucionar": "PEUT ÉVOLUER",
+      "puedeEvolucionarVarios": "{0} ET {1} AUTRES {@names.pokemon|mayus} PEUVENT ÉVOLUER"
     },
     "cartel": {
       "cabeza": "NOUVELLES {@names.movimiento|plural|mayus} · {0} · {1}",
@@ -5105,7 +5113,7 @@
       },
       "torneoDobles": {
         "nombre": "Tournoi double",
-        "regla": "8 combats en 2 contre 2 avec {@trainers.azul} à tes côtés, contre un Champion d'Arène et un Dresseur au hasard. Tu diriges tes 3 premiers, {@trainers.azul} le reste. Soin à 100% entre les combats."
+        "regla": "8 combats en 2 contre 2 avec {@trainers.azul} : tu diriges tes 3 premiers, {@trainers.azul} le reste. Soin à 100% entre les combats."
       },
       "torneoIndividual": {
         "nombre": "Tournoi simple",

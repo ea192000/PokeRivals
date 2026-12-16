@@ -1,6 +1,6 @@
 // The player's language, loaded before anything else from src/languages: languages.json lists the
-// languages (name and flag) and <code>.json holds the texts. There is no fallback: a key that is
-// missing, or a language without a file, gives null. The test language (soloPrueba) only exists
+// languages (name and flag) and <code>.json holds the texts. A key that is missing gives null; a saved
+// language that is not in the list falls back to the default one (English). The test language (soloPrueba) only exists
 // outside the exe. First start (nothing chosen yet): the system's language (the browser's, or Windows'
 // in the exe); if it has no file, the language marked "predeterminado" in languages.json; with none
 // marked, the system's language anyway (no texts: what is missing shows up).
@@ -55,7 +55,10 @@
   }
 
   var sistema = delSistema();
-  var codigo = guardado() || (codigos.indexOf(sistema) !== -1 ? sistema : predeterminado() || sistema);
+  // A saved language that no longer exists (a removed one, or the test one in the exe) falls back to the
+  // default (English); the system's language is only for the first start
+  var elegido = guardado();
+  var codigo = codigos.indexOf(elegido) !== -1 ? elegido : elegido ? predeterminado() || sistema : codigos.indexOf(sistema) !== -1 ? sistema : predeterminado() || sistema;
   var textos = textosDe(codigo);
   document.documentElement.lang = codigo;
 

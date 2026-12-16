@@ -3673,10 +3673,15 @@
       "venceA": "BESIEGE {0}",
       "venceALosLideres": "BESIEGE DIE ARENALEITER",
       "convierteteEnMaestro": "WERDE {@names.campeon|mayus}",
-      "movimientosNuevos": "NEUE {@names.movimiento|plural|mayus}",
+      "movimientosNuevos": {
+        "one": "{1} HAT EINE NEUE {@names.movimiento|mayus}",
+        "other": "{1} HAT {0} NEUE {@names.movimiento|plural|mayus}"
+      },
+      "movimientosNuevosVarios": "{0} UND {1} WEITERE {@names.pokemon|mayus} HABEN NEUE {@names.movimiento|plural|mayus}",
       "o": " ODER ",
       "tusPokemon": "DEINE {@names.pokemon|mayus}",
       "huecoLibre": "{0} HAT EINEN FREIEN {@names.movimiento|mayus}N-PLATZ",
+      "huecoLibreVarios": "{0} UND {1} WEITERE {@names.pokemon|mayus} HABEN EINEN FREIEN {@names.movimiento|mayus}N-PLATZ",
       "equipar": "GIB {0} AN {1}",
       "subir": "{0} MIT ▲ LEVELN",
       "market": {
@@ -3689,6 +3694,8 @@
       "rutaSinPago": "DIE ROUTE ZAHLT HEUTE NICHTS MEHR",
       "rutaSinPagoDetalle": "KOMM MORGEN WIEDER",
       "listoPara": "BEREIT FÜR {0}",
+      "superaTope": "{1} DARF NICHT KÄMPFEN: ÜBER DEM {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} UND {2} WEITERE {@names.pokemon|mayus} DÜRFEN NICHT KÄMPFEN: ÜBER DEM {@gym.lecturas.tope}",
       "equiparBaya": "{@names.baya|mayus} GEBEN",
       "equiparHierba": "KRAUT GEBEN",
       "equiparSemilla": "SAMEN GEBEN",
@@ -3696,7 +3703,8 @@
       "equiparCorto": "AUSRÜSTEN",
       "huecoLibreMarca": "FREIER PLATZ",
       "movimientoNuevo": "NEUE {@names.movimiento|mayus}",
-      "puedeEvolucionar": "ENTWICKELT SICH"
+      "puedeEvolucionar": "KANN SICH ENTWICKELN",
+      "puedeEvolucionarVarios": "{0} UND {1} WEITERE {@names.pokemon|mayus} KÖNNEN SICH ENTWICKELN"
     },
     "cartel": {
       "cabeza": "NEUE {@names.movimiento|plural|mayus} · {0} · {1}",
@@ -5105,7 +5113,7 @@
       },
       "torneoDobles": {
         "nombre": "Doppelturnier",
-        "regla": "8 Kämpfe 2 gegen 2 mit {@trainers.azul} an deiner Seite, gegen einen zufälligen Arenaleiter und Trainer. Deine ersten 3 steuerst du, den Rest {@trainers.azul}. Zwischen den Kämpfen wirst du zu 100% geheilt."
+        "regla": "8 Kämpfe 2 gegen 2 mit {@trainers.azul}: Du steuerst deine ersten 3, {@trainers.azul} den Rest. 100% Heilung zwischen den Kämpfen."
       },
       "torneoIndividual": {
         "nombre": "Einzelturnier",

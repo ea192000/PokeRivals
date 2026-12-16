@@ -3673,10 +3673,15 @@
       "venceA": "BEAT {0}",
       "venceALosLideres": "BEAT THE LEADERS",
       "convierteteEnMaestro": "BECOME THE {@names.campeon|mayus}",
-      "movimientosNuevos": "NEW {@names.movimiento|plural|mayus}",
+      "movimientosNuevos": {
+        "one": "{1} HAS A NEW {@names.movimiento|mayus}",
+        "other": "{1} HAS {0} NEW {@names.movimiento|plural|mayus}"
+      },
+      "movimientosNuevosVarios": "{0} AND {1} MORE {@names.pokemon|mayus} HAVE NEW {@names.movimiento|plural|mayus}",
       "o": " OR ",
       "tusPokemon": "YOUR {@names.pokemon|mayus}",
       "huecoLibre": "{0} HAS AN EMPTY {@names.movimiento|mayus} SLOT",
+      "huecoLibreVarios": "{0} AND {1} MORE {@names.pokemon|mayus} HAVE AN EMPTY {@names.movimiento|mayus} SLOT",
       "equipar": "GIVE {0} TO {1}",
       "subir": "LEVEL UP {0} WITH ▲",
       "market": {
@@ -3689,6 +3694,8 @@
       "rutaSinPago": "ROUTES NO LONGER PAY TODAY",
       "rutaSinPagoDetalle": "COME BACK TOMORROW",
       "listoPara": "READY FOR {0}",
+      "superaTope": "{1} CAN'T FIGHT: ABOVE THE {@gym.lecturas.tope}",
+      "superaTopeVarios": "{1} AND {2} MORE {@names.pokemon|mayus} CAN'T FIGHT: ABOVE THE {@gym.lecturas.tope}",
       "equiparBaya": "EQUIP {@names.baya|mayus}",
       "equiparHierba": "EQUIP HERB",
       "equiparSemilla": "EQUIP SEED",
@@ -3696,7 +3703,8 @@
       "equiparCorto": "EQUIP",
       "huecoLibreMarca": "EMPTY SLOT",
       "movimientoNuevo": "NEW {@names.movimiento|mayus}",
-      "puedeEvolucionar": "CAN EVOLVE"
+      "puedeEvolucionar": "CAN EVOLVE",
+      "puedeEvolucionarVarios": "{0} AND {1} MORE {@names.pokemon|mayus} CAN EVOLVE"
     },
     "cartel": {
       "cabeza": "NEW {@names.movimiento|plural|mayus} · {0} · {1}",
@@ -5105,7 +5113,7 @@
       },
       "torneoDobles": {
         "nombre": "Doubles tournament",
-        "regla": "8 fights 2 vs 2 with {@trainers.azul} at your side, against a random leader and trainer. You control your first 3 and {@trainers.azul} the rest. You heal to 100% between fights."
+        "regla": "8 fights 2 vs 2 with {@trainers.azul}: you control your first 3 and {@trainers.azul} the rest. You heal to 100% between fights."
       },
       "torneoIndividual": {
         "nombre": "Singles tournament",
