@@ -125,7 +125,7 @@
       // Thousands with the language's separator (languages.json "miles": "1.000", "1,000")
       // Decimal point with the language's sign (languages.json "decimal": "0,5", "0.5")
       else if (m === "decimal") texto = texto.replace(".", (lista[codigo] && lista[codigo].decimal) || ".");
-      else if (m === "miles") texto = texto.replace(/\B(?=(\d{3})+(?!\d))/g, (lista[codigo] && lista[codigo].miles) || "");
+      else if (m === "miles") texto = window.PR_IDIOMA.miles(texto);
     });
     return texto;
   }
@@ -259,6 +259,10 @@
     // A number with the language's decimal sign (languages.json "decimal"), the same as the |decimal modifier
     decimal: function (n) {
       return String(n).replace(".", (lista[codigo] && lista[codigo].decimal) || ".");
+    },
+    // A whole number with the language's thousands sign (languages.json "miles"), the same as the |miles modifier
+    miles: function (n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, (lista[codigo] && lista[codigo].miles) || "");
     },
     // The locale dates are written with (languages.json "fechas": "es-AR" → 14/12): the language's code if it has none
     fechas: function () {

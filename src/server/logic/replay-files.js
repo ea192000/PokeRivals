@@ -194,7 +194,7 @@
   var abierto = false;
   function elegirArchivo(contenedor) {
     if (abierto) return; // one window at a time (a second press while choosing)
-    // Browsers only open a file window after a click or a key press: the gamepad's buttons do not count (13/12/2026)
+    // Browsers only open a file window after a click or a key press: the gamepad's buttons do not count
     if (navigator.userActivation && !navigator.userActivation.isActive) {
       aviso(contenedor, tx().conMando);
       return;

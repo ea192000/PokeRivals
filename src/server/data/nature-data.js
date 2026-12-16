@@ -1,4 +1,4 @@
-// Natures and EV (Natures and Effort Training, 13/12/2026). Shared by the server (collection, rivals, network
+// Natures and EV (Natures and Effort Training). Shared by the server (collection, rivals, network
 // validation) and by the fight (tracking.js applies them to each fighter; stats-calc.js reads them).
 // In this game 1 EV = 1 stat point at level 100, like the IV: 0–63 per stat and 127 in total (the official 252 / 510).
 // The nature is +10% to one stat and −10% to another, as in the originals; «neutral» changes nothing.
@@ -85,10 +85,10 @@
     return evValido(ev) ? { naturaleza: f[1], ev: ev } : null;
   }
 
-  // ---- Earning EV (every finished battle against the CPU; user, 13/12/2026) ----
+  // ---- Earning EV (every finished battle against the CPU) ----
   // c = what one of your Pokémon did in the fight (arena.js): f / e physical / special damaging moves used, df / de
   // physical / special hits received, vel jumps + dodges, ps HP lost in % of its max HP (summed over the fight), ko.
-  // Score: Attack f, Sp. Atk e, Defense df, Sp. Def de, Speed vel, HP one per 10% lost (user, 13/12/2026; it was 20%) + 1 if knocked out.
+  // Score: Attack f, Sp. Atk e, Defense df, Sp. Def de, Speed vel, HP one per 10% lost (it was 20%) + 1 if knocked out.
   function puntaje(c) {
     var n = function (v) { return Number.isFinite(v) && v > 0 ? Math.min(Math.floor(v), 100000) : 0; };
     return {
@@ -147,9 +147,9 @@
     return Math.floor((Math.floor((2 * b + 31 + e) * n / 100) + 5) * m);
   }
 
-  // ---- Shop, «Training» tab (user, 13/12/2026): bought and used on the spot on a Pokémon of the collection ----
+  // ---- Shop, «Training» tab: bought and used on the spot on a Pokémon of the collection ----
   // 21 mints (change the nature), 6 vitamins (+3 EV to one stat, only what fits under 63 / 127) and the Fresh-Start
-  // Mochi (all EV to 0). Medal needed (user, 13/12): vitamins the 1st (Boulder), mints and Mochi the 8th (Earth).
+  // Mochi (all EV to 0). Medal needed: vitamins the 1st (Boulder), mints and Mochi the 8th (Earth).
   // Negative ids so they never
   // clash with the catalog. Mint icon/colour by the stat it raises, as in the originals (6 mints for 21 natures).
   var TIENDA = { desde: { vitamina: 1, menta: 8, mochi: 8 }, menta: 350, vitamina: 50, mochi: 250, puntos: 3 };
@@ -162,7 +162,7 @@
     ps: "ps", ataque: "ataque", defensa: "defensa", ataqueEspecial: "ataque-especial",
     defensaEspecial: "defensa-especial", velocidad: "velocidad",
   };
-  // Mint order on the shelf (user): the neutral one first, then grouped by colour (stat it raises)
+  // Mint order on the shelf: the neutral one first, then grouped by colour (stat it raises)
   var ORDEN_MENTAS = ["neutral"].concat(STATS.slice(1).reduce(function (a, s) {
     return a.concat(IDS.filter(function (id) { return DATOS[id].mas === s; }));
   }, []));
@@ -188,7 +188,7 @@
     var e = ev && ev[stat] > 0 ? ev[stat] : 0;
     return Math.max(0, Math.min(TIENDA.puntos, TOPE_STAT - e, TOPE_TOTAL - total(ev)));
   }
-  // Several vitamins at once (×1 / ×5 / ×10, user 13/12/2026): how many of «cant» still do something (the rest are
+  // Several vitamins at once (×1 / ×5 / ×10): how many of «cant» still do something (the rest are
   // not bought) and the EV they add in total. Same rule as using them one by one.
   var MAX_VITAMINAS = 10;
   function vitaminasUtiles(ev, stat, cant) {

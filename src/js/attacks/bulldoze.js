@@ -2,7 +2,7 @@ import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   Jn as n,
   Pi as r,
@@ -50,10 +50,10 @@ var T = {
     empuje: 26,
     aturdimiento: a.hitStun,
     contacto: `terremoto`,
-    // Official: −1 Speed stage (stats rework 12/12/2026; it was "70% of its speed")
+    // Official: −1 Speed stage (it was "70% of its speed")
     ralentiza: {
       etapas: 1,
-      // Stage rebalance (12/12/2026): standard medium duration (it was 2 s)
+      // Stage rebalance: standard medium duration (it was 2 s)
       segundos: PRdur.media
     }
   },

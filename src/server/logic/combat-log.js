@@ -1,4 +1,4 @@
-// Combat log (user, 13/12/2026): a readable history of what happens in the battle, written while it is played.
+// Combat log: a readable history of what happens in the battle, written while it is played.
 // It listens to the real fight's event bus (reglas.eventos, never the rehearsal sim: ctx.ensayo) and to the
 // passives hooks for entries, switches and KOs. It stores events with ids, not sentences: the text is built
 // when shown, in the chosen language. Opened from the pause (pause.js) as a chat: each side on its own side,
@@ -221,7 +221,7 @@
     vigilarFin(sim);
     enganchar();
   }
-  // ---- Weather, terrain and room: a centred line (a: -3) when one starts or ends (user 13/12/2026) ----
+  // ---- Weather, terrain and room: a centred line (a: -3) when one starts or ends ----
   // They affect both sides, so they are an event of their own, not of a Pokémon (whoever set it may be out; the move
   // that set it is already in the log). Seen every frame from the passives' tick (weather.js tick calls it).
   var CAMPOS = ["clima", "terreno", "sala"];

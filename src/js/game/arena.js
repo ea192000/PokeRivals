@@ -277,7 +277,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       nivel: act.nivel,
       tipos: prMT(act),
       tipoTera: prTera(act),
-      // INV only for whoever plays it: not in the panel of a rival that is not on this screen (pct) (user 13/12/2026)
+      // INV only for whoever plays it: not in the panel of a rival that is not on this screen (pct)
       estados: act.isFainted ? [] : pct ? K(act).filter(x => x !== `invisible`) : (window.__PR_EFECTOS?.marcarPropio?.(act), K(act)),
       ...(pct ? {
         vida: act.isFainted ? 0 : I(act, n) / Math.max(1, act.maxHp)
@@ -1118,7 +1118,7 @@ var $ = 1 / 60,
       // keep it as your last battle)
       window.__PR_REPRO_ACTIVA = !!r.historia && !this.red && window.__PR_REPRO?.tipo === `local` && window.__PR_REPRO.semilla === r.historia?.lados?.semilla;
       {
-        // A replay is watched like a spectator (user 13/12/2026): no moves, no reserve Pokémon, no switch panel
+        // A replay is watched like a spectator: no moves, no reserve Pokémon, no switch panel
         let esp = !!this.red?.espectador || window.__PR_REPRO_ACTIVA;
         esp !== !!this.hudEsp && this.hud.limpiar(), this.hudEsp = esp
       }
@@ -1314,7 +1314,7 @@ var $ = 1 / 60,
           congelada: i
         }),
         // NETWORK BATTLE already over (historia is null): the HUD keeps showing this PC's player, as in cuadroRed.
-        // With «local» the one who joined saw the host's team as their own (user 13/12/2026)
+        // With «local» the one who joined saw the host's team as their own
         red = this.red,
         yoHud = red?.yo ?? `local`,
         u = r.jugador(yoHud) ?? a,
@@ -1805,7 +1805,7 @@ var $ = 1 / 60,
       // Weather (and the passives' tick inside it) runs once per simulation tick below, like in a network battle: with
       // the frame's time it depended on the screen and a replay could not be repeated
       if (c) t.pausar();
-      // Replay (user 13/12/2026): nothing of the keyboard or gamepad is read (TAB, aim, slow motion), like a network
+      // Replay: nothing of the keyboard or gamepad is read (TAB, aim, slow motion), like a network
       // spectator; every intention comes from the recording
       else if (window.__PR_REPRO_ACTIVA) t.anotar($e(G(0))), t.anotarExtras([]);
       else {
@@ -1894,7 +1894,7 @@ var $ = 1 / 60,
     sujetosCamara(combate) {
       // NETWORK BATTLE with two humans on this PC: the camera frames both of them
       // (the spectator frames the first two: local and bot)
-      // A replay against the CPU too: it is watched like a spectator (user 13/12/2026), and WATCH BATTLE of the
+      // A replay against the CPU too: it is watched like a spectator, and WATCH BATTLE of the
       // training, where nobody plays (localEsBot)
       let y2 = this.red?.yo2 ?? (this.red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot ? `bot` : null);
       if (y2 && combate) {

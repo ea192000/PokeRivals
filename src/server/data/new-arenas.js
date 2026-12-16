@@ -1,4 +1,4 @@
-// ARENAS NUEVAS: las 17 del online que se conservaron (copia del 28/11, private/online-28-11/).
+// ARENAS NUEVAS: las 17 del online que se conservaron (private/online-28-11/).
 // Archivo GENERADO por private/scripts/generar-arenas-nuevas.py: no se edita a mano.
 // Son arenas normales: aparecen en los selectores (entrenamiento y online) y en el azar. Los gimnasios y combates
 // fijos siguen con su arena (ENTRENADORES[id].mapa). Musica: musica.js (ARENAS). Eventos: datos-eventos.js.

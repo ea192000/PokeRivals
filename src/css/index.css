@@ -2226,7 +2226,9 @@ button {
 .como-se-juega .grupo-teclas {
   background: var(--panel);
   --acento: var(--borde);
-  padding: 12px 16px
+  padding: 12px 16px;
+  flex-direction: column;
+  display: flex
 }
 
 .como-se-juega .grupo-teclas h3 {
@@ -2235,7 +2237,7 @@ button {
   font-size: var(--tx-subtitulo);
   letter-spacing: 1px;
   color: var(--cian);
-  margin: 0 0 10px
+  margin: 0 0 4px
 }
 
 .como-se-juega .grupo-mec .mec-txt {
@@ -2258,6 +2260,7 @@ button {
 
 .como-se-juega .grupo-teclas ul {
   flex-direction: column;
+  flex: 1;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -2273,6 +2276,7 @@ button {
 
 .como-se-juega .grupo-teclas .teclas {
   width: 150px;
+  align-self: flex-start;
   font-size: var(--tx-dato);
   color: var(--gris);
   flex-wrap: wrap;
@@ -2289,6 +2293,7 @@ button {
 }
 
 .como-se-juega .grupo-teclas .nota {
+  margin-top: auto;
   font-size: var(--tx-dato);
   color: var(--gris);
   line-height: 1.4;
@@ -4222,7 +4227,7 @@ button {
   color: var(--gris)
 }
 
-/* The bar stretches so the numbers reach the right edge (user, 13/12/2026); the fill is a share of it */
+/* The bar stretches so the numbers reach the right edge; the fill is a share of it */
 .detalle-dex .stat .barra {
   flex: 1;
   background: #0b0d12e6;
@@ -4300,6 +4305,12 @@ button {
 
 .detalle-dex .cab-dex h3 {
   flex: 0 1 auto
+}
+
+/* Name inside the title: when it does not fit only it gets a smaller letter (on the same base as the title's line);
+   with no height of its own it does not make the line taller */
+.cab-dex .nombre-titulo {
+  line-height: 0
 }
 
 .tj-nom {
@@ -4508,11 +4519,14 @@ button {
   color: var(--cian)
 }
 
+/* Language flags: centered across the screen (there are many of them) */
 .ingreso>.idiomas {
   z-index: 6;
   position: absolute;
   top: 12px;
-  right: 24px
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px
 }
 
 .det .ti {
@@ -6063,6 +6077,9 @@ button {
   z-index: 5;
   scrollbar-width: thin;
   scrollbar-color: var(--apagado) transparent;
+  /* Its own layer even when the list is short: the browser draws the detail panel's text thinner when the list
+     next to it does not scroll, so without this the panels would not look the same */
+  will-change: transform;
   width: 548px;
   padding: 8px 4px 4px;
   position: absolute;
@@ -6145,7 +6162,8 @@ button {
   display: flex
 }
 
-.equipo-unico .detalle h3 small {
+.equipo-unico .detalle h3 small,
+.equipo-unico .cmp-fila small {
   font-weight: 800;
   font-size: var(--tx-dato);
   color: var(--gris)
@@ -6170,7 +6188,7 @@ button {
 }
 
 /* Ability of the selected Pokémon, on the left of its types: plain text with the letter of the level / nature / effort
-   line (h3 small), in line with the stat labels (user) */
+   line (h3 small), in line with the stat labels */
 .equipo-unico .detalle .tipos .txt-habilidad {
   font-weight: 800;
   font-size: var(--tx-dato);
@@ -6181,7 +6199,7 @@ button {
   margin-right: auto
 }
 
-/* Fixed places in the selected Pokémon's panel (user): ability on the left and types on the right (above), and the
+/* Fixed places in the selected Pokémon's panel: ability on the left and types on the right (above), and the
    level / nature / effort line on the right of the name, so nothing moves from one Pokémon to the next */
 .equipo-unico .detalle:has(.stats.reales) h3 small {
   margin-left: auto
@@ -6287,10 +6305,40 @@ button {
 
 .equipo-unico .panel-movimientos .detalle .quitar-objeto,
 .equipo-unico .panel-objetos .detalle .quitar-objeto {
-  position: absolute;
-  left: 16px;
-  bottom: 8px;
-  margin-top: 0
+  align-self: flex-start;
+  margin-top: auto
+}
+
+/* Move, ability and item panels: the text takes the height that is left and scrolls on its own; the
+   button below it stays visible */
+.equipo-unico .detalle.comparar .cuerpo-detalle,
+.equipo-unico .detalle.detalle-objeto .cuerpo-detalle {
+  flex-direction: column;
+  height: 100%;
+  display: flex
+}
+
+.equipo-unico .detalle.comparar .cuerpo-detalle > *,
+.equipo-unico .detalle.detalle-objeto .cuerpo-detalle > * {
+  flex-shrink: 0
+}
+
+.equipo-unico .detalle .cuerpo-detalle > .texto-detalle {
+  scrollbar-width: thin;
+  scrollbar-color: var(--apagado) transparent;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 6px;
+  overflow-y: auto
+}
+
+.equipo-unico .detalle .cuerpo-detalle > .texto-corte {
+  -webkit-box-orient: vertical;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-bottom: 0;
+  display: -webkit-box;
+  overflow: hidden
 }
 
 .modo-tactil .equipo-unico .pestanas {
@@ -6320,10 +6368,6 @@ button {
   bottom: 10px
 }
 
-.modo-tactil .equipo-unico .cmp-cab .etiqueta {
-  letter-spacing: 0;
-  font-size: 10px
-}
 
 .modo-tactil .equipo-unico .pest-arquetipo .pest {
   letter-spacing: 0;
@@ -6593,24 +6637,81 @@ button {
   color: var(--claro)
 }
 
-.equipo-unico .cmp-cab,
 .equipo-unico .cmp-fila {
-  grid-template-columns: 40px 1fr repeat(4, 38px);
+  /* Wide enough for the longest label (MIRANDO), the same in the move, ability and item panels */
+  grid-template-columns: 46px 1fr;
   align-items: center;
   gap: 2px;
+  height: 22px;
   display: grid
 }
 
-.equipo-unico .cmp-cab {
-  height: 12px
+/* Numbers of a move, below its name: labels above, values below */
+.equipo-unico .cmp-tabla {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  text-align: right;
+  align-items: center;
+  column-gap: 8px;
+  display: grid
 }
 
-.equipo-unico .cmp-cab span {
-  text-align: right
+/* Item rows: the one it holds and the one being looked at share the columns, so both names start at the same place */
+.equipo-unico .filas-objeto {
+  grid-template-columns: 46px 1fr auto;
+  /* Same height as the move and ability rows: the 24 px icon sticks out instead of making the row taller */
+  grid-auto-rows: 22px;
+  align-items: center;
+  column-gap: 2px;
+  display: grid
 }
 
-.equipo-unico .cmp-fila {
-  height: 22px
+.equipo-unico .filas-objeto .cmp-fila.fila-objeto {
+  display: contents
+}
+
+.equipo-unico .cmp-tabla .cmp-fila {
+  grid-template-columns: 46px 1fr auto;
+  text-align: left;
+  grid-column: 1 / -1
+}
+
+.equipo-unico .cmp-tabla .v {
+  font-size: calc(var(--tx-etiqueta) + 1px);
+  height: 14px;
+  margin-bottom: 3px;
+  align-content: center
+}
+
+.equipo-unico .cmp-tabla > span {
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0
+}
+
+.equipo-unico .cmp-tabla .etiqueta {
+  text-overflow: ellipsis;
+  /* The letter spacing after the last letter, so the label ends where the number does */
+  margin-right: -1px;
+  overflow: hidden
+}
+
+/* Class · type of the move, on the right of its name: the class in white (grey if it is a status move), the type
+   in its colour */
+.equipo-unico .cmp-fila small {
+  white-space: nowrap
+}
+
+.equipo-unico .cmp-fila small .clase-mov {
+  color: var(--claro)
+}
+
+.equipo-unico .cmp-fila small .clase-mov[data-clase=estado] {
+  color: var(--gris)
+}
+
+.equipo-unico .cmp-fila small .tipo-mov {
+  color: var(--tipo)
 }
 
 .equipo-unico .cmp-fila .quien {
@@ -6636,17 +6737,11 @@ button {
   overflow: hidden
 }
 
-.equipo-unico .cmp-fila .v {
-  text-align: right;
-  font-size: 16px;
-  line-height: 13px
-}
-
-.equipo-unico .cmp-fila .mejor {
+.equipo-unico .cmp-tabla .mejor {
   color: var(--cian)
 }
 
-.equipo-unico .cmp-fila .peor {
+.equipo-unico .cmp-tabla .peor {
   color: var(--magenta)
 }
 
@@ -8211,15 +8306,6 @@ button {
   z-index: 4;
   color: var(--gris);
   position: relative
-}
-
-.saca-rival {
-  text-align: center;
-  white-space: nowrap;
-  color: var(--cian);
-  text-shadow: 1px 1px #000;
-  margin-top: 4px;
-  display: block
 }
 
 .premio-rival {

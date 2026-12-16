@@ -5,11 +5,11 @@
       "grilla": [
         "RRRRRRRRRRRRRRR",
         "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR",
         "YYYYYYYYYYYYYYY",
         "YYYYYYYYYYYYYYY",
         "YYYYYYYYYYYYYYY",
-        "YYYYYYYYYYYYYYY",
-        "YYYYYYYYYYYYYYY",
+        "RRRRRRRRRRRRRRR",
         "RRRRRRRRRRRRRRR",
         "RRRRRRRRRRRRRRR"
       ],
@@ -71,15 +71,15 @@
     "predeterminado": true,
     "bandera": {
       "grilla": [
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW",
+        "WWWWWWRRRWWWWWW",
+        "WWWWWWRRRWWWWWW",
+        "WWWWWWRRRWWWWWW",
         "RRRRRRRRRRRRRRR",
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW",
-        "WWWWWWWRWWWWWWW"
+        "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR",
+        "WWWWWWRRRWWWWWW",
+        "WWWWWWRRRWWWWWW",
+        "WWWWWWRRRWWWWWW"
       ],
       "paleta": {
         "W": "#f2f4f8",
@@ -116,5 +116,152 @@
     "miles": ",",
     "decimal": ".",
     "fechas": "en-GB"
+  },
+  "de": {
+    "nombre": "Deutsch",
+    "bandera": {
+      "grilla": [
+        "KKKKKKKKKKKKKKK",
+        "KKKKKKKKKKKKKKK",
+        "KKKKKKKKKKKKKKK",
+        "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRR",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY",
+        "YYYYYYYYYYYYYYY"
+      ],
+      "paleta": {
+        "K": "#000000",
+        "R": "#dd0000",
+        "Y": "#ffce00"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-de.html",
+      "privacidad": "static/privacy-de.html"
+    },
+    "donar": "https://ko-fi.com/ea192000",
+    "articulos": {
+      "indefinido": [],
+      "definido": []
+    },
+    "ordinales": {
+      "other": "{0}."
+    },
+    "miles": ".",
+    "decimal": ",",
+    "fechas": "de-DE"
+  },
+  "fr": {
+    "nombre": "Français",
+    "bandera": {
+      "grilla": [
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR",
+        "BBBBBWWWWWRRRRR"
+      ],
+      "paleta": {
+        "B": "#0055a4",
+        "W": "#ffffff",
+        "R": "#ef4135"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-fr.html",
+      "privacidad": "static/privacy-fr.html"
+    },
+    "donar": "https://ko-fi.com/ea192000",
+    "articulos": {
+      "indefinido": [],
+      "definido": []
+    },
+    "ordinales": {
+      "one": "{0}er",
+      "other": "{0}e"
+    },
+    "miles": " ",
+    "decimal": ",",
+    "fechas": "fr-FR"
+  },
+  "it": {
+    "nombre": "Italiano",
+    "bandera": {
+      "grilla": [
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR",
+        "GGGGGWWWWWRRRRR"
+      ],
+      "paleta": {
+        "G": "#009246",
+        "W": "#ffffff",
+        "R": "#ce2b37"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-it.html",
+      "privacidad": "static/privacy-it.html"
+    },
+    "donar": "https://ko-fi.com/ea192000",
+    "articulos": {
+      "indefinido": [],
+      "definido": []
+    },
+    "ordinales": {
+      "other": "{0}º"
+    },
+    "miles": ".",
+    "decimal": ",",
+    "fechas": "it-IT"
+  },
+  "pt": {
+    "nombre": "Português",
+    "bandera": {
+      "grilla": [
+        "GGGGGGRRRRRRRRR",
+        "GGGGGGRRRRRRRRR",
+        "GGGGGYYYRRRRRRR",
+        "GGGGYRWRYRRRRRR",
+        "GGGGYWBWYRRRRRR",
+        "GGGGYRWRYRRRRRR",
+        "GGGGGYYYRRRRRRR",
+        "GGGGGGRRRRRRRRR",
+        "GGGGGGRRRRRRRRR"
+      ],
+      "paleta": {
+        "G": "#046a38",
+        "R": "#da291c",
+        "Y": "#ffe900",
+        "W": "#ffffff",
+        "B": "#002d72"
+      }
+    },
+    "paginas": {
+      "aviso": "static/legal-notice-pt.html",
+      "privacidad": "static/privacy-pt.html"
+    },
+    "donar": "https://ko-fi.com/ea192000",
+    "articulos": {
+      "indefinido": [],
+      "definido": []
+    },
+    "ordinales": {
+      "other": "{0}º"
+    },
+    "miles": ".",
+    "decimal": ",",
+    "fechas": "pt-BR"
   }
 }

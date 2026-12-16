@@ -51,7 +51,7 @@ void main() {
   float dens = clamp(max(g0.x, g1.x), 0.0, 1.0);
   float filo = clamp(max(g0.y, g1.y * 0.7), 0.0, 1.0);
   vec3 col = mix(HUMO, NEGRO, smoothstep(0.2, 0.85, dens));
-  // más contraste (ajuste 2026-11-06): el negro más denso y el filo frío más vivo, y más todavía al castigar
+  // más contraste: el negro más denso y el filo frío más vivo, y más todavía al castigar
   col = mix(col, FRIO, filo * (0.9 + 0.1 * uCastigo));
   float a = clamp(dens * (0.7 + 0.15 * uCastigo) + filo * 0.6, 0.0, 0.84 + 0.1 * uCastigo);
   float borde = 1.0 - smoothstep(0.92, 1.0, max(abs(vUV.x), abs(vUV.y)) / 1.2);

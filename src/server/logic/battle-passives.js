@@ -375,7 +375,7 @@
   var CONTACTO_CHANCE = 0.3;
   // Disable of an attack: 12 s. Sleep: 2.5 s. Paralysis and taunt: 5 s. Burn: 6 s.
   // Infatuation blocks all attacks, so it lasts less than Disable (10 s).
-  var ENAMORADO = 4; // Cute Charm: 6 → 4 s (user 13/12/2026)
+  var ENAMORADO = 4; // Cute Charm: 6 → 4 s
 
   function nombrePasiva(id) { return window.__PR_PASIVAS ? window.__PR_PASIVAS.nombre(id) : id; }
   function avisoGas(ctx, actor, clave, valores) {
@@ -588,7 +588,7 @@
   // still applies, but without the banner.
   var CARTEL_STAT = 16766720;
   // seg: seconds of the change. Use dur("alta" | "media" | "baja"), the standard durations of regions.js
-  // (stage rebalance, user 12/12/2026), instead of a loose number.
+  // (stage rebalance), instead of a loose number.
   function etapa(ctx, actor, stat, delta, seg) {
     if (!actor) return 0;
     if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg) || 0;
@@ -948,7 +948,7 @@
   function bloqueaCambio(sim, actor) {
     if (sim && !sim.arena && sim.reglas && sim.reglas.arena) sim = sim.reglas;
     if (!sim || !actor || !actor.isAlive || actor.hp <= 0) return false;
-    // Bind's root (raizLeft) also keeps it from switching while it lasts (13/12, user)
+    // Bind's root (raizLeft) also keeps it from switching while it lasts
     if (actor.raizLeft > 0) return true;
     var rivales = rivalesDe(sim, actor);
     var C = window.__PR_CLIMA;
@@ -1383,7 +1383,7 @@
         actor.data = f.data;
         actor.stats = f.stats;
         actor.tipos = f.tipos;
-        // Its own EV and nature come back (stats rework, 12/12/2026)
+        // Its own EV and nature come back (stats rework)
         if (actor.__propioAntesDeImpostor) {
           actor.__ev = actor.__propioAntesDeImpostor.ev;
           actor.__naturaleza = actor.__propioAntesDeImpostor.naturaleza;
@@ -1655,7 +1655,7 @@
       actor.stats = st;
       actor.tipos = tipos;
       actor.data = Object.assign({}, actor.data, { stats: st, tipos: tipos });
-      // Official Transform (user, 12/12/2026): the rival's stats except HP as they are, so also its EV, its nature and
+      // Official Transform: the rival's stats except HP as they are, so also its EV, its nature and
       // its level for those stats (stats-calc.js reads __nivelStats; Ditto's own level still counts in the damage
       // formula and HP), plus the stages of its five stats, each with the time it has left
       actor.__nivelStats = rival.__nivelStats > 0 ? rival.__nivelStats : rival.nivel;
@@ -1752,7 +1752,7 @@
       // esContacto, not the hitbox category: Sky Uppercut stays "proyectil" and is still contact
       contacto = esContacto(golpe);
       // Solar Power, Protosynthesis / Quark Drive, Huge Power, Hustle, Guts, Blaze family, Flash Fire, Thick Fat,
-      // Fur Coat and Marvel Scale change the stat in the originals: multStat / multStatGolpe (12/12/2026).
+      // Fur Coat and Marvel Scale change the stat in the originals: multStat / multStatGolpe.
       if (a === "sand-force" && (tipo === "rock" || tipo === "ground" || tipo === "steel") && climaDe(ctx, atacante) === "arena") f *= 1.3;
       if (tipo === "fire" && climaDe(ctx, defensor) === "sol" && efecto(ctx, defensor, atacante, "dry-skin")) f *= 1.25;
       if (atacante) {
@@ -1766,7 +1766,7 @@
         // Analytic: the attack that follows a received hit hits 30% harder
         if (atacante.__calculoAhora) f *= 1.3;
         if (a === "tinted-lens" && efectividad(ctx, tipo, defensor) < 1) f *= 2;
-        // Rivalry: not against the same Pokémon (a male Nidoran vs another male Nidoran gets nothing; user, 12/12/2026).
+        // Rivalry: not against the same Pokémon (a male Nidoran vs another male Nidoran gets nothing).
         // Types come from actor.tipos, so the Astral Tera Orb's extra type counts too.
         if (a === "rivalry" && defensor && compartenTipo(atacante, defensor) && !mismoPokemon(atacante, defensor)) f *= 1.25;
         if (a === "iron-fist" && PUNOS[golpe.moveId]) f *= 1.2;
@@ -1848,7 +1848,7 @@
       }
       if (ab.cura) cura(ctx, defensor, Math.max(1, Math.round((defensor.maxHp || 1) * ab.cura)), true);
       if (id === "flash-fire") defensor.__absorbeFuego = ABSORBE_FUEGO_SEG;
-      // Lightning Rod / Motor Drive: standard low duration (stage rebalance 12/12/2026)
+      // Lightning Rod / Motor Drive: standard low duration
       return ab.sube ? { stat: ab.sube, etapas: 1, segundos: dur("baja") } : true;
     },
     // Damp: with one on the field (on any side), nobody explodes (js/effects/burst.js).
@@ -2082,7 +2082,7 @@
     alCritico: function (ctx, atacante, defensor) {
       void atacante;
       if (pas(defensor) !== "anger-point" || !defensor.changeStat) return;
-      // Anger Point: standard low duration (stage rebalance 12/12/2026; it was 10 s)
+      // Anger Point: standard low duration (it was 10 s)
       var seg = dur("baja");
       var d = defensor.changeStat("ataque", 6, seg, 6);
       if (!d) return;

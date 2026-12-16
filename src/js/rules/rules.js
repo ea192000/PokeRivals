@@ -862,7 +862,7 @@ var yn = {
     recuperaGolpe: B.recuperaGolpe,
     recuperaFallo: B.recuperaFallo,
     alPegar(e, t, n, r, i) {
-      // Stage rebalance (12/12/2026): Flame Charge's Speed raise lasts the standard medium duration (it was 10 s)
+      // Stage rebalance: Flame Charge's Speed raise lasts the standard medium duration (it was 10 s)
       i && pn(i.dano) && Oe(e, t, B.subida.stat, B.subida.etapas, re.media)
     },
     animarAviso: _n,
@@ -2695,13 +2695,13 @@ function Jr(e) {
 
 function Yr(e, t, n, r, i) {
   if (!n.isAlive || n.isInvulnerable || ze(n)) return 0;
-  // One after another, each root lasts 1 s less (4 → 3 → 2 → 1 s; 13/12, user: 4 → 2.4 felt odd), instead of the
+  // One after another, each root lasts 1 s less (4 → 3 → 2 → 1 s; 4 → 2.4 felt odd), instead of the
   // general factors of the other controls. Counts the roots of the last 4 s, the same window they use.
   let c = (n.retornos?.aplicaciones ?? []).filter(e => e.familia === `raiz` && e.fin > n.clock - 4).length,
     a = {
       duracion: Math.max(1, r - c)
     };
-  // «Trapped!» banner and combat log line (13/12, user: the root was not noticed). A shorter root (one after
+  // «Trapped!» banner and combat log line (the root was not noticed). A shorter root (one after
   // another) no longer says «Resisted!»: in the log that read as «Endured the hit»
   return a.duracion > 0 ? (n.enraizar(a.duracion), n.registerControl(`raiz`, a.duracion, t, i), j(e, {
     tipo: `cartel`,

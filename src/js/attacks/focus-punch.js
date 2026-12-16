@@ -11,7 +11,7 @@ import { n as p } from "/js/effects/power-light.js";
 import { t as m } from "/js/effects/elemental-punch.js";
 import { t as h } from "/js/effects/punch.js";
 import { a as g, t as _ } from "/js/effects/hoenn-fist-bursts.js";
-// Online (28/11) Focus Punch timings: charge 0.9 s, lunge 0.13 s.
+// Online Focus Punch timings: charge 0.9 s, lunge 0.13 s.
 var t = {
   carga: .9,
   zancada: .13,

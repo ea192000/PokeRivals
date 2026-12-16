@@ -108,7 +108,7 @@
     },
     // Foam Burst (Kingler): −2 Speed to the rivals
     99: function (ctx, a) {
-      // Standard low stage duration from regions.js (stage rebalance 12/12/2026; it was the 8 s default)
+      // Standard low stage duration from regions.js (it was the 8 s default)
       var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.baja : undefined;
       rivales(ctx, a).forEach(function (r) { window.__PR_ETAPA(ctx, r, "velocidad", -2, seg); });
     },

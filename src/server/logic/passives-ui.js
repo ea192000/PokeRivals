@@ -33,7 +33,7 @@
     for (var p = el; p && p !== tj; p = p.offsetParent) x += p.offsetLeft;
     return x;
   }
-  // The width reaches the middle of the right attack (it starts at the middle of the left one: user 15/12),
+  // The width reaches the middle of the right attack (it starts at the middle of the left one),
   // or the level-up button / NEW banner if they are further left
   function ajustar(b) {
     var tj = b.closest(".tj");
@@ -97,8 +97,7 @@
     return [
       fila(t.sale, "sale", puesta),
       otra ? fila(t.entra, "entra", otra) : null,
-      info.que ? el("p", "cmp-txt", null, info.que) : null,
-      info.cuando ? el("p", "cmp-txt gris", null, t.cuando(info.cuando)) : null,
+      window.__PR_TEXTO_DETALLE(info.que, info.cuando ? t.cuando(info.cuando) : null, !!otra),
     ];
   }
 

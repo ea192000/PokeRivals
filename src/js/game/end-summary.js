@@ -955,7 +955,7 @@ var z = {
     medalla: 0
   },
   boletoEnMarket: {
-    // 150 → 100 (user, 13/12/2026); same value as PRECIO_BOLETO in local-server.js
+    // 150 → 100; same value as PRECIO_BOLETO in local-server.js
     precio: 100,
     paso: 0,
     tope: 1
@@ -1063,7 +1063,7 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       mapa: `psiquica`,
       hito: `azul`
     },
-    // Paradox Pokémon (04/12): milestones too, but they are not among the 5 legendaries (`lt`): their challenge is in MISSIONS
+    // Paradox Pokémon: milestones too, but they are not among the 5 legendaries (`lt`): their challenge is in MISSIONS
     "scream-tail": {
       dex: 985,
       nombre: `Colagrito`,
@@ -1171,7 +1171,7 @@ function Ct(e, t = 1) {
 }
 
 function U(e) {
-  let t = String(Math.trunc(Math.abs(e))).replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+  let t = window.PR_IDIOMA.miles(Math.trunc(Math.abs(e)));
   return e < 0 ? `−${t}` : t
 }
 

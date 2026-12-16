@@ -1,4 +1,4 @@
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   $a as e,
   H as t,
@@ -57,7 +57,7 @@ var D = {
   subida: {
     stat: `velocidad`,
     etapas: 1,
-    // Stage rebalance (12/12/2026): standard low duration (it was the 10 s default)
+    // Stage rebalance: standard low duration (it was the 10 s default)
     segundos: PRdur.baja
   }
 };

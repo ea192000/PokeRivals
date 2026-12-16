@@ -14,15 +14,15 @@ function r(n) {
   return r
 }
 
-// Official Speed drop (stats rework, 12/12/2026, decision B): r stages on the stat, for the seconds the move gives.
+// Official Speed drop: r stages on the stat, for the seconds the move gives.
 // It goes through the stage system: Clear Body blocks it; Defiant, Competitive and White Herb react to it.
 function o(e, t, r, i) {
   return r > 0 ? n(e, t, `velocidad`, -Math.trunc(r), i) : 0
 }
 
-// The game's own slow-downs (Slack Off, Spikes, traps, Roar of Time, Sheer Cold; decision C): they slow the
+// The game's own slow-downs (Slack Off, Spikes, traps, Roar of Time, Sheer Cold): they slow the
 // MOVEMENT to the factor n for r seconds and never touch the stat. If several are on, the strongest counts.
-// cual: the banner (13/12/2026). Default «¡Ralentizado!», only if it was not slowed already; null: none.
+// cual: the banner. Default «¡Ralentizado!», only if it was not slowed already; null: none.
 function a(e, t, n, r, cual) {
   let antes = window.__PR_STATS?.factorFrenada?.(t) ?? 1,
     ok = window.__PR_STATS?.frenar?.(t, n, r);

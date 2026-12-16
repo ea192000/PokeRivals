@@ -4214,7 +4214,7 @@ var M = `modulepreload`,
   V = 5,
   H = 6,
   U = 7,
-  // Price review (user, 13/12/2026): non-type berries 75, type berries 50, herbs 50, gems 75, Eviolite 300,
+  // Price review: non-type berries 75, type berries 50, herbs 50, gems 75, Eviolite 300,
   // Z crystals 200 (type) / 250 (exclusive). Same values as OBJETOS in local-server.js.
   W = {
     zidra: 75,
@@ -4230,7 +4230,7 @@ var M = `modulepreload`,
     casco: 300,
     tipo: 250,
     banda: 350,
-    experto: 300, // 350 → 300 (user, 13/12/2026)
+    experto: 300, // 350 → 300
     vidasfera: 450,
     jaboca: 75,
     rocaRey: 300,

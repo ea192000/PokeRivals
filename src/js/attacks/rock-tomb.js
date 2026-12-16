@@ -1,4 +1,4 @@
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   $a as e,
   Oa as t,
@@ -75,10 +75,10 @@ var L = {
   empuje: 18,
   aturdimiento: c.hitStun,
   contacto: `proyectil`,
-  // Official: −1 Speed stage (stats rework 12/12/2026; it was "70% of its speed")
+  // Official: −1 Speed stage (it was "70% of its speed")
   ralentiza: {
     etapas: 1,
-    // Stage rebalance (12/12/2026): standard medium duration (it was 2.5 s)
+    // Stage rebalance: standard medium duration (it was 2.5 s)
     segundos: PRdur.media
   },
   escombros: 1.2
@@ -179,7 +179,7 @@ var U = class {
       }
     }
     frenarEscombros() {
-      // Stats rework (12/12/2026, decision F): the debris no longer slows; the hit already lowers 1 Speed stage
+      // The debris no longer slows; the hit already lowers 1 Speed stage
     }
     frenar(e) {
       let {

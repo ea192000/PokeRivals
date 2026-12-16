@@ -1,4 +1,4 @@
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   Br as e,
   Pi as t,
@@ -12,7 +12,7 @@ var r = {
     recupera: .22,
     arco: Math.PI * .61,
     factor: .5,
-    // Stage rebalance (12/12/2026): standard high duration (it was 2.5 s)
+    // Stage rebalance: standard high duration (it was 2.5 s)
     segundos: PRdur.alta,
     contacto: `proyectil`
   },

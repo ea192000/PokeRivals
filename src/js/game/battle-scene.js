@@ -2597,7 +2597,7 @@ var Na = {
 };
 
 function Pa(e, t, n, r) {
-  // Stats rework (12/12/2026): the same computed stats as the real hit
+  // Stats rework: the same computed stats as the real hit
   let PS = window.__PR_STATS,
     i = Se({
     calc: !!PS,
@@ -4416,7 +4416,7 @@ var ls = class {
       } else if (t.__poderPendiente) {
         t.__poderPendiente = !1, t.bayaGastada || Jt(this.reglas, e, t)
       } else {
-        // Stage rebalance (12/12/2026, user): every terrain seed raises Defense AND Special Defense
+        // Stage rebalance: every terrain seed raises Defense AND Special Defense
         // (it was Defense for Electric/Grassy and Special Defense for Misty/Psychic)
         let S = [
           [`semillaElectro`, `electrico`],
@@ -4703,7 +4703,7 @@ var ls = class {
       }
       this.verFin(), this.terminada && this.retirarAlFinal()
     }
-    // Battle over (user 13/12/2026): 1 s after the last KO every trainer withdraws its Pokémon, standing or fainted,
+    // Battle over: 1 s after the last KO every trainer withdraws its Pokémon, standing or fainted,
     // with the recall beam, so nobody is left on the field once the match is decided (2v2 and the like)
     retirarAlFinal() {
       if (this.retiradosAlFinal) return;
@@ -6777,7 +6777,7 @@ var Ic = class {
       this.t += e;
       let t = this.target.stageOf(this.stat);
       if (!this.target.isAlive || t >= 0) return !0;
-      // One arrow per 2 stages (−1/−2: 1, −3/−4: 2, −5/−6: 3), stats rework 12/12/2026
+      // One arrow per 2 stages (−1/−2: 1, −3/−4: 2, −5/−6: 3)
       let n = Math.min(Mc, Math.ceil(-t / 2));
       n !== this.drawn && this.redraw(n);
       let r = this.target.barScreenAnchor;

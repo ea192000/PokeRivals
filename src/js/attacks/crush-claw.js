@@ -36,7 +36,7 @@ vec3 garra(vec2 p, float cx, float cy, float k) {
   float atras = cabeza - y;
   float n = fbm(vec2(x * 7.0, y * 3.0 - uTime * 6.0) + uSeed);
   float d = abs(x) / ancho;
-  // definido (ajuste 2026-11-06): borde neto, el ruido apenas lo mueve
+  // definido: borde neto, el ruido apenas lo mueve
   float cuerpo = (1.0 - smoothstep(0.78, 1.0, d + 0.1 * (n - 0.5))) * smoothstep(0.05, -0.02, y - cabeza);
   // la estela de la caída: se deshace hacia arriba
   cuerpo *= 1.0 - smoothstep(0.6, 1.5, atras + 0.3 * n);

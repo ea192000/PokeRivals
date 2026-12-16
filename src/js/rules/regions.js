@@ -1,4 +1,4 @@
-// Standard stage-change durations (stage rebalance, user 12/12/2026). Every stat raise or drop should take one of
+// Standard stage-change durations (stage rebalance). Every stat raise or drop should take one of
 // these (alta / media / baja) instead of a loose number; any number can still be passed where truly needed.
 // Declared first because the move rules below already read it while the module loads.
 var DURACION_ETAPA = {
@@ -16,12 +16,12 @@ var e = {
       velocidad: 760,
       giro: 0,
       alcance: 300,
-      // Official secondary effect (added in the stats rework, 12/12/2026)
+      // Official secondary effect (added in the stats rework)
       bajar: {
         stat: `defensaEspecial`,
         etapas: -1,
         prob: .2,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -80,7 +80,7 @@ var e = {
       aviso: `corto`,
       cooldown: 2.5,
       ppArena: 8,
-      // Official secondary effect (added in the stats rework, 12/12/2026)
+      // Official secondary effect (added in the stats rework)
       bajar: {
         stat: `defensa`,
         etapas: -1,
@@ -230,7 +230,7 @@ var e = {
     rules: {
       familia: `haz`,
       aviso: `corto`,
-      // Cooldown back to 3.5: the 3.08 cut only served the 4 s drop, now 8 s (user, 12/12/2026)
+      // Cooldown back to 3.5: the 3.08 cut only served the 4 s drop, now 8 s
       cooldown: 3.5,
       ppArena: 6,
       velocidad: 2800,
@@ -240,7 +240,7 @@ var e = {
         stat: `defensaEspecial`,
         etapas: -1,
         prob: .1,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -393,7 +393,7 @@ var e = {
         stat: `defensa`,
         etapas: -1,
         prob: .2,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -594,6 +594,8 @@ var e = {
     dash: [`ShiftLeft`, `ShiftRight`],
     jump: `Space`,
     slots: [`Digit1`, `Digit2`, `Digit3`, `Digit4`],
+    // Tab + these: throw out the 5th / 6th team member (Tab + 1-4 uses the move keys)
+    throwSlots: [`Digit5`, `Digit6`],
     equipoAnterior: `KeyQ`,
     equipoSiguiente: `KeyE`,
     sleep: `KeyZ`,
@@ -1430,7 +1432,7 @@ var N = {
   P = {
     duracion: 6,
     cada: 1.5,
-    // 5% of max HP (it was 1/16 until 12/12/2026; user decision). The G-Max marks use this table too.
+    // 5% of max HP (it was 1/16). The G-Max marks use this table too.
     fraccionPs: .05,
     factorFisico: .5
   };
@@ -1551,9 +1553,9 @@ var z = {
   duracion: DURACION_ETAPA.media,
   subida: DURACION_ETAPA.alta,
   max: 6,
-  // Raises up to +6 as in the originals (user, 12/12/2026; it was +4, only Anger Point and Rage reached +6)
+  // Raises up to +6 as in the originals (it was +4, only Anger Point and Rage reached +6)
   techo: 6,
-  // Official stage table on the stat (+1 ×1.5 … +6 ×4; −1 ×2/3 … −6 ×1/4). It was ^0.5 until the stats rework (12/12/2026).
+  // Official stage table on the stat (+1 ×1.5 … +6 ×4; −1 ×2/3 … −6 ×1/4). It was ^0.5 until the stats rework.
   movimiento: 1,
   combate: 1
 };
@@ -2100,7 +2102,7 @@ var qr = {
         stat: `defensaEspecial`,
         etapas: -1,
         prob: .1,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -2529,7 +2531,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `potenciar`,
       avisoSegundos: .62,
-      // Stage rebalance (12/12/2026): cooldown 6 → 6.92 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 6.92 so the stage change can stack
       cooldown: 6.92,
       ppArena: 3,
       apoyo: !0,
@@ -2546,7 +2548,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `potenciar`,
       avisoSegundos: .5,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.08 so the stage change can stack
       cooldown: 7.08,
       ppArena: 4,
       apoyo: !0,
@@ -2566,7 +2568,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `potenciar`,
       avisoSegundos: .64,
-      // Stage rebalance (12/12/2026): cooldown 6 → 6.92 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 6.92 so the stage change can stack
       cooldown: 6.92,
       ppArena: 4,
       apoyo: !0,
@@ -2586,7 +2588,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `potenciar`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 3,
       apoyo: !0,
@@ -2951,7 +2953,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 4,
       ppArena: 10,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.08,
       radio: 125
@@ -2965,7 +2967,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 4,
       ppArena: 10,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.08,
       radio: 70
@@ -2979,7 +2981,7 @@ var Pi = ki(`counter`),
       aviso: `instantaneo`,
       cooldown: 4,
       ppArena: 10,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.17,
       alcance: 180,
@@ -3072,7 +3074,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `susto`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 6,
       radio: 90,
@@ -3088,7 +3090,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 4.5,
       ppArena: 8,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.08,
       alcance: 200,
@@ -3101,7 +3103,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `seda`,
       avisoSegundos: .14,
-      // Stage rebalance (12/12/2026): cooldown 5 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 5 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 8,
       velocidad: 760,
@@ -3247,7 +3249,7 @@ var Pi = ki(`counter`),
       velocidad: 520,
       alcance: 240,
       radio: 55,
-      // Official: 10% (it was 30% until the stats rework, 12/12/2026)
+      // Official: 10% (it was 30% until the stats rework)
       bajar: {
         stat: `defensaEspecial`,
         etapas: -1,
@@ -3397,10 +3399,10 @@ var Pi = ki(`counter`),
     rules: {
       familia: `disparo`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 1.2 → 3.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 1.2 → 3.08 so the stage change can stack
       cooldown: 3.08,
       ppArena: 30,
-      // Stage rebalance (12/12/2026): 1 charge (it had 2, recargaS 5), user
+      // Stage rebalance: 1 charge (it had 2, recargaS 5)
       velocidad: 300,
       alcance: 200,
       radio: 12
@@ -3412,7 +3414,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `cono-etapa`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 7 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 7 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 40,
       radio: 100,
@@ -3426,7 +3428,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `cono-etapa`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 7 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 7 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 30,
       radio: 100,
@@ -3442,7 +3444,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 7,
       ppArena: 20,
-      // Reach +50% (13/12, user), the same as its table in index.js
+      // Reach +50%, the same as its table in index.js
       alcance: 33,
       radio: 14
     },
@@ -3497,7 +3499,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `cono-etapa`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 7 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 7 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 30,
       radio: 110,
@@ -3571,7 +3573,7 @@ var Pi = ki(`counter`),
         stat: `velocidad`,
         etapas: -1,
         prob: .1,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -3591,7 +3593,7 @@ var Pi = ki(`counter`),
         stat: `ataque`,
         etapas: -1,
         prob: .1,
-        // Chance drops of 20% or less last «media» (user, 12/12/2026; they were 4 s)
+        // Chance drops of 20% or less last «media» (they were 4 s)
         segundos: DURACION_ETAPA.media
       }
     },
@@ -3730,7 +3732,7 @@ var Pi = ki(`counter`),
         stat: `ataque`,
         etapas: 1,
         prob: .1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -3741,7 +3743,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `cono-etapa`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 9 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 9 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 20,
       radio: 100,
@@ -3755,7 +3757,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `cono-etapa`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 9 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 9 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 15,
       radio: 100,
@@ -3840,7 +3842,7 @@ var Pi = ki(`counter`),
   Mo = {
     familia: `potenciar`,
     avisoSegundos: .34,
-    // Stage rebalance (12/12/2026): cooldown 5 → 7.17 so the stage change can stack (user)
+    // Stage rebalance: cooldown 5 → 7.17 so the stage change can stack
     cooldown: 7.17,
     ppArena: 20,
     apoyo: !0,
@@ -3871,7 +3873,7 @@ var Pi = ki(`counter`),
     rules: {
       familia: `potenciar`,
       avisoSegundos: .5,
-      // Stage rebalance (12/12/2026): cooldown 7 → 7.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 7 → 7.08 so the stage change can stack
       cooldown: 7.08,
       ppArena: 8,
       apoyo: !0,
@@ -4185,7 +4187,7 @@ var Pi = ki(`counter`),
         stat: `todas`,
         etapas: 1,
         prob: .1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4218,7 +4220,7 @@ var Pi = ki(`counter`),
         stat: `todas`,
         etapas: 1,
         prob: .1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4328,7 +4330,7 @@ var Pi = ki(`counter`),
         stat: `ataqueEspecial`,
         etapas: 1,
         prob: .7,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4341,7 +4343,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 2.2,
       ppArena: 15,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.08,
       velocidad: 560,
@@ -4377,7 +4379,7 @@ var Pi = ki(`counter`),
         stat: `ataqueEspecial`,
         etapas: -1,
         prob: 1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4482,7 +4484,7 @@ var Pi = ki(`counter`),
         stat: `defensa`,
         etapas: 1,
         prob: .1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4550,7 +4552,7 @@ var Pi = ki(`counter`),
         stat: `ataque`,
         etapas: -1,
         prob: 1,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -4582,17 +4584,17 @@ var Pi = ki(`counter`),
     rules: {
       familia: `placaje`,
       aviso: `corto`,
-      // Stage rebalance (12/12/2026): cooldown 1.2 → 3.83 so the stage change can stack (user)
+      // Stage rebalance: cooldown 1.2 → 3.83 so the stage change can stack
       cooldown: 3.83,
       ppArena: 25,
-      // Stage rebalance (12/12/2026): 1 charge (it had 2, recargaS 4), user
+      // Stage rebalance: 1 charge (it had 2, recargaS 4)
       alcance: 20,
       radio: 14,
       bajar: {
         stat: `defensa`,
         etapas: -1,
         prob: .5,
-        // Standard stage duration (rebalance 12/12/2026)
+        // Standard stage duration
         segundos: DURACION_ETAPA.baja
       }
     },
@@ -5178,7 +5180,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .43,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.08 so the stage change can stack
       cooldown: 7.08,
       ppArena: 3,
       apoyo: !0,
@@ -5195,7 +5197,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .5,
-      // Stage rebalance (12/12/2026): cooldown 7 → 7.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 7 → 7.08 so the stage change can stack
       cooldown: 7.08,
       ppArena: 8,
       apoyo: !0,
@@ -5215,7 +5217,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .53,
-      // Stage rebalance (12/12/2026): cooldown 5 → 7 so the stage change can stack (user)
+      // Stage rebalance: cooldown 5 → 7 so the stage change can stack
       cooldown: 7,
       ppArena: 20,
       apoyo: !0,
@@ -5232,7 +5234,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .64,
-      // Stage rebalance (12/12/2026): cooldown 5 → 6.92 so the stage change can stack (user)
+      // Stage rebalance: cooldown 5 → 6.92 so the stage change can stack
       cooldown: 6.92,
       ppArena: 20,
       apoyo: !0,
@@ -5249,7 +5251,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .6,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7 so the stage change can stack
       cooldown: 7,
       ppArena: 3,
       apoyo: !0,
@@ -5266,7 +5268,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .6,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7 so the stage change can stack
       cooldown: 7,
       ppArena: 3,
       apoyo: !0,
@@ -5283,7 +5285,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .2,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.33 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.33 so the stage change can stack
       cooldown: 7.33,
       ppArena: 3,
       apoyo: !0,
@@ -5300,7 +5302,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .53,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7 so the stage change can stack
       cooldown: 7,
       ppArena: 3,
       apoyo: !0,
@@ -5320,7 +5322,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .5,
-      // Stage rebalance (12/12/2026): cooldown 6 → 7.08 so the stage change can stack (user)
+      // Stage rebalance: cooldown 6 → 7.08 so the stage change can stack
       cooldown: 7.08,
       ppArena: 3,
       apoyo: !0,
@@ -5337,7 +5339,7 @@ var fc = {
     rules: {
       familia: `potenciar`,
       avisoSegundos: .7,
-      // Stage rebalance (12/12/2026): cooldown 9 → 6.92 so the stage change can stack (user)
+      // Stage rebalance: cooldown 9 → 6.92 so the stage change can stack
       cooldown: 6.92,
       ppArena: 3,
       apoyo: !0,
@@ -6088,7 +6090,7 @@ familia: `zumbido`,
   },
   prCharge = {
     id: `charge`,
-    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:7.08/* stage rebalance 12/12/2026: was 8 */,ppArena:4,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensaEspecial`,etapas:1}]},
+    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:7.08/* was 8 */,ppArena:4,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensaEspecial`,etapas:1}]},
     roles: [`potenciador`]
   },
   prCrushClaw = {
@@ -6148,7 +6150,7 @@ familia: `zumbido`,
   },
   prIronDefense = {
     id: `iron-defense`,
-    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:7.08/* stage rebalance 12/12/2026: was 6 */,ppArena:10,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensa`,etapas:2}]},
+    rules: {familia:`potenciar`,avisoSegundos:.5,cooldown:7.08/* was 6 */,ppArena:10,apoyo:!0,objetivo:`propio`,subir:[{stat:`defensa`,etapas:2}]},
     roles: [`potenciador`]
   },
   prJudgment = {
@@ -6348,7 +6350,7 @@ familia: `zumbido`,
       aviso: `corto`,
       cooldown: 4.8,
       ppArena: 15,
-      // Stage rebalance (12/12/2026): 2 charges; each one comes back in recargaS (user)
+      // Stage rebalance: 2 charges; each one comes back in recargaS
       cargas: 2,
       recargaS: 6.08,
       velocidad: 680,
@@ -6597,7 +6599,7 @@ familia: `zumbido`,
   // Memento: the user faints and every rival on the field loses 2 stages of Attack and Special Attack (attacks/memento.js)
   prMemento = {
     id: `memento`,
-    rules: {familia:`estado`,avisoSegundos:.5,cooldown:7.08/* stage rebalance 12/12/2026: was 10 */,ppArena:1,apoyo:!0,objetivo:`propio`},
+    rules: {familia:`estado`,avisoSegundos:.5,cooldown:7.08/* was 10 */,ppArena:1,apoyo:!0,objetivo:`propio`},
     roles: [`control`]
   },
   // Healing Wish: the user faints and leaves a light that fully heals the first ally that steps in (attacks/healing-wish.js)
@@ -6674,7 +6676,7 @@ function wc(e, t) {
   return Object.fromEntries(Object.entries(e).filter(([, e]) => Cc(e.dex, t)))
 }
 
-// Pieces of the 46 Hoenn/Sinnoh attacks (same values as the 28/11 server)
+// Pieces of the 46 Hoenn/Sinnoh attacks (same values as the online server)
 // Thrust (Needle Arm): body and tip of the lunge at progress i
 function prEstocada(e, t, n, r, i) {
   let a = Math.min(1, Math.max(0, i)),

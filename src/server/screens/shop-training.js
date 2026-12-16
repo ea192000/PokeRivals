@@ -1,4 +1,4 @@
-// Shop, «Training» tab (user, 13/12/2026): 6 vitamins, the Ability Patch (passives-ui.js), the Fresh-Start Mochi and
+// Shop, «Training» tab: 6 vitamins, the Ability Patch (passives-ui.js), the Fresh-Start Mochi and
 // 21 mints. It is the shop's first tab. The data and the rules
 // are in nature-data.js (shared with the server); the shop (index.js) asks this file for the cards, the sheet, the
 // «who?» list and the confirmation, like the Ability Patch (passives-ui.js). Bought and used on the spot on a Pokémon

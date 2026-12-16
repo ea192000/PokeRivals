@@ -293,7 +293,7 @@ var Ot = {
   "cross-chop": [`lunge`, `stuck`],
   pounce: [`aire`, `aterriza`],
   "meteor-mash": [`lunge`],
-  // Online (28/11) Leaf Blade and Focus Punch: armored while lunging
+  // Online Leaf Blade and Focus Punch: armored while lunging
   "leaf-blade": [`lunge`, `stuck`],
   "focus-punch": [`lunge`],
   "sky-uppercut": [`zancada`, `sube`],
@@ -818,7 +818,7 @@ function xn(e, t, n, r, a) {
   return c.x === t.x && c.z === t.z ? null : c
 }
 
-// Remolino (regla del online, portada 30/11): obstaculo de piso que arrastra hacia el centro al que esta en el suelo,
+// Remolino (regla del online): obstaculo de piso que arrastra hacia el centro al que esta en el suelo,
 // con un giro lateral. Fuerza 1 dentro del ojo, baja linealmente hasta 0 en el borde (radio). Solo afecta al que
 // camina en el suelo: volador o levitando (no esta en el suelo) no se mueve. Mismo patron que la cinta (xn).
 function prFuerzaRemolino(o, d) {
@@ -1209,26 +1209,26 @@ var R = {
     factor: 1.5,
     alto: .25
   },
-  // Focus Energy: 12 → 10 s (effect durations, user 13/12/2026)
+  // Focus Energy: 12 → 10 s (effect durations)
   An = {
     segundos: 10
   },
-  // Disable and Cute Charm's default: 12 → 10 s (user 13/12/2026)
+  // Disable and Cute Charm's default: 12 → 10 s
   jn = {
     segundos: 10,
     avisoCada: .8
   },
   Mn = {
     segundos: 8,
-    // Official: +1 Attack per hit received, up to +6 (it was +2 until the stats rework, 12/12/2026)
+    // Official: +1 Attack per hit received, up to +6 (it was +2 until the stats rework)
     subidas: 6
   },
-  // Rollout streak window: 3 → 4 s (user 13/12/2026)
+  // Rollout streak window: 3 → 4 s
   z = {
     ventana: 4,
     racha: 2
   },
-  // Spider Web: 6 → 8 s, the same as Mean Look (user 13/12/2026)
+  // Spider Web: 6 → 8 s, the same as Mean Look
   Nn = {
     segundos: 8,
     malDeOjo: 8
@@ -2128,7 +2128,7 @@ var Yn = {
         t = this.momentum.factorDeVelocidad(),
         n = Ae(this.mapa, this),
         PS = window.__PR_STATS;
-      // Stats rework (12/12/2026): movement from the current Speed stat (level, stages, abilities, items, paralysis)
+      // Stats rework: movement from the current Speed stat (level, stages, abilities, items, paralysis)
       // with Trick Room; then the game's own movement layer: action speedFactor, momentum, water, Dynamax
       // (passives factorVelocidad) and the strongest slow-down of a move.
       if (PS) return PS.movimiento(this) * this.speedFactor * t * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * PS.factorFrenada(this);
@@ -2288,8 +2288,8 @@ var Yn = {
       this.x = c.x, this.z = c.z;
       // Steadfast: their cast was interrupted. Each hit's normal knockback does not count.
       this.hp > 0 && this.isLocked && !mente && window.__PR_PASIVAS_COMBATE?.alEmpujeOCorte?.(this);
-      // Effect banners (13/12/2026): only a stun of 1 s or more shows «¡Aturdido!» and the STN icon (stunLargoLeft).
-      // The short hit stuns only cut the rival's cast, like the hit's own effect: nothing is shown (user 13/12/2026)
+      // Effect banners: only a stun of 1 s or more shows «¡Aturdido!» and the STN icon (stunLargoLeft).
+      // The short hit stuns only cut the rival's cast, like the hit's own effect: nothing is shown
       return o.aturdimiento >= 1 && this.stunLeft < .5 && this.hp > 0 && window.__PR_EFECTOS?.cartel?.(null, this, `aturdido`), o.aturdimiento >= 1 && (this.stunLargoLeft = Math.max(this.stunLargoLeft || 0, o.aturdimiento)), this.stunLeft = Math.max(this.stunLeft, o.aturdimiento), this.flashTint(er, .1), this.agrietarHielo(), this.hp <= 0 ? this.faint() : i && !We(i, a) || (this.estado === `suelo` && this.freezeLeft <= 0 && !this.armored && !mente ? this.play(`Hurt`, !1) : i && this.play(`Idle`, !0)), this.drawBars(), a
     }
     // n: damage that no passive prevents (the fall into the void). Magic Guard: pasivas-combate.js
@@ -2423,7 +2423,7 @@ var Yn = {
     "lovely-kiss": .26,
     smokescreen: .26
   },
-  // Taunt: 5 → 8 s (user 13/12/2026)
+  // Taunt: 5 → 8 s
   rr = {
     duracion: 8,
     avisoCada: .8
@@ -2850,10 +2850,10 @@ var Y = {
     lichi: {
       umbral: .25,
       etapas: 1,
-      // Standard medium stage duration (stage rebalance 12/12/2026)
+      // Standard medium stage duration
       segundos: _.media
     },
-    // Oran Berry: fixed 35 HP instead of 10 % (user, 13/12/2026). Strong at low levels; from about level 50
+    // Oran Berry: fixed 35 HP instead of 10 %. Strong at low levels; from about level 50
     // (max HP ~140) Sitrus' 25 % heals more. heal() caps it at the missing HP.
     aranja: {
       umbral: .5,
@@ -2862,13 +2862,13 @@ var Y = {
     gonlan: {
       umbral: .25,
       etapas: 1,
-      // Standard medium stage duration (stage rebalance 12/12/2026)
+      // Standard medium stage duration
       segundos: _.media
     },
     aslac: {
       umbral: .25,
       etapas: 1,
-      // Standard medium stage duration (stage rebalance 12/12/2026)
+      // Standard medium stage duration
       segundos: _.media
     },
     resiste: .5,
@@ -2876,7 +2876,7 @@ var Y = {
     gemaMedida: 1.5,
     semilla: {
       etapas: 1,
-      // Standard medium stage duration (stage rebalance 12/12/2026)
+      // Standard medium stage duration
       segundos: _.media
     },
     mineral: 1.5,
@@ -2897,12 +2897,12 @@ var Y = {
     cascabel: .15,
     seguro: {
       etapas: 2,
-      // Stage rebalance (12/12/2026): standard medium duration (it was 10 s)
+      // Stage rebalance: standard medium duration (it was 10 s)
       segundos: _.media
     },
     seguroFallo: {
       etapas: 2,
-      // Stage rebalance (12/12/2026): standard medium duration (it was 10 s)
+      // Stage rebalance: standard medium duration (it was 10 s)
       segundos: _.media
     },
     eleccion: 1.5,
@@ -3041,7 +3041,7 @@ function ii(ctx, e, t) {
     f = 1,
     PX = n.equipable?.efecto;
   if (PX) {
-    // Exclusives (Thick Club, Light Ball) and Choice Band / Specs change the stat: prMultStatObjeto (12/12/2026)
+    // Exclusives (Thick Club, Light Ball) and Choice Band / Specs change the stat: prMultStatObjeto
     if (PX.especies || PX.k === `cintaEleccion` || PX.k === `gafasEleccion`) f = 1;
     else if (n.lleva(`cintaFuerte`)) f = t.clase === `fisico` ? r.cinta : 1;
     else if (n.lleva(`gafas`)) f = t.clase === `especial` ? r.cinta : 1;
@@ -3555,7 +3555,7 @@ function Di(e, t, n, r, i) {
   }
 }
 
-// Stats used by one hit (stats rework, 12/12/2026), as in the originals: Unaware ignores the other's stages; a critical
+// Stats used by one hit (stats rework), as in the originals: Unaware ignores the other's stages; a critical
 // hit ignores the attacker's drops and the defender's boosts; Wonder Room swaps Defense and Sp. Def values (not their
 // stages); hit-dependent ability modifiers (Blaze, Thick Fat, Fur Coat…) multiply the stat for this hit.
 function prStatsGolpe(e, t, n, r, crit) {

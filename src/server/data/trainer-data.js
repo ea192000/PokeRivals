@@ -1,4 +1,4 @@
-// Kanto trainers (the user's list). Leaders (6) and trainers (3) leave the full
+// Kanto trainers. Leaders (6) and trainers (3) leave the full
 // roster; cuantosSaca takes only the first N according to the player's cap.
 window.__PR_ENTRENADORES = {
   camper: {

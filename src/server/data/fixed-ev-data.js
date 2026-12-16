@@ -1,5 +1,5 @@
 // Fixed EV and nature of every fixed rival Pokémon (leaders, gym trainers, events, Last Stand, legendaries).
-// THIS FILE IS THE SOURCE: edit it by hand. It was generated once (13/12/2026) from the rules of
+// THIS FILE IS THE SOURCE: edit it by hand. It was generated once from the rules of
 // private/herramientas/ev-rivales/analizar.py; the Excel next to it is only for reviewing and nothing reads it back.
 // [species, nature, [HP, Atk, Def, SpA, SpD, Spe]]
 window.__PR_EV_FIJOS = {

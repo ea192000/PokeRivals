@@ -12,7 +12,7 @@
     "titulo": "PAUSE",
     "texto": "The battle is paused.",
     "continuar": "{@common.continuar}",
-    "tituloRed": "MENU",
+    "tituloRed": "{@hub.menu|mayus}",
     "textoRed": "The battle is NOT paused: your rival keeps playing.",
     "combate": {
       "salir": "{@common.salir}",
@@ -29,7 +29,7 @@
   "profileMenu": {
     "entrar": "SIGN IN",
     "nuevo": "NEW",
-    "volver": "BACK",
+    "volver": "{@gamepad.acciones.volver|mayus}",
     "nombre": "{@common.nombre}",
     "accion": "DELETE",
     "si": "{@common.si}, {@profileMenu.accion}",
@@ -61,7 +61,7 @@
     },
     "sube": "Ascending",
     "baja": "Descending",
-    "buscar": "SEARCH",
+    "buscar": "{@hub.pokedex.buscarEtiqueta|mayus}",
     "buscarAria": "Search a {@names.movimiento}",
     "nada": "No {@names.movimiento} matches that filter.",
     "buscarAriaObj": "Search an item or consumable",
@@ -144,7 +144,7 @@
       "individual": "SINGLE",
       "doble": "DOUBLE"
     },
-    "equipo": "TEAM",
+    "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Single: you control your whole team. Double: you control the first ones and the rest go with {@trainers.misty}, a {@common.cpu} ally. With only one {@names.pokemon} there is no ally.",
     "si": "{@common.si}",
     "no": "{@common.no}"
@@ -297,7 +297,7 @@
     "jessie": "Jessie",
     "james": "James",
     "giovanni": "Giovanni",
-    "karateka": "Karate Master",
+    "karateka": "Koichi",
     "camper": "Camper",
     "hiker": "Hiker",
     "swimmer": "Swimmer",
@@ -374,7 +374,7 @@
         "other": "{0} repels"
       },
       "cuantas": "How many repels",
-      "etiqueta": "REPELS",
+      "etiqueta": "{@ui.recursos.nombre.repelentes.1|mayus}",
       "efecto": "Used automatically at the {@names.safari}, one per roll. It guarantees species you are missing or have at a low level.",
       "cuantos": {
         "zero": "You have no repels.",
@@ -393,7 +393,7 @@
         "other": "{0} super repels"
       },
       "cuantas": "How many super repels",
-      "etiqueta": "SUPER REPELS",
+      "etiqueta": "{@ui.recursos.nombre.superrepelentes.1|mayus}",
       "efecto": "Used automatically at the {@names.safari}, one per roll. It guarantees species you are missing.",
       "cuantos": {
         "zero": "You have no super repels.",
@@ -487,7 +487,7 @@
     "kanto": "Kanto"
   },
   "onlineScreen": {
-    "titulo": "NETWORK BATTLE",
+    "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
     "subtitulo": "NO REWARDS · LOCAL NETWORK OR SAME PC",
     "entrenador": "YOUR TRAINER",
     "entrenadorAnterior": "Previous trainer",
@@ -521,7 +521,7 @@
     "cantEquipo": "{@trainingScreen.equipo}",
     "equipoBtn": "EDIT",
     "equipoNoAbre": "The team editor can't be opened right now.",
-    "equipoTitulo": "YOUR TEAM",
+    "equipoTitulo": "{@hub.tuEquipo.etiqueta|mayus}",
     "equipoAnterior": "Previous team",
     "equipoSiguiente": "Next team",
     "equipoFijo": "Your team is locked until the encounter ends (gym or event in progress): it can't be edited now.",
@@ -574,17 +574,17 @@
     "teraQue": "Bans the {@items.135} and the {@items.136} in this room.",
     "z": "{@names.cristalZ|plural|mayus}",
     "zQue": "Bans {@names.cristalZ|plural} in this room.",
-    "objetos": "ITEMS",
+    "objetos": "{@market.objetos|mayus}",
     "objetosQue": "Bans all items in this room.",
     "ev": "EFFORT POINTS",
     "evQue": "Bans Effort Points in this room.",
     "tituloBanlist": "{@names.pokemon|mayus} BANLIST",
-    "buscar": "SEARCH BY NAME OR NUMBER",
+    "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RESULTS · TAP TO BAN / ALLOW",
     "sinBaneados": "None. Tap a {@names.pokemon} in the list to ban it.",
     "masResultados": "There are more: type to filter.",
-    "sinResultados": "None with that name or number.",
+    "sinResultados": "{@hub.pokedex.ninguno}",
     "restablecer": "RESET",
     "soloHost": "Only the host chooses this.",
     "errorPuerto": "The port goes from 1024 to 65535.",
@@ -660,7 +660,7 @@
     "repSinAlmacen": "This device can't save replays.",
     "repGana": "{0} WINS",
     "repContra": "{0} VS {1}",
-    "repEmpate": "DRAW",
+    "repEmpate": "{@combatLog.empate|mayus}",
     "sinReglas": "No rules",
     "objetoEn": "item on {0}",
     "equipoInvalido": "{0} (invalid)",
@@ -2487,7 +2487,7 @@
         "bloqueo-fantasma": {
           "titulo": "The tower ghost",
           "descripcion": "A ghostly presence scares everyone who comes close.",
-          "rival": "{@forms.marowak-alola}"
+          "rival": "{@pokemon.marowak}"
         },
         "bloqueo-gigante": {
           "titulo": "The giant on the road",
@@ -3087,20 +3087,20 @@
     },
     "combateEnRed": "{@onlineScreen.titulo}",
     "combateEnRedEtiqueta": "Network battle",
-    "amigos": "FRIENDS",
+    "amigos": "{@account.tituloAmigos|mayus}",
     "enLinea": "ONLINE",
     "conectando": "CONNECTING",
     "desconectado": "DISCONNECTED",
     "pronto": "SOON",
     "detalleDeCuenta": {
-      "conectando": "connecting…",
+      "conectando": "{@onlineScreen.conectando|minus}",
       "desconectado": "disconnected · reconnect",
       "invitado": "guest"
     },
     "chipDeCuenta": {
       "desconectada": "Account disconnected: reconnect",
       "normal": "Your account",
-      "suCuenta": "YOUR ACCOUNT",
+      "suCuenta": "{@hub.chipDeCuenta.normal|mayus}",
       "sinUsername": "NO USERNAME"
     },
     "ajustes": "{@names.ajustes}",
@@ -3111,10 +3111,10 @@
       "de151": "OF 151",
       "disponibles": "AVAILABLE",
       "safari": "{@names.safari}",
-      "market": "SHOP",
-      "misiones": "MISSIONS",
+      "market": "{@hubCards.market.titulo|mayus}",
+      "misiones": "{@hubCards.misiones.titulo|mayus}",
       "paraReclamar": "TO CLAIM",
-      "logros": "ACHIEVEMENTS",
+      "logros": "{@hubCards.logros.titulo|mayus}",
       "de": "OF {0}"
     },
     "tirada": "ROLL",
@@ -3370,11 +3370,11 @@
       "Five"
     ],
     "entrenamiento": {
-      "titulo": "Training",
+      "titulo": "{@names.entrenamiento|minus|inicial}",
       "frase": "A bench with a dummy to test your {@names.movimiento|plural} and your team at your own pace, before fighting for real."
     },
     "safari": {
-      "titulo": "Safari",
+      "titulo": "{@names.safari|minus|inicial}",
       "frase": "Ticket rolls to get new {@names.pokemon} from the zones you've already opened, with the odds in plain sight. Duplicates give you gold and level yours up if it is lower."
     },
     "market": {
@@ -3393,7 +3393,7 @@
   "account": {
     "busqueda": {
       "codigo": "CODE",
-      "apodo": "USERNAME"
+      "apodo": "{@login.username.etiqueta|mayus}"
     },
     "copiar": "COPY",
     "copiado": "COPIED",
@@ -3439,13 +3439,13 @@
     },
     "tituloCuenta": "Account",
     "tituloAmigos": "Friends",
-    "cuenta": "ACCOUNT",
+    "cuenta": "{@account.tituloCuenta|mayus}",
     "amigos": "{@hub.amigos}",
     "solicitudes": "REQUESTS",
     "enviadas": "SENT",
     "bloqueados": "BLOCKED",
     "esperando": "WAITING",
-    "conectando": "CONNECTING…",
+    "conectando": "{@onlineScreen.conectando|mayus}",
     "noContesto": "THE ACCOUNT DIDN'T RESPOND",
     "desconectado": "{@hub.desconectado}",
     "sinAmigos": "No friends yet: share your code or search for them by username.",
@@ -3454,7 +3454,7 @@
     "cuentasNoEstan": "ACCOUNTS ARE NOT IN THIS VERSION YET",
     "entrarCon": "SIGN IN WITH",
     "conProveedor": "WITH {0}",
-    "tuCuenta": "your account",
+    "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
     "notaConCuenta": "With an account you keep your collection and friends on any computer, see who's online and invite them to your room.",
     "notaVersion": "Accounts aren't in this version yet: soon you'll be able to add friends and invite them to your room.",
     "notaSumar": "With an account you add friends, see who's online and invite them to your room with one click.",
@@ -3485,7 +3485,7 @@
       "unirse": {
         "titulo": "HAVE A CODE?",
         "ayuda": "Ask whoever made the room, or open the link they sent you.",
-        "codigo": "ROOM CODE",
+        "codigo": "{@lobby.pantalla.codigoAria|mayus}",
         "unirme": "JOIN"
       },
       "visibilidad": "{@onlineScreen.sala}",
@@ -3517,7 +3517,7 @@
     "equipo": {
       "crear": "CREATE",
       "editar": "{@onlineScreen.equipoBtn}",
-      "cargando": "LOADING…",
+      "cargando": "{@notices.misiones.cargando|mayus}",
       "sinEquipo": "{@hub.principal.sinEquipo}",
       "numero": "TEAM {0}",
       "sinEquipoDelModo": {
@@ -3578,7 +3578,7 @@
       "fueraDeLaSala": "OUT OF THE ROOM",
       "sinConexion": "NO CONNECTION",
       "seCortoLaConexion": "{@onlineScreen.seCorto}",
-      "preparandoLaArena": "PREPARING THE ARENA",
+      "preparandoLaArena": "{@match.contraLaCpu.preparandoLaArena|mayus}",
       "cargandoLaArena": "Loading the arena…",
       "arenaNoCargo": "Couldn't load the arena for this online match.",
       "sala": "{@onlineScreen.sala}",
@@ -3597,7 +3597,7 @@
       "copiar": "COPY LINK",
       "aria": "room code {0}",
       "fallo": "Couldn't copy: select the code and copy it by hand.",
-      "cambioDeNivel": "Changing the bot level makes a new room: send the link again."
+      "cambioDeNivel": "Changing the {@common.cpu} level makes a new room: send the link again."
     },
     "arranque": {
       "empezar": "START",
@@ -3648,13 +3648,13 @@
       },
       "listo": {
         "titulo": "DONE!",
-        "texto": "Finish the battle. Win or lose, you'll pick your first three {@names.pokemon} next."
+        "texto": "Finish the battle. Win or lose, you'll pick your first {@names.pokemon} next."
       },
       "botonDerecho": "RIGHT BUTTON",
       "ruedaTecla": "WHEEL",
       "caminar": "WALK",
-      "saltar": "JUMP",
-      "esquivar": "DODGE",
+      "saltar": "{@controls.acciones.saltar|mayus}",
+      "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
         "moverse": "Rest your left thumb and drag it to walk. {@match.tactil.salto} jumps and {@match.esquiva.nombre} dodges: one dodge every {0} s, save it for when you need it most.",
@@ -3715,7 +3715,7 @@
     "filaQue": "Which key does what in battle. For Aim/Cancel, click with the mouse button you want.",
     "configurar": "{@trainingScreen.configurar}",
     "titulo": "KEYBOARD CONTROLS",
-    "intro": "Press an action, then the key you want. For Aim and Cancel, click the label with the mouse button you want to use. It's saved in this browser.",
+    "intro": "Press an action, then the key you want. For Aim and Cancel, click the label with the mouse button you want to use.",
     "moverse": "{@trainingScreen.ias.moverse}",
     "atacar": "{@trainingScreen.ias.atacar}",
     "cambiar": "{@guide.ftue.calmar.titulo}",
@@ -3734,6 +3734,8 @@
       "bancoIzq": "Bench: previous",
       "bancoDer": "Bench: next",
       "sacar": "Send out the chosen one",
+      "tira5": "Send out the 5th member",
+      "tira6": "Send out the 6th member",
       "descansar": "Rest",
       "acercar": "Zoom in",
       "alejar": "Zoom out"
@@ -3774,7 +3776,7 @@
   "routes": {
     "miga": {
       "gimnasio": "{@hub.gimnasio}",
-      "starters": "STARTERS"
+      "starters": "{@teams.primero|mayus}"
     },
     "starters": {
       "titulo": "PICK YOUR FIRST {@names.pokemon|mayus}",
@@ -3806,8 +3808,6 @@
       "meta": "GOAL",
       "campeon": "{@hub.campeon}",
       "lider": "LEADER",
-      "saca": "Brings 3 of their {0} depending on your team.",
-      "sacaVisible": "PICKS 3 OF THEIR {0} BASED ON YOUR TEAM",
       "ariaSigue": ", next",
       "ariaGanado": ", won",
       "ariaGanada": ", won",
@@ -3852,7 +3852,7 @@
     },
     "gimnasio": {
       "necesita3": "YOUR ACTIVE TEAM IS EMPTY: BUILD IT WITH A",
-      "pelea": "Your active team fights, in its lineup order. You pick the three in {@trainingScreen.equipo}.",
+      "pelea": "Your active team fights, in its lineup order. You pick the members in {@trainingScreen.equipo}.",
       "detalle": "{0} Losing ends the encounter and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. During the encounter your team is locked: pick it before starting. Routes don't advance the ladder: they pay gold and tickets.",
       "aMedias": "ENCOUNTER IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH THEIR CURRENT {@stats.ps}",
       "perderVuelve": "LOSING SENDS YOU BACK TO {@trainers.lorelei|mayus}",
@@ -3910,15 +3910,14 @@
       "apuntar": "Hold to aim; release to fire",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
       "cancelar": "While aiming, cancel",
-      "nota": "Some {@names.movimiento|plural} trigger again when you release a second time (dig, resurface)."
+      "nota": "Some {@names.movimiento|plural} can be launched again to end them early."
     },
     "cambiar": {
       "titulo": "{@guide.ftue.calmar.titulo}",
       "elegir": "Choose who to send out",
-      "toqueDe": "Tap ",
       "alElegido": "Send out the chosen one",
       "manteniendo": "Holding {0}: throw them to the mouse point",
-      "nota": "You can switch at any time, except mid-{@names.movimiento}. While it returns to the ball it takes hits. The one that faints doesn't come back."
+      "nota": "You can switch at any time, except mid-{@names.movimiento} or while trapped. While it returns to its Poké Ball it can still take hits. A fainted {@names.pokemon} can't come back."
     },
     "camara": {
       "titulo": "CAMERA",
@@ -4202,7 +4201,7 @@
       "nuevo": "{@profileMenu.nuevo}",
       "enElHueco": "{@collection.coleccion.enElHueco}",
       "seAbrenConMasNivel": "OPEN AT A HIGHER LEVEL",
-      "elProximo": "next: {0} at LV {1}",
+      "elProximo": "Next: {0} at LV {1}",
       "desde": "{@guide.cartel.desde}",
       "pasaPorUno": "Hover over one to compare. Select it to put it in this slot.",
       "poder": "{@editorFilters.ordenes.poder}",
@@ -4314,7 +4313,7 @@
         "nota": "One per {@names.pokemon}. It isn't consumed: it can be swapped at any time."
       },
       "evolucion": {
-        "titulo": "EVOLUTION",
+        "titulo": "{@collection.evolucion.dialogo|mayus}",
         "nota": "Stones and Evolution Items: single use. Evolves a {@names.pokemon} on your team."
       },
       "pocion": {
@@ -4380,7 +4379,7 @@
       "usanYMas": "USED BY: {0} AND {1} MORE"
     },
     "confirmar": {
-      "proximo": "The next one costs {0} gold.",
+      "proximo": "The next one you buy will cost {0} gold.",
       "bayas": "{@names.baya|plural} are consumed when they activate. ",
       "cristales": "{@names.cristalZ|plural} are exhausted when the Z-{@names.movimiento|inicial} activates and return after the battle. ",
       "seguros": "Activates once per battle and is not used up. ",
@@ -4457,7 +4456,7 @@
       "abriendo": "Opening the Safari…",
       "zona": "{@names.safari} ZONE",
       "tirar": "THROW {0}",
-      "elPool": "AVAILABLE {@names.pokemon|mayus}",
+      "elPool": "{@notices.safari.poolDeHoy|mayus}",
       "todos": "YOU HAVE THEM ALL!",
       "faltan": "MISSING {0} OF {1}",
       "regla": "LV {0} · {1}% INTERMEDIATES",
@@ -4614,7 +4613,7 @@
     }
   },
   "onlineRoom": {
-    "version": "There's a new version of the game: reload the page.",
+    "version": "{@ui.carga.versionNueva}",
     "malformado": "The server didn't understand a message and closed the connection.",
     "flood": "Too many messages in a row: the server closed the connection.",
     "orden": "That can't be done right now.",
@@ -4627,7 +4626,7 @@
     "noAnfitrion": "Only the room's owner can do that.",
     "echado": "The room's owner removed you. You can't rejoin that room.",
     "faltanListos": "Some players aren't ready yet.",
-    "asientosVacios": "Players missing: there are empty spots and the room doesn't use bots.",
+    "asientosVacios": "Players missing: there are empty spots and the room doesn't use the {@common.cpu}.",
     "nadieSentado": "Nobody is seated: take a spot to start.",
     "limiteSalas": "You've opened too many rooms: close one before creating another.",
     "limiteConexiones": "Too many connections from your network.",
@@ -4645,11 +4644,11 @@
     "equipoNoSeManda": "Your team can't be sent (check it in the team builder).",
     "elegiDeTuColeccion": "This room plays {0} vs {0}: pick {0} {@names.pokemon} from your collection.",
     "coleccionNoSeManda": "Your collection team can't be sent.",
-    "asientoLibreConBot": "open · {0} bot if nobody joins",
+    "asientoLibreConBot": "open · {@common.cpu} {0} if nobody joins",
     "esperandoJugador": "waiting for a player",
     "sinConexion": "Couldn't connect to the server.",
     "conexionCortada": "The connection to the server was lost.",
-    "bot": "bot ({0})"
+    "bot": "{@common.cpu} ({0})"
   },
   "arenas": {
     "estadio": "DEFAULT",
@@ -4802,13 +4801,13 @@
       "preparandoLosEfectos": "Preparing effects · {0}%",
       "arena": "{@match.hud.arena}",
       "errorDeCarga": "Couldn't load the arena. Check your connection and try again.",
-      "finDePrueba": "Win or lose, now you choose your first three {@names.pokemon}.",
+      "finDePrueba": "Win or lose, now you choose your first {@names.pokemon}.",
       "elegirStarters": "CHOOSE MY STARTER",
       "finDeMedicion": "The benchmark finished.",
       "otraIgual": "AGAIN",
       "esperandoAlRival": "Waiting for the opponent…",
       "lineaFin": "{0} vs {1} · {2}",
-      "jugador": "PLAYER",
+      "jugador": "{@ui.jugador|mayus}",
       "anfitrion": "{@onlineScreen.anfitrion}",
       "rival": "{@common.rival}",
       "seCorto": "MATCH CUT SHORT",
@@ -4910,7 +4909,7 @@
       "volver": "{@profileMenu.volver}",
       "cargandoElJuego": "Loading the game",
       "noSePudo": "Couldn't load the game. Check your connection and try again.",
-      "versionNueva": "There's a new version of the game: reload the page (F5)."
+      "versionNueva": "There's a new version of the game: reload the page."
     },
     "celular": {
       "horizontal": "PokeRivals is played with the phone sideways.",
@@ -4963,7 +4962,7 @@
         ],
         "shiny": [
           "shiny {@names.pokemon}",
-          "{@ui.recursos.nombre.shiny.0}"
+          "shiny {@names.pokemon}"
         ]
       },
       "visible": {
@@ -4976,12 +4975,12 @@
           "{@ui.recursos.visible.oro.0}"
         ],
         "boletos": [
-          "TICKET",
-          "TICKETS"
+          "{@ui.recursos.nombre.boletos.0|mayus}",
+          "{@ui.recursos.nombre.boletos.1|mayus}"
         ],
         "medallas": [
-          "BADGE",
-          "BADGES"
+          "{@ui.recursos.nombre.medallas.0|mayus}",
+          "{@ui.recursos.nombre.medallas.1|mayus}"
         ],
         "repelentes": [
           "{@shopRepel.normal.nombre|mayus}",
@@ -4997,11 +4996,11 @@
         ],
         "superpociones": [
           "{@items.100|mayus}",
-          "SUPER POTIONS"
+          "{@ui.recursos.nombre.superpociones.1|mayus}"
         ],
         "hiperpociones": [
           "{@items.101|mayus}",
-          "HYPER POTIONS"
+          "{@ui.recursos.nombre.hiperpociones.1|mayus}"
         ],
         "shiny": [
           "SHINY",
@@ -5021,7 +5020,7 @@
       "sinBaya": "No consumable",
       "cambiar": "{0}: change",
       "equipar": "{0}: equip",
-      "objeto": "ITEM",
+      "objeto": "{@banners.huecos.objeto|mayus}",
       "baya": "{@names.baya|mayus}",
       "huecoLibreMarca": "{@guide.guia.huecoLibreMarca}",
       "puedeSubir": "{0} can level up to {1}",
@@ -5174,7 +5173,7 @@
       "vueltaYDesafios": "THE FULL RUN AND THE 6 CHALLENGES",
       "tope": "LV CAP {0}",
       "hueco": "{0|ordinal|mayus} {@names.movimiento|mayus}",
-      "lugarEquipo": "{0|ordinal|mayus} {@names.pokemon|mayus} ON THE TEAM",
+      "lugarEquipo": "{0|ordinal|mayus} {@names.pokemon|mayus} ON THE {@trainingScreen.equipo}",
       "abreMenu": {
         "laboratorio": "{@laboratory.titulo}",
         "entrenamiento": "{@names.entrenamiento}"
@@ -5421,7 +5420,7 @@
       "aliado": "{@settingsTabs.multiBandoOps.aliado}",
       "rival": "{@common.rival}",
       "volvio": "{0} IS BACK",
-      "juegaUnBot": "{0} DIDN'T RETURN · A BOT PLAYS",
+      "juegaUnBot": "{0} DIDN'T RETURN · THE {@common.cpu} PLAYS",
       "seDesconectoEspera": "{0} DISCONNECTED · {1} s TO RETURN",
       "seDesconecto": "{0} DISCONNECTED",
       "perdida": {
@@ -5447,7 +5446,7 @@
     "principal": "MAIN ABILITY"
   },
   "replays": {
-    "guardar": "SAVE REPLAY",
+    "guardar": "{@replays.dondeGuardar|mayus}",
     "guardada": "SAVED",
     "dondeGuardar": "Save replay",
     "tipoArchivo": "PokeRivals replay",
@@ -5487,7 +5486,7 @@
     "vacio": "Nothing has happened yet.",
     "inicio": "The battle begins: {0} vs {1}",
     "inicioEnArena": "The battle begins: {0} vs {1}, in the {2} arena",
-    "rival": "the rival",
+    "rival": "{@networkMatch.fin.elRival|inicialminus}",
     "extras": "({0})",
     "usa": "Used {0}",
     "dano": "{0}: {1} damage to {2}",
@@ -5693,7 +5692,7 @@
     "68": {
       "nombre": "G-Max Chi Strike",
       "que": "Your next damaging hit is a crit (+50%) if you use it within 12 s. Your ally gets the same. It applies when you land a {@types.fighting}-type {@names.movimiento} with your Gigantamax form.",
-      "cuando": "Use it before your strongest hit to fish for crits."
+      "cuando": "Land it right before your hardest hit so that one crits."
     },
     "94": {
       "nombre": "G-Max Terror",
@@ -7236,7 +7235,7 @@
     },
     "focus-energy": {
       "que": "Your next damaging hit is a crit (+50%) if you use it within 10 s. It doesn't raise stats.",
-      "cuando": "Activate it before your strongest hit to go for crits."
+      "cuando": "Use it before your strongest hit to go for crits."
     },
     "belly-drum": {
       "que": "You raise your {@stats.ataque} to the max for 10 s in exchange for half your {@stats.ps}. It fails if you have half your {@stats.ps} or less.",

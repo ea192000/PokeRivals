@@ -12,7 +12,7 @@
     "titulo": "PAUSA",
     "texto": "La partida está en pausa.",
     "continuar": "{@common.continuar}",
-    "tituloRed": "MENÚ",
+    "tituloRed": "{@hub.menu|mayus}",
     "textoRed": "El combate NO se pausa: tu rival sigue jugando.",
     "combate": {
       "salir": "{@common.salir}",
@@ -29,7 +29,7 @@
   "profileMenu": {
     "entrar": "ENTRAR",
     "nuevo": "NUEVO",
-    "volver": "VOLVER",
+    "volver": "{@gamepad.acciones.volver|mayus}",
     "nombre": "{@common.nombre}",
     "accion": "BORRAR",
     "si": "{@common.si}, {@profileMenu.accion}",
@@ -61,7 +61,7 @@
     },
     "sube": "De menor a mayor",
     "baja": "De mayor a menor",
-    "buscar": "BUSCAR",
+    "buscar": "{@hub.pokedex.buscarEtiqueta|mayus}",
     "buscarAria": "Buscar un {@names.movimiento}",
     "nada": "Ningún {@names.movimiento} con ese filtro.",
     "buscarAriaObj": "Buscar un objeto o consumible",
@@ -144,7 +144,7 @@
       "individual": "INDIVIDUAL",
       "doble": "DOBLE"
     },
-    "equipo": "EQUIPO",
+    "equipo": "{@savedTeams.prefijo|mayus}",
     "equipoQue": "Individual: manejas a todo tu equipo. Doble: los primeros los manejas tú y el resto va con {@trainers.misty}, una aliada de la {@common.cpu}. Con un solo {@names.pokemon} no hay aliado.",
     "si": "{@common.si}",
     "no": "{@common.no}"
@@ -297,7 +297,7 @@
     "jessie": "Jessie",
     "james": "James",
     "giovanni": "Giovanni",
-    "karateka": "Maestro Karate",
+    "karateka": "Koichi",
     "camper": "Campista",
     "hiker": "Montañero",
     "swimmer": "Nadador",
@@ -374,7 +374,7 @@
         "other": "{0} repelentes"
       },
       "cuantas": "Cuántos repelentes",
-      "etiqueta": "REPELENTES",
+      "etiqueta": "{@ui.recursos.nombre.repelentes.1|mayus}",
       "efecto": "Se gasta automáticamente en el {@names.safari}, uno por tirada. Garantiza especies que te faltan o que tienes con poco nivel.",
       "cuantos": {
         "zero": "No tienes repelentes.",
@@ -393,7 +393,7 @@
         "other": "{0} superrepelentes"
       },
       "cuantas": "Cuántos superrepelentes",
-      "etiqueta": "SUPERREPELENTES",
+      "etiqueta": "{@ui.recursos.nombre.superrepelentes.1|mayus}",
       "efecto": "Se gasta automáticamente en el {@names.safari}, uno por tirada. Garantiza especies que te faltan.",
       "cuantos": {
         "zero": "No tienes superrepelentes.",
@@ -405,7 +405,7 @@
   "laboratory": {
     "titulo": "LABORATORIO",
     "intercambio": "INTERCAMBIO PRODIGIOSO",
-    "intercambioNota": "Envía un {@names.pokemon} que tenga forma regional y recibe una forma que todavía no tienes. El que envías sale de tu colección y de tus equipos; lo que tenía equipado vuelve al inventario.",
+    "intercambioNota": "Envía un {@names.pokemon} que tenga forma regional y recibe una forma que todavía no tienes. El que envías sale de tu colección y de tus equipos, y lo que tenía equipado vuelve al inventario.",
     "crianza": "CENTRO DE CRIANZA",
     "crianzaNota": "Deja un {@names.pokemon} de una línea con bebé y su pareja (un {@pokemon.ditto} u otro de la misma línea): después de {0} combates o de 24 horas eclosiona el huevo. Mientras tanto ninguno de los dos puede combatir.",
     "elegi": "ELIGE UN {@names.pokemon|mayus}",
@@ -487,7 +487,7 @@
     "kanto": "Kanto"
   },
   "onlineScreen": {
-    "titulo": "COMBATE EN RED",
+    "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
     "subtitulo": "SIN PREMIOS · RED LOCAL O MISMA PC",
     "entrenador": "TU ENTRENADOR",
     "entrenadorAnterior": "Entrenador anterior",
@@ -517,11 +517,11 @@
     "estandar": "ESTÁNDAR",
     "nivelN": "{@common.nivel}",
     "cantidad": "{@names.pokemon|mayus}",
-    "cantidadQue": "Cuántos {@names.pokemon} pelea cada uno. {@trainingScreen.equipo}: tantos como tenga el que lleve menos. 3: tres por jugador (en 2 contra 2, 6 por PC). 6: seis obligatorios; a quien le falten no puede estar {@onlineScreen.listoTxt}.",
+    "cantidadQue": "Cuántos {@names.pokemon} pelea cada uno. {@trainingScreen.equipo}: tantos como tenga el que lleve menos. 3: tres por jugador (en 2 contra 2, 6 por PC). 6: seis obligatorios, y quien no los tenga no puede estar {@onlineScreen.listoTxt}.",
     "cantEquipo": "{@trainingScreen.equipo}",
     "equipoBtn": "EDITAR",
     "equipoNoAbre": "No se pudo abrir el editor de equipo ahora.",
-    "equipoTitulo": "TU EQUIPO",
+    "equipoTitulo": "{@hub.tuEquipo.etiqueta|mayus}",
     "equipoAnterior": "Equipo anterior",
     "equipoSiguiente": "Equipo siguiente",
     "equipoFijo": "Tu equipo está fijo hasta terminar el encuentro (gimnasio o evento en curso): no se puede editar ahora.",
@@ -574,17 +574,17 @@
     "teraQue": "Prohíbe el {@items.135} y el {@items.136} en esta sala.",
     "z": "{@names.cristalZ|plural|mayus}",
     "zQue": "Prohíbe los {@names.cristalZ|plural} en esta sala.",
-    "objetos": "OBJETOS",
+    "objetos": "{@market.objetos|mayus}",
     "objetosQue": "Prohíbe todos los objetos del juego en esta sala.",
     "ev": "PUNTOS DE ESFUERZO",
     "evQue": "Prohíbe los Puntos de Esfuerzo en esta sala.",
     "tituloBanlist": "{@names.pokemon|mayus} VETADOS",
-    "buscar": "BUSCAR POR NOMBRE O NÚMERO",
+    "buscar": "{@hub.pokedex.buscar}",
     "baneadosTitulo": "{@onlineScreen.banlist}",
     "resultados": "RESULTADOS · TOCA PARA VETAR / PERMITIR",
     "sinBaneados": "Ninguno. Busca un {@names.pokemon} y tócalo para vetarlo.",
     "masResultados": "Hay más: escribe para filtrar.",
-    "sinResultados": "Ninguno con ese nombre o número.",
+    "sinResultados": "{@hub.pokedex.ninguno}",
     "restablecer": "RESTABLECER",
     "soloHost": "Solo el anfitrión elige esto.",
     "errorPuerto": "El puerto va de 1024 a 65535.",
@@ -608,7 +608,7 @@
     "pasaleIp": "Pásale esto al otro jugador (clic para copiar): ",
     "copiado": "¡COPIADO!",
     "conectadoA": "Conectado a ",
-    "errorSinRele": "No se pudo abrir la sala. (En el navegador hace falta abrir el juego con serve.bat y que no use --no-network; en el juego de escritorio no.)",
+    "errorSinRele": "No se pudo abrir la sala. (En el navegador hay que abrir el juego con serve.bat y sin --no-network. En el juego de escritorio no hace falta.)",
     "errorSinAnfitrion": "No se pudo conectar. Revisa la IP y el puerto, y que el anfitrión ya haya abierto la sala.",
     "seCorto": "Se cortó la conexión.",
     "releOcupado": "Ya hay una sala abierta en ese puerto.",
@@ -660,7 +660,7 @@
     "repSinAlmacen": "Este equipo no deja guardar repeticiones.",
     "repGana": "GANA {0}",
     "repContra": "{0} VS {1}",
-    "repEmpate": "EMPATE",
+    "repEmpate": "{@combatLog.empate|mayus}",
     "sinReglas": "Sin reglas",
     "objetoEn": "objeto en {0}",
     "equipoInvalido": "{0} (no válido)",
@@ -800,8 +800,8 @@
     },
     "dry-skin": {
       "nombre": "Piel Seca",
-      "que": "Los {@names.movimiento|plural} de tipo {@types.water} te curan en vez de dañarte. Con {@fields.lluvia.nombre|minus} o en una arena con agua te curas poco a poco; con {@fields.sol.nombre|minus} o en una arena con hierba pierdes {@stats.ps} poco a poco y los {@names.movimiento|plural} de tipo {@types.fire} te infligen un 25% más de daño.",
-      "cuando": "Elígela si tu equipo pone {@fields.lluvia.nombre|minus} o contra rivales de tipo {@types.water}; evítala si el rival pone {@fields.sol.nombre|minus}."
+      "que": "Los {@names.movimiento|plural} de tipo {@types.water} te curan en vez de dañarte. Con {@fields.lluvia.nombre|minus} o en una arena con agua te curas poco a poco. Con {@fields.sol.nombre|minus} o en una arena con hierba pierdes {@stats.ps} poco a poco, y los {@names.movimiento|plural} de tipo {@types.fire} te infligen un 25% más de daño.",
+      "cuando": "Elígela si tu equipo pone {@fields.lluvia.nombre|minus} o contra rivales de tipo {@types.water}. Evítala si el rival pone {@fields.sol.nombre|minus}."
     },
     "early-bird": {
       "nombre": "Madrugar",
@@ -2487,7 +2487,7 @@
         "bloqueo-fantasma": {
           "titulo": "El fantasma de la torre",
           "descripcion": "Una presencia espectral asusta a todos los que se acercan.",
-          "rival": "{@forms.marowak-alola}"
+          "rival": "{@pokemon.marowak}"
         },
         "bloqueo-gigante": {
           "titulo": "El gigante del camino",
@@ -3135,7 +3135,7 @@
   },
   "shopTraining": {
     "pestana": "{@names.entrenamiento}",
-    "nota": "Se compran y se usan en el momento en un {@names.pokemon} de tu colección: las {@names.menta|plural} cambian la naturaleza; las {@names.vitamina|plural} y el {@items.-300}, el esfuerzo; el {@items.-3} desbloquea otra habilidad.",
+    "nota": "Se compran y se usan en el momento en un {@names.pokemon} de tu colección. Las {@names.menta|plural} cambian la naturaleza, las {@names.vitamina|plural} y el {@items.-300} cambian el esfuerzo, y el {@items.-3} desbloquea otra habilidad.",
     "gimnasio": {
       "vitaminas": {
         "one": "{0} {@names.vitamina}",
@@ -3286,20 +3286,20 @@
     },
     "combateEnRed": "{@onlineScreen.titulo}",
     "combateEnRedEtiqueta": "Combate en red",
-    "amigos": "AMIGOS",
+    "amigos": "{@account.tituloAmigos|mayus}",
     "enLinea": "EN LÍNEA",
     "conectando": "CONECTANDO",
     "desconectado": "DESCONECTADO",
     "pronto": "PRONTO",
     "detalleDeCuenta": {
-      "conectando": "conectando…",
+      "conectando": "{@onlineScreen.conectando|minus}",
       "desconectado": "desconectado · reconectar",
       "invitado": "invitado"
     },
     "chipDeCuenta": {
       "desconectada": "Cuenta desconectada: reconectar",
       "normal": "Tu cuenta",
-      "suCuenta": "TU CUENTA",
+      "suCuenta": "{@hub.chipDeCuenta.normal|mayus}",
       "sinUsername": "SIN NOMBRE DE USUARIO"
     },
     "ajustes": "{@names.ajustes}",
@@ -3310,10 +3310,10 @@
       "de151": "DE 151",
       "disponibles": "DISPONIBLES",
       "safari": "{@names.safari}",
-      "market": "TIENDA",
-      "misiones": "MISIONES",
+      "market": "{@hubCards.market.titulo|mayus}",
+      "misiones": "{@hubCards.misiones.titulo|mayus}",
       "paraReclamar": "PARA RECLAMAR",
-      "logros": "LOGROS",
+      "logros": "{@hubCards.logros.titulo|mayus}",
       "de": "DE {0}"
     },
     "tirada": "TIRADA",
@@ -3336,16 +3336,16 @@
       "mas": "MÁS",
       "jugaste": "JUGASTE",
       "combateDeRuta": "{@names.combateRuta|mayus}",
-      "ayudaDeRuta": "Un rival al azar. Ganando paga {oroGanado} de oro y {boletosGanados} boletos; perdiendo, {oroPerdido} y {boletosPerdidos}. Los primeros {porDia} combates de cada día pagan; los hitos del gimnasio pagan siempre. Con el oro, {@names.caramelo|plural} en la {@hub.tarjetas.market}.",
+      "ayudaDeRuta": "Un rival al azar. Si ganas, paga {oroGanado} de oro y {boletosGanados} boletos, y si pierdes, {oroPerdido} y {boletosPerdidos}. Pagan los primeros {porDia} combates de cada día, y los hitos del gimnasio, siempre. Con el oro, {@names.caramelo|plural} en la {@hub.tarjetas.market}.",
       "tuEquipo": "{@onlineScreen.equipoTitulo}",
       "listoN": "LISTO {0}",
-      "barra": "Tu equipo nivel {0}; listo desde {1}; {2} nivel {3}",
+      "barra": "Tu equipo: nivel {0}. Listo desde {1}. {2}: nivel {3}.",
       "nivelDesconocido": " NV ?",
       "nivel": " NV {0}",
       "proximo": "SIGUIENTE · {0} · {1}",
       "empeza": "COMIENZA",
       "eligiTusStarters": "ELIGE TU INICIAL",
-      "tresPokemon": "Tu primer {@names.pokemon}; el segundo se consigue en el Safari.",
+      "tresPokemon": "Tu primer {@names.pokemon}. El segundo se consigue en el Safari.",
       "sigueMarca": "SIGUE",
       "cargandoTuProgreso": "Cargando tu progreso…",
       "gimnasios": "GIMNASIOS",
@@ -3569,11 +3569,11 @@
       "Cinco"
     ],
     "entrenamiento": {
-      "titulo": "Entrenamiento",
+      "titulo": "{@names.entrenamiento|minus|inicial}",
       "frase": "Un banco con un muñeco para probar tus {@names.movimiento|plural} y tu equipo sin prisa, antes de combatir de verdad."
     },
     "safari": {
-      "titulo": "Safari",
+      "titulo": "{@names.safari|minus|inicial}",
       "frase": "Tiradas con boletos para conseguir {@names.pokemon} nuevos de las zonas que ya abriste, con las probabilidades a la vista. Los repetidos te dan oro y suben de nivel al tuyo si está más bajo."
     },
     "market": {
@@ -3592,7 +3592,7 @@
   "account": {
     "busqueda": {
       "codigo": "CÓDIGO",
-      "apodo": "NOMBRE DE USUARIO"
+      "apodo": "{@login.username.etiqueta|mayus}"
     },
     "copiar": "COPIAR",
     "copiado": "COPIADO",
@@ -3638,13 +3638,13 @@
     },
     "tituloCuenta": "Cuenta",
     "tituloAmigos": "Amigos",
-    "cuenta": "CUENTA",
+    "cuenta": "{@account.tituloCuenta|mayus}",
     "amigos": "{@hub.amigos}",
     "solicitudes": "SOLICITUDES",
     "enviadas": "ENVIADAS",
     "bloqueados": "BLOQUEADOS",
     "esperando": "ESPERANDO",
-    "conectando": "CONECTANDO…",
+    "conectando": "{@onlineScreen.conectando|mayus}",
     "noContesto": "LA CUENTA NO CONTESTÓ",
     "desconectado": "{@hub.desconectado}",
     "sinAmigos": "Todavía no tienes amigos: comparte tu código o búscalos por nombre de usuario.",
@@ -3653,7 +3653,7 @@
     "cuentasNoEstan": "LAS CUENTAS TODAVÍA NO ESTÁN EN ESTA VERSIÓN",
     "entrarCon": "ENTRAR CON",
     "conProveedor": "CON {0}",
-    "tuCuenta": "tu cuenta",
+    "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
     "notaConCuenta": "Con cuenta guardas tu colección y tus amigos en cualquier ordenador, ves quién está en línea y lo invitas a tu sala.",
     "notaVersion": "Las cuentas todavía no están en esta versión: muy pronto vas a poder sumar amigos e invitarlos a tu sala.",
     "notaSumar": "Con cuenta sumas amigos, ves quién está en línea y los invitas a tu sala con un clic.",
@@ -3684,7 +3684,7 @@
       "unirse": {
         "titulo": "¿TIENES UN CÓDIGO?",
         "ayuda": "Pídeselo a quien armó la sala, o abre el enlace que te pasó.",
-        "codigo": "CÓDIGO DE LA SALA",
+        "codigo": "{@lobby.pantalla.codigoAria|mayus}",
         "unirme": "UNIRME"
       },
       "visibilidad": "{@onlineScreen.sala}",
@@ -3716,7 +3716,7 @@
     "equipo": {
       "crear": "CREAR",
       "editar": "{@onlineScreen.equipoBtn}",
-      "cargando": "CARGANDO…",
+      "cargando": "{@notices.misiones.cargando|mayus}",
       "sinEquipo": "{@hub.principal.sinEquipo}",
       "numero": "EQUIPO {0}",
       "sinEquipoDelModo": {
@@ -3777,7 +3777,7 @@
       "fueraDeLaSala": "FUERA DE LA SALA",
       "sinConexion": "SIN CONEXIÓN",
       "seCortoLaConexion": "{@onlineScreen.seCorto}",
-      "preparandoLaArena": "PREPARANDO LA ARENA",
+      "preparandoLaArena": "{@match.contraLaCpu.preparandoLaArena|mayus}",
       "cargandoLaArena": "Cargando la arena…",
       "arenaNoCargo": "No se pudo cargar la arena del combate en red.",
       "sala": "{@onlineScreen.sala}",
@@ -3796,7 +3796,7 @@
       "copiar": "COPIAR ENLACE",
       "aria": "código de la sala {0}",
       "fallo": "No se pudo copiar: selecciona el código y cópialo a mano.",
-      "cambioDeNivel": "Al cambiar el nivel del bot se crea una sala nueva. Vuelve a compartir el enlace."
+      "cambioDeNivel": "Al cambiar el nivel de la {@common.cpu} se crea una sala nueva. Vuelve a compartir el enlace."
     },
     "arranque": {
       "empezar": "COMENZAR",
@@ -3843,17 +3843,17 @@
       },
       "cambiar": {
         "titulo": "{@guide.ftue.calmar.titulo}",
-        "texto": "{0} y {1} eligen a quién sacar; {2} lo saca."
+        "texto": "{0} y {1} eligen a quién sacar, y {2} lo saca."
       },
       "listo": {
         "titulo": "¡LISTO!",
-        "texto": "Termina el combate. Ganes o pierdas, después eliges tus tres primeros {@names.pokemon}."
+        "texto": "Termina el combate. Ganes o pierdas, después eliges tu primer {@names.pokemon}."
       },
       "botonDerecho": "BOTÓN DERECHO",
       "ruedaTecla": "RUEDA",
       "caminar": "CAMINAR",
-      "saltar": "SALTAR",
-      "esquivar": "ESQUIVAR",
+      "saltar": "{@controls.acciones.saltar|mayus}",
+      "esquivar": "{@controls.acciones.esquivar|mayus}",
       "pausa": "{@pause.titulo}",
       "tactil": {
         "moverse": "Apoya el pulgar izquierdo y arrástralo para caminar. {@match.tactil.salto} salta y {@match.esquiva.nombre} esquiva: una esquiva cada {0} s, guárdala para cuando más la necesites.",
@@ -3914,7 +3914,7 @@
     "filaQue": "Qué tecla hace cada cosa en el combate. En Apuntar/Cancelar, haz clic con el botón del ratón que quieras.",
     "configurar": "{@trainingScreen.configurar}",
     "titulo": "CONTROLES DEL TECLADO",
-    "intro": "Pulsa una acción y después la tecla que quieras. En Apuntar y Cancelar, haz clic en el rótulo con el botón del ratón que quieras usar. Se guarda en este navegador.",
+    "intro": "Pulsa una acción y después la tecla que quieras. En Apuntar y Cancelar, haz clic en el rótulo con el botón del ratón que quieras usar.",
     "moverse": "{@trainingScreen.ias.moverse}",
     "atacar": "{@trainingScreen.ias.atacar}",
     "cambiar": "{@guide.ftue.calmar.titulo}",
@@ -3933,6 +3933,8 @@
       "bancoIzq": "Banco: anterior",
       "bancoDer": "Banco: siguiente",
       "sacar": "Sacar al elegido",
+      "tira5": "Sacar al 5.º del equipo",
+      "tira6": "Sacar al 6.º del equipo",
       "descansar": "Descansar",
       "acercar": "Acercar la cámara",
       "alejar": "Alejar la cámara"
@@ -3973,7 +3975,7 @@
   "routes": {
     "miga": {
       "gimnasio": "{@hub.gimnasio}",
-      "starters": "INICIALES"
+      "starters": "{@teams.primero|mayus}"
     },
     "starters": {
       "titulo": "ELIGE TU PRIMER {@names.pokemon|mayus}",
@@ -4005,8 +4007,6 @@
       "meta": "META",
       "campeon": "{@hub.campeon}",
       "lider": "LÍDER",
-      "saca": "Saca 3 de sus {0} según tu equipo.",
-      "sacaVisible": "ELIGE 3 DE SUS {0} SEGÚN TU EQUIPO",
       "ariaSigue": ", sigue",
       "ariaGanado": ", ganado",
       "ariaGanada": ", ganada",
@@ -4051,8 +4051,8 @@
     },
     "gimnasio": {
       "necesita3": "TU EQUIPO ACTIVO ESTÁ VACÍO: ÁRMALO CON A",
-      "pelea": "Tu equipo activo combate, en su orden de salida. Eliges los tres en {@trainingScreen.equipo}.",
-      "detalle": "{0} Perder cierra el encuentro y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez; la medalla paga los {@names.caramelo|plural}. Durante el encuentro tu equipo queda fijo: se elige antes de comenzar. La ruta no avanza la escalera: paga oro y boletos.",
+      "pelea": "Tu equipo activo combate, en su orden de salida. Eliges los integrantes en {@trainingScreen.equipo}.",
+      "detalle": "{0} Perder cierra el encuentro y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. Durante el encuentro tu equipo queda fijo: se elige antes de comenzar. La ruta no avanza la escalera: paga oro y boletos.",
       "aMedias": "ENCUENTRO A MEDIAS · CONTINÚAS DESDE DONDE LO DEJASTE, CON LOS {@stats.ps|mayus} QUE TENÍAN",
       "perderVuelve": "PERDER VUELVE A {@trainers.lorelei|mayus}",
       "perderCierra": "PERDER CIERRA EL ENCUENTRO",
@@ -4097,7 +4097,7 @@
       "titulo": "{@trainingScreen.ias.moverse}",
       "mover": "Muévete",
       "moverCon": "Muévete (también con {0})",
-      "esquivar": "Esquivar: una cada {0} s; guárdala para cuando más la necesites",
+      "esquivar": "Esquivar: una cada {0} s. Guárdala para cuando más la necesites",
       "saltar": "Saltar: pasas por encima de lo que va por el suelo (gasta energía)"
     },
     "atacar": {
@@ -4106,18 +4106,17 @@
       "rueda": "{@guide.ftue.ruedaTecla}",
       "elegir": "Elige el {@names.movimiento}",
       "botonDerecho": "{@guide.ftue.botonDerecho}",
-      "apuntar": "Manténlo apretado para apuntar; suéltalo para lanzar",
+      "apuntar": "Manténlo apretado para apuntar y suéltalo para lanzar",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
       "cancelar": "Mientras apuntas, cancela",
-      "nota": "Algunos {@names.movimiento|plural} se vuelven a activar soltando de nuevo (picar, emerger)."
+      "nota": "Algunos {@names.movimiento|plural} se pueden volver a lanzar para terminarlos antes."
     },
     "cambiar": {
       "titulo": "{@guide.ftue.calmar.titulo}",
       "elegir": "Elige a quién sacar",
-      "toqueDe": "Toca ",
       "alElegido": "Saca al elegido",
       "manteniendo": "Manteniendo {0}: lo tiras al punto del ratón",
-      "nota": "Puedes cambiar en cualquier momento, excepto a mitad de un {@names.movimiento}. Mientras vuelve a la bola recibe golpes. El que queda debilitado no vuelve."
+      "nota": "Puedes cambiar en cualquier momento, salvo a mitad de un {@names.movimiento} o si está atrapado. Mientras vuelve a la Poké Ball todavía puede recibir golpes. Un {@names.pokemon} debilitado ya no puede volver."
     },
     "camara": {
       "titulo": "CÁMARA",
@@ -4304,7 +4303,7 @@
     },
     "pie": {
       "deshacer": "DESHACER",
-      "descartar": "¿Descartar el equipo a medias? {@controls.fijas.esc} otra vez para salir sin guardarlo; {0} para seguir.",
+      "descartar": "¿Descartar el equipo a medias? {@controls.fijas.esc} otra vez para salir sin guardarlo, o {0} para seguir.",
       "leLePegas": "FUERTE CONTRA",
       "flojoContra": "DÉBIL CONTRA",
       "deMax": "{@hub.pokedex.tenidas}"
@@ -4401,7 +4400,7 @@
       "nuevo": "{@profileMenu.nuevo}",
       "enElHueco": "{@collection.coleccion.enElHueco}",
       "seAbrenConMasNivel": "SE ABREN CON MÁS NIVEL",
-      "elProximo": "el próximo: {0} a NV {1}",
+      "elProximo": "Próximo: {0} a NV {1}",
       "desde": "{@guide.cartel.desde}",
       "pasaPorUno": "Pasa el cursor por uno para comparar. Selecciónalo para ponerlo en este hueco.",
       "poder": "{@editorFilters.ordenes.poder}",
@@ -4428,7 +4427,7 @@
       "noLleva": "Sin equipable. No se consume: puede cambiarse en cualquier momento.",
       "noLlevaBaya": "Sin consumible. Se activa solo en el combate y se consume.",
       "mirando": "MIRANDO",
-      "loLleva": "LO LLEVA",
+      "loLleva": "LLEVA",
       "bayaGasta": "Si se consume en un combate, el hueco queda libre. Puedes comprar más en la {@hub.tarjetas.market}.",
       "cristalGasta": "Se agota al activar el {@names.movimiento|inicial} Z y vuelve al terminar el combate.",
       "noSeGasta": "No se consume.",
@@ -4513,7 +4512,7 @@
         "nota": "Uno por {@names.pokemon}. No se consume: puede cambiarse en cualquier momento."
       },
       "evolucion": {
-        "titulo": "EVOLUCIÓN",
+        "titulo": "{@collection.evolucion.dialogo|mayus}",
         "nota": "Piedras y Objetos Evolutivos: un solo uso. Evoluciona a un {@names.pokemon} del equipo."
       },
       "pocion": {
@@ -4579,7 +4578,7 @@
       "usanYMas": "LO USAN: {0} Y {1} MÁS"
     },
     "confirmar": {
-      "proximo": "El siguiente cuesta {0} de oro.",
+      "proximo": "El siguiente que compres costará {0} de oro.",
       "bayas": "Las {@names.baya|plural} se consumen al activarse. ",
       "cristales": "Los {@names.cristalZ|plural} se agotan al activar el {@names.movimiento|inicial} Z y vuelven al terminar el combate. ",
       "seguros": "Se activa una vez por combate y no se gasta. ",
@@ -4656,7 +4655,7 @@
       "abriendo": "Abriendo el Safari…",
       "zona": "ZONA {@names.safari}",
       "tirar": "TIRAR {0}",
-      "elPool": "{@names.pokemon|mayus} DISPONIBLES",
+      "elPool": "{@notices.safari.poolDeHoy|mayus}",
       "todos": "¡LOS TIENES TODOS!",
       "faltan": "TE FALTAN {0} DE {1}",
       "regla": "NV {0} · {1}% INTERMEDIOS",
@@ -4745,8 +4744,8 @@
     "polvoVeloz": "Solo para {@pokemon.ditto} sin transformar: duplica su {@stats.velocidad}.",
     "polvoMetal": "Solo para {@pokemon.ditto} sin transformar: duplica su {@stats.defensa}.",
     "dinamax": "Dinamaxiza durante 45 s la primera vez que entra al campo: triplica su tamaño y duplica sus {@stats.ps}, se mueve muy lento y no puede esquivar, saltar ni cambiar. Los {@names.movimiento|plural} de daño aplican el efecto Max de su tipo. Si su especie tiene forma Gigamax, la toma y suma su efecto G-Max. Una vez por combate.",
-    "teraNatural": "Potencia su primer tipo: sus {@names.movimiento|plural} de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.",
-    "teraAstral": "Potencia su segundo tipo (si es monotipo, uno según sus {@names.movimiento|plural}): sus {@names.movimiento|plural} de ese tipo reciben el doble de bonus de tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.",
+    "teraNatural": "Potencia su primer tipo: sus {@names.movimiento|plural} de ese tipo reciben el doble de bonificación por tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.",
+    "teraAstral": "Potencia su segundo tipo (si es monotipo, uno según sus {@names.movimiento|plural}): sus {@names.movimiento|plural} de ese tipo reciben el doble de bonificación por tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.",
     "piedra": "Hace evolucionar a los {@names.pokemon} que evolucionan con ella. Se usa una vez.",
     "cable": "Hace evolucionar a los {@names.pokemon} que evolucionan por intercambio. Se usa una vez.",
     "pocion": "Cura el {0}% de los {@stats.ps} perdidos de un {@names.pokemon}. Se usa en el gimnasio, entre combates, desde {@potions.curar} en el orden de salida. Se consume.",
@@ -4813,7 +4812,7 @@
     }
   },
   "onlineRoom": {
-    "version": "Hay una versión nueva del juego: recarga la página.",
+    "version": "{@ui.carga.versionNueva}",
     "malformado": "El servidor no entendió un mensaje y cortó la conexión.",
     "flood": "Demasiados mensajes seguidos: el servidor cortó la conexión.",
     "orden": "Esa acción no se puede hacer ahora.",
@@ -4826,7 +4825,7 @@
     "noAnfitrion": "Solo el dueño de la sala puede hacer eso.",
     "echado": "El dueño de la sala te sacó. No puedes volver a entrar a esa sala.",
     "faltanListos": "Todavía hay jugadores que no están listos.",
-    "asientosVacios": "Faltan jugadores: hay lugares vacíos y la sala no usa bots.",
+    "asientosVacios": "Faltan jugadores: hay lugares vacíos y la sala no usa la {@common.cpu}.",
     "nadieSentado": "No hay nadie sentado: toma un lugar para comenzar.",
     "limiteSalas": "Ya abriste demasiadas salas: cierra alguna antes de crear otra.",
     "limiteConexiones": "Demasiadas conexiones desde tu red.",
@@ -4844,11 +4843,11 @@
     "equipoNoSeManda": "Tu equipo no se puede mandar (revísalo en el armador).",
     "elegiDeTuColeccion": "Esta sala juega {0} contra {0}: elige {0} {@names.pokemon} de tu colección.",
     "coleccionNoSeManda": "Tu equipo de la colección no se puede mandar.",
-    "asientoLibreConBot": "libre · bot {0} si nadie entra",
+    "asientoLibreConBot": "libre · {@common.cpu} {0} si nadie entra",
     "esperandoJugador": "esperando jugador",
     "sinConexion": "No se pudo conectar con el servidor.",
     "conexionCortada": "Se cortó la conexión con el servidor.",
-    "bot": "bot ({0})"
+    "bot": "{@common.cpu} ({0})"
   },
   "arenas": {
     "estadio": "ESTÁNDAR",
@@ -5001,13 +5000,13 @@
       "preparandoLosEfectos": "Preparando los efectos · {0}%",
       "arena": "{@match.hud.arena}",
       "errorDeCarga": "No se pudo cargar la arena. Revisa tu conexión e inténtalo de nuevo.",
-      "finDePrueba": "Ganes o pierdas, ahora eliges tus tres primeros {@names.pokemon}.",
+      "finDePrueba": "Ganes o pierdas, ahora eliges tu primer {@names.pokemon}.",
       "elegirStarters": "ELEGIR MI INICIAL",
       "finDeMedicion": "La medición terminó.",
       "otraIgual": "OTRA IGUAL",
       "esperandoAlRival": "Esperando al rival…",
       "lineaFin": "{0} vs {1} · {2}",
-      "jugador": "JUGADOR",
+      "jugador": "{@ui.jugador|mayus}",
       "anfitrion": "{@onlineScreen.anfitrion}",
       "rival": "{@common.rival}",
       "seCorto": "SE CORTÓ EL COMBATE",
@@ -5021,7 +5020,7 @@
     "desconectado": "Mando desconectado",
     "eje": "EJE",
     "fila": "MANDO",
-    "filaQue": "Qué botón hace cada cosa, la zona muerta de los sticks, invertir el apuntado y la vibración.",
+    "filaQue": "Qué botón hace cada cosa, la zona muerta de las palancas, invertir el apuntado y la vibración.",
     "configurar": "{@trainingScreen.configurar}",
     "titulo": "CONTROLES DEL MANDO",
     "sinMando": "Conecta un mando y pulsa cualquier botón para verlo aquí.",
@@ -5056,17 +5055,17 @@
       "cruzEnMenu": "La cruz navega los menús: elige otro botón."
     },
     "zona": "ZONA MUERTA",
-    "zonaQue": "Cuánto hay que inclinar los sticks antes de que cuenten.",
+    "zonaQue": "Cuánto hay que inclinar las palancas antes de que cuenten.",
     "zonas": {
       "baja": "BAJA",
       "media": "MEDIA",
       "alta": "{@settingsTabs.niveles.alta}"
     },
     "invertirY": "INVERTIR EL APUNTADO",
-    "invertirYQue": "Arriba en el stick apunta hacia abajo.",
+    "invertirYQue": "Arriba en la palanca apunta hacia abajo.",
     "vibracion": "VIBRACIÓN",
     "vibracionQue": "Al recibir un golpe fuerte y al caer, si el mando y el navegador la tienen.",
-    "zurdo": "INTERCAMBIAR STICKS",
+    "zurdo": "INTERCAMBIAR PALANCAS",
     "zurdoQue": "Para zurdos: el derecho camina y el izquierdo apunta.",
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Todo volvió a los valores por defecto.",
@@ -5109,7 +5108,7 @@
       "volver": "{@profileMenu.volver}",
       "cargandoElJuego": "Cargando el juego",
       "noSePudo": "No se pudo cargar el juego. Revisa tu conexión y prueba de nuevo.",
-      "versionNueva": "Hay una versión nueva del juego: recarga la página (F5)."
+      "versionNueva": "Hay una versión nueva del juego: recarga la página."
     },
     "celular": {
       "horizontal": "PokeRivals se juega con el teléfono acostado.",
@@ -5162,7 +5161,7 @@
         ],
         "shiny": [
           "{@names.pokemon} shiny",
-          "{@ui.recursos.nombre.shiny.0}"
+          "{@names.pokemon} shiny"
         ]
       },
       "visible": {
@@ -5175,12 +5174,12 @@
           "{@ui.recursos.visible.oro.0}"
         ],
         "boletos": [
-          "BOLETO",
-          "BOLETOS"
+          "{@ui.recursos.nombre.boletos.0|mayus}",
+          "{@ui.recursos.nombre.boletos.1|mayus}"
         ],
         "medallas": [
-          "MEDALLA",
-          "MEDALLAS"
+          "{@ui.recursos.nombre.medallas.0|mayus}",
+          "{@ui.recursos.nombre.medallas.1|mayus}"
         ],
         "repelentes": [
           "{@shopRepel.normal.nombre|mayus}",
@@ -5196,11 +5195,11 @@
         ],
         "superpociones": [
           "{@items.100|mayus}",
-          "SUPERPOCIONES"
+          "{@ui.recursos.nombre.superpociones.1|mayus}"
         ],
         "hiperpociones": [
           "{@items.101|mayus}",
-          "HIPERPOCIONES"
+          "{@ui.recursos.nombre.hiperpociones.1|mayus}"
         ],
         "shiny": [
           "SHINY",
@@ -5220,7 +5219,7 @@
       "sinBaya": "Sin consumible",
       "cambiar": "{0}: cambiar",
       "equipar": "{0}: equipar",
-      "objeto": "OBJETO",
+      "objeto": "{@banners.huecos.objeto|mayus}",
       "baya": "{@names.baya|mayus}",
       "huecoLibreMarca": "{@guide.guia.huecoLibreMarca}",
       "puedeSubir": "{0} puede subir al nivel {1}",
@@ -5255,7 +5254,7 @@
       "pixelExacto": "PÍXEL EXACTO",
       "pixelExactoQue": "Solo escalas enteras: el pixel art sin suavizado, aunque el juego se verá más pequeño. Si tu ordenador va lento, también ayuda.",
       "pantalla": "PANTALLA",
-      "pantallaQue": "El juego tiene una resolución de 960×540 y escala en enteros; F11 también sirve.",
+      "pantallaQue": "El juego tiene una resolución de 960×540 y escala en enteros. F11 también sirve.",
       "datos": "DATOS DE RENDIMIENTO",
       "datosBloqueado": "Tu navegador pide no rastrear: no se envía nada.",
       "datosQue": "Tiempos de cuadro, ping y cómo terminó cada partida, sin nombre, sin IP y sin sala: para que el juego vaya más fluido."
@@ -5373,7 +5372,7 @@
       "vueltaYDesafios": "LA VUELTA COMPLETA Y LOS 6 DESAFÍOS",
       "tope": "TOPE NV {0}",
       "hueco": "{0|ordinal|mayus} {@names.movimiento|mayus}",
-      "lugarEquipo": "{0|ordinal|mayus} {@names.pokemon|mayus} EN EL EQUIPO",
+      "lugarEquipo": "{0|ordinal|mayus} {@names.pokemon|mayus} EN EL {@trainingScreen.equipo}",
       "abreMenu": {
         "laboratorio": "{@laboratory.titulo}",
         "entrenamiento": "{@names.entrenamiento}"
@@ -5558,8 +5557,8 @@
   "donate": {
     "enlace": "☕ INVÍTAME UN CAFECITO",
     "honesto": "Gratis y sin anuncios: los cafecitos ayudan a mantener el servidor.",
-    "gratis": "PokeRivals es gratis y sin anuncios; los cafecitos ayudan a mantener el servidor.",
-    "servidor": "Mantener el servidor cuesta; si quieres ayudar:",
+    "gratis": "PokeRivals es gratis y sin anuncios. Los cafecitos ayudan a mantener el servidor.",
+    "servidor": "Mantener el servidor cuesta. Si quieres ayudar:",
     "victoria": "☕ ¿Te gusta PokeRivals?",
     "victoriaEnlace": "Invítame un cafecito",
     "tarjeta": {
@@ -5620,7 +5619,7 @@
       "aliado": "{@settingsTabs.multiBandoOps.aliado}",
       "rival": "{@common.rival}",
       "volvio": "{0} VOLVIÓ",
-      "juegaUnBot": "{0} NO VOLVIÓ · JUEGA UN BOT",
+      "juegaUnBot": "{0} NO VOLVIÓ · JUEGA LA {@common.cpu}",
       "seDesconectoEspera": "{0} SE DESCONECTÓ · {1} s PARA VOLVER",
       "seDesconecto": "{0} SE DESCONECTÓ",
       "perdida": {
@@ -5646,7 +5645,7 @@
     "principal": "HABILIDAD PRINCIPAL"
   },
   "replays": {
-    "guardar": "GUARDAR REPETICIÓN",
+    "guardar": "{@replays.dondeGuardar|mayus}",
     "guardada": "GUARDADA",
     "dondeGuardar": "Guardar repetición",
     "tipoArchivo": "Repetición de PokeRivals",
@@ -5686,7 +5685,7 @@
     "vacio": "Todavía no pasó nada.",
     "inicio": "Comienza el combate: {0} contra {1}",
     "inicioEnArena": "Comienza el combate: {0} contra {1}, en la arena {2}",
-    "rival": "el rival",
+    "rival": "{@networkMatch.fin.elRival|inicialminus}",
     "extras": "({0})",
     "usa": "Usó {0}",
     "dano": "{0}: {1} de daño a {2}",
@@ -5892,7 +5891,7 @@
     "68": {
       "nombre": "Gigapuñición",
       "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 12 s. Tu aliado recibe lo mismo. Se aplica al acertar un {@names.movimiento} de tipo {@types.fighting} con la forma Gigamax.",
-      "cuando": "Utilízalo antes de tu golpe más fuerte para buscar críticos."
+      "cuando": "Lánzalo justo antes de tu golpe más potente para que salga crítico."
     },
     "94": {
       "nombre": "Gigaaparición",
@@ -5983,7 +5982,7 @@
     },
     "bug-bite": {
       "que": "Muerdes al rival más cercano con una mordida de bicho, con aviso corto. Si no llevas consumible, te quedas con el del rival.",
-      "cuando": "Utilízalo de cerca como golpe temprano de tipo {@types.bug}; también sirve para quitarle el consumible al rival."
+      "cuando": "Utilízalo de cerca como golpe temprano de tipo {@types.bug}. También sirve para quitarle el consumible al rival."
     },
     "metal-claw": {
       "que": "Golpeas con garras de acero, casi sin aviso. Tiene un 10% de probabilidad de aumentarte 1 nivel (+50%) el {@stats.ataque} durante 4 s.",
@@ -6071,7 +6070,7 @@
     },
     "close-combat": {
       "que": "Lanzas una ráfaga de 3 puños cuerpo a cuerpo. Al terminar te disminuye 1 nivel (-33%) la {@stats.defensa} y la {@stats.defensaEspecial} durante 8 s.",
-      "cuando": "Tu golpe grande cuando ya estás muy cerca; no lo lances de lejos."
+      "cuando": "Tu golpe grande cuando ya estás muy cerca. No lo lances de lejos."
     },
     "superpower": {
       "que": "Das dos puños que lanzan al rival 110 de distancia y quedas 0,8 s sin poder actuar. Si conecta, te disminuye 1 nivel (-33%) el {@stats.ataque} y la {@stats.defensa} durante 8 s. Ignora barreras de protección.",
@@ -6310,7 +6309,7 @@
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
-      "que": "Siembras púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda {@statuses.veneno.afectado}; a la tercera pisada, {@statuses.venenoGrave.afectado}. Los {@names.pokemon} de tipo {@types.poison} y {@types.steel} no las sufren.",
+      "que": "Siembras púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda {@statuses.veneno.afectado} y, a la tercera pisada, {@statuses.venenoGrave.afectado}. Los {@names.pokemon} de tipo {@types.poison} y {@types.steel} no las sufren.",
       "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
     },
     "venoshock": {
@@ -6423,7 +6422,7 @@
     },
     "wood-hammer": {
       "que": "Te alzas 0,45 s (puedes caminar y apuntar), saltas hasta 90 de alcance y caes con todo en un radio de 42: golpea a quien está en el suelo. Te haces un tercio del daño infligido. Mientras estás en el aire, los peligros del suelo no te tocan.",
-      "cuando": "Utilízalo para entrar con un golpe fuerte de tipo {@types.grass}: si fallas, no te cuesta {@stats.ps}; si conecta, sí."
+      "cuando": "Utilízalo para entrar con un golpe fuerte de tipo {@types.grass}. Si fallas, no te cuesta {@stats.ps}, pero si conecta, sí."
     },
     "quick-attack": {
       "que": "Das una estocada de 120 de alcance casi instantánea. Si no toca a nadie, llegas igual al final. Tiene 2 cargas.",
@@ -6446,7 +6445,7 @@
       "cuando": "{@moveInfo.dig.cuando}"
     },
     "fly": {
-      "que": "Subes y los peligros del suelo no te tocan; luego te mueves y caes golpeando a tu alrededor en un radio pequeño de 42.",
+      "que": "Subes y los peligros del suelo no te tocan. Luego te mueves y caes golpeando a tu alrededor en un radio pequeño de 42.",
       "cuando": "Sales del suelo hacia arriba: los proyectiles aún pueden alcanzarte."
     },
     "teleport": {
@@ -6839,7 +6838,7 @@
     },
     "attack-order": {
       "que": "Lanzas un enjambre de 560 de velocidad y 200 de alcance que atrapa al rival en un cono, lo envuelve 0,6 s y lo pica tres veces. Cada picadura hace un tercio del daño: las tres juntas hacen el daño completo. 1 de cada 4 es crítico (+50%).",
-      "cuando": "Caminar o saltar no lo evita; una embestida a tiempo, sí. Utilízalo cuando el rival ya gastó su esquiva."
+      "cuando": "Caminar o saltar no lo evita, pero una embestida a tiempo, sí. Utilízalo cuando el rival ya gastó su esquiva."
     },
     "bullet-seed": {
       "que": "Disparas de 2 a 5 semillas seguidas, una cada 0,16 s. Cada semilla se esquiva por separado.",
@@ -6930,7 +6929,7 @@
       "cuando": "Se esquiva caminando hacia afuera: utilízalo contra el rival ralentizado o acorralado."
     },
     "dark-void": {
-      "que": "Creas una mancha negra en el punto elegido, con 200 de alcance y un radio de 67, a los 0,6 s. 1 s después duerme 2,5 s a quien siga dentro; ningún tipo es inmune. Se evita esquivando, saltando o cambiando de {@names.pokemon}.",
+      "que": "Creas una mancha negra en el punto elegido, con 200 de alcance y un radio de 67, a los 0,6 s. 1 s después duerme 2,5 s a quien siga dentro. Ningún tipo es inmune. Se evita esquivando, saltando o cambiando de {@names.pokemon}.",
       "cuando": "Obliga al rival a salir o a gastar la esquiva: lánzala sobre el que está cargando un {@names.movimiento} o acorralado."
     },
     "doom-desire": {
@@ -6942,7 +6941,7 @@
       "cuando": "Utilízalo cuando el rival no puede saltar. Si fallas, quedas expuesto."
     },
     "judgment": {
-      "que": "Juntas luz 0,45 s y caen del cielo columnas doradas en un radio de 80; la primera cae a los 0,78 s. Golpea una sola vez a cada rival.",
+      "que": "Juntas luz 0,45 s y caen del cielo columnas doradas en un radio de 80. La primera cae a los 0,78 s. Golpea una sola vez a cada rival.",
       "cuando": "Apunta adonde va a estar el rival: cada columna se marca antes de caer."
     },
     "magma-storm": {
@@ -7078,7 +7077,7 @@
       "cuando": "Utilízalo para hacerle daño poco a poco al rival que se queda en la zona."
     },
     "hypnosis": {
-      "que": "Lanzas ondas lentas de 240 de velocidad que duermen al primero que tocan; nadie es inmune.",
+      "que": "Lanzas ondas lentas de 240 de velocidad que duermen al primero que tocan. Nadie es inmune.",
       "cuando": "Se esquiva caminando: utilízalo de cerca o cuando el rival está ocupado."
     },
     "scary-face": {
@@ -7267,26 +7266,26 @@
     },
     "sunny-day": {
       "que": "Haces salir el {@fields.sol.nombre|minus} durante 60 s. Los {@names.movimiento|plural} de tipo {@types.fire} infligen un 50% más de daño y los de tipo {@types.water} un 50% menos.",
-      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.fire} o lleva un {@names.movimiento} de carga solar: los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 75%; nadie queda {@statuses.congelacion.afectado}; el {@names.movimiento} de carga solar inflige un 50% más de daño."
+      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.fire} o lleva un {@names.movimiento} de carga solar: los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 75%, nadie queda {@statuses.congelacion.afectado} y el {@names.movimiento} de carga solar inflige un 50% más de daño."
     },
     "rain-dance": {
       "que": "Haces llover durante 60 s. Los {@names.movimiento|plural} de tipo {@types.water} infligen un 50% más de daño y los de tipo {@types.fire} un 50% menos.",
-      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.water} o quieres que los relámpagos caigan al instante: el {@names.movimiento} de carga solar inflige la mitad del daño; los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
+      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.water} o quieres que los relámpagos caigan al instante: el {@names.movimiento} de carga solar inflige la mitad del daño y los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
     },
     "sandstorm": {
       "que": "Levantas una tormenta de arena durante 60 s. Cada 2 s inflige 1 de daño por cada 100 {@stats.ps} máximos (mínimo 1) a quien no sea de tipo {@types.rock}, {@types.ground} o {@types.steel}, y lo empuja hacia el lado contrario al de quien la lanzó.",
-      "cuando": "Utilízalo cuando tu equipo es de tipo {@types.rock}, {@types.ground} o {@types.steel} y el rival no: los {@names.pokemon} de tipo {@types.rock} ganan un 50% más de {@stats.defensaEspecial}; los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
+      "cuando": "Utilízalo cuando tu equipo es de tipo {@types.rock}, {@types.ground} o {@types.steel} y el rival no: los {@names.pokemon} de tipo {@types.rock} ganan un 50% más de {@stats.defensaEspecial} y los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
     },
     "snowscape": {
       "que": "Haces nevar durante 60 s. Los {@names.pokemon} de tipo {@types.ice} ganan un 50% más de {@stats.defensa}.",
-      "cuando": "Utilízalo cuando tu equipo es de tipo {@types.ice} o quieres {@statuses.congelacion.causar} con seguridad: los {@names.movimiento|plural} de tipo {@types.ice} con probabilidad de {@statuses.congelacion.causar} lo hacen siempre; los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
+      "cuando": "Utilízalo cuando tu equipo es de tipo {@types.ice} o quieres {@statuses.congelacion.causar} con seguridad: los {@names.movimiento|plural} de tipo {@types.ice} con probabilidad de {@statuses.congelacion.causar} lo hacen siempre, y los {@names.movimiento|plural} que curan según el {@fieldKinds.clima|minus} curan un 25%."
     },
     "electric-terrain": {
       "que": "Electrificas el campo durante 60 s. Los {@names.movimiento|plural} de tipo {@types.electric} infligen un 30% más de daño si el atacante está en el suelo.",
       "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.electric} o tiene una habilidad que se beneficia de él."
     },
     "grassy-terrain": {
-      "que": "Cubres el campo de hierba durante 60 s. Los {@names.movimiento|plural} de tipo {@types.grass} infligen un 30% más de daño si el atacante está en el suelo; los {@names.movimiento|plural} sísmicos, la mitad. La hierba cura a quien está en el suelo.",
+      "que": "Cubres el campo de hierba durante 60 s. Los {@names.movimiento|plural} de tipo {@types.grass} infligen un 30% más de daño si el atacante está en el suelo. Los {@names.movimiento|plural} sísmicos infligen la mitad. La hierba cura a quien está en el suelo.",
       "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.grass} o pelea en el suelo."
     },
     "psychic-terrain": {
@@ -7306,7 +7305,7 @@
       "cuando": "Utilízalo contra rivales que dependen de su objeto o si el tuyo te perjudica."
     },
     "gravity": {
-      "que": "Aumentas la gravedad durante 30 s. Nadie puede esquivar ni saltar; quien vuela o levita cuenta como si estuviera en el suelo. Anula los {@names.movimiento|plural} que requieren despegarse del suelo.",
+      "que": "Aumentas la gravedad durante 30 s. Nadie puede esquivar ni saltar, y quien vuela o levita cuenta como si estuviera en el suelo. Anula los {@names.movimiento|plural} que requieren despegarse del suelo.",
       "cuando": "Utilízalo para anclar a los rivales voladores o impedir esquivas y saltos."
     },
     "defog": {
@@ -7435,11 +7434,11 @@
     },
     "focus-energy": {
       "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 10 s. No sube estadísticas.",
-      "cuando": "Actívalo antes de tu golpe más fuerte para buscar críticos."
+      "cuando": "Utilízalo antes de tu golpe más fuerte para buscar críticos."
     },
     "belly-drum": {
       "que": "Subes tu {@stats.ataque} al máximo durante 10 s a cambio de la mitad de tus {@stats.ps}. Falla si tienes la mitad de los {@stats.ps} o menos.",
-      "cuando": "Utilízalo con los {@stats.ps} al máximo y lejos del rival; después, ataca."
+      "cuando": "Utilízalo con los {@stats.ps} al máximo y lejos del rival, y después ataca."
     },
     "rock-polish": {
       "que": "{@moveInfo.agility.que}",

@@ -30,7 +30,7 @@ void main() {
   // ancho del tajo a lo largo: fino al nacer, grueso en el medio, aguja en la punta
   float perfil = pow(clamp(sin(3.14159 * clamp(u, 0.0, 1.0)), 0.0, 1.0), 0.55) * (1.0 - 0.75 * uFade);
   float n = fbm(vec2(u * uAspect * 0.6 - t * 6.0, v * 1.7 + uSeed));
-  // definido (ajuste 2026-11-06): el borde casi no tiembla y corta neto; el hilo del núcleo, más marcado
+  // definido: el borde casi no tiembla y corta neto; el hilo del núcleo, más marcado
   float borde = perfil * (0.94 + (n - 0.5) * 0.22);
   float d = r / max(borde, 1e-3);
   float cuerpo = 1.0 - smoothstep(0.86, 1.0, d);

@@ -10,7 +10,7 @@
 
   // Music of each arena (the game's map id). The default arena ("estadio") has none: it uses the
   // battle one. "futbol" is the new stadium. "salas" is ENTRENAMIENTO/TRAINING.
-  // Swapped 08/12: salas↔futbol refs only (battle-defense fits the stadium better).
+  // Swapped: salas↔futbol refs only (battle-defense fits the stadium better).
   var ARENAS = {
     futbol: "battle-defense",
     roca: "battle-rock",
@@ -42,7 +42,7 @@
     // Torre and Derrumbe (kept after the tests): Surge's electric one and the rival's final one
     torre: "battle-surge",
     derrumbe: "battle-blue",
-    // Remolinos and Movedizas (30/11): the two songs that no stage used
+    // Remolinos and Movedizas: the two songs that no stage used
     remolinos: "battle-legendary",
     movedizas: "battle-pokemon",
   };

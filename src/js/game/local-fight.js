@@ -312,8 +312,7 @@ var k = class {
     });
     let o = x({
       resultado: r,
-      // SPECTATOR of a network battle: not "you won/lost", but who won. Same in a replay against the CPU (user
-      // 13/12/2026): whoever watches it may not be who played it (apodoLocal: the name saved with the replay)
+      // SPECTATOR of a network battle: not "you won/lost", but who won. Same in a replay against the CPU: whoever watches it may not be who played it (apodoLocal: the name saved with the replay)
       mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : window.__PR_REPRO_ACTIVA ? PRfinEspectador({
         nombresLados: [window.__PR_REPRO?.arranque?.apodoLocal || u().contraLaCpu.jugador, E(this.o.pedido, this.o.arranque)]
       }, t) : null,

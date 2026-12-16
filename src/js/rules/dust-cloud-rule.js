@@ -1,4 +1,4 @@
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   Sa as e,
   xa as t,

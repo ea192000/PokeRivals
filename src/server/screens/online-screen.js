@@ -1003,14 +1003,15 @@
 
     var etiqueta = function (k) {
       var dex = manifest[k] && manifest[k].dex;
-      return (dex && dex < 1100 ? "#" + String(dex).padStart(3, "0") + " " : "") + String(api.nombre(k)).toUpperCase();
+      // Forms, Megas and Gigantamax keep the Pokédex number in the last 3 digits (2078 = Galarian Rapidash)
+      return (dex ? "#" + String(dex % 1000).padStart(3, "0") + " " : "") + String(api.nombre(k)).toUpperCase();
     };
     var pintar = function () {
       var q = buscador.input.value.trim().toLowerCase().replace(/^#/, "");
       var visibles = todas.filter(function (k) {
         if (!q) return baneados.indexOf(k) >= 0;
         var dex = manifest[k] && manifest[k].dex;
-        return String(api.nombre(k)).toLowerCase().indexOf(q) >= 0 || (dex && String(dex).indexOf(q) === 0);
+        return String(api.nombre(k)).toLowerCase().indexOf(q) >= 0 || (dex && String(dex % 1000).indexOf(q) === 0);
       });
       // The cap is only for search results: without a search all the banned ones are shown (it used to hide those past 36)
       var cortado = !!q && visibles.length > MAX;

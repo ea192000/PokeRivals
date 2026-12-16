@@ -1,8 +1,8 @@
-// Stats of a Pokémon in battle, computed as in the main games (rework of 12/12/2026, see
+// Stats of a Pokémon in battle, computed as in the main games (see
 // private/analisis-velocidad.xlsx):
 //   1. Unmodified stat: floor((floor((2·base + IV + EV) · level / 100) + 5) · nature). IV is 31 for everyone;
 //      EV and nature are read from actor.__ev / actor.__naturaleza when they exist (0 and 1 until then).
-//      In this game 1 EV is 1 point, like the IV (0–63 per stat, 127 in total; user, 12/12/2026): no division by 4.
+//      In this game 1 EV is 1 point, like the IV (0–63 per stat, 127 in total): no division by 4.
 //      A transformed Pokémon (Transform / Imposter) uses the rival's level for these stats (actor.__nivelStats), so it
 //      gets the rival's stats as they are, as in the originals.
 //   2. Current stat: official stage table (+1 ×1.5 … +6 ×4; −1 ×2/3 … −6 ×1/4), then the modifiers that change the
@@ -16,10 +16,10 @@
   var STATS = ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"];
   var MAX_ETAPA = 6;
 
-  // Share of each stage's EXTRA that is removed for Attack, Defense, Sp. Atk and Sp. Def (user, 12/12/2026):
+  // Share of each stage's EXTRA that is removed for Attack, Defense, Sp. Atk and Sp. Def:
   // +n → ×(1 + n/2 · (1 − 0.65)), so +1 = ×1.175 and +6 = ×2.05; −n is the mirror (÷ the same), so +n and −n
   // still cancel as in the official table. Speed keeps the official table (its movement conversion already softens
-  // it). Texts keep describing the official values, like move power. EVs are NOT reduced (user, 12/12/2026).
+  // it). Texts keep describing the official values, like move power. EVs are NOT reduced.
   var REDUCCION_ETAPA = 0.65;
   var STATS_REDUCIDAS = { ataque: 1, defensa: 1, ataqueEspecial: 1, defensaEspecial: 1 };
 

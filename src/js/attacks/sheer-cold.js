@@ -79,7 +79,7 @@ class Polar extends ReglaPorFases {
       if (s.exp >= LENTO_1 && s.lento < 1 || s.exp >= LENTO_2 && s.lento < 2) {
         s.lento++;
         e.__golpeador = this.caster;
-        // Stats rework (12/12/2026, decision C): the game's own slow-down, on the movement (×0.8, then ×0.7), not a stage
+        // The game's own slow-down, on the movement (×0.8, then ×0.7), not a stage
         window.__PR_STATS?.frenar?.(e, s.lento >= 2 ? .7 : .8, FRENADA);
         s.lento === 1 && window.__PR_EFECTOS?.cartel?.(this.ctx, e, `ralentizado`);
         e.__golpeador = null;

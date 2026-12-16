@@ -25,7 +25,7 @@
   var BASE = 0.4;
   var NIVELES = {
     deshabilitado: { reduce: 0, escala: 1 },
-    // 60% → 65% (user, 12/12/2026), together with the stage reduction in stats-calc.js (REDUCCION_ETAPA)
+    // 60% → 65%, together with the stage reduction in stats-calc.js (REDUCCION_ETAPA)
     normal: { reduce: 65, escala: 0.35 },
     alta: { reduce: 90, escala: 0.1 },
   };

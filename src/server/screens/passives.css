@@ -67,9 +67,6 @@
 .equipo-unico .pr-cand-pasiva {
   --tipo: var(--hab, #c4a1ff);
 }
-.equipo-unico .panel-pasivas .detalle .pr-cmp-fila {
-  grid-template-columns: 40px 1fr;
-}
 .equipo-unico .panel-pasivas .pr-candado {
   width: 9px;
   height: 9px;

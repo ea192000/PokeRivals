@@ -1,6 +1,6 @@
 // EFFECT ICONS: the timed effects that are not one of the 8 main statuses (burn, poison… shown as QUE/ENV…) also get
 // a chip in the top bar (arena.js K → hud-stages.js It/Pt, colors in effect-icons.css) and a square next to the HP
-// bar (index.js dibujarBarras). User decision, 13/12/2026: which effects, their icon, letters and color.
+// bar (index.js dibujarBarras). Which effects, their icon, letters and color.
 // One chip can stand for several effects that do the same kind of thing (Disable and Taunt, Slack Off and the
 // slow-downs…). Everything is read from the actor's own state, so it is the same in both PCs of a network battle.
 (function () {
@@ -22,7 +22,7 @@
   ];
 
   // Invisible (Substitute) must not tell the rival: its chip and square only show for whoever plays it on this
-  // screen (user, 13/12/2026). arena.js marks those Pokémon every frame it builds their panel.
+  // screen. arena.js marks those Pokémon every frame it builds their panel.
   var PROPIOS = new WeakMap();
   function esPropio(actor) {
     var t = PROPIOS.get(actor);
@@ -41,7 +41,7 @@
     return r;
   }
 
-  // Banners of these effects (13/12/2026): takeHit (curves.js) has no battle ctx, so each actor's ctx is kept
+  // Banners of these effects: takeHit (curves.js) has no battle ctx, so each actor's ctx is kept
   // when it enters (alEntrar of battle-passives.js).
   var CTX = new WeakMap();
   function enganchar() {

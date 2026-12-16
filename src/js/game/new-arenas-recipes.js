@@ -1,6 +1,6 @@
 // ARENAS NUEVAS DEL ONLINE: dibujos por codigo (pisos y piezas).
 // Archivo GENERADO por private/scripts/armar-recetas-arenas-nuevas.py: no se edita a mano.
-// Copia del codigo del online (copia del 28/11). No depende de ningun otro modulo.
+// Copia del codigo del online. No depende de ningun otro modulo.
 
 const rng = e => {
   let t = Math.floor(e) >>> 0;

@@ -227,7 +227,7 @@
     return potenciaZ(move, cristal) / Math.max(1, move.poder | 0);
   }
 
-  // Z stage bonuses last the standard high duration of regions.js (stage rebalance 12/12/2026; same 10 s as before)
+  // Z stage bonuses last the standard high duration of regions.js (same 10 s as before)
   function etapa(ctx, actor, stat, n) {
     var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.alta : undefined;
     if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, n, seg) || 0;

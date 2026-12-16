@@ -26,7 +26,7 @@ uniform vec4 uColor;
 ${s}
 ${a}
 
-// ajuste 2026-11-06 ("un toque más rosa que violeta"): hondo magenta, rosa y rosa claro; el violeta queda en las crestas
+// hondo magenta, rosa y rosa claro; el violeta queda en las crestas
 const vec3 HONDO = vec3(0.29, 0.05, 0.32);
 const vec3 VIOLETA = vec3(0.91, 0.36, 0.78);
 const vec3 LILA = vec3(1.00, 0.68, 0.90);

@@ -156,7 +156,7 @@ uniform float uSeed;
 uniform float uAlpha;
 uniform vec4 uColor;
 
-// hollín neutro (carbón), no marrón ni verdoso sobre la arena (Ivan 2026-10-16)
+// hollín neutro (carbón), no marrón ni verdoso sobre la arena
 const vec3 CHAR = vec3(0.10, 0.10, 0.11);
 const vec3 DEEP = vec3(0.04, 0.04, 0.045);
 const vec3 GLASS = vec3(0.30, 0.34, 0.42);

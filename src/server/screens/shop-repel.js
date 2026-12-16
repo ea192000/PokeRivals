@@ -1,4 +1,4 @@
-// Repel and Super Repel (user, 13/12/2026): shop cards next to the Safari ticket and the Safari button's note.
+// Repel and Super Repel: shop cards next to the Safari ticket and the Safari button's note.
 // Server: «comprarRepelente» (tipo "super" for the Super Repel) and the «safari» pull (local-server.js).
 // Repel: one per pull while there are any; the pull is a species you are missing or have at a low level.
 // Super Repel: used first; the pull is a species you do not have now (never caught, or gone from the collection).
@@ -45,7 +45,7 @@
       return p;
     },
     // Safari button: « · N REPELS» for a pull of «tiradas», both kinds counted together (empty when there are none).
-    // The Super Repel goes first; if no species is left for it the server keeps it, so this is the most a pull can use.
+    // The Super Repels go first, then the Repels: one per pull, always spent.
     enBoton: function (progreso, tiradas) {
       var n = Math.min(tiradas, tengo(progreso, ID_SUPER) + tengo(progreso, ID));
       return n > 0 ? " · " + tx(ID).enBoton(n) : "";

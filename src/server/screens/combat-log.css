@@ -22,7 +22,7 @@
 
 /* Who fights and where, centred above everything */
 /* Centred lines: the start, weather/terrain/room changes and the end (who won or who left). One style for all,
-   between two thin lines (user 13/12/2026). */
+   between two thin lines. */
 .cuadro-registro .registro-inicio {
   font-family: var(--sans);
   font-size: var(--tx-cuerpo);

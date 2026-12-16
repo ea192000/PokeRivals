@@ -32,7 +32,7 @@ var j = {
     },
     "scale-shot": {
       empuje: 8,
-      // Stage rebalance (12/12/2026): both changes last the standard medium duration (they were 10 s and 8 s)
+      // Stage rebalance: both changes last the standard medium duration (they were 10 s and 8 s)
       alFinal: [{
         stat: `velocidad`,
         etapas: 1,

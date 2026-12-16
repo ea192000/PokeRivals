@@ -1,4 +1,4 @@
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   $a as e,
   Oa as t,
@@ -42,9 +42,9 @@ var w = {
     alturaArco: 22,
     alturaPorDistancia: .14,
     empuje: 4,
-    // Electroweb, official: −1 Speed stage (stats rework 12/12/2026; it was "60% of its speed")
+    // Electroweb, official: −1 Speed stage (it was "60% of its speed")
     etapas: 1,
-    // Stage rebalance (12/12/2026): standard medium duration (it was 2 s)
+    // Stage rebalance: standard medium duration (it was 2 s)
     segundos: PRdur.media,
     apaga: .5
   },

@@ -197,7 +197,7 @@ import {
   r as wt,
   t as Tt
 } from "/js/game/language.js";
-// ea as PRdur: standard stage durations (alta / media / baja), stage rebalance 12/12/2026
+// ea as PRdur: standard stage durations (alta / media / baja)
 import {
   $r as Et,
   Bi as Dt,
@@ -2665,8 +2665,10 @@ function os(e, t) {
 }
 var L = window.PR_IDIOMA.dicc("guide"),
   ss = window.PR_IDIOMA.dicc("controls"),
-  cs = [`arriba`, `abajo`, `izquierda`, `derecha`, `esquivar`, `saltar`, `mov1`, `mov2`, `mov3`, `mov4`, `bancoIzq`, `bancoDer`, `sacar`, `descansar`, `acercar`, `alejar`],
+  cs = [`arriba`, `abajo`, `izquierda`, `derecha`, `esquivar`, `saltar`, `mov1`, `mov2`, `mov3`, `mov4`, `bancoIzq`, `bancoDer`, `sacar`, `tira5`, `tira6`, `descansar`, `acercar`, `alejar`],
   ls = [`mov1`, `mov2`, `mov3`, `mov4`],
+  // Tab + key: the team member in that place (1-4 are the move keys; 5 and 6 only throw)
+  prTeclasTira = [...ls, `tira5`, `tira6`],
   us = e => typeof e == `string` ? [e] : e,
   ds = {
     arriba: us(x.up),
@@ -2682,6 +2684,8 @@ var L = window.PR_IDIOMA.dicc("guide"),
     bancoIzq: us(x.equipoAnterior),
     bancoDer: us(x.equipoSiguiente),
     sacar: us(x.switchPokemon),
+    tira5: [x.throwSlots[0]],
+    tira6: [x.throwSlots[1]],
     descansar: us(x.sleep),
     acercar: us(x.zoomIn),
     alejar: us(x.zoomOut)
@@ -2722,7 +2726,7 @@ function ms(e, t, n) {
 }
 
 function hs(e) {
-  return ls.map(t => e[t])
+  return prTeclasTira.map(t => e[t])
 }
 
 function gs(e) {
@@ -2736,7 +2740,10 @@ function _s(e) {
   if (typeof e != `object` || !e) return ds;
   let t = e,
     n = cs.map(e => [e, gs(t[e])]),
-    r = n.flatMap(([, e]) => e),
+    // mappings saved before an action existed: it gets its default keys that are still free
+    u = new Set(n.flatMap(([, e]) => e));
+  for (let e of n) t[e[0]] === void 0 && (e[1] = ds[e[0]].filter(e => !u.has(e)));
+  let r = n.flatMap(([, e]) => e),
     i = r.some((e, t) => r.indexOf(e) !== t),
     a = n.some(([, e]) => e.length === 0);
   return i || a ? ds : Object.fromEntries(n)
@@ -2900,8 +2907,9 @@ function Fs(e = ls.length) {
   return ls.slice(0, Math.max(1, Math.min(e, ls.length))).map(R)
 }
 
-function Is(e = Sr.porJugador) {
-  return Fs(e)
+// Keys of Tab + number, up to the largest team
+function Is(e = window.__PR_EQUIPO?.maximo ?? prTeclasTira.length) {
+  return prTeclasTira.slice(0, Math.max(1, Math.min(e, prTeclasTira.length))).map(R)
 }
 
 function Ls(e) {
@@ -3436,6 +3444,14 @@ function Ec(e, t) {
     el: s,
     cerrar: i
   }
+}
+// Keyboard / gamepad windows: the status note goes on the buttons row, on the left, so a message never pushes the window
+function prNotaEnPie(e, t) {
+  let n = e.querySelector(`.acciones-cuadro`),
+    r = k(`div`, {
+      class: `pie-mando`
+    }, t);
+  n.before(r), r.append(n)
 }
 window.__PR_UI = {
   modal: (e, t) => Ec(e, t),
@@ -7195,10 +7211,37 @@ function rm(e) {
   return t.append(n), {
     el: t,
     ver: e => {
-      n.replaceChildren(...e.filter(e => e !== null)), t.isConnected && E(t)
+      n.replaceChildren(...e.filter(e => e !== null)), t.isConnected && (E(t), prCortarTexto(t))
     }
   }
 }
+
+// Text of an editor detail panel: what it does and when, in a block with its own scroll bar. While the
+// pointer is on another candidate it cannot scroll, so then only what that one does, cut with an ellipsis
+function prTextoDetalle(que, cuando, mirando) {
+  if (mirando) return que ? k(`p`, {
+    class: `cmp-txt texto-corte`
+  }, que) : null;
+  return que || cuando ? k(`div`, {
+    class: `texto-detalle`
+  }, que ? k(`p`, {
+    class: `cmp-txt`
+  }, que) : null, cuando ? k(`p`, {
+    class: `cmp-txt gris`
+  }, cuando) : null) : null
+}
+
+// As many lines as fit in the height that is left, the last one with an ellipsis
+function prCortarTexto(e) {
+  for (let t of e.querySelectorAll(`.texto-corte`)) {
+    t.style.webkitLineClamp = t.style.flex = ``;
+    let n = parseFloat(getComputedStyle(t).lineHeight) || 16;
+    // Down to the bottom of the panel (there is no button below while comparing): it may also use part of the
+    // panel's bottom padding. Once measured it takes only the lines it shows, or the cut text would still be seen
+    t.style.webkitLineClamp = String(Math.max(1, Math.floor((t.clientHeight + 8) / n))), t.style.flex = `none`
+  }
+}
+window.__PR_TEXTO_DETALLE = prTextoDetalle;
 
 function im(e, t, n) {
   e.addEventListener(`mouseenter`, t), e.addEventListener(`focus`, t), e.addEventListener(`mouseleave`, n), e.addEventListener(`blur`, n)
@@ -7259,11 +7302,11 @@ function gm(e, t) {
 // Team editor: the member's REAL stats at its level (IV 31, its EV and nature), not the base ones (the Pokédex keeps
 // gm with the base). One scale for the six bars of THIS Pokémon: the end is the highest value any of its stats can
 // reach at its level (63 EV, IV 31, favorable nature; HP has no nature). A scale for the whole game was tried and left
-// low-level Pokémon with almost empty bars (user, 13/12/2026). The IV part measures the same in the six bars. Light blue at the
+// low-level Pokémon with almost empty bars. The IV part measures the same in the six bars. Light blue at the
 // start = what the IV adds at this level (31·level/100), green at the end = the EV points it has (raw, not by level).
 // Nature: only the number is coloured, red where it raises and blue where it lowers.
 // Team editor: the member's ability on the left of its types, plain text with the letter of the level / nature / effort
-// line (user, 13/12/2026), "ABILITY:" before the name
+// line, "ABILITY:" before the name
 function prChipHabilidad(m) {
   let id = m?.slot != null ? window.__PR_PASIVAS_SRV?.de(m.slot)?.pasiva : null,
     nom = id ? window.__PR_PASIVAS?.nombre(id) : ``;
@@ -7730,7 +7773,7 @@ var Mm = {
   },
   qm = {
     arrastre: 34,
-    // Bind's root: 1 → 4 s (13/12, user: 1 s was not noticed)
+    // Bind's root: 1 → 4 s (1 s was not noticed)
     raiz: 4
   },
   Jm = {
@@ -7747,7 +7790,7 @@ var Mm = {
       radio: 9
     },
     bind: {
-      // Reach +50% (22 → 33, 13/12, user): so it is not like Tackle
+      // Reach +50% (22 → 33): so it is not like Tackle
       alcance: 33,
       radio: 14
     },
@@ -8013,8 +8056,8 @@ var lh = {
       giroMax: 6,
       empuje: 6,
       aturdimiento: .1,
-      // Official: −1 Speed stage, still always (stats rework 12/12/2026; it was "80% of its speed")
-      // Stage rebalance (12/12/2026): standard low duration (it was 1.5 s)
+      // Official: −1 Speed stage, still always (it was "80% of its speed")
+      // Stage rebalance: standard low duration (it was 1.5 s)
       frena: {
         etapas: 1,
         segundos: PRdur.baja
@@ -8066,7 +8109,7 @@ var lh = {
       atrapa: {
         quemaduras: [1, 3],
         cada: 1,
-        // 5% of max HP (it was 1/16 until 12/12/2026; user decision)
+        // 5% of max HP (it was 1/16)
         fraccionPs: .05,
         frena: .75
       }
@@ -8079,7 +8122,7 @@ var lh = {
       atrapa: {
         quemaduras: [1, 3],
         cada: 1,
-        // 5% of max HP (it was 1/16 until 12/12/2026; user decision)
+        // 5% of max HP (it was 1/16)
         fraccionPs: .05,
         frena: .75
       }
@@ -8203,8 +8246,8 @@ var lh = {
       giroMax: 7,
       empuje: 8,
       aturdimiento: .12,
-      // Official: −1 Speed stage (stats rework 12/12/2026; it was "75% of its speed")
-      // Stage rebalance (12/12/2026): standard medium duration (it was 3 s)
+      // Official: −1 Speed stage (it was "75% of its speed")
+      // Stage rebalance: standard medium duration (it was 3 s)
       frena: {
         etapas: 1,
         segundos: PRdur.media
@@ -8242,7 +8285,7 @@ var lh = {
     arco: 100 / 180 * Math.PI,
     tomado: .5,
     etapas: -1,
-    // Stage rebalance (12/12/2026): standard high duration for Growl, Tail Whip, Leer, Screech and Charm (it was 5 s)
+    // Stage rebalance: standard high duration for Growl, Tail Whip, Leer, Screech and Charm (it was 5 s)
     segundos: PRdur.alta
   };
 
@@ -8817,14 +8860,8 @@ function Qh(e, t, n, r) {
   return [l === void 0 ? null : k(`p`, {
     class: `cmp-txt cmp-ojo`
   }, U().vuelveEn(l)), k(`div`, {
-    class: `cmp-cab`
-  }, k(`span`), k(`span`), ...[U().poder, U().aviso, U().espera, U().cargas].map(e => k(`span`, {
-    class: `etiqueta`
-  }, e))), n && a ? $h(e, U().sale, `sale`, n, a, null) : null, o && r ? $h(e, U().entra, `entra`, r, o, a) : null, s.que ? k(`p`, {
-    class: `cmp-txt`
-  }, s.que) : null, s.cuando ? k(`p`, {
-    class: `cmp-txt gris`
-  }, U().cuando(s.cuando)) : null, n && !r ? KhQuitar(e) : null]
+    class: `cmp-tabla`
+  }, n && a ? $h(e, U().sale, `sale`, n, a, null) : null, o && r ? $h(e, U().entra, `entra`, r, o, a) : null), prTextoDetalle(s.que, s.cuando ? U().cuando(s.cuando) : null, !!o), n && !r ? KhQuitar(e) : null]
 }
 
 function KhQuitar(e) {
@@ -8858,11 +8895,22 @@ function $h(e, t, n, r, i, a) {
       class: `v num${o}`
     }, n)
   };
-  return k(`div`, {
+  let m = e.ctx.manifest.movimientos[r];
+  // The name on its own line with its class and type on the right; its numbers below, in columns shared by the one
+  // that goes out and the one that comes in
+  return [k(`div`, {
     class: `cmp-fila`
   }, k(`span`, {
     class: `quien ${n}`
-  }, t), k(`b`, {}, nn(r)), o(`poder`, !0, i.poder > 0 ? String(i.poder) : `—`), o(`aviso`, !1, Ih(i.aviso)), o(`espera`, !1, Ih(i.espera, 1)), o(`cargas`, !0, String(i.cargas)))
+  }, t), k(`b`, {}, nn(r)), k(`small`, {}, m?.clase && um[m.clase] ? k(`span`, {
+    class: `clase-mov`,
+    "data-clase": m.clase
+  }, um[m.clase]) : null, m?.clase && um[m.clase] && m?.tipo ? ` · ` : null, m?.tipo ? k(`span`, {
+    class: `tipo-mov`,
+    "data-tipo": m.tipo
+  }, mr(m.tipo)) : null)), ...[U().poder, U().aviso, U().espera, U().cargas].map(e => k(`span`, {
+    class: `etiqueta`
+  }, e)), o(`poder`, !0, i.poder > 0 ? String(i.poder) : `—`), o(`aviso`, !1, Ih(i.aviso)), o(`espera`, !1, Ih(i.espera, 1)), o(`cargas`, !0, String(i.cargas))]
 }
 var W = window.PR_IDIOMA.dicc("market"),
   ig = window.PR_IDIOMA.dicc(`itemEffects`),
@@ -9124,11 +9172,16 @@ function yg(e, t, n, r, i, a) {
       clase: `quitar-objeto`
     });
   let pie = n === `equipable` || o && (o.efecto?.k === `seguro` || o.efecto?.k === `seguroFallo`) ? G().noSeGasta : o && o.clase === `cristal` ? G().cristalGasta : G().bayaGasta;
-  return o ? [k(`span`, {
-    class: `ti`
-  }, i ? G().mirando : G().loLleva), k(`h3`, {}, fg(o.id, 2), an(o)), k(`p`, {}, pg(o)), k(`p`, {
-    class: `gris`
-  }, pie), i ? null : s] : [k(`p`, {
+  // Same rows as the moves' SALE / ENTRA: the one it holds like the one going out and, below it, the one being looked at like the one coming in
+  let fila = (x, q, c) => k(`div`, {
+      class: `cmp-fila fila-objeto`
+    }, k(`span`, {
+      class: `quien ${c}`
+    }, q), k(`b`, {}, an(x)), fg(x.id, 2)),
+    lleva = i && a ? Yt(a) : void 0;
+  return o ? [k(`div`, {
+    class: `filas-objeto`
+  }, lleva ? fila(lleva, G().loLleva, `sale`) : null, fila(o, i ? G().mirando : G().loLleva, i ? `entra` : `sale`)), prTextoDetalle(pg(o), pie, i), i ? null : s] : [k(`p`, {
     class: `gris`
   }, n === `equipable` ? G().noLleva : G().noLlevaBaya)]
 }
@@ -9874,7 +9927,7 @@ function v_(e, t, n, r) {
 function y_(e, t, n, r, i) {
   let a = e.ctx.historia,
     o = a ? Ld(n.nivel, a.tope(), a.caramelos()) : null;
-  // "No candies" / "at the cap" stays hidden for now (user 15/12): kept in the code, not shown
+  // "No candies" / "at the cap" stays hidden for now: kept in the code, not shown
   if (!o) {
     let tope = n.nivel >= (a?.tope() ?? 0);
     return k(`span`, {
@@ -11025,7 +11078,8 @@ function gv(e, t, n, r) {
   PEP && (o.disabled = !0, o.classList.add(`cerrado-por-evento`), o.querySelector(`.kbd`)?.remove());
   return u && (u.dataset.foco = `ruta`, c && (u.disabled = !0), l && u.append(Sd())), k(`div`, {
     class: `acciones-heroe sombra`
-  }, o, u, PEV)
+    // ROUTE BATTLE on the left; the main one (gym, title defense…) in the center: it is the primary goal
+  }, u, o, PEV)
 }
 
 function _v(e, t, n, r) {
@@ -11656,13 +11710,12 @@ function _y(e, t, n, r = {}) {
   let i = hy(e),
     a = q().ficha,
     o = me(e.entrenador) ?? e.entrenador,
-    s = o.toUpperCase(),
-    c = null;
+    s = o.toUpperCase();
   return k(`div`, {
     class: `ficha-rival${e.sigue?` sigue`:``}${e.ganado?` ganado`:``}${e.jefe?` jefe`:``}${r.chica?` chica`:``}`,
     "data-tipo": iy(e.etapa),
     role: `group`,
-    "aria-label": `${o}${e.sigue?a.ariaSigue:``}${e.ganado?a.ariaGanado:``}${c?`. ${c}`:``}`
+    "aria-label": `${o}${e.sigue?a.ariaSigue:``}${e.ganado?a.ariaGanado:``}`
   }, k(`span`, {
     class: `fondo-ficha`,
     "data-forma": r.chica ? `/12 /12` : `/16 /16`,
@@ -11677,10 +11730,7 @@ function _y(e, t, n, r = {}) {
   }, s), gy(e, r.meta === !0)), k(`div`, {
     class: `equipo-rival`,
     "data-n": !r.chica && i.length > 3 ? String(i.length) : void 0
-  }, ...i.map(e => my(e, n, r.chica === !0))), c && !r.chica ? k(`small`, {
-    class: `dato10 saca-rival`,
-    "aria-hidden": `true`
-  }, a.sacaVisible(i.length)) : null, r.pago ? fy(e, r.pago) : null)
+  }, ...i.map(e => my(e, n, r.chica === !0))), r.pago ? fy(e, r.pago) : null)
 }
 // NETWORK BATTLE: your own card, like a gym rival's (small): your trainer and your team, without seal or prize.
 // The trainer looks to the right (towards the battle), unlike a rival's.
@@ -14140,7 +14190,7 @@ var vx = {
         preventScroll: !0
       })
     }
-    // Missions and achievements: no resource bar (user 15/12)
+    // Missions and achievements: no resource bar
     pintarRecursos() {
       this.recursos.hidden = !0
     }
@@ -14807,7 +14857,7 @@ function fS(e) {
     class: `chispa-safari`
   })) : []
 }
-// Berries, consumables and crystals no longer rise with each purchase (user, 13/12/2026); same as PASO_PRECIO in local-server.js.
+// Berries, consumables and crystals no longer rise with each purchase; same as PASO_PRECIO in local-server.js.
 // Policies (class cristal) still use the equipable curve (mS).
 var pS = {
   baya: {
@@ -15017,7 +15067,7 @@ var FS = class e {
         vendibles: window.__PR_VENTA?.vendibles(e.id) ?? t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0
       }
     }
-    // Ticket and Repel: ×1 / ×5 / ×10 in the detail panel, like rare candies (user, 13/12/2026)
+    // Ticket and Repel: ×1 / ×5 / ×10 in the detail panel, like rare candies
     ofertaDelBoleto(c = 1) {
       let e = this.estado();
       return {
@@ -15336,12 +15386,13 @@ var FS = class e {
         W: W
       }, e, n, r);
       if (e.id === ES) return this.confirmarBrillo(e, n, r);
+      // "The next one costs" only when the price goes up
       let i = W().confirmar,
         a = pr(W().ficha.verbos.comprar, () => {
           c.cerrar(), this.comprar(e, n)
         }),
         o = e.o ? CS(e.o, n) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.precioUno(this.estado(), e.id) ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
-        s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${i.proximo(o)}`,
+        s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${o>n/(e.cantidad||1)?i.proximo(o):``}`,
         c = Ec(this.el, {
           titulo: W().ficha.verbos.comprar,
           clase: `cuadro-compra`,
@@ -15375,7 +15426,7 @@ var FS = class e {
       let r = W().compra;
       this.enviando = !0, this.pintarFicha();
       let i = await this.o.historia.pedir(this.pedidoDe(e, n));
-      // Training: the chosen Pokémon stays chosen while the item still serves it (elegido() drops it otherwise; user, 13/12/2026)
+      // Training: the chosen Pokémon stays chosen while the item still serves it (elegido() drops it otherwise)
       this.enviando = !1, n && window.__PR_TIENDA_ENT?.es(e.id) ? (this.decir(i.ok ? window.__PR_TIENDA_ENT.exito(n, e.id) : window.__PR_TIENDA_ENT.fallo(n, i, kS), !i.ok)) : n && e.id === PRP ? (i.ok && (this.paraParche = null), this.decir(i.ok ? window.__PR_PARCHE.aprendio(n) : window.__PR_PARCHE.fallo(n, i, kS), !i.ok)) : i.ok && n ? (this.paraBrillar = null, this.decir(r.brillo(n.nombre), !1)) : i.ok ? (this.comprado = e.o ? e.id : null, this.decir(r.hecha(jS(e), t), !1)) : n && i.motivo === `nada` ? this.decir(r.yaBrillaba(n.nombre), !0) : !e.o && i.motivo === `nada` ? this.decir(e.id === TS ? r.precioCambio.caramelos : r.precioCambio.boleto, !0) : this.decir(kS(i), !0), this.pintar(), this.prRecuperarFoco()
     }
     // Changing tab (L / R or Q / E) repaints: if the focus was lost, it goes to the new tab (gamepad)
@@ -15656,7 +15707,7 @@ var qS = {
         class: `cab-dex`
       }, k(`span`, {
         class: `nro`
-      }, BS(t.dex)), k(`h3`, {}, this.o.nombre(e))), LS(e, n, this.o.sprites, XS, `pantalla-dex`), k(`div`, {
+      }, BS(t.dex)), prTituloDex(this.o.nombre(e))), LS(e, n, this.o.sprites, XS, `pantalla-dex`), k(`div`, {
         class: `fila-dex`
       }, RS(t.tipos), k(`span`, {
         class: `arq-chip`
@@ -16509,7 +16560,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.4.0`,
+var FC = `V1.4.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16599,6 +16650,7 @@ function GC(e) {
       target: `_blank`,
       rel: `noopener`
     }, M().alEntrar.privacidad), M().alEntrar.fin));
+  // The language flags sit on a box in the game's style (cut corners) so the stadium behind does not hide them
   return k(`div`, {
     class: `escenario ingreso`
   }, _t(), k(`div`, {
@@ -16606,7 +16658,7 @@ function GC(e) {
     "aria-hidden": `true`
   }, ...Hp(UC)), r, VC(k(`span`, {
     class: `gris`
-  }, e.version)), sc())
+  }, e.version)), (t => (t.dataset.forma = `/8 /8`, t.classList.add(`propio`), t))(sc()))
 }
 
 function KC(e, t) {
@@ -16775,11 +16827,11 @@ var tw = 5e3,
       let r = Ec(e, {
         titulo: t.titulo,
         clase: `cuadro-mando`,
-        cuerpo: [this.cuerpo, this.nota],
+        cuerpo: [this.cuerpo],
         acciones: [n],
         alCerrar: () => this.terminarCaptura()
       });
-      r.el.addEventListener(`keydown`, e => {
+      prNotaEnPie(r.el, this.nota), r.el.addEventListener(`keydown`, e => {
         let t = this.captura?.accion;
         e.key === `Escape` && t && (e.stopPropagation(), e.preventDefault(), this.terminarCaptura(), this.decir(null, !1), this.pintarGrupos(t))
       }, {
@@ -16880,7 +16932,8 @@ var tw = 5e3,
       this.s.ponerConfig(e), this.decir(t, !1), this.pintarGrupos(null)
     }
     decir(e, t) {
-      this.nota.textContent = e ?? ``, this.nota.classList.toggle(`error`, t)
+      // Fades out like the other interface messages; "press the new key" stays while waiting for it
+      this.nota.textContent = e ?? ``, this.nota.classList.toggle(`error`, t), this.captura ? window.__PR_MENSAJE?.quitar(this.nota) : window.__PR_MENSAJE?.mostrar(this.nota)
     }
     empezarCaptura(e) {
       this.terminarCaptura();
@@ -16934,7 +16987,7 @@ function iw() {
     ]
   }, {
     titulo: e.cambiar,
-    acciones: [`bancoIzq`, `bancoDer`, `sacar`],
+    acciones: [`bancoIzq`, `bancoDer`, `sacar`, `tira5`, `tira6`],
     fijas: []
   }, {
     titulo: e.otras,
@@ -16971,10 +17024,11 @@ var aw = e => e !== `descansar` || Qt(),
           class: `cuerpo-mando`
         }, k(`p`, {
           class: `estado-mando`
-        }, t.intro), this.cuerpo), this.nota],
+        }, t.intro), this.cuerpo)],
         acciones: [n],
         alCerrar: () => this.terminarCaptura()
       });
+      prNotaEnPie(r.el, this.nota);
       // Recompute the frame's clip-path with the real height (otherwise it covers RESET/CLOSE)
       E(r.el), this.cuerpo.querySelector(`[data-foco]`)?.focus({
         preventScroll: !0
@@ -17043,7 +17097,8 @@ var aw = e => e !== `descansar` || Qt(),
       }, k(`span`, {}, t.acciones[e]), r)
     }
     decir(e, t) {
-      this.nota.textContent = e ?? ``, this.nota.classList.toggle(`error`, t)
+      // Fades out like the other interface messages; "press the new key" stays while waiting for it
+      this.nota.textContent = e ?? ``, this.nota.classList.toggle(`error`, t), this.captura ? window.__PR_MENSAJE?.quitar(this.nota) : window.__PR_MENSAJE?.mostrar(this.nota)
     }
     empezarCaptura(e) {
       this.terminarCaptura();
@@ -18153,7 +18208,7 @@ function pT(e, t, n, r) {
   return i.dataset.foco = r, i
 }
 
-// Header resource bar (user 15/12): each screen shows only what it needs there, in its order. The values
+// Header resource bar: each screen shows only what it needs there, in its order. The values
 // come from the profile (progreso) and the potions from the inventory. Badges go apart (with the title).
 function PRbarra(lista, estado) {
   let p = estado?.progreso ?? {},
@@ -18212,7 +18267,7 @@ function gT(e) {
 }
 
 // Grey note after the name only when something is off (connecting, disconnected, guest); a ready account
-// shows just its name, like the bar's other buttons (user 15/12)
+// shows just its name, like the bar's other buttons
 function _T(e) {
   let t = K().detalleDeCuenta;
   return e.tipo === `conectando` ? t.conectando : e.tipo === `desconectada` ? t.desconectado : e.tipo === `lista` ? null : t.invitado
@@ -20805,7 +20860,7 @@ function $D() {
 }
 
 function eO() {
-  return ZD($().cambiar.titulo, `grupo-grande`, YD([qD(`bancoIzq`), ` / `, qD(`bancoDer`)], $().cambiar.elegir), YD([$().cambiar.toqueDe, qD(`sacar`)], $().cambiar.alElegido), YD([qD(`sacar`), ` + `, ...JD(Is())], $().cambiar.manteniendo(R(`sacar`))), XD($().cambiar.nota))
+  return ZD($().cambiar.titulo, `grupo-grande`, YD([qD(`bancoIzq`), ` / `, qD(`bancoDer`)], $().cambiar.elegir), YD([qD(`sacar`)], $().cambiar.alElegido), YD([qD(`sacar`), ` + `, ...JD(Is()), $().atacar.o, KD($().atacar.rueda)], $().cambiar.manteniendo(R(`sacar`))), XD($().cambiar.nota))
 }
 var tO = e => ({
   ".": $().camara.punto,
@@ -20828,19 +20883,17 @@ function rO() {
   }, eO(), nO(), ...n)]
 }
 
-// Grandes al máximo; 2 chicas + gap = 1 grande (Cámara y mecánicas)
+// Fixed sizes, the same in every language (the text never changes them): each column is 3 large cards + 2 gaps
+// (2 small + gap = 1 large), so a large one is (column - 2 gaps) / 3
 function prFijarAltoControlesComo(e) {
   let t = [...e.querySelectorAll(`.grupo-grande`)],
     n = [...e.querySelectorAll(`.grupo-teclas:not(.grupo-grande)`)],
-    r = e.querySelector(`.columna-como`),
-    i = r ? parseFloat(getComputedStyle(r).gap) || 12 : 12;
-  for (let e of t) e.style.minHeight = ``;
-  for (let e of n) e.style.minHeight = e.style.height = ``;
-  let a = 0;
-  for (let e of t) a = Math.max(a, e.offsetHeight);
-  if (!a) return;
-  for (let e of t) e.style.minHeight = `${a}px`;
-  let o = `calc((${a}px - ${i}px) / 2)`;
+    r = e.querySelector(`.columna-como`);
+  if (!r || !r.clientHeight) return;
+  let i = parseFloat(getComputedStyle(r).gap) || 12,
+    a = Math.floor((r.clientHeight - 2 * i) / 3),
+    o = `${Math.floor((a - i) / 2)}px`;
+  for (let e of t) e.style.minHeight = e.style.height = `${a}px`;
   for (let e of n) e.style.minHeight = e.style.height = o
 }
 
@@ -20864,7 +20917,9 @@ function iO(e) {
   }, k(`span`, {}, $().tecladoYMouse), Je(`gratis`), D($().ajustes, () => cw(t, r), {
     rol: `fantasma`,
     clase: `abrir-ajustes`
-  }))), requestAnimationFrame(() => prFijarAltoControlesComo(n)), t
+  }))), requestAnimationFrame(() => {
+    prFijarAltoControlesComo(n), E(n)
+  }), t
 }
 
 // Full Pokédex (Mew beaten): Kanto, babies, new evolutions, regional forms and megas
@@ -21119,7 +21174,7 @@ function fO(e, t, n) {
     class: `cab-dex`
   }, k(`span`, {
     class: `nro`
-  }, BS(n.dex)), k(`h3`, {}, e.nombre(t)), o ? Ap(2) : null, prRegTag(t)), LS(t, a, e.sprites, dO, `pantalla-dex`, o), k(`div`, {
+  }, BS(n.dex)), prTituloDex(e.nombre(t)), o ? Ap(2) : null, prRegTag(t)), LS(t, a, e.sprites, dO, `pantalla-dex`, o), k(`div`, {
     class: `fila-dex`
   }, RS(n.tipos), k(`span`, {
     class: `arq-chip`
@@ -21169,6 +21224,34 @@ function zO(e, dex) {
   return !a && !o ? null : k(`div`, {
     class: `acciones-dex`
   }, a, o)
+}
+
+// Pokédex / Atlas title: a name that does not fit gets a smaller letter instead of being cut. Only the name inside
+// shrinks: the title keeps its size and its line, so the base of the letters does not move
+function prTituloDex(e) {
+  let n = k(`span`, {
+      class: `nombre-titulo`
+    }, e),
+    t = k(`h3`, {}, n),
+    // It is measured as soon as it is on screen and laid out, before it is drawn
+    o = new ResizeObserver(() => {
+      if (!t.isConnected || !t.clientWidth) return;
+      o.disconnect(), prAjustarTitulo(t, n)
+    });
+  return o.observe(t), t
+}
+
+function prAjustarTitulo(t, n) {
+  // Room it has in its row: the title takes the width of its text, so it is stretched for a moment to measure
+  t.style.flexGrow = `1`;
+  let lugar = t.clientWidth - 1,
+    // The game is scaled to the window: the measured width is on screen, the room is not
+    escala = t.getBoundingClientRect().width / t.offsetWidth || 1;
+  t.style.flexGrow = ``;
+  // Real width of the name (with decimals), leaving 1 px: names that fit by a hair in one browser are cut in another
+  let ancho = () => n.getBoundingClientRect().width / escala,
+    f = parseFloat(getComputedStyle(t).fontSize);
+  for (let i = 0; i < 4 && lugar > 0 && ancho() > lugar; i++) f = Math.floor(f * lugar / ancho() * 2) / 2 - (i ? .5 : 0), n.style.fontSize = `${f}px`
 }
 
 function mO(e, t, n, r) {
@@ -21511,7 +21594,7 @@ function prAtlasDetalle(e, t) {
       class: `cab-dex`
     }, k(`span`, {
       class: `nro`
-    }, i ? tagEsp : e.clase && um[e.clase] ? um[e.clase] : ``), k(`h3`, {}, e.nombre)), o ? k(`div`, {
+    }, i ? tagEsp : e.clase && um[e.clase] ? um[e.clase] : ``), prTituloDex(e.nombre)), o ? k(`div`, {
       class: `atlas-stats`
     }, ...o.map(e => k(`div`, {
       class: `atlas-stat`

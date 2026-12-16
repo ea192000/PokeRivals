@@ -132,7 +132,7 @@
     return (f && f.tipo) || "";
   }
 
-  // seg: standard stage duration from regions.js (window.__PR_DURACIONES), stage rebalance 12/12/2026
+  // seg: standard stage duration from regions.js (window.__PR_DURACIONES)
   function etapa(ctx, actor, stat, delta, seg) {
     if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg) || 0;
     return actor && actor.changeStat ? actor.changeStat(stat, delta, seg) : 0;
@@ -188,7 +188,7 @@
       return;
     }
     // Buff: the Dynamax + ally on the field. Debuff: all rivals on the field.
-    // Every Max stage change lasts the standard low duration (stage rebalance 12/12/2026; they were 10 s / 8 s)
+    // Every Max stage change lasts the standard low duration (they were 10 s / 8 s)
     var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.baja : undefined;
     if (ef.propio) {
       etapa(ctx, actor, ef.propio, ef.delta, seg);

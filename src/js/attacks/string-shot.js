@@ -2,7 +2,7 @@ import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
-// ea as PRdur: standard stage durations (stage rebalance 12/12/2026)
+// ea as PRdur: standard stage durations
 import {
   Rn as n,
   Ui as r,
@@ -53,9 +53,9 @@ var A = {
     radioBoca: 4,
     apertura: .85,
     adelante: 14,
-    // Official: −2 Speed stages (stats rework 12/12/2026; it was "60% of its speed")
+    // Official: −2 Speed stages (it was "60% of its speed")
     etapas: 2,
-    // Stage rebalance (12/12/2026): standard high duration (it was 2.5 s)
+    // Stage rebalance: standard high duration (it was 2.5 s)
     segundos: PRdur.alta,
     enElPiso: 1,
     recupera: .12

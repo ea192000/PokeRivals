@@ -547,6 +547,22 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
 .cuadro-mando .nota-mando:empty {
   display: none;
 }
+/* The note shares the buttons row (prNotaEnPie): up to 2 lines, the window does not grow */
+.cuadro-mando .pie-mando {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.cuadro-mando .pie-mando .nota-mando:not(:empty) {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .cuadro-mando .acciones-cuadro {
   display: grid;
   grid-auto-flow: column;

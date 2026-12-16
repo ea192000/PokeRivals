@@ -346,7 +346,9 @@ def check_languages():
                     ref = nxt.group(1)
             b = base.get(k)
             if code != "es" and isinstance(b, str):
-                if sorted(set(LANG_VAR.findall(v))) != sorted(set(LANG_VAR.findall(b))):
+                # The "one" form may carry the count where Spanish writes "1" / "un" (in French 0 takes "one" too)
+                quitar = {"0"} if k.endswith(".one") else set()
+                if sorted(set(LANG_VAR.findall(v)) - quitar) != sorted(set(LANG_VAR.findall(b)) - quitar):
                     warn("languages", f"{code}: {k} has other {{variables}} than es")
                 # The same references, as many times each
                 if sorted(m.group(1) for m in LANG_REF.finditer(v)) != sorted(m.group(1) for m in LANG_REF.finditer(b)):

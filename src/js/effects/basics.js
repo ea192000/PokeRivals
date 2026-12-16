@@ -3253,8 +3253,7 @@ var Yt = class extends E {
   },
   Qt = e => Zt[e] ?? Zt.growl;
 
-// AI: a cone stat-drop move is wanted while the target's stat can still drop (it was > -2, so drops never stacked;
-// user, 13/12/2026)
+// AI: a cone stat-drop move is wanted while the target's stat can still drop (it was > -2, so drops never stacked)
 function $t(e, t) {
   let n = Qt(e);
   return `dano` in n ? !0 : `ceguera` in n ? t.menores.ceguera < f.max : t.stageOf(n.stat) > -6

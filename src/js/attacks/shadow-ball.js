@@ -77,7 +77,7 @@ import {
 import {
   t as U
 } from "/js/effects/lightning.js";
-// Official secondary effect (stats rework, 12/12/2026): the move's "bajar" chance when the hit deals damage.
+// Official secondary effect (stats rework): the move's "bajar" chance when the hit deals damage.
 // Sheer Force / Shield Dust skip it, as in the other moves.
 function PRbajaAlPegar(ctx, caster, rival, golpe, move) {
   let b = move?.bajar;

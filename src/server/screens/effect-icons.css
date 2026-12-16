@@ -1,4 +1,4 @@
-/* Chips of the other timed effects in the top bar (effect-icons.js; user decision 13/12/2026). Same colors as the
+/* Chips of the other timed effects in the top bar (effect-icons.js). Same colors as the
    squares next to the HP bar. Light backgrounds keep the dark letters of .estado; dark ones use light letters. */
 .estado[data-estado=atadura] { --estado: #78c850; }
 .estado[data-estado=aturdido] { --estado: var(--t-fairy); }

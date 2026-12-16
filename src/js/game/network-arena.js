@@ -3087,7 +3087,7 @@ var li = 1.2,
         o !== void 0 && e.gracia <= 0 && o !== r.isTaunted && (o ? r.taunt(J) : r.curarEstado(`mofa`)), vi(r, n.etapas ?? (a ? {} : void 0)), !t.has(r) && (r.x = n.pos.x, r.z = n.pos.z, (a || n.altura !== void 0 || n.plano !== void 0) && (r.altura = n.altura ?? 0, r.estado = n.plano ?? `suelo`))
       }
     }
-    // Battle over (user 13/12/2026): 1 s after the last KO each trainer withdraws its Pokémon, standing or fainted,
+    // Battle over: 1 s after the last KO each trainer withdraws its Pokémon, standing or fainted,
     // with the recall beam, so nobody is left on the field (same as battle-scene.js retirarAlFinal, offline)
     retirarAlFinal(e) {
       this.finRetiro || (this.finRetiro = !0, setTimeout(() => {

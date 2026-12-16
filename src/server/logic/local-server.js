@@ -322,7 +322,7 @@
   // Ditto appears from 2 badges (before, with 7): it is needed for the daycare
   // pesoFaltante: those you do not have come out a bit more (x1.5), to recover the ones you traded away
   var SAFARI = { costoPorTirada: 1, tasaIntermedia: 0.1, medallasParaIntermedias: 2, oroPorRepetido: 20, nivelMinimo: 5, pesoFaltante: 1 };
-  // pesoFaltante 1 (user, 13/12/2026): every species of the pool has the same chance; it was 1.5 for the ones you
+  // pesoFaltante 1: every species of the pool has the same chance; it was 1.5 for the ones you
   // do not have, and now the Repel is what steers the pull (see repelenteSirve).
   function sacarDelSafari(fuente, tenidos) {
     var pesos = fuente.map(function (d) { return tenidos[d] ? 1 : SAFARI.pesoFaltante; });
@@ -471,7 +471,7 @@
     moltres: { dex: 146, nombre: "Moltres", mapa: "fuego", nivel: 50, movimientos: ["fire-blast", "sky-attack", "will-o-wisp", "roost"], pasiva: "pressure", baya: 170 },
     mewtwo: { dex: 150, nombre: "Mewtwo", mapa: "psiquica", nivel: 50, movimientos: ["psystrike", "psycho-cut", "shadow-ball", "recover"], pasiva: "pressure", baya: 179 },
     mew: { dex: 151, nombre: "Mew", mapa: "movedizas", nivel: 50, movimientos: ["psychic", "teleport", "soft-boiled", "charge-beam"], pasiva: "synchronize", baya: 158 },
-    // Paradox Pokémon (04/12): the challenge is in MISSIONS. They are not among the 5 legendaries (count and achievement).
+    // Paradox Pokémon: the challenge is in MISSIONS. They are not among the 5 legendaries (count and achievement).
     // You fight with the 3 of their line (`familia`: baby, middle, final) and, on winning, you lose them and get the paradox.
     // Every legendary and paradox carries a move that heals it.
     // Scream Tail: low SpA/Atk (65) — Boomburst 140; Dazzling Gleam and Play Rough for Fairy STAB; Wish to heal.
@@ -494,7 +494,7 @@
     function agregar(desde, hasta, clase, precio, medallas) {
       for (var id = desde; id <= hasta; id++) OBJETOS[id] = { clase: clase, precio: precio, desde: medallas };
     }
-    // Price review (user, 13/12/2026): non-type berries 75, type-resist berries (and Chilan) 50
+    // Price review: non-type berries 75, type-resist berries (and Chilan) 50
     agregar(1, 2, "baya", 75, 0);
     agregar(3, 3, "baya", 75, 0);
     agregar(4, 20, "baya", 50, 0);
@@ -507,12 +507,12 @@
     Object.keys(OBJETOS).forEach(function (id) {
       if (OBJETOS[id].clase === "baya") OBJETOS[id].max = 99;
     });
-    agregar(40, 40, "equipable", 300, 1); // Eviolite 200 → 300 (user, 13/12/2026)
+    agregar(40, 40, "equipable", 300, 1); // Eviolite 200 → 300
     agregar(41, 42, "equipable", 250, 2);
     agregar(43, 43, "equipable", 300, 2);
     agregar(44, 44, "equipable", 300, 3);
     agregar(45, 45, "equipable", 350, 5);
-    agregar(46, 46, "equipable", 300, 6); // Expert Belt 350 → 300 (user, 13/12/2026)
+    agregar(46, 46, "equipable", 300, 6); // Expert Belt 350 → 300
     agregar(47, 47, "equipable", 450, 7);
     agregar(50, 66, "equipable", 250, 4);
     agregar(67, 67, "equipable", 250, 4);
@@ -533,7 +533,7 @@
     agregar(84, 84, "evolucion", 400, 2);
     agregar(85, 85, "evolucion", 400, 4);
     agregar(86, 98, "evolucion", 400, 4);
-    // Potions (user, 13/12/2026): +25 each and the next one's healing; the Max Potion (102) is gone
+    // Potions: +25 each and the next one's healing; the Max Potion (102) is gone
     agregar(99, 99, "pocion", 50, 0);
     agregar(100, 100, "pocion", 75, 0);
     agregar(101, 101, "pocion", 100, 0);
@@ -547,7 +547,7 @@
     OBJETOS[134].exclusivo = true; OBJETOS[134].max = 1;
     OBJETOS[135].exclusivo = true; OBJETOS[135].max = 1;
     OBJETOS[136].exclusivo = true; OBJETOS[136].max = 1;
-    // Z crystals 137–160: type 200 / exclusive 250 (user, 13/12/2026: they can be stolen), after League, stock 1
+    // Z crystals 137–160: type 200 / exclusive 250 (they can be stolen), after League, stock 1
     // (exhaust in battle, return after)
     agregar(137, 154, "cristal", 200, 13);
     agregar(155, 160, "cristal", 250, 13);
@@ -560,7 +560,7 @@
     agregar(187, 188, "cristal", 250, 5);
     OBJETOS[187].precioComo = "equipable";
     OBJETOS[188].precioComo = "equipable";
-    // Consumibles 161–186: herbs 50 from badge 2, seeds 50 from badge 4, gems 75 from badge 6 (prices: user, 13/12/2026).
+    // Consumibles 161–186: herbs 50 from badge 2, seeds 50 from badge 4, gems 75 from badge 6.
     // Herbs and seeds are cultivable.
     agregar(161, 164, "consumible", 50, 2);
     agregar(165, 168, "consumible", 50, 4);
@@ -590,7 +590,7 @@
   function tieneBandaDinamax(lista) {
     return (lista || []).some(function (m) { return m && m.equipable === ID_BANDA_DINAMAX; });
   }
-  // Berries, consumables and crystals no longer rise with each purchase (user, 13/12/2026: they are used up and bought
+  // Berries, consumables and crystals no longer rise with each purchase (they are used up and bought
   // over and over). Equipables, policies (precioComo equipable) and evolution items still rise. Client copy: pS in index.js.
   var PASO_PRECIO = { baya: { paso: 0, tope: 1 }, consumible: { paso: 0, tope: 1 }, cristal: { paso: 0, tope: 1 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
   // Potions: how much of the lost HP they heal (in %), between gym battles
@@ -614,10 +614,10 @@
     return !!(o && (o.clase === "baya" || o.cultivable));
   }
   var PRECIO_SHINY = 1000;
-  // Ticket 150 → 100 and Repel 250 → 150 (user, 13/12/2026). The ticket price is also in end-summary.js
+  // Ticket 150 → 100 and Repel 250 → 150. The ticket price is also in end-summary.js
   // (boletoEnMarket, used by the client for the «next price» line).
   var PRECIO_BOLETO = 100;
-  // Repel (user, 13/12/2026): fixed price, no badge, no cap. It is spent on its own in the Safari, one per pull while
+  // Repel: fixed price, no badge, no cap. It is spent on its own in the Safari, one per pull while
   // there are any (a 10-pull uses up to 10), and each one makes that pull a species that is useful to you.
   var PRECIO_REPELENTE = 150;
   var PRECIO_SUPERREPELENTE = 250;
@@ -1070,7 +1070,7 @@
     if (!e.market) e.market = { boleto: 0, caramelo: 0 };
     if (!e.market.objetos) e.market.objetos = {};
     if (!Array.isArray(e.inventario)) e.inventario = [];
-    // The Max Potion (102) no longer exists (13/12/2026): the ones you had become Hyper Potions (101), which now
+    // The Max Potion (102) no longer exists: the ones you had become Hyper Potions (101), which now
     // heal the same
     var maximas = 0;
     e.inventario.forEach(function (it) { if (it && it.objeto === 102) { maximas += it.cantidad || 0; it.cantidad = 0; } });
@@ -2395,7 +2395,7 @@
       var key = this.keyDe(dex);
       if (!key) continue;
       var m = { key: key, nivel: nivelIndividual, movimientos: this.movimientosDeRuta(dex, key, nivelIndividual), movsSorteados: true };
-      // Route: a random amount of EV (0–127) spread at random, and a random nature (user, 13/12/2026)
+      // Route: a random amount of EV (0–127) spread at random, and a random nature
       m.ev = window.__PR_NATURALEZAS.evAzar();
       m.naturaleza = window.__PR_NATURALEZAS.azar();
       if (otro) familias[familiaRival(dex)] = true;
@@ -2507,7 +2507,7 @@
       var dx = pool.splice(i, 1)[0].dex;
       var key = this.keyDe(dx);
       var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel), movsSorteados: true };
-      // Title defense: always 127 EV maximizing its highest stats, and a random nature (user, 13/12/2026)
+      // Title defense: always 127 EV maximizing its highest stats, and a random nature
       m.ev = window.__PR_NATURALEZAS.evMaximo(self.manifest && self.manifest.pokemon[key] && self.manifest.pokemon[key].stats);
       m.naturaleza = window.__PR_NATURALEZAS.azar();
       sortearShinyRival(m);
@@ -2599,7 +2599,7 @@
       else delete m.shiny;
     });
     // Training simulates a fight between your own Pokémon: the rival has the EV and the nature of yours of the same
-    // species (user, 13/12/2026). A species you no longer have keeps the last ones it copied.
+    // species. A species you no longer have keeps the last ones it copied.
     var tuyos = {};
     (real.coleccion || []).forEach(function (m) { if (!tuyos[m.dex]) tuyos[m.dex] = m; });
     completarEvNat(real.coleccion);
@@ -2892,7 +2892,7 @@
         }
         if (!m.equipable) delete m.equipable;
         if (!m.baya) delete m.baya;
-        // Tournaments: always 127 EV maximizing its highest stats, and a random nature (user, 13/12/2026)
+        // Tournaments: always 127 EV maximizing its highest stats, and a random nature
         m.ev = window.__PR_NATURALEZAS.evMaximo(manifest && manifest.pokemon[m.key] && manifest.pokemon[m.key].stats);
         m.naturaleza = window.__PR_NATURALEZAS.azar();
         return m;
@@ -3226,7 +3226,7 @@
     e.combatesHoy++;
     if (e.crianza && e.crianza.combates < LAB.combatesHuevo) e.crianza.combates++;
     if (e.huerto && e.huerto.cultivando && e.huerto.combates < LAB.combatesBaya) e.huerto.combates++;
-    // EV: every finished battle against the CPU, won or lost (user, 13/12/2026): route, title defense, gyms,
+    // EV: every finished battle against the CPU, won or lost: route, title defense, gyms,
     // challenges, tournaments, events and legendaries. Not training nor network (they returned above);
     // abandoning never gets here (historiaAbandono). Before the branches: a paradox releases the team below.
     premioEv = this.ganarEsfuerzo(pedido, msg.esfuerzo);
@@ -3830,7 +3830,7 @@
         var nivelTengo = {};
         e.coleccion.forEach(function (x) { nivelTengo[x.dex] = Math.max(nivelTengo[x.dex] || 0, x.nivel || 0); });
         var todoElPool = conInter ? pool.concat(estadoS.pool.intermedias) : pool;
-        // A species is useful if it meets any of the 3 rules (TODO, user): 1) you had it and no longer have it,
+        // A species is useful if it meets any of the 3 rules (TODO): 1) you had it and no longer have it,
         // 2) you have it below this pull's level (the duplicate raises it), 3) it never came out (not in the Pokédex)
         var repelenteSirve = function (d) {
           var nivelD = Math.max(estadoS.nivel, nivelMinimoDeEspecie(d));
@@ -3839,17 +3839,14 @@
         var sacados = [];
         for (var t2 = 0; t2 < tiradas; t2++) {
           var dex = null, conRepelente = false, conSuper = false, esInter;
-          // Super Repel first (user, 13/12/2026): a species you do not have now (never caught, or gone from the
-          // collection). With none left it is kept (not spent) and the Repel, if any, goes instead
+          // Super Repel first, always: a species you do not have now (never caught, or gone from the
+          // collection). Spent even if none is missing (then the pull is a normal one), like the Repel
           if ((e.progreso.superrepelentes | 0) > 0) {
             var faltan = todoElPool.filter(function (d) { return !tenidos[d]; });
-            if (faltan.length) {
-              e.progreso.superrepelentes -= 1;
-              conSuper = true;
-              dex = faltan[Math.floor(Math.random() * faltan.length)];
-            }
-          }
-          if (dex === null && (e.progreso.repelentes | 0) > 0) {
+            e.progreso.superrepelentes -= 1;
+            conSuper = true;
+            if (faltan.length) dex = faltan[Math.floor(Math.random() * faltan.length)];
+          } else if ((e.progreso.repelentes | 0) > 0) {
             conRepelente = true;
             // Spent even if no species is useful any more (then the pull is a normal one)
             e.progreso.repelentes -= 1;
@@ -3920,7 +3917,7 @@
       case "comprarRepelente": {
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // ×1 / ×5 / ×10 like rare candies (user, 13/12/2026). tipo "super": the Super Repel
+        // ×1 / ×5 / ×10 like rare candies. tipo "super": the Super Repel
         var cantR = Math.max(1, Math.min(10, msg.cantidad | 0));
         var esSuperR = msg.tipo === "super";
         var precioR = esSuperR ? PRECIO_SUPERREPELENTE : PRECIO_REPELENTE;
@@ -3938,7 +3935,7 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
         if ((msg.compras | 0) !== e.market.boleto) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // ×1 / ×5 / ×10 like rare candies (user, 13/12/2026)
+        // ×1 / ×5 / ×10 like rare candies
         var cantB = Math.max(1, Math.min(10, msg.cantidad | 0));
         var precioB = PRECIO_BOLETO * cantB;
         if (e.progreso.oro < precioB) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
@@ -4043,7 +4040,7 @@
         if (!(e.progreso.medallas & (1 << (itT.desde - 1)))) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         completarEvNat([entrenado]);
         if (!NT.sirveEn(itT, entrenado)) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // Vitamins ×1 / ×5 / ×10 (user, 13/12/2026): only the ones that still add EV are bought and charged
+        // Vitamins ×1 / ×5 / ×10: only the ones that still add EV are bought and charged
         var veces = itT.k === "vitamina" ? NT.vitaminasUtiles(entrenado.ev, itT.stat, msg.cantidad || 1).usadas : 1;
         var costoT = itT.precio * veces;
         if (e.progreso.oro < costoT) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
