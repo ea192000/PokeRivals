@@ -1,7 +1,8 @@
+import { azarConSemilla as a } from "/js/arenas/common/pixels.js";
 import { a as e, w as t } from "/js/engine/canvas-pool.js";
 import { prDrainingKiss as n } from "/js/rules/regions.js";
 import { uo as r, zi as i } from "/js/rules/regions.js";
-import { qt as a } from "/js/game/curves.js";
+
 import { c as o, gt as s, l as c, o as l, t as u } from "/js/game/curves.js";
 import { l as d, s as f } from "/js/engine/filter.js";
 import { d as p, g as m, _ as h, t as g, u as _ } from "/js/game/textures.js";

@@ -77,36 +77,35 @@
   // Label of a rule value; a value with no label (unknown to this version) is shown as it is
   function etiqueta(tabla, k) { var v = tabla[k]; return v === undefined ? k : v; }
 
-  // GAME FINGERPRINT: the version label (V1.1.0) is changed by hand, so two different
-  // copies may say the same. So that the battle does not desync, each PC computes a fingerprint
-  // of the code that simulates the fight, and the host rejects whoever does not match. The \r are ignored
-  // so it does not matter whether the file ended up with CRLF or LF. This screen (pantalla-online.js) is NOT
-  // included: it is interface only, and if it were, any design tweak would invalidate the replays.
-  var ARCHIVOS_HUELLA = [
-    "server/logic/local-server.js",
-    "js/game/arena.js", "js/game/local-fight.js", "js/game/tracking.js",
-    "js/game/catalog.js", "js/rules/rules.js",
-    // The rest of the engine and the data that decide how a fight turns out
-    "js/game/battle-scene.js", "js/game/curves.js", "js/rules/regions.js",
-    "js/game/ai-profile.js", "js/effects/weather.js", "js/game/new-arenas-recipes.js",
-    "server/logic/battle-passives.js", "server/logic/stats-calc.js", "server/data/nature-data.js", "server/data/passive-data.js", "server/data/move-data.js",
-    "server/logic/megas.js", "server/logic/dynamax.js", "server/logic/z-moves.js", "server/logic/gigamax.js", "server/data/new-arenas.js",
-    "js/effects/shot-burst.js", "js/effects/spin-in-place.js",
-  ];
+  // GAME FINGERPRINT: the version label (V1.1.0) is changed by hand, so two different copies may say the same. So
+  // that the battle does not desync, each PC has a fingerprint of the code that decides how a fight turns out, and
+  // the host rejects whoever does not match. Only the game core counts (server/data/fingerprint-files.json), never a
+  // screen, so a design tweak does not make it another version nor invalidate the replays. It is computed over src,
+  // before minifying (tauri/fingerprint.py): serve.py serves it at huella.txt and the exe carries it as that file,
+  // so the browser and the exe give the same one.
+  // Without huella.txt (another web server) it is computed here over the listed files as they are served: it only
+  // matches another copy served the same way.
   var huellaPromesa = null;
   function huellaJuego() {
     if (huellaPromesa) return huellaPromesa;
-    huellaPromesa = Promise.all(ARCHIVOS_HUELLA.map(function (a) {
-      return fetch(new URL(a, document.baseURI).href).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
-    })).then(function (bufs) {
-      var h = 2166136261;
-      bufs.forEach(function (b) {
-        if (!b) { h = Math.imul(h ^ 255, 16777619) >>> 0; return; }
-        var u = new Uint8Array(b);
-        for (var i = 0; i < u.length; i++) { if (u[i] !== 13) h = Math.imul(h ^ u[i], 16777619) >>> 0; }
-        h = Math.imul(h ^ 10, 16777619) >>> 0; // separates one file from the next
+    var url = function (a) { return new URL(a, document.baseURI).href; };
+    huellaPromesa = fetch(url("huella.txt"), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }).then(function (t) {
+      t = String(t || "").trim();
+      if (/^[0-9a-f]{8}$/.test(t)) return t;
+      return fetch(url("server/data/fingerprint-files.json")).then(function (r) { return r.json(); }).then(function (lista) {
+        return Promise.all(lista.archivos.map(function (a) {
+          return fetch(url(a)).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; });
+        }));
+      }).then(function (bufs) {
+        var h = 2166136261;
+        bufs.forEach(function (b) {
+          if (!b) { h = Math.imul(h ^ 255, 16777619) >>> 0; return; }
+          var u = new Uint8Array(b);
+          for (var i = 0; i < u.length; i++) { if (u[i] !== 13) h = Math.imul(h ^ u[i], 16777619) >>> 0; }
+          h = Math.imul(h ^ 10, 16777619) >>> 0; // separates one file from the next
+        });
+        return "w" + ("0000000" + h.toString(16)).slice(-7);
       });
-      return ("00000000" + h.toString(16)).slice(-8);
     });
     return huellaPromesa;
   }
@@ -179,31 +178,6 @@
   function repBorrar(id) {
     return repHacer("readwrite", function (m, d) { m.delete(id); d.delete(id); return null; });
   }
-  // The stored intentions (only the changes) again as the network sends them: "ints" messages
-  // with a span of ticks for each human
-  function mensajesRepeticion(ints, ticks) {
-    var PASO = 240;
-    var ids = Object.keys(ints);
-    var pos = {};
-    var actual = {};
-    ids.forEach(function (id) { pos[id] = 0; actual[id] = ints[id][0][1]; });
-    var msgs = [];
-    for (var d = 0; d < ticks; d += PASO) {
-      var s = {};
-      ids.forEach(function (id) {
-        var lista = ints[id];
-        var tramo = [];
-        for (var k = d; k < Math.min(d + PASO, ticks); k++) {
-          while (pos[id] + 1 < lista.length && lista[pos[id] + 1][0] <= k) { pos[id]++; actual[id] = lista[pos[id]][1]; }
-          tramo.push(JSON.parse(JSON.stringify(actual[id]))); // one copy per tick: the simulation may modify it
-        }
-        s[id] = tramo;
-      });
-      msgs.push({ t: "ints", d: d, s: s });
-    }
-    return msgs;
-  }
-
   function el(tag, clase) {
     var n = document.createElement(tag);
     if (clase) n.className = clase;
@@ -1246,8 +1220,11 @@
           if (typeof m.pasiva !== "string" || !pas.pasivas || !(m.pasiva in pas.pasivas)) mal = true;
           else if (permitidas && p.dex !== 1000 && Object.keys(permitidas).every(function (s) { return permitidas[s] !== m.pasiva; })) mal = true;
         }
-        if (m.equipable != null && !(Number.isInteger(m.equipable) && m.equipable >= 1 && m.equipable <= 200)) mal = true;
-        if (m.baya != null && !(Number.isInteger(m.baya) && m.baya >= 1 && m.baya <= 30)) mal = true;
+        // Items: each one must exist and fit its slot, by the game's own table (local-server.js); the berry slot
+        // also takes crystals and consumables
+        var cabe = window.__PR_EQUIPO && window.__PR_EQUIPO.objetoValido;
+        if (m.equipable != null && !(Number.isInteger(m.equipable) && (!cabe || cabe("equipable", m.equipable)))) mal = true;
+        if (m.baya != null && !(Number.isInteger(m.baya) && (!cabe || cabe("baya", m.baya)))) mal = true;
       }
       if (mal) malos.push(t.equipoInvalido(p ? String(api.nombre(m.key)).toUpperCase() : "?"));
     });
@@ -1570,6 +1547,8 @@
     return {
       modo: modo,
       semilla: Math.floor(Math.random() * 2147483646) + 1,
+      // The host's hour of the day: both PCs see the same sky
+      hora: new Date().getHours() + new Date().getMinutes() / 60,
       mapa: mapa,
       asientos: as,
       p2: p2,
@@ -1588,8 +1567,8 @@
   };
 
   // Passes the room's connection to the battle and starts it (quien: "host" or "guest")
-  // repro (replay): { red: fake connection, ints, ticks }. There is no network: the battle reads what
-  // was recorded as if the host were sending it, and it is seen as a spectator.
+  // repro (replay): { red: fake connection, ints, ticks }. There is no network: the battle plays what was recorded
+  // like any other replay (arena.js, battle-loop.js), seen as a spectator.
   Pantalla.prototype.lanzar = function (cfg, quien, repro) {
     var self = this;
     var api = this.api;
@@ -1599,7 +1578,7 @@
     var partida = { red: red, cola: [], repeticion: !!repro };
     window.__PR_RED_PARTIDA = partida;
     if (repro) {
-      partida.cola = mensajesRepeticion(repro.ints, repro.ticks);
+      window.__PR_REPRO = { tipo: "red", semilla: cfg.semilla, ints: repro.ints };
     } else {
       this.red = null; // from here on the connection belongs to the battle (soltar() no longer closes it)
       red.oyentes(
@@ -1641,6 +1620,7 @@
       }
       // Replay watched to the end (if closed halfway, the battle does not call here)
       if (repro && window.__PR_MISIONES_SRV) window.__PR_MISIONES_SRV.repeticionVista();
+      if (repro) window.__PR_REPRO = null;
       if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(null);
       // When done, it returns to the NETWORK screen with everything as it was (to play again)
       if (api.alEnRed) api.alEnRed(); else api.alHub();
@@ -2106,7 +2086,6 @@
     },
     // For replay-files.js: the game's fingerprint and the recorded intentions as the network's messages
     huella: function () { return huellaJuego(); },
-    mensajesRepeticion: mensajesRepeticion,
     Pantalla: Pantalla, // for tests from the console
   };
 })();

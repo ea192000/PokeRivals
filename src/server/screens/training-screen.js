@@ -233,7 +233,7 @@
       this.estatica = el("canvas", "estatica-tv");
       this.estatica.width = 110;
       this.estatica.height = 62;
-      this.tv = el("div", "tv-arena", el("div", "lienzo-tv-arena", api.fondo({ modo: "natural" })), this.estatica);
+      this.tv = el("div", "tv-arena", el("div", "lienzo-tv-arena", api.fondo({ modo: "natural", quieto: true })), this.estatica);
     }
     var fondoMarco = el("span", "fondo-arena-entrenamiento");
     // Same cut corners as the trainer cards beside it

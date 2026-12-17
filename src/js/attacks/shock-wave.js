@@ -1,6 +1,7 @@
+import { azarConSemilla as a } from "/js/arenas/common/pixels.js";
 import { Pi as e, prShockWave as t } from "/js/rules/regions.js";
 import { ja as n, uo as r, Xi as i } from "/js/rules/regions.js";
-import { qt as a } from "/js/game/curves.js";
+
 import { gt as o, t as s } from "/js/game/curves.js";
 import { t as c } from "/js/game/textures.js";
 import { n as l } from "/js/engine/canvas-renderer.js";

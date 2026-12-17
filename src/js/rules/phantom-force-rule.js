@@ -195,5 +195,5 @@ var x = {
     }
   };
 export {
-  v as a, _ as i, x as n, g as r, C as t
+  v as a, _ as i, g as r, C as t
 };

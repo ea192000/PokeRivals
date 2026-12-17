@@ -52,6 +52,14 @@
     cerrar: function () { invocar("red_cerrar", {}); },
   };
 
+  // NEW VERSION (update-notice.js, main.rs/actualizar.rs): download the release's zip to the game folder, how much has
+  // arrived ({ bajando, listo, error, bytes }) and install it (the game closes and opens again)
+  window.__PR_ACTUALIZAR = {
+    bajar: function (url, nombre) { return window.__TAURI_INTERNALS__.invoke("actualizar_bajar", { url: url, nombre: nombre }); },
+    estado: function () { return window.__TAURI_INTERNALS__.invoke("actualizar_estado", {}); },
+    instalar: function (nombre) { return window.__TAURI_INTERNALS__.invoke("actualizar_instalar", { nombre: nombre }); },
+  };
+
   // Nunca el menú del navegador con el clic derecho (el juego lo usa)
   window.addEventListener("contextmenu", function (e) {
     e.preventDefault();

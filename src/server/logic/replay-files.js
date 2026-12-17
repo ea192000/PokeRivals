@@ -43,13 +43,14 @@
     return "pokerivals-" + f.getFullYear() + "-" + dosCifras(f.getMonth() + 1) + "-" + dosCifras(f.getDate()) + "-" +
       dosCifras(f.getHours()) + dosCifras(f.getMinutes()) + ".pkr";
   }
-  // Resolves true when saved and false when cancelled. In the exe a "Save as" window asks where (the WebView2 sends
-  // downloads to the Downloads folder without asking); in the browser it is a normal download.
+  // Resolves true when saved and false when cancelled. In the exe a "Save as" window asks where, starting in
+  // save/replays, created if missing (the WebView2 sends downloads to the Downloads folder without asking); in the
+  // browser a normal download.
   function bajar(datos) {
     var tauri = window.__TAURI_INTERNALS__;
     if (tauri) {
       var t = tx();
-      return tauri.invoke("guardar_archivo", { nombre: nombreArchivo(datos), contenido: JSON.stringify(datos), titulo: t.dondeGuardar, tipo: t.tipoArchivo });
+      return tauri.invoke("guardar_archivo", { nombre: nombreArchivo(datos), contenido: JSON.stringify(datos), titulo: t.dondeGuardar, tipo: t.tipoArchivo, carpeta: "replays" });
     }
     var url = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
     var a = document.createElement("a");
@@ -132,10 +133,11 @@
     if (!d || !api || !api.entrenarRed) return false;
     var a = copia(d.arranque);
     if (d.tipo === "red") {
-      // Seen as a spectator from the host's side, with no network: the recording arrives as the host's messages
+      // Seen as a spectator from the host's side, with no network: played like any replay (the recording replaces the
+      // network); the marker tells the pause, the combat log and the end screen that it is a network battle's replay
       a.red = Object.assign({}, a.red, { yo: "local", yo2: null, espectador: true, quien: "espectador", espectadores: [], rivalId: null });
       var falso = { enviar: function () {}, cerrar: function () {}, abierto: function () { return true; }, oyentes: function () {} };
-      window.__PR_RED_PARTIDA = { red: falso, cola: window.__PR_ONLINE.mensajesRepeticion(d.ints, d.ticks), repeticion: true };
+      window.__PR_RED_PARTIDA = { red: falso, cola: [], repeticion: true };
     }
     window.__PR_REPRO = { tipo: d.tipo, semilla: a.semilla, ints: d.ints, arranque: a };
     var R = window.__PR_REGLAS_JUEGO;
@@ -197,6 +199,21 @@
     // Browsers only open a file window after a click or a key press: the gamepad's buttons do not count
     if (navigator.userActivation && !navigator.userActivation.isActive) {
       aviso(contenedor, tx().conMando);
+      return;
+    }
+    // In the exe, the Windows "Open" window, starting in save/replays (main.rs abrir_archivo)
+    var tauri = window.__TAURI_INTERNALS__;
+    if (tauri) {
+      var t = tx();
+      abierto = true;
+      tauri.invoke("abrir_archivo", { titulo: t.titulo, tipo: t.tipoArchivo, carpeta: "replays" }).then(function (texto) {
+        abierto = false;
+        if (typeof texto === "string") leerArchivo({ text: function () { return Promise.resolve(texto); } }, contenedor);
+      }).catch(function (e) {
+        abierto = false;
+        window.PR_CONSOLA.warn("repeticionSelector", null, e);
+        aviso(contenedor, tx().noSeLee);
+      });
       return;
     }
     var picker = null;

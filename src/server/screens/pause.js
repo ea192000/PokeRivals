@@ -12,6 +12,7 @@
 
   var combate = null; // { jugando: () => bool, salir: () => void, tipo }
   var cuadro = null;
+  var botonSalir = null;
 
   function el(tag, clase) {
     var n = document.createElement(tag);
@@ -122,6 +123,7 @@
     pausa.activa = true;
     var continuar = ui.boton(t.continuar, function () { cuadro && cuadro.cerrar(); }, { rol: "primario", tecla: "ESC" });
     var salir = ui.boton(v.salir, function () { saliendo = true; cuadro && cuadro.cerrar(); }, { tecla: "S" });
+    botonSalir = salir;
     var cuerpo = [el("p")];
     // A replay is paused like a battle against the CPU (arena.js freezes it): only a live network battle keeps going
     var partida = window.__PR_RED_PARTIDA;
@@ -143,6 +145,7 @@
       acciones: [continuar, salir],
       alCerrar: function () {
         cuadro = null;
+        botonSalir = null;
         pausa.activa = false;
         if (saliendo && combate) {
           // Combat log: "Red left the battle" closes it (combat-log.js)
@@ -192,6 +195,17 @@
       if (cuadro && document.querySelectorAll(".velo-cuadro").length > 1) return true;
       if (cuadro) cuadro.cerrar();
       else abrir();
+      return true;
+    },
+    // Gamepad EXIT: opens the pause with EXIT focused or, if it already has the focus, leaves. Two presses,
+    // so a stray press does not end the battle. Returns whether there was a battle with pause
+    salir: function () {
+      if (!combate) return false;
+      if (document.querySelectorAll(".velo-cuadro").length > (cuadro ? 1 : 0)) return false;
+      if (!cuadro) abrir();
+      if (!botonSalir) return !!cuadro;
+      if (document.activeElement === botonSalir) botonSalir.click();
+      else botonSalir.focus({ preventScroll: true, focusVisible: true });
       return true;
     },
     enCombate: function (jugando, salir, tipo) {

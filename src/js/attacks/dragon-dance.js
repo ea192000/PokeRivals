@@ -8,9 +8,7 @@ import {
   n as armar
 } from "/js/effects/boost-aura.js";
 import { t as Base } from "/js/effects/boost-text.js";
-import {
-  uo as cuerpo
-} from "/js/rules/regions.js";
+import "/js/rules/regions.js";
 import {
   l as avance
 } from "/js/game/curves.js";

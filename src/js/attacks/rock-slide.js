@@ -50,9 +50,7 @@ import {
   n as j,
   t as M
 } from "/js/game/floor-shapes.js";
-import {
-  t as N
-} from "/js/game/battle-events.js";
+import "/js/game/battle-events.js";
 import {
   n as P,
   t as F

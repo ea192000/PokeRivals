@@ -1,3 +1,4 @@
+import estadioArena from "/js/arenas/default.js";
 // Standard stage-change durations (stage rebalance). Every stat raise or drop should take one of
 // these (alta / media / baja) instead of a loose number; any number can still be passed where truly needed.
 // Declared first because the move rules below already read it while the module loads.
@@ -583,6 +584,9 @@ var e = {
     apuntaDuranteCarga: !0,
     auraDeCarga: !0,
     limitesDeUso: !0,
+    // PP: always off (moves never run out and the "no PP" notice never shows). The code to use them is still there
+    // and could be turned on here if ever needed; it is off because nobody knows yet how fights would go with them
+    // (e.g. both sides out of PP and unable to hit).
     pp: !1
   },
   Ce = {
@@ -639,14 +643,8 @@ function Me(e) {
 }
 // Dynamax step trembling (src/server/logic/dynamax.js) skips the same floaters/flyers
 globalThis.__PR_NO_PISA = Me;
-var Ne = {
-    id: `estadio`,
-    halfWidth: g.halfWidth,
-    depth: g.depth,
-    superficie: `normal`,
-    obstaculos: [],
-    etapa: 13
-  },
+// The default arena (ESTADIO): its fight data live in its file, like every arena's
+var Ne = estadioArena.mapa,
   Pe = 6,
   Fe = .01,
   Ie = .5;
@@ -917,6 +915,8 @@ function $e(e, t, n, r, i = {}) {
     o = e.obstaculos.length === 0 ? [] : Qe(e, t, r, i.sobreHoyos ?? !1);
   // Ghosts (weather.js atraviesaMuros): only the holes stop them
   i.atraviesa && (o = o.filter(e => e.tipo === `hoyo`));
+  // Who does not touch the floor (flies, levitates) passes over the flower beds
+  i.vuela && (o = o.filter(e => e.tipo !== `cantero`));
   if (o.length === 0) return a;
   let s = a.x - t.x,
     c = a.z - t.z,
@@ -1026,7 +1026,8 @@ function at(e, t, n, r, i) {
 }
 
 function ot(e, t, n) {
-  return e.obstaculos.some(e => e.tipo === `lava` && (e.efecto ?? `lava`) === n && b(e.forma, t, 0)) && !e.obstaculos.some(e => e.tipo === `suelo` && b(e.forma, t, 0))
+  // A "suelo" over the lava puts out the lava under it, unless that lava says encima (the volcano's vent on an island)
+  return e.obstaculos.some(r => r.tipo === `lava` && (r.efecto ?? `lava`) === n && b(r.forma, t, 0) && (r.encima === !0 || !e.obstaculos.some(e => e.tipo === `suelo` && b(e.forma, t, 0))))
 }
 
 function st(e, t) {
@@ -1655,8 +1656,7 @@ var or = class {
 function sr(e, t) {
   return e === void 0 || t === void 0 || e === t
 }
-var cr = 1.5,
-  lr = 2 / 3;
+var cr = 1.5;
 
 function ur(e) {
   if (!Number.isInteger(e) || e < 1 || e > 100) throw Error(window.PR_CONSOLA.texto(`nivelInvalido`, [e]));
@@ -6674,9 +6674,6 @@ var xc = {
   Sc = xc.johto[1],
   Cc = (e, t) => e >= xc[t][0] && e <= xc[t][1] || t === `kanto` && e === 1e3;
 
-function wc(e, t) {
-  return Object.fromEntries(Object.entries(e).filter(([, e]) => Cc(e.dex, t)))
-}
 
 // Pieces of the 46 Hoenn/Sinnoh attacks (same values as the online server)
 // Thrust (Needle Arm): body and tip of the lunge at progress i
@@ -6791,7 +6788,7 @@ function prFachadaPoder(e, t) {
   return prFachadaActiva(t) ? t.isBurned && !window.__PR_PASIVAS_COMBATE?.anulaQuemadura?.(t) ? e * 2 / P.factorFisico : e * 2 : e
 }
 export {
-  prEstocada, prFuria, prSortearGolpes, prMeteoro, prGancho, prGanchoGolpe, prGanchoAltura, prEmpujon, prPunoSombra, prPunoSombraViaje, prFachadaActiva, prFachadaPoder,
+  prEstocada, prSortearGolpes, prMeteoro, prGancho, prGanchoGolpe, prGanchoAltura, prEmpujon, prPunoSombra, prPunoSombraViaje, prFachadaActiva, prFachadaPoder,
   xs as $, Le as $a, zn as $i, va as $n, i as $o, ci as $r, yo as $t, Ws as A, Mt as Aa, kr as Ai, Va as An, fe as Ao, Pi as Ar, Wo as At, Ps as B,
     gt as Ba, dr as Bi, ja as Bn, ne as Bo, bi as Br, Po as Bt, Zs as C, Fn as Ca, zr as Ci, Ja as Cn, ye as Co, Ji as Cr, Zo as Ct, qs as D, Un as Da,
     Pr as Di, Wa as Dn, he as Do, Hi as Dr, qo as Dt, Js as E, Zn as Ea, Br as Ei, Ga as En, ge as Eo, Gi as Er, Jo as Et, zs as F, kt as Fa, Er as Fi,
@@ -6813,8 +6810,8 @@ export {
     w as ka, Ar as ki, Ha as kn, pe as ko, Q as kr, Go as kt, pc as l, In as la, $r as li, co as ln, Se as lo, ca as lr, ds as lt, ic as m, er as ma,
     Jr as mi, ro as mn, De as mo, ra as mr, os as mt, Cc as n, P as na, q as ni, go as nn, $e as no, ha as nr, t as ns, vs as nt, gc as o, I as oa,
     ni as oi, fo as on, ft as oo, da as or, ms as ot, dc as p, Qn as pa, Yr as pi, io as pn, xe as po, ia as pr, ss as pt, Ds as q, _t as qa, gr as qi,
-    wa as qn, u as qo, fi as qr, To as qt, wc as r, B as ra, ai as ri, ho as rn, wt as ro, ma as rr, e as rs, _s as rt, _c as s, L as sa, ti as si,
-    uo as sn, xt as so, ua as sr, ps as st, Sc as t, Vn as ta, oi as ti, _o as tn, ut as to, ga as tr, n as ts, ys as tt, fc as u, Gn as ua, Qr as ui,
+    wa as qn, u as qo, fi as qr, To as qt, B as ra, ai as ri, ho as rn, wt as ro, ma as rr, e as rs, _s as rt, _c as s, L as sa, ti as si,
+    uo as sn, xt as so, ua as sr, ps as st, Vn as ta, oi as ti, _o as tn, ut as to, ga as tr, n as ts, ys as tt, fc as u, Gn as ua, Qr as ui,
     so as un, v as uo, sa as ur, us as ut, nc as v, Kn as va, Ur as vi, $a as vn, Oe as vo, $i as vr, ns as vt, Xs as w, ir as wa, Fr as wi, qa as wn,
     ve as wo, qi as wr, Xo as wt, $s as x, Wn as xa, Wr as xi, Xa as xn, we as xo, Xi as xr, $o as xt, tc as y, Jn as ya, Hr as yi, Qa as yn, ke as yo,
     Qi as yr, ts as yt, Fs as z, pt as za, H as zi, Ma as zn, re as zo, xi as zr, Fo as zt, ldn as ldn, ant as ant, e1_rock as e1_rock, e1_work as e1_work,
@@ -6826,7 +6823,7 @@ export {
     e4_sing as e4_sing, e4_lkiss as e4_lkiss, e4_slack as e4_slack, e4_smoke as e4_smoke, e4_kin as e4_kin, e4_dteam as e4_dteam, e4_rest as e4_rest,
     e5_seismic as e5_seismic, e5_pwave as e5_pwave, e5_sfang as e5_sfang, e5_flail as e5_flail, e5_payday as e5_payday, e5_thrash as e5_thrash, e5_petal as e5_petal,
     e5_dream as e5_dream, e5_sky as e5_sky, e5_meteor as e5_meteor, e5_pstrike as e5_pstrike, e5_focus as e5_focus, e5_bide as e5_bide, e5_perish as e5_perish,
-    e5_mist as e5_mist, e6_bonerush as e6_bonerush, e6_endure as e6_endure, e6_nightmare as e6_nightmare, prAirCutter as prAirCutter, prArmThrust as prArmThrust,
+    e6_bonerush as e6_bonerush, e6_endure as e6_endure, e6_nightmare as e6_nightmare, prAirCutter as prAirCutter, prArmThrust as prArmThrust,
     prAttackOrder as prAttackOrder, prBlastBurn as prBlastBurn, prBlazeKick as prBlazeKick, prBulletSeed as prBulletSeed, prCharge as prCharge, prCrushClaw as prCrushClaw,
     prDarkVoid as prDarkVoid, prDoomDesire as prDoomDesire, prDragonAscent as prDragonAscent, prDragonClaw as prDragonClaw, prDrainingKiss as prDrainingKiss,
     prEruption as prEruption, prFacade as prFacade, prFlameBurst as prFlameBurst, prFrenzyPlant as prFrenzyPlant, prHydroCannon as prHydroCannon,
@@ -6835,5 +6832,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prFinalGambit as prFinalGambit, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

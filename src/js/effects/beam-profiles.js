@@ -7,7 +7,6 @@ import {
 } from "/js/rules/regions.js";
 import {
   S as a,
-  _ as o,
   f as s,
   p as c,
   y as l
@@ -54,11 +53,6 @@ function _(e, t = h) {
   return e < m.carga ? `carga` : e < n ? `rayo` : e < n + m.recarga ? `recarga` : `listo`
 }
 
-function v(e, t = h) {
-  if (Number.isNaN(e)) return 0;
-  let n = g(t);
-  return Math.min(1, Math.max(0, (e - n) / m.recarga))
-}
 
 function y(e) {
   if (!(e >= 0) || e >= m.sostiene) return 0;
@@ -279,16 +273,7 @@ var T = {
     radio: 12,
     velocidad: 1600,
     alGolpear: F
-  },
-  B = {
-    carga: n.corto,
-    giroMax: 3.4,
-    sostiene: .3,
-    empuje: 12,
-    alcance: 210,
-    radio: 11,
-    velocidad: 1700
   };
 export {
-  x as _, I as a, d as b, k as c, T as d, P as f, C as g, S as h, N as i, O as l, z as m, R as n, A as o, B as p, j as r, M as s, D as t, L as u, m as v, v as y
+  x as _, I as a, k as c, T as d, P as f, C as g, S as h, N as i, O as l, z as m, R as n, A as o, j as r, M as s, D as t, L as u
 };

@@ -1,3 +1,5 @@
+import { azarConSemilla as Ir, lienzo as Qr } from "/js/arenas/common/pixels.js";
+import { XT } from "/js/game/pixels-to-canvas.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks/shadow-ball.js", "js/rules/regions.js", "js/game/curves.js",
   "js/engine/canvas-pool.js", "js/game/catalog.js", "js/game/manifest.js", "js/game/public-version.js", "js/engine/init.js",
   "js/engine/filter.js", "js/engine/canvas-utils.js", "js/engine/cache.js", "js/game/textures.js", "js/engine/render-target-system.js",
@@ -8,7 +10,7 @@ const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks
   "js/effects/fire-cloak.js", "js/effects/flame-stream.js", "js/attacks/fly.js", "js/game/afterimage.js", "js/effects/air-blade.js",
   "js/effects/air-blade-shapes.js", "js/effects/air-kit.js", "js/effects/fly-art.js", "js/effects/wake-ribbon.js", "js/attacks/dig.js",
   "js/game/visual-random.js", "js/effects/rock-art.js", "js/effects/rock-mesh.js", "js/effects/rock-shapes.js", "js/effects/ground-break-art.js",
-  "js/game/water-puddle.js", "js/attacks/earthquake.js", "js/game/earthquake-shared.js", "js/game/earthquake-palette.js", "js/game/arena-route.js",
+  "js/game/water-puddle.js", "js/attacks/earthquake.js", "js/game/earthquake-shared.js", "js/game/earthquake-palette.js", "js/game/stadium-art.js",
   "js/game/ambush.js", "js/game/team.js", "js/game/layers.js", "js/engine/color-mix.js", "js/attacks/iron-tail.js",
   "js/game/pixels.js", "js/attacks/waterfall.js", "js/effects/landing.js", "js/rules/night-shade-rule.js", "js/effects/waterfall-shared.js",
   "js/effects/water-column.js", "js/effects/water-jet-shared.js", "js/attacks/flamethrower.js", "js/effects/flamethrower-shared.js",
@@ -88,9 +90,9 @@ const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks
   "js/effects/self-heal.js", "js/attacks/synthesis.js", "js/attacks/morning-sun.js", "js/attacks/moonlight.js", "js/attacks/belly-drum.js",
   "js/attacks/pain-split.js", "js/game/local-fight.js", "js/game/trainers.js", "js/game/end-summary.js", "js/game/hud-stages.js",
   "js/game/life.js", "css/end-summary.css", "js/game/ai-profile.js", "js/game/combos.js", "js/game/network-arena-pieces.js",
-  "js/game/network-quality.js", "css/network-arena-pieces.css", "css/local-fight.css", "js/game/network-battle-scene.js", "js/game/battle-scene.js",
+  "css/network-arena-pieces.css", "css/local-fight.css", "js/game/battle-scene.js",
   "js/engine/default-filter.vert.js", "js/engine/get-texel-range-rects.js", "js/engine/web-gl-renderer.js", "js/engine/web-gpu-renderer.js",
-  "js/game/network-arena.js", "js/game/tracking.js", "css/tracking.css", "css/network-arena.css", "js/game/arena.js", "js/attacks/alluring-voice.js", "js/attacks/scale-shot.js", "js/attacks/gyro-ball.js", "js/attacks/smart-strike.js", "js/effects/smart-strike-art.js", "js/attacks/shadow-claw.js", "js/effects/shadow-claw-art.js"]))) => i.map(i => d[i]);
+  "js/game/tracking.js", "css/tracking.css", "js/game/arena.js", "js/attacks/alluring-voice.js", "js/attacks/scale-shot.js", "js/attacks/gyro-ball.js", "js/attacks/smart-strike.js", "js/effects/smart-strike-art.js", "js/attacks/shadow-claw.js", "js/effects/shadow-claw-art.js", "js/game/battle-sides.js"]))) => i.map(i => d[i]);
 import {
   R as e,
   w as t
@@ -109,10 +111,8 @@ import {
   et as f,
   f as p,
   g as m,
-  h as ee,
   i as h,
   it as te,
-  m as ne,
   nt as re,
   o as ie,
   p as ae,
@@ -144,7 +144,6 @@ import {
   P as Oe,
   Q as ke,
   R as _,
-  S as Ae,
   St as je,
   T as Me,
   U as Ne,
@@ -171,7 +170,6 @@ import {
   k as tt,
   l as nt,
   lt as rt,
-  m as it,
   mt as at,
   nt as ot,
   ot as st,
@@ -213,8 +211,6 @@ import {
   ja as Ft,
   mo as It,
   n as Lt,
-  r as Rt,
-  uo as zt,
   vo as Bt,
   yo as Vt,
   zi as Ht,
@@ -224,7 +220,6 @@ import {
   S as Ut,
   a as Wt,
   b as Gt,
-  c as Kt,
   l as qt,
   n as Jt,
   o as Yt,
@@ -254,13 +249,10 @@ import {
   t as pn
 } from "/js/game/manifest.js";
 import {
-  A as mn,
   Bt as hn,
-  C as gn,
   Ct as _n,
   D as vn,
   Dt as yn,
-  E as bn,
   Et as xn,
   F as Sn,
   Ft as Cn,
@@ -270,25 +262,18 @@ import {
   It as En,
   K as Dn,
   Kt as On,
-  L as kn,
   Lt as An,
   M as jn,
   Mt as Mn,
-  N as Nn,
   Nt as Pn,
   O as Fn,
   Ot as In,
-  P as Ln,
   Pt as Rn,
   Q as zn,
-  R as Bn,
   Rt as Vn,
-  S as Hn,
   St as Un,
-  T as Wn,
   Tt as Gn,
   U as Kn,
-  Ut as qn,
   V as Jn,
   Vt as Yn,
   W as Xn,
@@ -297,26 +282,20 @@ import {
   _ as Qn,
   _t as T,
   at as $n,
-  b as er,
   bt as E,
   et as D,
   ft as tr,
   g as nr,
   i as rr,
-  j as ir,
   jt as ar,
-  k as or,
   mt as sr,
   n as cr,
   nt as O,
   o as lr,
   ot as k,
-  r as ur,
   rt as dr,
-  s as fr,
   tt as pr,
   ut as mr,
-  w as hr,
   wt as gr,
   x as _r,
   xt as vr,
@@ -343,12 +322,10 @@ import {
   Ln as Or,
   Lt as kr,
   Ot as Ar,
-  Wt as jr,
   en as Mr,
   ht as Nr,
   l as Pr,
   ln as Fr,
-  qt as Ir,
   tn as Lr,
   v as Rr,
   yt as zr
@@ -362,20 +339,11 @@ import {
 } from "/js/engine/canvas-utils.js";
 import {
   S as Ur,
-  d as j,
-  f as Wr,
-  g as Gr,
-  i as Kr,
-  n as qr,
-  o as Jr,
-  p as Yr,
-  s as Xr,
-  t as Zr,
-  u as Qr
+  g as Gr
 } from "/js/game/ambush.js";
 import {
-  pisos as pisosNuevos
-} from "/js/game/new-arenas-recipes.js";
+  PISOS as PISOS_DE_ARENAS
+} from "/js/arenas/index.js";
 import {
   n as $r
 } from "/js/engine/canvas-renderer.js";
@@ -870,11 +838,6 @@ var Ni = 0,
   Hi = 16748518,
   Ui = 11820287,
   Wi = 16766719,
-  Gi = 11186364,
-  CiGris = 0,
-  Ki = 328967,
-  PiRosa = 16738740,
-  PiRosaClaro = 16761087,
   qi = 11056383,
   Ji = class extends Ar {
     container = new Br;
@@ -1953,9 +1916,6 @@ function Na(e, t) {
   }
 }
 
-function Pa(e, t) {
-  return Math.min(F.movimientos, t.huecosDe?.(e) ?? F.movimientos, t.legalesDe(e).length)
-}
 
 function Fa(e, t) {
   let n = new Map,
@@ -2013,18 +1973,6 @@ function Ia(e, t) {
   }
 }
 
-function La(e, t, n, r = e => e) {
-  if (n > F.maxMiembros) return [P().faltas.porAhoraSon(F.maxMiembros)];
-  let i = [],
-    a = e.miembros.length;
-  a < n && i.push(n - a === 1 ? P().faltas.faltaUno : P().faltas.faltan(n - a));
-  for (let a of e.miembros.slice(0, n)) {
-    let e = Pa(a.key, t) - a.movimientos.length;
-    e > 0 && i.push(`${r(a.key)}: ${e===1?P().faltas.unVacio:P().faltas.vacios(e)}`)
-  }
-  return i
-}
-var Ra = (e, t, n) => La(e, t, Sr.porJugador, n);
 
 function za(e, t) {
   return {
@@ -2349,7 +2297,7 @@ function xo(e) {
     r = e.ejes[1] ?? 0;
   return Math.hypot(n, r) < yo ? null : Math.abs(n) > Math.abs(r) ? n > 0 ? `derecha` : `izquierda` : r > 0 ? `abajo` : `arriba`
 }
-var So = [`confirmar`, `volver`, `pausa`, `sacar`],
+var So = [`confirmar`, `volver`, `pausa`, `salir`],
   Co = class {
     servicio;
     botones = new _o(So);
@@ -2375,7 +2323,7 @@ var So = [`confirmar`, `volver`, `pausa`, `sacar`],
         return
       }
       let t = To();
-      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) && Fo()) : (this.prHombros(e, t), this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) || this.botones.recien(`sacar`) ? No() : this.botones.recien(`pausa`) && (document.documentElement.classList.contains(`con-pausa`) && !document.querySelector(`.velo-cuadro`) ? Fo() : Po()), this.flechas(xo(e), performance.now() / 1e3))
+      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) ? Fo() : this.botones.recien(`salir`) && prSalirMando()) : (this.prHombros(e, t), this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) ? No() : this.botones.recien(`salir`) ? window.__PR_PAUSA?.salir?.() || No() : this.botones.recien(`pausa`) && (document.documentElement.classList.contains(`con-pausa`) && !document.querySelector(`.velo-cuadro`) ? Fo() : Po()), this.flechas(xo(e), performance.now() / 1e3))
     }
     flechas(e, t) {
       e === null ? this.direccion = null : e === this.direccion && t < this.proxima || (this.proxima = t + (e === this.direccion ? vo.cada : vo.primera), this.direccion = e, Io(e))
@@ -2490,6 +2438,13 @@ function Po() {
 
 function Fo() {
   if (window.__PR_PAUSA?.alternar?.()) return;
+  let e = [...document.querySelectorAll(`#arena-salir, .salir-red`)].find(wo);
+  e && (e.click(), Oo(e))
+}
+
+// Gamepad EXIT in battle: the pause box with EXIT focused (pressed again, it leaves); without pause, the exit button
+function prSalirMando() {
+  if (window.__PR_PAUSA?.salir?.()) return;
   let e = [...document.querySelectorAll(`#arena-salir, .salir-red`)].find(wo);
   e && (e.click(), Oo(e))
 }
@@ -3112,8 +3067,8 @@ function ec() {
     },
     atacar: {
       ...n.atacar,
-      texto: t.atacar(Un(`apuntar`)),
-      teclas: () => [...Rn.map(e => r(e)), r(`apuntar`, `cian`)]
+      texto: t.atacar(Un(`apuntar`), Un(`lanzar`)),
+      teclas: () => [...Rn.map(e => r(e)), r(`apuntar`, `cian`), r(`lanzar`, `cian`)]
     },
     cambiar: {
       titulo: e.cambiar.titulo,
@@ -3479,26 +3434,22 @@ var Dc = {
   Oc = 4e3,
   kc = class {
     d;
-    enPrueba = !1;
     cortarCuenta = null;
     constructor(e) {
       this.d = e
     }
     prueba(e, t) {
-      this.enPrueba = !0, this.pelear(e, t)
-    }
-    medicion(e, t) {
-      this.enPrueba = !1, this.pelear(e, t)
+      this.pelear(e, t)
     }
     dejar() {
-      window.__PR_PAUSA?.fuera(), this.cortarCuenta?.(), this.enPrueba ? this.d.terminarPrueba(`salto`) : this.d.alHub()
+      window.__PR_PAUSA?.fuera(), this.cortarCuenta?.(), this.d.terminarPrueba(`salto`)
     }
     ponerBotonDeArriba() {
       ts({
-        texto: this.enPrueba ? C().contraLaCpu.saltarPrueba : w().inicio,
-        titulo: this.enPrueba ? C().contraLaCpu.saltarPruebaTitulo : C().contraLaCpu.volverAlHub,
+        texto: C().contraLaCpu.saltarPrueba,
+        titulo: C().contraLaCpu.saltarPruebaTitulo,
         accion: () => this.dejar()
-      }), window.__PR_PAUSA?.enCombate(() => !this.terminada, () => this.dejar(), this.enPrueba ? `tutorial` : `libre`)
+      }), window.__PR_PAUSA?.enCombate(() => !this.terminada, () => this.dejar(), `tutorial`)
     }
     async pelear(e, t) {
       this.terminada = !1;
@@ -3513,13 +3464,11 @@ var Dc = {
       try {
         let a = await n.sesion();
         i && (i.hidden = !0);
-        let o = this.enPrueba ? {
+        let o = {
           nivel: Dc.nivel,
           mapa: Dc.mapa,
           guia: new rc,
           skin: `oak`
-        } : {
-          nivel: ee()
         };
         await a.iniciar(e, t, ({
           resultado: n
@@ -3541,8 +3490,8 @@ var Dc = {
     final(e, t, n) {
       this.terminada = !0, window.__PR_PAUSA?.fuera();
       let r = document.getElementById(`arena-fin`);
-      if (!r) return this.enPrueba ? this.d.terminarPrueba() : void 0;
-      this.cortarCuenta = this.enPrueba ? os(r, {
+      if (!r) return this.d.terminarPrueba();
+      this.cortarCuenta = os(r, {
         resultado: e,
         texto: C().contraLaCpu.finDePrueba,
         solo: Oc,
@@ -3550,23 +3499,11 @@ var Dc = {
           texto: C().contraLaCpu.elegirStarters,
           accion: () => this.d.terminarPrueba()
         }
-      }) : os(r, {
-        resultado: e,
-        texto: C().contraLaCpu.finDeMedicion,
-        primario: {
-          texto: C().contraLaCpu.otraIgual,
-          accion: () => void this.pelear(t, n)
-        },
-        secundario: {
-          texto: w().inicio,
-          accion: () => this.d.alHub()
-        }
       })
     }
   },
-  Ac = (e, t) => window.__PR_NUEVO ? window.__PR_NUEVO(e, t) : new er(e, void 0, {
-    token: t
-  }),
+  // The game's connection is always the local client (server/logic/local-server.js), installed with the profile
+  Ac = (e, t) => window.__PR_NUEVO(e, t),
   jc = {
     poner: (e, t) => setTimeout(e, t),
     quitar: e => clearTimeout(e)
@@ -4076,8 +4013,7 @@ function wl(e, t) {
     activo: t < e.activo ? e.activo - 1 : t === e.activo ? Math.min(t, n.length - 1) : e.activo
   }, Sa(e.favoritos ?? [], t))
 }
-var Tl = e => ba(e.favoritos, e.equipos.length),
-  El = {
+var El = {
     poner: (e, t) => setTimeout(e, t),
     quitar: e => clearTimeout(e)
   },
@@ -4845,7 +4781,6 @@ function xu(e) {
     length: Ie
   }, (e, t) => t + 1).filter(t => dt(e.medallas, t - 1))
 }
-var Su = e => Kt(e)?.de;
 
 function Cu(e) {
   let t = new Set(e.map(e => e.dex));
@@ -5511,19 +5446,8 @@ var vd = class {
   }
 };
 
-function yd() {
-  return typeof matchMedia == `function` && matchMedia(`(prefers-reduced-motion: reduce)`).matches
-}
 
-function bd(e, t) {
-  e.classList.remove(t), e.offsetWidth, e.classList.add(t), e.addEventListener(`animationend`, () => e.classList.remove(t), {
-    once: !0
-  })
-}
 
-function xd(e) {
-  yd() || bd(e, `entra`)
-}
 
 function Sd() {
   return k(`i`, {
@@ -6982,10 +6906,7 @@ function jp(e, t, n, r = !1) {
     Sp(a, e, t.k), a.style.left = `${t.x}px`, a.style.top = `${t.y}px`
   }).catch(() => void 0), i
 }
-var Mp = {
-    ancho: 24,
-    alto: 22
-  },
+var 
   Np = new Map;
 
 function Pp(e) {
@@ -6996,25 +6917,7 @@ function Pp(e) {
   }), t.catch(() => Np.delete(e)), Np.set(e, t)), t
 }
 
-function Fp(e) {
-  return {
-    x: (e.poses.quieto[0] ?? 0) * e.cuadro.ancho + Math.round(e.pies.x - Mp.ancho / 2),
-    y: e.filas.sinBola * e.cuadro.alto + Math.max(0, Math.round(e.pies.y - e.altura) - 1),
-    w: Mp.ancho,
-    h: Mp.alto
-  }
-}
 
-function Ip(e, t, n = 1) {
-  let r = k(`span`, {
-      class: `busto ${t}`
-    }),
-    i = Wf[e];
-  return Pp(i).then(e => {
-    let t = Fp(e);
-    r.append(Dp(cn(`${Kf}${i}.png`), t.x, t.y, t.w, t.h, n))
-  }).catch(t => window.PR_CONSOLA.warn(`sinBusto`, null, e, t)), r
-}
 var Lp = 2,
   Rp = 64,
   zp = 56;
@@ -8742,12 +8645,6 @@ function Wh(e) {
   }, ...d.map(r => qh(e, r, n.movimientos, t.mov, u, s.includes(r.id))), ...d.length ? [] : [PF.nada()], a.size > 0 ? Xh(e, a) : null, ...e.ui.verBloqueados ? [...a].sort((e, t) => e[1] - t[1]).map(([t, n]) => Zh(e, t, n)) : [])), l.el)
 }
 
-function Gh(e, t) {
-  return t && e.append(k(`i`, {
-    class: `punto-guia`,
-    "aria-hidden": `true`
-  })), e
-}
 var Kh = (e, t) => t ? e.find(e => e.movimientos.some(e => e.id === t))?.id ?? `` : ``;
 
 function qh(e, t, n, r, i, a) {
@@ -9194,9 +9091,6 @@ function yg(e, t, n, r, i, a) {
   }, n === `equipable` ? G().noLleva : G().noLlevaBaya)]
 }
 
-function bg(e, t) {
-  return qt(e).find(e => e.nivel !== void 0 && e.nivel <= t)
-}
 
 function xg(e, t, n) {
   if (n <= 0) return {
@@ -10717,7 +10611,7 @@ async function W_(e) {
 }
 async function G_(e) {
   try {
-    let [t, n] = await Promise.all([e.sesion(), S(() => import(`/js/game/local-fight.js`), __vite__mapDeps([433, 434, 1, 4, 435, 110, 422, 6, 436, 53, 437, 51, 438, 439, 440, 441, 442, 443, 444]))]);
+    let [t, n] = await Promise.all([e.sesion(), S(() => import(`/js/game/local-fight.js`), __vite__mapDeps([433, 434, 1, 4, 435, 110, 422, 6, 436, 53, 437, 51, 438, 439, 440, 441, 442, 443]))]);
     return {
       sesion: t,
       modulo: n
@@ -10770,9 +10664,6 @@ function J_(e) {
   }, A(`candado`, 1), k(`span`, {}, e))
 }
 
-function Y_(e, t) {
-  e.querySelector(`:scope > .sello-bloqueado`)?.remove(), e.classList.toggle(`bloqueada`, t !== null), t === null ? e.removeAttribute(`aria-disabled`) : (e.setAttribute(`aria-disabled`, `true`), e.append(J_(t)))
-}
 
 function X_(e, t, n = 4) {
   return e - t - n < 0 ? `abajo` : `arriba`
@@ -11765,8 +11656,7 @@ function prFichaPropia(e, t, n, r) {
     class: `equipo-rival`
   }, ...n.slice(0, 6).map(e => my(e, r, !0))))
 }
-var vy = 2800,
-  {
+var {
     titulares: yy
   } = s;
 
@@ -13471,83 +13361,9 @@ var kb = 50,
         ataquesAlEvolucionar: (e, t) => this.ataques.alEvolucionar(e, t)
       }
     }
-  },
-  Ib = [`ganar`, `superEficaces`, `tipo`, `lider`, `pokedex25`, `pokedex50`, `pokedex100`, `combates100`, `evoluciones10`, `amigo`, `dosVsDos`],
-  Lb = {
-    ganar: {
-      clase: `diaria`,
-      meta: 1,
-      boletos: 1
-    },
-    superEficaces: {
-      clase: `diaria`,
-      meta: 3,
-      boletos: 1
-    },
-    tipo: {
-      clase: `diaria`,
-      meta: 1,
-      boletos: 1
-    },
-    lider: {
-      clase: `semanal`,
-      meta: 1,
-      boletos: 5
-    },
-    pokedex25: {
-      clase: `logro`,
-      meta: 25,
-      boletos: 2
-    },
-    pokedex50: {
-      clase: `logro`,
-      meta: 50,
-      boletos: 5
-    },
-    pokedex100: {
-      clase: `logro`,
-      meta: 100,
-      boletos: 10
-    },
-    combates100: {
-      clase: `logro`,
-      meta: 100,
-      boletos: 5
-    },
-    evoluciones10: {
-      clase: `logro`,
-      meta: 10,
-      boletos: 3
-    },
-    amigo: {
-      clase: `semanal`,
-      meta: 1,
-      boletos: 3
-    },
-    dosVsDos: {
-      clase: `semanal`,
-      meta: 1,
-      boletos: 3
-    }
-  },
-  Rb = [`ganar`, `superEficaces`, `tipo`],
-  zb = Date.UTC(2026, 0, 1, 9),
-  Bb = 864e5,
-  Vb = 3;
+  };
 
-function Hb(e) {
-  let t = Math.max(0, e - zb),
-    n = Math.floor(t / Bb);
-  return {
-    dia: n,
-    semana: Math.floor((n + Vb) / 7),
-    renuevaEn: Math.ceil(((n + 1) * Bb - t) / 1e3)
-  }
-}
-var Ub = e => 1 << Ib.indexOf(e);
-Rb.reduce((e, t) => e | Ub(t), 0), Ub(`lider`) | Ub(`amigo`) | Ub(`dosVsDos`);
-var J = window.PR_IDIOMA.dicc("notices"),
-  Wb = 3;
+var J = window.PR_IDIOMA.dicc("notices");
 
 function Gb(e, t, n) {
   let r = t <= 0 ? 0 : Math.min(n, Math.round(Math.max(0, e) / t * n));
@@ -13594,35 +13410,16 @@ function Yb(e, t, n = 2) {
 }
 
 function Xb(e) {
-  let c = window.__PR_MISIONES?.cinta(e);
-  if (c) return c;
-  let t = Lb[e].meta;
-  return t >= 100 ? `oro` : t >= 25 && t < 50 ? `bronce` : `plata`
+  return window.__PR_MISIONES.cinta(e) ?? `plata`
 }
 
-function Zb(e, t) {
-  let x = window.__PR_MISIONES?.textos(e);
-  if (x) return x;
-  let n = J().misiones;
-  return e === `tipo` ? {
-    titulo: n.tipo(mr(t)),
-    texto: n.textos.tipo
-  } : {
-    titulo: n.titulos[e],
-    texto: n.textos[e]
+function Zb(e) {
+  return window.__PR_MISIONES.textos(e) ?? {
+    titulo: ``,
+    texto: ``
   }
 }
 
-function Qb(e, t) {
-  return e + (7 - (t + Wb + 1) % 7) % 7 * 86400
-}
-
-function $b(e) {
-  let t = J().misiones.tiempo,
-    n = Math.max(1, Math.ceil(e / 60)),
-    r = Math.floor(n / 60);
-  return r >= 24 ? t.dias(Math.floor(r / 24), r % 24) : r > 0 ? t.horas(r, n % 60) : t.minutos(n)
-}
 
 function ex(e, t) {
   let n = t.pasos > 3,
@@ -14232,11 +14029,11 @@ var vx = {
     pintarRecursos() {
       this.recursos.hidden = !0
     }
-    fila(e, t, n) {
+    fila(e, n) {
       let {
         titulo: r,
         texto: i
-      } = Zb(e.id, t), a = e.progreso >= e.meta, o = e.reclamada ? k(`span`, {
+      } = Zb(e.id), a = e.progreso >= e.meta, o = e.reclamada ? k(`span`, {
         class: `cobrada`
       }, J().misiones.cobrada) : a ? this.botonReclamar(e) : k(`span`, {
         class: `sin-reclamar`,
@@ -14278,7 +14075,7 @@ var vx = {
         class: `ti`
       }, r.misiones)), k(`div`, {
         class: `lista-misiones`
-      }, ...e.misiones.map(t => this.fila(t, e.tipo)))), k(`div`, {
+      }, ...e.misiones.map(t => this.fila(t)))), k(`div`, {
         class: `lado-misiones`,
         "data-forma": `/24 /24`
       }, k(`span`, {
@@ -14304,7 +14101,7 @@ var vx = {
         class: `ti`
       }, t.logros)), k(`div`, {
         class: `lista-misiones`
-      }, ...e.logros.map(t => this.fila(t, e.tipo, k(`span`, {
+      }, ...e.logros.map(t => this.fila(t, k(`span`, {
         class: `cinta-mision`
       }, Yb(Xb(t.id), t.progreso >= t.meta)))))), k(`div`, {
         class: `lado-misiones legendarios`,
@@ -16377,7 +16174,6 @@ var _C = e => e === `conectando` || e === `lista` || e === `desconectada`,
   },
   yC = {
     hub: ``,
-    conAmigos: `#con-amigos`,
     equipos: `#equipos`,
     pokemon: `#pokemon`,
     atlas: `#atlas`,
@@ -16403,23 +16199,10 @@ var _C = e => e === `conectando` || e === `lista` || e === `desconectada`,
     [`arena`, `hub`],
     [`roster`, `equipos`],
     [`online`, `enRed`]
-  ]),
-  TC = `arena`;
+  ]);
 
-function EC(e, t) {
+function EC(e) {
   let n = e.replace(/^#\/?/, ``);
-  if (n.startsWith(`sala=`)) {
-    let e = or(DC(n.slice(5)));
-    return e.ok ? {
-      ruta: `conAmigos`,
-      sala: e.codigo,
-      reemplazar: !0
-    } : {
-      ruta: `conAmigos`,
-      enlaceRoto: !0,
-      reemplazar: !0
-    }
-  }
   if (n === ``) return {
     ruta: `hub`,
     reemplazar: !1
@@ -16428,22 +16211,12 @@ function EC(e, t) {
   return r ? {
     ruta: r,
     reemplazar: !1
-  } : n === TC && t.medicion ? {
-    ruta: `medicion`,
-    reemplazar: !1
   } : {
     ruta: wC.get(n) ?? `hub`,
     reemplazar: !0
   }
 }
 
-function DC(e) {
-  try {
-    return decodeURIComponent(e)
-  } catch {
-    return ``
-  }
-}
 
 function OC(e, t) {
   let n = cn(`${Vt}${pn(e,!0)}`);
@@ -16598,7 +16371,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.4.3`,
+var FC = `V1.5.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16606,16 +16379,6 @@ var FC = `V1.4.3`,
   LC = 8e3,
   RC = `venusaur.charizard.blastoise.butterfree.beedrill.pidgeot.raticate.fearow.arbok.raichu.sandslash.nidoqueen.nidoking.clefable.ninetales.wigglytuff.golbat.vileplume.parasect.venomoth.dugtrio.persian.golduck.primeape.arcanine.poliwrath.alakazam.machamp.victreebel.tentacruel.golem.rapidash.slowbro.magneton.farfetchd.dodrio.dewgong.muk.cloyster.gengar.onix.hypno.kingler.electrode.exeggutor.marowak.hitmonlee.hitmonchan.lickitung.weezing.rhydon.chansey.tangela.kangaskhan.seadra.seaking.starmie.mr-mime.scyther.jynx.electabuzz.magmar.pinsir.tauros.gyarados.lapras.vaporeon.jolteon.flareon.porygon.omastar.kabutops.aerodactyl.snorlax.articuno.zapdos.moltres.dragonite.mewtwo.mew`.split(`.`);
 
-function zC(e, t, n = RC) {
-  if (!Number.isInteger(e) || e < 0 || e > n.length) throw Error(window.PR_CONSOLA.texto(`noSePuedenElegir`, [e, n.length]));
-  let r = [...n],
-    i = [];
-  for (let n = 0; n < e; n++) {
-    let e = Math.min(r.length - 1, Math.floor(t.siguiente() * r.length));
-    i.push(r[e]), r.splice(e, 1)
-  }
-  return i
-}
 
 function BC() {
   let e = k(`a`, {
@@ -16647,10 +16410,6 @@ function HC(...e) {
 var UC = {
     x: 836,
     pie: 482
-  },
-  WC = {
-    google: [`..XXXXX..`, `.XX...XX.`, `XX.......`, `X........`, `X...XXXXX`, `X.......X`, `XX.....XX`, `.XX...XX.`, `..XXXXX..`],
-    discord: [`.........`, `.XX...XX.`, `XXXXXXXXX`, `XXXXXXXXX`, `XX.XXX.XX`, `XX.XXX.XX`, `XXXXXXXXX`, `.XXX.XXX.`, `..X...X..`]
   };
 
 function GC(e) {
@@ -16659,25 +16418,18 @@ function GC(e) {
       class: `error-ingreso`,
       role: `alert`
     }, e.aviso ?? ``),
-    n = e.modo === `username` ? KC(e, t) : window.__PR_MENU_INGRESO ? [window.__PR_MENU_INGRESO({
+    // Local profiles menu (profile-menu.js) in place of the online's sign-in buttons
+    n = e.modo === `username` ? KC(e, t) : [window.__PR_MENU_INGRESO({
       error: t,
       boton: D,
       formar: E
-    }), t] : [k(`div`, {
-      class: `o-cuenta`
-    }, M().crearOEntra), ...e.proveedores.map(t => D([tr(WC[t.id], {
-      X: `currentColor`
-    }, 2, `icono`), M().entrarCon(t.texto)], () => e.entrar(t.id), {
-      clase: `proveedor-ingreso`
-    })), null, t, k(`div`, {
-      class: `nota-ingreso`
-    }, M().notaDeCuenta)],
+    }), t],
     r = k(`div`, {
       class: `caja-ingreso propio`,
       "data-forma": `/32 /32`
     }, Ti(`grande`), k(`div`, {
       class: `bajada-ingreso`
-    }, M().bajada), ...n, e.modo !== `username` && window.__PR_MENU_INGRESO ? null : k(`div`, {
+    }, M().bajada), ...n, e.modo !== `username` ? null : k(`div`, {
       class: `privacidad-ingreso`
     }, M().alEntrar.antes, k(`a`, {
       href: `/${w().legal.paginaAviso}`,
@@ -16770,10 +16522,7 @@ function XC(e) {
   e.usernameSinRespuesta = !1, e.montar(GC({
     modo: `username`,
     version: FC,
-    proveedores: [],
     aviso: n,
-    entrar: () => void 0,
-    seguir: () => void 0,
     elegir: t => ZC(e, t),
     salir: () => void e.cuenta.salir().then(() => e.mostrar())
   })), e.app.querySelector(`.ingreso input`)?.focus({
@@ -16825,10 +16574,19 @@ function $C(e) {
   window.__PR_EQUIPO?.paraTutorial?.(true);
   window.__PR_MUSICA?.paraPelea?.({ entrenador: `oak` });
   let t = za([`charizard`, `blastoise`, `venusaur`], e.reglas).miembros.slice(0, 3);
+  // 0 EV and a neutral nature on both sides (what the fight used anyway; without them it is logged as a bug)
+  let limpio = () => ({
+    ev: window.__PR_NATURALEZAS.vacio(),
+    naturaleza: `neutral`
+  });
   e.contraLaIa.prueba(t.map(e => ({
     key: e.key,
-    movimientos: e.movimientos
-  })), [`jolteon`, `flareon`, `vaporeon`])
+    movimientos: e.movimientos,
+    ...limpio()
+  })), [`jolteon`, `flareon`, `vaporeon`].map(key => ({
+    key,
+    ...limpio()
+  })))
 }
 
 function ew(e, t = `pelea`) {
@@ -16904,7 +16662,7 @@ var tw = 5e3,
         }, _n(e, i, this.s.tipo)));
       return k(`div`, {
         class: `grupo-mando`
-      }, k(`h3`, {}, e), ...n ? [a(`mover`), a(`apuntar`)] : [], ...t.map(e => this.fila(e)))
+      }, k(`h3`, {}, e), ...n ? [a(`apuntar`)] : [], ...t.map(e => this.fila(e)), ...n ? [a(`mover`)] : [])
     }
     fila(e) {
       let t = xr(),
@@ -16964,6 +16722,9 @@ var tw = 5e3,
       }))), r(e.zurdo, e.zurdoQue, n(t.sticksCruzados, e => ({
         ...this.config(),
         sticksCruzados: e
+      }))), r(e.autoapuntado, e.autoapuntadoQue, n(t.autoapuntado, e => ({
+        ...this.config(),
+        autoapuntado: e
       }))))
     }
     cambiar(e, t) {
@@ -17016,7 +16777,7 @@ function iw() {
     fijas: []
   }, {
     titulo: e.atacar,
-    acciones: [`mov1`, `mov2`, `mov3`, `mov4`],
+    acciones: [`mov1`, `mov2`, `mov3`, `mov4`, `tira5`, `tira6`],
     // Choose+wheel | Invert; Cancel | Aim (Invert is inserted in grupo())
     fijas: [
       [`elegir`, `rueda`],
@@ -17025,7 +16786,7 @@ function iw() {
     ]
   }, {
     titulo: e.cambiar,
-    acciones: [`bancoIzq`, `bancoDer`, `sacar`, `tira5`, `tira6`],
+    acciones: [`bancoIzq`, `bancoDer`, `sacar`],
     fijas: []
   }, {
     titulo: e.otras,
@@ -17323,14 +17084,7 @@ function fw(e) {
   let n = dw.filter(e => t.includes(e.id));
   return n.length > 0 ? n : dw
 }
-var pw = fw(void 0),
-  mw = () => [{
-    valor: `codigo`,
-    texto: X().busqueda.codigo
-  }, {
-    valor: `apodo`,
-    texto: X().busqueda.apodo
-  }];
+var pw = fw(void 0);
 
 function hw(e, t) {
   navigator.clipboard?.writeText(e).then(() => {
@@ -17338,20 +17092,6 @@ function hw(e, t) {
   }).catch(() => void 0)
 }
 
-function gw(e, t, n, r) {
-  if (e.length === 0) return null;
-  let i = X();
-  return k(`div`, {
-    class: `invitaciones`,
-    role: `status`,
-    "aria-live": `polite`
-  }, ...e.map(e => k(`div`, {
-    class: `invitacion propio`,
-    "data-forma": `/ /`
-  }, k(`span`, {
-    class: `texto-inv`
-  }, k(`b`, {}, e.de.apodo), ` ${i.invitaASala(e.modo===`2v2`?i.modo.dos:i.modo.uno)}`, k(`small`, {}, i.segundos(Math.max(0,Math.ceil((e.vence-t)/1e3))))), pr(i.entrar, () => n(e.sala), `chico`), O(`✕`, () => r(e.sala), `chico cerrar-inv`))))
-}
 
 function _w(e, t, n) {
   let r = e.cuenta;
@@ -17398,102 +17138,6 @@ function _w(e, t, n) {
   }, a), pr(i.guardar, o, `chico`))
 }
 
-function vw(e, t, ...n) {
-  return k(`div`, {
-    class: `fila-amigo ${t}`,
-    "data-forma": `/ /`
-  }, k(`span`, {
-    class: `nombre-amigo`
-  }, e.apodo), k(`span`, {
-    class: `codigo-chico`
-  }, jn(e.codigo)), ...n)
-}
-
-function yw(e, t, n) {
-  return Ae(e, n, {
-    pregunta: X().confirmarA(e, t.toUpperCase()),
-    chico: !0,
-    lado: `abajo`
-  }).el
-}
-
-function bw(e, t) {
-  let n = X(),
-    r = t.panel.opcionesDe === e.codigo,
-    i = () => {
-      t.panel.opcionesDe = r ? null : e.codigo, t.repintar()
-    };
-  return k(`div`, {
-    class: `fila-amigo amigo ${e.estado}${r?` con-opciones`:``}`,
-    "data-forma": `/ /`
-  }, k(`i`, {
-    class: `punto`
-  }), k(`span`, {
-    class: `nombre-amigo`
-  }, e.apodo), k(`span`, {
-    class: `estado-amigo`
-  }, mn[e.estado]), ...r ? [yw(n.eliminar, e.apodo, () => t.cliente.quitarAmigo(e.codigo)), yw(n.bloquear, e.apodo, () => t.cliente.bloquear(e.codigo))] : [Nn(e) ? pr(n.invitar, () => t.invitar(e), `chico`) : null], D(r ? `×` : `⋯`, i, {
-    rol: `fantasma`,
-    chico: !0,
-    clase: `opciones-amigo`,
-    etiqueta: r ? n.opciones.cerrar(e.apodo) : n.opciones.mas(e.apodo)
-  }))
-}
-
-function xw(e, t) {
-  let {
-    cliente: n
-  } = t, r = X(), i = [], a = (e, t) => k(`div`, {
-    class: `etiqueta titulo-seccion`
-  }, `${e} · ${t}`);
-  return e.entrantes.length > 0 && i.push(a(r.solicitudes, e.entrantes.length), ...e.entrantes.map(e => vw(e, `entrante`, pr(r.aceptar, () => n.responderAmistad(e.codigo, !0), `chico`), O(r.rechazar, () => n.responderAmistad(e.codigo, !1), `chico`), yw(r.bloquear, e.apodo, () => n.bloquear(e.codigo))))), i.push(a(r.amigos, e.amigos.length)), e.amigos.length === 0 && i.push(k(`div`, {
-    class: `vacio-amigos`
-  }, e.listas ? r.sinAmigos : r.conectando)), i.push(...ir(e.amigos).map(e => bw(e, t))), e.salientes.length > 0 && i.push(a(r.enviadas, e.salientes.length), ...e.salientes.map(e => vw(e, `saliente`, k(`span`, {
-    class: `estado-amigo`
-  }, r.esperando), O(r.cancelar, () => n.quitarAmigo(e.codigo), `chico`)))), e.bloqueados.length > 0 && i.push(a(r.bloqueados, e.bloqueados.length), ...e.bloqueados.map(e => vw(e, `bloqueado`, O(r.desbloquear, () => n.desbloquear(e.codigo), `chico`)))), i
-}
-
-function Sw(e, t, n) {
-  let r = X(),
-    i = k(`input`, {
-      type: `text`,
-      maxlength: `16`,
-      autocomplete: `off`,
-      spellcheck: `false`,
-      "aria-label": r.codigoOUsername
-    }),
-    a = () => {
-      i.placeholder = e.busqueda === `codigo` ? `ABCD-EFGH` : r.usernameExacto
-    };
-  a();
-  let o = () => {
-    if (e.busqueda === `codigo`) {
-      let e = kn(i.value);
-      if (!e.ok) return n(e.error);
-      t.agregarAmigo({
-        codigo: e.codigo
-      })
-    } else {
-      let e = Tn(i.value);
-      if (!e.ok) return n(e.error);
-      t.agregarAmigo({
-        apodo: e.apodo
-      })
-    }
-    i.value = ``
-  };
-  return i.addEventListener(`keydown`, e => {
-    e.key === `Enter` && (e.stopPropagation(), o())
-  }), k(`div`, {
-    class: `fila-agregar`,
-    "data-forma": `/ /`
-  }, sr(mw(), e.busqueda, t => {
-    e.busqueda = t, a()
-  }), k(`label`, {
-    class: `campo`,
-    "data-forma": `/ /`
-  }, i), pr(r.agregar, o, `chico`))
-}
 
 function Cw(e, t, n, r) {
   let i = X(),
@@ -17534,27 +17178,6 @@ function Cw(e, t, n, r) {
   }, `peligro chico`)), o
 }
 
-function ww(e, t) {
-  let {
-    panel: n,
-    cliente: r
-  } = t, i = X(), a = k(`div`, {
-    class: `aviso-amigos${e.aviso?.error?` error`:``}`
-  }, e.aviso?.texto ?? ``), o = e.amigos.filter(e => e.estado !== `desconectado`).length;
-  return k(`div`, {
-    class: `panel-amigos propio`
-  }, k(`div`, {
-    class: `cab-amigos`
-  }, k(`span`, {
-    class: `titulo-amigos`
-  }, i.amigos), k(`span`, {
-    class: `etiqueta`
-  }, i.enLineaDe(o, e.amigos.length))), Sw(n, r, e => {
-    a.textContent = e, a.className = `aviso-amigos error`
-  }), a, k(`div`, {
-    class: `lista-amigos`
-  }, ...xw(e, t)))
-}
 
 function Tw(e) {
   let t = X(),
@@ -17639,26 +17262,6 @@ function Aw(e) {
   return e.fase === `desconectada` || e.fase === `conectando` && Pc(e.lobby) ? Je(`servidor`) : null
 }
 
-function jw(e, t, n, r, i) {
-  let a = X();
-  if (e.fase === `apagada`) return [k(`p`, {
-    class: `nota`
-  }, a.notaVersion)];
-  if (e.fase === `invitado` || e.fase === `cargando`) return Ow([k(`p`, {
-    class: `nota`
-  }, a.notaSumar), Ew(e, t, !1), Dw(e)]);
-  let o = e.fase === `lista` ? e.lobby?.social ?? null : null,
-    s = t.control.clienteActual,
-    c = o ? _w(o, s, t.apodoInvitado()) : null;
-  return !o || !s || !c ? Ow([Ew(e, t, !1), Dw(e)]) : o.cuenta?.apodo ? [c, ww(o, {
-    panel: n,
-    cliente: s,
-    invitar: i,
-    repintar: r
-  })] : [k(`p`, {
-    class: `nota`
-  }, a.elegiUsername), c]
-}
 
 function Mw(e, t, n, r, i, a = []) {
   let o = {
@@ -17707,82 +17310,6 @@ function Nw(e, t) {
   return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
-function Pw(e, t, n) {
-  return Mw(e, X().tituloAmigos, `usuario amigos`, t, (e, r, i, a) => jw(e, t, r, i, e => {
-    a(), n(e)
-  }))
-}
-
-function Fw(e, t, n) {
-  let r = null,
-    i = null,
-    a = () => {
-      i && clearInterval(i), i = null
-    },
-    o = s => {
-      let c = s.lobby?.social,
-        l = t.clienteActual,
-        u = c ? Ln(c, Date.now()) : [],
-        d = gw(u, Date.now(), e => {
-          l?.descartarInvitacion(e), n(e)
-        }, e => l?.descartarInvitacion(e));
-      d ? (r ? r.replaceWith(d) : e.append(d), E(d)) : r?.remove(), r = d, u.length > 0 && !i && (i = setInterval(() => o(t.vista()), 1e3)), u.length === 0 && a()
-    },
-    s = t.alCambiar(o);
-  return o(t.vista()), {
-    soltar: () => {
-      s(), a()
-    }
-  }
-}
-
-function Iw(e, t, n) {
-  if (!e?.cuenta?.apodo) return null;
-  let r = X(),
-    i = k(`div`, {
-      class: `aviso-amigos${e.aviso?.error?` error`:``}`
-    }, e.aviso?.texto ?? ``),
-    a = () => {
-      let e = kn(n.value);
-      !e.ok && or(n.value).ok ? (i.textContent = r.codigoDeSala, i.className = `aviso-amigos error`) : e.ok ? (t.agregarAmigo({
-        codigo: e.codigo
-      }), n.value = ``) : (i.textContent = e.error, i.className = `aviso-amigos error`)
-    };
-  n.onkeydown = e => {
-    e.key === `Enter` && (e.stopPropagation(), a())
-  };
-  let o = ir(e.amigos),
-    s = o.length === 0 ? [k(`div`, {
-      class: `vacio-amigos`
-    }, e.listas ? r.sinAmigosSala : r.conectando)] : o.map(e => k(`div`, {
-      class: `fila-am ${e.estado}`
-    }, k(`i`, {
-      class: `punto`
-    }), k(`span`, {
-      class: `nombre`
-    }, e.apodo), k(`span`, {
-      class: `estado`
-    }, mn[e.estado]), Nn(e) ? O(r.invitar, () => t.invitar(e.codigo), `chico`) : null)),
-    c = e.amigos.filter(e => e.estado !== `desconectado`).length;
-  return k(`div`, {
-    class: `amigos-sala`
-  }, k(`div`, {
-    class: `cab-amigos-sala`
-  }, k(`span`, {
-    class: `ti`
-  }, r.invitaSala), k(`span`, {
-    class: `etiqueta`
-  }, r.enLineaDe(c, e.amigos.length))), k(`div`, {
-    class: `lista-amigos-sala`
-  }, ...s), k(`div`, {
-    class: `fila-agregar-sala`
-  }, k(`span`, {
-    class: `etiqueta`
-  }, r.agregarAmigo), k(`label`, {
-    class: `campo`,
-    "data-forma": `/ /`
-  }, n), O(r.agregar, a, `chico`)), i)
-}
 
 function Lw(e) {
   let t = v().entrega;
@@ -18028,18 +17555,9 @@ function nT(e, t, n = {}) {
   }, k(`small`, {}, e.bloqueo)) : tT(e, n), n.brillo ? Sd() : null);
   return r.addEventListener(`click`, t), e.bloqueo && (r.classList.add(`bloqueada`), r.setAttribute(`aria-disabled`, `true`)), r
 }
-var rT = (e, t) => {
-    let n = iv().numeros[e] ?? String(e);
-    return t ? n : n.toLowerCase()
-  },
-  iT = e => Object.values(Lb).filter(t => t.clase === e).length;
 
 function aT(e) {
-  let t = iv();
-  return e === `misiones` ? {
-    titulo: t.misiones.titulo,
-    frase: t.misiones.frase(rT(iT(`diaria`), !0), rT(iT(`semanal`), !1))
-  } : t[e]
+  return iv()[e]
 }
 var oT = {
   conMovimientos: !1
@@ -18080,7 +17598,6 @@ function lT(e) {
       gimnasio: e.gimnasio,
       ruta: e.ruta,
       eventos: e.eventos,
-      conAmigos: e.conAmigos,
       starters: e.starters,
       armar: () => e.editar(null),
       explicar: e => e === `entrenamiento` ? i(`entrenamiento`) : void(location.hash = `arena`, location.reload())
@@ -18106,8 +17623,6 @@ function lT(e) {
         n = t?.pasos ? Zw(t.pasos, t.resaltado) : null,
         a = dT(r, e.disponibles, n !== null, {
           accionDe: o,
-          conAmigos: e.conAmigos,
-          amigos: e.amigos,
           entrenamiento: e.entrenamiento,
           laboratorio: e.laboratorio
         });
@@ -18344,10 +17859,6 @@ function PRonline(e) {
   return t.addEventListener(`click`, e), t
 }
 
-function yT() {
-  let e = it();
-  return e.dataset.foco = `cafecito`, e
-}
 
 function bT(e) {
   let t = k(`button`, {
@@ -18359,155 +17870,11 @@ function bT(e) {
   return t.addEventListener(`click`, e), t
 }
 
-function xT(e, t, n, r = !1) {
-  return {
-    tipo: `crear`,
-    modo: e,
-    combate: t,
-    titulares: Sr.porJugador,
-    nivelBot: n,
-    publica: r
-  }
-}
-var ST = {
-    get competitivo() {
-      return C().selectorDeCombate.competitivo
-    },
-    get libre() {
-      return C().selectorDeCombate.libre
-    }
-  },
-  CT = {
-    get competitivo() {
-      return C().selectorDeCombate.lineaCompetitivo
-    },
-    get libre() {
-      return C().selectorDeCombate.lineaLibre
-    }
-  },
-  wT = [`competitivo`, `libre`];
 
-function TT(e, t) {
-  let n = C().selectorDeCombate;
-  return `${e===`competitivo`?n.salaCompetitiva:n.salaLibre} · ${t===`2v2`?n.dosContraDos:n.unoContraUno}`
-}
-
-function ET(e, t) {
-  return t ? e === `libre` ? `libre` : `competitivo` : `libre`
-}
-
-function DT(e, t, n) {
-  let r = k(`div`, {
-      class: `modos-sala`,
-      role: `radiogroup`,
-      "aria-label": C().selectorDeCombate.conQuePokemon
-    }),
-    i = e => {
-      r.replaceChildren(...wT.map(a => {
-        let o = a === `competitivo` && !t,
-          s = k(`button`, {
-            class: `opcion-modo${a===e?` sel`:``}`,
-            type: `button`,
-            role: `radio`,
-            "aria-checked": String(a === e),
-            "data-forma": `/ /`
-          }, k(`b`, {}, ST[a]), k(`span`, {}, o ? C().selectorDeCombate.necesitasCuenta : CT[a]));
-        return o ? Y_(s, C().selectorDeCombate.conCuenta) : s.addEventListener(`click`, () => {
-          n(a), i(a), E(r)
-        }), s
-      }))
-    };
-  return i(e), r
-}
-
-function OT(e) {
-  return k(`div`, {
-    class: `selector-combate`
-  }, k(`div`, {
-    class: `ti`
-  }, C().selectorDeCombate.titulo), k(`span`, {
-    class: `chip-asiento`
-  }, ST[e]), k(`span`, {
-    class: `nota-modo`
-  }, CT[e]))
-}
-
-function kT(e) {
-  return e.fase === `enSala` && e.sala?.fase === `esperando`
-}
-var AT = (e, t, n) => JSON.stringify([e, t, n]),
-  jT = class {
-    sala = ``;
-    combate = null;
-    firma = ``;
-    errorLocal = null;
-    rechazo = !1;
-    canal;
-    equipo;
-    lugares;
-    constructor(e, t, n = () => null) {
-      this.canal = e, this.equipo = t, this.lugares = n
-    }
-    get error() {
-      return this.errorLocal
-    }
-    get rechazado() {
-      return this.rechazo
-    }
-    alRechazo() {
-      this.rechazo = !0
-    }
-    alVerSala(e, t, n = `libre`) {
-      (this.sala !== e || this.combate !== n) && (this.sala = e, this.combate = n, this.mandar(t, n))
-    }
-    alAbrirArmador() {
-      this.canal.listo(!1)
-    }
-    alVolverDelArmador(e, t = `libre`) {
-      return this.firmaActual(e, t) !== this.firma && this.mandar(e, t)
-    }
-    firmaActual(e, t) {
-      return t === `competitivo` ? AT(t, e, this.lugares()) : AT(t, e, this.equipo())
-    }
-    mandar(e, t) {
-      this.firma = this.firmaActual(e, t), this.rechazo = !1;
-      let n = t === `competitivo` ? bn(this.lugares()) : Wn(this.equipo(), e);
-      return this.errorLocal = n.ok ? null : n.error, n.ok && this.canal.mandarEquipo(n.msg)
-    }
-  },
-  MT = {
-    agua: [533052, 799832, 1264244, 2320538],
-    electrica: [2830392, 4607062, 6449780, 9081500],
-    planta: [3037219, 4026159, 5343289, 6922823],
-    veneno: [2233883, 3351080, 4533813, 5913667],
-    psiquica: [2760007, 3811682, 5060484, 6967725],
-    dojo: [11107405, 13015142, 13607792, 14200187],
-    nido: [2765115, 4739678, 5463659, 6253433],
-    cementerio: [2433567, 3157032, 3946289, 4867132],
-    faro: [1909031, 3488579, 4212303, 5857644],
-    bosque: [1844246, 2436891, 3095073, 3884584],
-    guarida: [2038304, 3813689, 4536899, 5326159],
-    emboscada: qr,
-    ...pisosNuevos.paletas
-  },
-  NT = {
-    agua: 399918,
-    electrica: 1448222,
-    planta: 2046999,
-    veneno: 1182478,
-    psiquica: 1708336,
-    dojo: 8214066,
-    nido: 1843497,
-    cementerio: 1710102,
-    faro: 1118999,
-    bosque: 1185806,
-    guarida: 1446422,
-    emboscada: Zr,
-    ...pisosNuevos.oscuros
-  },
-  Z = 200,
-  PT = Math.PI * 2,
-  FT = e => (e % Z + Z) % Z;
+// Floors drawn by code: they come from the arena files (js/arenas, field "pisos")
+var MT = PISOS_DE_ARENAS.paletas,
+  NT = PISOS_DE_ARENAS.oscuros,
+  Z = 200;
 
 function IT(e) {
   let t = MT[e],
@@ -18518,274 +17885,9 @@ function IT(e) {
     oscuro: NT[e]
   }
 }
-var LT = {
-  agua: zT,
-  electrica: BT,
-  planta: HT,
-  veneno: WT,
-  psiquica: KT,
-  dojo: GT,
-  nido: JT,
-  cementerio: UT,
-  faro: VT,
-  bosque: RT,
-  guarida: JT,
-  emboscada: Kr,
-  "dojo-oscuro": GT,
-  ...pisosNuevos.pintores
-};
+var LT = PISOS_DE_ARENAS.pintores;
 
-function RT(e, t) {
-  let n = Xr(45136, Z, 50, 3),
-    r = Xr(45135, Z, 10, 2);
-  for (let i = 0; i < Z; i++)
-    for (let a = 0; a < Z; a++) j(e, a, i, Yr(t, n(a, i) * .6 + (r(a, i) - .5) * .25 + .15, a, i));
-  let i = Ir(45134);
-  for (let n = 0; n < 160; n++) {
-    let n = Math.floor(i() * Z),
-      r = Math.floor(i() * Z),
-      a = i() < .5 ? 1 : -1;
-    for (let i = 0; i < 3; i++) j(e, FT(n + i * a), FT(r + +(i === 2)), i === 0 ? t[3] : t[0])
-  }
-}
 
-function zT(e, t) {
-  let n = Xr(42506, Z, 50, 3),
-    r = Wr(42523, Z, 40);
-  for (let i = 0; i < Z; i++)
-    for (let a = 0; a < Z; a++) {
-      let o = Math.sin(PT * (2 * a / Z + 5 * i / Z) + PT * .9 * r(a, i)),
-        s = Math.max(0, o) ** 14;
-      j(e, a, i, Yr(t, n(a, i) * .6 + .04 + s * .5, a, i))
-    }
-}
-
-function BT(e, t) {
-  let n = Xr(57824, Z, 10, 2),
-    r = Ir(57825),
-    i = Array.from({
-      length: (Z / 50) ** 2
-    }, () => .38 + r() * .18),
-    a = Array.from({
-      length: (Z / 50) ** 2
-    }, () => r() < .3);
-  for (let r = 0; r < Z; r++)
-    for (let o = 0; o < Z; o++) {
-      let s = o % 50,
-        c = r % 50,
-        l = Math.floor(r / 50) * (Z / 50) + Math.floor(o / 50),
-        u = (i[l] ?? .45) + (n(o, r) - .5) * .16;
-      a[l] && s % 8 == 4 && c % 8 == (s >> 3) % 2 * 4 + 2 ? u = .95 : a[l] && s % 8 == 4 && c % 8 == (s >> 3) % 2 * 4 + 3 && (u = .1), (s === 1 || c === 1) && (u = .8), (s === 49 || c === 49) && (u = .3), (s === 0 || c === 0) && (u = 0), j(e, o, r, Yr(t, u, o, r, .35))
-    }
-  for (let n = 0; n < Z; n += 50)
-    for (let r = 0; r < Z; r += 50)
-      for (let [i, a] of [
-          [5, 5],
-          [44, 5],
-          [5, 44],
-          [44, 44]
-        ]) j(e, r + i, n + a, t[3]), j(e, r + i + 1, n + a, t[2]), j(e, r + i, n + a + 1, t[2]), j(e, r + i + 1, n + a + 1, t[0])
-}
-
-function VT(e, t) {
-  let n = Xr(64112, Z, 25, 3),
-    r = Ir(64113),
-    i = Array.from({
-      length: Z / 100 * (Z / 50)
-    }, () => .36 + r() * .16);
-  for (let r = 0; r < Z; r++)
-    for (let a = 0; a < Z; a++) {
-      let o = a % 100,
-        s = r % 50,
-        c = (i[Math.floor(r / 50) * (Z / 100) + Math.floor(a / 100)] ?? .45) + (n(FT(a / 4 + Math.floor(r / 50) * 50), r) - .5) * .2 + (Jr(a, r, 64114) - .5) * .06;
-      (o === 1 || s === 1) && (c = .8), (o === 99 || s === 49) && (c = .3), (o === 0 || s === 0) && (c = 0), j(e, a, r, Yr(t, c, a, r, .3))
-    }
-  for (let n = 0; n < Z; n += 50)
-    for (let r = 0; r < Z; r += 100) {
-      let i = [];
-      for (let e = 5; e < 96; e += 10) i.push([e, 3], [e, 45]);
-      for (let e = 13; e < 42; e += 10) i.push([3, e], [95, e]);
-      for (let [a, o] of i) j(e, r + a, n + o, t[3]), j(e, r + a + 1, n + o + 1, t[0])
-    }
-}
-
-function HT(e, t) {
-  let n = Xr(39511, Z, 40, 3);
-  for (let r = 0; r < Z; r++)
-    for (let i = 0; i < Z; i++) j(e, i, r, Yr(t, n(i, r) * .55 + .22, i, r));
-  let r = Ir(39512);
-  for (let n = 0; n < 1400; n++) {
-    let n = Math.floor(r() * Z),
-      i = Math.floor(r() * Z),
-      a = r() < .55,
-      o = r() < .5 ? -1 : 1,
-      s = a ? t[3] : t[0];
-    j(e, n, i, s), j(e, n, FT(i - 1), s), r() < .6 && j(e, FT(n + o), FT(i - 2), a ? t[2] : t[1])
-  }
-}
-
-function UT(e, t) {
-  let n = Xr(52784, Z, 40, 3),
-    r = Xr(52785, Z, 8, 2);
-  for (let i = 0; i < Z; i++)
-    for (let a = 0; a < Z; a++) j(e, a, i, Yr(t, n(a, i) * .5 + (r(a, i) - .5) * .3 + .2, a, i));
-  let i = Ir(52786);
-  for (let n = 0; n < 520; n++) {
-    let n = Math.floor(i() * Z),
-      r = Math.floor(i() * Z);
-    i() < .7 ? (j(e, n, r, t[3]), j(e, FT(n + 1), r, t[2])) : (j(e, n, r, t[3]), j(e, FT(n + 1), r, t[2]), j(e, n, FT(r + 1), t[2]), j(e, FT(n + 1), FT(r + 1), t[0]))
-  }
-}
-
-function WT(e, t) {
-  let n = Wr(31409, Z, 50),
-    r = Xr(31410, Z, 25, 2),
-    i = Ir(31411),
-    a = Z / 25,
-    o = Array.from({
-      length: a
-    }, () => Math.floor(i() * 100)),
-    s = Array.from({
-      length: Z / 100 * a
-    }, () => .36 + i() * .2);
-  for (let i = 0; i < Z; i++)
-    for (let a = 0; a < Z; a++) {
-      let c = Math.floor(i / 25),
-        l = i % 25,
-        u = FT(a - (o[c] ?? 0)),
-        d = u % 100,
-        f = Z / 100 * c + Math.floor(u / 100),
-        p = Math.sin(PT * (3 * i / 25 + .7 * n(a, i))),
-        m = (s[f] ?? .45) + p * .12 + (r(a, i) - .5) * .18;
-      l === 1 && (m += .22), l === 24 && (m -= .2), (l === 0 || d === 0) && (m = 0), j(e, a, i, Yr(t, m, a, i, .4))
-    }
-  for (let n = 0; n < a; n++)
-    for (let r = 0; r < Z / 100; r++) {
-      let i = FT((o[n] ?? 0) + r * 100 + 4);
-      for (let r of [5, 19]) j(e, i, n * 25 + r, t[3]), j(e, FT(i + 1), n * 25 + r + 1, t[0])
-    }
-}
-
-function GT(e, t) {
-  let n = Wr(53425, Z, 50),
-    r = Xr(53426, Z, 25, 2),
-    i = Ir(53427),
-    a = Z / 20,
-    o = Array.from({
-      length: a
-    }, () => Math.floor(i() * 100)),
-    s = Array.from({
-      length: Z / 100 * a
-    }, () => .5 + i() * .16);
-  for (let i = 0; i < Z; i++)
-    for (let a = 0; a < Z; a++) {
-      let c = Math.floor(i / 20),
-        l = FT(a - (o[c] ?? 0)),
-        u = Z / 100 * c + Math.floor(l / 100),
-        d = Math.sin(PT * (i / 3.5 + .8 * n(a, i))),
-        f = (s[u] ?? .58) + (r(a, i) - .5) * .22 + (d > .8 ? -.22 : 0);
-      f = Math.max(.26, Math.min(.99, f)), (i % 20 == 0 || l % 100 == 0) && (f = 0), j(e, a, i, Yr(t, f, a, i, .3))
-    }
-}
-
-function KT(e, t) {
-  let n = Xr(24256, Z, 50, 3);
-  for (let r = 0; r < Z; r++)
-    for (let i = 0; i < Z; i++) {
-      let a = n(i, r) * .5 + .12;
-      i % 100 == 0 || r % 100 == 0 ? a = 0 : (i % 100 == 1 || r % 100 == 1) && (a = Math.max(a, .5)), j(e, i, r, Yr(t, a, i, r))
-    }
-  let r = Ir(24257),
-    i = [];
-  for (let n = 0; i.length < 9 && n < 200; n++) {
-    let n = 6 + Math.floor(r() * 188),
-      a = 6 + Math.floor(r() * 188);
-    n % 100 < 6 || a % 100 < 6 || n % 100 > 88 || a % 100 > 86 || i.some(e => Math.abs(e.x - n) < 26 && Math.abs(e.y - a) < 26) || (i.push({
-      x: n,
-      y: a
-    }), qT(e, n, a, r, t[2]))
-  }
-}
-
-function qT(e, t, n, r, i) {
-  let a = (e, r) => ({
-      x: t + e * 3,
-      y: n + r * 3
-    }),
-    o = [
-      [1, 0, 1, 3]
-    ];
-  for (let e of [
-      [0, 0, 2, 0],
-      [0, 1, 2, 1],
-      [0, 0, 1, 1],
-      [2, 0, 1, 1],
-      [1, 2, 0, 3],
-      [1, 2, 2, 3],
-      [0, 2, 2, 2],
-      [0, 1, 1, 2],
-      [2, 1, 1, 2]
-    ]) r() < .38 && o.push(e);
-  for (let [t, n, r, s] of o) {
-    let o = a(t, n),
-      c = a(r, s),
-      l = Math.max(Math.abs(c.x - o.x), Math.abs(c.y - o.y));
-    for (let t = 0; t <= l; t++) j(e, Math.round(o.x + (c.x - o.x) * t / l), Math.round(o.y + (c.y - o.y) * t / l), i)
-  }
-}
-
-function JT(e, t) {
-  let n = Z / 40,
-    r = Ir(16848),
-    i = Array.from({
-      length: 25
-    }, (e, t) => ({
-      x: t % n * 40 + 6 + r() * 28,
-      y: Math.floor(t / n) * 40 + 6 + r() * 28,
-      v: .3 + r() * .36
-    })),
-    a = Xr(16849, Z, 5, 2);
-  for (let r = 0; r < Z; r++)
-    for (let o = 0; o < Z; o++) {
-      let s = YT(i, n, 40, o + .5, r + .5);
-      if (s.junta < 1.2) {
-        j(e, o, r, t[0]);
-        continue
-      }
-      let c = (Jr(o, r, 16850) - .5) * .22 + (a(o, r) - .5) * .2;
-      j(e, o, r, Yr(t, Math.max(.26, Math.min(.99, s.v + c)), o, r, .6))
-    }
-}
-
-function YT(e, t, n, r, i) {
-  let a = 1 / 0,
-    o = 1 / 0,
-    s = .5,
-    c = Math.floor(r / n),
-    l = Math.floor(i / n);
-  for (let n = 0; n < 9; n++) {
-    let u = c + n % 3 - 1,
-      d = l + Math.floor(n / 3) - 1,
-      f = e[(d % t + t) % t * t + (u % t + t) % t];
-    if (!f) continue;
-    let p = r - (f.x + Math.floor(u / t) * Z),
-      m = i - (f.y + Math.floor(d / t) * Z),
-      ee = p * p + m * m;
-    ee < a ? (o = a, a = ee, s = f.v) : ee < o && (o = ee)
-  }
-  return {
-    v: s,
-    junta: Math.sqrt(o) - Math.sqrt(a)
-  }
-}
-
-function XT(e) {
-  let t = document.createElement(`canvas`);
-  t.width = e.ancho, t.height = e.alto;
-  let n = t.getContext(`2d`);
-  if (!n) throw Error(window.PR_CONSOLA.texto(`sinContextoArte`));
-  return n.putImageData(new ImageData(new Uint8ClampedArray(e.datos), e.ancho, e.alto), 0, 0), t
-}
 var ZT = new Map;
 
 function QT(e) {
@@ -18807,358 +17909,11 @@ window.__PR_PISO = e => {
   let t = $T(e);
   return typeof t == `string` ? t : QT(t.porCodigo)
 };
-var eE = {
-  estadio: null,
-  roca: `rock`,
-  agua: `water`,
-  electrica: `electric`,
-  planta: `grass`,
-  veneno: `poison`,
-  psiquica: `psychic`,
-  fuego: `fire`,
-  tierra: `ground`,
-  hielo: `ice`,
-  dojo: `fighting`,
-  cementerio: `ghost`,
-  nido: `flying`,
-  bosque: `grass`,
-  penumbra: `ghost`,
-  velas: `ghost`,
-  salas: `fighting`
-};
 
-function tE(e, t) {
-  let n = [...qn, `azar`];
-  return {
-    editable: t !== null && t === e.anfitrion && e.fase === `esperando`,
-    opciones: n.map(t => ({
-      id: t,
-      nombre: t === `azar` ? C().selectorDeArena.alAzar : hn(t),
-      elegida: t === e.arena
-    }))
-  }
-}
 
-function nE(e, t) {
-  let n = e.opciones.map(n => {
-    let r = `mini-arena${n.elegida?` elegida`:``}`,
-      i = k(`span`, {
-        class: `piso`,
-        "data-arena": n.id,
-        "data-tipo": n.id === `azar` ? void 0 : eE[n.id] ?? void 0
-      }, n.id === `azar` ? `?` : null);
-    if (n.id !== `azar`) {
-      let e = $T(n.id);
-      i.style.backgroundImage = `url("${typeof e==`string`?e:QT(e.porCodigo)}")`
-    }
-    let a = k(`span`, {
-      class: `nombre-arena`
-    }, n.nombre);
-    if (!e.editable) return k(`span`, {
-      class: r,
-      "aria-current": n.elegida ? `true` : void 0
-    }, i, a);
-    let o = k(`button`, {
-      class: r,
-      type: `button`,
-      "aria-pressed": n.elegida ? `true` : `false`
-    }, i, a);
-    return o.addEventListener(`click`, () => {
-      n.elegida || t(n.id)
-    }), o
-  });
-  return k(`div`, {
-    class: `selector-arena${e.editable?``:` solo-lectura`}`
-  }, k(`div`, {
-    class: `ti`
-  }, C().selectorDeArena.titulo, e.editable ? null : k(`span`, {
-    class: `etiqueta`
-  }, C().selectorDeArena.laEligeElDueno)), k(`div`, {
-    class: `fichas-arena`
-  }, ...n))
-}
-var Q = window.PR_IDIOMA.dicc("lobby"),
-  rE = 50,
-  iE = {
-    get libre() {
-      return Q().equipo.sinEquipoDelModo.libre
-    },
-    get competitivo() {
-      return Q().equipo.sinEquipoDelModo.competitivo
-    }
-  },
-  aE = (e, t) => !t && e.equipos.some(e => e.miembros.length > 0),
-  oE = (e, t = 3) => e?.equipos.some(e => e.miembros.length >= t) ?? !1,
-  sE = (e, t) => (e.equipos[t]?.nombre ?? Q().equipo.numero(t + 1)).toUpperCase();
+var Q = window.PR_IDIOMA.dicc("lobby");
 
-function cE(e, t = 3) {
-  let n = e.equipos,
-    r = Math.min(Math.max(0, n.activo), Math.max(0, n.equipos.length - 1)),
-    i = n.equipos[r],
-    a = new Map((e.coleccion ?? []).map(e => [e.slot, e])),
-    o = (i?.miembros ?? []).slice(0, t).map(t => {
-      let n = t.lugar === void 0 ? void 0 : a.get(t.lugar);
-      if (e.coleccion && !n) return null;
-      let r = n?.nivel ?? rE;
-      return {
-        key: t.key,
-        nombre: e.nombre(t.key),
-        nivel: r,
-        tope: r,
-        ...n?.equipable ? {
-          objeto: n.equipable
-        } : {},
-        ...n?.baya ? {
-          baya: n.baya
-        } : {},
-        ...t.key === `missingno` && typeof n?.unown === `string` ? {
-          unown: n.unown
-        } : {},
-        ...window.__PR_BRILLA?.(n) ? {
-          shiny: !0
-        } : {}
-      }
-    });
-  return {
-    nombre: i ? sE(n, r) : Q().equipo.sinEquipo,
-    tira: {
-      titulares: o,
-      caramelos: 0
-    },
-    favoritos: e.favoritos.filter(e => e >= 0 && e < n.equipos.length).map(e => ({
-      i: e,
-      nombre: sE(n, e)
-    })),
-    activo: r
-  }
-}
 
-function lE(e, t) {
-  let n = e.favoritos,
-    r = n.findIndex(t => t.i === e.activo);
-  return n.length === 0 || n.length === 1 && r === 0 ? null : r < 0 ? (t === 1 ? n[0] : n[n.length - 1]).i : n[(r + t + n.length) % n.length].i
-}
-
-function uE(e) {
-  let t = e.favoritos.findIndex(t => t.i === e.activo);
-  return t < 0 ? null : Q().equipo.posicion(t + 1, e.favoritos.length)
-}
-var dE = (e, t, n) => `${e}${t}#sala=${n}`;
-
-function fE(e) {
-  return e.nuevo ? [k(`span`, {
-    class: `chip-asiento nuevo`
-  }, Q().codigo.nuevo)] : []
-}
-
-function pE(e, t) {
-  let n = D(e.copiado ? Q().codigo.copiado : Q().codigo.copiar, t, {
-    chico: !0,
-    tecla: `C`,
-    clase: e.copiado ? `copiado` : ``
-  });
-  return n.dataset.foco = `copiar`, k(`div`, {
-    class: `linea-codigo`
-  }, k(`b`, {
-    class: `codigo-sala dato30${e.nuevo?` nuevo`:``}`,
-    "aria-label": Q().codigo.aria(e.codigo.split(``).join(` `))
-  }, e.codigo), n, e.fallo ? vi({
-    tipo: `error`,
-    texto: Q().codigo.fallo
-  }) : e.nuevo ? vi({
-    tipo: `info`,
-    texto: Q().codigo.cambioDeNivel
-  }) : null)
-}
-var mE = e => Q().equipo.modo[e];
-
-function hE(e) {
-  return e === `listo` ? Q().equipo.aceptadoConMarca : e === `dueno` ? Q().equipo.aceptadoMandado : Q().equipo.aceptado
-}
-
-function gE(e) {
-  switch (e.k) {
-    case `aceptado`:
-      return k(`span`, {
-        class: `estado-equipo ok`,
-        role: `status`
-      }, hE(e.recien));
-    case `mandando`:
-      return k(`span`, {
-        class: `estado-equipo`
-      }, Q().equipo.mandando);
-    case `rechazado`:
-      return k(`span`, {
-        class: `falta`
-      }, e.anterior ? Q().equipo.rechazadoAnterior : Q().equipo.rechazado);
-    case `error`:
-      return k(`span`, {
-        class: `falta`
-      }, e.texto);
-    case `vacio`:
-      return k(`span`, {
-        class: `estado-equipo sin-equipo`,
-        role: `status`
-      }, e.texto);
-    case `previa`:
-      return k(`span`, {
-        class: `estado-equipo`
-      }, Q().equipo.previa)
-  }
-}
-
-function _E(e, t) {
-  let n = n => {
-      let r = t ? lE(e, n) : null;
-      return r === null || !t ? null : D(n === 1 ? `▶` : `◀`, () => t(r), {
-        chico: !0,
-        clase: `flecha-fav`,
-        etiqueta: n === 1 ? Q().equipo.favoritoSiguiente : Q().equipo.favoritoAnterior
-      })
-    },
-    r = uE(e);
-  return k(`div`, {
-    class: `favoritos-sala`
-  }, n(-1), k(`span`, {
-    class: `nombre-fav`
-  }, r ? `★ ` : ``, e.nombre, r ? k(`small`, {}, r) : null), n(1))
-}
-
-function vE(e) {
-  let t = e.estado.k === `vacio`,
-    n = e.alEditar ? D(t ? Q().equipo.crear : Q().equipo.editar, e.alEditar, {
-      chico: !0,
-      tecla: `E`,
-      ...t ? {
-        rol: `primario`
-      } : {}
-    }) : null;
-  n && (n.dataset.foco = `editar`);
-  let r = e.equipo,
-    i = r ? Dv(r.tira, {
-      etiqueta: Q().equipo.etiqueta,
-      ...e.alEditar ? {
-        alTocarPokemon: e.alEditar
-      } : {}
-    }).el : null;
-  return k(`div`, {
-    class: `tu-equipo-sala`
-  }, k(`div`, {
-    class: `cab-tu-equipo`
-  }, k(`span`, {
-    class: `ti`
-  }, Q().equipo.tuEquipo(mE(e.combate))), n), r ? _E(r, e.alElegir) : null, i, gE(e.estado))
-}
-
-function yE(e) {
-  let t = D(Q().arranque[e.texto], e.accion, {
-    rol: `primario`,
-    grande: !0,
-    tecla: `ENTER`,
-    clase: e.texto === `listoMarcado` ? `marcado` : ``
-  });
-  t.dataset.foco = `primario`;
-  let n = $n(t, e.motivo, !0);
-  return k(`div`, {
-    class: `arranque-sala`
-  }, k(`div`, {
-    class: `sombra-chica`
-  }, n.el), e.motivo ? null : k(`div`, {
-    class: `ayuda-arranque`
-  }, e.ayuda), e.error ? vi({
-    tipo: `error`,
-    texto: e.error
-  }) : null)
-}
-
-function bE(e, t, n) {
-  let r = Q().pantalla;
-  if (!t) return k(`div`, {
-    class: `fila-visibilidad`
-  }, k(`span`, {
-    class: `chip-asiento`
-  }, e ? Q().lobby.salaPublica : Q().lobby.salaPrivada), k(`span`, {
-    class: `linea-visibilidad`
-  }, e ? r.lineaPublica : r.lineaPrivada));
-  let i = [{
-    valor: `privada`,
-    texto: r.privada
-  }, {
-    valor: `publica`,
-    texto: r.publica
-  }];
-  return k(`div`, {
-    class: `fila-visibilidad`
-  }, sr(i, e ? `publica` : `privada`, e => n(e === `publica`)), k(`span`, {
-    class: `linea-visibilidad`
-  }, e ? r.lineaPublica : r.lineaPrivada))
-}
-
-function xE(e) {
-  let {
-    info: t
-  } = e, n = D(Q().previa.entrar, e.entrar, {
-    rol: `primario`,
-    grande: !0,
-    tecla: `ENTER`
-  });
-  n.dataset.foco = `primario`;
-  let r = vE({
-    combate: t.combate,
-    equipo: e.equipo,
-    alEditar: e.alEditar,
-    alElegir: e.alElegir,
-    estado: e.falta ? {
-      k: e.vacio ? `vacio` : `error`,
-      texto: e.falta
-    } : {
-      k: `previa`
-    }
-  });
-  return k(`div`, {
-    class: `previa-sala`
-  }, k(`h3`, {
-    class: `px16 txt-duro`
-  }, TT(t.combate, t.modo)), k(`p`, {
-    class: `linea-modo`
-  }, CT[t.combate]), r, k(`div`, {
-    class: `arranque-sala`
-  }, k(`div`, {
-    class: `sombra-chica`
-  }, $n(n, e.falta ? Q().previa.sinEquipoDeEsteTipo : null, !0).el)))
-}
-
-function SE(e) {
-  return e.length <= 2 ? e.join(`, `) : Q().empezar.jugadores(e.length)
-}
-
-function CE(e) {
-  return e.rechazado ? Q().empezar.rechazadoEditalo : e.equipoListo ? null : Q().empezar.esperandoQueAcepte
-}
-
-function wE(e) {
-  let t = CE(e);
-  if (t) return t;
-  let n = e.otros.filter(e => !e.listo).map(e => e.apodo);
-  return n.length > 0 ? Q().empezar.faltaListo(SE(n)) : null
-}
-
-function TE(e) {
-  let t = Q().empezar;
-  return e.otros.length === 0 ? t.marcaTuListo : e.otros.length === 1 ? t.marcaTuListoCon(e.otros[0].apodo) : t.marcaTuListoTodos
-}
-
-function EE(e, t) {
-  return e ? t ? Q().empezar.esperandoA(t) : Q().empezar.esperandoAlDueno : Q().empezar.marcaListo
-}
-
-function DE(e, t) {
-  e && Promise.all([S(() => import(`/js/game/network-battle-scene.js`).then(e => e.n), __vite__mapDeps([445, 3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 446, 434, 422, 110, 53, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31])), S(() => import(`/js/game/manifest.js`).then(e => e.a), __vite__mapDeps([5, 3, 1, 6]))]).then(async ([n, r]) => n.calentarEnLaSala(await r.loadManifest(), e, t)).catch(e => window.PR_CONSOLA.warn(`noCalentarCatalogo`, null, e))
-}
-
-function OE() {
-  S(() => import(`/js/game/network-battle-scene.js`).then(e => e.n).then(e => e.soltarLaSala()), __vite__mapDeps([445, 3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 446, 434, 422, 110, 53, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31])).catch(() => void 0)
-}
 var kE = de.map(e => ({
   valor: e,
   get texto() {
@@ -19169,1066 +17924,11 @@ var kE = de.map(e => ({
   }
 }));
 
-function AE(e, t) {
-  let n = sr(kE, e, t, !0);
-  return n.classList.add(`selector-nivel`), n
-}
 
-function jE(e) {
-  let t = e.sala;
-  return !t || t.fase !== `esperando` || e.jugadorId !== t.anfitrion || t.espera.length > 0 ? !1 : t.asientos.filter(e => e.ocupante?.tipo === `humano`).length <= 1
-}
+var JE = new WeakMap;
 
-function ME(e) {
-  return Q().lobby.jugadores(e.filter(e => e.tipo === `humano`).length, e.length)
-}
 
-function NE(e, t, n, r) {
-  let i = e.sala,
-    a = hr(i, e.jugadorId),
-    o = t.find(e => e.esYo),
-    s = o?.lado ?? 0,
-    c = t.filter(e => e.tipo === `humano`).length >= 2 || n.length > 0,
-    l = i.nivelBot && jE(e) ? t.find(e => e.tipo !== `humano`) : void 0,
-    u = [0, 1].map(e => k(`div`, {
-      class: `columna-lado ${!a&&e===s?`propio`:`rival`}`
-    }, k(`div`, {
-      class: `cab-lado`
-    }, Q().lobby.lados[e], !a && e === s ? k(`span`, {
-      class: `etiqueta`
-    }, Q().lobby.tuLado) : null), ...t.filter(t => t.lado === e).map(t => PE(t, c && (a || e !== s && o !== void 0), t === l, c, r)))),
-    d = n.length > 0 ? k(`div`, {
-      class: `columna-espera`
-    }, k(`div`, {
-      class: `cab-lado`
-    }, Q().lobby.enEspera), ...n.map(e => zE(e, r.cliente))) : null;
-  return k(`div`, {
-    class: `jugadores`
-  }, k(`div`, {
-    class: `lados`
-  }, ...u), d, Iw(e.social, r.cliente, r.campoAgregar))
-}
-
-function PE(e, t, n, r, i) {
-  let a = FE(e, i.cliente),
-    o = a !== null,
-    s = o ? IE(a, n, i.cambiarNivel) : k(`span`, {
-      class: `chips-asiento`
-    }, ...LE(e));
-  return k(`div`, {
-    class: `asiento ${o?`bot`:e.tipo}`,
-    "data-forma": `/ /`
-  }, k(`span`, {
-    class: `nombre-asiento`
-  }, o ? `BOT` : e.texto, o && e.tipo === `vacio` ? k(`small`, {}, Q().lobby.siNadieEntra) : null), k(`span`, {
-    class: `acciones-asiento`
-  }, ...RE(e, t, r, i.cliente)), s)
-}
-
-function FE(e, t) {
-  let n = t.actual.sala;
-  if (e.tipo === `bot`) {
-    let t = n?.asientos.find(t => t.lado === e.lado && t.indice === e.indice)?.ocupante;
-    return t?.tipo === `bot` ? t.nivel : n?.nivelBot ?? `normal`
-  }
-  return e.tipo === `vacio` ? n?.nivelBot ?? null : null
-}
-
-function IE(e, t, n) {
-  if (!t) return k(`span`, {
-    class: `chips-asiento`
-  }, k(`span`, {
-    class: `chip-asiento`
-  }, Yn(e)));
-  return AE(e, n)
-}
-
-function LE(e) {
-  return [e.esYo ? k(`span`, {
-    class: `chip-asiento vos`
-  }, Q().lobby.vos) : null, e.deCuenta && !e.esYo ? k(`span`, {
-    class: `chip-asiento cuenta`
-  }, Q().lobby.cuenta) : null, e.esDueno ? k(`span`, {
-    class: `chip-asiento`
-  }, Q().lobby.dueno) : null, e.tipo === `humano` ? k(`span`, {
-    class: `chip-asiento ${e.listo?`ok`:``}`
-  }, e.listo ? Q().lobby.listo : e.equipoListo ? Q().lobby.equipoOk : Q().lobby.armando) : null].filter(e => e !== null)
-}
-
-function RE(e, t, n, r) {
-  let i = [];
-  if (e.puedoEchar && e.jugadorId && i.push(O(Q().lobby.echar, () => r.echar(e.jugadorId), `peligro chico`)), e.tipo === `vacio` && t) {
-    let t = O(Q().lobby.irAca, () => r.pasarseDeLado(e.lado), `chico`);
-    i.push(t)
-  }
-  if (e.esYo && n && r.actual.sala?.fase === `esperando`) {
-    let e = O(Q().lobby.aEspera, () => r.pasarAEspera(), `chico`);
-    i.push(e)
-  }
-  return i
-}
-
-function zE(e, t) {
-  let n = [e.esYo ? k(`span`, {
-      class: `chip-asiento vos`
-    }, Q().lobby.vos) : null, e.deCuenta ? k(`span`, {
-      class: `chip-asiento cuenta`
-    }, Q().lobby.cuenta) : null, e.esDueno ? k(`span`, {
-      class: `chip-asiento`
-    }, Q().lobby.dueno) : null, k(`span`, {
-      class: `chip-asiento`
-    }, e.equipoListo ? Q().lobby.conEquipo : Q().lobby.armando)],
-    r = e.puedoEchar ? O(Q().lobby.echar, () => t.echar(e.jugadorId), `peligro chico`) : null;
-  return k(`div`, {
-    class: `asiento en-espera`,
-    "data-forma": `/ /`
-  }, k(`span`, {
-    class: `nombre-asiento`
-  }, e.texto), k(`span`, {
-    class: `chips-asiento`
-  }, ...n), r)
-}
-var BE = 2500,
-  VE = 150,
-  HE = class {
-    el;
-    ctx;
-    eleccion;
-    propio;
-    cliente;
-    socketDePrueba = null;
-    detenerPrueba = null;
-    arena = null;
-    enArena = !1;
-    inicioJugado = null;
-    pedido = `pendiente`;
-    pedidoDeSala;
-    equipoDeSala;
-    enArmador = !1;
-    volvioDeEquipo = !1;
-    terminado = !1;
-    catalogoPedido = !1;
-    raiz;
-    campoAgregar;
-    vista;
-    copia = null;
-    codigoAnterior = null;
-    codigoNuevoDesde = null;
-    relojDeRepintado = null;
-    listoAlVolver = !1;
-    serie = {
-      codigo: ``,
-      propio: 0,
-      rival: 0
-    };
-    invitacionPendiente;
-    relojDeInvitaciones = null;
-    quitar;
-    quitarRechazos;
-    constructor(e) {
-      this.ctx = e, this.eleccion = null, this.propio = !e.cliente, this.cliente = e.cliente ?? new er(this.eleccion?.url ?? e.url, e => this.socketDePrueba ? this.socketDePrueba(e) : new WebSocket(e)), this.pedidoDeSala = e.pedido, this.equipoDeSala = new jT(this.cliente, e.equipo, e.lugares), this.raiz = k(`div`, {
-        class: `lobby`
-      }), this.el = this.raiz, this.campoAgregar = k(`input`, {
-        type: `text`,
-        maxlength: `9`,
-        autocomplete: `off`,
-        spellcheck: `false`,
-        placeholder: `ABCD-EFGH`,
-        "aria-label": Q().lobby.campoAgregarAria
-      }), this.vista = {
-        cliente: this.cliente,
-        campoAgregar: this.campoAgregar,
-        cambiarNivel: e => this.cambiarNivel(e)
-      }, this.invitacionPendiente = e.invitar ?? null
-    }
-    montar() {
-      this.quitar = this.cliente.alCambiar(e => this.pintar(e)), this.quitarRechazos = this.cliente.alMensaje(e => {
-        e.t === `error` && e.codigo === `equipoInvalido` && (this.equipoDeSala.alRechazo(), this.pintar(this.cliente.actual))
-      }), this.pintar(this.cliente.actual), this.conectar()
-    }
-    despuesDeCambiarEquipo() {
-      if (this.terminado || !this.enArmador) return;
-      this.cerrarArmador(), this.volvioDeEquipo = !0;
-      let e = this.cliente.actual;
-      kT(e) && e.sala && this.equipoDeSala.alVolverDelArmador(e.sala.titulares, e.sala.combate), this.pintar(this.cliente.actual)
-    }
-    copiarCodigo() {
-      let e = this.cliente.actual.sala?.codigo;
-      if (!e || this.enArena || this.enArmador) return;
-      let t = dE(location.origin, location.pathname, e),
-        n = t => {
-          this.copia = {
-            codigo: e,
-            ok: t,
-            hasta: performance.now() + BE
-          }, t && (this.codigoNuevoDesde = null), this.repintarEn(BE)
-        };
-      if (!navigator.clipboard) return n(!1);
-      navigator.clipboard.writeText(t).then(() => n(!0), () => n(!1))
-    }
-    editarEquipo() {
-      let e = this.previaALaVista(this.cliente.actual);
-      if (e) return this.editarEnPrevia(e.combate);
-      this.editar(this.cliente.actual)?.()
-    }
-    arrancar() {
-      !this.terminado && !this.enArena && !this.enArmador && this.raiz.querySelector(`[data-foco=primario]`)?.click()
-    }
-    combate() {
-      return this.cliente.actual.sala?.combate ?? null
-    }
-    arenaElegida() {
-      return this.cliente.actual.sala?.arena ?? null
-    }
-    cerrar() {
-      this.terminado = !0, this.relojDeRepintado && clearTimeout(this.relojDeRepintado), this.soltarTodo()
-    }
-    soltarTodo() {
-      OE(), this.quitar(), this.quitarRechazos(), this.arena?.cerrar(), this.arena = null, this.soltarCliente(), this.detenerPrueba?.(), this.pararInvitaciones()
-    }
-    soltarCliente() {
-      this.propio ? this.cliente.cerrar() : (this.cliente.actual.fase === `enSala` || this.cliente.actual.fase === `jugando`) && this.cliente.salirDeLaSala()
-    }
-    salirAHome(e) {
-      this.terminado || (this.terminado = !0, this.soltarTodo(), this.ctx.alSalir(e))
-    }
-    conectar() {
-      if (this.propio) this.cliente.conectar(this.ctx.apodo);
-      else {
-        let e = this.cliente.actual;
-        !this.cliente.abierto && !this.cliente.saludando && (e.fase === `cerrado` || e.fase === `desconectado`) && this.cliente.conectar(this.ctx.apodo)
-      }
-    }
-    pintar(e) {
-      if (!(this.terminado || this.enArena)) {
-        if (this.enArmador) {
-          if (e.fase === `jugando` && e.inicio && e.inicio !== this.inicioJugado && e.inicio.espectador !== !0) this.cerrarArmador();
-          else return
-        }
-        return e.fase === `sinSala` ? this.sinSala(e) : e.fase === `enSala` && e.sala ? (this.pedido = `hecho`, this.equipoDeSala.alVerSala(e.sala.codigo, e.sala.titulares, e.sala.combate), this.sala(e)) : e.fase === `jugando` && e.inicio === this.inicioJugado ? this.pantalla(Q().lobby.fin, Q().lobby.volviendoALaSala) : e.fase === `jugando` && e.inicio ? this.aLaArena(e.inicio) : e.fase === `jugando` ? this.pantalla(Q().lobby.preparandoElCombate, Q().lobby.esperandoAlServidor) : e.fase === `cerrado` ? this.cerrada(e) : this.pantalla(Q().lobby.conectando, Q().lobby.buscandoElServidor)
-      }
-    }
-    sinSala(e) {
-      let t = this.pedidoDeSala;
-      if (this.pedido === `pendiente`) return t.tipo === `crear` ? (this.pedido = `enviado`, this.cliente.crearSala(t.modo, t.titulares, t.nivelBot, t.combate, t.publica), this.pantalla(Q().lobby.conectado, Q().lobby.creandoLaSala)) : (this.pedido = `viendo`, this.cliente.verSala(t.codigo), this.pantalla(Q().lobby.conectado, Q().lobby.buscandoLaSala(t.codigo)));
-      if (this.pedido === `viendo` && !e.error) {
-        let n = this.previaALaVista(e);
-        return n ? this.previa(n) : this.pantalla(Q().lobby.conectado, Q().lobby.buscandoLaSala(t.tipo === `entrar` ? t.codigo : ``))
-      }
-      return this.pedido === `enviado` && !e.error ? this.pantalla(Q().lobby.conectado, Q().lobby.esperandoAlServidor) : this.salirAHome(e.error ?? void 0)
-    }
-    previaALaVista(e) {
-      let t = this.pedidoDeSala;
-      return this.pedido === `viendo` && e.fase === `sinSala` && t.tipo === `entrar` && e.previa?.codigo === t.codigo ? e.previa : null
-    }
-    previa(e) {
-      this.ctx.alPintar?.();
-      let {
-        falta: t,
-        editable: n,
-        vacio: r
-      } = this.ctx.paraEntrar?.(e.combate) ?? {
-        falta: null,
-        editable: !0
-      };
-      this.raiz.replaceChildren(ct({
-        acento: `propio`,
-        titulo: Q().lobby.salaDelCodigo(e.codigo),
-        clase: `previa-bloque`
-      }, xE({
-        info: e,
-        falta: t,
-        vacio: r === !0,
-        equipo: this.ctx.tuEquipo?.ver(e.combate) ?? null,
-        entrar: () => this.entrarDesdePrevia(e.codigo),
-        alEditar: n ? () => this.editarEnPrevia(e.combate) : null,
-        alElegir: this.ctx.tuEquipo ? t => this.elegirEnPrevia(e, t) : null
-      }))), E(this.raiz)
-    }
-    entrarDesdePrevia(e) {
-      this.terminado || this.pedido !== `viendo` || (this.pedido = `enviado`, this.cliente.entrarSala(e), this.pantalla(Q().lobby.conectado, Q().lobby.entrandoA(e)))
-    }
-    editarEnPrevia(e) {
-      this.terminado || this.enArmador || (this.enArmador = !0, e === `competitivo` ? this.ctx.alCambiarEquipoCompetitivo() : this.ctx.alCambiarEquipoLibre())
-    }
-    elegirEnPrevia(e, t) {
-      this.ctx.tuEquipo?.elegir(e.combate, t), h(this.ctx.tuEquipo?.ver(e.combate)?.tira.titulares[0]?.key), this.previa(e), this.raiz.querySelector(`.favoritos-sala .flecha-fav`)?.focus({
-        preventScroll: !0
-      })
-    }
-    pantalla(e, t, n = [], r = !1, i = null) {
-      this.ctx.alPintar?.(), this.raiz.replaceChildren(ct({
-        acento: r ? `rival` : `propio`,
-        titulo: e,
-        clase: `cartel-lobby`,
-        attrs: {
-          role: `status`
-        }
-      }, k(`div`, {
-        class: `texto-lobby`
-      }, t), n.length > 0 ? k(`div`, {
-        class: `acciones-lobby sombra-chica`
-      }, ...n) : null, i)), E(this.raiz)
-    }
-    cerrada(e) {
-      this.pantalla(e.jugadorId ? Q().lobby.fueraDeLaSala : Q().lobby.sinConexion, e.error ?? Q().lobby.seCortoLaConexion, [pr(w().volver, () => this.salirAHome())], !0, UE(e.error) ? Je(`servidor`) : null)
-    }
-    repintar() {
-      this.terminado || this.enArena || (this.campoAgregar.setAttribute(`aria-label`, Q().lobby.campoAgregarAria), this.pintar(this.cliente.actual))
-    }
-    repintarEn(e) {
-      this.pintar(this.cliente.actual), this.relojDeRepintado && clearTimeout(this.relojDeRepintado), this.relojDeRepintado = setTimeout(() => {
-        this.relojDeRepintado = null, this.pintar(this.cliente.actual)
-      }, e + 20)
-    }
-    estadoDelCodigo(e) {
-      let t = this.copia && this.copia.codigo === e && performance.now() < this.copia.hasta ? this.copia : null;
-      this.codigoNuevoDesde !== null && this.codigoAnterior !== e && this.codigoNuevoDesde.codigo === null && (this.codigoNuevoDesde = {
-        codigo: e
-      });
-      let n = this.codigoNuevoDesde !== null && this.codigoNuevoDesde.codigo === e;
-      return {
-        codigo: e,
-        copiado: t?.ok === !0,
-        fallo: t?.ok === !1,
-        nuevo: n
-      }
-    }
-    invitarPendiente(e) {
-      this.invitacionPendiente && !this.propio && e.social?.cuenta?.apodo && (this.cliente.invitar(this.invitacionPendiente), this.invitacionPendiente = null)
-    }
-    filaDelFormato(e) {
-      let t = this.serie.codigo === e.codigo && this.serie.propio + this.serie.rival > 0;
-      return k(`div`, {
-        class: `fila-formato`
-      }, k(`span`, {
-        class: `formato px24 txt-duro`
-      }, e.modo === `2v2` ? `2 VS 2` : `1 VS 1`), k(`span`, {
-        class: `titulares-sala`
-      }, Q().lobby.pokemonPorJugador(e.titulares)), t ? k(`span`, {
-        class: `serie-sala`,
-        "aria-label": Q().lobby.serieAria(this.serie.propio, this.serie.rival)
-      }, Q().lobby.serie(this.serie.propio, this.serie.rival)) : null)
-    }
-    estadoDeMiEquipo(e, t, n) {
-      return this.equipoDeSala.error ? {
-        k: `error`,
-        texto: this.equipoDeSala.error
-      } : this.equipoDeSala.rechazado ? {
-        k: `rechazado`,
-        anterior: e
-      } : e ? this.volvioDeEquipo && !t ? {
-        k: `aceptado`,
-        recien: n ? `dueno` : `listo`
-      } : {
-        k: `aceptado`
-      } : {
-        k: `mandando`
-      }
-    }
-    elegirFavorito(e) {
-      let t = this.cliente.actual,
-        n = t.sala;
-      this.ctx.tuEquipo && n && kT(t) && (this.ctx.tuEquipo.elegir(n.combate, e), h(this.ctx.tuEquipo.ver(n.combate)?.tira.titulares[0]?.key), this.equipoDeSala.alVolverDelArmador(n.titulares, n.combate), this.pintar(this.cliente.actual), this.raiz.querySelector(`.favoritos-sala .flecha-fav`)?.focus({
-        preventScroll: !0
-      }))
-    }
-    sala(e) {
-      let t = e.sala;
-      this.catalogoPedido || (this.catalogoPedido = !0, DE(this.ctx.equipo()[0]?.key, () => !this.terminado && !this.enArena)), this.invitarPendiente(e), this.ctx.alPintar?.();
-      let n = Hn(t, e.jugadorId),
-        r = gn(t, e.jugadorId),
-        i = hr(t, e.jugadorId);
-      this.listoDeLaRevancha(n);
-      let a = e.jugadorId === t.anfitrion,
-        o = n.find(e => e.esYo)?.equipoListo ?? r.find(e => e.esYo)?.equipoListo ?? !1,
-        s = document.activeElement === this.campoAgregar,
-        c = nE(tE(t, e.jugadorId), e => this.cliente.elegirArena(e)),
-        l = OT(t.combate),
-        u = vE({
-          combate: t.combate,
-          equipo: this.ctx.tuEquipo?.ver(t.combate) ?? null,
-          estado: this.estadoDeMiEquipo(o, n.find(e => e.esYo)?.listo ?? !1, a),
-          alEditar: this.editar(e),
-          alElegir: this.ctx.tuEquipo && kT(e) ? e => this.elegirFavorito(e) : null
-        }),
-        d = this.estadoDelCodigo(t.codigo);
-      this.raiz.replaceChildren(ct({
-        acento: `ctx`,
-        titulo: Q().lobby.sala,
-        clase: `col-sala col-config`
-      }, this.filaDelFormato(t), bE(t.publica, a && t.fase === `esperando`, e => this.cliente.ponerVisibilidad(e)), l, c), ct({
-        titulo: ME(n),
-        clase: `col-sala col-jugadores`
-      }, NE(e, n, r, this.vista)), ct({
-        acento: `propio`,
-        titulo: Q().lobby.codigoDeLaSala,
-        enLaCabeza: fE(d),
-        clase: `col-sala col-invitar`
-      }, pE(d, () => this.copiarCodigo()), u, this.arranque(e, n, o), i ? k(`div`, {
-        class: `nota-sala`
-      }, Q().lobby.esperaNota) : null)), s && this.campoAgregar.focus({
-        preventScroll: !0
-      }), E(this.raiz), this.pintarInvitaciones()
-    }
-    arranque(e, t, n) {
-      let r = e.sala;
-      if (hr(r, e.jugadorId) && e.jugadorId !== r.anfitrion) return null;
-      let i = t.find(e => e.esYo),
-        a = t.filter(e => e.tipo === `humano` && !e.esYo).map(e => ({
-          apodo: e.texto,
-          listo: e.listo
-        })),
-        o = {
-          equipoListo: !i || n,
-          rechazado: this.equipoDeSala.rechazado,
-          otros: a
-        };
-      if (e.jugadorId === r.anfitrion) return yE({
-        texto: `empezar`,
-        accion: () => this.empezar(i?.listo ?? !1, i !== void 0),
-        motivo: wE(o),
-        ayuda: TE(o),
-        error: e.error
-      });
-      let s = i?.listo ?? !1,
-        c = t.find(e => e.esDueno)?.texto ?? null;
-      return yE({
-        texto: s ? `listoMarcado` : `listo`,
-        accion: () => this.cliente.listo(!s),
-        motivo: CE(o),
-        ayuda: EE(s, c),
-        error: e.error
-      })
-    }
-    empezar(e, t) {
-      t && !e && this.cliente.listo(!0), this.cliente.empezar()
-    }
-    editar(e) {
-      return kT(e) ? () => this.cambiarEquipoPorPantalla() : null
-    }
-    listoDeLaRevancha(e) {
-      let t = e.find(e => e.esYo);
-      this.listoAlVolver && t?.equipoListo && (this.listoAlVolver = !1, t.listo || this.cliente.listo(!0))
-    }
-    cambiarNivel(e) {
-      let t = this.cliente.actual.sala;
-      t && t.nivelBot !== e && jE(this.cliente.actual) && (this.pedidoDeSala = {
-        tipo: `crear`,
-        modo: t.modo,
-        combate: t.combate,
-        titulares: t.titulares,
-        nivelBot: e,
-        publica: t.publica
-      }, this.pedido = `pendiente`, this.copia?.ok && this.copia.codigo === t.codigo && (this.codigoAnterior = t.codigo, this.codigoNuevoDesde = {
-        codigo: null
-      }), this.ctx.alCambiarNivel?.(e), this.cliente.salirDeLaSala())
-    }
-    cambiarEquipoPorPantalla() {
-      let e = this.cliente.actual.sala;
-      if (this.terminado || this.enArena || this.enArmador || !kT(this.cliente.actual) || !e) return;
-      let t = e.combate === `competitivo` ? this.ctx.alCambiarEquipoCompetitivo : this.ctx.alCambiarEquipoLibre;
-      this.enArmador = !0, this.volvioDeEquipo = !1, this.equipoDeSala.alAbrirArmador(), t()
-    }
-    cerrarArmador() {
-      this.enArmador = !1
-    }
-    aLaArena(e) {
-      let t = performance.now(),
-        n = this.ctx.equipo().slice(0, this.cliente.actual.sala?.titulares ?? this.ctx.equipo().length);
-      this.enArena = !0, this.inicioJugado = e;
-      let r = [],
-        i = this.cliente.alMensaje(e => r.push(e));
-      this.pantalla(Q().lobby.preparandoLaArena, Q().lobby.cargandoLaArena), S(() => import(`/js/game/network-arena.js`).then(a => {
-        if (this.terminado) return i(), null;
-        this.raiz.replaceChildren();
-        let o = a.montarArenaRed({
-          cliente: this.cliente,
-          inicio: e,
-          inicioEn: t,
-          equipo: n,
-          apodo: this.ctx.apodo,
-          previos: r,
-          velocidadFija: this.eleccion?.prueba ? VE : void 0,
-          alSalir: e => {
-            this.arena = null, e.tipo === `sala` ? this.volverALaSala(e) : this.salirAHome(e.aviso)
-          }
-        });
-        return i(), o
-      }), __vite__mapDeps([451, 3, 434, 1, 4, 435, 110, 422, 6, 436, 53, 437, 51, 438, 5, 2, 7, 8, 9, 10, 446, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31, 452, 50, 55, 49, 197, 442, 453, 441, 443, 121, 445, 454])).then(e => {
-        e && (this.terminado ? e.cerrar() : this.arena = e)
-      }).catch(e => {
-        i(), window.PR_CONSOLA.error(`noArenaRed`, null, e), this.salirAHome(Q().lobby.arenaNoCargo)
-      })
-    }
-    volverALaSala(e) {
-      this.enArena = !1, this.listoAlVolver = e.revancha;
-      let t = this.cliente.actual.sala?.codigo ?? ``;
-      e.resultado && e.resultado !== `empate` && (this.serie = {
-        codigo: t,
-        ...this.serie.codigo === t ? this.serie : {
-          propio: 0,
-          rival: 0
-        }
-      }, this.serie = e.resultado === `ganaste` ? {
-        ...this.serie,
-        propio: this.serie.propio + 1
-      } : {
-        ...this.serie,
-        rival: this.serie.rival + 1
-      }), this.pintar(this.cliente.actual)
-    }
-    pintarInvitaciones() {
-      let e = this.cliente.actual.social,
-        t = e && !this.enArena && !this.enArmador ? Ln(e, Date.now()) : [],
-        n = gw(t, Date.now(), e => {
-          this.cliente.descartarInvitacion(e), this.ctx.entrarPorInvitacion?.(e)
-        }, e => this.cliente.descartarInvitacion(e)),
-        r = this.raiz.querySelector(`.invitaciones`);
-      n ? (r ? r.replaceWith(n) : this.raiz.append(n), E(n)) : r?.remove(), t.length > 0 && !this.relojDeInvitaciones && (this.relojDeInvitaciones = setInterval(() => this.pintarInvitaciones(), 1e3)), t.length === 0 && this.pararInvitaciones()
-    }
-    pararInvitaciones() {
-      this.relojDeInvitaciones && clearInterval(this.relojDeInvitaciones), this.relojDeInvitaciones = null
-    }
-  };
-
-function UE(e) {
-  let t = Bn();
-  return e === null || e === t.sinConexion || e === t.conexionCortada || e === t.servidorLleno
-}
-
-function WE(e) {
-  let t = new HE(e);
-  return t.montar(), t
-}
-var GE = 5e3,
-  KE = 2100,
-  qE = {
-    ahora: () => performance.now(),
-    despues: (e, t) => {
-      let n = setTimeout(t, e);
-      return () => clearTimeout(n)
-    },
-    visible: () => document.visibilityState !== `hidden`
-  },
-  JE = new WeakMap;
-
-function YE(e) {
-  return {
-    estado: e.fase === `cerrado` || e.fase === `desconectado` ? `sinConexion` : e.fase === `conectando` ? `conectando` : `listo`,
-    salas: e.salasPublicas
-  }
-}
-var XE = class {
-  cliente;
-  alCambiar;
-  reloj;
-  quitar = null;
-  proximo = null;
-  esperandoSaludo = !1;
-  parado = !1;
-  constructor(e, t, n = qE) {
-    this.cliente = e, this.alCambiar = t, this.reloj = n
-  }
-  empezar() {
-    this.quitar = this.cliente.alCambiar(e => {
-      this.parado || (this.alCambiar(YE(e)), e.fase === `sinSala` && this.esperandoSaludo && this.ahora())
-    }), this.alCambiar(YE(this.cliente.actual)), this.vuelta()
-  }
-  alVolverALaVista() {
-    this.parado || this.ahora()
-  }
-  parar() {
-    this.parado = !0, this.quitar?.(), this.quitar = null, this.proximo?.(), this.proximo = null
-  }
-  ahora() {
-    this.proximo?.(), this.vuelta()
-  }
-  vuelta() {
-    if (this.proximo = null, this.parado) return;
-    let e = this.reloj.ahora(),
-      t = JE.get(this.cliente),
-      n = t && t.conexion === this.cliente.conexion ? e - t.en : 1 / 0;
-    if (n < KE) return this.agendar(KE - n);
-    let r = this.cliente.actual.fase === `sinSala`;
-    this.esperandoSaludo = !r, r && this.reloj.visible() && this.cliente.listarSalas() && JE.set(this.cliente, {
-      conexion: this.cliente.conexion,
-      en: e
-    }), this.agendar(GE)
-  }
-  agendar(e) {
-    this.proximo = this.reloj.despues(e, () => this.vuelta())
-  }
-};
-
-function ZE(e) {
-  let t = e.cliente ?? new er(e.url),
-    n = t.actual;
-  !t.abierto && !t.saludando && (n.fase === `cerrado` || n.fase === `desconectado`) && t.conectar(e.apodo);
-  let r = new XE(t, e.alCambiar);
-  r.empezar();
-  let i = () => {
-    document.visibilityState === `visible` && r.alVolverALaVista()
-  };
-  return document.addEventListener(`visibilitychange`, i), () => {
-    document.removeEventListener(`visibilitychange`, i), r.parar(), e.cliente || t.cerrar()
-  }
-}
-var QE = (e, t, n) => ({
-  modo: e,
-  combate: t,
-  nivelBot: n,
-  publica: !1,
-  codigo: ``,
-  sala: null,
-  error: null,
-  errorEn: `crear`
-});
-
-function $E(e, t) {
-  return t ? {
-    ...e,
-    error: t,
-    errorEn: `crear`
-  } : {
-    ...e,
-    sala: xT(e.modo, e.combate, e.nivelBot, e.publica),
-    error: null
-  }
-}
-
-function eD(e) {
-  let t = or(e.codigo);
-  return t.ok ? {
-    ...e,
-    codigo: t.codigo,
-    sala: {
-      tipo: `entrar`,
-      codigo: t.codigo
-    },
-    error: null,
-    errorEn: `unirse`
-  } : {
-    ...e,
-    error: t.error,
-    errorEn: `unirse`
-  }
-}
-
-function tD(e, t) {
-  let n = or(t);
-  return n.ok ? {
-    ...e,
-    sala: {
-      tipo: `entrar`,
-      codigo: n.codigo
-    },
-    error: null,
-    errorEn: `listado`
-  } : {
-    ...e,
-    error: n.error,
-    errorEn: `listado`
-  }
-}
-var nD = (e, t) => ({
-    ...e,
-    sala: null,
-    error: t ?? null,
-    errorEn: e.sala?.tipo === `entrar` ? e.errorEn === `listado` ? `listado` : `unirse` : `crear`
-  }),
-  rD = (e, t) => ({
-    ...e,
-    sala: t,
-    codigo: t.tipo === `entrar` ? t.codigo : e.codigo,
-    error: null
-  });
-
-function iD(e) {
-  let t = Q().pantalla.publicas,
-    n = e.modo === `2v2` ? `2 VS 2` : `1 VS 1`,
-    r = Q().equipo.modo[e.combate],
-    i = e.arena === `azar` ? C().selectorDeArena.alAzar : hn(e.arena),
-    a = e.fase === `jugando`,
-    o = a ? t.jugando : t.esperando;
-  return {
-    codigo: e.codigo,
-    formato: n,
-    modo: r,
-    arena: i,
-    tipo: e.arena === `azar` ? null : eE[e.arena],
-    dueno: e.dueno,
-    lugares: `${e.ocupados}/${e.lugares}`,
-    estado: o,
-    jugando: a,
-    accion: a ? t.mirar : t.entrar,
-    aria: t.aria(n, r, i, e.dueno, e.ocupados, e.lugares, o)
-  }
-}
-
-function aD(e, t) {
-  let n = k(`button`, {
-    class: `fila-publica${e.jugando?` jugando`:``}`,
-    type: `button`,
-    "aria-label": e.aria,
-    "data-codigo": e.codigo
-  }, k(`span`, {
-    class: `formato-publica`
-  }, e.formato, k(`small`, {}, e.modo)), k(`span`, {
-    class: `arena-publica`,
-    "data-tipo": e.tipo ?? void 0
-  }, e.arena), k(`span`, {
-    class: `dueno-publica`
-  }, e.dueno), k(`span`, {
-    class: `lugares-publica`
-  }, e.lugares), k(`span`, {
-    class: `estado-publica`
-  }, e.estado), k(`span`, {
-    class: `accion-publica`
-  }, e.accion));
-  return n.addEventListener(`click`, () => t(e.codigo)), n
-}
-
-function oD(e, t) {
-  let n = Q().pantalla.publicas;
-  if (e.estado === `sinConexion`) return k(`p`, {
-    class: `aviso-publicas`,
-    role: `status`
-  }, n.sinConexion);
-  if (e.salas === null) return k(`p`, {
-    class: `aviso-publicas`,
-    role: `status`
-  }, e.estado === `conectando` ? n.conectando : n.buscando);
-  if (e.salas.length === 0) return k(`p`, {
-    class: `aviso-publicas`,
-    role: `status`
-  }, n.vacio);
-  let r = n.cabeceras;
-  return k(`div`, {
-    class: `tabla-publicas`
-  }, k(`div`, {
-    class: `cabeceras-publicas`,
-    "aria-hidden": `true`
-  }, k(`span`, {}, r.formato), k(`span`, {}, r.arena), k(`span`, {}, r.dueno), k(`span`, {}, r.lugares), k(`span`, {}, r.estado), k(`span`, {})), k(`div`, {
-    class: `filas-publicas`,
-    role: `list`
-  }, ...e.salas.map(e => aD(iD(e), t))))
-}
-
-function sD(e, t, n) {
-  let r = Q().pantalla.publicas;
-  return ct({
-    titulo: r.titulo,
-    clase: `salas-publicas`,
-    enLaCabeza: [k(`span`, {
-      class: `etiqueta`
-    }, r.seActualiza)]
-  }, oD(e, t), k(`div`, {
-    class: `falta`,
-    role: n ? `alert` : void 0
-  }, n ?? ``))
-}
-var cD = [{
-    valor: `1v1`,
-    texto: `1 VS 1`
-  }, {
-    valor: `2v2`,
-    texto: `2 VS 2`
-  }],
-  lD = () => [{
-    valor: `privada`,
-    texto: Q().pantalla.privada
-  }, {
-    valor: `publica`,
-    texto: Q().pantalla.publica
-  }],
-  uD = {
-    estado: `conectando`,
-    salas: null
-  },
-  dD = class {
-    el;
-    o;
-    e;
-    lobby = null;
-    cuerpo = k(`div`, {
-      class: `cuerpo-sala-amigos`
-    });
-    campo = k(`input`, {
-      type: `text`,
-      maxlength: `7`,
-      autocomplete: `off`,
-      spellcheck: `false`,
-      placeholder: Q().pantalla.codigoPlaceholder,
-      "aria-label": Q().pantalla.codigoAria,
-      "data-foco": `codigo`
-    });
-    textoAtras = k(`span`, {}, w().volver);
-    botonAtras;
-    cabecera;
-    quitarIdioma = null;
-    listado = uD;
-    soltarListado = null;
-    bloqueListado = null;
-    constructor(e) {
-      this.o = e, this.e = QE(e.modo, e.combate, e.nivelBot), this.campo.addEventListener(`input`, () => {
-        this.e = {
-          ...this.e,
-          codigo: this.campo.value
-        }
-      });
-      let t = k(`button`, {
-        class: `chip-cab esc`,
-        type: `button`,
-        "data-forma": `/ /`
-      }, T(`ESC`), this.textoAtras);
-      t.addEventListener(`click`, () => this.atras()), this.botonAtras = t, this.cabecera = this.armarCabecera(), this.el = k(`div`, {
-        class: `escenario sala-amigos`
-      }, _t({
-        modo: `lectura`
-      }), ge(`banda-sala`), this.cabecera, this.cuerpo), this.quitarIdioma = Ct(() => this.alCambiarIdioma()), e.inicial ? this.e = rD(this.e, e.inicial.pedido) : e.enlaceRoto && (this.e = {
-        ...this.e,
-        error: Q().pantalla.enlaceRoto,
-        errorEn: `unirse`
-      }), this.e.sala ? this.abrir(this.e.sala, e.inicial?.invitar ?? null) : this.mirarListado(), this.pintar()
-    }
-    teclado(e) {
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
-      let t = e.target instanceof HTMLInputElement;
-      if (e.key === `Escape`) return this.atras();
-      if (this.lobby) t || this.tecladoEnSala(e, this.lobby);
-      else {
-        if (e.key === `Enter` && !(e.target instanceof HTMLButtonElement)) return e.preventDefault(), t ? this.unirse() : this.crear();
-        if (!t && e.key.toLowerCase() === `e`) return this.editarParaCrear();
-        !t && go(this.el, e.key, e.target instanceof HTMLElement ? e.target : null) && e.preventDefault()
-      }
-    }
-    tecladoEnSala(e, t) {
-      let n = e.key.toLowerCase();
-      n === `c` ? t.copiarCodigo() : n === `e` ? t.editarEquipo() : e.key === `Enter` && !(e.target instanceof HTMLButtonElement) ? (e.preventDefault(), t.arrancar()) : go(this.el, e.key, e.target instanceof HTMLElement ? e.target : null) && e.preventDefault()
-    }
-    get enSala() {
-      return this.lobby !== null
-    }
-    repintar() {
-      if (this.lobby || !this.el.isConnected) return;
-      let e = this.el.contains(document.activeElement);
-      this.pintar(), e && this.enfocar()
-    }
-    enfocar() {
-      !this.lobby && this.e.error && this.e.errorEn === `unirse` ? (this.campo.focus({
-        preventScroll: !0
-      }), this.campo.select()) : this.el.querySelector(`[data-foco=primario]`)?.focus({
-        preventScroll: !0
-      })
-    }
-    soltar() {
-      this.quitarIdioma?.(), this.quitarIdioma = null, this.dejarElListado(), this.cerrarLobby()
-    }
-    mirarListado() {
-      this.soltarListado ||= (this.listado = uD, this.o.abrirListado(e => {
-        this.listado = e, this.pintarListado()
-      }))
-    }
-    dejarElListado() {
-      let e = this.soltarListado;
-      this.soltarListado = null, e?.()
-    }
-    pintarListado() {
-      let e = this.bloqueListado;
-      if (this.lobby || !e?.isConnected) return;
-      let t = document.activeElement instanceof HTMLElement && e.contains(document.activeElement) ? document.activeElement : null,
-        n = t ? [...e.querySelectorAll(`.fila-publica`)].indexOf(t) : -1,
-        r = this.panelPublicas();
-      if (e.replaceWith(r), this.bloqueListado = r, E(r), !t) return;
-      let i = [...r.querySelectorAll(`.fila-publica`)];
-      (i.find(e => e.dataset.codigo === t.dataset.codigo) ?? i[Math.min(n, i.length - 1)] ?? this.campo).focus({
-        preventScroll: !0
-      })
-    }
-    cerrarLobby() {
-      let e = this.lobby;
-      this.lobby = null, e?.cerrar()
-    }
-    armarCabecera() {
-      return Sc({
-        miga: [`HOME`, Q().pantalla.miga],
-        derecha: [this.botonAtras]
-      })
-    }
-    alCambiarIdioma() {
-      if (!this.el.isConnected) return;
-      let e = this.armarCabecera();
-      this.cabecera.replaceWith(e), this.cabecera = e, this.campo.setAttribute(`placeholder`, Q().pantalla.codigoPlaceholder), this.campo.setAttribute(`aria-label`, Q().pantalla.codigoAria), this.pintar(), this.lobby?.repintar()
-    }
-    atras() {
-      if (!this.lobby) return this.o.volver();
-      this.cerrarLobby(), this.e = nD(this.e), this.mirarListado(), this.pintar(), this.enfocar()
-    }
-    crear() {
-      let e = this.o.equipo(this.e.combate);
-      if (!e.cargando) {
-        if (e.vacio) return this.editarParaCrear();
-        this.poner($E(this.e, e.falta))
-      }
-    }
-    unirse() {
-      this.poner(eD({
-        ...this.e,
-        codigo: this.campo.value
-      }))
-    }
-    entrarDelListado(e) {
-      this.poner(tD(this.e, e))
-    }
-    editarParaCrear() {
-      this.o.cambiarEquipo(this.e.combate, () => {
-        this.o.remontar(this.el), this.e = {
-          ...this.e,
-          error: null
-        }, this.pintar(), this.enfocar()
-      })
-    }
-    poner(e) {
-      this.e = e, e.sala && !this.lobby && this.abrir(e.sala), this.pintar(), e.sala || this.enfocar()
-    }
-    abrir(e, t = null) {
-      this.dejarElListado(), this.lobby = this.o.montarSala({
-        pedido: e,
-        invitar: t,
-        alSalir: e => {
-          this.lobby = null, this.e = nD(this.e, e), this.mirarListado(), this.el.isConnected || this.o.remontar(this.el), this.pintar(), this.enfocar()
-        },
-        alPintar: () => {
-          this.lobby && !this.el.isConnected && this.o.remontar(this.el), this.ponerAtras(), this.ponerContextoDeArena()
-        },
-        alCambiarNivel: e => {
-          this.e = {
-            ...this.e,
-            nivelBot: e
-          }, this.o.alCambiarNivel(e)
-        },
-        alCambiarEquipo: e => this.o.cambiarEquipo(e, () => {
-          this.o.remontar(this.el), this.lobby?.despuesDeCambiarEquipo(), this.enfocar()
-        })
-      })
-    }
-    pintar() {
-      this.el.classList.toggle(`con-sala`, this.lobby !== null), this.ponerAtras(), this.ponerContextoDeArena(), this.lobby ? (this.bloqueListado = null, this.cuerpo.replaceChildren(k(`div`, {
-        class: `panel-sala`
-      }, this.lobby.el))) : (this.bloqueListado = this.panelPublicas(), this.cuerpo.replaceChildren(this.panelCrear(), this.bloqueListado, this.panelUnirse())), this.el.isConnected && E(this.el)
-    }
-    ponerAtras() {
-      let e = this.textoDeAtras();
-      this.textoAtras.textContent !== e && (this.textoAtras.textContent = e, this.el.isConnected && E(this.botonAtras))
-    }
-    ponerContextoDeArena() {
-      let e = this.lobby?.arenaElegida() ?? null;
-      Id(this.el, e && e !== `azar` ? eE[e] : null)
-    }
-    textoDeAtras() {
-      return this.lobby?.combate() ? Q().pantalla.salirDeLaSala : w().volver
-    }
-    error(e) {
-      let t = this.e.errorEn === e ? this.e.error ?? `` : ``;
-      return k(`div`, {
-        class: `falta`,
-        role: t ? `alert` : void 0
-      }, t)
-    }
-    panelCrear() {
-      let e = this.o.equipo(this.e.combate),
-        t = D(Q().pantalla.crearSala, () => this.crear(), {
-          rol: `primario`,
-          grande: !0,
-          tecla: `ENTER`
-        });
-      e.vacio || (t.dataset.foco = `primario`);
-      let n = sr(cD, this.e.modo, e => {
-          this.e = {
-            ...this.e,
-            modo: e
-          }, this.o.alCambiarModo(e)
-        }),
-        r = k(`span`, {
-          class: `linea-visibilidad`
-        }),
-        i = sr(lD(), this.e.publica ? `publica` : `privada`, e => {
-          this.e = {
-            ...this.e,
-            publica: e === `publica`
-          }, this.pintarLineaDeVisibilidad(r)
-        });
-      this.pintarLineaDeVisibilidad(r);
-      let a = DT(this.e.combate, this.o.conCuenta, e => {
-          this.e = {
-            ...this.e,
-            combate: e,
-            error: null
-          }, this.o.alCambiarCombate(e), this.pintar()
-        }),
-        o = D(e.vacio ? Q().equipo.crear : e.cargando ? Q().equipo.cargando : Q().equipo.editar, () => this.editarParaCrear(), {
-          chico: !0,
-          tecla: `E`,
-          ...e.vacio ? {
-            rol: `primario`
-          } : {}
-        });
-      e.vacio && (o.dataset.foco = `primario`), e.cargando && o.setAttribute(`aria-disabled`, `true`);
-      let s = e.cargando ? k(`div`, {
-          class: `equipo-sala-amigos`,
-          role: `status`
-        }, k(`span`, {}, Q().pantalla.cargandoEquipos), o) : e.vacio ? k(`div`, {
-          class: `equipo-sala-amigos sin-equipo`,
-          role: `status`
-        }, k(`span`, {}, e.vacio), o) : k(`div`, {
-          class: `equipo-sala-amigos`
-        }, k(`span`, {}, Q().pantalla.entras, k(`b`, {}, e.nombre.toUpperCase())), o),
-        c = e.vacio || e.cargando ? `` : e.falta ?? ``,
-        l = e.vacio ? Q().pantalla.primeroArma : e.cargando ? Q().pantalla.cargandoEquipos : null;
-      return ct({
-        acento: `propio`,
-        titulo: Q().pantalla.crearSala,
-        clase: `crear-sala`
-      }, k(`div`, {
-        class: `fila`
-      }, k(`span`, {
-        class: `etiqueta`
-      }, Q().pantalla.formato), n), a, k(`div`, {
-        class: `fila fila-visibilidad`
-      }, k(`span`, {
-        class: `etiqueta`
-      }, Q().pantalla.visibilidad), i, r), s, this.e.errorEn === `crear` && this.e.error ? this.error(`crear`) : k(`div`, {
-        class: `falta`
-      }, c), k(`div`, {
-        class: `pie-sala-amigos sombra-chica`
-      }, $n(t, l, !0).el))
-    }
-    pintarLineaDeVisibilidad(e) {
-      e.textContent = this.e.publica ? Q().pantalla.lineaPublica : Q().pantalla.lineaPrivada
-    }
-    panelPublicas() {
-      let e = this.e.errorEn === `listado` ? this.e.error : null;
-      return sD(this.listado, e => this.entrarDelListado(e), e)
-    }
-    panelUnirse() {
-      let e = D(Q().pantalla.unirse.unirme, () => this.unirse(), {
-        tecla: `ENTER`
-      });
-      return e.dataset.foco = `unirse`, this.campo.value = this.e.codigo, ct({
-        titulo: Q().pantalla.unirse.titulo,
-        clase: `unirse-sala`
-      }, k(`p`, {}, Q().pantalla.unirse.ayuda), k(`div`, {
-        class: `fila sombra-chica`
-      }, k(`span`, {
-        class: `etiqueta`
-      }, Q().pantalla.unirse.codigo), k(`label`, {
-        class: `campo codigo`,
-        "data-forma": `/ /`
-      }, this.campo), e), this.error(`unirse`))
-    }
-  },
-  fD = e => e === `salaLibre` || e === `libre`;
+var fD = e => e === `salaLibre` || e === `libre`;
 
 function pD(e) {
   return yl(e.misEquipos.equipos) ?? {
@@ -20240,9 +17940,6 @@ function mD(e) {
   return e.cuenta.vista().fase !== `apagada` && e.cuenta.vista().fase !== `invitado`
 }
 
-function hD(e) {
-  return mD(e) ? e.rutas.equipos.cuenta.lugaresActivos() : null
-}
 
 function gD(e) {
   return e.rutas.equipos.guardados() ?? e.misEquipos.equipos
@@ -20282,166 +17979,6 @@ function vD(e) {
   }
 }
 
-function yD(e) {
-  let t = e.salaPedida;
-  e.salaPedida = null;
-  let n = e.enlaceDeSalaRoto;
-  e.enlaceDeSalaRoto = !1;
-  let r = mD(e),
-    i = new dD({
-      modo: ne(),
-      combate: ET(c(d.combateSala), r),
-      conCuenta: r,
-      nivelBot: ee(),
-      equipo: t => ED(e, t),
-      ...t ? {
-        inicial: t
-      } : {},
-      ...n ? {
-        enlaceRoto: n
-      } : {},
-      montarSala: t => WE({
-        url: IC,
-        apodo: e.apodoDelHola(),
-        pedido: t.pedido,
-        equipo: () => pD(e).miembros,
-        lugares: () => hD(e),
-        tuEquipo: wD(e),
-        paraEntrar: t => SD(e, t, r),
-        alSalir: t.alSalir,
-        alPintar: t.alPintar,
-        alCambiarNivel: t.alCambiarNivel,
-        nombre: e.nombre,
-        tipo: e.tipo,
-        alCambiarEquipoCompetitivo: () => t.alCambiarEquipo(`competitivo`),
-        alCambiarEquipoLibre: () => t.alCambiarEquipo(`libre`),
-        ...t.invitar ? {
-          invitar: t.invitar
-        } : {},
-        ...e.cuenta.clienteActual ? {
-          cliente: e.cuenta.clienteActual,
-          entrarPorInvitacion: t => bD(e, t)
-        } : {}
-      }),
-      cambiarEquipo: (t, n) => xD(e, t, n),
-      remontar: t => e.montar(t),
-      alCambiarModo: e => ae(d.sala, e),
-      alCambiarCombate: e => ae(d.combateSala, e),
-      alCambiarNivel: e => ae(d.nivel, e),
-      abrirListado: t => ZE({
-        cliente: e.cuenta.clienteActual ?? null,
-        url: IC,
-        apodo: e.apodoDelHola(),
-        alCambiar: t
-      }),
-      volver: () => e.ir(`hub`)
-    });
-  e.montar(i.el), i.enfocar();
-  let a = e.misEquipos.alCambiar(() => i.repintar());
-  e.teclado = e => i.teclado(e), e.fijaAlCambiarIdioma = () => i.enSala, e.soltarPantalla = () => {
-    a(), i.soltar()
-  }
-}
-
-function bD(e, t) {
-  e.abrirConAmigos({
-    pedido: {
-      tipo: `entrar`,
-      codigo: t
-    }
-  })
-}
-
-function xD(e, t, n) {
-  if (t === `libre` && !e.misEquipos.listaLeida) return n();
-  if (t === `libre` && e.misEquipos.sinArmar && e.cambiarEquipos(gl({
-      miembros: []
-    })), !_D(e)({
-      origen: t === `libre` ? `salaLibre` : `sala`,
-      primario: {
-        texto: K().sala.usarEnLaSala
-      },
-      alVolver: n
-    })) {
-    if (t === `competitivo` && e.rutas.sinEmpezar) return e.ir(`starters`);
-    n()
-  }
-}
-
-function SD(e, t, n) {
-  let r = ED(e, t);
-  return {
-    falta: r.falta,
-    editable: !r.cargando && (t === `libre` || n),
-    vacio: r.vacio !== null
-  }
-}
-var CD = e => mD(e) ? e.rutas.equipos.guardados() : null;
-
-function wD(e) {
-  return {
-    ver: t => {
-      let n = CD(e);
-      if (t === `competitivo` && !n || t === `libre` && !aE(e.misEquipos.equipos, e.misEquipos.sinArmar)) return null;
-      let r = t === `competitivo` && n ? n : e.misEquipos.equipos;
-      return cE({
-        equipos: r,
-        favoritos: Tl(r),
-        coleccion: t === `competitivo` ? e.rutas.equipos.miembros() : null,
-        nombre: e.nombre
-      })
-    },
-    elegir: (t, n) => {
-      let r = CD(e);
-      t === `competitivo` ? r && e.rutas.equipos.ponerGuardados(xl(r, n)) : e.cambiarEquipos(xl(e.misEquipos.equipos, n))
-    }
-  }
-}
-var TD = e => ({
-  nombre: K().principal.sinEquipo,
-  falta: iE[e],
-  vacio: iE[e]
-});
-
-function ED(e, t) {
-  let n = K();
-  if (t === `competitivo`) {
-    if (!mD(e)) return {
-      nombre: n.principal.sinEquipo,
-      falta: n.sala.necesitasCuenta,
-      vacio: null
-    };
-    if (!e.historia.estado?.cargada) return {
-      nombre: n.principal.sinEquipo,
-      falta: n.sala.cargandoColeccion,
-      vacio: null
-    };
-    if (!oE(e.rutas.equipos.guardados())) return TD(`competitivo`);
-    let t = hD(e) ? yl(gD(e)) : null;
-    return t ? {
-      nombre: t.nombre ?? Ca.defecto,
-      falta: null,
-      vacio: null
-    } : {
-      nombre: n.principal.sinEquipo,
-      falta: n.sala.armaUnEquipo,
-      vacio: null
-    }
-  }
-  if (!e.misEquipos.listaLeida) return {
-    nombre: n.principal.sinEquipo,
-    falta: n.sala.cargandoEquipos,
-    vacio: null,
-    cargando: !0
-  };
-  if (!aE(e.misEquipos.equipos, e.misEquipos.sinArmar)) return TD(`libre`);
-  let r = Ra(pD(e), e.reglas, e.nombre);
-  return {
-    nombre: pD(e).nombre ?? Ca.defecto,
-    falta: r.length > 0 ? n.sala.equipoLibre(r.join(` · `)) : null,
-    vacio: null
-  }
-}
 
 function DD(e) {
   let t = e.cuenta.vista(),
@@ -20773,7 +18310,6 @@ function HD(e) {
         avisos: [K().principal.equipoFijo]
       }) : e.ir(`laboratorio`),
       online: () => e.ir(`enRed`),
-      conAmigos: () => e.ir(`conAmigos`),
       editar: t => ND(e, t, n),
       subir: (t, r) => PD(e, t, r, n),
       pasar: t => ID(e, t, n),
@@ -20785,16 +18321,17 @@ function HD(e) {
       coleccion: t => e.ir(t),
       usuario: () => void Nw(n.el, OD(e)),
       reconectar: () => e.cuenta.conectar(),
-      amigos: () => Pw(n.el, OD(e), t => e.abrirConAmigos({
-        pedido: xT(ne(), ET(c(d.combateSala), mD(e)), ee()),
-        invitar: t.codigo
-      })),
       ajustes: () => cw(n.el),
       comoSeJuega: () => e.ir(`como`)
     });
   e.problemas = [], e.montar(n.el), e.cuenta.conectar(), e.historia.refrescarMisiones(), WD(e, n), (n.el.querySelector(`[data-foco=pelear]:not(:disabled)`) ?? n.el.querySelector(`[data-foco=eventos]:not(:disabled)`))?.focus({
     preventScroll: !0
-  }), lC() && dC(n.el, () => e.rutas.ruta()), UD(e, n) || Yw(n.el)
+  }), lC() && dC(n.el, () => e.rutas.ruta()), UD(e, n) || Yw(n.el) || window.__PR_AVISO_VERSION?.revisar({
+    modal: Ec,
+    boton: D,
+    contenedor: n.el,
+    version: FC
+  })
 }
 
 function UD(e, t) {
@@ -20803,8 +18340,7 @@ function UD(e, t) {
 }
 
 function WD(e, t) {
-  let n = Fw(t.el, e.cuenta, t => bD(e, t)),
-    r = () => {
+  let r = () => {
       let t = JC(e);
       (t === `prueba` || t === `starters`) && queueMicrotask(() => e.mostrar())
     },
@@ -20820,7 +18356,7 @@ function WD(e, t) {
       }), UD(e, t), r()
     });
   e.soltarPantalla = () => {
-    i(), a(), o(), s(), e.rutas.equipos.cuenta.guardarYa(!0), n.soltar(), e.sprites.soltar()
+    i(), a(), o(), s(), e.rutas.equipos.cuenta.guardarYa(!0), e.sprites.soltar()
   }, e.teclado = n => GD(e, n, t)
 }
 
@@ -20833,7 +18369,6 @@ function GD(e, t, n) {
       g: () => i(`gimnasio`),
       r: () => i(`ruta`),
       v: () => i(`eventos`),
-      a: () => i(`con-amigos`),
       h: () => e.ir(`como`)
     };
   if (t.shiftKey && (t.key === `ArrowLeft` || t.key === `ArrowRight`)) return t.preventDefault(), n.pasarEquipo(t.key === `ArrowLeft` ? -1 : 1);
@@ -21853,20 +19388,6 @@ function gO(e) {
   }
 }
 
-function _O(e) {
-  let t = pD(e).miembros.slice(0, Sr.porJugador).map(e => ({
-      key: e.key,
-      movimientos: e.movimientos
-    })),
-    [n, r] = vO() ?? [t, zC(t.length, jr)];
-  e.contraLaIa.medicion(n, r)
-}
-
-function vO() {
-  let e = new URLSearchParams(location.search).get(`equipos`)?.split(`~`);
-  if (e?.length === 2) return [(e[0] ?? ``).split(`,`).filter(Boolean), (e[1] ?? ``).split(`,`).filter(Boolean)]
-}
-
 function yO(e, t) {
   let n = e.cuenta.alCambiar(() => {
     Il({
@@ -21887,16 +19408,9 @@ function bO(e) {
   iC(`ingreso`), e.montar(GC({
     modo: `cuenta`,
     version: FC,
-    proveedores: pw,
     aviso: e.cuenta.vista().aviso,
-    entrar: t => {
-      iC(`oauth`), e.entrarConCuenta(t)
-    },
     elegir: () => void 0,
-    salir: () => void 0,
-    seguir: () => {
-      ae(Pl, `1`), e.mostrar()
-    }
+    salir: () => void 0
   }))
 }
 var xO = class {
@@ -21918,8 +19432,6 @@ var xO = class {
   contraLaIa;
   apodo;
   problemas;
-  salaPedida = null;
-  enlaceDeSalaRoto = !1;
   sesionArena = null;
   soltarPantalla = null;
   teclado = null;
@@ -21963,7 +19475,6 @@ var xO = class {
       arena: e.arenaEl,
       sesion: () => this.sesionDeArena(),
       montar: e => this.montar(e),
-      alHub: () => this.ir(`hub`),
       terminarPrueba: e => ew(this, e),
       ponerPantalla: e => this.ponerPantalla(e)
     })
@@ -21981,21 +19492,12 @@ var xO = class {
     });
     if (e !== `saltar`) return yO(this, e === `esperar`);
     let t = this.rutaActual();
-    if (t.ruta === `medicion`) return _O(this);
     let {
-      ruta: n,
-      sala: r
+      ruta: n
     } = t;
     // Leaving the team editor while editing the training rival (Safari button, back…): back to your own account first
     n !== `equipos` && window.__PR_ANTES_DE_INICIO?.();
-    if (t.reemplazar && history.replaceState(null, ``, yC[n] || location.pathname + location.search), r || n === `como` || !YC(this, n)) {
-      if (r) return this.salaPedida = {
-        pedido: {
-          tipo: `entrar`,
-          codigo: r
-        }
-      }, yD(this);
-      if (n === `conAmigos`) return this.enlaceDeSalaRoto = t.enlaceRoto === !0, yD(this);
+    if (t.reemplazar && history.replaceState(null, ``, yC[n] || location.pathname + location.search), n === `como` || !YC(this, n)) {
       if (n === `equipos`) return VD(this);
       if (n === `pokemon`) return hO(this);
       if (n === `atlas`) return prAtlasAbrir(this);
@@ -22012,9 +19514,7 @@ var xO = class {
     }
   }
   rutaActual() {
-    return EC(location.hash, {
-      medicion: !0
-    })
+    return EC(location.hash)
   }
   montar(e) {
     this.app.replaceChildren(e), br(e), E(e), document.fonts.ready.then(() => E(e))
@@ -22025,9 +19525,6 @@ var xO = class {
   cargando(e) {
     let t = Oi(e, Di());
     return this.montar(t.el), () => t.soltar()
-  }
-  abrirConAmigos(e) {
-    this.salaPedida = e, location.hash !== yC.conAmigos && history.pushState(null, ``, yC.conAmigos), this.mostrar()
   }
   apodoDelHola() {
     let e = Fn(this.apodo);
@@ -22040,7 +19537,7 @@ var xO = class {
     let e = document.getElementById(`juego`),
       t = document.getElementById(`arena-hud`);
     if (!e || !t) throw Error(window.PR_CONSOLA.texto(`faltanJuegoHud`));
-    this.sesionArena ??= S(() => import(`/js/game/arena.js`).then(n => n.crearSesionDeArena(e, this.manifest, t)), __vite__mapDeps([455, 3, 434, 1, 4, 422, 110, 436, 53, 437, 2, 5, 6, 7, 8, 9, 10, 446, 12, 13, 11, 447, 14, 15, 16, 448, 161, 162, 163, 449, 450, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31, 452, 51, 50, 55, 49, 197, 442, 453, 439]));
+    this.sesionArena ??= S(() => import(`/js/game/arena.js`).then(n => n.crearSesionDeArena(e, this.manifest, t)), __vite__mapDeps([451, 3, 434, 1, 4, 422, 110, 436, 53, 437, 2, 5, 6, 7, 8, 9, 10, 444, 12, 13, 11, 445, 14, 15, 16, 446, 161, 162, 163, 447, 448, 17, 18, 19, 20, 21, 22, 423, 120, 54, 52, 109, 155, 440, 42, 57, 81, 82, 74, 92, 93, 128, 47, 24, 35, 212, 250, 95, 94, 31, 449, 51, 50, 55, 49, 197, 450, 439, 459]));
     let n = this.sesionArena;
     return n.catch(() => {
       this.sesionArena = null
@@ -22061,9 +19558,6 @@ function SO(e) {
     return n.addEventListener(`click`, t), n
   }, wn)), vc(() => e.ir(`hub`)), window.__PR_IR = t => e.ir(t), window.addEventListener(`popstate`, () => e.mostrar()), Ct(() => {
     e.repintarPorIdioma()
-  }), window.addEventListener(`hashchange`, () => {
-    let t = e.rutaActual();
-    t.ruta === `conAmigos` && (t.sala || t.enlaceRoto) && e.mostrar()
   }), window.addEventListener(`resize`, () => {
     let t = e.app.querySelector(`.escenario`);
     t && !e.app.hidden && br(t)
@@ -22113,5 +19607,5 @@ function EO(e) {
 }
 B_(), Go(), Zo(), ro(() => void TO().catch(EO));
 export {
-  Em as $, lh as A, ns as At, Vm as B, na as Bt, Hm as C, Is as Ct, qm as D, Cs as Dt, uh as E, Ss as Et, Rm as F, va as Ft, dh as G, Xm as H, ki as Ht, Pm as I, ra as It, sh as J, ch as K, Jm as L, ua as Lt, Km as M, _o as Mt, th as N, fo as Nt, Um as O, ls as Ot, Lm as P, co as Pt, Zm as Q, zm as R, sa as Rt, Im as S, R as St, Gm as T, Ts as Tt, Qm as U, Oi as Ut, Mm as V, Ji as Vt, $m as W, oh as X, Ym as Y, rh as Z, _h as _, Hf as _t, IT as a, Vp as at, eh as b, Rc as bt, fg as c, wp as ct, wh as d, ap as dt, Om as et, xh as f, rp as ft, vh as g, Vf as gt, yh as h, Uf as ht, MT as i, jm as it, fh as j, ts as jt, Bm as k, hs as kt, Ch as l, jp as lt, bh as m, ip as mt, XT as n, Am as nt, iC as o, Ip as ot, Th as p, mp as pt, ah as q, NT as r, Dm as rt, vv as s, Cp as st, eE as t, km as tt, Eh as u, Ep as ut, gh as v, Id as vt, Wm as w, Os as wt, Fm as x, Rs as xt, mh as y, xd as yt, Nm as z, la as zt
+  Em as $, lh as A, ns as At, Vm as B, na as Bt, Hm as C, Is as Ct, qm as D, Cs as Dt, uh as E, Ss as Et, Rm as F, va as Ft, dh as G, Xm as H, ki as Ht, Pm as I, sh as J, ch as K, Jm as L, ua as Lt, Km as M, _o as Mt, th as N, fo as Nt, Um as O, ls as Ot, Lm as P, co as Pt, Zm as Q, zm as R, Im as S, R as St, Gm as T, Ts as Tt, Qm as U, Oi as Ut, Mm as V, Ji as Vt, $m as W, oh as X, Ym as Y, rh as Z, _h as _, Hf as _t, IT as a, eh as b, Rc as bt, fg as c, wp as ct, wh as d, ap as dt, Om as et, xh as f, rp as ft, vh as g, Vf as gt, yh as h, Uf as ht, jm as it, fh as j, ts as jt, Bm as k, hs as kt, Ch as l, jp as lt, bh as m, ip as mt, Am as nt, iC as o, Th as p, mp as pt, ah as q, NT as r, Dm as rt, vv as s, Cp as st, km as tt, Eh as u, gh as v, Wm as w, Os as wt, Fm as x, Rs as xt, mh as y, Nm as z, la as zt
 };

@@ -226,24 +226,8 @@
   display: grid
 }
 
-.confirmar .pregunta-confirmar {
-  z-index: 5;
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .4px;
-  color: var(--magenta);
-  white-space: nowrap;
-  position: absolute;
-  left: 0
-}
 
-.confirmar.arriba .pregunta-confirmar {
-  bottom: calc(100% + 3px)
-}
 
-.confirmar.abajo .pregunta-confirmar {
-  top: calc(100% + 3px)
-}
 
 .escenario .confirmar .no-confirmar {
   z-index: 5;

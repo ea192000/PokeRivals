@@ -8,44 +8,13 @@
 (function () {
   "use strict";
 
-  // Music of each arena (the game's map id). The default arena ("estadio") has none: it uses the
-  // battle one. "futbol" is the new stadium. "salas" is ENTRENAMIENTO/TRAINING.
-  // Swapped: salas↔futbol refs only (battle-defense fits the stadium better).
-  var ARENAS = {
-    futbol: "battle-defense",
-    roca: "battle-rock",
-    agua: "battle-water",
-    electrica: "battle-electric",
-    planta: "battle-grass",
-    veneno: "battle-poison",
-    psiquica: "battle-psychic",
-    fuego: "battle-fire",
-    tierra: "battle-ground",
-    hielo: "battle-ice",
-    dojo: "battle-dojo",
-    cementerio: "battle-graveyard",
-    nido: "battle-nest",
-    // The 12 arenas taken from the online. They REUSE existing songs (so they use their same loop, LOOPS below).
-    // To replace by their own songs later: private/MUSICAS-ARENAS-NUEVAS.md
-    bosque: "battle-blaine",
-    jardin: "battle-erika",
-    faro: "battle-mysterious",
-    guarida: "battle-rival",
-    emboscada: "battle-rocket",
-    penumbra: "battle-sabrina",
-    geiseres: "battle-koga",
-    salas: "battle-oak",
-    copas: "battle-elite-four",
-    meteoro: "battle-misty",
-    mina: "battle-brock",
-    velas: "battle-giovanni",
-    // Torre and Derrumbe (kept after the tests): Surge's electric one and the rival's final one
-    torre: "battle-surge",
-    derrumbe: "battle-blue",
-    // Remolinos and Movedizas: the two songs that no stage used
-    remolinos: "battle-legendary",
-    movedizas: "battle-pokemon",
-  };
+  // Music of each arena: its "musica" in js/arenas/<id>.js, read when the fight opens. The default arena ("estadio")
+  // has none and uses the battle one. The arenas taken from the online reuse existing songs (and their loops, LOOPS
+  // below); to give them their own later: private/MUSICAS-ARENAS-NUEVAS.md
+  function musicaDeArena(id) {
+    var a = window.__PR_ARENAS && window.__PR_ARENAS.arena(id);
+    return (a && a.musica) || null;
+  }
 
   // Music of each trainer (id from datos-entrenadores.js / datos-eventos.js). In the events,
   // Giovanni and Blue ask for their own ("mysterious" and "rival" in event-data.js).
@@ -139,7 +108,7 @@
       if (d.musica) lista.push("battle-" + d.musica);
       if (d.sinEntrenador) lista.push(SIN_ENTRENADOR);
       else if (ENTRENADORES[d.entrenador]) lista.push(ENTRENADORES[d.entrenador]);
-      if (ARENAS[d.mapa]) lista.push(ARENAS[d.mapa]);
+      if (musicaDeArena(d.mapa)) lista.push(musicaDeArena(d.mapa));
       lista.push(COMBATE);
       pelea = lista;
     },

@@ -1,5 +1,9 @@
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/game/engine.js", "js/game/public-version.js"]))) => i.map(i => d[i]);
 import {
+  ARENAS as ARENAS_DEL_JUEGO,
+  IDS as IDS_DE_ARENAS
+} from "/js/arenas/index.js";
+import {
   Oa as e
 } from "/js/rules/regions.js";
 import {
@@ -4886,15 +4890,6 @@ var Hs = b(`ZodTuple`, (e, t) => {
   }
 });
 
-function Us(e, t, n) {
-  let r = t instanceof w;
-  return new Hs({
-    type: `tuple`,
-    items: e,
-    rest: r ? t : null,
-    ..._(r ? n : t)
-  })
-}
 var Ws = b(`ZodRecord`, (e, t) => {
   Qo(), Vr.init(e, t), A.init(e, t), e._zod.processJSONSchema = (t, n, r) => Eo(e, t, n, r), e.keyType = t.keyType, e.valueType = t.valueType
 });
@@ -5157,59 +5152,16 @@ var R = (e, t) => Ds().min(e).max(t),
   Ec = I([`1v1`, `2v2`]),
   Dc = Ls([L(3), L(6)]),
   Oc = I([`competitivo`, `libre`]),
-  kc = I([`estadio`, `roca`, `agua`, `electrica`, `planta`, `veneno`, `psiquica`, `fuego`, `tierra`, `hielo`, `dojo`, `cementerio`, `nido`, ...(window.__PR_ARENAS_NUEVAS?.ids ?? [])]),
+  kc = I([...IDS_DE_ARENAS]),
   Ac = Ls([kc, L(`azar`)]),
   W = F({
     x: B(-z.coordenada, z.coordenada),
     z: B(-z.coordenada, z.coordenada)
   }),
-  jc = j().min(20).max(z.token).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/),
   G = j().length(8).regex(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/),
   Mc = j().min(3).max(z.apodo).regex(/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_-]+$/),
   Nc = I([`desconectado`, `conectado`, `enSala`, `enCombate`]),
-  Pc = F({
-    t: L(`renovar`),
-    token: jc
-  }),
-  Fc = F({
-    t: L(`elegirApodo`),
-    apodo: Mc
-  }),
   Ic = I([`prueba`, `comoSeJuega`]),
-  Lc = F({
-    t: L(`marcar`),
-    marca: Ic
-  }),
-  Rc = F({
-    t: L(`agregarAmigo`),
-    codigo: G.optional(),
-    apodo: Mc.optional()
-  }).refine(e => e.codigo === void 0 != (e.apodo === void 0), { error: () => window.PR_CONSOLA.texto(`codigoOApodo`) }),
-  zc = F({
-    t: L(`responderAmistad`),
-    codigo: G,
-    aceptar: N()
-  }),
-  Bc = F({
-    t: L(`quitarAmigo`),
-    codigo: G
-  }),
-  Vc = F({
-    t: L(`bloquear`),
-    codigo: G
-  }),
-  Hc = F({
-    t: L(`desbloquear`),
-    codigo: G
-  }),
-  Uc = F({
-    t: L(`invitar`),
-    codigo: G
-  }),
-  Wc = F({
-    t: L(`borrarCuenta`),
-    confirmar: L(`BORRAR`)
-  }),
   Gc = F({
     t: L(`cuenta`),
     apodo: Mc.nullable(),
@@ -5254,105 +5206,7 @@ var R = (e, t) => Ds().min(e).max(t),
     t: L(`cuentaBorrada`),
     completa: N()
   }),
-  el = F({
-    x: B(-1, 1),
-    z: B(-1, 1)
-  }),
-  tl = zs(`a`, [F({
-    a: L(`lanzar`),
-    slot: R(0, z.movimientos - 1)
-  }), F({
-    a: L(`esquivar`)
-  }), F({
-    a: L(`saltar`)
-  }), F({
-    a: L(`descansar`)
-  }), F({
-    a: L(`salida`)
-  }), F({
-    a: L(`cambiar`),
-    slot: R(0, z.equipo - 1),
-    caida: W.optional()
-  })]),
-  nl = F({
-    key: H,
-    movimientos: P(H).max(z.movimientos)
-  }),
   rl = j().length(64).regex(/^[0-9a-f]{64}$/),
-  il = F({
-    t: L(`hola`),
-    version: R(0, 1e3),
-    apodo: wc,
-    reanudar: rl.optional(),
-    token: jc.optional()
-  }),
-  al = F({
-    t: L(`crearSala`),
-    modo: Ec,
-    titulares: Dc,
-    nivelBot: Tc.nullable(),
-    combate: Oc.optional(),
-    publica: N().optional()
-  }),
-  ol = F({
-    t: L(`entrarSala`),
-    codigo: Cc,
-    lado: U.optional()
-  }),
-  sl = F({
-    t: L(`verSala`),
-    codigo: Cc
-  }),
-  cl = F({
-    t: L(`asiento`),
-    lado: U
-  }),
-  ll = F({
-    t: L(`esperar`)
-  }),
-  ul = F({
-    t: L(`equipo`),
-    miembros: P(nl).min(1).max(z.equipo).optional(),
-    titulares: P(R(0, z.equipo - 1)).min(1).max(z.equipo).optional(),
-    lugares: P(R(0, z.lugarDeColeccion)).length(z.lugaresDeCompetitivo).optional()
-  }).refine(e => e.miembros !== void 0 && e.titulares !== void 0 && e.lugares === void 0 || e.miembros === void 0 && e.titulares === void 0 && e.lugares !== void 0, { error: () => window.PR_CONSOLA.texto(`libreOCompetitivo`) }),
-  dl = F({
-    t: L(`listo`),
-    listo: N()
-  }),
-  fl = F({
-    t: L(`empezar`)
-  }),
-  pl = F({
-    t: L(`arena`),
-    arena: Ac
-  }),
-  ml = F({
-    t: L(`visibilidad`),
-    publica: N()
-  }),
-  hl = F({
-    t: L(`listarSalas`)
-  }),
-  gl = F({
-    t: L(`echar`),
-    jugadorId: V
-  }),
-  _l = F({
-    t: L(`intencion`),
-    tick: R(0, z.tick),
-    mover: el,
-    apuntar: W,
-    acciones: P(tl).max(z.accionesPorIntencion),
-    apuntaCaida: N().optional()
-  }),
-  vl = F({
-    t: L(`ping`),
-    n: R(0, 1e6)
-  }),
-  yl = F({
-    t: L(`salir`)
-  }),
   bl = R(0, 1e6),
   xl = R(0, z.equiposGuardados - 1),
   Sl = j().min(1).max(2 * z.nombreDeEquipo),
@@ -5364,40 +5218,8 @@ var R = (e, t) => Ds().min(e).max(t),
       movimientos: P(Cl).max(z.movimientos)
     })).min(1).max(z.miembrosGuardados)
   }),
-  Tl = F({
-    t: L(`listarEquipos`),
-    n: bl
-  }),
-  El = F({
-    t: L(`guardarEquipo`),
-    n: bl,
-    slot: xl,
-    equipo: wl
-  }),
-  Dl = F({
-    t: L(`borrarEquipo`),
-    n: bl,
-    slot: xl
-  }),
-  Ol = F({
-    t: L(`activarEquipo`),
-    n: bl,
-    slot: xl
-  }),
   kl = P(xl).max(z.favoritosDeEquipos).refine(e => new Set(e).size === e.length, { error: () => window.PR_CONSOLA.texto(`favoritoRepetido`) }),
   Al = e => (e.favoritos ?? []).every(t => t < e.equipos.length),
-  jl = F({
-    t: L(`importarEquipos`),
-    n: bl,
-    equipos: P(wl).min(1).max(z.equiposGuardados),
-    activo: xl,
-    favoritos: kl.optional()
-  }).refine(e => e.activo < e.equipos.length, { error: () => window.PR_CONSOLA.texto(`activoFuera`) }).refine(Al, { error: () => window.PR_CONSOLA.texto(`favoritoFuera`) }),
-  Ml = F({
-    t: L(`favoritosEquipos`),
-    n: bl,
-    favoritos: kl
-  }),
   Nl = I([`nombre`, `miembros`, `especie`, `repetido`, `movimiento`, `movimientos`, `incompleto`, `lleno`, `hueco`, `noExiste`, `noVacia`, `demasiados`]),
   Pl = F({
     t: L(`equipos`),
@@ -5417,51 +5239,7 @@ var R = (e, t) => Ds().min(e).max(t),
     caramelosPorPedido: 10
   },
   q = R(0, 1e6),
-  Fl = R(0, 254),
   Il = R(1, K.objeto),
-  Ll = F({
-    t: L(`market`),
-    n: q
-  }),
-  Rl = F({
-    t: L(`comprarBoleto`),
-    n: q,
-    compras: R(0, K.boletosComprados)
-  }),
-  zl = F({
-    t: L(`comprarCaramelo`),
-    n: q,
-    compras: R(0, K.caramelosComprados),
-    cantidad: R(1, K.caramelosPorPedido)
-  }),
-  Bl = F({
-    t: L(`comprar`),
-    n: q,
-    objeto: Il
-  }),
-  Vl = F({
-    t: L(`equipar`),
-    n: q,
-    slot: Fl,
-    objeto: Il.optional()
-  }),
-  Hl = F({
-    t: L(`baya`),
-    n: q,
-    slot: Fl,
-    baya: Il.optional()
-  }),
-  Ul = F({
-    t: L(`usarPiedra`),
-    n: q,
-    slot: Fl,
-    objeto: Il
-  }),
-  Wl = F({
-    t: L(`volverShiny`),
-    n: q,
-    slot: Fl
-  }),
   Gl = P(F({
     objeto: Il,
     cantidad: R(1, K.cantidad)
@@ -5507,41 +5285,6 @@ var R = (e, t) => Ds().min(e).max(t),
   Yl = R(0, J.slot),
   Xl = R(1, 9999),
   Zl = R(1, 255),
-  Ql = F({
-    t: L(`historiaEstado`),
-    n: Jl
-  }),
-  $l = F({
-    t: L(`historiaEmpezar`),
-    n: Jl,
-    starters: P(Xl).length(1).refine(Sc, { error: () => window.PR_CONSOLA.texto(`inicialRepetido`) })
-  }),
-  eu = F({
-    t: L(`historiaPelear`),
-    n: Jl,
-    entrenador: ql,
-    titulares: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) }),
-    roster: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`repetidoPlantel`) }).optional(),
-    modo: R(1, J.modos).optional()
-  }).refine(e => !e.roster || e.titulares.every(t => e.roster?.includes(t)), { error: () => window.PR_CONSOLA.texto(`titularFueraPlantel`) }),
-  tu = F({
-    t: L(`historiaRuta`),
-    n: Jl,
-    titulares: P(Yl).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) })
-  }),
-  nu = F({
-    t: L(`historiaSubir`),
-    n: Jl,
-    slot: Yl,
-    niveles: R(0, J.niveles),
-    evolucionar: N().optional()
-  }),
-  ru = F({
-    t: L(`historiaMovimientos`),
-    n: Jl,
-    slot: Yl,
-    movimientos: P(Zl).min(1).max(4).refine(Sc, { error: () => window.PR_CONSOLA.texto(`movimientoRepetido`) })
-  }),
   iu = R(0, J.equipos - 1),
   au = F({
     equipos: P(F({
@@ -5551,11 +5294,6 @@ var R = (e, t) => Ds().min(e).max(t),
     activo: iu,
     favoritos: P(iu).max(2).refine(Sc, { error: () => window.PR_CONSOLA.texto(`favoritoRepetido`) })
   }).refine(e => e.activo < e.equipos.length && e.favoritos.every(t => t < e.equipos.length), { error: () => window.PR_CONSOLA.texto(`indiceFuera`) }),
-  ou = F({
-    t: L(`historiaEquipos`),
-    n: Jl,
-    guardados: au
-  }),
   su = R(0, J.recurso),
   cu = F({
     medallas: R(0, 2 ** J.etapas - 1),
@@ -5908,31 +5646,6 @@ var R = (e, t) => Ds().min(e).max(t),
   Yu = j().regex(/^[A-Za-z0-9]{2,32}$/),
   Xu = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`, `scream-tail`, `sandy-shocks`],
   Zu = I(Xu),
-  Qu = F({
-    t: L(`verSafari`),
-    n: Ku
-  }),
-  $u = F({
-    t: L(`safari`),
-    n: Ku,
-    id: R(1, 2 ** 31 - 1),
-    tiradas: Ls([L(1), L(10)])
-  }),
-  ed = F({
-    t: L(`misiones`),
-    n: Ku
-  }),
-  td = F({
-    t: L(`reclamar`),
-    n: Ku,
-    id: Yu
-  }),
-  nd = F({
-    t: L(`historiaLegendario`),
-    n: Ku,
-    legendario: Zu,
-    titulares: P(qu).min(1).max(J.roster).refine(Sc, { error: () => window.PR_CONSOLA.texto(`titularRepetido`) })
-  }),
   rd = I([`sinEmpezar`, `boletos`, `coleccion`, `incompleta`]),
   id = P(Ju).max(151),
   ad = F({
@@ -5983,8 +5696,6 @@ var R = (e, t) => Ds().min(e).max(t),
   ld = F({
     t: L(`estadoMisiones`),
     n: Ku.optional(),
-    renueva: R(0, 604800),
-    tipo: j().regex(/^[a-z]{3,10}$/),
     misiones: P(sd).max(64),
     logros: P(sd).max(64),
     legendarios: P(cd).max(Xu.length),
@@ -5998,33 +5709,7 @@ var R = (e, t) => Ds().min(e).max(t),
     bytesPorTramo: 3400
   };
 
-function ud(e) {
-  let t = X.pasosDeDireccion,
-    n = e => Math.max(-t, Math.min(t, Math.round(e * t))) / t;
-  return {
-    x: n(e.x),
-    z: n(e.z)
-  }
-}
-var dd = e => ({
-  x: Math.round(e.x),
-  z: Math.round(e.z)
-});
 
-function fd(e) {
-  let t = e.acciones.map(e => e.a === `cambiar` && e.caida ? {
-    ...e,
-    caida: dd(e.caida)
-  } : e);
-  return {
-    mover: ud(e.mover),
-    apuntar: dd(e.apuntar),
-    acciones: t,
-    ...e.apuntaCaida ? {
-      apuntaCaida: !0
-    } : {}
-  }
-}
 var pd = class {
   entradas = [];
   ultimoTick = 0;
@@ -6125,38 +5810,7 @@ var gd = j().regex(/^[A-Za-z0-9_-]{22}$/),
     historia: pu.nullable().optional(),
     rechazo: Cd.optional()
   }),
-  Td = R(0, X.ticks),
-  Ed = R(-X.pasosDeDireccion, X.pasosDeDireccion),
-  Dd = R(-z.coordenada, z.coordenada),
-  Od = Ls([L(0), L(1)]),
-  kd = Ls([Us([Td, Ed, Ed]), Us([Td, Ed, Ed, Dd, Dd]), Us([Td, Ed, Ed, Dd, Dd, Od]), Us([Td, Ed, Ed, Dd, Dd, Od, P(tl).min(1).max(z.accionesPorIntencion)])]),
-  Ad = F({
-    t: L(`historiaTramo`),
-    pelea: gd,
-    i: R(0, X.tramos - 1),
-    e: P(kd).min(1).max(X.entradasPorTramo)
-  }),
   jd = 99999,
-  Md = F({
-    t: L(`historiaEntrega`),
-    pelea: gd,
-    tramos: R(0, X.tramos),
-    ticks: R(1, X.ticks),
-    dice: F({
-      ganador: U.nullable(),
-      motivo: I([`ko`, `tiempo`])
-    }),
-    vista: R(0, jd).optional()
-  }),
-  Nd = F({
-    t: L(`historiaAbandono`),
-    pelea: gd
-  }),
-  Pd = F({
-    t: L(`historiaRetomar`),
-    pelea: gd,
-    firma: _d
-  }),
   Fd = I(`version.malformado.flood.orden.salaInexistente.salaLlena.asientoOcupado.equipoInvalido.noAnfitrion.echado.faltanListos.limiteSalas.limiteConexiones.inactivo.servidorLleno.reanudacion.reemplazado.token.sinCuenta.sesionVencida.cuentasNoDisponibles.sinApodo.apodoTomado.apodoInvalido.cambioDeApodo.noEncontrado.limiteAmigos.limiteSolicitudes.demasiadasSolicitudes.loBloqueaste.amigoNoDisponible.limiteInvitaciones`.split(`.`)),
   Id = F({
     t: L(`error`),
@@ -6171,23 +5825,12 @@ var gd = j().regex(/^[A-Za-z0-9_-]{22}$/),
     snapshotHz: R(1, 240),
     reanudacion: rl.optional()
   }),
-  Rd = zs(`t`, [il, al, ol, cl, ll, ul, dl, fl, pl, sl, gl, _l, vl, yl, ml, hl, Pc, Fc, Rc, zc, Bc, Vc, Hc, Uc, Wc, Lc, Tl, El, Dl, Ol, jl, Ml, Ql, $l, eu, tu, nu, ru, ou, Qu, $u, ed, td, nd, Ad, Md, Nd, Pd, Ll, Bl, Vl, Hl, Ul, Rl, zl, Wl]),
   zd = zs(`t`, [Id, Ld, vu, yu, xu, Tu, Bu, Vu, Gu, F({
     t: L(`pong`),
     n: R(0, 1e6),
     tick: R(0, z.tick)
   }), Hu, Gc, Yc, Xc, Zc, Qc, $c, Pl, fu, od, ld, Kl, xd, wd]);
 
-function Bd(e) {
-  let t;
-  try {
-    t = JSON.parse(e)
-  } catch {
-    return null
-  }
-  let n = zd.safeParse(t);
-  return n.success ? n.data : null
-}
 var Vd = {
     melee: {
       distancia: 60,
@@ -6551,13 +6194,6 @@ function sf(e, t, n) {
   return i
 }
 
-function cf(e) {
-  return typeof e == `string` && tf.includes(e)
-}
-
-function lf(e, t = af) {
-  return cf(e) ? e : t
-}
 
 function uf(e, t) {
   if (t === `kitea` || e.cargaCaminando) return $d(e);
@@ -6614,13 +6250,7 @@ function gf(e, t) {
     pf?.setItem(e, t)
   } catch {}
 }
-var _f = `normal`,
-  vf = () => lf(hf(mf.nivel), _f);
 
-function yf() {
-  let [e] = hf(mf.sala).split(`:`);
-  return e === `2v2` ? `2v2` : `1v1`
-}
 
 function bf() {
   let e = hf(mf.proveedor);
@@ -7137,24 +6767,8 @@ function ip(e = window) {
   e.addEventListener(`keydown`, rp), e.document.addEventListener(`visibilitychange`, () => Z.fijarOculta(e.document.hidden)), Z.escuchar(Uf), Gf()
 }
 var ap = `camper.hiker.brock.swimmer.picnicker.misty.sailor.rocker.ltsurge.beauty.lass.erika.juggler.tamer.koga.psychic.channeler.sabrina.supernerd.burglar.blaine.rocketgrunt.teamrocket.lorelei.bruno.agatha.lance.jessie.james.karateka.bugcatcher.fisherman.engineer.birdkeeper.scientist.gentleman.pokemaniac.biker.youngster.oak`.split(`.`),
-  op = {
-    // Blue's title fight is in the new stadium (futbol). Keep estadio too so anything
-    // that still looks up the old arena id finds him.
-    estadio: [`azul`],
-    futbol: [`azul`],
-    roca: [`camper`, `hiker`, `brock`],
-    agua: [`swimmer`, `picnicker`, `misty`],
-    electrica: [`sailor`, `rocker`, `ltsurge`],
-    planta: [`beauty`, `lass`, `erika`],
-    veneno: [`juggler`, `tamer`, `koga`],
-    psiquica: [`psychic`, `channeler`, `sabrina`],
-    fuego: [`supernerd`, `burglar`, `blaine`],
-    tierra: [`rocketgrunt`, `teamrocket`, `giovanni`],
-    hielo: [`lorelei`],
-    dojo: [`bruno`],
-    cementerio: [`agatha`],
-    nido: [`lance`]
-  };
+  // Trainers in the stands of each arena (in its file, js/arenas/<id>.js)
+  op = Object.fromEntries(ARENAS_DEL_JUEGO.filter(e => e.tribuna).map(e => [e.id, e.tribuna]));
 export {
-  yc as $, Jd as A, Su as B, ff as C, Vd as D, uf as E, jd as F, Mc as G, tl as H, pd as I, jc as J, G as K, fd as L, ef as M, Rd as N, Yd as O, Bd as P, Sc as Q, hd as R, df as S, of as T, ul as U, J as V, _l as W, Cc as X, wc as Y, z as Z, hf as _, ip as a, S as at, af as b, $f as c, mf as d, bc as et, pf as f, bf as g, vf as h, tp as i, j as it, Zd as j, Qd as k, Jf as l, yf as m, esperarMusicaDePelea as mt, op as n, Fs as nt, Kf as o, gf as p, Ic as q, Z as r, Gs as rt, Zf as s, ap as t, Ts as tt, Yf as u, nf as v, sf as w, rf as x, tf as y, ku as z
+  yc as $, Jd as A, Su as B, ff as C, Vd as D, uf as E, jd as F, Mc as G, pd as I, ef as M, Yd as O, Sc as Q, hd as R, df as S, of as T, J as V, wc as Y, hf as _, ip as a, S as at, af as b, $f as c, mf as d, bc as et, pf as f, bf as g, tp as i, j as it, Zd as j, Qd as k, Jf as l, esperarMusicaDePelea as mt, op as n, Fs as nt, Kf as o, gf as p, Ic as q, Z as r, Gs as rt, Zf as s, ap as t, Ts as tt, Yf as u, nf as v, sf as w, rf as x, tf as y
 };

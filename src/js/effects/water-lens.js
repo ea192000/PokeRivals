@@ -17,7 +17,7 @@ export function mojarPantalla(ctx, punto, cantidad = 6) {
 }
 
 // Short-lived puddle on the floor at a world point (Splash / Triple Dive landings).
-export function charcoBreve(ctx, pos, radio = 36) {
+function charcoBreve(ctx, pos, radio = 36) {
   if (!ctx.fx?.floor || !pos) return;
   let charco = new Charco,
     t = 0,

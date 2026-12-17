@@ -6,13 +6,6 @@ function n(e) {
   return t.length > 2 ? `${t[0]}/${t[1]}` : e
 }
 var r, i = () => r ??= {
-  "arena/high-stands.png": `865a2e39`,
-  "arena/high-stands-empty.png": `5eb39d5e`,
-  "arena/low-stands.png": `1112f50f`,
-  "arena/low-stands-empty.png": `d6b19dd4`,
-  "arena/lights.png": `2c16598c`,
-  "arena/wall.png": `2cb55d9a`,
-  "arena/foreground.png": `c1d75572`,
   "css/startup.css": `84c311d4`,
   "js/startup.js": `b6466894`,
   "catalog.json": `4db82465`,

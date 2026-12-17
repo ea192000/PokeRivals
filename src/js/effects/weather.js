@@ -42,9 +42,9 @@ var VEL_MAX = velMov(VEL_STAT_MAX);
 var VEL_MIN = velMov(VEL_STAT_MIN);
 // Drip: every damage or heal over time (sandstorm, weather passives) is 1 per
 // GOTEO_POR of max HP (minimum 1) every GOTEO_CADA seconds. Changed here for everyone.
-export var GOTEO_CADA = 2;
-export var GOTEO_POR = 100;
-export function goteo(maxHp) {
+var GOTEO_CADA = 2;
+var GOTEO_POR = 100;
+function goteo(maxHp) {
   return Math.max(1, Math.floor((maxHp || 0) / GOTEO_POR));
 }
 var CURAS = { synthesis: 1, "morning-sun": 1, moonlight: 1 };
@@ -67,13 +67,13 @@ function idDe(ctx, cat) {
 }
 
 // Weather id. For terrain/room: actualTerreno / actualSala.
-export function actual(ctx) {
+function actual(ctx) {
   return idDe(ctx || ultimoCtx, "clima");
 }
-export function actualTerreno(ctx) {
+function actualTerreno(ctx) {
   return idDe(ctx || ultimoCtx, "terreno");
 }
-export function actualSala(ctx) {
+function actualSala(ctx) {
   return idDe(ctx || ultimoCtx, "sala");
 }
 
@@ -88,7 +88,7 @@ export function marcas(ctx) {
 }
 
 // Is this id active? Cloud Nine cancels weather and terrain (not rooms).
-export function hay(id, ctx) {
+function hay(id, ctx) {
   ctx = ctx || ultimoCtx;
   if (!id || !ctx) return false;
   var cat = categoriaDe(id);
@@ -105,7 +105,6 @@ export function efectivo(ctx) {
 }
 
 // Weather passives also apply in that weather's arena (only them: not the rest of the weather)
-var ARENA_CLIMA = { agua: "lluvia", planta: "sol", tierra: "arena", hielo: "nieve", bosque: "sol", remolinos: "lluvia", movedizas: "arena" };
 var ultimoCtx = null;
 
 function idMapa(ctx, actor) {
@@ -113,29 +112,34 @@ function idMapa(ctx, actor) {
   return m && m.id ? m.id : null;
 }
 
+// The fight data of an arena id (js/arenas/<id>.js), or null
+function datosDeArena(id) {
+  return (typeof window !== "undefined" && window.__PR_ARENAS && window.__PR_ARENAS.mapa(id)) || null;
+}
+
 // The weather a passive sees (only weather / arena→weather). Terrains do not count here.
-export function dePasiva(ctx, actor) {
+function dePasiva(ctx, actor) {
   ctx = ctx || ultimoCtx;
   if (!ctx || ctx.__aclimatado) return null;
   var c = idDe(ctx, "clima");
   if (c) return c;
-  return ARENA_CLIMA[idMapa(ctx, actor)] || null;
+  // the arena's own weather ("clima" in its fight data: rain in Agua, sun in Planta…)
+  var d = datosDeArena(idMapa(ctx, actor));
+  return (d && d.clima) || null;
 }
 
-// The nest and every arena that behaves like it (void with holes: Derrumbe): no Gravity there (the AI would kill itself).
+// The arenas with "abismo" (void with holes: the nest and Derrumbe): no Gravity there (the AI would kill itself).
 function esNidoDeAbismo(id) {
-  if (id === "nido") return true;
-  var nuevas = typeof window !== "undefined" && window.__PR_ARENAS_NUEVAS;
-  return !!(nuevas && nuevas.mapas && nuevas.mapas[id] && nuevas.mapas[id].abismo === true);
+  var d = datosDeArena(id);
+  return !!(d && d.abismo === true);
 }
 
-export function mapaDe(ctx, actor) {
+function mapaDe(ctx, actor) {
   return idMapa(ctx || ultimoCtx, actor);
 }
 
 // Misty Terrain (terrain) does not change the map: this flag is read by visibility, aiming,
 // the AI and the haze (curvas-*, seguimiento-*, ensayo-*), as well as the graveyard's mapa.niebla.
-// The name __PR_NIEBLA_CLIMA is kept for compatibility with old reads.
 function marcarNiebla(si) {
   if (typeof window !== "undefined") window.__PR_NIEBLA_CLIMA = !!si;
 }
@@ -156,7 +160,7 @@ export function rayoAlInstante(ctx) {
   return hay("lluvia", ctx);
 }
 
-export function poner(ctx, id, autor) {
+function poner(ctx, id, autor) {
   if (!ctx || !id) return;
   var cat = categoriaDe(id);
   var marca = { id: id, queda: DURA_DE[id] || DURA, arena: 0 };
@@ -370,23 +374,23 @@ var SIN_ESQUIVA = { metapod: 1, kakuna: 1, magikarp: 1 };
 function especieBase(a) {
   return String((a && (a.__transformado || a.key)) || "").replace(/-(gmax|mega(-[xy])?)$/, "");
 }
-export function sinSalto(a) {
+function sinSalto(a) {
   return !!a && bajoTierra(a);
 }
-export function sinEsquiva(a) {
+function sinEsquiva(a) {
   return !!a && !!SIN_ESQUIVA[especieBase(a)];
 }
 // Ghosts: the Gastly family (its Mega and Gigantamax too, also Dynamaxed) goes through walls, fences, planters and the
 // other solid props of every arena. Not the arena's border, holes or the void, nor what lies on the floor
 // (regions.js no, option atraviesa). If it stops inside one, it drifts out on its own (curves.js salirDelMuro)
 var ATRAVIESA_MUROS = { gastly: 1, haunter: 1, gengar: 1 };
-export function atraviesaMuros(a) {
+function atraviesaMuros(a) {
   return !!a && !!ATRAVIESA_MUROS[especieBase(a)];
 }
 // Void arenas (Nest, Collapse): walking against the edge of a platform they reach the next one in that direction
 // (curves.js empujarBorde). The Diglett family digs under it; Kadabra and Alakazam teleport
 var CRUZA_BORDES = { kadabra: "teletransporte", alakazam: "teletransporte" };
-export function cruzaBordes(a) {
+function cruzaBordes(a) {
   if (!a) return null;
   return bajoTierra(a) ? "excavar" : CRUZA_BORDES[especieBase(a)] || null;
 }
@@ -400,7 +404,7 @@ function sonarCruce(nombre) {
   var motor = S && S.motor && S.motor();
   if (motor && motor.tocar) motor.tocar(nombre, 0);
 }
-export function cruzar(actor, destino, modo) {
+function cruzar(actor, destino, modo) {
   var ctx = ultimoCtx, A = ATAQUES_CRUCE[modo];
   if (!ctx || !A || !A.cast || !actor) return false;
   if (modo === "teletransporte") {
@@ -432,7 +436,7 @@ export function cruzar(actor, destino, modo) {
 function sinViento(a) {
   return !!a && (bajoTierra(a) || !!CAPULLOS[especieBase(a)] || !!a.__dinamax);
 }
-export function empujeArena(a) {
+function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
   if (inmuneATormenta(a) || sinViento(a)) return null;
   var m = marcaDe(ultimoCtx, "clima");
@@ -502,7 +506,7 @@ function estadoParaGolpe(a) {
 // (spd' = maxSpd + minSpd − spd). This way the fastest becomes the slowest and vice versa.
 // Since the stats rework the getter speed no longer uses this: server/logic/stats-calc.js inverts the
 // movement computed from the current Speed stat (max × min / v). Kept only as a fallback.
-export function factorVelocidad(actor) {
+function factorVelocidad(actor) {
   if (!hay("raro") || !actor || !actor.stats) return 1;
   var v = velMov(actor.stats.velocidad);
   if (!(v > 0)) return 1;
@@ -513,7 +517,7 @@ export function factorVelocidad(actor) {
 }
 
 // Gravity blocks the dodge and the jump for everyone, except Light Metal (it always can).
-export function bloqueaEsquivaYSalto(actor) {
+function bloqueaEsquivaYSalto(actor) {
   if (actor && pasivaDe(actor) === "light-metal") return false;
   return hay("gravedad");
 }
@@ -521,13 +525,13 @@ export function bloqueaEsquivaYSalto(actor) {
 // Gravity also blocks the moves that leave the ground, like the jump (Light Metal keeps them too). The official list
 // has Flying Press, Magnet Rise, Sky Drop and Telekinesis as well: they are not in the game
 var NO_CON_GRAVEDAD = { fly: 1, bounce: 1, "high-jump-kick": 1, "jump-kick": 1, splash: 1 };
-export function bloqueaMovimiento(actor, move) {
+function bloqueaMovimiento(actor, move) {
   return !!move && !!NO_CON_GRAVEDAD[move.id] && bloqueaEsquivaYSalto(actor);
 }
 
 // Banner when the player tries to dodge or jump under Gravity (once every 1.5 s per actor, like No Guard).
 var COLOR_GRAVEDAD = 16275600;
-export function avisoGravedad(ctx, actor) {
+function avisoGravedad(ctx, actor) {
   if (!ctx || !actor || !bloqueaEsquivaYSalto(actor)) return;
   var ahora = performance.now();
   if (ahora - (actor.__avisoGravedad || 0) < 1500) return;
@@ -535,7 +539,7 @@ export function avisoGravedad(ctx, actor) {
   cartelPendiente(ctx, actor, window.PR_IDIOMA.t(`battle.cartelGravedad`) || ``, COLOR_GRAVEDAD);
 }
 
-export function ignoraObjetos() {
+function ignoraObjetos() {
   return hay("magica");
 }
 
@@ -1945,16 +1949,6 @@ function velDe(mon) {
   return mon && mon.stats && mon.stats.velocidad > 0 ? mon.stats.velocidad : 0;
 }
 
-function promedioVel(mons) {
-  if (!mons || !mons.length) return 0;
-  var s = 0, n = 0, i;
-  for (i = 0; i < mons.length; i++) {
-    if (!mons[i] || !mons[i].stats) continue;
-    s += velDe(mons[i]);
-    n++;
-  }
-  return n ? s / n : 0;
-}
 
 function rivalVuela(rival) {
   if (!rival) return false;
@@ -1994,9 +1988,6 @@ function campoParaSala(cual, ctx, self, rival, lado) {
   return { nosotros: lado || vivos([self]), ellos: rival };
 }
 
-function tieneEquipable(mon) {
-  return !!(mon && mon.objetos && (mon.objetos.equipable || (mon.objetos.baya && !mon.objetos.bayaGastada)));
-}
 
 // Effects that Magic Room can still cancel (real advantage). Does not count:
 // - berries / band / sash already used up
@@ -2308,10 +2299,6 @@ var CARTEL = {
   gravedad: 16275600
 };
 
-// On a map that already has fog (the graveyard), Misty Surge's would be redundant
-function nieblaDelMapa(ctx, cual) {
-  return cual === "niebla" && !!(ctx && ctx.mapa && ctx.mapa.niebla);
-}
 
 function cartel(ctx, actor, texto, color) {
   try {
@@ -2325,7 +2312,7 @@ function cartel(ctx, actor, texto, color) {
 // attack, 60 s. They are called by pasivas-combate.js (window.__PR_CLIMA). The one that comes out first enters
 // while the fight is being set up, when nothing can be drawn yet: it stays pending and is set
 // on the first tick of the battle.
-export function porPasiva(ctx, actor, cual) {
+function porPasiva(ctx, actor, cual) {
   // In the graveyard too: the fog protects; the drawing and the view are the same as the arena's
   if (!ctx || !CARTEL[cual] || !actor) return false;
   ctx.climaPendiente = { cual: cual, actor: actor };
@@ -2342,7 +2329,7 @@ function prenderPendiente(ctx) {
 
 // Passive banners (Imposter, Trace…): like the weather, shown on the first tick, in
 // case the Pokémon entered while the fight was being set up
-export function cartelPendiente(ctx, actor, texto, color) {
+function cartelPendiente(ctx, actor, texto, color) {
   if (!ctx || !actor || !texto) return;
   (ctx.cartelesPendientes || (ctx.cartelesPendientes = [])).push({ actor: actor, texto: texto, color: color });
 }

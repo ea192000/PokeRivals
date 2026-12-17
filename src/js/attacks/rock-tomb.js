@@ -112,9 +112,6 @@ function z(e, t, n, r) {
   return i(L.contacto, r) > 0 && l(e, n) <= t
 }
 
-function B(e, t, n, r, i) {
-  return r !== `suelo` || !(i >= L.cae) || i > L.cae + L.escombros ? !1 : l(e, n) <= t
-}
 
 function V(e, t) {
   if (t < L.avisoDesde || t > e.cae) return 0;

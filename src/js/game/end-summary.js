@@ -5,19 +5,15 @@ import {
   i as n
 } from "/js/game/language.js";
 import {
-  Bi as r,
-  uo as i
+  Bi as r
 } from "/js/rules/regions.js";
 import {
   c as a,
-  h as o,
   l as s,
   t as c,
-  u as l,
-  v as u
+  u as l
 } from "/js/game/catalog.js";
 import {
-  n as d,
   r as f,
   t as p
 } from "/js/game/names.js";
@@ -28,56 +24,74 @@ import {
   Bt as h,
   Wt as ee,
   Y as g,
-  _t as te,
   et as _,
   h as ne,
   it as re,
   ot as v,
   p as ie,
-  t as ae,
   v as oe,
   y as se
 } from "/js/game/hud-stages.js";
-import {
-  n as ce
-} from "/js/game/team.js";
-import {
-  t as y
-} from "/js/game/arena-route.js";
+import { CAPAS, FONDO, LucesVivas, cieloCss, urlCapa } from "/js/game/stadium-art.js";
 import {
   DEFAULT_FLOOR
 } from "/js/game/arena-art.js";
+// The stadium of the screens' background, top to bottom (stadium-art.js draws it; shown at twice its size): each
+// layer with its top; the railing stands on the strip of plates
 var b = [
-    [`lights`, `lights.png`, 828, 64],
-    [`high-stands`, `high-stands.png`, 863, 52],
-    [`low-stands`, `low-stands.png`, 861, 53],
-    [`wall`, `wall.png`, 856, 14]
-  ],
-  // No audience (route / training / events / legendaries): same layers, empty stands
-  gradasVacias = {
-    "high-stands": `high-stands-empty.png`,
-    "low-stands": `low-stands-empty.png`
-  },
-  le = b.reduce((e, [, , , t]) => e + t * 2, 0);
+    [`lights`, `luces`],
+    [`high-stands`, `gradasAltas`],
+    [`low-stands`, `gradasBajas`],
+    [`strip`, `franja`],
+    [`wall`, `muro`]
+  ].reduce((capas, [capa, nombre]) => {
+    let antes = capas[capas.length - 1],
+      arriba = antes ? antes[4] + antes[3] : 0;
+    return capas.push([capa, nombre, CAPAS[nombre].ancho, CAPAS[nombre].alto, arriba]), capas
+  }, []),
+  le = (b[b.length - 1][4] + b[b.length - 1][3]) * 2,
+  // The railing at the back stands halfway across the strip, as in battle
+  barandaFondo = (b.find(c => c[1] === `franja`)[4] + Math.floor(FONDO.franja / 2) - FONDO.baranda) * 2;
+
+// The lights of a background, alive while the background is on screen; its big screen stays off (only battles
+// show the advert). e.quieto: lamps off and nothing moves
+function animarLuces(lienzo, quieto) {
+  let vivas = new LucesVivas({ pantalla: !1, apagadas: quieto }),
+    g = lienzo.getContext(`2d`);
+  // Still (training's arena preview): the lamps off, drawn once
+  if (quieto) return g.drawImage(vivas.canvas, 0, 0);
+  let minuto = new Date().getMinutes(),
+    paso = () => {
+      if (!lienzo.isConnected && lienzo.dataset.visto) return;
+      // The sky follows the time of day
+      new Date().getMinutes() !== minuto && lienzo.parentElement && (minuto = new Date().getMinutes(), lienzo.parentElement.style.background = cieloCss(CAPAS.luces.alto * 2));
+      lienzo.isConnected && (lienzo.dataset.visto = `1`), vivas.pintar(performance.now() / 1e3) && (g.clearRect(0, 0, lienzo.width, lienzo.height), g.drawImage(vivas.canvas, 0, 0)), requestAnimationFrame(paso)
+    };
+  requestAnimationFrame(paso)
+}
 
 function ue(e) {
   return e === `lectura` ? [`tono`, `oscuro`, `rayas`] : e === `apagado` ? [`oscuro suave`] : []
 }
 
+// Each layer centred, but the lights: their px 480 (the middle of the big screen) in the middle
 function de(e = {}) {
-  let t = 0,
-    // The loading background / screens follows __PR_FONDO (publico)
-    conPublico = window.__PR_FONDO?.conPublico?.() !== !1,
-    n = b.map(([capa, archivo, ancho, alto]) => {
-      let archivoFinal = conPublico ? archivo : gradasVacias[capa] || archivo,
-        i = v(`img`, {
+  // The loading background / screens follows __PR_FONDO (how full the stands are, the arena's seats)
+  let publico = window.__PR_FONDO?.porcentaje?.() ?? 1,
+    n = b.map(([capa, nombre, ancho, alto, arriba]) => {
+      let i = capa === `lights` ? v(`canvas`, {
         class: `capa`,
-        src: m(y + archivoFinal),
+        width: ancho,
+        height: alto,
+        "data-capa": capa
+      }) : v(`img`, {
+        class: `capa`,
+        src: urlCapa(nombre, publico, 1, window.__PR_FONDO?.butacas?.()),
         alt: ``,
         draggable: `false`,
         "data-capa": capa
       });
-      return i.style.top = `${t}px`, i.style.width = `${ancho*2}px`, i.style.height = `${alto*2}px`, i.style.marginLeft = `${-ancho}px`, t += alto * 2, i
+      return capa === `lights` && animarLuces(i, !!e.quieto), i.style.top = `${arriba*2}px`, i.style.width = `${ancho*2}px`, i.style.height = `${alto*2}px`, i.style.marginLeft = `${capa === `lights` ? -960 : -ancho}px`, i
     }),
     r = v(`div`, {
       class: `piso`
@@ -86,19 +100,26 @@ function de(e = {}) {
   let i = v(`div`, {
     class: `primer-plano`
   });
-  i.style.backgroundImage = `url("${m(`${y}foreground.png`)}")`;
+  i.style.backgroundImage = `url("${urlCapa(`primerPlano`)}")`;
+  // The railing at the back, on the strip of plates (the same as the one in front)
+  let atras = v(`div`, {
+    class: `baranda-fondo`
+  });
+  atras.style.top = `${barandaFondo}px`, atras.style.backgroundImage = i.style.backgroundImage;
   let a = v(`div`, {
     class: `velo-gradas`
   });
   a.style.height = `${le}px`;
-  let o = e.modo ?? `natural`;
-  return v(`div`, {
-    class: `estadio`,
-    "data-modo": o
-  }, ...n, a, r, i, ...ue(o).map(e => v(`div`, {
-    class: `encima-estadio ${e}`,
-    "aria-hidden": `true`
-  })))
+  let o = e.modo ?? `natural`,
+    estadio = v(`div`, {
+      class: `estadio`,
+      "data-modo": o
+    }, ...n, atras, a, r, i, ...ue(o).map(e => v(`div`, {
+      class: `encima-estadio ${e}`,
+      "aria-hidden": `true`
+    })));
+  // The sky by the real time of day, over the lights (twice their size here)
+  return estadio.style.background = cieloCss(CAPAS.luces.alto * 2), estadio
 }
 
 function fe(e = ``) {
@@ -193,19 +214,6 @@ function we(e, ...t) {
   }, ...t.filter(e => e !== null))))
 }
 var Te = [14, 21, 26, 31, 37, 42, 47, 50, 54, 56, 58, 60, 63],
-  w = [{
-    especie: `pidgeot`,
-    nivel: 63,
-    movimientos: [`fly`, `air-slash`, `hyper-beam`, `u-turn`]
-  }, {
-    especie: `alakazam`,
-    nivel: 63,
-    movimientos: [`psychic`, `shadow-ball`, `focus-blast`, `energy-ball`]
-  }, {
-    especie: `rhydon`,
-    nivel: 63,
-    movimientos: [`earthquake`, `rock-slide`, `supercell-slam`, `flamethrower`]
-  }],
   T = window.__PR_ENTRENADORES,
   E = [`historia`, `vuelta`, `tope5`, `sinObjetos`, `sinEvolucionar`, `monotipo`, `rosterDe3`, `sinRecuperacion`, `ultima`, `torneoDobles`, `torneoIndividual`],
   Ee = E.length - 1,
@@ -262,598 +270,7 @@ function je(e, t) {
   let n = k(e);
   return n === `torneoDobles` && t.length < 2 ? `torneoDobles` : n === `sinObjetos` && t.some(e => e.conObjeto) ? `sinObjetos` : n === `sinEvolucionar` && !t.every(e => e.evoluciona) ? `sinEvolucionar` : n === `monotipo` && !(t[0]?.tipos ?? []).some(e => t.every(t => t.tipos.includes(e))) ? `monotipo` : null
 }
-var Ne = `rod.abe.falkner.bugcatcher.twins.bugsy.carrie.victoria.whitney.sage.medium.morty.yoshi.lao.chuck.huey.gentleman.jasmine.skier.boarder.pryce.acetrainer.acetrainerf.clair.will.koga2.bruno2.karen.lance2`.split(`.`),
-  Pe = `rojo`,
-  Fe = [...Te, 66],
-  Ie = [
-    [`rod`, `abe`, `falkner`],
-    [`bugcatcher`, `twins`, `bugsy`],
-    [`carrie`, `victoria`, `whitney`],
-    [`sage`, `medium`, `morty`],
-    [`yoshi`, `lao`, `chuck`],
-    [`huey`, `gentleman`, `jasmine`],
-    [`skier`, `boarder`, `pryce`],
-    [`acetrainer`, `acetrainerf`, `clair`],
-    [`will`],
-    [`koga2`],
-    [`bruno2`],
-    [`karen`],
-    [`lance2`],
-    [Pe]
-  ],
-  Re = {
-    rod: {
-      mapa: `nido-suave`,
-      etapa: 1,
-      habilidad: 1.1,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `pidgey`,
-        nivel: 9,
-        movimientos: [`swift`, `wing-attack`]
-      }, {
-        especie: `hoothoot`,
-        nivel: 10,
-        movimientos: [`swift`, `wing-attack`, `growl`]
-      }, {
-        especie: `spearow`,
-        nivel: 11,
-        movimientos: [`swift`, `wing-attack`, `growl`]
-      }]
-    },
-    abe: {
-      mapa: `nido-suave`,
-      etapa: 1,
-      habilidad: 1.2,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `spearow`,
-        nivel: 10,
-        movimientos: [`swift`, `wing-attack`, `growl`]
-      }, {
-        especie: `pidgey`,
-        nivel: 11,
-        movimientos: [`swift`, `wing-attack`, `sand-attack`]
-      }, {
-        especie: `hoothoot`,
-        nivel: 12,
-        movimientos: [`swift`, `wing-attack`, `growl`]
-      }]
-    },
-    falkner: {
-      mapa: `nido-suave`,
-      etapa: 1,
-      habilidad: 1.3,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `pidgey`,
-        nivel: 12,
-        movimientos: [`swift`, `wing-attack`, `sand-attack`]
-      }, {
-        especie: `hoothoot`,
-        nivel: 13,
-        movimientos: [`swift`, `wing-attack`, `growl`]
-      }, {
-        especie: `pidgeotto`,
-        nivel: 14,
-        movimientos: [`swift`, `wing-attack`, `sand-attack`]
-      }]
-    },
-    bugcatcher: {
-      mapa: `bosque`,
-      etapa: 2,
-      habilidad: 1.45,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `caterpie`,
-        nivel: 16,
-        movimientos: [`bug-bite`, `electroweb`, `tackle`, `string-shot`]
-      }, {
-        especie: `weedle`,
-        nivel: 17,
-        movimientos: [`bug-bite`, `electroweb`, `poison-sting`, `string-shot`]
-      }, {
-        especie: `ledyba`,
-        nivel: 18,
-        movimientos: [`aerial-ace`, `hidden-power`, `bug-bite`, `protect`]
-      }]
-    },
-    twins: {
-      mapa: `bosque`,
-      etapa: 2,
-      habilidad: 1.6,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `spinarak`,
-        nivel: 17,
-        movimientos: [`bug-bite`, `hidden-power`, `night-shade`, `protect`]
-      }, {
-        especie: `ledyba`,
-        nivel: 18,
-        movimientos: [`aerial-ace`, `hidden-power`, `bug-bite`, `protect`]
-      }, {
-        especie: `paras`,
-        nivel: 19,
-        movimientos: [`bug-bite`, `aerial-ace`, `metal-claw`, `protect`]
-      }]
-    },
-    bugsy: {
-      mapa: `bosque`,
-      etapa: 2,
-      habilidad: 1.75,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `metapod`,
-        nivel: 19,
-        movimientos: [`bug-bite`, `electroweb`, `tackle`, `string-shot`]
-      }, {
-        especie: `kakuna`,
-        nivel: 20,
-        movimientos: [`bug-bite`, `electroweb`, `poison-sting`, `string-shot`]
-      }, {
-        especie: `scyther`,
-        nivel: 21,
-        movimientos: [`x-scissor`, `air-slash`, `brick-break`, `protect`]
-      }]
-    },
-    carrie: {
-      mapa: `jardin`,
-      etapa: 3,
-      habilidad: 1.9,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `snubbull`,
-        nivel: 21,
-        movimientos: [`dazzling-gleam`, `shadow-ball`, `dig`, `protect`]
-      }, {
-        especie: `sentret`,
-        nivel: 22,
-        movimientos: [`slam`, `shadow-ball`, `dig`, `protect`]
-      }, {
-        especie: `jigglypuff`,
-        nivel: 23,
-        movimientos: [`dazzling-gleam`, `shadow-ball`, `dig`, `teleport`]
-      }]
-    },
-    victoria: {
-      mapa: `jardin`,
-      etapa: 3,
-      habilidad: 2.1,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `sentret`,
-        nivel: 22,
-        movimientos: [`slam`, `shadow-ball`, `dig`, `protect`]
-      }, {
-        especie: `clefairy`,
-        nivel: 23,
-        movimientos: [`dazzling-gleam`, `shadow-ball`, `dig`, `teleport`]
-      }, {
-        especie: `teddiursa`,
-        nivel: 24,
-        movimientos: [`headbutt`, `dig`, `crunch`, `protect`]
-      }]
-    },
-    whitney: {
-      mapa: `jardin`,
-      etapa: 3,
-      habilidad: 2.3,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `clefairy`,
-        nivel: 24,
-        movimientos: [`dazzling-gleam`, `shadow-ball`, `dig`, `teleport`]
-      }, {
-        especie: `furret`,
-        nivel: 25,
-        movimientos: [`slam`, `shadow-ball`, `dig`, `protect`]
-      }, {
-        especie: `miltank`,
-        nivel: 26,
-        movimientos: [`present`, `shadow-ball`, `reversal`, `protect`]
-      }]
-    },
-    sage: {
-      mapa: `cementerio-lejos`,
-      etapa: 4,
-      habilidad: 2.5,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `gastly`,
-        nivel: 26,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }, {
-        especie: `natu`,
-        nivel: 27,
-        movimientos: [`drill-peck`, `shadow-ball`, `dazzling-gleam`, `teleport`]
-      }, {
-        especie: `haunter`,
-        nivel: 28,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }]
-    },
-    medium: {
-      mapa: `cementerio-lejos`,
-      etapa: 4,
-      habilidad: 2.7,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `gastly`,
-        nivel: 27,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }, {
-        especie: `misdreavus`,
-        nivel: 28,
-        movimientos: [`shadow-ball`, `dazzling-gleam`, `dark-pulse`, `protect`]
-      }, {
-        especie: `haunter`,
-        nivel: 29,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }]
-    },
-    morty: {
-      mapa: `cementerio-lejos`,
-      etapa: 4,
-      habilidad: 2.9,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `haunter`,
-        nivel: 29,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }, {
-        especie: `misdreavus`,
-        nivel: 30,
-        movimientos: [`shadow-ball`, `dazzling-gleam`, `dark-pulse`, `protect`]
-      }, {
-        especie: `gengar`,
-        nivel: 31,
-        movimientos: [`shadow-ball`, `poison-jab`, `dazzling-gleam`, `protect`]
-      }]
-    },
-    yoshi: {
-      mapa: `dojo`,
-      etapa: 5,
-      habilidad: 4.1,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `machop`,
-        nivel: 32,
-        movimientos: [`brick-break`, `dig`, `poison-jab`, `protect`]
-      }, {
-        especie: `mankey`,
-        nivel: 33,
-        movimientos: [`brick-break`, `dig`, `poison-jab`, `protect`]
-      }, {
-        especie: `hitmontop`,
-        nivel: 34,
-        movimientos: [`reversal`, `dig`, `rock-slide`, `protect`]
-      }]
-    },
-    lao: {
-      mapa: `dojo`,
-      etapa: 5,
-      habilidad: 4.15,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `primeape`,
-        nivel: 33,
-        movimientos: [`brick-break`, `dig`, `poison-jab`, `protect`]
-      }, {
-        especie: `machoke`,
-        nivel: 34,
-        movimientos: [`brick-break`, `dig`, `poison-jab`, `protect`]
-      }, {
-        especie: `hitmonlee`,
-        nivel: 35,
-        movimientos: [`aura-sphere`, `take-down`, `bounce`, `protect`]
-      }]
-    },
-    chuck: {
-      mapa: `dojo`,
-      etapa: 5,
-      habilidad: 4.2,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `primeape`,
-        nivel: 35,
-        movimientos: [`brick-break`, `thunderbolt`, `take-down`, `protect`]
-      }, {
-        especie: `machoke`,
-        nivel: 36,
-        movimientos: [`brick-break`, `flamethrower`, `take-down`, `protect`]
-      }, {
-        especie: `poliwrath`,
-        nivel: 37,
-        movimientos: [`surf`, `ice-beam`, `psychic`, `protect`]
-      }]
-    },
-    huey: {
-      mapa: `faro`,
-      etapa: 6,
-      habilidad: 4.25,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `tentacruel`,
-        nivel: 37,
-        movimientos: [`surf`, `ice-beam`, `sludge-bomb`, `protect`]
-      }, {
-        especie: `magnemite`,
-        nivel: 38,
-        movimientos: [`thunderbolt`, `take-down`, `flash-cannon`, `teleport`]
-      }, {
-        especie: `kingler`,
-        nivel: 39,
-        movimientos: [`surf`, `ice-beam`, `take-down`, `protect`]
-      }]
-    },
-    gentleman: {
-      mapa: `faro`,
-      etapa: 6,
-      habilidad: 4.4,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `growlithe`,
-        nivel: 38,
-        movimientos: [`heat-wave`, `play-rough`, `wild-charge`, `protect`]
-      }, {
-        especie: `skarmory`,
-        nivel: 39,
-        movimientos: [`fly`, `take-down`, `flash-cannon`, `protect`]
-      }, {
-        especie: `magneton`,
-        nivel: 40,
-        movimientos: [`thunderbolt`, `take-down`, `flash-cannon`, `teleport`]
-      }]
-    },
-    jasmine: {
-      mapa: `faro`,
-      etapa: 6,
-      habilidad: 4.55,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `magneton`,
-        nivel: 40,
-        movimientos: [`thunderbolt`, `take-down`, `flash-cannon`, `teleport`]
-      }, {
-        especie: `skarmory`,
-        nivel: 41,
-        movimientos: [`fly`, `take-down`, `flash-cannon`, `protect`]
-      }, {
-        especie: `steelix`,
-        nivel: 42,
-        movimientos: [`earth-power`, `take-down`, `dragon-pulse`, `protect`]
-      }]
-    },
-    skier: {
-      mapa: `hielo`,
-      etapa: 7,
-      habilidad: 4.7,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `swinub`,
-        nivel: 42,
-        movimientos: [`ice-beam`, `earth-power`, `take-down`, `protect`]
-      }, {
-        especie: `jynx`,
-        nivel: 43,
-        movimientos: [`ice-beam`, `psychic`, `energy-ball`, `teleport`]
-      }, {
-        especie: `dewgong`,
-        nivel: 44,
-        movimientos: [`ice-beam`, `surf`, `play-rough`, `protect`]
-      }]
-    },
-    boarder: {
-      mapa: `hielo`,
-      etapa: 7,
-      habilidad: 4.9,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `seel`,
-        nivel: 43,
-        movimientos: [`surf`, `ice-beam`, `take-down`, `protect`]
-      }, {
-        especie: `sneasel`,
-        nivel: 44,
-        movimientos: [`ice-beam`, `surf`, `take-down`, `protect`]
-      }, {
-        especie: `piloswine`,
-        nivel: 45,
-        movimientos: [`ice-beam`, `earth-power`, `take-down`, `protect`]
-      }]
-    },
-    pryce: {
-      mapa: `hielo`,
-      etapa: 7,
-      habilidad: 5.1,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `dewgong`,
-        nivel: 45,
-        movimientos: [`ice-beam`, `surf`, `play-rough`, `protect`]
-      }, {
-        especie: `delibird`,
-        nivel: 46,
-        movimientos: [`fly`, `ice-beam`, `take-down`, `protect`]
-      }, {
-        especie: `piloswine`,
-        nivel: 47,
-        movimientos: [`ice-beam`, `earth-power`, `take-down`, `protect`]
-      }]
-    },
-    acetrainer: {
-      mapa: `guarida`,
-      etapa: 8,
-      habilidad: 5.2,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `dratini`,
-        nivel: 46,
-        movimientos: [`dragon-pulse`, `flamethrower`, `ice-beam`, `protect`]
-      }, {
-        especie: `seadra`,
-        nivel: 47,
-        movimientos: [`surf`, `ice-beam`, `take-down`, `protect`]
-      }, {
-        especie: `dragonair`,
-        nivel: 48,
-        movimientos: [`dragon-pulse`, `flamethrower`, `ice-beam`, `protect`]
-      }]
-    },
-    acetrainerf: {
-      mapa: `guarida`,
-      etapa: 8,
-      habilidad: 5.3,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `seadra`,
-        nivel: 47,
-        movimientos: [`surf`, `ice-beam`, `take-down`, `protect`]
-      }, {
-        especie: `gyarados`,
-        nivel: 48,
-        movimientos: [`surf`, `flamethrower`, `ice-beam`, `protect`]
-      }, {
-        especie: `dragonair`,
-        nivel: 49,
-        movimientos: [`dragon-pulse`, `flamethrower`, `ice-beam`, `protect`]
-      }]
-    },
-    clair: {
-      mapa: `guarida`,
-      etapa: 8,
-      habilidad: 5.4,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `dragonair`,
-        nivel: 48,
-        movimientos: [`dragon-pulse`, `flamethrower`, `ice-beam`, `protect`]
-      }, {
-        especie: `gyarados`,
-        nivel: 49,
-        movimientos: [`surf`, `flamethrower`, `ice-beam`, `protect`]
-      }, {
-        especie: `kingdra`,
-        nivel: 50,
-        movimientos: [`outrage`, `double-edge`, `blizzard`, `protect`]
-      }]
-    },
-    will: {
-      mapa: `psiquica-dura`,
-      etapa: 9,
-      habilidad: 5.55,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `jynx`,
-        nivel: 52,
-        movimientos: [`blizzard`, `double-edge`, `focus-blast`, `teleport`]
-      }, {
-        especie: `exeggutor`,
-        nivel: 53,
-        movimientos: [`power-whip`, `double-edge`, `earthquake`, `teleport`]
-      }, {
-        especie: `xatu`,
-        nivel: 54,
-        movimientos: [`future-sight`, `double-edge`, `solar-beam`, `teleport`]
-      }]
-    },
-    koga2: {
-      mapa: `veneno-dura`,
-      etapa: 10,
-      habilidad: 5.7,
-      personalidad: `defensivo`,
-      equipo: [{
-        especie: `ariados`,
-        nivel: 54,
-        movimientos: [`megahorn`, `double-edge`, `solar-beam`, `protect`]
-      }, {
-        especie: `venomoth`,
-        nivel: 55,
-        movimientos: [`sludge-bomb`, `double-edge`, `solar-beam`, `teleport`]
-      }, {
-        especie: `crobat`,
-        nivel: 56,
-        movimientos: [`brave-bird`, `double-edge`, `heat-wave`, `protect`]
-      }]
-    },
-    bruno2: {
-      mapa: `dojo-duro`,
-      etapa: 11,
-      habilidad: 5.85,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `hitmontop`,
-        nivel: 56,
-        movimientos: [`high-jump-kick`, `double-edge`, `earthquake`, `protect`]
-      }, {
-        especie: `hitmonlee`,
-        nivel: 57,
-        movimientos: [`high-jump-kick`, `double-edge`, `earthquake`, `protect`]
-      }, {
-        especie: `machamp`,
-        nivel: 58,
-        movimientos: [`superpower`, `double-edge`, `fire-blast`, `protect`]
-      }]
-    },
-    karen: {
-      mapa: `emboscada`,
-      etapa: 12,
-      habilidad: 5.95,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `umbreon`,
-        nivel: 58,
-        movimientos: [`crunch`, `double-edge`, `zap-cannon`, `protect`]
-      }, {
-        especie: `gengar`,
-        nivel: 59,
-        movimientos: [`sludge-bomb`, `double-edge`, `focus-blast`, `protect`]
-      }, {
-        especie: `houndoom`,
-        nivel: 60,
-        movimientos: [`flare-blitz`, `double-edge`, `solar-beam`, `protect`]
-      }]
-    },
-    lance2: {
-      mapa: `guarida-dura`,
-      etapa: 13,
-      habilidad: 6,
-      personalidad: `agresivo`,
-      equipo: [{
-        especie: `gyarados`,
-        nivel: 61,
-        movimientos: [`hurricane`, `outrage`, `double-edge`, `protect`]
-      }, {
-        especie: `aerodactyl`,
-        nivel: 62,
-        movimientos: [`hurricane`, `double-edge`, `fire-blast`, `protect`]
-      }, {
-        especie: `dragonite`,
-        nivel: 63,
-        movimientos: [`outrage`, `superpower`, `double-edge`, `protect`]
-      }]
-    },
-    rojo: {
-      mapa: `estadio`,
-      etapa: 14,
-      habilidad: 6,
-      personalidad: `balanceado`,
-      equipo: [{
-        especie: `espeon`,
-        nivel: 64,
-        movimientos: [`future-sight`, `double-edge`, `zap-cannon`, `protect`]
-      }, {
-        especie: `snorlax`,
-        nivel: 65,
-        movimientos: [`double-edge`, `outrage`, `superpower`, `protect`]
-      }, {
-        especie: `pikachu`,
-        nivel: 66,
-        movimientos: [`thunder`, `double-edge`, `iron-tail`, `protect`]
-      }]
-    }
-  },
-  M = 13,
+var M = 13,
   N = 9,
   P = Object.keys(T),
   F = {
@@ -871,20 +288,11 @@ var Ne = `rod.abe.falkner.bugcatcher.twins.bugsy.carrie.victoria.whitney.sage.me
       return e[r]
     }),
     topeDeEtapa: Te,
-  },
-  ze = {
-    region: `johto`,
-    etapas: M,
-    etapaFinal: 14,
-    primeraEtapaDeLaElite: N,
-    ids: Ne,
-    entrenadores: Re,
-    entrenadoresDeEtapa: Ie,
-    topeDeEtapa: Fe
   };
 
+// The only region of the game
 function Be(e) {
-  return e === `johto` ? ze : F
+  return F
 }
 var Ve = e => e.etapaFinal ?? e.etapas;
 
@@ -939,8 +347,7 @@ function et(e, t, n = F) {
 }
 var z = {
   caramelos: {
-    medallaPorEtapa: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-    medallaPorEtapaJohto: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+    medallaPorEtapa: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
   },
   oro: {
     perdido: 5,
@@ -985,12 +392,8 @@ var z = {
   }
 };
 
-function tt(e, t = `kanto`) {
-  let {
-    medallaPorEtapa: n,
-    medallaPorEtapaJohto: r
-  } = z.caramelos;
-  return (t === `johto` ? r : n)[e - 1] ?? 0
+function tt(e) {
+  return z.caramelos.medallaPorEtapa[e - 1] ?? 0
 }
 var nt = [9, 10, 11, 12];
 
@@ -1004,7 +407,7 @@ function it(e) {
     oro: t
   } = z, n = e.ganado && !e.yaLeGano, r = e.ganado && e.lider && !e.yaTeniaMedalla, i = e.lider && !e.yaLlego && e.etapa <= 8, a = e.pagaHoy ? (e.ganado ? t.ganado : t.perdido) * (e.lider ? t.factorLider : 1) : 0;
   return {
-    caramelos: r ? tt(e.etapa, e.region) : 0,
+    caramelos: r ? tt(e.etapa) : 0,
     oro: a,
     boletos: (n ? rt(e) : 0) + (i ? z.boletos.llegarAlLider : 0) + (r ? z.boletos.medalla : 0),
     medalla: r,
@@ -1080,7 +483,6 @@ var lt = [`articuno`, `zapdos`, `moltres`, `mewtwo`, `mew`],
       paradoja: !0
     }
   },
-  ut = 6,
   dt = Array.from({
     length: 150
   }, (e, t) => t + 1);
@@ -1104,9 +506,7 @@ function pt(e) {
   return Object.keys(B).find(t => B[t].dex === e)
 }
 var V = window.PR_IDIOMA.dicc("gym"),
-  // Trainer names: section "trainers"
   H = e => window.PR_IDIOMA.t(`trainers.${e}`) ?? void 0,
-  // A mode's name and rule (section texts); a rule with values ({topeMenos}) takes them from the challenge data D
   ht = e => {
     let t = V().modos[k(e)];
     return {
@@ -1114,10 +514,6 @@ var V = window.PR_IDIOMA.dicc("gym"),
       regla: typeof t.regla == `function` ? t.regla(D) : t.regla ?? ``
     }
   },
-  gt = [
-    [161, 163, 165, 167, 179, 187, 191, 194],
-    [152, 155, 158, 170, 172, 173, 174, 175, 177, 190, 193, 198, 200, 203, 204, 206, 207, 209, 211, 213, 214, 215, 216, 218, 220, 222, 223, 225, 227, 228, 231, 234, 236, 238, 239, 240, 241, 246]
-  ],
   _t = {
     costoPorTirada: 1,
     tasaIntermedia: .1,
@@ -1136,7 +532,6 @@ var V = window.PR_IDIOMA.dicc("gym"),
     [86, 90, 120, 131, 106, 107, 122, 124, 137],
     [77, 125, 126, 142]
   ],
-  yt = e => e === `johto` ? gt : vt,
   bt = {
     caramelos: `caramelo`,
     oro: `moneda`,
@@ -1231,7 +626,7 @@ function At(e, t = `kanto`) {
     hueco: kt(i, a),
     arena: (o && He(n, o)?.mapa) ?? null,
     objetos: r ? Ot(e) : [],
-    safari: yt(t)[e]?.length ?? 0,
+    safari: vt[e]?.length ?? 0,
     intermedias: e === _t.medallasParaIntermedias,
     legendarios: r ? lt.filter(t => ft(t, Dt(e), s) && !ft(t, Dt(e - 1), s)) : [],
     despuesDeBlue: r && e === n.etapas
@@ -1418,50 +813,6 @@ function Yt(e = Jt) {
   }
 }
 
-function Xt(e, t, n) {
-  let r = n.ventana ?? 3e3,
-    i = n.ahora ?? (() => performance.now()),
-    a = Yt(r),
-    o, s = v(`span`, {
-      class: `pregunta-confirmar`,
-      role: `status`
-    }),
-    c = v(`span`, {
-      class: `original`
-    }, e, n.tecla ? te(n.tecla) : null),
-    l = _([c, v(`span`, {
-      class: `si`,
-      "aria-hidden": `true`
-    }, g().si)], () => p(), {
-      rol: `peligro`,
-      ...n,
-      tecla: void 0
-    }),
-    u = _(g().no, () => f(), {
-      rol: `fantasma`,
-      chico: !0,
-      clase: `no-confirmar`
-    }),
-    d = v(`span`, {
-      class: `confirmar ${n.lado??`arriba`}`
-    }, l, s, u),
-    f = () => {
-      let t = d.contains(document.activeElement);
-      clearTimeout(o), a.desarmar(), d.classList.remove(`armado`), l.classList.remove(`armado`), l.setAttribute(`aria-label`, e), s.textContent = ``, u.hidden = !0, t && l.focus({
-        preventScroll: !0
-      })
-    },
-    p = () => {
-      a.tocar(i()) === `confirmado` ? (f(), t()) : (d.classList.add(`armado`), l.classList.add(`armado`), l.setAttribute(`aria-label`, g().siAccion(e.toLowerCase())), s.textContent = [n.pregunta, n.consecuencia].filter(Boolean).join(` `), u.hidden = !1, clearTimeout(o), o = setTimeout(f, r))
-    };
-  return d.addEventListener(`keydown`, e => {
-    e.key === `Escape` && a.armado(i()) && (e.stopPropagation(), e.preventDefault(), f())
-  }), l.setAttribute(`aria-label`, e), u.hidden = !0, {
-    el: d,
-    boton: l,
-    desarmar: f
-  }
-}
 var K = (e, t) => v(`span`, {
   class: `chip-premio ${t}`,
   "data-forma": `/ /`
@@ -1514,12 +865,6 @@ function $t(e) {
   }, t[e], ` `, Y())
 }
 
-function en() {
-  return v(`a`, {
-    ...J(`chip-cab cafecito`),
-    "data-forma": `/ /`
-  }, q().enlace)
-}
 
 function tn(e) {
   return ne(e) ? an() : null
@@ -1587,246 +932,10 @@ function an() {
   }
 }
 
-function X(e, t) {
-  return e !== void 0 && t !== void 0 && t >= 0 && (e >> t & 1) == 1
-}
-var Z = e => Object.keys(e.pp);
-
-function on(e, t, n, r) {
-  if (!n || n.key !== e) return null;
-  let i = r.movimientos(Z(n));
-  return i.length === t.length && i.every((e, n) => e.id === t[n]?.id) ? null : i
-}
-
-function sn(e, t) {
-  let n = e.equipo.map(e => ({
-    key: e.key,
-    nivel: e.nivel ?? 50,
-    movimientos: Z(e),
-    hp: e.hp,
-    maxHp: e.maxHp,
-    pp: e.pp,
-    ppMax: e.pp,
-    cooldowns: e.cooldowns,
-    estados: ce,
-    ko: e.ko,
-    visto: !0,
-    bancoT: 0
-  }));
-  return {
-    id: e.jugadorId,
-    ladoId: e.ladoId,
-    equipo: n,
-    activo: e.activo,
-    cooldownCambio: 0,
-    anterior: t
-  }
-}
-
-function cn(e) {
-  let {
-    snap: t,
-    datos: n
-  } = e, r = t.propio, a = (r.activo === null ? void 0 : r.equipo[r.activo]) ?? r.equipo.find(e => !e.ko) ?? r.equipo[0];
-  if (!a) return null;
-  let s = r.actor,
-    c = (t, n) => Q(e.jugadores, t, n),
-    l = r.equipo.map((t, i) => ({
-      key: t.key,
-      nombre: n.nombre(t.key),
-      hp: i === r.activo && s ? s.hp : t.hp,
-      maxHp: t.maxHp,
-      ko: t.ko,
-      activo: i === r.activo,
-      elegido: i === e.elegido,
-      ...c(r.jugadorId, i)
-    })),
-    f = e.jugadores !== void 0 && $(e.jugadores),
-    p = un(f ? hn(t, e.jugadores ?? []).slice(0, 1) : t.rivales, n, e.jugadores),
-    m = f ? [] : t.rivales.flatMap(e => e.slots).map(e => e.visto ? {
-      ko: e.estado === `ko`,
-      activo: e.activo
-    } : {
-      ko: !1,
-      activo: !1
-    }),
-    h = n.movimientos(Z(a)).map(e => ({
-      id: e.id,
-      nombre: d(e.id),
-      tipo: e.tipo,
-      ...o(e, a.cooldowns[e.id] ?? 0, u() ? 1 : a.pp[e.id] ?? 1)
-    }));
-  return {
-    propio: {
-      key: a.key,
-      nombre: n.nombre(a.key),
-      nivel: a.nivel ?? 50,
-      tipos: n.tipos(a.key),
-      estados: s?.estados ?? [],
-      ...c(r.jugadorId, r.equipo.indexOf(a)),
-      hp: s ? s.hp : a.hp,
-      maxHp: a.maxHp,
-      etapas: ae({
-        stageOf: e => s?.etapas?.[e] ?? 0
-      })
-    },
-    equipo: l,
-    rival: p,
-    bancoRival: m,
-    movimientos: h,
-    seleccionado: Math.min(e.seleccionado, Math.max(0, h.length - 1)),
-    cambio: {
-      espera: r.esperaCambio,
-      enCombate: r.enCombate ?? !1,
-      cambiando: r.cambiando ?? !1
-    },
-    esquiva: {
-      cooldown: Math.max(0, e.esquiva ?? (s?.esquiva ?? 0) / 10),
-      cooldownTotal: i.dash.cooldown
-    }
-  }
-}
-
-function ln(e, t) {
-  return {
-    key: e.key,
-    nombre: t.nombre(e.key),
-    nivel: e.nivel ?? 50,
-    tipos: t.tipos(e.key),
-    estados: e.estados,
-    vida: e.vida
-  }
-}
-
-function Q(e, t, n) {
-  return X(e?.find(e => e.jugadorId === t)?.shiny, n) ? {
-    shiny: !0
-  } : {}
-}
-
-function un(e, t, n) {
-  let r = e.find(e => (e.actor ?? e.doble ?? null) !== null),
-    i = r ? r.actor ?? r.doble ?? null : null;
-  return r && i ? {
-    ...ln(i, t),
-    ...Q(n, r.jugadorId, i.slot)
-  } : null
-}
-
-function dn(e, t) {
-  let n = e.map(e => e.actor ?? e.doble ?? null).find(e => e !== null) ?? null;
-  return n ? ln(n, t) : null
-}
-
-function fn(e) {
-  return e.flatMap(e => e.slots).map(e => e.visto ? {
-    ko: e.estado === `ko`,
-    activo: e.activo
-  } : {
-    ko: !1,
-    activo: !1
-  })
-}
-
-function pn(e, t) {
-  let n = t => e.jugadores.filter(e => e.ladoId === t);
-  return {
-    izquierda: dn(n(0), t),
-    bancoIzquierda: fn(n(0)),
-    derecha: dn(n(1), t),
-    bancoDerecha: fn(n(1))
-  }
-}
-
 function mn(e, t) {
   return e === null ? `empate` : e === t ? `ganaste` : `perdiste`
 }
 
-function $(e) {
-  let t = new Map;
-  for (let n of e) t.set(n.ladoId, (t.get(n.ladoId) ?? 0) + 1);
-  return [...t.values()].some(e => e > 1)
-}
-
-function hn(e, t) {
-  let n = e => {
-    let n = t.findIndex(t => t.jugadorId === e);
-    return n < 0 ? t.length : n
-  };
-  return [...e.rivales].sort((e, t) => n(e.jugadorId) - n(t.jugadorId))
-}
-
-function gn(e, t, n) {
-  let r = e.activo === null ? void 0 : e.equipo[e.activo],
-    i = e.actor ? e.actor.hp : r?.hp ?? 0,
-    a = e.actor ? e.actor.maxHp : r?.maxHp ?? 1,
-    o = e.actor?.key ?? r?.key;
-  return {
-    jugadorId: e.jugadorId,
-    apodo: t?.apodo ?? ``,
-    bot: t?.bot === !0,
-    skin: t?.skin,
-    lado: `propio`,
-    activo: o && r && !r.ko ? {
-      key: o,
-      nombre: n.nombre(o),
-      vida: a > 0 ? Math.min(1, Math.max(0, i / a)) : 0,
-      ps: {
-        hp: i,
-        maxHp: a
-      }
-    } : null,
-    huecos: e.equipo.map((r, i) => ({
-      key: r.key,
-      nombre: n.nombre(r.key),
-      ko: r.ko,
-      activo: i === e.activo && !r.ko,
-      ...X(t?.shiny, i) ? {
-        shiny: !0
-      } : {}
-    }))
-  }
-}
-
-function _n(e, t, n) {
-  let r = e.actor ?? e.doble ?? null;
-  return {
-    jugadorId: e.jugadorId,
-    apodo: t?.apodo ?? ``,
-    bot: t?.bot === !0,
-    skin: t?.skin,
-    lado: `rival`,
-    activo: r ? {
-      key: r.key,
-      nombre: n.nombre(r.key),
-      vida: r.vida
-    } : null,
-    huecos: e.slots.map((e, r) => e.visto ? {
-      key: e.key,
-      nombre: n.nombre(e.key),
-      ko: e.estado === `ko`,
-      activo: e.activo && e.estado !== `ko`,
-      ...X(t?.shiny, r) ? {
-        shiny: !0
-      } : {}
-    } : {
-      key: null,
-      nombre: null,
-      ko: !1,
-      activo: !1
-    })
-  }
-}
-
-function vn(e, t, n) {
-  if (!$(t)) return null;
-  let r = e => t.find(t => t.jugadorId === e),
-    i = e.aliados[0];
-  return {
-    companero: i ? gn(i, r(i.jugadorId), n) : null,
-    rivales: hn(e, t).map(e => _n(e, r(e.jugadorId), n))
-  }
-}
 var yn = window.PR_IDIOMA.dicc("networkMatch");
 
 function bn(e) {
@@ -1834,21 +943,6 @@ function bn(e) {
   return `${Math.floor(t/60)}:${String(t%60).padStart(2,`0`)}`
 }
 
-function xn(e) {
-  return window.PR_IDIOMA.unir(e.jugadores.filter(t => t.ladoId !== e.ladoId).map(e => e.apodo))
-}
-
-function Sn(e, t) {
-  let n = t ? [t.propio, ...t.aliados].flatMap(e => e.equipo.map(e => e.ko)) : [],
-    r = t ? t.rivales.flatMap(e => e.slots.map(e => e.visto && e.estado === `ko`)) : [],
-    i = t ? (t.tick - e.tick) / (e.tickHz ?? 60) : 0,
-    a = xn(e);
-  return {
-    propios: n,
-    rivales: r,
-    linea: [a ? `vs ${a}` : null, t ? bn(i) : null].filter(Boolean).join(` · `)
-  }
-}
 export {
-  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, Xt as S, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, tn as _, Se as _t, vn as a, E as at, Qt as b, ve as bt, sn as c, k as ct, pn as d, Ae as dt, Ke as et, cn as f, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, en as m, x as mt, xn as n, L as nt, $ as o, O as ot, X as p, we as pt, ot as q, bn as r, R as rt, Z as s, je as st, Sn as t, Ge as tt, on as u, j as ut, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
+  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, tn as _, Se as _t, E as at, Qt as b, ve as bt, k as ct, Ae as dt, Ke as et, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, x as mt, L as nt, O as ot, we as pt, ot as q, bn as r, R as rt, je as st, Ge as tt, j as ut, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
 };

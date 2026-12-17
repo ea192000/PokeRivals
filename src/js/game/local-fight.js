@@ -33,6 +33,9 @@ import {
   t as y
 } from "/js/game/ai-profile.js";
 import {
+  ladosDeLaPelea as T
+} from "/js/game/battle-loop.js";
+import {
   n as b,
   r as x
 } from "/js/game/network-arena-pieces.js";
@@ -46,44 +49,17 @@ function w(e) {
   }
 }
 
-function T(e, t) {
-  let n = {
-      semilla: t.semilla,
-      perfil: y(t.rival.ia),
-      // NETWORK BATTLE: the host's trainer (local side)
-      ...t.red?.skinLocal ? {
-        skinLocal: t.red.skinLocal
-      } : {}
-    },
-    x = Array.isArray(t.rival.extra) && t.rival.extra.length ? {
-      extra: t.rival.extra.map(e => ({
-        skin: e.entrenador,
-        equipo: e.equipo,
-        perfil: y(e.ia ?? t.rival.ia)
-      }))
-    } : {};
-  // Allies of your side's CPU (training with a double TEAM)
-  Array.isArray(t.aliados) && t.aliados.length && (x.aliados = t.aliados.map(e => ({
-    skin: e.entrenador,
-    equipo: e.equipo,
-    perfil: y(e.ia ?? t.rival.ia)
-  })));
-  return e.t === `historiaLegendario` || t.rival.sinEntrenador ? {
-    ...n,
-    ...x,
-    sinEntrenador: !0
-  } : {
-    ...n,
-    ...x,
-    skin: t.rival.entrenador
-  }
-}
-
 function E(e, t) {
   return e.t === `historiaLegendario` ? l(e.legendario, n[e.legendario].nombre) : t.rival.sinEntrenador ? t.rival.nombre : Array.isArray(t.rival.extra) && t.rival.extra.length ? window.PR_IDIOMA.unir([t.rival.entrenador, ...t.rival.extra.map(e => e.entrenador)].map(e => PRnom(e))) : PRnom(t.rival.entrenador) ?? t.rival.nombre
 }
 
-// yo: your trainer's name (Rojo against the CPU, the chosen one in a network battle)
+// Names of your side: your trainer (Rojo against the CPU, the chosen one in a network battle; in a replay, the name
+// saved with it) and every ally of the fight, the same in every mode
+function PRladoPropio(t, primero) {
+  return window.PR_IDIOMA.unir([primero ?? PRnom(t.red?.skinLocal ?? `rojo`), ...(t.aliados ?? []).map(e => PRnom(e.entrenador) ?? e.entrenador)])
+}
+
+// yo: the names of your side (PRladoPropio)
 function D(e, t, n, yo) {
   return t.ganador !== e.ganador || t.motivo === `abandono` ? null : {
     propios: e.ko.propios,
@@ -146,8 +122,17 @@ var k = class {
       personalidad: `balanceado`
     })),     pedirMusica(`pelea`), e.sesion.iniciar(n.propio.map(w), n.rival.equipo.map(w), e => this.alTerminar(e), {
       mapa: n.mapa,
-      // false = empty stands (route / training / events / legendaries)
+      // How full the stands are, 0..1, what the big screen says (local-server.js, for each kind of battle) and the
+      // hour of the day it is played at (the host's; a replay's, the recorded one)
       publico: n.publico,
+      cartel: n.cartel,
+      // The names of each side, for the winner on the big screen (a network battle: its sides' names)
+      nombres: {
+        propio: { texto: PRladoPropio(n), n: 1 + (n.aliados?.length ?? 0) },
+        rival: { texto: E(e.pedido, n), n: e.pedido.t !== `historiaLegendario` && !n.rival.sinEntrenador && Array.isArray(n.rival.extra) ? 1 + n.rival.extra.length : 1 },
+        lados: Array.isArray(n.red?.nombresLados) ? n.red.nombresLados : null
+      },
+      hora: n.hora,
       entrenamiento: n.entrenamiento,
       // Controls per player (keyboard/gamepad): generic for training and tournament
       controles: n.controles,
@@ -310,19 +295,28 @@ var k = class {
       rival: a,
       extra: (this.o.arranque.rival.extra ?? []).map(e => e.entrenador)
     });
-    let o = x({
+    // Network battle from the right team (the guest in 1 vs 1 and 2 vs 2 rivals): the names are those of the host's
+    // world (left team first), so they swap to match your Pokéballs, which go first
+    let derecha = [`bot`, `bot2`].includes(this.o.arranque.red?.yo),
+      o = x({
       resultado: r,
+      // NETWORK BATTLE where my own connection never came back (vigilarRed): it was cut, nobody "won"
       // SPECTATOR of a network battle: not "you won/lost", but who won. Same in a replay against the CPU: whoever watches it may not be who played it (apodoLocal: the name saved with the replay)
-      mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : window.__PR_REPRO_ACTIVA ? PRfinEspectador({
-        nombresLados: [window.__PR_REPRO?.arranque?.apodoLocal || u().contraLaCpu.jugador, E(this.o.pedido, this.o.arranque)]
+      mirado: this.o.arranque.red?.espectador ? PRfinEspectador(this.o.arranque.red, t) : this.o.arranque.red?.sinRed ? {
+        titulo: u().contraLaCpu.seCorto,
+        texto: u().contraLaCpu.sinRed
+      } : window.__PR_REPRO_ACTIVA ? PRfinEspectador({
+        nombresLados: [PRladoPropio(this.o.arranque, window.__PR_REPRO?.arranque?.apodoLocal || u().contraLaCpu.jugador), E(this.o.pedido, this.o.arranque)]
       }, t) : null,
       motivo: t.motivo,
-      historia: n ?? void 0
+      // A network battle, a training and a replay (marked as training) never pay: no prize line (nor «Este
+      // combate no pagó»)
+      historia: this.o.arranque.red || this.o.arranque.entrenamiento ? void 0 : n ?? void 0
     }, {
       otra: null,
       salir: this.continuar,
       historia: !0
-    }, D(e, t, E(this.o.pedido, this.o.arranque), PRnom(this.o.arranque.red?.skinLocal ?? `rojo`)));
+    }, D(e, t, ...derecha ? [PRladoPropio(this.o.arranque), E(this.o.pedido, this.o.arranque)] : [E(this.o.pedido, this.o.arranque), PRladoPropio(this.o.arranque)]));
     // SAVE REPLAY next to CONTINUE (replay-files.js), won or lost
     try {
       window.__PR_REPETICION?.botonFinal?.(o, this.o.arranque)

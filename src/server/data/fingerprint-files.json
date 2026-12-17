@@ -1,0 +1,30 @@
+{
+  "nota": "Game fingerprint (COMBATE EN RED): the files that decide how a fight turns out. Computed over src by tauri/fingerprint.py (served by serve.py, written into the exe by prepare-build.py). Screens never go here.",
+  "archivos": [
+    "js/game/battle-loop.js",
+    "js/game/network-lockstep.js",
+    "server/logic/battle-setup.js",
+    "js/game/battle-sides.js",
+    "js/game/catalog.js",
+    "js/game/battle-scene.js",
+    "js/game/curves.js",
+    "js/game/layers.js",
+    "js/game/ai-profile.js",
+    "js/game/combos.js",
+    "server/logic/battle-passives.js",
+    "server/logic/stats-calc.js",
+    "server/logic/megas.js",
+    "server/logic/dynamax.js",
+    "server/logic/z-moves.js",
+    "server/logic/gigamax.js",
+    "server/data/nature-data.js",
+    "server/data/passive-data.js",
+    "server/data/move-data.js"
+  ],
+  "carpetas": [
+    "js/arenas",
+    "js/attacks",
+    "js/effects",
+    "js/rules"
+  ]
+}

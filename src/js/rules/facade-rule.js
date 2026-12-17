@@ -116,5 +116,5 @@ var O = {
   }
 };
 export {
-  T as i, D as n, O as r, E as t
+  T as i, E as t
 };

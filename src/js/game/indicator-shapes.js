@@ -214,26 +214,7 @@ var P = class extends k {
     aturdimiento: .1
   };
 
-function I(e, t, n) {
-  let r = F;
-  return b(r.cuchillas).map((i, a) => {
-    let o = y(t, i * r.paso);
-    return {
-      carril: i,
-      dir: o,
-      origen: {
-        x: e.x + o.x * r.salida,
-        z: e.z + o.z * r.salida
-      },
-      sale: r.carga + a * r.entreCuchillas,
-      recorrido: Math.max(0, n - r.salida)
-    }
-  })
-}
 
-function L() {
-  return F.carga + (F.cuchillas - 1) * F.entreCuchillas
-}
 
 function R(e, t, n) {
   return D(e, t, n, F.golpesMax)
@@ -241,9 +222,6 @@ function R(e, t, n) {
 var z = .5,
   B = 22;
 
-function V(e, t, n) {
-  return I(e, t, d(n) || 210)
-}
 
 function H(e, t, n, r) {
   return R(e, r, t + n) > 0
@@ -412,4 +390,4 @@ function ee(e, t) {
   }
 }
 export {
-  b as C, y as S, T, N as _, Z as a, D as b, G as c, H as d, V as f, M as g, I as h, $ as i, J as l, L as m, W as n, q as o, F as p, X as r, Y as s, K as t, ee as u, v, x as w, S as x, C as y, Q as online_a };
+  b as C, y as S, T, N as _, Z as a, D as b, G as c, H as d, M as g, $ as i, J as l, W as n, q as o, F as p, X as r, Y as s, K as t, ee as u, v, x as w, S as x, C as y, Q as online_a };

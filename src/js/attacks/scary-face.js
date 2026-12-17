@@ -51,8 +51,7 @@ import {
   t as k
 } from "/js/effects/scary-face-shared.js";
 import {
-  e as A,
-  t as j
+  e as A
 } from "/js/effects/slow-down.js";
 var M = `
 ${g}

@@ -1,8 +1,9 @@
 // Floor of the screens' background (the stadium behind): the usual one on regular screens,
 // the gym's field in the gym (and in its battles, results and editor) and the chosen
 // arena's in training (with "random", the usual one).
-// Also the stands: with an audience (gym / tournament / league) or empty (route / training /
-// events / legendaries). resumenDeFin.js reads conPublico() when building the stadium.
+// Also the colour of the seats (the arena's) and how full the stands are (0..1): local-server.js decides it for each battle; the other screens show the
+// profile's (more people as the medals come). end-summary.js reads porcentaje() when building the stadium, which
+// stadium-art.js draws (window.__PR_ESTADIO).
 // - The background is built by resumenDeFin.js (stadium), which asks piso() for the floor.
 // - index.js exposes window.__PR_PISO(mapa) (the floor image of each arena, also the
 //   ones the game draws in code), goes back to the usual one on the start screen and on other screens
@@ -12,15 +13,7 @@
   "use strict";
 
   var actual = null;
-  var conPublico = true;
-
-  // Same marks as versionPublica.js (to refresh stands without Vite's helper)
-  var VERSION = {
-    "high-stands.png": "facc527f",
-    "high-stands-empty.png": "5eb39d5e",
-    "low-stands.png": "b93b148f",
-    "low-stands-empty.png": "d6b19dd4",
-  };
+  var porcentaje = 1;
 
   // A gym's field is its leader's: the last trainer of the stage
   function mapaDeEtapa(etapa) {
@@ -84,18 +77,18 @@
     }
   }
 
-  function urlGrada(archivo) {
-    var v = VERSION[archivo];
-    return "/arena/" + archivo + (v ? "?v=" + v : "");
+  // The colour of the seats of the current arena (its decorado.butacas), or null: the stadium's blue
+  function butacas() {
+    var d = actual && window.__PR_ARENAS ? window.__PR_ARENAS.decorado(actual) : null;
+    return d && d.butacas || null;
   }
 
   function aplicarGradas(estadio) {
-    var altas = conPublico ? "high-stands.png" : "high-stands-empty.png";
-    var bajas = conPublico ? "low-stands.png" : "low-stands-empty.png";
+    if (!window.__PR_ESTADIO) return;
     var a = estadio.querySelector('[data-capa="high-stands"]');
     var b = estadio.querySelector('[data-capa="low-stands"]');
-    [[a, altas], [b, bajas]].forEach(function (g) {
-      var img = g[0], url = urlGrada(g[1]);
+    [[a, "gradasAltas"], [b, "gradasBajas"]].forEach(function (g) {
+      var img = g[0], url = window.__PR_ESTADIO.urlCapa(g[1], porcentaje, 1, butacas());
       if (!img || img.getAttribute("src") === url) return;
       img.addEventListener("load", repintar, { once: true });
       img.src = url;
@@ -119,17 +112,21 @@
     refrescar();
   }
 
-  function publico(si) {
-    conPublico = si !== false;
+  // cuanto: 0..1; false = empty; true or nothing = the profile's (local-server.js: __PR_PUBLICO_PERFIL)
+  function publico(cuanto) {
+    porcentaje = typeof cuanto === "number" ? Math.max(0, Math.min(1, cuanto))
+      : cuanto === false ? 0
+      : (window.__PR_PUBLICO_PERFIL ? window.__PR_PUBLICO_PERFIL() : 1);
     refrescar();
   }
 
   window.__PR_FONDO = {
     poner: poner,
-    gimnasio: function (etapa) { publico(true); poner(mapaDeEtapa(etapa)); },
+    gimnasio: function (etapa, cuanto) { publico(cuanto); poner(mapaDeEtapa(etapa)); },
     aplicar: aplicar,
     repintar: repintar,
     publico: publico,
-    conPublico: function () { return conPublico; },
+    porcentaje: function () { return porcentaje; },
+    butacas: butacas,
   };
 })();

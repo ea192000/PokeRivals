@@ -1,10 +1,14 @@
+import { t as flashBeamProfile } from "/js/effects/beam-profiles.js";
 // Steel Beam: the beam of Flash Cannon (createFlashBeam in flash-cannon.js) in a grayer steel color, with a longer charge.
 // When the beam is released the user loses half of its max HP (it never faints from that), so the attack
 // cannot be used with half of the HP or less.
 import { prSteelBeam as rules } from "/js/rules/regions.js";
 import { yt as notify } from "/js/game/curves.js";
 import { paintShader } from "/js/effects/shader-palette.js";
-import { createFlashBeam, flashBeamShader, flashBeamProfile } from "/js/attacks/flash-cannon.js";
+import {
+  createFlashBeam,
+  flashBeamShader
+} from "/js/attacks/flash-cannon.js";
 
 var COST_COLOR = 11580360;
 var cost = caster => Math.max(1, Math.round(caster.maxHp / 2));

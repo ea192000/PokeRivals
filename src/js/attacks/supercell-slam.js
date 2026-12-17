@@ -1,3 +1,4 @@
+import { azarConSemilla as h } from "/js/arenas/common/pixels.js";
 import {
   $a as e,
   Ua as t,
@@ -16,7 +17,6 @@ import {
   ht as f,
   l as p,
   o as m,
-  qt as h,
   t as g,
   v as _,
   vt as v,

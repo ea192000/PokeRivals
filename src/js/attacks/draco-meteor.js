@@ -7,7 +7,7 @@ import { f as reach, t as textures } from "/js/game/textures.js";
 import { n as Floor } from "/js/engine/canvas-renderer.js";
 import { n as strokeCircle, t as fillCircle } from "/js/game/floor-shapes.js";
 import { s as Sprite } from "/js/engine/filter.js";
-import { n as pickOne, t as between } from "/js/game/visual-random.js";
+import { n as pickOne } from "/js/game/visual-random.js";
 import { n as landing } from "/js/effects/landing.js";
 import { l as aim } from "/js/rules/rules.js";
 import { u as AreaRule } from "/js/game/index.js";

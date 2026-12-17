@@ -1359,9 +1359,19 @@ button {
   height: 32px;
   image-rendering: pixelated;
   background-repeat: repeat-x;
-  background-size: 804px 32px;
+  background-size: 864px 32px;
   position: absolute;
   bottom: 0;
+  left: 0;
+  right: 0
+}
+
+.estadio .baranda-fondo {
+  height: 32px;
+  image-rendering: pixelated;
+  background-repeat: repeat-x;
+  background-size: 864px 32px;
+  position: absolute;
   left: 0;
   right: 0
 }
@@ -1388,14 +1398,6 @@ button {
   display: flex
 }
 
-.lobby .estado-equipo {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .6px;
-  color: var(--cian);
-  margin-top: 6px
-}
 
 .lobby .lados {
   gap: 10px;
@@ -1449,16 +1451,7 @@ button {
   align-self: center
 }
 
-.lobby .asiento .acciones-asiento {
-  grid-area: 1/2/span 2;
-  align-self: center;
-  gap: 4px;
-  display: flex
-}
 
-.lobby .asiento .acciones-asiento:empty {
-  display: none
-}
 
 .lobby .asiento>.chips-asiento,
 .lobby .asiento>.selector-nivel {
@@ -1563,19 +1556,7 @@ button {
   color: var(--claro)
 }
 
-.lobby .asiento.en-espera {
-  align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 16px 0 18px;
-  display: flex
-}
 
-.lobby .asiento.en-espera .nombre-asiento {
-  font-size: var(--tx-cuerpo);
-  color: var(--claro);
-  flex: 1
-}
 
 .cartel-lobby {
   width: 420px
@@ -1597,10 +1578,6 @@ button {
   line-height: 1.5
 }
 
-.acciones-lobby {
-  gap: 6px;
-  display: flex
-}
 
 .lobby .selector-arena {
   margin-top: 10px
@@ -1620,56 +1597,12 @@ button {
   display: grid
 }
 
-.lobby .mini-arena {
-  background: var(--fondo);
-  color: var(--gris);
-  font: inherit;
-  border: 2px solid #0000;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  display: flex
-}
 
-.lobby button.mini-arena {
-  cursor: pointer
-}
 
-.lobby button.mini-arena:hover {
-  border-color: var(--gris)
-}
 
-.lobby .mini-arena.elegida {
-  border-color: var(--cian);
-  color: var(--claro)
-}
 
-.lobby .mini-arena .piso {
-  width: 44px;
-  height: 26px;
-  image-rendering: pixelated;
-  background-position: 50%;
-  background-repeat: no-repeat;
-  background-color: var(--panel-solido);
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-20);
-  color: var(--cian);
-  place-items: center;
-  display: grid
-}
 
-.lobby .mini-arena .nombre-arena {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-etiqueta);
-  letter-spacing: 0
-}
 
-.lobby .selector-arena.solo-lectura .mini-arena:not(.elegida) {
-  opacity: .45
-}
 
 .cuadro.usuario {
   width: 600px;
@@ -1703,9 +1636,6 @@ button {
   padding: 0 12px
 }
 
-.fila-usuario .salir-cuenta {
-  margin-left: auto
-}
 
 .apodo-cuenta {
   font-family: var(--dato);
@@ -1756,42 +1686,10 @@ button {
   font-weight: 800
 }
 
-.panel-amigos {
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
-  display: flex
-}
 
-.panel-amigos .cab-amigos {
-  align-items: center;
-  gap: 8px;
-  height: 22px;
-  display: flex
-}
 
-.panel-amigos .titulo-amigos {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-10);
-  line-height: var(--dato-10);
-  color: var(--cian)
-}
 
-.panel-amigos .fila-agregar {
-  --acento: color-mix(in srgb, var(--gris) 55%, var(--fondo));
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 14px 0 20px;
-  display: flex
-}
 
-.panel-amigos .fila-agregar .campo {
-  flex: 1;
-  min-width: 0;
-  height: 20px
-}
 
 .aviso-amigos {
   min-height: 10px;
@@ -1810,34 +1708,9 @@ button {
   display: none
 }
 
-.lista-amigos {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gris) transparent;
-  flex-direction: column;
-  gap: 3px;
-  max-height: 190px;
-  padding-right: 2px;
-  display: flex;
-  overflow-y: auto
-}
 
-.lista-amigos .titulo-seccion {
-  margin: 4px 0 1px
-}
 
-.fila-amigo {
-  --acento: color-mix(in srgb, var(--gris) 55%, var(--fondo));
-  flex: none;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 14px 0 20px;
-  display: flex
-}
 
-.fila-amigo.entrante {
-  --acento: var(--cian)
-}
 
 .nombre-amigo {
   font-family: var(--dato);
@@ -1859,14 +1732,6 @@ button {
   color: var(--gris)
 }
 
-.estado-amigo {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .6px;
-  color: var(--gris);
-  white-space: nowrap
-}
 
 .punto {
   background: var(--gris);
@@ -1884,14 +1749,7 @@ button {
   background: var(--magenta)
 }
 
-.fila-amigo.conectado .estado-amigo,
-.fila-amigo.enSala .estado-amigo {
-  color: var(--cian)
-}
 
-.fila-amigo.enCombate .estado-amigo {
-  color: var(--magenta)
-}
 
 .vacio-amigos {
   font-weight: 700;
@@ -1961,15 +1819,7 @@ button {
   color: var(--cian)
 }
 
-.fila-amigo .opciones-amigo {
-  min-width: 16px;
-  font-size: var(--tx-cuerpo);
-  margin-left: auto
-}
 
-.fila-amigo.con-opciones {
-  --acento: var(--claro)
-}
 
 .cabecera {
   z-index: 6;
@@ -3088,9 +2938,6 @@ button {
   display: flex
 }
 
-.hub .menu-hub .sep-menu {
-  height: 6px
-}
 
 .hub .cinta-menu {
   text-align: left;
@@ -3182,9 +3029,6 @@ button {
   height: 22px
 }
 
-.hub .menu-hub.bajo .sep-menu {
-  height: 4px
-}
 
 .hub .tu-equipo {
   z-index: 6;
@@ -3262,14 +3106,6 @@ button {
   min-height: var(--toque-min)
 }
 
-.hub .banco-dev {
-  z-index: 12;
-  color: var(--gris);
-  font-size: var(--tx-dato);
-  position: absolute;
-  bottom: 24px;
-  right: 24px
-}
 
 .pie-hub .legal {
   font-family: var(--dato);
@@ -4596,808 +4432,132 @@ button {
   display: none
 }
 
-.panel-sala>.lobby {
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  display: flex
-}
-
-.panel-sala .fila-formato {
-  align-items: baseline;
-  gap: 10px;
-  display: flex
-}
-
-.panel-sala .amigos-sala {
-  border-top: 2px solid var(--linea);
-  flex-direction: column;
-  gap: 5px;
-  margin-top: 12px;
-  padding-top: 10px;
-  display: flex
-}
-
-.panel-sala .cab-amigos-sala {
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  display: flex
-}
-
-.panel-sala .cab-amigos-sala .etiqueta {
-  margin-left: auto
-}
-
-.panel-sala .lista-amigos-sala {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gris) transparent;
-  flex-direction: column;
-  gap: 2px;
-  max-height: 80px;
-  display: flex;
-  overflow-y: auto
-}
-
-.panel-sala .lista-amigos-sala .fila-am {
-  height: 20px;
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  flex: none;
-  align-items: center;
-  gap: 7px;
-  padding-right: 4px;
-  display: flex
-}
-
-.panel-sala .fila-am .nombre {
-  color: var(--claro);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-  overflow: hidden
-}
-
-.panel-sala .fila-am.desconectado .nombre {
-  color: var(--gris)
-}
-
-.panel-sala .fila-am .estado {
-  font-family: var(--dato);
-  font-size: var(--tx-etiqueta);
-  letter-spacing: .6px;
-  color: var(--gris);
-  background: 0 0;
-  padding: 0
-}
-
-.panel-sala .fila-am.conectado .estado,
-.panel-sala .fila-am.enSala .estado {
-  color: var(--cian)
-}
-
-.panel-sala .fila-am.enCombate .estado {
-  color: var(--magenta)
-}
-
-.panel-sala .fila-am .btn {
-  margin-left: auto
-}
-
-.panel-sala .vacio-amigos {
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  color: var(--gris)
-}
-
-.panel-sala .fila-agregar-sala {
-  align-items: center;
-  gap: 6px;
-  display: flex
-}
-
-.panel-sala .fila-agregar-sala .campo {
-  flex: 1;
-  min-width: 0;
-  height: 20px
-}
-
-.panel-sala .aviso-amigos {
-  min-height: 8px;
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  color: var(--cian)
-}
-
-.panel-sala .aviso-amigos.error {
-  color: var(--magenta)
-}
-
-.panel-sala .jugadores {
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  display: flex
-}
-
-.panel-sala>.lobby:has(>.cartel-lobby) {
-  justify-content: center;
-  align-items: center;
-  height: 100%
-}
-
-.sala-amigos .banda-sala {
-  z-index: 1;
-  width: 560px;
-  height: 300px;
-  top: 46px;
-  left: 0
-}
-
-.sala-amigos .bloque {
-  z-index: 3;
-  position: absolute
-}
-
-.sala-amigos .bloque .bloque,
-.sala-amigos .panel-sala .cartel-lobby {
-  position: relative
-}
-
-.sala-amigos .crear-sala {
-  width: 404px;
-  height: 446px;
-  top: 62px;
-  left: 24px
-}
-
-.sala-amigos .salas-publicas {
-  width: 492px;
-  height: 304px;
-  top: 62px;
-  left: 444px
-}
-
-.sala-amigos .unirse-sala {
-  width: 492px;
-  height: 130px;
-  top: 378px;
-  left: 444px
-}
-
-.sala-amigos .crear-sala>.marco-bloque>.cuerpo-bloque,
-.sala-amigos .unirse-sala>.marco-bloque>.cuerpo-bloque {
-  flex-direction: column;
-  padding: 16px 28px 22px;
-  display: flex
-}
-
-.sala-amigos .unirse-sala>.marco-bloque>.cuerpo-bloque {
-  padding: 10px 22px 8px
-}
-
-.sala-amigos .unirse-sala p {
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  color: var(--gris);
-  margin: 0;
-  line-height: 1.4
-}
-
-.sala-amigos .equipo-sala-amigos {
-  letter-spacing: .6px;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-weight: 800;
-  display: flex
-}
-
-.sala-amigos .equipo-sala-amigos b {
-  color: var(--claro);
-  font-weight: 900
-}
-
-.sala-amigos .equipo-sala-amigos.sin-equipo>span,
-.sala-amigos .tu-equipo-sala .estado-equipo.sin-equipo {
-  color: var(--claro)
-}
-
-.sala-amigos .crear-sala .falta {
-  min-height: 14px;
-  margin-top: 4px
-}
-
-.sala-amigos .pie-sala-amigos {
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 12px;
-  display: flex
-}
-
-.sala-amigos .crear-sala .fila {
-  margin-top: 4px
-}
-
-.sala-amigos .unirse-sala .fila {
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  display: flex
-}
-
-.sala-amigos .crear-sala .fila>.etiqueta,
-.sala-amigos .unirse-sala .fila>.etiqueta {
-  width: auto;
-  margin-right: 10px
-}
-
-.sala-amigos .crear-sala .seg {
-  height: 22px;
-  font-size: var(--tx-dato);
-  padding: 0 16px
-}
-
-.sala-amigos .unirse-sala .campo {
-  width: 190px;
-  height: 36px;
-  padding: 0 16px
-}
-
-.sala-amigos .unirse-sala .falta {
-  min-height: 12px;
-  margin-top: 4px
-}
-
-.sala-amigos .fila-visibilidad {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  display: flex
-}
-
-.sala-amigos .crear-sala .fila-visibilidad {
-  margin-top: 12px
-}
-
-.sala-amigos .linea-visibilidad {
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  color: var(--gris)
-}
-
-.sala-amigos .col-config .fila-visibilidad {
-  margin-top: 12px
-}
-
-.sala-amigos .col-config .fila-visibilidad .seg {
-  height: 22px;
-  font-size: var(--tx-dato);
-  padding: 0 12px
-}
-
-.sala-amigos .col-config .fila-visibilidad>.chip-asiento {
-  font-size: var(--tx-dato);
-  color: var(--claro);
-  padding: 4px 8px
-}
-
-.sala-amigos .salas-publicas>.marco-bloque>.cuerpo-bloque {
-  flex-direction: column;
-  padding: 10px 16px 8px;
-  display: flex
-}
-
-.sala-amigos .salas-publicas .cabeza-bloque .etiqueta {
-  color: var(--gris);
-  font-size: var(--tx-etiqueta)
-}
-
-.sala-amigos .tabla-publicas {
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  display: flex
-}
-
-.sala-amigos .cabeceras-publicas,
-.sala-amigos .fila-publica {
-  grid-template-columns: 118px 1fr 1fr 44px 74px 56px;
-  align-items: center;
-  column-gap: 8px;
-  display: grid
-}
-
-.sala-amigos .cabeceras-publicas {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-etiqueta);
-  letter-spacing: .8px;
-  color: var(--gris);
-  padding: 0 10px 4px 14px
-}
-
-.sala-amigos .filas-publicas {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gris) transparent;
-  flex-direction: column;
-  flex: 1;
-  gap: 4px;
-  min-height: 0;
-  display: flex;
-  overflow-y: auto
-}
-
-.sala-amigos .fila-publica {
-  background: var(--bloque-2);
-  height: 30px;
-  color: var(--claro);
-  text-align: left;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  box-shadow: inset 3px 0 0 var(--cian);
-  border: 0;
-  flex: none;
-  padding: 0 10px 0 14px
-}
-
-.sala-amigos .fila-publica.jugando {
-  box-shadow: inset 3px 0 0 var(--magenta)
-}
-
-.sala-amigos .fila-publica:hover,
-.sala-amigos .fila-publica:focus-visible {
-  outline: 2px solid var(--claro);
-  outline-offset: -2px
-}
-
-.sala-amigos .fila-publica>span {
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-  overflow: hidden
-}
-
-.sala-amigos .fila-publica .formato-publica {
-  font-family: var(--dato)
-}
-
-.sala-amigos .fila-publica .formato-publica small {
-  font-family: var(--dato);
-  font-size: var(--tx-etiqueta);
-  color: var(--gris);
-  margin-left: 6px
-}
-
-.sala-amigos .fila-publica .arena-publica[data-tipo]:before {
-  content: "";
-  background: var(--tipo);
-  vertical-align: middle;
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  display: inline-block
-}
-
-.sala-amigos .fila-publica .lugares-publica {
-  font-family: var(--dato);
-  text-align: center
-}
-
-.sala-amigos .fila-publica .estado-publica {
-  font-family: var(--dato);
-  font-size: var(--tx-etiqueta);
-  letter-spacing: .6px;
-  color: var(--cian)
-}
-
-.sala-amigos .fila-publica.jugando .estado-publica {
-  color: var(--magenta)
-}
-
-.sala-amigos .fila-publica .accion-publica {
-  text-align: right;
-  font-family: var(--dato);
-  color: var(--cian)
-}
-
-.sala-amigos .fila-publica.jugando .accion-publica {
-  color: var(--claro)
-}
-
-.sala-amigos .aviso-publicas {
-  text-align: center;
-  font-weight: 600;
-  font-size: var(--tx-cuerpo);
-  color: var(--gris);
-  margin: auto 0;
-  padding: 0 24px;
-  line-height: 1.4
-}
-
-.sala-amigos .salas-publicas .falta {
-  min-height: 12px;
-  margin-top: 4px
-}
-
-.sala-amigos .unirse-sala .campo.codigo input {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-20);
-  letter-spacing: 4px
-}
-
-.sala-amigos .unirse-sala .campo.codigo input::placeholder {
-  font-family: var(--sans);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: 1px;
-  color: var(--gris)
-}
-
-.sala-amigos .modos-sala {
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 14px;
-  display: flex
-}
-
-.sala-amigos .opcion-modo {
-  text-align: left;
-  --acento: var(--linea);
-  background: var(--bloque-2);
-  color: var(--gris);
-  justify-items: start;
-  gap: 3px;
-  padding: 6px 20px;
-  display: grid
-}
-
-.sala-amigos .opcion-modo b {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-10);
-  line-height: var(--dato-10);
-  color: var(--claro)
-}
-
-.sala-amigos .opcion-modo span {
-  font-weight: 600;
-  font-size: var(--tx-dato)
-}
-
-.sala-amigos .opcion-modo:hover,
-.sala-amigos .opcion-modo:focus-visible {
-  --acento: var(--claro);
-  outline: none
-}
-
-.sala-amigos .opcion-modo.sel {
-  --acento: var(--cian);
-  color: var(--claro)
-}
-
-.sala-amigos .opcion-modo.sel b {
-  color: var(--cian)
-}
-
-.sala-amigos .opcion-modo.bloqueada {
-  cursor: default
-}
-
-.sala-amigos .opcion-modo.bloqueada b {
-  color: var(--gris)
-}
-
-.sala-amigos .opcion-modo .sello-bloqueado {
-  position: absolute;
-  top: 6px;
-  right: 10px
-}
-
-.sala-amigos .previa-bloque {
-  width: 460px;
-  height: 320px;
-  top: 48px;
-  left: 226px
-}
-
-.sala-amigos .previa-bloque>.marco-bloque>.cuerpo-bloque {
-  padding: 16px 28px 20px;
-  display: flex
-}
-
-.sala-amigos .previa-sala {
-  flex-direction: column;
-  flex: 1;
-  display: flex
-}
-
-.sala-amigos .previa-sala h3 {
-  color: var(--claro);
-  margin: 4px 0 0
-}
-
-.sala-amigos .previa-sala .linea-modo {
-  font-weight: 600;
-  font-size: var(--tx-cuerpo);
-  color: var(--gris);
-  margin: 10px 0 0
-}
-
-.sala-amigos .panel-sala {
-  z-index: 3;
-  width: 912px;
-  height: 446px;
-  position: absolute;
-  top: 62px;
-  left: 24px
-}
-
-.sala-amigos .panel-sala>.lobby {
-  height: 100%
-}
-
-.sala-amigos .panel-sala>.lobby:has(>.col-sala) {
-  grid-template-columns: 308px 270px 310px;
-  column-gap: 12px;
-  display: grid
-}
-
-.sala-amigos .lobby .col-sala {
-  min-height: 0;
-  position: relative
-}
-
-.sala-amigos .lobby .col-sala>.marco-bloque>.cuerpo-bloque {
-  flex-direction: column;
-  min-height: 0;
-  padding: 14px 18px 16px;
-  display: flex
-}
-
-.sala-amigos .col-config .fila-formato {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  display: flex
-}
-
-.sala-amigos .col-config .formato {
-  color: var(--claro)
-}
-
-.sala-amigos .col-config .titulares-sala {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .8px;
-  color: var(--ctx-texto)
-}
-
-.sala-amigos .col-config .serie-sala {
-  color: var(--cian);
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-10);
-  line-height: var(--dato-10)
-}
-
-.sala-amigos .col-config .selector-combate {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: 16px;
-  display: flex
-}
-
-.sala-amigos .col-config .selector-combate>.chip-asiento {
-  font-size: var(--tx-dato);
-  color: var(--claro);
-  padding: 4px 8px
-}
-
-.sala-amigos .col-config .nota-modo {
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  color: var(--gris)
-}
-
-.sala-amigos .col-config .selector-arena {
-  margin-top: 16px
-}
-
-.sala-amigos .col-config .fichas-arena {
-  grid-template-columns: repeat(5, max-content);
-  margin-top: 6px
-}
-
-.sala-amigos .col-jugadores .jugadores {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gris) transparent;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto
-}
-
-.sala-amigos .col-jugadores .lados {
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 0
-}
-
-.sala-amigos .col-jugadores .columna-lado {
-  gap: 6px
-}
-
-.sala-amigos .col-jugadores .columna-espera {
-  margin-top: 14px
-}
-
-.sala-amigos .col-invitar .linea-codigo {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  margin: 0;
-  display: flex
-}
-
-.sala-amigos .col-invitar .linea-codigo .codigo-sala {
-  border: 2px solid var(--cian);
-  background: var(--fondo);
-  text-align: center;
-  -webkit-user-select: all;
-  user-select: all;
-  letter-spacing: 4px;
-  color: var(--cian);
-  text-shadow: 2px 2px #000;
-  padding: 12px 0 10px
-}
-
-.sala-amigos .col-invitar .linea-codigo .codigo-sala.nuevo {
-  border-color: var(--claro);
-  color: var(--claro)
-}
-
-.sala-amigos .col-invitar .linea-codigo>.btn {
-  align-self: center
-}
-
-.sala-amigos .col-invitar .linea-codigo>.btn.copiado {
-  --acento: var(--cian);
-  color: var(--cian)
-}
-
-.sala-amigos .col-invitar .chip-asiento.nuevo {
-  background: var(--fondo);
-  color: var(--claro)
-}
-
-.sala-amigos .tu-equipo-sala {
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 14px;
-  display: flex
-}
-
-.sala-amigos .cab-tu-equipo {
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  display: flex
-}
-
-.sala-amigos .favoritos-sala {
-  align-items: center;
-  gap: 6px;
-  min-height: 18px;
-  display: flex
-}
-
-.sala-amigos .favoritos-sala .nombre-fav {
-  text-align: center;
-  min-width: 0;
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-10);
-  line-height: var(--dato-10);
-  color: var(--claro);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  flex: 1;
-  overflow: hidden
-}
-
-.sala-amigos .favoritos-sala .nombre-fav small {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-etiqueta);
-  color: var(--gris);
-  margin-left: 6px
-}
-
-.sala-amigos .favoritos-sala .flecha-fav {
-  width: 24px;
-  padding: 0
-}
-
-.sala-amigos .tu-equipo-sala .tira-equipo {
-  gap: 4px
-}
-
-.sala-amigos .tu-equipo-sala .tira-equipo .titular {
-  flex: 1 1 0;
-  column-gap: 4px;
-  width: auto;
-  min-width: 0;
-  padding: 4px 6px 4px 4px
-}
-
-.sala-amigos .tu-equipo-sala .estado-equipo {
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .6px;
-  color: var(--gris)
-}
-
-.sala-amigos .tu-equipo-sala .estado-equipo.ok {
-  color: var(--cian)
-}
-
-.sala-amigos .tu-equipo-sala .falta {
-  margin: 0
-}
-
-.sala-amigos .arranque-sala {
-  flex-direction: column;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 10px;
-  display: flex
-}
-
-.sala-amigos .arranque-sala>.sombra-chica {
-  flex-direction: column;
-  display: flex
-}
-
-.sala-amigos .arranque-sala .con-motivo {
-  align-items: stretch
-}
-
-.sala-amigos .arranque-sala .btn-principal {
-  width: 100%
-}
-
-.sala-amigos .arranque-sala .btn-principal.marcado {
-  background: var(--claro);
-  --acento: var(--claro)
-}
-
-.sala-amigos .arranque-sala .motivo {
-  white-space: normal;
-  text-align: center
-}
-
-.sala-amigos .arranque-sala .ayuda-arranque {
-  font-weight: 600;
-  font-size: var(--tx-dato);
-  color: var(--gris);
-  text-align: center
-}
-
-.sala-amigos .col-invitar .nota-sala {
-  margin-top: auto
-}
-
-.lobby .mini-arena .piso[data-tipo] {
-  box-shadow: inset 0 -3px 0 var(--tipo)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .equipo-unico {
   z-index: 20;
@@ -11217,26 +10377,6 @@ html.modo-mando .escenario .btn-principal:focus:before {
   overflow: hidden
 }
 
-.barrido-nv {
-  z-index: 6;
-  background: var(--cian);
-  height: 16px;
-  color: var(--fondo);
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--dato-10);
-  line-height: var(--dato-10);
-  white-space: nowrap;
-  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-  pointer-events: none;
-  align-items: center;
-  margin-top: -8px;
-  padding: 0 14px;
-  display: flex;
-  position: absolute;
-  top: 50%;
-  left: 0
-}
 
 .vuela {
   z-index: 40;
@@ -12593,9 +11733,6 @@ html.modo-mando .escenario .btn-principal:focus:before {
   display: grid
 }
 
-.modo-tactil .hub .menu-hub .sep-menu {
-  display: none
-}
 
 .modo-tactil .hub .cinta-menu,
 .modo-tactil .hub .menu-hub.bajo .cinta-menu {

@@ -37,7 +37,7 @@ import { f as alcanceDe, t as texturas } from "/js/game/textures.js";
 import { n as Lienzo } from "/js/engine/canvas-renderer.js";
 import { r as proyectarAlto, t as disco } from "/js/game/floor-shapes.js";
 import { t as eventos } from "/js/game/battle-events.js";
-import { n as azar } from "/js/game/visual-random.js";
+import "/js/game/visual-random.js";
 import { n as astillas } from "/js/effects/rock-art.js";
 import { c as rueda, l as rotacion, r as aplicar } from "/js/effects/rock-shapes.js";
 import { n as Roca, r as aspecto } from "/js/effects/rock-mesh.js";

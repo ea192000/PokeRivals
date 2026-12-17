@@ -112,12 +112,12 @@
     "hyper-beam": 1, thunderbolt: 1,
     "seismic-toss": 1, "focus-punch": 1, "mega-punch": 1, "dizzy-punch": 1, "super-fang": 1,
     "sky-attack": 1, kinesis: 1, "mega-kick": 1,
-    // New moves that share a slow windup with Hyper Beam / Earthquake
+    // Moves that share a slow windup with Hyper Beam / Earthquake
     "hydro-cannon": 1, "frenzy-plant": 1, "blast-burn": 1, "rock-wrecker": 1, "roar-of-time": 1,
     eruption: 1, "seed-flare": 1,
     // Future Sight: its warning and the circle closing both run faster
     "future-sight": 1,
-    // New moves with a long windup (0.45 s or more), like the old ones in this list
+    // Moves with a long windup (0.45 s or more), like the rest of this list
     overheat: 1, "luster-purge": 1, "psycho-boost": 1, "wood-hammer": 1, judgment: 1,
     "water-spout": 1, "dark-void": 1,
     // Leaf Storm and Draco Meteor: a charge of 0.45 s or more
@@ -292,10 +292,13 @@
   var IMPULSO = 1.3;
   var IMPULSO_CLIMA = { protosynthesis: "sol", "quark-drive": "electrico" };
 
-  // Electric Terrain / Electric Surge (terrain; Cloud Nine turns it off) or electric sand
+  // Electric Terrain / Electric Surge (terrain; Cloud Nine turns it off) or an electric arena ("terrenoElectrico" in its
+  // fight data: Eléctrica and Torre)
   function terrenoElectrico(actor) {
     var C = window.__PR_CLIMA;
-    return !!((C && C.hay && C.hay("electrico")) || (C && C.mapaDe && (C.mapaDe(null, actor) === "electrica" || C.mapaDe(null, actor) === "torre")));
+    if (C && C.hay && C.hay("electrico")) return true;
+    var d = C && C.mapaDe && window.__PR_ARENAS && window.__PR_ARENAS.mapa(C.mapaDe(null, actor));
+    return !!(d && d.terrenoElectrico === true);
   }
   // The stat that Protosynthesis / Quark Drive raises right now, or null (another passive, or its weather is not on)
   function statImpulsado(ctx, actor) {
@@ -2182,9 +2185,11 @@
     // Overcoat and Magic Guard: the arena's damage does not take its HP (curvas.js): lava, the electric fence and
     // the timed hits (geysers of Geiseres, falling rocks of Cascada Meteoro: pasoDeHorario)
     // By cause (second argument, curvas.js): "lava" (Fuego, Guarida del dragón), "geiser" (Geiseres),
-    // "cerco" (electric fence, Electrica), "roca" (falling rocks of Cascada Meteoro: hit everyone).
+    // "cerco" (electric fence, Electrica), "rayo" (electric plates of Torre), "volcan" (Guarida del dragón), "roca"
+    // (falling rocks of Cascada Meteoro: hit everyone).
     // Types: Fire and who flies/levitates do not take the lava (grounded = like Sand Tomb: with Gravity they do).
-    // Heavy-Duty Boots ignore the lava the same way. Water does not take the geysers, Electric does not take the fence.
+    // Heavy-Duty Boots ignore the lava the same way. Water does not take the geysers, Electric does not take the fence
+    // nor the electric plates (who does not touch the floor does not take the plates either, like the lava).
     sinDanoDelPiso: function (actor, causa) {
       var id = actor && pas(actor);
       if (id === "overcoat" || id === "magic-guard") return true;
@@ -2197,6 +2202,13 @@
       }
       if (causa === "geiser") return tipos.indexOf("water") !== -1;
       if (causa === "cerco") return tipos.indexOf("electric") !== -1;
+      // Electric plates (Torre) and the volcano (Guarida del dragón) are on the floor: who does not touch it (flies,
+      // levitates) does not take them either; Electric does not take the plates, Fire does not take the volcano
+      if (causa === "rayo" || causa === "volcan") {
+        if (tipos.indexOf(causa === "rayo" ? "electric" : "fire") !== -1) return true;
+        var CR = window.__PR_CLIMA;
+        return CR && CR.pisa ? !CR.pisa(actor) : vuela(actor);
+      }
       return false;
     },
     // On switching, before the game stores how it comes back (ensayo.js): Natural Cure

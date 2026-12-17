@@ -1,6 +1,6 @@
+import { azarConSemilla as t } from "/js/arenas/common/pixels.js";
 import {
-  c as e,
-  qt as t
+  c as e
 } from "/js/game/curves.js";
 import {
   t as n

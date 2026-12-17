@@ -14,6 +14,8 @@ Static checks:
   - every song named in music.js / event-data.js exists in music/
   - no minified-looking lines (longer than MAX_LINE) in js/css
   - no leftover temporary files
+  - every file of the network fingerprint list exists (server/data/fingerprint-files.json); with --prebuild, the
+    copy's huella.txt is the fingerprint of src (minifying must not change it)
   - language files (warnings, they don't stop the build): every language has the same keys as Spanish, no empty
     texts, every {@reference} exists and is not circular, the same {variables} and references as Spanish, at most one
     default language. A missing key shows nothing on screen (there is no fallback) and can break a screen.
@@ -421,6 +423,29 @@ def check_browser():
     return f"game started + {len(mods)} modules imported"
 
 
+def check_fingerprint():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fingerprint
+    src = os.path.join(ROOT, "src")
+    with open(os.path.join(SRC, fingerprint.LISTA), encoding="utf-8-sig") as f:
+        datos = json.load(f)
+    for a in datos["archivos"]:
+        if not os.path.isfile(os.path.join(SRC, a.replace("/", os.sep))):
+            fail("fingerprint", f"{a} is in the list but does not exist")
+    for c in datos["carpetas"]:
+        if not os.path.isdir(os.path.join(SRC, c.replace("/", os.sep))):
+            fail("fingerprint", f"folder {c} is in the list but does not exist")
+    huella = fingerprint.calcular(src)
+    if SRC != src:
+        p = os.path.join(SRC, "huella.txt")
+        copia = read(p).strip() if os.path.isfile(p) else None
+        if copia != huella:
+            fail("fingerprint", f"huella.txt of the copy is {copia}, src gives {huella}")
+    elif os.path.exists(os.path.join(SRC, "huella.txt")):
+        fail("fingerprint", "src/huella.txt must not exist (serve.py computes it; only the build copy has it)")
+    return f"{huella}, {len(fingerprint.archivos(src))} files"
+
+
 def main():
     global SRC
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -437,6 +462,7 @@ def main():
     if not args.prebuild:
         steps.append(("Lines", check_lines))
     steps.append(("Leftovers", check_leftovers))
+    steps.append(("Fingerprint", check_fingerprint))
     steps.append(("Languages", check_languages))
     if args.browser:
         steps.append(("Browser", check_browser))

@@ -1,32 +1,24 @@
 import {
   G as e,
-  J as t,
-  K as n,
-  N as r,
-  P as i,
-  U as a,
-  X as o,
   Y as s,
-  Z as c,
   _ as l,
   d as u,
   p as ee
 } from "/js/game/trainers.js";
 import {
-  i as te,
   n as ne
 } from "/js/game/language.js";
 import {
   Pa as re,
-  _o as f,
-  bo as p
+  _o as f
 } from "/js/rules/regions.js";
 import {
   i as ie
 } from "/js/game/names.js";
 import {
-  _ as ae
-} from "/js/game/team.js";
+  IDS as IDS_DE_ARENAS,
+  mapa as mapaDeArena
+} from "/js/arenas/index.js";
 import {
   a as oe,
   c as se,
@@ -35,694 +27,16 @@ import {
   n as ue,
   r as de
 } from "/js/game/life.js";
-var fe = {
-    id: `agua`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `agua`,
-    etapa: 2,
-    obstaculos: [{
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: -150,
-        z: 345,
-        radio: 16
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: 150,
-        z: 135,
-        radio: 16
-      }
-    }]
-  },
-  pe = {
-    id: `cementerio`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 11,
-    niebla: !0,
-    obstaculos: [{
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -182,
-        z1: 388,
-        x2: -164,
-        z2: 388,
-        radio: 10
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -62,
-        z1: 356,
-        x2: -48,
-        z2: 352,
-        radio: 9
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: 128,
-        z1: 372,
-        x2: 150,
-        z2: 376,
-        radio: 12
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -222,
-        z1: 112,
-        x2: -206,
-        z2: 116,
-        radio: 10
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: 74,
-        z1: 104,
-        x2: 96,
-        z2: 100,
-        radio: 11
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: 22,
-        z1: 262,
-        x2: 34,
-        z2: 262,
-        radio: 8
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `rect`,
-        xMin: 196,
-        xMax: 300,
-        zMin: 446,
-        zMax: 480
-      }
-    }]
-  },
-  m = p.depth / 2,
-  h = p.depth,
-  g = 14,
-  me = {
-    id: `dojo`,
-    halfWidth: m,
-    depth: h,
-    superficie: `normal`,
-    etapa: 10,
-    obstaculos: [{
-      tipo: `cerco`,
-      dana: !1,
-      empuje: 70,
-      forma: {
-        forma: `rect`,
-        xMin: -m,
-        xMax: m,
-        zMin: 0,
-        zMax: g
-      }
-    }, {
-      tipo: `cerco`,
-      dana: !1,
-      empuje: 70,
-      forma: {
-        forma: `rect`,
-        xMin: -m,
-        xMax: m,
-        zMin: h - g,
-        zMax: h
-      }
-    }, {
-      tipo: `cerco`,
-      dana: !1,
-      empuje: 70,
-      forma: {
-        forma: `rect`,
-        xMin: -m,
-        xMax: -m + g,
-        zMin: 0,
-        zMax: h
-      }
-    }, {
-      tipo: `cerco`,
-      dana: !1,
-      empuje: 70,
-      forma: {
-        forma: `rect`,
-        xMin: m - g,
-        xMax: m,
-        zMin: 0,
-        zMax: h
-      }
-    }]
-  },
-  _ = 18,
-  v = p.halfWidth,
-  y = p.depth,
-  he = {
-    id: `electrica`,
-    halfWidth: v,
-    depth: y,
-    superficie: `normal`,
-    etapa: 3,
-    obstaculos: [{
-      tipo: `cerco`,
-      forma: {
-        forma: `rect`,
-        xMin: -v,
-        xMax: v,
-        zMin: 0,
-        zMax: _
-      }
-    }, {
-      tipo: `cerco`,
-      forma: {
-        forma: `rect`,
-        xMin: -v,
-        xMax: v,
-        zMin: y - _,
-        zMax: y
-      }
-    }, {
-      tipo: `cerco`,
-      forma: {
-        forma: `rect`,
-        xMin: -v,
-        xMax: -v + _,
-        zMin: 0,
-        zMax: y
-      }
-    }, {
-      tipo: `cerco`,
-      forma: {
-        forma: `rect`,
-        xMin: v - _,
-        xMax: v,
-        zMin: 0,
-        zMax: y
-      }
-    }, {
-      tipo: `cerco`,
-      forma: {
-        forma: `circulo`,
-        x: -120,
-        z: 360,
-        radio: 18
-      }
-    }, {
-      tipo: `cerco`,
-      forma: {
-        forma: `circulo`,
-        x: 120,
-        z: 120,
-        radio: 18
-      }
-    }]
-  },
-  b = 12,
-  x = p.halfWidth,
-  S = p.depth,
-  ge = {
-    id: `fuego`,
-    halfWidth: x,
-    depth: S,
-    superficie: `normal`,
-    etapa: 7,
-    obstaculos: [{
-      tipo: `lava`,
-      forma: {
-        forma: `rect`,
-        xMin: -x,
-        xMax: x,
-        zMin: 0,
-        zMax: b
-      }
-    }, {
-      tipo: `lava`,
-      forma: {
-        forma: `rect`,
-        xMin: -x,
-        xMax: x,
-        zMin: S - b,
-        zMax: S
-      }
-    }, {
-      tipo: `lava`,
-      forma: {
-        forma: `rect`,
-        xMin: -x,
-        xMax: -x + b,
-        zMin: 0,
-        zMax: S
-      }
-    }, {
-      tipo: `lava`,
-      forma: {
-        forma: `rect`,
-        xMin: x - b,
-        xMax: x,
-        zMin: 0,
-        zMax: S
-      }
-    }, ...ae.map(([e, t, n]) => ({
-      tipo: `lava`,
-      forma: {
-        forma: `circulo`,
-        x: e,
-        z: t,
-        radio: n
-      }
-    })), {
-      tipo: `suelo`,
-      forma: {
-        forma: `rect`,
-        xMin: 72,
-        xMax: 170,
-        zMin: 54,
-        zMax: 86
-      }
-    }, {
-      tipo: `suelo`,
-      forma: {
-        forma: `rect`,
-        xMin: -170,
-        xMax: -72,
-        zMin: 394,
-        zMax: 426
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: -20,
-        z: 380,
-        radio: 22
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: 20,
-        z: 100,
-        radio: 22
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -22.3,
-        z1: 455,
-        x2: 22.3,
-        z2: 455,
-        radio: 20.2
-      }
-    }]
-  },
-  _e = {
-    id: `hielo`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `hielo`,
-    etapa: 9,
-    volantesSobreHoyos: !0,
-    obstaculos: [{
-      tipo: `hoyo`,
-      forma: {
-        forma: `capsula`,
-        x1: -160.59,
-        z1: 397.93,
-        x2: -115.41,
-        z2: 397.93,
-        radio: 15.91
-      }
-    }, {
-      tipo: `hoyo`,
-      forma: {
-        forma: `capsula`,
-        x1: 82.13,
-        z1: 345.68,
-        x2: 107.87,
-        z2: 345.68,
-        radio: 23.63
-      }
-    }, {
-      tipo: `hoyo`,
-      forma: {
-        forma: `capsula`,
-        x1: 149.41,
-        z1: 122.01,
-        x2: 204.59,
-        z2: 122.01,
-        radio: 10.91
-      }
-    }, {
-      tipo: `hoyo`,
-      forma: {
-        forma: `capsula`,
-        x1: -130.03,
-        z1: 95.47,
-        x2: -89.97,
-        z2: 95.47,
-        radio: 16.47
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -55,
-        z1: 435,
-        x2: -25,
-        z2: 435,
-        radio: 21
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: 300,
-        z: 160,
-        radio: 20
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: -315,
-        z: 330,
-        radio: 20
-      }
-    }]
-  },
-  ve = {
-    id: `nido`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 12,
-    viento: !0,
-    abismo: !0,
-    obstaculos: [{
-      tipo: `hoyo`,
-      forma: {
-        forma: `afuera`,
-        circulos: [{
-          x: -258,
-          z: 240,
-          radio: 116
-        }, {
-          x: 258,
-          z: 238,
-          radio: 117
-        }, {
-          x: 6,
-          z: 241,
-          radio: 60
-        }, {
-          x: -91,
-          z: 346,
-          radio: 57
-        }, {
-          x: -91,
-          z: 138,
-          radio: 52
-        }, {
-          x: 97,
-          z: 336,
-          radio: 44
-        }, {
-          x: 95,
-          z: 143,
-          radio: 48
-        }, {
-          x: 16,
-          z: 402,
-          radio: 37
-        }, {
-          x: 5,
-          z: 80,
-          radio: 34
-        }]
-      }
-    }]
-  },
-  ye = .7,
-  be = {
-    id: `planta`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 4,
-    obstaculos: [{
-      tipo: `charco`,
-      factor: ye,
-      forma: {
-        forma: `capsula`,
-        x1: -95,
-        z1: 395,
-        x2: 45,
-        z2: 375,
-        radio: 44
-      }
-    }, {
-      tipo: `charco`,
-      factor: ye,
-      forma: {
-        forma: `circulo`,
-        x: -175,
-        z: 100,
-        radio: 54
-      }
-    }, {
-      tipo: `charco`,
-      factor: ye,
-      forma: {
-        forma: `capsula`,
-        x1: 115,
-        z1: 140,
-        x2: 205,
-        z2: 95,
-        radio: 40
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: -215,
-        z: 380,
-        radio: 20
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: 40,
-        z: 90,
-        radio: 20
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `circulo`,
-        x: 250,
-        z: 405,
-        radio: 15
-      }
-    }]
-  },
-  xe = {
-    id: `psiquica`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 6,
-    obstaculos: [{
-      tipo: `baldosa`,
-      par: 0,
-      forma: {
-        forma: `circulo`,
-        x: -125,
-        z: 420,
-        radio: 22
-      }
-    }, {
-      tipo: `baldosa`,
-      par: 0,
-      forma: {
-        forma: `circulo`,
-        x: 125,
-        z: 60,
-        radio: 22
-      }
-    }, {
-      tipo: `baldosa`,
-      par: 1,
-      forma: {
-        forma: `circulo`,
-        x: -240,
-        z: 80,
-        radio: 22
-      }
-    }, {
-      tipo: `baldosa`,
-      par: 1,
-      forma: {
-        forma: `circulo`,
-        x: 240,
-        z: 400,
-        radio: 22
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -18,
-        z1: 150,
-        x2: 18,
-        z2: 140,
-        radio: 22
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -18,
-        z1: 330,
-        x2: 18,
-        z2: 340,
-        radio: 22
-      }
-    }]
-  },
-  Se = {
-    id: `roca`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 1,
-    obstaculos: [{
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: -180.5,
-        z1: 372,
-        x2: -159.5,
-        z2: 372,
-        radio: 23.5
-      }
-    }, {
-      tipo: `muro`,
-      forma: {
-        forma: `capsula`,
-        x1: 166.2,
-        z1: 108,
-        x2: 173.8,
-        z2: 108,
-        radio: 25.2
-      }
-    }]
-  };
-
-function C(e, t, n, r, i, a) {
-  return {
-    tipo: `cinta`,
-    direccion: {
-      x: i,
-      z: a
-    },
-    forma: {
-      forma: `rect`,
-      xMin: e,
-      xMax: t,
-      zMin: n,
-      zMax: r
-    }
-  }
-}
-var Ce = {
-    id: `tierra`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 8,
-    obstaculos: [C(124, 156, 250, 440, 0, 1), C(-205, -15, 364, 396, -1, 0), C(-156, -124, 40, 230, 0, -1), C(15, 205, 84, 116, 1, 0)]
-  },
-  we = {
-    periodo: 30,
-    respiro: 10
-  },
-  Te = {
-    x: 0,
-    z: p.depth / 2
-  };
-
-function Ee(e, t, n) {
-  return {
-    tipo: `lava`,
-    efecto: `veneno`,
-    forma: {
-      forma: `circulo`,
-      x: e,
-      z: t,
-      radio: n
-    },
-    deriva: {
-      centro: Te,
-      ...we
-    }
-  }
-}
-var De = {
-    id: `veneno`,
-    halfWidth: p.halfWidth,
-    depth: p.depth,
-    superficie: `normal`,
-    etapa: 5,
-    obstaculos: [Ee(-105, 335, 72), Ee(105, 145, 72)]
-  },
-  Oe = [`estadio`, `roca`, `agua`, `electrica`, `planta`, `veneno`, `psiquica`, `fuego`, `tierra`, `hielo`, `dojo`, `cementerio`, `nido`, ...(window.__PR_ARENAS_NUEVAS?.ids ?? [])],
-  ke = {
-    estadio: re,
-    roca: Se,
-    agua: fe,
-    electrica: he,
-    planta: be,
-    veneno: De,
-    psiquica: xe,
-    fuego: ge,
-    tierra: Ce,
-    hielo: _e,
-    dojo: me,
-    cementerio: pe,
-    nido: ve
-  };
-
-// ARENAS NUEVAS (las 12 del online que se conservaron): sus datos viven en server/data/new-arenas.js
-// (window.__PR_ARENAS_NUEVAS). Sus ids estan en `Oe` (lista normal: selector del online y azar), pero el mapa
-// se busca con `arenaNueva` y no en `ke`.
-var arenaNueva = e => typeof e == `string` && window.__PR_ARENAS_NUEVAS && Object.hasOwn(window.__PR_ARENAS_NUEVAS.mapas, e) ? window.__PR_ARENAS_NUEVAS.mapas[e] : null;
+// The arenas live one per file in js/arenas/ (index.js: list, order and lookup). `Oe` is the list in game order
+// (selectors and the random pick); `je` gives the fight data of an id (the default arena if it does not exist).
+var Oe = [...IDS_DE_ARENAS];
 
 function w(e) {
-  return typeof e == `string` && (Object.hasOwn(ke, e) || arenaNueva(e) !== null)
+  return mapaDeArena(e) !== null
 }
 
 function je(e) {
-  return typeof e == `string` && Object.hasOwn(ke, e) ? ke[e] : arenaNueva(e) ?? re
+  return mapaDeArena(e) ?? re
 }
 
 function Me(e) {
@@ -733,7 +47,7 @@ function Ne(e) {
   return e.elegir(Oe) ?? `estadio`
 }
 var T = window.PR_IDIOMA.dicc("match"),
-  // Arena names: section "arenas" (the classic ones and the new ones of server/data/new-arenas.js)
+  // Arena names: section "arenas" of the language files
   Pe = e => window.PR_IDIOMA.t(`arenas.${e}`) ?? void 0,
   Fe = e => T().nivelDeBot.nombres[e],
   Ie = window.PR_IDIOMA.dicc("gamepad"),
@@ -758,7 +72,7 @@ var T = window.PR_IDIOMA.dicc("match"),
   },
   Le = [E.ARRIBA, E.ABAJO, E.IZQUIERDA, E.DERECHA],
   Re = 16,
-  D = [`mov1`, `mov2`, `mov3`, `mov4`, `esquivar`, `saltar`, `cancelar`, `bancoIzq`, `bancoDer`, `sacar`, `pausa`],
+  D = [`lanzar`, `mov1`, `mov2`, `mov3`, `mov4`, `esquivar`, `saltar`, `cancelar`, `sacar`, `bancoIzq`, `bancoDer`, `movAnterior`, `movSiguiente`, `pausa`, `salir`],
   O = [`confirmar`, `volver`],
   ze = [...D, ...O],
   Be = [`mov1`, `mov2`, `mov3`, `mov4`],
@@ -773,17 +87,21 @@ var T = window.PR_IDIOMA.dicc("match"),
     i: e
   }),
   Ue = {
-    mov1: [k(E.LB)],
-    mov2: [k(E.RB)],
-    mov3: [k(E.LT)],
-    mov4: [k(E.RT)],
-    esquivar: [k(E.A)],
-    saltar: [k(E.ARRIBA)],
-    cancelar: [k(E.B)],
-    bancoIzq: [k(E.X), k(E.IZQUIERDA)],
-    bancoDer: [k(E.Y), k(E.DERECHA)],
-    sacar: [k(E.BACK)],
+    lanzar: [k(E.L3)],
+    mov1: [k(E.A)],
+    mov2: [k(E.B)],
+    mov3: [k(E.X)],
+    mov4: [k(E.Y)],
+    esquivar: [k(E.RT)],
+    saltar: [k(E.LT)],
+    cancelar: [k(E.LB)],
+    sacar: [k(E.RB)],
+    bancoIzq: [k(E.IZQUIERDA)],
+    bancoDer: [k(E.DERECHA)],
+    movAnterior: [k(E.ABAJO)],
+    movSiguiente: [k(E.ARRIBA)],
     pausa: [k(E.START)],
+    salir: [k(E.BACK)],
     confirmar: [k(E.A)],
     volver: [k(E.B)]
   },
@@ -792,7 +110,8 @@ var T = window.PR_IDIOMA.dicc("match"),
     zona: `media`,
     invertirY: !1,
     vibracion: !0,
-    sticksCruzados: !1
+    sticksCruzados: !1,
+    autoapuntado: !0
   };
 
 function We(e) {
@@ -899,7 +218,8 @@ function Qe(e) {
     zona: n,
     invertirY: r(t.invertirY, A.invertirY),
     vibracion: r(t.vibracion, A.vibracion),
-    sticksCruzados: r(t.sticksCruzados, A.sticksCruzados)
+    sticksCruzados: r(t.sticksCruzados, A.sticksCruzados),
+    autoapuntado: r(t.autoapuntado, A.autoapuntado)
   }
 }
 var M = {
@@ -1258,11 +578,6 @@ function At(e) {
 var jt = e => `polygon(${e.map(([e,t])=>`${e}px ${t}px`).join(`,`)})`,
   R = e => `M${e.map(([e,t])=>`${e} ${t}`).join(` L`)} Z`;
 
-function Mt(e, t, n, r, i) {
-  if (t <= 0 || n <= 0) return;
-  let [a, o, s] = [0, 1, 2].map(e => kt(t, n, r, i, e));
-  e.style.clipPath = jt(a), e.style.setProperty(`--anillo-ext`, `path(evenodd, "${R(a)} ${R(o)}")`), e.style.setProperty(`--anillo-int`, `path(evenodd, "${R(o)} ${R(s)}")`)
-}
 
 // Shapes already computed by size and form: many buttons share the same ones
 var zFormas = new Map;
@@ -1906,190 +1221,18 @@ function Pn(e, t) {
   e.style.transform = `translate(${Math.round(n.left-r.left)}px, ${Math.round(n.top-r.top)}px) scale(${i})`
 }
 var Y = window.PR_IDIOMA.dicc("friends"),
-  X = window.PR_IDIOMA.dicc("onlineRoom"),
-  // The online server answers in Spanish: each answer it sends -> its key in "serverMessages"
-  Fn = {
-    "sal de la sala para cambiar el apodo": `salParaCambiarApodo`,
-    "ese código es el tuyo": `codigoTuyo`,
-    "sin sala": `sinSala`,
-    "ya está en tu sala": `yaEstaEnTuSala`,
-    "ya lo invitaste": `yaLoInvitaste`,
-    "no se pudo empezar": `noSePudoEmpezar`,
-    "la sala falló": `salaFallo`,
-    "ya estás en una sala": `yaEstasEnSala`,
-    "sala libre: envía el equipo entero": `salaLibreEquipo`,
-    "sala competitiva: envía tus lugares": `salaCompetitivaLugares`,
-    "competitivo: juega 3 contra 3": `competitivoTres`
-  };
+  X = window.PR_IDIOMA.dicc("onlineRoom");
 
-function normalizarDetalleSala(e) {
-  return String(e)
-    .replaceAll(`sala libre: mandá el equipo entero`, `sala libre: envía el equipo entero`)
-    .replaceAll(`sala competitiva: mandá tus lugares`, `sala competitiva: envía tus lugares`);
-}
-
-// The language the online server writes its answers in: an unknown answer is shown as it comes only to players of that language
-var IDIOMA_DEL_SERVIDOR = `es`;
-
-function In(e) {
-  if (!e) return null;
-  let t = normalizarDetalleSala(e),
-    n = Fn[t];
-  return n ? window.PR_IDIOMA.t(`serverMessages.${n}`) : te() === IDIOMA_DEL_SERVIDOR ? t.replace(/apodo/g, `nombre de usuario`) : null
-}
-var Ln = (e, t) => ({
-    get texto() {
-      return e()
-    },
-    error: t
-  }),
-  Rn = {
-    cuenta: null,
-    amigos: [],
-    entrantes: [],
-    salientes: [],
-    bloqueados: [],
-    listas: !1,
-    invitaciones: [],
-    aviso: null,
-    borrada: null
-  },
-  zn = 3,
-  Bn = new Set([`sinCuenta`, `sesionVencida`, `cuentasNoDisponibles`, `sinApodo`, `apodoTomado`, `apodoInvalido`, `cambioDeApodo`, `noEncontrado`, `limiteAmigos`, `limiteSolicitudes`, `demasiadasSolicitudes`, `loBloqueaste`, `amigoNoDisponible`, `limiteInvitaciones`]);
+var Bn = new Set([`sinCuenta`, `sesionVencida`, `cuentasNoDisponibles`, `sinApodo`, `apodoTomado`, `apodoInvalido`, `cambioDeApodo`, `noEncontrado`, `limiteAmigos`, `limiteSolicitudes`, `demasiadasSolicitudes`, `loBloqueaste`, `amigoNoDisponible`, `limiteInvitaciones`]);
 
 function Vn(e) {
   return e >= 3600 ? T().horas(Math.ceil(e/3600)) : e >= 60 ? T().minutos(Math.ceil(e/60)) : T().segundos(Math.max(1,Math.ceil(e)))
 }
 
-function Hn(e, t) {
-  let n = Y().errores;
-  switch (e) {
-    case `sinCuenta`:
-      return n.sinCuenta;
-    case `sesionVencida`:
-      return n.sesionVencida;
-    case `cuentasNoDisponibles`:
-      return n.cuentasNoDisponibles;
-    case `sinApodo`:
-      return n.sinApodo;
-    case `apodoTomado`:
-      return n.apodoTomado;
-    case `apodoInvalido`:
-      return n.apodoInvalido;
-    case `cambioDeApodo`:
-      return n.cambioDeApodo(Vn(Number(t) || 86400));
-    case `noEncontrado`:
-      return n.noEncontrado;
-    case `limiteAmigos`:
-      return t === `bloqueados` ? n.maximoBloqueados : n.maximoAmigos;
-    case `limiteSolicitudes`:
-      return t === `bandeja llena` ? n.bandejaLlena : n.sinResponder;
-    case `demasiadasSolicitudes`:
-      return n.demasiadasSolicitudes;
-    case `loBloqueaste`:
-      return n.loBloqueaste;
-    case `amigoNoDisponible`:
-      return n.amigoNoDisponible;
-    case `limiteInvitaciones`:
-      return n.limiteInvitaciones;
-    case `orden`: {
-      let e = In(t);
-      return e ? n.ordenConDetalle(e) : n.orden
-    }
-    case `flood`:
-      return n.flood;
-    default:
-      return n.otro
-  }
-}
-var Un = e => t => t.de.codigo !== e;
 
-function Wn(e, t, n) {
-  switch (t.t) {
-    case `cuenta`:
-      return {
-        ...e, cuenta: t
-      };
-    case `amigos`:
-      return {
-        ...e, amigos: t.amigos, entrantes: t.entrantes, salientes: t.salientes, bloqueados: t.bloqueados, listas: !0
-      };
-    case `presencia`:
-      return {
-        ...e, amigos: e.amigos.map(e => e.codigo === t.codigo ? {
-          ...e,
-          estado: t.estado
-        } : e)
-      };
-    case `invitacion`: {
-      let r = {
-        de: t.de,
-        sala: t.sala,
-        modo: t.modo,
-        vence: n + t.segundos * 1e3
-      };
-      return {
-        ...e,
-        invitaciones: [r, ...e.invitaciones.filter(Un(t.de.codigo))].slice(0, zn)
-      }
-    }
-    case `hecho`: {
-      let n = e.amigos.find(e => e.codigo === t.codigo)?.apodo ?? Y().tuAmigo;
-      return {
-        ...e,
-        aviso: Ln(() => Y().invitacionEnviada(n), !1)
-      }
-    }
-    case `cuentaBorrada`:
-      return {
-        ...e, borrada: {
-          completa: t.completa
-        }
-      };
-    case `error`:
-      return {
-        ...e, aviso: Ln(() => Hn(t.codigo, t.detalle), !0)
-      };
-    default:
-      return e
-  }
-}
 
-function Gn(e, t) {
-  return e.invitaciones.filter(e => e.vence > t)
-}
 
-function Kn(e, t) {
-  return {
-    ...e,
-    invitaciones: e.invitaciones.filter(e => e.sala !== t)
-  }
-}
-var qn = {
-  enSala: 0,
-  conectado: 1,
-  enCombate: 2,
-  desconectado: 3
-};
 
-function Jn(e) {
-  return [...e].sort((e, t) => qn[e.estado] - qn[t.estado] || e.apodo.localeCompare(t.apodo, `es`))
-}
-var Yn = {
-    get desconectado() {
-      return Y().estado.desconectado
-    },
-    get conectado() {
-      return Y().estado.conectado
-    },
-    get enSala() {
-      return Y().estado.enSala
-    },
-    get enCombate() {
-      return Y().estado.enCombate
-    }
-  },
-  Xn = e => e.estado === `conectado` || e.estado === `enSala`;
 
 function Zn(t) {
   let n = t.trim().normalize(`NFC`);
@@ -2108,19 +1251,6 @@ function Zn(t) {
   }
 }
 
-function Qn(e) {
-  let t = e.toUpperCase().replace(/[\s-]/g, ``);
-  return t.length === 8 ? n.safeParse(t).success ? {
-    ok: !0,
-    codigo: t
-  } : {
-    ok: !1,
-    error: Y().codigo.inexistente
-  } : {
-    ok: !1,
-    error: Y().codigo.largo
-  }
-}
 var $n = e => `${e.slice(0,4)}-${e.slice(4)}`,
   er = `https://pokemon-arena-servidor.fly.dev`;
 
@@ -2136,54 +1266,7 @@ function tr(e) {
   return t(e.VITE_SERVIDOR_URL?.trim() || e.defecto) ?? t(e.defecto) ?? e.defecto
 }
 
-function nr(e, t) {
-  let n = X();
-  switch (e) {
-    case `version`:
-      return n.version;
-    case `malformado`:
-      return n.malformado;
-    case `flood`:
-      return n.flood;
-    case `orden`:
-      return n.orden;
-    case `salaInexistente`:
-      return n.salaInexistente;
-    case `salaLlena`:
-      return t === `espera llena` ? n.esperaLlena : n.salaLlena;
-    case `asientoOcupado`:
-      return n.asientoOcupado;
-    case `equipoInvalido`:
-      return rr(t);
-    case `noAnfitrion`:
-      return n.noAnfitrion;
-    case `echado`:
-      return n.echado;
-    case `faltanListos`:
-      return t === `asientos vacíos` ? n.asientosVacios : t === `nadie sentado` ? n.nadieSentado : n.faltanListos;
-    case `limiteSalas`:
-      return n.limiteSalas;
-    case `limiteConexiones`:
-      return n.limiteConexiones;
-    case `inactivo`:
-      return n.inactivo;
-    case `servidorLleno`:
-      return n.servidorLleno;
-    case `reanudacion`:
-      return n.reanudacion;
-    case `reemplazado`:
-      return n.reemplazado;
-    case `token`:
-      return n.token;
-    default:
-      return Hn(e, t)
-  }
-}
 
-function rr(e) {
-  let t = e === void 0 ? null : In(e);
-  return t ? X().equipoInvalidoPor(t) : X().equipoInvalido
-}
 var ir = new Set([`version`, `malformado`, `flood`, `echado`, `inactivo`, `limiteConexiones`, `reanudacion`, `reemplazado`, `token`]);
 
 function ar(e) {
@@ -2203,511 +1286,19 @@ function ar(e) {
   }
 }
 
-function or(e) {
-  let t = e.toUpperCase().replace(/[^A-Z]/g, ``);
-  return t.length === 6 ? o.safeParse(t).success ? {
-    ok: !0,
-    codigo: t
-  } : {
-    ok: !1,
-    error: X().codigoNoExiste
-  } : {
-    ok: !1,
-    error: X().codigoLargo
-  }
-}
 
-function sr(e, t) {
-  if (e.length < t) return {
-    ok: !1,
-    error: X().juegaContra(t, e.length)
-  };
-  let n = a.safeParse({
-    t: `equipo`,
-    miembros: e.slice(0, 6).map(e => ({
-      key: e.key,
-      movimientos: [...e.movimientos]
-    })),
-    titulares: Array.from({
-      length: t
-    }, (e, t) => t)
-  });
-  return n.success ? {
-    ok: !0,
-    msg: n.data
-  } : {
-    ok: !1,
-    error: X().equipoNoSeManda
-  }
-}
 
-function cr(e) {
-  let t = c.lugaresDeCompetitivo;
-  if (e === null || e.length !== t) return {
-    ok: !1,
-    error: X().elegiDeTuColeccion(t)
-  };
-  let n = a.safeParse({
-    t: `equipo`,
-    lugares: [...e]
-  });
-  return n.success ? {
-    ok: !0,
-    msg: n.data
-  } : {
-    ok: !1,
-    error: X().coleccionNoSeManda
-  }
-}
-var Z = {
-    fase: `desconectado`,
-    jugadorId: null,
-    sala: null,
-    inicio: null,
-    error: null,
-    fatal: !1,
-    reanudando: !1,
-    social: null,
-    previa: null,
-    salasPublicas: null
-  },
+var 
   lr = new Set([`cuenta`, `amigos`, `presencia`, `invitacion`, `hecho`, `cuentaBorrada`]),
-  ur = new Set([`social`, `ya lo invitaste`, `sin sala`, `ya está en tu sala`, `ese código es el tuyo`, `sal de la sala para cambiar el apodo`]),
-  dr = e => e.t === `error` && (Bn.has(e.codigo) || (e.codigo === `orden` || e.codigo === `flood`) && ur.has(e.detalle ?? ``));
+  ur = new Set([`social`, `ya lo invitaste`, `sin sala`, `ya está en tu sala`, `ese código es el tuyo`, `sal de la sala para cambiar el apodo`]);
 
-function fr(e, t, n = Date.now()) {
-  if (lr.has(t.t) || dr(t)) return {
-    ...e,
-    social: Wn(e.social ?? Rn, t, n)
-  };
-  switch (t.t) {
-    case `bienvenida`:
-      return {
-        ...e, fase: e.reanudando ? `conectando` : `sinSala`, jugadorId: t.jugadorId, error: null, fatal: !1
-      };
-    case `estadoSala`:
-      return pr(e, t);
-    case `infoSala`:
-      return {
-        ...e, previa: t, error: null
-      };
-    case `salasPublicas`:
-      return {
-        ...e, salasPublicas: t.salas
-      };
-    case `inicio`:
-      return {
-        ...e, fase: `jugando`, inicio: t, error: null, reanudando: !1
-      };
-    case `error`: {
-      let n = ir.has(t.codigo);
-      return {
-        ...e,
-        error: nr(t.codigo, t.detalle),
-        fatal: e.fatal || n,
-        ...t.codigo === `echado` ? {
-          sala: null
-        } : {},
-        ...t.codigo === `reanudacion` ? {
-          reanudando: !1
-        } : {}
-      }
-    }
-    default:
-      return e
-  }
-}
 
-function pr(e, t) {
-  return e.fase === `sinSala` && e.sala === null && t.fase !== `esperando` ? e : t.asientos.some(t => t.ocupante?.tipo === `humano` && t.ocupante.jugadorId === e.jugadorId) || t.espera.some(t => t.jugadorId === e.jugadorId) ? t.fase === `esperando` ? {
-    ...e,
-    fase: `enSala`,
-    sala: t,
-    inicio: null
-  } : {
-    ...e,
-    fase: e.inicio ? `jugando` : `enSala`,
-    sala: t
-  } : {
-    ...e,
-    fase: `sinSala`,
-    sala: null
-  }
-}
 
-function Q(e, t) {
-  let n = e.error ?? (t ? X().sinConexion : X().conexionCortada);
-  return {
-    ...e,
-    fase: `cerrado`,
-    error: n,
-    fatal: !0,
-    sala: e.fatal ? null : e.sala
-  }
-}
-var mr = e => Fe(e).toLowerCase();
 
-function hr(e, t) {
-  let n = t !== null && e.anfitrion === t;
-  return [...e.asientos].sort((e, t) => e.lado - t.lado || e.indice - t.indice).map(r => {
-    let i = r.ocupante;
-    if (!i) return {
-      lado: r.lado,
-      indice: r.indice,
-      tipo: `vacio`,
-      jugadorId: null,
-      esYo: !1,
-      esDueno: !1,
-      listo: !1,
-      equipoListo: !1,
-      puedoEchar: !1,
-      deCuenta: !1,
-      texto: e.nivelBot ? X().asientoLibreConBot(mr(e.nivelBot)) : X().esperandoJugador
-    };
-    if (i.tipo === `bot`) return {
-      lado: r.lado,
-      indice: r.indice,
-      tipo: `bot`,
-      jugadorId: null,
-      esYo: !1,
-      esDueno: !1,
-      listo: !0,
-      equipoListo: !0,
-      puedoEchar: !1,
-      deCuenta: !1,
-      texto: X().bot(mr(i.nivel))
-    };
-    let a = i.jugadorId === t;
-    return {
-      lado: r.lado,
-      indice: r.indice,
-      tipo: `humano`,
-      jugadorId: i.jugadorId,
-      esYo: a,
-      esDueno: i.jugadorId === e.anfitrion,
-      listo: i.listo,
-      equipoListo: i.equipoListo,
-      puedoEchar: n && !a && e.fase === `esperando`,
-      texto: i.apodo,
-      deCuenta: i.cuenta === !0
-    }
-  })
-}
 
-function gr(e, t) {
-  let n = t !== null && e.anfitrion === t;
-  return e.espera.map(r => ({
-    jugadorId: r.jugadorId,
-    texto: r.apodo,
-    esYo: r.jugadorId === t,
-    esDueno: r.jugadorId === e.anfitrion,
-    equipoListo: r.equipoListo,
-    puedoEchar: n && r.jugadorId !== t && e.fase === `esperando`,
-    deCuenta: r.cuenta === !0
-  }))
-}
-var _r = (e, t) => t !== null && e.espera.some(e => e.jugadorId === t),
-  vr = 1,
-  yr = class {
-    socket = null;
-    estado = Z;
-    abrio = !1;
-    apodo = null;
-    llave = null;
-    holaSinRespuesta = !1;
-    conexiones = 0;
-    sostenida = 0;
-    oyentes = new Set;
-    oyentesDeMensajes = new Set;
-    url;
-    crearSocket;
-    token;
-    constructor(e, t = e => new WebSocket(e), n = {}) {
-      this.url = e, this.crearSocket = t, this.token = n.token ?? (() => null)
-    }
-    get actual() {
-      return this.estado
-    }
-    alCambiar(e) {
-      return this.oyentes.add(e), () => this.oyentes.delete(e)
-    }
-    alMensaje(e) {
-      return this.oyentesDeMensajes.add(e), () => this.oyentesDeMensajes.delete(e)
-    }
-    canalDeHistoria() {
-      return {
-        mandar: e => this.mandar(e),
-        alMensaje: e => this.alMensaje(e)
-      }
-    }
-    canalDePartida() {
-      return {
-        mandar: e => this.mandar(e)
-      }
-    }
-    get saludando() {
-      return this.holaSinRespuesta
-    }
-    get abierto() {
-      return this.socket?.readyState === vr
-    }
-    get conexion() {
-      return this.conexiones
-    }
-    poner(e) {
-      this.estado = e;
-      for (let t of this.oyentes) t(e)
-    }
-    conectar(e) {
-      this.sostenida > 0 || (this.cerrar(), this.apodo = e, this.abrir(e, null))
-    }
-    reanudar() {
-      let {
-        apodo: e,
-        llave: t
-      } = this;
-      return !e || !t ? !1 : (this.soltarSocket(), this.abrir(e, t), !0)
-    }
-    sostener() {
-      this.sostenida++;
-      let e = !1;
-      return () => {
-        e || (e = !0, this.sostenida--)
-      }
-    }
-    darPorCaida() {
-      this.socket && (this.soltarSocket(), this.poner(Q(this.estado, !1)))
-    }
-    abrir(e, n) {
-      this.abrio = !1, this.conexiones++, this.poner({
-        ...Z,
-        fase: `conectando`,
-        reanudando: n !== null
-      });
-      let r;
-      try {
-        r = this.crearSocket(this.url)
-      } catch {
-        this.poner(Q(this.estado, !0));
-        return
-      }
-      this.socket = r, r.onopen = () => {
-        this.abrio = !0, this.holaSinRespuesta = !0;
-        let r = t.safeParse(this.token()).data;
-        this.mandar({
-          t: `hola`,
-          version: 36,
-          apodo: e,
-          ...n ? {
-            reanudar: n
-          } : {},
-          ...r ? {
-            token: r
-          } : {}
-        })
-      }, r.onmessage = e => {
-        if (this.socket !== r || typeof e.data != `string`) return;
-        let t = i(e.data);
-        if (!t) window.PR_CONSOLA.warn(`mensajeServidorProtocolo`, null);
-        else {
-          this.holaSinRespuesta = !1, t.t === `bienvenida` && (this.llave = t.reanudacion ?? null), this.poner(fr(this.estado, t));
-          for (let e of this.oyentesDeMensajes) e(t)
-        }
-      }, r.onclose = () => {
-        this.socket === r && (this.socket = null, this.holaSinRespuesta = !1, this.poner(Q(this.estado, !this.abrio)))
-      }, r.onerror = () => void 0
-    }
-    mandar(e) {
-      let t = this.socket;
-      if (!t || t.readyState !== vr) return !1;
-      let n = r.safeParse(e);
-      return n.success ? (t.send(JSON.stringify(n.data)), !0) : (window.PR_CONSOLA.error(`mensajePropioProtocolo`, null, n.error.issues), !1)
-    }
-    accion(e) {
-      return this.estado.error && !this.estado.fatal && this.poner({
-        ...this.estado,
-        error: null
-      }), this.mandar(e)
-    }
-    crearSala(e, t, n, r = `competitivo`, i = !1) {
-      return this.accion({
-        t: `crearSala`,
-        modo: e,
-        titulares: t,
-        nivelBot: n,
-        combate: r,
-        ...i ? {
-          publica: i
-        } : {}
-      })
-    }
-    listarSalas() {
-      return this.mandar({
-        t: `listarSalas`
-      })
-    }
-    ponerVisibilidad(e) {
-      return this.accion({
-        t: `visibilidad`,
-        publica: e
-      })
-    }
-    verSala(e) {
-      return this.accion({
-        t: `verSala`,
-        codigo: e
-      })
-    }
-    entrarSala(e) {
-      return this.accion({
-        t: `entrarSala`,
-        codigo: e
-      })
-    }
-    mandarEquipo(e) {
-      return this.accion(e)
-    }
-    listo(e) {
-      return this.accion({
-        t: `listo`,
-        listo: e
-      })
-    }
-    empezar() {
-      return this.accion({
-        t: `empezar`
-      })
-    }
-    echar(e) {
-      return this.accion({
-        t: `echar`,
-        jugadorId: e
-      })
-    }
-    elegirArena(e) {
-      return this.accion({
-        t: `arena`,
-        arena: e
-      })
-    }
-    pasarseDeLado(e) {
-      return this.accion({
-        t: `asiento`,
-        lado: e
-      })
-    }
-    pasarAEspera() {
-      return this.accion({
-        t: `esperar`
-      })
-    }
-    salirDeLaSala() {
-      this.mandar({
-        t: `salir`
-      }) && this.poner({
-        ...this.estado,
-        fase: `sinSala`,
-        sala: null,
-        inicio: null,
-        error: null
-      })
-    }
-    accionSocial(e) {
-      let t = this.estado.social;
-      return t?.aviso && this.poner({
-        ...this.estado,
-        social: {
-          ...t,
-          aviso: null
-        }
-      }), this.mandar(e)
-    }
-    mandarEquipos(e) {
-      return this.mandar(e)
-    }
-    renovar(e) {
-      return this.mandar({
-        t: `renovar`,
-        token: e
-      })
-    }
-    elegirApodo(e) {
-      return this.accionSocial({
-        t: `elegirApodo`,
-        apodo: e
-      })
-    }
-    marcar(e) {
-      return this.mandar({
-        t: `marcar`,
-        marca: e
-      })
-    }
-    agregarAmigo(e) {
-      return this.accionSocial({
-        t: `agregarAmigo`,
-        ...e
-      })
-    }
-    responderAmistad(e, t) {
-      return this.accionSocial({
-        t: `responderAmistad`,
-        codigo: e,
-        aceptar: t
-      })
-    }
-    quitarAmigo(e) {
-      return this.accionSocial({
-        t: `quitarAmigo`,
-        codigo: e
-      })
-    }
-    bloquear(e) {
-      return this.accionSocial({
-        t: `bloquear`,
-        codigo: e
-      })
-    }
-    desbloquear(e) {
-      return this.accionSocial({
-        t: `desbloquear`,
-        codigo: e
-      })
-    }
-    invitar(e) {
-      return this.accionSocial({
-        t: `invitar`,
-        codigo: e
-      })
-    }
-    borrarCuenta() {
-      return this.accionSocial({
-        t: `borrarCuenta`,
-        confirmar: `BORRAR`
-      })
-    }
-    descartarInvitacion(e) {
-      let t = this.estado.social;
-      t && this.poner({
-        ...this.estado,
-        social: Kn(t, e)
-      })
-    }
-    cerrar() {
-      this.soltarSocket(), this.llave = null, this.poner({
-        ...Z
-      })
-    }
-    soltarSocket() {
-      let e = this.socket;
-      if (this.socket = null, this.holaSinRespuesta = !1, e) {
-        e.onopen = e.onmessage = e.onclose = e.onerror = null;
-        try {
-          e.close(1e3)
-        } catch {}
-      }
-    }
-  },
+var 
+  
+  
   br = {
     rombo: [`....X....`, `...XXX...`, `..XXXXX..`, `.XXXXXXX.`, `XXXXXXXXX`, `.XXXXXXX.`, `..XXXXX..`, `...XXX...`, `....X....`],
     destello: [`....X....`, `....X....`, `...XXX...`, `..XXXXX..`, `XXXXXXXXX`, `..XXXXX..`, `...XXX...`, `....X....`, `....X....`],
@@ -2749,7 +1340,6 @@ function Sr(e, t = 3) {
 // Each language's donation page is in src/languages/languages.json ("donar"); the rest use the international one
 var wr = `https://ko-fi.com/ea192000`,
   Tr = e => window.PR_IDIOMA.datos(e)?.donar || wr,
-  Er = 864e5,
   $ = {
     victoriasMinimas: 3,
     diasEntreTarjetas: 2,
@@ -2827,36 +1417,15 @@ function Br(e) {
 var Vr = e => Rr(t => Mr(t, e)),
   Hr = [16.7, 20, 33.4, 50],
   Ur = [1, 5, 10, 20],
-  Wr = 1e3,
-  Gr = [`tarea`, `hoja`, `codigo`, `oculta`, `pausa`],
-  Kr = 1e3,
-  qr = `poketournament.telemetria`;
+  
+  Gr = [`tarea`, `hoja`, `codigo`, `oculta`, `pausa`];
 
 function Jr(e, t) {
   return e.globalPrivacyControl === !0 || e.doNotTrack === `1` || e.doNotTrack === `yes` || t?.doNotTrack === `1`
 }
 
-function Yr() {
-  try {
-    return window.localStorage
-  } catch {
-    return
-  }
-}
 
-function Xr() {
-  try {
-    return Yr()?.getItem(qr) !== `0`
-  } catch {
-    return !0
-  }
-}
 
-function Zr(e) {
-  try {
-    Yr()?.setItem(qr, e ? `1` : `0`)
-  } catch {}
-}
 
 function Qr() {
   return Jr(navigator, window)
@@ -2866,14 +1435,6 @@ function $r() {
   return !1
 }
 
-function ei(e) {
-  try {
-    let t = new URL(e);
-    return t.protocol === `wss:` ? t.protocol = `https:` : t.protocol === `ws:` && (t.protocol = `http:`), t.protocol !== `https:` && t.protocol !== `http:` ? null : (t.pathname = `/telemetria`, t.search = ``, t.hash = ``, t.toString())
-  } catch {
-    return null
-  }
-}
 var ti = null,
   ni = (() => {
     let e = new Uint8Array(8);
@@ -2922,5 +1483,5 @@ function ci(e) {
   })).filter(e => e.n !== 0)
 }
 export {
-  Zt as $, Yn as A, rt as At, jn as B, Pe as Bt, gr as C, yt as Ct, tr as D, at as Dt, cr as E, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Qn as L, Ke as Lt, $n as M, D as Mt, Xn as N, O as Nt, ar as O, dt as Ot, Gn as P, Be as Pt, Ht as Q, X as R, qe as Rt, hr as S, bt as St, sr as T, P as Tt, An as U, Oe as Ut, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, yr as b, z as bt, Hr as c, Jt as ct, Wr as d, $t as dt, K as et, Kr as f, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, Jn as j, N as jt, or as k, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Zr as r, Nt as rt, Xr as s, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, _r as w, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
+  Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, $n as M, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, Jt as ct, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
 };

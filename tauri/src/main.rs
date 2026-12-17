@@ -5,6 +5,7 @@
 use std::path::PathBuf;
 use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
+mod actualizar;
 mod red;
 mod ventana;
 use std::sync::Mutex;
@@ -35,7 +36,8 @@ fn red_cerrar(estado: State<EstadoRed>) {
 }
 
 // Guarda una repeticion (.pkr) eligiendo donde, con la ventana "Guardar como" de Windows: el WebView2 manda las
-// descargas a Descargas sin preguntar. true = guardada, false = cancelada.
+// descargas a Descargas sin preguntar. Empieza en save/<carpeta> (replays), que se crea si no existe. true =
+// guardada, false = cancelada.
 #[tauri::command]
 async fn guardar_archivo(
     app: tauri::AppHandle,
@@ -43,6 +45,7 @@ async fn guardar_archivo(
     contenido: String,
     titulo: String,
     tipo: String,
+    carpeta: String,
 ) -> Result<bool, String> {
     use tauri_plugin_dialog::DialogExt;
     let mut dialogo = app
@@ -50,6 +53,7 @@ async fn guardar_archivo(
         .file()
         .set_title(&titulo)
         .set_file_name(&nombre)
+        .set_directory(subcarpeta_save(&carpeta)?)
         .add_filter(&tipo, &["pkr"]);
     if let Some(w) = app.get_webview_window("principal") {
         dialogo = dialogo.set_parent(&w);
@@ -60,15 +64,59 @@ async fn guardar_archivo(
     Ok(true)
 }
 
+// Abre una repeticion (.pkr) con la ventana "Abrir" de Windows, empezando en save/<carpeta> (replays), que se crea
+// si no existe. Su contenido, o None si se cancela.
+#[tauri::command]
+async fn abrir_archivo(app: tauri::AppHandle, titulo: String, tipo: String, carpeta: String) -> Result<Option<String>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let mut dialogo = app
+        .dialog()
+        .file()
+        .set_title(&titulo)
+        .set_directory(subcarpeta_save(&carpeta)?)
+        .add_filter(&tipo, &["pkr"]);
+    if let Some(w) = app.get_webview_window("principal") {
+        dialogo = dialogo.set_parent(&w);
+    }
+    let Some(ruta) = dialogo.blocking_pick_file() else { return Ok(None) };
+    let ruta = ruta.into_path().map_err(|e| e.to_string())?;
+    std::fs::read_to_string(ruta).map(Some).map_err(|e| e.to_string())
+}
+
+// Version nueva (actualizar.rs): bajar el zip, ver cuanto va y instalarlo (cierra el juego, que se vuelve a abrir)
+#[tauri::command]
+fn actualizar_bajar(estado: State<actualizar::EstadoDescarga>, url: String, nombre: String) -> Result<(), String> {
+    actualizar::bajar(&estado, url, nombre)
+}
+
+#[tauri::command]
+fn actualizar_estado(estado: State<actualizar::EstadoDescarga>) -> actualizar::Descarga {
+    actualizar::estado(&estado)
+}
+
+#[tauri::command]
+fn actualizar_instalar(window: WebviewWindow, nombre: String) -> Result<(), String> {
+    actualizar::instalar(nombre)?;
+    let _ = window.close();
+    Ok(())
+}
+
 // Lo que se inyecta en la pagina: F11, pantalla completa y enlaces externos
 const ESCRITORIO_JS: &str = include_str!("escritorio.js");
 
 fn carpeta_save() -> PathBuf {
-    let base = std::env::current_exe()
-        .ok()
-        .and_then(|exe| exe.parent().map(PathBuf::from))
-        .unwrap_or_else(|| PathBuf::from("."));
-    base.join("save")
+    actualizar::carpeta_juego().join("save")
+}
+
+// Una carpeta dentro de save para cada clase de archivo (replays...), asi no quedan sueltos; se crea si no existe.
+// Solo un nombre simple: nada de rutas
+fn subcarpeta_save(nombre: &str) -> Result<PathBuf, String> {
+    if nombre.is_empty() || !nombre.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        return Err(format!("carpeta no valida: {nombre}"));
+    }
+    let carpeta = carpeta_save().join(nombre);
+    std::fs::create_dir_all(&carpeta).map_err(|e| e.to_string())?;
+    Ok(carpeta)
 }
 
 #[tauri::command]
@@ -96,7 +144,19 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(EstadoRed(Mutex::new(None)))
-        .invoke_handler(tauri::generate_handler![pantalla_completa, abrir_afuera, salir, red_abrir, red_cerrar, guardar_archivo])
+        .manage(actualizar::EstadoDescarga::default())
+        .invoke_handler(tauri::generate_handler![
+            pantalla_completa,
+            abrir_afuera,
+            salir,
+            red_abrir,
+            red_cerrar,
+            guardar_archivo,
+            abrir_archivo,
+            actualizar_bajar,
+            actualizar_estado,
+            actualizar_instalar
+        ])
         .on_window_event(|window, evento| {
             let Some(w) = window.app_handle().get_webview_window(window.label()) else { return };
             let estado = window.state::<EstadoVentana>();
@@ -107,6 +167,7 @@ fn main() {
             }
         })
         .setup(|app| {
+            actualizar::limpiar();
             let save = carpeta_save();
             std::fs::create_dir_all(&save)?;
             let v = ventana::leer(&save);

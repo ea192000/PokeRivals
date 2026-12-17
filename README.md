@@ -193,6 +193,7 @@ Added in this version:
   saved as a replay file and watched again from the account menu.
 - Profiles, training, pause menu, controller support, regional forms, new
   evolutions, Mega Evolutions, potions, berries and the berry garden.
+- The Windows executable checks GitHub for a new version and can update itself.
 - Natures and Effort Points.
 - A **How to Play** guide with cards for the main mechanics (route, gyms,
   safari, shop and laboratory).
@@ -208,14 +209,14 @@ What has been built and played during development:
 - The single-player game: story, gyms, tournaments, Safari, market, laboratory,
   missions and achievements, in the browser.
 - Local multiplayer (two players on one computer) and network battles (1 vs 1,
-  2 vs 2 as allies or rivals, and spectators), tested between several browser
-  windows on one computer.
+  2 vs 2 as allies or rivals, and spectators), tested between browser windows
+  and the Windows executable on one computer.
 - Replays of network battles, saved on your computer.
 
 What is still open:
 
-- Network battles still need testing with the Windows executable and between
-  two different computers, including the firewall prompt. Every computer must
+- Network battles still need testing between two different computers,
+  including the firewall prompt. Every computer must
   run the same version of the game, and a replay only plays back in the version
   that recorded it.
 - Balance is still being tuned: moves, abilities and items may change in future
@@ -257,7 +258,8 @@ data also deletes those profiles.
 Network battles work over a local network or on the same computer, with no
 central server. One player hosts (**HOST** in the NETWORK BATTLE screen), and
 the others join with the host's IP address and port (47800 by default).
-Everyone must run the same version of the game.
+Everyone must run the same version of the game; the browser (with `serve.bat`)
+and the Windows executable can play together.
 
 - **Windows executable:** the relay that connects the players is built in.
   The host only needs to click HOST. The first time, Windows Firewall may ask
@@ -333,6 +335,7 @@ saved games when moving or backing up the game.
 pokerivals/
 ├── src/                 Game served in the browser
 │   ├── js/              Game code
+│   │   ├── arenas/      One module per arena
 │   │   ├── attacks/     One module per attack (named after the attack id)
 │   │   ├── effects/     Shared visual pieces for the attacks
 │   │   ├── rules/       Attack rules and tables
@@ -345,7 +348,6 @@ pokerivals/
 │   │   ├── network/     Network client and multiplayer
 │   │   └── screens/     Screens and their styles
 │   ├── sprites/         Pokémon sprites and data
-│   ├── arena/           Stadium stands, lights, wall and foreground images (the arenas' own images are embedded in js/game/arena-images.js)
 │   ├── trainers/        Trainer images
 │   ├── items/           Item and berry images
 │   ├── music/           Music

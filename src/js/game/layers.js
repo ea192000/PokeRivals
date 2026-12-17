@@ -1,3 +1,9 @@
+import { ot } from "/js/arenas/common/fence-wires.js";
+import { Y } from "/js/arenas/common/pair-colors.js";
+import { oe, x, w } from "/js/game/shape-anchor.js";
+import { azarConSemilla as c, punto as f, ruido as p, umbral as m, azarDePunto as h, tono as g, ruidoFractal as _, lienzo as v } from "/js/arenas/common/pixels.js";
+import { J as u } from "/js/game/shape-bounds.js";
+import { G, $ } from "/js/game/shape-distance.js";
 import {
   w as e
 } from "/js/engine/canvas-pool.js";
@@ -12,22 +18,12 @@ import {
 import {
   d as s
 } from "/js/game/team.js";
-import {
-  qt as c
-} from "/js/game/curves.js";
+
 import {
   s as l
 } from "/js/engine/filter.js";
 import {
-  _ as u,
-  a as d,
-  d as f,
-  f as p,
-  m,
-  o as h,
-  p as g,
-  s as _,
-  u as v
+  a as d
 } from "/js/game/ambush.js";
 var y = {
     retirada: .4,
@@ -118,25 +114,6 @@ function ae(e, t, n) {
   return Math.max(0, e.cooldownCambio - t, i)
 }
 
-function oe(e) {
-  return e === 0 ? -1 : 1
-}
-
-function x(e, t = n) {
-  let r = 2 * t.halfWidth / 3,
-    i = t.halfWidth - r;
-  return oe(e) < 0 ? {
-    xMin: -t.halfWidth,
-    xMax: -i,
-    zMin: 0,
-    zMax: t.depth
-  } : {
-    xMin: i,
-    xMax: t.halfWidth,
-    zMin: 0,
-    zMax: t.depth
-  }
-}
 
 function S(e, t, a = n) {
   let s = x(t, a),
@@ -153,18 +130,6 @@ function se(e) {
   return `obstaculos` in e
 }
 
-function C(e = 0, t = 1) {
-  let n = Math.max(1, Math.floor(t));
-  return (Math.min(n - 1, Math.max(0, Math.floor(e))) - (n - 1) / 2) * 120
-}
-
-function w(e, t = n, r = 0, i = 1) {
-  let a = x(e, t);
-  return {
-    x: (a.xMin + a.xMax) / 2,
-    z: t.depth / 2 + C(r, i)
-  }
-}
 
 function ce(e, t, n, r = 2 * o.bodyRadius, i = y.empujeSalida) {
   return n.map(n => {
@@ -518,12 +483,6 @@ function W(e, t) {
   return Math.abs(t.x) < 2 || Math.abs(n - 99.5) < 1.6 || Math.abs(n - 22) < 1.6
 }
 
-function G(e, t, n, r, i, a) {
-  let o = i - n,
-    s = a - r,
-    c = Math.max(0, Math.min(1, ((e - n) * o + (t - r) * s) / Math.max(1e-9, o * o + s * s)));
-  return Math.hypot(e - (n + o * c), t - (r + s * c))
-}
 
 function Pe(e) {
   let t = w(0, e),
@@ -667,7 +626,6 @@ var K = [1718549, 2379291, 3105315, 4159277],
   },
   Be = 3874116,
   J = [1840176, 3352655, 5391740, 8812220],
-  Y = [16743136, 7006463, 16767050],
   X = {
     amarillo: 14200864,
     negro: 2500138,
@@ -684,14 +642,6 @@ var K = [1718549, 2379291, 3105315, 4159277],
     ancho: 8
   };
 
-function $(e, t) {
-  if (e.forma === `circulo`) return Math.hypot(t.x - e.x, t.z - e.z) - e.radio;
-  if (e.forma === `capsula`) return G(t.x, t.z, e.x1, e.z1, e.x2, e.z2) - e.radio;
-  if (e.forma === `afuera`) return Math.max(...e.circulos.map(e => e.radio - Math.hypot(t.x - e.x, t.z - e.z)));
-  let n = Math.max(e.xMin - t.x, t.x - e.xMax),
-    r = Math.max(e.zMin - t.z, t.z - e.zMax);
-  return n > 0 || r > 0 ? Math.hypot(Math.max(n, 0), Math.max(r, 0)) : Math.max(n, r)
-}
 
 function He(e) {
   let t = e.obstaculos.filter(e => e.tipo === `charco` || e.tipo === `cerco` || e.tipo === `baldosa` || e.tipo === `sombra` || e.tipo === `lava` && e.efecto === `veneno` || Ye(e));
@@ -772,20 +722,6 @@ function qe(e, t, n) {
   return t.xMax - t.xMin > t.zMax - t.zMin ? Math.abs(e.z - (t.zMin + t.zMax < n.depth ? t.zMax : t.zMin)) : Math.abs(e.x - (t.xMin + t.xMax < 0 ? t.xMax : t.xMin))
 }
 
-function Je(e) {
-  let t = e.obstaculos.flatMap(e => e.tipo === `cerco` && e.dana === !1 && e.forma.forma === `rect` ? [e.forma] : []);
-  return t.length === 0 ? {
-    xMin: -e.halfWidth,
-    xMax: e.halfWidth,
-    zMin: 0,
-    zMax: e.depth
-  } : {
-    xMin: Math.min(...t.map(e => e.xMin)),
-    xMax: Math.max(...t.map(e => e.xMax)),
-    zMin: Math.min(...t.map(e => e.zMin)),
-    zMax: Math.max(...t.map(e => e.zMax))
-  }
-}
 
 function Ye(e) {
   return e.tipo === `hoyo` && e.forma.forma === `rect`
@@ -880,8 +816,7 @@ function at() {
   for (let n = 1; n < 5; n++) f(e, n, 1, t[3]);
   return e
 }
-var ot = [6, 15],
-  st = {
+var st = {
     rojo: [5903380, 10101282, 13777458, 15755866],
     azul: [1056330, 1981066, 3434192, 6986480],
     blanco: [6974066, 11053234, 14211294, 16185080]
@@ -904,6 +839,4 @@ function ut(e) {
     }
   return r
 }
-export {
-  ce as A, x as B, Ee as C, ne as D, me as E, S as F, w as I, ue as L, ae as M, te as N, le as O, ie as P, de as R, E as S, fe as T, Me as _, Je as a, ke as b, $ as c, nt as d, at as f, je as g, R as h, it as i, re as j, C as k, ut as l, U as m, Y as n, $e as o, G as p, ct as r, He as s, ot as t, et as u, De as v, y as w, j as x, Ae as y, T as z
-};
+export { ce as A, Ee as C, ne as D, me as E, S as F, ue as L, ae as M, te as N, le as O, ie as P, de as R, E as S, fe as T, Me as _, ke as b, nt as d, at as f, je as g, R as h, it as i, re as j, ut as l, U as m, $e as o, ct as r, He as s, et as u, De as v, y as w, j as x, Ae as y, T as z };

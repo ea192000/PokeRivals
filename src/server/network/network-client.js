@@ -1,9 +1,12 @@
 // Network battle connection (used by pantalla-online.js): a WebSocket to the host's
 // port (the Python relay in tests, the Tauri exe afterwards). Sends and receives JSON.
 //   window.__PR_RED.conectar({ rol: "host" | "guest", ip, puerto, alMensaje, alAbrir, alCerrar })
-//   -> { enviar(obj), cerrar(), abierto(), oyentes(alMensaje, alCerrar) }
+//   -> { enviar(obj), cerrar(), abierto(), oyentes(alMensaje, alCerrar), mantener(alCaer), reconectar() }
 // alCerrar(motivo): "sinConexion" (never opened), "puertoOcupado" (the exe could not open the
 // port) or "cerrado" (it was cut or the other side closed it).
+//
+// mantener(alCaer) (a guest in a network battle): an unexpected close no longer ends the connection; it calls
+// alCaer() and keeps trying to connect again, once a second, until cerrar(). The battle decides when to give up.
 //
 // In the exe (escritorio.js defines window.__PR_RELE) the relay is inside the program: the
 // host opens it before connecting and closes it when its connection ends.
@@ -11,16 +14,17 @@
   "use strict";
 
   var ESPERA_MS = 5000;
+  var REINTENTO_MS = 1000;
 
   function conectar(op) {
-    // The real WebSocket is used: the game's own is blocked outward in local mode
-    var WS = window.__PR_WS_REAL || window.WebSocket;
     var url = "ws://" + op.ip + ":" + op.puerto + "/" + (op.rol === "host" ? "host" : "guest");
     var rele = op.rol === "host" && window.__PR_RELE ? window.__PR_RELE : null;
     var ws = null;
     var abierto = false;
     var terminado = false;
     var reloj = null;
+    var alCaer = null;      // set by mantener(): reconnect instead of ending
+    var reintento = null;
 
     var soltarRele = function () {
       if (rele) { try { rele.cerrar(); } catch (e) { /* already closed */ } }
@@ -30,31 +34,51 @@
       if (terminado) return;
       terminado = true;
       clearTimeout(reloj);
+      clearTimeout(reintento);
       try { if (ws) ws.close(); } catch (e) { /* already closed */ }
       soltarRele();
       if (op.alCerrar) op.alCerrar(motivo);
     };
 
+    // Kept connection: try again in a moment (the old socket is already closed)
+    var otraVez = function () {
+      if (terminado) return;
+      clearTimeout(reintento);
+      reintento = setTimeout(iniciar, REINTENTO_MS);
+    };
+
     var iniciar = function () {
+      if (terminado) return;
+      var este;
       try {
-        ws = new WS(url);
+        // The real WebSocket is used: the game's own is blocked outward in local mode
+        var WS = window.__PR_WS_REAL || window.WebSocket;
+        este = ws = new WS(url);
       } catch (e) {
+        if (alCaer) { otraVez(); return; }
         setTimeout(function () { terminar("sinConexion"); }, 0);
         return;
       }
-      reloj = setTimeout(function () { if (!abierto) terminar("sinConexion"); }, ESPERA_MS);
-      ws.onopen = function () {
+      if (!alCaer) reloj = setTimeout(function () { if (!abierto) terminar("sinConexion"); }, ESPERA_MS);
+      este.onopen = function () {
+        if (ws !== este) return;
         abierto = true;
         clearTimeout(reloj);
         if (op.alAbrir) op.alAbrir();
       };
-      ws.onmessage = function (e) {
+      este.onmessage = function (e) {
+        if (ws !== este) return;
         var msg = null;
         try { msg = JSON.parse(e.data); } catch (err) { return; }
         if (msg && typeof msg === "object" && op.alMensaje) op.alMensaje(msg);
       };
-      ws.onerror = function () { /* closing notifies */ };
-      ws.onclose = function () { terminar(abierto ? "cerrado" : "sinConexion"); };
+      este.onerror = function () { /* closing notifies */ };
+      este.onclose = function () {
+        if (ws !== este || terminado) return;
+        if (alCaer && abierto) { try { alCaer(); } catch (e) { /* the battle's problem */ } }
+        if (alCaer) { otraVez(); return; }
+        terminar(abierto ? "cerrado" : "sinConexion");
+      };
     };
 
     if (rele) {
@@ -78,12 +102,25 @@
         if (terminado) return;
         terminado = true;
         clearTimeout(reloj);
+        clearTimeout(reintento);
         try { if (ws) ws.close(); } catch (e) { /* already closed */ }
         soltarRele();
       },
       abierto: function () { return abierto && !terminado; },
       // Hand the connection over to another screen (from the room to the battle): other listeners
       oyentes: function (alMensaje, alCerrar) { op.alMensaje = alMensaje; op.alCerrar = alCerrar; },
+      // Keep the connection alive through drops (only a guest: the host's relay is on its own PC)
+      mantener: function (caer) { if (op.rol !== "host") alCaer = caer; },
+      // A connection that went silent: drop it and connect again (only once kept)
+      // (a silent socket can take long to report its close: it is left behind at once)
+      reconectar: function () {
+        if (!alCaer || terminado || !ws || ws.readyState !== 1) return;
+        var viejo = ws;
+        ws = null;
+        try { viejo.close(); } catch (e) { /* already closed */ }
+        try { alCaer(); } catch (e) { /* the battle's problem */ }
+        otraVez();
+      },
     };
   }
 

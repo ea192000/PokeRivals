@@ -20,6 +20,7 @@ import os
 import shutil
 import sys
 
+import fingerprint
 import jsbeautifier
 import rcssmin
 from jsbeautifier.javascript.tokenizer import TOKEN, Tokenizer
@@ -153,6 +154,10 @@ def preparar(sin_apretar=False):
         shutil.rmtree(COPIA)
     print("Copying the site to tauri\\prebuild ...")
     shutil.copytree(SITIO, COPIA)
+    # The network fingerprint is computed over src (minifying must not change it): the exe reads this file
+    huella = fingerprint.calcular(SITIO)
+    open(os.path.join(COPIA, "huella.txt"), "w", encoding="ascii", newline="\n").write(huella)
+    print("Game fingerprint:", huella)
     avisos = []
     if sin_apretar:
         print("Not minifying: the copy is identical to src")

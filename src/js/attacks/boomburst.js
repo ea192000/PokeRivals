@@ -33,9 +33,7 @@ import {
   n as MallaShader,
   r as uniforme
 } from "/js/game/shader-mesh.js";
-import {
-  i as alturaDe
-} from "/js/effects/beam-shared.js";
+import "/js/effects/beam-shared.js";
 import {
   t as VisualRegla
 } from "/js/rules/rule-visual.js";

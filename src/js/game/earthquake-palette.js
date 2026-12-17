@@ -1,5 +1,18 @@
+import { Ca } from "/js/arenas/common/textures/parts.js";
+import { et, k, nn, F, hn, ha, J } from "/js/arenas/common/effects-base.js";
+import { w as E } from "/js/game/shape-anchor.js";
+import { Me } from "/js/arenas/common/lava-shader.js";
+import { zi } from "/js/arenas/common/trim.js";
+import { oo } from "/js/arenas/common/cracks.js";
+import { Ut, qt } from "/js/arenas/common/hole.js";
+import { azarConSemilla as m, punto as y, ruido as te, leer as b, umbral as x, azarDePunto as S, tono as C, ruidoFractal as w, lienzo as T } from "/js/arenas/common/pixels.js";
+import { J as v } from "/js/game/shape-bounds.js";
+import "/js/arenas/common/column.js";
+import { XT as de } from "/js/game/pixels-to-canvas.js";
+import { $ as D, G as we } from "/js/game/shape-distance.js";
+import "/js/arenas/common/pieces-base.js";
+import { PIEZAS as PIEZAS_DE_ARENAS, grietas as grietasDeArena } from "/js/arenas/index.js";
 import {
-  R as e,
   a as t,
   w as n
 } from "/js/engine/canvas-pool.js";
@@ -14,64 +27,39 @@ import {
   ka as u,
   yo as d
 } from "/js/rules/regions.js";
-import {
-  t as f
-} from "/js/game/public-version.js";
-import {
-  t as p
-} from "/js/game/arena-route.js";
+import { t as f } from "/js/game/public-version.js";
+import { CAPAS, FONDO, LucesVivas, PublicoVivo, capaEstadio, cieloAhora, desfaseDe, horaActual } from "/js/game/stadium-art.js";
 import {
   DEFAULT_FLOOR,
   arenaImage,
   arenaLayers
 } from "/js/game/arena-art.js";
-import {
-  qt as m
-} from "/js/game/curves.js";
+
 import {
   l as h,
   s as g
 } from "/js/engine/filter.js";
 import {
   S as _,
-  _ as v,
   c as ee,
-  d as y,
-  f as te,
-  g as ne,
-  h as re,
-  l as b,
-  m as x,
-  o as S,
-  p as C,
-  r as ie,
-  s as w,
-  u as T
+  g as ne
 } from "/js/game/ambush.js";
 import {
   _ as ae,
-  d as oe,
   g as se
 } from "/js/game/textures.js";
 import {
   n as ce
 } from "/js/engine/canvas-renderer.js";
 import {
-  piezas as piezasNuevas
-} from "/js/game/new-arenas-recipes.js";
-import {
   a as le,
-  i as ue,
-  n as de,
   r as fe
 } from "/js/game/index.js";
 import {
   C as pe,
-  I as E,
   S as me,
   _ as he,
   b as ge,
-  c as D,
   d as _e,
   f as ve,
   g as ye,
@@ -79,7 +67,6 @@ import {
   l as xe,
   m as Se,
   o as Ce,
-  p as we,
   r as Te,
   s as Ee,
   u as De,
@@ -90,143 +77,7 @@ import {
 import {
   n as O
 } from "/js/engine/color-mix.js";
-var je = `#version 300 es
-precision highp float;
-in vec2 vUV;
-out vec4 finalColor;
-uniform sampler2D uTexture;
-uniform float uTime;
-uniform float uTexel;
 
-void main() {
-  vec2 uv = vUV;
-  // calor: ondas lentas que corren en diagonal, de menos de un texel
-  uv.x += sin(vUV.y * 37.0 + uTime * 1.7) * 0.55 * uTexel;
-  uv.y += sin(vUV.x * 29.0 - uTime * 1.3) * 0.45 * uTexel;
-  vec4 c = texture(uTexture, uv);
-  float hot = clamp((c.r - c.b) * 2.2 - 0.7, 0.0, 1.0) * step(0.45, c.r);
-  float pulso = 0.5 + 0.5 * sin(uTime * 1.1 + (vUV.x * 3.0 + vUV.y * 2.0) * 6.2831);
-  float lento = 0.5 + 0.5 * sin(uTime * 0.37);
-  vec3 col = c.rgb * (1.0 + hot * (0.06 + 0.12 * pulso + 0.05 * lento));
-  col += hot * vec3(0.10, 0.035, 0.0) * pulso;
-  finalColor = vec4(col, 1.0) * c.a;
-}
-`;
-
-function Me(e) {
-  let n = t.from({
-      gl: {
-        vertex: oe,
-        fragment: je,
-        name: `lava-piso`
-      },
-      resources: {
-        uTexture: e.source,
-        uSampler: e.source.style,
-        lavaUniforms: {
-          uTime: {
-            value: 0,
-            type: `f32`
-          },
-          uTexel: {
-            value: 1 / Math.max(1, e.width),
-            type: `f32`
-          }
-        }
-      }
-    }),
-    r = n.resources.lavaUniforms.uniforms;
-  return {
-    shader: n,
-    avanzar(e) {
-      r.uTime = (r.uTime + e) % 3600
-    }
-  }
-}
-var Ne = `#version 300 es
-in vec2 aPosition;
-in vec2 aUV;
-in vec2 aWorld;
-out vec2 vUV;
-out vec2 vWorld;
-uniform mat3 uProjectionMatrix;
-uniform mat3 uWorldTransformMatrix;
-uniform mat3 uTransformMatrix;
-void main() {
-  mat3 mvp = uProjectionMatrix * uWorldTransformMatrix * uTransformMatrix;
-  gl_Position = vec4((mvp * vec3(aPosition, 1.0)).xy, 0.0, 1.0);
-  vUV = aUV;
-  vWorld = aWorld;
-}
-`,
-  Pe = `#version 300 es
-precision highp float;
-in vec2 vUV;
-in vec2 vWorld;
-out vec4 finalColor;
-uniform sampler2D uTexture;
-uniform float uTime;
-uniform float uTexel;
-uniform vec2 uMedidas;
-
-// ruido de valor que se repite cada n celdas: la baldosa empalma consigo misma (sin costura cada 200 u)
-float hashw(vec2 i, float n) { i = mod(i, n); return fract(sin(dot(i, vec2(12.9898, 78.233))) * 43758.5453); }
-float noisew(vec2 p, float n) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hashw(i, n), hashw(i + vec2(1.0, 0.0), n), f.x), mix(hashw(i + vec2(0.0, 1.0), n), hashw(i + vec2(1.0, 1.0), n), f.x), f.y);
-}
-
-const float TAU = 6.2831853;
-const float ALCANCE = 20.0;
-const vec3 ESPUMA_LEJOS = vec3(0.31, 0.58, 0.77);
-const vec3 ESPUMA = vec3(0.62, 0.84, 0.94);
-const vec3 CRESTA = vec3(0.92, 0.97, 1.0);
-
-// la franja de espuma: d = distancia al borde más cercano (u), a = coordenada a lo largo de ese borde (u)
-vec3 espuma(float d, float a, float lado, vec3 agua) {
-  float dq = floor(d);
-  float aq = floor(a);
-  // dos olas que corren a lo largo del borde (cada borde con su fase), en sentidos distintos, más un vaivén lento
-  float o1 = noisew(vec2(aq * 0.06 + uTime * 0.45 + lado * 7.0, lado * 3.0), 4096.0);
-  float o2 = noisew(vec2(aq * 0.11 - uTime * 0.7 + lado * 11.0, lado * 5.0 + 2.5), 4096.0);
-  float vaiven = 0.5 + 0.5 * sin(uTime * 1.1 + aq * 0.02 + lado * 1.7);
-  float alcance = floor(5.0 + 7.0 * o1 + 4.0 * o2 * vaiven);
-  float cresta = floor(2.0 + 3.0 * o2 + 2.0 * o1 * vaiven);
-  if (dq >= alcance) return agua;
-  // burbujas sueltas en la franja: puntos que titilan (una celda de texel, 6 veces por segundo)
-  float chispa = hashw(vec2(aq, dq + floor(uTime * 6.0) * 31.0), 8192.0);
-  if (dq < cresta || chispa > 0.86) return CRESTA;
-  if (dq < alcance - 3.0 || chispa > 0.7) return ESPUMA;
-  return ESPUMA_LEJOS;
-}
-
-void main() {
-  // la grilla de texeles de la baldosa: todo se decide por texel, así no se ablanda
-  float lado = 1.0 / uTexel;
-  vec2 t = floor(vUV * lado) + 0.5;
-  // ondas con un número entero de vueltas por baldosa (empalman), que corren lento en diagonal
-  vec2 ola = vec2(sin(t.y * TAU * 3.0 / lado + uTime * 0.9), sin(t.x * TAU * 2.0 / lado - uTime * 0.7));
-  vec4 c = texture(uTexture, fract(t / lado + ola * 1.5 * uTexel));
-  // reflejos: dos capas de ruido que se cruzan, cortadas en escalones
-  vec2 a = t / lado * 12.0 + vec2(uTime * 0.18, uTime * 0.07);
-  vec2 b = t / lado * 18.0 - vec2(uTime * 0.05, uTime * 0.16);
-  float r = noisew(a, 12.0) * noisew(b, 18.0);
-  float brillo = step(0.36, r) * 0.08 + step(0.5, r) * 0.1;
-  float pulso = 0.5 + 0.5 * sin(uTime * 0.6 + (vUV.x + vUV.y) * TAU);
-  vec3 col = c.rgb + brillo * vec3(0.45, 0.75, 1.0) + pulso * 0.015;
-  // espuma contra el borde más cercano: los de los costados (x) o los del frente y el fondo (z)
-  float dx = min(vWorld.x + uMedidas.x, uMedidas.x - vWorld.x);
-  float dz = min(vWorld.y, uMedidas.y - vWorld.y);
-  if (min(dx, dz) < ALCANCE) {
-    bool costado = dx < dz;
-    float lado2 = costado ? (vWorld.x < 0.0 ? 0.0 : 1.0) : (vWorld.y < uMedidas.y * 0.5 ? 2.0 : 3.0);
-    col = espuma(costado ? dx : dz, costado ? vWorld.y : vWorld.x, lado2, col);
-  }
-  finalColor = vec4(col, 1.0) * c.a;
-}
-`;
 
 var PRAgua_Ve = `#version 300 es
 in vec2 aPosition;
@@ -565,96 +416,8 @@ function Ke(e, t) {
     (t[i * e.ancho + r] ?? 0) > 120 && n() < .75 || (y(e, r, i, a), y(e, r + 1, i, a), o ? y(e, r + 2, i - 1, Re[2]) : y(e, r, i + 1, Re[2]))
   }
 }
-var qe = {
-    ancho: 14,
-    alto: 16
-  },
-  Je = {
-    luz: 15526134,
-    sombra: 12630234,
-    contorno: 9340596,
-    ojo: 2761792
-  };
 
-function Ye(e) {
-  let {
-    ancho: t,
-    alto: n
-  } = qe, r = T(t, n), i = t / 2, a = (t, r) => {
-    let a = t + .5 - i;
-    if (r + .5 < 7) return a * a + (r + .5 - 7) ** 2 <= 36;
-    let o = n - 2 + (Math.floor((t + e * 2) / 2) % 2 == 0 ? 0 : -2);
-    return Math.abs(a) <= 6 - (r > n - 5 ? .5 : 0) && r < o
-  };
-  for (let e = 0; e < n; e++)
-    for (let n = 0; n < t; n++) {
-      if (!a(n, e)) continue;
-      let t = !a(n - 1, e) || !a(n + 1, e) || !a(n, e - 1) || !a(n, e + 1);
-      y(r, n, e, t ? Je.contorno : n + .5 > i + 2 ? Je.sombra : Je.luz)
-    }
-  for (let e of [-3, 1])
-    for (let t = 6; t <= 8; t++)
-      for (let n = 0; n < 2; n++) y(r, i + e + n, t, Je.ojo);
-  return r
-}
 
-function Xe() {
-  let e = T(128, 128),
-    t = [w(47008, 128, 32, 3), w(47009, 128, 32, 3), w(47010, 128, 16, 2)];
-  for (let n = 0; n < 128; n++)
-    for (let r = 0; r < 128; r++) {
-      let [i, a, o] = t.map(e => Math.round(Math.min(1, Math.max(0, e(r, n))) * 255));
-      y(e, r, n, (i ?? 0) << 16 | (a ?? 0) << 8 | (o ?? 0))
-    }
-  return e
-}
-var Ze = 150;
-
-function Qe(e, t) {
-  if (e.forma.forma === `circulo`) return `centro`;
-  let n = o(e.forma);
-  return Math.hypot(n.x, n.z - t.depth / 2) < Ze ? `petalo` : `anillo`
-}
-var $e = {
-    centro: [{
-      petalo: 15911242,
-      sombra: 12619818,
-      ojo: 8012824
-    }, {
-      petalo: 15768126,
-      sombra: 12347942,
-      ojo: 6961172
-    }],
-    petalo: [{
-      petalo: 15764662,
-      sombra: 12344970,
-      ojo: 16178296
-    }, {
-      petalo: 14176398,
-      sombra: 10236006,
-      ojo: 16178296
-    }],
-    anillo: [{
-      petalo: 15920870,
-      sombra: 12367044,
-      ojo: 15254602
-    }, {
-      petalo: 12099810,
-      sombra: 8679604,
-      ojo: 15917200
-    }]
-  },
-  et = [`centro`, `petalo`, `anillo`].flatMap(e => $e[e].flatMap(t => Array.from({
-    length: 3
-  }, (n, r) => ({
-    parte: e,
-    color: t,
-    forma: r
-  }))));
-
-function tt(e, t, n) {
-  return et.findIndex(r => r.parte === e && r.color === $e[e][t % $e[e].length] && r.forma === n % 3)
-}
 var nt = [1919519, 2777384, 3897906, 5937730],
   rt = [9337954, 11573880, 13482132, 15128244],
   it = 7233096,
@@ -673,12 +436,6 @@ var nt = [1919519, 2777384, 3897906, 5937730],
   ct = {
     color: 1454095,
     alfa: 120
-  },
-  k = {
-    borde: 3,
-    frente: 4,
-    sombra: 3,
-    juntaCada: 7
   },
   lt = k.frente + k.sombra + 3;
 
@@ -721,7 +478,8 @@ function dt(e, t) {
   return 2e3 + (Math.atan2(t.z - o.z, t.x - o.x) + Math.PI) * e.radio
 }
 
-function ft(e) {
+// franjas: the mowed stripes outside the beds (an arena whose floor already has its own look turns them off)
+function ft(e, franjas = !0) {
   let t = e.obstaculos.filter(e => e.tipo === `cantero`);
   if (t.length === 0) return null;
   let n = Math.round(e.halfWidth * 2),
@@ -736,7 +494,7 @@ function ft(e) {
       let u = l * n + r,
         d = s.d[u] ?? 1 / 0,
         f = t[s.cual[u] ?? -1];
-      d >= 0 || !f ? (d > lt || !mt(i, r, l, c)) && pt(i, r, l, a) : d > -k.borde ? ht(i, r, l, Se(e, r, l), f.forma) : gt(i, r, l, o(r, l))
+      d >= 0 || !f ? (d > lt || !mt(i, r, l, c)) && franjas && pt(i, r, l, a) : d > -k.borde ? ht(i, r, l, Se(e, r, l), f.forma) : gt(i, r, l, o(r, l))
     }
   return {
     lienzo: i,
@@ -822,306 +580,6 @@ function vt(e) {
   return n
 }
 
-function yt(e, t, n) {
-  let r = e.forma;
-  if (r.forma !== `circulo` && r.forma !== `capsula`) return [];
-  let i = m(n),
-    a = r.radio,
-    o = r.forma === `circulo` ? [r.x] : [r.x1, r.x2],
-    s = r.forma === `circulo` ? [r.z] : [r.z1, r.z2],
-    c = [],
-    l = 0;
-  for (let e = Math.min(...s) - a; e <= Math.max(...s) + a; e += t * .8, l++)
-    for (let n = Math.min(...o) - a + l % 2 * (t / 2); n <= Math.max(...o) + a; n += t) {
-      let a = {
-        x: n + (i() - .5) * t * .5,
-        z: e + (i() - .5) * t * .4
-      };
-      D(r, a) < -(k.borde + 1.5) && c.push(a)
-    }
-  return c
-}
-var A = {
-    periodo: 20,
-    flecha: 4,
-    respiro: 3,
-    marco: 3,
-    rodillo: 2,
-    remache: 10,
-    liston: 6
-  },
-  j = {
-    marco: 2895926,
-    biselMarco: 6186608,
-    remache: 12897494,
-    sombraRemache: 1382170,
-    rodillo: 4672854,
-    bordeRodillo: 2303531,
-    banda: 2040358,
-    liston: 1382170,
-    flecha: 15919826,
-    cantoFlecha: 9735288
-  };
-
-function bt(e, t, n) {
-  let r = Math.abs(t - (n - 1) / 2);
-  if (r > (n - 2 * A.marco) / 2 - A.respiro) return -1;
-  let i = A.periodo,
-    a = ((e + Math.floor(r)) % i + i) % i;
-  return a < A.flecha ? a : -1
-}
-
-function xt(e, t, n, r) {
-  let i = e - n,
-    a = bt(i, t, r);
-  if (a === 0) return j.cantoFlecha;
-  if (a > 0) return j.flecha;
-  let o = A.liston;
-  return (i % o + o) % o === 0 ? j.liston : j.banda
-}
-
-function St(e, t) {
-  if (t !== 1) return j.marco;
-  let n = A.remache;
-  return e >= 3 && ((e - 3) % n == 0 || (e - 4) % n == 0) ? (e - 3) % n == 0 ? j.remache : j.sombraRemache : j.biselMarco
-}
-
-function Ct(e, t) {
-  let {
-    periodo: n,
-    marco: r,
-    rodillo: i
-  } = A, a = T(e, t * n);
-  for (let o = 0; o < n; o++)
-    for (let n = 0; n < t; n++)
-      for (let s = 0; s < e; s++) {
-        let c = n < r ? n : t - 1 - n,
-          l;
-        l = c < r ? St(s, c) : s < i || s >= e - i ? s === 0 || s === e - 1 ? j.bordeRodillo : j.rodillo : xt(s, n, o, t), y(a, s, o * t + n, l)
-      }
-  return a
-}
-var wt = {
-    lado: 40,
-    dientes: 10,
-    agujeros: 5,
-    cuadros: 12,
-    foso: 19.5,
-    punta: 18,
-    raiz: 14,
-    cubo: 6,
-    bulon: 2.5,
-    agujero: {
-      a: 9.5,
-      r: 2.3
-    }
-  },
-  Tt = [4073996, 8018460, 11569716, 14466146],
-  Et = 987412,
-  Dt = 10466504;
-
-function Ot(e) {
-  let t = wt,
-    n = 2 * Math.PI / t.dientes,
-    r = (e % n + n) % n / n,
-    i = Math.abs(r - .5) * 2;
-  return i < .36 ? t.punta : i > .64 ? t.raiz : t.punta - (i - .36) / .28 * (t.punta - t.raiz)
-}
-
-function kt(e, t, n, r, i) {
-  let a = wt,
-    o = Math.hypot(e, t);
-  if (o > a.foso) return null;
-  let s = Ot(Math.atan2(t, e) - n);
-  if (o > s) return Et;
-  if (o <= a.bulon) return Dt;
-  for (let r = 0; r < a.agujeros; r++) {
-    let i = n + r * 2 * Math.PI / a.agujeros;
-    if (Math.hypot(e - Math.cos(i) * a.agujero.a, t - Math.sin(i) * a.agujero.a) <= a.agujero.r) return Et
-  }
-  let c = .5 - .22 * ((e + t) / a.foso),
-    l = o > s - 1.2 ? .22 : Math.abs(o - a.cubo) < .7 ? .3 : o < a.cubo ? .12 : 0;
-  return C(Tt, c + l, r, i, .4)
-}
-
-function At() {
-  let e = wt,
-    t = T(e.lado, e.lado * e.cuadros),
-    n = (e.lado - 1) / 2;
-  for (let r = 0; r < e.cuadros; r++) {
-    let i = r / e.cuadros * (2 * Math.PI / e.agujeros);
-    for (let a = 0; a < e.lado; a++)
-      for (let o = 0; o < e.lado; o++) {
-        let s = kt(o - n, a - n, i, o, a);
-        s !== null && y(t, o, r * e.lado + a, s)
-      }
-  }
-  return t
-}
-var jt = {
-    alto: 10,
-    periodo: 20,
-    cordon: 2
-  },
-  M = {
-    canto: 9417420,
-    cordon: 2501684,
-    sombra: 1316893,
-    diagonal: 3291716,
-    remache: 6977672
-  };
-
-function Mt() {
-  let e = jt,
-    t = T(e.periodo, e.alto);
-  for (let n = 0; n < e.periodo; n++) y(t, n, 0, M.canto), y(t, n, 1, M.cordon), y(t, n, e.alto - 2, M.cordon), y(t, n, e.alto - 1, M.sombra);
-  let n = e.periodo / 2,
-    r = e.alto - 2 * e.cordon;
-  for (let i = 0; i < r; i++) {
-    let a = e.cordon + i,
-      o = (i + .5) / r;
-    for (let r of [Math.floor(o * n), Math.floor(e.periodo - 1 - o * n)]) y(t, r, a, M.diagonal), y(t, r + 1, a, M.sombra)
-  }
-  return y(t, 0, 1, M.remache), y(t, n, e.alto - 2, M.remache), t
-}
-var Nt = [329483, 659223, 1120549, 1713203],
-  Pt = [1053980, 1909806, 2831166, 3818576],
-  Ft = {
-    claro: 11056065,
-    medio: 8226967
-  },
-  It = {
-    luz: 9082533,
-    sombra: 2501685
-  },
-  Lt = 16,
-  N = {
-    desde: 3,
-    hasta: 18,
-    densidad: .1
-  },
-  Rt = 70,
-  zt = {
-    Firme: 0,
-    Hoyo: 1
-  },
-  Bt = new WeakMap;
-
-function Vt(e) {
-  let t = Bt.get(e);
-  if (t) return t;
-  let n = Ht(e);
-  return Bt.set(e, n), n
-}
-
-function Ht(e) {
-  let t = Math.round(e.halfWidth * 2),
-    n = Math.round(e.depth),
-    r = -e.halfWidth,
-    i = e.obstaculos.filter(e => e.tipo === `hoyo`).map(e => e.forma),
-    a = new Uint8Array(t * n),
-    o = new Float32Array(t * n).fill(N.hasta + 1),
-    s = i.map(v);
-  for (let c = 0; c < n; c++)
-    for (let n = 0; n < t; n++) {
-      let l = {
-          x: r + n + .5,
-          z: e.depth - c - .5
-        },
-        u = 1 / 0;
-      i.forEach((e, t) => {
-        let n = s[t];
-        n && (l.x < n.xMin - N.hasta - 1 || l.x > n.xMax + N.hasta + 1 || l.z < n.zMin - N.hasta - 1 || l.z > n.zMax + N.hasta + 1) || (u = Math.min(u, D(e, l)))
-      }), u < 0 && (a[c * t + n] = zt.Hoyo), o[c * t + n] = Math.max(0, Math.min(N.hasta + 1, u))
-    }
-  return {
-    ancho: t,
-    alto: n,
-    x0: r,
-    piso: a,
-    orilla: o
-  }
-}
-
-function Ut(e) {
-  if (!e.obstaculos.some(e => e.tipo === `hoyo`)) return null;
-  let t = Vt(e),
-    n = T(t.ancho, t.alto);
-  for (let r = 0; r < t.ancho; r++) {
-    let i = 1 / 0;
-    for (let a = 0; a < t.alto; a++) {
-      let o = a * t.ancho + r;
-      t.piso[o] === zt.Hoyo ? (i++, i <= Lt ? Gt(n, r, a, i / Lt) : Wt(n, r, a, t, e)) : (i = 0, Kt(n, r, a, t.orilla[o] ?? 1 / 0))
-    }
-  }
-  return {
-    lienzo: n,
-    x0: t.x0,
-    zMax: e.depth
-  }
-}
-
-function Wt(e, t, n, r, i) {
-  let a = {
-      x: r.x0 + t + .5,
-      z: i.depth - n - .5
-    },
-    o = 0;
-  for (let e of i.obstaculos) e.tipo === `hoyo` && (o = Math.max(o, -D(e.forma, a)));
-  let s = Math.max(0, 1 - o / Rt),
-    c = (S(t >> 2, n >> 3, 43797) - .5) * .12;
-  y(e, t, n, C(Nt, .08 + s * .62 + c, t, n, .8))
-}
-
-function Gt(e, t, n, r) {
-  let i = (S(t >> 3, n >> 1, 50341) - .5) * .25,
-    a = S(t, n >> 2, 50342) < .06 ? -.3 : 0;
-  y(e, t, n, C(Pt, .85 - r * .8 + i + a, t, n, .7))
-}
-
-function Kt(e, t, n, r) {
-  if (r < 1.5) {
-    y(e, t, n, Ft.claro);
-    return
-  }
-  if (r < 2.5) {
-    S(t, n, 61712) < .7 && y(e, t, n, Ft.medio);
-    return
-  }
-  if (r < N.desde || r > N.hasta) return;
-  let i = t >> 2,
-    a = n >> 2,
-    o = N.densidad * (1.6 - r / N.hasta);
-  if (S(i, a, 40535) >= o) return;
-  let s = (t & 3) - 1,
-    c = (n & 3) - 1;
-  s < 0 || c < 0 || s > 1 || c > 1 || y(e, t, n, s + c === 0 ? It.luz : s + c === 2 ? It.sombra : Ft.medio)
-}
-
-function qt(e) {
-  let t = e.obstaculos.filter(e => e.tipo === `hoyo`).map(e => v(e.forma));
-  if (t.length === 0) return null;
-  let n = Vt(e),
-    r = Math.max(-e.halfWidth, Math.floor(Math.min(...t.map(e => e.xMin)))),
-    i = Math.min(e.halfWidth, Math.ceil(Math.max(...t.map(e => e.xMax)))),
-    a = Math.max(0, Math.floor(Math.min(...t.map(e => e.zMin)))),
-    o = Math.min(e.depth, Math.ceil(Math.max(...t.map(e => e.zMax)))),
-    s = T(i - r, o - a),
-    c = Math.round(r - n.x0),
-    l = Math.round(e.depth - o);
-  for (let e = 0; e < s.ancho; e++) {
-    let t = 1 / 0;
-    for (let r = 0; r < s.alto; r++) {
-      let i = (r + l) * n.ancho + e + c;
-      n.piso[i] === zt.Hoyo ? (t++, y(s, e, r, 16777215, t <= Lt ? 110 : 255)) : t = 0
-    }
-  }
-  return {
-    lienzo: s,
-    x0: r,
-    zMax: o
-  }
-}
 
 function Jt() {
   let e = T(5, 3),
@@ -1139,339 +597,8 @@ function Jt() {
     ]) y(e, n, r, C(t, i, n, r, 0));
   return e
 }
-var Yt = 8,
-  Xt = {
-    cada: 12,
-    min: 12,
-    max: 28
-  },
-  P = {
-    desde: .24,
-    hasta: .93,
-    temblor: .035
-  },
-  Zt = {
-    espiral: .1,
-    marco: .03
-  },
-  Qt = .045,
-  $t = .07,
-  en = {
-    alcance: 30,
-    tira: .42
-  },
-  tn = .12;
 
-function nn(e) {
-  if (e.forma !== `circulo` && e.forma !== `capsula`) return null;
-  let t = e.forma === `circulo` ? {
-      x: e.x,
-      z: e.z
-    } : {
-      x: (e.x1 + e.x2) / 2,
-      z: (e.z1 + e.z2) / 2
-    },
-    n = m(Math.floor(Math.abs(t.x * 73 + t.z * 131)) + 7),
-    r = e.forma === `capsula` ? 2 * Math.hypot(e.x2 - e.x1, e.z2 - e.z1) : 0,
-    i = Math.max(Xt.min, Math.min(Xt.max, Math.round((Math.PI * 2 * e.radio + r) / Xt.cada))),
-    a = n() * Math.PI * 2,
-    o = Array.from({
-      length: i
-    }, (r, o) => F(e, t, a + (o + (n() - .5) * .5) / i * Math.PI * 2)),
-    s = (e, n) => {
-      let r = Math.floor(e),
-        a = o[(r % i + i) % i] ?? t,
-        s = o[((r + 1) % i + i) % i] ?? a,
-        c = e - r,
-        l = {
-          x: a.x + (s.x - a.x) * c,
-          z: a.z + (s.z - a.z) * c
-        };
-      return {
-        x: t.x + (l.x - t.x) * n,
-        z: t.z + (l.z - t.z) * n
-      }
-    },
-    c = Math.max(...o.map(e => Math.hypot(e.x - t.x, e.z - t.z))),
-    l = rn(i, Math.max(3, Math.round(c * (P.hasta - P.desde) / Yt)), s, t, n),
-    u = o.flatMap((e, n) => [e, sn(e, o[(n + 1) % i] ?? e, t, Zt.marco)]),
-    d = o.map((e, r) => {
-      let i = s(r, .5),
-        a = (n() - .5) * 2 * Qt;
-      return [s(r, .05), {
-        x: i.x - (e.z - t.z) * a,
-        z: i.z + (e.x - t.x) * a
-      }, e]
-    }),
-    f = [.06, .1, .15].map(e => o.map((t, r) => s(r, e * (.8 + n() * .4)))),
-    p = l.filter((e, t) => t % 2 == 0),
-    h = p.flatMap((e, t) => t > i && t < p.length - 1 && n() < $t ? [t] : []),
-    g = h.flatMap(e => [an(p[e], p[e + 1], n), an(p[e + 1], p[e], n)]),
-    _ = l.filter(() => n() < tn),
-    v = p.filter((e, t) => t > i && n() < .08).slice(0, 6).map(e => ({
-      en: e,
-      color: Math.floor(n() * 4),
-      giro: n() * Math.PI
-    })),
-    ee = n() < .6 ? s(Math.floor(n() * i), .45 + n() * .25) : null;
-  return {
-    centro: t,
-    radios: d,
-    espiral: l,
-    rotos: h,
-    sueltos: g,
-    nudo: f,
-    marco: u,
-    zigzag: n() < .45 ? on(i, s, n) : [],
-    gotas: _,
-    hojas: v,
-    presa: ee
-  }
-}
 
-function rn(e, t, n, r, i) {
-  let a = e * t,
-    o = Array.from({
-      length: a + 1
-    }, (e, t) => {
-      let r = P.desde + (P.hasta - P.desde) * t / a;
-      return n(t, Math.min(P.hasta + .02, r + (i() - .5) * 2 * P.temblor))
-    });
-  return o.flatMap((e, t) => {
-    let n = o[t + 1];
-    return n ? [e, sn(e, n, r, Zt.espiral)] : [e]
-  })
-}
-
-function an(e, t, n) {
-  if (!e || !t) return [];
-  let r = (t.x - e.x) * .3,
-    i = (t.z - e.z) * .3,
-    a = (n() < .5 ? -1 : 1) * (.6 + n() * .5);
-  return [e, {
-    x: e.x + r * .6,
-    z: e.z + i * .6
-  }, {
-    x: e.x + r - i * a,
-    z: e.z + i + r * a - 1.5
-  }]
-}
-
-function on(e, t, n) {
-  let r = Math.floor(n() * e);
-  return [r, r + Math.round(e / 2)].map(e => Array.from({
-    length: 9
-  }, (n, r) => t(e + (r % 2 == 0 ? -.18 : .18), .16 + r * .045)))
-}
-
-function sn(e, t, n, r) {
-  let i = {
-      x: (e.x + t.x) / 2,
-      z: (e.z + t.z) / 2
-    },
-    a = Math.hypot(n.x - i.x, n.z - i.z) || 1,
-    o = Math.min(1, r * Math.hypot(t.x - e.x, t.z - e.z) / a);
-  return {
-    x: i.x + (n.x - i.x) * o,
-    z: i.z + (n.z - i.z) * o
-  }
-}
-
-function F(e, t, n, r = 1) {
-  let i = Math.cos(n),
-    a = Math.sin(n),
-    o = 0,
-    s = 400;
-  for (let n = 0; n < 30; n++) {
-    let n = (o + s) / 2;
-    D(e, {
-      x: t.x + i * n,
-      z: t.z + a * n
-    }) < -r ? o = n : s = n
-  }
-  return {
-    x: t.x + i * o,
-    z: t.z + a * o
-  }
-}
-
-function cn(e, t) {
-  let n = e.x,
-    r = e.z;
-  for (let i of t) {
-    let t = Math.hypot(i.x - e.x, i.z - e.z);
-    if (t >= en.alcance) continue;
-    let a = en.tira * (1 - t / en.alcance) ** 2;
-    n += (i.x - e.x) * a, r += (i.z - e.z) * a
-  }
-  return {
-    x: n,
-    z: r
-  }
-}
-var ln = 64,
-  un = 5,
-  dn = Math.PI * 2 / 3,
-  I = {
-    distancia: 14,
-    salidas: 40,
-    muros: 10,
-    telas: 8,
-    orilla: 16,
-    porTela: 2
-  },
-  fn = {
-    distancia: 7,
-    grupos: 4,
-    salidas: 30
-  },
-  pn = {
-    arbol: 14,
-    tronco: 13,
-    arbusto: 9,
-    mata: 7,
-    piedra: 1
-  },
-  mn = .32;
-
-function hn(e) {
-  let t = e.obstaculos.filter(e => e.tipo === `charco`).map(e => e.forma),
-    n = e.obstaculos.filter(e => e.tipo === `muro`).map(e => e.forma),
-    r = [0, 1].flatMap(t => [E(t, e), E(t, e, 0, 2), E(t, e, 1, 2)]),
-    i = [],
-    a = [],
-    o = [],
-    s = m(43457),
-    c = a => Math.abs(a.x) < e.halfWidth - I.orilla && a.z > I.orilla && a.z < e.depth - I.orilla && r.every(e => Math.hypot(e.x - a.x, e.z - a.z) > I.salidas) && n.every(e => D(e, a) > I.muros) && t.every(e => D(e, a) > I.telas) && i.every(e => Math.hypot(e.en.x - a.x, e.en.z - a.z) > 22),
-    l = t => Math.abs(t.x) < e.halfWidth - 8 && t.z > 8 && t.z < e.depth - 8 && r.every(e => Math.hypot(e.x - t.x, e.z - t.z) > fn.salidas) && n.every(e => D(e, t) > 4) && i.every(e => Math.hypot(e.en.x - t.x, e.en.z - t.z) > 14);
-  return {
-    anclas: t.map((e, t) => {
-      let r = nn(e);
-      if (!r) return [];
-      let u = r.centro,
-        d = n.flatMap(t => {
-          let n = gn(t, u);
-          return D(e, n.hasta) < ln ? [n] : []
-        }).slice(0, 3);
-      for (let t = 0; t < un && d.length < un; t++) {
-        let t = _n(d.map(e => Math.atan2(e.hasta.z - u.z, e.hasta.x - u.x)));
-        if (d.length >= 3 && t.ancho < dn) break;
-        let n = d.filter(e => e.de === `arbusto`).length < I.porTela && d.length % 2 == 0 ? `arbusto` : `mata`;
-        d.push(vn({
-          t: e,
-          c: u,
-          ang: t.medio,
-          quiere: n
-        }, n === `arbusto` ? c : l, s, {
-          arbustos: i,
-          matas: a,
-          piedras: o
-        }))
-      }
-      return yn(e, u, t, l, a), d.map(t => {
-        let n = Math.atan2(t.hasta.z - u.z, t.hasta.x - u.x);
-        return {
-          desde: [F(e, u, n - mn), F(e, u, n + mn)],
-          hasta: t.hasta,
-          altura: pn[t.de],
-          de: t.de
-        }
-      })
-    }),
-    arbustos: i,
-    matas: a,
-    piedras: o
-  }
-}
-
-function gn(e, t) {
-  if (e.forma === `capsula`) {
-    let n = e.x2 - e.x1,
-      r = e.z2 - e.z1,
-      i = Math.max(.1, Math.min(.9, ((t.x - e.x1) * n + (t.z - e.z1) * r) / (n * n + r * r || 1)));
-    return {
-      hasta: xn({
-        x: e.x1 + n * i,
-        z: e.z1 + r * i
-      }, t, e.radio * .5),
-      de: `tronco`
-    }
-  }
-  return {
-    hasta: xn(re(e), t, 2),
-    de: `arbol`
-  }
-}
-
-function _n(e) {
-  if (e.length === 0) return {
-    ancho: Math.PI * 2,
-    medio: -Math.PI / 2
-  };
-  let t = [...e].sort((e, t) => e - t),
-    n = {
-      ancho: 0,
-      medio: 0
-    };
-  return t.forEach((e, r) => {
-    let i = r + 1 < t.length ? t[r + 1] ?? e : (t[0] ?? e) + Math.PI * 2;
-    i - e > n.ancho && (n = {
-      ancho: i - e,
-      medio: (e + i) / 2
-    })
-  }), n
-}
-
-function vn(e, t, n, r) {
-  let {
-    t: i,
-    c: a,
-    ang: o,
-    quiere: s
-  } = e;
-  for (let e of [0, .3, -.3, .6, -.6]) {
-    let c = xn(F(i, a, o + e, 0), a, -(s === `arbusto` ? I.distancia : fn.distancia));
-    if (t(c)) return s === `arbusto` ? r.arbustos.push({
-      en: c,
-      tamano: Math.floor(n() * 3)
-    }) : r.matas.push(c), {
-      hasta: c,
-      de: s
-    }
-  }
-  let c = r.piedras,
-    l = xn(F(i, a, o, 0), a, -6);
-  return c.push(l), {
-    hasta: l,
-    de: `piedra`
-  }
-}
-
-function yn(e, t, n, r, i) {
-  let a = m(43472 + n),
-    o = a() * Math.PI * 2;
-  for (let n = 0; n < fn.grupos; n++) {
-    let s = o + (n + a() * .5) / fn.grupos * Math.PI * 2,
-      c = 2 + Math.floor(a() * 2);
-    for (let n = 0; n < c; n++) {
-      let o = F(e, t, s + (n - (c - 1) / 2) * (14 / Math.max(10, Math.hypot(...bn(e)))), 2 - a() * 6);
-      r(o) && i.every(e => Math.hypot(e.x - o.x, e.z - o.z) > 4) && i.push(o)
-    }
-  }
-}
-
-function bn(e) {
-  let t = v(e);
-  return [t.xMax - t.xMin, t.zMax - t.zMin]
-}
-
-function xn(e, t, n) {
-  let r = Math.hypot(t.x - e.x, t.z - e.z) || 1;
-  return {
-    x: e.x + (t.x - e.x) / r * n,
-    z: e.z + (t.z - e.z) / r * n
-  }
-}
 var Sn = {
     color: 527621,
     alfa: 72,
@@ -1887,94 +1014,8 @@ function dr(e, t, n) {
     y(e, o - 1, s - 1, tr.pinta)
   }
 }
-var fr = [2365972, 4074528, 6046768, 8151110],
-  pr = [6965808, 9990216, 12752996, 14597768],
-  mr = [1979416, 2903072, 4220972, 5933626],
-  hr = .86;
 
-function gr(e, t) {
-  let n = t?.forma === `capsula` ? t : {
-      forma: `capsula`,
-      x1: -e / 2 + 13,
-      z1: 0,
-      x2: e / 2 - 13,
-      z2: 0,
-      radio: 13
-    },
-    i = v(n),
-    a = t ? re(n) : {
-      x: 0,
-      z: 0
-    },
-    o = u(a.z),
-    s = Math.round(n.radio * 2 * hr),
-    c = s + 12,
-    l = T(e, c + 4),
-    d = Math.floor(a.x - i.xMin),
-    f = (e, t) => ({
-      u: d + (e - a.x) * u(t) / o,
-      v: c + (r(t) - r(a.z)) / o
-    }),
-    p = f(n.x1, n.z1),
-    h = f(n.x2, n.z2),
-    g = {
-      izq: p.u < h.u ? p : h,
-      der: p.u < h.u ? h : p,
-      corteIzq: (p.u < h.u ? n.z1 : n.z2) <= (p.u < h.u ? n.z2 : n.z1),
-      punta: n.radio * .55,
-      grueso: s
-    },
-    _ = m(Math.floor(Math.abs(n.x1 * 31 + n.z2 * 7)) + 1);
-  return _r(l, g, Array.from({
-    length: s + 1
-  }, () => Math.floor(_() * 4))), yr(l, g, n.radio), br(l, fr[0]), {
-    lienzo: l,
-    pieX: d,
-    baseAncho: e
-  }
-}
 
-function _r(e, t, n) {
-  let {
-    izq: r,
-    der: i,
-    punta: a,
-    grueso: o,
-    corteIzq: s
-  } = t;
-  for (let t = Math.max(0, Math.floor(r.u - a)); t <= Math.min(e.ancho - 1, Math.ceil(i.u + a)); t++) {
-    let c = Math.max(0, Math.min(1, (t - r.u) / Math.max(1, i.u - r.u))),
-      l = Math.round(r.v + (i.v - r.v) * c);
-    for (let c = 0; c < o; c++)(s ? t > i.u + a - (n[c] ?? 0) : t < r.u - a + (n[c] ?? 0)) || y(e, t, l - c, vr(t, l - c, 1 - c / o))
-  }
-}
-
-function vr(e, t, n) {
-  let r = S(Math.floor(e / 5), Math.floor(n * 6), 1984) < .28 ? -.2 : 0;
-  if (n < .34 && S(Math.floor(e / 3), Math.floor((1 - n) * 11), 1985) + (.34 - n) > .72) return C(mr, .8 - n, e, t);
-  let i = .86 - n * .78 + (n > .12 && n < .3 ? .14 : 0) - (n > .82 ? .12 : 0);
-  return C(fr, i + r, e, t)
-}
-
-function yr(e, t, n) {
-  let r = t.corteIzq ? t.izq : t.der,
-    i = t.corteIzq ? t.izq.u - t.punta + 2 : t.der.u + t.punta - 2,
-    a = Math.round(r.v) - t.grueso / 2 + .5,
-    o = Math.max(2, n * .32),
-    s = t.grueso / 2;
-  for (let t = Math.floor(a - s); t <= Math.ceil(a + s); t++)
-    for (let n = Math.floor(i - o); n <= Math.ceil(i + o); n++) {
-      let r = Math.hypot((n + .5 - i) / o, (t + .5 - a) / s);
-      r > 1 || y(e, n, t, r > .8 ? fr[1] : C(pr, Math.floor(r * 6) % 2 == 0 ? .75 - (t - a) / (s * 4) : .4, n, t))
-    }
-}
-
-function br(e, t) {
-  let n = [];
-  for (let t = 0; t < e.alto; t++)
-    for (let r = 0; r < e.ancho; r++) b(e, r, t) < 0 || (b(e, r - 1, t) < 0 || b(e, r + 1, t) < 0 || b(e, r, t - 1) < 0 || b(e, r, t + 1) < 0) && n.push([r, t]);
-  for (let [r, i] of n) y(e, r, i, t)
-}
 var L = [11022346, 14176270, 15759384, 16754220],
   R = [1969676, 3413522, 5120022, 6958104],
   xr = .7,
@@ -2037,6 +1078,11 @@ var Er = [1445908, 2497570, 3418160, 4601918],
   };
 
 function Ir(e) {
+  // Lava with pintada: false burns the same but something else draws it (the vent of a volcano)
+  e = {
+    ...e,
+    obstaculos: e.obstaculos.filter(e => e.tipo !== `lava` || e.pintada !== !1)
+  };
   let t = e.obstaculos.filter(e => e.tipo === `lava` && (e.efecto ?? `lava`) === `lava`).map(e => v(e.forma));
   if (t.length === 0) return null;
   let n = Ar.radio,
@@ -2224,484 +1270,10 @@ function Jr() {
     ]) y(e, t, n, r);
   return e
 }
-var V = {
-    cara: [1316893, 1843496, 2370098, 2896700],
-    lado: 856083,
-    empalme: 3291716,
-    remache: 6977672,
-    filo: 10470110,
-    biselFilo: 4675178,
-    tapa: 3686732,
-    cantoTapa: 9417420,
-    contorno: 592654
-  },
-  Yr = 8;
 
-function Xr(e) {
-  let t = T(e, 84),
-    n = Math.round(e * .16),
-    r = e - 1 - n;
-  for (let e = Yr; e < 80; e++) {
-    let i = (e - Yr) % 22 >= 19;
-    for (let a = n - +!!i; a <= r + +!!i; a++) y(t, a, e, Zr(a, e, n, r, i))
-  }
-  for (let n = 80; n < 84; n++)
-    for (let r = 0; r < e; r++) {
-      let i = (r === 3 || r === e - 4) && n === 81;
-      y(t, r, n, i ? V.remache : n === 80 ? V.empalme : r < 2 ? V.biselFilo : C(V.cara, .7, r, n))
-    }
-  for (let n = 0; n < Yr; n++)
-    for (let r = 0; r < e; r++) n < Yr / 2 ? y(t, r, n, n === 1 ? V.cantoTapa : V.tapa) : y(t, r, n, r === 1 ? V.filo : n === Yr / 2 ? V.biselFilo : C(V.cara, .8, r, n));
-  return ii(t, V.contorno), {
-    lienzo: t,
-    pieX: Math.floor(e / 2),
-    baseAncho: e
-  }
-}
 
-function Zr(e, t, n, r, i) {
-  if (e <= n + 1) return e === n + 1 ? V.filo : V.biselFilo;
-  if (e === n + 2) return V.biselFilo;
-  if (e >= r - 1) return V.lado;
-  if (i) return (e === n + 4 || e === r - 3) && t % 2 == 0 ? V.remache : V.empalme;
-  if ((e === n + 4 || e === r - 3) && t % 6 == 0) return V.remache;
-  let a = (e - n) / Math.max(1, r - n),
-    o = e === n + Math.round((r - n) * .3) ? .25 : 0;
-  return C(V.cara, .85 - .75 * a + o + (S(e, t, 41440) - .5) * .1, e, t)
-}
-var Qr = [2759182, 5584928, 8016428, 10646334],
-  $r = {
-    cuerpo: 5003368,
-    luz: 10467532
-  },
-  ei = 1708040;
-
-function ti(e) {
-  let t = T(e, 50),
-    n = Math.floor(e / 2);
-  ni(t, 0, 24, n - 1, 20, 6), ni(t, n, 24, e - n, 20, 6);
-  let r = Math.round(e * .6);
-  return ni(t, Math.round(e * .18), 3, r, 18, 6), ii(t, ei), {
-    lienzo: t,
-    pieX: Math.floor(e / 2),
-    baseAncho: e
-  }
-}
-
-function ni(e, t, n, r, i, a) {
-  for (let i = 0; i < a; i++)
-    for (let a = 0; a < r; a++) {
-      let o = a % 7 == 6;
-      y(e, t + a, n + i, o ? Qr[1] : C(Qr, (i === 0 ? .95 : .78) - a / r * .15, t + a, n + i))
-    }
-  for (let o = 0; o < i; o++)
-    for (let s = 0; s < r; s++) y(e, t + s, n + a + o, ri(s, o, r, i, t + s, n + a + o))
-}
-
-function ri(e, t, n, r, i, a) {
-  let o = (e, t, n) => e < n || e >= t - n;
-  if (o(e, n, 3) && o(t, r, 3)) return (e === 1 || e === n - 2) && (t === 1 || t === r - 2) ? $r.luz : $r.cuerpo;
-  if (o(e, n, 2) || o(t, r, 2)) return C(Qr, e < 2 || t < 2 ? .55 : .3, i, a);
-  let s = e / (n - 1),
-    c = t / (r - 1);
-  return Math.abs(s - c) < .07 || Math.abs(s - (1 - c)) < .07 ? C(Qr, .7, i, a) : t % 5 == 0 ? Qr[0] : C(Qr, .42 - s * .12 + (S(i, a, 51824) - .5) * .12, i, a)
-}
-
-function ii(e, t) {
-  let n = [];
-  for (let t = 0; t < e.alto; t++)
-    for (let r = 0; r < e.ancho; r++) b(e, r, t) < 0 || (b(e, r - 1, t) < 0 || b(e, r + 1, t) < 0 || b(e, r, t - 1) < 0 || b(e, r, t + 1) < 0) && n.push([r, t]);
-  for (let [r, i] of n) y(e, r, i, t)
-}
-var ai = [6165024, 10232368, 13648440, 15628888],
-  oi = [6056052, 10003630, 13423834, 15922679],
-  si = [9071120, 13672480, 16177226, 16774320],
-  ci = [5514770, 9587228, 13006898, 15642206],
-  H = [2106410, 3949130, 6844538, 10923704],
-  li = [2761247, 4733490, 6969418, 9732200],
-  ui = [2759959, 4665892, 6834740, 9005128],
-  di = [1456670, 2383916, 3836988, 6075472],
-  fi = [926744, 1523238, 2447920, 3832378],
-  pi = [{
-    petalo: 15764660,
-    sombra: 12081798,
-    centro: 16773296
-  }, {
-    petalo: 16765670,
-    sombra: 14192816,
-    centro: 16173152
-  }],
-  mi = {
-    cantidad: 16,
-    separacion: 6
-  },
-  hi = [6965808, 9990216, 12752996, 14597768];
-
-function gi(e) {
-  let t = Math.max(-1, Math.min(1, e));
-  return Math.max(0, Math.min(1, .5 - .42 * t + .25 * Math.sqrt(1 - t * t) - .1))
-}
-
-function U(e, t, n, r, i, a, o = 0) {
-  let s = n / 2;
-  for (let n = r; n <= i; n++)
-    for (let r = Math.ceil(t - s); r < t + s; r++) {
-      let i = (r + .5 - t) / s;
-      y(e, r, n, C(a(n), gi(i) + o, r, n))
-    }
-}
-
-function W(e, t, n, r, i, a, o = .62) {
-  for (let s = Math.floor(n - i); s <= n + i; s++)
-    for (let c = Math.floor(t - r); c <= t + r; c++) {
-      let l = (c + .5 - t) / r,
-        u = (s + .5 - n) / i;
-      l * l + u * u > 1 || y(e, c, s, C(a, o - .18 * l - .12 * u, c, s))
-    }
-}
-
-function _i(e, t) {
-  let n = [];
-  for (let t = 0; t < e.alto; t++)
-    for (let r = 0; r < e.ancho; r++) b(e, r, t) < 0 || (b(e, r - 1, t) < 0 || b(e, r + 1, t) < 0 || b(e, r, t - 1) < 0 || b(e, r, t + 1) < 0) && n.push([r, t]);
-  for (let [r, i] of n) y(e, r, i, t[0])
-}
-
-function vi(e) {
-  let t = e,
-    n = T(t, 46),
-    r = t / 2;
-  return U(n, r, t, 34, 42, () => oi), W(n, r, 42, t / 2, 3.5, oi, .3), W(n, r, 34, t / 2, 4, oi, .8), U(n, r, t * .44, 10, 33, e => (e - 10) % 14 >= 7 && e < 26 ? oi : ai), W(n, r, 10, t * .22, 2, ai, .7), U(n, r, 6, 3, 9, () => si, .2), W(n, r, 3, 3, 1.5, si, .9), _i(n, ai), {
-    lienzo: n,
-    pieX: Math.floor(r),
-    baseAncho: e
-  }
-}
-
-function yi(e) {
-  let t = e,
-    n = T(t, 54),
-    r = t / 2;
-  U(n, r, t * .84, 44, 51, () => H), W(n, r, 51, t * .42, 2.5, H, .25), W(n, r, 44, t * .42, 3.5, H, .7), U(n, r, t * .44, 12, 43, () => ci);
-  for (let e = 12; e <= 43; e += 2)
-    for (let i = Math.ceil(r - t * .22); i < r + t * .22; i++) {
-      let a = (i + .5 - r) / (t * .22);
-      y(n, i, e, C(ci, gi(a) - .3, i, e))
-    }
-  return U(n, r, t * .86, 6, 10, () => H, .15), W(n, r, 10, t * .43, 3, H, .35), W(n, r, 6, t * .43, 4, H, .85), W(n, r, 6, t * .16, 1.5, H, .05), _i(n, H), {
-    lienzo: n,
-    pieX: Math.floor(r),
-    baseAncho: e
-  }
-}
-
-function bi(e, t = di, n = !0) {
-  let r = e + 32,
-    i = T(r, 102),
-    a = r / 2,
-    o = m(42160);
-  for (let e = 32; e < 102; e++) {
-    let t = (102 - e) / 70,
-      n = 12 - 7 * t + (e > 95 ? (e - 95) * 1.6 : 0);
-    U(i, a + Math.sin(t * 3) * 1.5, Math.max(3, n), e, e, () => li)
-  }
-  for (let t of [-1, 1])
-    for (let n = 0; n < 7; n++) {
-      let r = 101 - Math.floor(n / 3);
-      for (let o = 0; o < e / 2 - n * 1.2; o++) y(i, a + t * (6 + o), r, C(li, t < 0 ? .55 : .3, o, r))
-    }
-  return wi(i, a, 50, -2.2, 22, 3, o), wi(i, a + 1, 42, -.9, 20, 3, o), wi(i, a, 32, -1.55, 16, 2, o), _i(i, li), xi(i, a, 102, r / 72, o, t), n && Si(i, o, t), {
-    lienzo: i,
-    pieX: Math.floor(a),
-    baseAncho: e
-  }
-}
-
-function xi(e, t, n, r, i, a) {
-  let o = [{
-      x: -2,
-      y: -74,
-      r: 16
-    }, {
-      x: -19,
-      y: -70,
-      r: 9
-    }, {
-      x: 17,
-      y: -71,
-      r: 10
-    }, {
-      x: -13,
-      y: -58,
-      r: 15
-    }, {
-      x: 12,
-      y: -56,
-      r: 14
-    }, {
-      x: 0,
-      y: -46,
-      r: 9
-    }].map(e => ({
-      x: t + e.x * r,
-      y: n + e.y * r,
-      r: e.r * r
-    })),
-    s = o.map(() => Array.from({
-      length: 14
-    }, () => Math.floor(i() * 4) - 1.5)),
-    c = [{
-      x: t + 1,
-      y: n - 57 * r,
-      rx: 4.5 * r,
-      ry: 6 * r
-    }, {
-      x: t - 10 * r,
-      y: n - 71 * r,
-      rx: 3 * r,
-      ry: 2.5 * r
-    }],
-    l = Math.floor(Math.min(...o.map(e => e.y - e.r)) - 2),
-    u = Math.ceil(Math.max(...o.map(e => e.y + e.r)) + 2);
-  for (let t = Math.max(0, l); t <= Math.min(e.alto - 1, u); t++)
-    for (let n = 0; n < e.ancho; n++) {
-      if (c.some(e => ((n + .5 - e.x) / e.rx) ** 2 + ((t + .5 - e.y) / e.ry) ** 2 < 1)) continue;
-      let r = -1;
-      o.forEach((e, i) => {
-        let a = n + .5 - e.x,
-          o = t + .5 - e.y,
-          c = Math.hypot(a, o),
-          l = Math.floor((Math.atan2(o, a) + Math.PI) / (Math.PI * 2) * 14) % 14;
-        if (c > e.r + (s[i]?.[l] ?? 0)) return;
-        let u = a / e.r,
-          d = o / e.r;
-        r = .66 - (u + d) * .36 - (c > e.r * .78 && u + d > 0 ? .2 : 0)
-      }), !(r < 0) && (r += (S(Math.floor(n / 2), Math.floor(t / 2), 3082) - .5) * .16, y(e, n, t, C(a, Math.max(.26, r), n, t, 0)))
-    }
-  Ci(e, a)
-}
-
-function Si(e, t, n) {
-  let r = (t, r) => {
-      let i = b(e, t, r);
-      return i !== n[0] && n.includes(i)
-    },
-    i = [];
-  for (let n = 0; i.length < mi.cantidad && n < 400; n++) {
-    let n = 1 + Math.floor(t() * (e.ancho - 2)),
-      a = 1 + Math.floor(t() * (e.alto - 2)),
-      o = !0;
-    for (let e = -1; e <= 1 && o; e++)
-      for (let t = -1; t <= 1; t++) r(n + t, a + e) || (o = !1);
-    if (!o || i.some(e => Math.hypot(e.x - n, e.y - a) < mi.separacion)) continue;
-    let s = pi[i.length % pi.length] ?? pi[0];
-    i.push({
-      x: n,
-      y: a
-    }), y(e, n - 1, a, s.petalo), y(e, n, a - 1, s.petalo), y(e, n + 1, a, s.sombra), y(e, n, a + 1, s.sombra), y(e, n, a, s.centro)
-  }
-}
-
-function Ci(e, t) {
-  let n = [];
-  for (let r = 0; r < e.alto; r++)
-    for (let i = 0; i < e.ancho; i++) {
-      let a = b(e, i, r);
-      a < 0 || !t.includes(a) || (b(e, i - 1, r) < 0 || b(e, i + 1, r) < 0 || b(e, i, r - 1) < 0 || b(e, i, r + 1) < 0) && n.push([i, r])
-    }
-  for (let [r, i] of n) y(e, r, i, t[0])
-}
-
-function wi(e, t, n, r, i, a, o) {
-  let s = Math.cos(r),
-    c = Math.sin(r);
-  for (let r = 0; r < i; r++) {
-    let o = Math.max(1, Math.round(a * (1 - r / (i * 1.4))));
-    for (let i = 0; i < o; i++) {
-      let a = t + s * r - c * (i - o / 2),
-        l = n + c * r + s * (i - o / 2);
-      y(e, a, l, C(li, i === 0 ? .7 : .35, Math.floor(a), Math.floor(l)))
-    }
-  }
-  if (a <= 1 || i < 8) return;
-  let l = t + s * i * .7,
-    u = n + c * i * .7;
-  wi(e, l, u, r - .5 - o() * .3, i * .55, a - 1, o), wi(e, l, u, r + .4 + o() * .3, i * .5, a - 1, o)
-}
-var Ti = [2763825, 4672081, 6843508, 9343642],
-  G = [2697002, 4538954, 6446694, 8814986],
-  Ei = [2896678, 3818544, 4871483, 5923912],
-  Di = 1315350;
-
-function Oi(e, t) {
-  let n = e,
-    r = t === `cruz` ? 40 : 32,
-    i = T(n, r),
-    a = n / 2,
-    o = m(6813 + n * 7 + (t === `cruz` ? 1 : t === `losa` ? 2 : 0));
-  for (let e = r - 5; e < r; e++)
-    for (let t = 1; t < n - 1; t++) y(i, t, e, C(Ti, e === r - 5 ? .62 : t < 3 ? .5 : .3, t, e));
-  let s = Ai(t, n, r, o);
-  for (let e = 0; e < r - 5; e++)
-    for (let t = 0; t < n; t++) {
-      let n = s(t, e);
-      n !== null && y(i, t, e, C(Ti, n + (S(t, e, 6814) - .5) * .14, t, e))
-    }
-  return t !== `cruz` && ji(i, a, r, t === `losa` ? 2 : 0), _i(i, Ti), Mi(i, r, o), {
-    lienzo: i,
-    pieX: Math.floor(a),
-    baseAncho: e
-  }
-}
-
-function ki(e, t, n) {
-  return e <= t ? .78 : e >= n ? .22 : .48 - .12 * ((e - t) / Math.max(1, n - t))
-}
-
-function Ai(e, t, n, r) {
-  let i = t / 2,
-    a = n - 5;
-  if (e === `cruz`) {
-    let e = Math.max(3, Math.round(t * .16)),
-      n = Math.round(t * .34);
-    return (t, r) => {
-      let a = Math.abs(t + .5 - i) <= e && r >= 2,
-        o = Math.abs(t + .5 - i) <= n && r >= 9 && r <= 9 + e * 1.6;
-      if (!a && !o) return null;
-      let s = o && !a ? n : e;
-      return ki(t, Math.floor(i - s), Math.ceil(i + s) - 1) + (r === 2 || r === 9 ? .2 : 0)
-    }
-  }
-  let o = Math.round(t * .36),
-    s = Math.floor(i - o),
-    c = Math.ceil(i + o) - 1;
-  if (e === `arco`) return (e, t) => {
-    if (e < s || e > c || t >= a) return null;
-    let n = o + 1;
-    if (t < n) {
-      let r = n - t,
-        a = e + .5 - i;
-      if (a * a + r * r > o * o) return null
-    }
-    return ki(e, s, c) + (t < n && e + .5 < i ? .12 : 0)
-  };
-  let l = 3 + Math.floor(r() * 3);
-  return (e, t) => {
-    let n = Math.floor((a - t) / 4),
-      r = s + n,
-      i = c + n - 2;
-    return e < r || e > i || t < 4 || t >= a || t < 4 + l && e > i - (l - (t - 4)) ? null : ki(e, r, i) + (t === 4 ? .2 : 0)
-  }
-}
-
-function ji(e, t, n, r) {
-  for (let [i, a] of [
-      [n - 18, 4],
-      [n - 14, 6]
-    ])
-    for (let n = Math.ceil(t - a); n < t + a; n++) b(e, n + r, i) < 0 || (y(e, n + r, i, Ti[0]), b(e, n + r, i + 1) >= 0 && y(e, n + r, i + 1, Ti[3]))
-}
-
-function Mi(e, t, n) {
-  let r = Array.from({
-    length: 2
-  }, () => ({
-    x: Math.floor(n() * e.ancho),
-    y: Math.floor(n() * (t - 10)),
-    r: 2 + n() * 2
-  }));
-  for (let n = 0; n < e.alto; n++)
-    for (let i = 0; i < e.ancho; i++) {
-      if (b(e, i, n) < 0) continue;
-      let a = n >= t - 7 ? .55 - (t - 1 - n) * .06 : 0,
-        o = r.some(e => Math.hypot(i - e.x, n - e.y) < e.r) ? .5 : 0;
-      S(i, n, 23216) >= Math.max(a, o) || y(e, i, n, C(Ei, .25 + S(i, n, 23217) * .6, i, n))
-    }
-}
-
-function Ni(e, t, n, r, i) {
-  for (let a = Math.ceil(n); a < r; a++) {
-    let o = (a < n + 2 ? .2 : 0) - (a > r - 3 ? .2 : 0);
-    y(e, a, t, C(G, i + o + (S(a, t, 14854) - .5) * .12, a, t))
-  }
-}
-
-function Pi(e) {
-  let t = e,
-    n = T(t, 86),
-    r = t / 2;
-  for (let e = 0; e < 3; e++)
-    for (let r = 83 - e * 3; r < 86 - e * 3; r++) Ni(n, r, 2 + e * 4, t - 2 - e * 4, r === 83 - e * 3 ? .7 : .35);
-  for (let e = 32; e < 77; e++) Ni(n, e, 12, t - 12, (e - 32) % 8 == 0 ? .3 : .5);
-  for (let e = 32; e < 77; e++)
-    for (let r = 12; r < t - 12; r++)(e - 32) % 8 != 0 && (r + Math.floor((e - 32) / 8) % 2 * 6) % 12 == 0 && y(n, r, e, G[1]);
-  for (let e of [r - t * .3, r + t * .3]) {
-    U(n, e, 8, 30, 76, () => G, .05);
-    for (let t = Math.ceil(e - 6); t < e + 6; t++)
-      for (let e of [29, 30]) y(n, t, e, C(G, .7, t, e))
-  }
-  Fi(n, r, 44, 77, Math.round(t * .12));
-  for (let e = 13; e < 29; e++) {
-    let i = (e - 13) / 16;
-    Ni(n, e, r - (6 + i * (t / 2 - 8)), r + 6 + i * (t / 2 - 8), e === 28 ? .3 : .55 + (1 - i) * .15)
-  }
-  for (let e = 4; e < 13; e++) y(n, r, e, C(G, .6, Math.floor(r), e));
-  for (let e = r - 3; e <= r + 3; e++) y(n, e, 7, C(G, .6, Math.floor(e), 7));
-  return _i(n, G), Mi(n, 86, m(14853)), {
-    lienzo: n,
-    pieX: Math.floor(r),
-    baseAncho: e
-  }
-}
-
-function Fi(e, t, n, r, i) {
-  for (let a = n; a < r; a++)
-    for (let r = Math.ceil(t - i); r < t + i; r++) {
-      let o = n + i - a;
-      o > 0 && (r + .5 - t) ** 2 + o * o > i * i || y(e, r, a, Math.round(r - t) % 4 == 0 && a > n + 4 ? G[1] : Di)
-    }
-}
-
-function Ii(e) {
-  let t = e,
-    n = T(t, 24),
-    r = t / 2,
-    i = t / 2 - 2;
-  U(n, r, i * 2, 8, 22, () => ui);
-  for (let e = Math.ceil(r - i); e < r + i; e += 3)
-    for (let t = 10; t < 22; t++) y(n, e, t, ui[0]);
-  for (let e of [-1, 1])
-    for (let t = 0; t < 4; t++) y(n, r + e * (i + t * .5), 22 - Math.floor(t / 2), ui[1]);
-  for (let e = 3; e <= 13; e++)
-    for (let t = Math.floor(r - i); t <= r + i; t++) {
-      let a = (t + .5 - r) / i,
-        o = (e + .5 - 8) / 5,
-        s = Math.sqrt(a * a + o * o);
-      s > 1 || y(n, t, e, s > .86 ? ui[2] : C(hi, Math.floor(s * 5) % 2 == 0 ? .7 - a * .15 : .4, t, e))
-    }
-  return _i(n, ui), {
-    lienzo: n,
-    pieX: Math.floor(r),
-    baseAncho: e
-  }
-}
-var Li = {
-  boya: e => vi(e),
-  bobina: e => yi(e),
-  arbol: e => bi(e),
-  tocon: e => Ii(e),
-  lapida: e => Oi(e, `arco`),
-  cruz: e => Oi(e, `cruz`),
-  losa: e => Oi(e, `losa`),
-  mausoleo: e => Pi(e),
-  pilar: e => Xr(e),
-  cajones: e => ti(e),
-  roble: e => bi(e, fi, !1),
-  tronco: (e, t) => gr(e, t),
-  columna: e => ie(e),
-  copa: e => bi(e, di, !1),
-  ...piezasNuevas
-};
+// Pieces drawn by code: they come from the arena files (js/arenas, field "piezas")
+var Li = PIEZAS_DE_ARENAS;
 
 function Ri(e, t, n) {
   let r = Li[e](Math.round(t), n);
@@ -2711,18 +1283,7 @@ function Ri(e, t, n) {
   }
 }
 
-function zi(e) {
-  let t = t => Array.from({
-      length: e.ancho
-    }, (n, r) => b(e, r, t)).every(e => e < 0),
-    n = 0,
-    r = e.alto - 1;
-  for (; n < r && t(n);) n++;
-  for (; r > n && t(r);) r--;
-  if (n === 0 && r === e.alto - 1) return e;
-  let i = T(e.ancho, r - n + 1);
-  return i.datos.set(e.datos.subarray(n * e.ancho * 4, (r + 1) * e.ancho * 4)), i
-}
+
 var Bi = [2364992, 4072560, 6962352, 10120928, 13150463, 15787263];
 
 function Vi(e, t) {
@@ -2737,68 +1298,8 @@ function Vi(e, t) {
   }
   return n
 }
-var Hi = {
-    chico: 22,
-    medio: 30,
-    grande: 38
-  },
-  Ui = {
-    blanco: [16777215, 14737640, 10526900, 7237256],
-    rojo: [16736384, 14688288, 10494016, 8388672],
-    contorno: 0
-  },
-  Wi = {
-    achatado: .42,
-    tubo: .24,
-    pared: .1
-  };
 
-function Gi(e) {
-  return e <= 8 ? `chico` : e <= 14 ? `medio` : `grande`
-}
 
-function Ki(e) {
-  let t = e / 2 - 1,
-    n = t * Wi.achatado,
-    r = t - Math.max(3, Math.round(e * Wi.tubo)),
-    i = r * Wi.achatado,
-    a = Math.max(2, Math.round(e * Wi.pared)),
-    o = Math.ceil(2 * n + a) + 3,
-    s = e / 2,
-    c = n + 1.5,
-    l = T(e, o),
-    u = (e, t, n, r, i) => ((e - s) / n) ** 2 + ((t - i) / r) ** 2 <= 1;
-  for (let f = 0; f < o; f++)
-    for (let o = 0; o < e; o++) {
-      let e = o + .5,
-        p = f + .5,
-        m = u(e, p, t, n, c) && !u(e, p, r, i, c),
-        h = !m && u(e, p, t, n, c + a) && !u(e, p, t, n, c) && p > c,
-        g = !m && u(e, p, r, i, c) && !u(e, p, r, i, c + a) && p < c;
-      if (!m && !h && !g) continue;
-      let _ = Math.atan2((p - c) / n, (e - s) / t),
-        v = Math.floor((_ + Math.PI / 8 + Math.PI * 2) / (Math.PI / 4)) % 2 == 0 ? Ui.blanco : Ui.rojo;
-      y(l, o, f, v[d(m, h, e, p)] ?? v[1])
-    }
-  return qi(l), {
-    lienzo: l,
-    centroY: Math.round(c)
-  };
-
-  function d(e, i, o, l) {
-    if (i) return l > c + n + a * .5 ? 3 : 2;
-    if (!e) return 2;
-    let u = (Math.hypot((o - s) / t, (l - c) / n) - r / t) / (1 - r / t);
-    return u < .22 || u > .85 && l > c ? 2 : u > .35 && u < .72 && l < c + n * .25 && o < s + t * .6 ? 0 : 1
-  }
-}
-
-function qi(e) {
-  let t = [];
-  for (let n = 0; n < e.alto; n++)
-    for (let r = 0; r < e.ancho; r++) b(e, r, n) < 0 || (b(e, r - 1, n) < 0 || b(e, r + 1, n) < 0 || b(e, r, n - 1) < 0 || b(e, r, n + 1) < 0) && t.push([r, n]);
-  for (let [n, r] of t) y(e, n, r, Ui.contorno)
-}
 var Ji = {
   dragonair: {
     hoja: `0148/Walk-Anim.webp`,
@@ -3016,86 +1517,26 @@ function ma(e, t, n = null) {
     baseAncho: e
   }
 }
-var ha = new Map;
 
-function J(e, t) {
-  let r = ha.get(e);
-  if (r) return r;
-  let i = n.from(de(t()));
-  return i.source.scaleMode = `nearest`, ha.set(e, i), i
-}
 
 function ga(e) {
   return J(`piso:${e}`, () => le(e).lienzo)
 }
 
-function _a() {
-  return [J(`fantasma:0`, () => Ye(0)), J(`fantasma:1`, () => Ye(1))]
-}
 
-function va() {
-  let e = J(`bruma`, Xe),
-    t = e.source;
-  return t.scaleMode = `linear`, t.addressMode = `repeat`, e
-}
-
-function ya(e, t) {
-  return J(`cinta:${e}x${t}`, () => Ct(e, t))
-}
-
-function ba() {
-  return J(`engranaje`, At)
-}
-
-function xa() {
-  return J(`viga`, Mt)
-}
-
-function Sa() {
-  return J(`sombra-de-viga`, () => {
-    let e = T(2, 2);
-    return e.datos.set([0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 0, 64]), e
-  })
-}
-var Ca = new Map;
 window.__PR_ARENA_CACHE = {
   limpiar() {
     ha.clear(), Ca.clear()
   }
 };
 
-function wa(t) {
-  let r = Ca.get(t);
-  if (r) return r;
-  let i = Ki(Hi[t]),
-    a = J(`flotador:${t}`, () => i.lienzo),
-    {
-      width: o,
-      height: s
-    } = a,
-    c = {
-      atras: new n({
-        source: a.source,
-        frame: new e(0, 0, o, i.centroY)
-      }),
-      adelante: new n({
-        source: a.source,
-        frame: new e(0, i.centroY, o, s - i.centroY)
-      }),
-      centro: {
-        x: o / 2,
-        y: i.centroY
-      }
-    };
-  return Ca.set(t, c), c
-}
 
 function Ta(e, t) {
   if (e.abismo) {
     let n = Ut(t);
     return n && e.guarida ? Kr(n, t) : n
   }
-  return e.porCodigo?.piso === `cementerio` ? He(t) : t.obstaculos.some(e => e.tipo === `cantero`) ? ft(t) : e.telas ? ir(t) : Ee(t)
+  return e.porCodigo?.piso === `cementerio` ? He(t) : t.obstaculos.some(e => e.tipo === `cantero`) ? ft(t, e.franjas !== !1) : e.telas ? ir(t) : Ee(t)
 }
 async function Ea(e, t) {
   let n = t.porCodigo;
@@ -3330,54 +1771,167 @@ var Va = class {
       this.mesh.geometry.destroy()
     }
   },
+  // The ground in front of the field (closer than its near edge, z < 0) or behind it (atras: past its far edge,
+  // 40 deep): the grey plates of the trainers' zones, as high as them, in the floor's perspective, across the whole
+  // width, and along the field the edge the zones have at its sides. The front one is drawn over the fighters (with
+  // the railing): who stands at the near edge has its feet behind it, like behind a low wall; it is seen above all
+  // when the camera zooms in on someone at the near edge. The back one carries the railing in front of the stands
+  Delantal = class {
+    mesh;
+    xs;
+    escalas;
+    posiciones;
+    // e: half width of the field
+    constructor(e, atras = !1) {
+      let fondo = atras ? 40 : 120,
+        // z of the field's edge, and the strip from z0 to z1
+        borde = atras ? c.depth : 0,
+        z0 = atras ? borde : -fondo,
+        z1 = atras ? borde + fondo : 0,
+        hacia = atras ? 1 : -1,
+        cerca = u(0),
+        lejos = u(c.depth),
+        C = c.depth * lejos / (cerca - lejos),
+        escala = z => cerca * C / (C + z),
+        alturaY = z => s.horizonY + (s.floorBottomY - s.horizonY) * (escala(z) - lejos) / (cerca - lejos) - Fa.alto * escala(z),
+        xs = [],
+        escalas = [],
+        ys = [],
+        uvs = [],
+        indices = [],
+        // A piece from x0 to x1 and z0 to z1; uv(x, z) gives its texture pixel
+        pieza = (x0, x1, z0, z1, uv) => {
+          let base = xs.length,
+            porX = Math.ceil((x1 - x0) / Na),
+            porZ = Math.ceil((z1 - z0) / Na);
+          for (let k = 0; k <= porZ; k++)
+            for (let i = 0; i <= porX; i++) {
+              let x = x0 + (x1 - x0) * i / porX,
+                z = z0 + (z1 - z0) * k / porZ,
+                [tu, tv] = uv(x, z);
+              xs.push(x), escalas.push(escala(z)), ys.push(alturaY(z)), uvs.push(tu / Ia.ancho, tv / Ia.alto)
+            }
+          for (let k = 0; k < porZ; k++)
+            for (let i = 0; i < porX; i++) {
+              let n = base + k * (porX + 1) + i;
+              indices.push(n, n + 1, n + porX + 2, n, n + porX + 2, n + porX + 1)
+            }
+        },
+        // The plates go on as the zones' do: on the zones the texture's row is 480 - z; here the same moved by 120
+        // (three plates, so the joints keep their place). Columns from a joint of the plates (right zone: column 366
+        // = x 426; left zone: column 273 = x -426)
+        fila = z => (atras ? 600 : 360) - z;
+      // Six plates a piece, on the joints of the zones beside: every 40 from x e + 46 to the right and from
+      // x -(e + 47) to the left; in the middle one plate between them (joined to the next one if too narrow), its
+      // texture stretched a little to fit
+      let derecha = (e + 46) % 40,
+        izquierda = -((e + 47) % 40);
+      derecha - izquierda < 30 && (derecha += 40);
+      for (let j = 0; j < 7; j++) {
+        let d = derecha + 240 * j,
+          iz = izquierda - 240 - 240 * j;
+        pieza(d, d + 240, z0, z1, (x, z) => [366 + x - d, fila(z)]), pieza(iz, iz + 240, z0, z1, (x, z) => [33 + x - iz, fila(z)])
+      }
+      pieza(izquierda, derecha, z0, z1, (x, z) => [367 + (x - izquierda) * 39 / (derecha - izquierda), fila(z)]);
+      // The edge along the field, 7 deep: the texture's edge of the right zone (columns 320..327: its light top, bevel
+      // and dark line), turned to run along x
+      for (let x0 = -e; x0 < e; x0 += e / 2) pieza(x0, x0 + e / 2, Math.min(borde, borde + 7 * hacia), Math.max(borde, borde + 7 * hacia), (x, z) => [320 + Math.abs(z - borde), 20 + x - x0]);
+      // The two corners, mitred: a triangle of the zone's own edge (along z) and one of the front edge (along x), so the
+      // light top and the dark line of both meet on the diagonal
+      for (let lado of [1, -1]) {
+        let punto = (x, z, tu, tv) => (xs.push(x), escalas.push(escala(z)), ys.push(alturaY(z)), uvs.push(tu / Ia.ancho, tv / Ia.alto), xs.length - 1),
+          campo = punto(e * lado, borde, 320, 20),
+          afuera = punto((e + 7) * lado, borde + 7 * hacia, 327, 27),
+          frente = punto(e * lado, borde + 7 * hacia, 327, 20),
+          // The zone's edge: u by the distance from the field (o), v by z
+          campoZ = punto(e * lado, borde, 320, 100),
+          costadoZ = punto((e + 7) * lado, borde, 327, 100),
+          afueraZ = punto((e + 7) * lado, borde + 7 * hacia, 327, 107);
+        indices.push(campo, afuera, frente, campoZ, costadoZ, afueraZ)
+      }
+      this.xs = Float32Array.from(xs), this.escalas = Float32Array.from(escalas), this.posiciones = new Float32Array(xs.length * 2);
+      ys.forEach((y, i) => this.posiciones[i * 2 + 1] = y);
+      this.mesh = new se({
+        geometry: new ae({
+          positions: this.posiciones,
+          uvs: new Float32Array(uvs),
+          indices: new Uint32Array(indices)
+        }),
+        texture: Ra()
+      }), this.mesh.label = `delantal`
+    }
+    update(e) {
+      let { posiciones: t, xs: n, escalas: r } = this,
+        i = s.width / 2;
+      for (let a = 0; a < n.length; a++) t[a * 2] = i + (n[a] - e) * r[a];
+      this.mesh.geometry.positions = t
+    }
+    destroy() {
+      this.mesh.geometry.destroy()
+    }
+  },
   Y = 40,
   X = s.pixel,
-  Ha = [`#0d1430`, `#121c45`, `#1b2a5e`, `#263a78`, `#30488c`, `#3a5699`],
   Ua = 14657117,
   Wa = 13604432,
   Ga = 6121590,
   Ka = 5661039,
   qa = 4863264,
   Ja = 150,
-  Ya = {
-    luces: `lights.png`,
-    gradasAltas: `high-stands.png`,
-    gradasBajas: `low-stands.png`,
-    muro: `wall.png`,
-    primerPlano: `foreground.png`
-  },
-  // "Audience-less" battles (route, training, events, legendaries): the same empty stands
-  XaVacias = {
-    gradasAltas: `high-stands-empty.png`,
-    gradasBajas: `low-stands-empty.png`
-  };
+  // The stadium around the arena (stadium-art.js): lights, stands, glass railing and the railing in front
+  Ya = [`luces`, `gradasAltas`, `gradasBajas`, `muro`, `primerPlano`];
+
+// How full the stands are: mapa.publico 0..1 (false = empty, missing = full, as before)
+function Xpublico(e) {
+  return typeof e?.publico == `number` ? e.publico : e?.publico === !1 ? 0 : 1
+}
+
+function Xtextura(lienzoDeCapa) {
+  let t = n.from(lienzoDeCapa);
+  return t.source.scaleMode = `nearest`, t
+}
+// Behind the field (z past its depth): the y of the raised floor there, and its scroll speed against the far edge's
+function Xprofundidad(z) {
+  let cerca = u(0),
+    lejos = u(c.depth),
+    C = c.depth * lejos / (cerca - lejos),
+    escala = cerca * C / (C + z);
+  return [s.horizonY + (s.floorBottomY - s.horizonY) * (escala - lejos) / (cerca - lejos) - Fa.alto * escala, escala / lejos]
+}
+
 async function Xa(e = a) {
-  // The floor is embedded in the code (arena-art.js), the other layers are files
-  let t = [...Object.entries(e?.publico === !1 ? {
-      ...Ya,
-      ...XaVacias
-    } : Ya), [`piso`, null]],
-    n = ne(e),
-    r = n?.pisoDeEstadio ? void 0 : n?.carpeta,
-    i = n?.porCodigo && !n.porCodigo.imagenes?.includes(`piso`) ? n.porCodigo.piso : null,
-    o = (e, t) => e === `piso` ? r ? arenaImage(r, `piso`) : DEFAULT_FLOOR : f(p + t),
-    s = await Promise.all(t.map(([e, t]) => e === `piso` && i ? ga(i) : _.load(o(e, t)))),
+  // The floor is embedded in the code (arena-art.js); the stadium is drawn by code too, with the arena's seats colour
+  let t = ne(e),
+    r = t?.pisoDeEstadio ? void 0 : t?.carpeta,
+    i = t?.porCodigo && !t.porCodigo.imagenes?.includes(`piso`) ? t.porCodigo.piso : null,
+    piso = await (i ? ga(i) : _.load(r ? arenaImage(r, `piso`) : DEFAULT_FLOOR)),
     c = {};
-  return t.forEach(([e], t) => {
-    let n = s[t];
-    if (!n) throw Error(window.PR_CONSOLA.texto(`noCapaArena`, [e]));
-    c[e] = n
-  }), c
+  if (!piso) throw Error(window.PR_CONSOLA.texto(`noCapaArena`, [`piso`]));
+  for (let nombre of Ya)
+    if (nombre === `luces`) {
+      // The battle's hour (e.hora: the host's, or the replay's) for the lamps and the sky
+      let vivas = new LucesVivas({ cartel: e?.cartel, desfase: desfaseDe(e?.hora) });
+      c.luces = Xtextura(vivas.canvas), c.luces.prVivas = vivas
+    } else if (nombre === `gradasBajas` || nombre === `gradasAltas`) {
+      // The stands without the raised arms, and over them the audience alive
+      let lienzo = capaEstadio(nombre, Xpublico(e), e?.semilla ?? 1, t?.butacas, !0),
+        vivo = new PublicoVivo(nombre, lienzo.prGente);
+      c[nombre] = Xtextura(lienzo), c[nombre].prVivo = Xtextura(vivo.canvas), c[nombre].prVivo.prVivo = vivo
+    } else c[nombre] = Xtextura(capaEstadio(nombre, Xpublico(e), e?.semilla ?? 1, t?.butacas, !1, e?.halfWidth));
+  return c.piso = piso, c
 }
 var Z = {
   escalaFondo: 1,
   escalaFrente: X,
   factores: {
+    // Scroll speed against the camera: the step's face on the far edge of the floor (1, as that edge; the railing
+    // on the strip of plates behind it scrolls as its own depth); the stands and the lights further back; the
+    // railing in front stands on the near edge of the floor (2, as that edge)
     luces: .7,
     gradasAltas: .84,
     gradasBajas: .92,
     muro: 1,
-    primerPlano: 1.6
+    primerPlano: 2
   }
 };
 
@@ -3407,13 +1961,25 @@ var Qa = class {
     lava;
     constructor(e, t = a) {
       let n = ne(t);
-      this.w = t.halfWidth, this.cols = Math.ceil(this.w * 2 / Y), this.zona = new Va(this.w), this.tileCells = {
+      this.w = t.halfWidth, this.cols = Math.ceil(this.w * 2 / Y), this.zona = new Va(this.w), this.delantal = new Delantal(this.w), this.tileCells = {
         x: Math.max(1, Math.round(e.piso.width / Y)),
         z: Math.max(1, Math.round(e.piso.height / Y))
-      }, this.back.addChild(this.sky());
+      }, this.lucesVivas = e.luces.prVivas ? e.luces : null, this.back.addChild(this.sky());
+      // From the horizon up (FONDO): the step's face, the strip of plates (this.trasera, on the floor) with the
+      // railing, the low stands (with their glass railing in front), the high ones, the lights
       let r = Z.escalaFondo,
-        i = s.horizonY - e.muro.height * r;
-      this.addImageLayer(this.back, e.muro, r, i, Z.factores.muro), i -= e.gradasBajas.height * r, this.addImageLayer(this.back, e.gradasBajas, r, i, Z.factores.gradasBajas), i -= e.gradasAltas.height * r, this.addImageLayer(this.back, e.gradasAltas, r, i, Z.factores.gradasAltas), i -= e.luces.height * r, this.addImageLayer(this.back, e.luces, r, i, Z.factores.luces), this.back.setChildIndex(this.back.children[1], this.back.children.length - 1);
+        muro = s.horizonY - FONDO.muro * r,
+        bajas = muro - (FONDO.franja + e.gradasBajas.height) * r,
+        altas = bajas - e.gradasAltas.height * r;
+      this.addImageLayer(this.back, e.luces, r, altas - e.luces.height * r, Z.factores.luces);
+      this.addImageLayer(this.back, e.gradasAltas, r, altas, Z.factores.gradasAltas), this.addPublico(e.gradasAltas, r, altas, Z.factores.gradasAltas);
+      this.addImageLayer(this.back, e.gradasBajas, r, bajas, Z.factores.gradasBajas), this.addPublico(e.gradasBajas, r, bajas, Z.factores.gradasBajas);
+      this.addImageLayer(this.back, e.muro, r, muro, Z.factores.muro);
+      this.trasera = new Delantal(this.w, !0);
+      // The railing stands halfway across the strip (20 behind the field): its foot where the floor is at that depth,
+      // and it scrolls as that depth does
+      let [pie, factor] = Xprofundidad(c.depth + 20);
+      this.addImageLayer(this.floor, e.primerPlano, r, pie - FONDO.baranda * r, factor);
       let o = this.cols * this.rows;
       this.positions = new Float32Array(o * 8);
       let l = new ae({
@@ -3437,20 +2003,28 @@ var Qa = class {
       this.pokeball = new ye(d, {
         x: 0,
         z: c.depth / 2
-      }, Ja), this.pokeball.sprite.alpha = n?.pokebola === !0 ? 1 : .9, this.courtLines = Ae(c.halfWidth, c.depth, 12, this.pokeball.coveredDepth()), this.floor.addChild(this.zona.mesh, this.mesh, this.edge, this.lines, this.pokeball.sprite), this.lines.visible = u, this.pokeball.sprite.visible = u || n?.pokebola === !0, window.__PR_POKEBOLA = n?.pokebola === !0 ? this.pokeball.sprite : null;
+      }, Ja), this.pokeball.sprite.alpha = n?.pokebola === !0 ? 1 : .9, this.courtLines = Ae(c.halfWidth, c.depth, 12, this.pokeball.coveredDepth()), this.floor.addChildAt(this.trasera.mesh, 0), this.floor.addChild(this.zona.mesh, this.mesh, this.edge, this.lines, this.pokeball.sprite), this.lines.visible = u, this.pokeball.sprite.visible = u || n?.pokebola === !0, window.__PR_POKEBOLA = n?.pokebola === !0 ? this.pokeball.sprite : null;
       let f = Z.escalaFrente;
-      this.addImageLayer(this.front, e.primerPlano, f, s.height - e.primerPlano.height * f, Z.factores.primerPlano), this.front.addChild(this.vignette())
+      this.addImageLayer(this.front, e.primerPlano, f, s.height - e.primerPlano.height * f, Z.factores.primerPlano), this.front.addChildAt(this.delantal.mesh, 0), this.front.addChild(this.bordes = this.vignette())
     }
     update(e, t = 0) {
       this.lava?.avanzar(t);
+      // The lights and the big screen live on their own clock (they keep moving in a pause)
+      let vivas = this.lucesVivas;
+      vivas && vivas.prVivas.pintar(performance.now() / 1e3) && vivas.source.update();
+      for (let p of this.publicos ?? []) p.prVivo.pintar(performance.now() / 1e3) && p.source.update();
+      // The dark edges belong to the screen: with the zoom they would show inside the field
+      this.bordes && (this.bordes.visible = this.front.worldTransform.a < 1.01);
+      new Date().getMinutes() !== this.minutoCielo && this.pintarCielo();
       for (let t of this.layers) {
         let n = -(e * t.factor);
         t.node.x = (n % t.period + t.period) % t.period - t.period
       }
-      this.zona.update(e), this.drawFloor(e), this.drawLines(e), this.pokeball.update(e)
+      this.zona.update(e), this.delantal.update(e), this.trasera.update(e), this.drawFloor(e), this.drawLines(e), this.pokeball.update(e)
     }
     destroy() {
-      this.mesh.geometry.destroy(), this.zona.destroy();
+      this.mesh.geometry.destroy(), this.zona.destroy(), this.delantal.destroy(), this.trasera.destroy(), this.lucesVivas?.destroy(!0);
+      for (let p of this.publicos ?? []) p.destroy(!0);
       for (let e of [this.back, this.floor, this.front]) e.destroy({
         children: !0
       })
@@ -3471,6 +2045,10 @@ var Qa = class {
         })
       }
     }
+    // The audience alive over a stand: same place and speed as the stand
+    addPublico(t, n, r, i) {
+      t.prVivo && ((this.publicos ??= []).push(t.prVivo), this.addImageLayer(this.back, t.prVivo, n, r, i))
+    }
     addImageLayer(e, t, n, r, i) {
       let a = t.width * n,
         o = new h,
@@ -3485,12 +2063,18 @@ var Qa = class {
         period: a
       }), e.addChild(o)
     }
+    // The sky by the real time of day: bands over the lights layer (the only part the stands leave in sight), the
+    // last colour down to the horizon; update() repaints it when the minute changes
     sky() {
-      let e = new ce,
-        t = Math.ceil(s.horizonY / Ha.length) + X;
-      return Ha.forEach((n, r) => {
-        e.rect(0, r * t, s.width, t).fill(n)
-      }), e
+      return this.cielo = new ce, this.pintarCielo(), this.cielo
+    }
+    pintarCielo() {
+      let e = this.cielo,
+        bandas = cieloAhora(8, horaActual(this.lucesVivas?.prVivas.desfase ?? 0)),
+        alto = CAPAS.luces.alto + 2;
+      this.minutoCielo = new Date().getMinutes(), e.clear();
+      bandas.forEach((n, r) => e.rect(0, r * alto / bandas.length, s.width, alto / bandas.length + X).fill(n));
+      e.rect(0, alto, s.width, s.horizonY - alto + X).fill(bandas[bandas.length - 1])
     }
     vignette() {
       let e = new ce;
@@ -3567,162 +2151,9 @@ var Qa = class {
         width: X
       })
     }
-  },
-  $a = {
-    nucleo: 232,
-    claro: 235,
-    brasa: 185
-  },
-  eo = 4,
-  to = 90,
-  no = {
-    desde: .1,
-    hasta: .9
-  },
-  ro = {
-    desde: .3,
-    hasta: .7
-  },
-  io = [5, 12],
-  ao = .35;
+  };
 
-function oo(e, t = .65) {
-  let n = e => Math.min(255, Math.round(e + (255 - e) * t));
-  return n(e >> 16 & 255) << 16 | n(e >> 8 & 255) << 8 | n(e & 255)
-}
 
-function so(e, t, n, r) {
-  let i = Math.floor(e.x),
-    a = Math.floor(e.z),
-    o = Math.floor(t.x),
-    s = Math.floor(t.z),
-    c = Math.abs(o - i),
-    l = Math.abs(s - a),
-    u = i < o ? 1 : -1,
-    d = a < s ? 1 : -1,
-    f = Math.hypot(t.x - e.x, t.z - e.z) || 1,
-    p = (t.x - e.x) / f,
-    m = -(t.z - e.z) / f,
-    h = c - l,
-    g = !0;
-  for (; g && r || n.push({
-      c: i,
-      r: -a,
-      dc: p,
-      dr: m
-    }), g = !1, i !== o || a !== s;) {
-    let e = 2 * h;
-    e > -l && (h -= l, i += u), e < c && (h += c, a += d)
-  }
-}
-
-function co(e, t) {
-  let n = [],
-    r = [],
-    i = 0;
-  for (let t = 1; t < e.length; t++) {
-    let a = e[t - 1],
-      o = e[t];
-    i += Math.hypot(o.x - a.x, o.z - a.z), so(a, o, n, t > 1), t < e.length - 1 && r.push(n.length - 1)
-  }
-  return {
-    pasos: n,
-    ancha: !t && i >= to,
-    quiebres: r
-  }
-}
-
-function lo(e, t) {
-  let n = -t,
-    r = e;
-  n + r < 0 && (n = -n, r = -r);
-  let i = .6 + .4 * Math.max(0, (n + r) / Math.SQRT2);
-  return {
-    oc: Math.round(n),
-    or: Math.round(r),
-    fuerza: i
-  }
-}
-var Q = (e, t) => (t + 32768) * 65536 + (e + 32768),
-  uo = e => e % 65536 - 32768,
-  fo = e => Math.floor(e / 65536) - 32768;
-
-function po(e, t, n, r, i, a) {
-  let o = e.pasos.length,
-    s = 0,
-    c = 1;
-  for (let l = 0; l < o; l++) {
-    let u = e.pasos[l],
-      d = o > 1 ? l / (o - 1) : 0,
-      f = u.c - t,
-      p = u.r - n;
-    if (a.nucleo.add(Q(f, p)), s === 0 && (s = io[0] + Math.floor(r() * (io[1] - io[0] + 1)), c = r() < .5 ? -1 : 1), s--, e.ancha && d > no.desde && d < no.hasta) {
-      let t = Math.abs(u.dr) > Math.abs(u.dc);
-      a.nucleo.add(Q(t ? f + c : f, t ? p : p + c)), e.quiebres.includes(l) && (a.nucleo.add(Q(f + c, p)), a.nucleo.add(Q(f, p + c)), a.nucleo.add(Q(f + c, p + c))), i && d > ro.desde && d < ro.hasta && a.brasas.push(Q(f, p))
-    }
-    let {
-      oc: m,
-      or: h,
-      fuerza: g
-    } = lo(u.dc, u.dr), _ = Q(f + m, p + h);
-    a.claros.set(_, Math.max(a.claros.get(_) ?? 0, Math.round($a.claro * g)))
-  }
-  let l = e.pasos[o - 1];
-  o >= 4 && r() < .5 && a.nucleo.add(Q(l.c - t + Math.round(l.dc * 2.5), l.r - n + Math.round(l.dr * 2.5)));
-  for (let i of e.quiebres) {
-    if (r() >= ao) continue;
-    let o = e.pasos[i],
-      {
-        oc: s,
-        or: c
-      } = lo(o.dc, o.dr),
-      l = 2 + Math.floor(r() * 2),
-      u = c === 0 ? 0 : Math.round((r() - .5) * 2);
-    a.piedritas.push({
-      c: o.c - t + s * l + u,
-      r: o.r - n + c * l,
-      grande: r() < .6
-    })
-  }
-}
-
-function mo(e, t, n) {
-  t.grande ? (y(e, t.c, t.r, n.claro), y(e, t.c + 1, t.r, n.claro), y(e, t.c, t.r + 1, n.oscuro), y(e, t.c + 1, t.r + 1, n.oscuro)) : y(e, t.c, t.r, n.oscuro)
-}
-
-function ho(e, t, n) {
-  let r = e.filter(e => e.length >= 2).map(e => co(e, n.finas === !0));
-  if (r.length === 0) return null;
-  let i = r.flatMap(e => e.pasos),
-    a = Math.min(...i.map(e => e.c)),
-    o = Math.min(...i.map(e => e.r)),
-    s = a - eo,
-    c = o - eo,
-    l = T(Math.max(...i.map(e => e.c)) - a + 1 + 8, Math.max(...i.map(e => e.r)) - o + 1 + 8),
-    u = m(t ^ 40503),
-    d = {
-      nucleo: new Set,
-      claros: new Map,
-      brasas: [],
-      piedritas: []
-    };
-  for (let e of r) po(e, s, c, u, n.brasa !== void 0, d);
-  for (let [e, t] of d.claros) d.nucleo.has(e) || y(l, uo(e), fo(e), n.claro, t);
-  for (let e of d.nucleo) y(l, uo(e), fo(e), n.oscuro, $a.nucleo);
-  if (n.brasa !== void 0)
-    for (let e of d.brasas) y(l, uo(e), fo(e), go(n.oscuro, n.brasa, $a.brasa / 255), $a.nucleo);
-  for (let e of d.piedritas) d.nucleo.has(Q(e.c, e.r)) || d.nucleo.has(Q(e.c + 1, e.r + 1)) || mo(l, e, n);
-  return {
-    lienzo: l,
-    x0: s,
-    zMax: 1 - c
-  }
-}
-
-function go(e, t, n) {
-  let r = r => Math.round((e >> r & 255) + ((t >> r & 255) - (e >> r & 255)) * n);
-  return r(16) << 16 | r(8) << 8 | r(0)
-}
 var _o = 16757575,
   vo = 0,
   yo = 40,
@@ -3740,42 +2171,8 @@ var _o = 16757575,
     flash: 15260864
   };
 
-function $(e, t) {
-  let n = ue[e];
-  return {
-    cara: [n[2], n[1]],
-    oscuro: fe[e],
-    material: t
-  }
-}
-var xo = {
-    roca: {
-      cara: [7963271, 7042171],
-      oscuro: 4145991,
-      material: `suelo`
-    },
-    fuego: {
-      cara: [3685438, 2302759],
-      oscuro: 921106,
-      material: `basalto`
-    },
-    hielo: {
-      cara: [11786999, 9814756],
-      oscuro: 2839413,
-      material: `hielo`
-    },
-    agua: $(`agua`, `agua`),
-    electrica: $(`electrica`, `suelo`),
-    planta: $(`planta`, `pasto`),
-    veneno: $(`veneno`, `suelo`),
-    psiquica: $(`psiquica`, `suelo`),
-    dojo: $(`dojo`, `madera`),
-    nido: $(`nido`, `suelo`),
-    cementerio: $(`cementerio`, `suelo`),
-    "psiquica-dura": $(`psiquica`, `suelo`),
-    "veneno-dura": $(`veneno`, `suelo`)
-  },
-  So = [15685635, 14371334];
+// Crack colours of each arena: field "grietas" of the arena files
+var So = [15685635, 14371334];
 
 function Co(e) {
   let [t, n] = e.cara, {
@@ -3856,7 +2253,7 @@ function To(e, t) {
 
 function Eo(e) {
   let t = e.dibujo ?? e.id,
-    n = Object.hasOwn(xo, t) ? xo[t] : void 0;
+    n = grietasDeArena(t) ?? void 0;
   if (!n) return {
     ...bo,
     caraEn: e => Za(e.x, e.z)
@@ -3871,6 +2268,4 @@ function Eo(e) {
     caraEn: t => To(a && i(e, t) ? So : n.cara, t)
   }
 }
-export {
-  yt as C, tt as S, Me as T, nn as _, Xa as a, A as b, ba as c, xa as d, _a as f, cn as g, hn as h, Qa as i, va as l, Gi as m, oo as n, Ea as o, wa as p, ho as r, ya as s, Eo as t, Sa as u, wt as v, Qe as w, $e as x, jt as y, Ut, qt
-};
+export { Xa as a, Qa as i, Ea as o, Eo as t };

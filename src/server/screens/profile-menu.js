@@ -96,7 +96,8 @@
       var nombre = m.perfiles.normalizar(entrada.value);
       if (!nombre) { m.decir(t.sinNombre); entrada.focus(); return; }
       if (lista.indexOf(nombre) !== -1) { m.decir(t.yaExiste); entrada.focus(); return; }
-      if (!m.perfiles.entrar(nombre, { hardcore: !!estado.hardcore })) m.decir(t.lleno(m.perfiles.max));
+      if (lista.length >= m.perfiles.max) { m.decir(t.lleno(m.perfiles.max)); return; }
+      m.perfiles.entrar(nombre, { hardcore: !!estado.hardcore });
     };
     entrada.addEventListener("input", function () { m.decir(""); });
     entrada.addEventListener("keydown", function (e) {

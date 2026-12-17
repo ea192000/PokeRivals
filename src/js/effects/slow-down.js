@@ -1,18 +1,8 @@
-import {
-  ea as e,
-  ma as t
-} from "/js/rules/regions.js";
+import "/js/rules/regions.js";
 import {
   S as n
 } from "/js/game/curves.js";
 
-// Stage whose movement factor is at least n (kept for compatibility; the moves no longer use it since the stats rework)
-function r(n) {
-  if (!(n > 0) || n >= 1) return 0;
-  let r = -1;
-  for (let i = -2; i >= -e.max && !(t(i) < n - 1e-9); i--) r = i;
-  return r
-}
 
 // Official Speed drop: r stages on the stat, for the seconds the move gives.
 // It goes through the stage system: Clear Body blocks it; Defiant, Competitive and White Herb react to it.
@@ -29,5 +19,5 @@ function a(e, t, n, r, cual) {
   return ok && cual !== null && (cual || antes >= 1) && window.__PR_EFECTOS?.cartel?.(e, t, cual || `ralentizado`), ok ? 1 : 0
 }
 export {
-  o as e, a as n, r as t
+  o as e, a as n
 };

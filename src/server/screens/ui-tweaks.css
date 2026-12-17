@@ -535,6 +535,25 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
 }
 .cuadro-mando .cuerpo-mando {
   max-height: min(455px, calc(540px - 85px));
+  gap: 8px;
+}
+/* Subtitles of keyboard and gamepad (IN BATTLE, IN MENUS, OPTIONS...): less space above them */
+.cuadro-mando .grupos-mando {
+  gap: 6px;
+}
+.cuadro-mando .grupo-mando > h3,
+.cuadro-mando .opciones-mando > h3 {
+  margin-top: 0;
+}
+/* OPTIONS of the gamepad: tighter rows, so the 5 of them fit without a scrollbar */
+.cuadro-mando .opciones-mando {
+  gap: 3px;
+}
+.cuadro-mando .opciones-mando .texto-ajuste {
+  gap: 0;
+}
+.cuadro-mando .opciones-mando .texto-ajuste span {
+  line-height: 1.25;
 }
 .cuadro-mando .fila-mando .opciones,
 .cuadro-mando .fila-mando [role=radiogroup],

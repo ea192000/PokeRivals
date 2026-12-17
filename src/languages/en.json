@@ -264,7 +264,6 @@
     },
     "venenoGrave": {
       "nombre": "bad poison",
-      "causar": "badly poison",
       "afectado": {
         "one": "badly poisoned",
         "other": "badly poisoned"
@@ -339,34 +338,7 @@
     "bruno": "Bruno",
     "agatha": "Agatha",
     "lance": "Lance",
-    "rod": "{@trainers.birdkeeper} Rod",
-    "abe": "{@trainers.birdkeeper} Abe",
-    "falkner": "Falkner",
-    "twins": "Twins",
-    "bugsy": "Bugsy",
-    "carrie": "{@trainers.lass} Carrie",
-    "victoria": "{@trainers.beauty} Victoria",
-    "whitney": "Whitney",
-    "sage": "Sage",
-    "medium": "Medium",
-    "morty": "Morty",
-    "blackbelt": "Black Belt",
-    "yoshi": "{@trainers.blackbelt} Yoshi",
-    "lao": "{@trainers.blackbelt} Lao",
-    "chuck": "Chuck",
-    "huey": "{@trainers.sailor} Huey",
-    "jasmine": "Jasmine",
-    "skier": "Skier",
-    "boarder": "Boarder",
-    "pryce": "Pryce",
-    "acetrainer": "Cooltrainer",
-    "acetrainerf": "Cooltrainer",
-    "clair": "Clair",
-    "will": "Will",
-    "koga2": "{@trainers.koga}",
-    "bruno2": "{@trainers.bruno}",
-    "karen": "Karen",
-    "lance2": "{@trainers.lance}"
+    "blackbelt": "Black Belt"
   },
   "teams": {
     "primero": "Starters",
@@ -590,7 +562,6 @@
     "masResultados": "There are more: type to filter.",
     "sinResultados": "{@hub.pokedex.ninguno}",
     "restablecer": "RESET",
-    "soloHost": "Only the host chooses this.",
     "errorPuerto": "The port goes from 1024 to 65535.",
     "errorIp": "Type a valid IP (for example 192.168.0.15) or 127.0.0.1.",
     "pendiente": "Connecting is not ready in this version yet. Your setup was saved.",
@@ -666,7 +637,6 @@
     "repGana": "{0} WINS",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "sinReglas": "No rules",
     "objetoEn": "item on {0}",
     "equipoInvalido": "{0} (invalid)",
     "equipoRechazado": "The host rejected your team: it has something the game does not allow.",
@@ -3114,7 +3084,6 @@
     "tarjetas": {
       "pokedex": "{@names.pokedex|mayus}",
       "atlas": "ATLAS",
-      "de151": "OF 151",
       "disponibles": "AVAILABLE",
       "safari": "{@names.safari}",
       "market": "{@hubCards.market.titulo|mayus}",
@@ -3291,10 +3260,6 @@
     }
   },
   "login": {
-    "crearOEntra": "CREATE YOUR ACCOUNT OR SIGN IN",
-    "entrarCon": "SIGN IN WITH {0}",
-    "seguirComoInvitado": "CONTINUE AS GUEST",
-    "notaDeCuenta": "An account keeps your collection and your friends on any computer.",
     "bajada": "REAL-TIME BATTLES",
     "alEntrar": {
       "antes": "By signing in you accept the ",
@@ -3389,11 +3354,11 @@
     },
     "misiones": {
       "titulo": "Missions",
-      "frase": "{0} missions per day (win battles, land super effective {@names.movimiento|plural}, play with the type of the day) and {1} weekly ones (a leader, a battle with a friend, a 2v2) that give tickets."
+      "frase": "{@missionsSide.notas.0}"
     },
     "logros": {
       "titulo": "Achievements",
-      "frase": "Lifetime achievements (your {@names.pokedex}, your battles, your evolutions) that give tickets, and the five legendaries unlocked by story milestones."
+      "frase": "Lifetime achievements (your {@names.pokedex}, your battles, your evolutions) that give gold or tickets, and the five legendaries unlocked by story milestones."
     }
   },
   "account": {
@@ -3407,12 +3372,9 @@
     "entrar": "{@profileMenu.entrar}",
     "invitar": "INVITE",
     "agregar": "ADD",
-    "agregarAmigo": "ADD FRIEND",
     "eliminar": "REMOVE",
     "bloquear": "BLOCK",
     "desbloquear": "UNBLOCK",
-    "aceptar": "ACCEPT",
-    "rechazar": "DECLINE",
     "cancelar": "{@laboratory.cancelar}",
     "cambiarUsername": "CHANGE USERNAME",
     "cambiarUsernameEn": "CHANGE USERNAME IN {0}",
@@ -3421,23 +3383,18 @@
     "salir": "LOG OUT",
     "reconectar": "RECONNECT",
     "usuario": "{@account.busqueda.apodo}",
-    "tuCodigo": "your friend code",
-    "codigoOUsername": "friend code or username",
     "eligeUsername": "CHOOSE YOUR USERNAME",
     "usernameDeCuenta": "account username",
     "usernameNuevo": "NEW USERNAME",
     "usernameNuevoAria": "new username",
-    "usernameExacto": "EXACT USERNAME",
     "tuUsername": "{@login.username.placeholder}",
     "apodoAria": "{@login.username.etiqueta}",
     "loVenTusRivales": "YOUR RIVALS SEE IT IN THE ROOMS",
     "alertaBorrar": "{@profileMenu.seguro}",
-    "confirmarA": "{0} {1}?",
     "opciones": {
       "cerrar": "Close the options for {0}",
       "mas": "More options for {0}"
     },
-    "invitaASala": "invites you to their room {0}",
     "segundos": "{0} s",
     "modo": {
       "dos": "2 VS 2",
@@ -3447,26 +3404,17 @@
     "tituloAmigos": "Friends",
     "cuenta": "{@account.tituloCuenta|mayus}",
     "amigos": "{@hub.amigos}",
-    "solicitudes": "REQUESTS",
     "enviadas": "SENT",
     "bloqueados": "BLOCKED",
     "esperando": "WAITING",
     "conectando": "{@onlineScreen.conectando|mayus}",
     "noContesto": "THE ACCOUNT DIDN'T RESPOND",
     "desconectado": "{@hub.desconectado}",
-    "sinAmigos": "No friends yet: share your code or search for them by username.",
-    "sinAmigosSala": "No friends yet: add one with their code.",
-    "enLineaDe": "{0} ONLINE OF {1}",
     "cuentasNoEstan": "ACCOUNTS ARE NOT IN THIS VERSION YET",
     "entrarCon": "SIGN IN WITH",
     "conProveedor": "WITH {0}",
     "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
-    "notaConCuenta": "With an account you keep your collection and friends on any computer, see who's online and invite them to your room.",
-    "notaVersion": "Accounts aren't in this version yet: soon you'll be able to add friends and invite them to your room.",
-    "notaSumar": "With an account you add friends, see who's online and invite them to your room with one click.",
-    "elegiUsername": "Choose your username: it's how your friends see you.",
-    "codigoDeSala": "This is the room code: give it to your friend so they can join.",
-    "invitaSala": "INVITE YOUR FRIENDS"
+    "notaConCuenta": "With an account you keep your collection and friends on any computer, see who's online and invite them to your room."
   },
   "slowBrowser": {
     "titulo": "THE GAME RUNS SLOW",
@@ -3478,153 +3426,22 @@
   },
   "lobby": {
     "pantalla": {
-      "miga": "{@hub.conAmigos}",
-      "salirDeLaSala": "LEAVE THE ROOM",
-      "codigoAria": "room code",
-      "codigoPlaceholder": "6 LETTERS",
-      "enlaceRoto": "That room link isn't valid: ask your friend for another or type the code.",
-      "crearSala": "CREATE ROOM",
-      "formato": "FORMAT",
-      "entras": "YOU JOIN WITH ",
-      "cargandoEquipos": "LOADING YOUR TEAMS…",
-      "primeroArma": "BUILD YOUR TEAM FIRST",
-      "unirse": {
-        "titulo": "HAVE A CODE?",
-        "ayuda": "Ask whoever made the room, or open the link they sent you.",
-        "codigo": "{@lobby.pantalla.codigoAria|mayus}",
-        "unirme": "JOIN"
-      },
-      "visibilidad": "{@onlineScreen.sala}",
-      "privada": "PRIVATE",
-      "publica": "PUBLIC",
-      "lineaPrivada": "Only with the code or the link.",
-      "lineaPublica": "Listed: anyone can join.",
       "publicas": {
-        "titulo": "PUBLIC ROOMS",
-        "seActualiza": "UPDATES AUTOMATICALLY",
-        "buscando": "LOOKING FOR ROOMS…",
-        "conectando": "{@account.conectando}",
-        "sinConexion": "No connection to the server. Re-enter to try again.",
-        "vacio": "No public rooms open right now. Create a {@lobby.pantalla.publica} one so others find you.",
-        "esperando": "{@account.esperando}",
-        "jugando": "PLAYING",
-        "entrar": "JOIN",
-        "mirar": "WATCH",
         "cabeceras": {
-          "formato": "{@lobby.pantalla.formato}",
-          "arena": "{@trainingScreen.arena}",
-          "dueno": "OWNER",
-          "lugares": "SEATS",
           "estado": "STATUS"
-        },
-        "aria": "{0} {1} room by {3}, {2} arena, {4} of {5} seats, {6}"
+        }
       }
     },
     "equipo": {
-      "crear": "CREATE",
-      "editar": "{@onlineScreen.equipoBtn}",
-      "cargando": "{@notices.misiones.cargando|mayus}",
-      "sinEquipo": "{@hub.principal.sinEquipo}",
-      "numero": "TEAM {0}",
-      "sinEquipoDelModo": {
-        "libre": "NO FREE TEAM BUILT YET",
-        "competitivo": "NO COLLECTION TEAM READY YET"
-      },
-      "favoritoSiguiente": "next favorite team",
-      "favoritoAnterior": "previous favorite team",
-      "posicion": "{@hub.pokedex.tenidas}",
-      "tuEquipo": "YOUR TEAM · {0}",
-      "etiqueta": "{@hub.tuEquipo.etiqueta}",
       "modo": {
         "competitivo": "COMPETITIVE",
         "libre": "FREE"
-      },
-      "aceptadoConMarca": "✓ TEAM SENT · MARK READY",
-      "aceptadoMandado": "✓ TEAM SENT",
-      "aceptado": "✓ ACCEPTED BY THE ROOM",
-      "mandando": "SENDING YOUR TEAM…",
-      "rechazadoAnterior": "Rejected: the room keeps your previous team.",
-      "rechazado": "Rejected: pick another one or edit it.",
-      "previa": "YOU JOIN WITH THIS TEAM"
+      }
     },
     "lobby": {
-      "campoAgregarAria": "friend code to add",
-      "lados": [
-        "SIDE 1",
-        "SIDE 2"
-      ],
-      "tuLado": "YOUR SIDE",
-      "enEspera": "WAITING",
-      "jugadores": "PLAYERS · {0} OF {1}",
-      "siNadieEntra": "IF NO ONE JOINS",
-      "nivelDelBot": "the bot level that fills the empty seats when you start",
-      "cuentaAria": "username of an account",
-      "vos": "{@onlineScreen.tu}",
-      "cuenta": "{@account.cuenta}",
-      "dueno": "{@lobby.pantalla.publicas.cabeceras.dueno}",
-      "listo": "{@onlineScreen.listoTxt}",
-      "equipoOk": "TEAM ✓",
-      "armando": "BUILDING",
-      "conEquipo": "TEAM READY",
-      "echar": "KICK",
-      "irAca": "GO HERE",
-      "irAcaAyuda": "move to this side",
-      "aEspera": "SIT OUT",
-      "aEsperaAyuda": "sit out: you leave your seat to someone else",
-      "fin": "END",
-      "volviendoALaSala": "Back to the room…",
       "preparandoElCombate": "PREPARING THE BATTLE",
-      "esperandoAlServidor": "Waiting for the server…",
-      "conectando": "{@hub.conectando}",
-      "buscandoElServidor": "Looking for the server…",
-      "conectado": "CONNECTED",
-      "creandoLaSala": "Creating the room…",
-      "buscandoLaSala": "Looking for room {0}…",
-      "entrandoA": "Joining {0}…",
-      "fueraDeLaSala": "OUT OF THE ROOM",
-      "sinConexion": "NO CONNECTION",
-      "seCortoLaConexion": "{@onlineScreen.seCorto}",
       "preparandoLaArena": "{@match.contraLaCpu.preparandoLaArena|mayus}",
-      "cargandoLaArena": "Loading the arena…",
-      "arenaNoCargo": "Couldn't load the arena for this online match.",
-      "sala": "{@onlineScreen.sala}",
-      "salaDelCodigo": "ROOM {0}",
-      "codigoDeLaSala": "{@lobby.pantalla.unirse.codigo}",
-      "pokemonPorJugador": "{0} {@names.pokemon|mayus} PER PLAYER",
-      "serieAria": "series: you {0}, rival {1}",
-      "serie": "SERIES {0} – {1}",
-      "esperaNota": "Waiting list: take a free seat with {@lobby.lobby.irAca}. If they start without you, you watch.",
-      "salaPublica": "PUBLIC ROOM",
-      "salaPrivada": "PRIVATE ROOM"
-    },
-    "codigo": {
-      "nuevo": "NEW CODE",
-      "copiado": "LINK COPIED",
-      "copiar": "COPY LINK",
-      "aria": "room code {0}",
-      "fallo": "Couldn't copy: select the code and copy it by hand.",
-      "cambioDeNivel": "Changing the {@common.cpu} level makes a new room: send the link again."
-    },
-    "arranque": {
-      "empezar": "START",
-      "listo": "{@onlineScreen.listoTxt}",
-      "listoMarcado": "READY ✓"
-    },
-    "empezar": {
-      "jugadores": "{0} PLAYERS",
-      "rechazadoEditalo": "YOUR TEAM WAS REJECTED: EDIT IT",
-      "esperandoQueAcepte": "WAITING FOR THE ROOM TO ACCEPT YOUR TEAM",
-      "faltaListo": "NOT READY: {0}",
-      "marcaTuListo": "{@lobby.arranque.empezar} also marks you {@onlineScreen.listoTxt}.",
-      "marcaTuListoCon": "{@lobby.arranque.empezar} also marks you {@onlineScreen.listoTxt}: {0} is ready already.",
-      "marcaTuListoTodos": "{@lobby.arranque.empezar} also marks you {@onlineScreen.listoTxt}: everyone is ready already.",
-      "marcaListo": "Mark {@onlineScreen.listoTxt} so the owner can start.",
-      "esperandoA": "Waiting for {0} to start.",
-      "esperandoAlDueno": "Waiting for the owner to start."
-    },
-    "previa": {
-      "entrar": "{@lobby.pantalla.publicas.entrar}",
-      "sinEquipoDeEsteTipo": "NO TEAM OF THIS TYPE"
+      "cargandoLaArena": "Loading the arena…"
     }
   },
   "guide": {
@@ -3795,8 +3612,6 @@
     "starters": {
       "titulo": "PICK YOUR FIRST {@names.pokemon|mayus}",
       "nota": "It starts at level {0} and levels up with {@names.caramelo|plural}. Your second one comes from the Safari with what you earn on the route.",
-      "sacarlo": "tap to remove it",
-      "elegirlo": "tap to pick it",
       "lineaEvolutiva": "EVOLUTION LINE",
       "formaBase": "BASE",
       "arrancaCon": "STARTS WITH · LV {0}",
@@ -3850,7 +3665,6 @@
       "vuelveALas21": "{@guide.guia.rutaSinPagoDetalle}",
       "ganando": "{@hub.sigue.ganando}",
       "conviene": "· RECOMMENDED",
-      "unRival": "A RANDOM RIVAL · AT YOUR LEVEL",
       "jugaste": "{@hub.sigue.jugaste}",
       "hoy": "{@hub.sigue.hoy}",
       "conPremio": "{@hub.sigue.conPremio}",
@@ -3889,7 +3703,6 @@
     "despues": {
       "armaTuEquipo": "Build your team first: you're missing team members.",
       "jugar": "PLAY",
-      "cintaGanada": "RIBBON WON",
       "boletos": "+{0} TICKETS",
       "oro": "+{0} GOLD",
       "cadaVez": "EVERY TIME",
@@ -3898,7 +3711,6 @@
       "salir": "{@common.salir}",
       "torneos": "TOURNAMENTS",
       "eventosDeLaHistoria": "STORY EVENTS",
-      "pagaDeSiempre": "PAYS AS USUAL",
       "laPrimeraVez": "THE FIRST TIME",
       "completada": "COMPLETED",
       "sinPremio": "{@routes.ruta.sinPremio}",
@@ -4094,7 +3906,6 @@
       "cambiarDeEquipo": "Switch team",
       "nuevo": "{@profileMenu.nuevo}",
       "crearNuevo": "Create a new team",
-      "tenesMaximo": "You have {0} teams, the maximum",
       "tusEquipos": "Your teams",
       "nuevoEquipoMas": "+ NEW",
       "nuevoEquipo": "+ NEW TEAM",
@@ -4354,7 +4165,6 @@
         "comprarYUsar": "BUY AND USE",
         "vender": "SELL"
       },
-      "precioEnBoton": "{0} · {1} {2}",
       "equiparAhora": "EQUIP NOW",
       "evolucionarEnEquipo": "EVOLVE IN TEAM",
       "equipoNoAbre": "{@trainingScreen.equipo} couldn't open. Try again from HOME.",
@@ -4422,13 +4232,7 @@
       "logros": "{@hub.tarjetas.logros}",
       "cargando": "Loading…",
       "sinStarters": "{@routes.gimnasio.sinStarters}",
-      "diarias": "DAILY",
       "semanales": "WEEKLY",
-      "renuevanEn": "RESETS IN {0}",
-      "tipoDeHoy": "TODAY'S TYPE",
-      "notaTipo": "The daily type mission is the same for everyone.",
-      "notaSemanales": "Weekly missions count when you finish an ONLINE MATCH signed in to your account.",
-      "notaBoletos": "Tickets go to the {@names.safari}.",
       "paraSiempre": "{@market.ficha.etiquetas.paraSiempre}",
       "legendarios": "LEGENDARIES",
       "notaLegendarios": "Select an available one to challenge it. If you defeat it, it's yours. If you've already caught it, you can challenge it again with no reward.",
@@ -4572,19 +4376,6 @@
       "other": "{0} stages (+{1}%)"
     }
   },
-  "serverMessages": {
-    "salParaCambiarApodo": "leave the room to change your username",
-    "codigoTuyo": "that code is yours",
-    "sinSala": "you're not in a room",
-    "yaEstaEnTuSala": "they're already in your room",
-    "yaLoInvitaste": "you already invited them",
-    "noSePudoEmpezar": "the match couldn't start",
-    "salaFallo": "the room failed",
-    "yaEstasEnSala": "you're already in a room",
-    "salaLibreEquipo": "free room: send your whole team",
-    "salaCompetitivaLugares": "competitive room: send your collection spots",
-    "competitivoTres": "competitive: it's 3 vs 3"
-  },
   "friends": {
     "errores": {
       "sinCuenta": "Sign in with your account to use friends.",
@@ -4595,21 +4386,15 @@
       "apodoInvalido": "That username can't be used.",
       "cambioDeApodo": "You already changed your username today: you'll be able to again in {0}.",
       "noEncontrado": "We couldn't find anyone with that code or username.",
-      "maximoBloqueados": "You've reached the maximum of blocked users.",
-      "maximoAmigos": "The limit of 100 friends was reached.",
-      "bandejaLlena": "That person has too many pending requests.",
-      "sinResponder": "You have 20 unanswered requests: wait or cancel some.",
       "demasiadasSolicitudes": "Too many requests in a row: try again in a while.",
       "loBloqueaste": "You blocked them: unblock them first.",
       "amigoNoDisponible": "That friend isn't online or is in a battle.",
       "limiteInvitaciones": "Too many invitations in a row: wait a minute.",
-      "ordenConDetalle": "Can't do that: {0}.",
       "orden": "That can't be done right now.",
       "flood": "Too many actions in a row: wait a moment.",
       "otro": "Couldn't do that."
     },
     "invitacionEnviada": "Invitation sent to {0}.",
-    "tuAmigo": "your friend",
     "estado": {
       "desconectado": "OFFLINE",
       "conectado": "{@hub.enLinea}",
@@ -4633,15 +4418,11 @@
     "orden": "That can't be done right now.",
     "salaInexistente": "There's no room with that code.",
     "salaLlena": "{@onlineScreen.releLlena}",
-    "esperaLlena": "The room's waiting list is full.",
     "asientoOcupado": "That spot is already taken.",
     "equipoInvalido": "The server rejected the team.",
-    "equipoInvalidoPor": "The server rejected the team: {0}.",
     "noAnfitrion": "Only the room's owner can do that.",
     "echado": "The room's owner removed you. You can't rejoin that room.",
     "faltanListos": "Some players aren't ready yet.",
-    "asientosVacios": "Players missing: there are empty spots and the room doesn't use the {@common.cpu}.",
-    "nadieSentado": "Nobody is seated: take a spot to start.",
     "limiteSalas": "You've opened too many rooms: close one before creating another.",
     "limiteConexiones": "Too many connections from your network.",
     "inactivo": "The room was idle for too long and closed.",
@@ -4652,16 +4433,7 @@
     "apodoCorto": "{@friends.apodo.corto}",
     "apodoLargo": "{@friends.apodo.largo}",
     "apodoLetras": "Only letters, numbers, spaces, hyphens and underscores.",
-    "codigoLargo": "The code has 6 letters.",
-    "codigoNoExiste": "That code doesn't exist: it never uses I or O.",
-    "juegaContra": "This room plays {0} vs {0}: your team has {1}.",
-    "equipoNoSeManda": "Your team can't be sent (check it in the team builder).",
-    "elegiDeTuColeccion": "This room plays {0} vs {0}: pick {0} {@names.pokemon} from your collection.",
-    "coleccionNoSeManda": "Your collection team can't be sent.",
-    "asientoLibreConBot": "open · {@common.cpu} {0} if nobody joins",
-    "esperandoJugador": "waiting for a player",
     "sinConexion": "Couldn't connect to the server.",
-    "conexionCortada": "The connection to the server was lost.",
     "bot": "{@common.cpu} ({0})"
   },
   "arenas": {
@@ -4716,8 +4488,7 @@
       "clima": "{@fieldKinds.clima|mayus} · {0|mayus}",
       "terreno": "{@fieldKinds.terreno|mayus} · {0|mayus}",
       "sala": "{@fieldKinds.sala|mayus} · {0|mayus}",
-      "concentracionRota": "Focus broken!",
-      "sinVer": "unseen"
+      "concentracionRota": "Focus broken!"
     },
     "pokebola": {
       "activo": "in the arena",
@@ -4789,37 +4560,29 @@
     },
     "selectorDeArena": {
       "alAzar": "RANDOM",
-      "titulo": "{@trainingScreen.arena}",
-      "laEligeElDueno": "HOST PICKS"
+      "titulo": "{@trainingScreen.arena}"
     },
     "selectorDeCombate": {
       "titulo": "{@onlineScreen.modo}",
       "competitivo": "{@lobby.equipo.modo.competitivo}",
       "libre": "{@lobby.equipo.modo.libre}",
-      "lineaCompetitivo": "Your {@names.pokemon}, at their level and with their {@names.movimiento|plural}.",
-      "lineaLibre": "All 150 at level 50, with free teams.",
-      "salaCompetitiva": "COMPETITIVE ROOM",
       "salaLibre": "FREE ROOM",
-      "unoContraUno": "{@onlineScreen.modos.1v1}",
-      "dosContraDos": "{@account.modo.dos}",
-      "necesitasCuenta": "{@hub.sala.necesitasCuenta}",
-      "conCuenta": "{@hub.bloqueo.conCuenta}",
-      "conQuePokemon": "which {@names.pokemon} you play with"
+      "conCuenta": "{@hub.bloqueo.conCuenta}"
     },
     "contraLaCpu": {
       "cuenta": "CONTINUES ON ITS OWN IN {0} S",
       "saltarPrueba": "SKIP PRACTICE",
       "saltarPruebaTitulo": "Skip the practice match and choose your starters",
-      "volverAlHub": "Back to home",
       "preparandoLaArena": "Preparing the arena",
       "preparandoLosEfectos": "Preparing effects · {0}%",
       "arena": "{@match.hud.arena}",
       "errorDeCarga": "Couldn't load the arena. Check your connection and try again.",
       "finDePrueba": "Win or lose, now you choose your first {@names.pokemon}.",
       "elegirStarters": "CHOOSE MY STARTER",
-      "finDeMedicion": "The benchmark finished.",
-      "otraIgual": "AGAIN",
       "esperandoAlRival": "Waiting for the opponent…",
+      "reconectando": "connection lost · reconnecting… {0} s",
+      "esperandoQueVuelva": "{@common.rival|minus} disconnected · waiting… {0} s",
+      "sinRed": "{@onlineScreen.seCorto}",
       "lineaFin": "{0} vs {1} · {2}",
       "jugador": "{@ui.jugador|mayus}",
       "anfitrion": "{@onlineScreen.anfitrion}",
@@ -4846,6 +4609,7 @@
     "acciones": {
       "mover": "Move",
       "apuntar": "Aim",
+      "lanzar": "Throw",
       "mov1": "{@controls.acciones.mov1}",
       "mov2": "{@controls.acciones.mov2}",
       "mov3": "{@controls.acciones.mov3}",
@@ -4855,8 +4619,11 @@
       "cancelar": "{@controls.fijas.cancelar}",
       "bancoIzq": "{@controls.acciones.bancoIzq}",
       "bancoDer": "{@controls.acciones.bancoDer}",
+      "movAnterior": "{@names.movimiento|inicial}: previous",
+      "movSiguiente": "{@names.movimiento|inicial}: next",
       "sacar": "{@controls.acciones.sacar}",
-      "pausa": "{@controls.fijas.pausa}",
+      "pausa": "{@pause.titulo|minus|inicial}",
+      "salir": "{@common.salir|minus|inicial}",
       "confirmar": "Confirm",
       "volver": "Back"
     },
@@ -4882,11 +4649,13 @@
     "vibracionQue": "On a heavy hit and when you faint, if the controller and browser support it.",
     "zurdo": "SWAP STICKS",
     "zurdoQue": "Left-handed: the right stick walks and the left one aims.",
+    "autoapuntado": "AUTO AIM",
+    "autoapuntadoQue": "When you aim with the stick, the throw goes to the visible rival closest to that direction.",
     "restablecer": "{@onlineScreen.restablecer}",
     "restablecido": "Everything is back to the defaults.",
     "guia": {
       "moverse": "Walk with {0}. {1} jumps and {2} dodges: one dodge every few seconds, save it for when you need it most.",
-      "atacar": "Hold a {@names.movimiento}'s button, aim with {0} and let go to throw. Without aiming, it goes where you're facing.",
+      "atacar": "Pick a {@names.movimiento} with its button, aim with {0} and throw it with {1}.",
       "cambiar": "{@guide.ftue.cambiar.texto}"
     }
   },
@@ -5045,7 +4814,6 @@
       }
     },
     "sonido": {
-      "silenciar": "Mute all sound (M)",
       "activar": "Unmute sound (M)",
       "silenciarEfectos": "Mute sound effects",
       "activarEfectos": "Unmute sound effects",
@@ -5070,9 +4838,7 @@
       "pixelExactoQue": "Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.",
       "pantalla": "SCREEN",
       "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps; F11 works too.",
-      "datos": "PERFORMANCE DATA",
-      "datosBloqueado": "Your browser asks not to be tracked: nothing is sent.",
-      "datosQue": "Frame times, ping and how each match ended, with no name, no IP and no room: to keep the game running smoothly."
+      "datos": "PERFORMANCE DATA"
     }
   },
   "gym": {
@@ -5229,7 +4995,6 @@
         "one": "+{0} TICKET",
         "other": "{@routes.despues.boletos}"
       },
-      "medallaGanada": "BADGE!",
       "primeraVictoria": "FIRST WIN",
       "cinta": "{0} RIBBON!",
       "sinRecuperacion": "There is no recovery between battles: each {@names.pokemon} keeps the {@stats.ps} it had left.",
@@ -5266,7 +5031,6 @@
       }
     },
     "eleccion": {
-      "yaElegiste": "You already picked 3: remove one to swap it.",
       "yaTenes": "You already have one of that type: {0}."
     },
     "subida": {
@@ -5283,7 +5047,6 @@
     "carga": {
       "titulo": "{@lobby.lobby.preparandoElCombate}",
       "pidiendo": "Requesting the battle…",
-      "cargandoArena": "{@lobby.lobby.cargandoLaArena}",
       "noAbrio": "The server didn't open the battle: try again.",
       "noArena": "Couldn't load the battle arena.",
       "guardando": "{@hub.tuEquipo.guardando}",
@@ -5372,7 +5135,6 @@
   },
   "donate": {
     "enlace": "☕ BUY ME A COFFEE",
-    "honesto": "Free, no ads: Ko-fi helps keep the server running.",
     "gratis": "PokeRivals is free and has no ads; Ko-fi helps keep the server running.",
     "servidor": "Running the server costs money; if you'd like to help:",
     "victoria": "☕ Enjoying PokeRivals?",
@@ -5390,7 +5152,6 @@
   },
   "networkMatch": {
     "barra": {
-      "dejarDeMirar": "STOP WATCHING",
       "salir": "{@common.salir}",
       "pregunta": "QUIT?",
       "consecuencia": "COUNTS AS A LOSS",
@@ -5424,26 +5185,6 @@
       "gano": "{0} WINS",
       "ganoElLado": "SIDE {0} WINS",
       "otroLadoDejo": "The other side left the match."
-    },
-    "reconexion": {
-      "titulo": "RECONNECTING",
-      "quedan": "{0} left"
-    },
-    "vigia": {
-      "cartel": "{@networkMatch.reconexion.titulo} · {0} s",
-      "lado": "SIDE {0}",
-      "aliado": "{@settingsTabs.multiBandoOps.aliado}",
-      "rival": "{@common.rival}",
-      "volvio": "{0} IS BACK",
-      "juegaUnBot": "{0} DIDN'T RETURN · THE {@common.cpu} PLAYS",
-      "seDesconectoEspera": "{0} DISCONNECTED · {1} s TO RETURN",
-      "seDesconecto": "{0} DISCONNECTED",
-      "perdida": {
-        "mirando": "The connection dropped while you were watching. Join again with the room code.",
-        "tiempo": "The connection dropped and didn't come back in time: the match was lost by forfeit.",
-        "rechazo": "The connection dropped and you couldn't rejoin the match.",
-        "reemplazado": "{@onlineRoom.reemplazado}"
-      }
     }
   },
   "passivesScreen": {
@@ -7620,6 +7361,8 @@
     "formatoInvalido": "invalid format",
     "repeticionNoLeer": "[{@replays.etiqueta}] could not read",
     "repeticionSelector": "[{@replays.etiqueta}] file picker",
+    "actualizarBajar": "[{@updateNotice.titulo}] could not download",
+    "actualizarInstalar": "[{@updateNotice.titulo}] could not install",
     "sinMain": "<main> is missing",
     "noAbrir": "Could not open {0}",
     "sinIndexedDB": "indexedDB is missing",
@@ -7642,5 +7385,34 @@
     "texto": "Do you want to close PokeRivals?",
     "salir": "QUIT GAME",
     "ajuste": "Closes PokeRivals."
+  },
+  "updateNotice": {
+    "titulo": "NEW VERSION",
+    "texto": "Version {0} is out (you have {1}).",
+    "descargar": "DOWNLOAD",
+    "bajando": "Downloading version {0}: {1} %",
+    "listo": "Version {0} is in the game folder. Install it now? The game closes and opens again.",
+    "instalar": "INSTALL"
+  },
+  "stadiumScreen": {
+    "ruta": "{@names.combateRuta|mayus}",
+    "gimnasio": "{@hub.gimnasio} BATTLE",
+    "medalla": "BADGE BATTLE",
+    "altoMando": "{@names.altoMando|mayus}",
+    "final": "{@names.liga|mayus} FINAL",
+    "torneoIndividual": "{@gym.modos.torneoIndividual.nombre|mayus}",
+    "torneoDobles": "{@gym.modos.torneoDobles.nombre|mayus}",
+    "ultima": "{@gym.modos.ultima.nombre|mayus}",
+    "defensa": "TITLE DEFENSE",
+    "entrenamiento": "{@names.entrenamiento} BATTLE",
+    "red": "{@onlineScreen.repContra}",
+    "comienza": "FIGHT!",
+    "marcador": "{0} {@hub.vs} {1}",
+    "ko": "KO",
+    "quedan": "{0} LEFT",
+    "terminado": "THE BATTLE IS OVER",
+    "haGanado": "WINS!",
+    "hanGanado": "WIN!",
+    "superEficaz": "LANDED A {@combatLog.superEficaz} HIT!"
   }
 }

@@ -1,3 +1,4 @@
+import { azarConSemilla as s } from "/js/arenas/common/pixels.js";
 import {
   rayoAlInstante
 } from "/js/effects/weather.js";
@@ -11,7 +12,6 @@ import {
   gt as i,
   ht as a,
   o,
-  qt as s,
   t as c,
   vt as l,
   yt as u

@@ -1,3 +1,4 @@
+import { azarConSemilla as s } from "/js/arenas/common/pixels.js";
 import {
   Io as e,
   _o as t,
@@ -8,7 +9,6 @@ import {
   gt as i,
   n as a,
   o,
-  qt as s,
   t as c,
   vt as l
 } from "/js/game/curves.js";

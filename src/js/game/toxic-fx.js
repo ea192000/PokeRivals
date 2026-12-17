@@ -1,10 +1,9 @@
+import { azarConSemilla as n } from "/js/arenas/common/pixels.js";
 import {
   a as e,
   w as t
 } from "/js/engine/canvas-pool.js";
-import {
-  qt as n
-} from "/js/game/curves.js";
+
 import {
   _ as r,
   d as i,

@@ -19,7 +19,6 @@ import {
   t as s
 } from "/js/effects/basic-beam.js";
 import {
-  n as c,
   r as l
 } from "/js/effects/play-rough-art.js";
 import {
@@ -49,28 +48,6 @@ var f = {
     abre: 1.6,
     frentes: 4,
     ancho: 2.4
-  },
-  p = {
-    medidas: {
-      radioVisual: 10,
-      alturaFin: 15,
-      apagado: .12,
-      cola: .55,
-      boca: 9058918,
-      destello: 16769266,
-      chispas: [16777215, 16759008]
-    },
-    rafaga: 16746184,
-    arrastra: c,
-    tonos: [16743108, 16752598, 16762084],
-    tam: .24,
-    aditivo: !1,
-    porSegundo: 45,
-    chispas: [16777215, 16766700, 16752598],
-    tinte: 16759008,
-    abre: 0,
-    frentes: 0,
-    ancho: 1.3
   },
   m = {
     n: 6,
@@ -347,5 +324,5 @@ var f = {
     }
   };
 export {
-  f as n, _ as r, p as t
+  f as n, _ as r
 };

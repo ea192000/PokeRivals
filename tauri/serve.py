@@ -30,6 +30,8 @@ import struct
 import sys
 import threading
 
+import fingerprint
+
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 
 # Relay state
@@ -83,6 +85,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         pass  # clean console
+
+    def do_GET(self):
+        # Game fingerprint for NETWORK BATTLE (fingerprint.py), computed now over src: the exe has it as a file
+        if self.path.split("?", 1)[0] == "/huella.txt":
+            cuerpo = fingerprint.calcular(ROOT).encode("ascii")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(cuerpo)
+            return
+        super().do_GET()
 
 
 def local_ips():

@@ -1,4 +1,4 @@
-export function tipoFuriaTaurina(actor) {
+function tipoFuriaTaurina(actor) {
   return window.__PR_TIPOS_FURIA_TAURINA[actor.__transformado || actor.key] || "normal";
 }
 

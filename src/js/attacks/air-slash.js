@@ -12,7 +12,6 @@ import {
 } from "/js/rules/regions.js";
 import {
   $ as u,
-  D as d,
   Gt as f,
   J as p,
   c as m,
@@ -50,9 +49,7 @@ import {
   O as I,
   k as L
 } from "/js/rules/rules.js";
-import {
-  t as R
-} from "/js/game/battle-events.js";
+import "/js/game/battle-events.js";
 import {
   a as z,
   i as B,

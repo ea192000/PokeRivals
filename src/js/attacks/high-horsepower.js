@@ -11,7 +11,6 @@ import { t as texturas } from "/js/game/textures.js";
 
 var VELOCIDAD = 680;
 var ARENA = 0xe0b070;
-var ACERO = 0xdfe6f0;
 var DORADO = 0xffd27a;
 
 // Horseshoe drawn once: opening DOWN (∩), white body so a gold tint sticks; nail holes cut out.

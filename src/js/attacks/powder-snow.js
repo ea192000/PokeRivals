@@ -6,7 +6,6 @@ import {
   Br as n,
   O as r,
   Pi as i,
-  Ta as a,
   Ui as o,
   Xi as s,
   ja as c,
@@ -15,8 +14,6 @@ import {
 } from "/js/rules/regions.js";
 import {
   $ as d,
-  Gt as f,
-  _ as p,
   gt as m,
   ht as h,
   l as g,

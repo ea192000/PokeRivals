@@ -1,0 +1,200 @@
+// Team strip to switch Pokemon and the zone drawn on the floor
+import { xt as $t, Ct as Lt } from "/js/game/index.js";
+import { l as C, s as w } from "/js/engine/filter.js";
+import { n as E } from "/js/engine/canvas-renderer.js";
+import { t as It } from "/js/engine/text.js";
+import { vt as S } from "/js/game/hud-stages.js";
+import { ja as _, _o as g } from "/js/rules/regions.js";
+import { w as o } from "/js/engine/canvas-pool.js";
+import { S as rn } from "/js/game/layers.js";
+import { x as tn } from "/js/game/shape-anchor.js";
+import { t as un } from "/js/game/battle-events.js";
+
+var D = 40;
+
+var Un = 4;
+
+var Wn = 96;
+
+var Gn = 16765503;
+
+var Kn = 16777215;
+
+var qn = 8255999;
+
+var Jn = [`Oxanium`, `system-ui`, `sans-serif`];
+
+var Yn = class {
+    tira = new C;
+    piso = new C;
+    tactil = !1;
+    fondo = new E;
+    retratos = [];
+    cartel = new It({
+      text: ``,
+      style: {
+        fontFamily: Jn,
+        fontWeight: `800`,
+        fontSize: 10,
+        fill: 16777215,
+        stroke: {
+          color: 0,
+          width: 3
+        }
+      }
+    });
+    zona = new E;
+    marca = new E;
+    t = 0;
+    ultimaZona = ``;
+    constructor() {
+      this.tira.addChild(this.fondo, this.cartel), this.tira.zIndex = 1e5, this.piso.addChild(this.zona, this.marca), this.hide()
+    }
+    hide() {
+      this.tira.visible = !1, this.piso.visible = !1
+    }
+    draw(e, t) {
+      this.t += t, this.espejo = e.espejo === !0 || e.jugador?.ladoId === 1, this.tira.visible = !this.tactil, this.piso.visible = !0, this.tactil || this.dibujarTira(e), this.dibujarPiso(e)
+    }
+    dibujarTira(e) {
+      let t = e.jugador.equipo.length;
+      for (; this.retratos.length < t;) this.retratos.push(this.nuevoRetrato());
+      let n = t * D + (t - 1) * Un,
+        r = _(e.entrenador.x, e.entrenador.z, e.camX),
+        ancla = e.ancla || e.entrenador,
+        ry = _(ancla.x, ancla.z, e.camX),
+        margen = 6,
+        pad = 4,
+        anchoMin = 223,
+        anchoFondo = Math.max(n + pad * 2, anchoMin),
+        i = e.ladoDerecho || this.espejo ? Math.round(g.width - margen - anchoFondo + pad) : e.fijo ? margen + pad : Math.round(Math.min(g.width - anchoFondo + pad, Math.max(margen + pad, r.sx - n / 2))),
+        a0 = Math.round(ry.sy - rn.alto * ry.scale - Wn - D),
+        fondoTop = e.fijo ? this.yBarras() : Math.max(a0 - 22, margen),
+        a = fondoTop + 22;
+      this.fondo.clear(), this.fondo.rect(i - pad, fondoTop, anchoFondo, 72).fill({
+        color: 723732,
+        alpha: .55
+      }), e.jugador.equipo.forEach((t, n) => {
+        let r = this.retratos[n];
+        if (!r) return;
+        let s = this.espejo ? i + (e.jugador.equipo.length - 1 - n) * 44 : i + n * 44,
+          c = e.actores[n],
+          l = n === e.jugador.activo,
+          u = l && c?.isAlive ? c.hp : t.hp,
+          d = t.ko ? 0 : Math.max(0, Math.min(1, u / t.maxHp)),
+          f = l ? Gn : n === e.marcado ? Kn : 3359829;
+        r.caja.clear(), r.caja.rect(s, a, D, D).fill({
+          color: t.ko ? 1710626 : 1581626
+        }).stroke({
+          color: f,
+          width: l || n === e.marcado ? 2 : 1
+        });
+        let p = d > .5 ? 6086748 : d > .25 ? 15909198 : 14701133;
+        if (r.caja.rect(s, a + D + 2, D, 4).fill({
+            color: 0,
+            alpha: .8
+          }), d > 0 && r.caja.rect(s, a + D + 2, Math.max(1, Math.round(D * d)), 4).fill(p), c) {
+          r.sprite.texture = c.currentTexture;
+          let e = c.currentTexture,
+            t = Math.max(1, Math.floor(Math.min(D / Math.max(1, e.width), D / Math.max(1, e.height))));
+          r.sprite.scale.set(t), r.sprite.position.set(s + D / 2, a + D / 2 + 2)
+        } else r.sprite.texture = o.EMPTY;
+        r.sprite.tint = t.ko ? 5592416 : 16777215, r.sprite.alpha = t.ko ? .55 : 1, r.mascara.clear(), r.mascara.rect(s + 1, a + 1, 38, 38).fill(16777215), r.numero.text = `${n+1}`, r.numero.position.set(s + 2, a + 2), r.caja.visible = r.sprite.visible = r.numero.visible = !0
+      });
+      for (let e = t; e < this.retratos.length; e++) {
+        let t = this.retratos[e];
+        t && (t.caja.visible = t.sprite.visible = t.numero.visible = !1)
+      }
+      let s = un().tira,
+        c = e.eligeEn === null ? e.espera > 0 ? s.cambioEn(S(e.espera)) : s.elegir($t(Lt(t), `–`)) : s.eligeOtro(S(e.eligeEn));
+      this.cartel.text = c.toUpperCase(), this.cartel.position.set(i, a - 21), this.cartel.style.fill = e.espera > 0 && e.eligeEn === null ? 16747136 : 15263984
+    }
+    yBarras() {
+      if (this.yCache && this.t - this.ultY < 1) return this.yCache;
+      this.ultY = this.t;
+      let y = 170;
+      try {
+        let h = document.querySelector(`.hud-a`);
+        if (h) {
+          let hr = h.getBoundingClientRect(),
+            k = hr.width / g.width,
+            m = 0;
+          h.querySelectorAll(`.lado`).forEach(l => {
+            m = Math.max(m, (l.getBoundingClientRect().bottom - hr.top) / k)
+          }), m > 40 && m < 260 && (y = Math.round(m))
+        }
+      } catch {}
+      return this.yCache = y
+    }
+    dibujarPiso(e) {
+      let t = tn(e.jugador.ladoId),
+        n = `${e.jugador.ladoId}|${Math.round(e.camX)}`;
+      n !== this.ultimaZona && (this.ultimaZona = n, Xn(this.zona, t, e.camX)), this.marca.visible = !this.tactil;
+      let r = {
+          x: Math.min(t.xMax, Math.max(t.xMin, e.caida.x)),
+          z: Math.min(t.zMax, Math.max(t.zMin, e.caida.z))
+        },
+        i = _(r.x, r.z, e.camX),
+        a = 1 + .08 * Math.sin(this.t * 9),
+        o = 16 * i.scale * a;
+      this.marca.clear(), this.marca.ellipse(i.sx, i.sy, o, o * .5).stroke({
+        color: 16777215,
+        width: 2,
+        alpha: .95
+      }), this.marca.ellipse(i.sx, i.sy, o * .35, o * .17).fill({
+        color: 16732240,
+        alpha: .9
+      }), this.marca.moveTo(i.sx - o * 1.3, i.sy).lineTo(i.sx - o * .7, i.sy).moveTo(i.sx + o * .7, i.sy).lineTo(i.sx + o * 1.3, i.sy).stroke({
+        color: 16777215,
+        width: 1.5,
+        alpha: .8
+      })
+    }
+    nuevoRetrato() {
+      let e = new E,
+        t = new w;
+      t.anchor.set(.5, .5);
+      let n = new E;
+      t.mask = n;
+      let r = new It({
+        text: ``,
+        style: {
+          fontFamily: Jn,
+          fontWeight: `800`,
+          fontSize: 10,
+          fill: 16765503,
+          stroke: {
+            color: 0,
+            width: 3
+          }
+        }
+      });
+      return this.tira.addChild(e, t, n, r), {
+        caja: e,
+        sprite: t,
+        mascara: n,
+        numero: r
+      }
+    }
+    destroy() {
+      this.tira.destroy({
+        children: !0
+      }), this.piso.destroy({
+        children: !0
+      })
+    }
+  };
+
+function Xn(e, t, n) {
+  let r = [_(t.xMin, t.zMin, n), _(t.xMax, t.zMin, n), _(t.xMax, t.zMax, n), _(t.xMin, t.zMax, n)];
+  e.clear(), e.poly(r.flatMap(e => [e.sx, e.sy])).fill({
+    color: qn,
+    alpha: .08
+  }).stroke({
+    color: qn,
+    width: 2,
+    alpha: .7
+  })
+}
+
+export { Yn };

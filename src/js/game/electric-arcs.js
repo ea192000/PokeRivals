@@ -1,6 +1,5 @@
-import {
-  qt as e
-} from "/js/game/curves.js";
+import { azarConSemilla as e } from "/js/arenas/common/pixels.js";
+
 import {
   o as t
 } from "/js/game/lightning-path.js";
@@ -94,5 +93,5 @@ var a = class {
   }
 };
 export {
-  a as n, r as t
+  a as n, r as t, i
 };

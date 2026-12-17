@@ -1,3 +1,7 @@
+import { Kc } from "/js/game/fence-hit.js";
+import { aa, oa, sa } from "/js/game/map-at-time.js";
+import { Y as rr } from "/js/arenas/common/pair-colors.js";
+import { w as Gn, C as nr } from "/js/game/shape-anchor.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/engine/web-gpu-renderer.js", "js/engine/canvas-pool.js", "js/engine/filter.js", "js/engine/render-target-system.js", "js/engine/gc-managed-hash.js", "js/engine/get-texture-batch-bind-group.js", "js/engine/get-texel-range-rects.js", "js/engine/web-gl-renderer.js", "js/engine/canvas-renderer.js", "js/engine/canvas-utils.js", "js/engine/graphics-context.js"]))) => i.map(i => d[i]);
 import {
   D as e,
@@ -147,8 +151,6 @@ import {
   yn as qt,
   yt as O,
   z as Jt,
-  prFaseHorario,
-  prConHorario,
   prGolpeAlcanza
 } from "/js/game/curves.js";
 import {
@@ -241,7 +243,6 @@ import {
   D as Hn,
   E as Un,
   F as Wn,
-  I as Gn,
   M as Kn,
   N as qn,
   O as Jn,
@@ -249,11 +250,8 @@ import {
   R as Xn,
   S as Zn,
   T as Qn,
-  a as $n,
   h as er,
   j as tr,
-  k as nr,
-  n as rr,
   w as P,
   z as ir
 } from "/js/game/layers.js";
@@ -2192,98 +2190,7 @@ var Qi = {
     }
   };
 
-function na(e) {
-  return e.obstaculos.some(e => e.deriva !== void 0)
-}
 
-function ra(e, t, n) {
-  let r = n / e.periodo,
-    i = 2 * Math.PI * (r - Math.floor(r)),
-    a = t.x - e.centro.x,
-    o = t.z - e.centro.z,
-    s = Math.sqrt(a * a + o * o),
-    c = s > 0 ? (s + e.respiro * we.sin(2 * i)) / s : 0,
-    l = we.cos(i),
-    u = we.sin(i);
-  return {
-    x: e.centro.x + (a * l - o * u) * c - t.x,
-    z: e.centro.z + (a * u + o * l) * c - t.z
-  }
-}
-
-function ia(e, t) {
-  return e.forma === `circulo` ? {
-    ...e,
-    x: e.x + t.x,
-    z: e.z + t.z
-  } : e.forma === `rect` ? {
-    ...e,
-    xMin: e.xMin + t.x,
-    xMax: e.xMax + t.x,
-    zMin: e.zMin + t.z,
-    zMax: e.zMax + t.z
-  } : e.forma === `afuera` ? {
-    ...e,
-    circulos: e.circulos.map(e => ({
-      ...e,
-      x: e.x + t.x,
-      z: e.z + t.z
-    }))
-  } : {
-    ...e,
-    x1: e.x1 + t.x,
-    z1: e.z1 + t.z,
-    x2: e.x2 + t.x,
-    z2: e.z2 + t.z
-  }
-}
-
-function aa(e) {
-  return e.base ?? e
-}
-
-function oa(e) {
-  return na(e) || prConHorario(e) || e.viento === !0
-}
-
-function sa(e, t) {
-  let n = aa(e);
-  if (!oa(n)) return e;
-  let prH = prConHorario(n);
-  if (!na(n) && !prH) return {
-    ...n,
-    reloj: t,
-    base: n
-  };
-  let r = n.obstaculos.map(e => e.deriva ? {
-    ...e,
-    forma: ia(e.forma, ra(e.deriva, Te(e.forma), t))
-  } : e);
-  if (prH) {
-    let i = [],
-      a = [];
-    n.obstaculos.forEach((e, o) => {
-      let s = e.horario ? prFaseHorario(e.horario, t) : null;
-      s?.fase === `aviso` && a.push({
-        obstaculo: r[o],
-        falta: s.falta
-      }), (!s || s.fase === `encendido`) && i.push(r[o])
-    });
-    return {
-      ...n,
-      obstaculos: i,
-      avisos: a,
-      reloj: t,
-      base: n
-    }
-  }
-  return {
-    ...n,
-    obstaculos: r,
-    reloj: t,
-    base: n
-  }
-}
 var L = {
     avanceMinimo: .6,
     pruebaMinima: 18,
@@ -2456,7 +2363,8 @@ function Sa(e, t, n, r) {
           x: t.x + d.x * o,
           z: t.z + d.z * o
         }, a, {
-          sobreHoyos: r.sobreHoyos
+          sobreHoyos: r.sobreHoyos,
+          vuela: r.vuela
         }),
         p = f.x - t.x,
         m = f.z - t.z,
@@ -2667,6 +2575,7 @@ var La = class {
         previo: o,
         rival: this.rival,
         sobreHoyos: (e.porArriba ?? Ve(a, e.key)) || !!(a.volantesSobreHoyos && e.objetos?.lleva?.(`botas`)),
+        vuela: !!window.__PR_CLIMA?.pisa && !window.__PR_CLIMA.pisa(e),
         ...this.gasInofensivo ? {
           gasInofensivo: !0
         } : {},
@@ -3592,8 +3501,9 @@ var Lo = class {
     mirarGas(e) {
       this.terreno.gasInofensivo = this.perillas.prefiereGas && y(e).obstaculos.some(Xa) && !He(e.tipos);
       this.terreno.lavaInofensiva = y(e).obstaculos.some(o => o.tipo === `lava` && (o.efecto ?? `lava`) === `lava`) && !!window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(e, `lava`);
-      // Same rule as the push itself (curvas pisarCinta): on Faro and Tierra the conveyors do not move who floats
-      this.terreno.cintaInofensiva = (y(e).id === `faro` || y(e).id === `tierra`) && window.__PR_CLIMA?.pisa?.(e) === !1;
+      // Same rule as the push itself (curvas pisarCinta): in the "cintasSoloAlPisar" arenas (Faro, Tierra) the
+      // conveyors do not move who floats
+      this.terreno.cintaInofensiva = y(e).cintasSoloAlPisar === !0 && window.__PR_CLIMA?.pisa?.(e) === !1;
       prRiesgoBot = {
         gas: this.terreno.gasInofensivo,
         lava: this.terreno.lavaInofensiva,
@@ -6275,7 +6185,7 @@ var bdSonidosMudos = {
     "perish-song": "perish-song",
     "endure": "focus-energy",
     "nightmare": "dream-eater",
-    // New attacks with their own sound (motor-*.js); state moves are only heard if they are listed here
+    // Attacks with their own sound; state moves are only heard if they are listed here
     "yawn": "yawn",
     "iron-defense": "iron-defense",
     "charge": "charge",
@@ -6402,9 +6312,6 @@ function fc(e, t) {
   n && (n.salida.sonar(`pokebola`), t && n.salida.grito(dexDeGrito(t), !1, ic))
 }
 
-function pc(e, t) {
-  cc.get(e)?.salida.grito(t.data.dex, !1)
-}
 
 function mc(e, t) {
   let n = cc.get(e);
@@ -6817,201 +6724,9 @@ var Ic = class {
         })
       }
     }
-  },
-  Lc = 7,
-  Rc = [{
-    alto: 22,
-    color: 14696506,
-    sombra: 9051674
-  }, {
-    alto: 15,
-    color: 16052714,
-    sombra: 10131086
-  }, {
-    alto: 8,
-    color: 5214192,
-    sombra: 2377870
-  }],
-  zc = 2,
-  Bc = {
-    color: 790040,
-    alpha: .35
-  },
-  Vc = [`rojo`, `blanco`, `azul`, `blanco`],
-  Hc = 42,
-  Uc = 30,
-  Wc = {
-    amplitud: 3,
-    hz: 9,
-    dura: .42,
-    alcance: 80,
-    desfase: .7,
-    paso: 6
-  },
-  Gc = new WeakMap;
+  };
 
-function Kc(e, t) {
-  Gc.get(e)?.vibrar(t)
-}
-var qc = class {
-  sombra = new M;
-  rectas;
-  tramos = [];
-  postes = [];
-  pulsos = [];
-  caja;
-  fx;
-  constructor(e, t, n, r, i) {
-    this.fx = r, this.caja = $n(e);
-    let a = Lc,
-      o = this.caja.xMin + a,
-      s = this.caja.xMax - a,
-      c = this.caja.zMin + a,
-      l = this.caja.zMax - a;
-    this.rectas = [{
-      lado: `frente`,
-      desde: o,
-      hasta: s,
-      en: (e, t) => ({
-        x: e,
-        z: c + t
-      })
-    }, {
-      lado: `derecha`,
-      desde: c,
-      hasta: l,
-      en: (e, t) => ({
-        x: s - t,
-        z: e
-      })
-    }, {
-      lado: `fondo`,
-      desde: s,
-      hasta: o,
-      en: (e, t) => ({
-        x: e,
-        z: l - t
-      })
-    }, {
-      lado: `izquierda`,
-      desde: l,
-      hasta: c,
-      en: (e, t) => ({
-        x: o + t,
-        z: e
-      })
-    }], t.addChild(this.sombra);
-    for (let e of this.rectas) {
-      let t = Math.max(1, Math.round(Math.abs(e.hasta - e.desde) / Hc));
-      for (let r = 0; r < t; r++) this.agregarTramo(n, {
-        recta: e,
-        a: e.desde + (e.hasta - e.desde) * r / t,
-        b: e.desde + (e.hasta - e.desde) * (r + 1) / t
-      })
-    } [{
-      x: o,
-      z: c
-    }, {
-      x: s,
-      z: c
-    }, {
-      x: s,
-      z: l
-    }, {
-      x: o,
-      z: l
-    }].forEach((e, t) => {
-      let r = new A(i(Vc[t] ?? `blanco`));
-      r.anchor.set(.5, 1), r.zIndex = -e.z, n.addChild(r), this.postes.push({
-        en: e,
-        sprite: r
-      })
-    }), Gc.set(r, this)
-  }
-  agregarTramo(e, t) {
-    let n = new M;
-    n.zIndex = -Math.max(...this.puntos(t, 0).map(e => e.z)) - .001, e.addChild(n), this.tramos.push({
-      ...t,
-      g: n
-    })
-  }
-  vibrar(e) {
-    let t = this.caja,
-      n = {
-        frente: e.z - t.zMin,
-        fondo: t.zMax - e.z,
-        izquierda: e.x - t.xMin,
-        derecha: t.xMax - e.x
-      },
-      r = Object.keys(n).reduce((e, t) => n[t] < n[e] ? t : e),
-      i = r === `frente` || r === `fondo` ? e.x : e.z;
-    this.pulsos.push({
-      lado: r,
-      en: i,
-      t: 0
-    })
-  }
-  update(e, t) {
-    for (let e of this.pulsos) e.t += t;
-    for (let e = this.pulsos.length - 1; e >= 0; e--)(this.pulsos[e]?.t ?? 0) >= Wc.dura && this.pulsos.splice(e, 1);
-    this.sombra.clear();
-    for (let t of this.tramos) t.g.clear(), Rc.forEach((n, r) => {
-      let i = this.puntos(t, r);
-      this.trazar(t.g, i, e, n.alto, 1.5).stroke({
-        width: 1,
-        color: n.sombra
-      }), this.trazar(t.g, i, e, n.alto, 0).stroke({
-        width: zc,
-        color: n.color
-      })
-    }), this.trazar(this.sombra, this.puntos(t, 1), e, 0, .5);
-    this.sombra.stroke({
-      width: 1,
-      color: Bc.color,
-      alpha: Bc.alpha
-    });
-    for (let t of this.postes) {
-      let n = x(t.en.x, t.en.z, e);
-      t.sprite.position.set(Math.round(n.sx), Math.round(n.sy)), t.sprite.scale.set(Fe(t.en.z))
-    }
-  }
-  trazar(e, t, n, r, i) {
-    return t.forEach((t, a) => {
-      let o = x(t.x, t.z, n),
-        s = Math.round(o.sx),
-        c = Math.round(o.sy - r * Fe(t.z)) + i;
-      a === 0 ? e.moveTo(s, c) : e.lineTo(s, c)
-    }), e
-  }
-  puntos(e, t) {
-    let n = this.pulsos.some(t => t.lado === e.recta.lado) ? Math.max(1, Math.ceil(Math.abs(e.b - e.a) / Wc.paso)) : 1;
-    return Array.from({
-      length: n + 1
-    }, (r, i) => {
-      let a = e.a + (e.b - e.a) * i / n;
-      return e.recta.en(a, this.panzaEn(e.recta, a, t))
-    })
-  }
-  panzaEn(e, t, n) {
-    let r = 0;
-    for (let i of this.pulsos) i.lado === e.lado && (r += Jc(i, t, n));
-    return r === 0 ? 0 : r * Math.min(1, Math.abs(t - e.desde) / Uc, Math.abs(t - e.hasta) / Uc)
-  }
-  destroy() {
-    Gc.get(this.fx) === this && Gc.delete(this.fx);
-    for (let e of this.tramos) e.g.destroy();
-    for (let e of this.postes) e.sprite.destroy();
-    this.sombra.destroy()
-  }
-};
 
-function Jc(e, t, n) {
-  let r = Math.abs(t - e.en) / Wc.alcance;
-  if (r >= 1) return 0;
-  let i = .5 + .5 * Math.cos(Math.PI * r),
-    a = 1 - e.t / Wc.dura;
-  return Wc.amplitud * a * a * i * Math.sin(2 * Math.PI * Wc.hz * e.t + n * Wc.desfase)
-}
 var Q = {
     tinte: 16773536,
     tinteDura: .14,
@@ -7461,8 +7176,9 @@ var fl = class {
       retenerSalida: i
     }), hc(e, n.flatMap(e => e.actores))
   }
+  // alKoPantalla (arena.js): the big screen of the stadium tells who fainted
   festejarKo(e, t) {
-    mc(e, this.reglas.actorDe(t));
+    mc(e, this.reglas.actorDe(t)), this.alKoPantalla?.(t);
     let n = this.lados.get(t);
     this.entrenadores.get(t)?.lamentar();
     for (let [e, t] of this.entrenadores) this.lados.get(e) !== n && t.festejar()
@@ -7658,7 +7374,7 @@ typeof window < `u` && (window.__PR_MARCA = prMarca);
 var ml = () => new Promise(e => requestAnimationFrame(() => e())),
   hl = async e => {
     for (let t = 0; t < e; t++) await ml()
-  }, gl = new Set, _l = 12, vl = new Set, yl = null;
+  }, gl = new Set,  vl = new Set, yl = null;
 
 function bl(e) {
   if (!yl) {
@@ -7730,24 +7446,6 @@ function xl(e) {
         if (!(i && n.getProgramParameter(t.gl, i.COMPLETION_STATUS_KHR) !== !0) && (a.delete(e), s(t), !i)) return
     },
     soltar: bl(l)
-  }
-}
-async function Sl(e, t, n, r) {
-  let i = performance.now() + t,
-    a = () => performance.now() < i && r?.() !== !0,
-    o = xl(e);
-  if (!o) return 0;
-  try {
-    let e = [...gl];
-    for (let t = 0; t < e.length && a(); t += _l) {
-      for (let n of e.slice(t, t + _l)) o.adelantar(n);
-      o.recoger(), n?.(Math.min(1, (t + _l) / e.length) / 2), await ml()
-    }
-    let t = Math.max(1, o.pendientes);
-    for (; o.pendientes > 0 && a();) o.recoger(), n?.(.5 + (1 - o.pendientes / t) / 2), o.pendientes > 0 && await ml();
-    return e.length
-  } finally {
-    o.soltar()
   }
 }
 var Cl = 1 / 60,
@@ -7937,6 +7635,4 @@ var Rl = class {
     this.fx.add(new hs(this.ctx, e, () => i ? n : null)), await this.avanzar(Dl), i = !1
   }
 };
-export {
-  Ei as C, Br as E, wi as S, fi as T, sa as _, hl as a, ji as b, qc as c, pc as d, mc as f, ls as g, Ys as h, ml as i, uc as l, fc as m, Sl as n, fl as o, dc as p, xl as r, dl as s, Ll as t, hc as u, Ni as v, Ci as w, Mi as x, Ai as y
-};
+export { Br as E, fi as T, hl as a, ji as b, ls as g, ml as i, uc as l, fl as o, xl as r, Ll as t, Ni as v, Ci as w, Mi as x, Ai as y };

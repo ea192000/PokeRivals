@@ -3,7 +3,6 @@ import {
   q as t
 } from "/js/rules/regions.js";
 import {
-  D as n,
   a as r,
   l as i,
   o as a,
@@ -21,9 +20,7 @@ import {
   nt as p,
   tt as m
 } from "/js/rules/rules.js";
-import {
-  t as h
-} from "/js/game/battle-events.js";
+import "/js/game/battle-events.js";
 import {
   t as g
 } from "/js/game/earthquake-palette.js";

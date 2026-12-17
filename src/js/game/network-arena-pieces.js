@@ -7,89 +7,14 @@ import {
   y as a
 } from "/js/game/end-summary.js";
 import {
-  Zi as o
-} from "/js/rules/regions.js";
-import {
-  S as s
-} from "/js/game/catalog.js";
-import {
-  t as c
-} from "/js/game/names.js";
-import {
   Ht as l,
   _ as u,
   et as d,
   ot as f,
   pt as p
 } from "/js/game/hud-stages.js";
-import {
-  n as m,
-  r as h,
-  t as g
-} from "/js/game/network-quality.js";
 
-function _(e, t) {
-  return Object.hasOwn(e.pokemon, t) ? e.pokemon[t] : void 0
-}
-
-function v(e, t) {
-  let n = e.map(e => e.key);
-  if (t) {
-    for (let e of [t.propio, ...t.aliados]) n.push(...e.equipo.map(e => e.key));
-    for (let e of t.rivales) {
-      for (let t of e.slots) t.visto && n.push(t.key);
-      e.actor && n.push(e.actor.key)
-    }
-  }
-  return [...new Set(n)]
-}
-
-function y(e, t) {
-  let n = t ?? NaN;
-  return Number.isFinite(n) && n > 0 ? () => n : t => o(_(e, t)?.stats.velocidad ?? 80)
-}
-
-function b(e) {
-  let t = new Map;
-  return {
-    nombre: t => c(t),
-    tipos: t => _(e, t)?.tipos ?? [`normal`],
-    movimientos: n => {
-      let r = n.join(`,`),
-        i = t.get(r);
-      return i || (i = n.flatMap(t => {
-        try {
-          return s(e.movimientos, [t])
-        } catch {
-          return []
-        }
-      }), t.set(r, i)), i
-    }
-  }
-}
-var x = class {
-    el = f(`div`, {
-      class: `red-calidad`,
-      "data-calidad": `regular`
-    }, f(`span`, {}, h(null)), f(`span`, {
-      class: `barras`
-    }, f(`i`), f(`i`), f(`i`)));
-    snapVisto = null;
-    snapVistoMs = performance.now();
-    pintado = ``;
-    pintar(e) {
-      let t = performance.now();
-      e.ultimoSnapshot !== this.snapVisto && (this.snapVisto = e.ultimoSnapshot, this.snapVistoMs = t);
-      let n = m({
-          rttMs: e.rttMediano,
-          retardoTicks: e.retardo,
-          msSinSnapshot: t - this.snapVistoMs
-        }),
-        r = h(e.rttMediano);
-      `${n}${r}` !== this.pintado && (this.pintado = `${n}${r}`, this.el.dataset.calidad = n, this.el.firstElementChild.textContent = r, this.el.querySelectorAll(`.barras i`).forEach((e, t) => e.classList.toggle(`on`, t < g(n))))
-    }
-  },
-  S = () => n().fin.abandonoPropio;
+var S = () => n().fin.abandonoPropio;
 
 function C(e, t) {
   if (e.length === 0) return null;
@@ -183,25 +108,6 @@ function D(n, o, s) {
   return document.addEventListener(`keydown`, b), v
 }
 
-function O(e) {
-  let t = e.replace(/^[^·]*·\s*/, ``);
-  return t === e ? e : n().reconexion.quedan(t)
-}
-
-function k(e) {
-  return f(`div`, {
-    class: `escenario reconectando-red`
-  }, r({
-    titulo: n().reconexion.titulo,
-    clase: `cartel-red reconectando`,
-    attrs: {
-      role: `status`,
-      "aria-live": `polite`
-    }
-  }, f(`div`, {
-    class: `texto-reconexion`
-  }, O(e))))
-}
 export {
-  b as a, y as c, k as i, S as n, _ as o, D as r, v as s, x as t
+  S as n, D as r
 };

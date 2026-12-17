@@ -1,18 +1,19 @@
-// Art of the arenas that is not drawn by code: layer definitions and images (embedded in the code).
-import { ARENA_IMAGES } from "/js/game/arena-images.js";
-import { ARENA_LAYERS } from "/js/game/arena-layers.js";
+// Art of the arenas that is not drawn by code: layer definitions and images. They come from the arena files
+// (field "arte", by folder) and the usual floor from js/arenas/common/images.
+import { ARTE } from "/js/arenas/index.js";
+import { IMAGENES as PISO_COMUN } from "/js/arenas/common/images/stadium-floor.js";
 
-// The usual floor (the stadium's) as a data URI
-export const DEFAULT_FLOOR = ARENA_IMAGES.common["piso-arena"];
+// The usual floor (the stadium's) as an image (drawn from its pixel map the first time)
+export const DEFAULT_FLOOR = PISO_COMUN["piso-arena"];
 
 export function arenaLayers(folder) {
-  const layers = ARENA_LAYERS[folder];
+  const layers = ARTE[folder]?.capas;
   if (!layers) throw Error(window.PR_CONSOLA.texto(`arenaSinCapas`, [folder]));
   return layers;
 }
 
 export function arenaImage(folder, name) {
-  const image = ARENA_IMAGES[folder]?.[name];
+  const image = ARTE[folder]?.imagenes?.[name];
   if (!image) throw Error(window.PR_CONSOLA.texto(`arenaSinImagen`, [folder, name]));
   return image;
 }

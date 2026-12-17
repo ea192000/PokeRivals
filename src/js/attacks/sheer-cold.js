@@ -1,5 +1,5 @@
 import { prSheerCold as reglas, ja as proyectar } from "/js/rules/regions.js";
-import { $ as rivales, gt as reglasDe, S as cambiarEtapa, _ as congelar } from "/js/game/curves.js";
+import { $ as rivales, gt as reglasDe, _ as congelar } from "/js/game/curves.js";
 import { f as alcanceDe, t as texturas } from "/js/game/textures.js";
 import { n as Lienzo } from "/js/engine/canvas-renderer.js";
 import { n as anillo, t as disco } from "/js/game/floor-shapes.js";

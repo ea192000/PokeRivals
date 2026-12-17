@@ -271,7 +271,7 @@
   function sortearTorneo(modo) {
     var U = equiposDeTorneo();
     if (!U) return null;
-    var mapas = MAPAS_ENTRENAMIENTO.filter(function (m) { return m !== "azar"; });
+    var mapas = mapasDeArena();
     var mapa = function () { return mapas[(Math.random() * mapas.length) | 0]; };
     var lideres = TORNEO.lideres.filter(function (id) { return U.lideres[id] && ENTRENADORES[id]; });
     var pasos;
@@ -411,10 +411,16 @@
   var RIVAL_POR_DEFECTO = [25, 143, 94];
   var IAS_ENTRENAMIENTO = ["ninguna", "moverse", "atacar"];
   var OPONENTES_ENTRENAMIENTO = ["individual", "doble"];
-  // The 12 arenas taken from the online (server/data/new-arenas.js) are normal arenas: they go in the training selector,
-  // in the random rolls (champion route, tournament, title defense, "azar") and in the online selector (front-end).
-  var MAPAS_NUEVOS = (window.__PR_ARENAS_NUEVAS && window.__PR_ARENAS_NUEVAS.ids) ? window.__PR_ARENAS_NUEVAS.ids.slice() : [];
-  var MAPAS_ENTRENAMIENTO = ["estadio", "roca", "agua", "electrica", "planta", "veneno", "psiquica", "fuego", "tierra", "hielo", "dojo", "cementerio", "nido"].concat(MAPAS_NUEVOS, ["azar"]);
+  // Every arena goes in the training selector, in the random rolls (champion route, tournament, title defense,
+  // "azar") and in the network room selector (front-end).
+  // The arenas in game order (js/arenas/index.js). It is a module and loads after this script: read when used.
+  function mapasDeArena() {
+    return ((window.__PR_ARENAS && window.__PR_ARENAS.ids) || []).slice();
+  }
+  // Training: every arena and "azar" (random) at the end
+  function mapasDeEntrenamiento() {
+    return mapasDeArena().concat(["azar"]);
+  }
   var RECOMPENSA = {
     oro: { perdido: 5, ganado: 45, factorLider: 2 },
     boletos: { primeraVictoria: 1, lider: 2, elite: 3, campeon: 5, llegarAlLider: 3 },
@@ -479,7 +485,6 @@
     "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["boomburst", "dazzling-gleam", "play-rough", "wish"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40], baya: 169 },
     "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["electro-ball", "earth-power", "scorching-sands", "rest"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462], baya: 172 },
   };
-  var TIPOS = ["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon"];
   // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
   var MISIONES = {};
   var ORDEN_MISIONES = [];
@@ -631,17 +636,10 @@
     return Math.round(o.precio * Math.min(p.tope, 1 + p.paso * Math.max(0, compras)) / 5) * 5;
   }
 
-  // Game clock (index.js, Hb): the day starts at 9 UTC and the week is floor((day + 3) / 7)
+  // Game clock: the day starts at 9 UTC (resets the paid route battles of the day)
   var BASE_RELOJ = Date.UTC(2026, 0, 1, 9);
 
   function diaActual() { return Math.max(0, Math.floor((Date.now() - BASE_RELOJ) / 864e5)); }
-  function semanaDe(dia) { return Math.floor((dia + 3) / 7); }
-  function tipoDelDia(dia) { return TIPOS[dia % TIPOS.length]; }
-  function renuevaEn() {
-    var t = Math.max(0, Date.now() - BASE_RELOJ);
-    var d = Math.floor(t / 864e5);
-    return Math.ceil(((d + 1) * 864e5 - t) / 1e3);
-  }
   // Ditto only learns Transform and Tackle (the Pokédex shows 4, index fO). Those from
   // older profiles had Charm, Sweet Kiss and Substitute: they are changed on load.
   function movsDitto() {
@@ -946,12 +944,53 @@
     var ids = Object.keys(OBJETOS).filter(function (id) { return OBJETOS[id].clase === clase && !OBJETOS[id].mega && !OBJETOS[id].exclusivo; });
     return ids.length ? Number(ids[(Math.random() * ids.length) | 0]) : null;
   }
-  // Floor / stands of the background of the screens that follow the battle (fondo-arena.js)
-  // publico: false = empty stands (route, training, events, legendaries)
+  // Floor / stands of the background of the screens that follow the battle (arena-background.js)
+  // publico: how full the stands are, 0..1 (false = empty)
   function fondoDePantalla(como, valor, publico) {
     if (!window.__PR_FONDO) return;
     if (publico !== undefined) window.__PR_FONDO.publico(publico);
-    window.__PR_FONDO[como](valor);
+    window.__PR_FONDO[como](valor, publico);
+  }
+  // How full the stands are (0..1) in each kind of battle; stadium-art.js seats that many people. Training,
+  // legendaries, paradoxes and events against a lone Pokémon: empty (the hero is alone)
+  var PUBLICO = {
+    ruta: 0.10,
+    evento: 0.05,
+    gimnasioPrimero: 0.20,
+    gimnasioUltimo: 0.60,
+    liga: [0.80, 0.90],
+    lider: 0.20,
+    torneo: [0.60, 1],
+    defensa: [0.80, 1],
+    red: [0.50, 0.80],
+  };
+  function publicoEntre(rango) { return rango[0] + Math.random() * (rango[1] - rango[0]); }
+  // Gyms grow with the stage (1 to 8) and their leader always has more people; the Elite Four (9 to 12) is a range,
+  // the champion (13, the final) is full
+  function publicoDeEtapa(etapa, id) {
+    if (etapa >= 13) return 1;
+    if (etapa >= 9) return publicoEntre(PUBLICO.liga);
+    var base = PUBLICO.gimnasioPrimero + (Math.max(1, etapa) - 1) * (PUBLICO.gimnasioUltimo - PUBLICO.gimnasioPrimero) / 7;
+    return Math.min(1, base + (esLider(id) ? PUBLICO.lider : 0));
+  }
+  // The leader is the last trainer of its stage
+  function esLider(id) {
+    var t = ENTRENADORES[id], etapa = t ? POR_ETAPA[t.etapa] || [] : [];
+    return !!t && etapa[etapa.length - 1] === id;
+  }
+  // What the stadium's big screen says after the logo (stadiumScreen in the language files); none in events and
+  // legendaries
+  function cartelDeEtapa(id) {
+    var t = ENTRENADORES[id];
+    if (!t) return undefined;
+    return t.etapa >= 13 ? "final" : t.etapa >= 9 ? "altoMando" : esLider(id) ? "medalla" : "gimnasio";
+  }
+  // The other screens: as full as the profile's progress (medals), the champion's full
+  function publicoDelPerfil(progreso) {
+    var m = medallasDe(progreso);
+    if (m >= 13) return 1;
+    if (m >= 8) return PUBLICO.liga[0] + (m - 8) * (PUBLICO.liga[1] - PUBLICO.liga[0]) / 4;
+    return PUBLICO.ruta + m * (PUBLICO.gimnasioUltimo - PUBLICO.ruta) / 8;
   }
   function topeActual(progreso) { return TOPES[medallasDe(progreso)] || 100; }
   function topeEquipo(progreso) {
@@ -1012,12 +1051,6 @@
       legendarios: {},
       market: { boleto: 0, caramelo: 0, objetos: {}, seguroMovido: true },
       dia: diaActual(),
-      combatesHoy: 0,
-      hoy: { ganadas: 0, superEficaces: 0, tipo: 0 },
-      semana: semanaDe(diaActual()),
-      semanales: { lider: 0 },
-      reclamadasDiarias: [],
-      reclamadasSemanales: [],
       reclamadas: [],
       // Accumulated mission counters (datos-misiones.js)
       stats: { victorias: 0, eficaces: 0, liderSinEvolucionar: 0, tiradas: 0, intercambios: 0, crianzas: 0 },
@@ -1028,6 +1061,8 @@
     this.nombre = nombre;
     this.clave = PREFIJO + nombre + ":" + CLAVE_SERVIDOR;
     this.estado = this.cargar();
+    var servidor = this;
+    window.__PR_PUBLICO_PERFIL = function () { return publicoDelPerfil(servidor.estado && servidor.estado.progreso); };
     // Each team gets its own set (attacks + items) for each Pokémon: a copy of the one it has now
     // Passives (pasivas.js): Pokémon from older profiles get a random one
     if (window.__PR_PASIVAS && window.__PR_PASIVAS.completarTodos(this.estado.coleccion)) this.guardar();
@@ -1118,9 +1153,9 @@
       e.inventario.sort(function (a, b) { return a.objeto - b.objeto; });
       e.market.seguroMovido = true;
     }
+    // Old daily/weekly missions (the online's): no longer exist
+    ["combatesHoy", "hoy", "semana", "semanales", "reclamadasDiarias", "reclamadasSemanales"].forEach(function (k) { delete e[k]; });
     // Mission counters (older profiles did not have them)
-    if (!e.hoy) e.hoy = { ganadas: 0, superEficaces: 0, tipo: 0 };
-    if (!e.semanales) e.semanales = { lider: 0 };
     if (!e.stats) e.stats = {};
     ["victorias", "eficaces", "liderSinEvolucionar", "tiradas", "intercambios", "crianzas", "pociones", "evolucionesForma",
       "cosechas", "ganarForma", "ganarConvergente", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
@@ -1162,12 +1197,6 @@
       delete e.registrados;
     }
     if (!Array.isArray(e.reclamadas)) e.reclamadas = [];
-    if (e.semana === undefined) e.semana = semanaDe(e.dia || diaActual());
-    if (!Array.isArray(e.reclamadasSemanales)) {
-      // Weeklies used to be saved together with the achievements and were never renewed
-      e.reclamadasSemanales = [];
-      e.reclamadas = (e.reclamadas || []).filter(function (id) { return !MISIONES[id] || MISIONES[id].clase !== "semanal"; });
-    }
     // Previous versions taught moves on their own when leveling up, going past the
     // open slots: the game rejects those lists and did not save any change. They are trimmed
     // to the slots (in the order they are seen) and without duplicates.
@@ -1725,8 +1754,6 @@
       misiones: lista("mision"),
       logros: lista("logro"),
       legendarios: legendarios,
-      renueva: renuevaEn(),
-      tipo: tipoDelDia(diaActual()),
     };
     if (n !== undefined) msg.n = n;
     return msg;
@@ -1736,22 +1763,13 @@
     return e.reclamadas;
   }
 
-  // Renews the daily ones on the day change and the weekly ones on the week change
+  // On the day change: the paid route battles of the day start over
   ServidorLocal.prototype.ponerAlDia = function () {
     var e = this.estado;
     var dia = diaActual();
     if (e.dia !== dia) {
       e.dia = dia;
-      e.combatesHoy = 0;
-      e.hoy = { ganadas: 0, superEficaces: 0, tipo: 0 };
-      e.reclamadasDiarias = [];
       if (e.progreso) e.progreso.pagadosHoy = 0;
-    }
-    var semana = semanaDe(dia);
-    if (e.semana !== semana) {
-      e.semana = semana;
-      e.semanales = { lider: 0 };
-      e.reclamadasSemanales = [];
     }
   };
 
@@ -1797,8 +1815,6 @@
     var e = this.estado;
     var self = this;
     var titulares = (pedido.titulares || []).map(function (slot) { return self.buscarSlot(slot); }).filter(Boolean);
-    if (gane) e.hoy.ganadas++;
-    e.hoy.superEficaces += Math.max(0, Math.min(999, eficaces | 0));
     if (gane) e.stats.victorias++;
     if (gane && titulares.some(function (m) { return esForma(m.dex); })) e.stats.ganarForma++;
     var convergentes = (window.__PR_MISIONES && window.__PR_MISIONES.especies.convergentes) || [];
@@ -1814,18 +1830,11 @@
       (p && p.tipos || []).forEach(function (tp) { tiposJugados[tp] = true; });
     });
     Object.keys(tiposJugados).forEach(function (tp) { e.stats.tipos[tp] = (e.stats.tipos[tp] || 0) + 1; });
-    var tipoHoy = tipoDelDia(diaActual());
-    var conTipo = titulares.some(function (m) {
-      var p = self.manifest && self.manifest.pokemon[self.keyDe(m.dex)];
-      return !!(p && p.tipos && p.tipos.indexOf(tipoHoy) !== -1);
-    });
-    if (conTipo) e.hoy.tipo++;
     // "A leader without evolving": beat a leader, Elite or Blue only with starters in their base form
     if (gane && lider && titulares.length) {
       var evolucionados = {};
       for (var d in EVOLUCIONA) EVOLUCIONA[d].forEach(function (ev) { evolucionados[ev.a] = true; });
       if (titulares.every(function (m) { return !evolucionados[m.dex]; })) {
-        e.semanales.lider++;
         e.stats.liderSinEvolucionar++;
       }
     }
@@ -2007,8 +2016,8 @@
   }
   // MissingNo. (dex 1000) wears a random Unown: A (the default sheets, folder 1000), B-Z, !, ?
   // It is only the picture: the type comes from the party slot. Each team keeps its own.
-  var UNOWN = "abcdefghijklmnopqrstuvwxyz".split("").concat(["exclamacion", "pregunta"]);
-  function azarUnown() { return UNOWN[(Math.random() * UNOWN.length) | 0]; }
+  var UNOWN = window.__PR_ARMADO_PELEA.UNOWN;
+  var azarUnown = window.__PR_ARMADO_PELEA.azarUnown;
   function fotoDeSet(m) {
     var f = { movimientos: (m.movimientos || []).slice(), objeto: m.objeto || null, baya: m.baya || null };
     if (m.pasiva) f.pasiva = m.pasiva;
@@ -2462,7 +2471,7 @@
   };
   ServidorLocal.prototype.arenaDeRutaCampeon = function (progreso) {
     if (!campeonVigente(progreso)) return this.arenaDeRuta();
-    var arenas = MAPAS_ENTRENAMIENTO.filter(function (id) { return id !== "azar"; });
+    var arenas = mapasDeArena();
     return arenas[(Math.random() * arenas.length) | 0];
   };
 
@@ -2545,7 +2554,7 @@
     var base = this.real || this.estado;
     var c = base.entrenamiento;
     if (!c || typeof c !== "object") c = base.entrenamiento = {};
-    if (MAPAS_ENTRENAMIENTO.indexOf(c.mapa) === -1 && MAPAS_NUEVOS.indexOf(c.mapa) === -1) c.mapa = "estadio";
+    if (window.__PR_ARENAS && mapasDeEntrenamiento().indexOf(c.mapa) === -1) c.mapa = "estadio";
     if (typeof c.dano !== "boolean") c.dano = false;
     if (IAS_ENTRENAMIENTO.indexOf(c.ia) === -1) c.ia = "ninguna";
     if (OPONENTES_ENTRENAMIENTO.indexOf(c.oponentes) === -1) c.oponentes = "individual";
@@ -2937,20 +2946,23 @@
   // REPLAY: sends again the start of a recorded fight (window.__PR_REPRO.arranque, left by replay-files.js).
   // It is marked as training (the game does not keep it as a fight in progress) and repeticion (cerrarPelea and
   // historiaAbandono touch nothing of the profile).
+  function horaDelDia() {
+    var d = new Date();
+    return d.getHours() + d.getMinutes() / 60;
+  }
+
   ServidorLocal.prototype.abrirRepeticion = function (n, pedido) {
     var rep = window.__PR_REPRO;
     var a = rep && rep.arranque ? JSON.parse(JSON.stringify(rep.arranque)) : null;
     if (!a || !a.propio || !a.rival || !a.mapa) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return; }
     delete a.apodoLocal;
     vaciarBayasGanadas();
-    window.__PR_ILUMINACION = false;
-    window.__PR_SIN_DANO = !!(a.entrenamiento && a.entrenamiento.sinDano);
-    window.__PR_DIA_DE_PAGO = 0;
+    window.__PR_ARMADO_PELEA.empezarPelea(!!(a.entrenamiento && a.entrenamiento.sinDano));
     var pelea = azarId(22);
     a.pelea = pelea;
     a.entrenamiento = a.entrenamiento || {};
     this.arranques[pelea] = { pedido: pedido, rival: a.rival, repeticion: true };
-    fondoDePantalla("poner", a.mapa, a.publico !== false);
+    fondoDePantalla("poner", a.mapa, typeof a.publico === "number" ? a.publico : a.publico !== false ? 1 : 0);
     if (window.__PR_MUSICA) window.__PR_MUSICA.paraPelea({ entrenador: a.red ? null : a.rival.entrenador, sinEntrenador: !!a.rival.sinEntrenador, mapa: a.mapa });
     this.cola.push(this.mensajeHistoria(n));
     this.cola.push(a);
@@ -2958,10 +2970,7 @@
 
   ServidorLocal.prototype.abrirPelea = function (n, pedido, rival, mapa, entrenamiento, musica, opciones) {
     vaciarBayasGanadas();
-    window.__PR_ILUMINACION = false;
-    // Training without damage: hits are seen and push, but nobody loses HP (curvas.js)
-    window.__PR_SIN_DANO = !!(entrenamiento && entrenamiento.sinDano);
-    window.__PR_DIA_DE_PAGO = 0;
+    window.__PR_ARMADO_PELEA.empezarPelea(!!(entrenamiento && entrenamiento.sinDano));
     var e = this.estado;
     var propio = [];
     var tope = topeEquipo(e.progreso);
@@ -2981,105 +2990,20 @@
       if (!entrenamiento) m.bolsillo = "propio";
       propio.push(m);
     }
-    // MissingNo. only (dex 1000): the slot in the original roster, before any
-    // doubles split, picks Ghost / Flying / Rock. Other species ignore `puesto`.
-    var marcarPuesto = function (lista) {
-      (lista || []).forEach(function (m, i) {
-        if (!m || typeof m !== "object") return;
-        m.puesto = i;
-        m.puestoFijo = true;
-        // The Unown it wears (cosmetic): decided here so both PCs of a network battle see the same one
-        if (m.key === "missingno" && UNOWN.indexOf(m.unown) === -1) m.unown = azarUnown();
-      });
-    };
-    var cerrarPuesto = function (lista) {
-      (lista || []).forEach(function (m, i) {
-        if (!m || typeof m !== "object") return;
-        if (!m.puestoFijo) m.puesto = i;
-        delete m.puestoFijo;
-        if (m.key === "missingno" && UNOWN.indexOf(m.unown) === -1) m.unown = azarUnown();
-      });
-    };
-    marcarPuesto(propio);
-    // Training with a double TEAM: you handle the first half and the rest enters with a
-    // CPU ally (Misty) on your side. With a single Pokémon there is nobody to split.
-    var aliados = [];
-    if (entrenamiento && entrenamiento.equipo === "doble" && propio.length > 1) {
-      var corteAliado = Math.ceil(propio.length / 2);
-      aliados.push({ entrenador: "misty", equipo: propio.slice(corteAliado), ia: { habilidad: 5, personalidad: "balanceado" } });
-      propio = propio.slice(0, corteAliado);
-    }
-    // Doubles tournament: your leftover starters go to the ally; if none are left, theirs
-    var conLosTuyos = !!(opciones && opciones.aliadoPropio && opciones.soloPrimeros && propio.length > opciones.soloPrimeros);
-    if (conLosTuyos) aliados.push({ entrenador: opciones.aliadoPropio.entrenador, equipo: propio.slice(opciones.soloPrimeros), ia: opciones.aliadoPropio.ia });
-    if (opciones && opciones.soloPrimeros) propio = propio.slice(0, opciones.soloPrimeros);
-    if (opciones && opciones.aliados && !conLosTuyos) aliados = aliados.concat(opciones.aliados);
-    // Challenges (mode > 0, except Last Stand / mode 8): your Pokémon fight at the cap
-    // of the rival (the highest of their team). Cap −5 (mode 2): 5 below. It is not saved:
-    // the collection stays at its level. Last Stand uses each one's real level.
-    if (pedido.t === "historiaPelear" && e.run && e.run.modo > 0 && e.run.modo !== 8 && !esTorneo(e.run.modo) && rival && rival.equipo) {
-      var topeRival = 0;
-      rival.equipo.forEach(function (p) { if (p.nivel > topeRival) topeRival = p.nivel; });
-      if (topeRival > 0) {
-        var forzado = e.run.modo === 2 ? Math.max(1, topeRival - 5) : topeRival;
-        propio.forEach(function (m) { m.nivel = forzado; });
-      }
-    }
-    // No items (mode 3): held items, berries, consumables and Z crystals stay in the
-    // collection but do not enter the fight — clean Pokémon only.
-    if (pedido.t === "historiaPelear" && e.run && e.run.modo === 3) {
-      var sinObjetos = function (lista) {
-        (lista || []).forEach(function (m) {
-          if (!m) return;
-          delete m.equipable;
-          delete m.baya;
-        });
-      };
-      sinObjetos(propio);
-      aliados.forEach(function (x) { sinObjetos(x.equipo); });
-    }
-    // Gravity in the nest: the AI kills itself (Flying/Levitating fall into the void). We take it away
-    // from rivals and CPU allies; the player can carry it if they want to test.
-    // (also in every arena that behaves like the nest: void with holes, e.g. Derrumbe)
-    // Not in a network battle: both sides are people and the room's rules are the same as offline.
-    var mapaConAbismo = window.__PR_ARENAS_NUEVAS && window.__PR_ARENAS_NUEVAS.mapas && window.__PR_ARENAS_NUEVAS.mapas[mapa] &&
-      window.__PR_ARENAS_NUEVAS.mapas[mapa].abismo === true;
-    if (!red && (mapa === "nido" || mapaConAbismo)) {
-      var idGravedad = MOV_ID.gravity || MOV_ID["gravity"];
-      // Only on drawn Pokémon (movsSorteados): sets written by hand and people's teams keep every attack
-      var sinGravedad = function (lista) {
-        (lista || []).forEach(function (m) {
-          if (!m || !m.movsSorteados || !Array.isArray(m.movimientos)) return;
-          m.movimientos = m.movimientos.filter(function (id) {
-            return id !== "gravity" && id !== idGravedad;
-          });
-        });
-      };
-      sinGravedad(rival && rival.equipo);
-      if (rival && rival.extra) rival.extra.forEach(function (x) { sinGravedad(x.equipo); });
-      aliados.forEach(function (x) { sinGravedad(x.equipo); });
-    }
-    // EV and nature: every Pokémon of every side must bring them (yours from the collection, fixed rivals from
-    // fixed-ev-data.js, route / defense / tournament ones rolled when their team is built, the other player's from
-    // the room). One without them is a bug: it is logged. Offline it gets 127 maximizing EV and a random nature;
-    // in a network battle 0 EV and a neutral nature, so both PCs build the same fight without rolling anything.
-    var N = window.__PR_NATURALEZAS;
-    var self = this;
-    var asegurarEvNat = function (lista, lado) {
-      (lista || []).forEach(function (m) {
-        if (!m || typeof m !== "object" || (N.evValido(m.ev) && N.valida(m.naturaleza))) return;
-        window.PR_CONSOLA.error("llegoSinEsfuerzo", [lado, m.key], m.ev, m.naturaleza);
-        var pk = self.manifest && self.manifest.pokemon[m.key];
-        m.ev = red ? N.vacio() : N.evMaximo(pk && pk.stats);
-        m.naturaleza = red ? "neutral" : N.azar();
-      });
-    };
-    asegurarEvNat(propio, "propio");
-    if (rival) {
-      asegurarEvNat(rival.equipo, "rival");
-      (rival.extra || []).forEach(function (x) { asegurarEvNat(x.equipo, "rival extra"); });
-    }
-    aliados.forEach(function (x) { asegurarEvNat(x.equipo, "aliado"); });
+    // Everything that changes the Pokémon that enter (slots, CPU ally, challenge rules, EV/nature): battle-setup.js
+    var armado = window.__PR_ARMADO_PELEA.prepararEquipos({
+      propio: propio,
+      rival: rival,
+      mapa: mapa,
+      red: red,
+      entrenamiento: entrenamiento,
+      opciones: opciones,
+      desafio: pedido.t === "historiaPelear" && e.run ? { modo: e.run.modo, torneo: esTorneo(e.run.modo) } : null,
+      manifest: this.manifest,
+      movId: MOV_ID,
+    });
+    propio = armado.propio;
+    var aliados = armado.aliados;
     var pelea = azarId(22);
     this.arranques[pelea] = { pedido: pedido, rival: rival };
     if (window.__PR_MUSICA) {
@@ -3093,12 +3017,6 @@
     }
     // First the state (resolves the request), then the fight's start
     this.cola.push(this.mensajeHistoria(n));
-    cerrarPuesto(propio);
-    if (rival) {
-      cerrarPuesto(rival.equipo);
-      if (rival.extra) rival.extra.forEach(function (x) { cerrarPuesto(x.equipo); });
-    }
-    aliados.forEach(function (x) { cerrarPuesto(x.equipo); });
     // Local controls per player (keyboard/gamepad). Can be sent by opciones.controles
     // (tournament) or built from MULTIPLAYER if the request asks for multi.
     var controles = opciones && opciones.controles || null;
@@ -3114,8 +3032,12 @@
       rival: rival,
       aliados: aliados.length ? aliados : undefined,
       mapa: mapa,
-      // Stands with people by default; false = empty (route / training / events / legendaries)
-      publico: !(opciones && opciones.publico === false),
+      // How full the stands are, 0..1 (PUBLICO); full when not said, false = empty
+      publico: opciones && typeof opciones.publico === "number" ? opciones.publico : (opciones && opciones.publico === false ? 0 : 1),
+      // What the big screen says (stadiumScreen.*): the kind of battle
+      cartel: opciones && opciones.cartel || undefined,
+      // Hour of the day of the fight (sky and lamps; kept in its replay): in a network battle the host's
+      hora: red && typeof red.hora === "number" ? red.hora : horaDelDia(),
       // Training rules applied by the client (rival AI)
       entrenamiento: entrenamiento || undefined,
       // Who controls each side with which device (null = everything as usual)
@@ -3223,7 +3145,6 @@
     // Hardcore: KOs are lost (item/berry already return in soltarMiembro)
     this.hardcoreBorrarKOs(pedido, msg.vida);
     e.combates++;
-    e.combatesHoy++;
     if (e.crianza && e.crianza.combates < LAB.combatesHuevo) e.crianza.combates++;
     if (e.huerto && e.huerto.cultivando && e.huerto.combates < LAB.combatesBaya) e.huerto.combates++;
     // EV: every finished battle against the CPU, won or lost: route, title defense, gyms,
@@ -3592,8 +3513,9 @@
           }
           var armado = e.run && esTorneo(e.run.modo) ? this.combateDeTorneo(e.run, this.nivelDeEntrenamiento(msg.titulares)) : null;
           if (!armado) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
-          fondoDePantalla("poner", armado.mapa, true);
-          this.abrirPelea(n, msg, armado.rival, armado.mapa, undefined, undefined, armado.opciones);
+          var publicoT = publicoEntre(PUBLICO.torneo);
+          fondoDePantalla("poner", armado.mapa, publicoT);
+          this.abrirPelea(n, msg, armado.rival, armado.mapa, undefined, undefined, Object.assign({}, armado.opciones, { publico: publicoT, cartel: e.run.modo === TORNEO.dobles ? "torneoDobles" : "torneoIndividual" }));
           return true;
         }
         // Last Stand: own teams (ultima-resistencia.js), 1 vs 2 in the pairs
@@ -3610,8 +3532,9 @@
           if (!e.run || e.run.modo !== 8) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return true; }
           var rivalU = window.__PR_ULTIMA.rival(e.run);
           var entU = ENTRENADORES[rivalU.entrenador];
-          fondoDePantalla("gimnasio", entU ? entU.etapa : e.run.etapa);
-          this.abrirPelea(n, msg, rivalU, entU ? entU.mapa : "estadio");
+          var publicoU = publicoDeEtapa(entU ? entU.etapa : e.run.etapa, rivalU.entrenador);
+          fondoDePantalla("gimnasio", entU ? entU.etapa : e.run.etapa, publicoU);
+          this.abrirPelea(n, msg, rivalU, entU ? entU.mapa : "estadio", undefined, undefined, { publico: publicoU, cartel: "ultima" });
           return true;
         }
         var entrenador = ENTRENADORES[msg.entrenador];
@@ -3627,8 +3550,9 @@
           this.guardar();
         }
         var rival = this.equipoRival(msg.entrenador);
-        fondoDePantalla("gimnasio", entrenador.etapa);
-        this.abrirPelea(n, msg, rival, entrenador.mapa);
+        var publicoG = publicoDeEtapa(entrenador.etapa, msg.entrenador);
+        fondoDePantalla("gimnasio", entrenador.etapa, publicoG);
+        this.abrirPelea(n, msg, rival, entrenador.mapa, undefined, undefined, { publico: publicoG, cartel: cartelDeEtapa(msg.entrenador) });
         return true;
       }
 
@@ -3651,9 +3575,9 @@
             ia: iaRed,
           };
           if (rd.bot2 && rd.bot2.equipo && rd.bot2.equipo.length) rivalRed.extra = [{ entrenador: rd.bot2.entrenador || "azul", equipo: copiaRed(rd.bot2.equipo), ia: iaRed }];
-          var opcionesRed = { publico: true };
+          var opcionesRed = { publico: publicoEntre(PUBLICO.red), cartel: "red" };
           if (rd.aliado2 && rd.aliado2.equipo && rd.aliado2.equipo.length) opcionesRed.aliados = [{ entrenador: rd.aliado2.entrenador || "misty", equipo: copiaRed(rd.aliado2.equipo), ia: iaRed }];
-          fondoDePantalla("poner", rd.mapa, true);
+          fondoDePantalla("poner", rd.mapa, opcionesRed.publico);
           this.abrirPelea(n, msg, rivalRed, rd.mapa, undefined, undefined, opcionesRed);
           return true;
         }
@@ -3661,11 +3585,12 @@
           // With a gym/challenge in progress you cannot train (the roster should not change context).
           if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
           var conf = this.configEntrenamiento();
+          var mapasE = mapasDeEntrenamiento();
           var mapaE = conf.mapa === "azar"
-            ? MAPAS_ENTRENAMIENTO[(Math.random() * (MAPAS_ENTRENAMIENTO.length - 1)) | 0]
+            ? mapasE[(Math.random() * (mapasE.length - 1)) | 0]
             : conf.mapa;
           fondoDePantalla("poner", mapaE, false);
-          this.abrirPelea(n, msg, this.equipoDeEntrenamiento(this.nivelDeEntrenamiento(msg.titulares)), mapaE, msg.ver ? { ia: "atacar", ver: true, equipo: conf.equipo } : { ia: conf.ia, sinDano: !conf.dano, equipo: conf.equipo }, undefined, { publico: false });
+          this.abrirPelea(n, msg, this.equipoDeEntrenamiento(this.nivelDeEntrenamiento(msg.titulares)), mapaE, msg.ver ? { ia: "atacar", ver: true, equipo: conf.equipo } : { ia: conf.ia, sinDano: !conf.dano, equipo: conf.equipo }, undefined, { publico: false, cartel: "entrenamiento" });
           return true;
         }
         // Mission of an event: its fixed rival. The pending event's is played, one already won or, as
@@ -3676,7 +3601,9 @@
           if (!puede) { this.cola.push(this.mensajeHistoria(n, bm ? "bloqueado" : "noEncontrado")); return true; }
           // The loading screen shows the arena of the event (its own or the usual one)
           var mapaEv = bm.mision.rival.mapa || this.arenaDeRuta();
-          fondoDePantalla("poner", mapaEv, false);
+          // A lone Pokémon: empty stands, like the legendaries; a trainer: a few people
+          var publicoEv = bm.mision.rival && bm.mision.rival.pokemon ? 0 : PUBLICO.evento;
+          fondoDePantalla("poner", mapaEv, publicoEv);
           // The first time the level stays written. Once won, it follows the team's weighted level.
           var nivelEv = 0;
           if (misionesHechas(e).indexOf(bm.mision.id) !== -1) {
@@ -3688,7 +3615,7 @@
               nivelEv = Math.max(1, Math.min(100, nivelRivalPonderado(nvs)));
             }
           }
-          this.abrirPelea(n, msg, this.equipoDeEvento(bm.mision, nivelEv), mapaEv, undefined, bm.mision.rival.musica, { publico: false });
+          this.abrirPelea(n, msg, this.equipoDeEvento(bm.mision, nivelEv), mapaEv, undefined, bm.mision.rival.musica, { publico: publicoEv });
           return true;
         }
         // Title defense: requested by the DEFEND YOUR TITLE button (window.__PR_TITULO.pedir)
@@ -3696,17 +3623,18 @@
         this.defensaPedida = 0;
         if (pidioDefensa && campeonVigente(e.progreso)) {
           msg.defensa = true;
-          // Title defense: always in the new stadium ("futbol"), not in the default arena ("estadio")
+          // Title defense: always in ESTADIO ("futbol"), not in the default arena ("estadio")
           var mapaD = "futbol";
-          // Title defense: with an audience (it is an "official" battle)
-          fondoDePantalla("poner", mapaD, true);
-          this.abrirPelea(n, msg, this.equipoDeDefensa(msg.titulares), mapaD, undefined, "defense");
+          // Title defense: a big audience (it is an "official" battle)
+          var publicoD = publicoEntre(PUBLICO.defensa);
+          fondoDePantalla("poner", mapaD, publicoD);
+          this.abrirPelea(n, msg, this.equipoDeDefensa(msg.titulares), mapaD, undefined, "defense", { publico: publicoD, cartel: "defensa" });
           return true;
         }
         // Route: the loading screen shows the arena that was rolled (as champion it is a random one)
         var mapaRuta = this.arenaDeRutaCampeon(e.progreso);
-        fondoDePantalla("poner", mapaRuta, false);
-        this.abrirPelea(n, msg, this.equipoDeRuta(msg.titulares), mapaRuta, undefined, undefined, { publico: false });
+        fondoDePantalla("poner", mapaRuta, PUBLICO.ruta);
+        this.abrirPelea(n, msg, this.equipoDeRuta(msg.titulares), mapaRuta, undefined, undefined, { publico: PUBLICO.ruta, cartel: "ruta" });
         return true;
       }
 
@@ -4406,8 +4334,6 @@
     });
   };
   var TIPOS_EQUIPOS = ["listarEquipos", "guardarEquipo", "borrarEquipo", "activarEquipo", "importarEquipos", "favoritosEquipos"];
-  var TIPOS_ONLINE = ["crearSala", "entrarSala", "asiento", "esperar", "equipo", "listo", "empezar", "arena", "verSala", "echar", "intencion", "salir", "visibilidad", "listarSalas"];
-  var TIPOS_SOCIALES = ["agregarAmigo", "responderAmistad", "quitarAmigo", "bloquear", "desbloquear", "invitar"];
 
   // Single entry point for the game's messages (same as the real client's mandar())
   ClienteLocal.prototype.mandar = function (msg) {
@@ -4417,8 +4343,6 @@
     if (t === "marcar") return this.marcar(msg.marca);
     if (t === "elegirApodo") return this.elegirApodo(msg.apodo);
     if (t === "borrarCuenta") return this.borrarCuenta();
-    if (TIPOS_ONLINE.indexOf(t) !== -1) { noImplementado("online '" + t + "'", msg); return false; }
-    if (TIPOS_SOCIALES.indexOf(t) !== -1) { noImplementado("amigos '" + t + "'", msg); return true; }
     var servidor = this.servidor;
     servidor.cola = [];
     try {
@@ -4538,12 +4462,6 @@
     borrar(this.servidor.nombre);
     return true;
   };
-  // No friends in local mode: social actions do nothing (reported in the console)
-  ["agregarAmigo", "responderAmistad", "quitarAmigo", "bloquear", "desbloquear", "invitar"].forEach(function (m) {
-    ClienteLocal.prototype[m] = function () { noImplementado("amigos '" + m + "'", [].slice.call(arguments)); return true; };
-  });
-  ClienteLocal.prototype.accionSocial = function (msg) { return this.mandar(msg); };
-  ClienteLocal.prototype.descartarInvitacion = function () {};
   ClienteLocal.prototype.cerrar = function () { this.abierto = false; };
   ClienteLocal.prototype.desconectar = function () { this.abierto = false; };
 
@@ -4621,6 +4539,12 @@
     },
     saca: function (id) {
       return cuantosSaca(id, servidorActivo ? (servidorActivo.real || servidorActivo.estado).progreso : null);
+    },
+    // Whether an item fits a slot, by the game's own table: "equipable" (held item) or "baya" (berries, crystals
+    // and consumables, esSlotBaya). The network host checks the guest's team with it (online-screen.js)
+    objetoValido: function (hueco, id) {
+      var o = OBJETOS[id];
+      return !!o && (hueco === "baya" ? esSlotBaya(o.clase) : o.clase === "equipable");
     },
   };
 
@@ -4953,8 +4877,8 @@
     },
   };
   window.__PR_ENTRENO = {
-    // Las 13 de siempre, despues las 12 nuevas y "azar" al final
-    mapas: MAPAS_ENTRENAMIENTO.slice(),
+    // Every arena in game order and "azar" (random) at the end
+    get mapas() { return mapasDeEntrenamiento(); },
     ias: IAS_ENTRENAMIENTO.slice(),
     oponentes: OPONENTES_ENTRENAMIENTO.slice(),
     equipos: OPONENTES_ENTRENAMIENTO.slice(),
@@ -4966,7 +4890,7 @@
     guardarConfig: function (cambios) {
       if (!servidorActivo) return;
       var c = servidorActivo.configEntrenamiento();
-      if (cambios && (MAPAS_ENTRENAMIENTO.indexOf(cambios.mapa) !== -1 || MAPAS_NUEVOS.indexOf(cambios.mapa) !== -1)) c.mapa = cambios.mapa;
+      if (cambios && mapasDeEntrenamiento().indexOf(cambios.mapa) !== -1) c.mapa = cambios.mapa;
       if (cambios && typeof cambios.dano === "boolean") c.dano = cambios.dano;
       if (cambios && IAS_ENTRENAMIENTO.indexOf(cambios.ia) !== -1) c.ia = cambios.ia;
       if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.oponentes) !== -1) c.oponentes = cambios.oponentes;
@@ -5135,9 +5059,9 @@
   function entrar(nombre, opts) {
     var u = normalizar(nombre);
     if (!u) return false;
+    // No limit here: MAX_PERFILES only keeps the login screen's list from overflowing (profile-menu.js)
     var nuevo = perfiles().indexOf(u) === -1;
     if (nuevo) {
-      if (perfiles().length >= MAX_PERFILES) return false;
       s0.call(real, PREFIJO + u + ":poketournament.apodo", u);
       if (opts && opts.hardcore) s0.call(real, PREFIJO + u + ":" + CLAVE_HARDCORE, "1");
     }

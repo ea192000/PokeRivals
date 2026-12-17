@@ -4,7 +4,6 @@ import {
 import {
   co as t,
   i as n,
-  t as r,
   yo as i
 } from "/js/rules/regions.js";
 import {
@@ -164,5 +163,5 @@ function j(e, t) {
   return n && Object.hasOwn(e.animaciones, n) ? n : null
 }
 export {
-  o as a, T as i, S as n, j as o, c as r, C as t
+  T as i, S as n, j as o, c as r, C as t
 };

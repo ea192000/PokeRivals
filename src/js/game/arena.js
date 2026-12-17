@@ -1,3 +1,20 @@
+import { Qa as k } from "/js/game/gated-events.js";
+import { Tr as I } from "/js/game/shown-hp.js";
+import { Ia as A, Va as j, za as z } from "/js/game/arena-scene.js";
+import { wr as M, Cr as R } from "/js/game/canvas-scale.js";
+import { Or as F, eo as V, Fo as U, $a as Ae } from "/js/game/switch-picker.js";
+import { Zn as pe, go as ve } from "/js/game/camera-target.js";
+import { Yo as he, Zo as Se } from "/js/game/gamepad-rumble.js";
+import { to as ge, uo as xe, mo as we, Za as ke, ro as je } from "/js/game/move-input.js";
+import { ho as ye } from "/js/game/fog-veil.js";
+import { nr as N, tr as P, Qn as fe } from "/js/game/camera-follow.js";
+import { Xa as H } from "/js/game/battle-hud.js";
+import { Io as _e } from "/js/game/touch-input.js";
+import { co as be } from "/js/game/input-state.js";
+import { Oo as De } from "/js/game/touch-buttons.js";
+import { skinDelBot } from "/js/game/bot-skin.js";
+import { textoDelCartel } from "/js/game/stadium-art.js";
+import { w as G } from "/js/game/shape-anchor.js";
 import {
   marcas as climaMarcas,
   quitar as climaQuitar,
@@ -7,13 +24,38 @@ import {
   D as e
 } from "/js/engine/canvas-pool.js";
 import {
-  I as t,
-  L as n,
-  Z as r,
   c as i,
   mt as esperarMusicaDePelea,
   o as a
 } from "/js/game/trainers.js";
+import {
+  ColaDeIntenciones,
+  Grabacion,
+  LectorDeGrabacion,
+  PASO,
+  RelojDeTicks,
+  azarSembrado,
+  correrTicks,
+  esfuerzoDe,
+  fuenteGrabada,
+  fuenteLocal,
+  intencionNeutra,
+} from "/js/game/battle-loop.js";
+import {
+  CapaDeProcesos,
+  PROTOCOLO,
+  avanzarMundo,
+  punteriaViva
+} from "/js/game/battle-loop.js";
+import {
+  abrirRed,
+  armarRed,
+  cerrarRed,
+  enviarIntenciones,
+  esperarRival,
+  fuenteDeRed,
+  vigilarRed
+} from "/js/game/network-lockstep.js";
 import {
   $a as o,
   Na as s,
@@ -27,12 +69,16 @@ import {
   v as f
 } from "/js/game/catalog.js";
 import {
+  t as textosDeCombate
+} from "/js/game/battle-events.js";
+import {
   n as p,
   t as m
 } from "/js/game/names.js";
 import {
   Bt as h,
   Gt as g,
+  Ht as PRtextos,
   Kt as _,
   V as v,
   Wt as y,
@@ -42,65 +88,29 @@ import {
 } from "/js/game/hud-stages.js";
 import "/js/game/team.js";
 import {
-  Fn as S,
   Gt as C,
-  In as te,
   Ln as w,
   Wt as ne,
   ft as re,
-  mt as ie,
-  pt as ae,
   vt as busPelea
 } from "/js/game/curves.js";
 import {
   E as oe,
   a as se,
-  b as ce,
-  g as le,
   i as ue,
   l as de,
   t as T,
-  v as E,
-  x as D,
-  y as O
+  v as E
 } from "/js/game/battle-scene.js";
 import {
-  C as k,
-  D as A,
-  E as j,
-  F as M,
-  G as N,
-  H as P,
-  I as F,
-  L as I,
-  M as L,
-  N as R,
-  O as z,
-  P as B,
-  S as V,
-  T as H,
-  U as fe,
-  W as pe,
-  _ as me,
-  a as he,
-  b as ge,
-  c as _e,
-  d as ve,
-  f as ye,
-  g as be,
-  h as xe,
-  i as Se,
-  l as U,
   n as Ce,
-  p as we,
   r as Te,
-  t as Ee,
-  u as De,
-  v as Oe,
-  w as ke,
-  x as Ae,
-  y as je
+  t as Ee
 } from "/js/game/tracking.js";
+import {
+  armarCombate as B,
+  ID_LOCAL as L
+} from "/js/game/battle-sides.js";
 import {
   Dt as W,
   Ht as Me,
@@ -110,9 +120,7 @@ import {
   o as Ie,
   st as Le
 } from "/js/game/index.js";
-import {
-  I as G
-} from "/js/game/layers.js";
+
 import "/js/game/ai-profile.js";
 var Re = class {
   camX = 0;
@@ -140,15 +148,22 @@ var Re = class {
   alMundo(e, t) {
     return s((e - this.dioramaBase.x) / this.zoom, (t - this.dioramaBase.y) / this.zoom, this.camX)
   }
+  // One step of the world (battle-loop.js avanzarMundo) with this screen's camera. Returns the rival's actor.
   avanzar(e, t, n) {
     let {
       escena: r
-    } = this.p, i = e.actorVisibleDe(this.rivalId ?? `bot`), a = n.congelada ? 0 : n.dtSeconds;
-    if (w(`camaraYArena`, () => this.antesDeLosActores(t, i, n.dtTicks, a, e)), !n.congelada)
-      for (let e of r.actors) e.update(n.dtTicks);
-    return this.p.tramo?.(`actores`), r.fx.camX = this.camX, r.fx.update(n.dtSeconds), this.p.tramo?.(`fx`), w(`proyeccionYEscenario`, () => this.despuesDeLosEfectos(e, t, n.dtSeconds, a)), this.p.input.endFrame(), w(`hojas`, () => r.roster.subirUnaHoja()), r.roster.flush(), i
+    } = this.p, i = e.actorVisibleDe(this.rivalId ?? `bot`);
+    return avanzarMundo(r, e, n, {
+      yoId: this.yoId,
+      camX: () => this.camX,
+      camara: dtTicks => this.camara(t, i, dtTicks, e),
+      tramo: x => this.p.tramo?.(x),
+      proyectar: () => this.proyectar(),
+      encuadrar: dt => this.encuadrar(e, t, dt)
+    }), this.p.input.endFrame(), w(`hojas`, () => r.roster.subirUnaHoja()), r.roster.flush(), i
   }
-  antesDeLosActores(e, t, n, r, combate) {
+  // Where the camera goes: the local fighter (and the rival, or the two humans of local multiplayer)
+  camara(e, t, n, combate) {
     let {
       escena: i,
       ctx: a
@@ -162,15 +177,11 @@ var Re = class {
       s = cand?.isAlive && !cand.isInvisible && cand.veloDeNiebla !== `oculto` ? cand : void 0,
       // negative margin => no bias towards P1; only the map clamp applies.
       alvo = multi && a1?.isAlive && s ? P(`ambos`, a1, s, half, -1e6) : P(this.p.modoCamara, e, s, half);
-    this.camX = N(this.camX, alvo, n), i.arena.update(this.camX, r)
+    this.camX = N(this.camX, alvo, n)
   }
-  despuesDeLosEfectos(e, t, n, r) {
-    let {
-      escena: i
-    } = this.p;
+  proyectar() {
     this.filtros();
-    for (let e of i.actors) e.applyProjection(this.camX);
-    i.escenario?.update(this.camX, r, i.actors, e.actorDe(this.yoId ?? L), e.reloj), this.encuadrar(e, t, n)
+    for (let e of this.p.escena.actors) e.applyProjection(this.camX)
   }
   sinFiltros() {
     this.filtersKey = ``, this.p.app.stage.filters = []
@@ -398,28 +409,7 @@ function Ve(e, t, n, r) {
     esperando: i
   }
 }
-var He = (e, t) => t && !e.congelada,
-  Ue = [ae, ie, le],
-  We = e => Ue.some(t => e instanceof t),
-  Ge = class {
-    pausadas = !1;
-    vivas = new Set;
-    capa;
-    constructor(e) {
-      this.capa = e
-    }
-    get deAtaque() {
-      return this.vivas.size
-    }
-    add(e) {
-      We(e) || this.vivas.add(e), this.capa.add({
-        update: t => !this.pausadas && e.update(t),
-        destroy: () => {
-          this.vivas.delete(e), e.destroy()
-        }
-      })
-    }
-  };
+var He = (e, t) => t && !e.congelada;
 
 function Y(e) {
   return typeof e == `string` ? {
@@ -442,10 +432,15 @@ var Ke = class {
       } = this.fuentes, i = _(e), a = {
         calentar: null
       };
-      // Copy: the ke map is shared; the public one cannot mutate it
-      o.publico === !1 && (i = {
+      // Copy: the ke map is shared; the public one cannot mutate it. publico: how full the stands are (0..1);
+      // semilla: the battle's, so its crowd is always the same one; cartel: the text of the big screen; hora: the
+      // battle's hour of the day (sky and lamps)
+      (o.publico !== void 0 || o.semilla !== void 0 || o.cartel || o.hora !== void 0) && (i = {
         ...i,
-        publico: !1
+        publico: o.publico,
+        semilla: o.semilla,
+        cartel: o.cartel,
+        hora: o.hora
       });
       await z(n, i, async e => {
         let n = await j(t.renderer, e);
@@ -616,70 +611,30 @@ var Ye = class {
   }
 };
 
-// fixed (network and local multiplayer): the switch strip always sits flush with its side's edge, right
-// below the HP bars (the strip itself measures the height of 1 or 2 bars), the same for everyone.
-function Xe(e, t, n, r, i, jugId = L, fijo = !1) {
+// Switch strip of a human player: their gesture (TAB, the wheel, the touch strip) and the picker that shows the team.
+// P2 has their own gesture and picker, always on the right and mirrored. fijo (network and local multiplayer): the strip
+// always sits flush with its side's edge, right below the HP bars (the strip itself measures the height of 1 or 2 bars),
+// the same for everyone.
+function tiraDeCambio(e, t, n, r, i, {
+  jugId = L,
+  gesto = null,
+  p2 = !1,
+  fijo = !1
+} = {}) {
   let {
-    gesto: a,
-    picker: o,
     hud: s
-  } = e, c = r.cursor, l = {
+  } = e, g = p2 ? gesto : e.gesto, o = p2 ? e.pickerP2 : e.picker, c = r.cursor, l = {
     ahora: t.reloj,
     ...r.tira,
     rueda: 0,
     tiraForzada: t.debeElegir(jugId)
-  }, u = a.abierta(l), d = a.paso({
+  }, u = g.abierta(l), d = g.paso({
     ...l,
     rueda: u ? r.rueda : 0
   }, n);
-  Ae(a, n);
+  Ae(g, n);
   let f = [],
-    p = (e, r) => {
-      if (e === null || !t.puedePedir(jugId, e)) return s.avisar(F(t, n, e));
-      f.push({
-        a: `cambiar`,
-        slot: e,
-        ...r ? {
-          caida: r
-        } : {}
-      })
-    };
-  d.tipo === `lanzar` && p(d.slot, c), d.tipo === `rapido` && p(d.slot, null), r.cambio && p(r.cambio.slot, r.cambio.caida ?? null);
-  let m = t.entrenadorDe(jugId);
-  return u && m ? o.draw({
-    jugador: n,
-    actores: t.actoresDe(jugId),
-    entrenador: m.pos,
-    marcado: a.marcado,
-    espera: t.esperaDeCambio(jugId),
-    eligeEn: l.tiraForzada ? t.esperaTrasKo(jugId) : null,
-    caida: c,
-    camX: e.camX(),
-    fijo: fijo === !0
-  }, i) : o.hide(), {
-    abierta: u,
-    acciones: f,
-    apuntaCaida: l.tabApretado
-  }
-}
-
-// P2 switch: own gesture + pickerP2 (mirrored if on the rival side).
-function XeP2(e, t, n, r, i, jugId, gesto, fijo = !1) {
-  let {
-    hud: s,
-    pickerP2: o
-  } = e, c = r.cursor, l = {
-    ahora: t.reloj,
-    ...r.tira,
-    rueda: 0,
-    tiraForzada: t.debeElegir(jugId)
-  }, u = gesto.abierta(l), d = gesto.paso({
-    ...l,
-    rueda: u ? r.rueda : 0
-  }, n);
-  Ae(gesto, n);
-  let f = [],
-    p = (slot, caida) => {
+    pedir = (slot, caida) => {
       if (slot === null || !t.puedePedir(jugId, slot)) return s.avisar(F(t, n, slot));
       f.push({
         a: `cambiar`,
@@ -689,38 +644,51 @@ function XeP2(e, t, n, r, i, jugId, gesto, fijo = !1) {
         } : {}
       })
     };
-  d.tipo === `lanzar` && p(d.slot, c), d.tipo === `rapido` && p(d.slot, null), r.cambio && p(r.cambio.slot, r.cambio.caida ?? null);
-  let m = t.entrenadorDe(jugId),
-    // Same height as P1: in 2v2/1v2 P2's slot (ally or rival) is shifted in Z
-    // and the banner used to rise above the bars. Anchor Y to the local trainer.
-    m1 = t.entrenadorDe(L);
-  return o && (u && m ? o.draw({
-    jugador: n,
-    actores: t.actoresDe(jugId),
-    entrenador: m.pos,
-    ancla: (m1 || m).pos,
-    marcado: gesto.marcado ?? gesto.elegido(n),
-    espera: t.esperaDeCambio(jugId),
-    eligeEn: l.tiraForzada ? t.esperaTrasKo(jugId) : null,
-    caida: c || m.pos,
-    camX: e.camX(),
-    // P2: always on the right (same margin as P1 on the left), mirrored.
-    espejo: !0,
-    ladoDerecho: !0,
-    fijo: fijo === !0
-  }, i) : o.hide()), {
+  d.tipo === `lanzar` && pedir(d.slot, c), d.tipo === `rapido` && pedir(d.slot, null), r.cambio && pedir(r.cambio.slot, r.cambio.caida ?? null);
+  let m = t.entrenadorDe(jugId);
+  if (o)
+    if (u && m) {
+      let datos = {
+        jugador: n,
+        actores: t.actoresDe(jugId),
+        entrenador: m.pos,
+        marcado: p2 ? g.marcado ?? g.elegido(n) : g.marcado,
+        espera: t.esperaDeCambio(jugId),
+        eligeEn: l.tiraForzada ? t.esperaTrasKo(jugId) : null,
+        caida: p2 ? c || m.pos : c,
+        camX: e.camX(),
+        fijo: fijo === !0
+      };
+      // P2: same height as P1 (in 2v2/1v2 their slot is shifted in Z and the banner used to rise above the bars, so it
+      // is anchored to the local trainer), always on the right (same margin as P1 on the left), mirrored
+      p2 && Object.assign(datos, {
+        ancla: (t.entrenadorDe(L) || m).pos,
+        espejo: !0,
+        ladoDerecho: !0
+      }), o.draw(datos, i)
+    } else o.hide();
+  return {
     abierta: u,
     acciones: f,
     apuntaCaida: l.tabApretado
   }
 }
 
-function Ze(e, t, n, i, a, o, s) {
-  // s.sinPicker: P2 — switches with their own gesture, no P1 strip/picker.
-  // s.omitirAim: the aim is drawn later (merge P1+P2; a single aimIndicator).
-  let c = s && s.sinPicker ? XeP2(e, t, n, a, o, s.jugId, s.gesto, s.fijo === !0) : Xe(e, t, n, a, o, s && s.jugId ? s.jugId : L, !!(s && s.fijo));
+// What a human player wants to do in this frame, from their device's reading (raw): switches, dodge, jump, the move
+// and the aim. opc.sinPicker: P2's strip (their own gesture, opc.gesto). opc.omitirAim: the aim is drawn later (a single
+// aimIndicator for every human).
+function intencionDe(e, t, n, i, a, o, s) {
+  let c = tiraDeCambio(e, t, n, a, o, {
+    jugId: s?.jugId || L,
+    gesto: s?.gesto,
+    p2: !!s?.sinPicker,
+    fijo: !!s?.fijo
+  });
   ge(a, i, c.abierta);
-  let l = [...c.acciones];
+  let l = [...c.acciones],
+    lanza = a.lanzar ? i.moves[a.lanzar.slot ?? i.selected] : null;
+  // No PP left: warn only this PC's human (the simulation just ignores the launch)
+  f() && lanza && i.isAlive && !i.isLocked && i.ppOf(lanza.id) <= 0 && e.hud.avisar(textosDeCombate().sinPp(p(lanza.id)));
   return a.esquivar && l.push({
     a: `esquivar`
   }), a.saltar && l.push({
@@ -735,62 +703,9 @@ function Ze(e, t, n, i, a, o, s) {
   }), !(s && s.omitirAim) && je(e, i, a.apuntando, o), {
     mover: a.mover,
     apuntar: a.lanzar?.punto ?? a.cursor,
-    acciones: l.slice(0, r.accionesPorIntencion),
+    acciones: l.slice(0, PROTOCOLO.accionesPorIntencion),
     apuntaCaida: c.apuntaCaida
   }
-}
-var Qe = (e, t) => ({
-  mover: e.mover,
-  apuntar: t,
-  acciones: [],
-  ...e.apuntaCaida ? {
-    apuntaCaida: !0
-  } : {}
-});
-
-function $e(e) {
-  return {
-    mover: {
-      x: 0,
-      z: 0
-    },
-    apuntar: e,
-    acciones: [],
-    apuntaEnVivo: !1,
-    apuntaCaida: !1
-  }
-}
-
-function et(e) {
-  let t = Math.hypot(e.x, e.z);
-  return t > 1 ? {
-    x: e.x / t,
-    z: e.z / t
-  } : {
-    x: e.x,
-    z: e.z
-  }
-}
-
-function tt(e, t, n, r) {
-  e.mover = et(t.mover), e.apuntar = t.apuntar, e.apuntaCaida = t.apuntaCaida === !0;
-  let i = !0;
-  for (let a of t.acciones) a.a === `cambiar` && a.slot >= n || a.a === `lanzar` && a.slot >= r ? i = !1 : e.acciones.push(a);
-  return i
-}
-
-function nt(e, t) {
-  let n = e.acciones;
-  e.acciones = [];
-  for (let e of n) e.a === `cambiar` && t.partida.pedirCambio(t.id, e.slot, e.caida ?? t.partida.salidaDe(t.id));
-  e.apuntaCaida && t.partida.apuntarCaida(t.id, e.apuntar);
-  let r = t.activo();
-  return !r || !t.ctx.actors.includes(r) ? null : (Q(r, e.mover, t.dt), rt(e, t, r, n))
-}
-
-function Q(e, t, n) {
-  let r = t.x !== 0 || t.z !== 0;
-  r && e.canMove ? (e.move(t.x, t.z, n), e.isLocked || e.play(e.walkAnim, !0)) : !r && e.isWalking && !e.isLocked && !e.caminoEsteCuadro && e.play(`Idle`, !0)
 }
 
 // Dodge for the HUD. With Choice Scarf there is an extra charge: while it lasts, the dodge is not shown while waiting
@@ -814,189 +729,8 @@ function prEsquiva(n) {
   }
 }
 
-// 2 vs 2: ally's pokeballs (legacy; the player/spectator HUD takes them from q())
-function prBancoAliado(c) {
-  let j = c?.jugador?.(`aliado2`);
-  return j ? j.equipo.map((e, n) => ({
-    ko: e.ko,
-    activo: n === j.activo
-  })) : []
-}
 
-function rt(e, t, n, r) {
-  let i = t.comoActor(n),
-    // No Guard / Gravity banners only for what its shape allows (weather.js sinSalto / sinEsquiva): a Diglett that
-    // presses jump, or a Metapod that presses either, gets no banner
-    C = window.__PR_CLIMA,
-    intenta = r.some(e => e.a === `esquivar` && !C?.sinEsquiva?.(i) || e.a === `saltar` && !C?.sinSalto?.(i));
-  intenta && window.__PR_PASIVAS_COMBATE?.avisoIndefenso?.(t.ctx, n);
-  intenta && window.__PR_CLIMA?.avisoGravedad?.(t.ctx, n);
-  for (let n of r) n.a === `esquivar` ? ce(t.ctx, i, {
-    x: e.mover.x,
-    z: e.mover.z
-  }) : n.a === `saltar` && D(t.ctx, i);
-  let a = null;
-  for (let o of r)
-    if (o.a === `salida`) n.isLocked && n.pedirSalida();
-    else if (o.a === `lanzar`) {
-    let r = n.moves[o.slot];
-    n.isLocked ? n.pedirSalida() : r && O(t.ctx, i, r, e.apuntar) && (e.apuntaEnVivo = r.apuntaEnVivo === !0 || l.apuntaDuranteCarga, a = r)
-  }
-  return f() && r.some(e => e.a === `descansar`) && n.rest(), a
-}
-// EV (Effort Training) counters of a fighter: physical / special moves used, physical / special hits received,
-// jumps, dodges and HP lost (share of the max HP)
-function esfuerzoDe(a) {
-  return a.__esfuerzo ??= { f: 0, e: 0, df: 0, de: 0, sal: 0, esq: 0, perdido: 0, hpPrev: null, maxPrev: 0 }
-}
-var $ = 1 / 60,
-  it = class {
-    ticks = 0;
-    eficaces = 0;
-    tope;
-    mano = $e(G(0));
-    grabador = new t;
-    acumulado = 0;
-    leyo = !1;
-    pendiente = null;
-    pendienteExtras = null;
-    ultima = {
-      mover: {
-        x: 0,
-        z: 0
-      },
-      apuntar: G(0),
-      acciones: []
-    };
-    constructor(e) {
-      this.tope = e, te()
-    }
-    pasos(e) {
-      this.acumulado += Math.min(Math.max(0, e), 6);
-      let t = Math.floor(this.acumulado + 1e-6);
-      return this.acumulado = Math.max(0, this.acumulado - t), Math.min(t, this.tope - this.ticks)
-    }
-    pausar() {
-      this.acumulado = 0
-    }
-    anotar(e) {
-      let t = this.pendiente?.acciones ?? [];
-      this.pendiente = {
-        ...e,
-        acciones: [...t, ...e.acciones].slice(0, r.accionesPorIntencion)
-      }
-    }
-    // Intentions from other local humans (P2, etc.): { id, intencion }[]
-    anotarExtras(e) {
-      this.pendienteExtras = Array.isArray(e) ? e : []
-    }
-    siguiente(e) {
-      let t = this.pendiente;
-      return this.pendiente = null, this.ultima = t ?? Qe(this.ultima, e), this.ultima
-    }
-    aimOf(e) {
-      if (e && this.mano.apuntaEnVivo) return this.leyo = !0, this.mano.apuntar
-    }
-    paso(e, t, r, i) {
-      let a = n(r),
-        o = this.pendienteExtras || [];
-      this.pendienteExtras = null, this.grabador.tick(this.ticks, a), this.leyo = !1;
-      try {
-        let n = () => e.actorVisibleDe(`local`) ?? e.actoresDe(`local`)[0];
-        tt(this.mano, a, e.actoresDe(L).length, n()?.moves.length ?? 0), e.update($, !0), nt(this.mano, {
-          ctx: t,
-          partida: e,
-          id: L,
-          activo: n,
-          comoActor: e => e,
-          dt: $
-        });
-        for (let r of o) {
-          let i = r && r.id,
-            a = r && r.intencion;
-          if (!i || !a || i === L || !e.jugador(i)) continue;
-          let o = $e(G(0));
-          tt(o, a, e.actoresDe(i).length, (e.actorVisibleDe(i) ?? e.actoresDe(i)[0])?.moves.length ?? 0), nt(o, {
-            ctx: t,
-            partida: e,
-            id: i,
-            activo: () => e.actorVisibleDe(i) ?? e.actoresDe(i)[0],
-            comoActor: e => e,
-            dt: $
-          })
-        }
-        i()
-      } finally {
-        this.grabador.cerrar(this.leyo), this.ticks++, this.muestrearPs(e)
-      }
-    }
-    // EV (Effort Training): HP your Pokémon really lost, as a share of their max HP, summed over the whole fight
-    // (also what is lost after healing; healing itself adds nothing). If the max HP changes (Dynamax), the previous
-    // sample is rescaled so growing or shrinking back does not count as damage.
-    muestrearPs(e) {
-      for (let a of e.actoresDe(L) ?? []) {
-        if (!a) continue;
-        let s = esfuerzoDe(a), max = a.maxHp || 1;
-        s.hpPrev !== null && s.maxPrev > 0 && max !== s.maxPrev && (s.hpPrev = s.hpPrev * max / s.maxPrev);
-        s.hpPrev !== null && a.hp < s.hpPrev && (s.perdido += (s.hpPrev - a.hp) / max), s.hpPrev = a.hp, s.maxPrev = max
-      }
-    }
-    // forzado: the side that wins because the other abandoned (NETWORK BATTLE). yoId: which side I count for (network: mine).
-    fin(e, forzado, yoId = L, aliadoParam) {
-      let t = forzado !== void 0 ? {
-        ganador: forzado
-      } : e.resultado();
-      if (!t && this.ticks < this.tope) return null;
-      let aliadoId = aliadoParam ?? (yoId === L ? `aliado2` : `bot2`),
-        miLado = e.jugador(yoId)?.ladoId ?? 0,
-        n = {
-          // 2 vs 2: also the ally's, next to yours (like the rival's)
-          propios: [...(e.jugador(yoId)?.equipo.map(e => e.ko) ?? []), ...(e.jugador(aliadoId)?.equipo.map(e => e.ko) ?? [])],
-          rivales: e.vistaDelRival(miLado).flatMap(e => e.slots).map(e => e.visto && e.estado === `ko`)
-        },
-        r = {
-          ticks: this.ticks,
-          registro: this.grabador.registro,
-          ko: n,
-          vista: S(),
-          eficaces: this.eficaces,
-          bayas: e.actoresDe(yoId).map(e => !!e?.objetos?.bayaGastada),
-          // EV (Effort Training): what each of your Pokémon did, by collection slot; the server decides (route only)
-          esfuerzo: e.actoresDe(yoId).filter(a => a && a.slotColeccion != null).map(a => {
-            let s = esfuerzoDe(a);
-            return { slot: a.slotColeccion, f: s.f, e: s.e, df: s.df, de: s.de, vel: s.sal + s.esq, ps: Math.round(s.perdido * 100), ko: !!a.fainted }
-          }),
-          iluminacion: !!e.__iluminacion,
-          // Missions: your Pokémon that dynamaxed / terastallized in this battle
-          usos: (() => {
-            let cuenta = (id, campo) => e.jugador(id) ? e.actoresDe(id).filter(a => !!a?.[campo]).length : 0;
-            return {
-              dinamax: cuenta(yoId, `__dinamaxUsada`) + cuenta(aliadoId, `__dinamaxUsada`),
-              tera: cuenta(yoId, `__teraUsada`) + cuenta(aliadoId, `__teraUsada`),
-              z: cuenta(yoId, `__zUsada`) + cuenta(aliadoId, `__zUsada`)
-            };
-          })(),
-          // Order = the request's starters: first those in `local`, then yours in `aliado2` (2v2).
-          vida: (() => {
-            let pct = (jug, key) => {
-              if (!jug) return [];
-              let n = e.actorVisibleDe?.(key);
-              return jug.equipo.map((m, r) => m.ko ? 0 : Math.max(0, Math.min(1, (r === jug.activo && n?.isAlive ? n.hp : m.hp) / m.maxHp)))
-            };
-            return [...pct(e.jugador(yoId), yoId), ...pct(e.jugador(aliadoId), aliadoId)]
-          })()
-        };
-      return t ? {
-        ...r,
-        ganador: `ganador` in t ? t.ganador === miLado ? 0 : 1 : null,
-        motivo: forzado !== void 0 ? `abandono` : `ko`
-      } : {
-        ...r,
-        ganador: null,
-        motivo: `tiempo`
-      }
-    }
-  },
+var at = 2,
   at = 2,
   ot = 3e3,
   st = `Faint`,
@@ -1029,7 +763,6 @@ var $ = 1 / 60,
     // Generic start-up map: { local|bot|aliado2|…: "teclado"|"mando" }
     controles = null;
     conEnsayo = !0;
-    liveAim = !1;
     historia = null;
     // NETWORK BATTLE: state of the battle between two PCs (null = regular battle)
     red = null;
@@ -1045,7 +778,7 @@ var $ = 1 / 60,
         app: t,
         escena: n
       } = e;
-      this.app = t, this.hud = e.hud, this.escena = n, this.manifest = e.manifest, this.primera = e.primera, this.forzada = e.forzada, this.reglas = new Ge(n.fx), this.ctx = {
+      this.app = t, this.hud = e.hud, this.escena = n, this.manifest = e.manifest, this.primera = e.primera, this.forzada = e.forzada, this.reglas = new CapaDeProcesos(n.fx), this.ctx = {
         fx: n.fx,
         procesos: this.reglas,
         actors: n.actors,
@@ -1111,14 +844,17 @@ var $ = 1 / 60,
       }
       this.controles = r.controles && typeof r.controles == `object` ? r.controles : null;
       // NETWORK BATTLE: the room (pantalla-online.js) leaves the connection ready in __PR_RED_PARTIDA
-      this.red = r.red && window.__PR_RED_PARTIDA?.red ? this.redArmar(r.red) : null;
+      // (a replay of one has no connection: it is played like any other replay)
+      this.red = r.red && window.__PR_RED_PARTIDA?.red && !window.__PR_RED_PARTIDA.repeticion ? armarRed(r.red, !1) : null;
       this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
+      // Every fight starts without zoom and with the camera in the middle (not where the last one was left)
+      this.mundo.zoomIndex = u.initialIndex, this.mundo.zoom = 1, this.mundo.camX = 0;
       // Draws made while setting up the fight come from its seed (network: the same on both PCs; any fight: a replay)
       window.__PR_AZAR_RED = r.historia ? r.historia?.lados?.semilla ?? null : null;
-      // Replay of a fight against the CPU (replay-files.js): known before the Pokémon enter (combat-log.js does not
-      // keep it as your last battle)
-      window.__PR_REPRO_ACTIVA = !!r.historia && !this.red && window.__PR_REPRO?.tipo === `local` && window.__PR_REPRO.semilla === r.historia?.lados?.semilla;
+      // Replay (against the CPU or a network one; replay-files.js, online-screen.js): known before the Pokémon enter
+      // (combat-log.js does not keep it as your last battle)
+      window.__PR_REPRO_ACTIVA = !!r.historia && !this.red && (window.__PR_REPRO?.tipo === `local` || window.__PR_REPRO?.tipo === `red`) && window.__PR_REPRO.semilla === r.historia?.lados?.semilla;
       {
         // A replay is watched like a spectator: no moves, no reserve Pokémon, no switch panel
         let esp = !!this.red?.espectador || window.__PR_REPRO_ACTIVA;
@@ -1137,18 +873,59 @@ var $ = 1 / 60,
         }
         // 2v2: the ally's and the second rival's moves are rehearsed too (otherwise their first use stutters)
         let prMas = l => (l ?? []).flatMap(x => x?.equipo ?? []);
-        this.ctx.clima = null, this.ctx.terreno = null, this.ctx.sala = null, this.combate = s, this.historia = r.historia ? new it(r.historia.ticks) : null, this.redIniciar(r), this.contarEficaces(s), await this.ensayarYPrecargar([...e, ...prMas(r.historia?.lados?.aliados)], [...t, ...prMas(r.historia?.lados?.extra)], s, r.progreso);
+        this.ctx.clima = null, this.ctx.terreno = null, this.ctx.sala = null, this.combate = s, // Every fight runs on the tick clock; one that does not come from the server (the tutorial) has no time limit
+        this.historia = new RelojDeTicks(r.historia ? r.historia.ticks : 1 / 0), this.redIniciar(r), this.contarEficaces(s), await this.ensayarYPrecargar([...e, ...prMas(r.historia?.lados?.aliados)], [...t, ...prMas(r.historia?.lados?.extra)], s, r.progreso);
         if (o === this.tanda && this.combate === s) {
           // With music enabled, wait until the theme can play.
           await esperarMusicaDePelea(), await this.redEsperarRival(o, s, r);
           if (o === this.tanda && this.combate === s) {
             this.asentar(s, r), await se(at);
             if (o === this.tanda && this.combate === s) {
-              this.alTerminar = n, this.activa = !0, this.telemetria.empezar(s, r.nivel, r.historia ? `historia` : `bot`), this.input.endFrame(), this.app.ticker.start(), this.red && this.redLatido(!0)
+              this.alTerminar = n, this.activa = !0, this.telemetria.empezar(s, r.nivel, r.historia ? `historia` : `bot`), this.input.endFrame(), this.app.ticker.start(), this.red && this.redLatido(!0), this.pantallaDelEstadio(s, r.nombres)
             }
           }
         }
       }
+    }
+    // The big screen of the stadium (stadium-art.js LucesVivas): the start with how many Pokémon each side has, and
+    // each KO with the name, how many its side has left and the score. My side first (a network battle's guest
+    // sees its own; a spectator, the host's)
+    // nombres (local-fight.js): { propio, rival } of each side ({ texto, n }) and, in a network battle, lados (by side
+    // id), for the winner of the last KO. How many won (WINS! / WIN!) is counted from the side's trainers in the fight,
+    // the same in every mode (allies, CPU partners, network)
+    pantallaDelEstadio(s, nombres) {
+      let pantalla = this.escena.arena?.lucesVivas?.prVivas;
+      if (!pantalla) return;
+      let mio = s.lados.get(this.red?.yo ?? L) ?? 0,
+        vivos = id => (s.reglas.partida.lados.find(l => l.id === id)?.jugadores ?? []).reduce((a, j) => a + j.equipo.filter(p => !p.ko).length, 0),
+        otro = s.reglas.partida.lados.find(l => l.id !== mio)?.id;
+      pantalla.empezar(vivos(mio), vivos(otro));
+      let nombreDe = lado => {
+          let red = nombres?.lados?.[lado],
+            uno = red ? { texto: red } : nombres ? lado === mio ? nombres.propio : nombres.rival : null,
+            n = s.reglas.partida.lados.find(l => l.id === lado)?.jugadores?.length;
+          return uno ? { texto: uno.texto, n: n || uno.n || 1 } : null
+        };
+      s.alKoPantalla = id => {
+        let a = s.actorDe(id);
+        if (!a) return;
+        let lado = s.lados.get(id),
+          nombre = a.data?.dex >= 7e3 ? m(a.data.clave) : m(a.key),
+          contrario = lado === mio ? otro : mio;
+        // The side that fainted has nobody left: the battle is over (the other side wins, if it has anyone left)
+        if (vivos(lado) === 0) return pantalla.fin(nombre, vivos(contrario) > 0 ? nombreDe(contrario) : null);
+        pantalla.ko(nombre, vivos(lado), vivos(mio), vivos(otro))
+      };
+      // A super effective hit with damage: who landed it, on the screen. Released with the other listeners of the fight
+      let c = busPelea(this.ctx).escuchar(n => {
+          if (n.tipo !== `impacto` || !(n.efectividad > 1) || !(n.dano > 0) || !n.quien) return;
+          for (let id of s.lados.keys()) {
+            let a = s.actoresDe(id).find(a => a === n.quien || re(a) === n.quien);
+            if (a) return pantalla.superEficaz(a.data?.dex >= 7e3 ? m(a.data.clave) : m(a.key))
+          }
+        }),
+        antes = this.soltarEficaces;
+      this.soltarEficaces = () => { antes?.(), c() }
     }
     contarEficaces(e) {
       this.soltarEficaces?.(), this.soltarEficaces = null;
@@ -1180,13 +957,17 @@ var $ = 1 / 60,
       let r = n.mapa ?? this.primera ?? this.forzada ?? b(C(this.ctx));
       this.primera = null, n.alSortearArena?.(h(r)), this.hud.ponerArena(h(r));
       // NETWORK BATTLE: both sides are human (the other one arrives over the network)
-      let humanos = n.red ? this.red?.humanos ?? [L, `bot`] : window.__PR_MULTIJUGADOR?.humanosDe?.(n.controles ?? this.controles) ?? null;
+      // (a replay of one has no connection: its start-up says who they were)
+      let humanos = n.red ? this.red?.humanos ?? (Array.isArray(n.red.humanos) && n.red.humanos.length ? n.red.humanos : [L, `bot`]) : window.__PR_MULTIJUGADOR?.humanosDe?.(n.controles ?? this.controles) ?? null;
       let i = this.armandoPartida.then(async () => (await this.ensayos.preparar(r, {
-        publico: n.publico
+        publico: n.publico,
+        semilla: n.historia?.lados?.semilla,
+        cartel: textoDelCartel(n.cartel, n.red),
+        hora: n.hora
       }), B(this.escena.roster, this.ctx, this.escena.actors, null, e, t, n.nivel ?? n.entrenamiento?.perfilVer, {
         localEsBot: this.localEsBot,
         retenerBot: n.guia !== void 0,
-        skinBot: n.skin,
+        skinBot: n.skin ?? (n.historia?.lados ? void 0 : skinDelBot(this.ctx)),
         humanos,
         ...n.historia ? {
           historia: n.historia.lados
@@ -1273,58 +1054,108 @@ var $ = 1 / 60,
       if (this.cambioDesde = null, !hayApuntar) this.lentoDesde = null, this.lento = 1;
       else this.lentoDesde ??= s, this.lento = Math.min(1, .25 + .75 * (s - this.lentoDesde) / 3e3)
     }
-    marcarLento(e, t, n, jugId = L) {
-      return this.aplicarLento([this.motivoLento(e, t, n, jugId)]), e
-    }
+    // THE battle frame, the same for every fight: against the CPU, local multiplayer, NETWORK BATTLE, spectator, replays
+    // and the tutorial. Two questions decide the differences: where each tick's intentions come from (this PC's humans,
+    // a recording or the network: this.fuente, battle-loop.js) and who is watching (a player or a spectator: the HUD).
+    // Once the fight is over (historia is null) the world keeps moving on its own until the arena closes.
     cuadro(e) {
-      if (this.historia) return this.red ? this.cuadroRed(e, this.historia) : this.cuadroDeHistoria(e, this.historia);
-      // SPEED (SETTINGS › RULES): slows the whole battle evenly
-      let t = Math.min(e, 6) * this.lento * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1),
-        n = t / 60,
-        r = this.combate;
-      if (!r) {
-        this.input.endFrame();
-        return
-      }
-      let i = this.pausarPorGiro(this.guia.pausaDelCuadro(r, n));
-      i || (climaTick(this.ctx, this.escena.actors, n), r.update(n, !0));
-      (() => {
-        let m = climaMarcas(this.ctx), fx = this.escena.fx, mapa = this.ctx.mapa;
-        fx.climaId = m.clima.id, fx.terrenoId = m.terreno.id, fx.salaId = m.sala.id;
-        fx.climaAncho = this.app.screen.width, fx.climaAlto = this.app.screen.height;
-        // Real floor (the dojo is narrower than the stadium): terrains/rooms do not use the base size
-        fx.arenaHalfWidth = mapa?.halfWidth ?? 380, fx.arenaDepth = mapa?.depth ?? 480;
-        this.hud.ponerCampo?.(m);
-      })();
-      let a = r.jugador(L),
-        o = r.actorVisibleDe(`local`) ?? r.actoresDe(`local`)[0];
-      if (!o || !a) throw Error(window.PR_CONSOLA.texto(`jugadorSinPokemon`));
-      Ne(this.escena.actors);
-      // After a replay ends the keys still do nothing (no switch strip, no aim)
-      let s = window.__PR_REPRO_ACTIVA ? this.leerMando(a, o) : this.marcarLento(this.leerMando(a, o), a, o),
-        c = window.__PR_REPRO_ACTIVA ? null : this.entrada(r, a, o, i, s, n);
-      c && (this.liveAim = me(c)), this.guia.paso(r, a, o, {
-        lanzo: c !== null,
-        rueda: s.rueda !== 0,
-        congelada: i,
-        dt: n,
-        mando: s
-      }), this.avisarFin(i ? null : r.resultado(), a);
-      let l = this.mundo.avanzar(r, o, {
-          dtTicks: t,
-          dtSeconds: n,
-          congelada: i
-        }),
-        // NETWORK BATTLE already over (historia is null): the HUD keeps showing this PC's player, as in cuadroRed.
-        // With «local» the one who joined saw the host's team as their own
+      let combate = this.combate;
+      if (!combate) return void this.input.endFrame();
+      let reloj = this.historia,
         red = this.red,
-        yoHud = red?.yo ?? `local`,
-        u = r.jugador(yoHud) ?? a,
-        oHud = red ? r.actorVisibleDe(yoHud) ?? r.actoresDe(yoHud)[0] ?? o : o,
-        fichaHud = red ? q(r, u, oHud, l, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V) : q(r, u, o, l, this.manifest, this.escena.gesto, this.controles, this.gestoP2);
-      red?.espejoHud && (fichaHud.espejo = !0);
-      let d = this.fichaEnNiebla.ajustar(fichaHud, l !== void 0 && l.veloDeNiebla !== `nitido`, prKeyHud(l));
-      this.prHud(d, n), red?.espectador || window.__PR_REPRO_ACTIVA || this.pintarTactil(d, u, r)
+        yo = red?.yo ?? L,
+        vivo = id => combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0],
+        jug = combate.jugador(yo),
+        act = vivo(yo);
+      if (!jug || !act) return void this.input.endFrame();
+      let paso = Math.min(e, 6),
+        dt = paso / 60,
+        // SPEED (SETTINGS › RULES): slows the whole battle evenly
+        velocidad = window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1;
+      // NETWORK BATTLE: the other one left, I win
+      if (reloj && red?.cortada && !red.terminada) return void this.redAbandonada(combate, jug, reloj);
+      // NETWORK BATTLE: heartbeat and drops (a notice while the other one is missing)
+      red && this.redAviso(reloj ? vigilarRed(red) : null);
+      // Paused (menu, phone held upright, the tutorial's guide). A live network battle never pauses: it would stall the
+      // other player
+      let dtLento = paso * this.lento * velocidad / 60,
+        parado = reloj && red ? !1 : this.pausarPorGiro(this.guia.pausaDelCuadro(combate, dtLento)),
+        crudoP1 = null;
+      if (reloj && !parado) {
+        // What this PC's humans want to do (nobody, for a spectator or a replay)
+        let leido = this.leerHumanos(combate, dt);
+        crudoP1 = leido.crudoP1;
+        // VIEW BATTLE: the CPU plays your side
+        this.localEsBot && (leido.ints = leido.ints.filter(x => x.id !== L), this.cola.anotar(L, intencionNeutra(this.cursorDelMando())));
+        window.__PR_REPRO_ACTIVA && this.cola.anotar(L, intencionNeutra(G(0)));
+        for (let x of leido.ints) this.cola.anotar(x.id, x.intencion);
+        red && !red.espectador && !red.terminada && this.redEnviar(red)
+      } else if (reloj && this.guia.guia) {
+        // Tutorial with the guide holding the fight: only what the guide allows (turn the wheel, switch)
+        crudoP1 = this.leerEntrada(null, jug, act), this.aplicarLento([this.motivoLento(crudoP1, jug, act)]), this.entradaCongelada(combate, jug, act, crudoP1, dt)
+      }
+      let u, lanzo = !1;
+      if (reloj) {
+        let listo = !red || red.rivalListo && !red.terminada,
+          cuantos = parado || !listo ? (reloj.pausar(), 0) : Math.min(reloj.pasos(e * this.lento * velocidad) + this.ponerseAlDia(red), reloj.tope - reloj.ticks),
+          hecho = correrTicks({
+            reloj,
+            combate,
+            ctx: this.ctx,
+            cuantos,
+            fuente: this.fuente,
+            grabacion: this.grabacion,
+            avanzar: () => {
+              u = this.mundo.avanzar(combate, vivo(yo) ?? act, {
+                dtTicks: 1,
+                dtSeconds: PASO,
+                congelada: !1
+              })
+            },
+            terminado: () => this.avisarFinDeHistoria(combate, reloj) ? (red && (red.terminada = !0), !0) : !1
+          });
+        lanzo = hecho.lanzo, hecho.hechos === 0 && (u = this.mundoQuieto(combate, act, paso, dt))
+      } else {
+        let t = paso * this.lento * velocidad;
+        parado || (climaTick(this.ctx, this.escena.actors, t / 60), combate.update(t / 60, !0)), u = this.mundo.avanzar(combate, act, {
+          dtTicks: t,
+          dtSeconds: t / 60,
+          congelada: parado
+        })
+      }
+      // Fights that cannot be replayed (the tutorial) and the world after the end load a move's module the first time it
+      // shows up (a copied move, for instance); the others have them all loaded beforehand
+      (!reloj || this.prSemilla == null) && Ne(this.escena.actors);
+      this.guia.guia && crudoP1 && this.guia.paso(combate, jug, act, {
+        lanzo: lanzo,
+        rueda: crudoP1.rueda !== 0,
+        congelada: parado,
+        dt: dtLento,
+        mando: crudoP1
+      });
+      this.marcasDeClima(), this.pintarHud(combate, jug, act, u, dt)
+    }
+    // Weather / terrain / room: the HUD's labels and the size the overlays are drawn with (only reads: the simulation
+    // keeps its own copy of the ids up to date, weather.js espejo)
+    marcasDeClima() {
+      let m = climaMarcas(this.ctx),
+        fx = this.escena.fx,
+        mapa = this.ctx.mapa;
+      fx.climaId = m.clima.id, fx.terrenoId = m.terreno.id, fx.salaId = m.sala.id;
+      fx.climaAncho = this.app.screen.width, fx.climaAlto = this.app.screen.height;
+      // Real floor (the dojo is narrower than the stadium): terrains/rooms do not use the base size
+      fx.arenaHalfWidth = mapa?.halfWidth ?? 380, fx.arenaDepth = mapa?.depth ?? 480;
+      this.hud.ponerCampo?.(m)
+    }
+    // HUD: this PC's player as their own side (NETWORK BATTLE: mine, also after the end; with «local» the one who joined
+    // saw the host's team as their own), the others as rivals / allies
+    pintarHud(combate, jug, act, u, dt) {
+      let red = this.red,
+        yo = red?.yo ?? L,
+        jugHud = combate.jugador(yo) ?? jug,
+        actHud = combate.actorVisibleDe(yo) ?? combate.actoresDe(yo)[0] ?? act,
+        ficha = red ? q(combate, jugHud, actHud, u, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V) : q(combate, jugHud, actHud, u, this.manifest, this.escena.gesto, this.controles, this.gestoP2);
+      red?.espejoHud && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u)), this.prHud(ficha, dt), red?.espectador || window.__PR_REPRO_ACTIVA || this.pintarTactil(ficha, jugHud, combate)
     }
     // ---- NETWORK BATTLE: battle between two PCs ----
     // Both PCs run the SAME simulation (same seed, same teams) and pass each other, tick by tick,
@@ -1332,233 +1163,101 @@ var $ = 1 / 60,
     // `bot` (right). Each one fights with their own controls; the other is seen as an AI (no buttons).
     // The connection is left ready by pantalla-online.js in window.__PR_RED_PARTIDA.
     redIniciar(opc) {
-      // Randomness of passives and other simulation things: seeded in every fight with fixed ticks, so the other PC of a
-      // network battle and any replay draw the same
-      window.__PR_AZAR_SIM = this.historia ? this.prAzar(opc?.historia?.lados?.semilla) : null;
+      // Randomness of passives and other simulation things: seeded in every fight that comes with a seed, so the other
+      // PC of a network battle and any replay draw the same
+      let semilla = opc?.historia?.lados?.semilla;
+      window.__PR_AZAR_SIM = this.historia && semilla != null ? azarSembrado(semilla) : null;
       this.prReproArmar(opc);
       let red = this.red,
         trans = window.__PR_RED_PARTIDA?.red;
-      if (!red) return;
+      if (!red) return void this.elegirFuente();
       if (!trans || !this.historia) {
         this.red = null, this.mundo.yoId = this.mundo.rivalId = null;
-        return
+        return void this.elegirFuente()
       }
-      let neutro = () => $e(G(0));
-      Object.assign(red, {
-        trans: trans,
-        D: 4,
-        tick: 0,
-        enviado: 0,
-        // For each human side (mine and the other's): their intentions per tick
-        buf: {},
-        pend: {},
-        ultima: {},
-        yoPronto: !1,
-        rivalListo: !1,
-        yoCargado: !1,
-        rivalCargado: !1,
-        esperando: 0,
-        cortada: !1,
-        terminada: !1,
-        chk: {},
-        desync: 0
-      });
-      // Spectator: does not wait for or notify anyone; starts once it has the players' data
-      red.espectador && (red.rivalListo = !0, red.yoPronto = !0, red.yoCargado = !0, red.rivalCargado = !0);
-      // REPLAY: if the room asked to save it, all humans' intentions are recorded (only when they change)
+      // REPLAY: the room keeps the recording when the fight ends if it asked for it
       let grabar = window.__PR_RED_GRABAR;
-      window.__PR_RED_GRABAR = null, red.grab = grabar?.fin ? {
-        ints: {},
-        ult: {}
-      } : null, red.alGrabar = grabar?.fin ?? null;
-      // The first D ticks have no input from anyone (the delay that gives the network some margin)
-      for (let id of red.humanos) {
-        red.buf[id] = [], red.pend[id] = null, red.ultima[id] = neutro();
-        for (let k = 0; k < red.D; k++) red.buf[id][k] = neutro()
-      }
-      red.enviado = red.D;
+      window.__PR_RED_GRABAR = null, red.alGrabar = grabar?.fin ?? null;
       let cola = window.__PR_RED_PARTIDA.cola ?? [];
       window.__PR_RED_PARTIDA.cola = null;
-      trans.oyentes(m => this.redMensaje(m), () => this.redCortada());
-      cola.forEach(m => this.redMensaje(m));
-      window.__PR_RED_ESTADO = red
+      // The fight's seed identifies it when a guest comes back after a drop
+      red.clave = semilla, abrirRed(red, trans, cola);
+      window.__PR_RED_ESTADO = red, this.elegirFuente()
     }
-    // Seeded stream for the simulation (same formula as before: network replays stay valid)
-    prAzar(s) {
-      let semilla = (s ?? 1) ^ 0x9e3779b9;
-      return () => {
-        semilla = semilla + 0x6D2B79F5 | 0;
-        let z = Math.imul(semilla ^ semilla >>> 15, 1 | semilla);
-        z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
-        return ((z ^ z >>> 14) >>> 0) / 4294967296
-      }
+    // Where each tick's intentions come from (battle-loop.js): the network, a recording or this PC's humans
+    elegirFuente() {
+      let red = this.red,
+        cursor = () => this.cursorDelMando();
+      this.fuente = red ? fuenteDeRed(red, () => this.combate) : this.lector ? fuenteGrabada(this.lector, this.cola, cursor) : fuenteLocal(this.cola, cursor)
     }
-    // REPLAYS of fights against the CPU (replay-files.js). Recording: what each human of this PC did per tick, only
-    // when it changes ({ id: [[tick, intention or null]] }; null = no intention from that P2 in that tick).
-    // Playing: window.__PR_REPRO = { tipo: `local`, semilla, ints } with this fight's seed; the recorded
-    // intentions replace the keyboard/gamepad.
+    // REPLAYS (replay-files.js, online-screen.js). Recording: every fight that comes with a seed, except a replay.
+    // Playing: window.__PR_REPRO = { tipo: `local` | `red`, semilla, ints } with this fight's seed; the recorded
+    // intentions replace the keyboard/gamepad (or the network).
     prReproArmar(opc) {
       let sem = opc?.historia?.lados?.semilla ?? null,
         rep = window.__PR_REPRO,
-        local = !!this.historia && !this.red;
-      window.__PR_ULTIMA_GRABACION = null;
-      this.prSemilla = sem;
-      this.prRepro = local && rep?.tipo === `local` && rep.semilla === sem && rep.ints ? this.prLector(rep.ints) : null;
-      this.prGrab = local && !this.prRepro ? {
-        ints: {},
-        ult: {}
-      } : null
+        repro = sem !== null && !this.red && (rep?.tipo === `local` || rep?.tipo === `red`) && rep.semilla === sem && !!rep.ints;
+      window.__PR_ULTIMA_GRABACION = null, this.prSemilla = sem, this.cola = new ColaDeIntenciones;
+      this.lector = repro ? new LectorDeGrabacion(rep.ints, opc?.red?.humanos) : null;
+      this.grabacion = sem !== null && !repro ? new Grabacion : null
     }
-    prLector(ints) {
-      let pos = {},
-        val = {},
-        en = (id, k) => {
-          let l = ints[id] || [],
-            p = pos[id] ?? 0;
-          for (; p < l.length && l[p][0] <= k; p++) val[id] = l[p][1];
-          return pos[id] = p, val[id] ?? null
-        },
-        copia = v => v ? JSON.parse(JSON.stringify(v)) : null;
-      return {
-        valor: (id, k) => copia(en(id, k)),
-        extras: k => Object.keys(ints).filter(id => id !== L).map(id => ({
-          id: id,
-          intencion: copia(en(id, k))
-        })).filter(x => x.intencion)
-      }
-    }
-    // The intention of this tick (local fights): the recorded one in a replay; otherwise the player's, recorded
-    prIntencion(t) {
-      let k = t.ticks,
-        rep = this.prRepro;
-      if (rep) {
-        let v = rep.valor(L, k);
-        return t.pendienteExtras = rep.extras(k), v ?? t.siguiente(this.cursorDelMando())
-      }
-      let v = t.siguiente(this.cursorDelMando());
-      return this.prGrab && (this.prPend = {
-        k: k,
-        v: v,
-        ex: [...t.pendienteExtras ?? []]
-      }), v
-    }
-    // After the tick: what is recorded. Yours goes as the simulation uses it (n: trainers.js rounding; rounding it again
-    // gives the same) and the aim only when the tick read it or there was an action, like the game's own recorder:
-    // otherwise the camera moving changes it every frame and it changes nothing. P2s go as they are (used raw).
-    prAnotar(t) {
-      let g = this.prGrab,
-        p = this.prPend;
-      if (this.prPend = null, !g || !p) return;
-      try {
-        let q = n(p.v);
-        t.leyo || q.acciones.length > 0 || q.apuntaCaida || !g.mira ? g.mira = q.apuntar : q.apuntar = g.mira;
-        let ahora = {
-          [L]: q
-        };
-        for (let x of p.ex) x?.id && x.intencion && (ahora[x.id] = x.intencion);
-        for (let id of new Set([...Object.keys(ahora), ...Object.keys(g.ult)])) {
-          let s = id in ahora ? JSON.stringify(ahora[id]) : `null`;
-          g.ult[id] !== s && (g.ult[id] = s, (g.ints[id] ??= []).push([p.k, JSON.parse(s)]))
-        }
-      } catch (e) {
-        window.PR_CONSOLA.warn(`repeticionNoGraboTick`, null, p.k, e), this.prGrab = null
-      }
-    }
-    // End of the fight: the recording is left for the end screen (GUARDAR REPETICIÓN, replay-files.js)
-    prGuardarGrabacion(n) {
-      let red = this.red,
-        g = red ? red.grab : this.prGrab;
-      window.__PR_ULTIMA_GRABACION = g ? {
-        tipo: red ? `red` : `local`,
-        semilla: this.prSemilla,
-        ticks: n?.ticks ?? 0,
-        ints: JSON.parse(JSON.stringify(g.ints))
-      } : null, this.prGrab = null
-    }
-    redMensaje(m) {
-      let red = this.red;
-      if (!red || !m) return;
-      // Anything coming from a spectator does not count (nor their join/leave notices)
-      if (red.esHost && m.t === `salio` && red.espectadores.includes(m.id)) return void (red.espectadores = red.espectadores.filter(id => id !== m.id));
-      if (red.esHost && red.espectadores.includes(m.de)) return;
-      // Someone joining or leaving while the battle is running (another spectator, one coming back...) is not the rival:
-      // they are ignored, and anyone trying to join is told so and disconnected (before: their leaving cut the fight)
-      if (red.esHost && red.rivalId) {
-        if (m.t === `hola` && m.de && m.de !== red.rivalId) return void (red.trans.enviar({
-          t: `rechazo`,
-          motivo: `enCurso`,
-          para: m.de
-        }), red.trans.enviar({
-          t: `echar`,
-          id: m.de
-        }));
-        if ((m.id && m.id !== red.rivalId) || (m.de && m.de !== red.rivalId)) return
-      }
-      // The host passes the guest's data on to spectators (the host's own already reaches them by broadcast)
-      if (red.esHost && m.t === `ints` && m.de && red.espectadores.length) {
-        let { de, ...resto } = m;
-        for (let id of red.espectadores) red.trans.enviar({ ...resto, para: id })
-      }
-      if (m.t === `ints` && m.s && typeof m.s == `object`) {
-        for (let id in m.s) !red.mios.includes(id) && red.buf[id] && Array.isArray(m.s[id]) && m.s[id].forEach((x, k) => {
-          red.buf[id][m.d + k] = x
-        })
-      }
-      else if (m.t === `pronto`) red.rivalListo = !0;
-      else if (m.t === `cargado`) red.rivalCargado = !0;
-      else if (m.t === `salio` || m.t === `hostCayo`) this.redCortada();
-      else if (m.t === `chk`) {
-        (red.chk[m.k] ??= {}).otro = m.h, this.redComparar(m.k)
-      }
-    }
-    // With everything loaded, the loading screen stays until the other PC has also finished loading
-    async redEsperarRival(tanda, combate, opc) {
-      let red = this.red;
-      if (!red || red.espectador) return;
-      red.yoCargado = !0, red.trans.enviar({ t: `cargado` }), opc?.alEsperarRival?.();
-      for (; !red.rivalCargado && !red.cortada && tanda === this.tanda && this.combate === combate;) await new Promise(r => setTimeout(r, 100))
-    }
-    // Replay: what each human did in this tick (only stored when it changes from the previous one)
-    redAnotar(red) {
-      for (let id of red.humanos) {
-        let x = red.buf[id][red.tick],
-          s = JSON.stringify(x);
-        red.grab.ult[id] !== s && (red.grab.ult[id] = s, (red.grab.ints[id] ??= []).push([red.tick, JSON.parse(s)]))
-      }
-    }
-    // When the fight ends, what was recorded is handed to whoever asked for it (pantalla-online.js saves it)
-    redEntregarGrabacion(fin) {
-      let red = this.red,
-        g = red?.grab;
-      if (!g) return;
-      red.grab = null;
-      try {
-        red.alGrabar?.({
-          ints: g.ints,
-          ticks: red.tick,
-          ganador: fin?.ganador ?? null,
-          motivo: fin?.motivo ?? `ko`
+    // End of the fight: the recording is left for the end screen (SAVE REPLAY, replay-files.js) and, in a network
+    // battle, handed to the room that asked for it (online-screen.js keeps it in its list)
+    entregarGrabacion(n) {
+      let g = this.grabacion,
+        red = this.red;
+      if (this.grabacion = null, window.__PR_ULTIMA_GRABACION = g ? {
+          tipo: red ? `red` : `local`,
+          semilla: this.prSemilla,
+          ticks: n?.ticks ?? 0,
+          ints: g.copia()
+        } : null, g && red?.alGrabar) try {
+        red.alGrabar({
+          ints: g.copia(),
+          ticks: n?.ticks ?? red.tick,
+          ganador: n?.ganador ?? null,
+          motivo: n?.motivo ?? `ko`
         })
       } catch {}
     }
-    redCortada() {
+    // With everything loaded, the loading screen stays until the other PC has also finished loading
+    async redEsperarRival(tanda, combate, opc) {
+      await esperarRival(this.red, () => tanda === this.tanda && this.combate === combate, opc?.alEsperarRival)
+    }
+    // A spectator runs behind the players (it starts later and every wait adds up): with ticks to spare it runs a few
+    // more per frame until it catches up
+    ponerseAlDia(red) {
+      if (!red?.espectador || red.terminada) return 0;
+      let hay = 1 / 0;
+      for (let id of red.humanos) {
+        let k = red.tick;
+        for (; red.buf[id][k];) k++;
+        hay = Math.min(hay, k - red.tick)
+      }
+      let sobra = hay === 1 / 0 ? 0 : hay - 2 * red.D;
+      return sobra > 0 ? Math.ceil(sobra / 15) : 0
+    }
+    // What this PC's humans want to do goes out for the next ticks (D ahead of the simulation)
+    redEnviar(red) {
+      enviarIntenciones(red, this.cola, () => this.cursorDelMando())
+    }
+    // Notice while the other PC is missing (vigilarRed): who is waiting and how long is left
+    // (the HUD's usual notice, like "no hay a quién cambiar": renewed every frame, it fades soon after they are back)
+    redAviso(estado) {
+      if (!estado) return;
+      let t = PRtextos().contraLaCpu;
+      this.hud.avisar(estado.esHost ? t.esperandoQueVuelva(estado.resta) : t.reconectando(estado.resta), .3)
+    }
+    // The other one left: I win
+    redAbandonada(combate, jug, reloj) {
       let red = this.red;
-      red && !red.terminada && (red.cortada = !0)
-    }
-    // A "fingerprint" of the fight state: if the two PCs do not match, they have desynced
-    redHash(c) {
-      let ids = [...c.lados.keys()],
-        partes = [];
-      for (let id of ids)
-        for (let a of c.actoresDe(id)) partes.push(`${id}:${Math.round(a.hp)}:${a.x.toFixed(1)}:${a.z.toFixed(1)}`);
-      return partes.join(`|`)
-    }
-    redComparar(k) {
-      let red = this.red,
-        c = red?.chk[k];
-      if (!c || c.yo === void 0 || c.otro === void 0) return;
-      if (c.yo !== c.otro) red.desync++, window.PR_CONSOLA.warn(`redDesfase`, [k], c.yo, c.otro);
-      delete red.chk[k]
+      red.terminada = !0;
+      // Combat log: who disconnected (the humans not on this PC) and who wins (combat-log.js)
+      window.__PR_REGISTRO?.desconexion?.(jug.ladoId, red.humanos.filter(id => !red.mios.includes(id)));
+      let fin = reloj.fin(combate, jug.ladoId, red.yo, red.aliadoId);
+      this.avisarFin({
+        ganador: jug.ladoId
+      }, jug, fin), this.historia = null, this.input.endFrame()
     }
     // NETWORK BATTLE with the tab/window in the background: the browser throttles requestAnimationFrame and the
     // fight would freeze (the other player would see it stuck). A clock in a Worker (which the browser does not
@@ -1606,287 +1305,87 @@ var $ = 1 / 60,
       let red = this.red;
       this.redLatido(!1);
       window.__PR_AZAR_SIM = null, window.__PR_AZAR_RED = null;
+      // A network replay (no connection): its marker goes with it
+      !red && window.__PR_RED_PARTIDA?.repeticion && (window.__PR_RED_PARTIDA = null);
       if (!red) return;
       window.__PR_REGLAS_JUEGO?.sobreescribir?.(null);
-      this.red = null, this.mundo.yoId = this.mundo.rivalId = null;
-      try {
-        red.trans.cerrar()
-      } catch {}
+      this.red = null, this.mundo.yoId = this.mundo.rivalId = null, cerrarRed(red);
       window.__PR_RED_PARTIDA = null
     }
-    // Builds who owns each role from my point of view. Team 0 = local + aliado2; team 1 = bot + bot2.
-    // V: role (the usual ids) -> real side. This way the HUD is built the same for anyone.
-    redArmar(c) {
-      let equipo = id => id === L || id === `aliado2` ? 0 : 1,
-        yo = c.yo === `bot` || c.yo === `aliado2` || c.yo === `bot2` ? c.yo : L,
-        yo2 = c.yo2 && c.yo2 !== yo ? c.yo2 : null,
-        mio = equipo(yo),
-        companero = mio === 0 ? [L, `aliado2`] : [`bot`, `bot2`],
-        rivales = mio === 0 ? [`bot`, `bot2`] : [L, `aliado2`],
-        V = {
-          local: yo,
-          aliado2: companero.find(x => x !== yo),
-          bot: rivales[0],
-          bot2: rivales[1]
-        },
-        rol = yo2 ? Object.keys(V).find(k => V[k] === yo2) : null,
-        disp = c.disp ?? {};
-      return {
-        yo: yo,
-        yo2: yo2,
-        // SPECTATOR (watch only): controls no side; the host (who === `host`) passes the guest's data to them
-        espectador: c.espectador === !0,
-        // REPLAY (online-screen.js marks it in __PR_RED_PARTIDA): nobody else waits for it, so it can be paused
-        repeticion: !!window.__PR_RED_PARTIDA?.repeticion,
-        esHost: c.quien === `host`,
-        espectadores: Array.isArray(c.espectadores) ? c.espectadores : [],
-        // Host: the id (from the relay) of the guest who plays. Only they can cut the battle.
-        rivalId: typeof c.rivalId == `string` ? c.rivalId : null,
-        mios: c.espectador === !0 ? [] : yo2 ? [yo, yo2] : [yo],
-        humanos: Array.isArray(c.humanos) && c.humanos.length ? c.humanos : [L, `bot`],
-        disp: disp,
-        V: V,
-        aliadoId: V.aliado2,
-        // A single human on the right team: their HUD goes on the right (my HP and my Pokémon on that side)
-        espejo: !yo2 && mio === 1,
-        // HUD side: whoever plays on the right (even with two humans on this PC) sees their side on the right
-        espejoHud: mio === 1,
-        controlesVista: yo2 ? {
-          local: disp[yo] ?? `teclado`,
-          [rol]: disp[yo2] ?? `mando`
-        } : null
+    // This PC's human players and their device (null = whichever is in use: keyboard, gamepad or touch). p2: their
+    // switch strip is P2's (on the right, mirrored). Nobody for a spectator, a replay or once a network battle is over.
+    humanosDeEstaPc() {
+      let red = this.red;
+      if (red) {
+        if (red.espectador || red.terminada) return [];
+        let dos = !!red.yo2;
+        // With a single human on the right, their switch strip goes on the right (mirrored)
+        return [{
+          id: red.yo,
+          disp: dos ? red.disp[red.yo] || `teclado` : null,
+          p2: red.espejo
+        }, ...dos ? [{
+          id: red.yo2,
+          disp: red.disp[red.yo2] || `mando`,
+          p2: !0
+        }] : []]
       }
+      if (window.__PR_REPRO_ACTIVA) return [];
+      let c = this.controles;
+      // Local multiplayer: the start-up's `controles` map says who plays with which device (P1 does not share the
+      // detector: uses their fixed device)
+      return c ? [{
+        id: L,
+        disp: this.dispositivoDe(L) || `teclado`,
+        p2: !1
+      }, ...Object.keys(c).filter(id => id !== L && this.esHumano(id)).map(id => ({
+        id,
+        disp: c[id],
+        p2: !0
+      }))] : [{
+        id: L,
+        disp: null,
+        p2: !1
+      }]
     }
-    cuadroRed(e, t) {
-      let red = this.red,
-        yo = red.yo,
-        yo2 = red.yo2,
-        combate = this.combate,
-        jug = combate?.jugador(yo),
-        vivo = id => combate?.actorVisibleDe(id) ?? combate?.actoresDe(id)[0],
-        actor = () => vivo(yo),
-        act = actor();
-      if (!combate || !jug || !act) return this.input.endFrame();
-      let paso = Math.min(e, 6),
-        dt = paso / 60;
-      // No slow motion or pause: they would stall the other player
-      this.lento = 1;
-      if (red.cortada && !red.terminada) {
-        // The other one left: I win
-        red.terminada = !0;
-        // Combat log: who disconnected (the humans not on this PC) and who wins (combat-log.js)
-        window.__PR_REGISTRO?.desconexion?.(jug.ladoId, red.humanos.filter(id => !red.mios.includes(id)));
-        let fin = t.fin(combate, jug.ladoId, yo, red.aliadoId);
-        return this.avisarFin({
-          ganador: jug.ladoId
-        }, jug, fin), this.historia = null, this.input.endFrame()
-      }
-      if (!red.terminada && !red.espectador) {
-        // 1. My device (or both if I have P2 on this PC), once per frame.
-        // With a single human on the right, the switch strip goes on the right (mirrored).
-        let dos = !!yo2,
-          nuevas = {},
-          aims = [];
-        this.asegurarGestoP2();
-        let crudo = dos ? this.leerDispositivo(red.disp[yo] || `teclado`, jug, act) : this.leerMando(jug, act),
-          opc = red.espejo ? {
-            sinPicker: !0,
-            jugId: yo,
-            gesto: this.gestoP2,
-            fijo: !0
-          } : {
-            jugId: yo,
-            omitirAim: dos,
-            fijo: !0
-          };
-        dos && (opc.omitirAim = !0), nuevas[yo] = Ze(this.control, combate, jug, act, crudo, dt, opc), aims.push({
-          act: act,
-          apuntando: crudo.apuntando
-        });
-        if (dos) {
-          let jug2 = combate.jugador(yo2),
-            act2 = vivo(yo2);
-          if (jug2 && act2) {
-            let crudo2 = this.leerDispositivo(red.disp[yo2] || `mando`, jug2, act2);
-            nuevas[yo2] = Ze(this.control, combate, jug2, act2, crudo2, dt, {
-              sinPicker: !0,
-              omitirAim: !0,
-              jugId: yo2,
-              gesto: this.gestoP2,
-              fijo: !0
-            }), aims.push({
-              act: act2,
-              apuntando: crudo2.apuntando
-            })
-          }
-          let aimAct = act,
-            aim = null;
-          for (let x of aims) x.apuntando && (aimAct = x.act, aim = x.apuntando);
-          je(this.control, aimAct, aim, dt)
-        }
-        for (let id of red.mios) {
-          let n = nuevas[id];
-          n && (red.pend[id] = {
-            ...n,
-            acciones: [...(red.pend[id]?.acciones ?? []), ...n.acciones].slice(0, r.accionesPorIntencion)
-          })
-        }
-        // 2. My intentions for the next ticks (always D ahead of the simulation)
-        let salida = {},
-          desde = red.enviado,
-          hubo = !1;
-        for (; red.enviado < red.tick + red.D;) {
-          for (let id of red.mios) {
-            let actual = red.pend[id] ?? Qe(red.ultima[id], this.cursorDelMando());
-            red.pend[id] = null;
-            let copia = JSON.parse(JSON.stringify(actual));
-            red.ultima[id] = copia, red.buf[id][red.enviado] = copia, (salida[id] ??= []).push(copia)
-          }
-          red.enviado++, hubo = !0
-        }
-        hubo && red.trans.enviar({
-          t: `ints`,
-          d: desde,
-          s: salida
-        }), red.yoPronto || (red.yoPronto = !0, red.trans.enviar({
-          t: `pronto`
-        }))
-      }
-      // 3. Simulate: only if I have every human's data for that tick (otherwise I wait for the other).
-      // A replay with the pause open does not advance (same freeze as against the CPU: pausarPorGiro)
-      let pausaRep = red.repeticion && this.pausarPorGiro(!1);
-      let pasos = !pausaRep && red.rivalListo && !red.terminada ? t.pasos(e * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1)) : (t.pausar(), 0),
-        hecho = 0,
-        u;
-      for (; hecho < pasos; hecho++) {
-        if (!red.humanos.every(id => red.buf[id][red.tick])) {
-          red.esperando++, t.pausar();
-          break
-        }
-        red.esperando = 0, red.grab && this.redAnotar(red), t.pendienteExtras = red.humanos.filter(id => id !== L).map(id => ({
-          id: id,
-          intencion: red.buf[id][red.tick]
-        })), climaTick(this.ctx, this.escena.actors, $), t.paso(combate, this.ctx, red.buf[L][red.tick], () => {
-          u = this.mundo.avanzar(combate, actor() ?? act, {
-            dtTicks: 1,
-            dtSeconds: $,
-            congelada: !1
-          })
-        });
-        for (let id of red.humanos) delete red.buf[id][red.tick];
-        red.tick++;
-        if (red.tick % 60 === 0) {
-          let h = this.redHash(combate);
-          (red.chk[red.tick] ??= {}).yo = h, !red.espectador && red.trans.enviar({
-            t: `chk`,
-            k: red.tick,
-            h
-          }), this.redComparar(red.tick)
-        }
-        if (this.avisarFinDeHistoria(combate, t)) {
-          red.terminada = !0;
-          break
-        }
-      }
-      hecho === 0 && (u = this.mundoQuieto(combate, act, paso, dt));
-      // 4. HUD: mine as own (my side), the others as rivals / allies (same as against an AI)
-      let jugHud = combate.jugador(yo) ?? jug,
-        actHud = actor() ?? act,
-        ficha = q(combate, jugHud, actHud, u, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V);
-      red.espejoHud && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u)), this.prHud(ficha, dt), red.espectador || this.pintarTactil(ficha, jugHud, combate)
-    }
-    cuadroDeHistoria(e, t) {
-      let n = this.combate,
-        r = n?.jugador(L),
-        i = () => n?.actorVisibleDe(`local`) ?? n?.actoresDe(`local`)[0],
-        a = i();
-      if (!n || !r || !a) return this.input.endFrame();
-      let o = Math.min(e, 6),
-        s = o / 60,
-        c = this.pausarPorGiro(!1);
-      // Weather (and the passives' tick inside it) runs once per simulation tick below, like in a network battle: with
-      // the frame's time it depended on the screen and a replay could not be repeated
-      if (c) t.pausar();
-      // Replay: nothing of the keyboard or gamepad is read (TAB, aim, slow motion), like a network
-      // spectator; every intention comes from the recording
-      else if (window.__PR_REPRO_ACTIVA) t.anotar($e(G(0))), t.anotarExtras([]);
-      else {
-        let ints = this.intencionesHumanas(n, r, a, s);
-        t.anotar(this.localEsBot ? $e(this.cursorDelMando()) : ints.propia), t.anotarExtras(ints.extras)
-      }
-      (() => {
-        let m = climaMarcas(this.ctx), fx = this.escena.fx, mapa = this.ctx.mapa;
-        fx.climaId = m.clima.id, fx.terrenoId = m.terreno.id, fx.salaId = m.sala.id;
-        fx.climaAncho = this.app.screen.width, fx.climaAlto = this.app.screen.height;
-        fx.arenaHalfWidth = mapa?.halfWidth ?? 380, fx.arenaDepth = mapa?.depth ?? 480;
-        this.hud.ponerCampo?.(m);
-      })();
-      let l = c ? 0 : t.pasos(e * this.lento * (window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1)),
-        u;
-      l === 0 && (u = this.mundoQuieto(n, a, o, s));
-      for (let e = 0; e < l && (climaTick(this.ctx, this.escena.actors, $), t.paso(n, this.ctx, this.prIntencion(t), () => {
-          let e = i() ?? a;
-          u = this.mundo.avanzar(n, e, {
-            dtTicks: 1,
-            dtSeconds: $,
-            congelada: !1
-          })
-        }), this.prAnotar(t), !this.avisarFinDeHistoria(n, t)); e++);
-      let d = n.jugador(`local`) ?? r,
-        f = i() ?? a,
-        p = this.fichaEnNiebla.ajustar(q(n, d, f, u, this.manifest, this.escena.gesto, this.controles, this.gestoP2), u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u));
-      this.prHud(p, s), window.__PR_REPRO_ACTIVA || this.pintarTactil(p, d, n)
-    }
-    // Reads keyboard or gamepad according to the start-up `controles` map (P1 + P2 extras).
-    intencionesHumanas(combate, jugLocal, actLocal, dt) {
-      let extras = [],
-        c = this.controles,
-        propia;
-      if (!c) {
-        propia = Ze(this.control, combate, jugLocal, actLocal, this.marcarLento(this.leerMando(jugLocal, actLocal), jugLocal, actLocal), dt);
-        return { propia, extras }
-      }
-      this.asegurarGestoP2();
-      let aims = [],
+    // Reads each human of this PC once per frame and turns it into their intention. Slow motion: the strongest reason
+    // among them (switch > aim); never in a network battle (it would stall the other player). A single aimIndicator:
+    // the last human who is charging an attack.
+    leerHumanos(combate, dt) {
+      let lista = this.humanosDeEstaPc(),
+        red = this.red,
+        fijo = !!red || !!this.controles,
+        ints = [],
         motivos = [],
-        dLocal = this.dispositivoDe(L) || `teclado`,
-        rawLocal = this.leerDispositivo(dLocal, jugLocal, actLocal);
-      motivos.push(this.motivoLento(rawLocal, jugLocal, actLocal, L)), propia = Ze(this.control, combate, jugLocal, actLocal, rawLocal, dt, {
-        omitirAim: !0,
-        fijo: !0
-      }), aims.push({
-        act: actLocal,
-        apuntando: rawLocal.apuntando
-      });
-      for (let id in c) {
-        if (id === L || !this.esHumano(id)) continue;
-        let jug = combate.jugador(id),
-          act = combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0];
+        aims = [],
+        crudoP1 = null;
+      this.asegurarGestoP2();
+      for (let h of lista) {
+        let jug = combate.jugador(h.id),
+          act = combate.actorVisibleDe(h.id) ?? combate.actoresDe(h.id)[0];
         if (!jug || !act) continue;
-        let raw = this.leerDispositivo(c[id], jug, act);
-        motivos.push(this.motivoLento(raw, jug, act, id)), extras.push({
-          id,
-          intencion: Ze(this.control, combate, jug, act, raw, dt, {
-            sinPicker: !0,
-            omitirAim: !0,
-            jugId: id,
-            gesto: this.gestoP2,
-            fijo: !0
+        let crudo = this.leerEntrada(h.disp, jug, act);
+        h === lista[0] && (crudoP1 = crudo), motivos.push(this.motivoLento(crudo, jug, act, h.id)), ints.push({
+          id: h.id,
+          intencion: intencionDe(this.control, combate, jug, act, crudo, dt, {
+            jugId: h.id,
+            sinPicker: h.p2,
+            gesto: h.p2 ? this.gestoP2 : void 0,
+            fijo,
+            omitirAim: !0
           })
         }), aims.push({
           act: act,
-          apuntando: raw.apuntando
+          apuntando: crudo.apuntando
         })
       }
-      // Slow motion: P1 or P2 (aim / switch), same rule as in single player.
-      this.aplicarLento(motivos);
-      // A single aimIndicator: the last human who is charging an attack.
-      let aimAct = actLocal,
+      red || lista.length === 0 ? this.lento = 1 : this.aplicarLento(motivos);
+      let aimAct = aims[0]?.act,
         aim = null;
       for (let x of aims) x.apuntando && (aimAct = x.act, aim = x.apuntando);
-      return je(this.control, aimAct, aim, dt), {
-        propia,
-        extras
+      return aimAct && je(this.control, aimAct, aim, dt), {
+        ints,
+        crudoP1
       }
     }
     asegurarGestoP2() {
@@ -1937,37 +1436,14 @@ var $ = 1 / 60,
     cursorDelMando() {
       return (this.enTactil() ? this.tactil : this.enMando() ? this.mando : this.teclado)?.cursor() ?? this.cursorWorld()
     }
+    // Where a held move aims now (battle-loop.js punteriaViva)
     punteriaViva(e) {
-      let r = this.historia ? this.historia.aimOf(this.combate?.actoresDe(`local`).some(t => t === e || re(t) === e) ?? !1) : this.liveAim && e === this.actorLocal() ? this.cursorDelMando() : void 0;
-      return r ?? this.miraDelBot(e)
-    }
-    // The AI has no live aim: during wind-ups and channels (Focus Punch, beams, flames) it kept turning to the point
-    // picked at cast time, often behind it once the rival walked past. It follows the closest rival instead.
-    // Only CPU players (esBot): a remote human in a network battle keeps the aim it sends.
-    miraDelBot(e) {
-      let c = this.ctx;
-      if (!e || !c?.ladoDe || !c.esBot?.(e)) return;
-      let lado = c.ladoDe(e),
-        mejor, dmin = 1 / 0;
-      for (let a of c.actors ?? []) {
-        if (a === e || !a.isAlive || a.isRetired || c.ladoDe(a) === lado) continue;
-        // Behind a Substitute (or hidden) the real body is not a target: aim at the doll instead
-        let s = a.__senuelo,
-          b = s?.isAlive && !s.isRetired ? s : a.isInvisible ? null : a;
-        if (!b) continue;
-        let d = Math.hypot(b.x - e.x, b.z - e.z);
-        d < dmin && (dmin = d, mejor = b)
-      }
-      return mejor ? {
-        x: mejor.x,
-        z: mejor.z
-      } : void 0
+      return punteriaViva(this.historia, this.combate, this.ctx, e)
     }
     avisarFinDeHistoria(e, t) {
       let n = t.fin(e, void 0, this.red?.yo, this.red?.aliadoId);
       if (!n) return !1;
-      this.prGuardarGrabacion(n);
-      this.red?.grab && this.redEntregarGrabacion(n);
+      this.entregarGrabacion(n);
       let r = e.jugador(this.red?.yo ?? L);
       return r && this.avisarFin(e.resultado() ?? {
         empate: !0
@@ -1985,13 +1461,10 @@ var $ = 1 / 60,
         } : {}
       })
     }
-    entrada(e, t, n, r, i, a) {
-      if (!r) {
-        let r = !e.termino && V(this.control, e, t, i, a);
-        return this.localEsBot ? null : Oe(this.control, n, i, r, a)
-      }
+    // Tutorial with the guide holding the fight: the wheel or the switch strip, if the guide allows it
+    entradaCongelada(combate, jug, act, crudo, dt) {
       let o = this.guia.dirigido?.permite;
-      return o === `rueda` && i.rueda !== 0 ? n.selected = ke(n.selected, i.rueda, n.moves.length) : o === `cambio` && V(this.control, e, t, i, a), null
+      o === `rueda` && crudo.rueda !== 0 ? act.selected = ke(act.selected, crudo.rueda, act.moves.length) : o === `cambio` && V(this.control, combate, jug, crudo, dt)
     }
     enTactil() {
       return this.detector.modo === `tactil`
@@ -1999,20 +1472,13 @@ var $ = 1 / 60,
     enMando() {
       return this.detector.modo === `mando` && this.mando !== null
     }
-    leerMando(e, t) {
-      // With a multi controls map, P1 does not share the detector: uses their fixed device
-      let d = this.dispositivoDe(L);
-      if (d) return this.leerDispositivo(d, e, t);
-      return !this.enTactil() && !this.enMando() ? this.teclado.leer() : (this.input.takeWheelSteps(), this.mando && this.enMando() ? this.combate?.termino ? xe(this.mando.cursor()) : this.mando.leer(this.contextoTactil(e, t)) : this.tactil.leer(this.contextoTactil(e, t)))
-    }
-    leerDispositivo(dispositivo, jug, act) {
-      if (dispositivo === `mando`) {
-        this.input.takeWheelSteps();
-        if (!this.mando) return this.teclado.leer();
-        return this.combate?.termino ? xe(this.mando.cursor()) : this.mando.leer(this.contextoTactil(jug, act))
-      }
-      // keyboard (+ mouse): do not let the gamepad detector steal the input
-      return this.teclado.leer()
+    // A human's device this frame: `mando` / `teclado` (keyboard + mouse: the gamepad detector does not steal it), or
+    // null for whichever is in use (keyboard, gamepad or touch)
+    leerEntrada(disp, e, t) {
+      let conMando = () => this.combate?.termino ? xe(this.mando.cursor()) : this.mando.leer(this.contextoTactil(e, t));
+      if (disp === `mando`) return this.input.takeWheelSteps(), this.mando ? conMando() : this.teclado.leer();
+      if (disp) return this.teclado.leer();
+      return !this.enTactil() && !this.enMando() ? this.teclado.leer() : (this.input.takeWheelSteps(), this.mando && this.enMando() ? conMando() : this.tactil.leer(this.contextoTactil(e, t)))
     }
     contextoTactil(e, t) {
       return {
@@ -2020,8 +1486,15 @@ var $ = 1 / 60,
           pos: t.pos,
           mirando: E(t),
           moves: t.moves,
-          tomado: t.isLocked
+          tomado: t.isLocked,
+          elegido: t.selected
         } : null,
+        // Auto aim: where the rivals you can see are on the field (never invisible ones: substitute, sunk in the
+        // shadow, hidden by the fog, or on their way back to the bench)
+        rivales: () => {
+          let r = this.combate?.reglas;
+          return r?.arena ? r.arena.filter(a => a.isAlive && !a.isRetired && !a.isInvisible && a.veloDeNiebla !== `oculto` && a.container?.visible !== !1 && (r.ladoDeActor?.get(a) ?? e.ladoId) !== e.ladoId).map(a => a.pos) : []
+        },
         banco: U(e),
         alMundo: e => this.mundo.alMundo(e.x, e.y)
       }

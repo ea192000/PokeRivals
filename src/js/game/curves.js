@@ -1,3 +1,4 @@
+import { azarConSemilla as Sn } from "/js/arenas/common/pixels.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/engine/browser-all.js", "js/engine/canvas-pool.js", "js/engine/filter.js", "js/engine/init.js", "js/engine/canvas-utils.js", "js/engine/cache.js", "js/engine/init-2.js", "js/engine/get-po2-texture-from-source.js", "js/engine/default-filter.vert.js", "js/engine/webworker-all.js"]))) => i.map(i => d[i]);
 import {
   G as e,
@@ -809,8 +810,10 @@ function prSobreHoyos(a, extra) {
 // Telarañas del bosque: no frenan a quien no pisa, al tipo Bicho, las botas ni Metal Liviano.
 function prFactorTelaraña(a, r) {
   if (!(a.mapa.obstaculos.length > 0)) return r;
-  if (a.mapa.id === `bosque` && ((a.tipos || []).includes(`bug`) || !prEnSuelo(a) || prLlevaBotas(a) || window.__PR_PASIVAS_COMBATE?.efectiva?.(a) === `light-metal`)) return r;
-  if (a.mapa.id === `planta` && ((a.tipos || []).includes(`grass`) || !prEnSuelo(a) || prLlevaBotas(a) || window.__PR_PASIVAS_COMBATE?.efectiva?.(a) === `light-metal`)) return r;
+  // The floor that slows (webs, grass, stone puddles) never slows who does not touch it (flies, levitates)
+  if (!prEnSuelo(a)) return r;
+  // "noFrenaAlTipo" in the arena's fight data: that type is not slowed there (Bosque: Bug; Planta: Grass)
+  if (a.mapa.noFrenaAlTipo && ((a.tipos || []).includes(a.mapa.noFrenaAlTipo) || prLlevaBotas(a) || window.__PR_PASIVAS_COMBATE?.efectiva?.(a) === `light-metal`)) return r;
   return r * f(a.mapa, a.pos)
 }
 
@@ -880,7 +883,7 @@ function prAzarFijo(e) {
 }
 
 function prParpadearMovedizas(e) {
-  if (!e || e.id !== `movedizas`) return;
+  if (!e || e.movediza !== !0) return;
   let t = [];
   for (let n of e.obstaculos) n.tipo === `remolino` && n.forma.forma === `circulo` && t.push(n);
   if (t.length < 2) return;
@@ -989,14 +992,6 @@ function prArrastreRemolino(e, t, n, r, a) {
   }, n)
 }
 
-function Sn(e) {
-  let t = Math.floor(e) >>> 0;
-  return () => {
-    t = t + 1831565813 >>> 0;
-    let e = t;
-    return e = Math.imul(e ^ e >>> 15, e | 1), e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296
-  }
-}
 
 function Cn(e, t) {
   return {
@@ -1866,16 +1861,20 @@ var Yn = {
     }
     // Ghost inside a wall, fence or planter and not walking (stopped, asleep, stunned…): it drifts out, as if it walked
     // out, toward where it was going (walking, dodging or pushed): the first free spot that way; if there is none, the
-    // nearest one. Walking, it keeps going through
+    // nearest one. Walking, it keeps going through. A flier left on the floor inside a flower bed drifts out the same way
     salirDelMuro(e, camina) {
       let u = this.__posAntMuro;
       if (this.__posAntMuro = { x: this.x, z: this.z }, u && !this.__salidaMuro) {
         let dx = this.x - u.x, dz = this.z - u.z, l = Math.hypot(dx, dz);
         l > .5 && (this.__dirMuro = { x: dx / l, z: dz / l })
       }
-      if (!(e > 0) || camina || this.fainted || this.retired || this.__cruce || this.jumping || this.estado !== `suelo` || !(this.mapa.obstaculos.length > 0) || !prAtraviesa(this)) return void(this.__salidaMuro = null);
-      let o = Ne(this.mapa, this.pos, x.bodyRadius);
-      if (!o || o.tipo === `hoyo`) return void(this.__salidaMuro = null);
+      if (!(e > 0) || this.fainted || this.retired || this.__cruce || this.jumping || this.estado !== `suelo` || !(this.mapa.obstaculos.length > 0)) return void(this.__salidaMuro = null);
+      let o = Ne(this.mapa, this.pos, x.bodyRadius),
+        fantasma = prAtraviesa(this),
+        // One that flew over a flower bed and touches the floor again (asleep, Roost, Gravity…) also gets out of it,
+        // even walking (it cannot walk inside it)
+        cantero = !fantasma && o?.tipo === `cantero` && prEnSuelo(this);
+      if (!o || o.tipo === `hoyo` || !(fantasma ? !camina : cantero)) return void(this.__salidaMuro = null);
       let d = this.__salidaMuro || (this.__salidaMuro = this.salidaDelMuro()),
         dx = d.x - this.x,
         dz = d.z - this.z,
@@ -1899,7 +1898,7 @@ var Yn = {
       t && (this.x = t.x, this.z = t.z, this.prev = t, j(`sacadosDeEncima`));
       for (let t of prGolpesDeZona(this.mapa, this.pos, e, this.golpesVistos)) {
         this.golpesVistos = new Map(this.golpesVistos).set(t.indice, t.ciclo);
-        if (window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(this, t.tipo === `geiser` ? `geiser` : `roca`)) continue;
+        if (window.__PR_PASIVAS_COMBATE?.sinDanoDelPiso?.(this, t.tipo === `geiser` || t.tipo === `rayo` || t.tipo === `volcan` ? t.tipo : `roca`)) continue;
         let e = this.takeStatusDamage(prDanoDeGolpe(this.maxHp, t.fraccion));
         if (j(`golpesDeZona`), j(`danoDeGolpe`, e), this.alGolpeDeZona?.(e), this.fainted) return
       }
@@ -1938,7 +1937,8 @@ var Yn = {
       if (this.__cruce) return this.pos;
       let n = y(this.mapa, this.pos, e, x.bodyRadius, {
           sobreHoyos: prSobreHoyos(this, this.jumping),
-          atraviesa: prAtraviesa(this)
+          atraviesa: prAtraviesa(this),
+          vuela: !prEnSuelo(this)
         }),
         r = Math.hypot(e.x - this.x, e.z - this.z),
         i = Math.hypot(n.x - this.x, n.z - this.z);
@@ -2070,13 +2070,14 @@ var Yn = {
         let e = this.pos;
         this.x = r.destino.x, this.z = r.destino.z, this.prev = r.destino, j(`teletransportes`), this.alCruzarBaldosa?.(e, r.destino)
       }
-      // Faro y Tierra: la cinta no empuja a quien no pisa (volador o levitador; con Gravedad si)
-      let cinta = t && !this.jumping && (!((this.mapa.id === `faro` || this.mapa.id === `tierra`) && !prEnSuelo(this)));
+      // Arenas with "cintasSoloAlPisar" (Faro, Tierra): the conveyor does not push who does not step on it (flying or
+      // levitating; with Gravity it does)
+      let cinta = t && !this.jumping && (!(this.mapa.cintasSoloAlPisar === !0 && !prEnSuelo(this)));
       this.pisarCinta(cinta, e);
       // remolinos: solo el que camina en el suelo (volador o levitando no; con Gravedad sí, como en el resto del piso)
-      // Desierto: las arenas movedizas no atrapan a quien lleva botas
+      // Quicksand ("movediza" arenas: Desierto) does not catch who wears boots
       let a = t && !this.jumping && prEnSuelo(this);
-      if (prLlevaBotas(this) && this.mapa.id === `movedizas`) a = !1;
+      if (prLlevaBotas(this) && this.mapa.movediza === !0) a = !1;
       this.pisarRemolino(a, e)
     }
     pisarRemolino(e, t) {
@@ -2107,7 +2108,8 @@ var Yn = {
         z: this.z + v.z * e
       }, x.bodyRadius, {
         sobreHoyos: prSobreHoyos(this, this.jumping || this.estado === `aire` || this.mapa.abismo === !0),
-        atraviesa: prAtraviesa(this)
+        atraviesa: prAtraviesa(this),
+        vuela: !prEnSuelo(this)
       });
       (t.x !== this.x || t.z !== this.z) && (this.caeAlAbismo = !0), this.x = t.x, this.z = t.z
     }
@@ -2331,7 +2333,8 @@ var Yn = {
           z: this.z + (this.z - t.z) / s * o.empuje
         }, x.bodyRadius, {
           sobreHoyos: prSobreHoyos(this, !1),
-          atraviesa: prAtraviesa(this)
+          atraviesa: prAtraviesa(this),
+          vuela: !prEnSuelo(this)
         });
       this.x = c.x, this.z = c.z;
       // Steadfast: their cast was interrupted. Each hit's normal knockback does not count.
@@ -2772,6 +2775,8 @@ function Ir(e) {
 function Lr(e, t, n) {
   let r = Ir(e);
   if (!r || n.reveladoEnNiebla === !0) return `nitido`;
+  // Next to one of the arena's lights (candelabra, lanterns: niebla.luces) the fog hides nobody, like Flash
+  if (r.luces?.some(l => (l.x - n.pos.x) ** 2 + (l.z - n.pos.z) ** 2 <= (r.luz ?? 0) ** 2)) return `nitido`;
   let i = zr(t, n.pos),
     {
       nitido: a,
@@ -4097,7 +4102,6 @@ export {
   prGolpeAlcanza,
   Vn as Vn,
   J as $,
-  dn as $t,
   yi as A,
   bt as An,
   qn as At,
@@ -4142,7 +4146,6 @@ export {
   dt as Pn,
   Wn as Pt,
   Hr as Q,
-  xn as Qt,
   ni as R,
   An as Rt,
   Ji as S,
@@ -4158,14 +4161,10 @@ export {
   $r as W,
   En as Wt,
   Wr as X,
-  bn as Xt,
   Vr as Y,
-  yn as Yt,
   Ur as Z,
-  _n as Zt,
   zi as _,
   E as _n,
-  fr as _t,
   ra as a,
   tn as an,
   K as at,
@@ -4194,7 +4193,6 @@ export {
   Pr as it,
   _i as j,
   gt as jn,
-  Jn as jt,
   vi as k,
   St as kn,
   $n as kt,
@@ -4214,7 +4212,6 @@ export {
   qt as pn,
   vr as pt,
   Kr as q,
-  Sn as qt,
   ta as r,
   nn as rn,
   Cr as rt,

@@ -1,6 +1,7 @@
+import { azarConSemilla as r } from "/js/arenas/common/pixels.js";
 import { prSubidaBot as e, prAlgoSube as t } from "/js/rules/rules.js";
 import { prCharge as n } from "/js/rules/regions.js";
-import { qt as r } from "/js/game/curves.js";
+
 import { gt as i } from "/js/game/curves.js";
 import { t as a } from "/js/game/textures.js";
 import { prCargar as o, prCargaDe as s } from "/js/game/curves.js";

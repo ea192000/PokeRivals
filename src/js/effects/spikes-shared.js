@@ -125,7 +125,5 @@ function vistaPunta(nombre) {
 }
 
 export {
-  ESTILOS,
-  dibujarPunta,
   vistaPunta
 };

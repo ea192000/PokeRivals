@@ -5,7 +5,6 @@ import {
 } from "/js/rules/regions.js";
 import {
   $ as r,
-  D as i,
   Gt as a,
   a as o,
   gt as s,
@@ -22,9 +21,7 @@ import {
 import {
   l as h
 } from "/js/game/indicator-shapes.js";
-import {
-  t as g
-} from "/js/game/battle-events.js";
+import "/js/game/battle-events.js";
 import {
   r as _
 } from "/js/effects/shadow-fist-shader.js";
