@@ -4764,7 +4764,11 @@ var ls = class {
       } = Hn(n, t);
       if (e.cambio = r, r.fase === `retirada` && r.de !== null) {
         let t = e.def.actores[r.de];
-        t?.isAlive && !t.isLocked && t.lockControl(!0)
+        t?.isAlive && !t.isLocked && t.lockControl(!0);
+        // The recall beam hides the body at Hs of the withdraw (Ks.dibujarCuerpo): from then on it is gone from
+        // the field, so hits no longer reach it until it leaves the arena. .1 s early: the battle clock runs
+        // a few frames behind the beam's
+        t?.isAlive && r.t >= P.retirada * Hs - .1 && t.setInvulnerable(P.retirada - r.t + .05)
       }
       for (let t of i) t === `hueco` ? this.alEmpezarHueco(e, r) : t === `salida` ? this.alSalir(e, r) : t === `listo` && this.alQuedarListo(e, r)
     }
@@ -5786,7 +5790,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       if (u && !u.isRetired) {
         this.silueta.texture = u.currentTexture;
         let t = u.renderScale;
-        this.silueta.position.set(i, a), this.silueta.scale.set(t.x * o, t.y * o), this.silueta.alpha = zt(D(e / Hs)), u.flashTint(Us, .05), !this.oculto && e >= Hs && (this.oculto = !0, u.setHidden(!0))
+        this.silueta.position.set(i, a), this.silueta.scale.set(t.x * o, t.y * o), this.silueta.alpha = zt(D(e / Hs)), u.flashTint(Us, .05), !this.oculto && e >= Hs && (this.oculto = !0, u.setHidden(!0, !0))
       } else this.silueta.visible = !1, this.orbe.position.set(i, a), this.orbe.tint = Us, this.orbe.scale.set(E(36, 6, r) * t.s / this.orbe.texture.width * 2), this.orbe.alpha = zt(D(e / Hs))
     }
     dibujarHaz(e, t, n) {

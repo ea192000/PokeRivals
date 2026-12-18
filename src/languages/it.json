@@ -736,7 +736,7 @@
     },
     "cloud-nine": {
       "nombre": "Antimeteo",
-      "que": "Mentre sei in lotta, {@fieldKinds.clima|minus} e {@fieldKinds.terreno|minus} non hanno effetto. Restano attivi, ma non cambiano nulla.",
+      "que": "Mentre sei in campo, {@fieldKinds.clima|minus} e {@fieldKinds.terreno|minus} non hanno effetto. Restano attivi, ma non cambiano nulla.",
       "cuando": "Sceglila contro squadre che dipendono da {@fieldKinds.clima|minus} o {@fieldKinds.terreno|minus}: togli loro il vantaggio."
     },
     "competitive": {
@@ -3239,7 +3239,7 @@
       "bajadas": "Elimina i cali di statistiche",
       "cura": "Ripristina tutti i {@stats.ps}",
       "noDebilita": "Non resti esausto",
-      "aliado": "Colpisce l'alleato",
+      "aliado": "Vale per l'alleato",
       "legado": "Lascia una zona curativa",
       "poder": "Potenza {0}",
       "y": "{0} | {1}"
@@ -3414,7 +3414,6 @@
     "pokedex": {
       "tenidas": "{0} DI {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Leggendario: una tappa della storia",
       "hito": "TAPPA",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -3604,7 +3603,7 @@
     "bloquear": "BLOCCA",
     "desbloquear": "SBLOCCA",
     "cambiarUsername": "CAMBIA NOME UTENTE",
-    "cambiarUsernameEn": "CAMBIA NOME UTENTE SU {0}",
+    "cambiarUsernameEn": "CAMBIA NOME UTENTE TRA {0}",
     "salir": "ESCI",
     "usuario": "{@account.busqueda.apodo}",
     "usernameNuevo": "NUOVO NOME",
@@ -4445,18 +4444,6 @@
       "abierto": "DISPONIBILE · LV {0}",
       "enfrentarA": "Sfida {0}, livello {1}",
       "revanchaA": "Sfida di nuovo {0}, livello {1}, senza premio",
-      "tipo": "GIOCA CON UN {@names.pokemon|mayus} {0}",
-      "titulos": {
-        "evoluciones10": "10 EVOLUZIONI",
-        "amigo": "GIOCA CON UN AMICO",
-        "dosVsDos": "GIOCA UN 2V2"
-      },
-      "textos": {
-        "tipo": "Una lotta con un titolare di quel tipo (cambia ogni giorno).",
-        "evoluciones10": "Fai evolvere 10 {@names.pokemon} della tua collezione.",
-        "amigo": "Una PARTITA ONLINE con un amico della tua lista, come avversario o compagno.",
-        "dosVsDos": "Una PARTITA ONLINE 2 contro 2 (i posti vuoti li gioca un bot)."
-      },
       "tiempo": {
         "dias": "{0} G {1} H",
         "horas": "{0} H {1} MIN",
@@ -5430,7 +5417,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "Non hai {@names.pokemon} fuori dalle tue squadre.",
     "sinObjetos": "Non hai strumenti liberi: quelli usati dalle tue squadre non si regalano.",
-    "notaPokemon": "Puoi regalare solo Pokémon che non sono nelle tue squadre.",
+    "notaPokemon": "Puoi regalare solo {@names.pokemon} che non sono nelle tue squadre.",
     "notaObjetos": "Puoi regalare solo strumenti non equipaggiati.",
     "empaquetar": "IMPACCHETTA",
     "dondeGuardar": "Salva regalo",
@@ -5450,7 +5437,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "INVIA REGALO",
-    "enviar": "INVIA",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} ti invia un regalo.",
     "chatEnviaste": "Hai inviato un regalo a {0}.",
     "abrir": "APRI",
@@ -5532,7 +5519,7 @@
       "aturdido": "È rimasto stordito",
       "ralentizado": "È stato rallentato",
       "fijado": "Ha preso la mira",
-      "racha": "È in serie",
+      "racha": "È scatenato",
       "cargado": "Si è caricato",
       "aguanta": "Resiste ai colpi",
       "relaja": "Si rilassa"
@@ -7579,10 +7566,10 @@
       "estadosDelQueSale": "stati di chi entra",
       "tinte": "tinta",
       "niebla": "nebbia",
-      "ocultar": "nascondi",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "schiaccia",
       "debilitado": "esausto",
-      "mostrar": "mostra",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "frame del foglio",
       "barras": "barre"
     },
@@ -7685,7 +7672,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "FINE DELLA LOTTA", "otros": "ALTRI COMANDI"
+      "finCombate": "FINE DELLA LOTTA",
+      "otros": "ALTRI COMANDI"
     },
     "acciones": {
       "general": {
@@ -7754,7 +7742,7 @@
       "finCombate": {
         "guardar": "{@replays.dondeGuardar}",
         "verRegistro": "{@combatLog.ver|minus|inicial}",
-        "logros": "{@gamepad.acciones.volver} alla schermata {@hubCards.logros.titulo}"
+        "logros": "{@gamepad.acciones.volver}: schermata {@hubCards.logros.titulo}"
       }
     },
     "informativas": {

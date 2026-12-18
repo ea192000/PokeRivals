@@ -3414,7 +3414,6 @@
     "pokedex": {
       "tenidas": "{0} DE {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Legendario: un hito de la historia",
       "hito": "HITO",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -4445,18 +4444,6 @@
       "abierto": "DISPONIBLE · NV {0}",
       "enfrentarA": "Enfrentar a {0}, nivel {1}",
       "revanchaA": "Volver a enfrentar a {0}, nivel {1}, sin recompensa",
-      "tipo": "JUEGA CON UN {@names.pokemon|mayus} {0}",
-      "titulos": {
-        "evoluciones10": "10 EVOLUCIONES",
-        "amigo": "JUEGA CON UN AMIGO",
-        "dosVsDos": "JUEGA UN 2V2"
-      },
-      "textos": {
-        "tipo": "Un combate con un titular de ese tipo (cambia todos los días).",
-        "evoluciones10": "Haz evolucionar 10 {@names.pokemon} de tu colección.",
-        "amigo": "Una PARTIDA ONLINE con un amigo de tu lista, de rival o de compañero.",
-        "dosVsDos": "Una PARTIDA ONLINE de 2 contra 2 (los lugares vacíos los juega un bot)."
-      },
       "tiempo": {
         "dias": "{0} D {1} H",
         "horas": "{0} H {1} MIN",
@@ -5430,7 +5417,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "No tienes {@names.pokemon} fuera de tus equipos.",
     "sinObjetos": "No tienes objetos libres: los que usan tus equipos no se regalan.",
-    "notaPokemon": "Solo puedes regalar Pokémon que no estén en tus equipos.",
+    "notaPokemon": "Solo puedes regalar {@names.pokemon} que no estén en tus equipos.",
     "notaObjetos": "Solo puedes regalar objetos que no estén equipados.",
     "empaquetar": "EMPAQUETAR",
     "dondeGuardar": "Guardar regalo",
@@ -5450,7 +5437,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "ENVIAR OBSEQUIO",
-    "enviar": "ENVIAR",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} te envía un obsequio.",
     "chatEnviaste": "Enviaste un obsequio a {0}.",
     "abrir": "ABRIR",
@@ -7579,10 +7566,10 @@
       "estadosDelQueSale": "estados del que sale",
       "tinte": "tinte",
       "niebla": "niebla",
-      "ocultar": "ocultar",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "aplastar",
       "debilitado": "debilitado",
-      "mostrar": "mostrar",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "cuadro de la hoja",
       "barras": "barras"
     },
@@ -7685,7 +7672,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "FIN DEL COMBATE", "otros": "OTROS CONTROLES"
+      "finCombate": "FIN DEL COMBATE",
+      "otros": "OTROS CONTROLES"
     },
     "acciones": {
       "general": {

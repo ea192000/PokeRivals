@@ -921,8 +921,10 @@ var Ni = 0,
     alVelarse(e) {
       Or(`niebla`, () => void(this.container.renderable = e === `nitido`))
     }
-    setHidden(e) {
-      Or(`ocultar`, () => void(this.sprite.visible = !e))
+    // conBarra: the HP bar and the shadow go too (the recall beam; the frame update reads barraOculta); showing
+    // again always brings them back
+    setHidden(e, conBarra = !1) {
+      Or(`ocultar`, () => void(this.sprite.visible = !e, (conBarra || !e) && (this.barraOculta = e)))
     }
     setSquash(e, t = 1) {
       Or(`aplastar`, () => {
@@ -973,7 +975,7 @@ var Ni = 0,
     aplicarAgua() {
       let e = this.bajoElAgua,
         t = e ? this.recorte(this.cuadro) : this.cuadro;
-      this.sprite.texture !== t && (this.sprite.texture = t), this.shadow.alpha = this.estado === `subsuelo` || e ? 0 : 1
+      this.sprite.texture !== t && (this.sprite.texture = t), this.shadow.alpha = this.estado === `subsuelo` || e || this.barraOculta ? 0 : 1
     }
     destroy() {
       for (let e of this.recortes.values()) e.destroy(!1);
@@ -992,7 +994,7 @@ var Ni = 0,
     applyProjection(e) {
       this.lastCamX = e;
       let t = Ft(this.x, this.z, e);
-      this.container.position.set(Math.round(t.sx), Math.round(t.sy)), this.container.scale.set(t.scale * this.sizeFactor), this.bars.scale.set(1 / this.sizeFactor), this.container.zIndex = -this.z, this.placeSprite(), this.bars.visible = this.estado !== `subsuelo`;
+      this.container.position.set(Math.round(t.sx), Math.round(t.sy)), this.container.scale.set(t.scale * this.sizeFactor), this.bars.scale.set(1 / this.sizeFactor), this.container.zIndex = -this.z, this.placeSprite(), this.bars.visible = this.estado !== `subsuelo` && !this.barraOculta;
       let n = Math.max(.35, 1 - this.altura / 120);
       this.shadow.scale.set(n), this.aplicarAgua()
     }
@@ -16428,7 +16430,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.5.4`,
+var FC = `V1.6.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -19571,7 +19573,14 @@ function bO(e) {
     aviso: e.cuenta.vista().aviso,
     elegir: () => void 0,
     salir: () => void 0
-  }))
+  })), e.teclado = t => {
+    // ESC on the login screen of the exe: back from creating a profile, otherwise close the program (no dialog:
+    // there is nothing to lose here). The browser has no way out of a tab, so it does nothing there.
+    if (t.defaultPrevented || !PRk().es(t, `volver`) || document.querySelector(`.velo-cuadro`) || !window.__PR_SALIR_JUEGO?.ya) return;
+    t.preventDefault();
+    let n = e.app.querySelector(`[data-foco="volver-perfiles"]:not(:disabled)`);
+    n ? n.click() : window.__PR_SALIR_JUEGO.ya()
+  }
 }
 var xO = class {
   app;

@@ -360,7 +360,7 @@
       "etiqueta": "{@ui.recursos.nombre.repelentes.1|mayus}",
       "efecto": "S'utilise tout seul au {@names.safari}, un par tirage. Garantit des espèces qui te manquent ou que tu as à bas niveau.",
       "cuantos": {
-        "zero": "Tu n'as aucun Repousse.",
+        "zero": "Tu n'as aucune Repousse.",
         "one": "Tu as 1 Repousse.",
         "other": "Tu as {0} Repousses."
       }
@@ -375,7 +375,7 @@
       "etiqueta": "{@ui.recursos.nombre.superrepelentes.1|mayus}",
       "efecto": "S'utilise tout seul au {@names.safari}, un par tirage. Garantit des espèces qui te manquent.",
       "cuantos": {
-        "zero": "Tu n'as aucun Super Repousse.",
+        "zero": "Tu n'as aucune Super Repousse.",
         "one": "Tu as 1 Super Repousse.",
         "other": "Tu as {0} Super Repousses."
       }
@@ -1077,7 +1077,7 @@
     "own-tempo": {
       "nombre": "Tempo Perso",
       "que": "Tu ne peux pas être {@statuses.confusion.afectado}.",
-      "cuando": "Choisis-le contre des rivaux qui peuvent {@statuses.confusion.causar}."
+      "cuando": "Choisis-le contre des rivaux qui peuvent te {@statuses.confusion.causar}."
     },
     "parental-bond": {
       "nombre": "Amour Filial",
@@ -3414,7 +3414,6 @@
     "pokedex": {
       "tenidas": "{0} SUR {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Légendaire : une étape de l’histoire",
       "hito": "ÉTAPE",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -4445,18 +4444,6 @@
       "abierto": "DISPONIBLE · NV {0}",
       "enfrentarA": "Affronter {0}, niveau {1}",
       "revanchaA": "Affronter à nouveau {0}, niveau {1}, sans récompense",
-      "tipo": "JOUE AVEC UN {@names.pokemon|mayus} {0}",
-      "titulos": {
-        "evoluciones10": "10 ÉVOLUTIONS",
-        "amigo": "JOUE AVEC UN AMI",
-        "dosVsDos": "JOUE UN 2V2"
-      },
-      "textos": {
-        "tipo": "Un combat avec un membre de l'équipe de ce type (change chaque jour).",
-        "evoluciones10": "Fais évoluer 10 {@names.pokemon} de ta collection.",
-        "amigo": "Une PARTIE EN LIGNE avec un ami de ta liste, comme adversaire ou partenaire.",
-        "dosVsDos": "Une PARTIE EN LIGNE en 2 contre 2 (un bot joue les places vides)."
-      },
       "tiempo": {
         "dias": "{0} J {1} H",
         "horas": "{0} H {1} MIN",
@@ -5135,10 +5122,10 @@
       "origenLegendario": "Légendaire (une étape) : {0|inicialminus}, puis bats-le lors de sa rencontre spéciale.",
       "origenParadoja": "Paradoxe (une étape) : {0|inicialminus}. Bats-le lors de sa rencontre spéciale avec une équipe de {1} seulement : tu les perdras.",
       "evolucionaPorNivel": "Évolue de {0} au niveau {1}.",
-      "evolucionaConPiedra": "Évolue de {0} grâce à {1}.",
+      "evolucionaConPiedra": "Évolue de {0} grâce à l'objet {1}.",
       "evolucionaPorCambio": "Évolue de {0} par échange ({@items.85}).",
-      "gigamaxizaDe": "Gigamax de {0} grâce à {@items.134}.",
-      "megaevolucionaDe": "Méga-Évolution de {0} grâce à {1}.",
+      "gigamaxizaDe": "Gigamax de {0} grâce au {@items.134}.",
+      "megaevolucionaDe": "Méga-Évolution de {0} grâce à la Méga-Gemme {1}.",
       "megaevolucion": "Méga-Évolution : apparaît quand il méga-évolue en combat en tenant sa {@names.megapiedra}.",
       "saleDeCrianza": "Naît en {@laboratory.crianza|minus} : laisse un membre de sa famille avec un {@pokemon.ditto}.",
       "especieConvergente": "Espèce convergente : s'obtient en échangeant {0}.",
@@ -5324,7 +5311,7 @@
       "vueltaCompleta": "TOUR COMPLET !",
       "desafioSuperado": "DÉFI {0} RÉUSSI !",
       "campeon": "{@names.campeon|mayus} DE LA {@names.liga|mayus} !",
-      "ganasteLa": "TU AS GAGNÉ LA {0} !",
+      "ganasteLa": "TU AS GAGNÉ LE {0} !",
       "gimnasioOtraVez": "ARÈNE GAGNÉE À NOUVEAU !",
       "siguiente": "SUIVANT · {0}",
       "subirDeNivel": "MONTER DE NIVEAU",
@@ -5430,7 +5417,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "Tu n'as aucun {@names.pokemon} hors de tes équipes.",
     "sinObjetos": "Tu n'as aucun objet libre : ceux de tes équipes ne s'offrent pas.",
-    "notaPokemon": "Tu ne peux offrir que des Pokémon qui ne sont dans aucune de tes équipes.",
+    "notaPokemon": "Tu ne peux offrir que des {@names.pokemon} qui ne sont dans aucune de tes équipes.",
     "notaObjetos": "Tu ne peux offrir que des objets qui ne sont pas équipés.",
     "empaquetar": "EMBALLER",
     "dondeGuardar": "Enregistrer le cadeau",
@@ -5450,7 +5437,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "ENVOYER UN CADEAU",
-    "enviar": "ENVOYER",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} t'envoie un cadeau.",
     "chatEnviaste": "Tu as envoyé un cadeau à {0}.",
     "abrir": "OUVRIR",
@@ -6596,7 +6583,7 @@
     },
     "bonemerang": {
       "que": "Tu lances un os qui va jusqu'à une portée de 160 et revient. Il frappe à l'aller et au retour.",
-      "cuando": "Vise en ligne : si le rival reste sur sa trajectoire, il frappe deux fois."
+      "cuando": "Vise en ligne : si le rival reste sur sa trajectoire, elle frappe deux fois."
     },
     "pin-missile": {
       "que": "Tu lances de 2 à 5 dards à la suite, un peu écartés, d'une portée de 175. Le plus souvent, 2 ou 3 touchent.",
@@ -7514,7 +7501,7 @@
     "hojaInvalida": "{0} : planche '{1}' invalide (nom, chemin ou taille)",
     "aliasInvalidos": "{0} : alias invalides",
     "sinIdle": "{0} : sans animation Idle ni alias",
-    "noPartidaRed": "Impossible de lancer la partie en ligne",
+    "noPartidaRed": "Impossible de lancer la partie en réseau",
     "noPokemonPartida": "Impossible de charger un {@names.pokemon} de la partie",
     "noDibujoMovimiento": "Impossible de dessiner une {@names.movimiento} de la partie",
     "dejoPartida": "la partie a été quittée pendant le chargement",
@@ -7543,7 +7530,7 @@
     "favoritoRepetido": "favori en double",
     "activoFuera": "actif hors de la liste",
     "favoritoFuera": "favori hors de la liste",
-    "inicialRepetido": "initial en double",
+    "inicialRepetido": "starter en double",
     "titularRepetido": "titulaire en double",
     "repetidoPlantel": "en double dans l'effectif",
     "titularFueraPlantel": "titulaire hors de l'effectif",
@@ -7579,10 +7566,10 @@
       "estadosDelQueSale": "statuts de l'entrant",
       "tinte": "teinte",
       "niebla": "brouillard",
-      "ocultar": "masquer",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "écraser",
       "debilitado": "K.O.",
-      "mostrar": "afficher",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "image de la planche",
       "barras": "barres"
     },
@@ -7685,7 +7672,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "FIN DU COMBAT", "otros": "AUTRES COMMANDES"
+      "finCombate": "FIN DU COMBAT",
+      "otros": "AUTRES COMMANDES"
     },
     "acciones": {
       "general": {

@@ -1086,7 +1086,7 @@ var Dn = class {
   refreshTexture() {}
   drawBars() {}
   flashTint(e, t) {}
-  setHidden(e) {}
+  setHidden(e, conBarra) {}
   setSquash(e, t = 1) {}
   alDebilitarse() {}
   alQuitarTinte() {}

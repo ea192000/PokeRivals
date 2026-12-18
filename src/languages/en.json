@@ -3215,7 +3215,6 @@
     "pokedex": {
       "tenidas": "{0} OF {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Legendary: a story milestone",
       "hito": "GOAL",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -3997,7 +3996,7 @@
     "coleccion": {
       "ningunoBusqueda": "None with that name, number or type.",
       "ningunoPestana": "None in this tab.",
-      "cambiandoA": "CHANGING TO {0} · SLOT {1}",
+      "cambiandoA": "REPLACING {0} · SLOT {1}",
       "eligeQuien": "SLOT {0} · CHOOSE WHO ENTERS",
       "regla": "Tap who comes in. One already on the team swaps places.",
       "buscar": "{@editorFilters.buscar}",
@@ -4246,18 +4245,6 @@
       "abierto": "AVAILABLE · LV {0}",
       "enfrentarA": "Challenge {0}, level {1}",
       "revanchaA": "Challenge {0} again, level {1}, no reward",
-      "tipo": "PLAY WITH A {0} {@names.pokemon|mayus}",
-      "titulos": {
-        "evoluciones10": "10 EVOLUTIONS",
-        "amigo": "PLAY WITH A FRIEND",
-        "dosVsDos": "PLAY A 2V2"
-      },
-      "textos": {
-        "tipo": "A battle with a team member of that type (changes every day).",
-        "evoluciones10": "Make 10 {@names.pokemon} from your collection evolve.",
-        "amigo": "An ONLINE MATCH with a friend from your list, as opponent or partner.",
-        "dosVsDos": "An ONLINE 2 vs 2 MATCH (bots fill the empty spots)."
-      },
       "tiempo": {
         "dias": "{0} D {1} H",
         "horas": "{0} H {1} MIN",
@@ -5231,7 +5218,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "You have no {@names.pokemon} outside your teams.",
     "sinObjetos": "You have no free items: the ones your teams use can't be given.",
-    "notaPokemon": "You can only give Pokémon that are not in your teams.",
+    "notaPokemon": "You can only give {@names.pokemon} that are not in your teams.",
     "notaObjetos": "You can only give items that are not equipped.",
     "empaquetar": "WRAP",
     "dondeGuardar": "Save gift",
@@ -5251,7 +5238,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "SEND GIFT",
-    "enviar": "SEND",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} is sending you a gift.",
     "chatEnviaste": "You sent a gift to {0}.",
     "abrir": "OPEN",
@@ -7380,10 +7367,10 @@
       "estadosDelQueSale": "statuses of the one coming out",
       "tinte": "tint",
       "niebla": "fog",
-      "ocultar": "hide",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "squash",
       "debilitado": "fainted",
-      "mostrar": "show",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "sheet frame",
       "barras": "bars"
     },
@@ -7486,7 +7473,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "END OF BATTLE", "otros": "OTHER CONTROLS"
+      "finCombate": "END OF BATTLE",
+      "otros": "OTHER CONTROLS"
     },
     "acciones": {
       "general": {

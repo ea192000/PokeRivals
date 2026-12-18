@@ -736,7 +736,7 @@
     },
     "cloud-nine": {
       "nombre": "Wolke Sieben",
-      "que": "Solange du im Kampf bist, haben {@fieldKinds.clima|minus|inicial} und {@fieldKinds.terreno|minus|inicial} keine Wirkung. Sie bleiben aktiv, ändern aber nichts.",
+      "que": "Solange du auf dem Feld bist, haben {@fieldKinds.clima|minus|inicial} und {@fieldKinds.terreno|minus|inicial} keine Wirkung. Sie bleiben aktiv, ändern aber nichts.",
       "cuando": "Wähle sie gegen Teams, die auf {@fieldKinds.clima|minus|inicial} oder {@fieldKinds.terreno|minus|inicial} bauen: Du nimmst ihnen den Vorteil."
     },
     "competitive": {
@@ -2619,7 +2619,7 @@
       "texto": "Lande 200 sehr effektive Treffer."
     },
     "intercambio1": {
-      "titulo": "MACH EINEN WUNDERTAUSCH",
+      "titulo": "MACH EINEN ZAUBERTAUSCH",
       "texto": "Sende ein {@names.pokemon} über {@laboratory.intercambio} im {@laboratory.titulo}, um eines aus einer anderen Region zu erhalten."
     },
     "mega1": {
@@ -2651,7 +2651,7 @@
       "texto": "Brüte im {@laboratory.titulo} unter {@laboratory.crianza} 3 Eier aus und erhalte 3 Baby-Pokémon."
     },
     "intercambios5": {
-      "titulo": "MACH 5 WUNDERTAUSCHE",
+      "titulo": "MACH 5 ZAUBERTAUSCHE",
       "texto": "Sende 5 {@names.pokemon} über {@laboratory.intercambio} im {@laboratory.titulo}, um andere aus anderen Regionen zu erhalten."
     },
     "ganar25": {
@@ -3090,11 +3090,11 @@
       "pregunta": "Ein {@names.nuevaPartidaPlus} beginnen?",
       "reglas": [
         "Das erste {@names.pokemon} deines Teams, {0}, wird dein Starter.",
-        "Dein Starter behält alles, was er hat, auch seine Items, aber wieder auf Level 5.",
+        "Dein Starter behält alles, was er hat, auch seine Items, fällt aber auf Level 5 zurück.",
         "Du behältst alles, was du bisher freigeschaltet hast.",
         "Deine anderen Items, Verbrauchsgegenstände und {@names.pokemon} gehen verloren.",
         "Events und Legendäre sind wieder verfügbar.",
-        "Die {@common.cpu} wird mit jedem {@names.nuevaPartidaPlus} stärker."
+        "{@names.nuevaPartidaPlus}: Die {@common.cpu} wird jedes Mal stärker."
       ],
       "comenzar": "BEGINNEN"
     },
@@ -3215,7 +3215,6 @@
     "pokedex": {
       "tenidas": "{0} VON {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Legendär: ein Meilenstein der Geschichte",
       "hito": "ZIEL",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -3650,7 +3649,7 @@
       "ganada": "GEWONNEN",
       "premioDelEncuentro": "PREIS DES DURCHGANGS",
       "marcaLiga": "{@names.pokemon|mayus}-{@names.liga|mayus} · {0} KÄMPFE IN FOLGE",
-      "marcaGimnasio": "ARENALEITER {0} VON 8 · TYP {1} · KAMPFFELD {2}",
+      "marcaGimnasio": "ARENA {0} VON 8 · TYP {1} · KAMPFFELD {2}",
       "altoMandoYCampeon": "{@names.altoMando|mayus} UND {@names.campeon|mayus}",
       "marcaVuelta": "{@names.desafioCampeon|plural|mayus}",
       "marcaDesafio": "{@routes.cabeza.marcaVuelta}",
@@ -3997,7 +3996,7 @@
     "coleccion": {
       "ningunoBusqueda": "Nichts mit diesem Namen, dieser Nummer oder diesem Typ.",
       "ningunoPestana": "Nichts in diesem Reiter.",
-      "cambiandoA": "WECHSEL ZU {0} · PLATZ {1}",
+      "cambiandoA": "{0} ERSETZEN · PLATZ {1}",
       "eligeQuien": "PLATZ {0} · WÄHLE, WER REINKOMMT",
       "regla": "Tippe auf den, der reinkommt. Wer schon im Team ist, tauscht den Platz.",
       "buscar": "{@editorFilters.buscar}",
@@ -4246,18 +4245,6 @@
       "abierto": "VERFÜGBAR · LV {0}",
       "enfrentarA": "{0} herausfordern, Level {1}",
       "revanchaA": "{0} erneut herausfordern, Level {1}, ohne Belohnung",
-      "tipo": "SPIEL MIT EINEM {0}-{@names.pokemon|mayus}",
-      "titulos": {
-        "evoluciones10": "10 ENTWICKLUNGEN",
-        "amigo": "SPIEL MIT EINEM FREUND",
-        "dosVsDos": "SPIEL EIN 2V2"
-      },
-      "textos": {
-        "tipo": "Ein Kampf mit einem Teammitglied dieses Typs (wechselt täglich).",
-        "evoluciones10": "Entwickle 10 {@names.pokemon} deiner Sammlung.",
-        "amigo": "Ein ONLINE-MATCH mit einem Freund aus deiner Liste, als Gegner oder Partner.",
-        "dosVsDos": "Ein ONLINE-MATCH 2 gegen 2 (leere Plätze spielt ein Bot)."
-      },
       "tiempo": {
         "dias": "{0} T {1} STD",
         "horas": "{0} STD {1} MIN",
@@ -4293,7 +4280,7 @@
       "nivelTexto": "Das {@names.pokemon}, das du erhältst, kommt mit halbem Max-Level: Bring es mit {@names.caramelo|plural} auf dein Max-Level.",
       "repetido": "Jedes Duplikat bringt dir {0} Gold. Ist deins niedriger, steigt es auf dieses Level.",
       "marca": {
-        "shinyNuevo": "NEU SCHILLERND!",
+        "shinyNuevo": "NEU: SCHILLERND!",
         "tuyoBrilla": "SCHILLERT JETZT!",
         "oro": "{@routes.despues.oro}",
         "intermediaNueva": "NEUE ZWISCHENSTUFE!",
@@ -4351,7 +4338,7 @@
     "periscopio": "Erhöht die Volltrefferchance um {0}% bei Treffern, die schon Volltreffer sein können.",
     "lupa": "Erhöht Reichweite und Radius seiner {@names.movimiento|plural} um {0}%.",
     "cascabel": "Stellt {0}% des Schadens wieder her, den es mit Kontakttreffern verursacht.",
-    "botas": "Fallen, die {@names.pokemon} am Boden legen, und Fallen der Arenen betreffen es nicht.",
+    "botas": "Fallen, die {@names.pokemon} am Boden legen, und Fallen der Kampffelder betreffen es nicht.",
     "seguro": "Wird es sehr effektiv getroffen, steigen {@stats.ataque} und {@stats.ataqueEspecial} {1} s lang um {0}. Einmal pro Kampf.",
     "seguroFallo": "Verfehlt eine {@names.movimiento}, steigt die {@stats.velocidad} {1} s lang um {0}. Einmal pro Kampf.",
     "panuelo": "Hat es nur eine {@names.movimiento}, steigt seine {@stats.velocidad} um {0}% und es kann einmal mehr ausweichen.",
@@ -4582,7 +4569,7 @@
       "elegirStarters": "MEINEN STARTER WÄHLEN",
       "esperandoAlRival": "Warte auf den Gegner…",
       "reconectando": "Verbindung unterbrochen · neu verbinden… {0} s",
-      "esperandoQueVuelva": "{@common.rival|inicial} getrennt · warte… {0} s",
+      "esperandoQueVuelva": "{@common.rival|minus|inicial} getrennt · warte… {0} s",
       "sinRed": "{@onlineScreen.seCorto}",
       "lineaFin": "{0} vs {1} · {2}",
       "jugador": "{@ui.jugador|mayus}",
@@ -5231,7 +5218,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "Du hast kein {@names.pokemon} außerhalb deiner Teams.",
     "sinObjetos": "Du hast keine freien Items: Was deine Teams nutzen, kann nicht verschenkt werden.",
-    "notaPokemon": "Du kannst nur Pokémon verschenken, die in keinem deiner Teams sind.",
+    "notaPokemon": "Du kannst nur {@names.pokemon} verschenken, die in keinem deiner Teams sind.",
     "notaObjetos": "Du kannst nur Items verschenken, die nicht ausgerüstet sind.",
     "empaquetar": "EINPACKEN",
     "dondeGuardar": "Geschenk speichern",
@@ -5251,7 +5238,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "GESCHENK SENDEN",
-    "enviar": "SENDEN",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} schickt dir ein Geschenk.",
     "chatEnviaste": "Du hast {0} ein Geschenk geschickt.",
     "abrir": "ÖFFNEN",
@@ -5260,10 +5247,10 @@
     "estadoRecibido": "ERHALTEN",
     "estadoCancelado": "ABGEBROCHEN",
     "estadoFallo": "FEHLGESCHLAGEN",
-    "noResponde": "{0} antwortet nicht: das Geschenk wurde abgebrochen.",
-    "noPudoRecibir": "{0} konnte das Geschenk nicht erhalten: es bleibt in deinem Profil.",
+    "noResponde": "{0} antwortet nicht: Das Geschenk wurde abgebrochen.",
+    "noPudoRecibir": "{0} konnte das Geschenk nicht erhalten: Es bleibt in deinem Profil.",
     "yaNoEsta": "Das Geschenk ist nicht mehr verfügbar.",
-    "yaNoTienes": "Dieses Geschenk ist in deinem Profil nicht mehr frei: es wurde abgebrochen."
+    "yaNoTienes": "Dieses Geschenk ist in deinem Profil nicht mehr frei: Es wurde abgebrochen."
   },
   "titleDefense": {
     "boton": "{@missions.defender1.titulo}",
@@ -5925,7 +5912,7 @@
     },
     "liquidation": {
       "que": "Ein Wasseransturm mit 140 Reichweite und 0,4 s Vorwarnung. Senkt mit 20% Wahrscheinlichkeit 8 s lang die {@stats.defensa} des Gegners um 1 Stufe (-33%).",
-      "cuando": "Setze sie vor deinem starken Treffer ein, um die {@stats.defensa} des Gegners zu schwächen."
+      "cuando": "Setze sie vor deinem starken Treffer ein, um die {@stats.defensa} des Gegners vielleicht zu schwächen."
     },
     "wave-crash": {
       "que": "Ein Wasseransturm mit 170 Reichweite und kurzer Vorwarnung von 0,2 s. Ein Drittel des verursachten Schadens erleidest du als Rückstoß.",
@@ -7315,7 +7302,7 @@
     "hojaInvalida": "{0}: ungültiges Sheet '{1}' (Name, Pfad oder Maße)",
     "aliasInvalidos": "{0}: ungültige Aliasse",
     "sinIdle": "{0}: ohne Idle-Animation oder Alias",
-    "noPartidaRed": "Online-Partie konnte nicht gestartet werden",
+    "noPartidaRed": "Netzwerk-Partie konnte nicht gestartet werden",
     "noPokemonPartida": "Ein {@names.pokemon} der Partie konnte nicht geladen werden",
     "noDibujoMovimiento": "Eine {@names.movimiento} der Partie konnte nicht gezeichnet werden",
     "dejoPartida": "die Partie wurde während des Ladens verlassen",
@@ -7380,10 +7367,10 @@
       "estadosDelQueSale": "Status des Einwechselnden",
       "tinte": "Tönung",
       "niebla": "Nebel",
-      "ocultar": "verbergen",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "stauchen",
       "debilitado": "besiegt",
-      "mostrar": "zeigen",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "Sheet-Frame",
       "barras": "Balken"
     },
@@ -7420,10 +7407,10 @@
     "sinMain": "<main> fehlt",
     "noAbrir": "{0} konnte nicht geöffnet werden",
     "sinIndexedDB": "indexedDB fehlt",
-    "redNoComprobar": "[ONLINE] Partie konnte nicht geprüft werden",
-    "redSinArrancar": "[ONLINE] Kampf endete ohne Start: Verbindung wird geschlossen",
-    "redNoGuardarRepeticion": "[ONLINE] Wiederholung konnte nicht gespeichert werden",
-    "redRepeticion": "[ONLINE] Wiederholung",
+    "redNoComprobar": "[NETZWERK] Partie konnte nicht geprüft werden",
+    "redSinArrancar": "[NETZWERK] Kampf endete ohne Start: Verbindung wird geschlossen",
+    "redNoGuardarRepeticion": "[NETZWERK] Wiederholung konnte nicht gespeichert werden",
+    "redRepeticion": "[NETZWERK] Wiederholung",
     "ajustesPestanas": "Einstellungs-Tabs",
     "noImplementado": "[PokeRivals local] Nicht implementiert: {0}",
     "errorProcesando": "[PokeRivals local] Fehler beim Verarbeiten von '{0}'"
@@ -7486,7 +7473,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "KAMPFENDE", "otros": "WEITERE STEUERUNG"
+      "finCombate": "KAMPFENDE",
+      "otros": "WEITERE STEUERUNG"
     },
     "acciones": {
       "general": {

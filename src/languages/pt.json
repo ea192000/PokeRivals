@@ -2631,7 +2631,7 @@
       "texto": "Equipe {@items.134} em um {@names.pokemon} que tenha forma Gigamax e mande-o para a batalha."
     },
     "crianza1": {
-      "titulo": "CHOQUE UM {@names.pokemon|mayus}",
+      "titulo": "CRIE UM {@names.pokemon|mayus}",
       "texto": "Choque um ovo na {@laboratory.crianza} do {@laboratory.titulo} e consiga um Pokémon Bebê."
     },
     "defender1": {
@@ -2647,7 +2647,7 @@
       "texto": "Evolua uma Forma Regional por nível, com uma pedra ou com um item."
     },
     "crianzas3": {
-      "titulo": "CHOQUE 3 {@names.pokemon|mayus}",
+      "titulo": "CRIE 3 {@names.pokemon|mayus}",
       "texto": "Choque 3 ovos na {@laboratory.crianza} do {@laboratory.titulo} e consiga 3 Pokémon Bebê."
     },
     "intercambios5": {
@@ -3414,7 +3414,6 @@
     "pokedex": {
       "tenidas": "{0} DE {1}",
       "deTotal": "{@hub.pokedex.tenidas}",
-      "hitoTitulo": "Lendário: um marco da história",
       "hito": "MARCO",
       "alola": "ALOLA",
       "galar": "GALAR",
@@ -3929,7 +3928,7 @@
       "botonDerecho": "{@guide.ftue.botonDerecho}",
       "apuntar": "Segure para mirar; solte para lançar",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
-      "cancelar": "Enquanto mira, cancela",
+      "cancelar": "Enquanto mira, cancele",
       "nota": "Alguns {@names.movimiento|plural} podem ser lançados de novo para terminá-los antes."
     },
     "cambiar": {
@@ -4445,18 +4444,6 @@
       "abierto": "DISPONÍVEL · NV {0}",
       "enfrentarA": "Enfrentar {0}, nível {1}",
       "revanchaA": "Enfrentar {0} de novo, nível {1}, sem recompensa",
-      "tipo": "JOGUE COM UM {@names.pokemon|mayus} {0}",
-      "titulos": {
-        "evoluciones10": "10 EVOLUÇÕES",
-        "amigo": "JOGUE COM UM AMIGO",
-        "dosVsDos": "JOGUE UM 2V2"
-      },
-      "textos": {
-        "tipo": "Uma batalha com um titular desse tipo (muda todo dia).",
-        "evoluciones10": "Evolua 10 {@names.pokemon} da sua coleção.",
-        "amigo": "Uma PARTIDA ONLINE com um amigo da sua lista, como rival ou parceiro.",
-        "dosVsDos": "Uma PARTIDA ONLINE de 2 contra 2 (as vagas livres ficam com um bot)."
-      },
       "tiempo": {
         "dias": "{0} D {1} H",
         "horas": "{0} H {1} MIN",
@@ -5324,7 +5311,7 @@
       "vueltaCompleta": "VOLTA COMPLETA!",
       "desafioSuperado": "DESAFIO {0} SUPERADO!",
       "campeon": "{@names.campeon|mayus} DA {@names.liga|mayus}!",
-      "ganasteLa": "VOCÊ VENCEU: {0}!",
+      "ganasteLa": "VOCÊ GANHOU A {0}!",
       "gimnasioOtraVez": "GINÁSIO VENCIDO DE NOVO!",
       "siguiente": "PRÓXIMO · {0}",
       "subirDeNivel": "SUBIR DE NÍVEL",
@@ -5430,7 +5417,7 @@
     "restablecer": "{@onlineScreen.restablecer}",
     "sinPokemon": "Você não tem {@names.pokemon} fora das suas equipes.",
     "sinObjetos": "Você não tem itens livres: os que suas equipes usam não podem ser dados.",
-    "notaPokemon": "Você só pode presentear Pokémon que não estão nas suas equipes.",
+    "notaPokemon": "Você só pode presentear {@names.pokemon} que não estão nas suas equipes.",
     "notaObjetos": "Você só pode presentear itens que não estão equipados.",
     "empaquetar": "EMBRULHAR",
     "dondeGuardar": "Salvar presente",
@@ -5450,7 +5437,7 @@
     "gimnasio": "{@hub.porque.enEncuentro}",
     "conMando": "{@replays.conMando}",
     "enviarObsequio": "ENVIAR PRESENTE",
-    "enviar": "ENVIAR",
+    "enviar": "{@onlineScreen.chatEnviar}",
     "chatTeEnvia": "{0} está te enviando um presente.",
     "chatEnviaste": "Você enviou um presente para {0}.",
     "abrir": "ABRIR",
@@ -7579,10 +7566,10 @@
       "estadosDelQueSale": "status de quem sai",
       "tinte": "tinta",
       "niebla": "névoa",
-      "ocultar": "ocultar",
+      "ocultar": "{@onlineScreen.ocultarClave|minus}",
       "aplastar": "achatar",
       "debilitado": "desmaiado",
-      "mostrar": "mostrar",
+      "mostrar": "{@onlineScreen.mostrarClave|minus}",
       "cuadroDeLaHoja": "quadro da folha",
       "barras": "barras"
     },
@@ -7685,7 +7672,8 @@
       "entrenamiento": "{@names.entrenamiento}",
       "red": "{@hub.combateEnRedEtiqueta|mayus}",
       "pausa": "{@pause.titulo}",
-      "finCombate": "FIM DO COMBATE", "otros": "OUTROS CONTROLES"
+      "finCombate": "FIM DO COMBATE",
+      "otros": "OUTROS CONTROLES"
     },
     "acciones": {
       "general": {

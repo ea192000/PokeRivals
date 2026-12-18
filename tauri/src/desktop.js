@@ -98,6 +98,8 @@
     var quit = game.boton(t.salir, function () { call("quit", {}); }, { rol: "primario", tecla: "ENTER" });
     game.modal(game.contenedor, { titulo: t.titulo, clase: "cuadro-salir", cuerpo: [text], acciones: [quit] });
   };
+  // Close right away, with no dialog (ESC on the login screen)
+  window.__PR_SALIR_JUEGO.ya = function () { call("quit", {}); };
   // SETTINGS row (at the end, with no key) that opens the same dialog
   window.__PR_SALIR_JUEGO.ajuste = function () {
     var t = texts();
