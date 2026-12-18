@@ -1,7 +1,7 @@
 // NEW VERSION notice (exe only): when the main menu opens, once each time the program is opened, it asks GitHub
 // for the repository's latest release. If its tag is a newer version than the game's, a window shows its release
 // notes and offers to download it: the exe downloads the release's zip to the game folder (with what Windows brings:
-// tauri/src/actualizar.rs) and then asks whether to install it (the game closes and opens again with the new one).
+// tauri/src/update.rs) and then asks whether to install it (the game closes and opens again with the new one).
 // A release without the zip, or a download that fails, opens it in the browser. Without internet it says nothing.
 // The hub calls window.__PR_AVISO_VERSION.revisar({ modal, boton, contenedor, version }) (index.js).
 (function () {

@@ -172,9 +172,20 @@ var Re = class {
     let half = fe(o(a).halfWidth),
       // Local multiplayer: midpoint between the 2 humans (allies or rivals).
       multi = this.p.sujetosCamara?.(combate),
-      a1 = multi?.a || e,
+      seVe = x => x?.isAlive && !x.isInvisible && x.veloDeNiebla !== `oculto`;
+    // Watching (spectator, replay, WATCH BATTLE): the camera frames every fighter in sight, from the leftmost to the
+    // rightmost (in 2 vs 2 the four of them)
+    if (multi?.todos) {
+      let xs = multi.todos.filter(seVe).map(x => x.pos?.x ?? x.x);
+      if (xs.length) multi = {
+        a: { isAlive: !0, x: Math.min(...xs), z: 240 },
+        b: { isAlive: !0, x: Math.max(...xs), z: 240 }
+      };
+      else multi = null
+    }
+    let a1 = multi?.a || e,
       cand = multi?.b || t,
-      s = cand?.isAlive && !cand.isInvisible && cand.veloDeNiebla !== `oculto` ? cand : void 0,
+      s = cand && (multi ? cand.isAlive : seVe(cand)) ? cand : void 0,
       // negative margin => no bias towards P1; only the map clamp applies.
       alvo = multi && a1?.isAlive && s ? P(`ambos`, a1, s, half, -1e6) : P(this.p.modoCamara, e, s, half);
     this.camX = N(this.camX, alvo, n)
@@ -1391,13 +1402,16 @@ var at = 2,
     asegurarGestoP2() {
       this.gestoP2 || (this.gestoP2 = new this.escena.gesto.constructor)
     }
-    // Local multiplayer: actors of the 2 humans to center the camera between them.
+    // Who the camera frames: { a, b } (the 2 humans of this PC) or { todos } (everyone, when nobody here plays)
     sujetosCamara(combate) {
+      // Spectator, replay (watched like a spectator) and WATCH BATTLE of the training (localEsBot): every side,
+      // 4 fighters in 2 vs 2
+      if (!this.red?.yo2 && (this.red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot) && combate) {
+        let todos = [...combate.lados.keys()].map(id => combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0]).filter(Boolean);
+        return todos.length > 1 ? { todos } : null
+      }
       // NETWORK BATTLE with two humans on this PC: the camera frames both of them
-      // (the spectator frames the first two: local and bot)
-      // A replay against the CPU too: it is watched like a spectator, and WATCH BATTLE of the
-      // training, where nobody plays (localEsBot)
-      let y2 = this.red?.yo2 ?? (this.red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot ? `bot` : null);
+      let y2 = this.red?.yo2;
       if (y2 && combate) {
         let y1 = this.red?.yo ?? `local`,
           a = combate.actorVisibleDe(y1) ?? combate.actoresDe(y1)[0],
@@ -1528,7 +1542,9 @@ var at = 2,
           g = this.prG;
         if (!g || g.destroyed) g = this.prG = new f.flashRect.constructor, g.label = `marca-mouse`;
         g.parent !== f.floor && f.floor.addChild(g);
-        let ver = window.__PR_MARCA_MOUSE !== !1 && this.activa && !!this.combate && !this.enMando() && !this.enTactil();
+        // Only for someone playing here: never in a replay, as a spectator or in WATCH BATTLE
+        let mira = !!(this.red?.espectador || this.red?.repeticion || window.__PR_REPRO_ACTIVA || this.localEsBot),
+          ver = window.__PR_MARCA_MOUSE !== !1 && !mira && this.activa && !!this.combate && !this.enMando() && !this.enTactil();
         if (g.visible = ver, !ver) return;
         let m = o(this.ctx),
           c = this.cursorWorld(),

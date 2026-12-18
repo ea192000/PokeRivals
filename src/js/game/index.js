@@ -16371,7 +16371,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.5.0`,
+var FC = `V1.5.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18259,6 +18259,14 @@ function PRe(e) {
         if (typeof t == `string` && t.trim()) return t.trim().slice(0, 24)
       } catch {}
       return e.apodoDelHola()
+    },
+    // The account's code (NETWORK BATTLE: what the host blocks, not the username, which can change)
+    codigo: () => {
+      try {
+        return String(e.cuenta.vista().lobby?.social?.cuenta?.codigo ?? ``)
+      } catch {
+        return ``
+      }
     },
     equipoActual: () => {
       let t = e.rutas.equipos.miembros();

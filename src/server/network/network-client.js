@@ -8,7 +8,7 @@
 // mantener(alCaer) (a guest in a network battle): an unexpected close no longer ends the connection; it calls
 // alCaer() and keeps trying to connect again, once a second, until cerrar(). The battle decides when to give up.
 //
-// In the exe (escritorio.js defines window.__PR_RELE) the relay is inside the program: the
+// In the exe (desktop.js defines window.__PR_RELE) the relay is inside the program: the
 // host opens it before connecting and closes it when its connection ends.
 (function () {
   "use strict";

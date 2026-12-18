@@ -1,138 +1,142 @@
-// PokeRivals para Windows: una ventana WebView2 con el juego embebido en el exe.
-// Las partidas (localStorage del juego) se guardan en la carpeta "save" al lado del exe.
+// PokeRivals for Windows: a WebView2 window with the game embedded in the exe.
+// The saves (the game's localStorage) are kept in the "save" folder next to the exe.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::path::PathBuf;
 use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
-mod actualizar;
-mod red;
-mod ventana;
+mod aspect;
+mod relay;
+mod update;
+mod window;
 use std::sync::Mutex;
 use tauri::State;
-use ventana::EstadoVentana;
+use window::WindowState;
 
-// Relé del VS en red: vive mientras el anfitrión tiene su sala abierta
-struct EstadoRed(Mutex<Option<red::Rele>>);
+// Network battle relay: lives while the host has their room open
+struct RelayState(Mutex<Option<relay::Relay>>);
 
-// Abre el puerto para que otros se unan (Err("ocupado") si ya lo usa otro programa)
+// Opens the port for others to join (Err("ocupado") if another program already uses it)
 #[tauri::command]
-fn red_abrir(estado: State<EstadoRed>, puerto: u16) -> Result<(), String> {
-    let mut guardado = estado.0.lock().map_err(|_| "error".to_string())?;
-    if let Some(anterior) = guardado.take() {
-        anterior.cerrar();
+fn relay_open(state: State<RelayState>, port: u16) -> Result<(), String> {
+    let mut current = state.0.lock().map_err(|_| "error".to_string())?;
+    if let Some(previous) = current.take() {
+        previous.close();
     }
-    *guardado = Some(red::Rele::abrir(puerto)?);
+    *current = Some(relay::Relay::open(port)?);
     Ok(())
 }
 
 #[tauri::command]
-fn red_cerrar(estado: State<EstadoRed>) {
-    if let Ok(mut guardado) = estado.0.lock() {
-        if let Some(r) = guardado.take() {
-            r.cerrar();
+fn relay_close(state: State<RelayState>) {
+    if let Ok(mut current) = state.0.lock() {
+        if let Some(r) = current.take() {
+            r.close();
         }
     }
 }
 
-// Guarda una repeticion (.pkr) eligiendo donde, con la ventana "Guardar como" de Windows: el WebView2 manda las
-// descargas a Descargas sin preguntar. Empieza en save/<carpeta> (replays), que se crea si no existe. true =
-// guardada, false = cancelada.
+// Saves a replay (.pkr) choosing where, with Windows' "Save as" window: WebView2 sends downloads to Downloads without
+// asking. Starts in save/<folder> (replays), created if missing. true = saved, false = cancelled.
 #[tauri::command]
-async fn guardar_archivo(
+async fn save_file(
     app: tauri::AppHandle,
-    nombre: String,
-    contenido: String,
-    titulo: String,
-    tipo: String,
-    carpeta: String,
+    name: String,
+    content: String,
+    title: String,
+    kind: String,
+    folder: String,
 ) -> Result<bool, String> {
     use tauri_plugin_dialog::DialogExt;
-    let mut dialogo = app
+    let mut dialog = app
         .dialog()
         .file()
-        .set_title(&titulo)
-        .set_file_name(&nombre)
-        .set_directory(subcarpeta_save(&carpeta)?)
-        .add_filter(&tipo, &["pkr"]);
-    if let Some(w) = app.get_webview_window("principal") {
-        dialogo = dialogo.set_parent(&w);
+        .set_title(&title)
+        .set_file_name(&name)
+        .set_directory(save_subfolder(&folder)?)
+        .add_filter(&kind, &["pkr"]);
+    if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
+        dialog = dialog.set_parent(&w);
     }
-    let Some(ruta) = dialogo.blocking_save_file() else { return Ok(false) };
-    let ruta = ruta.into_path().map_err(|e| e.to_string())?;
-    std::fs::write(ruta, contenido).map_err(|e| e.to_string())?;
+    let Some(path) = dialog.blocking_save_file() else { return Ok(false) };
+    let path = path.into_path().map_err(|e| e.to_string())?;
+    std::fs::write(path, content).map_err(|e| e.to_string())?;
     Ok(true)
 }
 
-// Abre una repeticion (.pkr) con la ventana "Abrir" de Windows, empezando en save/<carpeta> (replays), que se crea
-// si no existe. Su contenido, o None si se cancela.
+// Opens a replay (.pkr) with Windows' "Open" window, starting in save/<folder> (replays), created if missing. Its
+// content, or None if cancelled.
 #[tauri::command]
-async fn abrir_archivo(app: tauri::AppHandle, titulo: String, tipo: String, carpeta: String) -> Result<Option<String>, String> {
+async fn open_file(app: tauri::AppHandle, title: String, kind: String, folder: String) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::DialogExt;
-    let mut dialogo = app
+    let mut dialog = app
         .dialog()
         .file()
-        .set_title(&titulo)
-        .set_directory(subcarpeta_save(&carpeta)?)
-        .add_filter(&tipo, &["pkr"]);
-    if let Some(w) = app.get_webview_window("principal") {
-        dialogo = dialogo.set_parent(&w);
+        .set_title(&title)
+        .set_directory(save_subfolder(&folder)?)
+        .add_filter(&kind, &["pkr"]);
+    if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
+        dialog = dialog.set_parent(&w);
     }
-    let Some(ruta) = dialogo.blocking_pick_file() else { return Ok(None) };
-    let ruta = ruta.into_path().map_err(|e| e.to_string())?;
-    std::fs::read_to_string(ruta).map(Some).map_err(|e| e.to_string())
+    let Some(path) = dialog.blocking_pick_file() else { return Ok(None) };
+    let path = path.into_path().map_err(|e| e.to_string())?;
+    std::fs::read_to_string(path).map(Some).map_err(|e| e.to_string())
 }
 
-// Version nueva (actualizar.rs): bajar el zip, ver cuanto va y instalarlo (cierra el juego, que se vuelve a abrir)
+// New version (update.rs): download the zip, see how much has arrived and install it (closes the game, which opens
+// again)
 #[tauri::command]
-fn actualizar_bajar(estado: State<actualizar::EstadoDescarga>, url: String, nombre: String) -> Result<(), String> {
-    actualizar::bajar(&estado, url, nombre)
-}
-
-#[tauri::command]
-fn actualizar_estado(estado: State<actualizar::EstadoDescarga>) -> actualizar::Descarga {
-    actualizar::estado(&estado)
+fn update_download(state: State<update::DownloadState>, url: String, name: String) -> Result<(), String> {
+    update::download(&state, url, name)
 }
 
 #[tauri::command]
-fn actualizar_instalar(window: WebviewWindow, nombre: String) -> Result<(), String> {
-    actualizar::instalar(nombre)?;
+fn update_status(state: State<update::DownloadState>) -> update::Download {
+    update::status(&state)
+}
+
+#[tauri::command]
+fn update_install(window: WebviewWindow, name: String) -> Result<(), String> {
+    update::install(name)?;
     let _ = window.close();
     Ok(())
 }
 
-// Lo que se inyecta en la pagina: F11, pantalla completa y enlaces externos
-const ESCRITORIO_JS: &str = include_str!("escritorio.js");
+// What is injected into the page: F11, full screen, external links, relay and update
+const DESKTOP_JS: &str = include_str!("desktop.js");
 
-fn carpeta_save() -> PathBuf {
-    actualizar::carpeta_juego().join("save")
+// The label of the game's window
+const MAIN_WINDOW: &str = "main";
+
+fn save_folder() -> PathBuf {
+    update::game_folder().join("save")
 }
 
-// Una carpeta dentro de save para cada clase de archivo (replays...), asi no quedan sueltos; se crea si no existe.
-// Solo un nombre simple: nada de rutas
-fn subcarpeta_save(nombre: &str) -> Result<PathBuf, String> {
-    if nombre.is_empty() || !nombre.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
-        return Err(format!("carpeta no valida: {nombre}"));
+// A folder inside save for each kind of file (replays...), so they are not left loose; created if missing. Only a
+// plain name: no paths
+fn save_subfolder(name: &str) -> Result<PathBuf, String> {
+    if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        return Err(format!("invalid folder: {name}"));
     }
-    let carpeta = carpeta_save().join(nombre);
-    std::fs::create_dir_all(&carpeta).map_err(|e| e.to_string())?;
-    Ok(carpeta)
+    let folder = save_folder().join(name);
+    std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+    Ok(folder)
 }
 
 #[tauri::command]
-fn pantalla_completa(window: WebviewWindow, activa: bool) {
-    let _ = window.set_fullscreen(activa);
+fn set_fullscreen(window: WebviewWindow, on: bool) {
+    let _ = window.set_fullscreen(on);
 }
 
-// Cierra como la X de la ventana (así se guarda su tamaño y posición)
+// Closes like the window's X (so its size and position are saved)
 #[tauri::command]
-fn salir(window: WebviewWindow) {
+fn quit(window: WebviewWindow) {
     let _ = window.close();
 }
 
-// Abre http/https en el navegador del sistema (Ko-fi, aviso legal...)
+// Opens http/https in the system's browser (Ko-fi, legal notice...)
 #[tauri::command]
-fn abrir_afuera(url: String) {
+fn open_external(url: String) {
     if url.starts_with("https://") || url.starts_with("http://") {
         let _ = std::process::Command::new("rundll32")
             .args(["url.dll,FileProtocolHandler", &url])
@@ -143,71 +147,72 @@ fn abrir_afuera(url: String) {
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .manage(EstadoRed(Mutex::new(None)))
-        .manage(actualizar::EstadoDescarga::default())
+        .manage(RelayState(Mutex::new(None)))
+        .manage(update::DownloadState::default())
         .invoke_handler(tauri::generate_handler![
-            pantalla_completa,
-            abrir_afuera,
-            salir,
-            red_abrir,
-            red_cerrar,
-            guardar_archivo,
-            abrir_archivo,
-            actualizar_bajar,
-            actualizar_estado,
-            actualizar_instalar
+            set_fullscreen,
+            open_external,
+            quit,
+            relay_open,
+            relay_close,
+            save_file,
+            open_file,
+            update_download,
+            update_status,
+            update_install
         ])
-        .on_window_event(|window, evento| {
+        .on_window_event(|window, event| {
             let Some(w) = window.app_handle().get_webview_window(window.label()) else { return };
-            let estado = window.state::<EstadoVentana>();
-            match evento {
-                WindowEvent::Resized(_) | WindowEvent::Moved(_) => ventana::al_cambiar(&w),
-                WindowEvent::CloseRequested { .. } => ventana::al_cerrar(&w, &estado, &carpeta_save()),
+            let state = window.state::<WindowState>();
+            match event {
+                WindowEvent::Resized(_) | WindowEvent::Moved(_) => window::on_change(&w),
+                WindowEvent::CloseRequested { .. } => window::on_close(&w, &state, &save_folder()),
                 _ => {}
             }
         })
         .setup(|app| {
-            actualizar::limpiar();
-            let save = carpeta_save();
+            update::clean_up();
+            let save = save_folder();
             std::fs::create_dir_all(&save)?;
-            let v = ventana::leer(&save);
-            app.manage(EstadoVentana::new(v));
-            let (min_ancho, min_alto) = ventana::minimo();
-            let mut constructor = WebviewWindowBuilder::new(app, "principal", WebviewUrl::App("index.html".into()))
+            let v = window::read(&save);
+            app.manage(WindowState::new(v));
+            let (min_width, min_height) = window::min_size();
+            let mut builder = WebviewWindowBuilder::new(app, MAIN_WINDOW, WebviewUrl::App("index.html".into()))
                 .title("PokeRivals")
-                .inner_size(v.ancho, v.alto)
-                .min_inner_size(min_ancho, min_alto)
+                // The game area always in the game's proportion (a size saved by an older version may not be)
+                .inner_size(v.width, aspect::height_for(v.width))
+                .min_inner_size(min_width, min_height)
                 .data_directory(save)
-                // Los argumentos por defecto de Tauri + musica sin esperar un clic + sin rasterizado
-                // parcial (a escala fraccionaria dejaba rayas finas en los bordes de lo repintado)
+                // Tauri's default arguments + music without waiting for a click + no partial raster (at a fractional
+                // scale it left thin lines on the edges of what was repainted)
                 .additional_browser_args(
                     "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required --disable-partial-raster",
                 )
-                // Avisa al script si la ventana arranca en pantalla completa
-                .initialization_script(&format!("window.__PR_COMPLETA_INICIAL={};\n{}", v.completa, ESCRITORIO_JS))
+                // Tells the script whether the window starts in full screen
+                .initialization_script(&format!("window.__PR_INITIAL_FULLSCREEN={};\n{}", v.fullscreen, DESKTOP_JS))
                 .on_navigation(|url| {
-                    let local = url.scheme() == "tauri"
-                        || url.host_str() == Some("tauri.localhost");
+                    let local = url.scheme() == "tauri" || url.host_str() == Some("tauri.localhost");
                     if !local {
-                        abrir_afuera(url.to_string());
+                        open_external(url.to_string());
                     }
                     local
                 });
-            constructor = match (v.x, v.y) {
-                (Some(x), Some(y)) => constructor.position(x, y),
-                _ => constructor.center(),
+            builder = match (v.x, v.y) {
+                (Some(x), Some(y)) => builder.position(x, y),
+                _ => builder.center(),
             };
-            let w = constructor.build()?;
-            ventana::asegurar_visible(&w);
-            // Maximizada después de crearla, con el tamaño normal ya puesto para cuando se restaure
-            if v.maximizada {
+            let w = builder.build()?;
+            window::ensure_visible(&w);
+            aspect::lock(&w);
+            // Maximized after creating it, with the normal size already set for when it is restored
+            if v.maximized {
                 let _ = w.maximize();
             }
-            if v.completa {
+            if v.fullscreen {
                 let _ = w.set_fullscreen(true);
             }
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("no se pudo iniciar PokeRivals");
+        .expect("PokeRivals could not start");
 }

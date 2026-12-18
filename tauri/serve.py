@@ -13,6 +13,7 @@
 # runs the battle.
 #   ws://IP:port/host   -> the host (only one)
 #   ws://IP:port/guest  -> whoever joins (up to 3)
+#   GET http://IP:port/ping -> {"host": true/false}, without joining (saved rooms)
 # What the host sends without "para" goes to everyone; with "para": id, only to that one.
 # What a guest sends goes to the host with "de": id.
 # The message types ("rele", "entro", "salio", "hostCayo", "echar", "para", "de") are the
@@ -207,6 +208,14 @@ async def handle(reader, writer):
                 k, v = line.split(":", 1)
                 headers[k.strip().lower()] = v.strip()
         key = headers.get("sec-websocket-key")
+        # Saved rooms ask whether someone is hosting with a plain GET, without joining the room
+        if path.startswith("/ping"):
+            body = json.dumps({"host": host is not None and host.alive}).encode()
+            writer.write(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nAccess-Control-Allow-Origin: *\r\n"
+                         b"Cache-Control: no-store\r\nContent-Length: " + str(len(body)).encode() + b"\r\nConnection: close\r\n\r\n" + body)
+            await writer.drain()
+            writer.close()
+            return
         if not key:
             writer.write(b"HTTP/1.1 426 Upgrade Required\r\nContent-Length: 0\r\n\r\n")
             await writer.drain()

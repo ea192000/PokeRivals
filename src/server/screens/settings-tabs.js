@@ -4,7 +4,7 @@
 // - MULTIPLAYER: options of __PR_MULTIJUGADOR (multijugador.js).
 // - The modal is built by index.js (cw) with one row per option; here they are distributed when it appears
 //   (recognized by the keyboard row). If the rows are not the expected ones, nothing is touched.
-// - QUIT GAME (only in the exe, tauri\src\escritorio.js) moves to the footer, next to CLOSE,
+// - QUIT GAME (only in the exe, tauri\src\desktop.js) moves to the footer, next to CLOSE,
 //   outside the tabs.
 // - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena.js, prMarca); it is stored
 //   in pr.marcaMouse ("0" = off).

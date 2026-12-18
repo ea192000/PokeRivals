@@ -282,6 +282,21 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   flex-direction: column;
 }
 
+/* SAVED ROOMS: ONLINE in cyan, OFFLINE in red; hidden until the first answer */
+.online-pantalla .marca.sala-offline {
+  background: var(--magenta);
+  --acento: var(--magenta);
+}
+
+.online-pantalla .marca.sala-online {
+  background: var(--cian);
+  --acento: var(--cian);
+}
+
+.online-pantalla .marca.sin-dato {
+  visibility: hidden;
+}
+
 /* The team editor's tag (.marca, index.css), in red: it may fail with this version */
 .online-pantalla .marca.otra-version {
   background: var(--magenta);
@@ -346,19 +361,7 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   color: var(--claro);
 }
 
-.online-pantalla .campo-online {
-  --acento: var(--cian);
-  height: 30px;
-  padding: 0 14px;
-}
-
-.online-pantalla .campo-online input {
-  font-family: var(--dato);
-  font-weight: 900;
-  font-size: var(--tx-subtitulo);
-  letter-spacing: 1px;
-}
-
+/* Fields: the game's small field (.campo, like USERNAME in SETTINGS) */
 .online-pantalla .campo-puerto {
   width: 200px;
 }
@@ -371,9 +374,38 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   width: 200px;
 }
 
+/* KEY field + SHOW / HIDE; the key as dots while hidden (not type=password: no password manager prompts) */
+.online-pantalla .clave-con-ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.online-pantalla .clave-oculta input {
+  -webkit-text-security: disc;
+}
+
 /* KICK goes under the pokéballs, as wide as them */
 .online-pantalla .tarjeta-sala .expulsar-online {
   justify-content: center;
+}
+
+/* KICK + BLOCK side by side, slightly overlapped (slanted edges). On the card they do not widen the pokéballs'
+   column (the name keeps its room): the row is as wide as the balls and the buttons stick out to the left */
+.online-pantalla .acciones-carta {
+  display: inline-flex;
+  align-items: center;
+}
+
+.online-pantalla .acciones-carta > .expulsar-online + .expulsar-online {
+  margin-left: -4px;
+}
+
+.online-pantalla .lado-sala > .acciones-carta {
+  display: flex;
+  width: 0;
+  min-width: 100%;
+  justify-content: flex-end;
 }
 
 /* SPECTATORS in the room's summary (host): each name with its KICK */

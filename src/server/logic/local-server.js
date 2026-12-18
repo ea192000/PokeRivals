@@ -1040,6 +1040,9 @@
       v: 1,
       apodo: apodo,
       hardcore: !!hardcore,
+      // Random value of this account, made on creation: its code (codigoDe) comes from the name plus this, so
+      // two accounts with the same name on different PCs differ. Accounts made before it have none (same code as before)
+      accountSeed: azarId(16),
       marcas: [],
       progreso: null,
       coleccion: [],
@@ -3575,7 +3578,9 @@
             ia: iaRed,
           };
           if (rd.bot2 && rd.bot2.equipo && rd.bot2.equipo.length) rivalRed.extra = [{ entrenador: rd.bot2.entrenador || "azul", equipo: copiaRed(rd.bot2.equipo), ia: iaRed }];
-          var opcionesRed = { publico: publicoEntre(PUBLICO.red), cartel: "red" };
+          // The crowd: the host's draw (the same on every PC); a host without it, this PC's own
+          var tiradaRed = typeof rd.publico === "number" && rd.publico >= 0 && rd.publico <= 1 ? rd.publico : Math.random();
+          var opcionesRed = { publico: PUBLICO.red[0] + tiradaRed * (PUBLICO.red[1] - PUBLICO.red[0]), cartel: "red" };
           if (rd.aliado2 && rd.aliado2.equipo && rd.aliado2.equipo.length) opcionesRed.aliados = [{ entrenador: rd.aliado2.entrenador || "misty", equipo: copiaRed(rd.aliado2.equipo), ia: iaRed }];
           fondoDePantalla("poner", rd.mapa, opcionesRed.publico);
           this.abrirPelea(n, msg, rivalRed, rd.mapa, undefined, undefined, opcionesRed);
@@ -4320,7 +4325,7 @@
         fase: "lista",
         jugadorId: 1,
         social: {
-          cuenta: { codigo: codigoDe(self.servidor.nombre), apodo: e.apodo, marcas: e.marcas.slice() },
+          cuenta: { codigo: codigoDe(self.servidor.nombre + (e.accountSeed || "")), apodo: e.apodo, marcas: e.marcas.slice() },
           amigos: [], entrantes: [], salientes: [], bloqueados: [],
           listas: true, invitaciones: [], aviso: null, borrada: null,
         },

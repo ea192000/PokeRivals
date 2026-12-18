@@ -50,7 +50,7 @@
     var tauri = window.__TAURI_INTERNALS__;
     if (tauri) {
       var t = tx();
-      return tauri.invoke("guardar_archivo", { nombre: nombreArchivo(datos), contenido: JSON.stringify(datos), titulo: t.dondeGuardar, tipo: t.tipoArchivo, carpeta: "replays" });
+      return tauri.invoke("save_file", { name: nombreArchivo(datos), content: JSON.stringify(datos), title: t.dondeGuardar, kind: t.tipoArchivo, folder: "replays" });
     }
     var url = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
     var a = document.createElement("a");
@@ -148,16 +148,21 @@
       api.entrenarRed(api.titulares(), function () {
         window.__PR_REPRO = null;
         if (R && R.sobreescribir) R.sobreescribir(null);
-        api.alHub();
+        if (window.__PR_IR) window.__PR_IR(volverA.ruta); else api.alHub();
       }, { repeticion: true });
-      // The replay belongs to the main menu, not to the online screen it was started from: without the #en-red
-      // address, leaving it (or reloading) goes to the menu
-      history.replaceState(null, "", location.pathname + location.search);
+      // The replay belongs to the screen it was chosen from, not to the online screen it plays through: with that
+      // screen's address, leaving it halfway (or reloading) goes back there too
+      history.replaceState(null, "", location.pathname + location.search + volverA.hash);
     }, 0);
     return true;
   }
+  // The screen the replay was chosen from (TRAINING, the ACCOUNT box on any screen...): it comes back there at the end
+  var volverA = { ruta: "hub", hash: "" };
+  var RUTA_DE_HASH = { "": "hub", "#en-red": "enRed", "#como-se-juega": "como" };
   function lanzar(d) {
     pendiente = d;
+    var h = location.hash || "";
+    volverA = { ruta: RUTA_DE_HASH[h] || h.slice(1) || "hub", hash: h };
     if (window.__PR_IR) window.__PR_IR("enRed");
   }
   function aviso(contenedor, texto, acciones) {
@@ -201,12 +206,12 @@
       aviso(contenedor, tx().conMando);
       return;
     }
-    // In the exe, the Windows "Open" window, starting in save/replays (main.rs abrir_archivo)
+    // In the exe, the Windows "Open" window, starting in save/replays (main.rs open_file)
     var tauri = window.__TAURI_INTERNALS__;
     if (tauri) {
       var t = tx();
       abierto = true;
-      tauri.invoke("abrir_archivo", { titulo: t.titulo, tipo: t.tipoArchivo, carpeta: "replays" }).then(function (texto) {
+      tauri.invoke("open_file", { title: t.titulo, kind: t.tipoArchivo, folder: "replays" }).then(function (texto) {
         abierto = false;
         if (typeof texto === "string") leerArchivo({ text: function () { return Promise.resolve(texto); } }, contenedor);
       }).catch(function (e) {
