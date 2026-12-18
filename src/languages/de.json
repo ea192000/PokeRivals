@@ -39,9 +39,10 @@
     "yaExiste": "Dieses Profil gibt es schon.",
     "lleno": "Höchstens {0} Profile.",
     "borrar": "{0|mayus} {@profileMenu.accion}",
-    "hardcore": "HARDCORE-MODUS",
+    "hardcore": "EXTREMMODUS",
     "hardcoreTip": "Wird ein {@names.pokemon} kampfunfähig, ist es für immer verloren. Lässt sich später nicht abschalten.",
-    "marcaHardcore": "(Hardcore)"
+    "marcaHardcore": "(extrem)",
+    "marcaNuevaPartidaPlus": "({@names.nuevaPartidaPlus})"
   },
   "editorFilters": {
     "tipo": "{@common.tipo}",
@@ -235,7 +236,8 @@
     "liga": {
       "one": "Liga",
       "other": "Ligen"
-    }
+    },
+    "nuevaPartidaPlus": "Neues Spiel +"
   },
   "statuses": {
     "quemadura": {
@@ -3084,6 +3086,21 @@
     },
     "combateEnRed": "{@onlineScreen.titulo}",
     "combateEnRedEtiqueta": "Netzwerkkampf",
+    "nuevaPartidaPlus": {
+      "titulo": "{@names.nuevaPartidaPlus|mayus}",
+      "descripcion": "Starte ein neues Spiel mit höherer Schwierigkeit.",
+      "abrir": "{@names.nuevaPartidaPlus|mayus} STARTEN",
+      "pregunta": "Ein {@names.nuevaPartidaPlus} beginnen?",
+      "reglas": [
+        "Das erste {@names.pokemon} deines Teams, {0}, wird dein Starter.",
+        "Dein Starter behält alles, was er hat, auch seine Items, aber wieder auf Level 5.",
+        "Du behältst alles, was du bisher freigeschaltet hast.",
+        "Deine anderen Items, Verbrauchsgegenstände und {@names.pokemon} gehen verloren.",
+        "Events und Legendäre sind wieder verfügbar.",
+        "Die CPU wird mit jedem {@names.nuevaPartidaPlus} stärker."
+      ],
+      "comenzar": "BEGINNEN"
+    },
     "amigos": "{@account.tituloAmigos|mayus}",
     "enLinea": "ONLINE",
     "conectando": "VERBINDE",
@@ -3387,55 +3404,20 @@
       "codigo": "CODE",
       "apodo": "{@login.username.etiqueta|mayus}"
     },
-    "copiar": "KOPIEREN",
-    "copiado": "KOPIERT",
     "guardar": "SPEICHERN",
-    "entrar": "{@profileMenu.entrar}",
-    "invitar": "EINLADEN",
-    "agregar": "HINZUFÜGEN",
-    "eliminar": "ENTFERNEN",
     "bloquear": "BLOCKIEREN",
     "desbloquear": "ENTSPERREN",
-    "cancelar": "{@laboratory.cancelar}",
     "cambiarUsername": "BENUTZERNAMEN ÄNDERN",
     "cambiarUsernameEn": "BENUTZERNAMEN ÄNDERN IN {0}",
-    "borrarCuenta": "KONTO LÖSCHEN",
-    "borrar": "{@profileMenu.accion}",
     "salir": "ABMELDEN",
-    "reconectar": "NEU VERBINDEN",
     "usuario": "{@account.busqueda.apodo}",
-    "eligeUsername": "WÄHLE DEINEN BENUTZERNAMEN",
-    "usernameDeCuenta": "Benutzername des Kontos",
     "usernameNuevo": "NEUER NAME",
     "usernameNuevoAria": "neuer Benutzername",
-    "tuUsername": "{@login.username.placeholder}",
-    "apodoAria": "{@login.username.etiqueta}",
-    "loVenTusRivales": "DEINE RIVALEN SEHEN IHN IN DEN RÄUMEN",
-    "alertaBorrar": "{@profileMenu.seguro}",
-    "opciones": {
-      "cerrar": "Optionen für {0} schließen",
-      "mas": "Mehr Optionen für {0}"
-    },
     "segundos": "{0} s",
-    "modo": {
-      "dos": "2 VS 2",
-      "uno": "{@onlineScreen.modos.1v1}"
-    },
     "tituloCuenta": "Konto",
     "tituloAmigos": "Freunde",
     "cuenta": "{@account.tituloCuenta|mayus}",
-    "amigos": "{@hub.amigos}",
-    "enviadas": "GESENDET",
-    "bloqueados": "BLOCKIERT",
-    "esperando": "WARTET",
-    "conectando": "{@onlineScreen.conectando|mayus}",
-    "noContesto": "DAS KONTO HAT NICHT GEANTWORTET",
-    "desconectado": "{@hub.desconectado}",
-    "cuentasNoEstan": "KONTEN GIBT ES IN DIESER VERSION NOCH NICHT",
-    "entrarCon": "ANMELDEN MIT",
-    "conProveedor": "MIT {0}",
-    "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
-    "notaConCuenta": "Mit Konto hast du Sammlung und Freunde auf jedem Computer, siehst, wer online ist, und lädst sie in deinen Raum ein."
+    "bloqueados": "BLOCKIERT"
   },
   "slowBrowser": {
     "titulo": "DAS SPIEL LÄUFT LANGSAM",
@@ -4425,7 +4407,7 @@
     "apodo": {
       "corto": "Der Benutzername braucht mindestens 3 Zeichen.",
       "largo": "Der Benutzername darf höchstens 16 Zeichen haben.",
-      "caracteres": "Nur Buchstaben, Zahlen, Bindestrich und Unterstrich (keine Leerzeichen)."
+      "caracteres": "{@onlineRoom.apodoLetras}"
     },
     "codigo": {
       "largo": "Der Freundescode hat 8 Zeichen.",

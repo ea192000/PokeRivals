@@ -710,20 +710,23 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   background: var(--fondo);
 }
 
-/* On the right: the team's pokéballs (2 rows of 3) and, for the host, KICK under them */
+/* On the right: the team's pokéballs (2 rows of 3) and, for the host, KICK under them. Always at the same height
+   (where they are with the buttons below), so the cards' pokéballs line up with or without buttons */
 .online-pantalla .lado-sala {
   flex: none;
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  margin-top: 7px;
   margin-left: auto;
   margin-right: 6px;
 }
 
 .online-pantalla .bolas-sala {
   display: grid;
-  grid-template-columns: repeat(3, 24px);
-  gap: 6px 8px;
+  grid-template-columns: repeat(3, 18px);
+  gap: 4px 6px;
 }
 
 .online-pantalla .tarjeta-sala.vacia {
@@ -749,8 +752,9 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
 .online-pantalla .apodo-sala {
   font-family: var(--dato);
   font-weight: 900;
-  font-size: var(--tx-subtitulo);
-  letter-spacing: 1px;
+  /* A bit smaller than a subtitle: a username can be 16 characters long */
+  font-size: calc(var(--tx-subtitulo) - 2px);
+  letter-spacing: .5px;
   color: var(--claro);
   overflow: hidden;
   text-overflow: ellipsis;

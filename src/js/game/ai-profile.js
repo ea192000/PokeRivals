@@ -6,7 +6,7 @@ import {
 import {
   t as r
 } from "/js/game/combos.js";
-var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
+var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`, `T7`, `T8`, `T9`, `T10`],
   a = {
     usaNiebla: !1,
     prefiereGas: !1,
@@ -119,6 +119,88 @@ var i = [`T1`, `T2`, `T3`, `T4`, `T5`, `T6`],
       apuntar: .12,
       pisoEntreTiros: .3,
       ...o
+    },
+    // 7 to 10: only with HARD or NEW GAME + (game-rules.js). From the 6 to the 10, the most perfect it can be: it reacts
+    // sooner and with less noise, always leaves the areas and weighs types, chains moves and aims faster.
+    T7: {
+      ritmo: [`normal`, `dificil`, 1],
+      reaccion: 0.17,
+      errorPunteria: 0,
+      lectura: 1,
+      areas: 0.5,
+      tipos: 0.78,
+      cambios: [`estado`, `vidaBaja`, `desventaja`, `amenaza`, `reserva`],
+      movimiento: `kitea`,
+      kitea: !0,
+      cubreContacto: !0,
+      acecho: 1,
+      alejaSalida: 1,
+      curaCritica: !0,
+      cadencia: 0.31,
+      apuntar: 0.1,
+      pisoEntreTiros: 0.27,
+      ruido: 0.25,
+      ...o
+    },
+    T8: {
+      ritmo: [`normal`, `dificil`, 1],
+      reaccion: 0.14,
+      errorPunteria: 0,
+      lectura: 1,
+      areas: 0.67,
+      tipos: 0.85,
+      cambios: [`estado`, `vidaBaja`, `desventaja`, `amenaza`, `reserva`],
+      movimiento: `kitea`,
+      kitea: !0,
+      cubreContacto: !0,
+      acecho: 1,
+      alejaSalida: 1,
+      curaCritica: !0,
+      cadencia: 0.27,
+      apuntar: 0.07,
+      pisoEntreTiros: 0.24,
+      ruido: 0.2,
+      ...o
+    },
+    T9: {
+      ritmo: [`normal`, `dificil`, 1],
+      reaccion: 0.11,
+      errorPunteria: 0,
+      lectura: 1,
+      areas: 0.84,
+      tipos: 0.93,
+      cambios: [`estado`, `vidaBaja`, `desventaja`, `amenaza`, `reserva`],
+      movimiento: `kitea`,
+      kitea: !0,
+      cubreContacto: !0,
+      acecho: 1,
+      alejaSalida: 1,
+      curaCritica: !0,
+      cadencia: 0.24,
+      apuntar: 0.05,
+      pisoEntreTiros: 0.21,
+      ruido: 0.15,
+      ...o
+    },
+    T10: {
+      ritmo: [`normal`, `dificil`, 1],
+      reaccion: 0.08,
+      errorPunteria: 0,
+      lectura: 1,
+      areas: 1,
+      tipos: 1,
+      cambios: [`estado`, `vidaBaja`, `desventaja`, `amenaza`, `reserva`],
+      movimiento: `kitea`,
+      kitea: !0,
+      cubreContacto: !0,
+      acecho: 1,
+      alejaSalida: 1,
+      curaCritica: !0,
+      cadencia: 0.2,
+      apuntar: 0.03,
+      pisoEntreTiros: 0.18,
+      ruido: 0.1,
+      ...o
     }
   };
 
@@ -127,7 +209,7 @@ function l(r) {
   return {
     ...t(n[i], n[a], o),
     reaccion: r.reaccion,
-    ruidoReaccion: s,
+    ruidoReaccion: r.ruido ?? s,
     errorPunteria: r.errorPunteria,
     esquiva: r.lectura / e,
     saleDeAreas: r.areas,
@@ -163,15 +245,19 @@ var u = {
     T3: l(c.T3),
     T4: l(c.T4),
     T5: l(c.T5),
-    T6: l(c.T6)
+    T6: l(c.T6),
+    T7: l(c.T7),
+    T8: l(c.T8),
+    T9: l(c.T9),
+    T10: l(c.T10)
   },
   d = i.length;
 
 function f(e) {
   if (!Number.isFinite(e) || e < 1 || e > d) throw RangeError(window.PR_CONSOLA.texto(`habilidadFuera`, [e]));
   let t = Math.floor(e),
-    n = u[i[t - 1] ?? `T6`],
-    r = u[i[Math.min(t, i.length - 1)] ?? `T6`],
+    n = u[i[t - 1] ?? `T10`],
+    r = u[i[Math.min(t, i.length - 1)] ?? `T10`],
     a = e - t,
     o = {};
   for (let e of Object.keys(n)) {

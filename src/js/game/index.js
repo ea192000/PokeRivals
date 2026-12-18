@@ -115,7 +115,6 @@ import {
   it as te,
   nt as re,
   o as ie,
-  p as ae,
   q as oe,
   r as se,
   rt as ce,
@@ -263,7 +262,6 @@ import {
   K as Dn,
   Kt as On,
   Lt as An,
-  M as jn,
   Mt as Mn,
   Nt as Pn,
   O as Fn,
@@ -12209,6 +12207,8 @@ function Uy(e, t) {
     totalDex: window.__PR_POKEDEX?.completa?.() ? prTotalDex() : 151 + Cu(t.coleccion).filter(e => e > 151 && e !== 1e3).length + (window.__PR_MEGAS?.vistas().length ?? 0),
     sigue: Hy(n, t.run, t),
     medallas: By(ot(n.medallas)),
+    // NEW GAME + rounds (local-server.js nuevaPartidaPlus): the lab, training and shop items are open from the start
+    newGamePlus: n.newGamePlus || 0,
     pago: Te(n),
     misiones: t.misiones ? zy(t.misiones) : null
   } : {
@@ -14894,7 +14894,7 @@ var FS = class e {
         o: e,
         precio: n,
         cantidad: 1,
-        abierto: hS(e, t?.progreso?.medallas ?? 0),
+        abierto: hS(e, t?.progreso?.newGamePlus > 0 ? -1 : t?.progreso?.medallas ?? 0),
         // Shop only: "tiene" = in the inventory + equipped on a Pokémon; "libres" = only the unequipped ones (the ones that can be sold)
         tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal` ? this.o.coleccion().filter(t => (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
         libres: t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0,
@@ -15838,7 +15838,7 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
           laboratorio: `__PR_LABORATORIO`,
           enRed: `__PR_ONLINE`
         }[e]];
-      if (!m || e !== `enRed` && (t.tipo !== `lista` || t.sigue.enRun || t.medallas.kanto < (e === `laboratorio` ? 1 : 2))) return history.replaceState(null, ``, location.pathname + location.search), this.redirigir(`hub`);
+      if (!m || e !== `enRed` && (t.tipo !== `lista` || t.sigue.enRun || (t.newGamePlus > 0 ? 99 : t.medallas.kanto) < (e === `laboratorio` ? 1 : 2))) return history.replaceState(null, ``, location.pathname + location.search), this.redirigir(`hub`);
       return n.ponerPantalla = t => {
         a ? (a = !1, r = t) : i(t)
       }, m.abrir(n), r
@@ -16371,7 +16371,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.5.1`,
+var FC = `V1.5.2`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16422,7 +16422,8 @@ function GC(e) {
     n = e.modo === `username` ? KC(e, t) : [window.__PR_MENU_INGRESO({
       error: t,
       boton: D,
-      formar: E
+      formar: E,
+      icono: A
     }), t],
     r = k(`div`, {
       class: `caja-ingreso propio`,
@@ -16590,7 +16591,7 @@ function $C(e) {
 }
 
 function ew(e, t = `pelea`) {
-  window.__PR_EQUIPO?.paraTutorial?.(false), e.rutaActual().ruta === `prueba` && (iC(`pruebaFin`, t), e.marcas.marcar(`prueba`), e.marcas.marcar(`comoSeJuega`), e.ir(`starters`))
+  window.__PR_EQUIPO?.paraTutorial?.(false), e.rutaActual().ruta === `prueba` && (iC(`pruebaFin`, t), t === `pelea` && e.marcas.marcar(`tutorialPlayed`), e.marcas.marcar(`prueba`), e.marcas.marcar(`comoSeJuega`), e.ir(`starters`))
 }
 var tw = 5e3,
   nw = class {
@@ -17069,206 +17070,87 @@ Object.assign(window.__PR_UI, {
     no: w().no
   })
 });
-var X = window.PR_IDIOMA.dicc("account"),
-  dw = [{
-    id: `google`,
-    texto: `GOOGLE`
-  }, {
-    id: `discord`,
-    texto: `DISCORD`
-  }];
+var X = window.PR_IDIOMA.dicc("account");
 
-function fw(e) {
-  let t = (e ?? ``).split(`,`).map(e => e.trim().toLowerCase()).filter(e => e.length > 0);
-  if (t.length === 0) return dw;
-  let n = dw.filter(e => t.includes(e.id));
-  return n.length > 0 ? n : dw
-}
-var pw = fw(void 0);
-
-function hw(e, t) {
-  navigator.clipboard?.writeText(e).then(() => {
-    t.textContent = X().copiado
-  }).catch(() => void 0)
-}
-
-
-function _w(e, t, n) {
+// ACCOUNT box: USERNAME (with the hardcore / NEW GAME + marks) and CHANGE USERNAME. The local profile always has a
+// name (the profile's), so there is nothing else to show here.
+function _w(e) {
   let r = e.cuenta;
-  if (!r) return null;
-  let i = X();
-  if (r.apodo) {
-    let e = O(i.copiar, () => hw(r.codigo, e), `chico`),
-      a = r.apodo,
-      o = window.__PR_PERFILES,
-      s = o?.activo?.(),
-      c = s && o.hardcore?.(s) ? ` (hardcore)` : ``;
-    return k(`div`, {
-      class: `fila-usuario fila-apodo-cuenta`
-    }, k(`span`, {
-      class: `etiqueta`
-    }, i.usuario), k(`span`, {
-      class: `apodo-cuenta`
-    }, a + c), k(`span`, {
-      class: `codigo-amigo`
-    }, jn(r.codigo)), e)
-  }
-  let a = k(`input`, {
-    type: `text`,
-    maxlength: `16`,
-    autocomplete: `nickname`,
-    spellcheck: `false`,
-    placeholder: i.eligeUsername,
-    "aria-label": i.usernameDeCuenta
-  });
-  a.value = Tn(n).ok ? n : ``;
-  let o = () => {
-    let e = Tn(a.value);
-    e.ok ? t?.elegirApodo(e.apodo) : (a.setCustomValidity(e.error), a.reportValidity())
-  };
-  return a.addEventListener(`keydown`, e => {
-    e.key === `Enter` && (e.stopPropagation(), o())
-  }), a.addEventListener(`input`, () => a.setCustomValidity(``)), k(`div`, {
+  if (!r?.apodo) return null;
+  let i = X(),
+    o = window.__PR_PERFILES,
+    s = o?.activo?.(),
+    pm = window.PR_IDIOMA.dicc(`profileMenu`),
+    // Hardcore (red skull) and one gold plus per NEW GAME + round (at most 5, as in the login) next to the name; the
+    // text stays for screen readers
+    c = [s && o.hardcore?.(s) ? [`calavera`, `hardcore`, pm.marcaHardcore] : null, ...Array.from({
+      length: s ? Math.min(o.newGamePlus?.(s) || 0, 5) : 0
+    }, () => [`mas`, `nueva-partida-plus`, pm.marcaNuevaPartidaPlus])].filter(Boolean).map(([e, t, n]) => k(`span`, {
+      class: `marca-perfil ${t}`,
+      title: n,
+      "aria-label": n,
+      role: `img`
+    }, A(e, 1)));
+  return k(`div`, {
     class: `fila-usuario fila-apodo-cuenta`
   }, k(`span`, {
     class: `etiqueta`
-  }, i.usuario), k(`label`, {
-    class: `campo`,
-    "data-forma": `/ /`
-  }, a), pr(i.guardar, o, `chico`))
+  }, i.usuario), k(`span`, {
+    class: `apodo-cuenta`
+  }, r.apodo, ...c))
 }
 
 
 function Cw(e, t, n, r) {
   let i = X(),
     a = t.cuenta?.cambioDeApodoEn ?? 0,
+    c = t.cuenta?.apodo ?? ``,
     o = k(`div`, {
       class: `pie-amigos`
     });
   if (e.cambiandoApodo) {
+    // Starts with the current name, to edit it without typing it again
     let t = k(`input`, {
       type: `text`,
       maxlength: `16`,
       spellcheck: `false`,
+      value: c,
       placeholder: i.usernameNuevo,
       "aria-label": i.usernameNuevoAria
+    });
+    // Focused with the cursor at the end, ready to edit (once the box has put it on screen)
+    requestAnimationFrame(() => {
+      t.isConnected && (t.focus({
+        preventScroll: !0
+      }), t.setSelectionRange(t.value.length, t.value.length))
     });
     return o.append(k(`label`, {
       class: `campo`,
       "data-forma": `/ /`
     }, t), pr(i.guardar, () => {
-      let i = Tn(t.value);
-      i.ok ? (n.elegirApodo(i.apodo), e.cambiandoApodo = !1, r()) : (t.setCustomValidity(i.error), t.reportValidity())
+      // Cleaned without warning, like when creating the profile; if nothing is left, the name stays as it was
+      let i = window.__PR_PERFILES.nombreVisible(t.value);
+      i && n.elegirApodo(i), e.cambiandoApodo = !1, r()
     }, `chico`), O(w().no, () => {
       e.cambiandoApodo = !1, r()
     }, `chico`)), o
   }
-  if (e.confirmarBorrado) return o.append(k(`span`, {
-    class: `nota-cuenta alerta`
-  }, i.alertaBorrar), O(w().siAccion(i.borrar), () => {
-    n.borrarCuenta(), e.confirmarBorrado = !1
-  }, `peligro chico`), O(w().no, () => {
-    e.confirmarBorrado = !1, r()
-  }, `chico`)), o;
   let s = O(a > 0 ? i.cambiarUsernameEn(Sn(a).toUpperCase()) : i.cambiarUsername, () => {
     e.cambiandoApodo = !0, r()
   }, `chico`);
-  return s.disabled = a > 0 || t.cuenta?.apodo === null, o.append(s, O(i.borrarCuenta, () => {
-    e.confirmarBorrado = !0, r()
-  }, `peligro chico`)), o
+  return s.disabled = a > 0 || t.cuenta?.apodo === null, o.append(s), o
 }
-
-
-function Tw(e) {
-  let t = X(),
-    n = k(`input`, {
-      type: `text`,
-      maxlength: `16`,
-      autocomplete: `nickname`,
-      spellcheck: `false`,
-      placeholder: t.tuUsername,
-      "aria-label": t.apodoAria
-    });
-  n.value = e.apodoInvitado();
-  let r = k(`span`, {
-      class: `nota-cuenta`
-    }, t.loVenTusRivales),
-    i = () => {
-      let t = Fn(n.value);
-      t.ok ? (e.cambiarApodoInvitado(t.apodo), r.textContent = w().guardado.guardado, r.className = `nota-cuenta`) : (r.textContent = t.error.toUpperCase(), r.className = `nota-cuenta alerta`)
-    };
-  return n.addEventListener(`keydown`, e => {
-    e.key === `Enter` && (e.stopPropagation(), i())
-  }), k(`div`, {
-    class: `fila-usuario`
-  }, k(`span`, {
-    class: `etiqueta`
-  }, t.usuario), k(`label`, {
-    class: `campo`,
-    "data-forma": `/ /`
-  }, n), pr(t.guardar, i, `chico`), r)
-}
-
-function Ew(e, t, n) {
-  let r = X(),
-    i = k(`div`, {
-      class: `fila-usuario`
-    }, k(`span`, {
-      class: `etiqueta`
-    }, r.cuenta));
-  if (e.fase === `apagada`) return i.append(k(`span`, {
-    class: `nota-cuenta`
-  }, r.cuentasNoEstan)), i;
-  if (e.fase === `invitado` || e.fase === `cargando`) return i.append(k(`span`, {
-    class: `nota-cuenta`
-  }, r.entrarCon), ...pw.map(n => {
-    let r = O(n.texto, () => t.entrar(n.id), `proveedor`);
-    return r.disabled = e.fase === `cargando`, r
-  })), i;
-  if (e.fase === `conectando`) {
-    let n = Pc(e.lobby);
-    i.append(k(`span`, {
-      class: `nota-cuenta${n?` alerta`:``}`
-    }, n ? r.noContesto : r.conectando)), n && i.append(O(w().carga.reintentar, () => t.control.reintentar(), `chico`))
-  } else e.fase === `desconectada` ? i.append(k(`span`, {
-    class: `nota-cuenta alerta`
-  }, r.desconectado), O(r.reconectar, () => t.control.conectar(), `chico`)) : i.append(k(`span`, {
-    class: `nota-cuenta`
-  }, r.conProveedor((t.proveedor() ?? r.tuCuenta).toUpperCase())));
-  return i
-}
-
-function Dw(e) {
-  let t = e.aviso ?? (Pc(e.lobby) ? e.lobby?.social?.aviso?.texto ?? null : null);
-  return t ? k(`div`, {
-    class: `aviso-amigos error`
-  }, t) : null
-}
-var Ow = e => e.filter(e => e !== null);
 
 function kw(e, t, n, r) {
-  if (e.fase === `apagada`) return [Tw(t), Ew(e, t, !1)];
-  if (e.fase === `invitado` || e.fase === `cargando`) return Ow([Tw(t), Ew(e, t, !1), k(`p`, {
-    class: `nota`
-  }, X().notaConCuenta), Dw(e)]);
   let i = e.fase === `lista` ? e.lobby?.social ?? null : null,
-    a = t.control.clienteActual,
-    o = i ? _w(i, a, t.apodoInvitado()) : null,
-    s = i && a ? Cw(n, i, a, r) : null;
-  return Ow([o, Ew(e, t, !1), Dw(e), Aw(e), s])
-}
-
-function Aw(e) {
-  return e.fase === `desconectada` || e.fase === `conectando` && Pc(e.lobby) ? Je(`servidor`) : null
+    a = t.control.clienteActual;
+  return [i ? _w(i) : null, i && a ? Cw(n, i, a, r) : null].filter(e => e !== null)
 }
 
 
 function Mw(e, t, n, r, i, a = []) {
   let o = {
-      busqueda: `codigo`,
-      confirmarBorrado: !1,
-      cambiandoApodo: !1,
-      opcionesDe: null
+      cambiandoApodo: !1
     },
     s = k(`div`, {
       class: `contenido-usuario`
@@ -17294,7 +17176,22 @@ function Mw(e, t, n, r, i, a = []) {
   }), l
 }
 
-function Nw(e, t) {
+// NEW GAME + row of the account box (before LAST BATTLE), with its gold button: opens PRngModal on top
+function PRngFila(e, t) {
+  if (!t || !window.__PR_NG_PLUS?.disponible()) return [];
+  let n = K().nuevaPartidaPlus;
+  return [k(`div`, {
+    class: `fila-usuario fila-nueva-partida-plus`
+  }, k(`span`, {
+    class: `etiqueta`
+  }, n.titulo), k(`span`, {
+    class: `nota-cuenta`
+  }, n.descripcion), D(n.abrir, () => PRngModal(e, t), {
+    clase: `chico nueva-partida-plus`
+  }))]
+}
+
+function Nw(e, t, app) {
   let n = null,
     r = D(X().salir, () => {
       n?.cerrar(), t.control.salir()
@@ -17307,7 +17204,7 @@ function Nw(e, t) {
       r.hidden = !t, r.disabled = !t
     };
   // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 
@@ -17708,8 +17605,9 @@ function uT(e, t, primera) {
 function dT(e, t, n, r) {
   let i = gT(e.cuenta),
     PM = e.historia.tipo === `lista` ? e.historia.medallas.kanto : e.historia.tipo === `cargando` ? 99 : 0,
-    PB = m => PM >= m ? void 0 : K().conMedallas(m),
-    PC = (m, nom, lider) => PM >= m ? null : () => void 0,
+    PMng = e.historia.tipo === `lista` && e.historia.newGamePlus > 0 ? 99 : PM,
+    PB = m => PMng >= m ? void 0 : K().conMedallas(m),
+    PC = (m, nom, lider) => PMng >= m ? null : () => void 0,
     PL = K().laboratorio,
     // Gym or challenge in progress (run): same criterion as the fixed team. Elite Four releases
     // the run between leaders, so there you can go to the shop / safari / lab / training.
@@ -17828,8 +17726,12 @@ function _T(e) {
 
 function vT(e, t) {
   let n = [],
+    P = window.__PR_PERFILES,
+    s = P?.activo?.(),
     r = k(`button`, {
-      class: `chip-cab usuario${e.tipo===`desconectada`?` desconectada`:``}`,
+      // Gold when NEW GAME + can start (CHAMPION CHALLENGES, outside a gym or challenge): it is in the account box.
+      // Hardcore: red icon; a profile already in NEW GAME +: gold text (ui-tweaks.css)
+      class: `chip-cab usuario${e.tipo===`desconectada`?` desconectada`:``}${window.__PR_NG_PLUS?.disponible()?` nueva-partida-plus`:``}${s&&P.hardcore?.(s)?` hardcore`:``}${s&&P.newGamePlus?.(s)>0?` new-game-plus-round`:``}`,
       type: `button`,
       "data-forma": `/ /`,
       "data-foco": `usuario`,
@@ -17859,6 +17761,29 @@ function PRonline(e) {
   return t.addEventListener(`click`, e), t
 }
 
+
+// The NEW GAME + window, like the shop's (MOCHI RESET...): the Pokémon that stays, the question, the rules
+// and START. On starting, the profile is rebuilt and the login screen opens (local-server.js)
+function PRngModal(e, t) {
+  let n = window.__PR_NG_PLUS,
+    r = n?.inicial(),
+    i = r ? t.rutas.equipos.miembros().find(e => e.slot === r.slot) : null;
+  if (!i) return;
+  let a = K().nuevaPartidaPlus,
+    o = pr(a.comenzar, () => {
+      s.cerrar(), n.comenzar()
+    }),
+    s = Ec(e, {
+      titulo: a.titulo,
+      clase: `cuadro-compra cuadro-nueva-partida-plus`,
+      cuerpo: [k(`div`, {
+        class: `fila-compra`
+      }, jp(prSpriteKey(i), `frente`, DS, !!i.shiny), k(`p`, {}, a.pregunta)), k(`ul`, {
+        class: `reglas-nueva-partida-plus`
+      }, ...a.reglas.map(e => k(`li`, {}, typeof e == `function` ? e(t.nombre(i.key)) : e)))],
+      acciones: [o]
+    })
+}
 
 function bT(e) {
   let t = k(`button`, {
@@ -18011,13 +17936,7 @@ function DD(e) {
 
 function OD(e) {
   return {
-    control: e.cuenta,
-    apodoInvitado: () => e.apodo,
-    cambiarApodoInvitado: t => {
-      e.apodo = t, ae(Fl, t)
-    },
-    entrar: t => e.entrarConCuenta(t),
-    proveedor: m
+    control: e.cuenta
   }
 }
 
@@ -18327,7 +18246,7 @@ function HD(e) {
       }) : e.ir(`market`),
       pokemon: () => e.ir(`pokemon`),
       coleccion: t => e.ir(t),
-      usuario: () => void Nw(n.el, OD(e)),
+      usuario: () => void Nw(n.el, OD(e), e),
       reconectar: () => e.cuenta.conectar(),
       ajustes: () => cw(n.el),
       comoSeJuega: () => e.ir(`como`)
@@ -19537,9 +19456,6 @@ var xO = class {
   apodoDelHola() {
     let e = Fn(this.apodo);
     return e.ok ? e.apodo : w().jugador
-  }
-  entrarConCuenta(e) {
-    ae(d.proveedor, e), this.cuenta.entrar(e)
   }
   sesionDeArena() {
     let e = document.getElementById(`juego`),

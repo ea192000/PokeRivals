@@ -252,6 +252,8 @@
     ID: PARCHE,
     oferta: function (estado) {
       var desde = P() ? P().DESDE_PARCHE : 5, med = estado && estado.progreso ? estado.progreso.medallas : 0;
+      // NEW GAME +: open from the start
+      if (estado && estado.progreso && estado.progreso.newGamePlus > 0) med = -1;
       return { id: PARCHE, nombre: window.PR_IDIOMA.t(REF_PARCHE) || "", o: null, precio: precio(), cantidad: 1, abierto: !!(med & (1 << (desde - 1))), tiene: 0, desde: desde };
     },
     queSeCompra: function () { return window.PR_IDIOMA.conArticulo(REF_PARCHE, "definido"); },

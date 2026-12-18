@@ -1,6 +1,6 @@
 [package]
 name = "pokerivals"
-version = "1.5.1"
+version = "1.5.2"
 description = "PokeRivals local para Windows"
 edition = "2021"
 

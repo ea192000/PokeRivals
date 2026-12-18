@@ -5159,7 +5159,7 @@ var R = (e, t) => Ds().min(e).max(t),
     z: B(-z.coordenada, z.coordenada)
   }),
   G = j().length(8).regex(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/),
-  Mc = j().min(3).max(z.apodo).regex(/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_-]+$/),
+  Mc = j().min(3).max(z.apodo).regex(/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_-]+(?: [A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_-]+)*$/),
   Nc = I([`desconectado`, `conectado`, `enSala`, `enCombate`]),
   Ic = I([`prueba`, `comoSeJuega`]),
   Gc = F({

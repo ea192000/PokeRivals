@@ -1235,7 +1235,7 @@ function Vn(e) {
 
 
 function Zn(t) {
-  let n = t.trim().normalize(`NFC`);
+  let n = t.trim().replace(/\s+/g, ` `).normalize(`NFC`);
   return n.length < 3 ? {
     ok: !1,
     error: Y().apodo.corto
@@ -1251,8 +1251,7 @@ function Zn(t) {
   }
 }
 
-var $n = e => `${e.slice(0,4)}-${e.slice(4)}`,
-  er = `https://pokemon-arena-servidor.fly.dev`;
+var er = `https://pokemon-arena-servidor.fly.dev`;
 
 function tr(e) {
   let t = e => {
@@ -1305,6 +1304,8 @@ var
     moneda: [`..XXXXX..`, `.XX...XX.`, `XX..X..XX`, `X..XXX..X`, `X..XX...X`, `X...XX..X`, `XX.XXX.XX`, `.XX.X.XX.`, `..XXXXX..`],
     mision: [`XXXXXXXXX`, `X.......X`, `X...X...X`, `X..XXX..X`, `X...X...X`, `X...X...X`, `X.......X`, `X...X...X`, `XXXXXXXXX`],
     estrella: [`....X....`, `...XXX...`, `...XXX...`, `XXXXXXXXX`, `.XXXXXXX.`, `..XXXXX..`, `..XXXXX..`, `.XX...XX.`, `.X.....X.`],
+    calavera: [`..XXXXX..`, `.XXXXXXX.`, `XXXXXXXXX`, `X..XXX..X`, `X..XXX..X`, `XXXX.XXXX`, `.XXXXXXX.`, `..X.X.X..`, `..XXXXX..`],
+    mas: [`...XXX...`, `...XXX...`, `...XXX...`, `XXXXXXXXX`, `XXXXXXXXX`, `XXXXXXXXX`, `...XXX...`, `...XXX...`, `...XXX...`],
     persona: [`...XXX...`, `..XXXXX..`, `..XXXXX..`, `...XXX...`, `.........`, `.XXXXXXX.`, `XXXXXXXXX`, `XXXXXXXXX`, `XXXXXXXXX`],
     red: [`XX.....XX`, `.XX...XX.`, `..XX.XX..`, `...XXX...`, `....X....`, `.........`, `....X....`, `...XXX...`, `....X....`],
     engranaje: [`.....XX.....`, `.XX..XX..XX.`, `.XXXXXXXXXX.`, `..XXXXXXXX..`, `..XXX..XXX..`, `XXXX....XXXX`, `XXXX....XXXX`, `..XXX..XXX..`, `..XXXXXXXX..`, `.XXXXXXXXXX.`, `.XX..XX..XX.`, `.....XX.....`],
@@ -1483,5 +1484,5 @@ function ci(e) {
   })).filter(e => e.n !== 0)
 }
 export {
-  Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, $n as M, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, Jt as ct, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
+  Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, Jt as ct, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
 };

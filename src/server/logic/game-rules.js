@@ -4,8 +4,8 @@
 // - compensaFijo(): fixed damage (Sonic Boom, Seismic Toss, Psywave, Super Fang,
 //   Bide) comes divided by BASE and always hits for what its text says, with any
 //   reduction (curvas.js, Di).
-// DIFFICULTY: shifts the AI skill of all rivals (perfilDeIa.js, m), between 1 and 6.
-// Stored in pr.dificultad.
+// DIFFICULTY: shifts the AI skill of all rivals (ai-profile.js, m), between 1 and 6. Stored in pr.dificultad.
+// HARD and NEW GAME + (+1 per round, local-server.js progreso.newGamePlus) go past 6, up to 10 (ai-profile.js T7-T10).
 // SPEED: the time step of each battle frame (arena.js, cuadro) is multiplied by
 // this factor, so everything slows down evenly. Stored in pr.ritmo.
 (function () {
@@ -56,7 +56,7 @@
 
   window.__PR_REGLAS_JUEGO = {
     niveles: ["deshabilitado", "normal", "alta"],
-    sobreescribir: function (reglas) { pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad, dificultad: reglas.dificultad } : null; },
+    sobreescribir: function (reglas) { pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad, dificultad: reglas.dificultad, newGamePlus: reglas.newGamePlus } : null; },
     reduce: function (id) { return (NIVELES[id || reducirVivo()] || NIVELES.normal).reduce; },
     actual: function () { return reducirVivo(); },
     poner: function (id) {
@@ -74,11 +74,19 @@
       dificultad = id;
       guardar("pr.dificultad", id);
     },
+    // NEW GAME + rounds of the profile (a replay: the ones it was played with; a network battle: none)
+    newGamePlus: function () {
+      if (pisadas) return Number(pisadas.newGamePlus) > 0 ? Number(pisadas.newGamePlus) : 0;
+      var ng = window.__PR_NG_PLUS;
+      return ng ? ng.rondas() : 0;
+    },
     habilidad: function (h) {
       if (!Number.isFinite(h)) return h;
       // NETWORK BATTLE: the CPU plays with the same skill on both PCs (the local difficulty does not apply)
-      if (pisadas) return Math.min(6, Math.max(1, h + (DIFICULTADES[pisadas.dificultad] || 0)));
-      return Math.min(6, Math.max(1, h + DIFICULTADES[dificultad]));
+      var d = pisadas ? pisadas.dificultad : dificultad;
+      var ng = this.newGamePlus();
+      var tope = d === "dificil" || ng > 0 ? 10 : 6;
+      return Math.min(tope, Math.max(1, h + (DIFICULTADES[d] || 0) + ng));
     },
 
     velocidades: ["rapida", "normal", "lenta"],

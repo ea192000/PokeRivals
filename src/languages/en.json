@@ -41,7 +41,8 @@
     "borrar": "{@profileMenu.accion} {0|mayus}",
     "hardcore": "HARDCORE MODE",
     "hardcoreTip": "If a {@names.pokemon} faints, it's gone forever. Can't be turned off later.",
-    "marcaHardcore": "(hardcore)"
+    "marcaHardcore": "(hardcore)",
+    "marcaNuevaPartidaPlus": "({@names.nuevaPartidaPlus})"
   },
   "editorFilters": {
     "tipo": "{@common.tipo}",
@@ -235,7 +236,8 @@
     "liga": {
       "one": "League",
       "other": "Leagues"
-    }
+    },
+    "nuevaPartidaPlus": "New Game +"
   },
   "statuses": {
     "quemadura": {
@@ -3084,6 +3086,21 @@
     },
     "combateEnRed": "{@onlineScreen.titulo}",
     "combateEnRedEtiqueta": "Network battle",
+    "nuevaPartidaPlus": {
+      "titulo": "{@names.nuevaPartidaPlus|mayus}",
+      "descripcion": "Start a new game with higher difficulty.",
+      "abrir": "START {@names.nuevaPartidaPlus|mayus}",
+      "pregunta": "Start a {@names.nuevaPartidaPlus}?",
+      "reglas": [
+        "The first {@names.pokemon} in your team, {0}, will be your starter.",
+        "Your starter keeps everything it has, items included, but goes back to level 5.",
+        "You keep everything you have unlocked so far.",
+        "You lose your other items, consumables and {@names.pokemon}.",
+        "Events and legendaries are available again.",
+        "The CPU gets harder with each {@names.nuevaPartidaPlus}."
+      ],
+      "comenzar": "START"
+    },
     "amigos": "{@account.tituloAmigos|mayus}",
     "enLinea": "ONLINE",
     "conectando": "CONNECTING",
@@ -3387,55 +3404,20 @@
       "codigo": "CODE",
       "apodo": "{@login.username.etiqueta|mayus}"
     },
-    "copiar": "COPY",
-    "copiado": "COPIED",
     "guardar": "SAVE",
-    "entrar": "{@profileMenu.entrar}",
-    "invitar": "INVITE",
-    "agregar": "ADD",
-    "eliminar": "REMOVE",
     "bloquear": "BLOCK",
     "desbloquear": "UNBLOCK",
-    "cancelar": "{@laboratory.cancelar}",
     "cambiarUsername": "CHANGE USERNAME",
     "cambiarUsernameEn": "CHANGE USERNAME IN {0}",
-    "borrarCuenta": "DELETE ACCOUNT",
-    "borrar": "{@profileMenu.accion}",
     "salir": "LOG OUT",
-    "reconectar": "RECONNECT",
     "usuario": "{@account.busqueda.apodo}",
-    "eligeUsername": "CHOOSE YOUR USERNAME",
-    "usernameDeCuenta": "account username",
     "usernameNuevo": "NEW USERNAME",
     "usernameNuevoAria": "new username",
-    "tuUsername": "{@login.username.placeholder}",
-    "apodoAria": "{@login.username.etiqueta}",
-    "loVenTusRivales": "YOUR RIVALS SEE IT IN THE ROOMS",
-    "alertaBorrar": "{@profileMenu.seguro}",
-    "opciones": {
-      "cerrar": "Close the options for {0}",
-      "mas": "More options for {0}"
-    },
     "segundos": "{0} s",
-    "modo": {
-      "dos": "2 VS 2",
-      "uno": "{@onlineScreen.modos.1v1}"
-    },
     "tituloCuenta": "Account",
     "tituloAmigos": "Friends",
     "cuenta": "{@account.tituloCuenta|mayus}",
-    "amigos": "{@hub.amigos}",
-    "enviadas": "SENT",
-    "bloqueados": "BLOCKED",
-    "esperando": "WAITING",
-    "conectando": "{@onlineScreen.conectando|mayus}",
-    "noContesto": "THE ACCOUNT DIDN'T RESPOND",
-    "desconectado": "{@hub.desconectado}",
-    "cuentasNoEstan": "ACCOUNTS ARE NOT IN THIS VERSION YET",
-    "entrarCon": "SIGN IN WITH",
-    "conProveedor": "WITH {0}",
-    "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
-    "notaConCuenta": "With an account you keep your collection and friends on any computer, see who's online and invite them to your room."
+    "bloqueados": "BLOCKED"
   },
   "slowBrowser": {
     "titulo": "THE GAME RUNS SLOW",
@@ -4425,7 +4407,7 @@
     "apodo": {
       "corto": "The username needs at least 3 letters.",
       "largo": "The username can have at most 16 letters.",
-      "caracteres": "Only letters, numbers, hyphen and underscore (no spaces)."
+      "caracteres": "{@onlineRoom.apodoLetras}"
     },
     "codigo": {
       "largo": "The friend code has 8 characters.",

@@ -34,7 +34,7 @@
     var R = window.__PR_REGLAS_JUEGO;
     // Network: the room's rules (they are in the start); against the CPU: yours, difficulty included
     var reglas = g.tipo === "red" ? (a.red && a.red.reglas) || null
-      : R ? { reducir: R.actual(), velocidad: R.velocidad(), dificultad: R.dificultad() } : null;
+      : R ? { reducir: R.actual(), velocidad: R.velocidad(), dificultad: R.dificultad(), newGamePlus: R.newGamePlus() } : null;
     return { formato: FORMATO, v: VERSION, fecha: Date.now(), tipo: g.tipo, ticks: g.ticks, reglas: reglas, arranque: a, ints: copia(g.ints) };
   }
   function dosCifras(n) { return ("0" + n).slice(-2); }

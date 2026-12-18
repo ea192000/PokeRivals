@@ -39,9 +39,10 @@
     "yaExiste": "Esse perfil já existe.",
     "lleno": "Máximo de {0} perfis.",
     "borrar": "{@profileMenu.accion} {0|mayus}",
-    "hardcore": "MODO HARDCORE",
+    "hardcore": "MODO EXTREMO",
     "hardcoreTip": "Se um {@names.pokemon} desmaiar, ele se perde para sempre. Não dá para desativar depois.",
-    "marcaHardcore": "(hardcore)"
+    "marcaHardcore": "(extremo)",
+    "marcaNuevaPartidaPlus": "({@names.nuevaPartidaPlus})"
   },
   "editorFilters": {
     "tipo": "{@common.tipo}",
@@ -235,7 +236,8 @@
     "liga": {
       "one": "Liga",
       "other": "Ligas"
-    }
+    },
+    "nuevaPartidaPlus": "Novo Jogo +"
   },
   "statuses": {
     "quemadura": {
@@ -3084,6 +3086,21 @@
     },
     "combateEnRed": "{@onlineScreen.titulo}",
     "combateEnRedEtiqueta": "Batalha em rede",
+    "nuevaPartidaPlus": {
+      "titulo": "{@names.nuevaPartidaPlus|mayus}",
+      "descripcion": "Comece um novo jogo com mais dificuldade.",
+      "abrir": "COMEÇAR UM {@names.nuevaPartidaPlus|mayus}",
+      "pregunta": "Começar um {@names.nuevaPartidaPlus}?",
+      "reglas": [
+        "O primeiro {@names.pokemon} da sua equipe, {0}, será seu inicial.",
+        "Seu inicial mantém tudo o que tem, itens incluídos, mas volta ao nível 5.",
+        "Você mantém tudo o que desbloqueou até agora.",
+        "Você perde os outros itens, consumíveis e {@names.pokemon}.",
+        "Eventos e lendários voltam a estar disponíveis.",
+        "A CPU fica mais forte a cada {@names.nuevaPartidaPlus}."
+      ],
+      "comenzar": "COMEÇAR"
+    },
     "amigos": "{@account.tituloAmigos|mayus}",
     "enLinea": "ONLINE",
     "conectando": "CONECTANDO",
@@ -3387,55 +3404,20 @@
       "codigo": "CÓDIGO",
       "apodo": "{@login.username.etiqueta|mayus}"
     },
-    "copiar": "COPIAR",
-    "copiado": "COPIADO",
     "guardar": "SALVAR",
-    "entrar": "{@profileMenu.entrar}",
-    "invitar": "CONVIDAR",
-    "agregar": "ADICIONAR",
-    "eliminar": "REMOVER",
     "bloquear": "BLOQUEAR",
     "desbloquear": "DESBLOQUEAR",
-    "cancelar": "{@laboratory.cancelar}",
     "cambiarUsername": "MUDAR NOME DE USUÁRIO",
     "cambiarUsernameEn": "MUDAR NOME DE USUÁRIO EM {0}",
-    "borrarCuenta": "APAGAR CONTA",
-    "borrar": "{@profileMenu.accion}",
     "salir": "SAIR DA CONTA",
-    "reconectar": "RECONECTAR",
     "usuario": "{@account.busqueda.apodo}",
-    "eligeUsername": "ESCOLHA SEU NOME DE USUÁRIO",
-    "usernameDeCuenta": "nome de usuário da conta",
     "usernameNuevo": "NOVO NOME",
     "usernameNuevoAria": "novo nome de usuário",
-    "tuUsername": "{@login.username.placeholder}",
-    "apodoAria": "{@login.username.etiqueta}",
-    "loVenTusRivales": "SEUS RIVAIS VEEM ISSO NAS SALAS",
-    "alertaBorrar": "{@profileMenu.seguro}",
-    "opciones": {
-      "cerrar": "Fechar as opções de {0}",
-      "mas": "Mais opções de {0}"
-    },
     "segundos": "{0} s",
-    "modo": {
-      "dos": "2 VS 2",
-      "uno": "{@onlineScreen.modos.1v1}"
-    },
     "tituloCuenta": "Conta",
     "tituloAmigos": "Amigos",
     "cuenta": "{@account.tituloCuenta|mayus}",
-    "amigos": "{@hub.amigos}",
-    "enviadas": "ENVIADOS",
-    "bloqueados": "BLOQUEADOS",
-    "esperando": "AGUARDANDO",
-    "conectando": "{@onlineScreen.conectando|mayus}",
-    "noContesto": "A CONTA NÃO RESPONDEU",
-    "desconectado": "{@hub.desconectado}",
-    "cuentasNoEstan": "AS CONTAS AINDA NÃO ESTÃO NESTA VERSÃO",
-    "entrarCon": "ENTRAR COM",
-    "conProveedor": "COM {0}",
-    "tuCuenta": "{@hub.chipDeCuenta.normal|inicialminus}",
-    "notaConCuenta": "Com uma conta você guarda sua coleção e seus amigos em qualquer computador, vê quem está online e o convida para sua sala."
+    "bloqueados": "BLOQUEADOS"
   },
   "slowBrowser": {
     "titulo": "O JOGO ESTÁ LENTO",
@@ -4425,7 +4407,7 @@
     "apodo": {
       "corto": "O nome de usuário precisa de no mínimo 3 letras.",
       "largo": "O nome de usuário pode ter no máximo 16 letras.",
-      "caracteres": "Só letras, números, hífen e sublinhado (sem espaços)."
+      "caracteres": "{@onlineRoom.apodoLetras}"
     },
     "codigo": {
       "largo": "O código de amigo tem 8 caracteres.",

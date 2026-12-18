@@ -528,7 +528,16 @@ html.modo-mando .historia-lab .caja-baya:focus {
 
 .historia-lab .caja-baya.cosecha.lista > * {
   opacity: 1;
-  animation: 0.36s steps(3, end) infinite sacude-safari;
+  animation: 0.4s steps(4, end) infinite sacude-baya;
+}
+
+/* Ready berry: it shakes in place, turning about its center (the safari's ball also moves sideways, like a pendulum) */
+@keyframes sacude-baya {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(0); }
+  75% { transform: rotate(14deg); }
+  100% { transform: rotate(0); }
 }
 
 .historia-lab .datos-huerto {

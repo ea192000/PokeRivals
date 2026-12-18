@@ -337,8 +337,23 @@
 
   Pantalla.prototype.entrenadores = function () {
     // Team Rocket is Jessie and James together in a single sprite: in network play they are chosen separately
-    var lista = (this.api.entrenadores ? this.api.entrenadores() : []).filter(function (id) { return id !== "teamrocket"; });
+    // Only the ones this profile unlocked (local-server.js __PR_UNLOCKS), in the game's order
+    var u = window.__PR_UNLOCKS ? window.__PR_UNLOCKS.trainers() : null;
+    var lista = this.todosLosEntrenadores().filter(function (id) { return !u || u.indexOf(id) !== -1; });
     return lista.length ? lista : ["rojo"];
+  };
+
+  // Every trainer that exists (to accept the other player's)
+  Pantalla.prototype.todosLosEntrenadores = function () {
+    return (this.api.entrenadores ? this.api.entrenadores() : []).filter(function (id) { return id !== "teamrocket"; });
+  };
+
+  // RANDOM is rolled on each PC from its own unlocked trainers: the guest sends its two rolls to the host,
+  // which uses them when the battle starts (armarPartida)
+  Pantalla.prototype.sorteados = function () {
+    var reales = this.entrenadores();
+    var uno = function () { return reales[Math.floor(Math.random() * reales.length)]; };
+    return [uno(), uno()];
   };
 
   // What the selectors cycle through: RANDOM first, then every trainer
@@ -357,7 +372,7 @@
     var t = textos();
 
     if (this.opcionesEntrenador().indexOf(this.c.entrenador) < 0) this.c.entrenador = AZAR;
-    if (this.mapas().indexOf(this.c.arena) < 0) this.c.arena = this.mapas()[0];
+    if (this.mapas().indexOf(this.c.arena) < 0) this.c.arena = "azar";
     this.baneados();
 
     // BACK (ESC): in a room it leaves the room (the room has no LEAVE button of its own)
@@ -1394,6 +1409,14 @@
     });
   };
 
+  // The guest's two rolls, only if they are trainers that exist
+  Pantalla.prototype.sorteadosValidos = function (lista) {
+    var todos = this.todosLosEntrenadores();
+    if (!Array.isArray(lista)) return null;
+    var ok = lista.slice(0, 2).filter(function (id) { return typeof id === "string" && todos.indexOf(id) !== -1; });
+    return ok.length === 2 ? ok : null;
+  };
+
   Pantalla.prototype.perfil = function () {
     var p = { apodo: this.api.apodo(), entrenador: this.c.entrenador, entrenador2: this.c.entrenador2, p2: this.p2Local(), pokemon: this.miEquipo().length };
     // The host does not press READY: its card says READY when its team meets the room's rules (same as on its screen)
@@ -1583,7 +1606,7 @@
         if (self.sala !== s || !self.red) return;
         s.huella = h;
         if (s.espectador) self.red.enviar({ t: "hola", rol: "espectador", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", clave: self.c.claveInv || "" });
-        else self.red.enviar({ t: "hola", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", entrenador: self.c.entrenador, entrenador2: self.c.entrenador2, p2: self.p2Local(), clave: self.c.claveInv || "", equipo: self.miMiembros() });
+        else self.red.enviar({ t: "hola", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", entrenador: self.c.entrenador, entrenador2: self.c.entrenador2, sorteados: self.sorteados(), p2: self.p2Local(), clave: self.c.claveInv || "", equipo: self.miMiembros() });
       });
       this.pintarSala();
       return;
@@ -1629,7 +1652,7 @@
       var equipoRecibido = Array.isArray(m.equipo) ? m.equipo.slice(0, 6).map(soloCamposValidos) : [];
       // The host checks what the guest sends (species, level, attacks, passive, items) before letting them in
       if (this.invalidos(equipoRecibido).length) { this.red.enviar({ t: "rechazo", motivo: "equipo", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
-      s.otro = { id: m.de, apodo: String(m.apodo || "").slice(0, 24), cuenta: cuenta, entrenador: String(m.entrenador || ""), entrenador2: String(m.entrenador2 || m.entrenador || ""), p2: m.p2 === true, equipo: equipoRecibido, pokemon: equipoRecibido.length, listo: false };
+      s.otro = { id: m.de, apodo: String(m.apodo || "").slice(0, 24), cuenta: cuenta, entrenador: String(m.entrenador || ""), entrenador2: String(m.entrenador2 || m.entrenador || ""), sorteados: this.sorteadosValidos(m.sorteados), p2: m.p2 === true, equipo: equipoRecibido, pokemon: equipoRecibido.length, listo: false };
       this.enviarSala();
     } else if (m.t === "equipo") {
       if (!s.otro || s.otro.id !== m.de || s.empezando) return;
@@ -1650,6 +1673,7 @@
       s.otro.apodo = String(m.apodo || s.otro.apodo).slice(0, 24);
       s.otro.entrenador = String(m.entrenador || s.otro.entrenador);
       s.otro.entrenador2 = String(m.entrenador2 || s.otro.entrenador2 || s.otro.entrenador);
+      s.otro.sorteados = this.sorteadosValidos(m.sorteados);
       s.otro.p2 = m.p2 === true;
       this.pintarSala();
     }
@@ -1709,7 +1733,7 @@
     var s = this.sala;
     if (!s || !this.red) return;
     var p = this.perfil();
-    this.red.enviar({ t: "perfil", apodo: p.apodo, entrenador: p.entrenador, entrenador2: p.entrenador2, p2: p.p2, pokemon: p.pokemon, listo: p.listo });
+    this.red.enviar({ t: "perfil", apodo: p.apodo, entrenador: p.entrenador, entrenador2: p.entrenador2, sorteados: this.sorteados(), p2: p.p2, pokemon: p.pokemon, listo: p.listo });
   };
 
   Pantalla.prototype.alternarListo = function () {
@@ -1789,16 +1813,21 @@
     var h = partir(mio), g = partir(suyo);
     var equipos = {}, skins = {};
     // RANDOM trainers are drawn here, once, and travel inside the battle: both PCs get the same ones
+    // (the host's from its own unlocked ones; the guest's are the ones it rolled on its PC)
     var reales = this.entrenadores();
-    var sorteo = function (id) { return id === AZAR ? reales[Math.floor(Math.random() * reales.length)] : id; };
+    var suyos = s.otro.sorteados || [];
+    var sorteo = function (id, deInvitado) {
+      if (id !== AZAR) return id;
+      return deInvitado && suyos[deInvitado - 1] ? suyos[deInvitado - 1] : reales[Math.floor(Math.random() * reales.length)];
+    };
     equipos[as.host[0]] = h[0]; skins[as.host[0]] = sorteo(this.c.entrenador);
-    equipos[as.guest[0]] = g[0]; skins[as.guest[0]] = sorteo(s.otro.entrenador);
+    equipos[as.guest[0]] = g[0]; skins[as.guest[0]] = sorteo(s.otro.entrenador, 1);
     var p2 = { host: this.p2Local(), guest: !!s.otro.p2 };
     var humanos = [as.host[0], as.guest[0]];
     if (modo !== "1v1") {
       if (!h[1].length || !g[1].length) return null;
       equipos[as.host[1]] = h[1]; skins[as.host[1]] = sorteo(this.c.entrenador2);
-      equipos[as.guest[1]] = g[1]; skins[as.guest[1]] = sorteo(s.otro.entrenador2 || s.otro.entrenador);
+      equipos[as.guest[1]] = g[1]; skins[as.guest[1]] = sorteo(s.otro.entrenador2 || s.otro.entrenador, 2);
       if (p2.host) humanos.push(as.host[1]);
       if (p2.guest) humanos.push(as.guest[1]);
     }
@@ -2079,12 +2108,13 @@
     if (perfil && api.entrenador) fig.appendChild(api.entrenador(figuraDe(perfil.entrenador), 1, espejo));
     var nombre = perfil ? nombreEntrenador(perfil.entrenador) : "";
     var chip = el("span", "estado-sala " + (estado.ok ? "ok" : (estado.mal ? "mal" : "")), estado.texto);
-    // One pokéball per Pokémon of their team (2 rows of 3), the rest empty, like the battle's
+    // One pokéball per Pokémon of their team (2 rows of 3), the rest empty, like the battle's; at 3/4 size, so a
+    // long name has room
     var cuantos = perfil ? Math.max(0, Math.min(6, Number(perfil.pokemon) || 0)) : 0;
     var bolas = perfil && perfil.pokemon !== undefined && api.pokebola ? el("span", "bolas-sala") : null;
     if (bolas) {
       bolas.setAttribute("aria-hidden", "true");
-      for (var i = 0; i < 6; i++) bolas.appendChild(api.pokebola(i >= cuantos, 2));
+      for (var i = 0; i < 6; i++) bolas.appendChild(api.pokebola(i >= cuantos, 1.5));
     }
     var carta = el("div", "tarjeta-sala" + (perfil ? "" : " vacia"), fig,
       el("div", "datos-sala",

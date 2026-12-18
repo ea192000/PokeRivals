@@ -18,6 +18,8 @@
   var TEXTOS_EQUIPO = window.PR_IDIOMA.dicc("teams");
   var CLAVE_SERVIDOR = "pr.servidor";
   var PREFIJO = "pr-local:";
+  // NEW GAME +: the old profile while the new one loads. Another prefix, so the profile list does not show it
+  var PREFIJO_RESPALDO_NG = "pr-ngbackup:";
   var real = window.localStorage;
 
   // ---------- Per-profile storage layer ----------
@@ -384,8 +386,10 @@
     { desde: 6, pesos: [1, 2, 3] },
     { desde: 8, pesos: [1, 3, 5] },
   ];
-  // Chance that each route Pokémon carries an item and, separately, a berry
-  var OBJETOS_DE_RUTA = { chance: 0.15 };
+  // Chance that each route Pokémon carries an item and, separately, a berry; each NEW GAME + round adds porVuelta
+  var OBJETOS_DE_RUTA = { chance: 0.15, porVuelta: 0.15 };
+  // Leaving a battle within these ms of its start-up (loading included) does not count as abandoning it
+  var GRACIA_ABANDONO_MS = 15000;
   // Route battle against two trainers. Only once the team reaches 4 (4th badge).
   // 5% with 4, 10% with 5, 15% with 6, and 20% if champion. Title defense does not enter here.
   var DOBLE_RUTA = { desde: 4, con4: 0.05, con5: 0.10, con6: 0.15, campeon: 0.20 };
@@ -417,9 +421,48 @@
   function mapasDeArena() {
     return ((window.__PR_ARENAS && window.__PR_ARENAS.ids) || []).slice();
   }
-  // Training: every arena and "azar" (random) at the end
-  function mapasDeEntrenamiento() {
-    return mapasDeArena().concat(["azar"]);
+  // Training and network rooms: the arenas this profile unlocked, in game order, and "azar" (random) at the end
+  function mapasDeEntrenamiento(e) {
+    var u = unlockedOf(e).arenas;
+    return mapasDeArena().filter(function (id) { return u.indexOf(id) !== -1; }).concat(["azar"]);
+  }
+  // UNLOCKS (estado.unlocked): the trainers and the arena of every fight played to the end, won or lost (not a
+  // disconnection, an abandoned fight, a replay, a spectator or WATCH BATTLE). Everyone starts with Red, Blue and the
+  // stadium; Oak comes with the tutorial fight played to the end (mark "tutorialPlayed"). The trainer and arena
+  // selectors and the RANDOM rolls of this PC (training, network rooms) only use these.
+  var UNLOCKED_BASE = { trainers: ["rojo", "azul"], arenas: ["estadio"] };
+  function unlockedOf(e) {
+    var u = (e && e.unlocked) || {};
+    var trainers = UNLOCKED_BASE.trainers.slice();
+    if (e && Array.isArray(e.marcas) && e.marcas.indexOf("tutorialPlayed") !== -1) trainers.push("oak");
+    var arenas = UNLOCKED_BASE.arenas.slice();
+    (Array.isArray(u.trainers) ? u.trainers : []).forEach(function (id) { if (trainers.indexOf(id) === -1) trainers.push(id); });
+    (Array.isArray(u.arenas) ? u.arenas : []).forEach(function (id) { if (arenas.indexOf(id) === -1) arenas.push(id); });
+    return { trainers: trainers, arenas: arenas };
+  }
+  // What a fight unlocks: its arena and every trainer in it (rivals, allies and the network sides)
+  function unlocksOfFight(rival, aliados, mapa, red) {
+    var trainers = [];
+    var add = function (id) {
+      if (typeof id !== "string" || !id) return;
+      if (trainers.indexOf(id) === -1) trainers.push(id);
+    };
+    if (rival && !rival.sinEntrenador) add(rival.entrenador);
+    (rival && Array.isArray(rival.extra) ? rival.extra : []).forEach(function (x) { add(x && x.entrenador); });
+    (aliados || []).forEach(function (x) { add(x && x.entrenador); });
+    if (red) { add(red.skinLocal); add(red.skinBot); }
+    return { trainers: trainers, arenas: typeof mapa === "string" && mapa ? [mapa] : [] };
+  }
+  // Adds the new ones to the profile; true if something changed
+  function unlockInto(e, nuevos) {
+    if (!e || !nuevos) return false;
+    var u = e.unlocked && typeof e.unlocked === "object" ? e.unlocked : (e.unlocked = {});
+    if (!Array.isArray(u.trainers)) u.trainers = [];
+    if (!Array.isArray(u.arenas)) u.arenas = [];
+    var antes = unlockedOf(e), cambio = false;
+    nuevos.trainers.forEach(function (id) { if (antes.trainers.indexOf(id) === -1) { u.trainers.push(id); cambio = true; } });
+    nuevos.arenas.forEach(function (id) { if (antes.arenas.indexOf(id) === -1) { u.arenas.push(id); cambio = true; } });
+    return cambio;
   }
   var RECOMPENSA = {
     oro: { perdido: 5, ganado: 45, factorLider: 2 },
@@ -676,6 +719,10 @@
     var n = 0;
     for (var i = 0; i < NIVELES_HUECO.length; i++) if (NIVELES_HUECO[i] <= nivel) n++;
     return Math.min(4, n);
+  }
+  // What opens with a badge (shop items, lab, training) is open from the start in NEW GAME +
+  function abiertoPorMedalla(progreso, medalla) {
+    return !!progreso && (progreso.newGamePlus > 0 || !!(progreso.medallas & (1 << (medalla - 1))));
   }
   function medallasDe(progreso) {
     var n = 0, m = progreso ? progreso.medallas : 0;
@@ -1081,9 +1128,19 @@
   }
 
   ServidorLocal.prototype.cargar = function () {
+    // NEW GAME +: the profile before it, kept aside until the new one loads (nuevaPartidaPlus)
+    var claveRespaldo = PREFIJO_RESPALDO_NG + this.nombre;
     try {
       var crudo = g0.call(real, this.clave);
-      var e = crudo ? this.leer(crudo) : null;
+      var e = null;
+      try { e = crudo ? this.leer(crudo) : null; } catch (err) { e = null; }
+      var respaldo = null;
+      try { respaldo = g0.call(real, claveRespaldo); } catch (err) { respaldo = null; }
+      if (respaldo !== null) {
+        // The new one did not load: the old profile comes back as it was
+        if (!e) { crudo = respaldo; e = this.leer(crudo); if (e) s0.call(real, this.clave, crudo); }
+        r0.call(real, claveRespaldo);
+      }
       if (e) {
         // The encounter in progress (gym or League) is kept when closing the game: it is only cut on
         // losing or abandoning a battle (cerrarPelea / historiaAbandono)
@@ -1099,7 +1156,56 @@
     } catch (e) { /* corrupt: it is recreated */ }
     var hc = false;
     try { hc = g0.call(real, PREFIJO + this.nombre + ":" + CLAVE_HARDCORE) === "1"; } catch (err) { /* no storage */ }
-    return estadoInicial(this.nombre, hc);
+    // The name shown starts as the one typed when the profile was created (entrar), not its key
+    var apodo = null;
+    try { apodo = g0.call(real, PREFIJO + this.nombre + ":poketournament.apodo"); } catch (err) { /* no storage */ }
+    return estadoInicial(apodo || this.nombre, hc);
+  };
+
+  // NEW GAME + (gold button in the top bar, index.js PRngPlus), as champion and outside a gym or challenge: the profile
+  // starts again as a new one that skips the tutorial and the starter. It keeps only the first Pokémon of the active team
+  // as it is (items, attacks, passives, nature, EV, shiny) but back at level 5, plus what is the account's: Pokédex,
+  // claimed missions and achievements (the unclaimed ones and their counters start again), unlocked trainers and
+  // arenas, marks and hardcore. Everything else (badges, gold, items, the rest of the collection, events, legendaries,
+  // lab...) is lost. progreso.newGamePlus counts the rounds: +1 CPU skill each (game-rules.js), and the lab, training
+  // and shop items open from the start. The other keys of the profile (network rooms, blocked players, settings) stay.
+  ServidorLocal.prototype.puedeNuevaPartidaPlus = function () {
+    var e = this.real || this.estado;
+    return !!(e && e.progreso && !e.run && medallasDe(e.progreso) >= 13);
+  };
+  ServidorLocal.prototype.inicialNuevaPartidaPlus = function () {
+    var e = this.real || this.estado;
+    var eq = equipoActivoDe(e);
+    var slot = eq && (eq.lugares || [])[0];
+    return slot === undefined ? null : miembroPorSlot(e, slot);
+  };
+  ServidorLocal.prototype.nuevaPartidaPlus = function () {
+    if (this.real) this.editarRival(false);
+    var e = this.estado;
+    if (!this.puedeNuevaPartidaPlus()) return false;
+    var m = this.inicialNuevaPartidaPlus();
+    if (!m) return false;
+    var nuevo = estadoInicial(e.apodo, e.hardcore);
+    ["accountSeed", "marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia"].forEach(function (k) {
+      if (e[k] !== undefined) nuevo[k] = JSON.parse(JSON.stringify(e[k]));
+    });
+    if (!e.accountSeed) delete nuevo.accountSeed;
+    var inicial = JSON.parse(JSON.stringify(m));
+    inicial.slot = 0;
+    inicial.nivel = 5;
+    nuevo.progreso = { medallas: 0, caramelos: 0, oro: 0, boletos: 0, rutas: 0, caramelosComprados: 0, pagadosHoy: 0, primerasVictorias: 0,
+      newGamePlus: ((e.progreso && e.progreso.newGamePlus) || 0) + 1 };
+    nuevo.coleccion = [inicial];
+    nuevo.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().primero, lugares: [0], sets: { 0: fotoDeSet(inicial) } }], activo: 0, favoritos: [] };
+    nuevo.eventos = { hechas: [] };
+    try {
+      s0.call(real, PREFIJO_RESPALDO_NG + this.nombre, this.crudo || JSON.stringify(e));
+      s0.call(real, this.clave, JSON.stringify(nuevo));
+    } catch (err) {
+      try { r0.call(real, PREFIJO_RESPALDO_NG + this.nombre); } catch (err2) { /* no storage */ }
+      return false;
+    }
+    return true;
   };
 
   ServidorLocal.prototype.leer = function (crudo) {
@@ -1603,10 +1709,15 @@
     (e.coleccion || []).forEach(function (m) { set[m.dex] = true; });
     return set;
   };
-  // Captured: beaten in its encounter, or the species was ever in the collection (e.g. from the Safari)
+  // Captured: beaten in its encounter, or the species was ever in the collection (e.g. from the Safari).
+  // In NEW GAME + the kept Pokédex does not count: only this round's encounter or having it now (the kept
+  // Pokémon, e.g. Mew, is not given again).
   ServidorLocal.prototype.legendarioCapturado = function (id) {
-    var leg = LEGENDARIOS[id];
-    return !!leg && (this.estado.legendarios[id] === "vencido" || !!this.tenidos()[leg.dex]);
+    var leg = LEGENDARIOS[id], e = this.estado;
+    if (!leg) return false;
+    if (e.legendarios[id] === "vencido") return true;
+    if (e.progreso && e.progreso.newGamePlus > 0) return (e.coleccion || []).some(function (m) { return m.dex === leg.dex; });
+    return !!this.tenidos()[leg.dex];
   };
 
   // What counts for the Pokédex and the achievements: what you had, without MissingNo. nor species that are
@@ -2412,8 +2523,9 @@
       m.naturaleza = window.__PR_NATURALEZAS.azar();
       if (otro) familias[familiaRival(dex)] = true;
       sortearShinyRival(m);
-      var objeto = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
-      var baya = Math.random() < OBJETOS_DE_RUTA.chance ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
+      var chanceObjeto = OBJETOS_DE_RUTA.chance + OBJETOS_DE_RUTA.porVuelta * ((e.progreso && e.progreso.newGamePlus) || 0);
+      var objeto = Math.random() < chanceObjeto ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
+      var baya = Math.random() < chanceObjeto ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
       if (objeto) m.equipable = objeto;
       if (baya) m.baya = baya;
       fijarCampoDeSemilla(m, dex);
@@ -2485,7 +2597,18 @@
     var p = (this.real || this.estado).progreso;
     if (!p) return null;
     if (DEFENSA.retadores.indexOf(p.retador) === -1) {
-      p.retador = DEFENSA.retadores[(Math.random() * DEFENSA.retadores.length) | 0];
+      // Random, but none repeats until all of them have come out (progreso.challengersSeen): then a new round
+      // starts, never with the one that closed the last round
+      var vistos = Array.isArray(p.challengersSeen) ? p.challengersSeen : [];
+      var quedan = DEFENSA.retadores.filter(function (id) { return vistos.indexOf(id) === -1; });
+      if (!quedan.length) {
+        var ultimo = vistos[vistos.length - 1];
+        vistos = [];
+        quedan = DEFENSA.retadores.filter(function (id) { return id !== ultimo; });
+      }
+      p.retador = quedan[(Math.random() * quedan.length) | 0];
+      vistos.push(p.retador);
+      p.challengersSeen = vistos;
       this.guardar();
     }
     return p.retador;
@@ -2557,7 +2680,7 @@
     var base = this.real || this.estado;
     var c = base.entrenamiento;
     if (!c || typeof c !== "object") c = base.entrenamiento = {};
-    if (window.__PR_ARENAS && mapasDeEntrenamiento().indexOf(c.mapa) === -1) c.mapa = "estadio";
+    if (window.__PR_ARENAS && mapasDeEntrenamiento(base).indexOf(c.mapa) === -1) c.mapa = "azar";
     if (typeof c.dano !== "boolean") c.dano = false;
     if (IAS_ENTRENAMIENTO.indexOf(c.ia) === -1) c.ia = "ninguna";
     if (OPONENTES_ENTRENAMIENTO.indexOf(c.oponentes) === -1) c.oponentes = "individual";
@@ -3008,7 +3131,9 @@
     propio = armado.propio;
     var aliados = armado.aliados;
     var pelea = azarId(22);
-    this.arranques[pelea] = { pedido: pedido, rival: rival };
+    // Network spectators and WATCH BATTLE do not play: they unlock nothing
+    var desbloquea = (red && red.espectador === true) || pedido.ver ? null : unlocksOfFight(rival, aliados, mapa, red);
+    this.arranques[pelea] = { pedido: pedido, rival: rival, desbloquea: desbloquea, desde: Date.now() };
     if (window.__PR_MUSICA) {
       // Training: the chosen arena's, not the rival's (Blue has the league final's)
       // NETWORK BATTLE, same on BOTH sides: each one hears the music of the trainer it is facing (the main one of the
@@ -3112,6 +3237,8 @@
       return;
     }
     guardarBayasGanadas();
+    // Played to the end, won or lost: its trainers and arena are unlocked (a disconnection does not count)
+    if (arranque.desbloquea && motivo !== "abandono" && unlockInto(this.real || this.estado, arranque.desbloquea)) this.guardar();
     var gane = ganador === 0;
     var premio = null;
     var premioEv = null;
@@ -3590,7 +3717,7 @@
           // With a gym/challenge in progress you cannot train (the roster should not change context).
           if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
           var conf = this.configEntrenamiento();
-          var mapasE = mapasDeEntrenamiento();
+          var mapasE = mapasDeEntrenamiento(this.real || this.estado);
           var mapaE = conf.mapa === "azar"
             ? mapasE[(Math.random() * (mapasE.length - 1)) | 0]
             : conf.mapa;
@@ -3685,6 +3812,24 @@
           this.cola.push(this.mensajeHistoria());
           return true;
         }
+        // Leaving (reloading, closing) in the first GRACIA_ABANDONO_MS since the start-up does not count: nothing of
+        // the profile changes, as with sinCortarRun. Later it counts as abandoning (lost).
+        // Without its start-up (the page was reloaded: the game asks again about the cut battle) it counted only if
+        // it is the one saved as counted (countedAbandon)
+        var anulada = !arranque ? e.countedAbandon !== msg.pelea
+          : !!msg.sinCortarRun || Date.now() - (arranque.desde || 0) < GRACIA_ABANDONO_MS;
+        if (anulada) {
+          this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: true } });
+          this.cola.push(this.mensajeHistoria());
+          return true;
+        }
+        if (!arranque) {
+          this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: false } });
+          this.cola.push(this.mensajeHistoria());
+          return true;
+        }
+        e.countedAbandon = msg.pelea;
+        this.guardar();
         // Hardcore: only those that had already fallen are lost (msg.vida); abandoning does not kill the rest
         if (arranque && arranque.pedido && !msg.sinCortarRun) {
           this.hardcoreBorrarKOs(arranque.pedido, msg.vida);
@@ -3709,7 +3854,7 @@
           this.guardar();
         }
         // The game waits for a response to unlock the fight's flow
-        this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: true } });
+        this.cola.push({ t: "historiaVerificada", pelea: msg.pelea, fin: { ganador: null, motivo: "abandono", anulada: false } });
         this.cola.push(this.mensajeHistoria());
         return true;
       }
@@ -3902,7 +4047,7 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         var item = OBJETOS[msg.objeto];
         if (!e.progreso || !item) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
-        if (item.desde > 0 && !(e.progreso.medallas & (1 << (item.desde - 1)))) {
+        if (item.desde > 0 && !abiertoPorMedalla(e.progreso, item.desde)) {
           this.cola.push(this.mensajeHistoria(n, "bloqueado"));
           return true;
         }
@@ -3953,7 +4098,7 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         var parchado = this.buscarSlot(msg.slot);
         if (!PP || !e.progreso || !parchado) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
-        if (!(e.progreso.medallas & (1 << (PP.DESDE_PARCHE - 1)))) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        if (!abiertoPorMedalla(e.progreso, PP.DESDE_PARCHE)) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         PP.completar(parchado);
         if (!PP.bloqueadas(parchado).length) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
         if (e.progreso.oro < PP.PRECIO_PARCHE) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
@@ -3970,7 +4115,7 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         var entrenado = this.buscarSlot(msg.slot);
         if (!itT || !e.progreso || !entrenado) { this.cola.push(this.mensajeHistoria(n, "slot")); return true; }
-        if (!(e.progreso.medallas & (1 << (itT.desde - 1)))) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
+        if (!abiertoPorMedalla(e.progreso, itT.desde)) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         completarEvNat([entrenado]);
         if (!NT.sirveEn(itT, entrenado)) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
         // Vitamins ×1 / ×5 / ×10: only the ones that still add EV are bought and charged
@@ -4347,7 +4492,6 @@
     if (TIPOS_EQUIPOS.indexOf(t) !== -1) return this.mandarEquipos(msg);
     if (t === "marcar") return this.marcar(msg.marca);
     if (t === "elegirApodo") return this.elegirApodo(msg.apodo);
-    if (t === "borrarCuenta") return this.borrarCuenta();
     var servidor = this.servidor;
     servidor.cola = [];
     try {
@@ -4411,6 +4555,8 @@
     return true;
   };
   ClienteLocal.prototype.elegirApodo = function (apodo) {
+    apodo = window.__PR_PERFILES.nombreVisible(apodo);
+    if (!apodo) return false;
     this.servidor.refrescar();
     this.servidor.estado.apodo = apodo;
     this.servidor.guardar();
@@ -4461,12 +4607,6 @@
     return true;
   };
   ClienteLocal.prototype.renovar = function () {};
-  // DELETE ACCOUNT in the account panel: deletes the local profile and returns to the start menu
-  ClienteLocal.prototype.borrarCuenta = function () {
-    this.abierto = false;
-    borrar(this.servidor.nombre);
-    return true;
-  };
   ClienteLocal.prototype.cerrar = function () { this.abierto = false; };
   ClienteLocal.prototype.desconectar = function () { this.abierto = false; };
 
@@ -4881,9 +5021,30 @@
       return servidorActivo.alternarShinyVisto(dex);
     },
   };
+  // NEW GAME + (profile-menu.js): whether it can start, the Pokémon that stays, how many rounds and start it.
+  // On starting, the session closes and the login screen shows the profile again (with its mark).
+  window.__PR_NG_PLUS = {
+    disponible: function () { return !!servidorActivo && servidorActivo.puedeNuevaPartidaPlus(); },
+    inicial: function () { return servidorActivo ? servidorActivo.inicialNuevaPartidaPlus() : null; },
+    rondas: function () {
+      var e = servidorActivo && (servidorActivo.real || servidorActivo.estado);
+      return (e && e.progreso && e.progreso.newGamePlus) || 0;
+    },
+    comenzar: function () {
+      if (!servidorActivo || !servidorActivo.nuevaPartidaPlus()) return false;
+      document.documentElement.classList.add("pr-saliendo");
+      try { r0.call(real, CLAVE_ACTUAL); } catch (e) { /* no storage */ }
+      location.reload();
+      return true;
+    },
+  };
+  // What this profile unlocked (selectors and RANDOM rolls of the network rooms)
+  window.__PR_UNLOCKS = {
+    trainers: function () { return unlockedOf(servidorActivo && (servidorActivo.real || servidorActivo.estado)).trainers; },
+  };
   window.__PR_ENTRENO = {
     // Every arena in game order and "azar" (random) at the end
-    get mapas() { return mapasDeEntrenamiento(); },
+    get mapas() { return mapasDeEntrenamiento(servidorActivo && (servidorActivo.real || servidorActivo.estado)); },
     ias: IAS_ENTRENAMIENTO.slice(),
     oponentes: OPONENTES_ENTRENAMIENTO.slice(),
     equipos: OPONENTES_ENTRENAMIENTO.slice(),
@@ -4895,7 +5056,7 @@
     guardarConfig: function (cambios) {
       if (!servidorActivo) return;
       var c = servidorActivo.configEntrenamiento();
-      if (cambios && mapasDeEntrenamiento().indexOf(cambios.mapa) !== -1) c.mapa = cambios.mapa;
+      if (cambios && mapasDeEntrenamiento(servidorActivo.real || servidorActivo.estado).indexOf(cambios.mapa) !== -1) c.mapa = cambios.mapa;
       if (cambios && typeof cambios.dano === "boolean") c.dano = cambios.dano;
       if (cambios && IAS_ENTRENAMIENTO.indexOf(cambios.ia) !== -1) c.ia = cambios.ia;
       if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.oponentes) !== -1) c.oponentes = cambios.oponentes;
@@ -5034,6 +5195,25 @@
     return String(nombre || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
   }
 
+  // Name shown to others (username): keeps capitals, accents and single spaces between words; any other
+  // character goes, without warning. Up to 16 characters, never with spaces at the ends.
+  function nombreVisible(nombre) {
+    return String(nombre || "").normalize("NFC").replace(/[^A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_\s-]/g, "")
+      .replace(/\s+/g, " ").trim().slice(0, 16).trim();
+  }
+
+  // Name a profile shows (login): its username, not its key; the key if it has none yet
+  function nombreDePerfil(nombre) {
+    var u = normalizar(nombre);
+    if (!u) return "";
+    try {
+      var crudo = g0.call(real, PREFIJO + u + ":" + CLAVE_SERVIDOR);
+      var e = crudo ? JSON.parse(crudo) : null;
+      if (e && e.apodo) return e.apodo;
+      return g0.call(real, PREFIJO + u + ":poketournament.apodo") || u;
+    } catch (err) { return u; }
+  }
+
   function ultimo() {
     try { return g0.call(real, CLAVE_ULTIMO); } catch (e) { return null; }
   }
@@ -5067,7 +5247,8 @@
     // No limit here: MAX_PERFILES only keeps the login screen's list from overflowing (profile-menu.js)
     var nuevo = perfiles().indexOf(u) === -1;
     if (nuevo) {
-      s0.call(real, PREFIJO + u + ":poketournament.apodo", u);
+      // The profile's key is u; the name shown is what was typed, cleaned (u if nothing is left)
+      s0.call(real, PREFIJO + u + ":poketournament.apodo", nombreVisible(nombre) || u);
       if (opts && opts.hardcore) s0.call(real, PREFIJO + u + ":" + CLAVE_HARDCORE, "1");
     }
     // New profile (or old without a language): inherits the login screen's, not the browser's.
@@ -5100,14 +5281,28 @@
     if (activo() === nombre) salir();
   }
 
+  // NEW GAME + rounds of a profile (login mark), 0 if it never started one
+  function rondasNuevaPartidaPlus(nombre) {
+    var u = normalizar(nombre);
+    if (!u) return 0;
+    try {
+      var crudo = g0.call(real, PREFIJO + u + ":" + CLAVE_SERVIDOR);
+      var e = crudo ? JSON.parse(crudo) : null;
+      return (e && e.progreso && e.progreso.newGamePlus) || 0;
+    } catch (err) { return 0; }
+  }
+
   window.__PR_PERFILES = {
     max: MAX_PERFILES,
     lista: perfiles,
     ultimo: ultimo,
     normalizar: normalizar,
+    nombreVisible: nombreVisible,
+    nombre: nombreDePerfil,
     activo: activo,
     entrar: entrar,
     borrar: borrar,
     hardcore: esHardcore,
+    newGamePlus: rondasNuevaPartidaPlus,
   };
 })();

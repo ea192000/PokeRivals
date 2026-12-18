@@ -242,6 +242,44 @@
   --acento: #ffe58a;
 }
 
+/* User chip of the top bar: red icon if the profile is hardcore, gold text if it is already in NEW GAME + (on the
+   gold background below the text turns dark, to contrast) */
+.escenario button.chip-cab.usuario.hardcore > .icono {
+  color: var(--vida-baja);
+}
+.escenario button.chip-cab.usuario.new-game-plus-round {
+  color: var(--vida-media);
+}
+.escenario button.chip-cab.usuario.new-game-plus-round:hover,
+.escenario button.chip-cab.usuario.new-game-plus-round:focus-visible {
+  color: var(--cian);
+}
+
+/* NEW GAME + can start: the user chip of the top bar and the button in the account box, in the gold of
+   CHAMPION CHALLENGES */
+.escenario button.chip-cab.usuario.nueva-partida-plus,
+.escenario .fila-nueva-partida-plus button.nueva-partida-plus {
+  background: var(--vida-media);
+  --acento: #ffe58a;
+  color: var(--fondo);
+}
+.escenario button.chip-cab.usuario.nueva-partida-plus:hover,
+.escenario button.chip-cab.usuario.nueva-partida-plus:focus-visible,
+.escenario .fila-nueva-partida-plus button.nueva-partida-plus:hover,
+.escenario .fila-nueva-partida-plus button.nueva-partida-plus:focus-visible {
+  --acento: var(--claro);
+  color: var(--fondo);
+}
+/* Its window: the rules under the question, like the shop's notes */
+.cuadro-nueva-partida-plus .reglas-nueva-partida-plus {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--gris);
+  font-size: var(--tx-dato);
+  display: grid;
+  gap: 4px;
+}
+
 /* EVENTS box over the start screen: rows of the same height as the ACHIEVEMENTS ones */
 .cuadro.cuadro-eventos {
   width: 820px;

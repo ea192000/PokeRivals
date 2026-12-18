@@ -27,11 +27,36 @@
     return div;
   }
 
-  function etiquetaPerfil(nombre, t) {
-    if (window.__PR_PERFILES && window.__PR_PERFILES.hardcore && window.__PR_PERFILES.hardcore(nombre)) {
-      return t.marcaHardcore ? nombre + " " + t.marcaHardcore : nombre;
-    }
-    return nombre;
+  // Hardcore (red skull) and NEW GAME + (gold plus, local-server.js nuevaPartidaPlus) next to the name: icons, with
+  // their text for screen readers. [[icon, class, text]]
+  var MAX_PLUS = 5;
+  function marcasPerfil(nombre, t) {
+    var P = window.__PR_PERFILES, r = [];
+    if (P && P.hardcore && P.hardcore(nombre)) r.push(["calavera", "hardcore", t.marcaHardcore]);
+    // One gold plus per NEW GAME + round (at most MAX_PLUS, so a long name still fits)
+    var rondas = P && P.newGamePlus ? Math.min(P.newGamePlus(nombre) || 0, MAX_PLUS) : 0;
+    for (var i = 0; i < rondas; i++) r.push(["mas", "nueva-partida-plus", t.marcaNuevaPartidaPlus]);
+    return r;
+  }
+  function ponerMarcas(b, nombre, visible, t, icono) {
+    var marcas = marcasPerfil(nombre, t);
+    if (!marcas.length || !icono) return;
+    b.setAttribute("aria-label", [visible].concat(marcas.map(function (x) { return x[2]; }).filter(function (x, i, a) { return a.indexOf(x) === i; })).join(" "));
+    // The name stays centered: the icons hang from its right side (the button is a grid)
+    var nom = document.createElement("span");
+    nom.className = "nombre-con-marcas";
+    while (b.firstChild) nom.appendChild(b.firstChild);
+    b.appendChild(nom);
+    var donde = document.createElement("span");
+    donde.className = "marcas-perfil";
+    nom.appendChild(donde);
+    marcas.forEach(function (x) {
+      var s = document.createElement("span");
+      s.className = "marca-perfil " + x[1];
+      s.title = x[2];
+      s.appendChild(icono(x[0], 1));
+      donde.appendChild(s);
+    });
   }
 
   function filaHardcore(m, t) {
@@ -97,7 +122,8 @@
       if (!nombre) { m.decir(t.sinNombre); entrada.focus(); return; }
       if (lista.indexOf(nombre) !== -1) { m.decir(t.yaExiste); entrada.focus(); return; }
       if (lista.length >= m.perfiles.max) { m.decir(t.lleno(m.perfiles.max)); return; }
-      m.perfiles.entrar(nombre, { hardcore: !!estado.hardcore });
+      // The typed text (not the key) goes along: the name shown keeps its capitals and spaces
+      m.perfiles.entrar(entrada.value, { hardcore: !!estado.hardcore });
     };
     entrada.addEventListener("input", function () { m.decir(""); });
     entrada.addEventListener("keydown", function (e) {
@@ -139,17 +165,19 @@
         return;
       }
       var elegido = nombre === estado.elegido;
-      var etiqueta = etiquetaPerfil(nombre, t);
-      var b = m.boton(etiqueta, function () {
+      // The username is shown; the key (nombre) only identifies the profile
+      var visible = m.perfiles.nombre ? m.perfiles.nombre(nombre) : nombre;
+      var b = m.boton(visible, function () {
         if (estado.elegido === nombre) return m.perfiles.entrar(nombre);
         estado.elegido = nombre;
         m.pintar();
       }, { chico: true, clase: "perfil" + (elegido ? " elegida" : "") });
+      ponerMarcas(b, nombre, visible, t, m.icono);
       b.setAttribute("role", "option");
       b.setAttribute("aria-selected", String(elegido));
       if (elegido && !m.foco) m.foco = b;
       var x = m.boton("✕", function () { estado.borrando = nombre; m.pintar(); }, { rol: "peligro", chico: true });
-      x.setAttribute("aria-label", t.borrar(nombre));
+      x.setAttribute("aria-label", t.borrar(visible));
       listado.appendChild(fila("fila-perfil", conFoco(b, "perfil:" + nombre), conFoco(x, "borrar:" + nombre)));
     });
 
@@ -168,6 +196,7 @@
     var m = {
       perfiles: perfiles,
       boton: piezas.boton,
+      icono: piezas.icono,
       foco: null,
       decir: function (txt) { if (piezas.error) piezas.error.textContent = txt; },
       pintar: function () {

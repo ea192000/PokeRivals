@@ -17,6 +17,8 @@
   function nombre(i) { return window.PR_IDIOMA.t("items." + i.id) || ""; }
   function abierto(estado, i) {
     var med = estado && estado.progreso ? estado.progreso.medallas : 0;
+    // NEW GAME +: open from the start
+    if (estado && estado.progreso && estado.progreso.newGamePlus > 0) return true;
     return !!(med & (1 << (i.desde - 1)));
   }
   // Collection members it serves, highest level first (like the Ability Patch)
