@@ -669,6 +669,8 @@
   // there are any (a 10-pull uses up to 10), and each one makes that pull a species that is useful to you.
   var PRECIO_REPELENTE = 150;
   var PRECIO_SUPERREPELENTE = 250;
+  // Most rare candies, tickets or repels one purchase can take (the shop's amount field has 5 digits)
+  var CANTIDAD_MAX = 99999;
   var PIEDRA_DE = { 80: "fuego", 81: "agua", 82: "trueno", 83: "hoja", 84: "luna", 86: "sol", 87: "alba", 88: "hielo", 89: "rey", 90: "metal", 91: "escama", 92: "mejora", 93: "cascabel", 94: "protector", 95: "electrizador", 96: "magmatizador", 97: "disco", 98: "negro" };
   var ID_CABLE = 85;
   function precioObjeto(id, compras) {
@@ -1103,7 +1105,7 @@
       dia: diaActual(),
       reclamadas: [],
       // Accumulated mission counters (datos-misiones.js)
-      stats: { victorias: 0, eficaces: 0, liderSinEvolucionar: 0, tiradas: 0, intercambios: 0, crianzas: 0 },
+      stats: { victorias: 0, eficaces: 0, liderSinEvolucionar: 0, tiradas: 0, intercambios: 0, crianzas: 0, levelUps: 0 },
     };
   }
 
@@ -1747,6 +1749,11 @@
       rival: null,
       shinyOculto: e.shinyOculto || [],
       megasShiny: e.megasShiny || [],
+      // The start screen's first steps: story battles played (won or lost), Safari pulls and level ups with ▲.
+      // levelUps is null in saves from before it was counted
+      combates: e.combates || 0,
+      tiradas: (e.stats && e.stats.tiradas) || 0,
+      levelUps: e.stats && e.stats.levelUps !== undefined ? e.stats.levelUps : null,
     };
     if (n !== undefined) msg.n = n;
     if (rechazo) msg.rechazo = rechazo;
@@ -1997,7 +2004,9 @@
     var medallas = medallasDe(e.progreso);
     var basicos = [];
     for (var i = 0; i <= medallas && i < POOLS_SAFARI.length; i++) basicos = basicos.concat(POOLS_SAFARI[i]);
-    if (this.tieneKantoCompleto()) basicos = basicos.concat(SAFARI_COMPLETO);
+    // Legendaries and MissingNo.: champion (Blue beaten) and the Kanto Pokédex complete. The Pokédex alone is not
+    // enough: NEW GAME + keeps it, and they would come out from the first badge
+    if ((((e.progreso && e.progreso.medallas) || 0) & (1 << 12)) && this.tieneKantoCompleto()) basicos = basicos.concat(SAFARI_COMPLETO);
     var intermedias = [];
     if (medallas >= SAFARI.medallasParaIntermedias) {
       // Only Kanto intermediates (Ivysaur, Charmeleon...): the data also brings Johto
@@ -3580,6 +3589,8 @@
           if (puede <= 0) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
           sub.nivel += puede;
           e.progreso.caramelos -= puede;
+          // Level ups with ▲ (the start screen's first steps)
+          e.stats.levelUps = (e.stats.levelUps || 0) + 1;
         }
         this.guardar();
         this.cola.push(this.mensajeHistoria(n));
@@ -3892,7 +3903,8 @@
       case "safari": {
         // During an encounter the team is fixed: the safari levels Pokémon up, so it is closed (like the shop)
         if (!e.progreso || e.run) { this.cola.push(this.estadoSafari(n)); return true; }
-        var tiradas = msg.tiradas === 10 ? 10 : 1;
+        // 1 to 10 a request: longer throws come as rounds of 10 (the safari screen)
+        var tiradas = Math.max(1, Math.min(10, msg.tiradas | 0));
         var costo = tiradas * SAFARI.costoPorTirada;
         if (e.progreso.boletos < costo) { this.cola.push(this.estadoSafari(n)); return true; }
         e.progreso.boletos -= costo;
@@ -3995,8 +4007,8 @@
       case "comprarRepelente": {
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // ×1 / ×5 / ×10 like rare candies. tipo "super": the Super Repel
-        var cantR = Math.max(1, Math.min(10, msg.cantidad | 0));
+        // Any amount, like rare candies (CANTIDAD_MAX). tipo "super": the Super Repel
+        var cantR = Math.max(1, Math.min(CANTIDAD_MAX, msg.cantidad | 0));
         var esSuperR = msg.tipo === "super";
         var precioR = esSuperR ? PRECIO_SUPERREPELENTE : PRECIO_REPELENTE;
         if (e.progreso.oro < precioR * cantR) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
@@ -4013,8 +4025,8 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
         if ((msg.compras | 0) !== e.market.boleto) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // ×1 / ×5 / ×10 like rare candies
-        var cantB = Math.max(1, Math.min(10, msg.cantidad | 0));
+        // Any amount, like rare candies
+        var cantB = Math.max(1, Math.min(CANTIDAD_MAX, msg.cantidad | 0));
         var precioB = PRECIO_BOLETO * cantB;
         if (e.progreso.oro < precioB) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
         e.progreso.oro -= precioB;
@@ -4030,7 +4042,7 @@
         if (e.run) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         if (!e.progreso) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
         if ((msg.compras | 0) !== e.market.caramelo) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        var cant = Math.max(1, Math.min(10, msg.cantidad | 0));
+        var cant = Math.max(1, Math.min(CANTIDAD_MAX, msg.cantidad | 0));
         var precioC = 10 * cant;
         if (e.progreso.oro < precioC) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
         e.progreso.oro -= precioC;
@@ -4118,7 +4130,7 @@
         if (!abiertoPorMedalla(e.progreso, itT.desde)) { this.cola.push(this.mensajeHistoria(n, "bloqueado")); return true; }
         completarEvNat([entrenado]);
         if (!NT.sirveEn(itT, entrenado)) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
-        // Vitamins ×1 / ×5 / ×10: only the ones that still add EV are bought and charged
+        // Several vitamins at once: only the ones that still add EV are bought and charged
         var veces = itT.k === "vitamina" ? NT.vitaminasUtiles(entrenado.ev, itT.stat, msg.cantidad || 1).usadas : 1;
         var costoT = itT.precio * veces;
         if (e.progreso.oro < costoT) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }

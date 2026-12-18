@@ -127,8 +127,9 @@
     };
     entrada.addEventListener("input", function () { m.decir(""); });
     entrada.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); crear(); }
-      if (e.key === "Escape" && lista.length) { e.preventDefault(); e.stopPropagation(); volver(); }
+      var K = window.__PR_KEYS;
+      if (K.es(e, "principal")) { e.preventDefault(); e.stopPropagation(); crear(); }
+      if (K.es(e, "volver") && lista.length) { e.preventDefault(); e.stopPropagation(); volver(); }
     });
 
     var bVolver = conFoco(m.boton(t.volver, volver, { rol: "primario", clase: "secundario-perfiles" }), "volver-perfiles");

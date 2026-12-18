@@ -724,7 +724,10 @@
     // itself has the focus the browser already scrolls it.
     c.el.addEventListener("keydown", function (e) {
       if (e.target === cuerpo) return;
-      var paso = { ArrowDown: 90, ArrowUp: -90, PageDown: 300, PageUp: -300 }[e.key];
+      var K = window.__PR_KEYS;
+      // Arrows a little, page keys a lot (both are the fixed SCROLL THE LOG keys)
+      var pagina = e.key === K.tecla("registroAbajo") || e.key === K.tecla("registroArriba") ? 90 : 300;
+      var paso = K.es(e, "registroAbajo") ? pagina : K.es(e, "registroArriba") ? -pagina : 0;
       if (!paso) return;
       cuerpo.scrollTop += paso;
       e.preventDefault();

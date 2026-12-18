@@ -78,6 +78,8 @@
     ],
     "marca": "HIGHLIGHT MOUSE",
     "marcaQue": "A circle on the floor shows where the mouse points. Hidden when using a controller.",
+    "teclas": "SHOW SHORTCUTS",
+    "teclasQue": "Each button shows the key that presses it. The keys work the same even when hidden.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "REDUCE DAMAGE",
@@ -160,6 +162,7 @@
     "si": "YES",
     "no": "NO",
     "salir": "LEAVE",
+    "cancelar": "CANCEL",
     "nombre": "NAME",
     "tipo": "TYPE",
     "normal": "NORMAL",
@@ -360,10 +363,6 @@
         "zero": "You have no repels.",
         "one": "You have 1 repel.",
         "other": "You have {0} repels."
-      },
-      "enBoton": {
-        "one": "1 REPEL",
-        "other": "{0} REPELS"
       }
     },
     "super": {
@@ -422,7 +421,7 @@
     "confirmarDejar": "Leave {0} and {1} at the {@laboratory.crianza|minus}?",
     "confirmarDejarNota": "They can't be taken out until the egg hatches.",
     "botonDejar": "LEAVE",
-    "cancelar": "CANCEL",
+    "cancelar": "{@common.cancelar}",
     "regiones": {
       "1": "{@regions.alola}",
       "2": "{@regions.galar}",
@@ -640,11 +639,8 @@
     "guardarRep": "SAVE REPLAYS",
     "repQue": "Every battle that ends is saved by itself, whether you play or watch. Keeps up to 20: when full, the oldest is deleted. They play as a spectator: all you can do is leave.",
     "repOtraCorta": "OTHER VERSION",
-    "repSi": "{@common.si}",
-    "repNo": "{@common.no}",
     "reproducir": "PLAY",
     "eliminar": "DELETE",
-    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORT",
     "sinRepeticiones": "No replays saved yet.",
     "tituloSalas": "SAVED ROOMS ({0})",
@@ -3097,7 +3093,7 @@
         "You keep everything you have unlocked so far.",
         "You lose your other items, consumables and {@names.pokemon}.",
         "Events and legendaries are available again.",
-        "The CPU gets harder with each {@names.nuevaPartidaPlus}."
+        "The {@common.cpu} gets harder with each {@names.nuevaPartidaPlus}."
       ],
       "comenzar": "START"
     },
@@ -3209,8 +3205,8 @@
       "equipoNDeM": "Team {0} of {1}",
       "sale": "{0} GOES {1|ordinal|mayus}",
       "pasaAl": "MOVES TO {0|ordinal|mayus}",
-      "soltarSobreOtro": "DROP ON ANOTHER · ESC CANCELS",
-      "soltar": "DROP: {0} · ESC CANCELS",
+      "soltarSobreOtro": "DROP ON ANOTHER · {0} CANCELS",
+      "soltar": "DROP: {0} · {1} CANCELS",
       "guardando": "SAVING…",
       "activoGuardado": "ACTIVE: {0} · SAVED",
       "ordenGuardado": "ORDER SAVED"
@@ -3580,14 +3576,12 @@
       "cancelar": "Cancel the throw",
       "botonIzquierdo": "LEFT BUTTON",
       "elegir": "Pick a {@names.movimiento}",
-      "rueda": "{@guide.ftue.ruedaTecla}",
-      "pausa": "Pause / quit",
-      "esc": "ESC"
+      "rueda": "{@guide.ftue.ruedaTecla}"
     },
     "invertirEleccion": "Invert selection",
     "cambiarAccion": "{0}: {1}. Change",
     "apreta": "PRESS A KEY…",
-    "apretaQue": "Press the new key for “{0}” ({@controls.fijas.esc} or 5 s without touching anything: it stays as it was).",
+    "apretaQue": "Press the new key for “{0}” ({1} or 5 s without touching anything: it stays as it was).",
     "intercambio": "{0} moved to {1}.",
     "asignado": "{0}: {1}.",
     "reservada": "That key belongs to the browser or the system: pick another one.",
@@ -3682,7 +3676,7 @@
       "fPremiosHoy": "REWARDS TODAY:"
     },
     "gimnasio": {
-      "necesita3": "YOUR ACTIVE TEAM IS EMPTY: BUILD IT WITH A",
+      "necesita3": "YOUR ACTIVE TEAM IS EMPTY: BUILD IT WITH {0}",
       "pelea": "Your active team fights, in its lineup order. You pick the members in {@trainingScreen.equipo}.",
       "detalle": "{0} Losing ends the encounter and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. During the encounter your team is locked: pick it before starting. Routes don't advance the ladder: they pay gold and tickets.",
       "aMedias": "ENCOUNTER IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH THEIR CURRENT {@stats.ps}",
@@ -3698,10 +3692,7 @@
       "altoMando": "{@hub.altoMando}",
       "sinStarters": "You haven't picked your starters yet.",
       "cargando": "{@hub.sigue.cargandoTuProgreso}",
-      "deVida": "{0}% {@stats.ps}",
-      "despuesDeBlue": "AFTER {@trainers.azul|mayus}",
-      "volverAlEncuentro": "BACK TO THE ENCOUNTER",
-      "perderCierraLaRun": "Losing resets the challenge (the full run goes back to {@trainers.brock}, a challenge to {@trainers.lorelei}) and you keep what you earned."
+      "deVida": "{0}% {@stats.ps}"
     },
     "despues": {
       "armaTuEquipo": "Build your team first: you're missing team members.",
@@ -3811,8 +3802,8 @@
     "equipo": "{@trainingScreen.equipo}",
     "listo": "DONE",
     "ayuda": "Tap a {@names.pokemon}, a {@names.movimiento}, an {@hub.atlas.habilidadTag|minus} or an {@banners.huecos.objeto} to change it.",
-    "enLugarDe": "Who does {0} replace? Tap their card. {@controls.fijas.esc} changes nothing.",
-    "quienLoLleva": "Tap the {0} of whoever will carry it. {@controls.fijas.esc} changes nothing.",
+    "enLugarDe": "Who does {0} replace? Tap their card. {1} changes nothing.",
+    "quienLoLleva": "Tap the {0} of whoever will carry it. {1} changes nothing.",
     "clase": {
       "equipable": "HELD ITEM",
       "baya": "CONSUMABLE"
@@ -3915,15 +3906,15 @@
       "copiarMas": "+ COPY",
       "copiarEquipo": "+ COPY TEAM",
       "copiarUno": "Copy one of your teams",
-      "copiarNota": "COPIED WITH ITS {@names.movimiento|plural|mayus}, ITEMS AND ABILITIES · ESC CLOSES",
+      "copiarNota": "COPIED WITH ITS {@names.movimiento|plural|mayus}, ITEMS AND ABILITIES · {0} CLOSES",
       "tenes": "YOU HAVE {0} OF {1}",
-      "nota": "★ = QUICK ACCESS IN HOME AND THE ROOM · ↑↓ AND ENTER SWITCH THE ACTIVE TEAM",
+      "nota": "★ = QUICK ACCESS IN HOME AND THE ROOM · ↑↓ AND {0} SWITCH THE ACTIVE TEAM",
       "sacarFavorito": "remove favorite",
       "favoritoPorDefecto": "default favorite: mark it",
       "marcarFavorito": "mark as favorite",
       "activo": "ACTIVE",
       "listos": "{0} READY",
-      "guardaEsc": "ENTER SAVES · ESC CANCELS",
+      "guardaEsc": "{0} SAVES · {1} CANCELS",
       "renombrar": "rename",
       "nombre": "NAME",
       "borrar": "{@profileMenu.accion}",
@@ -3932,7 +3923,7 @@
     },
     "pie": {
       "deshacer": "UNDO",
-      "descartar": "Discard the unfinished team? {@controls.fijas.esc} again to leave without saving; {0} to keep going.",
+      "descartar": "Discard the unfinished team? {1} again to leave without saving; {0} to keep going.",
       "leLePegas": "STRONG VS",
       "flojoContra": "WEAK TO",
       "deMax": "{@hub.pokedex.tenidas}"
@@ -4103,6 +4094,8 @@
     "cabecera": "INSTANT ITEMS",
     "cuantosCaramelos": "How many {@names.caramelo|plural}",
     "cuantosBoletos": "How many tickets",
+    "cantidad": "Amount",
+    "cantidadMaxima": "MAX",
     "aQuienBrillar": "Who to make shiny",
     "nombres": {
       "boleto": "Safari Ticket",
@@ -4276,7 +4269,11 @@
       "shinyAviso": "SHINY!!",
       "abriendo": "Opening the Safari…",
       "zona": "{@names.safari} ZONE",
-      "tirar": "THROW {0}",
+      "tirar": {
+        "one": "THROW 1 POKÉ BALL",
+        "other": "THROW {0} POKÉ BALLS"
+      },
+      "maximo": "{@market.cantidadMaxima}",
       "elPool": "{@notices.safari.poolDeHoy|mayus}",
       "todos": "YOU HAVE THEM ALL!",
       "faltan": "MISSING {0} OF {1}",
@@ -4288,7 +4285,7 @@
       "cartelShiny": "SHINY!",
       "salioShiny": "A shiny came out!",
       "intermediaTitulo": "INTERMEDIATES · {0}% PER THROW",
-      "intermediaTexto": "Intermediate evolutions ({@pokemon.charmeleon}, {@pokemon.ivysaur}…). Every throw is pure luck, THROW 10 included.",
+      "intermediaTexto": "Intermediate evolutions ({@pokemon.charmeleon}, {@pokemon.ivysaur}…). Every throw is pure luck, even when you throw several at once.",
       "intermediaDesde": "INTERMEDIATES · FROM THE 2ND BADGE",
       "intermediaDesdeTexto": "From the 2nd badge, intermediate evolutions show up too, at random.",
       "nivelTitulo": "ENTER AT LV {0}",
@@ -4632,7 +4629,7 @@
     },
     "cambiarAccion": "{@controls.cambiarAccion}",
     "apreta": "PRESS A BUTTON…",
-    "apretaQue": "Press the new button for “{0}” ({@controls.fijas.esc} or 5 s idle: it stays as it was).",
+    "apretaQue": "Press the new button for “{0}” ({1} or 5 s idle: it stays as it was).",
     "intercambio": "{@controls.intercambio}",
     "asignado": "{@controls.asignado}",
     "rechazo": {
@@ -4670,7 +4667,6 @@
     "cerrar": "CLOSE",
     "si": "{@common.si}",
     "no": "{@common.no}",
-    "siAccion": "YES, {0}",
     "ayuda": "help",
     "jugador": "Player",
     "nv": "{@routes.ficha.nv}",
@@ -4817,7 +4813,7 @@
       }
     },
     "sonido": {
-      "activar": "Unmute sound (M)",
+      "activar": "Unmute sound ({0})",
       "silenciarEfectos": "Mute sound effects",
       "activarEfectos": "Unmute sound effects",
       "volumen": "Sound effects volume",
@@ -4830,7 +4826,7 @@
       "camaraLenta": "SLOW MOTION",
       "camaraLentaQue": "While aiming a ready {@names.movimiento} or choosing a switch, the battle slows down and gradually returns to normal.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "All game audio. Press M to mute or unmute.",
+      "sonidoQue": "All game audio. Press {0} to mute or unmute.",
       "efectos": "{@hub.atlas.estadoZ}",
       "efectosQue": "Hits, cries and menus. The speaker icon mutes them.",
       "musica": "MUSIC",
@@ -4840,7 +4836,7 @@
       "pixelExacto": "EXACT PIXEL",
       "pixelExactoQue": "Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.",
       "pantalla": "SCREEN",
-      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps; F11 works too.",
+      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps; {0} works too.",
       "datos": "PERFORMANCE DATA"
     }
   },
@@ -7417,5 +7413,105 @@
     "haGanado": "WINS!",
     "hanGanado": "WIN!",
     "superEficaz": "LANDED A {@combatLog.superEficaz} HIT!"
+  },
+  "uiKeys": {
+    "fila": "{@settingsTabs.pestanas.0}",
+    "filaQue": "Which key does what in menus and screens.",
+    "titulo": "INTERFACE CONTROLS",
+    "intro": "Press an action, then the key you want. Those under {@uiKeys.secciones.navegacion} cannot be changed.",
+    "secciones": {
+      "general": "GENERAL",
+      "navegacion": "NAVIGATION",
+      "hub": "{@ui.inicio}",
+      "editor": "TEAM EDITOR",
+      "equipos": "TEAM LIST",
+      "safari": "{@names.safari}",
+      "tienda": "{@hubCards.market.titulo|mayus}",
+      "laboratorio": "{@laboratory.titulo}",
+      "entrenamiento": "{@names.entrenamiento}",
+      "red": "{@hub.combateEnRedEtiqueta|mayus}",
+      "pausa": "{@pause.titulo}",
+      "finCombate": "END OF BATTLE", "otros": "OTHER CONTROLS"
+    },
+    "acciones": {
+      "general": {
+        "principal": "Main action",
+        "volver": "{@common.cancelar|minus|inicial}",
+        "pestanaAnterior": "Previous tab",
+        "pestanaSiguiente": "Next tab",
+        "editarEquipo": "Edit the team",
+        "borrar": "Delete the selection",
+        "buscar": "{@hub.pokedex.buscarEtiqueta|inicial}",
+        "ayuda": "On-screen {@ui.ayuda}"
+      },
+      "global": {
+        "pausa": "{@pause.titulo|minus|inicial}",
+        "silenciar": "Mute",
+        "pantallaCompleta": "{@match.pantalla.entrar|minus|inicial}"
+      },
+      "hub": {
+        "gimnasio": "{@hub.sigue.verGimnasio|minus|inicial}",
+        "ruta": "{@names.combateRuta.one}",
+        "desafios": "{@names.desafioCampeon|plural}",
+        "comoSeJuega": "{@hub.comoSeJuega|minus|inicial}",
+        "configurar": "{@trainingScreen.pestanaConfig|minus|inicial}"
+      },
+      "editor": {
+        "deshacer": "{@teamEditor.pie.deshacer|minus|inicial} the last change",
+        "pendiente": "Next pending",
+        "equipos": "{@uiKeys.secciones.equipos|minus|inicial}",
+        "objeto": "Choose the {@names.pokemon}'s {@banners.huecos.objeto}",
+        "baya": "Choose the {@names.pokemon}'s {@names.baya.one|minus}",
+        "subir": "{@matchFlow.final.subirDeNivel|minus|inicial}",
+        "evolucionar": "Evolve the {@names.pokemon}",
+        "reintentar": "{@ui.guardado.reintentar|minus|inicial} saving the {@savedTeams.prefijo|minus}",
+        "movimientosNuevos": "See the new {@names.movimiento|plural}"
+      },
+      "equipos": {
+        "nuevo": "New team",
+        "copiar": "Copy team",
+        "favorito": "Mark {@savedTeams.prefijo|minus} as favorite",
+        "renombrar": "{@teamEditor.selector.renombrar|inicial} {@savedTeams.prefijo|minus}"
+      },
+      "safari": {
+        "tirar10": "Max {@hub.tiradas|minus} in the {@names.safari|minus|inicial}"
+      },
+      "tienda": {
+        "comprar": "{@market.ficha.verbos.comprar|minus|inicial} {@banners.huecos.objeto}",
+        "vender": "{@market.ficha.verbos.vender|minus|inicial} {@banners.huecos.objeto}"
+      },
+      "laboratorio": {
+        "intercambio": "{@laboratory.intercambio|minus|inicial}",
+        "crianza": "{@laboratory.crianza|minus|inicial}",
+        "cosechar": "{@laboratory.cultivar|minus|inicial} in the {@laboratory.huerto|minus}"
+      },
+      "entrenamiento": {
+        "ver": "{@trainingScreen.ver|minus|inicial}",
+        "repeticion": "{@replays.ver|minus|inicial}",
+        "editarRival": "Edit the rival"
+      },
+      "red": {
+        "comprobar": "{@onlineScreen.comprobar|minus|inicial} online status",
+        "exportar": "{@onlineScreen.exportar|minus|inicial} {@replays.etiqueta|minus}"
+      },
+      "pausa": {
+        "salir": "{@common.salir|minus|inicial} the battle"
+      },
+      "finCombate": {
+        "guardar": "{@replays.dondeGuardar}",
+        "verRegistro": "{@combatLog.ver|minus|inicial}",
+        "logros": "{@gamepad.acciones.volver} to the {@hubCards.logros.titulo} screen"
+      }
+    },
+    "informativas": {
+      "mover": "Move between buttons",
+      "equipo": "Switch team",
+      "orden": "Change the team order",
+      "registro": "Scroll the log",
+      "cantidades": "Pick by number",
+      "movimiento": "Choose a {@names.movimiento} in the editor"
+    },
+    "ocupada": "That key already belongs to “{0}”.",
+    "combate": "That key is already used in battle."
   }
 }

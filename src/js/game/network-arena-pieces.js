@@ -48,12 +48,12 @@ function T(e, t) {
   let r = n().fin;
   return t.historia ? [d(r.continuar, t.salir, {
     rol: `primario`,
-    tecla: `ENTER`
+    tecla: `principal`
   })] : [t.otra ? d(e ? r.alaSala : r.revancha, t.otra, {
     rol: `primario`,
-    tecla: `ENTER`
+    tecla: `principal`
   }) : null, d(r.salir, t.salir, {
-    tecla: `ESC`
+    tecla: `volver`
   })]
 }
 
@@ -99,10 +99,8 @@ function D(n, o, s) {
     b = e => {
       if (!v.isConnected) return document.removeEventListener(`keydown`, b);
       if (i(_, e)) return;
-      let t = document.activeElement instanceof HTMLButtonElement && v.contains(document.activeElement);
-      if (e.key === `Escape`) o.salir();
-      else if (e.key === `Enter` && !t && y) y.click();
-      else return;
+      if (window.__PR_KEYS.es(e, `volver`)) o.salir();
+      else if (!y || !window.__PR_KEYS.principal(e, () => y.click())) return;
       e.preventDefault(), e.stopPropagation()
     };
   return document.addEventListener(`keydown`, b), v

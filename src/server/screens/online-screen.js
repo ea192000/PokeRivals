@@ -32,15 +32,15 @@
 
   var MODOS_PESTANA = ["hostear", "unirse", "espectar", "repeticiones"];
 
-  // Tab-switch hint: Q / E with the keyboard, L / R with the gamepad
+  // Tab-switch hint: the previous / next tab keys with the keyboard, L / R with the gamepad
   function pistaHombro(b, tecla) {
     var kb = b.querySelector(".kbd");
     if (!kb) return;
     kb.dataset.accionMando = "hombro";
-    var tx = el("span", "rotulo-tecla", tecla);
+    var tx = el("span", "rotulo-tecla", window.__PR_KEYS.rotulo(tecla));
     var pad = el("span", "rotulo-mando");
     pad.setAttribute("aria-hidden", "true");
-    pad.setAttribute("data-mando", tecla === "Q" ? "L" : "R");
+    pad.setAttribute("data-mando", tecla === "pestanaAnterior" ? "L" : "R");
     kb.replaceChildren(tx, pad);
   }
 
@@ -619,22 +619,23 @@
       b.setAttribute("aria-pressed", String(self.c.modo === modo));
       return b;
     };
-    var pestanas = el("div", "pestanas-online", pestana("hostear", t.hostear, "modo-hostear", "Q"), pestana("unirse", t.unirse, "modo-unirse"), pestana("espectar", t.espectar, "modo-espectar"), pestana("repeticiones", t.repeticiones, "modo-repeticiones", "E"));
-    // The gamepad's L / R send Q / E here (index.js, [data-hombros])
+    var pestanas = el("div", "pestanas-online", pestana("hostear", t.hostear, "modo-hostear", "pestanaAnterior"), pestana("unirse", t.unirse, "modo-unirse"), pestana("espectar", t.espectar, "modo-espectar"), pestana("repeticiones", t.repeticiones, "modo-repeticiones", "pestanaSiguiente"));
+    // The gamepad's L / R send the tab keys here (index.js, [data-hombros])
     pestanas.setAttribute("data-hombros", "1");
     // Gamepad / arrows: down from a tab goes to the first "?" and up from there comes back to the active tab
     // (the tabs and the "?" are in different columns, so the nearest-in-line search skipped them)
     pestanas.addEventListener("keydown", function (e) {
       // Left / right: the tab beside it (they overlap a few pixels because of their slant, and the nearest-element
       // search skipped the next one); at either end focus stays
-      if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !self.sala) {
+      var flecha = window.__PR_KEYS.flecha(e);
+      if ((flecha === "izquierda" || flecha === "derecha") && !self.sala) {
         e.preventDefault();
         var lista = [].slice.call(pestanas.querySelectorAll("[data-foco^='modo-']"));
-        var junto = lista[lista.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : -1)];
+        var junto = lista[lista.indexOf(document.activeElement) + (flecha === "derecha" ? 1 : -1)];
         if (junto) junto.focus({ focusVisible: true });
         return;
       }
-      if (e.key !== "ArrowDown" || self.sala) return;
+      if (flecha !== "abajo" || self.sala) return;
       var signo = self.raiz && self.raiz.querySelector(".fila-online .signo-ayuda");
       if (signo) { e.preventDefault(); signo.focus(); }
     });
@@ -675,7 +676,7 @@
       var limpio = f.input.value.replace(/\D/g, "").slice(0, 5);
       if (limpio !== f.input.value) f.input.value = limpio;
     });
-    f.input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); self.confirmar(); } });
+    f.input.addEventListener("keydown", function (e) { window.__PR_KEYS.principal(e, function () { self.confirmar(); }); });
     this.inputPuerto = f.input;
     return f.label;
   };
@@ -701,7 +702,7 @@
       guardar(self.c);
       if (alCambiar) alCambiar(limpio);
     });
-    f.input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !self.sala) { e.preventDefault(); self.confirmar(); } });
+    f.input.addEventListener("keydown", function (e) { if (!self.sala) window.__PR_KEYS.principal(e, function () { self.confirmar(); }); });
     return el("span", "clave-con-ver", f.label, ver);
   };
 
@@ -723,7 +724,7 @@
     var self = this;
     var signo = ayuda && ayuda.querySelector(".signo-ayuda");
     if (signo) signo.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowUp" || !self.raiz || self.raiz.querySelector(".fila-online .signo-ayuda") !== signo) return;
+      if (!window.__PR_KEYS.es(e, "arriba") || !self.raiz || self.raiz.querySelector(".fila-online .signo-ayuda") !== signo) return;
       var tab = self.raiz.querySelector('[data-foco="modo-' + self.c.modo + '"]');
       if (tab) { e.preventDefault(); tab.focus(); }
     });
@@ -735,7 +736,7 @@
     var api = this.api;
     var t = textos();
 
-    var accion = api.boton(t.hostearAccion, function () { self.confirmar(); }, { rol: "primario", tecla: "ENTER" });
+    var accion = api.boton(t.hostearAccion, function () { self.confirmar(); }, { rol: "primario", tecla: "principal" });
     accion.dataset.foco = "primario";
     this.botonesFila = [accion, this.botonConfigurar()];
 
@@ -752,7 +753,7 @@
   // SETUP (C): one box with the room's three tabs (RULES, MECHANICS, BANNED)
   Pantalla.prototype.botonConfigurar = function () {
     var self = this;
-    var b = this.api.boton(textos().configurar, function () { self.modalConfigurar(); }, { tecla: "C", clase: "config-online" });
+    var b = this.api.boton(textos().configurar, function () { self.modalConfigurar(); }, { tecla: "hub.configurar", clase: "config-online" });
     b.dataset.foco = "configurar";
     return b;
   };
@@ -768,7 +769,7 @@
   // TEAM: opens the game's team editor and returns here (the screen stays as it was)
   Pantalla.prototype.botonEquipo = function () {
     var self = this;
-    var b = this.api.boton(textos().equipoBtn, function () { self.editarEquipo(); }, { chico: true, clase: "editar-ficha" });
+    var b = this.api.boton(textos().equipoBtn, function () { self.editarEquipo(); }, { chico: true, clase: "editar-ficha", tecla: "editarEquipo" });
     b.dataset.foco = "equipo";
     var motivo = this.equipoBloqueo();
     if (motivo) b.setAttribute("aria-disabled", "true");
@@ -830,10 +831,10 @@
     var t = textos();
 
     var ip = this.campo(this.c.ip, { maxlength: 45, placeholder: t.ipPista, clase: "campo-ip", aria: t.ip });
-    ip.input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); self.confirmar(); } });
+    ip.input.addEventListener("keydown", function (e) { window.__PR_KEYS.principal(e, function () { self.confirmar(); }); });
     this.inputIp = ip.input;
 
-    var accion = api.boton(espectar ? t.espectarAccion : t.unirseAccion, function () { self.confirmar(); }, { rol: "primario", tecla: "ENTER" });
+    var accion = api.boton(espectar ? t.espectarAccion : t.unirseAccion, function () { self.confirmar(); }, { rol: "primario", tecla: "principal" });
     accion.dataset.foco = "primario";
 
     var puerto = this.campoPuerto();
@@ -868,9 +869,9 @@
       chosen = null;
       paint();
       self.inputIp.focus();
-    }, { tecla: t.teclaSupr, clase: "config-online" });
+    }, { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "sala-borrar";
-    var comprobar = api.boton(t.comprobar, function () { self.comprobarSalas(); }, { tecla: "R", clase: "config-online" });
+    var comprobar = api.boton(t.comprobar, function () { self.comprobarSalas(); }, { tecla: "red.comprobar", clase: "config-online" });
     comprobar.dataset.foco = "salas-comprobar";
     this.botonesFila = [accion, borrar, comprobar];
     var mark = function () {
@@ -1020,7 +1021,7 @@
       campo.input.focus({ preventScroll: true });
     };
     campo.input.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); enviar(); }
+      if (window.__PR_KEYS.principal(e, enviar)) e.stopPropagation();
     });
     var boton = this.api.boton(t.chatEnviar, enviar, { chico: true, clase: "chat-enviar" });
     boton.dataset.foco = "chat-enviar";
@@ -1363,7 +1364,7 @@
     // DOWN from RESET: to the closest chip of the list's first row, even if none is right under it (with a single
     // result on the left the spatial navigation skipped the list and went to CLOSE)
     restablecer.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowDown") return;
+      if (!window.__PR_KEYS.es(e, "abajo")) return;
       var fichas = Array.prototype.slice.call(lista.querySelectorAll("button"));
       if (!fichas.length) return;
       var arriba = fichas[0].getBoundingClientRect().top;
@@ -1983,7 +1984,7 @@
     // The rows are chosen like the editor's moves; the actions go in the row below, like the other tabs
     var elegida = null;
     var sel = function () { return datos.filter(function (x) { return x.id === elegida; })[0] || null; };
-    var jugar = api.boton(t.reproducir, function () { var m = sel(); if (m) self.reproducir(m); }, { rol: "primario", tecla: "R" });
+    var jugar = api.boton(t.reproducir, function () { var m = sel(); if (m) self.reproducir(m); }, { rol: "primario", tecla: "entrenamiento.repeticion" });
     jugar.dataset.foco = "primario";
     // EXPORT: downloads it as a .pkr file (only those saved since it exists keep the file)
     var exportar = api.boton(t.exportar, function () {
@@ -1993,7 +1994,7 @@
         if (!rec || !rec.archivo || !window.__PR_REPETICION) { self.avisar(t.repError, true); return; }
         return window.__PR_REPETICION.bajar(rec.archivo);
       }).catch(function () { self.avisar(t.repError, true); });
-    }, { tecla: "E", clase: "config-online" });
+    }, { tecla: "red.exportar", clase: "config-online" });
     exportar.dataset.foco = "rep-exportar";
     var borrar = api.boton(t.eliminar, function () {
       var m = sel();
@@ -2008,7 +2009,7 @@
         var foco = self.panelModo.querySelector('[data-foco="' + (sig ? "rep-" + sig.id : "guardar-rep") + '"]');
         if (foco) foco.focus({ focusVisible: true });
       }).catch(function () { self.avisar(t.repError, true); });
-    }, { tecla: t.teclaSupr, clase: "config-online" });
+    }, { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "rep-borrar";
     this.botonesFila = [jugar, exportar, borrar];
     var ponerBotones = function () {
@@ -2073,9 +2074,8 @@
       pintar();
     });
 
-    var guardarRep = this.interruptor(
-      function () { return self.c.guardarRep !== false; },
-      function (v) { self.c.guardarRep = v; guardar(self.c); }, t.repSi, t.repNo);
+    // The game's YES / NO switch (index.js, __PR_SI_NO)
+    var guardarRep = window.__PR_SI_NO(self.c.guardarRep !== false, function (v) { self.c.guardarRep = v; guardar(self.c); }, { nombre: t.guardarRep });
     guardarRep.dataset.foco = "guardar-rep";
     return el("div", "cuerpo-modo-online cuerpo-rep",
       // The list's title on the left and SAVE REPLAYS on the right, on the same row
@@ -2206,7 +2206,7 @@
     this.resumen = marco(el("div", "resumen-online compacto"));
     if (s.reglas) this.pintarResumen({ reglas: s.reglas.reglas, mecanicas: s.reglas.mecanicas, baneados: (s.reglas.baneados || []).length });
     else this.resumen.appendChild(el("span", "nota-online", t.esperandoReglas));
-    var salir = api.boton(t.salir, function () { self.salirDeSala(); }, { clase: "config-online", tecla: "ESC" });
+    var salir = api.boton(t.salir, function () { self.salirDeSala(); }, { clase: "config-online", tecla: "volver" });
     salir.dataset.foco = "salir";
     this.ponerAcciones([salir]);
     this.avisar("");
@@ -2302,16 +2302,16 @@
     if (reglas) this.pintarResumen({ reglas: reglas.reglas, mecanicas: reglas.mecanicas, baneados: (reglas.baneados || []).length });
     else this.resumen.appendChild(el("span", "nota-online", t.esperandoReglas));
 
-    var salir = api.boton(t.salir, function () { self.salirDeSala(); }, { clase: "config-online", tecla: "ESC" });
+    var salir = api.boton(t.salir, function () { self.salirDeSala(); }, { clase: "config-online", tecla: "volver" });
     salir.dataset.foco = "salir";
     if (s.host) {
       var puede = !!(s.otro && s.otro.listo && mio.length && !misSobran.length) && !s.empezando;
-      var empezar = api.boton(t.empezar, function () { self.empezarPartida(); }, { rol: "primario", tecla: "ENTER" });
+      var empezar = api.boton(t.empezar, function () { self.empezarPartida(); }, { rol: "primario", tecla: "principal" });
       empezar.dataset.foco = "primario";
       empezar.disabled = !puede;
       this.ponerAcciones([empezar, this.botonConfigurar(), salir]);
     } else {
-      var listo = api.boton(s.yoListo ? t.quitarListo : t.marcarListo, function () { self.alternarListo(); }, { rol: "primario", tecla: "ENTER" });
+      var listo = api.boton(s.yoListo ? t.quitarListo : t.marcarListo, function () { self.alternarListo(); }, { rol: "primario", tecla: "principal" });
       listo.dataset.foco = "primario";
       listo.disabled = !reglas || !mio.length || misSobran.length > 0;
       this.ponerAcciones([listo, salir]);
@@ -2362,23 +2362,29 @@
     if (this.editando || raiz.querySelector(".velo-cuadro") || e.ctrlKey || e.altKey || e.metaKey) return;
     // Arrows move between the buttons like on the other screens (the gamepad already did, with its own search)
     if (window.__PR_UI && window.__PR_UI.flechas && window.__PR_UI.flechas(raiz, e)) return;
-    if (e.key === "Escape") {
-      if (e.target instanceof HTMLInputElement) { e.target.blur(); return; }
+    var K = window.__PR_KEYS;
+    if (K.es(e, "volver")) {
+      if (K.escribiendo(e)) { e.target.blur(); return; }
       e.preventDefault();
       if (this.sala) this.salirDeSala(); else this.api.alHub();
       return;
     }
-    var k = e.key.toLowerCase();
-    // C: SETUP (hosting, or in the room as host)
-    if (k === "c" && !(e.target instanceof HTMLInputElement)) {
+    var escribe = K.escribiendo(e);
+    // SETUP (hosting, or in the room as host)
+    if (K.es(e, "hub.configurar") && !escribe) {
       var conf = raiz.querySelector('[data-foco="configurar"]:not(:disabled)');
       if (conf) { e.preventDefault(); conf.click(); }
       return;
     }
-    // REPLAYS: R plays, E exports and DELETE erases the chosen one (E is free here: it is the last tab). Only from
-    // the real keyboard: the gamepad sends its L / R as Q / E (synthetic events) and R must not export
-    if (this.c.modo === "repeticiones" && !this.sala && e.isTrusted && !(e.target instanceof HTMLInputElement)) {
-      var accion = k === "r" ? "primario" : k === "e" ? "rep-exportar" : e.key === "Delete" ? "rep-borrar" : null;
+    // EDIT the chosen team
+    if (K.es(e, "editarEquipo") && !escribe) {
+      var eq = raiz.querySelector('[data-foco="equipo"]:not(:disabled)');
+      if (eq) { e.preventDefault(); eq.click(); }
+      return;
+    }
+    // REPLAYS: play, export and erase the chosen one
+    if (this.c.modo === "repeticiones" && !this.sala && !escribe) {
+      var accion = K.es(e, "entrenamiento.repeticion") ? "primario" : K.es(e, "red.exportar") ? "rep-exportar" : K.es(e, "borrar") ? "rep-borrar" : null;
       if (accion) {
         e.preventDefault();
         var ba = raiz.querySelector('[data-foco="' + accion + '"]:not(:disabled)');
@@ -2386,9 +2392,9 @@
         return;
       }
     }
-    // JOIN / SPECTATE: R checks the saved rooms, DELETE erases the chosen one (not while typing in a field)
-    if ((this.c.modo === "unirse" || this.c.modo === "espectar") && !this.sala && e.isTrusted && !(e.target instanceof HTMLInputElement)) {
-      var salas = k === "r" ? "salas-comprobar" : e.key === "Delete" ? "sala-borrar" : null;
+    // JOIN / SPECTATE: check the saved rooms, erase the chosen one (not while typing in a field)
+    if ((this.c.modo === "unirse" || this.c.modo === "espectar") && !this.sala && !escribe) {
+      var salas = K.es(e, "red.comprobar") ? "salas-comprobar" : K.es(e, "borrar") ? "sala-borrar" : null;
       if (salas) {
         e.preventDefault();
         var bs = raiz.querySelector('[data-foco="' + salas + '"]:not(:disabled)');
@@ -2396,10 +2402,11 @@
         return;
       }
     }
-    // Q / E (gamepad L / R): previous / next tab, only outside a room
-    if ((k === "q" || k === "e") && !this.sala && !(e.target instanceof HTMLInputElement)) {
+    // Previous / next tab (gamepad L / R), only outside a room
+    var paso = K.es(e, "pestanaAnterior") ? -1 : K.es(e, "pestanaSiguiente") ? 1 : 0;
+    if (paso && !this.sala && !escribe) {
       var i = MODOS_PESTANA.indexOf(this.c.modo);
-      var otro = MODOS_PESTANA[i + (k === "q" ? -1 : 1)];
+      var otro = MODOS_PESTANA[i + paso];
       var b = otro && raiz.querySelector('[data-foco="modo-' + otro + '"]');
       if (b) { e.preventDefault(); b.click(); }
     }

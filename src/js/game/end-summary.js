@@ -371,8 +371,7 @@ var z = {
   carameloEnMarket: {
     precio: 10,
     paso: 0,
-    tope: 1,
-    porPedido: 10
+    tope: 1
   },
   shinyEnMarket: {
     precio: 1000
@@ -871,7 +870,7 @@ function tn(e) {
 }
 
 function nn(e, t) {
-  return e ? e.abierta && t.key === `Escape` ? (e.cerrar(), !0) : e.contiene(t.target) : !1
+  return e ? e.abierta && window.__PR_KEYS.es(t, `volver`) ? (e.cerrar(), !0) : e.contiene(t.target) : !1
 }
 var rn = 1500;
 

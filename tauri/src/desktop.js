@@ -10,7 +10,8 @@
   }
 
   // Full screen of the WINDOW (not the browser's: ESC cuts that one, and ESC is used in the game). The game keeps using
-  // requestFullscreen / exitFullscreen / fullscreenElement as always; here they go to the window. F11 enters and leaves.
+  // requestFullscreen / exitFullscreen / fullscreenElement as always; here they go to the window. The FULLSCREEN key
+  // (F11 unless changed, ui-keys.js) enters and leaves.
   var fullscreen = window.__PR_INITIAL_FULLSCREEN === true;
   function setFullscreen(on) {
     if (fullscreen === on) return Promise.resolve();
@@ -26,7 +27,8 @@
     get: function () { return fullscreen ? document.documentElement : null; },
   });
   window.addEventListener("keydown", function (e) {
-    if (e.key !== "F11") return;
+    var K = window.__PR_KEYS;
+    if (e.repeat || !K || !K.es(e, "global.pantallaCompleta") || K.escribiendo(e)) return;
     e.preventDefault();
     setFullscreen(!fullscreen);
   }, true);

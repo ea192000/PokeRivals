@@ -6443,7 +6443,9 @@ function Uf() {
 
 function Wf() {
   let e = new AudioContext;
-  return If = e.createGain(), If.connect(e.destination), Lf = e.createGain(), Lf.connect(e.destination), Q = e, Uf(), e
+  // The gains are born at the saved volume (0 when muted): born at 1 they faded down from full volume and the first
+  // click after loading let a bit of sound through
+  return If = e.createGain(), If.gain.value = Z.ganancia, If.connect(e.destination), Lf = e.createGain(), Lf.gain.value = Z.gananciaDeMusica, Lf.connect(e.destination), Q = e, Uf(), e
 }
 var PRArchivos = {
     lobby: [`menu`],
@@ -6756,7 +6758,7 @@ function np(e) {
 }
 
 function rp(e) {
-  e.defaultPrevented || e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.key.toLowerCase() !== `m` || np(e.target) || Z.alternarSilencio()
+  e.defaultPrevented || e.repeat || !window.__PR_KEYS.es(e, `global.silenciar`) || np(e.target) || Z.alternarSilencio()
 }
 
 function ip(e = window) {

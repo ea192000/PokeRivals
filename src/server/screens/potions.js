@@ -76,20 +76,21 @@
     return caja;
   }
 
-  // The send-out order calls this first: ESC closes the open list (and does not leave to the gym)
+  // The send-out order calls this first: BACK closes the open list (and does not leave to the gym)
   // and the arrows move inside the list
   function teclado(e) {
     var abierta = document.querySelector(".fila-lugar .pr-curar-caja.abierta");
     if (!abierta) return false;
-    if (e.key === "Escape") {
+    var K = window.__PR_KEYS;
+    if (K.es(e, "volver")) {
       e.preventDefault();
       abierta.__prCerrar();
       return true;
     }
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (K.es(e, "abajo") || K.es(e, "arriba")) {
       var ops = Array.prototype.slice.call(abierta.querySelectorAll(".pr-pocion"));
       var i = ops.indexOf(document.activeElement);
-      var j = Math.max(0, Math.min(ops.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
+      var j = Math.max(0, Math.min(ops.length - 1, i + (K.es(e, "abajo") ? 1 : -1)));
       e.preventDefault();
       if (ops[j]) ops[j].focus({ preventScroll: true });
       return true;

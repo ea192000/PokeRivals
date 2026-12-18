@@ -242,9 +242,9 @@
     var e = ev && ev[stat] > 0 ? ev[stat] : 0;
     return Math.max(0, Math.min(TIENDA.puntos, TOPE_STAT - e, TOPE_TOTAL - total(ev)));
   }
-  // Several vitamins at once (×1 / ×5 / ×10): how many of «cant» still do something (the rest are
-  // not bought) and the EV they add in total. Same rule as using them one by one.
-  var MAX_VITAMINAS = 10;
+  // Several vitamins at once (the shop's amount): how many of «cant» still do something (the rest are
+  // not bought) and the EV they add in total. Same rule as using them one by one. Above what any stat can take.
+  var MAX_VITAMINAS = 99;
   function vitaminasUtiles(ev, stat, cant) {
     var c = Math.max(1, Math.min(MAX_VITAMINAS, cant | 0));
     var copia = copiaEv(ev || vacio()), usadas = 0, suma = 0;

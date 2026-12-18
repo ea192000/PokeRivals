@@ -2,7 +2,7 @@
 // Server: «comprarRepelente» (tipo "super" for the Super Repel) and the «safari» pull (local-server.js).
 // Repel: one per pull while there are any; the pull is a species you are missing or have at a low level.
 // Super Repel: used first; the pull is a species you do not have now (never caught, or gone from the collection).
-// No icon anywhere else: only the Safari button says how many a pull uses.
+// The Safari button shows how many a pull uses, with the icon of the best one owned.
 (function () {
   "use strict";
 
@@ -22,7 +22,7 @@
     ID_SUPER: ID_SUPER,
     es: function (id) { return id === ID || id === ID_SUPER; },
     icono: function (id) { return esSuper(id) ? "superrepelente" : "repelente"; },
-    // c: ×1 / ×5 / ×10 chosen in the detail panel (1 on the card)
+    // c: the amount chosen in the detail panel (1 on the card)
     oferta: function (estado, c, id) {
       c = c || 1;
       id = esSuper(id) ? ID_SUPER : ID;
@@ -44,11 +44,12 @@
       if (esSuper(id)) p.tipo = "super";
       return p;
     },
-    // Safari button: « · N REPELS» for a pull of «tiradas», both kinds counted together (empty when there are none).
-    // The Super Repels go first, then the Repels: one per pull, always spent.
+    // Safari button: how many repels a pull of «tiradas» spends (both kinds together) and the icon of the best one
+    // owned (the Super Repel's if there is any), or null when there are none. Super Repels go first: one per pull.
     enBoton: function (progreso, tiradas) {
-      var n = Math.min(tiradas, tengo(progreso, ID_SUPER) + tengo(progreso, ID));
-      return n > 0 ? " · " + tx(ID).enBoton(n) : "";
+      var sup = tengo(progreso, ID_SUPER);
+      var n = Math.min(tiradas, sup + tengo(progreso, ID));
+      return n > 0 ? { n: n, recurso: sup > 0 ? "superrepelentes" : "repelentes" } : null;
     },
   };
 })();

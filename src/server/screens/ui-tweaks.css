@@ -574,6 +574,8 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
 .cuadro-mando .cuerpo-mando {
   max-height: min(455px, calc(540px - 85px));
   gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent; /* the game's bar, not the browser's white one */
 }
 /* Subtitles of keyboard and gamepad (IN BATTLE, IN MENUS, OPTIONS...): less space above them */
 .cuadro-mando .grupos-mando {

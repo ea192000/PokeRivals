@@ -127,7 +127,7 @@
     var self = this;
     var x = t();
     var m = est.intercambio.filter(function (y) { return y.slot === self.mandar; })[0] || null;
-    var boton = this.api.boton(x.mandar, function () { self.confirmarMandar(m); }, { rol: "primario", tecla: "M" });
+    var boton = this.api.boton(x.mandar, function () { self.confirmarMandar(m); }, { rol: "primario", tecla: "laboratorio.intercambio" });
     boton.dataset.foco = "lab:mandar";
     boton.disabled = !m || est.enGimnasio;
     return el("section", "panel-lab", { "data-forma": "/24 /24" },
@@ -158,8 +158,8 @@
     var listo = c && c.combates >= c.necesarios;
     var progreso = c ? c.combates / c.necesarios : 0;
     var accion = c
-      ? this.api.boton(x.eclosionar, function () { self.eclosionar(); }, { rol: "primario", tecla: "H" })
-      : this.api.boton(x.dejar, function () { self.confirmarDejar(padre, ditto); }, { rol: "primario", tecla: "D" });
+      ? this.api.boton(x.eclosionar, function () { self.eclosionar(); }, { rol: "primario", tecla: "laboratorio.crianza" })
+      : this.api.boton(x.dejar, function () { self.confirmarDejar(padre, ditto); }, { rol: "primario", tecla: "laboratorio.crianza" });
     accion.dataset.foco = "lab:crianza";
     accion.disabled = est.enGimnasio || (c ? !listo : !(padre && ditto));
     var huevo = el("div", "huevo-lab" + (c ? " puesto" : "") + (listo ? " listo" : ""), null,
@@ -248,7 +248,7 @@
     var boton = this.api.boton(listo ? x.cosechar : x.cultivar, function () {
       if (listo) self.cosechar();
       else self.cultivar();
-    }, { rol: "primario", tecla: "B" });
+    }, { rol: "primario", tecla: "laboratorio.cosechar" });
     boton.dataset.foco = "lab:cultivar";
     // Ready: harvest (same as the berry on the right). Growing and not ready: off.
     // Not planted or after harvesting: GROW if a berry is chosen / planted idle.
@@ -352,7 +352,7 @@
 
   Lab.prototype.confirmar = function (titulo, frase, nota, verbo, si) {
     var cuadro;
-    var b = this.api.boton(verbo, function () { if (cuadro && cuadro.cerrar) cuadro.cerrar(); si(); }, { rol: "primario", tecla: "ENTER" });
+    var b = this.api.boton(verbo, function () { if (cuadro && cuadro.cerrar) cuadro.cerrar(); si(); }, { rol: "primario", tecla: "principal" });
     b.dataset.foco = "primario";
     cuadro = this.api.modal(this.el, { titulo: titulo, clase: "cuadro-compra", cuerpo: [el("p", null, null, frase), el("p", "nota", null, nota)], acciones: [b] });
     b.focus({ preventScroll: true });
@@ -430,7 +430,7 @@
       bolaEl.classList.add("ida");
       var sprite = key ? self.api.sprite(key, SPRITE_CENTRO, !!shiny) : null;
       centro.append(el("div", "pokemon-lab", null, sprite));
-      var seguir = self.api.boton(x.seguir, cerrar, { rol: "primario", tecla: "ENTER" });
+      var seguir = self.api.boton(x.seguir, cerrar, { rol: "primario", tecla: "principal" });
       seguir.dataset.foco = "primario";
       texto.append(
         el("h2", "px24 txt-duro", null, titulo(nombre, region)),
@@ -443,38 +443,39 @@
   };
 
   Lab.prototype.teclado = function (e) {
+    var K = window.__PR_KEYS;
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (this.animando) {
-      if (this.cerrarCapa && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); this.cerrarCapa(); }
+      if (this.cerrarCapa && (K.es(e, "principal") || K.es(e, "volver"))) { e.preventDefault(); this.cerrarCapa(); }
       return;
     }
     if (this.el.querySelector(".velo-cuadro")) return;
-    if (e.key === "Escape") return this.api.alHub();
+    if (K.es(e, "volver")) return this.api.alHub();
     // Garden row: left/right move only along that row (if nothing is enabled beside it,
     // focus stays instead of jumping to the header) and down has nowhere to go
     var fila = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".fila-huerto") : null;
-    if (fila && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowDown")) {
+    var flecha = K.flecha(e);
+    if (fila && (flecha === "izquierda" || flecha === "derecha" || flecha === "abajo")) {
       e.preventDefault();
-      if (e.key === "ArrowDown") return;
+      if (flecha === "abajo") return;
       var botones = [].slice.call(fila.querySelectorAll("[data-foco]")).filter(function (b) { return !b.disabled; });
       var i = botones.indexOf(document.activeElement);
-      var otro = botones[i + (e.key === "ArrowRight" ? 1 : -1)];
+      var otro = botones[i + (flecha === "derecha" ? 1 : -1)];
       if (otro) otro.focus({ focusVisible: true });
       return;
     }
     // Arrow keys move between the buttons like on the other screens (the gamepad already did, with its own search)
-    if (window.__PR_UI && window.__PR_UI.navegar && window.__PR_UI.navegar(this.el, e.key, document.activeElement)) {
+    if (window.__PR_UI && window.__PR_UI.navegar && window.__PR_UI.navegar(this.el, e, document.activeElement)) {
       e.preventDefault();
       return;
     }
-    var k = e.key.toLowerCase();
     var tocar = function (foco) {
       var b = document.querySelector('.historia-lab [data-foco="' + foco + '"]');
       if (b && !b.disabled) b.click();
     };
-    if (k === "m") tocar("lab:mandar");
-    else if (k === "d" || k === "h") tocar("lab:crianza");
-    else if (k === "b") tocar("lab:cultivar");
+    if (K.es(e, "laboratorio.intercambio")) tocar("lab:mandar");
+    else if (K.es(e, "laboratorio.crianza")) tocar("lab:crianza");
+    else if (K.es(e, "laboratorio.cosechar")) tocar("lab:cultivar");
   };
 
   function bola(src) {

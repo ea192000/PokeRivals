@@ -257,24 +257,25 @@
   function nadaObj() { return el("p", "nada", null, txt().nadaObj); }
 
   // The editor listens to the keyboard before anyone else (window, capture): it calls this first.
-  // ESC closes the open list or clears the search (also the Pokémon one) before closing the
+  // BACK closes the open list or clears the search (also the Pokémon one) before closing the
   // panel; down arrow in the search moves down to the list.
   function teclado(e) {
     var abierta = document.querySelector(".equipo-unico .pr-desplegable.abierta");
     var t = e.target;
     var buscador = t instanceof HTMLInputElement && t.type === "search" && t.closest(".equipo-unico .panel");
-    if (e.key === "Escape" && abierta) {
+    var K = window.__PR_KEYS;
+    if (K.es(e, "volver") && abierta) {
       e.preventDefault();
       abierta.__prCerrar();
       return true;
     }
-    if (e.key === "Escape" && buscador && t.value) {
+    if (K.es(e, "volver") && buscador && t.value) {
       e.preventDefault();
       t.value = "";
       t.dispatchEvent(new Event("input"));
       return true;
     }
-    if (e.key === "ArrowDown" && buscador) {
+    if (K.es(e, "abajo") && buscador) {
       var panel = t.closest(".equipo-unico .panel");
       var primero = panel && panel.querySelector(".candidatos [data-foco], .grilla [data-foco], .lista-obj [data-foco]");
       if (primero) { e.preventDefault(); primero.focus(); return true; }

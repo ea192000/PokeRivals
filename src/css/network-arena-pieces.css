@@ -77,11 +77,13 @@
   color: var(--claro)
 }
 
+/* Both sides get the same width, so the text stays centered whatever the number of balls on each side */
 .arena-red .fin-red .resumen-fin,
 #arena-fin .fin-red .resumen-fin {
   align-items: center;
   gap: 12px;
-  display: flex
+  display: grid;
+  grid-template-columns: 1fr auto 1fr
 }
 
 .arena-red .fin-red .bolas-fin,
@@ -90,8 +92,21 @@
   display: flex
 }
 
+.arena-red .fin-red .bolas-fin.propio,
+#arena-fin .fin-red .bolas-fin.propio {
+  justify-self: end;
+  grid-column: 1
+}
+
+.arena-red .fin-red .bolas-fin.rival,
+#arena-fin .fin-red .bolas-fin.rival {
+  justify-self: start;
+  grid-column: 3
+}
+
 .arena-red .fin-red .linea-fin,
 #arena-fin .fin-red .linea-fin {
+  grid-column: 2;
   font: 800 var(--tx-dato)/1 var(--dato);
   letter-spacing: .8px;
   color: var(--claro);

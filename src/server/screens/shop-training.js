@@ -65,7 +65,7 @@
     },
     chicas: function () { return N() ? N().idsMentas() : []; },
     icono: function (id) { var i = it(id); return i ? i.icono : ""; },
-    // m = the shop when it is the detail panel: vitamins then use its ×1/×5/×10 amount, and with a Pokémon chosen
+    // m = the shop when it is the detail panel: vitamins then use its amount, and with a Pokémon chosen
     // only the ones that still add EV are charged (same rule as the server)
     oferta: function (id, estado, m) {
       var i = it(id);
@@ -75,8 +75,17 @@
       var usadas = x ? Math.max(1, N().vitaminasUtiles(x.ev, i.stat, cant).usadas) : cant;
       return { id: id, nombre: nombre(i), o: null, precio: i.precio * usadas, cantidad: cant, usadas: usadas, abierto: abierto(estado, i), tiene: 0, desde: i.desde };
     },
-    // Only vitamins are bought ×1 / ×5 / ×10
+    // Only vitamins are bought several at once
     conCantidad: function (id) { var i = it(id); return !!(i && i.k === "vitamina"); },
+    // MAX button: one vitamin's price and how many still add EV to the chosen Pokémon (with none chosen, to an
+    // untrained one); null when it is not a vitamin
+    precioUno: function (id) { var i = it(id); return i ? i.precio : null; },
+    utiles: function (m, id) {
+      var i = it(id);
+      if (!i || i.k !== "vitamina") return null;
+      var x = elegido(m, i);
+      return N().vitaminasUtiles(x ? x.ev : null, i.stat, N().MAX_VITAMINAS).usadas;
+    },
     cuantas: function () { return tx().cuantas; },
     // Small card of a mint: a tag in the mint's colour with the nature's name (instead of the type)
     chip: function (id, k) {

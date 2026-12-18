@@ -26,8 +26,7 @@
     var t = textos();
     return {
       titulo: t.equipoRival,
-      // Q: R is VIEW REPLAY on this screen
-      tecla: "Q",
+      tecla: "entrenamiento.editarRival",
       foco: "editar-rival",
       nombre: t.nivel(nivel),
       estado: {
@@ -88,23 +87,23 @@
     this.entrenadores = el("div", "entrenadores-entrenamiento");
     this.pintarEntrenadores();
 
-    var configurar = api.boton(t.configurar, function () { self.configurar(); }, { tecla: "C", clase: "config-entrenamiento" });
+    var configurar = api.boton(t.configurar, function () { self.configurar(); }, { tecla: "hub.configurar", clase: "config-entrenamiento" });
     configurar.dataset.foco = "configurar";
-    var empezar = api.boton(t.empezar, function () { self.empezar(); }, { rol: "primario", tecla: "ENTER" });
+    var empezar = api.boton(t.empezar, function () { self.empezar(); }, { rol: "primario", tecla: "principal" });
     empezar.dataset.foco = "primario";
     this.botonEmpezar = empezar;
     // WATCH BATTLE: your team is handled by the CPU (at its max) against the rival; you only watch
-    var ver = api.boton(t.ver, function () { self.empezar(true); }, { tecla: "V", clase: "config-entrenamiento ver-entrenamiento" });
+    var ver = api.boton(t.ver, function () { self.empezar(true); }, { tecla: "entrenamiento.ver", clase: "config-entrenamiento ver-entrenamiento" });
     ver.dataset.foco = "ver";
     this.botonVer = ver;
     // VIEW REPLAY: the same as the ACCOUNT box's (replay-files.js): asks for the file and plays it
     var R = window.__PR_REPETICION;
     var repeticion = R && R.elegir ? api.boton(R.textos().ver, function () { R.elegir(self.raiz); },
-      { tecla: "R", clase: "config-entrenamiento" }) : null;
+      { tecla: "entrenamiento.repeticion", clase: "config-entrenamiento" }) : null;
     if (repeticion) repeticion.dataset.foco = "repeticion";
     // MULTIPLAYER BATTLE: in START's place (also with ENTER) when multiplayer is on; only one of the two is shown
     // (ponerBotones)
-    var multi = api.boton(t.multi, function () { self.empezar(false, true); }, { rol: "primario", tecla: "ENTER" });
+    var multi = api.boton(t.multi, function () { self.empezar(false, true); }, { rol: "primario", tecla: "principal" });
     multi.dataset.foco = "multi";
     this.botonMulti = multi;
     var acciones = el("div", "acciones-entrenamiento sombra-chica", empezar, multi, ver, repeticion, configurar);
@@ -365,15 +364,8 @@
     var fila = function (nombre, que, control) {
       return el("div", "fila-ajuste", el("div", "texto-ajuste", el("b", null, nombre), el("span", null, que)), control);
     };
-    var dano = api.boton(s.config().dano ? t.si : t.no, function () {
-      var nuevo = !s.config().dano;
-      s.guardarConfig({ dano: nuevo });
-      dano.textContent = nuevo ? t.si : t.no;
-      dano.classList.toggle("prendido", nuevo);
-      dano.setAttribute("aria-pressed", String(nuevo));
-      if (dano.parentElement) api.formar(dano.parentElement);
-    }, { chico: true, clase: "interruptor" + (s.config().dano ? " prendido" : "") });
-    dano.setAttribute("aria-pressed", String(s.config().dano));
+    // The game's YES / NO switch (index.js, __PR_SI_NO)
+    var dano = window.__PR_SI_NO(!!s.config().dano, function (nuevo) { s.guardarConfig({ dano: nuevo }); });
 
     var opcionesIa = el("div", "opciones-ia");
     var pintarIa = function () {
@@ -486,21 +478,21 @@
     if (raiz.querySelector(".velo-cuadro") || e.ctrlKey || e.altKey || e.metaKey) return;
     // Arrows move between the buttons like on the other screens (the gamepad already did, with its own search)
     if (window.__PR_UI && window.__PR_UI.flechas && window.__PR_UI.flechas(raiz, e)) return;
-    if (e.target instanceof HTMLInputElement) return;
+    var K = window.__PR_KEYS;
+    if (K.escribiendo(e)) return;
     var tocar = function (foco) {
       var b = raiz.querySelector('[data-foco="' + foco + '"]:not(:disabled)');
       if (b) { e.preventDefault(); b.click(); }
       return !!b;
     };
-    var tecla = e.key.toLowerCase();
-    if (e.key === "Escape") { e.preventDefault(); this.api.alHub(); }
-    // ENTER: START or MULTIPLAYER BATTLE, whichever is shown
-    else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) tocar("primario") || tocar("multi");
-    else if (tecla === "e") tocar("editar");
-    else if (tecla === "q") tocar("editar-rival");
-    else if (tecla === "r") tocar("repeticion");
-    else if (tecla === "c") tocar("configurar");
-    else if (tecla === "v") tocar("ver");
+    if (K.es(e, "volver")) { e.preventDefault(); this.api.alHub(); }
+    // Main key: START or MULTIPLAYER BATTLE, whichever is shown
+    else if (K.principal(e, function () { tocar("primario") || tocar("multi"); })) return;
+    else if (K.es(e, "editarEquipo")) tocar("editar");
+    else if (K.es(e, "entrenamiento.editarRival")) tocar("editar-rival");
+    else if (K.es(e, "entrenamiento.repeticion")) tocar("repeticion");
+    else if (K.es(e, "hub.configurar")) tocar("configurar");
+    else if (K.es(e, "entrenamiento.ver")) tocar("ver");
   };
 
   window.__PR_ENTRENAMIENTO = {

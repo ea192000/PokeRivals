@@ -8,6 +8,8 @@
 //   outside the tabs.
 // - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena.js, prMarca); it is stored
 //   in pr.marcaMouse ("0" = off).
+// - SHOW SHORTCUTS: off, <html> gets .sin-teclas and the key chips on the buttons are hidden (index.css); the keys
+//   still work. Stored in pr.mostrarTeclas ("0" = off).
 // - window.__PR_AJUSTES_PESTANAS: the tab bar and the MULTIPLAYER rows, also used by TRAINING's SET UP
 //   (training-screen.js), so both places change the same options.
 (function () {
@@ -15,6 +17,10 @@
 
   var CLAVE = "pr.marcaMouse";
   try { window.__PR_MARCA_MOUSE = localStorage.getItem(CLAVE) !== "0"; } catch (e) { window.__PR_MARCA_MOUSE = true; }
+  var CLAVE_TECLAS = "pr.mostrarTeclas";
+  var teclasVisibles = true;
+  try { teclasVisibles = localStorage.getItem(CLAVE_TECLAS) !== "0"; } catch (e) { /* shown */ }
+  document.documentElement.classList.toggle("sin-teclas", !teclasVisibles);
 
   var textos = window.PR_IDIOMA.dicc("settingsTabs");
 
@@ -28,26 +34,33 @@
     return n;
   }
 
-  function filaMarca(ui) {
-    var t = textos();
-    var on = window.__PR_MARCA_MOUSE !== false;
-    var boton = ui.boton(on ? t.si : t.no, function () {
-      on = !on;
-      window.__PR_MARCA_MOUSE = on;
-      try { localStorage.setItem(CLAVE, on ? "1" : "0"); } catch (e) { /* unsaved */ }
-      boton.textContent = on ? t.si : t.no;
-      boton.setAttribute("aria-pressed", String(on));
-      boton.classList.toggle("prendido", on);
-      if (boton.parentElement) ui.formar(boton.parentElement);
-    }, { chico: true, clase: "interruptor" + (on ? " prendido" : ""), etiqueta: t.marca });
-    boton.setAttribute("aria-pressed", String(on));
+  // A YES / NO row with the game's switch (index.js, __PR_SI_NO): «on» is read once, «poner» saves the new value
+  function filaSiNo(ui, titulo, que, on, poner, claseFila) {
+    var boton = window.__PR_SI_NO(on, poner, { nombre: titulo });
     var texto = el("div", "texto-ajuste");
-    var b = el("b"); b.textContent = t.marca;
-    var s = el("span"); s.textContent = t.marcaQue;
+    var b = el("b"); b.textContent = titulo;
+    var s = el("span"); s.textContent = que;
     texto.append(b, s);
-    var fila = el("div", "fila-ajuste");
+    var fila = el("div", "fila-ajuste" + (claseFila ? " " + claseFila : ""));
     fila.append(texto, boton);
     return fila;
+  }
+  function filaMarca(ui) {
+    var t = textos();
+    return filaSiNo(ui, t.marca, t.marcaQue, window.__PR_MARCA_MOUSE !== false, function (on) {
+      window.__PR_MARCA_MOUSE = on;
+      try { localStorage.setItem(CLAVE, on ? "1" : "0"); } catch (e) { /* unsaved */ }
+    });
+  }
+  function filaTeclas(ui) {
+    var t = textos();
+    return filaSiNo(ui, t.teclas, t.teclasQue, teclasVisibles, function (on) {
+      teclasVisibles = on;
+      document.documentElement.classList.toggle("sin-teclas", !on);
+      try { localStorage.setItem(CLAVE_TECLAS, on ? "1" : "0"); } catch (e) { /* unsaved */ }
+      // The buttons on screen change width: their slanted shapes are made again for the new size
+      ui.formar(document.body);
+    });
   }
 
   // A row with several options and only one chosen (like SETUP in Training)
@@ -119,11 +132,10 @@
       dependientes.forEach(function (f) { if (f && f._prRepintar) f._prRepintar(); });
       cambio();
     };
-    var activo = filaOpciones(ui, t.multiActivo, t.multiActivoQue, ["si", "no"],
-      { si: t.si, no: t.no },
-      function () { return M.activo() ? "si" : "no"; },
-      function (id) { M.ponerActivo(id === "si"); },
-      { alCambiar: alCambiarActivo });
+    var activo = filaSiNo(ui, t.multiActivo, t.multiActivoQue, M.activo(), function (on) {
+      M.ponerActivo(on);
+      alCambiarActivo();
+    });
     var controles = filaOpciones(ui, t.multiControles, t.multiControlesQue,
       ["teclado", "mando"], t.multiControlesOps,
       function () { return M.controlesP2(); },
@@ -161,6 +173,7 @@
     var con = function (sel) { return filas.filter(function (f) { return f.querySelector(sel); })[0] || null; };
     var pantalla = con(".pantalla-completa");
     var idioma = con(".bandera");
+    var interfaz = con(".abrir-interfaz");
     var teclado = con(".abrir-teclado");
     var mando = con(".abrir-mando");
     var salir = filas.filter(function (f) { return f.classList.contains("salir-juego"); })[0] || null;
@@ -169,13 +182,13 @@
     var pixel = filas[p - 1], sonido = filas[p + 1], efectos = filas[p + 2], musica = filas[p + 3];
     if (!sonido || !efectos || !musica || [sonido, efectos, musica].indexOf(idioma) >= 0) return;
     var camara = filas.filter(function (f) { return f.classList.contains("camara-lenta"); })[0] || null;
-    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, teclado, mando, salir, camara];
+    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, mando, salir, camara];
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
       [pixel, pantalla, idioma],
       [sonido, efectos, musica],
-      [teclado, mando].concat(resto, [filaMarca(ui)]),
+      [interfaz, teclado, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
       [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara],
       panelMultijugador(ui),
     ].map(function (g) { return g.filter(Boolean); });
@@ -197,17 +210,18 @@
     var botones = nombres.map(function (nombre, i) {
       var b = el("button", "pest", { type: "button", role: "tab", "data-forma": "/ /" });
       b.textContent = nombre;
-      // Q / E (gamepad L / R) hint on the first and last tab
-      var tecla = i === 0 ? "Q" : i === nombres.length - 1 ? "E" : null;
+      // Previous / next tab key (gamepad L / R) hint on the first and last tab
+      var tecla = i === 0 ? "pestanaAnterior" : i === nombres.length - 1 ? "pestanaSiguiente" : null;
       if (tecla) {
-        var kb = el("span", "kbd", { "data-forma": "/8 /8", "data-accion-mando": "hombro" });
-        var tx = el("span", "rotulo-tecla"); tx.textContent = tecla;
-        kb.append(tx, el("span", "rotulo-mando", { "aria-hidden": "true", "data-mando": tecla === "Q" ? "L" : "R" }));
+        var kb = el("span", "kbd", { "data-forma": "/8 /8", "data-accion-mando": "hombro", "data-tecla": tecla });
+        var tx = el("span", "rotulo-tecla"); tx.textContent = window.__PR_KEYS.rotulo(tecla);
+        kb.append(tx, el("span", "rotulo-mando", { "aria-hidden": "true", "data-mando": tecla === "pestanaAnterior" ? "L" : "R" }));
         b.appendChild(kb);
       }
       b.addEventListener("click", function () { elegir(i); });
       b.addEventListener("keydown", function (e) {
-        var paso = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        var flecha = window.__PR_KEYS.flecha(e);
+        var paso = flecha === "derecha" ? 1 : flecha === "izquierda" ? -1 : 0;
         if (!paso) return;
         e.preventDefault();
         elegir((i + paso + botones.length) % botones.length);
@@ -216,12 +230,13 @@
       barra.appendChild(b);
       return b;
     });
-    // Q / E (gamepad L / R): previous / next tab. Not with another box on top (keys being changed)
+    // Previous / next tab keys (gamepad L / R). Not with another box on top (keys being changed)
     velo.addEventListener("keydown", function (e) {
-      var k = e.key.toLowerCase();
-      if ((k !== "q" && k !== "e") || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLInputElement && e.target.type !== "range")) return;
+      var K = window.__PR_KEYS;
+      var d = K.es(e, "pestanaAnterior") ? -1 : K.es(e, "pestanaSiguiente") ? 1 : 0;
+      if (!d || K.escribiendo(e)) return;
       if (document.querySelectorAll(".velo-cuadro").length > 1) return;
-      var j = Math.max(0, Math.min(botones.length - 1, memoria.i + (k === "q" ? -1 : 1)));
+      var j = Math.max(0, Math.min(botones.length - 1, memoria.i + d));
       e.preventDefault();
       if (j === memoria.i) return;
       var a = document.activeElement;

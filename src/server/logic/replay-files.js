@@ -63,8 +63,8 @@
     return Promise.resolve(true);
   }
 
-  // End screen (local-fight.js, mostrarFinal), to the right of CONTINUE: SAVE REPLAY (G, if this fight was recorded)
-  // and VIEW LOG (R, the combat log of the fight that just ended: otherwise it is only seen from the pause)
+  // End screen (local-fight.js, mostrarFinal), to the right of CONTINUE: SAVE REPLAY (if this fight was recorded)
+  // and VIEW LOG (the combat log of the fight that just ended: otherwise it is only seen from the pause)
   function botonEnFinal(texto, fn, tecla) {
     return crearBoton ? crearBoton(texto, fn, { rol: "secundario", tecla: tecla, clase: "boton-repeticion" })
       : window.__PR_UI.boton(texto, fn, { clase: "boton-repeticion" });
@@ -73,7 +73,7 @@
     var acciones = modal && modal.querySelector(".acciones");
     if (!acciones) return;
     var t = tx();
-    var teclas = {};
+    var teclas = [];
     var datos = armar(arranque);
     if (datos) {
       var pendiente = huella().then(function (h) { datos.huella = h; });
@@ -93,9 +93,9 @@
           texto.textContent = t.guardada;
         }).catch(function (e) { window.PR_CONSOLA.warn("repeticionNoGuardar", null, e); b.disabled = false; });
       };
-      b = botonEnFinal(t.guardar, guardar, "G");
+      b = botonEnFinal(t.guardar, guardar, "finCombate.guardar");
       acciones.appendChild(b);
-      teclas.g = guardar;
+      teclas.push(["finCombate.guardar", guardar]);
     }
     var L = window.__PR_REGISTRO;
     if (L && L.abrir && L.actual && (L.actual() || L.ultimo())) {
@@ -105,15 +105,16 @@
         // loses the stage's scale and fonts
         var c = L.abrir(modal);
         // Keys inside the log stay there: Enter would press CONTINUE on the end screen below
-        if (c && c.el) c.el.addEventListener("keydown", function (e) { if (e.key !== "Tab") e.stopPropagation(); });
+        if (c && c.el) c.el.addEventListener("keydown", function (e) { if (!window.__PR_KEYS.es(e, "siguienteCampo")) e.stopPropagation(); });
       };
-      acciones.appendChild(botonEnFinal(L.textos().ver, verLog, "R"));
-      teclas.r = verLog;
+      acciones.appendChild(botonEnFinal(L.textos().ver, verLog, "finCombate.verRegistro"));
+      teclas.push(["finCombate.verRegistro", verLog]);
     }
     var alTeclado = function (e) {
       if (!modal.isConnected) return document.removeEventListener("keydown", alTeclado);
-      var fn = teclas[String(e.key).toLowerCase()];
-      if (!fn || e.ctrlKey || e.metaKey || e.altKey || document.querySelector(".cuadro-registro")) return;
+      var par = teclas.filter(function (p) { return window.__PR_KEYS.es(e, p[0]); })[0];
+      var fn = par && par[1];
+      if (!fn || document.querySelector(".cuadro-registro")) return;
       e.preventDefault();
       fn();
     };

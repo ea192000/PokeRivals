@@ -1069,6 +1069,39 @@
   --acento: var(--claro)
 }
 
+/* YES / NO switch (PRsiNo): two buttons of the same width, joined, their diagonals touching. The second one is
+   drawn back over the slant (half its height); the box gives that space back on the right so it ends where the
+   other controls end */
+.segmentos.si-no {
+  flex: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  margin-right: -8px;
+  display: inline-grid
+}
+
+.segmentos.si-no>.seg {
+  height: 18px;
+  padding: 0 12px
+}
+
+.segmentos.si-no>.seg+.seg {
+  transform: translateX(-8px)
+}
+
+/* The one not chosen looks like the game's buttons (.btn): grey block and line */
+.segmentos.si-no>.seg:not(.sel) {
+  background: var(--bloque-2);
+  --acento: var(--linea);
+  color: var(--claro)
+}
+
+.segmentos.si-no>.seg:not(.sel):is(:hover, :focus-visible) {
+  --acento: var(--cian);
+  color: var(--cian)
+}
+
 .campo {
   background: var(--fondo);
   --acento: color-mix(in srgb, var(--gris) 55%, var(--fondo));
@@ -7604,34 +7637,6 @@ button {
   max-width: 400px
 }
 
-.gimnasio-pantalla .panel-despues {
-  z-index: 4;
-  background: var(--bloque);
-  --acento: var(--linea);
-  flex-direction: column;
-  gap: 8px;
-  width: 912px;
-  height: 376px;
-  padding: 12px 16px;
-  display: flex;
-  position: absolute;
-  top: 136px;
-  left: 24px
-}
-
-.panel-despues>* {
-  z-index: 4;
-  position: relative
-}
-
-.pie-despues {
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  display: flex
-}
-
 .despues-de-blue {
   flex-direction: column;
   flex: 1;
@@ -8141,9 +8146,13 @@ button {
 
 .bola-safari {
   place-items: center;
-  animation: 1.6s steps(2, end) infinite flota-safari;
   display: grid;
   position: relative
+}
+
+/* Only the ball floats and shakes: its shadow stays still on the ground */
+.bola-safari:not(.tirando):not(.abierta):not(.ida) .safari-ball {
+  animation: 1.6s steps(2, end) infinite flota-safari
 }
 
 .bola-safari>* {
@@ -8181,7 +8190,7 @@ button {
   margin-top: -75px
 }
 
-.bola-safari.tirando {
+.bola-safari.tirando .safari-ball {
   animation: .36s steps(3, end) 3 sacude-safari
 }
 
@@ -8364,13 +8373,18 @@ button {
 
 .sacados {
   z-index: 2;
-  grid-template-columns: repeat(5, 106px);
+  --columnas: 5;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  display: grid
+  width: calc(var(--columnas) * 106px + (var(--columnas) - 1) * 8px);
+  display: flex
 }
 
-.sacados:not(.de-diez) {
-  grid-template-columns: repeat(1, 106px)
+/* Up to 5 in one row; 6 to 10 in two, the longer one on top (7 = 4 + 3) */
+.sacados .sacado {
+  flex: none;
+  width: 106px
 }
 
 .sacado {
@@ -8685,12 +8699,13 @@ button {
   background: var(--bloque);
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   padding: 8px 0;
   display: flex
 }
 
-.acciones-safari>button {
+.acciones-safari>button,
+.acciones-safari .cantidad-safari>button {
   grid-auto-flow: column;
   gap: 8px
 }
@@ -9150,15 +9165,16 @@ button {
   display: flex
 }
 
-.ficha-market .cantidad-market {
+.ficha-market .cantidad-market,
+.acciones-safari .cantidad-safari {
   gap: 4px;
   display: flex
 }
 
-/* Chosen amount: the shaped cyan edge (a rectangular outline was cut by the slanted shape and stuck out) */
-.ficha-market .cantidad-market button.elegida {
-  --acento: var(--cian);
-  color: var(--claro)
+/* Amount field: room for 5 digits, as tall as the small MAX button next to it */
+.ficha-market .cantidad-market .campo {
+  width: 76px;
+  height: 18px
 }
 
 .ficha-market .brillo-market {
@@ -9703,6 +9719,17 @@ button {
 
 .modo-tactil #app .btn.con-tecla,
 .modo-tactil #app .btn-principal.con-tecla {
+  grid-template-columns: minmax(0, auto)
+}
+
+/* SHOW SHORTCUTS off (Settings › Controls): no key chips on the buttons; the keys still work. How to play keeps them
+   (they are part of its text) */
+.sin-teclas #app .kbd:not(.como-se-juega *) {
+  display: none
+}
+
+.sin-teclas #app .btn.con-tecla,
+.sin-teclas #app .btn-principal.con-tecla {
   grid-template-columns: minmax(0, auto)
 }
 

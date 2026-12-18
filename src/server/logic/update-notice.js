@@ -71,7 +71,7 @@
         if (abierto) abierto.cerrar();
         window.open(enlace, "_blank");
       });
-    }, { rol: "primario", tecla: "ENTER" });
+    }, { rol: "primario", tecla: "principal" });
     abierto = ventana(juego, { titulo: t.titulo, cuerpo: [parrafo(t.listo(nueva))], acciones: [instalar] });
   }
 
@@ -117,7 +117,7 @@
       if (abierto) abierto.cerrar();
       if (zip && window.__PR_ACTUALIZAR) descargar(juego, zip, nueva, enlace);
       else window.open(enlace, "_blank");
-    }, { rol: "primario", tecla: "ENTER" });
+    }, { rol: "primario", tecla: "principal" });
     abierto = juego.modal(juego.contenedor, { titulo: t.titulo, clase: "cuadro-legal", cuerpo: cuerpo, acciones: [bajar] });
   }
 

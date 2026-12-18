@@ -78,6 +78,8 @@
     ],
     "marca": "MAUS MARKIEREN",
     "marcaQue": "Ein Kreis am Boden zeigt, wohin die Maus zeigt. Mit Controller wird er nicht angezeigt.",
+    "teclas": "TASTENKÜRZEL ZEIGEN",
+    "teclasQue": "Jeder Knopf zeigt die Taste, die ihn auslöst. Die Tasten funktionieren auch, wenn sie verborgen sind.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "SCHADEN SENKEN",
@@ -160,6 +162,7 @@
     "si": "JA",
     "no": "NEIN",
     "salir": "VERLASSEN",
+    "cancelar": "ABBRECHEN",
     "nombre": "NAME",
     "tipo": "TYP",
     "normal": "NORMAL",
@@ -360,10 +363,6 @@
         "zero": "Du hast keinen Schutz.",
         "one": "Du hast 1 Schutz.",
         "other": "Du hast {0} Schutz."
-      },
-      "enBoton": {
-        "one": "1 SCHUTZ",
-        "other": "{0} SCHUTZ"
       }
     },
     "super": {
@@ -422,7 +421,7 @@
     "confirmarDejar": "{0} und {1} in die {@laboratory.crianza|minus|inicial} geben?",
     "confirmarDejarNota": "Sie können erst abgeholt werden, wenn das Ei geschlüpft ist.",
     "botonDejar": "ABGEBEN",
-    "cancelar": "ABBRECHEN",
+    "cancelar": "{@common.cancelar}",
     "regiones": {
       "1": "{@regions.alola}",
       "2": "{@regions.galar}",
@@ -640,11 +639,8 @@
     "guardarRep": "AUFNAHMEN SPEICHERN",
     "repQue": "Jeder beendete Kampf wird automatisch gespeichert, ob du spielst oder zuschaust. Bis zu 20: Ist alles voll, wird die älteste gelöscht. Du siehst sie als Zuschauer: Du kannst nur gehen.",
     "repOtraCorta": "ANDERE VERSION",
-    "repSi": "{@common.si}",
-    "repNo": "{@common.no}",
     "reproducir": "ABSPIELEN",
     "eliminar": "LÖSCHEN",
-    "teclaSupr": "{@controls.nombres.Delete|mayus}",
     "exportar": "EXPORTIEREN",
     "sinRepeticiones": "Noch keine Aufnahmen gespeichert.",
     "tituloSalas": "GESPEICHERTE RÄUME ({0})",
@@ -3097,7 +3093,7 @@
         "Du behältst alles, was du bisher freigeschaltet hast.",
         "Deine anderen Items, Verbrauchsgegenstände und {@names.pokemon} gehen verloren.",
         "Events und Legendäre sind wieder verfügbar.",
-        "Die CPU wird mit jedem {@names.nuevaPartidaPlus} stärker."
+        "Die {@common.cpu} wird mit jedem {@names.nuevaPartidaPlus} stärker."
       ],
       "comenzar": "BEGINNEN"
     },
@@ -3209,8 +3205,8 @@
       "equipoNDeM": "Team {0} von {1}",
       "sale": "{0} KOMMT ALS {1|ordinal|mayus}",
       "pasaAl": "WIRD {0|ordinal}",
-      "soltarSobreOtro": "AUF EIN ANDERES ZIEHEN · ESC BRICHT AB",
-      "soltar": "LOSLASSEN: {0} · ESC BRICHT AB",
+      "soltarSobreOtro": "AUF EIN ANDERES ZIEHEN · {0} BRICHT AB",
+      "soltar": "LOSLASSEN: {0} · {1} BRICHT AB",
       "guardando": "SPEICHERE…",
       "activoGuardado": "AKTIV: {0} · GESPEICHERT",
       "ordenGuardado": "REIHENFOLGE GESPEICHERT"
@@ -3580,14 +3576,12 @@
       "cancelar": "Wurf abbrechen",
       "botonIzquierdo": "LINKE TASTE",
       "elegir": "{@names.movimiento} wählen",
-      "rueda": "{@guide.ftue.ruedaTecla}",
-      "pausa": "Pause / Beenden",
-      "esc": "ESC"
+      "rueda": "{@guide.ftue.ruedaTecla}"
     },
     "invertirEleccion": "Auswahl umkehren",
     "cambiarAccion": "{0}: {1}. Ändern",
     "apreta": "DRÜCK EINE TASTE…",
-    "apretaQue": "Drück die neue Taste für „{0}“ ({@controls.fijas.esc} oder 5 s nichts drücken: Es bleibt, wie es war).",
+    "apretaQue": "Drück die neue Taste für „{0}“ ({1} oder 5 s nichts drücken: Es bleibt, wie es war).",
     "intercambio": "{0} liegt jetzt auf {1}.",
     "asignado": "{0}: {1}.",
     "reservada": "Diese Taste gehört dem Browser oder System: Wähle eine andere.",
@@ -3682,7 +3676,7 @@
       "fPremiosHoy": "PREISE HEUTE:"
     },
     "gimnasio": {
-      "necesita3": "DEIN AKTIVES TEAM IST LEER: STELLE ES MIT A AUF",
+      "necesita3": "DEIN AKTIVES TEAM IST LEER: STELLE ES MIT {0} AUF",
       "pelea": "Dein aktives Team kämpft in seiner Startreihenfolge. Die Mitglieder wählst du in {@trainingScreen.equipo}.",
       "detalle": "{0} Eine Niederlage beendet den Durchgang, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Im Durchgang ist dein Team fest: Wähle es vor dem Start. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
       "aMedias": "DURCHGANG LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT IHREN AKTUELLEN {@stats.ps|mayus}",
@@ -3698,10 +3692,7 @@
       "altoMando": "{@hub.altoMando}",
       "sinStarters": "Du hast deine Starter noch nicht gewählt.",
       "cargando": "{@hub.sigue.cargandoTuProgreso}",
-      "deVida": "{0}% {@stats.ps}",
-      "despuesDeBlue": "NACH {@trainers.azul|mayus}",
-      "volverAlEncuentro": "ZURÜCK ZUM DURCHGANG",
-      "perderCierraLaRun": "Eine Niederlage setzt die Herausforderung zurück (die Runde auf {@trainers.brock}, die Herausforderung auf {@trainers.lorelei}), und du behältst das Erspielte."
+      "deVida": "{0}% {@stats.ps}"
     },
     "despues": {
       "armaTuEquipo": "Stell zuerst dein Team auf: Es fehlen Stammspieler.",
@@ -3811,8 +3802,8 @@
     "equipo": "{@trainingScreen.equipo}",
     "listo": "FERTIG",
     "ayuda": "Tippe auf ein {@names.pokemon}, eine {@names.movimiento}, eine {@hub.atlas.habilidadTag|minus|inicial} oder ein {@banners.huecos.objeto}, um es zu ändern.",
-    "enLugarDe": "Wen ersetzt {0}? Tippe auf die Karte. {@controls.fijas.esc} ändert nichts.",
-    "quienLoLleva": "Tippe bei dem, der es tragen soll, auf {0}. {@controls.fijas.esc} ändert nichts.",
+    "enLugarDe": "Wen ersetzt {0}? Tippe auf die Karte. {1} ändert nichts.",
+    "quienLoLleva": "Tippe bei dem, der es tragen soll, auf {0}. {1} ändert nichts.",
     "clase": {
       "equipable": "TRAGBAR",
       "baya": "VERBRAUCHBAR"
@@ -3915,15 +3906,15 @@
       "copiarMas": "+ KOPIEREN",
       "copiarEquipo": "+ TEAM KOPIEREN",
       "copiarUno": "Eines deiner Teams kopieren",
-      "copiarNota": "MIT {@names.movimiento|plural|mayus}, ITEMS UND FÄHIGKEITEN KOPIERT · ESC SCHLIESST",
+      "copiarNota": "MIT {@names.movimiento|plural|mayus}, ITEMS UND FÄHIGKEITEN KOPIERT · {0} SCHLIESST",
       "tenes": "DU HAST {0} VON {1}",
-      "nota": "★ = SCHNELLZUGRIFF AUF STARTSEITE UND IM RAUM · ↑↓ UND ENTER WECHSELN DAS AKTIVE TEAM",
+      "nota": "★ = SCHNELLZUGRIFF AUF STARTSEITE UND IM RAUM · ↑↓ UND {0} WECHSELN DAS AKTIVE TEAM",
       "sacarFavorito": "aus Favoriten entfernen",
       "favoritoPorDefecto": "Standardfavorit: markieren",
       "marcarFavorito": "als Favorit markieren",
       "activo": "AKTIV",
       "listos": "{0} BEREIT",
-      "guardaEsc": "ENTER SPEICHERT · ESC BRICHT AB",
+      "guardaEsc": "{0} SPEICHERT · {1} BRICHT AB",
       "renombrar": "umbenennen",
       "nombre": "NAME",
       "borrar": "{@profileMenu.accion}",
@@ -3932,7 +3923,7 @@
     },
     "pie": {
       "deshacer": "RÜCKGÄNGIG",
-      "descartar": "Unfertiges Team verwerfen? Nochmal {@controls.fijas.esc}, um ohne Speichern zu gehen. {0}, um weiterzumachen.",
+      "descartar": "Unfertiges Team verwerfen? Nochmal {1}, um ohne Speichern zu gehen. {0}, um weiterzumachen.",
       "leLePegas": "STARK GEGEN",
       "flojoContra": "SCHWACH GEGEN",
       "deMax": "{@hub.pokedex.tenidas}"
@@ -4103,6 +4094,8 @@
     "cabecera": "SOFORT",
     "cuantosCaramelos": "Wie viele {@names.caramelo|plural}",
     "cuantosBoletos": "Wie viele Tickets",
+    "cantidad": "Menge",
+    "cantidadMaxima": "MAXIMUM",
     "aQuienBrillar": "Wen schillernd machen",
     "nombres": {
       "boleto": "Safari-Ticket",
@@ -4276,7 +4269,11 @@
       "shinyAviso": "SCHILLERND!!",
       "abriendo": "Safari-Zone wird geöffnet…",
       "zona": "{@names.safari}-ZONE",
-      "tirar": "WERFEN {0}",
+      "tirar": {
+        "one": "1 POKÉBALL WERFEN",
+        "other": "{0} POKÉBÄLLE WERFEN"
+      },
+      "maximo": "{@market.cantidadMaxima}",
       "elPool": "{@notices.safari.poolDeHoy|mayus}",
       "todos": "DU HAST ALLE!",
       "faltan": "DIR FEHLEN {0} VON {1}",
@@ -4288,7 +4285,7 @@
       "cartelShiny": "SCHILLERND!",
       "salioShiny": "Ein Schillerndes ist erschienen!",
       "intermediaTitulo": "ZWISCHENSTUFEN · {0}% PRO WURF",
-      "intermediaTexto": "Mittlere Entwicklungsstufen ({@pokemon.charmeleon}, {@pokemon.ivysaur}…). Jeder Wurf ist reines Glück, auch bei WERFEN 10.",
+      "intermediaTexto": "Mittlere Entwicklungsstufen ({@pokemon.charmeleon}, {@pokemon.ivysaur}…). Jeder Wurf ist reines Glück, auch wenn du mehrere auf einmal wirfst.",
       "intermediaDesde": "ZWISCHENSTUFEN · AB DEM 2. ORDEN",
       "intermediaDesdeTexto": "Ab dem 2. Orden erscheinen zufällig auch Zwischenstufen.",
       "nivelTitulo": "KOMMEN MIT LV {0}",
@@ -4632,7 +4629,7 @@
     },
     "cambiarAccion": "{@controls.cambiarAccion}",
     "apreta": "DRÜCKE EINE TASTE…",
-    "apretaQue": "Drücke die neue Taste für „{0}“ ({@controls.fijas.esc} oder 5 s nichts tun: bleibt wie vorher).",
+    "apretaQue": "Drücke die neue Taste für „{0}“ ({1} oder 5 s nichts tun: bleibt wie vorher).",
     "intercambio": "{@controls.intercambio}",
     "asignado": "{@controls.asignado}",
     "rechazo": {
@@ -4670,7 +4667,6 @@
     "cerrar": "SCHLIESSEN",
     "si": "{@common.si}",
     "no": "{@common.no}",
-    "siAccion": "JA, {0}",
     "ayuda": "Hilfe",
     "jugador": "Spieler",
     "nv": "{@routes.ficha.nv}",
@@ -4817,7 +4813,7 @@
       }
     },
     "sonido": {
-      "activar": "Ton einschalten (M)",
+      "activar": "Ton einschalten ({0})",
       "silenciarEfectos": "Effekte stummschalten",
       "activarEfectos": "Effekte einschalten",
       "volumen": "Effektlautstärke",
@@ -4830,7 +4826,7 @@
       "camaraLenta": "ZEITLUPE",
       "camaraLentaQue": "Beim Zielen mit einer bereiten {@names.movimiento} oder beim Wählen eines Wechsels wird der Kampf langsamer und kehrt allmählich zur Normalität zurück.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Der gesamte Spielton. Die Taste M schaltet ihn ein oder aus.",
+      "sonidoQue": "Der gesamte Spielton. Die Taste {0} schaltet ihn ein oder aus.",
       "efectos": "{@hub.atlas.estadoZ}",
       "efectosQue": "Treffer, Rufe und Menüs. Das Lautsprecher-Symbol schaltet sie stumm.",
       "musica": "MUSIK",
@@ -4840,7 +4836,7 @@
       "pixelExacto": "PIXELGENAU",
       "pixelExactoQue": "Nur ganzzahlige Skalierung: Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt. Hilft auch bei langsamen Computern.",
       "pantalla": "BILDSCHIRM",
-      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig. F11 geht auch.",
+      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig. {0} geht auch.",
       "datos": "LEISTUNGSDATEN"
     }
   },
@@ -7417,5 +7413,105 @@
     "haGanado": "HAT GEWONNEN!",
     "hanGanado": "HABEN GEWONNEN!",
     "superEficaz": "EIN {@combatLog.superEficaz}ER TREFFER!"
+  },
+  "uiKeys": {
+    "fila": "{@settingsTabs.pestanas.0}",
+    "filaQue": "Welche Taste in Menüs und Bildschirmen was macht.",
+    "titulo": "STEUERUNG DER OBERFLÄCHE",
+    "intro": "Drücke eine Aktion und dann die gewünschte Taste. Die unter {@uiKeys.secciones.navegacion} lassen sich nicht ändern.",
+    "secciones": {
+      "general": "ALLGEMEIN",
+      "navegacion": "NAVIGATION",
+      "hub": "{@ui.inicio}",
+      "editor": "TEAM-EDITOR",
+      "equipos": "TEAMLISTE",
+      "safari": "{@names.safari}",
+      "tienda": "{@hubCards.market.titulo|mayus}",
+      "laboratorio": "{@laboratory.titulo}",
+      "entrenamiento": "{@names.entrenamiento}",
+      "red": "{@hub.combateEnRedEtiqueta|mayus}",
+      "pausa": "{@pause.titulo}",
+      "finCombate": "KAMPFENDE", "otros": "WEITERE STEUERUNG"
+    },
+    "acciones": {
+      "general": {
+        "principal": "Hauptaktion",
+        "volver": "{@common.cancelar|minus|inicial}",
+        "pestanaAnterior": "Vorheriger Tab",
+        "pestanaSiguiente": "Nächster Tab",
+        "editarEquipo": "Team bearbeiten",
+        "borrar": "Auswahl löschen",
+        "buscar": "{@hub.pokedex.buscarEtiqueta|inicial}",
+        "ayuda": "{@ui.ayuda} auf dem Bildschirm"
+      },
+      "global": {
+        "pausa": "{@pause.titulo|minus|inicial}",
+        "silenciar": "Stummschalten",
+        "pantallaCompleta": "{@match.pantalla.entrar|minus|inicial}"
+      },
+      "hub": {
+        "gimnasio": "{@hub.sigue.verGimnasio|minus|inicial}",
+        "ruta": "{@names.combateRuta.one}",
+        "desafios": "{@names.desafioCampeon|plural}",
+        "comoSeJuega": "{@hub.comoSeJuega|minus|inicial}",
+        "configurar": "{@trainingScreen.pestanaConfig|minus|inicial}"
+      },
+      "editor": {
+        "deshacer": "Letzte Änderung {@teamEditor.pie.deshacer|minus}",
+        "pendiente": "Nächstes Offenes",
+        "equipos": "{@uiKeys.secciones.equipos|minus|inicial}",
+        "objeto": "{@banners.huecos.objeto} des {@names.pokemon} wählen",
+        "baya": "{@names.baya.one} des {@names.pokemon} wählen",
+        "subir": "{@matchFlow.final.subirDeNivel|minus|inicial}",
+        "evolucionar": "{@names.pokemon} entwickeln",
+        "reintentar": "Speichern des {@savedTeams.prefijo}s {@ui.guardado.reintentar|minus}",
+        "movimientosNuevos": "Neue {@names.movimiento|plural} ansehen"
+      },
+      "equipos": {
+        "nuevo": "Neues Team",
+        "copiar": "Team kopieren",
+        "favorito": "{@savedTeams.prefijo} als Favorit markieren",
+        "renombrar": "{@savedTeams.prefijo} {@teamEditor.selector.renombrar}"
+      },
+      "safari": {
+        "tirar10": "Maximale {@hub.tiradas|minus|inicial} im {@names.safari|minus|inicial}"
+      },
+      "tienda": {
+        "comprar": "{@banners.huecos.objeto} {@market.ficha.verbos.comprar|minus}",
+        "vender": "{@banners.huecos.objeto} {@market.ficha.verbos.vender|minus}"
+      },
+      "laboratorio": {
+        "intercambio": "{@laboratory.intercambio|minus|inicial}",
+        "crianza": "{@laboratory.crianza|minus|inicial}",
+        "cosechar": "Im {@laboratory.huerto|minus|inicial} {@laboratory.cultivar|minus}"
+      },
+      "entrenamiento": {
+        "ver": "{@trainingScreen.ver|minus|inicial}",
+        "repeticion": "{@replays.ver|minus|inicial}",
+        "editarRival": "Rivalen bearbeiten"
+      },
+      "red": {
+        "comprobar": "Online-Status {@onlineScreen.comprobar|minus}",
+        "exportar": "{@replays.etiqueta|minus|inicial} {@onlineScreen.exportar|minus}"
+      },
+      "pausa": {
+        "salir": "Kampf {@common.salir|minus}"
+      },
+      "finCombate": {
+        "guardar": "{@replays.dondeGuardar}",
+        "verRegistro": "{@combatLog.ver|minus|inicial}",
+        "logros": "{@gamepad.acciones.volver} zum {@hubCards.logros.titulo}-Bildschirm"
+      }
+    },
+    "informativas": {
+      "mover": "Zwischen Knöpfen wechseln",
+      "equipo": "Team wechseln",
+      "orden": "Teamreihenfolge ändern",
+      "registro": "Protokoll scrollen",
+      "cantidades": "Nach Nummer wählen",
+      "movimiento": "{@names.movimiento|inicial} im Editor wählen"
+    },
+    "ocupada": "Diese Taste gehört schon zu „{0}“.",
+    "combate": "Diese Taste wird schon im Kampf benutzt."
   }
 }

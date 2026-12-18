@@ -608,6 +608,19 @@ function z(e) {
   }
 }
 
+// A key chip is hidden while its main button is disabled, so it was shaped with no size: when code enables the
+// button again, its shapes are made again
+new MutationObserver(e => {
+  for (let t of e) {
+    let n = t.target;
+    n.isConnected && !n.disabled && n.getAttribute(`aria-disabled`) !== `true` && n.querySelector(`[data-forma]`) && z(n)
+  }
+}).observe(document.documentElement, {
+  subtree: !0,
+  attributes: !0,
+  attributeFilter: [`disabled`, `aria-disabled`]
+});
+
 function B(e, t = {}, ...n) {
   let r = document.createElement(e);
   for (let [e, n] of Object.entries(t)) n !== void 0 && (e === `class` ? r.className = n : r.setAttribute(e, n));
@@ -616,7 +629,15 @@ function B(e, t = {}, ...n) {
 }
 var V = e => ie(e).toUpperCase();
 
-function H(e, t = ``, n = vt(e)) {
+// Key label. e: an interface action of ui-keys.js ("volver", "hub.ruta"; shows its real key and follows a change)
+// or the text to show (combat keys)
+function H(e, t = ``, n) {
+  let r = window.__PR_KEYS;
+  if (r?.existe(e)) {
+    let i = H(r.rotulo(e), t, r.mando(e) ?? null);
+    return i.dataset.tecla = e, i
+  }
+  n === void 0 && (n = vt(e));
   return n ? U(B(`span`, {
     class: `kbd ${t}`.trim(),
     "data-forma": `/8 /8`
@@ -1159,6 +1180,14 @@ function En() {
   }
 }
 
+// FULLSCREEN key (ui-keys.js). The exe has its own (desktop.js, the window's full screen); in the browser its F11 is
+// left alone: it already switches the browser's full screen
+addEventListener(`keydown`, e => {
+  let t = window.__PR_KEYS;
+  if (window.__PR_ESCRITORIO || e.repeat || !t?.es(e, `global.pantallaCompleta`) || t.escribiendo(e) || e.key === `F11`) return;
+  e.preventDefault(), En()
+}, !0);
+
 function Dn() {
   if (!window.matchMedia(`(pointer: coarse)`).matches) return;
   let e = screen.orientation;
@@ -1193,6 +1222,23 @@ function An(e, t = kn) {
   document.addEventListener(`fullscreenchange`, i);
   let a = ne(i);
   return r
+}
+// FULL SCREEN as a YES / NO switch (Settings): «hacer(on, cambiar)» builds it; when the screen changes it is made
+// again with the new value. Hidden where full screen is not available
+function PRpantallaSiNo(hacer) {
+  let e = () => {
+      let t = hacer(J(), t => {
+        t !== J() && En()
+      });
+      return Tn() || (t.style.display = `none`), t
+    },
+    t = e(),
+    n = () => {
+      if (!t.isConnected) return void document.removeEventListener(`fullscreenchange`, n);
+      let r = e();
+      t.replaceWith(r), t = r, r.parentElement && z(r.parentElement)
+    };
+  return document.addEventListener(`fullscreenchange`, n), t
 }
 typeof document < `u` && document.addEventListener(`fullscreenchange`, wn);
 
@@ -1484,5 +1530,6 @@ function ci(e) {
   })).filter(e => e.n !== 0)
 }
 export {
+  PRpantallaSiNo,
   Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, Jt as ct, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
 };

@@ -20,17 +20,9 @@
     return n;
   }
 
-  function filaSiNo(ui, nombre, que, leido, escribir, siNo) {
-    var on = !!leido();
-    var boton = ui.boton(on ? siNo.si : siNo.no, function () {
-      on = !on;
-      escribir(on);
-      boton.textContent = on ? siNo.si : siNo.no;
-      boton.setAttribute("aria-pressed", String(on));
-      boton.classList.toggle("prendido", on);
-      if (boton.parentElement) ui.formar(boton.parentElement);
-    }, { chico: true, clase: "interruptor" + (on ? " prendido" : ""), etiqueta: nombre });
-    boton.setAttribute("aria-pressed", String(on));
+  // YES / NO row with the game's switch (index.js, __PR_SI_NO)
+  function filaSiNo(ui, nombre, que, leido, escribir) {
+    var boton = window.__PR_SI_NO(!!leido(), escribir, { nombre: nombre });
     var texto = el("div", "texto-ajuste");
     var b = el("b"); b.textContent = nombre;
     var s = el("span"); s.textContent = que;
@@ -83,13 +75,12 @@
   function opcionesPausa(ui, contenedor) {
     var caja = el("div", "opciones-pausa");
     var A = ui.textosAjustes && ui.textosAjustes();
-    var siNo = ui.siNo ? ui.siNo() : window.PR_IDIOMA.seccion("common");
     if (A && ui.sonidoPrendido && ui.ponerSonido) {
-      caja.appendChild(filaSiNo(ui, A.sonido, A.sonidoQue, ui.sonidoPrendido, ui.ponerSonido, siNo));
+      caja.appendChild(filaSiNo(ui, A.sonido, A.sonidoQue(window.__PR_KEYS.rotulo("global.silenciar")), ui.sonidoPrendido, ui.ponerSonido));
     }
     // In a network battle there is no slow motion (both PCs must run at the same pace)
     if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA) {
-      caja.appendChild(filaSiNo(ui, A.camaraLenta, A.camaraLentaQue, ui.camaraLenta, ui.ponerCamaraLenta, siNo));
+      caja.appendChild(filaSiNo(ui, A.camaraLenta, A.camaraLentaQue, ui.camaraLenta, ui.ponerCamaraLenta));
     }
     if (ui.abrirTeclado && ui.textosTeclado) {
       var teclado = ui.textosTeclado();
@@ -121,8 +112,8 @@
     var v = t[combate.tipo] || t.combate;
     var saliendo = false;
     pausa.activa = true;
-    var continuar = ui.boton(t.continuar, function () { cuadro && cuadro.cerrar(); }, { rol: "primario", tecla: "ESC" });
-    var salir = ui.boton(v.salir, function () { saliendo = true; cuadro && cuadro.cerrar(); }, { tecla: "S" });
+    var continuar = ui.boton(t.continuar, function () { cuadro && cuadro.cerrar(); }, { rol: "primario", tecla: "volver" });
+    var salir = ui.boton(v.salir, function () { saliendo = true; cuadro && cuadro.cerrar(); }, { tecla: "pausa.salir" });
     botonSalir = salir;
     var cuerpo = [el("p")];
     // A replay is paused like a battle against the CPU (arena.js freezes it): only a live network battle keeps going
@@ -156,16 +147,24 @@
     });
     if (ui.formar) ui.formar(cuadro.el);
     cuadro.el.addEventListener("keydown", function (e) {
-      // If keyboard/gamepad is on top, do not steal keys (S, arrows, ESC via CONTINUE)
+      // If keyboard/gamepad is on top, do not steal keys (EXIT, arrows, BACK via CONTINUE)
       if (document.querySelectorAll(".velo-cuadro").length > 1) return;
-      if (e.key.toLowerCase() === "s" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      var K = window.__PR_KEYS;
+      if (K.es(e, "pausa.salir")) {
         e.preventDefault();
         salir.click();
         return;
       }
+      // The pause key again: back to the battle (like CONTINUE)
+      if (K.es(e, "global.pausa") && !e.repeat) {
+        e.preventDefault();
+        e.stopPropagation();
+        continuar.click();
+        return;
+      }
       // Arrows (keyboard or gamepad d-pad): move from one button to the other. They are cut here so
       // they do not reach the battle, which uses them to move
-      var paso = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+      var paso = { izquierda: -1, arriba: -1, derecha: 1, abajo: 1 }[K.flecha(e)];
       if (!paso) return;
       e.preventDefault();
       e.stopPropagation();
@@ -178,7 +177,7 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || e.repeat || cuadro || !combate) return;
+    if (!window.__PR_KEYS.es(e, "global.pausa") || e.repeat || cuadro || !combate) return;
     if (document.querySelector(".velo-cuadro")) return;
     e.preventDefault();
     abrir();

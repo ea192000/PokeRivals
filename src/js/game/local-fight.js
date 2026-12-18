@@ -353,7 +353,7 @@ function j(e, t, n) {
     c = s().entrega,
     l = p(c.volverAlMenu, n, {
       rol: `primario`,
-      tecla: `ESC`
+      tecla: `volver`
     });
   l.dataset.foco = `primario`;
   let d = m(`div`, {
@@ -381,7 +381,7 @@ function j(e, t, n) {
       class: `acciones sombra-chica`
     }, l))),
     f = e => {
-      e.key === `Escape` && (e.preventDefault(), e.stopPropagation(), n())
+      window.__PR_KEYS.es(e, `volver`) && (e.preventDefault(), e.stopPropagation(), n())
     };
   return document.addEventListener(`keydown`, f), {
     el: d,
