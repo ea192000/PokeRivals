@@ -3425,7 +3425,11 @@ window.__PR_UI = {
   fichaPropia: (e, t, n, r) => prFichaPropia(e, t, n, r),
   tipo: e => mr(e),
   // Pokémon picture in HTML (combat log, combat-log.js): key, direction (frente / propio / rival), sizes, shiny
-  sprite: (e, t, n, r) => jp(e, t, n, r)
+  sprite: (e, t, n, r) => jp(e, t, n, r),
+  // An item's icon as the shop draws it (id, size: 2 in the inventory grid); for GIFTS (gifts.js)
+  iconoObjeto: (e, t) => sg(e, t),
+  // Sprite sizes of the shop's Pokémon cards (Rainbow Dust, vitamins...)
+  tamCarta: () => DS
 };
 var Dc = {
     nivel: `facil`,
@@ -16424,7 +16428,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.5.3`,
+var FC = `V1.5.4`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -17414,7 +17418,7 @@ function Nw(e, t, app) {
       r.hidden = !t, r.disabled = !t
     };
   // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 
@@ -18413,6 +18417,8 @@ function PRe(e) {
     entrenadores: () => Object.keys(Wf),
     entrenador: (t, n, r) => Vp(t, n, r === !0),
     pokebola: (t, n) => pokebolaPR({ ko: t === !0 }, n),
+    // The game's pixel icons ("candado"...), at a scale
+    icono: (t, n) => A(t, n),
     // Name with the region of a regional form, like the Atlas: "Zapdos (Galar)"
     nombreRegional: t => prAtlasNombre(e.nombre(t), t),
     sprite: (t, n, r) => jp(t, `frente`, n, r === !0),

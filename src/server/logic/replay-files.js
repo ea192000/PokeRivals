@@ -50,7 +50,7 @@
     var tauri = window.__TAURI_INTERNALS__;
     if (tauri) {
       var t = tx();
-      return tauri.invoke("save_file", { name: nombreArchivo(datos), content: JSON.stringify(datos), title: t.dondeGuardar, kind: t.tipoArchivo, folder: "replays" });
+      return tauri.invoke("save_file", { name: nombreArchivo(datos), content: JSON.stringify(datos), title: t.dondeGuardar, kind: t.tipoArchivo, folder: "replays", ext: "pkr" });
     }
     var url = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
     var a = document.createElement("a");
@@ -176,8 +176,15 @@
     return c;
   }
   function leerArchivo(archivo, contenedor) {
+    archivo.text().then(function (texto) { leerTexto(texto, contenedor); }).catch(function (e) {
+      window.PR_CONSOLA.warn("repeticionNoLeer", null, e);
+      aviso(contenedor, tx().noSeLee);
+    });
+  }
+  // The file's text: from VIEW REPLAY or from a file dropped on the window (gift-files.js)
+  function leerTexto(texto, contenedor) {
     var t = tx();
-    archivo.text().then(function (texto) {
+    Promise.resolve().then(function () {
       var d = JSON.parse(texto);
       if (!valido(d)) throw new Error(window.PR_CONSOLA.texto("formatoInvalido"));
       return huella().then(function (h) {
@@ -212,9 +219,9 @@
     if (tauri) {
       var t = tx();
       abierto = true;
-      tauri.invoke("open_file", { title: t.titulo, kind: t.tipoArchivo, folder: "replays" }).then(function (texto) {
+      tauri.invoke("open_file", { title: t.titulo, kind: t.tipoArchivo, folder: "replays", exts: ["pkr"] }).then(function (r) {
         abierto = false;
-        if (typeof texto === "string") leerArchivo({ text: function () { return Promise.resolve(texto); } }, contenedor);
+        if (r) leerTexto(r[0], contenedor);
       }).catch(function (e) {
         abierto = false;
         window.PR_CONSOLA.warn("repeticionSelector", null, e);
@@ -287,6 +294,7 @@
     bajar: bajar,
     leer: function (d) { if (valido(d)) lanzar(d); }, // for tests: plays a replay already parsed
     leerArchivo: leerArchivo, // for tests: what VIEW REPLAY does with the chosen file
+    leerTexto: leerTexto, // a .pkr dropped on the window (gift-files.js)
     textos: tx,
   };
 })();

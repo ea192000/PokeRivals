@@ -9166,18 +9166,21 @@ button {
 }
 
 .ficha-market .cantidad-market,
+.cuadro-regalo .cantidad-market,
 .acciones-safari .cantidad-safari {
   gap: 4px;
   display: flex
 }
 
 /* Amount field: room for 5 digits, as tall as the small MAX button next to it */
-.ficha-market .cantidad-market .campo {
+.ficha-market .cantidad-market .campo,
+.cuadro-regalo .cantidad-market .campo {
   width: 76px;
   height: 18px
 }
 
-.ficha-market .brillo-market {
+.ficha-market .brillo-market,
+.cuadro-regalo .brillo-market {
   flex: 1;
   grid-template-columns: repeat(4, 60px);
   grid-auto-rows: 54px;
@@ -9203,7 +9206,8 @@ button {
   outline-offset: -1px
 }
 
-.escenario .cand-brillo.elegido {
+.escenario .cand-brillo.elegido,
+.escenario .en-inventario.elegido {
   outline: 2px solid var(--cian);
   outline-offset: -2px;
   background: color-mix(in srgb, var(--cian) 14%, var(--fondo))

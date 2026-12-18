@@ -36,8 +36,19 @@ fn relay_close(state: State<RelayState>) {
     }
 }
 
-// Saves a replay (.pkr) choosing where, with Windows' "Save as" window: WebView2 sends downloads to Downloads without
-// asking. Starts in save/<folder> (replays), created if missing. true = saved, false = cancelled.
+// Files the game saves and opens: replays (.pkr) and gifts (.prp a Pokémon, .pro items). Only these extensions
+const FILE_TYPES: [&str; 3] = ["pkr", "prp", "pro"];
+
+fn file_type(ext: &str) -> Result<&'static str, String> {
+    FILE_TYPES.iter().copied().find(|e| *e == ext).ok_or_else(|| format!("invalid file type: {ext}"))
+}
+
+fn has_type(path: &std::path::Path, types: &[&str]) -> bool {
+    path.extension().and_then(|e| e.to_str()).map(|e| e.to_ascii_lowercase()).is_some_and(|e| types.contains(&e.as_str()))
+}
+
+// Saves a file (replay or gift) choosing where, with Windows' "Save as" window: WebView2 sends downloads to Downloads
+// without asking. Starts in save/<folder> (replays, gifts), created if missing. true = saved, false = cancelled.
 #[tauri::command]
 async fn save_file(
     app: tauri::AppHandle,
@@ -46,15 +57,17 @@ async fn save_file(
     title: String,
     kind: String,
     folder: String,
+    ext: String,
 ) -> Result<bool, String> {
     use tauri_plugin_dialog::DialogExt;
+    let ext = file_type(&ext)?;
     let mut dialog = app
         .dialog()
         .file()
         .set_title(&title)
         .set_file_name(&name)
         .set_directory(save_subfolder(&folder)?)
-        .add_filter(&kind, &["pkr"]);
+        .add_filter(&kind, &[ext]);
     if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
         dialog = dialog.set_parent(&w);
     }
@@ -64,23 +77,51 @@ async fn save_file(
     Ok(true)
 }
 
-// Opens a replay (.pkr) with Windows' "Open" window, starting in save/<folder> (replays), created if missing. Its
-// content, or None if cancelled.
+// Opens a file (replay or gift) with Windows' "Open" window, starting in save/<folder> (replays, gifts), created if
+// missing. [content, path], or None if cancelled. The path: a received gift is deleted afterwards (delete_gift).
 #[tauri::command]
-async fn open_file(app: tauri::AppHandle, title: String, kind: String, folder: String) -> Result<Option<String>, String> {
+async fn open_file(
+    app: tauri::AppHandle,
+    title: String,
+    kind: String,
+    folder: String,
+    exts: Vec<String>,
+) -> Result<Option<(String, String)>, String> {
     use tauri_plugin_dialog::DialogExt;
+    let exts = exts.iter().map(|e| file_type(e)).collect::<Result<Vec<_>, _>>()?;
     let mut dialog = app
         .dialog()
         .file()
         .set_title(&title)
         .set_directory(save_subfolder(&folder)?)
-        .add_filter(&kind, &["pkr"]);
+        .add_filter(&kind, &exts);
     if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
         dialog = dialog.set_parent(&w);
     }
     let Some(path) = dialog.blocking_pick_file() else { return Ok(None) };
     let path = path.into_path().map_err(|e| e.to_string())?;
-    std::fs::read_to_string(path).map(Some).map_err(|e| e.to_string())
+    let content = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
+    Ok(Some((content, path.to_string_lossy().into_owned())))
+}
+
+// A gift that was received is deleted, so it cannot be received twice. Only gift files (.prp / .pro)
+#[tauri::command]
+fn delete_gift(path: String) -> Result<(), String> {
+    let path = PathBuf::from(path);
+    if !has_type(&path, &["prp", "pro"]) {
+        return Err("not a gift".into());
+    }
+    std::fs::remove_file(path).map_err(|e| e.to_string())
+}
+
+// A file dropped on the window: the first replay or gift goes to the page (gift-files.js, __PR_SOLTAR), which
+// decides what to do with it
+fn on_drop(w: &WebviewWindow, paths: &[PathBuf]) {
+    let Some(path) = paths.iter().find(|p| has_type(p, &FILE_TYPES)) else { return };
+    let Ok(content) = std::fs::read_to_string(path) else { return };
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    let args = serde_json::to_string(&(content, path.to_string_lossy(), ext)).unwrap_or_default();
+    let _ = w.eval(format!("window.__PR_SOLTAR && window.__PR_SOLTAR.apply(null, {args})"));
 }
 
 // New version (update.rs): download the zip, see how much has arrived and install it (closes the game, which opens
@@ -157,6 +198,7 @@ fn main() {
             relay_close,
             save_file,
             open_file,
+            delete_gift,
             update_download,
             update_status,
             update_install
@@ -167,6 +209,7 @@ fn main() {
             match event {
                 WindowEvent::Resized(_) | WindowEvent::Moved(_) => window::on_change(&w),
                 WindowEvent::CloseRequested { .. } => window::on_close(&w, &state, &save_folder()),
+                WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) => on_drop(&w, paths),
                 _ => {}
             }
         })

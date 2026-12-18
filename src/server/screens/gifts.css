@@ -1,0 +1,104 @@
+/* GIFTS (gifts.js). ACCOUNT box: the GIFTS row below REPLAY (rows 7 and 8; 9 and 10 with NEW GAME +), its two
+   buttons together on the right */
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-column: 1; grid-row: 7; margin-top: 12px; }
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-column: 1; grid-row: 8; }
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-column: 2 / 4; grid-row: 7 / 9; justify-self: end; margin: 12px 0 0; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-row: 9; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-row: 10; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-row: 9 / 11; }
+.botones-regalo {
+  gap: 4px;
+  display: flex;
+}
+
+/* PREPARE GIFT: the shop's lists (Rainbow Dust's Pokémon, YOUR INVENTORY) with a fixed height, so the box does not
+   change size with the tab or the search; wide enough for 7 Pokémon per row */
+.cuadro-ajustes.cuadro-regalo {
+  width: 540px;
+}
+.cuadro-regalo .panel-regalo {
+  gap: 8px;
+  flex-direction: column;
+  display: flex;
+}
+.cuadro-regalo .lista-regalo {
+  flex: none;
+  height: 290px;
+}
+.cuadro-regalo .brillo-market {
+  grid-template-columns: repeat(7, 1fr);
+}
+.cuadro-regalo .inventario-market {
+  grid-template-columns: repeat(10, 1fr);
+}
+/* ITEMS: the amount next to the search, as tall as it; off until an item is chosen */
+.cuadro-regalo .barra-banlist .cantidad-market .campo,
+.cuadro-regalo .barra-banlist .cantidad-market .btn {
+  height: 26px;
+}
+.cuadro-regalo .cantidad-market.apagada {
+  opacity: .45;
+}
+
+/* The gift going or arriving (gifts.js animar): the LABORATORY's layer (laboratory.css), over the ACCOUNT box. Sending
+   is the wonder trade backwards: the Pokémon shrinks, the open ball comes in, its lid closes and it shakes */
+.capa-regalo.capa-lab {
+  z-index: 30;
+}
+.capa-regalo .pokemon-lab.quieto {
+  animation: none;
+}
+.capa-regalo .pokemon-lab.se-va {
+  animation: .5s steps(5, end) both se-va-regalo;
+}
+@keyframes se-va-regalo {
+  50% {
+    opacity: 1;
+    filter: brightness(2);
+  }
+  to {
+    opacity: 0;
+    filter: brightness(3);
+    transform: translateY(12px) scale(.2);
+  }
+}
+.capa-regalo .bola-safari.vuelve {
+  animation: .3s steps(3, end) both vuelve-regalo;
+}
+@keyframes vuelve-regalo {
+  from {
+    opacity: 0;
+    transform: scale(.4);
+  }
+}
+/* The open lid (abre-safari's end) goes back down */
+.capa-regalo .bola-safari.cerrando .tapa {
+  animation: .24s steps(3, end) both cierra-regalo;
+}
+@keyframes cierra-regalo {
+  from {
+    transform: translate(-16px, -36px) rotate(-28deg);
+  }
+}
+/* A long item name with its amount can take two lines (German): centered and off the edges */
+.capa-regalo .texto-lab h2 {
+  max-width: 820px;
+  text-align: center;
+}
+
+/* NETWORK BATTLE: a gift's line in the chat starts with its ball or box, at the text's height; OPEN / CANCEL as
+   links (the room's copiable IPs), the final state in grey */
+.online-pantalla .regalo-chat .icono-regalo {
+  width: 12px;
+  height: 12px;
+  vertical-align: -2px;
+  image-rendering: pixelated;
+}
+
+.online-pantalla .regalo-chat .enlace-regalo + .enlace-regalo {
+  margin-left: 8px;
+}
+
+.online-pantalla .regalo-chat .estado-regalo {
+  color: var(--gris);
+}

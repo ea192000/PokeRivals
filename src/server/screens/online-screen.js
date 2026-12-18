@@ -74,6 +74,7 @@
   function figuraDe(id) { return id === AZAR ? "desconocido" : id; }
 
   var textos = window.PR_IDIOMA.dicc("onlineScreen");
+  var textosRegalo = window.PR_IDIOMA.dicc("gifts");
   // Label of a rule value; a value with no label (unknown to this version) is shown as it is
   function etiqueta(tabla, k) { var v = tabla[k]; return v === undefined ? k : v; }
 
@@ -899,8 +900,11 @@
       }
       lista.replaceChildren.apply(lista, rooms.map(function (r, i) {
         var cuando = new Date(r.date).toLocaleString(window.PR_IDIOMA.fechas(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        // A lock after the address if the room had a key
+        var candado = r.key && api.icono ? el("span", "candado-sala", api.icono("candado", 1)) : null;
+        if (candado) { candado.setAttribute("role", "img"); candado.setAttribute("aria-label", t.clave); candado.title = t.clave; }
         var fila = el("button", "fila-rep",
-          el("span", "cabeza-rep", el("b", "nombres-rep", keyOf(r))),
+          el("span", "cabeza-rep", el("b", "nombres-rep", keyOf(r)), candado),
           // Who hosted it (when it was saved) - date
           el("small", "info-rep", r.host ? String(r.host) + " - " + cuando : cuando));
         var marca = el("span", "marca sin-dato", t.salaOffline);
@@ -1033,21 +1037,23 @@
   };
 
   // A new line in the box (on screen only: the history is lost on leaving the room)
-  Pantalla.prototype.chatAgregar = function (rol, quien, texto) {
+  Pantalla.prototype.chatAgregar = function (rol, quien, texto, cuenta) {
     if (!this.sala) return;
     var c = this.cajaChat();
     var abajo = c.msgs.scrollHeight - c.msgs.scrollTop - c.msgs.clientHeight < 28;
-    c.msgs.appendChild(el("div", "msg-chat", el("b", "nick-chat rol-" + rol, textos().rotulo(quien)), " " + texto));
+    var linea = el("div", "msg-chat", el("b", "nick-chat rol-" + rol, textos().rotulo(quien)), " " + texto);
+    if (cuenta) linea.dataset.cuenta = cuenta;
+    c.msgs.appendChild(linea);
     while (c.msgs.childNodes.length > CHAT_HISTORIA) c.msgs.removeChild(c.msgs.firstChild);
     if (abajo || rol === "host") c.msgs.scrollTop = c.msgs.scrollHeight;
   };
 
   // Host: shows it and sends it to all the others
-  Pantalla.prototype.chatDifundir = function (rol, quien, texto) {
+  Pantalla.prototype.chatDifundir = function (rol, quien, texto, cuenta) {
     var s = this.sala;
     if (!s || !s.host || !this.red) return;
     this.chatAgregar(rol, quien, texto);
-    this.red.enviar({ t: "chat", rol: rol, quien: quien, texto: texto });
+    this.red.enviar({ t: "chat", rol: rol, quien: quien, texto: texto, cuenta: cuenta || "" });
   };
 
   // Host: a message arrived from a guest or a spectator
@@ -1062,7 +1068,7 @@
       if (!e) return;
       rol = "esp"; quien = e.apodo || "?";
     }
-    this.chatDifundir(rol, quien, texto);
+    this.chatDifundir(rol, quien, texto, rol === "esp" ? e.cuenta : "");
   };
 
   // Guest / spectator: what the host distributed arrived
@@ -1070,7 +1076,10 @@
     var texto = limpiarTexto(m.texto);
     if (!texto) return;
     var rol = m.rol === "guest" || m.rol === "esp" ? m.rol : "host";
-    this.chatAgregar(rol, String(m.quien || "?").slice(0, 24), texto);
+    var cuenta = rol === "esp" ? String(m.cuenta || "").slice(0, 32) : "";
+    // A spectator I blocked: their lines do not show
+    if (cuenta && this.bloqueado(cuenta)) return;
+    this.chatAgregar(rol, String(m.quien || "?").slice(0, 24), texto, cuenta);
   };
 
   // The bottom area of the room: narrow summary + chat. When the room is repainted the chat's focus is kept.
@@ -1421,7 +1430,10 @@
   Pantalla.prototype.perfil = function () {
     var p = { apodo: this.api.apodo(), entrenador: this.c.entrenador, entrenador2: this.c.entrenador2, p2: this.p2Local(), pokemon: this.miEquipo().length };
     // The host does not press READY: its card says READY when its team meets the room's rules (same as on its screen)
-    if (this.sala && this.sala.host) p.listo = this.miEquipo().length > 0 && !this.misProblemas(this.reglasSala()).length;
+    if (this.sala && this.sala.host) {
+      p.listo = this.miEquipo().length > 0 && !this.misProblemas(this.reglasSala()).length;
+      p.cuenta = this.api.codigo ? this.api.codigo() : "";
+    }
     return p;
   };
 
@@ -1620,8 +1632,8 @@
     var s = this.sala;
     if (m.t === "salio") {
       var estabaEsp = s.espectadores.some(function (x) { return x.id === m.id; });
-      if (estabaEsp) s.espectadores = s.espectadores.filter(function (x) { return x.id !== m.id; });
-      if (estabaEsp || (s.otro && s.otro.id === m.id)) { if (!estabaEsp) s.otro = null; this.pintarSala(); }
+      if (estabaEsp) { s.espectadores = s.espectadores.filter(function (x) { return x.id !== m.id; }); this.enviarSala(); }
+      else if (s.otro && s.otro.id === m.id) { s.otro = null; this.cancelarObsequios(); this.pintarSala(); }
     } else if (m.t === "hola") {
       // The game's fingerprint must match (computed once; afterwards it keeps the same logic)
       if (!m.huellaVista) {
@@ -1645,7 +1657,7 @@
         if (s.empezando) { this.red.enviar({ t: "rechazo", motivo: "enCurso", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
         if (s.espectadores.length >= 2) { this.red.enviar({ t: "rechazo", motivo: "llenaEsp", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
         s.espectadores.push({ id: m.de, apodo: String(m.apodo || "").slice(0, 24), cuenta: cuenta });
-        this.pintarSala();
+        this.enviarSala();
         return;
       }
       if (s.empezando) { this.red.enviar({ t: "rechazo", motivo: "enCurso", para: m.de }); return; }
@@ -1669,6 +1681,8 @@
       this.pintarSala();
     } else if (m.t === "chat") {
       this.chatDeOtro(m);
+    } else if (/^obsequio/.test(m.t)) {
+      if (s.otro && s.otro.id === m.de) this.mensajeObsequio(m);
     } else if (m.t === "perfil") {
       if (!s.otro || s.otro.id !== m.de) return;
       s.otro.apodo = String(m.apodo || s.otro.apodo).slice(0, 24);
@@ -1687,7 +1701,13 @@
     if (m.t === "sala") {
       if (!s.conocida) { s.conocida = true; rememberRoom(s.ip, s.puerto, this.c.claveInv, m.perfil && m.perfil.apodo); }
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
-      s.otro = { apodo: (m.perfil && m.perfil.apodo) || "", entrenador: (m.perfil && m.perfil.entrenador) || "", entrenador2: (m.perfil && m.perfil.entrenador2) || "", p2: !!(m.perfil && m.perfil.p2), pokemon: m.perfil && m.perfil.pokemon, listo: !(m.perfil && m.perfil.listo === false) };
+      s.otro = { apodo: (m.perfil && m.perfil.apodo) || "", cuenta: String((m.perfil && m.perfil.cuenta) || "").slice(0, 32), entrenador: (m.perfil && m.perfil.entrenador) || "", entrenador2: (m.perfil && m.perfil.entrenador2) || "", p2: !!(m.perfil && m.perfil.p2), pokemon: m.perfil && m.perfil.pokemon, listo: !(m.perfil && m.perfil.listo === false) };
+      // A host I blocked: out of the room
+      if (s.otro.cuenta && this.bloqueado(s.otro.cuenta)) { this.salirDeSala(t.anfitrionBloqueado, true); return; }
+      // Who is watching (BLOCK them: their chat is hidden here)
+      s.espectadores = (Array.isArray(m.espectadores) ? m.espectadores : []).slice(0, 2).map(function (x) {
+        return { apodo: String((x && x.apodo) || "").slice(0, 24), cuenta: String((x && x.cuenta) || "").slice(0, 32) };
+      });
       if (this.misProblemas(s.reglas).length) s.yoListo = false;
       this.pintarFondo(m.arena);
       this.pintarSala();
@@ -1702,6 +1722,8 @@
       this.pintarSala();
     } else if (m.t === "chat") {
       this.chatRecibido(m);
+    } else if (/^obsequio/.test(m.t)) {
+      this.mensajeObsequio(m);
     } else if (m.t === "rechazo") {
       this.salirDeSala(m.motivo === "version" ? t.versionDistinta(m.version, this.api.version + " (" + (s.huella || "?") + ")") : m.motivo === "clave" ? t.claveIncorrecta : m.motivo === "bloqueado" ? t.teBloquearon : m.motivo === "enCurso" ? t.enCurso : m.motivo === "equipo" ? t.equipoRechazado : m.motivo === "llenaEsp" ? t.salaLlenaEsp : t.releLlena, true);
     } else if (m.t === "patear") {
@@ -1713,6 +1735,7 @@
       var problema = this.problemasDePartida(m.cfg);
       if (problema) { this.salirDeSala(problema, true); return; }
       s.empezando = true;
+      this.cancelarObsequios();
       this.pintarSala();
       if (m.cfg) this.lanzar(m.cfg, "guest");
     }
@@ -1725,7 +1748,8 @@
     if (s.otro) {
       if (this.sobrantes(s.otro.equipo, this.reglasSala()).length) s.otro.listo = false;
       var r = this.reglasSala();
-      this.red.enviar({ t: "sala", para: s.otro.id, perfil: this.perfil(), reglas: r.reglas, mecanicas: r.mecanicas, baneados: r.baneados, arena: r.arena });
+      var esp = s.espectadores.map(function (x) { return { apodo: x.apodo, cuenta: x.cuenta }; });
+      this.red.enviar({ t: "sala", para: s.otro.id, perfil: this.perfil(), reglas: r.reglas, mecanicas: r.mecanicas, baneados: r.baneados, arena: r.arena, espectadores: esp });
     }
     this.pintarSala();
   };
@@ -1760,6 +1784,7 @@
     var red = this.red;
     (s.espectadores || []).forEach(function (x) { red.enviar({ t: "empezar", para: x.id, cfg: cfg }); });
     s.empezando = true;
+    this.cancelarObsequios();
     this.pintarSala();
     this.lanzar(cfg, "host");
   };
@@ -2101,6 +2126,18 @@
     }).catch(function (e) { window.PR_CONSOLA.warn("redRepeticion", null, e); self.avisar(t.repError, true); });
   };
 
+  // The two cards' button rows measure the same: the narrower one (SEND GIFT, or KICK + BLOCK) widens its buttons
+  // evenly up to the widest. Measured unscaled, before the buttons get their shape
+  function igualarAcciones(cartas) {
+    var filas = Array.prototype.slice.call(cartas.querySelectorAll(".lado-sala > .acciones-carta"));
+    var ancho = function (f) { var b = f.children; return b.length ? b[b.length - 1].offsetLeft + b[b.length - 1].offsetWidth - b[0].offsetLeft : 0; };
+    var max = Math.max.apply(null, filas.map(ancho).concat(0));
+    filas.forEach(function (f) {
+      var falta = (max - ancho(f)) / (f.children.length || 1);
+      if (falta > 0) Array.prototype.forEach.call(f.children, function (b) { b.style.minWidth = (b.offsetWidth + falta) + "px"; });
+    });
+  }
+
   Pantalla.prototype.tarjetaSala = function (titulo, perfil, estado, espejo, accion) {
     var api = this.api;
     var t = textos();
@@ -2126,6 +2163,232 @@
     return marco(carta);
   };
 
+  // ---- GIFTS between the two players (the box of gifts.js; local-server.js keeps the profile) ----------------
+  // The giver offers it (obsequio: the whole gift) and keeps it. Only the other player sees it, in their own chat,
+  // with OPEN (what it is shows only on opening). Opening asks the giver (obsequioPedir), who checks it is still free in their profile and answers
+  // (obsequioDar); the receiver adds it and says so (obsequioListo), and only then it leaves the giver's profile. No
+  // answer in time, either one leaving or the battle starting: cancelled, and it stays with the giver.
+  var REGALO_ESPERA = 8000;
+
+  // A message to the other player (the host names them; a guest's go to the host)
+  Pantalla.prototype.alOtro = function (m) {
+    var s = this.sala;
+    if (!s || !this.red || !s.otro) return false;
+    if (s.host) m.para = s.otro.id;
+    this.red.enviar(m);
+    return true;
+  };
+
+  // SEND GIFT under your own card (while one is waiting, disabled)
+  Pantalla.prototype.botonObsequio = function () {
+    var self = this;
+    var s = this.sala;
+    if (!s || s.espectador || !s.otro || s.empezando || !window.__PR_REGALOS_UI || !window.__PR_REGALOS) return null;
+    var b = this.api.boton(textosRegalo().enviarObsequio, function () { self.abrirObsequio(); }, { chico: true, clase: "expulsar-online" });
+    b.dataset.foco = "obsequio";
+    b.disabled = !!s.regaloMio;
+    return b;
+  };
+  Pantalla.prototype.abrirObsequio = function () {
+    var self = this;
+    var s = this.sala;
+    var tg = textosRegalo();
+    if (!s || !s.otro || s.empezando || s.regaloMio) return;
+    window.__PR_REGALOS_UI.preparar(this.raiz, { titulo: tg.enviarObsequio, boton: tg.enviar, enviar: function (pedido, r) { self.ofrecerObsequio(pedido, r); } });
+  };
+
+  // A gift's line in the chat: its ball or box, the text and, at the end, links (OPEN, CANCEL) or how it ended
+  Pantalla.prototype.lineaObsequio = function (r, texto) {
+    var c = this.cajaChat();
+    var cola = el("span", "cola-regalo");
+    var linea = el("div", "msg-chat regalo-chat", window.__PR_REGALOS_UI.icono(r), " " + texto + " ", cola);
+    var abajo = c.msgs.scrollHeight - c.msgs.scrollTop - c.msgs.clientHeight < 28;
+    c.msgs.appendChild(linea);
+    while (c.msgs.childNodes.length > CHAT_HISTORIA) c.msgs.removeChild(c.msgs.firstChild);
+    if (abajo) c.msgs.scrollTop = c.msgs.scrollHeight;
+    return {
+      // [[text, action], ...] or the final state's text
+      poner: function (x) {
+        if (typeof x === "string") { cola.replaceChildren(el("b", "estado-regalo", x)); return; }
+        cola.replaceChildren.apply(cola, x.map(function (par) {
+          var a = el("span", "enlace-regalo", par[0]);
+          a.setAttribute("role", "button");
+          a.tabIndex = 0;
+          a.addEventListener("click", par[1]);
+          a.addEventListener("keydown", function (e) { window.__PR_KEYS.principal(e, function () { e.stopPropagation(); par[1](); }); });
+          return a;
+        }));
+      },
+    };
+  };
+
+  // Giver: SEND in the box
+  Pantalla.prototype.ofrecerObsequio = function (pedido, r) {
+    var self = this;
+    var s = this.sala;
+    var tg = textosRegalo();
+    if (!s || !s.otro || s.empezando || s.regaloMio) return;
+    var d = window.__PR_REGALOS.armar(pedido);
+    if (!d || d.error) { this.avisar(d && d.error === "gimnasio" ? tg.gimnasio : tg.noGuardo, true); return; }
+    if (!this.alOtro({ t: "obsequio", regalo: d })) return;
+    var mio = { d: d, r: r, estado: "ofrecido" };
+    mio.linea = this.lineaObsequio(r, tg.chatEnviaste(s.otro.apodo || "—"));
+    mio.linea.poner([[tg.cancelar, function () { self.cancelarMiObsequio(); }]]);
+    s.regaloMio = mio;
+    this.pintarSala();
+  };
+  Pantalla.prototype.cancelarMiObsequio = function () {
+    var s = this.sala;
+    var mio = s && s.regaloMio;
+    if (!mio || mio.estado !== "ofrecido") return;
+    this.alOtro({ t: "obsequioCancelar", id: mio.d.id });
+    mio.linea.poner(textosRegalo().estadoCancelado);
+    s.regaloMio = null;
+    this.pintarSala();
+  };
+  // Giver: it was not given (it stays in the profile). A late OK still takes it out (obsequioListo): see cerrados
+  Pantalla.prototype.cerrarMiObsequio = function (estado) {
+    var s = this.sala;
+    var mio = s && s.regaloMio;
+    if (!mio) return;
+    clearTimeout(mio.espera);
+    mio.linea.poner(estado);
+    if (mio.estado === "entregando") { if (!s.regalosCerrados) s.regalosCerrados = {}; s.regalosCerrados[mio.d.id] = mio; }
+    s.regaloMio = null;
+  };
+
+  // Receiver: the gift arrived (only to them)
+  Pantalla.prototype.obsequioLlego = function (m) {
+    var self = this;
+    var s = this.sala;
+    var tg = textosRegalo();
+    var d = m.regalo;
+    var r = window.__PR_REGALOS && window.__PR_REGALOS_UI ? window.__PR_REGALOS.resumen(d) : null;
+    if (!r || s.empezando) { this.alOtro({ t: "obsequioFallo", id: d && d.id }); return; }
+    if (!s.regalosOtro) s.regalosOtro = {};
+    if (s.regalosOtro[d.id]) return;
+    var x = { d: d, r: r, estado: "nuevo" };
+    s.regalosOtro[d.id] = x;
+    x.linea = this.lineaObsequio(r, tg.chatTeEnvia((s.otro && s.otro.apodo) || "—"));
+    x.linea.poner([[tg.abrir, function () { self.pedirObsequio(d.id); }]]);
+  };
+  // Receiver: OPEN. The giver must answer (both connected) before it is added
+  Pantalla.prototype.pedirObsequio = function (id) {
+    var self = this;
+    var s = this.sala;
+    var tg = textosRegalo();
+    var x = s && s.regalosOtro && s.regalosOtro[id];
+    if (!x || x.estado !== "nuevo") return;
+    if (s.empezando || !this.alOtro({ t: "obsequioPedir", id: id })) { x.estado = "cancelado"; x.linea.poner(tg.estadoCancelado); return; }
+    x.estado = "pidiendo";
+    x.linea.poner(tg.estadoAbriendo);
+    var apodo = (s.otro && s.otro.apodo) || "—";
+    x.espera = setTimeout(function () {
+      if (x.estado !== "pidiendo") return;
+      x.estado = "cancelado";
+      x.linea.poner(tg.estadoCancelado);
+      if (self.sala === s) self.avisar(tg.noResponde(apodo), true);
+    }, REGALO_ESPERA);
+  };
+  // Receiver: the giver gave the OK. Added here, then the giver takes it out
+  Pantalla.prototype.recibirObsequio = function (x) {
+    var tg = textosRegalo();
+    clearTimeout(x.espera);
+    var yaEnDex = window.__PR_LAB ? window.__PR_LAB.pokedex() : [];
+    var res = window.__PR_REGALOS.recibir(x.d);
+    if (res.error) {
+      x.estado = "fallo";
+      x.linea.poner(tg.estadoFallo);
+      this.alOtro({ t: "obsequioFallo", id: x.d.id });
+      var A = window.__PR_REGALO_ARCHIVO;
+      this.avisar(A ? A.textoError(res) : tg.formato, true);
+      return;
+    }
+    x.estado = "hecho";
+    x.linea.poner(tg.estadoRecibido);
+    this.alOtro({ t: "obsequioListo", id: x.d.id });
+    if (res.tipo === "pokemon") res.nuevo = yaEnDex.indexOf(res.dex) === -1;
+    window.__PR_REGALOS_UI.animar(res, true);
+  };
+
+  Pantalla.prototype.mensajeObsequio = function (m) {
+    var self = this;
+    var s = this.sala;
+    var tg = textosRegalo();
+    var R = window.__PR_REGALOS;
+    var id = String(m.id || "");
+    var mio = s.regaloMio && s.regaloMio.d.id === id ? s.regaloMio : null;
+    var suyo = s.regalosOtro && s.regalosOtro[id];
+    if (m.t === "obsequio") {
+      this.obsequioLlego(m);
+    } else if (m.t === "obsequioPedir") {
+      // Giver: still free in the profile? Then the OK, and wait for the receiver
+      if (!mio || mio.estado !== "ofrecido" || s.empezando) { this.alOtro({ t: "obsequioNo", id: id }); return; }
+      if (!R || !R.sigue(mio.d)) {
+        this.alOtro({ t: "obsequioNo", id: id });
+        this.cerrarMiObsequio(tg.estadoCancelado);
+        this.pintarSala();
+        this.avisar(tg.yaNoTienes, true);
+        return;
+      }
+      mio.estado = "entregando";
+      mio.linea.poner(tg.estadoAbriendo);
+      this.alOtro({ t: "obsequioDar", id: id });
+      mio.espera = setTimeout(function () {
+        if (s.regaloMio !== mio) return;
+        self.cerrarMiObsequio(tg.estadoCancelado);
+        if (self.sala === s) { self.pintarSala(); self.avisar(tg.noResponde((s.otro && s.otro.apodo) || "—"), true); }
+      }, REGALO_ESPERA * 2);
+    } else if (m.t === "obsequioDar") {
+      // Receiver: too late (it was cancelled here) tells the giver, who keeps it
+      if (!suyo || suyo.estado !== "pidiendo") { this.alOtro({ t: "obsequioFallo", id: id }); return; }
+      this.recibirObsequio(suyo);
+    } else if (m.t === "obsequioListo") {
+      // Giver: received. Now it leaves the profile (also if it had been given up for lost: it is theirs now)
+      var hecho = mio && mio.estado === "entregando" ? mio : (s.regalosCerrados && s.regalosCerrados[id]);
+      if (!hecho) return;
+      if (s.regalosCerrados) delete s.regalosCerrados[id];
+      clearTimeout(hecho.espera);
+      var q = R.quitar(hecho.d);
+      if (q && q.error) window.PR_CONSOLA.warn("regaloNoQuitar", null, q.error);
+      hecho.linea.poner(tg.estadoRecibido);
+      if (s.regaloMio === hecho) s.regaloMio = null;
+      this.pintarSala();
+      window.__PR_REGALOS_UI.animar(hecho.r, false);
+    } else if (m.t === "obsequioFallo") {
+      // Giver: the other one could not receive it (or too late): it stays here
+      if (!mio) return;
+      this.cerrarMiObsequio(tg.estadoFallo);
+      this.pintarSala();
+      this.avisar(tg.noPudoRecibir((s.otro && s.otro.apodo) || "—"), true);
+    } else if (m.t === "obsequioNo") {
+      // Receiver: the giver no longer has it
+      if (!suyo || suyo.estado !== "pidiendo") return;
+      clearTimeout(suyo.espera);
+      suyo.estado = "cancelado";
+      suyo.linea.poner(tg.estadoCancelado);
+      this.avisar(tg.yaNoEsta, true);
+    } else if (m.t === "obsequioCancelar") {
+      if (!suyo || suyo.estado !== "nuevo") return;
+      suyo.estado = "cancelado";
+      suyo.linea.poner(tg.estadoCancelado);
+    }
+  };
+  // The other player left or the battle starts: what is still waiting, cancelled (it stays with the giver)
+  Pantalla.prototype.cancelarObsequios = function () {
+    var s = this.sala;
+    if (!s) return;
+    var tg = textosRegalo();
+    if (s.regaloMio) this.cerrarMiObsequio(tg.estadoCancelado);
+    Object.keys(s.regalosOtro || {}).forEach(function (id) {
+      var x = s.regalosOtro[id];
+      if (x.estado !== "nuevo" && x.estado !== "pidiendo") return;
+      clearTimeout(x.espera);
+      x.estado = "cancelado";
+      x.linea.poner(tg.estadoCancelado);
+    });
+  };
+
   // ---- Spectators: watch the room and the battle without controlling anything ----------------------------
 
   // Host: tells them how the room is (your profile, the rival's, rules and arena)
@@ -2145,16 +2408,36 @@
   Pantalla.prototype.bloqueado = function (cuenta) {
     return (this.c.bloqueados || []).some(function (b) { return b.cuenta === cuenta; });
   };
+  Pantalla.prototype.anotarBloqueo = function (quien) {
+    if (!quien.cuenta || this.bloqueado(quien.cuenta)) return;
+    if (!this.c.bloqueados) this.c.bloqueados = [];
+    this.c.bloqueados.unshift({ cuenta: quien.cuenta, apodo: quien.apodo || "", fecha: Date.now() });
+    guardar(this.c);
+  };
   Pantalla.prototype.bloquear = function (quien) {
     if (!quien) return;
     var esp = this.sala && this.sala.espectadores.some(function (x) { return x.id === quien.id; });
-    if (quien.cuenta && !this.bloqueado(quien.cuenta)) {
-      if (!this.c.bloqueados) this.c.bloqueados = [];
-      this.c.bloqueados.unshift({ cuenta: quien.cuenta, apodo: quien.apodo || "", fecha: Date.now() });
-      guardar(this.c);
-    }
+    this.anotarBloqueo(quien);
     if (esp) this.expulsarEspectador(quien.id); else this.expulsar();
     this.avisar(textos().bloqueaste(quien.apodo || "—"), false);
+  };
+  // Guest: BLOCK under the host's card takes you out of the room (and their rooms stay closed to you)
+  Pantalla.prototype.bloquearAnfitrion = function () {
+    var s = this.sala;
+    if (!s || s.host || s.espectador || !s.otro) return;
+    var quien = { cuenta: s.otro.cuenta, apodo: s.otro.apodo };
+    this.anotarBloqueo(quien);
+    this.salirDeSala(textos().bloqueaste(quien.apodo || "—"), false);
+  };
+  // Guest: BLOCK on a spectator hides their chat here (only the host can kick them)
+  Pantalla.prototype.bloquearEspectador = function (x) {
+    var s = this.sala;
+    if (!s || s.host || !x || !x.cuenta) return;
+    this.anotarBloqueo(x);
+    var c = s.cajaChat;
+    if (c) c.msgs.querySelectorAll(".msg-chat[data-cuenta]").forEach(function (l) { if (l.dataset.cuenta === x.cuenta) l.remove(); });
+    this.pintarSala();
+    this.avisar(textos().bloqueaste(x.apodo || "—"), false);
   };
 
   Pantalla.prototype.expulsarEspectador = function (id) {
@@ -2163,7 +2446,7 @@
     this.red.enviar({ t: "patear", para: id });
     this.red.enviar({ t: "echar", id: id });
     s.espectadores = s.espectadores.filter(function (x) { return x.id !== id; });
-    this.pintarSala();
+    this.enviarSala();
     this.avisar(textos().expulsaste, false);
   };
 
@@ -2269,9 +2552,15 @@
       var block = api.boton(t.bloquear, function () { self.bloquear(otro); }, { chico: true, clase: "expulsar-online" });
       block.dataset.foco = "bloquear";
       botonExpulsar = el("div", "acciones-carta", kick, block);
+    } else if (!s.host && s.otro && !s.empezando) {
+      // The guest: BLOCK (not KICK) under the host's card
+      var blockHost = api.boton(t.bloquear, function () { self.bloquearAnfitrion(); }, { chico: true, clase: "expulsar-online" });
+      blockHost.dataset.foco = "bloquear";
+      botonExpulsar = el("div", "acciones-carta", blockHost);
     }
     // The host always on the left (side 1) and the guest on the right, on both screens: the guest sees themselves on the right
-    var cartaYo = this.tarjetaSala(t.tu + (s.host ? " · " + t.anfitrion : ""), yo, estadoYo, !s.host);
+    var obsequio = this.botonObsequio();
+    var cartaYo = this.tarjetaSala(t.tu + (s.host ? " · " + t.anfitrion : ""), yo, estadoYo, !s.host, obsequio ? el("div", "acciones-carta", obsequio) : null);
     // 2 vs 2 allies: the guest is not your rival
     var cartaOtro = this.tarjetaSala(s.host ? (reglas && reglas.reglas && reglas.reglas.modo === "aliado" ? t.aliadoSala : t.rival) : t.anfitrion, s.otro, estadoOtro, s.host, botonExpulsar);
     var cartas = s.host ? el("div", "cartas-sala", cartaYo, cartaOtro) : el("div", "cartas-sala", cartaOtro, cartaYo);
@@ -2333,6 +2622,19 @@
       });
       this.resumen.appendChild(el("div", "dato-resumen esp-resumen", el("span", "etq", t.espectadores), listaEsp));
     }
+    // Guest: the same list, with BLOCK only (hides their chat); the ones already blocked without it
+    if (!s.host && s.espectadores.length) {
+      var listaInv = el("div", "lista-esp");
+      s.espectadores.forEach(function (x, i) {
+        var uno = el("span", "uno-esp", el("b", "nombre-espectador", x.apodo || "—"));
+        listaInv.appendChild(uno);
+        if (s.empezando || !x.cuenta || self.bloqueado(x.cuenta)) return;
+        var bb = api.boton(t.bloquear, function () { self.bloquearEspectador(x); }, { chico: true, clase: "expulsar-online" });
+        bb.dataset.foco = "bloquear-esp-" + i;
+        uno.appendChild(el("span", "acciones-carta", bb));
+      });
+      this.resumen.appendChild(el("div", "dato-resumen esp-resumen", el("span", "etq", t.espectadores), listaInv));
+    }
     var tecleando = this.enfocadoEnChat();
     if (this.miniEnSala !== true) this.pintarEquipoMini(); // in the room it is repainted only when the team changes
     // EDIT follows the lock (READY on / off)
@@ -2341,6 +2643,7 @@
     this.subtitulo.replaceChildren(document.createTextNode(t.sala + " · " + (s.host ? t.hostear : t.unirse) + " · "), info);
     this.panelModo.replaceChildren.apply(this.panelModo, [cartas]
       .concat([this.zonaSala()]));
+    igualarAcciones(cartas);
     if (this.raiz && this.raiz.isConnected) api.formar(this.panelModo);
     if (tecleando) this.devolverFocoAlChat();
     this.enviarEspectadores();

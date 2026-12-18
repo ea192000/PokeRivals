@@ -270,6 +270,9 @@ def check_music():
 
 LANG_REF = re.compile(r"\{@([A-Za-z_][\w.-]*)((?:\|\w+)*)\}")
 LANG_VAR = re.compile(r"\{(?!@)(\d+|[A-Za-z_]\w*)(?:\|\w+)*\}")
+# A word that agrees with an argument's gender: {0#ENVOYÉ|f:ENVOYÉE|fp:ENVOYÉES|mp:ENVOYÉS} (language-files.js GENERO)
+LANG_GENDER = re.compile(r"\{(\d+)#([^{}|]*)((?:\|[^{}|]*)*)\}")
+LANG_GENDERS = ("m", "f", "mp", "fp")
 # Each language's own data, not texts to compare (the grammatical gender of its words)
 LANG_OWN = ("genders.",)
 
@@ -330,6 +333,12 @@ def check_languages():
                 continue
             if not v.strip():
                 warn("languages", f"{code}: {k} is empty")
+            for m in LANG_GENDER.finditer(v):
+                if m.group(1) not in LANG_VAR.findall(v):
+                    warn("languages", f"{code}: {k} has a gender word for {{{m.group(1)}}}, which the text does not use")
+                for f in m.group(3).split("|")[1:]:
+                    if f.split(":")[0] not in LANG_GENDERS or ":" not in f:
+                        warn("languages", f"{code}: {k} has a gender word with a wrong form ({f}; use m, f, mp or fp)")
             for m in LANG_REF.finditer(v):
                 seen, ref = [k], m.group(1)
                 while True:

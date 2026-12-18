@@ -66,6 +66,9 @@
   var base = codigo === "es" ? textos : textosDe("es");
   var REFERENCIA = /\{@([A-Za-z_][\w.-]*)((?:\|[a-z]+)*)\}/g;
   var VARIABLE = /\{(\d+|[A-Za-z_]\w*)((?:\|[a-z]+)*)\}/g;
+  // A word that agrees with the gender of an argument given as { ref }: {0#ENVOYÉ|f:ENVOYÉE|fp:ENVOYÉES|mp:ENVOYÉS}.
+  // The text after # is for the masculine (and for a ref without gender); each |gender:text, for that gender
+  var GENERO = /\{(\d+)#([^{}|]*)((?:\|[a-z]+:[^{}|]*)*)\}/g;
   var TIENE_VARIABLE = /\{(\d+|[A-Za-z_]\w*)((?:\|[a-z]+)*)\}/;
 
   function buscar(fuente, clave) {
@@ -108,9 +111,18 @@
   // a number or { ref: "seccion.clave" } (that text; its gender, for the article, is in the section "genders").
   // Modifiers, applied in order: |articulo / |definido put the language's indefinite / definite article before
   // the word, |mayus: in capitals, |minus: lowercase, |inicial: the first letter in capitals, |inicialminus: the first
-  // letter in lowercase. Example: {0|articulo|mayus}.
+  // letter in lowercase. Example: {0|articulo|mayus}. Words by gender: GENERO.
   function rellenar(plantilla, args) {
-    return plantilla.replace(VARIABLE, function (todo, k, mods) {
+    return plantilla.replace(GENERO, function (todo, k, normal, formas) {
+      var v = args[+k];
+      var genero = v && typeof v === "object" && v.ref ? buscar(textos, "genders." + v.ref) : undefined;
+      var elegida = normal;
+      formas.split("|").forEach(function (f) {
+        var i = f.indexOf(":");
+        if (i > 0 && f.slice(0, i) === genero) elegida = f.slice(i + 1);
+      });
+      return elegida;
+    }).replace(VARIABLE, function (todo, k, mods) {
       var v = /^\d+$/.test(k) ? args[+k] : (args[0] !== null && args[0] !== undefined && !args[0].ref ? args[0][k] : undefined);
       var ref = v && typeof v === "object" && v.ref ? String(v.ref) : null;
       return modificar(ref ? (window.PR_IDIOMA.t(ref) || "") : v === undefined || v === null ? "" : String(v), mods, ref);

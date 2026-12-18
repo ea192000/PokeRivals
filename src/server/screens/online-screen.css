@@ -83,7 +83,8 @@
   padding: 14px 24px 24px;
 }
 
-.online-pantalla .ti {
+.online-pantalla .ti,
+.cuadro-regalo .cab-banlist .ti {
   font-family: var(--dato);
   font-weight: 900;
   font-size: var(--tx-etiqueta);
@@ -388,6 +389,8 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
 /* KICK goes under the pokéballs, as wide as them */
 .online-pantalla .tarjeta-sala .expulsar-online {
   justify-content: center;
+  white-space: nowrap;
+  flex: none;
 }
 
 /* KICK + BLOCK side by side, slightly overlapped (slanted edges). On the card they do not widen the pokéballs'
@@ -431,7 +434,8 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   color: var(--cian);
 }
 
-.online-pantalla .nota-online {
+.online-pantalla .nota-online,
+.cuadro-regalo .cab-banlist .nota-online {
   flex-basis: 100%;
   margin: 0;
   font-weight: 600;
@@ -618,36 +622,42 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   min-height: 0;
 }
 
-.cuadro-online .barra-banlist {
+.cuadro-online .barra-banlist,
+.cuadro-regalo .barra-banlist {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.cuadro-online .barra-banlist .campo {
+.cuadro-online .barra-banlist .campo,
+.cuadro-regalo .barra-banlist .campo-busqueda {
   flex: 1;
   height: 26px;
 }
 
 /* RESET: tucked a little under the search field's slant, so its text has room (also in longer languages) */
-.cuadro-online .barra-banlist .restablecer-online {
+.cuadro-online .barra-banlist .restablecer-online,
+.cuadro-regalo .barra-banlist .restablecer-online {
   height: 26px;
   min-width: 120px;
   margin-left: -6px;
 }
 
-.cuadro-online .cab-banlist {
+.cuadro-online .cab-banlist,
+.cuadro-regalo .cab-banlist {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
 }
 
-.cuadro-online .cab-banlist .ti {
+.cuadro-online .cab-banlist .ti,
+.cuadro-regalo .cab-banlist .ti {
   flex: none;
 }
 
-.cuadro-online .cab-banlist .nota-online {
+.cuadro-online .cab-banlist .nota-online,
+.cuadro-regalo .cab-banlist .nota-online {
   min-width: 0;
   margin: 0;
   text-align: right;
@@ -679,7 +689,8 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
   color: var(--magenta);
 }
 
-.cuadro-online .campo-busqueda input {
+.cuadro-online .campo-busqueda input,
+.cuadro-regalo .campo-busqueda input {
   font-size: var(--tx-dato);
 }
 
@@ -779,14 +790,17 @@ html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
 .online-pantalla .estado-sala.ok { color: var(--cian); }
 .online-pantalla .estado-sala.mal { color: var(--magenta); }
 
-.online-pantalla .info-sala .ip-copiable {
+.online-pantalla .info-sala .ip-copiable,
+.online-pantalla .regalo-chat .enlace-regalo {
   color: var(--cian);
   cursor: pointer;
   -webkit-user-select: all;
   user-select: all;
 }
 
-.online-pantalla .info-sala .ip-copiable:hover {
+.online-pantalla .info-sala .ip-copiable:hover,
+.online-pantalla .regalo-chat .enlace-regalo:hover,
+.online-pantalla .regalo-chat .enlace-regalo:focus-visible {
   text-decoration: underline;
 }
 

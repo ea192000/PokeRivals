@@ -4361,6 +4361,136 @@
     if (m.baya) { this.sumarAlInventario(m.baya, 1); delete m.baya; }
     this.sacarDeEquipos(m.slot);
   };
+  // ----- GIFTS (gift-files.js, gifts.js): a Pokémon or items go to a file and leave the profile; receiving the file
+  // adds them. A Pokémon goes alone (its item and berry stay), with its level, attacks, EVs, nature and ability.
+  // Only Pokémon in none of your teams nor in the daycare, and only items no team needs (like selling).
+  var FORMATO_REGALO = "pokerivals-gift";
+  // The member fields a gifted Pokémon keeps
+  var CAMPOS_REGALO = ["dex", "nivel", "movimientos", "shiny", "ev", "naturaleza", "pasiva", "pasivas", "pasivaDex", "unown"];
+  ServidorLocal.prototype.enAlgunEquipo = function (slot) {
+    return ((this.estado.equipos && this.estado.equipos.equipos) || []).some(function (eq) { return (eq.lugares || []).indexOf(slot) !== -1; });
+  };
+  ServidorLocal.prototype.pokemonRegalables = function () {
+    var self = this;
+    return this.estado.coleccion.filter(function (m) {
+      return !self.enAlgunEquipo(m.slot) && !self.enCrianza(m.slot) && !!self.keyDe(m.dex);
+    }).map(function (m) { return { slot: m.slot, dex: m.dex, key: self.keyDe(m.dex), nivel: m.nivel, shiny: !!m.shiny, unown: m.unown }; })
+      .sort(function (a, b) { return a.dex - b.dex; });
+  };
+  ServidorLocal.prototype.objetosRegalables = function () {
+    var self = this;
+    return (this.estado.inventario || []).filter(function (it) { return OBJETOS[it.objeto]; })
+      .map(function (it) { return { objeto: it.objeto, cantidad: self.cantidadVendible(it.objeto) }; })
+      .filter(function (x) { return x.cantidad > 0; });
+  };
+  // What goes in the file. pedido: { slot } (a Pokémon) or { objeto, cantidad }. Nothing leaves the profile yet:
+  // that is quitarRegalo, once the file was saved
+  ServidorLocal.prototype.armarRegalo = function (pedido) {
+    var e = this.estado;
+    if (!e.progreso || this.real) return { error: "nada" };
+    if (e.run) return { error: "gimnasio" };
+    var base = { formato: FORMATO_REGALO, v: 1, id: azarId(16), fecha: Date.now() };
+    if (pedido.slot !== undefined) {
+      var m = this.buscarSlot(pedido.slot);
+      if (!m || this.enAlgunEquipo(m.slot) || this.enCrianza(m.slot)) return { error: "slot" };
+      var p = {};
+      CAMPOS_REGALO.forEach(function (k) { if (m[k] !== undefined) p[k] = JSON.parse(JSON.stringify(m[k])); });
+      base.tipo = "pokemon";
+      base.pokemon = p;
+      return base;
+    }
+    var cant = pedido.cantidad | 0;
+    if (!OBJETOS[pedido.objeto] || cant < 1 || cant > this.cantidadVendible(pedido.objeto)) return { error: "objeto" };
+    base.tipo = "objeto";
+    base.objeto = { id: pedido.objeto, cantidad: cant };
+    return base;
+  };
+  // The gift was saved in its file: it leaves the profile
+  ServidorLocal.prototype.quitarRegalo = function (d) {
+    var e = this.estado;
+    if (e.run || this.real) return { error: "gimnasio" };
+    if (d.tipo === "pokemon") {
+      var m = null;
+      for (var i = 0; i < e.coleccion.length; i++) if (e.coleccion[i].dex === d.pokemon.dex) m = e.coleccion[i];
+      if (!m || this.enAlgunEquipo(m.slot) || this.enCrianza(m.slot)) return { error: "slot" };
+      this.soltarMiembro(m);
+      e.coleccion = e.coleccion.filter(function (x) { return x !== m; });
+      if (e.misEquipos && Array.isArray(e.misEquipos.equipos)) {
+        e.misEquipos.equipos.forEach(function (eq) {
+          if (Array.isArray(eq.miembros)) eq.miembros = eq.miembros.filter(function (x) { return x.dex !== m.dex; });
+        });
+      }
+    } else {
+      if (d.objeto.cantidad > this.cantidadVendible(d.objeto.id)) return { error: "objeto" };
+      this.sumarAlInventario(d.objeto.id, -d.objeto.cantidad);
+    }
+    this.guardar();
+    return { ok: true };
+  };
+  // A gift file's content (already parsed). { tipo, dex | objeto, cantidad } or { error }: formato (not a gift or
+  // broken), usado (this profile already received it), tengo (you already have that Pokémon), lleno (the items do
+  // not fit: their limit), gimnasio (a gym in progress)
+  ServidorLocal.prototype.recibirRegalo = function (d) {
+    var e = this.estado;
+    if (!d || d.formato !== FORMATO_REGALO || typeof d.id !== "string" || !d.id) return { error: "formato" };
+    if (!e.progreso || this.real) return { error: "nada" };
+    if (e.run) return { error: "gimnasio" };
+    if (!Array.isArray(e.receivedGifts)) e.receivedGifts = [];
+    if (e.receivedGifts.indexOf(d.id) !== -1) return { error: "usado" };
+    var r;
+    if (d.tipo === "pokemon" && d.pokemon && typeof d.pokemon === "object") {
+      var p = d.pokemon;
+      var dex = Number(p.dex);
+      if (!this.keyDe(dex)) return { error: "formato" };
+      if (this.especiesEnColeccion()[dex]) return { error: "tengo", dex: dex, key: this.keyDe(dex) };
+      var nivel = Math.max(1, Math.min(100, Number(p.nivel) | 0));
+      var nuevo = { slot: e.coleccion.reduce(function (mx, x) { return Math.max(mx, x.slot); }, -1) + 1, dex: dex, nivel: nivel };
+      CAMPOS_REGALO.forEach(function (k) { if (k !== "dex" && k !== "nivel" && p[k] !== undefined) nuevo[k] = p[k]; });
+      // Attacks this version does not know are left out; with none left, the ones of its level
+      nuevo.movimientos = (Array.isArray(p.movimientos) ? p.movimientos : []).filter(function (id) { return !!ID_MOV[id]; }).slice(0, 4);
+      if (!nuevo.movimientos.length) nuevo.movimientos = this.movimientosNuevos(dex, nivel);
+      if (nuevo.shiny !== true) delete nuevo.shiny;
+      // Ability, EVs and nature checked like any Pokémon of an older profile
+      if (window.__PR_PASIVAS) window.__PR_PASIVAS.completarTodos([nuevo]);
+      completarEvNat([nuevo]);
+      e.coleccion.push(nuevo);
+      r = { tipo: "pokemon", dex: dex, key: this.keyDe(dex), nivel: nivel, shiny: !!nuevo.shiny };
+    } else if (d.tipo === "objeto" && d.objeto && OBJETOS[d.objeto.id]) {
+      var id = d.objeto.id;
+      var cant = Math.max(1, d.objeto.cantidad | 0);
+      if (this.cantidadTotal(id) + cant > topeInventario(id)) return { error: "lleno", objeto: id, cabe: Math.max(0, topeInventario(id) - this.cantidadTotal(id)) };
+      this.sumarAlInventario(id, cant);
+      r = { tipo: "objeto", objeto: id, cantidad: cant };
+    } else {
+      return { error: "formato" };
+    }
+    e.receivedGifts.push(d.id);
+    this.guardar();
+    return r;
+  };
+
+  // What a gift holds, to show it before receiving it (NETWORK BATTLE's chat): { tipo, key, dex, nivel, shiny, unown }
+  // or { tipo, objeto, cantidad }; null if it is not a gift
+  ServidorLocal.prototype.resumenRegalo = function (d) {
+    if (!d || d.formato !== FORMATO_REGALO || typeof d.id !== "string" || !d.id) return null;
+    if (d.tipo === "pokemon" && d.pokemon && this.keyDe(Number(d.pokemon.dex))) {
+      var p = d.pokemon;
+      return { tipo: "pokemon", key: this.keyDe(Number(p.dex)), dex: Number(p.dex), nivel: Math.max(1, Math.min(100, Number(p.nivel) | 0)), shiny: p.shiny === true, unown: p.unown };
+    }
+    if (d.tipo === "objeto" && d.objeto && OBJETOS[d.objeto.id]) return { tipo: "objeto", objeto: d.objeto.id, cantidad: Math.max(1, d.objeto.cantidad | 0) };
+    return null;
+  };
+  // A gift offered in the network: does the profile still have it, free to give? (it leaves only once received)
+  ServidorLocal.prototype.sigueRegalo = function (d) {
+    var e = this.estado;
+    if (e.run || this.real || !d) return false;
+    if (d.tipo === "pokemon") {
+      var self = this;
+      return e.coleccion.some(function (m) { return m.dex === d.pokemon.dex && !self.enAlgunEquipo(m.slot) && !self.enCrianza(m.slot); });
+    }
+    return !!d.objeto && d.objeto.cantidad <= this.cantidadVendible(d.objeto.id);
+  };
+
   // Returns { antes, dex, slot, nivel } or { error }
   ServidorLocal.prototype.intercambiar = function (slot) {
     var e = this.estado;
@@ -4902,6 +5032,17 @@
     cultivar: function (id) { return accionLab(function (s) { return s.cultivar(id); }); },
     cosechar: function () { return accionLab(function (s) { return s.cosechar(); }); },
     retirarBaya: function () { return accionLab(function (s) { return s.retirarBaya(); }); },
+  };
+  // GIFTS (gifts.js / gift-files.js): what can be given, preparing one, taking it out once saved and receiving one
+  window.__PR_REGALOS = {
+    pokemon: function () { return servidorActivo ? servidorActivo.pokemonRegalables() : []; },
+    objetos: function () { return servidorActivo ? servidorActivo.objetosRegalables() : []; },
+    enGimnasio: function () { return !!(servidorActivo && servidorActivo.estado.run); },
+    armar: function (pedido) { return accionLab(function (s) { return s.armarRegalo(pedido || {}); }); },
+    quitar: function (d) { return accionLab(function (s) { return s.quitarRegalo(d); }); },
+    recibir: function (d) { return accionLab(function (s) { return s.recibirRegalo(d); }); },
+    resumen: function (d) { return servidorActivo ? servidorActivo.resumenRegalo(d) : null; },
+    sigue: function (d) { return !!(servidorActivo && servidorActivo.sigueRegalo(d)); },
   };
   // Passives (pasivas.js) for the editor and the market: what each Pokémon has and changing the set one
   window.__PR_PASIVAS_SRV = {
