@@ -124,6 +124,7 @@ import {
   X as Ct,
   Z as wt,
   _n as T,
+  duracionSalto,
   at as Tt,
   bn as Et,
   c as E,
@@ -3325,7 +3326,8 @@ var W = {
   enLaPunta: 8,
   sotavento: 75,
   linea: 6,
-  calmaParaSaltar: T.duracion + .15,
+  // Calm needed after the jump (added to the jumper's own jump time)
+  calmaParaSalir: .15,
   pasado: 30
 };
 
@@ -3429,8 +3431,24 @@ function Po(e, t) {
   } : null
 }
 
+// Seconds until the recall beam hides the body (RETIRADA_ALTURA) and the whole withdraw (plus the flight to the ball)
+function ocultoDe(actor) {
+  let min = P.retirada * Hs,
+    {
+      bajo: b,
+      alto: a
+    } = RETIRADA_ALTURA,
+    h = window.__PR_PASIVAS_COMBATE?.alturaM?.(actor) ?? 0,
+    k = Math.min(1, Math.max(0, (h - b.m) / (a.m - b.m)));
+  return min + (a.s - min) * k
+}
+
+function retiradaDe(actor) {
+  return ocultoDe(actor) + P.retirada * (1 - Hs)
+}
+
 function Fo(e) {
-  return e.speed * T.duracion
+  return e.speed * duracionSalto(e)
 }
 
 function Io(e, t) {
@@ -3464,7 +3482,7 @@ var Lo = class {
       let r = y(t),
         i = r.reloj ?? 0,
         a = _t(r);
-      yt(i, a).fase === `calma` && yt(i + W.calmaParaSaltar, a).fase === `calma` && Mi(e, t) && (this.saltoHacia = n.salto)
+      yt(i, a).fase === `calma` && yt(i + duracionSalto(t) + W.calmaParaSalir, a).fase === `calma` && Mi(e, t) && (this.saltoHacia = n.salto)
     }
   },
   Ro = {
@@ -4752,12 +4770,13 @@ var ls = class {
     empezarCambio(e, t) {
       e.cambio = t, e.tiroLanzado = !1;
       let n = t.de === null ? void 0 : e.def.actores[t.de];
-      n && (e.vidaAlRetirarse = n.hp, n.lockControl(!0), window.__PR_PASIVAS_COMBATE?.alEmpezarCambio?.(n, P.retirada), n.isWalking || n.play(`Idle`, !0), this.oyente.retirar?.(e.def.id, n))
+      n && (t.retirada = retiradaDe(n), t.oculto = ocultoDe(n));
+      n && (e.vidaAlRetirarse = n.hp, n.lockControl(!0), window.__PR_PASIVAS_COMBATE?.alEmpezarCambio?.(n, t.retirada), n.isWalking || n.play(`Idle`, !0), this.oyente.retirar?.(e.def.id, n))
     }
     avanzar(e, t) {
       let n = e.cambio;
       if (!n) return;
-      n.fase === `retirada` && !e.tiroLanzado && P.retirada - n.t - t <= P.amague && (e.tiroLanzado = !0, this.lanzarBola(e));
+      n.fase === `retirada` && !e.tiroLanzado && (n.retirada ?? P.retirada) - n.t - t <= P.amague && (e.tiroLanzado = !0, this.lanzarBola(e));
       let {
         cambio: r,
         entradas: i
@@ -4765,10 +4784,11 @@ var ls = class {
       if (e.cambio = r, r.fase === `retirada` && r.de !== null) {
         let t = e.def.actores[r.de];
         t?.isAlive && !t.isLocked && t.lockControl(!0);
-        // The recall beam hides the body at Hs of the withdraw (Ks.dibujarCuerpo): from then on it is gone from
+        // The recall beam hides the body at r.oculto (Ks.dibujarCuerpo): from then on it is gone from
         // the field, so hits no longer reach it until it leaves the arena. .1 s early: the battle clock runs
         // a few frames behind the beam's
-        t?.isAlive && r.t >= P.retirada * Hs - .1 && t.setInvulnerable(P.retirada - r.t + .05)
+        let fin = r.retirada ?? P.retirada;
+        t?.isAlive && r.t >= (r.oculto ?? P.retirada * Hs) - .1 && t.setInvulnerable(fin - r.t + .05)
       }
       for (let t of i) t === `hueco` ? this.alEmpezarHueco(e, r) : t === `salida` ? this.alSalir(e, r) : t === `listo` && this.alQuedarListo(e, r)
     }
@@ -5711,6 +5731,12 @@ var Is = J.vuelo + J.apertura + Y.regreso,
   },
   Vs = .2,
   Hs = .38,
+  // Withdraw by height (official, m): up to bajo.m the body vanishes when it always did (P.retirada × Hs), at
+  // alto.m and above at alto.s, a straight line in between. The flight to the ball after that does not change.
+  RETIRADA_ALTURA = {
+    bajo: { m: .5 },
+    alto: { m: 5, s: .4 }
+  },
   Us = 16722474,
   Ws = .018,
   Gs = 18,
@@ -5724,6 +5750,9 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     halo;
     nucleo;
     brillo;
+    // Round light at the beam's tip, so it does not end square
+    punta;
+    puntaNucleo;
     silueta;
     orbe;
     filtro = new Ur;
@@ -5733,9 +5762,11 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     terminado = !1;
     constructor(e, t, n, r, i, a) {
       this.ctx = e, this.desde = typeof t == `function` ? t : () => t, this.mano = n, this.duracion = Math.max(.05, r), this.alTerminar = i, this.cuerpo = a;
+      // Part of the beam until the body vanishes: by the Pokémon's height (ocultoDe)
+      this.hs = a ? Math.min(.95, ocultoDe(a) / this.duracion) : Hs;
       let o = j(),
         s = Nn().haz;
-      this.halo = this.sprite(s, 0, .5), this.nucleo = this.sprite(s, 0, .5), this.brillo = this.sprite(o.glow, .5, .5), this.orbe = this.sprite(o.glow, .5, .5), this.silueta = new A, this.silueta.anchor.set(.5), this.silueta.filters = [this.filtro], this.silueta.alpha = 0, this.orbe.visible = !a, e.fx.world.addChild(this.halo, this.silueta, this.orbe, this.nucleo, this.brillo)
+      this.halo = this.sprite(s, 0, .5), this.nucleo = this.sprite(s, 0, .5), this.brillo = this.sprite(o.glow, .5, .5), this.punta = this.sprite(o.glow, .5, .5), this.puntaNucleo = this.sprite(o.glow, .5, .5), this.orbe = this.sprite(o.glow, .5, .5), this.silueta = new A, this.silueta.anchor.set(.5), this.silueta.filters = [this.filtro], this.silueta.alpha = 0, this.orbe.visible = !a, e.fx.world.addChild(this.halo, this.punta, this.silueta, this.orbe, this.nucleo, this.puntaNucleo, this.brillo)
     }
     cancelar() {
       this.terminado = !0, this.oculto && this.cuerpo && !this.cuerpo.isRetired && this.cuerpo.setHidden(!1)
@@ -5746,10 +5777,10 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       let t = D(this.t / this.duracion),
         n = this.mano(),
         r = this.puntoDelCuerpo();
-      return this.dibujarCuerpo(t, r, n), this.dibujarHaz(t, n, r), this.chispas(e, t, r, n), t >= 1 && (this.terminado = !0, this.cerrar(n), this.alTerminar(), !0)
+      return this.dibujarCuerpo(t, r, n), this.dibujarHaz(t, n, this.puntoDelHaz(r)), this.chispas(e, t, r, n), t >= 1 && (this.terminado = !0, this.cerrar(n), this.alTerminar(), !0)
     }
     destroy() {
-      for (let e of [this.halo, this.nucleo, this.brillo, this.silueta, this.orbe]) e.destroy();
+      for (let e of [this.halo, this.nucleo, this.brillo, this.punta, this.puntaNucleo, this.silueta, this.orbe]) e.destroy();
       this.filtro.destroy()
     }
     sprite(e, t, n) {
@@ -5774,8 +5805,19 @@ var Is = J.vuelo + J.apertura + Y.regreso,
         s: n.scale
       }
     }
+    // Where the beam ends: the middle of the body (feet to head by altoPx), not the middle of the frame, which
+    // has room above and falls near the feet
+    puntoDelHaz(r) {
+      let e = this.cuerpo;
+      if (!e || e.isRetired || !e.container || !(e.data?.altoPx > 0)) return r;
+      return {
+        x: r.x,
+        y: e.container.y - e.data.altoPx / 2 * e.container.scale.y,
+        s: r.s
+      }
+    }
     aspiracion(e) {
-      return Lt(D((e - Hs) / .62))
+      return Lt(D((e - this.hs) / (1 - this.hs)))
     }
     dibujarCuerpo(e, t, n) {
       let r = this.aspiracion(e),
@@ -5790,8 +5832,8 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       if (u && !u.isRetired) {
         this.silueta.texture = u.currentTexture;
         let t = u.renderScale;
-        this.silueta.position.set(i, a), this.silueta.scale.set(t.x * o, t.y * o), this.silueta.alpha = zt(D(e / Hs)), u.flashTint(Us, .05), !this.oculto && e >= Hs && (this.oculto = !0, u.setHidden(!0, !0))
-      } else this.silueta.visible = !1, this.orbe.position.set(i, a), this.orbe.tint = Us, this.orbe.scale.set(E(36, 6, r) * t.s / this.orbe.texture.width * 2), this.orbe.alpha = zt(D(e / Hs))
+        this.silueta.position.set(i, a), this.silueta.scale.set(t.x * o, t.y * o), this.silueta.alpha = zt(D(e / this.hs)), u.flashTint(Us, .05), !this.oculto && e >= this.hs && (this.oculto = !0, u.setHidden(!0, !0))
+      } else this.silueta.visible = !1, this.orbe.position.set(i, a), this.orbe.tint = Us, this.orbe.scale.set(E(36, 6, r) * t.s / this.orbe.texture.width * 2), this.orbe.alpha = zt(D(e / this.hs))
     }
     dibujarHaz(e, t, n) {
       let r = this.aspiracion(e),
@@ -5806,6 +5848,19 @@ var Is = J.vuelo + J.apertura + Y.regreso,
           [this.halo, 16, Us, .85],
           [this.nucleo, 4, 16777215, 1]
         ]) e.position.set(t.x, t.y), e.rotation = c, e.scale.set(s / e.texture.width, n * u * l / e.texture.height * 2.2), e.tint = i, e.alpha = a * (1 - r * .6);
+      // Behind the Pokémon while it is on the field, so the end of the beam does not show
+      let cu = this.cuerpo,
+        z = cu && !cu.isRetired && cu.container ? cu.container.zIndex - .01 : 0;
+      this.halo.zIndex = z, this.nucleo.zIndex = z;
+      // Tip: a pulsing round light where the beam ends (halo red, white core), as wide as the beam
+      let largo = Math.hypot(a, o) || 1,
+        px = t.x + a / largo * s,
+        py = t.y + o / largo * s,
+        vis = s > 1;
+      for (let [p, ancho, color, alfa] of [
+          [this.punta, 16 * 2.2 * 1.6, Us, .9],
+          [this.puntaNucleo, 4 * 2.2 * 2, 16777215, 1]
+        ]) p.visible = vis, p.position.set(px, py), p.zIndex = z, p.tint = color, p.alpha = alfa * (1 - r * .6), p.scale.set(ancho * u * l / p.texture.width);
       this.brillo.position.set(t.x, t.y), this.brillo.tint = 16736336, this.brillo.scale.set((18 + 10 * Math.sin(this.t * 30) + 14 * r) * u * 2 / this.brillo.texture.width), this.brillo.alpha = .9
     }
     chispas(e, t, n, r) {
@@ -5833,7 +5888,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       })
     }
     cerrar(e) {
-      for (let e of [this.halo, this.nucleo, this.silueta, this.orbe]) e.visible = !1;
+      for (let e of [this.halo, this.nucleo, this.punta, this.puntaNucleo, this.silueta, this.orbe]) e.visible = !1;
       let t = j();
       this.ctx.fx.particles.spawn({
         texture: t.glow,
@@ -5911,8 +5966,9 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     }
     retirar(e, t, n) {
       if (this.destruido) return;
-      this.haz?.cancelar(), this.empezar(this.seq.levanta, !0, qs);
-      let r = new Ks(this.ctx, e, () => this.manoEnPantalla(), qs, () => {
+      let d = n ? retiradaDe(n) : qs;
+      this.haz?.cancelar(), this.empezar(this.seq.levanta, !0, d);
+      let r = new Ks(this.ctx, e, () => this.manoEnPantalla(), d, () => {
         this.haz = null, this.accion.cuadros === this.seq.levanta && this.empezar(this.seq.quieto, !0, 1 / 0), t()
       }, n);
       this.haz = r, this.ctx.fx.add(r)

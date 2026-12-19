@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Gran Encanto",
-      "que": "A veces, quien te golpea con contacto se enamora y no puede atacar por un rato.",
+      "que": "Quien te golpea con contacto puede enamorarse y no atacar por un rato. Es más probable si es del sexo opuesto.",
       "cuando": "Elígela contra rivales que te atacan a menudo."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Metal Liviano",
-      "que": "Siempre puedes esquivar y saltar. Tu esquiva cubre el doble de distancia y tu salto dura más. No te puedes caer al vacío.",
+      "que": "Siempre puedes esquivar y saltar. Pesas la mitad y tu esquiva cubre el doble de distancia. No te puedes caer al vacío.",
       "cuando": "Elígela si esquivas a menudo o peleas en una arena donde se cae al vacío."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Rivalidad",
-      "que": "Infliges un 25% más de daño a los rivales de distinta especie que comparten un tipo contigo.",
+      "que": "Infliges un 25% más de daño a los rivales de distinta especie que comparten un tipo contigo o que son del sexo opuesto.",
       "cuando": "Elígela contra rivales de tu mismo tipo."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Fuga",
-      "que": "Cambias de {@names.pokemon} al instante, sin recibir golpes en el cambio y aunque estés atacando.",
+      "que": "Cambias de {@names.pokemon} al instante, sin recibir golpes en el cambio, aunque estés atacando o atrapado.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5703,7 +5703,7 @@
     },
     "133": {
       "nombre": "Gigaternura",
-      "que": "Los rivales se enamoran y no pueden atacar por 6 s. Se aplica al acertar un {@names.movimiento} de tipo {@types.normal} con la forma Gigamax.",
+      "que": "Los rivales pueden enamorarse y no atacar por 6 s. Es más probable si son del sexo opuesto. Se aplica al acertar un {@names.movimiento} de tipo {@types.normal} con la forma Gigamax.",
       "cuando": "Utilízalo cuando necesites un respiro."
     },
     "143": {
@@ -5762,7 +5762,7 @@
       "cuando": "Utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
     },
     "low-kick": {
-      "que": "Barres a ras del suelo en un abanico ancho. Tiene un 30% de probabilidad de aturdir. No toca a quien vuela o salta.",
+      "que": "Barres a ras del suelo en un abanico ancho. La potencia depende del peso del rival, de 20 a 120. Tiene un 30% de probabilidad de aturdir. No toca a quien vuela o salta.",
       "cuando": "Utilízalo contra el rival que se te acerca por un costado: hace más fácil acertar."
     },
     "astonish": {
@@ -7487,6 +7487,8 @@
     "manifestStats": "manifest.json: '{0}' sin stats o tipos válidos",
     "manifestArquetipo": "manifest.json: '{0}' sin arquetipo válido. {@console.correrExportar}",
     "manifestAltura": "manifest.json: '{0}' con alturaM inválida",
+    "manifestPeso": "manifest.json: '{0}' con pesoKg inválido",
+    "manifestGenero": "manifest.json: '{0}' con gender inválido",
     "manifestMovArena": "manifest.json: '{0}' con movimientosArena inválido",
     "manifestMovBasicos": "manifest.json: '{0}' con movimientosBasicos inválido",
     "manifestMissingNo": "manifest.json: {@pokemon.missingno} no puede listar sinAprendiz ({0}). Son reservas hasta que exista quien los aprenda.",

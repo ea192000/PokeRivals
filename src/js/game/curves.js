@@ -356,17 +356,31 @@ var T = {
     }
   };
 
-function jt(e) {
-  return e > 0 ? Math.min(1, e / E.duracion) : 0
+// Jump by weight (kg in battle: Light Metal and Dynamax count). The middle weight, halfway between the light and the
+// heavy one, jumps like E; a straight line joins it to each end, and it keeps going past them, inside min / max.
+var SALTO_PESO = {
+  liviano: { kg: 0, duracion: .6, altura: 30 },
+  pesado: { kg: 250, duracion: .35, altura: 12 },
+  min: { duracion: .3, altura: 10 },
+  max: { duracion: .6, altura: 30 }
+};
+
+// Who does not touch the floor (flies or floats; with Gravity it does) jumps with half its weight
+var SALTO_VUELA_PESO = .5;
+
+function saltoDe(actor, campo) {
+  let kg = window.__PR_PASIVAS_COMBATE?.pesoKg?.(actor);
+  if (!(kg > 0)) return E[campo];
+  if (window.__PR_CLIMA?.pisa && !window.__PR_CLIMA.pisa(actor)) kg *= SALTO_VUELA_PESO;
+  let { liviano: l, pesado: p, min, max } = SALTO_PESO,
+    medio = (l.kg + p.kg) / 2,
+    punta = kg <= medio ? l : p,
+    v = E[campo] + (kg - medio) * (punta[campo] - E[campo]) / (punta.kg - medio);
+  return Math.min(max[campo], Math.max(min[campo], v))
 }
 
-function Mt(e) {
-  let t = jt(e);
-  return 4 * E.altura * t * (1 - t)
-}
-
-function Nt(e) {
-  return e >= 0 && e < E.duracion ? `aire` : `suelo`
+function duracionSalto(actor) {
+  return saltoDe(actor, `duracion`)
 }
 
 function Pt(e) {
@@ -380,12 +394,18 @@ var It = class {
     actor;
     t = 0;
     aterrizo = !1;
+    duracion;
+    alto;
     constructor(e) {
-      this.actor = e, e.startJump(), e.estado = `aire`
+      // Taken on takeoff: the whole jump keeps the weight it had then
+      this.actor = e, this.duracion = duracionSalto(e), this.alto = saltoDe(e, `altura`), e.startJump(), e.estado = `aire`
     }
     update(e) {
       let t = this.actor;
-      return !t.isAlive || (this.t += e / (window.__PR_PASIVAS_COMBATE?.efectiva?.(t) === `light-metal` ? 1.5 : 1), t.estado = Nt(this.t), t.altura = Mt(this.t), this.t >= E.duracion && this.aterrizar(), this.aterrizo)
+      if (!t.isAlive) return !0;
+      this.t += e;
+      let k = Math.min(1, this.t / this.duracion);
+      return t.estado = this.t < this.duracion ? `aire` : `suelo`, t.altura = 4 * this.alto * k * (1 - k), this.t >= this.duracion && this.aterrizar(), this.aterrizo
     }
     destroy() {
       this.aterrizar()
@@ -394,7 +414,9 @@ var It = class {
       if (this.aterrizo) return;
       this.aterrizo = !0;
       let e = this.actor;
-      e.altura = 0, e.estado === `aire` && (e.estado = `suelo`), e.endJump()
+      e.altura = 0, e.estado === `aire` && (e.estado = `suelo`), e.endJump();
+      // At the heavy end of the jump (SALTO_PESO.pesado) landing shakes the screen, like a Dynamax step
+      e.isAlive && window.__PR_PASIVAS_COMBATE?.pesoKg?.(e) >= SALTO_PESO.pesado.kg && window.__PR_DINAMAX?.temblorAlCaer?.(e)
     }
   },
   D = null,
@@ -4165,6 +4187,7 @@ export {
   Ur as Z,
   zi as _,
   E as _n,
+  duracionSalto,
   ra as a,
   tn as an,
   K as at,

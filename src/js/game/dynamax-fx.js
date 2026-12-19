@@ -190,15 +190,9 @@ class CuentaDinamax {
       s = c.depthScale ?? 1,
       barra = c.barScreenAnchor,
       pies = c.feetScreenPoint,
-      // The bar does not grow with Dynamax (bars.scale = 1/sizeFactor); the body does.
-      // Raises clock+number up to double the base height when the body reaches x3.
-      size = Math.max(0.001, c.sizeFactor || 1),
-      base = Math.max(0.001, d.sizeAntes || size),
-      ratio = Math.max(1, size / base),
-      cam = s / size,
-      lift = (ratio - 1) * .5 * Math.abs(c.barTop || 36) * cam,
       cx = pies.x,
-      y = (barra ? barra.y : pies.y - 40 * s) - 4 * s - lift,
+      // The bar rises with the body (index.js altoBarra), so the clock just sits on it
+      y = (barra ? barra.y : pies.y - 40 * s) - 4 * s,
       n = Math.ceil(queda),
       urge = queda <= 5,
       color = urge ? 16729156 : 16746530,

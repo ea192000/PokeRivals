@@ -79,6 +79,13 @@
     return true;
   }
 
+  // Heavy landing of a jump (curves.js): same shake as a step, if it touches the floor
+  var ctxTemblor = null;
+  function temblorAlCaer(actor) {
+    if (!ctxTemblor || !ctxTemblor.fx || !pisaSuelo(actor)) return;
+    ctxTemblor.fx.shake(PASO_SHAKE, PASO_SHAKE_S);
+  }
+
   function temblorAlAndar(ctx, actor, d) {
     if (!ctx || !ctx.fx || !d || d.achicando) return;
     if (!(d.crece >= d.creceFor)) return;
@@ -218,7 +225,8 @@
     var MG = window.__PR_MEGA_COMBATE;
     var formaBase = actor.__gmax && MG && MG.gigamaxEntrar ? MG.gigamaxEntrar(actor) : null;
     var ratio = actor.maxHp > 0 ? actor.hp / actor.maxHp : 1;
-    var sizeAntes = actor.sizeFactor || 1;
+    // Gigamax grows from its normal form's size (its official height would draw it bigger before the ×3)
+    var sizeAntes = (formaBase && formaBase.sizeFactor) || actor.sizeFactor || 1;
     var maxHpAntes = actor.maxHp;
     var maxHpDina = Math.max(1, Math.round(maxHpAntes * PS));
     actor.__dinamax = {
@@ -304,6 +312,9 @@
     id: ID,
     lleva: llevaBanda,
     activo: activo,
+    // Size multiplier while it lasts (weight and height in battle-passives.js)
+    tam: TAM,
+    temblorAlCaer: temblorAlCaer,
     // For the Gigamax effects (gigamax.js): the rivals and the ally on the field
     rivales: rivalesEnCampo,
     aliados: aliadosEnCampo,
@@ -349,6 +360,7 @@
     },
 
     tick: function (ctx, actores, dt) {
+      if (ctx) ctxTemblor = ctx;
       (actores || []).forEach(function (a) {
         if (!a || !a.isAlive || a.isRetired) return;
         if (a.__dinamaxAviso) {

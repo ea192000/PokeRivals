@@ -3314,6 +3314,15 @@ var en = class extends We {
   }
 };
 
+// Low Kick: power from the foe's weight in battle (kg), like the official games: 20 under 10 kg ... 120 from 200 kg
+var PODER_POR_PESO = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100]];
+
+function poderPorPeso(caster, rival) {
+  let kg = window.__PR_PASIVAS_COMBATE?.pesoKg?.(rival, caster) ?? 0;
+  for (let [hasta, poder] of PODER_POR_PESO) if (kg < hasta) return poder;
+  return 120
+}
+
 function tn(e) {
   if (xe(e)) return {
     rafaga: he,
@@ -3402,7 +3411,7 @@ var nn = class extends We {
       let n = r(this.move.amedrentar ?? 0, d(this.ctx).siguiente),
         i = ne(this.ctx, this.caster, t.id, {
           moveId: this.move.id,
-          poder: this.move.poder,
+          poder: this.move.poderPorPeso ? poderPorPeso(this.caster, t.id) : this.move.poder,
           clase: this.move.clase,
           tipo: this.move.tipo,
           contacto: `melee`,

@@ -112,9 +112,11 @@
       var seg = window.__PR_DURACIONES ? window.__PR_DURACIONES.baja : undefined;
       rivales(ctx, a).forEach(function (r) { window.__PR_ETAPA(ctx, r, "velocidad", -2, seg); });
     },
-    // Cuddle (Eevee): always infatuates the rivals for 6 s (they cannot attack)
+    // Cuddle (Eevee): infatuates the rivals for 6 s (they cannot attack), with Cute Charm's chance by sex
     133: function (ctx, a) {
+      var P = window.__PR_PASIVAS_COMBATE;
       rivales(ctx, a).forEach(function (r) {
+        if (azar(ctx) >= (P && P.chanceEnamorar ? P.chanceEnamorar(a, r) : 1)) return;
         if (!r.menores || !r.menores.enamorarse || !r.menores.enamorarse(ENAMORAR_S)) return;
         if (r.drawBars) r.drawBars();
         if (window.__PR_AMOR) window.__PR_AMOR(ctx, r);

@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Joli Sourire",
-      "que": "Parfois, celui qui te frappe au contact tombe amoureux et ne peut plus attaquer pendant un moment.",
+      "que": "Celui qui te frappe au contact peut tomber amoureux et ne plus attaquer pendant un moment. C'est plus probable s'il est du sexe opposé.",
       "cuando": "Choisis-le contre des rivaux qui t'attaquent souvent."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Light Metal",
-      "que": "Tu peux toujours esquiver et sauter. Ton esquive couvre le double de distance et ton saut dure plus longtemps. Tu ne peux pas tomber dans le vide.",
+      "que": "Tu peux toujours esquiver et sauter. Tu pèses moitié moins et ton esquive couvre le double de distance. Tu ne peux pas tomber dans le vide.",
       "cuando": "Choisis-le si tu esquives souvent ou te bats sur un terrain où l'on peut tomber dans le vide."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Rivalité",
-      "que": "Tu infliges 25% de dégâts en plus aux rivaux d’une autre espèce qui partagent un type avec toi.",
+      "que": "Tu infliges 25% de dégâts en plus aux rivaux d’une autre espèce qui partagent un type avec toi ou qui sont du sexe opposé.",
       "cuando": "Choisis-le contre des rivaux de ton type."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Fuite",
-      "que": "Tu changes de {@names.pokemon} instantanément, sans subir de coups pendant le changement, même en attaquant.",
+      "que": "Tu changes de {@names.pokemon} instantanément, sans subir de coups pendant le changement, même en attaquant ou piégé.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5703,7 +5703,7 @@
     },
     "133": {
       "nombre": "Câlin G-Max",
-      "que": "Les ennemis tombent amoureux et ne peuvent pas attaquer pendant 6 s. S'applique quand tu touches avec une {@names.movimiento} de type {@types.normal} en forme Gigamax.",
+      "que": "Les ennemis peuvent tomber amoureux et ne plus attaquer pendant 6 s. C'est plus probable s'ils sont du sexe opposé. S'applique quand tu touches avec une {@names.movimiento} de type {@types.normal} en forme Gigamax.",
       "cuando": "Utilise-la quand tu as besoin de souffler."
     },
     "143": {
@@ -5762,7 +5762,7 @@
       "cuando": "Utilise-la au corps à corps. Si tu as augmenté tes chances de critique avant, le critique est presque sûr."
     },
     "low-kick": {
-      "que": "Tu balaies au ras du sol en un large éventail. 30% de chances d’étourdir. Ne touche pas qui vole ou saute.",
+      "que": "Tu balaies au ras du sol en un large éventail. La puissance dépend du poids de l’adversaire, de 20 à 120. 30% de chances d’étourdir. Ne touche pas qui vole ou saute.",
       "cuando": "Utilise-la contre l’adversaire qui t’approche par le côté : c’est plus facile de toucher."
     },
     "astonish": {
@@ -7487,6 +7487,8 @@
     "manifestStats": "manifest.json : '{0}' sans stats ou types valides",
     "manifestArquetipo": "manifest.json : '{0}' sans archétype valide. {@console.correrExportar}",
     "manifestAltura": "manifest.json : '{0}' avec alturaM invalide",
+    "manifestPeso": "manifest.json : '{0}' avec un pesoKg invalide",
+    "manifestGenero": "manifest.json : '{0}' avec gender invalide",
     "manifestMovArena": "manifest.json : '{0}' avec movimientosArena invalide",
     "manifestMovBasicos": "manifest.json : '{0}' avec movimientosBasicos invalide",
     "manifestMissingNo": "manifest.json : {@pokemon.missingno} ne peut pas lister sinAprendiz ({0}). Ils restent en réserve jusqu'à ce que quelqu'un puisse les apprendre.",

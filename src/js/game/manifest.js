@@ -64,6 +64,10 @@ function g(e, t) {
     if (r.add(o.dex), !p(o.stats) || !u.every(e => d(o.stats[e])) || !f(o.tipos)) throw Error(window.PR_CONSOLA.texto(`manifestStats`, [a]));
     if (!n(o.arquetipo)) throw Error(window.PR_CONSOLA.texto(`manifestArquetipo`, [a]));
     if (o.alturaM !== void 0 && !d(o.alturaM)) throw Error(window.PR_CONSOLA.texto(`manifestAltura`, [a]));
+    // Official weight (kg)
+    if (!d(o.pesoKg) || o.pesoKg <= 0) throw Error(window.PR_CONSOLA.texto(`manifestPeso`, [a]));
+    // Sex: male / female (only ever that one), none (genderless) or any (either)
+    if (![`male`, `female`, `none`, `any`].includes(o.gender)) throw Error(window.PR_CONSOLA.texto(`manifestGenero`, [a]));
     if (o.movimientosArena !== void 0 && !f(o.movimientosArena)) throw Error(window.PR_CONSOLA.texto(`manifestMovArena`, [a]));
     if (o.movimientosBasicos !== void 0 && !f(o.movimientosBasicos)) throw Error(window.PR_CONSOLA.texto(`manifestMovBasicos`, [a]));
     if (a === `missingno` && o.movimientosArena) {

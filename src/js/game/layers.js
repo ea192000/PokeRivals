@@ -48,7 +48,8 @@ function b(e, t) {
     case `retirada`:
       // KO still needs the withdraw beam (trainer recalls the fainted mon) before the next throw.
       // Only skip when there is nobody out (first send: de === null).
-      return e.de === null ? 0 : y.retirada;
+      // Each Pokémon's own withdraw (by height, battle-scene.js retiradaDe), set when the switch starts
+      return e.de === null ? 0 : e.retirada ?? y.retirada;
     case `hueco`:
       return y.hueco;
     case `salida`:

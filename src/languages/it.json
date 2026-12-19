@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Incantevole",
-      "que": "A volte, chi ti colpisce con contatto si innamora e non può attaccare per un po'.",
+      "que": "Chi ti colpisce con contatto può innamorarsi e non attaccare per un po'. È più probabile se è del sesso opposto.",
       "cuando": "Sceglila contro avversari che ti attaccano spesso."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Metalleggero",
-      "que": "Puoi sempre schivare e saltare. La tua schivata copre il doppio della distanza e il tuo salto dura di più. Non puoi cadere nel vuoto.",
+      "que": "Puoi sempre schivare e saltare. Pesi la metà e la tua schivata copre il doppio della distanza. Non puoi cadere nel vuoto.",
       "cuando": "Sceglila se schivi spesso o lotti in un'arena dove si cade nel vuoto."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Antagonismo",
-      "que": "Infliggi il 25% di danni in più agli avversari di specie diversa che hanno un tipo in comune con te.",
+      "que": "Infliggi il 25% di danni in più agli avversari di specie diversa che hanno un tipo in comune con te o che sono del sesso opposto.",
       "cuando": "Sceglila contro avversari del tuo stesso tipo."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Fugafacile",
-      "que": "Cambi {@names.pokemon} all'istante, senza subire colpi nel cambio e anche mentre attacchi.",
+      "que": "Cambi {@names.pokemon} all'istante, senza subire colpi nel cambio, anche mentre attacchi o sei intrappolato.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5703,7 +5703,7 @@
     },
     "133": {
       "nombre": "Gigabbraccio",
-      "que": "Gli avversari si innamorano e non possono attaccare per 6 s. Si attiva quando colpisci con una {@names.movimiento} di tipo {@types.normal} in forma Gigamax.",
+      "que": "Gli avversari possono innamorarsi e non attaccare per 6 s. È più probabile se sono del sesso opposto. Si attiva quando colpisci con una {@names.movimiento} di tipo {@types.normal} in forma Gigamax.",
       "cuando": "Usala quando ti serve una pausa."
     },
     "143": {
@@ -5762,7 +5762,7 @@
       "cuando": "Usala corpo a corpo. Se prima hai aumentato la probabilità di brutto colpo, è quasi sicuro."
     },
     "low-kick": {
-      "que": "Spazzi a filo del suolo in un ampio ventaglio. Ha il 30% di probabilità di stordire. Non colpisce chi vola o salta.",
+      "que": "Spazzi a filo del suolo in un ampio ventaglio. La potenza dipende dal peso dell'avversario, da 20 a 120. Ha il 30% di probabilità di stordire. Non colpisce chi vola o salta.",
       "cuando": "Usala contro l'avversario che si avvicina di lato: è più facile andare a segno."
     },
     "astonish": {
@@ -7487,6 +7487,8 @@
     "manifestStats": "manifest.json: '{0}' senza statistiche o tipi validi",
     "manifestArquetipo": "manifest.json: '{0}' senza archetipo valido. {@console.correrExportar}",
     "manifestAltura": "manifest.json: '{0}' con alturaM non valida",
+    "manifestPeso": "manifest.json: '{0}' con pesoKg non valido",
+    "manifestGenero": "manifest.json: '{0}' con gender non valido",
     "manifestMovArena": "manifest.json: '{0}' con movimientosArena non valido",
     "manifestMovBasicos": "manifest.json: '{0}' con movimientosBasicos non valido",
     "manifestMissingNo": "manifest.json: {@pokemon.missingno} non può elencare sinAprendiz ({0}). Restano in riserva finché qualcuno non può impararle.",

@@ -3622,7 +3622,9 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 1.6,
       ppArena: 20,
-      amedrentar: .3
+      amedrentar: .3,
+      // Power from the foe's weight (basics.js poderPorPeso)
+      poderPorPeso: !0
     },
     roles: [`contacto`]
   },

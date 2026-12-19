@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Charme Fofo",
-      "que": "Às vezes, quem atinge você com contato se apaixona e não pode atacar por um tempo.",
+      "que": "Quem atinge você com contato pode se apaixonar e não atacar por um tempo. É mais provável se for do sexo oposto.",
       "cuando": "Escolha contra rivais que atacam você com frequência."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Light Metal",
-      "que": "Você sempre pode esquivar e pular. Sua esquiva cobre o dobro da distância e seu pulo dura mais. Você não pode cair no vazio.",
+      "que": "Você sempre pode esquivar e pular. Você pesa a metade e sua esquiva cobre o dobro da distância. Você não pode cair no vazio.",
       "cuando": "Escolha se você esquiva com frequência ou luta em uma arena onde dá para cair no vazio."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Rivalry",
-      "que": "Você causa 25% mais dano a rivais de outra espécie que compartilham um tipo com você.",
+      "que": "Você causa 25% mais dano a rivais de outra espécie que compartilham um tipo com você ou que são do sexo oposto.",
       "cuando": "Escolha-a contra rivais do mesmo tipo que você."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Dar no Pé",
-      "que": "Você troca de {@names.pokemon} na hora, sem levar golpes na troca e mesmo se estiver atacando.",
+      "que": "Você troca de {@names.pokemon} na hora, sem levar golpes na troca, mesmo se estiver atacando ou preso.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5703,7 +5703,7 @@
     },
     "133": {
       "nombre": "Ternura G-Max",
-      "que": "Os rivais se apaixonam e não podem atacar por 6 s. Ativa ao acertar um {@names.movimiento} do tipo {@types.normal} na forma Gigamax.",
+      "que": "Os rivais podem se apaixonar e não atacar por 6 s. É mais provável se forem do sexo oposto. Ativa ao acertar um {@names.movimiento} do tipo {@types.normal} na forma Gigamax.",
       "cuando": "Use-o quando precisar de um respiro."
     },
     "143": {
@@ -5762,7 +5762,7 @@
       "cuando": "Use de perto. Se você aumentou a chance de crítico antes, o crítico é quase certo."
     },
     "low-kick": {
-      "que": "Você varre rente ao chão num leque largo. Tem 30% de chance de atordoar. Não atinge quem está voando ou pulando.",
+      "que": "Você varre rente ao chão num leque largo. O poder depende do peso do rival, de 20 a 120. Tem 30% de chance de atordoar. Não atinge quem está voando ou pulando.",
       "cuando": "Use contra o rival que se aproxima pela lateral: fica mais fácil acertar."
     },
     "astonish": {
@@ -7487,6 +7487,8 @@
     "manifestStats": "manifest.json: '{0}' sem stats ou tipos válidos",
     "manifestArquetipo": "manifest.json: '{0}' sem arquétipo válido. {@console.correrExportar}",
     "manifestAltura": "manifest.json: '{0}' com alturaM inválida",
+    "manifestPeso": "manifest.json: '{0}' com pesoKg inválido",
+    "manifestGenero": "manifest.json: '{0}' com gender inválido",
     "manifestMovArena": "manifest.json: '{0}' com movimientosArena inválido",
     "manifestMovBasicos": "manifest.json: '{0}' com movimientosBasicos inválido",
     "manifestMissingNo": "manifest.json: {@pokemon.missingno} não pode listar sinAprendiz ({0}). São reservas até existir quem os aprenda.",

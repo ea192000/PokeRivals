@@ -198,8 +198,8 @@ Added in this version:
 - A **How to Play** guide with cards for the main mechanics (route, gyms,
   safari, shop and laboratory).
 
-Controls can be used with the keyboard and mouse or with a controller; the mouse
-aim and cancel buttons can be remapped from Settings and the pause menu. The
+Controls can be used with the keyboard and mouse or with a controller; keys and
+mouse buttons can be remapped. The
 game is available in English, Spanish, German, French, Italian and Portuguese.
 
 ## Status

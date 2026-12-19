@@ -825,6 +825,16 @@ function ji(e, t, n) {
   }, n, Ai)
 }
 
+// HP bar just above the drawn sprite: top of the idle frame over the feet (unscaled px)
+function altoDelSprite(data, anim) {
+  let s = anim?.sombra?.[0]?.[0],
+    pies = s && s.length === 2 ? s[1] ?? 0 : data.pies;
+  return anim?.frameAlto ? anim.frameAlto / 2 + pies : data.altoPx ?? data.pies
+}
+function barraSobreElSprite(actor, data, anim) {
+  actor.altoBarra = altoDelSprite(data, anim), actor.tamBarra = actor.sizeFactor || 1;
+  return -Math.round(actor.altoBarra * actor.tamBarra) - 8
+}
 function Mi(e, t, n) {
   return ji(e, t, n).map(e => e.id)
 }
@@ -848,6 +858,9 @@ var Ni = 0,
     shadow = new $r;
     bars = new $r;
     barTop;
+    // Bar height over the sprite and the size it was measured at: it follows the size while it grows (Dynamax)
+    altoBarra;
+    tamBarra;
     tintLeft = 0;
     lastCamX = 0;
     feetOffset = {
@@ -866,7 +879,7 @@ var Ni = 0,
     constructor(e, t, n, r, i) {
       super(e, t, r, i), this.sheets = n;
       let a = t.animaciones[this.idleName];
-      this.barTop = -(t.altoPx ?? t.pies + (a?.frameAlto ?? 0) / 2) - 8;
+      this.barTop = barraSobreElSprite(this, t, a);
       let [o, s] = t.sombraPx && t.sombraPx.length === 2 && (t.sombraPx[0] ?? 0) > 0 ? t.sombraPx : [10 + t.sombra * 6, 4 + t.sombra * 2];
       this.shadow.ellipse(0, 0, (o ?? 10) / 2, (s ?? 4) / 2).fill({
         color: Ni,
@@ -946,7 +959,7 @@ var Ni = 0,
       Or(`mostrar`, () => void(this.container.visible = e))
     }
     placeSprite() {
-      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1)
+      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1) - (this.altoBarra ?? 0) * (1 - (this.tamBarra ?? 1) / (this.sizeFactor || 1))
     }
     sumergir(e) {
       let n = Math.min(1, Math.max(0, e));
@@ -1016,7 +1029,7 @@ var Ni = 0,
         tipos: t.tipos
       }, this.sheets = e.sheets, this.names = e.names, this.idleName = e.idleName, this.sizeFactor = e.sizeFactor, this.alcanceFactor = e.alcanceFactor, this.radioDeGolpe = e.radioDeGolpe, this.recortes.clear();
       let r = n.animaciones[this.idleName];
-      this.barTop = -(n.altoPx ?? n.pies + (r?.frameAlto ?? 0) / 2) - 8;
+      this.barTop = barraSobreElSprite(this, n, r);
       let [i, a] = n.sombraPx && n.sombraPx.length === 2 && (n.sombraPx[0] ?? 0) > 0 ? n.sombraPx : [10 + n.sombra * 6, 4 + n.sombra * 2];
       this.shadow.clear().ellipse(0, 0, (i ?? 10) / 2, (a ?? 4) / 2).fill({
         color: Ni,
@@ -8334,7 +8347,7 @@ var xh = {
   },
   Sh = new Set([`night-shade`]),
   // Variable power (it depends on the fight): the move sheets show "—" like Flail's
-  prPoderVariable = new Set([`gyro-ball`, `electro-ball`]),
+  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`]),
   Ch = {
     still: .6,
     dryTime: 2.4
@@ -16430,7 +16443,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.6.0`,
+var FC = `V1.6.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r

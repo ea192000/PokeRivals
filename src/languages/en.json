@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Cute Charm",
-      "que": "Sometimes whoever hits you with contact falls in love and cannot attack for a while.",
+      "que": "Whoever hits you with contact may fall in love and be unable to attack for a while. It is more likely if they are of the opposite sex.",
       "cuando": "Pick it against rivals that attack you often."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Light Metal",
-      "que": "You can always dodge and jump. Your dodge covers twice the distance and your jump lasts longer. You cannot fall into the void.",
+      "que": "You can always dodge and jump. You weigh half as much and your dodge covers twice the distance. You cannot fall into the void.",
       "cuando": "Pick it if you dodge often or fight in an arena where you can fall into the void."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Rivalry",
-      "que": "You deal 25% more damage to rivals of a different species that share a type with you.",
+      "que": "You deal 25% more damage to rivals of a different species that share a type with you or are of the opposite sex.",
       "cuando": "Pick it against rivals of your own type."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Run Away",
-      "que": "You switch {@names.pokemon} instantly, without taking hits during the switch and even while attacking.",
+      "que": "You switch {@names.pokemon} instantly, without taking hits during the switch, even while attacking or trapped.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5504,7 +5504,7 @@
     },
     "133": {
       "nombre": "G-Max Cuddle",
-      "que": "The foes fall in love and cannot attack for 6 s. It applies when you land a {@types.normal}-type {@names.movimiento} with your Gigantamax form.",
+      "que": "The foes may fall in love and be unable to attack for 6 s. It is more likely if they are of the opposite sex. It applies when you land a {@types.normal}-type {@names.movimiento} with your Gigantamax form.",
       "cuando": "Use it when you need a breather."
     },
     "143": {
@@ -5563,7 +5563,7 @@
       "cuando": "Use it up close. If you raised your crit chance before, the crit is almost certain."
     },
     "low-kick": {
-      "que": "You sweep along the ground in a wide fan. It has a 30% chance to stun. It doesn't hit anyone who is flying or jumping.",
+      "que": "You sweep along the ground in a wide fan. The power depends on the rival's weight, from 20 to 120. It has a 30% chance to stun. It doesn't hit anyone who is flying or jumping.",
       "cuando": "Use it against the rival approaching you from the side: it makes it easier to land."
     },
     "astonish": {
@@ -7288,6 +7288,8 @@
     "manifestStats": "manifest.json: '{0}' without valid stats or types",
     "manifestArquetipo": "manifest.json: '{0}' without a valid archetype. {@console.correrExportar}",
     "manifestAltura": "manifest.json: '{0}' with invalid alturaM",
+    "manifestPeso": "manifest.json: '{0}' has an invalid pesoKg",
+    "manifestGenero": "manifest.json: '{0}' with invalid gender",
     "manifestMovArena": "manifest.json: '{0}' with invalid movimientosArena",
     "manifestMovBasicos": "manifest.json: '{0}' with invalid movimientosBasicos",
     "manifestMissingNo": "manifest.json: {@pokemon.missingno} cannot list sinAprendiz ({0}). They are kept until something can learn them.",

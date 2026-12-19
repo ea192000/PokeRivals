@@ -951,6 +951,8 @@
   function bloqueaCambio(sim, actor) {
     if (sim && !sim.arena && sim.reglas && sim.reglas.arena) sim = sim.reglas;
     if (!sim || !actor || !actor.isAlive || actor.hp <= 0) return false;
+    // Run Away: no trap keeps it from switching, not even Bind's root
+    if (pas(actor) === "run-away") return false;
     // Bind's root (raizLeft) also keeps it from switching while it lasts
     if (actor.raizLeft > 0) return true;
     var rivales = rivalesDe(sim, actor);
@@ -1101,6 +1103,40 @@
     return tiposDefensa(defensor).reduce(function (e, t) { return e * (fila[t] == null ? 1 : fila[t]); }, 1);
   }
   // Same Pokémon: same species and form (sprite key), as Rivalry needs it
+  // Sex (manifest "gender"): male, female, any (either) or none
+  function sexo(a) {
+    var g = a && a.data && a.data.gender;
+    return g === "male" || g === "female" || g === "any" ? g : "none";
+  }
+  function sexoOpuesto(a, b) {
+    var x = sexo(a), y = sexo(b);
+    return (x === "male" && y === "female") || (x === "female" && y === "male");
+  }
+  // Cute Charm and G-Max Cuddle: chance to infatuate by the sex of the holder and the other one.
+  // Opposite sex 100%; any on either side 50%; none on either side or the same sex 0%
+  function chanceEnamorar(portador, otro) {
+    var x = sexo(portador), y = sexo(otro);
+    if (x === "none" || y === "none") return 0;
+    if (x === "any" || y === "any") return 0.5;
+    return x !== y ? 1 : 0;
+  }
+  // Weight in battle (kg): the official one; Light Metal halves it (Mold Breaker of `contra` ignores that);
+  // Dynamax / Gigamax multiply it by their size (the Gigamax entry has the normal form's weight)
+  function pesoKg(a, contra) {
+    var p = (a && a.data && a.data.pesoKg) || 0;
+    var liviano = contra ? efecto(ultimoCtx, a, contra, "light-metal") : pas(a) === "light-metal";
+    if (liviano) p *= 0.5;
+    var D = window.__PR_DINAMAX;
+    if (D && D.activo(a)) p *= D.tam;
+    return p;
+  }
+  // Height in battle (m): the official one; Dynamax multiplies it by its size, a Gigamax form already has its own
+  function alturaM(a) {
+    var h = (a && a.data && a.data.alturaM) || 0;
+    var D = window.__PR_DINAMAX;
+    if (D && D.activo(a) && !a.__antesDeGigamax) h *= D.tam;
+    return h;
+  }
   function mismoPokemon(a, b) {
     return !!(a && b && a.key && a.key === b.key);
   }
@@ -1321,6 +1357,10 @@
     efectiva: function (actor) { return pas(actor); },
     // Oblivious: does not forget attacks (disable, infatuation, taunt)
     despiste: function (actor) { return esDespiste(actor, true); },
+    // G-Max Cuddle uses the same chance as Cute Charm
+    chanceEnamorar: function (portador, otro) { return chanceEnamorar(portador, otro); },
+    pesoKg: function (actor, contra) { return pesoKg(actor, contra); },
+    alturaM: function (actor) { return alturaM(actor); },
     alMega: function (actor, dexMega) {
       if (!actor) return;
       var id = D.megas[String(dexMega)];
@@ -1769,9 +1809,9 @@
         // Analytic: the attack that follows a received hit hits 30% harder
         if (atacante.__calculoAhora) f *= 1.3;
         if (a === "tinted-lens" && efectividad(ctx, tipo, defensor) < 1) f *= 2;
-        // Rivalry: not against the same Pokémon (a male Nidoran vs another male Nidoran gets nothing).
-        // Types come from actor.tipos, so the Astral Tera Orb's extra type counts too.
-        if (a === "rivalry" && defensor && compartenTipo(atacante, defensor) && !mismoPokemon(atacante, defensor)) f *= 1.25;
+        // Rivalry: a different Pokémon that shares a type (a male Nidoran vs another male Nidoran gets nothing), or
+        // one of the opposite sex. Types come from actor.tipos, so the Astral Tera Orb's extra type counts too.
+        if (a === "rivalry" && defensor && ((compartenTipo(atacante, defensor) && !mismoPokemon(atacante, defensor)) || sexoOpuesto(atacante, defensor))) f *= 1.25;
         if (a === "iron-fist" && PUNOS[golpe.moveId]) f *= 1.2;
         if (a === "mega-launcher" && PULSOS[golpe.moveId]) f *= 1.5;
         if (a === "sharpness" && CORTES[golpe.moveId]) f *= 1.5;
@@ -2017,7 +2057,7 @@
       if (real !== "tangling-hair" && real !== "static" && real !== "flame-body" && real !== "poison-point" && real !== "effect-spore" && real !== "cursed-body" && real !== "cute-charm") return;
       if (!efecto(ctx, defensor, atacante, real)) return;
       if (real === "tangling-hair") { etapa(ctx, atacante, "velocidad", -1, dur("baja")); return; }
-      if (rndSim(ctx) >= CONTACTO_CHANCE) return;
+      if (rndSim(ctx) >= (real === "cute-charm" ? chanceEnamorar(defensor, atacante) : CONTACTO_CHANCE)) return;
       if (real === "static") ponerEstado(ctx, atacante, "paralisis");
       else if (real === "flame-body") ponerEstado(ctx, atacante, "quemadura");
       else if (real === "poison-point") ponerEstado(ctx, atacante, "veneno");

@@ -1312,7 +1312,7 @@
     "low-kick": {
       "tipo": "fighting",
       "clase": "fisico",
-      "poder": 50,
+      "poder": 120,
       "precision": 100,
       "pp": 20
     },
@@ -3155,6 +3155,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.7,
+      "pesoKg": 6.9,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "outrage",
@@ -3245,6 +3247,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.0,
+      "pesoKg": 13,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "outrage",
@@ -3336,6 +3340,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 2.0,
+      "pesoKg": 100,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "outrage",
@@ -3435,6 +3441,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.6,
+      "pesoKg": 8.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "dig",
@@ -3552,6 +3560,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.1,
+      "pesoKg": 19,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "dig",
@@ -3670,6 +3680,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.7,
+      "pesoKg": 90.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "fly",
@@ -3809,6 +3821,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.5,
+      "pesoKg": 9,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -3921,6 +3935,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.0,
+      "pesoKg": 22.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -4033,6 +4049,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.6,
+      "pesoKg": 85.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -4160,6 +4178,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 2.9,
+      "gender": "any",
       "movimientosArena": [
         "electroweb",
         "string-shot",
@@ -4187,6 +4207,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.7,
+      "pesoKg": 9.9,
+      "gender": "any",
       "movimientosArena": [
         "electroweb",
         "string-shot",
@@ -4218,6 +4240,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.1,
+      "pesoKg": 32,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "psychic",
@@ -4313,6 +4337,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 3.2,
+      "gender": "any",
       "movimientosArena": [
         "poison-sting",
         "electroweb",
@@ -4341,6 +4367,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.6,
+      "pesoKg": 10,
+      "gender": "any",
       "movimientosArena": [
         "poison-sting",
         "electroweb",
@@ -4372,6 +4400,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 29.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "mega-drain",
@@ -4470,6 +4500,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 1.8,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "u-turn",
@@ -4544,6 +4576,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.1,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "u-turn",
@@ -4618,6 +4652,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.5,
+      "pesoKg": 39.5,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "u-turn",
@@ -4693,6 +4729,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 3.5,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "shadow-ball",
@@ -4792,6 +4830,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.7,
+      "pesoKg": 18.5,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "shadow-ball",
@@ -4898,6 +4938,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 2,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "drill-peck",
@@ -4979,6 +5021,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.2,
+      "pesoKg": 38,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "drill-peck",
@@ -5061,6 +5105,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.0,
+      "pesoKg": 6.9,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "dig",
@@ -5155,6 +5201,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 3.5,
+      "pesoKg": 65,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "dig",
@@ -5255,6 +5303,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.4,
+      "pesoKg": 6,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -5366,6 +5416,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 0.8,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -5482,6 +5534,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.6,
+      "pesoKg": 12,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -5585,6 +5639,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 29.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -5691,6 +5747,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.4,
+      "pesoKg": 7,
+      "gender": "female",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -5784,6 +5842,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.8,
+      "pesoKg": 20,
+      "gender": "female",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -5883,6 +5943,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.3,
+      "pesoKg": 60,
+      "gender": "female",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -6026,6 +6088,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.5,
+      "pesoKg": 9,
+      "gender": "male",
       "movimientosArena": [
         "horn-drill",
         "dig",
@@ -6118,6 +6182,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.9,
+      "pesoKg": 19.5,
+      "gender": "male",
       "movimientosArena": [
         "horn-drill",
         "dig",
@@ -6215,6 +6281,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 62,
+      "gender": "male",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -6357,6 +6425,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.6,
+      "pesoKg": 7.5,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -6500,6 +6570,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.3,
+      "pesoKg": 40,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -6648,6 +6720,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.6,
+      "pesoKg": 9.9,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "healing-wish",
@@ -6740,6 +6814,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.1,
+      "pesoKg": 19.9,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "healing-wish",
@@ -6843,6 +6919,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.5,
+      "pesoKg": 5.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -6984,6 +7062,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.0,
+      "pesoKg": 12,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -7129,6 +7209,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 7.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "fly",
@@ -7223,6 +7305,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.6,
+      "pesoKg": 55,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "fly",
@@ -7323,6 +7407,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.5,
+      "pesoKg": 5.4,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -7396,6 +7482,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.8,
+      "pesoKg": 8.6,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -7469,6 +7557,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.2,
+      "pesoKg": 18.6,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -7545,6 +7635,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 5.4,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "mega-drain",
@@ -7639,6 +7731,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 29.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "mega-drain",
@@ -7735,6 +7829,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "psychic",
         "mega-drain",
@@ -7820,6 +7916,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.5,
+      "pesoKg": 12.5,
+      "gender": "any",
       "movimientosArena": [
         "psychic",
         "mega-drain",
@@ -7921,6 +8019,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.2,
+      "pesoKg": 0.8,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "memento",
@@ -8012,6 +8112,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 0.7,
+      "pesoKg": 33.3,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "memento",
@@ -8108,6 +8210,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.4,
+      "pesoKg": 4.2,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -8220,6 +8324,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.0,
+      "pesoKg": 32,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -8335,6 +8441,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.8,
+      "pesoKg": 19.6,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -8456,6 +8564,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.7,
+      "pesoKg": 76.6,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -8586,6 +8696,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.5,
+      "pesoKg": 28,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "outrage",
@@ -8702,6 +8814,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 32,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "outrage",
@@ -8821,6 +8935,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.7,
+      "pesoKg": 19,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "dig",
@@ -8914,6 +9030,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.9,
+      "pesoKg": 155,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "dig",
@@ -9018,6 +9136,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.6,
+      "pesoKg": 12.4,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "muddy-water",
@@ -9105,6 +9225,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 20,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "muddy-water",
@@ -9203,6 +9325,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.3,
+      "pesoKg": 54,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "muddy-water",
@@ -9320,6 +9444,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.9,
+      "pesoKg": 19.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "iron-tail",
@@ -9404,6 +9530,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.3,
+      "pesoKg": 56.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -9500,6 +9628,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.5,
+      "pesoKg": 48,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -9600,6 +9730,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 19.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -9695,6 +9827,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.5,
+      "pesoKg": 70.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -9790,6 +9924,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.6,
+      "pesoKg": 130,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -9894,6 +10030,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.7,
+      "pesoKg": 4,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -9972,6 +10110,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.0,
+      "pesoKg": 6.4,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -10056,6 +10196,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.7,
+      "pesoKg": 15.5,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -10144,6 +10286,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 0.9,
+      "pesoKg": 45.5,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "waterfall",
@@ -10243,6 +10387,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.6,
+      "pesoKg": 55,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "waterfall",
@@ -10346,6 +10492,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.4,
+      "pesoKg": 20,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -10439,6 +10587,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 105,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -10534,6 +10684,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.4,
+      "pesoKg": 300,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -10633,6 +10785,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "flamethrower",
@@ -10719,6 +10873,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.7,
+      "pesoKg": 95,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "flamethrower",
@@ -10816,6 +10972,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 36,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -10928,6 +11086,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.6,
+      "pesoKg": 78.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -11061,6 +11221,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.3,
+      "pesoKg": 6,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "steel-beam",
@@ -11145,6 +11307,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.0,
+      "pesoKg": 60,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "steel-beam",
@@ -11232,6 +11396,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 15,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "fly",
@@ -11322,6 +11488,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 39.2,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "drill-peck",
@@ -11407,6 +11575,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.8,
+      "pesoKg": 85.2,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "drill-peck",
@@ -11497,6 +11667,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.1,
+      "pesoKg": 90,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -11580,6 +11752,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.7,
+      "pesoKg": 120,
+      "gender": "any",
       "movimientosArena": [
         "sheer-cold",
         "aqua-tail",
@@ -11669,6 +11843,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.9,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "shadow-ball",
@@ -11768,6 +11944,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.2,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "shadow-ball",
@@ -11880,6 +12058,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 4,
+      "gender": "any",
       "movimientosArena": [
         "waterfall",
         "ice-beam",
@@ -11966,6 +12146,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.5,
+      "pesoKg": 132.5,
+      "gender": "any",
       "movimientosArena": [
         "waterfall",
         "ice-beam",
@@ -12063,6 +12245,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.3,
+      "pesoKg": 0.1,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "shadow-ball",
@@ -12156,6 +12340,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.6,
+      "pesoKg": 0.1,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "shadow-ball",
@@ -12254,6 +12440,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.5,
+      "pesoKg": 40.5,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "shadow-ball",
@@ -12368,6 +12556,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 8.8,
+      "pesoKg": 210,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -12462,6 +12652,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.0,
+      "pesoKg": 32.4,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "shadow-ball",
@@ -12561,6 +12753,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.6,
+      "pesoKg": 75.6,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "shadow-ball",
@@ -12667,6 +12861,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.4,
+      "pesoKg": 6.5,
+      "gender": "any",
       "movimientosArena": [
         "guillotine",
         "dig",
@@ -12761,6 +12957,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.3,
+      "pesoKg": 60,
+      "gender": "any",
       "movimientosArena": [
         "guillotine",
         "dig",
@@ -12859,6 +13057,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 0.5,
+      "pesoKg": 10.4,
+      "gender": "none",
       "movimientosArena": [
         "thunderbolt",
         "thunder",
@@ -12936,6 +13136,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.2,
+      "pesoKg": 66.6,
+      "gender": "none",
       "movimientosArena": [
         "thunderbolt",
         "thunder",
@@ -13018,6 +13220,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.4,
+      "pesoKg": 2.5,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "psychic",
@@ -13107,6 +13311,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 2.0,
+      "pesoKg": 120,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "earthquake",
@@ -13212,6 +13418,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.4,
+      "pesoKg": 6.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -13319,6 +13527,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 45,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "dig",
@@ -13432,6 +13642,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.5,
+      "pesoKg": 49.8,
+      "gender": "male",
       "movimientosArena": [
         "mind-reader",
         "earthquake",
@@ -13528,6 +13740,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 50.2,
+      "gender": "male",
       "movimientosArena": [
         "mind-reader",
         "earthquake",
@@ -13623,6 +13837,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.2,
+      "pesoKg": 65.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -13744,6 +13960,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.6,
+      "pesoKg": 1,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "memento",
@@ -13825,6 +14043,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.2,
+      "pesoKg": 9.5,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "memento",
@@ -13910,6 +14130,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 115,
+      "gender": "any",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -14029,6 +14251,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.9,
+      "pesoKg": 120,
+      "gender": "any",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -14174,6 +14398,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.1,
+      "pesoKg": 34.6,
+      "gender": "female",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -14307,6 +14533,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.0,
+      "pesoKg": 35,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -14390,6 +14618,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.2,
+      "pesoKg": 80,
+      "gender": "female",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -14517,6 +14747,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.4,
+      "pesoKg": 8,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "outrage",
@@ -14603,6 +14835,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.2,
+      "pesoKg": 25,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "outrage",
@@ -14692,6 +14926,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.6,
+      "pesoKg": 15,
+      "gender": "any",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -14780,6 +15016,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.3,
+      "pesoKg": 39,
+      "gender": "any",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -14870,6 +15108,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.8,
+      "pesoKg": 34.5,
+      "gender": "none",
       "movimientosArena": [
         "waterfall",
         "ice-beam",
@@ -14967,6 +15207,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.1,
+      "pesoKg": 80,
+      "gender": "none",
       "movimientosArena": [
         "waterfall",
         "ice-beam",
@@ -15081,6 +15323,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.3,
+      "pesoKg": 54.5,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -15200,6 +15444,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.5,
+      "pesoKg": 56,
+      "gender": "any",
       "movimientosArena": [
         "x-scissor",
         "u-turn",
@@ -15293,6 +15539,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.4,
+      "pesoKg": 40.6,
+      "gender": "female",
       "movimientosArena": [
         "shadow-ball",
         "ice-beam",
@@ -15403,6 +15651,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.1,
+      "pesoKg": 30,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "ice-punch",
@@ -15505,6 +15755,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.3,
+      "pesoKg": 44.5,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "flamethrower",
@@ -15611,6 +15863,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.5,
+      "pesoKg": 55,
+      "gender": "any",
       "movimientosArena": [
         "guillotine",
         "outrage",
@@ -15704,6 +15958,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.4,
+      "pesoKg": 88.4,
+      "gender": "male",
       "movimientosArena": [
         "shadow-ball",
         "outrage",
@@ -15806,6 +16062,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.9,
+      "pesoKg": 10,
+      "gender": "any",
       "movimientosArena": [
         "bounce",
         "splash",
@@ -15835,6 +16093,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 6.5,
+      "pesoKg": 235,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -15948,6 +16208,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 2.5,
+      "pesoKg": 220,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "sheer-cold",
@@ -16059,6 +16321,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.3,
+      "pesoKg": 4,
+      "gender": "none",
       "movimientosArena": [
         "transform",
         "tackle"
@@ -16080,6 +16344,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 6.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -16155,6 +16421,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.0,
+      "pesoKg": 29,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -16263,6 +16531,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 0.8,
+      "pesoKg": 24.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -16365,6 +16635,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.9,
+      "pesoKg": 25,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -16473,6 +16745,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.8,
+      "pesoKg": 36.5,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "shadow-ball",
@@ -16567,6 +16841,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.4,
+      "pesoKg": 7.5,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "waterfall",
@@ -16668,6 +16944,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.0,
+      "pesoKg": 35,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "waterfall",
@@ -16777,6 +17055,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.5,
+      "pesoKg": 11.5,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "waterfall",
@@ -16882,6 +17162,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.3,
+      "pesoKg": 40.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "dig",
@@ -17005,6 +17287,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.8,
+      "pesoKg": 59,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "fly",
@@ -17114,6 +17398,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 2.1,
+      "pesoKg": 460,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "shadow-ball",
@@ -17243,6 +17529,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.7,
+      "pesoKg": 55.4,
+      "gender": "none",
       "movimientosArena": [
         "sheer-cold",
         "mind-reader",
@@ -17336,6 +17624,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.6,
+      "pesoKg": 52.6,
+      "gender": "none",
       "movimientosArena": [
         "fly",
         "drill-peck",
@@ -17429,6 +17719,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.0,
+      "pesoKg": 60,
+      "gender": "none",
       "movimientosArena": [
         "fly",
         "flamethrower",
@@ -17521,6 +17813,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.8,
+      "pesoKg": 3.3,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "draco-meteor",
@@ -17621,6 +17915,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 4.0,
+      "pesoKg": 16.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "draco-meteor",
@@ -17723,6 +18019,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 2.2,
+      "pesoKg": 210,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "draco-meteor",
@@ -17865,6 +18163,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.0,
+      "pesoKg": 122,
+      "gender": "none",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -18020,6 +18320,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 0.4,
+      "pesoKg": 4,
+      "gender": "none",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -18327,6 +18629,8 @@
       },
       "arquetipo": "speedster",
       "alturaM": 1.8,
+      "pesoKg": 75,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "fly",
@@ -18432,6 +18736,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.3,
+      "pesoKg": 2,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "thunder-punch",
@@ -18525,6 +18831,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.3,
+      "pesoKg": 3,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -18635,6 +18943,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.3,
+      "pesoKg": 1,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -18740,6 +19050,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.4,
+      "pesoKg": 5.8,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -18817,6 +19129,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 1.1,
+      "pesoKg": 33.9,
+      "gender": "any",
       "movimientosArena": [
         "mind-reader",
         "muddy-water",
@@ -18924,6 +19238,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.9,
+      "pesoKg": 26.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -19030,6 +19346,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.0,
+      "pesoKg": 27,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -19137,6 +19455,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 2.0,
+      "pesoKg": 79.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -19273,6 +19593,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 9.2,
+      "pesoKg": 400,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "steel-beam",
@@ -19382,6 +19704,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.8,
+      "pesoKg": 118,
+      "gender": "any",
       "movimientosArena": [
         "steel-beam",
         "flash-cannon",
@@ -19486,6 +19810,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 1.8,
+      "pesoKg": 152,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "draco-meteor",
@@ -19581,6 +19907,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.6,
+      "pesoKg": 32.5,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "shadow-ball",
@@ -19676,6 +20004,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.7,
+      "pesoKg": 21,
+      "gender": "male",
       "movimientosArena": [
         "mind-reader",
         "earthquake",
@@ -19745,6 +20075,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 48,
+      "gender": "male",
       "movimientosArena": [
         "mind-reader",
         "dig",
@@ -19834,6 +20166,8 @@
       },
       "arquetipo": "controlador",
       "alturaM": 0.4,
+      "pesoKg": 6,
+      "gender": "female",
       "movimientosArena": [
         "shadow-ball",
         "ice-beam",
@@ -19915,6 +20249,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.6,
+      "pesoKg": 23.5,
+      "gender": "any",
       "movimientosArena": [
         "ice-punch",
         "fire-punch",
@@ -20006,6 +20342,8 @@
       },
       "arquetipo": "bruiser",
       "alturaM": 0.7,
+      "pesoKg": 21.4,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "flamethrower",
@@ -20099,6 +20437,8 @@
       },
       "arquetipo": "tanque",
       "alturaM": 1.5,
+      "pesoKg": 46.8,
+      "gender": "female",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -20234,6 +20574,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.5,
+      "pesoKg": 5.0,
+      "gender": "none",
       "movimientosArena": [
         "absorb",
         "acid",
@@ -20616,6 +20958,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.2,
+      "pesoKg": 180,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "steel-beam",
@@ -20707,6 +21051,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.7,
+      "pesoKg": 140,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -20834,6 +21180,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.4,
+      "pesoKg": 282.8,
+      "gender": "any",
       "movimientosArena": [
         "horn-drill",
         "aqua-tail",
@@ -20983,6 +21331,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.0,
+      "pesoKg": 128.6,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -21079,6 +21429,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.8,
+      "pesoKg": 138.6,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "ice-punch",
@@ -21187,6 +21539,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.6,
+      "pesoKg": 68,
+      "gender": "any",
       "movimientosArena": [
         "iron-tail",
         "flamethrower",
@@ -21301,6 +21655,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 25.5,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "shadow-ball",
@@ -21401,6 +21757,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.8,
+      "pesoKg": 25.9,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -21499,6 +21857,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.9,
+      "pesoKg": 34,
+      "gender": "none",
       "movimientosArena": [
         "lock-on",
         "shadow-ball",
@@ -21596,6 +21956,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.0,
+      "pesoKg": 23.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -21690,6 +22052,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.8,
+      "pesoKg": 89,
+      "gender": "any",
       "movimientosArena": [
         "x-scissor",
         "u-turn",
@@ -21791,6 +22155,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 56,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "outrage",
@@ -21915,6 +22281,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.6,
+      "pesoKg": 13,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "protect",
@@ -22004,6 +22372,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.6,
+      "pesoKg": 24.4,
+      "gender": "female",
       "movimientosArena": [
         "protect",
         "counter",
@@ -22083,6 +22453,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.6,
+      "pesoKg": 105,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "protect",
@@ -22189,6 +22561,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.3,
+      "pesoKg": 3.8,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "blizzard",
@@ -22261,6 +22635,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.7,
+      "pesoKg": 25.5,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "blizzard",
@@ -22341,6 +22717,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.7,
+      "pesoKg": 21,
+      "gender": "any",
       "movimientosArena": [
         "agility",
         "body-slam",
@@ -22442,6 +22820,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.7,
+      "pesoKg": 40,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "steel-beam",
@@ -22540,6 +22920,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 55,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "steel-beam",
@@ -22642,6 +23024,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.6,
+      "pesoKg": 9.9,
+      "gender": "any",
       "movimientosArena": [
         "sheer-cold",
         "aqua-tail",
@@ -22729,6 +23113,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.1,
+      "pesoKg": 19.9,
+      "gender": "any",
       "movimientosArena": [
         "sheer-cold",
         "aqua-tail",
@@ -22823,6 +23209,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.2,
+      "pesoKg": 1,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "steel-beam",
@@ -22916,6 +23304,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.7,
+      "pesoKg": 66.6,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "steel-beam",
@@ -23014,6 +23404,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.4,
+      "pesoKg": 4.2,
+      "gender": "any",
       "movimientosArena": [
         "aerial-ace",
         "agility",
@@ -23109,6 +23501,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.1,
+      "pesoKg": 33,
+      "gender": "any",
       "movimientosArena": [
         "aerial-ace",
         "agility",
@@ -23210,6 +23604,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.4,
+      "pesoKg": 20.3,
+      "gender": "any",
       "movimientosArena": [
         "body-slam",
         "brick-break",
@@ -23301,6 +23697,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 110,
+      "gender": "any",
       "movimientosArena": [
         "body-slam",
         "brick-break",
@@ -23396,6 +23794,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.7,
+      "pesoKg": 316,
+      "gender": "any",
       "movimientosArena": [
         "body-slam",
         "brick-break",
@@ -23496,6 +23896,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.7,
+      "pesoKg": 42,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "assurance",
@@ -23592,6 +23994,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 52,
+      "gender": "any",
       "movimientosArena": [
         "memento",
         "bite",
@@ -23693,6 +24097,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 10.9,
+      "pesoKg": 415.6,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "draco-meteor",
@@ -23791,6 +24197,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.0,
+      "pesoKg": 34,
+      "gender": "any",
       "movimientosArena": [
         "aerial-ace",
         "blizzard",
@@ -23900,6 +24308,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.4,
+      "pesoKg": 7.5,
+      "gender": "any",
       "movimientosArena": [
         "steel-beam",
         "aerial-ace",
@@ -23994,6 +24404,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 24,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "agility",
@@ -24063,6 +24475,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.7,
+      "pesoKg": 80,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "agility",
@@ -24144,6 +24558,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 36,
+      "gender": "any",
       "movimientosArena": [
         "acid",
         "belly-drum",
@@ -24233,6 +24649,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.6,
+      "pesoKg": 70.5,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "acid",
@@ -24350,6 +24768,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 42,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "assurance",
@@ -24419,6 +24839,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 3.0,
+      "pesoKg": 16,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "memento",
@@ -24500,6 +24922,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.4,
+      "pesoKg": 56.8,
+      "gender": "any",
       "movimientosArena": [
         "blizzard",
         "body-slam",
@@ -24594,6 +25018,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.7,
+      "pesoKg": 50.9,
+      "gender": "none",
       "movimientosArena": [
         "mind-reader",
         "agility",
@@ -24659,6 +25085,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.6,
+      "pesoKg": 58.2,
+      "gender": "none",
       "movimientosArena": [
         "aerial-ace",
         "agility",
@@ -24727,6 +25155,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.0,
+      "pesoKg": 66,
+      "gender": "none",
       "movimientosArena": [
         "memento",
         "aerial-ace",
@@ -24792,6 +25222,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 22.7,
+      "gender": "any",
       "movimientosArena": [
         "aerial-ace",
         "agility",
@@ -24876,6 +25308,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.0,
+      "pesoKg": 168,
+      "gender": "any",
       "movimientosArena": [
         "aerial-ace",
         "agility",
@@ -24970,6 +25404,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.5,
+      "pesoKg": 13,
+      "gender": "none",
       "movimientosArena": [
         "leaf-storm",
         "agility",
@@ -25042,6 +25478,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.2,
+      "pesoKg": 71,
+      "gender": "none",
       "movimientosArena": [
         "leaf-storm",
         "agility",
@@ -25117,6 +25555,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 115,
+      "gender": "male",
       "movimientosArena": [
         "body-slam",
         "bulk-up",
@@ -25184,6 +25624,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 85,
+      "gender": "male",
       "movimientosArena": [
         "body-slam",
         "bulk-up",
@@ -25255,6 +25697,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 110,
+      "gender": "male",
       "movimientosArena": [
         "aqua-jet",
         "body-slam",
@@ -25325,6 +25769,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 28,
+      "gender": "any",
       "movimientosArena": [
         "steel-beam",
         "aerial-ace",
@@ -25423,6 +25869,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.4,
+      "pesoKg": 155.5,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "outrage",
@@ -25523,6 +25971,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.7,
+      "pesoKg": 110.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "fly",
@@ -25663,6 +26113,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.7,
+      "pesoKg": 100.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "fly",
@@ -25802,6 +26254,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.6,
+      "pesoKg": 101.1,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -25930,6 +26384,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.4,
+      "pesoKg": 40.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "mega-drain",
@@ -26028,6 +26484,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.2,
+      "pesoKg": 50.5,
+      "gender": "any",
       "movimientosArena": [
         "fly",
         "u-turn",
@@ -26103,6 +26561,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.2,
+      "pesoKg": 48,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -26204,6 +26664,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.0,
+      "pesoKg": 120,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -26337,6 +26799,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.4,
+      "pesoKg": 40.5,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "shadow-ball",
@@ -26450,6 +26914,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.2,
+      "pesoKg": 100,
+      "gender": "female",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -26578,6 +27044,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.7,
+      "pesoKg": 59,
+      "gender": "any",
       "movimientosArena": [
         "guillotine",
         "outrage",
@@ -26672,6 +27140,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 6.5,
+      "pesoKg": 305,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -26785,6 +27255,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.1,
+      "pesoKg": 79,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "fly",
@@ -26895,6 +27367,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.3,
+      "pesoKg": 127,
+      "gender": "none",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -27050,6 +27524,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.5,
+      "pesoKg": 33,
+      "gender": "none",
       "movimientosArena": [
         "aqua-tail",
         "shadow-ball",
@@ -27205,6 +27681,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 0.8,
+      "pesoKg": 117,
+      "gender": "any",
       "movimientosArena": [
         "final-gambit",
         "assurance",
@@ -27277,6 +27755,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.8,
+      "pesoKg": 79.5,
+      "gender": "any",
       "movimientosArena": [
         "muddy-water",
         "acid",
@@ -27389,6 +27869,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 10.5,
+      "pesoKg": 740,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "steel-beam",
@@ -27498,6 +27980,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 2.0,
+      "pesoKg": 125,
+      "gender": "any",
       "movimientosArena": [
         "steel-beam",
         "flash-cannon",
@@ -27600,7 +28084,9 @@
         "velocidad": 110
       },
       "arquetipo": "melee",
-      "alturaM": 0.8,
+      "alturaM": 1.2,
+      "pesoKg": 38,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -27716,7 +28202,9 @@
         "velocidad": 130
       },
       "arquetipo": "rango",
-      "alturaM": 1.2,
+      "alturaM": 1.0,
+      "pesoKg": 26,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -27833,7 +28321,9 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "alturaM": 1.5,
+      "alturaM": 1.7,
+      "pesoKg": 42.3,
+      "gender": "any",
       "movimientosArena": [
         "healing-wish",
         "shadow-ball",
@@ -27982,7 +28472,9 @@
         "velocidad": 70
       },
       "arquetipo": "rango",
-      "alturaM": 2.0,
+      "alturaM": 4.5,
+      "pesoKg": 125.5,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "mega-drain",
@@ -28070,7 +28562,9 @@
         "velocidad": 120
       },
       "arquetipo": "melee",
-      "alturaM": 1.3,
+      "alturaM": 2.3,
+      "pesoKg": 80,
+      "gender": "none",
       "movimientosArena": [
         "waterfall",
         "ice-beam",
@@ -28184,7 +28678,9 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "alturaM": 2.4,
+      "alturaM": 2.2,
+      "pesoKg": 290,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "draco-meteor",
@@ -28328,6 +28824,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.5,
+      "pesoKg": 58.2,
+      "gender": "any",
       "movimientosArena": [
         "blizzard",
         "body-slam",
@@ -28423,7 +28921,9 @@
         "velocidad": 80
       },
       "arquetipo": "controlador",
-      "alturaM": 2.0,
+      "alturaM": 24.0,
+      "pesoKg": 100,
+      "gender": "any",
       "movimientosArena": [
         "leaf-storm",
         "outrage",
@@ -28523,7 +29023,9 @@
         "velocidad": 100
       },
       "arquetipo": "rango",
-      "alturaM": 1.7,
+      "alturaM": 28.0,
+      "pesoKg": 90.5,
+      "gender": "any",
       "movimientosArena": [
         "outrage",
         "fly",
@@ -28662,7 +29164,9 @@
         "velocidad": 78
       },
       "arquetipo": "bruiser",
-      "alturaM": 1.6,
+      "alturaM": 25.0,
+      "pesoKg": 85.5,
+      "gender": "any",
       "movimientosArena": [
         "aqua-tail",
         "muddy-water",
@@ -28790,7 +29294,9 @@
         "velocidad": 70
       },
       "arquetipo": "controlador",
-      "alturaM": 1.1,
+      "alturaM": 17.0,
+      "pesoKg": 32,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "psychic",
@@ -28884,7 +29390,9 @@
         "velocidad": 90
       },
       "arquetipo": "rango",
-      "alturaM": 0.4,
+      "alturaM": 21.0,
+      "pesoKg": 6,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "iron-tail",
@@ -28995,7 +29503,9 @@
         "velocidad": 90
       },
       "arquetipo": "bruiser",
-      "alturaM": 0.4,
+      "alturaM": 33.0,
+      "pesoKg": 4.2,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -29107,7 +29617,9 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "alturaM": 1.6,
+      "alturaM": 25.0,
+      "pesoKg": 130,
+      "gender": "any",
       "movimientosArena": [
         "dig",
         "earthquake",
@@ -29211,7 +29723,9 @@
         "velocidad": 110
       },
       "arquetipo": "rango",
-      "alturaM": 1.5,
+      "alturaM": 20.0,
+      "pesoKg": 40.5,
+      "gender": "any",
       "movimientosArena": [
         "destiny-bond",
         "shadow-ball",
@@ -29324,7 +29838,9 @@
         "velocidad": 75
       },
       "arquetipo": "melee",
-      "alturaM": 1.3,
+      "alturaM": 19.0,
+      "pesoKg": 60,
+      "gender": "any",
       "movimientosArena": [
         "guillotine",
         "dig",
@@ -29423,7 +29939,9 @@
         "velocidad": 60
       },
       "arquetipo": "tanque",
-      "alturaM": 2.5,
+      "alturaM": 24.0,
+      "pesoKg": 220,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "sheer-cold",
@@ -29534,7 +30052,9 @@
         "velocidad": 55
       },
       "arquetipo": "melee",
-      "alturaM": 0.3,
+      "alturaM": 18.0,
+      "pesoKg": 6.5,
+      "gender": "any",
       "movimientosArena": [
         "shadow-ball",
         "dig",
@@ -29609,7 +30129,9 @@
         "velocidad": 30
       },
       "arquetipo": "tanque",
-      "alturaM": 2.1,
+      "alturaM": 35.0,
+      "pesoKg": 460,
+      "gender": "any",
       "movimientosArena": [
         "fissure",
         "shadow-ball",
@@ -29738,6 +30260,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 1.8,
+      "gender": "any",
       "movimientosArena": [
         "sand-attack",
         "water-gun",
@@ -29802,6 +30326,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 5.4,
+      "gender": "any",
       "movimientosArena": [
         "sand-attack",
         "water-gun",
@@ -29871,6 +30397,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 0.9,
+      "pesoKg": 33,
+      "gender": "any",
       "movimientosArena": [
         "mud-slap",
         "bind",
@@ -29958,6 +30486,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 1.9,
+      "pesoKg": 58,
+      "gender": "any",
       "movimientosArena": [
         "mud-slap",
         "bind",
@@ -30048,6 +30578,8 @@
       },
       "arquetipo": "melee",
       "alturaM": 1.2,
+      "pesoKg": 8,
+      "gender": "none",
       "movimientosArena": [
         "disable",
         "pound",
@@ -30141,6 +30673,8 @@
       },
       "arquetipo": "rango",
       "alturaM": 2.3,
+      "pesoKg": 60,
+      "gender": "none",
       "movimientosArena": [
         "electric-terrain",
         "supersonic",

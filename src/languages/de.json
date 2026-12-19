@@ -766,7 +766,7 @@
     },
     "cute-charm": {
       "nombre": "Charmebolzen",
-      "que": "Manchmal verliebt sich, wer dich mit Kontakt trifft, und kann eine Weile nicht angreifen.",
+      "que": "Wer dich mit Kontakt trifft, kann sich verlieben und eine Weile nicht angreifen. Beim anderen Geschlecht ist es wahrscheinlicher.",
       "cuando": "Wähle sie gegen Gegner, die dich oft angreifen."
     },
     "damp": {
@@ -971,7 +971,7 @@
     },
     "light-metal": {
       "nombre": "Leichtmetall",
-      "que": "Du kannst immer ausweichen und springen. Dein Ausweichen reicht doppelt so weit und dein Sprung dauert länger. Du kannst nicht in den Abgrund fallen.",
+      "que": "Du kannst immer ausweichen und springen. Du wiegst nur halb so viel und dein Ausweichen reicht doppelt so weit. Du kannst nicht in den Abgrund fallen.",
       "cuando": "Wähle sie, wenn du oft ausweichst oder auf einem Kampffeld kämpfst, auf dem man in den Abgrund fallen kann."
     },
     "lightning-rod": {
@@ -1161,7 +1161,7 @@
     },
     "rivalry": {
       "nombre": "Rivalität",
-      "que": "Du richtest 25% mehr Schaden bei Gegnern anderer Art an, die einen Typ mit dir teilen.",
+      "que": "Du richtest 25% mehr Schaden bei Gegnern anderer Art an, die einen Typ mit dir teilen oder vom anderen Geschlecht sind.",
       "cuando": "Wähle sie gegen Gegner deines Typs."
     },
     "rock-head": {
@@ -1171,7 +1171,7 @@
     },
     "run-away": {
       "nombre": "Angsthase",
-      "que": "Du wechselst {@names.pokemon} sofort, ohne beim Wechsel getroffen zu werden, selbst während eines Angriffs.",
+      "que": "Du wechselst {@names.pokemon} sofort, ohne beim Wechsel getroffen zu werden, selbst während eines Angriffs oder wenn du gefangen bist.",
       "cuando": "{@passives.natural-cure.cuando}"
     },
     "sand-force": {
@@ -5504,7 +5504,7 @@
     },
     "133": {
       "nombre": "Giga-Gekuschel",
-      "que": "Die Gegner verlieben sich und können 6 s lang nicht angreifen. Gilt beim Treffer einer {@names.movimiento} vom Typ {@types.normal} in Gigadynamax-Form.",
+      "que": "Die Gegner können sich verlieben und 6 s lang nicht angreifen. Beim anderen Geschlecht ist es wahrscheinlicher. Gilt beim Treffer einer {@names.movimiento} vom Typ {@types.normal} in Gigadynamax-Form.",
       "cuando": "Setze sie ein, wenn du eine Verschnaufpause brauchst."
     },
     "143": {
@@ -5563,7 +5563,7 @@
       "cuando": "Setze sie im Nahkampf ein. Hast du vorher deine Volltrefferchance erhöht, ist der Volltreffer fast sicher."
     },
     "low-kick": {
-      "que": "Du fegst in einem breiten Fächer über den Boden. Kann mit 30% Wahrscheinlichkeit betäuben. Trifft niemanden, der fliegt oder springt.",
+      "que": "Du fegst in einem breiten Fächer über den Boden. Die Stärke hängt vom Gewicht des Gegners ab, von 20 bis 120. Kann mit 30% Wahrscheinlichkeit betäuben. Trifft niemanden, der fliegt oder springt.",
       "cuando": "Setze sie gegen einen Gegner ein, der sich von der Seite nähert: So trifft sie leichter."
     },
     "astonish": {
@@ -7288,6 +7288,8 @@
     "manifestStats": "manifest.json: '{0}' ohne gültige Werte oder Typen",
     "manifestArquetipo": "manifest.json: '{0}' ohne gültigen Archetyp. {@console.correrExportar}",
     "manifestAltura": "manifest.json: '{0}' mit ungültigem alturaM",
+    "manifestPeso": "manifest.json: '{0}' mit ungültigem pesoKg",
+    "manifestGenero": "manifest.json: '{0}' mit ungültigem gender",
     "manifestMovArena": "manifest.json: '{0}' mit ungültigem movimientosArena",
     "manifestMovBasicos": "manifest.json: '{0}' mit ungültigem movimientosBasicos",
     "manifestMissingNo": "manifest.json: {@pokemon.missingno} darf kein sinAprendiz auflisten ({0}). Sie bleiben Reserve, bis sie jemand erlernen kann.",
