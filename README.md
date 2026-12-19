@@ -138,7 +138,7 @@ better state than when this project started. From here on, the aim is:
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
-| Moves | 372 |
+| Moves | 379 |
 | Abilities | 147, each with its own effect |
 | Types | 18 |
 | Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Tera items |
@@ -166,12 +166,14 @@ things; they are not counted as items above.
 - **Held items, berries, consumables and abilities.** Each species has up to three abilities,
   and some abilities are hidden.
 - **Natures and Effort Points**, as in the original games.
+- **Sex, weight and height** for each Pokémon, which affect how it moves in battle.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
   (electric, grassy, psychic and misty).
 - **Hardcore mode** (chosen when a profile is created): at the end of a battle
   (except in Training), Pokémon that fainted are removed from the collection and
   the teams.
-- **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught. Its
+- **Shiny Pokémon** and a Pokédex that tracks what you have seen and caught, with a
+  description of each Pokémon. Its
   **Atlas** lists every move and ability in the game, plus the Gigantamax
   effects, the Dynamax Max moves and the Z-Moves, with filters, details and
   which Pokémon you have seen learn them; it can be searched by name or by
