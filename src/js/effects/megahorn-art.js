@@ -28,7 +28,8 @@ var a = {
     hot: 13434731,
     core: 16056284
   },
-  l = `#version 300 es
+  // Horn shader with its colors; taladro = the drill of Horn Drill
+  l = (k, taladro) => `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
@@ -42,11 +43,11 @@ uniform float uAlpha;
 uniform vec4 uColor;
 ${t}
 ${e}
-const vec3 C_DEEP = ${s(c.deep)};
-const vec3 C_BODY = ${s(c.body)};
-const vec3 C_LIME = ${s(c.lime)};
-const vec3 C_HOT = ${s(c.hot)};
-const vec3 C_CORE = ${s(c.core)};
+const vec3 C_DEEP = ${s(k.deep)};
+const vec3 C_BODY = ${s(k.body)};
+const vec3 C_LIME = ${s(k.lime)};
+const vec3 C_HOT = ${s(k.hot)};
+const vec3 C_CORE = ${s(k.core)};
 
 vec3 ramp(float h) {
   vec3 c = mix(C_DEEP, C_BODY, smoothstep(0.0, 0.3, h));
@@ -70,7 +71,7 @@ void main() {
   w *= 1.0 + 0.14 * uHit;
   float e = w - abs(rr);
   // Menos ruido cerca de la punta para que no se deforme el vértice.
-  float flick = (fbm(vec2(s * 0.14 + t * 7.0, rr * 0.3 + uSeed)) - 0.5) * (1.0 - x * x);
+  float flick = (fbm(vec2(s * 0.14 + t * 7.0, rr * 0.3 + uSeed)) - 0.5) * (1.0 - x * x) * 1.0;
   float baseFray = 1.0 - smoothstep(-uBase * 0.4, uBase * 0.6, s);
   float soft = smoothstep(-1.2, 1.6 + 3.0 * baseFray, e + flick * (4.0 + 5.0 * baseFray));
   float y = clamp(rr / max(w, 0.35), -1.0, 1.0);
@@ -89,6 +90,12 @@ void main() {
   float tongues = smoothstep(0.62, 0.9, fbm(vec2(s * 0.09 + t * 7.0, rr * 0.12 + uSeed * 2.0))) * smoothstep(0.0, 6.0, -e) * (1.0 - smoothstep(6.0, 14.0, -e)) * (1.0 - x) * 0.55;
   float out_ = max(-e, 0.0);
   float halo = exp(-out_ * 0.28) * (1.0 - smoothstep(8.0, 16.0, out_)) * smoothstep(-${o.atras.toFixed(1)}, -4.0, s) * (1.0 - smoothstep(L + 1.0, L + ${o.adelante.toFixed(1)}, s)) * (0.18 + 0.22 * uHit);
+  // Drill (Horn Drill): spiral grooves that turn instead of the ki rings
+  if (${taladro ? 1 : 0} == 1) {
+    float helice = smoothstep(0.3, 0.7, abs(fract(s * 0.11 + th * 0.48 - t * 7.0) - 0.5) * 2.0);
+    heat = heat * (0.7 + 0.45 * helice);
+    rings = 0.0;
+  }
   float density = soft * (0.82 + 0.18 * rings);
   vec3 col = ramp(clamp(heat, 0.0, 1.0));
   vec3 rgb = col * density + C_LIME * tongues + C_HOT * halo + C_CORE * tip * 0.55 * soft;
@@ -96,8 +103,22 @@ void main() {
   finalColor = vec4(rgb, alpha) * uAlpha * uColor;
 }
 `,
+
+  // Other looks for the horn (createHornAttack in megahorn.js): colors, and the drill of Horn Drill
+  estiloTaladro = {
+    colores: { deep: 6969413, body: 12099198, lime: 14733224, hot: 16182484, core: 16777215 },
+    taladro: !0,
+    nombre: `horn-drill-horn`
+  },
+  // Horn Attack: Megahorn's horn in Normal colors
+  estiloCuernoNormal = {
+    colores: { deep: 6969413, body: 12099198, lime: 14733224, hot: 16182484, core: 16777215 },
+    taladro: !1,
+    nombre: `normal-horn`
+  },
   u = class extends r {
-    constructor(e = Math.random() * 50) {
+    taladro;
+    constructor(e = Math.random() * 50, estilo) {
       super(i({
         cx: 0,
         cy: 0,
@@ -105,7 +126,7 @@ void main() {
         axisY: 0,
         unit: 1,
         foreshorten: 1
-      }, -1, 1, 1), l, `megahorn-horn`, `hornUniforms`, {
+      }, -1, 1, 1), l(estilo?.colores ?? c, !!estilo?.taladro), estilo?.nombre ?? `megahorn-horn`, `hornUniforms`, {
         uLen: n(1),
         uBase: n(a.base),
         uBend: n(0),
@@ -113,7 +134,7 @@ void main() {
         uTime: n(0),
         uSeed: n(e),
         uAlpha: n(1)
-      })
+      }), this.taladro = !!estilo?.taladro
     }
     draw(e) {
       let t = e.alpha > .002 && e.grow > .01 && e.unit > 0;
@@ -129,5 +150,7 @@ void main() {
 export {
   a as n,
   u as r,
-  c as t
+  c as t,
+  estiloTaladro,
+  estiloCuernoNormal
 };

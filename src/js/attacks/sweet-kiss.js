@@ -25,6 +25,17 @@ import {
 import {
   n as u
 } from "/js/effects/johto-meshes.js";
+// Sweet Kiss's heart; Attract uses it red (createKiss)
+var KISS_PINK = {
+  shader: `beso-dulce`,
+  deep: `0.82, 0.18, 0.47`,
+  rose: `1.0, 0.5, 0.72`,
+  white: `1.0, 0.95, 0.97`,
+  motas: [16748480, 16765412, 16777215, 15755942],
+  estallido: 16761564
+};
+
+function createKiss(reglas, id, P) {
 var d = `#version 300 es
 precision highp float;
 in vec2 vUV;
@@ -55,9 +66,9 @@ void main() {
   float halo = exp(-max(d, 0.0) * 8.0) * (1.0 - body);
   // deshacerse: el borde se come en ruido (al disiparse o al apretarse en la cara)
   float keep = smoothstep(uDis - 0.08, uDis + 0.08, n + inner * 0.25);
-  vec3 deep = vec3(0.82, 0.18, 0.47);
-  vec3 rose = vec3(1.0, 0.5, 0.72);
-  vec3 white = vec3(1.0, 0.95, 0.97);
+  vec3 deep = vec3(${P.deep});
+  vec3 rose = vec3(${P.rose});
+  vec3 white = vec3(${P.white});
   vec3 col = mix(deep, rose, inner);
   col += vec3(0.07, 0.03, 0.12) * sin(p.y * 10.0 + p.x * 4.0 - uTime * 6.0) * inner;
   col = mix(col, white, clamp(core * 0.85, 0.0, 1.0));
@@ -68,7 +79,7 @@ void main() {
 `,
   f = class extends u {
     constructor() {
-      super(d, `beso-dulce`, {
+      super(d, P.shader, {
         uTime: s(0),
         uSeed: s(Math.random() * 40),
         uPower: s(0),
@@ -90,7 +101,7 @@ void main() {
     hz: 1.6,
     px: 7
   },
-  v = [16748480, 16765412, 16777215, 15755942],
+  v = P.motas,
   y = class extends c {
     grande = new f;
     chicos = [];
@@ -205,7 +216,7 @@ void main() {
         scaleTo: .9 * r,
         alphaFrom: .7,
         alphaTo: 0,
-        tint: 16761564,
+        tint: P.estallido,
         blend: `normal`,
         depthScale: r
       });
@@ -233,11 +244,15 @@ void main() {
     }
   },
   b = {
-    ...e,
-    ...i(`sweet-kiss`),
-    ...l(y, `sweet-kiss`)
+    ...reglas,
+    ...i(id),
+    ...l(y, id)
   };
+return b
+}
+var b = createKiss(e, `sweet-kiss`, KISS_PINK);
 export {
   b as
-  default
+  default,
+  createKiss
 };

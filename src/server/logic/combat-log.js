@@ -388,6 +388,11 @@
     } catch (e) { /* only the side then */ }
     anotarFin({ f: "desconecto", g: ladoGanador, q: skins });
   }
+  // The fight closes (arena.js avisarFin): if nothing marked the end yet (time ran out), the result does now
+  function fin(res) {
+    if (!reg || reg.fin || !res) return;
+    anotarFin({ f: res.empate ? "empate" : "gana", g: res.ganador != null ? res.ganador : null });
+  }
   // LEAVE from the pause (pause.js): the local player leaves
   function abandono() {
     // Leaving a replay is not leaving a battle
@@ -759,6 +764,7 @@
     filaCuenta: filaCuenta,
     desconexion: desconexion,
     abandono: abandono,
+    fin: fin,
     abrir: abrir,
     textos: tx,
     cartel: cartel,

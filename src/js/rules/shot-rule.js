@@ -127,7 +127,7 @@ var A = {
     }
     volar(e) {
       let n = Math.max(0, this.t - e),
-        a = i(this.ctx, this.caster).filter(e => t(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(o),
+        a = i(this.ctx, this.caster).filter(e => (window.__PR_SECRETOS?.golpe?.(this.ctx, this.move.id, e)?.k ?? (t(`proyectil`, e.estado) > 0 && !e.isInvulnerable)) > 0).map(o),
         s = w(this.origen, this.dir, this.velocidad, this.alcance, n, Math.min(this.t, this.vuelo), a, this.radio + r.bodyRadius),
         c = s ? s.at : C(this.origen, this.dir, this.velocidad, this.alcance, this.t);
       this.info.pos = c, s ? this.golpear(s.id, c) : this.t >= this.vuelo && this.terminar(`disipa`, c)

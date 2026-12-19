@@ -45,6 +45,8 @@ import {
 import {
   t as S
 } from "/js/rules/voice-rule.js";
+// Opening of the cone: narrower than the other voices
+var ARCO = Math.PI * .44;
 var C = 20,
   w = 6,
   T = `#version 300 es
@@ -198,7 +200,7 @@ var D = class extends d {
         i = Math.atan2(r.y - n.y, r.x - n.x),
         a = o();
       for (let e = 0; e < k.rayas; e++) {
-        let e = i + u(-x.arco / 2, x.arco / 2) * .8,
+        let e = i + u(-ARCO / 2, ARCO / 2) * .8,
           t = k.rayasVel * u(.6, 1.1) * n.scale;
         this.ctx.fx.particles.spawn({
           texture: a.streak,
@@ -241,7 +243,7 @@ var D = class extends d {
           return e.draw({
             origen: n.origen,
             dir: n.dir,
-            arco: x.arco,
+            arco: ARCO,
             radio: s,
             alto: k.alto + s * k.altoPorRadio,
             power: u,
@@ -265,7 +267,7 @@ var D = class extends d {
     polvo(e, t, n) {
       let r = Math.atan2(t.z, t.x);
       for (let t = 0; t < 2; t++) {
-        let t = r + u(-x.arco / 2, x.arco / 2) * .85,
+        let t = r + u(-ARCO / 2, ARCO / 2) * .85,
           i = {
             x: e.x + Math.cos(t) * n,
             z: e.z + Math.sin(t) * n
@@ -311,13 +313,13 @@ var D = class extends d {
   },
   j = {
     ...e,
-    cast: (e, t, n, r) => S(e, t, n, r),
+    cast: (e, t, n, r) => S(e, t, n, r, null, ARCO),
     bot: {
       wants: (e, {
         d: t
       }) => t <= (e.radio ?? 118) * .8
     },
-    cast: (e, t, n, r) => S(e, t, n, r, t => e.fx.add(new A(e, t))),
+    cast: (e, t, n, r) => S(e, t, n, r, t => e.fx.add(new A(e, t)), ARCO),
     indicator: {
       draw(e, {
         caster: t,
@@ -327,10 +329,10 @@ var D = class extends d {
         e.ring(t.pos, r, n.radio ?? 118, {
           gap: 0,
           fill: .2,
-          sector: x.arco / 2
+          sector: ARCO / 2
         })
       },
-      wouldHit: e => c(e, x.contacto).some(t => b(e.caster.pos, e.toCursor, t.pos, e.move.radio ?? 118))
+      wouldHit: e => c(e, x.contacto).some(t => b(e.caster.pos, e.toCursor, t.pos, e.move.radio ?? 118, ARCO))
     }
   };
 export {

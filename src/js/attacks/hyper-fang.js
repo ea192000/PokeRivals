@@ -5,24 +5,20 @@ import { r as alcance } from "/js/rules/bite-rule.js";
 import { t as Boca } from "/js/effects/crunch-shared.js";
 import { n as mordisco, t as lanzar } from "/js/rules/fang-rule.js";
 
+// Normal type: the same colors as Super Fang (not the brown of the ground ones)
 var normal = {
   palette: {
-    smoke: [112 / 255, 64 / 255, 40 / 255],
-    smokeLight: [196 / 255, 128 / 255, 78 / 255],
-    boneDark: [.7, .58, .4],
-    bone: [.98, .92, .78],
-    glow: [1, .78, .46],
+    smoke: [96 / 255, 64 / 255, 52 / 255],
+    smokeLight: [190 / 255, 150 / 255, 120 / 255],
+    boneDark: [.72, .62, .46],
+    bone: [1, .96, .84],
+    glow: [1, .9, .6],
     bocaNegra: 0
   },
-  humo: {
-    black: 10053120,
-    dark: 12622848,
-    grey: 14524638,
-    cold: 16764032
-  },
-  lanzador: 14524638,
-  mordido: 16764032,
-  pantalla: 16767158,
+  humo: { black: 7350848, dark: 10508352, grey: 13945256, cold: 16772812 },
+  lanzador: 13945256,
+  mordido: 16772812,
+  pantalla: 16773336,
   tamano: .55,
   sombra: 0,
   destello: .18

@@ -957,6 +957,38 @@ void main() {
       })
     }
   };
+// Double-Edge's comet around a Pokémon for other charges (Covet), tinted: drawn from the body along dir
+class AuraEmbestida {
+  constructor(host, tinte) {
+    this.comet = new N, this.comet.mesh.tint = tinte, host.addChild(this.comet.mesh)
+  }
+  draw(ctx, caster, dir, o) {
+    if (!caster.isAlive || !(o.alpha > 0)) return this.comet.hide();
+    let t = caster.spriteScreenCenter,
+      // o.eje: a screen axis instead of dir (Heavy Slam's glow points down while falling)
+      n = o.eje ?? y(caster.pos, dir, ctx.fx.camX),
+      r = b(caster, F.radiusOfFrame) * o.escala;
+    this.comet.draw({
+      ...v(t, n, r, o.stretch),
+      axisX: n.x,
+      axisY: n.y,
+      radius: r,
+      foreshorten: n.foreshorten,
+      tail: o.tail,
+      stretch: o.stretch,
+      time: o.time,
+      shock: o.shock,
+      boost: o.boost,
+      alpha: o.alpha
+    })
+  }
+  hide() {
+    this.comet.hide()
+  }
+  destroy() {
+    this.comet.destroy()
+  }
+}
 export {
-  L as t
+  L as t, AuraEmbestida
 };

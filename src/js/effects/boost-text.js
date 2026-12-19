@@ -8,6 +8,11 @@ function o(e, r) {
   e.fx.floatingText(t(r), n().noPuedeSubir, a, r.depthScale * .85)
 }
 
+// Minimize: "It shrank!" instead of the stat messages
+function reducido(e, r) {
+  r.isAlive && e.fx.floatingText(t(r), n().seRedujo, a, r.depthScale * .85)
+}
+
 // The engine already shows one message per stat that rises; this only adds "can't go higher" when none did
 function s(e, a, s) {
   if (!a.isAlive) return;
@@ -28,7 +33,7 @@ var c = class {
   soltarOyente;
   constructor(t, n, r, i) {
     this.ctx = t, this.caster = n, this.move = r, this.regla = i, this.baile = i.baile, this.soltarOyente = e(t).escuchar(e => {
-      e.tipo === `fase` && e.proceso === i.id && (e.nombre === `sube` ? (i.enfoco || s(t, n, i.subieron), this.onApply()) : e.nombre === `corta` && this.onAbort())
+      e.tipo === `fase` && e.proceso === i.id && (e.nombre === `sube` ? (i.enfoco || (i.move.encoge ? reducido(t, n) : s(t, n, i.subieron)), this.onApply()) : e.nombre === `corta` && this.onAbort())
     })
   }
   get applied() {

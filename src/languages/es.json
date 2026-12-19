@@ -80,6 +80,10 @@
     "marcaQue": "Un círculo en el suelo marca dónde apunta el ratón. Con joystick no se muestra.",
     "teclas": "MOSTRAR ATAJOS",
     "teclasQue": "Cada botón muestra la tecla que lo activa. Las teclas funcionan igual aunque no se vean.",
+    "marcasIguales": "MARCAS DE {@ui.jugador|mayus}",
+    "marcasIgualesQue": "Si hay dos {@names.pokemon} iguales en el campo, una marca sobre cada uno muestra de qué lado está.",
+    "pausaFoco": "PAUSAR FUERA DE FOCO",
+    "pausaFocoQue": "El combate se detiene mientras la ventana del juego está oculta o minimizada. En un {@hub.combateEnRedEtiqueta|minus} nunca se detiene.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "REDUCIR DAÑO",
@@ -2441,7 +2445,14 @@
     "high-horsepower": "Fuerza Equina",
     "toxic-spikes": "Púas Tóxicas",
     "venoshock": "Carga Tóxica",
-    "misty-explosion": "Bruma Explosiva"
+    "misty-explosion": "Bruma Explosiva",
+    "attract": "Atracción",
+    "captivate": "Seducción",
+    "grass-knot": "Hierba Lazo",
+    "heavy-slam": "Cuerpo Pesado",
+    "heat-crash": "Golpe Calor",
+    "sky-drop": "Caída Libre",
+    "minimize": "Reducción"
   },
   "events": {
     "ladrones": {
@@ -5938,8 +5949,8 @@
       "cuando": "Utilízalo solo si no tienes otro {@names.movimiento}."
     },
     "cut": {
-      "que": "Das un tajo en un arco de 45° con 34 de alcance.",
-      "cuando": "Su arco es estrecho: utilízalo contra el rival que está justo delante de ti."
+      "que": "Das un tajo en un arco de 90° con 34 de alcance.",
+      "cuando": "Utilízalo contra el rival que está delante de ti."
     },
     "mega-punch": {
       "que": "Das un puñetazo con 70 de alcance y un aviso de 0,45 s.",
@@ -6094,11 +6105,11 @@
       "cuando": "Es una arremetida corta de tipo {@types.fairy}: utilízalo de cerca, hace buen daño."
     },
     "raging-bull": {
-      "que": "Te lanzas en línea recta con una embestida de 140 de alcance y aviso corto de 0,2 s. Si impacta y afecta al rival, rompe sus pantallas defensivas. Su tipo cambia según la forma que la use. No recibes retroceso.",
+      "que": "Te lanzas en línea recta con una embestida de 140 de alcance y aviso corto de 0,2 s. Si impacta, rompes las pantallas defensivas del rival y lo empujas por el aire 26 de distancia. Su tipo cambia según la forma que la use. No recibes retroceso.",
       "cuando": "{@moveInfo.brick-break.cuando}"
     },
     "high-horsepower": {
-      "que": "Te lanzas en una carrera recta a toda velocidad, con 110 de alcance y aviso corto de 0,2 s.",
+      "que": "Te lanzas en una carrera recta a toda velocidad, con 110 de alcance y aviso corto de 0,2 s. Si impacta, empujas al rival por el aire 60 de distancia.",
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
@@ -6322,7 +6333,7 @@
       "cuando": "Utilízalo a distancia. Si entra la subida de estadísticas, la pelea se inclina a tu favor."
     },
     "disarming-voice": {
-      "que": "Atacas con un cono de sonido de 90° y un radio de 118 delante de ti. Empuja 28 de distancia a quien golpea.",
+      "que": "Atacas con un cono de sonido de 79° y un radio de 118 delante de ti. Empuja 28 de distancia a quien golpea.",
       "cuando": "Utilízalo como {@names.movimiento} de tipo {@types.fairy} de cerca: alcanza a todos los que tengas enfrente."
     },
     "alluring-voice": {
@@ -6790,7 +6801,7 @@
       "cuando": "Se esquiva en el aviso (0,45 s), después no: utilízala cuando el rival no puede salir de la zona."
     },
     "hyper-voice": {
-      "que": "Atacas con un cono de sonido de un radio de 118 delante de ti.",
+      "que": "Atacas con un cono de sonido de 108° y un radio de 110 delante de ti.",
       "cuando": "Es un área de {@types.normal} de cerca: alcanza a todos los que tengas enfrente."
     },
     "boomburst": {
@@ -7038,15 +7049,15 @@
       "cuando": "Utilízalo cuando no los ves: un destello los muestra."
     },
     "moonlight": {
-      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus}, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la noche, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
       "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto. Funciona mejor con {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la mañana, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la tarde, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -7284,6 +7295,34 @@
     "iron-defense": {
       "que": "{@moveInfo.acid-armor.que}",
       "cuando": "Utilízalo antes de que te alcance un rival con {@names.movimiento|plural} físicos."
+    },
+    "attract": {
+      "que": "Lanzas un corazón lento con 100 de alcance: el primer rival que toca puede enamorarse y no atacar durante 4 s. Es más probable si es del sexo opuesto.",
+      "cuando": "Es lento: lánzalo de cerca a un rival del sexo opuesto."
+    },
+    "captivate": {
+      "que": "Lanzas un cono largo y estrecho de 130 de alcance que puede disminuirle al rival 2 niveles (-50%) de {@stats.ataqueEspecial} durante 10 s. Es más probable si es del sexo opuesto.",
+      "cuando": "Utilízalo contra el rival del sexo opuesto que ataca de lejos."
+    },
+    "grass-knot": {
+      "que": "Creas un círculo de césped en el suelo con un radio de 24. A los 0,6 s, unas enredaderas atrapan al rival que esté dentro y lo golpean contra el suelo. La potencia depende del peso del rival, de 20 a 120. No afecta a quien vuela o salta.",
+      "cuando": "Utilízalo contra rivales pesados."
+    },
+    "heavy-slam": {
+      "que": "Das un salto de 120 de alcance y caes con todo tu peso encima del rival. La potencia depende de cuánto más pesas que el rival, de 40 a 120.",
+      "cuando": "Utilízalo contra rivales mucho más ligeros que tú."
+    },
+    "heat-crash": {
+      "que": "Das un salto de 120 de alcance envuelto en fuego y caes con todo tu peso encima del rival. La potencia depende de cuánto más pesas que el rival, de 40 a 120.",
+      "cuando": "{@moveInfo.heavy-slam.cuando}"
+    },
+    "sky-drop": {
+      "que": "Creas un círculo en el suelo con un radio de 30. Atrapas al rival que esté dentro, lo subes contigo y lo sueltas: el rival recibe el daño al tocar el suelo. No afecta a los rivales de 200 kg o más.",
+      "cuando": "Utilízalo contra rivales que no sean muy pesados."
+    },
+    "minimize": {
+      "que": "Reduces tu tamaño a la mitad durante 8 s: es más difícil acertarte.",
+      "cuando": "Utilízalo cuando el rival te va a atacar."
     }
   },
   "battleEvents": {
@@ -7334,6 +7373,7 @@
       "{0} bajó muchísimo"
     ],
     "noPuedeSubir": "¡No puede subir más!",
+    "seRedujo": "¡Se ha reducido!",
     "inmune": "Inmune",
     "desperto": "¡Despertó!",
     "resiste": "¡Resiste!",

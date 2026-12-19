@@ -21,12 +21,13 @@ function a(e, t) {
   return r.inicio + (t - r.inicio) * (1 - (1 - n) * (1 - n))
 }
 
-function o(t, n, i, a) {
-  return e(t, n, i, a, r.arco)
+// arco: the cone's opening, if the attack has its own (Disarming Voice, Hyper Voice)
+function o(t, n, i, a, arco) {
+  return e(t, n, i, a, arco ?? r.arco)
 }
 
-function s(e, t, i, a, s) {
-  return n(r.contacto, a) > 0 && o(e, t, i, s)
+function s(e, t, i, a, s, arco) {
+  return n(r.contacto, a) > 0 && o(e, t, i, s, arco)
 }
 export {
   a,

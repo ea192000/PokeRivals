@@ -59,6 +59,7 @@ uniform float uK;      // vUV.y a radios
 uniform float uUp;     // +1 si el lado v > 0 es el de arriba en pantalla
 uniform float uOpen;   // 0..1: cuánto abre la mandíbula
 uniform float uHeadOn; // 0..1: cuánto se ve la cabeza (se deshace al pegar)
+uniform float uBreath; // 1 = Dragon Breath: no dragon head, a puff of breath at the front instead
 uniform float uFade;   // 0 entera, 1 deshecha
 uniform float uBoost;  // golpe: se aclara un instante
 uniform float uSeed;
@@ -160,6 +161,20 @@ void main() {
   // la cabeza se funde con el cuello: el halo y los bordes se disuelven en la nuca
   float headMask = smoothstep(-4.2, -2.8, h.x);
   headBody *= headMask;
+  // Dragon Breath: in place of the head, a round puff of breath that boils at the front of the wave
+  if (uBreath > 0.5) {
+    vec2 pb = vec2((a - head + 0.7 * S) / (1.15 * S), vy / (0.95 * S));
+    float dp = length(pb) + (fbm(pb * 2.6 + vec2(-t * 9.0, uSeed)) - 0.5) * 0.55;
+    headBody = (1.0 - smoothstep(0.62, 0.98, dp)) * on;
+    headCore = (1.0 - smoothstep(0.0, 0.55, dp)) * on;
+    dh = (dp - 0.8) * 0.6;
+    horns = 0.0;
+    whiskers = 0.0;
+    mane = 0.0;
+    eye = 0.0;
+    roar = 0.0;
+    headMask = 1.0;
+  }
 
   // ---- color y alfa
   float dens = max(neck, headBody);
@@ -271,6 +286,10 @@ void main() {
             },
             uHeadOn: {
               value: 1,
+              type: `f32`
+            },
+            uBreath: {
+              value: 0,
               type: `f32`
             },
             uFade: {

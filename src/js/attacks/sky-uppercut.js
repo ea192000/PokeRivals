@@ -352,7 +352,7 @@ var U = [`Uppercut`, `Punch`, `Strike`, `Attack`],
       this.fase = `zancada`, this.t = 0, this.k = 0, A(this.caster, this.move.familia, `golpe`), this.origen = this.caster.pos, this.caster.playHold(this.anim, .3), this.emitirFase(`zancada`)
     }
     candidatos() {
-      return w(this.ctx, this.caster).filter(e => u(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(x)
+      return w(this.ctx, this.caster).filter(e => (window.__PR_SECRETOS?.golpe?.(this.ctx, this.move.id, e)?.k ?? (u(`proyectil`, e.estado) > 0 && !e.isInvulnerable)) > 0).map(x)
     }
     updateZancada() {
       if (!this.caster.isAlive) {

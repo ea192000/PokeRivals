@@ -206,7 +206,7 @@ var U = .28,
       return this.steer(e), this.salida = this.salidaDesde(this.caster.pos), this.pos = this.salida, t >= 1 && (this.fase = `rodar`, this.t = 0, this.release(), E(this.ctx).add(this.info)), !1
     }
     updateRodar(t) {
-      let n = d(this.ctx, this.caster).filter(e => o(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(p),
+      let n = d(this.ctx, this.caster).filter(e => (window.__PR_SECRETOS?.golpe?.(this.ctx, this.move.id, e)?.k ?? (o(`proyectil`, e.estado) > 0 && !e.isInvulnerable)) > 0).map(p),
         r = F(this.salida, this.dir, this.d, this.speed, t, this.alcance, n, this.radio + u.bodyRadius);
       this.d = r.d;
       let i = a(e(this.ctx), r.centro),

@@ -118,6 +118,7 @@ function W(e, n, r, i, a, o, s = B.punta) {
 }
 var G = {
     ki: [R.body, R.lime, R.hot],
+    lime: R.lime,
     dust: 14268810,
     flash: 14221210,
     casterTint: 13172618,
@@ -134,7 +135,8 @@ var G = {
     run: 90
   },
   J = class extends M {
-    horn = new L;
+    horn;
+    pal;
     acc = {
       gather: 0,
       run: 0
@@ -143,8 +145,9 @@ var G = {
     grow = 0;
     hitAt = -1;
     fadeFrom = -1;
-    constructor(e, t) {
-      super(e, t), e.fx.world.addChild(this.horn.mesh), this.caster.flashTint(G.casterTint, B.carga)
+    // estilo (createHornAttack): another horn drawing (megahorn-art.js) and its colors; none = Megahorn's green
+    constructor(e, t, estilo) {
+      super(e, t), this.pal = estilo?.pal ?? G, this.horn = new L(void 0, estilo?.arte), e.fx.world.addChild(this.horn.mesh), this.caster.flashTint(this.pal.casterTint, B.carga)
     }
     get phase() {
       return this.regla.fase
@@ -178,16 +181,16 @@ var G = {
           this.horn.hide(), this.caster.isRetired || this.caster.setSquash(1, 1), this.ahogado = !0;
           break;
         case `carrera`:
-          this.caster.setSquash(1, 1), A(this.ctx, this.caster, 8, 90, G.dust), this.ctx.fx.shake(2.2, .08);
+          this.caster.setSquash(1, 1), A(this.ctx, this.caster, 8, 90, this.pal.dust), this.ctx.fx.shake(2.2, .08);
           break;
         case `golpe`: {
           if (!t) break;
           let e = this.regla.golpe;
-          this.hitAt = this.time, n > 0 && t.flashTint(G.hitTint, .14), this.ctx.fx.shake(e && e.efectividad > 1 ? 11 : 9, .3), this.ctx.fx.flash(G.flash, .13, .12), this.emitGore();
+          this.hitAt = this.time, n > 0 && t.flashTint(this.pal.hitTint, .14), this.ctx.fx.shake(e && e.efectividad > 1 ? 11 : 9, .3), this.ctx.fx.flash(this.pal.flash, .13, .12), this.emitGore();
           break
         }
         case `fallo`:
-          A(this.ctx, this.caster, 12, 110, G.dust), this.emitSparks(10, .6), this.caster.setSquash(1.06, .92);
+          A(this.ctx, this.caster, 12, 110, this.pal.dust), this.emitSparks(10, .6), this.caster.setSquash(1.06, .92);
           break;
         case `recupera`:
           this.fadeFrom = this.time;
@@ -267,7 +270,7 @@ var G = {
           scaleTo: .05 * r,
           alphaFrom: .5,
           alphaTo: 1,
-          tint: k(G.ki),
+          tint: k(this.pal.ki),
           blend: `normal`,
           rotation: Math.random() * 6.28,
           depthScale: r
@@ -299,14 +302,14 @@ var G = {
           scaleTo: .06 * n,
           alphaFrom: .9,
           alphaTo: 0,
-          tint: k(G.ki),
+          tint: k(this.pal.ki),
           blend: `normal`,
           faceVelocity: !0,
           stretch: 2.2,
           depthScale: n
         })
       }
-      Math.random() < e * 30 && A(this.ctx, this.caster, 1, 60, G.dust)
+      Math.random() < e * 30 && A(this.ctx, this.caster, 1, 60, this.pal.dust)
     }
     emitGore() {
       let e = S(),
@@ -339,7 +342,7 @@ var G = {
         scaleTo: 1.9 * r,
         alphaFrom: .85,
         alphaTo: 0,
-        tint: R.lime,
+        tint: this.pal.lime,
         blend: `normal`,
         depthScale: r
       });
@@ -359,7 +362,7 @@ var G = {
           scaleTo: .08 * r,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: Math.random() < .3 ? 16777215 : k(G.ki),
+          tint: Math.random() < .3 ? 16777215 : k(this.pal.ki),
           blend: Math.random() < .3 ? `add` : `normal`,
           faceVelocity: !0,
           stretch: 2.6,
@@ -387,7 +390,7 @@ var G = {
           scaleTo: .04 * i,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: k(G.ki),
+          tint: k(this.pal.ki),
           blend: `normal`,
           rotation: Math.random() * 6.28,
           depthScale: i
@@ -522,10 +525,10 @@ function Z(e, t, n, r, i) {
   let a = new X(e, t, n, r);
   return i?.(a), f(e).add(a), !0
 }
-function createHornAttack(reglas) {
+function createHornAttack(reglas, estilo) {
   return {
     ...reglas,
-    cast: (e, t, n, r) => Z(e, t, n, r, t => e.fx.add(new J(e, t))),
+    cast: (e, t, n, r) => Z(e, t, n, r, t => e.fx.add(new J(e, t, estilo))),
     bot: {
       wants: (e, {
         d: t,

@@ -80,6 +80,10 @@
     "marcaQue": "A circle on the floor shows where the mouse points. Hidden when using a controller.",
     "teclas": "SHOW SHORTCUTS",
     "teclasQue": "Each button shows the key that presses it. The keys work the same even when hidden.",
+    "marcasIguales": "{@ui.jugador|mayus} MARKS",
+    "marcasIgualesQue": "If two identical {@names.pokemon} are on the field, a mark over each one shows its side.",
+    "pausaFoco": "PAUSE WHEN UNFOCUSED",
+    "pausaFocoQue": "The battle stops while the game window is hidden or minimized. A {@hub.combateEnRedEtiqueta|minus} never stops.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "REDUCE DAMAGE",
@@ -2441,7 +2445,14 @@
     "high-horsepower": "High Horsepower",
     "toxic-spikes": "Toxic Spikes",
     "venoshock": "Venoshock",
-    "misty-explosion": "Misty Explosion"
+    "misty-explosion": "Misty Explosion",
+    "attract": "Attract",
+    "captivate": "Captivate",
+    "grass-knot": "Grass Knot",
+    "heavy-slam": "Heavy Slam",
+    "heat-crash": "Heat Crash",
+    "sky-drop": "Sky Drop",
+    "minimize": "Minimize"
   },
   "events": {
     "ladrones": {
@@ -5739,8 +5750,8 @@
       "cuando": "Use it only if you have no other {@names.movimiento}."
     },
     "cut": {
-      "que": "You make a slash in a 45° arc with a reach of 34.",
-      "cuando": "Its arc is narrow: use it against the rival right in front of you."
+      "que": "You make a slash in a 90° arc with a reach of 34.",
+      "cuando": "Use it against the rival in front of you."
     },
     "mega-punch": {
       "que": "You throw a punch with a reach of 70 and a 0.45 s wind-up.",
@@ -5895,11 +5906,11 @@
       "cuando": "It's a short {@types.fairy}-type rush: use it up close, it deals good damage."
     },
     "raging-bull": {
-      "que": "You rush in a straight line with a charge that has a reach of 140 and a short 0.2 s wind-up. If it hits and affects the rival, it breaks its defensive screens. Its type changes depending on the form that uses it. You take no recoil.",
+      "que": "You rush in a straight line with a charge that has a reach of 140 and a short 0.2 s wind-up. If it hits, you break the rival's defensive screens and push it through the air a distance of 26. Its type changes depending on the form that uses it. You take no recoil.",
       "cuando": "{@moveInfo.brick-break.cuando}"
     },
     "high-horsepower": {
-      "que": "You rush in a straight line at full speed, with a reach of 110 and a short 0.2 s wind-up.",
+      "que": "You rush in a straight line at full speed, with a reach of 110 and a short 0.2 s wind-up. If it hits, you push the rival through the air a distance of 60.",
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
@@ -6123,7 +6134,7 @@
       "cuando": "Use it from a distance. If the stat boost lands, the fight tips in your favor."
     },
     "disarming-voice": {
-      "que": "You attack with a sound cone of 90° and a radius of 118 in front of you. It pushes whoever it hits back a distance of 28.",
+      "que": "You attack with a sound cone of 79° and a radius of 118 in front of you. It pushes whoever it hits back a distance of 28.",
       "cuando": "Use it as a close-range {@types.fairy}-type {@names.movimiento}: it hits everyone in front of you."
     },
     "alluring-voice": {
@@ -6591,7 +6602,7 @@
       "cuando": "It can be dodged during the wind-up (0.45 s), not after: use it when the rival can't leave the zone."
     },
     "hyper-voice": {
-      "que": "You attack with a sound cone with a radius of 118 in front of you.",
+      "que": "You attack with a sound cone of 108° and a radius of 110 in front of you.",
       "cuando": "It's a close-range {@types.normal} area: it hits everyone in front of you."
     },
     "boomburst": {
@@ -6839,15 +6850,15 @@
       "cuando": "Use it when you cannot see them: a flash shows them."
     },
     "moonlight": {
-      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus}, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or at night, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
       "cuando": "Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the morning, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the afternoon, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -7085,6 +7096,34 @@
     "iron-defense": {
       "que": "{@moveInfo.acid-armor.que}",
       "cuando": "Use it before a rival with physical {@names.movimiento|plural} reaches you."
+    },
+    "attract": {
+      "que": "You throw a slow heart with a reach of 100: the first rival it touches may fall in love and not attack for 4 s. It is more likely if it is of the opposite sex.",
+      "cuando": "It is slow: throw it up close at a rival of the opposite sex."
+    },
+    "captivate": {
+      "que": "You cast a long, narrow cone with a reach of 130 that may lower the rival's {@stats.ataqueEspecial} by 2 stages (-50%) for 10 s. It is more likely if they are of the opposite sex.",
+      "cuando": "Use it against a rival of the opposite sex that attacks from afar."
+    },
+    "grass-knot": {
+      "que": "You create a circle of grass on the ground with a radius of 24. At 0.6 s, vines catch the rival inside and slam it into the ground. The power depends on the rival's weight, from 20 to 120. It doesn't affect anyone who is flying or jumping.",
+      "cuando": "Use it against heavy rivals."
+    },
+    "heavy-slam": {
+      "que": "You jump with a reach of 120 and land on the rival with all your weight. The power depends on how much heavier you are than the rival, from 40 to 120.",
+      "cuando": "Use it against rivals much lighter than you."
+    },
+    "heat-crash": {
+      "que": "You jump with a reach of 120 wrapped in fire and land on the rival with all your weight. The power depends on how much heavier you are than the rival, from 40 to 120.",
+      "cuando": "{@moveInfo.heavy-slam.cuando}"
+    },
+    "sky-drop": {
+      "que": "You create a circle on the ground with a radius of 30. You catch the rival inside, take it up with you and let it go: the rival takes the damage when it hits the ground. It doesn't affect rivals weighing 200 kg or more.",
+      "cuando": "Use it against rivals that aren't very heavy."
+    },
+    "minimize": {
+      "que": "You shrink to half your size for 8 s: you are harder to hit.",
+      "cuando": "Use it when the rival is about to attack you."
     }
   },
   "battleEvents": {
@@ -7135,6 +7174,7 @@
       "{0} fell severely"
     ],
     "noPuedeSubir": "Can't go higher!",
+    "seRedujo": "It shrank!",
     "inmune": "Immune",
     "desperto": "Woke up!",
     "resiste": "Resisted!",

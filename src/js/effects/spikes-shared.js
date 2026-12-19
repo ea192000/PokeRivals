@@ -17,11 +17,12 @@ var ESTILOS = {
     ancho: 1.1,
     estela: 15132350
   },
+  // Twineedle: stingers, longer and a bit thicker than Pin Missile's needles
   veneno: {
     relleno: 15790264,
     borde: 7027599,
-    largo: 8,
-    ancho: 1.3,
+    largo: 13,
+    ancho: 1.8,
     estela: 11562208
   },
   carambano: {
@@ -125,5 +126,5 @@ function vistaPunta(nombre) {
 }
 
 export {
-  vistaPunta
+  vistaPunta, dibujarPunta, ESTILOS as estilosPunta
 };

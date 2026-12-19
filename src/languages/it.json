@@ -80,6 +80,10 @@
     "marcaQue": "Un cerchio a terra indica dove punta il mouse. Col joystick non appare.",
     "teclas": "MOSTRA SCORCIATOIE",
     "teclasQue": "Ogni pulsante mostra il tasto che lo attiva. I tasti funzionano anche se sono nascosti.",
+    "marcasIguales": "SEGNI {@ui.jugador|mayus}",
+    "marcasIgualesQue": "Se in campo ci sono due {@names.pokemon} uguali, un segno sopra ciascuno indica la sua squadra.",
+    "pausaFoco": "PAUSA FUORI FOCUS",
+    "pausaFocoQue": "La lotta si ferma mentre la finestra del gioco è nascosta o ridotta a icona. Una {@hub.combateEnRedEtiqueta|minus} non si ferma mai.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "RIDUCI DANNI",
@@ -2441,7 +2445,14 @@
     "high-horsepower": "Forza Equina",
     "toxic-spikes": "Fielepunte",
     "venoshock": "Velenoshock",
-    "misty-explosion": "Nebbioscoppio"
+    "misty-explosion": "Nebbioscoppio",
+    "attract": "Attrazione",
+    "captivate": "Incanto",
+    "grass-knot": "Laccioerboso",
+    "heavy-slam": "Pesobomba",
+    "heat-crash": "Marchiafuoco",
+    "sky-drop": "Cadutalibera",
+    "minimize": "Minimizzato"
   },
   "events": {
     "ladrones": {
@@ -5938,8 +5949,8 @@
       "cuando": "Usala solo se non hai un'altra {@names.movimiento}."
     },
     "cut": {
-      "que": "Sferri un fendente in un arco di 45° con una portata di 34.",
-      "cuando": "Il suo arco è stretto: usala contro l'avversario proprio davanti a te."
+      "que": "Sferri un fendente in un arco di 90° con una portata di 34.",
+      "cuando": "Usala contro l'avversario davanti a te."
     },
     "mega-punch": {
       "que": "Sferri un pugno con una portata di 70 e un preavviso di 0,45 s.",
@@ -6094,11 +6105,11 @@
       "cuando": "È una breve carica di tipo {@types.fairy}: usala da vicino, infligge buoni danni."
     },
     "raging-bull": {
-      "que": "Ti lanci in linea retta con una carica con una portata di 140 e breve preavviso di 0,2 s. Se va a segno e ha effetto sull'avversario, rompe i suoi schermi difensivi. Il suo tipo cambia in base alla forma che la usa. Non subisci contraccolpo.",
+      "que": "Ti lanci in linea retta con una carica con una portata di 140 e breve preavviso di 0,2 s. Se va a segno, rompi gli schermi difensivi dell'avversario e lo sbalzi in aria a 26 di distanza. Il suo tipo cambia in base alla forma che la usa. Non subisci contraccolpo.",
       "cuando": "{@moveInfo.brick-break.cuando}"
     },
     "high-horsepower": {
-      "que": "Ti lanci in una corsa dritta a tutta velocità, con una portata di 110 e breve preavviso di 0,2 s.",
+      "que": "Ti lanci in una corsa dritta a tutta velocità, con una portata di 110 e breve preavviso di 0,2 s. Se va a segno, sbalzi in aria l'avversario a 60 di distanza.",
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
@@ -6322,7 +6333,7 @@
       "cuando": "Usala a distanza. Se arriva l'aumento delle statistiche, la lotta gira a tuo favore."
     },
     "disarming-voice": {
-      "que": "Attacchi con un cono sonoro di 90° e raggio 118 davanti a te. Respinge di 28 chi colpisce.",
+      "que": "Attacchi con un cono sonoro di 79° e raggio 118 davanti a te. Respinge di 28 chi colpisce.",
       "cuando": "Usala come {@names.movimiento} di tipo {@types.fairy} da vicino: colpisce tutti quelli che hai davanti."
     },
     "alluring-voice": {
@@ -6790,7 +6801,7 @@
       "cuando": "Si schiva durante il preavviso (0,45 s), dopo no: usala quando l'avversario non può uscire dalla zona."
     },
     "hyper-voice": {
-      "que": "Attacchi con un cono sonoro di raggio 118 davanti a te.",
+      "que": "Attacchi con un cono sonoro di 108° e raggio 110 davanti a te.",
       "cuando": "È un'area di tipo {@types.normal} ravvicinata: colpisce tutti quelli che hai davanti."
     },
     "boomburst": {
@@ -7038,15 +7049,15 @@
       "cuando": "Usala quando non li vedi: un lampo li mostra."
     },
     "moonlight": {
-      "que": "Recuperi il 50% dei tuoi {@stats.ps} (75% con {@fields.sol.nombre|minus}, 25% con {@fields.lluvia.nombre|minus}, sabbia o {@fields.nieve.nombre|minus}) restando scoperto.",
+      "que": "Recuperi il 50% dei tuoi {@stats.ps} (75% con {@fields.sol.nombre|minus} o di notte, 25% con {@fields.lluvia.nombre|minus}, sabbia o {@fields.nieve.nombre|minus}) restando scoperto.",
       "cuando": "Usala lontano dall'avversario e senza pressione: ti riprendi, ma resti scoperto. Funziona meglio con {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Recuperi il 50% dei tuoi {@stats.ps} (75% con {@fields.sol.nombre|minus} o di mattina, 25% con {@fields.lluvia.nombre|minus}, sabbia o {@fields.nieve.nombre|minus}) restando scoperto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Recuperi il 50% dei tuoi {@stats.ps} (75% con {@fields.sol.nombre|minus} o di pomeriggio, 25% con {@fields.lluvia.nombre|minus}, sabbia o {@fields.nieve.nombre|minus}) restando scoperto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -7284,6 +7295,34 @@
     "iron-defense": {
       "que": "{@moveInfo.acid-armor.que}",
       "cuando": "Usala prima che ti raggiunga un avversario con {@names.movimiento|plural} fisiche."
+    },
+    "attract": {
+      "que": "Lanci un cuore lento con 100 di portata: il primo avversario che tocca può innamorarsi e non attaccare per 4 s. È più probabile se è del sesso opposto.",
+      "cuando": "È lento: lancialo da vicino a un avversario del sesso opposto."
+    },
+    "captivate": {
+      "que": "Lanci un cono lungo e stretto con portata 130 che può ridurre di 2 livelli (-50%) l'{@stats.ataqueEspecial} dell'avversario per 10 s. È più probabile se è del sesso opposto.",
+      "cuando": "Usala contro l'avversario del sesso opposto che attacca da lontano."
+    },
+    "grass-knot": {
+      "que": "Crei un cerchio d'erba a terra di raggio 24. A 0,6 s, delle liane afferrano l'avversario dentro e lo sbattono a terra. La potenza dipende dal peso dell'avversario, da 20 a 120. Non ha effetto su chi vola o salta.",
+      "cuando": "Usala contro gli avversari pesanti."
+    },
+    "heavy-slam": {
+      "que": "Fai un salto con una portata di 120 e piombi con tutto il tuo peso sull'avversario. La potenza dipende da quanto pesi più dell'avversario, da 40 a 120.",
+      "cuando": "Usala contro avversari molto più leggeri di te."
+    },
+    "heat-crash": {
+      "que": "Fai un salto con una portata di 120 avvolto dal fuoco e piombi con tutto il tuo peso sull'avversario. La potenza dipende da quanto pesi più dell'avversario, da 40 a 120.",
+      "cuando": "{@moveInfo.heavy-slam.cuando}"
+    },
+    "sky-drop": {
+      "que": "Crei un cerchio a terra di raggio 30. Afferri l'avversario che c'è dentro, lo porti su con te e lo lasci andare: l'avversario subisce il danno quando tocca terra. Non ha effetto sugli avversari di 200 kg o più.",
+      "cuando": "Usala contro avversari non troppo pesanti."
+    },
+    "minimize": {
+      "que": "Riduci la tua taglia della metà per 8 s: è più difficile colpirti.",
+      "cuando": "Usala quando l'avversario sta per attaccarti."
     }
   },
   "battleEvents": {
@@ -7334,6 +7373,7 @@
       "{0} cala moltissimo"
     ],
     "noPuedeSubir": "Non sale più!",
+    "seRedujo": "Si è rimpicciolito!",
     "inmune": "Immune",
     "desperto": "Si sveglia!",
     "resiste": "Resiste!",

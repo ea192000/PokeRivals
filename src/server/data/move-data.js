@@ -397,6 +397,13 @@ window.__PR_MOVIMIENTOS = {
   "venoshock": 392,
   "night-slash": 125,
   "misty-explosion": 393,
+  "attract": 394,
+  "captivate": 395,
+  "grass-knot": 396,
+  "heavy-slam": 397,
+  "heat-crash": 398,
+  "sky-drop": 399,
+  "minimize": 400,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

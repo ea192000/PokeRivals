@@ -99,7 +99,8 @@ void main() {
   float rho = length(p);
   float th = atan(p.y, p.x);
   float anillo = smoothstep(0.22, 0.42, rho) * (1.0 - smoothstep(0.92, 1.05, rho));
-  float brazo = fract(th * 3.0 / 6.28318 + uSpin + rho * 0.55 + uSeed);
+  // the arms curve back from the way they spin
+  float brazo = fract(th * 3.0 / 6.28318 + uSpin - rho * 0.55 + uSeed);
   float n = fbm(vec2(th * 2.0 - uTime * 6.0, rho * 6.0 + uSeed));
   float d = (brazo - 0.5);
   float cinta = exp(-d * d / (0.006 + 0.004 * n));

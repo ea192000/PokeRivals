@@ -2169,8 +2169,8 @@
       (eq.lugares || []).forEach(function (s) {
         if (!eq.sets[s] && porSlot[s]) {
           eq.sets[s] = fotoDeSet(porSlot[s]);
-          // Only the active team shares the global Unown; another team rolls its own
-          if (eq !== equipoActivoDe(e)) delete eq.sets[s].unown;
+          // A Pokémon that enters a team rolls its own Unown, also in the active team (a new team is the active one)
+          delete eq.sets[s].unown;
         }
         // Sets made before passives were per team: they take the global one at that moment
         else if (eq.sets[s] && !eq.sets[s].pasiva && porSlot[s] && porSlot[s].pasiva) eq.sets[s].pasiva = porSlot[s].pasiva;
@@ -4367,6 +4367,38 @@
   var FORMATO_REGALO = "pokerivals-gift";
   // The member fields a gifted Pokémon keeps
   var CAMPOS_REGALO = ["dex", "nivel", "movimientos", "shiny", "ev", "naturaleza", "pasiva", "pasivas", "pasivaDex", "unown"];
+  // Signature of a gift: a hash of its content (keys in order) with a key of the game, so editing the file (another
+  // Pokémon, level, amount) makes it "damaged". Not unbreakable: the key is in the code. v 2 = signed
+  var CLAVE_REGALO = "pkr-regalo-7f3c91e2-a6d4";
+  function ordenado(x) {
+    if (Array.isArray(x)) return x.map(ordenado);
+    if (x && typeof x === "object") {
+      var o = {};
+      Object.keys(x).sort().forEach(function (k) { o[k] = ordenado(x[k]); });
+      return o;
+    }
+    return x;
+  }
+  function hash53(s, semilla) {
+    var h1 = 0xdeadbeef ^ semilla, h2 = 0x41c6ce57 ^ semilla;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 2654435761);
+      h2 = Math.imul(h2 ^ c, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  }
+  function firmaRegalo(d) {
+    var copia = {};
+    Object.keys(d).forEach(function (k) { if (k !== "firma") copia[k] = d[k]; });
+    var s = CLAVE_REGALO + JSON.stringify(ordenado(copia));
+    return hash53(s, 1) + hash53(s, 7);
+  }
+  function regaloValido(d) {
+    return !!d && d.formato === FORMATO_REGALO && typeof d.id === "string" && !!d.id && typeof d.firma === "string" && d.firma === firmaRegalo(d);
+  }
   ServidorLocal.prototype.enAlgunEquipo = function (slot) {
     return ((this.estado.equipos && this.estado.equipos.equipos) || []).some(function (eq) { return (eq.lugares || []).indexOf(slot) !== -1; });
   };
@@ -4389,7 +4421,7 @@
     var e = this.estado;
     if (!e.progreso || this.real) return { error: "nada" };
     if (e.run) return { error: "gimnasio" };
-    var base = { formato: FORMATO_REGALO, v: 1, id: azarId(16), fecha: Date.now() };
+    var base = { formato: FORMATO_REGALO, v: 2, id: azarId(16), fecha: Date.now() };
     if (pedido.slot !== undefined) {
       var m = this.buscarSlot(pedido.slot);
       if (!m || this.enAlgunEquipo(m.slot) || this.enCrianza(m.slot)) return { error: "slot" };
@@ -4397,12 +4429,14 @@
       CAMPOS_REGALO.forEach(function (k) { if (m[k] !== undefined) p[k] = JSON.parse(JSON.stringify(m[k])); });
       base.tipo = "pokemon";
       base.pokemon = p;
+      base.firma = firmaRegalo(base);
       return base;
     }
     var cant = pedido.cantidad | 0;
     if (!OBJETOS[pedido.objeto] || cant < 1 || cant > this.cantidadVendible(pedido.objeto)) return { error: "objeto" };
     base.tipo = "objeto";
     base.objeto = { id: pedido.objeto, cantidad: cant };
+    base.firma = firmaRegalo(base);
     return base;
   };
   // The gift was saved in its file: it leaves the profile
@@ -4432,7 +4466,7 @@
   // not fit: their limit), gimnasio (a gym in progress)
   ServidorLocal.prototype.recibirRegalo = function (d) {
     var e = this.estado;
-    if (!d || d.formato !== FORMATO_REGALO || typeof d.id !== "string" || !d.id) return { error: "formato" };
+    if (!regaloValido(d)) return { error: "formato" };
     if (!e.progreso || this.real) return { error: "nada" };
     if (e.run) return { error: "gimnasio" };
     if (!Array.isArray(e.receivedGifts)) e.receivedGifts = [];
@@ -4472,7 +4506,7 @@
   // What a gift holds, to show it before receiving it (NETWORK BATTLE's chat): { tipo, key, dex, nivel, shiny, unown }
   // or { tipo, objeto, cantidad }; null if it is not a gift
   ServidorLocal.prototype.resumenRegalo = function (d) {
-    if (!d || d.formato !== FORMATO_REGALO || typeof d.id !== "string" || !d.id) return null;
+    if (!regaloValido(d)) return null;
     if (d.tipo === "pokemon" && d.pokemon && this.keyDe(Number(d.pokemon.dex))) {
       var p = d.pokemon;
       return { tipo: "pokemon", key: this.keyDe(Number(p.dex)), dex: Number(p.dex), nivel: Math.max(1, Math.min(100, Number(p.nivel) | 0)), shiny: p.shiny === true, unown: p.unown };

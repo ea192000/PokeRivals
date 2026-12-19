@@ -1359,6 +1359,22 @@
     despiste: function (actor) { return esDespiste(actor, true); },
     // G-Max Cuddle uses the same chance as Cute Charm
     chanceEnamorar: function (portador, otro) { return chanceEnamorar(portador, otro); },
+    // Captivate: the same chance by sex as Cute Charm (opposite 100%, any 50%, none or same 0%).
+    // null: Oblivious stopped it (it shows its own banner)
+    bySex: function (ctx, atacante, victima) {
+      if (esDespiste(victima, true)) return null;
+      return rndSim(ctx) < chanceEnamorar(atacante, victima);
+    },
+    // null: it did not work by sex (the attack shows its «no effect»); false: something else stopped it (Oblivious)
+    infatuateByMove: function (ctx, atacante, victima) {
+      if (!victima || !victima.menores) return false;
+      if (rndSim(ctx) >= chanceEnamorar(atacante, victima)) return null;
+      if (!victima.menores.enamorarse(ENAMORADO)) return false;
+      if (victima.drawBars) victima.drawBars();
+      if (window.__PR_AMOR) window.__PR_AMOR(ctx, victima);
+      cartel(ctx, victima, "enamoro", [{ poke: victima }], COLOR_AMOR);
+      return true;
+    },
     pesoKg: function (actor, contra) { return pesoKg(actor, contra); },
     alturaM: function (actor) { return alturaM(actor); },
     alMega: function (actor, dexMega) {
@@ -2478,6 +2494,8 @@
     },
     // Quick Draw: these attacks charge twice as fast (the clock advances ×2)
     // Power Herb: long wind-ups finish almost instantly once, then the herb is spent (bayas tick)
+    // Hyper Cutter, unannounced: Cut reaches twice as far and twice as wide (in Gen 3 it cut more grass outside battle)
+    cutScale: function (actor, moveId) { return moveId === "cut" && actor && pas(actor) === "hyper-cutter" ? 2 : 1; },
     factorCarga: function (actor, moveId) {
       var qd = actor && CARGA_LENTA[moveId] && pas(actor) === "quick-draw" ? QUICK_DRAW_FACTOR : 1;
       if (actor && CARGA_LENTA[moveId] && actor.objetos && actor.objetos.bayaSinGastar && actor.objetos.bayaSinGastar("hierbaPoder")) {

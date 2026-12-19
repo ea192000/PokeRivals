@@ -70,8 +70,9 @@ var m = {
     impact = null;
     reloj = new u;
     escala;
-    constructor(e, t, n = 1) {
-      this.ctx = e, this.escala = n, this.regla = t, this.caster = t.caster, this.geo = new l(e, t, g.alturaFin), this.geo.locateMouth(), e.fx.world.addChildAt(this.wave.mesh, 0), e.fx.world.addChild(this.mouthOrb.mesh, this.hitOrb.mesh), this.caster.flashTint(m.casterTint, t.perfil.carga), this.fases = new c(e, t, {
+    // aliento (Dragon Breath): the wave without the dragon head (dragon-pulse-art.js uBreath)
+    constructor(e, t, n = 1, aliento = !1) {
+      this.wave.u.uBreath = aliento ? 1 : 0, this.ctx = e, this.escala = n, this.regla = t, this.caster = t.caster, this.geo = new l(e, t, g.alturaFin), this.geo.locateMouth(), e.fx.world.addChildAt(this.wave.mesh, 0), e.fx.world.addChild(this.mouthOrb.mesh, this.hitOrb.mesh), this.caster.flashTint(m.casterTint, t.perfil.carga), this.fases = new c(e, t, {
         ahogo: () => this.fizzle(),
         golpe: () => this.onHit(),
         apaga: () => this.turnOff()

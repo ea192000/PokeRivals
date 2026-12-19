@@ -3135,6 +3135,55 @@
       "poder": 100,
       "precision": 100,
       "pp": 5
+    },
+    "attract": {
+      "tipo": "normal",
+      "clase": "estado",
+      "poder": 0,
+      "precision": 100,
+      "pp": 15
+    },
+    "captivate": {
+      "tipo": "normal",
+      "clase": "estado",
+      "poder": 0,
+      "precision": 100,
+      "pp": 20
+    },
+    "grass-knot": {
+      "tipo": "grass",
+      "clase": "especial",
+      "poder": 120,
+      "precision": 100,
+      "pp": 20
+    },
+    "heavy-slam": {
+      "tipo": "steel",
+      "clase": "fisico",
+      "poder": 120,
+      "precision": 100,
+      "pp": 10
+    },
+    "heat-crash": {
+      "tipo": "fire",
+      "clase": "fisico",
+      "poder": 120,
+      "precision": 100,
+      "pp": 10
+    },
+    "sky-drop": {
+      "tipo": "flying",
+      "clase": "fisico",
+      "poder": 60,
+      "precision": 100,
+      "pp": 10
+    },
+    "minimize": {
+      "tipo": "normal",
+      "clase": "estado",
+      "poder": 0,
+      "precision": null,
+      "pp": 10
     }
   },
   "pokemon": {
@@ -3212,7 +3261,10 @@
         "tackle",
         "take-down",
         "vine-whip",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3305,7 +3357,10 @@
         "tackle",
         "take-down",
         "vine-whip",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3407,7 +3462,10 @@
         "take-down",
         "vine-whip",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3519,7 +3577,9 @@
         "tackle",
         "take-down",
         "wing-attack",
-        "shadow-claw"
+        "shadow-claw",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -3638,7 +3698,9 @@
         "tackle",
         "take-down",
         "wing-attack",
-        "shadow-claw"
+        "shadow-claw",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -3778,7 +3840,11 @@
         "scale-shot",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heat-crash",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -3898,7 +3964,9 @@
         "whirlpool",
         "withdraw",
         "zen-headbutt",
-        "gyro-ball"
+        "gyro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4012,7 +4080,9 @@
         "whirlpool",
         "withdraw",
         "zen-headbutt",
-        "gyro-ball"
+        "gyro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4141,7 +4211,9 @@
         "withdraw",
         "zen-headbutt",
         "gyro-ball",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4303,7 +4375,9 @@
         "take-down",
         "twister",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4465,7 +4539,9 @@
         "giga-impact",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -4545,7 +4621,9 @@
         "tackle",
         "take-down",
         "twister",
-        "wing-attack"
+        "wing-attack",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4621,7 +4699,9 @@
         "tackle",
         "take-down",
         "twister",
-        "wing-attack"
+        "wing-attack",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4699,7 +4779,9 @@
         "take-down",
         "twister",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4791,7 +4873,10 @@
         "take-down",
         "water-gun",
         "zen-headbutt",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4898,7 +4983,10 @@
         "water-gun",
         "zen-headbutt",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4985,7 +5073,9 @@
         "swift",
         "take-down",
         "twister",
-        "wing-attack"
+        "wing-attack",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5070,7 +5160,9 @@
         "take-down",
         "twister",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5167,7 +5259,9 @@
         "scale-shot",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bind",
@@ -5267,7 +5361,9 @@
         "giga-impact",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bind",
@@ -5380,7 +5476,10 @@
         "take-down",
         "thunder-shock",
         "alluring-voice",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -5498,7 +5597,10 @@
         "alluring-voice",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -5605,7 +5707,9 @@
         "shadow-claw",
         "scorching-sands",
         "high-horsepower",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -5713,7 +5817,9 @@
         "shadow-claw",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -5804,7 +5910,9 @@
         "water-pulse",
         "shadow-claw",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5902,7 +6010,9 @@
         "water-pulse",
         "shadow-claw",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6045,7 +6155,9 @@
         "scorching-sands",
         "high-horsepower",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6146,7 +6258,9 @@
         "smart-strike",
         "shadow-claw",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6242,7 +6356,9 @@
         "smart-strike",
         "shadow-claw",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6384,7 +6500,9 @@
         "scorching-sands",
         "high-horsepower",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6529,7 +6647,11 @@
         "zen-headbutt",
         "alluring-voice",
         "last-resort",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6679,7 +6801,11 @@
         "alluring-voice",
         "last-resort",
         "giga-impact",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6776,7 +6902,9 @@
         "tackle",
         "tail-whip",
         "take-down",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6879,7 +7007,9 @@
         "take-down",
         "zen-headbutt",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7023,7 +7153,10 @@
         "alluring-voice",
         "gyro-ball",
         "last-resort",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -7170,7 +7303,11 @@
         "gyro-ball",
         "last-resort",
         "giga-impact",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -7268,7 +7405,9 @@
         "twister",
         "wing-attack",
         "zen-headbutt",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bite",
@@ -7369,7 +7508,9 @@
         "x-scissor",
         "zen-headbutt",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bite",
@@ -7453,7 +7594,10 @@
         "poison-powder",
         "rage",
         "take-down",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -7528,7 +7672,10 @@
         "poison-powder",
         "rage",
         "take-down",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -7606,7 +7753,10 @@
         "rage",
         "take-down",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -7696,7 +7846,10 @@
         "screech",
         "slash",
         "take-down",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -7794,7 +7947,10 @@
         "slash",
         "take-down",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -7880,7 +8036,9 @@
         "take-down",
         "zen-headbutt",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7982,7 +8140,9 @@
         "zen-headbutt",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -8076,7 +8236,9 @@
         "smack-down",
         "take-down",
         "shadow-claw",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8174,7 +8336,9 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8283,7 +8447,9 @@
         "zap-cannon",
         "shadow-claw",
         "last-resort",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8400,7 +8566,9 @@
         "shadow-claw",
         "last-resort",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8523,7 +8691,9 @@
         "water-pulse",
         "whirlpool",
         "zen-headbutt",
-        "shadow-claw"
+        "shadow-claw",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8653,7 +8823,10 @@
         "whirlpool",
         "zen-headbutt",
         "shadow-claw",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8778,7 +8951,9 @@
         "take-down",
         "vacuum-wave",
         "shadow-claw",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8899,7 +9074,9 @@
         "vacuum-wave",
         "shadow-claw",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8993,7 +9170,9 @@
         "rock-smash",
         "swift",
         "take-down",
-        "thunder-fang"
+        "thunder-fang",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "ember",
@@ -9099,7 +9278,10 @@
         "take-down",
         "thunder-fang",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "ember",
@@ -9190,7 +9372,9 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "whirlpool"
+        "whirlpool",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9289,7 +9473,9 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "whirlpool"
+        "whirlpool",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9408,7 +9594,9 @@
         "water-pulse",
         "whirlpool",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9503,7 +9691,10 @@
         "swift",
         "take-down",
         "zap-cannon",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -9598,7 +9789,10 @@
         "swift",
         "take-down",
         "zap-cannon",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -9700,7 +9894,10 @@
         "take-down",
         "zap-cannon",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -9796,7 +9993,10 @@
         "tackle",
         "take-down",
         "vacuum-wave",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -9893,7 +10093,10 @@
         "tackle",
         "take-down",
         "vacuum-wave",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -9997,7 +10200,10 @@
         "vacuum-wave",
         "giga-impact",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10080,7 +10286,10 @@
         "take-down",
         "vine-whip",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10164,7 +10373,10 @@
         "vine-whip",
         "morning-sun",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10254,7 +10466,10 @@
         "morning-sun",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10350,7 +10565,9 @@
         "whirlpool",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -10455,7 +10672,9 @@
         "reflect-type",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -10554,7 +10773,9 @@
         "tackle",
         "take-down",
         "gyro-ball",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10651,7 +10872,10 @@
         "tackle",
         "take-down",
         "gyro-ball",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10753,7 +10977,10 @@
         "take-down",
         "gyro-ball",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10836,7 +11063,9 @@
         "tackle",
         "tail-whip",
         "take-down",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10933,7 +11162,9 @@
         "smart-strike",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11049,7 +11280,10 @@
         "water-pulse",
         "whirlpool",
         "zap-cannon",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11183,7 +11417,10 @@
         "withdraw",
         "zap-cannon",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11274,7 +11511,8 @@
         "thunder-shock",
         "zap-cannon",
         "gyro-ball",
-        "electro-ball"
+        "electro-ball",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11363,7 +11601,8 @@
         "zap-cannon",
         "gyro-ball",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11455,7 +11694,9 @@
         "take-down",
         "twister",
         "last-resort",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -11540,7 +11781,9 @@
         "supersonic",
         "swift",
         "take-down",
-        "wing-attack"
+        "wing-attack",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -11633,7 +11876,9 @@
         "swift",
         "take-down",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -11719,7 +11964,9 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "smart-strike"
+        "smart-strike",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -11811,7 +12058,9 @@
         "whirlpool",
         "alluring-voice",
         "smart-strike",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -11907,7 +12156,10 @@
         "take-down",
         "zap-cannon",
         "zen-headbutt",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "minimize"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -12020,7 +12272,10 @@
         "zen-headbutt",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "minimize"
       ],
       "movimientosBasicos": [
         "swift",
@@ -12111,7 +12366,9 @@
         "water-pulse",
         "whirlpool",
         "withdraw",
-        "toxic-spikes"
+        "toxic-spikes",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -12210,7 +12467,9 @@
         "withdraw",
         "smart-strike",
         "giga-impact",
-        "toxic-spikes"
+        "toxic-spikes",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -12308,7 +12567,9 @@
         "smog",
         "zap-cannon",
         "reflect-type",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -12408,7 +12669,9 @@
         "shadow-claw",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -12523,7 +12786,9 @@
         "giga-impact",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -12618,7 +12883,10 @@
         "gyro-ball",
         "scorching-sands",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -12721,7 +12989,10 @@
         "swift",
         "take-down",
         "zap-cannon",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -12827,7 +13098,10 @@
         "take-down",
         "zap-cannon",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -12921,7 +13195,9 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13021,7 +13297,9 @@
         "water-pulse",
         "whirlpool",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13278,7 +13556,10 @@
         "rage",
         "rollout",
         "take-down",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13384,7 +13665,10 @@
         "take-down",
         "zen-headbutt",
         "growth",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13491,7 +13775,9 @@
         "take-down",
         "water-gun",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13606,7 +13892,9 @@
         "water-gun",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13709,7 +13997,9 @@
         "tackle",
         "take-down",
         "vacuum-wave",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13806,7 +14096,9 @@
         "tackle",
         "take-down",
         "vacuum-wave",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13922,7 +14214,9 @@
         "whirlpool",
         "zen-headbutt",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14012,7 +14306,9 @@
         "zap-cannon",
         "gyro-ball",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14098,7 +14394,9 @@
         "gyro-ball",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14211,7 +14509,10 @@
         "smart-strike",
         "giga-impact",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14357,7 +14658,11 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14493,7 +14798,11 @@
         "zap-cannon",
         "zen-headbutt",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14586,7 +14895,10 @@
         "take-down",
         "vine-whip",
         "morning-sun",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -14709,7 +15021,9 @@
         "zap-cannon",
         "shadow-claw",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14800,7 +15114,9 @@
         "water-gun",
         "water-pulse",
         "whirlpool",
-        "scale-shot"
+        "scale-shot",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14891,7 +15207,9 @@
         "water-pulse",
         "whirlpool",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14982,7 +15300,9 @@
         "water-pulse",
         "whirlpool",
         "smart-strike",
-        "scale-shot"
+        "scale-shot",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15074,7 +15394,9 @@
         "whirlpool",
         "smart-strike",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15171,7 +15493,9 @@
         "whirlpool",
         "zap-cannon",
         "gyro-ball",
-        "reflect-type"
+        "reflect-type",
+        "attract",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15284,7 +15608,10 @@
         "zen-headbutt",
         "gyro-ball",
         "giga-impact",
-        "reflect-type"
+        "reflect-type",
+        "attract",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15410,7 +15737,10 @@
         "zen-headbutt",
         "haze",
         "smokescreen",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -15505,7 +15835,9 @@
         "wing-attack",
         "morning-sun",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "leer",
@@ -15618,7 +15950,10 @@
         "water-gun",
         "water-pulse",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15723,7 +16058,9 @@
         "take-down",
         "thunder-shock",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -15826,7 +16163,10 @@
         "tackle",
         "take-down",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15929,7 +16269,9 @@
         "take-down",
         "giga-impact",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bind",
@@ -16028,7 +16370,9 @@
         "zen-headbutt",
         "smart-strike",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16171,7 +16515,9 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16287,7 +16633,9 @@
         "zen-headbutt",
         "alluring-voice",
         "smart-strike",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -16388,7 +16736,9 @@
         "tail-whip",
         "take-down",
         "alluring-voice",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16493,7 +16843,9 @@
         "whirlpool",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16599,7 +16951,9 @@
         "alluring-voice",
         "last-resort",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16705,7 +17059,9 @@
         "alluring-voice",
         "last-resort",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16905,7 +17261,9 @@
         "withdraw",
         "gyro-ball",
         "reflect-type",
-        "toxic-spikes"
+        "toxic-spikes",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17016,7 +17374,9 @@
         "gyro-ball",
         "giga-impact",
         "reflect-type",
-        "toxic-spikes"
+        "toxic-spikes",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17121,7 +17481,9 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "whirlpool"
+        "whirlpool",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -17245,7 +17607,9 @@
         "water-pulse",
         "whirlpool",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -17361,7 +17725,10 @@
         "twister",
         "wing-attack",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "bite",
@@ -17491,7 +17858,11 @@
         "zen-headbutt",
         "last-resort",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate",
+        "heavy-slam",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17590,7 +17961,8 @@
         "twister",
         "water-gun",
         "water-pulse",
-        "giga-impact"
+        "giga-impact",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17686,7 +18058,8 @@
         "twister",
         "zap-cannon",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -17778,7 +18151,8 @@
         "twister",
         "wing-attack",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "ember",
@@ -17879,7 +18253,9 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17982,7 +18358,9 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18124,7 +18502,10 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18281,7 +18662,8 @@
         "zen-headbutt",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18567,7 +18949,13 @@
         "toxic-spikes",
         "venoshock",
         "brutal-swing",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "heavy-slam",
+        "heat-crash",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18698,7 +19086,9 @@
         "zen-headbutt",
         "giga-impact",
         "venoshock",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bite",
@@ -18799,7 +19189,10 @@
         "tail-whip",
         "take-down",
         "thunder-shock",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -18910,7 +19303,10 @@
         "water-pulse",
         "zen-headbutt",
         "alluring-voice",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19018,7 +19414,10 @@
         "water-pulse",
         "zen-headbutt",
         "alluring-voice",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "swift",
@@ -19101,7 +19500,10 @@
         "rage",
         "take-down",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -19202,7 +19604,9 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -19309,7 +19713,10 @@
         "zen-headbutt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19417,7 +19824,9 @@
         "take-down",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19555,7 +19964,10 @@
         "water-gun",
         "water-pulse",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19666,7 +20078,10 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19775,7 +20190,9 @@
         "morning-sun",
         "giga-impact",
         "venoshock",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "leer",
@@ -19872,7 +20289,9 @@
         "water-gun",
         "water-pulse",
         "scale-shot",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -20046,7 +20465,9 @@
         "swift",
         "tackle",
         "take-down",
-        "vacuum-wave"
+        "vacuum-wave",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20134,7 +20555,9 @@
         "vacuum-wave",
         "gyro-ball",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20222,7 +20645,10 @@
         "mud-slap",
         "pound",
         "water-pulse",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -20311,7 +20737,9 @@
         "swift",
         "take-down",
         "thunder-shock",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -20401,7 +20829,9 @@
         "screech",
         "smog",
         "tackle",
-        "take-down"
+        "take-down",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20534,7 +20964,11 @@
         "zen-headbutt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20938,7 +21372,24 @@
         "smart-strike",
         "shadow-claw",
         "night-slash",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "heavy-slam",
+        "heat-crash",
+        "sky-drop",
+        "minimize",
+        "venoshock",
+        "giga-impact",
+        "scorching-sands",
+        "toxic-spikes",
+        "last-resort",
+        "electro-ball",
+        "high-horsepower",
+        "reflect-type",
+        "triple-dive",
+        "boomburst"
       ]
     },
     "magnezone": {
@@ -21019,7 +21470,8 @@
         "thunder-shock",
         "gyro-ball",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21141,7 +21593,9 @@
         "zen-headbutt",
         "gyro-ball",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21290,7 +21744,11 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21397,7 +21855,10 @@
         "vine-whip",
         "morning-sun",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -21507,7 +21968,9 @@
         "take-down",
         "thunder-shock",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -21618,7 +22081,10 @@
         "tackle",
         "take-down",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "attract",
+        "captivate",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21724,7 +22190,10 @@
         "taunt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21824,7 +22293,9 @@
         "taunt",
         "alluring-voice",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22018,7 +22489,9 @@
         "alluring-voice",
         "last-resort",
         "giga-impact",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22121,7 +22594,9 @@
         "wing-attack",
         "morning-sun",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "leer",
@@ -22244,7 +22719,9 @@
         "vacuum-wave",
         "shadow-claw",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -22342,7 +22819,10 @@
         "tackle",
         "zen-headbutt",
         "haze",
-        "smokescreen"
+        "smokescreen",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -22421,7 +22901,11 @@
         "take-down",
         "water-pulse",
         "zen-headbutt",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22527,7 +23011,9 @@
         "zen-headbutt",
         "last-resort",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22605,7 +23091,9 @@
         "tail-whip",
         "zen-headbutt",
         "shadow-claw",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22687,7 +23175,9 @@
         "shadow-claw",
         "last-resort",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22789,7 +23279,9 @@
         "thunder-shock",
         "alluring-voice",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -22889,7 +23381,8 @@
         "take-down",
         "gyro-ball",
         "shadow-claw",
-        "night-slash"
+        "night-slash",
+        "attract"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -22994,7 +23487,8 @@
         "take-down",
         "gyro-ball",
         "shadow-claw",
-        "giga-impact"
+        "giga-impact",
+        "attract"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23080,7 +23574,9 @@
         "tackle",
         "tail-whip",
         "take-down",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23176,7 +23672,9 @@
         "tail-whip",
         "take-down",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23268,7 +23766,8 @@
         "slash",
         "take-down",
         "shadow-claw",
-        "scorching-sands"
+        "scorching-sands",
+        "attract"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23369,7 +23868,8 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "night-slash"
+        "night-slash",
+        "attract"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23466,7 +23966,9 @@
         "water-pulse",
         "shadow-claw",
         "last-resort",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23568,7 +24070,9 @@
         "last-resort",
         "giga-impact",
         "toxic-spikes",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23669,7 +24173,8 @@
         "take-down",
         "gyro-ball",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23766,7 +24271,8 @@
         "take-down",
         "gyro-ball",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23868,7 +24374,9 @@
         "gyro-ball",
         "giga-impact",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23961,7 +24469,9 @@
         "zen-headbutt",
         "giga-impact",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "minimize"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -24063,7 +24573,9 @@
         "zen-headbutt",
         "giga-impact",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "minimize"
       ],
       "movimientosBasicos": [
         "swift",
@@ -24167,7 +24679,9 @@
         "zen-headbutt",
         "growth",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -24278,7 +24792,8 @@
         "tail-whip",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract"
       ],
       "movimientosBasicos": [
         "growl",
@@ -24374,7 +24889,8 @@
         "water-pulse",
         "gyro-ball",
         "shadow-claw",
-        "night-slash"
+        "night-slash",
+        "attract"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24442,7 +24958,8 @@
         "tackle",
         "tail-whip",
         "take-down",
-        "high-horsepower"
+        "high-horsepower",
+        "attract"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24526,7 +25043,8 @@
         "take-down",
         "smart-strike",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24617,7 +25135,9 @@
         "take-down",
         "water-gun",
         "water-pulse",
-        "zen-headbutt"
+        "zen-headbutt",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24736,7 +25256,9 @@
         "giga-impact",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24813,7 +25335,8 @@
         "swift",
         "u-turn",
         "vacuum-wave",
-        "night-slash"
+        "night-slash",
+        "attract"
       ],
       "movimientosBasicos": [
         "peck",
@@ -24893,7 +25416,8 @@
         "toxic-spikes",
         "venoshock",
         "brutal-swing",
-        "misty-explosion"
+        "misty-explosion",
+        "attract"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24990,7 +25514,9 @@
         "zen-headbutt",
         "haze",
         "smokescreen",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -25372,7 +25898,8 @@
         "thunder-fang",
         "smart-strike",
         "giga-impact",
-        "scorching-sands"
+        "scorching-sands",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "ember",
@@ -25448,7 +25975,8 @@
         "take-down",
         "thunder-shock",
         "gyro-ball",
-        "electro-ball"
+        "electro-ball",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25526,7 +26054,8 @@
         "thunder-shock",
         "gyro-ball",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25838,7 +26367,9 @@
         "gyro-ball",
         "shadow-claw",
         "giga-impact",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -25936,7 +26467,10 @@
         "vine-whip",
         "work-up",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26069,7 +26603,11 @@
         "scale-shot",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heat-crash",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26211,7 +26749,11 @@
         "scale-shot",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heat-crash",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26346,7 +26888,9 @@
         "work-up",
         "zen-headbutt",
         "gyro-ball",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26449,7 +26993,9 @@
         "giga-impact",
         "toxic-spikes",
         "venoshock",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "peck",
@@ -26531,7 +27077,9 @@
         "twister",
         "wing-attack",
         "work-up",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26633,7 +27181,10 @@
         "thief",
         "zap-cannon",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -26761,7 +27312,10 @@
         "withdraw",
         "zap-cannon",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26882,7 +27436,9 @@
         "giga-impact",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -27005,7 +27561,9 @@
         "zap-cannon",
         "shadow-claw",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27110,7 +27668,9 @@
         "thrash",
         "giga-impact",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "bind",
@@ -27218,7 +27778,9 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27329,7 +27891,10 @@
         "twister",
         "wing-attack",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "bite",
@@ -27485,7 +28050,8 @@
         "zen-headbutt",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27642,7 +28208,8 @@
         "zen-headbutt",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27729,7 +28296,8 @@
         "u-turn",
         "vacuum-wave",
         "last-resort",
-        "night-slash"
+        "night-slash",
+        "attract"
       ],
       "movimientosBasicos": [
         "peck",
@@ -27836,7 +28404,9 @@
         "zen-headbutt",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27942,7 +28512,10 @@
         "giga-impact",
         "scorching-sands",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28051,7 +28624,9 @@
         "morning-sun",
         "giga-impact",
         "venoshock",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "leer",
@@ -28167,7 +28742,10 @@
         "alluring-voice",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -28285,7 +28863,10 @@
         "alluring-voice",
         "giga-impact",
         "electro-ball",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -28431,7 +29012,11 @@
         "alluring-voice",
         "last-resort",
         "giga-impact",
-        "misty-explosion"
+        "misty-explosion",
+        "attract",
+        "captivate",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28531,7 +29116,10 @@
         "morning-sun",
         "giga-impact",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -28640,7 +29228,10 @@
         "zen-headbutt",
         "gyro-ball",
         "giga-impact",
-        "reflect-type"
+        "reflect-type",
+        "attract",
+        "grass-knot",
+        "minimize"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28784,7 +29375,10 @@
         "zap-cannon",
         "scale-shot",
         "giga-impact",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -28894,7 +29488,9 @@
         "pound",
         "sheer-cold",
         "zen-headbutt",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -28989,7 +29585,10 @@
         "take-down",
         "vine-whip",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29122,7 +29721,11 @@
         "scale-shot",
         "giga-impact",
         "scorching-sands",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heat-crash",
+        "sky-drop"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -29257,7 +29860,9 @@
         "withdraw",
         "zen-headbutt",
         "gyro-ball",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29358,7 +29963,9 @@
         "take-down",
         "twister",
         "giga-impact",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29468,7 +30075,10 @@
         "take-down",
         "thunder-shock",
         "alluring-voice",
-        "electro-ball"
+        "electro-ball",
+        "attract",
+        "captivate",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -29577,7 +30187,9 @@
         "zap-cannon",
         "shadow-claw",
         "last-resort",
-        "night-slash"
+        "night-slash",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -29691,7 +30303,10 @@
         "vacuum-wave",
         "giga-impact",
         "high-horsepower",
-        "brutal-swing"
+        "brutal-swing",
+        "attract",
+        "captivate",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29807,7 +30422,9 @@
         "giga-impact",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -29903,7 +30520,9 @@
         "water-pulse",
         "whirlpool",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -30019,7 +30638,9 @@
         "zen-headbutt",
         "alluring-voice",
         "smart-strike",
-        "giga-impact"
+        "giga-impact",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -30097,7 +30718,9 @@
         "tail-whip",
         "take-down",
         "alluring-voice",
-        "last-resort"
+        "last-resort",
+        "attract",
+        "captivate"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30223,7 +30846,11 @@
         "zen-headbutt",
         "last-resort",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "attract",
+        "captivate",
+        "heavy-slam",
+        "heat-crash"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30447,7 +31074,8 @@
         "toxic",
         "trick-room",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -30539,7 +31167,8 @@
         "giga-impact",
         "reflect-type",
         "toxic-spikes",
-        "venoshock"
+        "venoshock",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -30639,7 +31268,8 @@
         "zen-headbutt",
         "giga-impact",
         "boomburst",
-        "misty-explosion"
+        "misty-explosion",
+        "grass-knot"
       ],
       "movimientosBasicos": [
         "disable",
@@ -30720,7 +31350,8 @@
         "giga-impact",
         "electro-ball",
         "scorching-sands",
-        "high-horsepower"
+        "high-horsepower",
+        "heavy-slam"
       ],
       "movimientosBasicos": [
         "electric-terrain",

@@ -6675,7 +6675,8 @@ function esperarContextoDeMusica() {
     let n = Z.escuchar(comprobar);
     Q.addEventListener(`statechange`, comprobar);
     function comprobar() {
-      if (!musicaActivada() || Q.state === `running` && !document.hidden) {
+      // With PAUSE WHEN UNFOCUSED off (settings-tabs.js) a hidden window does not hold the battle back
+      if (!musicaActivada() || Q.state === `running` && !document.hidden || document.hidden && window.__PR_PAUSA_FUERA_FOCO === !1) {
         n(), Q.removeEventListener(`statechange`, comprobar), e()
       } else if (Q.state === `closed`) {
         n(), Q.removeEventListener(`statechange`, comprobar), t(Error(window.PR_CONSOLA.texto(`audioCerrado`)))

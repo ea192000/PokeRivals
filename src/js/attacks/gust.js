@@ -35,7 +35,8 @@ var m = {
     }) => t <= i(e) * .85,
     alcanzaAire: !0
   },
-  cast: (e, t, n, r) => p(e, t, n, r, t => e.fx.add(new f(e, t))),
+  // The tornado is drawn lower than the shared one (gust-shared.js q.alto 7)
+  cast: (e, t, n, r) => p(e, t, n, r, t => e.fx.add(new f(e, t, 4.8))),
   indicator: {
     draw(e, {
       caster: t,

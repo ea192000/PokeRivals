@@ -392,6 +392,12 @@
     },
     {
      "id": "wood-hammer"
+    },
+    {
+     "id": "heavy-slam"
+    },
+    {
+     "id": "heat-crash"
     }
    ]
   },
@@ -820,6 +826,12 @@
     },
     {
      "id": "water-spout"
+    },
+    {
+     "id": "grass-knot"
+    },
+    {
+     "id": "sky-drop"
     }
    ]
   },
@@ -1016,6 +1028,12 @@
     },
     {
      "id": "yawn"
+    },
+    {
+     "id": "attract"
+    },
+    {
+     "id": "captivate"
     }
    ]
   },
@@ -1183,6 +1201,9 @@
     },
     {
      "id": "lock-on"
+    },
+    {
+     "id": "minimize"
     }
    ]
   },

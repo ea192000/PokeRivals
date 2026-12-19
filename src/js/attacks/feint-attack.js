@@ -5,16 +5,16 @@ import {
 import {
   Q as n,
   gt as r,
-  o as i,
   t as a,
   vt as o
 } from "/js/game/curves.js";
 import {
   f as s,
-  n as c,
-  t as l,
-  u
+  t as l
 } from "/js/game/textures.js";
+import {
+  Azote
+} from "/js/effects/lash-art.js";
 import {
   r as d,
   t as f
@@ -28,64 +28,9 @@ import {
 import {
   i as h,
   n as g,
-  r as _,
-  t as v
+  r as _
 } from "/js/effects/oriented-piece.js";
-var y = `#version 300 es
-precision highp float;
-in vec2 vUV;
-out vec4 finalColor;
-uniform float uTime;
-uniform float uSeed;
-uniform float uAlpha;
-uniform float uSweep;
-uniform float uUp;
-uniform float uHit;
-
-const vec3 INK = vec3(0.03, 0.03, 0.04);
-const vec3 SMOKE = vec3(0.12, 0.12, 0.14);
-const vec3 COLD = vec3(0.52, 0.56, 0.62);
-const vec3 BONE = vec3(0.86, 0.87, 0.88);
-${u}
-${c}
-
-void main() {
-  vec2 q = vec2(vUV.x, vUV.y * uUp);
-  float rho = length(q);
-  float th = atan(q.y, q.x);
-  if (th < -1.2) th += 6.28318;
-  float thL = mix(-0.5, 3.6, uSweep);
-  float u = (thL - th) / 2.4;
-  if (u < -0.1 || u > 1.2) { finalColor = vec4(0.0); return; }
-  float flow = fbm(vec2(th * 2.6 + uTime * 5.0, rho * 4.0 + uSeed));
-  float grain = fbm(q * 5.0 + vec2(-uTime * 2.0, uSeed));
-  // grueso atrás de la cabeza del azote y afinado en la cola; el borde se deshace en humo
-  float w = mix(0.26, 0.05, smoothstep(0.0, 1.0, u)) * (0.75 + 0.5 * flow);
-  float r0 = 1.0 + (flow - 0.5) * 0.12;
-  float d = abs(rho - r0);
-  float dens = smoothstep(w, w * 0.25, d) * smoothstep(-0.1, 0.06, u) * smoothstep(1.2, 0.55, u);
-  dens *= smoothstep(0.25, 0.6, grain + 0.35);
-  // el filo: un hilo de gris frío del lado de afuera, más vivo en la cabeza; hueso solo en la punta
-  float rim = exp(-pow((rho - r0 - w * 0.55) / 0.03, 2.0)) * smoothstep(0.7, 0.0, u) * dens;
-  float head = exp(-u * u * 60.0) * smoothstep(w, 0.0, d);
-  vec3 col = mix(INK, SMOKE, grain * 0.8);
-  col = mix(col, COLD, clamp(rim * 1.4, 0.0, 1.0));
-  col = mix(col, BONE, clamp(head * 0.45 + uHit * rim * 0.4, 0.0, 1.0));
-  float a = clamp(dens * 0.9, 0.0, 1.0);
-  float border = 1.0 - smoothstep(1.3, 1.45, max(abs(vUV.x), abs(vUV.y)));
-  finalColor = vec4(col * a, a) * border * uAlpha;
-}
-`,
-  b = class extends v {
-    constructor() {
-      super(y, `feint-attack-lash`, {
-        uSweep: 0,
-        uUp: 1,
-        uHit: 0
-      })
-    }
-  },
-  x = {
+var x = {
     quad: 2.2,
     uv: 1.45,
     azote: f.tajo,
@@ -97,7 +42,7 @@ void main() {
     ctx;
     regla;
     caster;
-    azote = new b;
+    azote = new Azote;
     pendientes = [];
     soltarOyente;
     time = 0;
@@ -152,7 +97,7 @@ void main() {
         return
       }
       let t = this.time - e.start,
-        n = i(a(t / x.azote)),
+        n = a(t / x.azote),
         r = a((t - x.azote) / x.fade);
       if (r >= 1) {
         this.azote.hide();

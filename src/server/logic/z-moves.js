@@ -6,7 +6,10 @@
   // Official Z-power table (wiki). Exceptions that exist on the roster.
   var EXCEPCION_POTENCIA = {
     hex: 160,
-    "mega-drain": 120
+    "mega-drain": 120,
+    "grass-knot": 160,
+    "heavy-slam": 160,
+    "heat-crash": 160
   };
 
   var STATS5 = ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"];
@@ -61,6 +64,8 @@
     whirlwind: { k: "stat", stat: "defensaEspecial", n: 1 },
     "wonder-room": { k: "stat", stat: "defensaEspecial", n: 1 },
     "magic-room": { k: "stat", stat: "defensaEspecial", n: 1 },
+    // Sp. Def +2
+    captivate: { k: "stat", stat: "defensaEspecial", n: 2 },
     // Speed +1
     "lovely-kiss": { k: "stat", stat: "velocidad", n: 1 },
     yawn: { k: "stat", stat: "velocidad", n: 1 },
@@ -90,6 +95,8 @@
     agility: { k: "borra" },
     endure: { k: "borra" },
     amnesia: { k: "borra" },
+    attract: { k: "borra" },
+    minimize: { k: "borra" },
     "soft-boiled": { k: "borra" },
     disable: { k: "borra" },
     "acid-armor": { k: "borra" },
@@ -444,7 +451,7 @@
     // without a stat bonus). A move nobody learns yet (sinAprendiz) stays out.
     var F = window.__PR_FICHAS || {};
     var ESTADO_TIPO = {
-      normal: ["sharpen", "work-up", "screech", "tail-whip", "leer", "splash", "pain-split", "harden", "growl", "roar", "growth", "reflect-type", "mind-reader", "wish", "glare", "mean-look", "whirlwind", "lovely-kiss", "yawn", "sing", "scary-face", "lock-on", "supersonic", "flash", "smokescreen", "focus-energy", "defense-curl", "endure", "soft-boiled", "disable", "milk-drink", "perish-song", "swords-dance", "double-team", "protect", "recover", "slack-off", "shell-smash", "morning-sun", "substitute", "belly-drum", "transform", "self-destruct", "explosion"],
+      normal: ["sharpen", "work-up", "screech", "tail-whip", "leer", "splash", "pain-split", "harden", "growl", "roar", "growth", "reflect-type", "mind-reader", "wish", "glare", "mean-look", "whirlwind", "lovely-kiss", "yawn", "sing", "scary-face", "lock-on", "supersonic", "flash", "smokescreen", "focus-energy", "defense-curl", "endure", "soft-boiled", "disable", "milk-drink", "perish-song", "swords-dance", "double-team", "protect", "recover", "slack-off", "shell-smash", "morning-sun", "substitute", "belly-drum", "transform", "self-destruct", "explosion", "attract", "captivate", "minimize"],
       fire: ["sunny-day", "will-o-wisp"],
       water: ["rain-dance", "withdraw"],
       grass: ["grassy-terrain", "stun-spore", "sleep-powder", "leech-seed", "cotton-spore", "synthesis"],
@@ -480,7 +487,7 @@
     function filasEstado(ids) {
       return (ids || []).filter(function (id) { return !(F[id] && F[id].sinAprendiz); }).map(function (id) {
         return { ataque: window.PR_IDIOMA.nombre(id), efecto: efectoDe(id) };
-      });
+      }).sort(function (a, b) { return a.ataque.localeCompare(b.ataque); });
     }
     // Atlas POWER table: base power of the damaging move → its Z power (same as potenciaTabla)
     var TABLA_Z = [

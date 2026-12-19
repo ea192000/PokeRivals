@@ -261,6 +261,8 @@ var Ot = {
   "play-rough": [`carrera`, `nube`],
   "supercell-slam": [`salto`],
   "body-slam": [`salto`, `aplaston`],
+  "heavy-slam": [`salto`, `aplaston`],
+  "heat-crash": [`salto`, `aplaston`],
   "extreme-speed": [`carrera`, `impacto`],
   outrage: [`carrera`, `serie`],
   "aqua-jet": [`out`, `stop`],
@@ -1065,6 +1067,8 @@ var Dn = class {
   alturaPropia = 0;
   derribadoLeft = 0;
   get estado() {
+    // A Z move (battle-scene.js __PR_Z_LANZA) hits whoever jumps as if on the ground; not Fly, Bounce or digging
+    if (this.jumping && window.__PR_Z_LANZA && window.__PR_Z_LANZA !== this) return `suelo`;
     return this.derribadoLeft > 0 && this.estadoPropio === `aire` ? `suelo` : this.estadoPropio
   }
   set estado(e) {
@@ -1205,6 +1209,20 @@ var Dn = class {
       frame: this.holdFrame,
       tick: 0
     }, this.refreshTexture()), !0
+  }
+  // Plays an animation once from a fraction of it to its end, fitted to a time in seconds, and holds the last frame
+  playSpan(e, t, n) {
+    let r = et(this.data, e),
+      i = r && this.data.animaciones[r];
+    if (!i || i.frames <= 0) return !1;
+    let a = un(i, t),
+      o = 0;
+    for (let e = a; e < i.frames; e++) o += I(i, e);
+    return this.anim = {
+      ...F(r, !1),
+      frame: a,
+      ritmo: n > 0 ? o / (n * 60) : 1
+    }, this.holdFrame = i.frames - 1, this.holdName = r, this.refreshTexture(), !0
   }
   releaseHold() {
     this.holdFrame = null
@@ -1363,6 +1381,10 @@ var zn = class {
     }
     rodo(e) {
       this.rodarN = e ? Math.min(z.racha, this.rachaDeRodar + 1) : 0, this.rodarLeft = e ? z.ventana : 0
+    }
+    // Defense Curl: +n to Rollout's streak (up to its cap), for the streak window
+    subirRachaDeRodar(n) {
+      this.rodarN = Math.min(z.racha, this.rachaDeRodar + n), this.rodarLeft = z.ventana
     }
     marcarGolpe() {
       this.desdeGolpe = 0
@@ -2464,7 +2486,7 @@ var Yn = {
       let n = this.data.animaciones[this.anim.nombre];
       if (!n) return;
       let r = this.anim;
-      !(this.holdFrame !== null && this.anim.nombre === this.holdName && this.anim.frame >= this.holdFrame && !this.anim.loop) && this.freezeLeft <= 0 && (this.anim = ln(this.anim, n, e)), this.anim.done && !r.done && (this.anim = this.fainted ? {
+      !(this.holdFrame !== null && this.anim.nombre === this.holdName && this.anim.frame >= this.holdFrame && !this.anim.loop) && this.freezeLeft <= 0 && (this.anim = ln(this.anim, n, e * (this.anim.ritmo ?? 1))), this.anim.done && !r.done && (this.anim = this.fainted ? {
         ...this.anim,
         done: !0
       } : F(this.idleName, !0)), this.refreshTexture()
@@ -2492,6 +2514,7 @@ var Yn = {
     disable: .22,
     "poison-gas": .26,
     "sweet-kiss": .24,
+    attract: .24,
     "mean-look": .2,
     "spider-web": .22,
     "lovely-kiss": .26,
@@ -2534,6 +2557,7 @@ function sr(e, t, n) {
     case `sweet-kiss`:
     case `lovely-kiss`:
     case `smokescreen`:
+    case `attract`:
       return !0;
     case `mean-look`:
     case `spider-web`:
@@ -2578,6 +2602,8 @@ function dr(e, t) {
     case `confuse-ray`:
     case `sweet-kiss`:
       return !t.isConfused;
+    case `attract`:
+      return !t.menores?.enamorado;
     case `mean-look`:
     case `spider-web`:
       return !t.trabado;
@@ -3441,11 +3467,11 @@ function Ti(e, t, n, r, i = t.pos) {
     }
     // Aerilate / Pixilate / Galvanize: the Normal hit changes type before anything else
     r = window.__PR_PASIVAS_COMBATE?.tipoDelGolpe?.(t, r) ?? r;
-    let a = Ei(n, r, i);
+    let a = Ei(n, r, i, e);
     if (!a || `defender` in a) return a;
     // Hustle: 1 point of self-blindness on its physical attacks. Instant-kill attacks with No Guard (sinFallo) and the
     // class of an active Lock-On / Mind Reader (fijadoDe) do not miss because of blindness.
-    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && !r.sinFallo && !t.menores.fijadoDe(r.clase) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) {
+    if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && !r.sinFallo && !a.seguro && !t.menores.fijadoDe(r.clase) && Ln(t.menores.ceguera + (window.__PR_PASIVAS_COMBATE?.cegueraPropia?.(t, r) || 0), L(e).siguiente)) {
       prSeguroFallo(e, t);
       return V(e, {
         tipo: `cartel`,
@@ -3544,9 +3570,97 @@ function estadoGolpe(e) {
   return window.__PR_CLIMA?.estadoParaGolpe?.(e) ?? e.estado
 }
 
-function Ei(e, t, n) {
-  let r = g(t.contacto, estadoGolpe(e));
-  if (r === 0 || !e.isAlive || e.isInvulnerable) return null;
+// Combat secrets of the originals: what hits someone diving, digging or in Sky Drop, and the bonus
+// against Minimize. Gust and Twister already do ×2 to whoever is in the air.
+var SECRET_VS_SKY_DROP = new Set([`gust`, `twister`, `thunder`, `hurricane`, `sky-uppercut`, `smack-down`]),
+  SECRET_VS_DIVING = new Set([`surf`, `whirlpool`]),
+  SECRET_VS_MINIMIZED = new Set([`stomp`, `body-slam`, `heavy-slam`, `heat-crash`]);
+
+function prProcesoDe(ctx, actor, ids) {
+  for (let p of ctx?.procesos?.vivas ?? []) if (p.caster === actor && !p.terminado && ids.includes(p.move?.id)) return p
+}
+
+function prEnCaidaLibre(ctx, actor) {
+  for (let p of ctx?.procesos?.vivas ?? []) if (p.enElAire?.(actor)) return !0;
+  return !1
+}
+
+// Hit multiplier by the secrets (null: the normal rules); pasa: it goes through the invulnerability of Sky Drop
+function prSecretoGolpe(ctx, moveId, def) {
+  if (prEnCaidaLibre(ctx, def)) return SECRET_VS_SKY_DROP.has(moveId) ? {
+    k: 1,
+    pasa: !0
+  } : {
+    k: 0
+  };
+  let estado = estadoGolpe(def);
+  if (estado === `subsuelo` && prProcesoDe(ctx, def, [`dive`])) return {
+    k: SECRET_VS_DIVING.has(moveId) ? 2 : 0
+  };
+  if (estado === `subsuelo` && moveId === `bulldoze`) return {
+    k: 0
+  };
+  return null
+}
+
+function prMinimizado(ctx, actor) {
+  return prReducidos.has(actor)
+}
+
+// Minimize: the sprite and the hit radius shrink (factor) for some seconds, then they come back;
+// Dynamax or another size change cancels it
+var prReducidos = new WeakMap,
+  REDUCE_ANIM_S = .3,
+  prReduccion = class {
+    k = 1;
+    t = 0;
+    constructor(actor, cfg) {
+      this.actor = actor, this.cfg = cfg, this.baseSize = actor.sizeFactor, this.baseRadio = actor.radioDeGolpe
+    }
+    aplicar(k) {
+      let a = this.actor;
+      this.k = k, a.sizeFactor = this.baseSize * k, a.radioDeGolpe = this.baseRadio * k, this.puesto = a.sizeFactor
+    }
+    update(dt) {
+      let a = this.actor;
+      if (prReducidos.get(a) !== this) return !0;
+      if (a.__dinamax || this.puesto !== void 0 && a.sizeFactor !== this.puesto) return this.terminar(!1), !0;
+      this.t += dt;
+      let f = this.cfg.factor,
+        s = this.cfg.segundos,
+        u = this.t < REDUCE_ANIM_S ? this.t / REDUCE_ANIM_S : this.t > s - REDUCE_ANIM_S ? (s - this.t) / REDUCE_ANIM_S : 1;
+      u = Math.min(1, Math.max(0, u));
+      if (!a.isAlive || a.isRetired || this.t >= s) return this.terminar(!0), !0;
+      return this.aplicar(1 + (f - 1) * u * u * (3 - 2 * u)), !1
+    }
+    destroy() {
+      prReducidos.get(this.actor) === this && this.terminar(!0)
+    }
+    terminar(tam) {
+      tam ? this.aplicar(1) : this.actor.radioDeGolpe = this.baseRadio, prReducidos.get(this.actor) === this && prReducidos.delete(this.actor)
+    }
+  };
+
+function prEncoger(ctx, actor, cfg) {
+  if (!actor.isAlive || prReducidos.has(actor) || actor.__dinamax) return;
+  let p = new prReduccion(actor, cfg);
+  prReducidos.set(actor, p), H(ctx).add(p)
+}
+
+window.__PR_SECRETOS = {
+  golpe: prSecretoGolpe,
+  minimizado: prMinimizado,
+  encoger: prEncoger
+};
+
+function Ei(e, t, n, ctx) {
+  let sec = prSecretoGolpe(ctx, t.moveId, e),
+    r = sec ? sec.k : g(t.contacto, estadoGolpe(e));
+  if (r === 0 || !e.isAlive || e.isInvulnerable && !sec?.pasa) return null;
+  // Sky Drop renews its invulnerability every frame: the attacks that go through it take it off for this hit
+  sec?.pasa && (e.invulnerableLeft = 0);
+  let seguro = SECRET_VS_MINIMIZED.has(t.moveId) && prMinimizado(ctx, e);
+  seguro && (r *= 2);
   let i = t.moveId !== void 0 && Pe(t.moveId, `agarre`);
   if (Ni(e, i, n)) return {
     defender: e,
@@ -3558,7 +3672,8 @@ function Ei(e, t, n) {
   return a && i && a.romper(), {
     contacto: r,
     esAgarre: i,
-    postura: a
+    postura: a,
+    seguro
   }
 }
 

@@ -1,5 +1,5 @@
 // Spin in place and hit the area around (Brutal Swing and Rolling Kick), with the
-// wind ribbons of Rapid Spin. `area` mode = black wind, `giro` = white.
+// wind ribbons of Rapid Spin. `area` mode = black wind, `giro` = fighting red.
 import {
   ja as proyectar
 } from "/js/rules/regions.js";
@@ -71,9 +71,10 @@ var VIENTO = {
       humo: [1315860, 2631720],
       nombre: `giro-vil-viento`
     },
+    // Rolling Kick: fighting red (the same as the fighting punches, superpower-art.js)
     giro: {
-      shader: cintas([`0.70, 0.74, 0.80`, `0.86, 0.89, 0.94`, `0.96, 0.97, 1.0`, `1.0, 1.0, 1.0`]),
-      humo: [15790320, 13421772],
+      shader: cintas([`0.50, 0.08, 0.04`, `0.88, 0.25, 0.09`, `1.0, 0.55, 0.22`, `1.0, 0.92, 0.84`]),
+      humo: [14699036, 16747054],
       nombre: `patada-giro-viento`
     },
     // Gyro Ball / Giro Bola: same spin-in-place as Brutal Swing, steel ribbons
@@ -91,6 +92,8 @@ var VIENTO = {
     uv: 1.2,
     fade: .18
   };
+
+var GIRO_ANIM = [`Rotate`, `Twirl`];
 
 class Cinta extends Pieza {
   constructor(modo, mitad) {
@@ -119,7 +122,8 @@ class Efecto {
     this.suelto = !1;
     this.mitades = [];
     caster.lockControl(!0);
-    caster.playHold(`Attack`, .55);
+    // the sprite's own spin animation, as Rapid Spin (rapid-spin.js), looped while it lasts
+    GIRO_ANIM.some(n => caster.play(n, !0)) || caster.playHold(`Attack`, .55);
     M.alturas.forEach((altura, i) => {
       let ancho = M.anchos[i] ?? 1,
         atras = new Cinta(modo, -1),
@@ -141,14 +145,8 @@ class Efecto {
   }
   update(e) {
     this.t += e;
-    if (this.t < this.duracion && this.caster.isAlive) {
-      let t = this.t * (this.modo === `giro` ? 34 : 12);
-      this.caster.faceTowardWorld({
-        x: this.caster.x + Math.cos(t) * 36,
-        z: this.caster.z + Math.sin(t) * 36
-      });
-      this.remolino(e);
-    } else this.soltar();
+    if (this.t < this.duracion && this.caster.isAlive) this.remolino(e);
+    else this.soltar();
     !this.hecho && this.t >= .12 && (this.hecho = !0, this.pegar());
     this.spin += e * M.vueltas;
     let alfa = this.t < this.duracion ? 1 : Math.max(0, 1 - (this.t - this.duracion) / M.fade),

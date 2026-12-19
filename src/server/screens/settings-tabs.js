@@ -10,6 +10,10 @@
 //   in pr.marcaMouse ("0" = off).
 // - SHOW SHORTCUTS: off, <html> gets .sin-teclas and the key chips on the buttons are hidden (index.css); the keys
 //   still work. Stored in pr.mostrarTeclas ("0" = off).
+// - P1 / P2 MARKS: window.__PR_MARCAS_IGUALES is read by the battle (battle-scene.js, marcarIguales); stored in
+//   pr.marcasIguales ("0" = off).
+// - PAUSE WHEN UNFOCUSED: window.__PR_PAUSA_FUERA_FOCO; off, a battle against the CPU keeps going with the window hidden
+//   (arena.js, the same heartbeat as the network battle, which never pauses). Stored in pr.pausaFueraFoco ("0" = off).
 // - window.__PR_AJUSTES_PESTANAS: the tab bar and the MULTIPLAYER rows, also used by TRAINING's SET UP
 //   (training-screen.js), so both places change the same options.
 (function () {
@@ -21,6 +25,10 @@
   var teclasVisibles = true;
   try { teclasVisibles = localStorage.getItem(CLAVE_TECLAS) !== "0"; } catch (e) { /* shown */ }
   document.documentElement.classList.toggle("sin-teclas", !teclasVisibles);
+  var CLAVE_MARCAS = "pr.marcasIguales";
+  try { window.__PR_MARCAS_IGUALES = localStorage.getItem(CLAVE_MARCAS) !== "0"; } catch (e) { window.__PR_MARCAS_IGUALES = true; }
+  var CLAVE_PAUSA = "pr.pausaFueraFoco";
+  try { window.__PR_PAUSA_FUERA_FOCO = localStorage.getItem(CLAVE_PAUSA) !== "0"; } catch (e) { window.__PR_PAUSA_FUERA_FOCO = true; }
 
   var textos = window.PR_IDIOMA.dicc("settingsTabs");
 
@@ -60,6 +68,21 @@
       try { localStorage.setItem(CLAVE_TECLAS, on ? "1" : "0"); } catch (e) { /* unsaved */ }
       // The buttons on screen change width: their slanted shapes are made again for the new size
       ui.formar(document.body);
+    });
+  }
+
+  function filaMarcasIguales(ui) {
+    var t = textos();
+    return filaSiNo(ui, t.marcasIguales, t.marcasIgualesQue, window.__PR_MARCAS_IGUALES !== false, function (on) {
+      window.__PR_MARCAS_IGUALES = on;
+      try { localStorage.setItem(CLAVE_MARCAS, on ? "1" : "0"); } catch (e) { /* unsaved */ }
+    });
+  }
+  function filaPausaFoco(ui) {
+    var t = textos();
+    return filaSiNo(ui, t.pausaFoco, t.pausaFocoQue, window.__PR_PAUSA_FUERA_FOCO !== false, function (on) {
+      window.__PR_PAUSA_FUERA_FOCO = on;
+      try { localStorage.setItem(CLAVE_PAUSA, on ? "1" : "0"); } catch (e) { /* unsaved */ }
     });
   }
 
@@ -186,7 +209,7 @@
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
-      [pixel, pantalla, idioma],
+      [pixel, pantalla, filaMarcasIguales(ui), filaPausaFoco(ui), idioma],
       [sonido, efectos, musica],
       [interfaz, teclado, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
       [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara],

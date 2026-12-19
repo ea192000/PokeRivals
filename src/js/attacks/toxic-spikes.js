@@ -1,7 +1,7 @@
 // Púas Tóxicas (toxic-spikes): Poison status trap, no damage.
 // Same structure as Stealth Rock (stealth-rock.js): the caster throws a ring of shards at a spot of the arena
 // (240 reach, radius 100) and they stay on the floor for 10 s. Differences:
-//  - the shards are purple and a toxic gas hangs over the zone;
+//  - instead of shards they are purple caltrops (small balls with spikes) and a toxic gas hangs over the zone;
 //  - nobody loses HP: whoever STEPS on the zone is poisoned. Every actor has its own step counter on this hazard:
 //    steps 1 and 2 apply normal poison, step 3 upgrades it to badly poison (and no later step resets it);
 //  - one layer only (the recharge almost never allows placing a second one).
@@ -40,7 +40,6 @@ import { t as eventos } from "/js/game/battle-events.js";
 import "/js/game/visual-random.js";
 import { n as astillas } from "/js/effects/rock-art.js";
 import { c as rueda, l as rotacion, r as aplicar } from "/js/effects/rock-shapes.js";
-import { n as Roca, r as aspecto } from "/js/effects/rock-mesh.js";
 import { i as apuntar } from "/js/effects/rock-throw-shared.js";
 import { t as indicador } from "/js/effects/thrown.js";
 import { i as hayTrampa, n as registrar, r as soltar } from "/js/effects/floor-traps.js";
@@ -56,7 +55,7 @@ var L = {
   contacto: `picado`
 };
 
-// Purple palette: stones are tinted (the stone shader multiplies by the mesh tint), gas and chips use these colours.
+// Purple palette: gas and chips use these colours.
 var VENENO = {
   piedra: 0xb070f0,
   sombra: 0x2a0f3a,
@@ -84,7 +83,7 @@ function tinte() {
 
 var ORO = Math.PI * (3 - Math.sqrt(5));
 
-// Spiral of shard slots inside the radius (same layout as Stealth Rock, a bit fewer and thinner shards).
+// Spiral of caltrop slots inside the radius (same layout as Stealth Rock, a bit fewer and thinner shards).
 function repartir(radio, rnd, n = 48) {
   let lugares = [];
   for (let i = 0; i < n; i++) {
@@ -115,11 +114,35 @@ var Q = {
   drop: .35,
   fadeOut: .5
 };
-var VARIANTES = 8;
 var UNIDAD = .66;
-// Tall thin shards (spikes), not the squat stones of Stealth Rock.
-var ESCALA = [.7, 1.9, .7];
-var CENTRO = [0, .3, 0];
+// Caltrop: a ball with 8 spikes (towards the corners of a cube), turned in 3D with the same rotation the stones use
+var PUAS = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x / Math.sqrt(3), y / Math.sqrt(3), z / Math.sqrt(3)])));
+var ABROJO = {
+  bola: .75,
+  largo: 1.75,
+  ancho: .32,
+  borde: 0x2a0f3a,
+  cuerpo: 0xb070f0,
+  sombra: 0x7a35a8,
+  luz: 0xe2c2ff
+};
+
+function dibujarAbrojo(g, x, y, u, rot, alfa) {
+  g.clear();
+  let puas = PUAS.map(d => aplicar(rot, d)).sort((a, b) => a[2] - b[2]),
+    trazo = { width: Math.max(.5, u * .07), color: ABROJO.borde, alpha: alfa },
+    pua = d => {
+      let px = -d[1], py = d[0], n = Math.hypot(px, py) || 1,
+        bx = x + d[0] * u * ABROJO.bola * .7, by = y - d[1] * u * ABROJO.bola * .7,
+        w = u * ABROJO.ancho;
+      g.poly([bx + py / n * w, by + px / n * w, x + d[0] * u * ABROJO.largo, y - d[1] * u * ABROJO.largo, bx - py / n * w, by - px / n * w], !0).fill({ color: d[2] > 0 ? ABROJO.cuerpo : ABROJO.sombra, alpha: alfa }).stroke(trazo);
+    };
+  // Spikes behind the ball, the ball, then the spikes in front
+  for (let d of puas) d[2] < 0 && pua(d);
+  g.circle(x, y, u * ABROJO.bola).fill({ color: ABROJO.cuerpo, alpha: alfa }).stroke(trazo);
+  g.circle(x - u * ABROJO.bola * .3, y - u * ABROJO.bola * .3, u * ABROJO.bola * .35).fill({ color: ABROJO.luz, alpha: alfa * .8 });
+  for (let d of puas) d[2] >= 0 && pua(d);
+}
 
 var Vista = class {
   ctx;
@@ -143,13 +166,11 @@ var Vista = class {
     let disc = texturas().disc,
       padre = this.caster.container.parent ?? ctx.fx.world;
     ctx.fx.floor.addChild(this.floorG);
-    let semilla = Math.floor(Math.random() * 1e3);
     this.stones = repartir(this.radio, Math.random).map((lugar, i) => {
-      let rock = new Roca(aspecto(`esquirla`, semilla + i % VARIANTES)),
+      let rock = new Lienzo(),
         sombra = new Sprite(disc);
       sombra.anchor.set(.5), sombra.tint = VENENO.sombra, sombra.visible = !1;
-      rock.mesh.tint = VENENO.piedra;
-      padre.addChild(rock.mesh), ctx.fx.floor.addChild(sombra);
+      padre.addChild(rock), ctx.fx.floor.addChild(sombra);
       return {
         lugar,
         rock,
@@ -476,7 +497,7 @@ var Vista = class {
     this.stones.forEach((s, i) => {
       let st = this.stoneAt(s, i);
       if (!st || st.alpha <= 0 || st.k <= 0) {
-        s.rock.hide(), s.shadow.visible = !1;
+        s.rock.visible = !1, s.shadow.visible = !1;
         return;
       }
       s.rot += (volando ? 7 : Q.spin) * s.lugar.giro * this.dt;
@@ -484,22 +505,8 @@ var Vista = class {
         tam = s.lugar.size * st.k * p.scale;
       s.yaw += Math.PI * 2 * Q.turn * s.lugar.giro * this.dt * (volando ? 4 : 1);
       let u = tam * UNIDAD,
-        rot = rotacion({ yaw: s.yaw, rueda: rueda(s.rot) }),
-        c = aplicar(rot, [CENTRO[0], CENTRO[1] * ESCALA[1], CENTRO[2]]),
-        base = p.y - tam,
-        sueloY = proyectar(st.pos.x, st.pos.z, camX).sy,
-        cima = base + c[1] * u;
-      s.rock.mesh.zIndex = volando ? -this.caster.z + .5 : -st.pos.z, s.rock.draw({
-        floorX: p.x - c[0] * u,
-        floorY: sueloY,
-        unit: u,
-        height: sueloY - cima,
-        rot,
-        scale: ESCALA,
-        alpha: st.alpha,
-        dust: 0,
-        crack: .25
-      });
+        rot = rotacion({ yaw: s.yaw, rueda: rueda(s.rot) });
+      s.rock.visible = !0, s.rock.zIndex = volando ? -this.caster.z + .5 : -st.pos.z, dibujarAbrojo(s.rock, p.x, p.y - tam * .8, u * 1.3, rot, st.alpha);
       let sombraK = 1 - Math.min(1, st.h / 40),
         q = proyectar(st.pos.x, st.pos.z, camX),
         sombra = s.shadow;

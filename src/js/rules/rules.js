@@ -354,7 +354,8 @@ var Jt = {
           etapas: n
         })
       }
-      return e
+      // Defense Curl adds 1 to Rollout's streak and Minimize shrinks (curves.js)
+      return this.move.rachaRodar && this.caster.menores.subirRachaDeRodar?.(this.move.rachaRodar), this.move.encoge && window.__PR_SECRETOS?.encoger?.(this.ctx, this.caster, this.move.encoge), e
     }
     soltar() {
       this.released || (this.released = !0, !this.caster.isRetired && this.caster.isAlive && this.caster.lockControl(!1))
@@ -1048,14 +1049,17 @@ var wn = Cn(a),
     },
     "flame-charge": xn,
     "double-edge": Sn,
-    "raging-bull": { ...Sn, retroceso: null },
+    // Raging Bull and High Horsepower launch the foe whenever they hit, like Strength (alzar 40 back, 34 high):
+    // Raging Bull higher and shorter, High Horsepower lower and farther
+    "raging-bull": { ...Sn, retroceso: null, empuje: 0, alPegar: lanzarAlPegar(26, 50) },
     // High Horsepower: Ground rush like Raging Bull (140) but with less reach (110), a little slower; no recoil.
     "high-horsepower": {
       ...Sn,
       alcancePorDefecto: 110,
       velocidadPorDefecto: 680,
-      empuje: 74,
-      retroceso: null
+      empuje: 0,
+      retroceso: null,
+      alPegar: lanzarAlPegar(60, 22)
     },
     // Last Resort: shorter charge than Double-Edge / Take Down; no recoil; gate is in the attack module.
     "last-resort": {
@@ -1796,6 +1800,7 @@ var ur = {
     "mean-look": [`Charge`, `Attack`, `Shoot`],
     "spider-web": [`Shoot`, `Attack`, `Charge`],
     "lovely-kiss": [`Charge`, `Attack`, `Shoot`],
+    attract: [`Charge`, `Attack`, `Shoot`],
     smokescreen: [`Shoot`, `Attack`, `Charge`]
   },
   dr = class {
@@ -1889,6 +1894,12 @@ var ur = {
           return lr(this.ctx, e);
         case `lovely-kiss`:
           return ot(this.ctx, e, void 0, this.caster);
+        // Attract: infatuates by sex, like Cute Charm (battle-passives.js)
+        case `attract`:
+          {
+            let r = window.__PR_PASIVAS_COMBATE?.infatuateByMove?.(this.ctx, this.caster, e);
+            return r === null && de(this.ctx, e), !!r
+          }
         case `smokescreen`:
           return Ht(this.ctx, e, 1) > 0
       }
@@ -2621,15 +2632,20 @@ function Hr(e, t) {
   return t <= 0 ? +(e >= t) : Math.min(1, Math.max(0, e / t))
 }
 
-function alzar(ctx, caster, target, distancia) {
+function alzar(ctx, caster, target, distancia, alto = 34) {
   if (!target || !target.isAlive || target.isRetired || !target.canBeLaunched || target.isArmored) return;
-  let vuelo = new Cr(target, d(caster.pos, target.pos, N(caster.pos, target.pos, g(caster.direction)), e(ctx), distancia), 34);
+  let vuelo = new Cr(target, d(caster.pos, target.pos, N(caster.pos, target.pos, g(caster.direction)), e(ctx), distancia), alto);
   w(ctx).add({
     update: e => vuelo.update(e),
     destroy: () => vuelo.terminar()
   })
 }
 typeof window < `u` && (window.__PR_ALZAR = alzar);
+
+// A charge's alPegar (rn.impact) that launches the foe it hurt: how far back and how high
+function lanzarAlPegar(distancia, alto) {
+  return (ctx, caster, move, target, out) => out && out.dano > 0 && alzar(ctx, caster, target, distancia, alto)
+}
 var Y = {
   aviso: u.corto,
   primero: 26,
@@ -3170,7 +3186,7 @@ function Mi(e) {
     return a?.(o), w(t).add(o), !0
   }
 }
-var Ni = (e, t) => t.enfocar ? !e.menores.enfocado : zt(t => e.stageOf(t), t.subir ?? []);
+var Ni = (e, t) => t.encoge ? !window.__PR_SECRETOS?.minimizado?.(null, e) : t.enfocar ? !e.menores.enfocado : zt(t => e.stageOf(t), t.subir ?? []);
 
 function Pi(e, t, n, r) {
   if (!Ni(t, n)) return r?.enElTope(), !1;
@@ -3254,7 +3270,7 @@ var Wi = {
       wants: (e, {
         d: t,
         self: n
-      }) => e.enfocar ? t >= Bt.distanciaMinima && !n.menores.enfocado : Vt(t, e => n.stageOf(e), e.subir ?? [])
+      }) => e.encoge ? t >= Bt.distanciaMinima && !window.__PR_SECRETOS?.minimizado?.(null, n) : e.enfocar ? t >= Bt.distanciaMinima && !n.menores.enfocado : Vt(t, e => n.stageOf(e), e.subir ?? [])
     }
   },
   Gi = {

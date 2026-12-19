@@ -40,6 +40,17 @@ vec3 kiRamp(float h) {
 }
 ${a}
 `,
+  // Normal type punches (Mega Punch, Dizzy Punch, Comet Punch): cream and white instead of the fighting red
+  rampaNormal = `
+vec3 kiRamp(float h) {
+  vec3 c = mix(vec3(0.40, 0.35, 0.30), vec3(0.70, 0.64, 0.56), smoothstep(0.05, 0.33, h));
+  c = mix(c, vec3(0.90, 0.85, 0.76), smoothstep(0.30, 0.58, h));
+  c = mix(c, vec3(0.98, 0.95, 0.88), smoothstep(0.56, 0.80, h));
+  c = mix(c, vec3(1.00, 1.00, 0.98), smoothstep(0.80, 1.00, h));
+  return c;
+}
+${a}
+`,
   h = new Uint32Array([0, 1, 2, 0, 2, 3]);
 
 function g(e, t, n, r = 16) {
@@ -130,7 +141,7 @@ void main() {
     shader;
     u;
     source = null;
-    constructor(a = Math.random() * 50) {
+    constructor(a = Math.random() * 50, rampa = p) {
       let o = g({
         cx: 0,
         cy: 0,
@@ -146,8 +157,8 @@ void main() {
       }), this.shader = e.from({
         gl: {
           vertex: r,
-          fragment: v,
-          name: `ki-aura`
+          fragment: v.replace(p, rampa),
+          name: rampa === p ? `ki-aura` : `ki-aura-otra`
         },
         resources: {
           uTexture: t.EMPTY.source,
@@ -300,8 +311,8 @@ void main() {
 }
 `,
   S = class extends f {
-    constructor(e = Math.random() * 50) {
-      super(x, `ki-fist`, e)
+    constructor(e = Math.random() * 50, rampa = p) {
+      super(x.replace(p, rampa), rampa === p ? `ki-fist` : `ki-fist-otro`, e)
     }
   },
   C = `#version 300 es
@@ -417,6 +428,85 @@ void main() {
       this.mesh.destroyed || this.mesh.destroy(), this.geometry.destroy(!0), this.shader.destroy()
     }
   };
+// Strength: an open palm drawn like the ki fist (the same shading, x above), fingers up and the palm facing the push.
+// Side-on it is a slab with some thickness; facing the camera the whole palm shows, the thumb on +x (uMirror turns it)
+var FORMA_PALMA = `
+const vec2 TA = vec2(0.5, 0.1);
+const vec2 TB = vec2(0.7, -0.2);
+const float TR = 0.11;
+// side (x forward, y down): palm, the fingers together, the thumb and the forearm
+float sdSide(vec2 p) {
+  float d = sdRoundBox(p - vec2(0.32, 0.0), vec2(0.3, 0.45), 0.22);
+  d = smin(d, sdCapsule(p, vec2(0.32, -0.35), vec2(0.4, -0.84), 0.25), 0.1);
+  d = smin(d, sdCapsule(p, TA, TB, TR), 0.06);
+  float arm = sdCapsule(p, vec2(0.15, 0.3), vec2(-2.6, 0.3), 0.3 - 0.04 * clamp(-p.x - 0.5, 0.0, 2.0));
+  return smin(d, arm, 0.15);
+}
+// front (screen, y down): palm, four fingers up and the thumb out to one side
+float sdFront(vec2 p) {
+  float d = sdRoundBox(p - vec2(0.0, 0.15), vec2(0.48, 0.42), 0.22);
+  for (int i = 0; i < 4; i++) {
+    float x = -0.36 + 0.24 * float(i);
+    float largo = i == 0 ? 0.5 : i == 1 ? 0.62 : i == 2 ? 0.58 : 0.45;
+    d = smin(d, sdCapsule(p, vec2(x, -0.2), vec2(x, -0.2 - largo), 0.12), 0.05);
+  }
+  return smin(d, sdCapsule(p, vec2(0.4, 0.35), vec2(0.72, 0.0), 0.13), 0.06);
+}
+vec2 toScreen(vec2 q) {
+  vec2 s = uU * q.x + uN * q.y;
+  return vec2(s.x * uMirror, s.y);
+}
+// fingers always up: y of the side view from the screen up (uUp), not from the mirror
+float sdMix(vec2 q) {
+  return mix(sdSide(vec2(q.x, q.y * (uUp.y <= 0.0 ? 1.0 : -1.0))), sdFront(toScreen(q)), uFacing);
+}
+`,
+  SURCOS_PALMA = `float groovesSide(vec2 p) {
+  float g = 0.0;
+  for (int i = 0; i < 3; i++) {
+    float y = -0.42 - 0.2 * float(i);
+    g = max(g, (1.0 - smoothstep(0.0, 0.04, abs(p.y - y))) * smoothstep(0.06, 0.14, p.x) * (1.0 - smoothstep(0.56, 0.64, p.x)) * 0.7);
+  }
+  return max(g, 1.0 - smoothstep(0.0, 0.035, abs(sdCapsule(p, TA, TB, TR))));
+}
+float groovesFront(vec2 p) {
+  float g = 0.0;
+  for (int i = 0; i < 3; i++) {
+    float x = -0.24 + 0.24 * float(i);
+    g = max(g, (1.0 - smoothstep(0.0, 0.035, abs(p.x - x))) * smoothstep(-0.95, -0.7, p.y) * (1.0 - smoothstep(-0.3, -0.18, p.y)) * 0.6);
+  }
+  return max(g, (1.0 - smoothstep(0.0, 0.035, abs(sdCapsule(p, vec2(-0.36, 0.1), vec2(0.2, -0.05), 0.0)))) * 0.5);
+}
+
+`,
+  fuentePalma = (() => {
+    let e = x.replace(l, FORMA_PALMA).replace(`float fade = smoothstep(-0.7, -2.6, q.x) * (1.0 - uFacing * 0.6);`, `float fade = smoothstep(-0.7, -2.6, q.x) * (1.0 - uFacing);`),
+      t = e.indexOf(`float groovesSide`),
+      n = e.indexOf(`void main()`);
+    return e.slice(0, t) + SURCOS_PALMA + e.slice(n)
+  })(),
+  PalmaKi = class extends f {
+    constructor(e = Math.random() * 50, rampa = p) {
+      super(fuentePalma.replace(p, rampa), `ki-palm`, e)
+    }
+  };
+// A ki ramp from one color (a type's): dark, the color, and lighter towards white; dark colors (Dark, Ghost) get
+// lighter less, so they stay dark
+function rampaDeColor(c) {
+  let v = [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255],
+    luz = Math.min(1, Math.max(.35, (.3 * v[0] + .59 * v[1] + .11 * v[2]) * 1.5)),
+    m = (k, w) => (w *= luz, `vec3(${v.map(x => (x * (1 - w) * k + w).toFixed(3)).join(`, `)})`);
+  return `
+vec3 kiRamp(float h) {
+  vec3 c = mix(${m(.35, 0)}, ${m(.8, 0)}, smoothstep(0.05, 0.33, h));
+  c = mix(c, ${m(1, .3)}, smoothstep(0.30, 0.58, h));
+  c = mix(c, ${m(1, .65)}, smoothstep(0.56, 0.80, h));
+  c = mix(c, ${m(1, .92)}, smoothstep(0.80, 1.00, h));
+  return c;
+}
+${a}
+`
+}
 export {
-  S as a, T as i, p as n, y as r, m as t
+  S as a, T as i, p as n, y as r, m as t, rampaNormal, PalmaKi, rampaDeColor
 };

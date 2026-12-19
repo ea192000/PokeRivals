@@ -44,9 +44,14 @@ var g = {
       super(e, t), this.host = t.caster.container.parent ?? e.fx.world;
       this.siniestro = t.move.id === `night-slash`;
       this.colores = this.siniestro ? coloresSiniestro : coloresFantasma;
+      // Night Slash: a single slash (the middle one) when it is cast, not three claws
       for (let e = 0; e < v; e++) {
-        let e = this.pieza(new m(void 0, this.siniestro));
-        this.host.addChild(e.mesh), this.tajos.push(e)
+        if (this.siniestro && e !== 1) {
+          this.tajos.push(null);
+          continue
+        }
+        let n = this.pieza(new m(void 0, this.siniestro));
+        this.host.addChild(n.mesh), this.tajos.push(n)
       }
       this.caster.flashTint(this.colores.brillo, t.perfil.carga + .06)
     }
@@ -56,7 +61,7 @@ var g = {
     dibujar(e) {
       let t = this.regla;
       if (t.fase === `carga` ? (this.juntarEnergia(e, r(t.t / t.perfil.carga)), t.t >= t.perfil.carga - _.antes && this.rastrilloEn < 0 && (this.rastrilloEn = this.time)) : this.rastrilloEn < 0 && t.fase !== `fin` && (this.rastrilloEn = this.time), t.fase === `fin` && this.finEn < 0 && (this.finEn = this.time), this.rastrilloEn < 0) {
-        for (let e of this.tajos) e.hide();
+        for (let e of this.tajos) e?.hide();
         return this.finEn >= 0
       }
       let n = !1;

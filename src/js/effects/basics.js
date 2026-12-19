@@ -25,7 +25,8 @@ import {
   o as _,
   t as v,
   v as ne,
-  f as quemarCono
+  f as quemarCono,
+  E as coneNoEffect
 } from "/js/game/curves.js";
 import {
   _ as re,
@@ -118,6 +119,66 @@ import {
 import {
   t as qe
 } from "/js/effects/rise-on-hit.js";
+import {
+  r as Cuerno,
+  estiloCuernoNormal
+} from "/js/effects/megahorn-art.js";
+import {
+  d as ejeEnPantalla
+} from "/js/effects/charge-shared.js";
+import {
+  n as curvaCuerno
+} from "/js/effects/axis-quad.js";
+import {
+  t as cuerpoVisible
+} from "/js/effects/visible-body.js";
+import {
+  r as medidasCuerpo
+} from "/js/effects/electric-kit.js";
+import {
+  c as coloresTipo
+} from "/js/game/charge-aura.js";
+import {
+  a as PunoKi,
+  rampaNormal,
+  PalmaKi,
+  rampaDeColor
+} from "/js/effects/superpower-art.js";
+import {
+  s as ejesPuno
+} from "/js/effects/superpower-shapes.js";
+import {
+  adelanteArco,
+  ArcoPatada,
+  patadasArco,
+  tiemposArco
+} from "/js/effects/kick-arc.js";
+import {
+  y as patadaJohto
+} from "/js/effects/johto-fight.js";
+import {
+  Medialuna,
+  medidasMedialuna,
+  trazarMedialuna
+} from "/js/effects/kick-crescent.js";
+import {
+  Azote
+} from "/js/effects/lash-art.js";
+import {
+  dibujarPunta,
+  estilosPunta
+} from "/js/effects/spikes-shared.js";
+import {
+  n as Lienzo
+} from "/js/engine/canvas-renderer.js";
+import {
+  AuraEmbestida
+} from "/js/effects/double-edge-shared.js";
+import {
+  t as planoDeArco
+} from "/js/effects/planar-arc.js";
+// Cone of the stage moves: 100° (b.arco); Captivate narrower
+var CAPTIVATE_ARC = 60 / 180 * Math.PI;
 var D = {
     negro: 458754,
     sombra: 1704452,
@@ -247,9 +308,23 @@ var D = {
       centro: 11697663,
       temblor: .08
     },
+    // Charm all pink (opaque); Captivate keeps the pale (white-looking) glow Charm had, narrower
     charm: {
+      onda: 16736174,
+      centro: 16727450,
+      normal: !0,
+      motas: {
+        textura: Pe,
+        n: 7,
+        color: 16727450,
+        tam: .16,
+        normal: !0
+      }
+    },
+    captivate: {
       onda: 16761572,
       centro: 16743104,
+      arco: CAPTIVATE_ARC,
       motas: {
         textura: Pe,
         n: 7,
@@ -353,7 +428,7 @@ var D = {
         for (let r = 0; r < Xe; r++) {
           let c = this.brillos[i * Xe + r];
           if (!c || (c.visible = o, !o)) continue;
-          let l = n + (r / 10 - .5) * b.arco,
+          let l = n + (r / 10 - .5) * (this.colores.arco ?? b.arco),
             u = t.radio * (.15 + .85 * a) * (1 + (this.colores.temblor ?? 0) * Math.sin(this.time * 70 + r * 1.9)),
             d = s(t.origen.x + Math.cos(l) * u, t.origen.z + Math.sin(l) * u, this.ctx.fx.camX);
           // Scorching Sands (`recto`): keep the wave near mouth height so sand shoots forward, not raining down
@@ -373,7 +448,7 @@ var D = {
         let c = rt(o, t.n),
           l = a < 1;
         if (i.visible = l, !l) return;
-        let u = r + c.a * b.arco,
+        let u = r + c.a * (this.colores.arco ?? b.arco),
           d = n.radio * (.1 + c.adelanto * Math.min(1, a * 1.4)),
           f = s(n.origen.x + Math.cos(u) * d, n.origen.z + Math.sin(u) * d, this.ctx.fx.camX),
           // caen: arcs down to the floor; recto: stays near mouth height and shoots forward; else drifts up a bit
@@ -1274,7 +1349,10 @@ var gt = {
     }
   },
   astonish: {
-    punta: F.brillo,
+    // The light at the tip in the Ghost color instead of white
+    punta: 7362712,
+    brilloPunta: F.brillo,
+    mezcla: `normal`,
     estelaPorSegundo: 40,
     tinte: F.brillo,
     estela(e, t, n, r) {
@@ -1322,7 +1400,10 @@ var gt = {
     }
   },
   pursuit: {
-    punta: I.frio,
+    // The light at the tip is dark (Dark type), drawn without adding light
+    punta: I.gris,
+    brilloPunta: I.oscuro,
+    mezcla: `normal`,
     estelaPorSegundo: 70,
     tinte: I.gris,
     estela(e, t, n, r, i) {
@@ -1377,10 +1458,11 @@ var gt = {
   }
 };
 
-function _t(e, t, n, r, i, a) {
+// sinBarrido: only the hit part (Low Kick draws its kick arc instead of the sweep)
+function _t(e, t, n, r, i, a, sinBarrido) {
   let o = y(),
     s = n - 6 * r;
-  for (let n = 0; n < 12; n++) {
+  for (let n = 0; n < (sinBarrido ? 0 : 12); n++) {
     let a = i + (n / 11 - .5) * Math.PI * .9,
       c = C(260, 380) * r;
     e.particles.spawn({
@@ -1402,7 +1484,7 @@ function _t(e, t, n, r, i, a) {
       depthScale: r
     })
   }
-  for (let a = 0; a < 8; a++) {
+  for (let a = 0; a < (sinBarrido ? 0 : 8); a++) {
     let s = i + (a / 7 - .5) * Math.PI * .9;
     e.smoke.spawn({
       texture: o.puff,
@@ -2552,6 +2634,10 @@ void main() {
       }), e.mano.mesh.zIndex = e.z + .003
     }
   },
+  // Only the color of the light at the tip when it is cast (the hit stays the generic one): [light, spark]
+  luzDeTipo = {
+    "leech-life": [7915560, 13168736]
+  },
   Rt = {
     tackle: `cuerpo`,
     peck: `pico`,
@@ -2571,6 +2657,8 @@ void main() {
     liana: 4169274
   },
   zt = 22,
+  // Bind: each coil around the trapped one is two vines, its back half behind the sprite and its front half before it
+  VUELTA = 12,
   Bt = {
     base: 6.2,
     punta: .7,
@@ -2581,6 +2669,23 @@ void main() {
     abulta: .18
   },
   Vt = .3,
+  // Moves that push with two open palms (dibujarPalmas)
+  PALMAS = new Set([`strength`, `astonish`, `pursuit`]),
+  // Leech Life's needle: Pin Missile's, this many times bigger
+  AGUIJON = 1.6,
+  // Covet's aura: white as Double-Edge's, the tail of its comet (tailMin / tailMax) and its fade
+  AURA_ANTOJO = {
+    tinte: 16777215,
+    cola: [1.6, 4.2],
+    apaga: .25
+  },
+  // Slam's lash: Feint Attack's sizes and fade (feint-attack.js)
+  AZOTE = {
+    tam: 2.2 * .8,
+    uv: 1.45,
+    apaga: .24,
+    adelante: .35
+  },
   Ht = class extends E {
     estilo;
     propio;
@@ -2593,6 +2698,16 @@ void main() {
     mano;
     alasDeViento;
     bofeton;
+    cuerno = null;
+    palmas = null;
+    puno = null;
+    azote = null;
+    aura = null;
+    aguijon = null;
+    auraHasta = null;
+    azoteDesde = null;
+    azoteEn = null;
+    azoteBarre = 0;
     bofetonVivo = !1;
     accAura = 0;
     accAnillo = 0;
@@ -2605,26 +2720,47 @@ void main() {
     constructor(e, t) {
       super(e, t), this.estilo = Rt[t.move.id] ?? `cuerpo`, this.propio = gt[t.move.id] ?? At[t.move.id], this.e = S[t.move.id] ?? x;
       let n = y();
-      if (this.punta = this.pieza(T(this.estilo === `pico` ? n.streak : n.glow, this.propio?.punta ?? (this.estilo === `liana` ? Z.hojaClara : this.estilo === `ala` ? Z.aire : Z.crema))), this.brillo = this.pieza(T(n.spark, Z.blanco)), this.liana = this.estilo === `liana` ? this.pieza(new Ie(zt, 0)) : null, this.liana && e.fx.world.addChild(this.liana.mesh), this.mano = t.move.id === `karate-chop` ? this.pieza(new Mt(e, t, this.e.carga)) : null, this.alasDeViento = this.estilo === `ala` ? this.pieza(new Nt(e, t, this.e.carga, e.fx.world)) : null, this.bofeton = t.move.id === `assurance` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world, `siniestra`)) : null, this.estilo === `atadura`)
-        for (let e = 0; e < 3; e++) this.bandas.push(this.pieza(T(n.ring, e === 1 ? Z.oro : Z.crema)));
-      e.fx.world.addChild(this.punta, this.brillo, ...this.bandas)
+      if (this.punta = this.pieza(T(this.estilo === `pico` ? n.streak : n.glow, this.propio?.punta ?? luzDeTipo[t.move.id]?.[0] ?? (this.estilo === `liana` ? Z.hojaClara : this.estilo === `ala` ? Z.aire : Z.crema))), this.brillo = this.pieza(T(n.spark, this.propio?.brilloPunta ?? luzDeTipo[t.move.id]?.[1] ?? Z.blanco)), this.propio?.mezcla && (this.punta.blendMode = this.brillo.blendMode = this.propio.mezcla), this.liana = this.estilo === `liana` ? this.pieza(new Ie(zt, 0)) : null, this.liana && e.fx.world.addChild(this.liana.mesh), this.mano = t.move.id === `karate-chop` ? this.pieza(new Mt(e, t, this.e.carga)) : null, this.alasDeViento = this.estilo === `ala` ? this.pieza(new Nt(e, t, this.e.carga, e.fx.world)) : null, this.bofeton = t.move.id === `assurance` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world, `siniestra`)) : t.move.id === `covet` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world)) : null, this.estilo === `atadura`)
+        for (let e = 0; e < 6; e++) this.bandas.push(this.pieza(new Ie(VUELTA, 0, e * 7.3)));
+      // Horn Attack: the horn of Megahorn (megahorn-art.js) in Normal colors instead of the light at the tip
+      t.move.id === `horn-attack` && (this.cuerno = this.pieza(new Cuerno(void 0, estiloCuernoNormal)), e.fx.world.addChild(this.cuerno.mesh));
+      // Pound: Mega Punch's fist (superpower-art.js) in Normal colors and smaller, instead of the light at the tip
+      t.move.id === `pound` && (this.puno = this.pieza(new PunoKi(void 0, rampaNormal)), e.fx.world.addChild(this.puno.mesh));
+      // Strength, Astonish and Pursuit: two open palms pushing forward instead of the light at the tip, drawn like the
+      // ki fists in the type's color (Normal: the same cream as the Normal punches)
+      if (PALMAS.has(t.move.id)) {
+        let tipo = window.__PR_PASIVAS_COMBATE?.tipoDelGolpe?.(t.caster, {
+            moveId: t.move.id,
+            tipo: t.move.tipo
+          })?.tipo ?? t.move.tipo,
+          rampa = tipo === `normal` ? rampaNormal : rampaDeColor(coloresTipo[tipo] ?? coloresTipo.normal);
+        this.palmas = [this.pieza(new PalmaKi(void 0, rampa)), this.pieza(new PalmaKi(void 0, rampa))], e.fx.world.addChild(...this.palmas.map(p => p.mesh))
+      }
+      // Leech Life: Pin Missile's needle (spikes-shared.js) held at the tip, inside its green light
+      t.move.id === `leech-life` && (this.aguijon = this.pieza(new Lienzo()), e.fx.world.addChild(this.aguijon));
+      // Covet: Double-Edge's charge aura (double-edge-shared.js), white as Double-Edge's, instead of the light at the tip
+      t.move.id === `covet` && (this.aura = this.pieza(new AuraEmbestida(e.fx.world, AURA_ANTOJO.tinte)));
+      // Slam: Feint Attack's upward lash (lash-art.js) in white instead of the light at the tip
+      t.move.id === `slam` && (this.azote = this.pieza(new Azote(!0)), e.fx.world.addChild(this.azote.mesh));
+      e.fx.world.addChild(this.punta, this.brillo, ...this.bandas.map(e => e.mesh))
     }
     alFase(e) {
+      this.regla.move.id === `stomp` && (e.nombre === `golpe` && e.en || e.nombre === `fallo`) && this.barridoPisoton(e.nombre === `golpe` ? e.en : null);
       e.nombre === `golpe` && e.en ? this.golpe(e.en, e.a, e.dano) : e.nombre === `fallo` ? this.fallo() : e.nombre === `ahogo` && (this.finEn = this.time)
     }
     dibujar(e) {
       let t = this.regla;
-      t.fase !== `charge` && this.caster.isAlive && this.caster.applyProjection(this.ctx.fx.camX), t.fase === `charge` ? this.carga() : t.fase === `lunge` ? this.zancada(e) : this.apagarPunta(), this.liana && this.dibujarLiana(), this.actualizarPiezas(e), this.dibujarEnvoltura(), t.fase === `done` && this.finEn === null && (this.finEn = this.time), !this.desaplastado && (t.fase === `done` || t.fase === `recover` || t.fase === `lunge`) && (this.desaplastado = !0, this.caster.setSquash(1));
+      t.fase !== `charge` && this.caster.isAlive && this.caster.applyProjection(this.ctx.fx.camX), t.fase === `charge` ? this.carga() : t.fase === `lunge` ? this.zancada(e) : this.apagarPunta(), this.liana && this.dibujarLiana(), this.azote && this.dibujarAzote(), this.aura && this.dibujarAura(), this.actualizarPiezas(e), this.dibujarEnvoltura(), t.fase === `done` && this.finEn === null && (this.finEn = this.time), !this.desaplastado && (t.fase === `done` || t.fase === `recover` || t.fase === `lunge`) && (this.desaplastado = !0, this.caster.setSquash(1));
       let n = this.envuelto !== null;
       return this.finEn !== null && !n && this.time - this.finEn >= Vt && this.piezasTerminaron()
     }
     actualizarPiezas(e) {
       this.mano?.update(e), this.alasDeViento?.update(e), this.bofetonVivo = this.bofeton?.update(e) ?? !1;
       let t = this.regla.fase;
-      this.bofeton && (t === `charge` || t === `lunge`) && this.auraSiniestra(e)
+      this.regla.move.id === `assurance` && (t === `charge` || t === `lunge`) && this.auraSiniestra(e)
     }
     piezasTerminaron() {
-      return (this.mano?.termino ?? !0) && (this.alasDeViento?.termino ?? !0) && !this.bofetonVivo
+      return (this.mano?.termino ?? !0) && (this.alasDeViento?.termino ?? !0) && !this.bofetonVivo && (!this.azote || this.azoteDesde !== null && this.time - this.azoteDesde >= AZOTE.apaga) && (!this.aura || this.auraHasta !== null && this.time - this.auraHasta >= AURA_ANTOJO.apaga)
     }
     auraSiniestra(e) {
       if (!this.caster.isAlive) return;
@@ -2694,10 +2830,180 @@ void main() {
     ponerPunta(e, t, n, r, i) {
       let a = this.anguloEnPantalla(),
         o = this.estilo === `cuerpo` || this.estilo === `atadura` ? .45 : .22;
-      this.punta.visible = this.estilo !== `liana`, this.punta.position.set(e, t), this.punta.rotation = a, this.punta.scale.set(o * n * r * (this.estilo === `pico` ? 2.2 : 1), o * n * r * (this.estilo === `pico` ? .5 : 1)), this.punta.alpha = (this.estilo === `cuerpo` ? .35 : .8) * i, this.brillo.visible = !0, this.brillo.position.set(e, t), this.brillo.rotation = this.time * 9, this.brillo.scale.set(.22 * n * r), this.brillo.alpha = i * (.7 + .3 * Math.sin(this.time * 50))
+      this.punta.visible = this.estilo !== `liana`, this.punta.position.set(e, t), this.punta.rotation = a, this.punta.scale.set(o * n * r * (this.estilo === `pico` ? 2.2 : 1), o * n * r * (this.estilo === `pico` ? .5 : 1)), this.punta.alpha = (this.estilo === `cuerpo` ? .35 : .8) * i, this.brillo.visible = !0, this.brillo.position.set(e, t), this.brillo.rotation = this.time * 9, this.brillo.scale.set(.22 * n * r), this.brillo.alpha = i * (.7 + .3 * Math.sin(this.time * 50)), (this.azote || this.aura) && (this.punta.visible = this.brillo.visible = !1), this.aguijon && this.dibujarAguijon(e, t, n, r, i), this.cuerno && this.dibujarCuerno(e, t, n, r, i), this.palmas && this.dibujarPalmas(e, t, n, r, i), this.puno && this.dibujarPuno(e, t, n, r, i)
+    }
+    // The lash sweeps with the lunge (its progress k), at the tip, and stays where the lunge ended while it fades
+    dibujarAzote() {
+      let t = this.regla;
+      if (t.fase === `charge`) return this.azote.hide();
+      t.fase === `lunge` ? (this.azoteEn = this.centroAzote(t.k), this.azoteBarre = t.k) : (this.azoteBarre = 1, this.azoteDesde ??= this.time);
+      let n = this.azoteBarre,
+        r = this.azoteDesde === null ? 0 : g(this.time - this.azoteDesde, 0, AZOTE.apaga),
+        i = this.azoteEn;
+      if (r >= 1 || !i) return this.azote.hide();
+      let a = ejeEnPantalla(this.caster, t.dir, this.ctx.fx.camX),
+        o = 14 * i.s * AZOTE.tam;
+      this.azote.dibujar({
+        cx: i.x,
+        cy: i.y,
+        ax: a.x,
+        ay: a.y,
+        halfAlong: o * Math.max(.55, Math.min(1, a.foreshorten)),
+        halfAcross: o,
+        uv: AZOTE.uv
+      }, this.time, (1 - r) * (1 - r));
+      let c = this.azote.uni;
+      c.uSweep = n + .25 * r, c.uUp = a.x >= 0 ? -1 : 1, c.uHit = 0, this.azote.mesh.zIndex = Math.max(this.caster.container.zIndex, -i.mundo.z) + .002
+    }
+    // Pointing where the attack goes, shortened by the perspective; it grows during the charge
+    dibujarAguijon(x, y, esc, crece, alfa) {
+      let e = ejeEnPantalla(this.caster, this.regla.dir, this.ctx.fx.camX),
+        f = Math.max(.35, Math.min(1, e.foreshorten)),
+        g = this.aguijon;
+      // the green light around the whole needle (an aura), the spark at half
+      this.punta.scale.set(this.punta.scale.x * 1.3), this.brillo.alpha *= .5;
+      g.clear(), dibujarPunta(g, x, y, e.x * f, e.y * f, esc * AGUIJON * (.5 + .5 * crece), estilosPunta.aguja), g.alpha = Math.min(1, alfa * 1.6), g.zIndex = this.caster.container.zIndex + .002
+    }
+    // As Double-Edge's (double-edge-shared.js updateCharge / updateRush): it gathers in the charge, stretches in the
+    // lunge and fades after it
+    dibujarAura() {
+      let t = this.regla,
+        a = AURA_ANTOJO,
+        o;
+      if (t.fase === `charge`) {
+        let e = g(this.time, 0, this.e.carga);
+        o = {
+          escala: .6 + .45 * e,
+          shock: 0,
+          alpha: Math.min(1, e * 2.2),
+          boost: .15 * e,
+          stretch: 0,
+          tail: a.cola[0]
+        }
+      } else if (t.fase === `lunge`) o = {
+        escala: 1,
+        shock: Math.min(1, t.k * 4),
+        alpha: 1,
+        boost: 0,
+        stretch: .25 + .75 * Math.min(1, t.k * 4),
+        tail: a.cola[0] + (a.cola[1] - a.cola[0]) * t.k
+      };
+      else {
+        this.auraHasta ??= this.time;
+        let e = 1 - g(this.time - this.auraHasta, 0, a.apaga);
+        o = {
+          escala: 1,
+          shock: e,
+          alpha: e * e,
+          boost: 0,
+          stretch: e,
+          tail: a.cola[1]
+        }
+      }
+      this.aura.draw(this.ctx, this.caster, t.dir, {
+        ...o,
+        time: this.time
+      })
+    }
+    // Close to the body, as Feint Attack's lash wraps its target: a little ahead of the body, short of the tip
+    centroAzote(k) {
+      let e = this.puntaEnPantalla(k),
+        t = s(e.cuerpo.x, e.cuerpo.z, this.ctx.fx.camX),
+        n = t.sy - this.altura * t.scale;
+      return {
+        ...e,
+        x: t.sx + (e.x - t.sx) * AZOTE.adelante,
+        y: n + (e.y - n) * AZOTE.adelante,
+        mundo: e.cuerpo
+      }
     }
     apagarPunta() {
-      this.punta.visible = !1, this.brillo.visible = !1
+      this.punta.visible = !1, this.brillo.visible = !1, this.cuerno?.hide(), this.puno?.hide(), this.aguijon?.clear();
+      for (let e of this.palmas ?? []) e.hide()
+    }
+    // The horn comes out of the same point as Megahorn's (megahorn.js hornBase), pointing where the attack goes; it grows
+    // during the charge
+    dibujarCuerno(x, y, s, crece, alfa) {
+      let e = ejeEnPantalla(this.caster, this.regla.dir, this.ctx.fx.camX),
+        c = cuerpoVisible(this.caster),
+        d = medidasCuerpo(this.caster).hw * .35 * Math.max(.5, Math.min(1, e.foreshorten));
+      this.punta.visible = !1, this.brillo.alpha *= .5, this.cuerno.draw({
+        cx: c.x + e.x * d,
+        cy: c.top + (c.feet - c.top) * .3 + e.y * d,
+        axisX: e.x,
+        axisY: e.y,
+        unit: s,
+        foreshorten: e.foreshorten,
+        grow: .62 * Math.max(.05, crece),
+        bend: curvaCuerno(e.x, e.y),
+        hit: 0,
+        time: this.time,
+        alpha: Math.min(1, alfa * 1.4)
+      }), this.cuerno.mesh.zIndex = this.caster.container.zIndex + .002
+    }
+    // The fist at the tip (x, y), facing where the attack goes (same frame as elemental-punch.js fistAt)
+    dibujarPuno(x, y, esc, crece, alfa) {
+      let c = this.caster.pos,
+        d = this.regla.dir,
+        camX = this.ctx.fx.camX,
+        o = s(c.x, c.z, camX),
+        q = s(c.x + d.x, c.z + d.z, camX),
+        dx = q.sx - o.sx;
+      this.punta.visible = !1, this.brillo.alpha *= .4, this.puno.draw({
+        x,
+        y,
+        radius: 9 * esc * (.6 + .4 * crece),
+        ejes: ejesPuno(dx, q.sy - o.sy, o.scale, d.z),
+        mirror: dx < 0 ? -1 : 1,
+        power: 1,
+        smear: 0,
+        burst: 0,
+        heat: .5,
+        time: this.time,
+        alpha: Math.min(1, alfa * 1.6)
+      }), this.puno.mesh.zIndex = this.caster.container.zIndex + .002
+    }
+    // Both palms ahead of the body, one at each side of it in the arena, fingers up and the palm facing the push: seen
+    // from the side they are edge-on (with some thickness), pushing towards the camera or away the whole palm shows
+    dibujarPalmas(x, y, esc, crece, alfa) {
+      let c = this.caster.pos,
+        d = this.regla.dir,
+        camX = this.ctx.fx.camX,
+        o = s(c.x, c.z, camX),
+        lado = d.x >= 0 ? 1 : -1,
+        f = Math.min(1, Math.max(0, (Math.abs(d.z) - .55) / .4)),
+        ejes = {
+          u: {
+            x: lado,
+            y: 0
+          },
+          n: {
+            x: 0,
+            y: 1
+          },
+          acorte: 1,
+          frente: f * f * (3 - 2 * f)
+        };
+      let q = [-1, 1].map(k => s(c.x + d.x * 6 * crece - d.z * k * 9, c.z + d.z * 6 * crece + d.x * k * 9, camX));
+      this.punta.visible = !1, this.brillo.visible = !1, this.palmas.forEach((p, i) => {
+        let a = q[i],
+          // The thumb always points to the other hand; side-on they overlap and it points forward
+          dx = q[1 - i].sx - a.sx,
+          pulgar = Math.abs(dx) > 1 ? Math.sign(dx) : lado;
+        p.draw({
+          x: x + a.sx - o.sx,
+          y: y + a.sy - o.sy,
+          radius: 11 * esc * (.55 + .45 * crece),
+          ejes,
+          mirror: pulgar,
+          power: 1,
+          smear: 0,
+          burst: 0,
+          heat: d.z > .3 ? .2 : .5,
+          time: this.time,
+          alpha: Math.min(1, alfa * 1.6)
+        }), p.mesh.zIndex = this.caster.container.zIndex + (a.sy > o.sy ? .002 : .001)
+      })
     }
     anguloEnPantalla() {
       let e = this.caster.pos,
@@ -2762,6 +3068,7 @@ void main() {
         this.golpePropio(this.propio, i, a, o, c, t);
         return
       }
+      this.bofeton?.pegar(0, i, a, o, (t ?? this.caster).container.zIndex, this.caster.spriteScreenCenter);
       let d = this.estilo === `cuerpo` ? 1 : .7,
         f = this.estilo === `ala` ? Z.celeste : Z.oro;
       u.particles.spawn({
@@ -2878,6 +3185,17 @@ void main() {
         depthScale: n
       })
     }
+    // Stomp: the white sweep on the floor that Low Kick used to have (_t without its hit part), where it lands
+    barridoPisoton(en) {
+      let c = this.caster.pos,
+        d = this.regla.dir,
+        p = en ?? {
+          x: c.x + d.x * 20,
+          z: c.z + d.z * 20
+        },
+        q = s(p.x, p.z, this.ctx.fx.camX);
+      _t(this.ctx.fx, q.sx, q.sy, q.scale, d.x >= 0 ? 0 : Math.PI, !1)
+    }
     fallo() {
       let e = this.puntaEnPantalla(this.regla.k);
       this.estilo === `liana` ? this.hojas(e.x, e.y, e.s, 4) : this.polvo(this.caster.feetScreenPoint.x, this.caster.feetScreenPoint.y, e.s, 3, .4)
@@ -2967,7 +3285,7 @@ void main() {
       let e = this.envuelto;
       if (!e) return;
       if (!(e.isAlive && this.time - this.envueltoDesde < this.envueltoPor)) {
-        for (let e of this.bandas) e.visible = !1;
+        for (let e of this.bandas) e.hide();
         this.envuelto = null, this.finEn ??= this.time;
         return
       }
@@ -2975,10 +3293,44 @@ void main() {
         n = e.depthScale || 1,
         r = Math.max(Ae(e) * n, (t.y - e.barScreenAnchor.y) * .85),
         i = Math.max(20 * n, r * .75),
-        a = Math.min(1, (this.time - this.envueltoDesde) / .12);
+        pasado = this.time - this.envueltoDesde,
+        // They climb from the ground one after another (the lowest first) and, before the root ends, go back down
+        // into it (the highest first): each coil's f goes 0 → 1 → 0
+        entra = Math.min(1, pasado / .7),
+        sale = Math.max(0, 1 - (this.envueltoPor - pasado) / .6),
+        suave = e => e * e * (3 - 2 * e);
+      // 3 coils going up the body (slightly tilted, like a spiral)
       this.bandas.forEach((o, s) => {
-        let c = this.time * 7 + s * 2.1;
-        o.visible = !0, o.position.set(t.x, t.y - r * (.2 + .25 * s) + Math.sin(c) * 1.5 * n), o.scale.set(i / 128 * 1.7 * (.9 + .1 * Math.cos(c)) * a, i / 128 * .45 * a), o.alpha = .75 + .25 * Math.sin(c * 1.3), o.zIndex = e.container.zIndex + .002
+        let vuelta = s >> 1,
+          frente = s & 1,
+          f = suave(Math.min(1, Math.max(0, (entra - vuelta * .2) / .6))) * (1 - suave(Math.min(1, Math.max(0, (sale - (2 - vuelta) * .2) / .6))));
+        if (f <= .01) return void o.hide();
+        let c = this.time * 4 + vuelta * 2.1,
+          a = f,
+          ancho = i * .72 * (.95 + .05 * Math.cos(c)),
+          rx = ancho * (.88 + .12 * f),
+          ry = i * .22 * (.88 + .12 * f),
+          cy = t.y - r * (.2 + .25 * vuelta) * f + Math.sin(c) * 1.2 * n * f,
+          sube = r * .14 * f,
+          desde = frente ? 0 : Math.PI,
+          p = [];
+        for (let k = 0; k < VUELTA; k++) {
+          let th = desde + Math.PI * (frente ? k / (VUELTA - 1) : 1 - k / (VUELTA - 1)),
+            x = t.x + Math.cos(th) * rx,
+            y = cy + Math.sin(th) * ry - th / (2 * Math.PI) * sube;
+          p.push({
+            x: x,
+            y: y,
+            hw: 2 * n,
+            u: k / (VUELTA - 1)
+          })
+        }
+        o.draw(p, {
+          time: this.time + vuelta,
+          alpha: Math.min(1, a * 2) * (frente ? .95 : .7),
+          // The vine's pattern does not slide while it grows: its length is the one of the full coil
+          aspect: Math.PI * (3 * (ancho + i * .22) - Math.sqrt((3 * ancho + i * .22) * (ancho + 3 * i * .22))) / 2 / (6 * n)
+        }), o.mesh.zIndex = e.container.zIndex + (frente ? .002 : -.002)
       })
     }
   },
@@ -2998,7 +3350,8 @@ void main() {
     polvo: 14271392
   };
 
-function Gt(e, t, n, r, i, a) {
+// oscuro (Thief): dark claws, drawn without adding light
+function Gt(e, t, n, r, i, a, oscuro) {
   let o = y(),
     s = -Math.sin(i),
     c = Math.cos(i);
@@ -3018,8 +3371,8 @@ function Gt(e, t, n, r, i, a) {
       scaleTo: .12 * r,
       alphaFrom: 1,
       alphaTo: 0,
-      tint: l === 1 ? Q.colores[0] : a,
-      blend: `add`,
+      tint: oscuro ? (l === 1 ? 2367775 : 4208950) : l === 1 ? Q.colores[0] : a,
+      blend: oscuro ? `normal` : `add`,
       faceVelocity: !0,
       stretch: 3.4,
       depthScale: r
@@ -3135,17 +3488,104 @@ function Jt(e, t, n, r) {
     depthScale: r
   })
 }
+// Kicks of this rule that play the sprite's kick animation: one spin per kick, from the end of the wind-up,
+// ending a little before the next kick so the last frame (facing forward) shows
+var PATADAS_CON_ANIM = new Set([`double-kick`, `low-kick`, `mega-kick`]),
+  INICIO_GIRO = .43,
+  // Mega Kick holds Blaze Kick's frame (fan.js): turned, the foot back
+  CUADRO_PATADA = {
+    "mega-kick": .62
+  };
+// Kicks that sweep Triple Kick's red arc (kick-arc.js) around the kicker: the look of each arc, in order
+var ARCOS_PATADA = {
+  "double-kick": [patadasArco[1], patadasArco[2]],
+  // Low Kick: a single arc, low, at the height of the feet
+  "low-kick": [{
+    ...patadasArco[1],
+    altura: .16
+  }]
+};
 var Yt = class extends E {
     finEn = null;
     bofetones;
+    arcos = [];
+    medialuna = null;
+    barridaEn = -1;
     constructor(e, t) {
-      super(e, t), this.bofetones = t.move.id === `double-slap` || t.move.id === `flail` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world)) : null
+      super(e, t), this.bofetones = t.move.id === `double-slap` || t.move.id === `flail` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world)) : null;
+      let host = this.caster.container.parent ?? e.fx.world;
+      // Mega Kick: Blaze Kick's crescent (kick-crescent.js) in Normal colors
+      t.move.id === `mega-kick` && (this.medialuna = this.pieza(new Medialuna(void 0, !0)), host.addChild(this.medialuna.mesh));
+      for (let estilo of ARCOS_PATADA[t.move.id] ?? []) {
+        let atras = this.pieza(new ArcoPatada(-1)),
+          adelante = this.pieza(new ArcoPatada(1));
+        host.addChild(atras.mesh, adelante.mesh), this.arcos.push({
+          estilo,
+          desde: -1,
+          atras,
+          adelante
+        })
+      }
+    }
+    // Same plane as Blaze Kick's crescent (blaze-kick.js plano)
+    planoMedialuna() {
+      if (this.caster.isRetired && this.lastPlano) return this.lastPlano;
+      let e = planoDeArco(this.caster.pos, this.regla.dir, Ae(this.caster) * medidasMedialuna.cadera * 2, this.ctx.fx.camX);
+      return this.lastPlano = {
+        ...e,
+        x: this.caster.spriteScreenCenter.x
+      }, this.lastPlano
+    }
+    // One arc per kick the rule has thrown (hit or not)
+    lanzarArcos() {
+      for (let a of this.arcos) {
+        if (this.arcos.indexOf(a) >= (this.regla.hechos ?? 0)) break;
+        a.desde < 0 && (a.desde = this.time)
+      }
+    }
+    // Same sweep as triple-kick.js (dibujarBarrida): from behind to where the kick goes, then it fades
+    dibujarArco(e) {
+      if (e.desde < 0) return !1;
+      let t = this.time - e.desde,
+        P = tiemposArco;
+      if (t >= P.llega + P.apaga || this.caster.isRetired) return e.atras.hide(), e.adelante.hide(), !1;
+      let n = e.estilo,
+        r = patadaJohto(0),
+        a = this.ctx.fx.camX,
+        o = this.caster.pos,
+        d0 = this.regla.dir,
+        c = s(o.x, o.z, a),
+        d = c.scale,
+        f = r.alcance * d,
+        p = Math.max(f * .3, Math.abs(s(o.x, o.z + r.alcance, a).sy - c.sy)),
+        h = c.sy - Ae(this.caster) * n.altura * d,
+        g = s(o.x + d0.x * r.alcance, o.z + d0.z * r.alcance, a),
+        ang = Math.atan2((g.sy - c.sy) / p, (g.sx - c.sx) / f),
+        v = _(Math.min(1, t / P.llega)),
+        C = {
+          x: this.caster.spriteScreenCenter.x + (g.sx - c.sx) * adelanteArco,
+          y: h + (g.sy - c.sy) * adelanteArco,
+          rx: f,
+          ry: p,
+          head: ang - n.vuelta * (1 - v),
+          largo: Math.max(.35, n.vuelta * v),
+          grosor: n.grosor,
+          fuerza: n.fuerza,
+          time: this.time,
+          alpha: t < P.llega ? 1 : 1 - _(Math.min(1, (t - P.llega) / P.apaga))
+        };
+      e.atras.draw(C), e.adelante.draw(C);
+      let w = this.caster.container.zIndex;
+      return e.atras.mesh.zIndex = w - .001, e.adelante.mesh.zIndex = w + .002, !0
     }
     alFase(e) {
       e.nombre === `zarpazo` && e.a ? this.zarpazo(e.a.pos, Ae(e.a) * .55, !0, e.a, e.a.container.zIndex) : e.nombre === `fallo` && e.en ? this.zarpazo(e.en, Ae(this.caster) * .55, !1, void 0, this.caster.container.zIndex) : e.nombre === `ahogo` && (this.finEn = this.time)
     }
     dibujar(e) {
       let t = this.bofetones?.update(e) ?? !1;
+      this.lanzarArcos();
+      for (let e of this.arcos) t = this.dibujarArco(e) || t;
+      this.medialuna && (this.barridaEn < 0 && (this.regla.hechos ?? 0) > 0 && (this.barridaEn = this.time), this.barridaEn >= 0 && (t = !!trazarMedialuna(this.medialuna, this.planoMedialuna(), this.time - this.barridaEn, this.time, this.regla.dir.z, this.caster.container.zIndex) || t));
       return this.finEn === null && this.regla.fase === `fin` && (this.finEn = this.time), this.finEn !== null && this.time - this.finEn >= Wt && !t
     }
     zarpazo(e, t, n, r, i) {
@@ -3166,7 +3606,7 @@ var Yt = class extends E {
         return
       }
       let m = yt[this.regla.move.id];
-      m === void 0 ? this.garras(c, l, o, f, u, n, r) : (this.regla.move.id === `low-kick` || this.regla.move.id === `mega-kick` ? _t(this.ctx.fx, c, a.sy, o, this.regla.dir.x >= 0 ? 0 : Math.PI, n) : vt(this.ctx.fx, c, l, o, f, n), n && r?.flashTint(m, .1))
+      m === void 0 ? this.garras(c, l, o, f, u, n, r) : (this.regla.move.id === `low-kick` || this.regla.move.id === `mega-kick` ? _t(this.ctx.fx, c, a.sy, o, this.regla.dir.x >= 0 ? 0 : Math.PI, n, this.arcos.length > 0 || !!this.medialuna) : vt(this.ctx.fx, c, l, o, f, n), n && r?.flashTint(m, .1))
     }
     garras(e, t, n, r, i, a, o) {
       if (this.regla.move.id === `cut`) {
@@ -3193,7 +3633,7 @@ var Yt = class extends E {
       }
       let s = this.regla.move.id === `fury-swipes`,
         c = s ? Ut[Math.min(i, Ut.length - 1)] ?? Ut[0] : Q.colores[1];
-      Gt(this.ctx.fx, e, t, n, r, c), a && (Kt(this.ctx.fx, e, t, n, r, c, s ? 6 + i : 7), this.ctx.fx.particles.spawn({
+      Gt(this.ctx.fx, e, t, n, r, c, this.regla.move.id === `thief`), a && (Kt(this.ctx.fx, e, t, n, r, c, s ? 6 + i : 7), this.ctx.fx.particles.spawn({
         texture: y().glow,
         x: e,
         y: t,
@@ -3218,7 +3658,7 @@ var Yt = class extends E {
       let o = this.regla.hechos,
         s = this.regla.dir.x >= 0 ? 0 : Math.PI,
         c = o % 2 == 0 ? 4 : -6;
-      qt(this.ctx.fx, e, t + c * n, n, s, i ? o % 2 == 0 ? .85 : 1 : .55), Jt(this.ctx.fx, this.caster.feetScreenPoint.x, this.caster.feetScreenPoint.y, n), i && (Jt(this.ctx.fx, e, r, n), this.ctx.fx.shake(1.6 + o * .8, .07), a?.flashTint($.calido, .1))
+      this.arcos.length || qt(this.ctx.fx, e, t + c * n, n, s, i ? o % 2 == 0 ? .85 : 1 : .55), Jt(this.ctx.fx, this.caster.feetScreenPoint.x, this.caster.feetScreenPoint.y, n), i && (Jt(this.ctx.fx, e, r, n), this.ctx.fx.shake(1.6 + o * .8, .07), a?.flashTint($.calido, .1))
     }
   },
   Xt = Ge.contacto,
@@ -3243,6 +3683,13 @@ var Yt = class extends E {
       stat: `ataque`,
       etapas: -2
     },
+    // Captivate: by sex, like Cute Charm (battle-passives.js bySex)
+    captivate: {
+      stat: `ataqueEspecial`,
+      etapas: -2,
+      sexo: !0,
+      arco: CAPTIVATE_ARC
+    },
     "sand-attack": {
       ceguera: 1
     },
@@ -3252,6 +3699,15 @@ var Yt = class extends E {
     }
   },
   Qt = e => Zt[e] ?? Zt.growl;
+
+function inStageCone(efecto, o, dir, radio, pos) {
+  if (!efecto?.arco) return de(o, dir, radio, pos);
+  let x = pos.x - o.x,
+    z = pos.z - o.z,
+    c = Math.hypot(x, z),
+    l = Math.hypot(dir.x, dir.z) || 1;
+  return c <= radio && (c < 1e-6 || (x * dir.x + z * dir.z) / (c * l) >= Math.cos(efecto.arco / 2))
+}
 
 // AI: a cone stat-drop move is wanted while the target's stat can still drop (it was > -2, so drops never stacked)
 function $t(e, t) {
@@ -3285,7 +3741,14 @@ var en = class extends We {
   alcanzar() {
     let e = this.frente;
     for (let t of u(this.ctx, this.caster)) {
-      if (t.isInvulnerable || this.alcanzados.has(t) || i(Xt, t.estado) === 0 || Math.hypot(t.x - this.origen.x, t.z - this.origen.z) > e || !de(this.origen, this.dir, this.radio, t.pos)) continue;
+      if (t.isInvulnerable || this.alcanzados.has(t) || i(Xt, t.estado) === 0 || Math.hypot(t.x - this.origen.x, t.z - this.origen.z) > e || !inStageCone(this.efecto, this.origen, this.dir, this.radio, t.pos)) continue;
+      if (this.efecto.sexo) {
+        let sexResult = window.__PR_PASIVAS_COMBATE?.bySex?.(this.ctx, this.caster, t);
+        if (sexResult !== !0) {
+          this.alcanzados.add(t), sexResult === !1 && coneNoEffect(this.ctx, t);
+          continue
+        }
+      }
       // Damaging cone (Scorching Sands): each foe caught by the expanding front takes the move damage once,
       // plus the burn chance from the rule's `quemar` (Sheer Force and co. already read it).
       if (`dano` in this.efecto) {
@@ -3344,6 +3807,11 @@ function tn(e) {
     factor: 1 / be.golpes
   }
 }
+// Hyper Cutter: Cut with twice the reach and the angle (battle-passives.js cutScale)
+function cutReach(caster, id, rafaga) {
+  let k = window.__PR_PASIVAS_COMBATE?.cutScale?.(caster, id) || 1;
+  return k === 1 ? rafaga : { ...rafaga, alcance: rafaga.alcance * k, arco: Math.min(2 * Math.PI, rafaga.arco * k) }
+}
 var nn = class extends We {
   rafaga;
   golpes;
@@ -3356,14 +3824,15 @@ var nn = class extends We {
   constructor(e, t, n, r) {
     super(e, t, n);
     let i = tn(n.id);
-    this.rafaga = i.rafaga, this.factor = i.factor, this.critico = i.critico;
+    this.rafaga = cutReach(t, n.id, i.rafaga), this.factor = i.factor, this.critico = i.critico;
     let cuenta = i.golpes(d(e).siguiente);
     if (i.tabla) {
       let tope = 0;
       for (let fila of i.tabla) fila.golpes > tope && (tope = fila.golpes);
       cuenta = window.__PR_PASIVAS_COMBATE?.alMaximo?.(t, tope, cuenta) ?? cuenta
     }
-    this.golpes = cuenta, this.dir = se(t.pos, r, o(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Attack`, .1)
+    // Kicks use the sprite's kick animation when it has one (as Blaze Kick in fan.js)
+    this.animPatada = PATADAS_CON_ANIM.has(n.id), this.golpes = cuenta, this.dir = se(t.pos, r, o(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), this.animPatada && t.playHold(`Kick`, n.id === `mega-kick` ? .12 : .1) || t.playHold(`Attack`, .1)
   }
   get ventana() {
     return (this.golpes - 1) * this.rafaga.intervalo
@@ -3403,7 +3872,7 @@ var nn = class extends We {
         z: this.caster.z + this.dir.z * e.paso
       },
       i = c(n(this.ctx), this.caster.pos, t, l.bodyRadius);
-    this.caster.x = i.x, this.caster.z = i.z, this.caster.playHold(`Attack`, this.hechos % 2 == 0 ? .55 : .85);
+    this.caster.x = i.x, this.caster.z = i.z, this.animPatada && (this.move.id in CUADRO_PATADA ? this.caster.playHold(`Kick`, CUADRO_PATADA[this.move.id]) : this.caster.playSpan(`Kick`, INICIO_GIRO, (this.hechos + 1 < this.golpes ? e.intervalo : e.recupera) * .8)) || this.caster.playHold(`Attack`, this.hechos % 2 == 0 ? .55 : .85);
     let o = this.caster.pos,
       s = !1;
     for (let t of m(this.ctx, this.caster)) {
@@ -3534,7 +4003,7 @@ var _n = {
         move: n,
         toCursor: r
       }) {
-        let i = _e(n.id);
+        let i = cutReach(t, n.id, _e(n.id));
         e.ring(t.pos, r, i.alcance + l.bodyRadius, {
           gap: 0,
           fill: .22,
@@ -3542,7 +4011,7 @@ var _n = {
         })
       },
       wouldHit(e) {
-        let t = _e(e.move.id);
+        let t = cutReach(e.caster, e.move.id, _e(e.move.id));
         return Se(e, `melee`).some(n => me(e.caster.pos, e.toCursor, t.alcance, t.arco, l.bodyRadius + a(n), n.pos))
       }
     }
@@ -3558,12 +4027,12 @@ var _n = {
         e.ring(t.pos, r, n.radio ?? 100, {
           gap: 0,
           fill: .2,
-          sector: b.arco / 2
+          sector: (Qt(n.id).arco ?? b.arco) / 2
         })
       },
-      wouldHit: e => Se(e, `proyectil`).some(t => de(e.caster.pos, e.toCursor, e.move.radio ?? 100, t.pos))
+      wouldHit: e => Se(e, `proyectil`).some(t => inStageCone(Qt(e.move.id), e.caster.pos, e.toCursor, e.move.radio ?? 100, t.pos))
     }
   };
 export {
-  vn as a, dn as c, Ht as d, _n as i, cn as l, gn as n, pn as o, hn as r, un as s, yn as t, fn as u, sn as conoCast
+  vn as a, dn as c, Ht as d, _n as i, cn as l, gn as n, pn as o, hn as r, un as s, yn as t, fn as u, sn as conoCast, poderPorPeso as powerByFoeWeight
 };

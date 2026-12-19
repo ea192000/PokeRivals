@@ -174,7 +174,8 @@ var z = {
     constructor(e, t) {
       this.ctx = e, this.regla = t;
       let r = t.caster;
-      this.caster = r, this.centro = t.centro, this.dir = t.dir, this.giroSign = this.dir.x >= 0 ? 1 : -1;
+      // Sweeps the same way as the other tails (iron-tail.js spin) and the sprite's swing
+      this.caster = r, this.centro = t.centro, this.dir = t.dir, this.giroSign = this.dir.x >= 0 ? -1 : 1;
       let i = M(this.dir, this.giroSign, n.arco);
       this.inicio = i.inicio, this.fin = i.fin, r.flashTint(z.body, n.carga + n.giro);
       for (let e of [this.glow, this.core]) e.anchor.set(.5), e.blendMode = `add`, e.visible = !1;

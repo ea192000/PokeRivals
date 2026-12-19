@@ -2,8 +2,11 @@ import { e3_comet as reglas } from "/js/rules/regions.js";
 import { ja as pantalla } from "/js/rules/regions.js";
 import { vt as eventos } from "/js/game/curves.js";
 import { a as zarpazo, u as rafagaDeGolpes } from "/js/effects/basics.js";
-import { a as Puno, i as Cupula } from "/js/effects/superpower-art.js";
-import { s as ejesDe, t as colores } from "/js/effects/superpower-shapes.js";
+import { a as Puno, i as Cupula, rampaNormal } from "/js/effects/superpower-art.js";
+import { s as ejesDe, t as kiRojo } from "/js/effects/superpower-shapes.js";
+
+// Normal type: the fighting punch's shape in cream and white (superpower-art.js rampaNormal)
+var colores = { ...kiRojo, core: 16777215, hot: 16773586, body: 14207920, deep: 11053224 };
 import { t as texturas } from "/js/game/textures.js";
 
 // The punch of the other hits, at half size: they are quick hits, not so strong
@@ -38,7 +41,7 @@ class PunosCometa {
       d = Math.hypot(dx, dz) || 1;
     dx /= d, dz /= d;
     let lejos = Math.min(DELANTE, Math.max(8, d - 6)),
-      puno = this.libres.pop() ?? new Puno();
+      puno = this.libres.pop() ?? new Puno(void 0, rampaNormal);
     puno.mesh.parent !== this.host && this.host.addChild(puno.mesh);
     this.vivos.push({ puno, t: 0, x: c.x + dx * lejos, z: c.z + dz * lejos, dx, dz, alto: this.alto(), chispas: pego });
   }
@@ -47,7 +50,7 @@ class PunosCometa {
     let tx = texturas(),
       n = this.caster.depthScale ?? 1,
       base = Math.atan2(sdy, sdx),
-      cupula = new Cupula();
+      cupula = new Cupula(void 0, rampaNormal);
     this.ctx.fx.world.addChild(cupula.mesh);
     this.cupulas.push({ cupula, t: 0, x, y, dx: sdx, dy: sdy, s: n });
     for (let i = 0; i < 13; i++) {

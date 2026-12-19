@@ -313,6 +313,11 @@ import {
 import {
   n as Ar
 } from "/js/game/electric-arcs.js";
+// P1 / P2 mark: opacity breathing between min and 1 (marcarIguales)
+var MARCA_RESPIRA = {
+  min: .25,
+  periodo: 2
+};
 var jr;
 
 function Mr(e) {
@@ -1712,7 +1717,7 @@ void main() {
       this.behind.addChild(this.smoke.container), this.world.addChild(this.particles.container), this.flashRect.rect(0, 0, Ae.width, Ae.height).fill(16777215), this.flashRect.alpha = 0, this.overlay.addChild(this.flashRect)
     }
     add(e) {
-      this.effects.push(e)
+      window.__PR_Z_LANZA && e && (e.__golpeZ = window.__PR_Z_LANZA), this.effects.push(e)
     }
     vaciar() {
       for (let e of this.effects.splice(0)) try {
@@ -1793,10 +1798,14 @@ void main() {
         let n = this.effects[t];
         if (!n) continue;
         let r = !0;
+        // What a Z move created keeps its mark while it runs, and passes it to what it creates
+        window.__PR_Z_LANZA = n.__golpeZ ?? null;
         try {
           r = n.update(e)
         } catch (e) {
           window.PR_CONSOLA.error(`efectoDescartado`, null, e)
+        } finally {
+          window.__PR_Z_LANZA = null
         }
         if (r) {
           try {
@@ -1895,7 +1904,15 @@ function Ai(e, t, n, r) {
       cobrado: !1
     }), t.__vidasferaLanzo = s
   }
-  if (!i || !i.cast(e, t, n, r)) {
+  // Z move: everything this cast creates is marked (fx add), so it also hits a foe that jumps (curves.js estado)
+  let lanzo = !1;
+  window.__PR_Z_LANZA = t.__zCast ? t : null;
+  try {
+    lanzo = !!i && i.cast(e, t, n, r)
+  } finally {
+    window.__PR_Z_LANZA = null
+  }
+  if (!lanzo) {
     s != null && o?.vidasferaAbiertos?.delete(s);
     s != null && t.__vidasferaLanzo === s && (t.__vidasferaLanzo = null);
     window.__PR_Z?.cancelar?.(t);
@@ -4635,7 +4652,22 @@ var ls = class {
           i = r ? st(r, e) : void 0;
         i && i !== r && (this.partida = nt(this.partida, i)), n.def.local ? this.salidaAutomatica(n) : this.manejarBot(n, e, t)
       }
-      this.verFin(), this.terminada && this.retirarAlFinal()
+      this.verFin(), this.terminada && this.retirarAlFinal(), this.marcarIguales()
+    }
+    // Two that look the same on the field (same species, both shiny or both not): P1 over the ones on your side (you and your ally), P2 over the rivals.
+    // Off in SETTINGS > INTERFACE (P1 / P2 MARKS). Without a local player (spectator, replay) "your side" is the first trainer's
+    marcarIguales() {
+      let yo = (this.jugadores.find(e => e.def.local) ?? this.jugadores[0])?.def.ladoId,
+        vivos = this.jugadores.map(e => this.actorVisibleDe(e.def.id)).filter(e => e && e.isAlive && !e.isRetired),
+        cuantos = new Map,
+        igual = e => `${e.key}|${!!e.__shiny}`;
+      for (let e of vivos) cuantos.set(igual(e), (cuantos.get(igual(e)) ?? 0) + 1);
+      for (let e of this.jugadores)
+        for (let t of e.def.actores) {
+          let n = window.__PR_MARCAS_IGUALES !== !1 && vivos.includes(t) && cuantos.get(igual(t)) > 1 ? (this.ladoDeActor.get(t) === yo ? 1 : 2) : 0;
+          // Breathes between half and fully opaque, once every 2 s
+          t.ponerMarca?.(n), n && t.marca && (t.marca.alpha = MARCA_RESPIRA.min + (1 - MARCA_RESPIRA.min) * (.5 + .5 * Math.sin(this.reloj * Math.PI * 2 / MARCA_RESPIRA.periodo)))
+        }
     }
     // Battle over: 1 s after the last KO every trainer withdraws its Pokémon, standing or fainted,
     // with the recall beam, so nobody is left on the field once the match is decided (2v2 and the like)
@@ -6224,6 +6256,8 @@ var bdSonidosMudos = {
     "scale-shot": "icicle-spear",
     "gyro-ball": "brutal-swing",
     "lovely-kiss": "lovely-kiss",
+    "attract": "lovely-kiss",
+    "captivate": "charm",
     "smokescreen": "smokescreen",
     "kinesis": "kinesis",
     "double-team": "double-team",
@@ -6255,6 +6289,7 @@ var bdSonidosMudos = {
     "healing-wish": "curacion",
     "mind-reader": "focus-energy",
     "lock-on": "focus-energy",
+    "minimize": "double-team",
   };
 // Slack Off and Rest: the Heal sound plays, together with their own
 var conCuracion = new Set([`slack-off`, `rest`]);

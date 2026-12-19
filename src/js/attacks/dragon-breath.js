@@ -33,7 +33,7 @@ var l = {
       d: t
     }) => t <= n(e) * .9
   },
-  cast: (e, t, n, r) => c(e, t, n, r, t => e.fx.add(new s(e, t, o))),
+  cast: (e, t, n, r) => c(e, t, n, r, t => e.fx.add(new s(e, t, o, !0))),
   indicator: r(17)
 };
 export {

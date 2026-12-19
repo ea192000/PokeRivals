@@ -3869,7 +3869,11 @@ var Pi = ki(`counter`),
   },
   Io = {
     id: `defense-curl`,
-    rules: Mo,
+    // Defense Curl: +1 to Rollout's streak (subirRachaDeRodar in curves.js)
+    rules: {
+      ...Mo,
+      rachaRodar: 1
+    },
     roles: No
   },
   Lo = {
@@ -4817,7 +4821,7 @@ var Pi = ki(`counter`),
       aviso: `corto`,
       cooldown: 3.5,
       ppArena: 8,
-      radio: 118
+      radio: 110
     },
     roles: [`area`]
   },
@@ -6624,6 +6628,47 @@ familia: `zumbido`,
     rules: {familia:`chispazo`,aviso:`corto`,cooldown:10,ppArena:1,radio:115},
     roles: [`area`]
   },
+  // Attract: Sweet Kiss's projectile, half its reach; infatuates by sex (rules.js, battle-passives.js)
+  prAttract = {
+    id: `attract`,
+    rules: {familia:`estado`,avisoSegundos:.24,cooldown:8,ppArena:10,velocidad:420,alcance:100,radio:16,apoyo:!0,objetivo:`rival`},
+    roles: [`control`]
+  },
+  // Captivate: Charm's cone, longer and narrower (`arco` in basics.js); -2 Sp. Atk by sex
+  prCaptivate = {
+    id: `captivate`,
+    rules: {familia:`cono-etapa`,aviso:`corto`,cooldown:7.33,ppArena:15,radio:130,apoyo:!0,objetivo:`zona`},
+    roles: [`control`]
+  },
+  // Grass Knot: grass grows in a circle; vines lift the foe and slam it; power from its weight (attacks/grass-knot.js)
+  prGrassKnot = {
+    id: `grass-knot`,
+    rules: {familia:`hierba-lazo`,aviso:`corto`,cooldown:4,ppArena:8,alcance:150,radio:24},
+    roles: [`area`, `control`]
+  },
+  // Heavy Slam and Heat Crash: Body Slam with more reach; power from how many times heavier the user is
+  prHeavySlam = {
+    id: `heavy-slam`,
+    rules: {familia:`golpe-cuerpo`,aviso:`instantaneo`,familiaCd:`carga`,cooldown:4,ppArena:10,alcance:120,radio:q.radio},
+    roles: [`contacto`, `carga`]
+  },
+  prHeatCrash = {
+    id: `heat-crash`,
+    rules: {familia:`golpe-cuerpo`,aviso:`instantaneo`,familiaCd:`carga`,cooldown:4,ppArena:10,alcance:120,radio:q.radio},
+    roles: [`contacto`, `carga`]
+  },
+  // Sky Drop: small circle; the user rises over one of them and takes everyone inside up (attacks/sky-drop.js)
+  prSkyDrop = {
+    id: `sky-drop`,
+    rules: {familia:`caida-libre`,aviso:`corto`,cooldown:5,ppArena:6,alcance:150,radio:30},
+    roles: [`contacto`, `control`]
+  },
+  // Minimize: the user shrinks to half for 8 s (curves.js prEncoger)
+  prMinimize = {
+    id: `minimize`,
+    rules: {familia:`potenciar`,avisoSegundos:.3,cooldown:25,ppArena:10,apoyo:!0,objetivo:`propio`,encoge:{factor:.5,segundos:8}},
+    roles: [`potenciador`]
+  },
   // Mind Reader and Lock-On: 10 s in which its special / physical attacks do not miss because of blindness (effects/aim-lock.js)
   prMindReader = {
     id: `mind-reader`,
@@ -6639,7 +6684,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMistyExplosion, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prAttract, prCaptivate, prGrassKnot, prHeavySlam, prHeatCrash, prSkyDrop, prMinimize, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMistyExplosion, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6834,5 +6879,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prAttract as prAttract, prCaptivate as prCaptivate, prGrassKnot as prGrassKnot, prHeavySlam as prHeavySlam, prHeatCrash as prHeatCrash, prSkyDrop as prSkyDrop, prMinimize as prMinimize, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

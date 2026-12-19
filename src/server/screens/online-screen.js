@@ -1502,6 +1502,9 @@
         Object.keys(nivelmin[String(p.dex)] || {}).forEach(function (k) { aprende[k] = 1; });
         (p.movimientosArena || []).forEach(function (k) { aprende[k] = 1; });
         (p.movimientosBasicos || []).forEach(function (k) { aprende[k] = 1; });
+        // The game's own rule too (MissingNo. learns what any other Pokémon learns: its manifest list falls behind)
+        var reglas = window.__PR_REGLAS;
+        if (reglas && reglas.legalesDe) reglas.legalesDe(m.key).concat(reglas.basicosDe ? reglas.basicosDe(m.key) : []).forEach(function (k) { aprende[k] = 1; });
         var hayLista = Object.keys(aprende).length > 0;
         m.movimientos.forEach(function (id) {
           if (typeof id !== "string" || !(id in movs) || (hayLista && !aprende[id])) mal = true;

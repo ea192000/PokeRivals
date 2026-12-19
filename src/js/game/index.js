@@ -851,12 +851,25 @@ var Ni = 0,
   Ui = 11820287,
   Wi = 16766719,
   qi = 11056383,
+  // 3×5 pixel letters of the side mark
+  MARCA_LETRAS = {
+    P: [`111`, `101`, `111`, `100`, `100`],
+    1: [`010`, `110`, `010`, `010`, `111`],
+    2: [`111`, `001`, `111`, `100`, `111`]
+  },
+  MARCA_CIAN = 1697535,
+  MARCA_ROSA = 16723349,
+  // How much the mark rises over the Dynamax clock (4 over the bar + 9.2 of digits, at the clock's scale)
+  MARCA_SOBRE_RELOJ = 13,
   Ji = class extends Ar {
     container = new Br;
     sheets;
     sprite = new Vr;
     shadow = new $r;
     bars = new $r;
+    // Side mark over the bar when two of the same species are on the field (battle-scene.js marcarIguales)
+    marca = new $r;
+    ladoMarca = 0;
     barTop;
     // Bar height over the sprite and the size it was measured at: it follows the size while it grows (Dynamax)
     altoBarra;
@@ -884,7 +897,36 @@ var Ni = 0,
       this.shadow.ellipse(0, 0, (o ?? 10) / 2, (s ?? 4) / 2).fill({
         color: Ni,
         alpha: Pi
-      }), this.sprite.anchor.set(.5, .5), this.container.addChild(this.shadow, this.sprite, this.bars), this.refreshTexture(), this.drawBars()
+      }), this.sprite.anchor.set(.5, .5), this.container.addChild(this.shadow, this.sprite, this.bars, this.marca), this.refreshTexture(), this.drawBars()
+    }
+    // The mark goes where the bar goes (a Graphics cannot hold children in PixiJS 8): same place, size and visibility.
+    // With Dynamax the clock sits right on the bar (dynamax-fx.js): the mark goes above it
+    seguirBarra() {
+      let b = this.bars,
+        m = this.marca;
+      // The clock grows with the body (it is drawn at depthScale): its height in this container's units
+      let reloj = this.__dinamax && !this.__dinamax.achicando && this.__dinamax.queda > 0 ? MARCA_SOBRE_RELOJ * (this.depthScale ?? 1) / (this.container.scale.y || 1) : 0;
+      m && (m.position.set(b.x, b.y - reloj), m.scale.copyFrom(b.scale), m.visible = b.visible && this.ladoMarca > 0)
+    }
+    // 1: your side (P1, cyan), 2: the rivals (P2, pink), the colors of each side's HUD (--cian, --magenta), 0: none. Colored circle with a white edge and black letters,
+    // well over the bar, and a loose arrow down between them (like fighting games)
+    ponerMarca(n) {
+      if (n === this.ladoMarca) return;
+      this.ladoMarca = n;
+      let g = this.marca;
+      if (g.clear(), this.seguirBarra(), !n) return;
+      let b = this.barTop,
+        y = b - 27,
+        color = n === 1 ? MARCA_CIAN : MARCA_ROSA;
+      g.circle(0, y, 11.5).fill(16777215), g.circle(0, y, 10).fill(color);
+      g.poly([-5.5, b - 12, 5.5, b - 12, 0, b - 4]).fill(16777215), g.poly([-3.5, b - 11, 3.5, b - 11, 0, b - 6.5]).fill(color);
+      // 3×5 letters drawn at 2 px a dot (bold)
+      let dibujar = (filas, x0) => filas.forEach((f, j) => [...f].forEach((c, i) => c === `1` && g.rect(x0 + i * 2, y - 5 + j * 2, 2, 2).fill(0)));
+      dibujar(MARCA_LETRAS.P, -7), dibujar(MARCA_LETRAS[n], 1);
+      // Drawn as one picture: its opacity (battle-scene.js, breathing) would otherwise let the white edge show through
+      g.cacheAsTexture({
+        resolution: 4
+      }), g.updateCacheTexture()
     }
     get bodyScreenPoint() {
       return {
@@ -959,7 +1001,7 @@ var Ni = 0,
       Or(`mostrar`, () => void(this.container.visible = e))
     }
     placeSprite() {
-      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1) - (this.altoBarra ?? 0) * (1 - (this.tamBarra ?? 1) / (this.sizeFactor || 1))
+      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1) - (this.altoBarra ?? 0) * (1 - (this.tamBarra ?? 1) / (this.sizeFactor || 1)), this.seguirBarra()
     }
     sumergir(e) {
       let n = Math.min(1, Math.max(0, e));
@@ -1007,7 +1049,7 @@ var Ni = 0,
     applyProjection(e) {
       this.lastCamX = e;
       let t = Ft(this.x, this.z, e);
-      this.container.position.set(Math.round(t.sx), Math.round(t.sy)), this.container.scale.set(t.scale * this.sizeFactor), this.bars.scale.set(1 / this.sizeFactor), this.container.zIndex = -this.z, this.placeSprite(), this.bars.visible = this.estado !== `subsuelo` && !this.barraOculta;
+      this.container.position.set(Math.round(t.sx), Math.round(t.sy)), this.container.scale.set(t.scale * this.sizeFactor), this.bars.scale.set(1 / this.sizeFactor), this.container.zIndex = -this.z, this.placeSprite(), this.bars.visible = this.estado !== `subsuelo` && !this.barraOculta, this.seguirBarra();
       let n = Math.max(.35, 1 - this.altura / 120);
       this.shadow.scale.set(n), this.aplicarAgua()
     }
@@ -1350,6 +1392,13 @@ var ra = {
   "toxic-spikes": () => S(() => import(`/js/attacks/toxic-spikes.js`).then(N), []),
   venoshock: () => S(() => import(`/js/attacks/venoshock.js`).then(N), []),
   "misty-explosion": () => S(() => import(`/js/attacks/misty-explosion.js`).then(N), []),
+  attract: () => S(() => import(`/js/attacks/attract.js`).then(N), []),
+  captivate: () => S(() => import(`/js/attacks/captivate.js`).then(N), []),
+  "grass-knot": () => S(() => import(`/js/attacks/grass-knot.js`).then(N), []),
+  "heavy-slam": () => S(() => import(`/js/attacks/heavy-slam.js`).then(N), []),
+  "heat-crash": () => S(() => import(`/js/attacks/heat-crash.js`).then(N), []),
+  "sky-drop": () => S(() => import(`/js/attacks/sky-drop.js`).then(N), []),
+  minimize: () => S(() => import(`/js/attacks/minimize.js`).then(N), []),
   "dragon-rage": () => S(() => import(`/js/attacks/dragon-rage.js`).then(N), __vite__mapDeps([373, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 42, 301, 65, 11, 12, 13, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77, 28, 30, 143, 93])),
   "dragon-breath": () => S(() => import(`/js/attacks/dragon-breath.js`).then(N), __vite__mapDeps([374, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 227, 42, 69, 24, 65, 57, 47, 33, 29, 164, 28, 30, 31, 143, 93])),
   "vacuum-wave": () => S(() => import(`/js/attacks/vacuum-wave.js`).then(N), __vite__mapDeps([375, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 42, 37, 36, 20, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
@@ -3658,7 +3707,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion.attract.captivate.grass-knot.heavy-slam.heat-crash.sky-drop.minimize`.split(`.`),
   Lc = new Map(Ic.flatMap((e, t) => e ? [[e, t + 1]] : [])),
   Rc = e => Lc.get(e),
   Bc = e => {
@@ -7918,7 +7967,7 @@ var eh = {
       carga: b.corto,
       intervalo: .1,
       alcance: 34,
-      arco: Math.PI * .25,
+      arco: Math.PI * .5,
       paso: 8,
       empuje: 16,
       aturdimiento: .16,
@@ -8347,7 +8396,7 @@ var xh = {
   },
   Sh = new Set([`night-shade`]),
   // Variable power (it depends on the fight): the move sheets show "—" like Flail's
-  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`]),
+  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`, `grass-knot`, `heavy-slam`, `heat-crash`]),
   Ch = {
     still: .6,
     dryTime: 2.4
@@ -16443,7 +16492,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.6.1`,
+var FC = `V1.6.2`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18769,7 +18818,8 @@ function cO(e) {
     n = new Set(t.flatMap(({
       p: e
     }) => e.tipos)),
-    r = null,
+    // Filters add up: a Pokémon must match all the chosen ones; ALL clears them
+    r = new Set,
     i = ``,
     a = k(`div`, {
       class: `grilla-dex`
@@ -18797,7 +18847,7 @@ function cO(e) {
       let n = t.filter(({
         key: t,
         p: n
-      }) => (!r || (r === `especiales` ? Fe(n.dex) !== void 0 || n.dex >= 7e3 || n.dex === 1e3 || /^(?:articuno|zapdos|moltres)-/.test(t) && !!prReg(t) : r === `regionales` ? !!prReg(t) : n.tipos.includes(r))) && Zp(i, e.nombre(t), t, n.dex));
+      }) => [...r].every(r => r === `especiales` ? Fe(n.dex) !== void 0 || n.dex >= 7e3 || n.dex === 1e3 || /^(?:articuno|zapdos|moltres)-/.test(t) && !!prReg(t) : r === `regionales` ? !!prReg(t) : n.tipos.includes(r)) && Zp(i, e.nombre(t), t, n.dex));
       o.textContent = e.cuenta ? K().pokedex.tenidas(t.filter(t => t.p.dex !== 1e3 && e.cuenta.tenidas.has(t.p.dex)).length, t.filter(t => t.p.dex !== 1e3).length) : K().pokedex.deTotal(n.length, t.length), a.replaceChildren(...n.map(({
         key: t,
         p: n
@@ -18840,13 +18890,14 @@ function cO(e) {
       f.replaceChildren(...[null, ...oO, `especiales`, `regionales`].map(e => {
         let n = e === `especiales` || e === `regionales`,
           t = k(`button`, {
-            class: `chip-filtro${n?` filtro-${e}`:``}${e===r?` sel`:``}`,
+            class: `chip-filtro${n?` filtro-${e}`:``}${(e === null ? r.size === 0 : r.has(e))?` sel`:``}`,
             type: `button`,
             "data-tipo": n ? void 0 : e ?? void 0,
             "data-foco": `filtro:${e??`todos`}`
           }, e ? n ? K().pokedex[e] : mr(e) : K().pokedex.todos);
         return t.addEventListener(`click`, () => {
-          r = e === r ? null : e, p(), d()
+          // At most 4 filters: a fifth one replaces the oldest
+          e === null ? r.clear() : r.has(e) ? r.delete(e) : (r.size >= 4 && r.delete(r.values().next().value), r.add(e)), p(), d()
         }), t
       })), antes >= 0 && f.children[antes]?.focus({
         preventScroll: !0
@@ -19413,7 +19464,8 @@ function prAtlasPantalla(e) {
     ctx = e,
     n = prAtlasIndice(e),
     r = prAtlasItems(e, n),
-    i = null,
+    // Filters add up: an entry must match all the chosen ones; ALL clears them
+    i = new Set,
     a = ``,
     o = r[0] ? `${r[0].kind}:${r[0].id}` : null,
     s = k(`div`, {
@@ -19439,12 +19491,8 @@ function prAtlasPantalla(e) {
     },
     f = () => {
       let n = r.filter(e => {
-        if (i === `habilidad`) {
-          if (e.kind !== `hab`) return !1
-        } else if (i === `especial`) {
-          if (e.kind !== `gmax` && e.kind !== `dmax` && e.kind !== `z`) return !1
-        } else if (i && e.kind === `hab`) return !1;
-        else if (i && e.tipo !== i) return !1;
+        for (let f of i)
+          if (f === `habilidad` ? e.kind !== `hab` : f === `especial` ? e.kind !== `gmax` && e.kind !== `dmax` && e.kind !== `z` : e.kind === `hab` || e.tipo !== f) return !1;
         return Zp(a, e.nombre, e.id) || prAtlasBuscaAprendiz(a, e, ctx)
       });
       c.textContent = t.deTotal(n.length, r.length), s.replaceChildren(...n.map(t => {
@@ -19466,13 +19514,14 @@ function prAtlasPantalla(e) {
         let n = e === `habilidad`,
           g = e === `especial`,
           r = k(`button`, {
-            class: `chip-filtro${n?` filtro-habilidad`:``}${g?` filtro-especial`:``}${e===i?` sel`:``}`,
+            class: `chip-filtro${n?` filtro-habilidad`:``}${g?` filtro-especial`:``}${(e === null ? i.size === 0 : i.has(e))?` sel`:``}`,
             type: `button`,
             "data-tipo": n || g || !e ? void 0 : e,
             "data-foco": `filtro:${e??`todos`}`
           }, e ? n ? t.habilidad : g ? t.especial : mr(e) : t.todos);
         return r.addEventListener(`click`, () => {
-          i = e === i ? null : e, m(), f()
+          // At most 4 filters: a fifth one replaces the oldest
+          e === null ? i.clear() : i.has(e) ? i.delete(e) : (i.size >= 4 && i.delete(i.values().next().value), i.add(e)), m(), f()
         }), r
       })), antes >= 0 && p.children[antes]?.focus({
         preventScroll: !0

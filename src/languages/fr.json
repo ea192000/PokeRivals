@@ -80,6 +80,10 @@
     "marcaQue": "Un cercle au sol indique où pointe la souris. Masqué avec une manette.",
     "teclas": "AFFICHER LES RACCOURCIS",
     "teclasQue": "Chaque bouton affiche la touche qui l'active. Les touches marchent même si elles sont cachées.",
+    "marcasIguales": "MARQUES DE {@ui.jugador|mayus}",
+    "marcasIgualesQue": "Si deux {@names.pokemon} identiques sont sur le terrain, une marque au-dessus de chacun indique son camp.",
+    "pausaFoco": "PAUSE HORS FOCUS",
+    "pausaFocoQue": "Le combat s'arrête quand la fenêtre du jeu est cachée ou réduite. Un {@hub.combateEnRedEtiqueta|minus} ne s'arrête jamais.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "RÉDUIRE LES DÉGÂTS",
@@ -2441,7 +2445,14 @@
     "high-horsepower": "Cavalerie Lourde",
     "toxic-spikes": "Pics Toxik",
     "venoshock": "Choc Venin",
-    "misty-explosion": "Explo-Brume"
+    "misty-explosion": "Explo-Brume",
+    "attract": "Attraction",
+    "captivate": "Séduction",
+    "grass-knot": "Nœud Herbe",
+    "heavy-slam": "Tacle Lourd",
+    "heat-crash": "Tacle Feu",
+    "sky-drop": "Chute Libre",
+    "minimize": "Lilliput"
   },
   "events": {
     "ladrones": {
@@ -5938,8 +5949,8 @@
       "cuando": "Utilise-la seulement si tu n’as aucune autre {@names.movimiento}."
     },
     "cut": {
-      "que": "Tu donnes une entaille en arc de 45° avec 34 de portée.",
-      "cuando": "Son arc est étroit : utilise-la contre l’adversaire juste devant toi."
+      "que": "Tu donnes une entaille en arc de 90° avec 34 de portée.",
+      "cuando": "Utilise-la contre l'adversaire devant toi."
     },
     "mega-punch": {
       "que": "Tu donnes un coup de poing avec 70 de portée et 0,45 s de préparation.",
@@ -6094,11 +6105,11 @@
       "cuando": "C’est une charge courte de type {@types.fairy} : utilise-la de près, elle fait de bons dégâts."
     },
     "raging-bull": {
-      "que": "Tu fonces en ligne droite en une charge avec 140 de portée et une courte préparation de 0,2 s. Si elle touche et affecte l’adversaire, elle brise ses écrans défensifs. Son type change selon la forme qui l’utilise. Aucun contrecoup.",
+      "que": "Tu fonces en ligne droite en une charge avec 140 de portée et une courte préparation de 0,2 s. Si elle touche, tu brises les écrans défensifs de l’adversaire et tu le projettes en l’air à 26 de distance. Son type change selon la forme qui l’utilise. Aucun contrecoup.",
       "cuando": "{@moveInfo.brick-break.cuando}"
     },
     "high-horsepower": {
-      "que": "Tu fonces en ligne droite à toute vitesse, avec 110 de portée et une courte préparation de 0,2 s.",
+      "que": "Tu fonces en ligne droite à toute vitesse, avec 110 de portée et une courte préparation de 0,2 s. Si elle touche, tu projettes l’adversaire en l’air à 60 de distance.",
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
@@ -6322,7 +6333,7 @@
       "cuando": "Utilise-la à distance. Si la hausse de stats passe, le combat tourne en ta faveur."
     },
     "disarming-voice": {
-      "que": "Tu attaques avec un cône sonore de 90° et d'un rayon de 118 devant toi. Repousse de 28 ceux qu'il touche.",
+      "que": "Tu attaques avec un cône sonore de 79° et d'un rayon de 118 devant toi. Repousse de 28 ceux qu'il touche.",
       "cuando": "Utilise-la comme {@names.movimiento} de type {@types.fairy} de près : elle touche tous ceux qui sont en face de toi."
     },
     "alluring-voice": {
@@ -6790,7 +6801,7 @@
       "cuando": "S'esquive pendant la préparation (0,45 s), plus après : utilise-la quand l'adversaire ne peut pas quitter la zone."
     },
     "hyper-voice": {
-      "que": "Tu attaques avec un cône sonore de rayon 118 devant toi.",
+      "que": "Tu attaques avec un cône sonore de 108° et de rayon 110 devant toi.",
       "cuando": "C'est une zone {@types.normal} rapprochée : elle touche tous ceux en face de toi."
     },
     "boomburst": {
@@ -7038,15 +7049,15 @@
       "cuando": "Utilise-la quand tu ne les vois pas : un éclair les montre."
     },
     "moonlight": {
-      "que": "Tu récupères 50% de tes {@stats.ps} (75% sous {@fields.sol.nombre|minus}, 25% sous {@fields.lluvia.nombre|minus}, sable ou {@fields.nieve.nombre|minus}) mais restes exposé.",
+      "que": "Tu récupères 50% de tes {@stats.ps} (75% sous {@fields.sol.nombre|minus} ou la nuit, 25% sous {@fields.lluvia.nombre|minus}, sable ou {@fields.nieve.nombre|minus}) mais restes exposé.",
       "cuando": "Utilise-la loin de l'adversaire et sans pression : tu récupères, mais tu restes exposé. Plus efficace sous {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Tu récupères 50% de tes {@stats.ps} (75% sous {@fields.sol.nombre|minus} ou le matin, 25% sous {@fields.lluvia.nombre|minus}, sable ou {@fields.nieve.nombre|minus}) mais restes exposé.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Tu récupères 50% de tes {@stats.ps} (75% sous {@fields.sol.nombre|minus} ou l’après-midi, 25% sous {@fields.lluvia.nombre|minus}, sable ou {@fields.nieve.nombre|minus}) mais restes exposé.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -7284,6 +7295,34 @@
     "iron-defense": {
       "que": "{@moveInfo.acid-armor.que}",
       "cuando": "Utilise-la avant qu'un rival aux {@names.movimiento|plural} physiques ne t'atteigne."
+    },
+    "attract": {
+      "que": "Tu lances un cœur lent avec 100 de portée : le premier adversaire qu'il touche peut tomber amoureux et ne pas attaquer pendant 4 s. C'est plus probable s'il est du sexe opposé.",
+      "cuando": "Il est lent : lance-le de près sur un adversaire du sexe opposé."
+    },
+    "captivate": {
+      "que": "Tu lances un cône long et étroit de portée 130 qui peut baisser de 2 niveaux (-50%) l'{@stats.ataqueEspecial} de l'adversaire pendant 10 s. C'est plus probable s'il est du sexe opposé.",
+      "cuando": "Utilise-la contre l'adversaire du sexe opposé qui attaque de loin."
+    },
+    "grass-knot": {
+      "que": "Tu crées un cercle d'herbe au sol de rayon 24. À 0,6 s, des lianes attrapent l'adversaire dedans et le frappent contre le sol. La puissance dépend du poids de l'adversaire, de 20 à 120. N'affecte pas qui vole ou saute.",
+      "cuando": "Utilise-la contre les adversaires lourds."
+    },
+    "heavy-slam": {
+      "que": "Tu sautes avec 120 de portée et retombes de tout ton poids sur l'adversaire. La puissance dépend de ton poids par rapport à celui de l'adversaire, de 40 à 120.",
+      "cuando": "Utilise-la contre des adversaires bien plus légers que toi."
+    },
+    "heat-crash": {
+      "que": "Tu sautes avec 120 de portée enveloppé de feu et retombes de tout ton poids sur l'adversaire. La puissance dépend de ton poids par rapport à celui de l'adversaire, de 40 à 120.",
+      "cuando": "{@moveInfo.heavy-slam.cuando}"
+    },
+    "sky-drop": {
+      "que": "Tu crées un cercle au sol de rayon 30. Tu attrapes l'adversaire qui est dedans, tu le montes avec toi et tu le lâches : l'adversaire subit les dégâts en touchant le sol. N'affecte pas les adversaires de 200 kg ou plus.",
+      "cuando": "Utilise-la contre des adversaires pas trop lourds."
+    },
+    "minimize": {
+      "que": "Tu réduis ta taille de moitié pendant 8 s : tu es plus difficile à toucher.",
+      "cuando": "Utilise-la quand le rival va t'attaquer."
     }
   },
   "battleEvents": {
@@ -7334,6 +7373,7 @@
       "{0} baisse énormément"
     ],
     "noPuedeSubir": "Ne peut plus monter !",
+    "seRedujo": "A rapetissé !",
     "inmune": "Immunisé",
     "desperto": "Se réveille !",
     "resiste": "Résiste !",

@@ -12,7 +12,7 @@ import {
   eo as c,
   ii as l,
   ja as u,
-  ni as d,
+  ni as dBase,
   ri as f,
   ti as p,
   uo as m
@@ -58,6 +58,24 @@ import {
 import {
   t as V
 } from "/js/effects/headbutt-art.js";
+import { FallingGlow } from "/js/effects/falling-glow.js";
+
+// Heavy Slam and Heat Crash: power from how many times heavier the user is than the foe (official table)
+var POWER_BY_RATIO = [[5, 120], [4, 100], [3, 80], [2, 60]],
+  GLOW_FADE = .22;
+
+function powerByWeightRatio(caster, rival) {
+  let P = window.__PR_PASIVAS_COMBATE,
+    a = P?.pesoKg?.(caster) ?? 0,
+    b = P?.pesoKg?.(rival, caster) ?? 0;
+  if (!(b > 0)) return 120;
+  for (let [veces, poder] of POWER_BY_RATIO) if (a / b >= veces) return poder;
+  return 40
+}
+
+// Body Slam; Heavy Slam and Heat Crash pass cfg: { tiempos, poder(caster, rival), glow: `blanco` | `fuego` }
+function createBodySlam(reglas, cfg = {}) {
+let d = { ...dBase, ...cfg.tiempos };
 var H = 1.3,
   U = `#version 300 es
 precision highp float;
@@ -210,7 +228,7 @@ void main() {
       }
       let e = x(this.t, 0, d.salto),
         t = s(this.origin, this.destino, e);
-      this.caster.x = t.pos.x, this.caster.z = t.pos.z, this.caster.altura = t.altura, e >= 1 && this.slam()
+      this.caster.x = t.pos.x, this.caster.z = t.pos.z, this.caster.altura = t.altura * d.altura / dBase.altura, e >= 1 && this.slam()
     }
     slam() {
       this.land(), this.fase = `aplaston`, this.t = 0;
@@ -219,7 +237,7 @@ void main() {
       for (let t of e) {
         let e = w(this.ctx, this.caster, t, {
           moveId: this.move.id,
-          poder: this.move.poder,
+          poder: cfg.poder ? cfg.poder(this.caster, t) : this.move.poder,
           clase: this.move.clase,
           tipo: this.move.tipo,
           contacto: `melee`,
@@ -265,7 +283,7 @@ function J(e, t, n, r, i) {
   return i?.(s), y(e).add(s), !0
 }
 var Y = {
-    ...p,
+    ...reglas,
     cast: (e, t, n, r) => J(e, t, n, r),
     bot: {
       wants: (e, {
@@ -305,6 +323,7 @@ var Y = {
     streakAcc = 0;
     terminado = !1;
     constructor(e, t) {
+      this.glow = cfg.glow ? new FallingGlow(e.fx.world, cfg.glow === `fuego`) : null;
       this.ctx = e, this.regla = t, this.caster = t.caster, this.destino = t.destino, e.fx.floor.addChild(this.mark.mesh, this.ring.mesh), this.soltarOyente = T(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === t.id && (e.nombre === `salto` ? this.startSalto() : e.nombre === `aplaston` && this.slam())
       })
@@ -326,10 +345,26 @@ var Y = {
         case `fin`:
           this.finish()
       }
-      return this.drawMark(), this.drawRing(), t.fase === `fin` && this.visualsDone()
+      return this.drawMark(), this.drawRing(), this.glow && this.drawGlow(), t.fase === `fin` && this.visualsDone()
     }
     destroy() {
-      this.soltarOyente(), this.finish(), this.mark.destroy(), this.ring.destroy()
+      this.soltarOyente(), this.finish(), this.mark.destroy(), this.ring.destroy(), this.glow?.destroy()
+    }
+    // From the top of the jump, while falling: the glow points down; it fades right after the slam
+    drawGlow() {
+      let e = this.regla,
+        o;
+      if (e.fase === `salto`) {
+        let t = x(e.t, 0, d.salto);
+        if (t < d.cima) return this.glow.hide();
+        let k = (t - d.cima) / (1 - d.cima);
+        o = { escala: 1, alpha: Math.min(1, k * 3), stretch: .3 + .7 * k, tail: 1.4 + 2.4 * k, shock: k };
+      } else if (this.slamAt >= 0) {
+        let k = (this.time - this.slamAt) / GLOW_FADE;
+        if (k >= 1) return this.glow.hide();
+        o = { escala: 1, alpha: (1 - k) * (1 - k), stretch: 1 - k, tail: 3.8, shock: 1 - k };
+      } else return this.glow.hide();
+      this.glow.draw(this.ctx, this.caster, { ...o, time: this.time })
     }
     updateAviso() {
       let e = C(x(this.regla.t, 0, d.aviso));
@@ -355,7 +390,7 @@ var Y = {
       let e = this.caster.depthScale,
         t = this.caster.feetScreenPoint,
         n = this.caster.bodyScreenPoint;
-      this.ctx.fx.shake(this.pego ? 9 : 6, this.pego ? .3 : .2), this.pego && this.ctx.fx.flash(X.flash, .08, .08), this.emitGlow(n.x, t.y - (t.y - n.y) * .3, e * (this.pego ? .95 : .7)), this.emitDustRing(e), this.emitPebbles(t.x, t.y, e)
+      this.ctx.fx.shake(this.pego ? (cfg.glow ? 16 : 9) : 6, this.pego ? (cfg.glow ? .4 : .3) : .2), this.pego && this.ctx.fx.flash(X.flash, .08, .08), this.emitGlow(n.x, t.y - (t.y - n.y) * .3, e * (this.pego ? .95 : .7)), this.emitDustRing(e), this.emitPebbles(t.x, t.y, e)
     }
     updateRecupera() {
       let e = x(this.regla.t, d.parada, this.regla.recoverFor),
@@ -368,7 +403,7 @@ var Y = {
     visualsDone() {
       if (this.slamAt < 0) return !0;
       let e = this.time - this.slamAt;
-      return e >= Z.ringTime && e >= Z.markOff
+      return e >= Z.ringTime && e >= Z.markOff && (!this.glow || e >= GLOW_FADE)
     }
     floorEllipse(e) {
       let t = this.ctx.fx.camX,
@@ -592,7 +627,12 @@ var Y = {
       wouldHit: e => L(e, `melee`, q(e.ctx, e.caster, e.cursor, M(e.move), e.toCursor), d.radio, !0)
     }
   };
+return $
+}
+var $ = createBodySlam(p);
 export {
   $ as
-  default
+  default,
+  createBodySlam,
+  powerByWeightRatio
 };

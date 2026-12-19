@@ -80,6 +80,10 @@
     "marcaQue": "Ein Kreis am Boden zeigt, wohin die Maus zeigt. Mit Controller wird er nicht angezeigt.",
     "teclas": "TASTENKÜRZEL ZEIGEN",
     "teclasQue": "Jeder Knopf zeigt die Taste, die ihn auslöst. Die Tasten funktionieren auch, wenn sie verborgen sind.",
+    "marcasIguales": "{@ui.jugador|mayus}MARKEN",
+    "marcasIgualesQue": "Sind zwei gleiche {@names.pokemon} auf dem Feld, zeigt eine Marke über jedem seine Seite.",
+    "pausaFoco": "PAUSE OHNE FOKUS",
+    "pausaFocoQue": "Der Kampf hält an, solange das Spielfenster verdeckt oder minimiert ist. Ein {@hub.combateEnRedEtiqueta} hält nie an.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "SCHADEN SENKEN",
@@ -2441,7 +2445,14 @@
     "high-horsepower": "Pferdestärke",
     "toxic-spikes": "Giftspitzen",
     "venoshock": "Giftschock",
-    "misty-explosion": "Nebelexplosion"
+    "misty-explosion": "Nebelexplosion",
+    "attract": "Anziehung",
+    "captivate": "Verführer",
+    "grass-knot": "Strauchler",
+    "heavy-slam": "Rammboss",
+    "heat-crash": "Brandstempel",
+    "sky-drop": "Freier Fall",
+    "minimize": "Komprimator"
   },
   "events": {
     "ladrones": {
@@ -5739,8 +5750,8 @@
       "cuando": "Setze sie nur ein, wenn du keine andere {@names.movimiento} hast."
     },
     "cut": {
-      "que": "Ein Hieb in einem 45°-Bogen mit 34 Reichweite.",
-      "cuando": "Der Bogen ist schmal: Setze sie gegen einen Gegner direkt vor dir ein."
+      "que": "Ein Hieb in einem 90°-Bogen mit 34 Reichweite.",
+      "cuando": "Setze sie gegen den Gegner vor dir ein."
     },
     "mega-punch": {
       "que": "Ein Faustschlag mit 70 Reichweite und 0,45 s Vorwarnung.",
@@ -5895,11 +5906,11 @@
       "cuando": "Ein kurzer Ansturm vom Typ {@types.fairy}: Setze sie aus der Nähe ein, sie macht guten Schaden."
     },
     "raging-bull": {
-      "que": "Du stürmst geradeaus vor, mit 140 Reichweite und kurzer Vorwarnung von 0,2 s. Trifft und wirkt sie, zerstört sie die Schutzschilde des Gegners. Ihr Typ hängt von der Form ab, die sie einsetzt. Kein Rückstoß.",
+      "que": "Du stürmst geradeaus vor, mit 140 Reichweite und kurzer Vorwarnung von 0,2 s. Trifft sie, zerstörst du die Schutzschilde des Gegners und stößt ihn 26 weit durch die Luft. Ihr Typ hängt von der Form ab, die sie einsetzt. Kein Rückstoß.",
       "cuando": "{@moveInfo.brick-break.cuando}"
     },
     "high-horsepower": {
-      "que": "Du stürmst mit voller Geschwindigkeit geradeaus, mit 110 Reichweite und kurzer Vorwarnung von 0,2 s.",
+      "que": "Du stürmst mit voller Geschwindigkeit geradeaus, mit 110 Reichweite und kurzer Vorwarnung von 0,2 s. Trifft sie, stößt du den Gegner 60 weit durch die Luft.",
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
@@ -6123,7 +6134,7 @@
       "cuando": "Nutze sie auf Distanz. Greift die Werteerhöhung, kippt der Kampf zu deinen Gunsten."
     },
     "disarming-voice": {
-      "que": "Du greifst mit einem Schallkegel von 90° und Radius 118 vor dir an. Wen er trifft, den stößt er 28 zurück.",
+      "que": "Du greifst mit einem Schallkegel von 79° und Radius 118 vor dir an. Wen er trifft, den stößt er 28 zurück.",
       "cuando": "Nutze sie als {@types.fairy}-{@names.movimiento} auf kurze Distanz: Sie trifft alle vor dir."
     },
     "alluring-voice": {
@@ -6591,7 +6602,7 @@
       "cuando": "Während der Vorwarnung (0,45 s) kann man ausweichen, danach nicht: Nutze sie, wenn der Gegner den Bereich nicht verlassen kann."
     },
     "hyper-voice": {
-      "que": "Du greifst mit einem Schallkegel mit Radius 118 vor dir an.",
+      "que": "Du greifst mit einem Schallkegel von 108° und Radius 110 vor dir an.",
       "cuando": "Ein {@types.normal}-Bereich auf kurze Distanz: Trifft alle vor dir."
     },
     "boomburst": {
@@ -6839,15 +6850,15 @@
       "cuando": "Nutze sie, wenn du sie nicht siehst: Ein Blitzlicht zeigt sie."
     },
     "moonlight": {
-      "que": "Du heilst 50% deiner {@stats.ps} (75% bei {@fields.sol.nombre|minus|inicial}, 25% bei {@fields.lluvia.nombre|minus|inicial}, Sandsturm oder {@fields.nieve.nombre|minus|inicial}) und bist dabei ungeschützt.",
+      "que": "Du heilst 50% deiner {@stats.ps} (75% bei {@fields.sol.nombre|minus|inicial} oder nachts, 25% bei {@fields.lluvia.nombre|minus|inicial}, Sandsturm oder {@fields.nieve.nombre|minus|inicial}) und bist dabei ungeschützt.",
       "cuando": "Nutze sie weit weg vom Gegner und ohne Druck: Du erholst dich, bist aber ungeschützt. Wirkt am besten bei {@fields.sol.nombre|minus|inicial}."
     },
     "morning-sun": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Du heilst 50% deiner {@stats.ps} (75% bei {@fields.sol.nombre|minus|inicial} oder morgens, 25% bei {@fields.lluvia.nombre|minus|inicial}, Sandsturm oder {@fields.nieve.nombre|minus|inicial}) und bist dabei ungeschützt.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "{@moveInfo.moonlight.que}",
+      "que": "Du heilst 50% deiner {@stats.ps} (75% bei {@fields.sol.nombre|minus|inicial} oder nachmittags, 25% bei {@fields.lluvia.nombre|minus|inicial}, Sandsturm oder {@fields.nieve.nombre|minus|inicial}) und bist dabei ungeschützt.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -7085,6 +7096,34 @@
     "iron-defense": {
       "que": "{@moveInfo.acid-armor.que}",
       "cuando": "Setze es ein, bevor dich ein Gegner mit physischen {@names.movimiento|plural} erreicht."
+    },
+    "attract": {
+      "que": "Du wirfst ein langsames Herz mit 100 Reichweite: Der erste Gegner, den es trifft, kann sich verlieben und 4 s lang nicht angreifen. Beim anderen Geschlecht ist es wahrscheinlicher.",
+      "cuando": "Es ist langsam: Wirf es aus der Nähe auf einen Gegner des anderen Geschlechts."
+    },
+    "captivate": {
+      "que": "Du wirkst in einem langen, schmalen Kegel mit 130 Reichweite und kannst den {@stats.ataqueEspecial} des Gegners 10 s lang um 2 Stufen (-50%) senken. Beim anderen Geschlecht ist es wahrscheinlicher.",
+      "cuando": "Setze sie gegen einen Gegner des anderen Geschlechts ein, der aus der Ferne angreift."
+    },
+    "grass-knot": {
+      "que": "Du erschaffst einen Graskreis am Boden mit Radius 24. Nach 0,6 s packen Ranken den Gegner darin und schlagen ihn auf den Boden. Die Stärke hängt vom Gewicht des Gegners ab, von 20 bis 120. Wirkt nicht auf jemanden, der fliegt oder springt.",
+      "cuando": "Setze es gegen schwere Gegner ein."
+    },
+    "heavy-slam": {
+      "que": "Du springst mit 120 Reichweite und landest mit deinem ganzen Gewicht auf dem Gegner. Die Stärke hängt davon ab, wie viel schwerer du als der Gegner bist, von 40 bis 120.",
+      "cuando": "Setze sie gegen Gegner ein, die viel leichter sind als du."
+    },
+    "heat-crash": {
+      "que": "Du springst in Flammen gehüllt mit 120 Reichweite und landest mit deinem ganzen Gewicht auf dem Gegner. Die Stärke hängt davon ab, wie viel schwerer du als der Gegner bist, von 40 bis 120.",
+      "cuando": "{@moveInfo.heavy-slam.cuando}"
+    },
+    "sky-drop": {
+      "que": "Du erschaffst einen Kreis am Boden mit Radius 30. Du packst den Gegner darin, nimmst ihn mit nach oben und lässt ihn los: Der Gegner erleidet den Schaden, wenn er auf dem Boden aufschlägt. Wirkt nicht auf Gegner mit 200 kg oder mehr.",
+      "cuando": "Setze sie gegen Gegner ein, die nicht sehr schwer sind."
+    },
+    "minimize": {
+      "que": "Du schrumpfst 8 s lang auf die Hälfte: Du bist schwerer zu treffen.",
+      "cuando": "Setze es ein, wenn der Gegner dich gleich angreift."
     }
   },
   "battleEvents": {
@@ -7135,6 +7174,7 @@
       "{0} sinkt drastisch"
     ],
     "noPuedeSubir": "Höher geht's nicht!",
+    "seRedujo": "Ist geschrumpft!",
     "inmune": "Immun",
     "desperto": "Aufgewacht!",
     "resiste": "Hält stand!",

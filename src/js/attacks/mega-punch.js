@@ -20,12 +20,13 @@ import {
   x as d
 } from "/js/rules/rules.js";
 import {
-  t as f
+  t as kiRojo
 } from "/js/effects/superpower-shapes.js";
 import {
   a as p,
   i as m,
-  r as h
+  r as h,
+  rampaNormal
 } from "/js/effects/superpower-art.js";
 import {
   t as g
@@ -33,6 +34,14 @@ import {
 import {
   t as _
 } from "/js/effects/punch.js";
+// Normal type: the fighting punch's shape in cream and white (superpower-art.js rampaNormal)
+var f = {
+  ...kiRojo,
+  core: 16777215,
+  hot: 16773586,
+  body: 14207920,
+  deep: 11053224
+};
 var v = {
     carga: t.largo,
     zancada: .1,
@@ -55,10 +64,10 @@ var v = {
     sparks: 26
   },
   b = class extends g {
-    fist = new p;
+    fist = new p(void 0, rampaNormal);
     ghosts = [];
-    aura = new h;
-    dome = new m;
+    aura = new h(void 0, rampaNormal);
+    dome = new m(void 0, rampaNormal);
     boom;
     flare;
     acc = {
@@ -69,7 +78,7 @@ var v = {
     impact = null;
     constructor(e, t) {
       super(e, t, 16767392);
-      for (let e = 0; e < y.ghosts; e++) this.ghosts.push(new p);
+      for (let e = 0; e < y.ghosts; e++) this.ghosts.push(new p(void 0, rampaNormal));
       let n = u();
       this.boom = new c(n.ring), this.flare = new c(n.glow);
       for (let e of [this.boom, this.flare]) e.anchor.set(.5), e.blendMode = `add`, e.visible = !1;

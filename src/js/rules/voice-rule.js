@@ -37,8 +37,8 @@ var g = class {
   ctx;
   hitsAtStart;
   passed = new Set;
-  constructor(e, n, r, i) {
-    this.ctx = e, this.caster = n, this.move = r, this.origen = n.pos, this.dir = d(n.pos, i, t(n.direction)), this.radio = r.radio ?? 118, this.hitsAtStart = n.hitsTaken, n.lockControl(!0), n.faceTowardWorld(i), n.playOnce(`Charge`, `Emit`, `Idle`)
+  constructor(e, n, r, i, arco) {
+    this.arco = arco, this.ctx = e, this.caster = n, this.move = r, this.origen = n.pos, this.dir = d(n.pos, i, t(n.direction)), this.radio = r.radio ?? 118, this.hitsAtStart = n.hitsTaken, n.lockControl(!0), n.faceTowardWorld(i), n.playOnce(`Charge`, `Emit`, `Idle`)
   }
   update(e) {
     return this.t += e, this.fase === `carga` ? this.updateCarga() : this.fase !== `onda` || this.updateOnda()
@@ -60,7 +60,7 @@ var g = class {
     if (t > p.expansion + .05) return;
     let n = f(t, this.radio);
     for (let t of r(this.ctx, this.caster)) {
-      if (this.passed.has(t) || !m(this.origen, this.dir, t.pos, t.estado, n)) continue;
+      if (this.passed.has(t) || !m(this.origen, this.dir, t.pos, t.estado, n, this.arco)) continue;
       this.passed.add(t);
       let r = l(this.ctx, this.caster, t, {
         moveId: this.move.id,
@@ -103,8 +103,9 @@ var g = class {
   }
 };
 
-function _(e, t, n, r, i) {
-  let a = new g(e, t, n, r);
+// arco: the cone's opening if the attack has its own (else the shared one, bug-buzz-shared.js)
+function _(e, t, n, r, i, arco) {
+  let a = new g(e, t, n, r, arco);
   return i?.(a), o(e).add(a), !0
 }
 var v = {

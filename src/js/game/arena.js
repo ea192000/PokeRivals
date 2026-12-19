@@ -892,7 +892,7 @@ var at = 2,
           if (o === this.tanda && this.combate === s) {
             this.asentar(s, r), await se(at);
             if (o === this.tanda && this.combate === s) {
-              this.alTerminar = n, this.activa = !0, this.telemetria.empezar(s, r.nivel, r.historia ? `historia` : `bot`), this.input.endFrame(), this.app.ticker.start(), this.red && this.redLatido(!0), this.pantallaDelEstadio(s, r.nombres)
+              this.alTerminar = n, this.activa = !0, this.telemetria.empezar(s, r.nivel, r.historia ? `historia` : `bot`), this.input.endFrame(), this.app.ticker.start(), (this.red || window.__PR_PAUSA_FUERA_FOCO === !1) && this.redLatido(!0), this.pantallaDelEstadio(s, r.nombres)
             }
           }
         }
@@ -1273,7 +1273,8 @@ var at = 2,
     // NETWORK BATTLE with the tab/window in the background: the browser throttles requestAnimationFrame and the
     // fight would freeze (the other player would see it stuck). A clock in a Worker (which the browser does not
     // throttle) keeps producing frames while the ticker is stalled (>200 ms without a frame). With the page
-    // in view the ticker is in charge and this clock does nothing.
+    // in view the ticker is in charge and this clock does nothing. Also against the CPU with PAUSE WHEN UNFOCUSED off
+    // (settings-tabs.js).
     redLatido(on) {
       if (!on) {
         if (this.latido) {
@@ -1290,7 +1291,7 @@ var at = 2,
           let ahora = performance.now(),
             dt = Math.min((ahora - ult) * 60 / 1000, 6);
           ult = ahora;
-          if (!this.activa || !this.red) return void this.redLatido(!1);
+          if (!this.activa || !this.red && window.__PR_PAUSA_FUERA_FOCO !== !1) return void this.redLatido(!1);
           // If the ticker keeps producing frames (page in view) it is not needed: it only kicks in when stalled
           if (ahora - this.tRaf < 200) return;
           try {
@@ -1464,6 +1465,8 @@ var at = 2,
       }, r, n), this.historia = null, !0
     }
     avisarFin(e, t, n) {
+      // The log always marks the end, also when the time runs out (no KO, verFin never ends it)
+      e && window.__PR_REGISTRO?.fin?.(e);
       if (!e || !this.alTerminar) return;
       let r = this.alTerminar;
       this.alTerminar = null, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.soltarGuia(), a(`resultado`);
