@@ -334,7 +334,8 @@ def check_languages():
             if not v.strip():
                 warn("languages", f"{code}: {k} is empty")
             for m in LANG_GENDER.finditer(v):
-                if m.group(1) not in LANG_VAR.findall(v):
+                # A text without {variables} gets its value only to pick the form (the sex in the Pokédex details)
+                if LANG_VAR.findall(v) and m.group(1) not in LANG_VAR.findall(v):
                     warn("languages", f"{code}: {k} has a gender word for {{{m.group(1)}}}, which the text does not use")
                 for f in m.group(3).split("|")[1:]:
                     if f.split(":")[0] not in LANG_GENDERS or ":" not in f:
@@ -361,8 +362,9 @@ def check_languages():
                 quitar = {"0"} if k.endswith(".one") else set()
                 if sorted(set(LANG_VAR.findall(v)) - quitar) != sorted(set(LANG_VAR.findall(b)) - quitar):
                     warn("languages", f"{code}: {k} has other {{variables}} than es")
-                # The same references, as many times each
-                if sorted(m.group(1) for m in LANG_REF.finditer(v)) != sorted(m.group(1) for m in LANG_REF.finditer(b)):
+                # The same references, as many times each (not the Pokédex entries: each language has its own
+                # official text, which names other things)
+                if not k.startswith("dexEntries.") and sorted(m.group(1) for m in LANG_REF.finditer(v)) != sorted(m.group(1) for m in LANG_REF.finditer(b)):
                     warn("languages", f"{code}: {k} uses other {{@references}} than es")
     return f"{len(texts)} languages, {count} texts"
 

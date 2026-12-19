@@ -14867,7 +14867,7 @@ function AS(e, t) {
 
 function jS(e) {
   let t = W().queSeCompra;
-  return e.o ? e.nombre : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.queSeCompra(e.id) : e.id === wS ? (e.cantidad > 1 ? t.boletos(e.cantidad) : t.boleto) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.queSeCompra(e.cantidad, e.id) : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
+  return e.o ? e.cantidad > 1 ? t.objetos(e.nombre, e.cantidad) : e.nombre : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.queSeCompra(e.id) : e.id === wS ? (e.cantidad > 1 ? t.boletos(e.cantidad) : t.boleto) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.queSeCompra(e.cantidad, e.id) : e.id === PRP ? window.__PR_PARCHE.queSeCompra() : e.id === ES ? t.polvo : t.caramelo(e.cantidad)
 }
 
 function MS() {
@@ -14963,15 +14963,15 @@ var FS = class e {
     estado() {
       return this.o.historia.estado
     }
-    oferta(e) {
+    oferta(e, c = 1) {
       let t = this.estado(),
         n = t?.catalogo?.find(t => t.objeto === e.id)?.precio ?? null;
       return {
         id: e.id,
         nombre: an(e),
         o: e,
-        precio: n,
-        cantidad: 1,
+        precio: n != null ? n * c : null,
+        cantidad: c,
         abierto: hS(e, t?.progreso?.newGamePlus > 0 ? -1 : t?.progreso?.medallas ?? 0),
         // Shop only: "tiene" = in the inventory + equipped on a Pokémon; "libres" = only the unequipped ones (the ones that can be sold)
         tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal` ? this.o.coleccion().filter(t => (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
@@ -15030,8 +15030,9 @@ var FS = class e {
       if (e === PRP) return window.__PR_PARCHE?.oferta(this.estado()) ?? null;
       if (e === ES) return this.ofertaDelPolvo();
       if (e === TS) return this.ofertaDelCaramelo(this.cantidad);
+      // Potions: in the detail panel, the chosen amount (fixed price)
       let t = Zt.find(t => t.id === e);
-      return t ? this.oferta(t) : null
+      return t ? this.oferta(t, enFicha && t.clase === `pocion` ? this.cantidad : 1) : null
     }
     pintar() {
       this.recursos.replaceChildren(...PRbarra([`oro`, `caramelos`, `boletos`, `repelentes`, `superrepelentes`], this.estado()));
@@ -15108,12 +15109,13 @@ var FS = class e {
       }, `×${e.tiene}`) : null);
       return i.addEventListener(`click`, () => this.ver(e.id)), i.addEventListener(`focus`, () => this.ver(e.id)), i
     }
+    // Another item starts again from 1
     ver(e) {
-      e !== this.viendo && (this.el.querySelector(`.carta-objeto.viendo`)?.classList.remove(`viendo`), this.el.querySelector(`[data-foco="ob:${e}"]`)?.classList.add(`viendo`), this.viendo = e, this.pintarFicha(), E(this.ficha))
+      e !== this.viendo && (this.el.querySelector(`.carta-objeto.viendo`)?.classList.remove(`viendo`), this.el.querySelector(`[data-foco="ob:${e}"]`)?.classList.add(`viendo`), this.viendo = e, this.cantidad = 1, this.cantidadTexto = null, this.pintarFicha(), E(this.ficha))
     }
     trabaDe(e) {
       let t = W().ficha;
-      return e.abierto ? e.precio === null ? t.cargandoPrecios : e.o && e.tiene >= (e.o.max ?? Jt.porObjeto) ? t.maximo(e.o.max ?? Jt.porObjeto) : (this.estado()?.progreso?.oro ?? 0) < e.precio ? t.sinOro : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.traba(this, e.id) : e.id === PRP ? window.__PR_PARCHE.traba(this) : e.id === ES && yS(this.o.coleccion()).length === 0 ? t.yaBrilla : e.id === ES && !this.elegidoParaBrillar() ? t.elegiA : null : t.seVendeDesde((ny(e.o?.desde ?? e.desde ?? 0) ?? ((e.o?.desde ?? e.desde) > 8 ? W().carta.liga : ``)))
+      return e.abierto ? e.precio === null ? t.cargandoPrecios : e.o && e.tiene >= (e.o.max ?? Jt.porObjeto) ? t.maximo(e.o.max ?? Jt.porObjeto) : e.o && e.tiene + e.cantidad > (e.o.max ?? Jt.porObjeto) ? t.caben((e.o.max ?? Jt.porObjeto) - e.tiene) : (this.estado()?.progreso?.oro ?? 0) < e.precio ? t.sinOro : window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.traba(this, e.id) : e.id === PRP ? window.__PR_PARCHE.traba(this) : e.id === ES && yS(this.o.coleccion()).length === 0 ? t.yaBrilla : e.id === ES && !this.elegidoParaBrillar() ? t.elegiA : null : t.seVendeDesde((ny(e.o?.desde ?? e.desde ?? 0) ?? ((e.o?.desde ?? e.desde) > 8 ? W().carta.liga : ``)))
     }
     static cuantos(e) {
       let t = W().ficha.tenes;
@@ -15160,9 +15162,11 @@ var FS = class e {
       let e = this.estado(),
         t = this.viendo,
         ent = window.__PR_TIENDA_ENT?.es(t) ? window.__PR_TIENDA_ENT : null,
-        n = t === TS ? e?.caramelo?.precio : t === wS ? e?.boleto?.precio : window.__PR_REPELENTE?.es(t) ? window.__PR_REPELENTE.precioUno(e, t) : ent ? ent.precioUno(t) : null,
+        po = Zt.find(o => o.id === t && o.clase === `pocion`),
+        n = t === TS ? e?.caramelo?.precio : t === wS ? e?.boleto?.precio : window.__PR_REPELENTE?.es(t) ? window.__PR_REPELENTE.precioUno(e, t) : ent ? ent.precioUno(t) : po ? e?.catalogo?.find(c => c.objeto === t)?.precio : null,
         r = n > 0 ? Math.floor((e?.progreso?.oro ?? 0) / n) : 1,
-        i = ent ? ent.utiles(this, t) : null;
+        // Potions: also what still fits in the bag
+        i = ent ? ent.utiles(this, t) : po ? (po.max ?? Jt.porObjeto) - (this.oferta(po).tiene ?? 0) : null;
       return Math.max(1, Math.min(99999, r, i ?? r))
     }
     elegirCantidad(e, escribiendo) {
@@ -15223,7 +15227,7 @@ var FS = class e {
         class: `efecto`
       }, t.o ? pg(t.o) : i ? NS() : window.__PR_REPELENTE?.es(t.id) ? window.__PR_REPELENTE.efecto(t.id) : ent ? ent.efecto(t.id) : pp ? window.__PR_PARCHE.efecto() : r ? PS() : MS()), k(`p`, {
         class: `nota`
-      }, ent ? ent.cuantos(this, t.id) : pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n && !(ent && n === ent.cuantos(this, t.id)) ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : t.id === wS ? [this.cantidades(a.cuantosBoletos)] : window.__PR_REPELENTE?.es(t.id) ? [this.cantidades(window.__PR_REPELENTE.cuantas(t.id))] : ent?.conCantidad?.(t.id) ? [this.cantidades(ent.cuantas())] : [], k(`div`, {
+      }, ent ? ent.cuantos(this, t.id) : pp ? window.__PR_PARCHE.cuantos(this) : e.cuantos(t), n && !(ent && n === ent.cuantos(this, t.id)) ? ` ${n}` : ``), ...[this.quienesLoUsan(t)].filter(e => e !== null), ...i ? [this.cantidades()] : t.id === wS ? [this.cantidades(a.cuantosBoletos)] : window.__PR_REPELENTE?.es(t.id) ? [this.cantidades(window.__PR_REPELENTE.cuantas(t.id))] : ent?.conCantidad?.(t.id) ? [this.cantidades(ent.cuantas())] : t.o?.clase === `pocion` ? [this.cantidades(a.cuantasPociones)] : [], k(`div`, {
         class: `acciones-ficha`
       }, k(`div`, {
         class: `fila-precios`
@@ -15314,7 +15318,7 @@ var FS = class e {
         }, cg(t, 2), k(`b`, {}, `×${e.cantidad}`));
         return n.addEventListener(`click`, () => {
           let p = this.pestanaDe(t);
-          gS.includes(p) && p !== this.pestana ? (this.pestana = p, this.viendo = t.id, this.pintar()) : this.ver(t.id), this.enfocar()
+          gS.includes(p) && p !== this.pestana ? (this.pestana = p, this.viendo = t.id, this.cantidad = 1, this.cantidadTexto = null, this.pintar()) : this.ver(t.id), this.enfocar()
         }), [n]
       }))
     }
@@ -15347,7 +15351,7 @@ var FS = class e {
         a = pr(W().ficha.verbos.comprar, () => {
           c.cerrar(), this.comprar(e, n)
         }),
-        o = e.o ? CS(e.o, n) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.precioUno(this.estado(), e.id) ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
+        o = e.o ? CS(e.o, n / (e.cantidad || 1)) : window.__PR_REPELENTE?.es(e.id) ? window.__PR_REPELENTE.precioUno(this.estado(), e.id) ?? n : e.id === wS ? lt((this.estado()?.boleto?.compras ?? 0) + 1) : Ce((this.estado()?.caramelo?.compras ?? 0) + e.cantidad, 1),
         s = `${e.o?.efecto?.k===`seguro`||e.o?.efecto?.k===`seguroFallo`?i.seguros:e.o?.clase===`baya`?i.bayas:e.o?.clase===`cristal`?i.cristales:e.o?.clase===`consumible`?i.consumibles:``}${o>n/(e.cantidad||1)?i.proximo(o):``}`,
         c = Ec(this.el, {
           titulo: W().ficha.verbos.comprar,
@@ -15430,7 +15434,8 @@ var FS = class e {
       let n = this.estado();
       return e.o ? {
         t: `comprar`,
-        objeto: e.o.id
+        objeto: e.o.id,
+        cantidad: e.cantidad ?? 1
       } : t && window.__PR_TIENDA_ENT?.es(e.id) ? window.__PR_TIENDA_ENT.pedido(e.id, t, e) : t && e.id === PRP ? {
         t: `usarParche`,
         slot: t.slot
@@ -16492,7 +16497,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.6.2`,
+var FC = `V1.6.3`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18803,6 +18808,14 @@ var oO = [`normal`, `fire`, `water`, `electric`, `grass`, `ice`, `fighting`, `po
     centrar: !0
   };
 
+// Search text and filters of the Pokédex and the Atlas: they stay while you move between screens (Atlas, team…)
+// and are cleared when you go back to the hub (yO)
+var prBuscaDex = null;
+function prBuscaDe(pantalla) {
+  prBuscaDex ??= { pokemon: { texto: ``, filtros: [] }, atlas: { texto: ``, filtros: [] } };
+  return prBuscaDex[pantalla]
+}
+
 // MissingNo. (#1000, shown as #000) always goes last, whatever gets added before it
 function prOrdenDex(d) {
   return d === 1e3 ? 1e9 : d % 1e3
@@ -18819,8 +18832,9 @@ function cO(e) {
       p: e
     }) => e.tipos)),
     // Filters add up: a Pokémon must match all the chosen ones; ALL clears them
-    r = new Set,
-    i = ``,
+    busca = prBuscaDe(`pokemon`),
+    r = new Set(busca.filtros),
+    i = busca.texto,
     a = k(`div`, {
       class: `grilla-dex`
     }),
@@ -18897,7 +18911,7 @@ function cO(e) {
           }, e ? n ? K().pokedex[e] : mr(e) : K().pokedex.todos);
         return t.addEventListener(`click`, () => {
           // At most 4 filters: a fifth one replaces the oldest
-          e === null ? r.clear() : r.has(e) ? r.delete(e) : (r.size >= 4 && r.delete(r.values().next().value), r.add(e)), p(), d()
+          e === null ? r.clear() : r.has(e) ? r.delete(e) : (r.size >= 4 && r.delete(r.values().next().value), r.add(e)), busca.filtros = [...r], p(), d()
         }), t
       })), antes >= 0 && f.children[antes]?.focus({
         preventScroll: !0
@@ -18911,8 +18925,8 @@ function cO(e) {
       autocomplete: `off`,
       "aria-label": K().pokedex.buscarEtiqueta
     });
-  m.addEventListener(`input`, () => {
-    i = m.value.slice(0, 20), d()
+  m.value = i, m.addEventListener(`input`, () => {
+    i = busca.texto = m.value.slice(0, 20), d()
   }), m.addEventListener(`keydown`, e => {
     PRk().es(e, `volver`) && m.value ? (e.stopPropagation(), m.value = ``, m.dispatchEvent(new Event(`input`))) : PRk().es(e, `abajo`) && (e.preventDefault(), a.querySelector(`[data-foco]`)?.focus())
   });
@@ -18977,7 +18991,7 @@ function fO(e, t, n) {
     class: `cab-dex`
   }, k(`span`, {
     class: `nro`
-  }, BS(n.dex)), prTituloDex(e.nombre(t)), o ? Ap(2) : null, prRegTag(t)), LS(t, a, e.sprites, dO, `pantalla-dex`, o), k(`div`, {
+  }, BS(n.dex)), prTituloDex(e.nombre(t)), prEstrellaShiny(e, n.dex), prRegTag(t)), LS(t, a, e.sprites, dO, `pantalla-dex`, o), k(`div`, {
     class: `fila-dex`
   }, RS(n.tipos), k(`span`, {
     class: `arq-chip`
@@ -18985,7 +18999,7 @@ function fO(e, t, n) {
     class: `falta`
   }, K().pokedex.fueraDeLaArena) : k(`div`, {
     class: `arq`
-  }, am[n.arquetipo].frase), k(`div`, {
+  }, am[n.arquetipo].frase), ...prDatosEInfo(e, n, [k(`div`, {
     class: `seccion-dex`
   }, k(`span`, {
     class: `etiqueta`
@@ -18993,40 +19007,282 @@ function fO(e, t, n) {
     class: `seccion-dex`
   }, k(`span`, {
     class: `etiqueta`
-  }, K().pokedex.movimientosDelSet), zS(i, e.manifest)) : null, r ? null : window.__PR_PASIVAS_UI?.dex(n.dex) ?? null, r ? null : zO(e, n.dex)].filter(e => e !== null)
+  }, K().pokedex.movimientosDelSet), zS(i, e.manifest)) : null, r ? null : window.__PR_PASIVAS_UI?.dex(n.dex) ?? null], r, t)].filter(e => e !== null)
+}
+
+// MORE INFO: hides the data (stats, moves, ability) and shows the description box in their place. It stays as it
+// was when another Pokémon is chosen
+var prInfoDex = !1,
+  prTextoDex = window.PR_IDIOMA.dicc(`dexEntries`);
+
+function prDatosEInfo(e, n, datos, fuera, clave) {
+  datos = datos.filter(e => e !== null);
+  let P = K().pokedex,
+    seccion = (titulo, cuerpo) => k(`div`, {
+      class: `seccion-dex`
+    }, k(`span`, {
+      class: `etiqueta`
+    }, titulo), cuerpo),
+    info = k(`div`, {
+      class: `info-dex`
+    }, seccion(P.descripcion, k(`div`, {
+      class: `texto-info-dex`
+    }, prTextoDex()[clave] ?? ``)), seccion(P.otrosDatos, prOtrosDatos(e, clave, n)), seccion(P.detallesAdicionales, prDetallesDex(e, clave, n))),
+    boton = O(K().pokedex.masInfo, () => ver(!prInfoDex), `chico boton-info-dex`),
+    ver = abierta => {
+      prInfoDex = abierta, datos.forEach(e => e.hidden = abierta), info.hidden = !abierta, boton.classList.toggle(`prendido`, abierta), boton.setAttribute(`aria-pressed`, String(abierta))
+    };
+  boton.dataset.foco = `info-dex`, ver(prInfoDex);
+  // MORE INFO always; SEND TO TEAM only for one in your collection that can play
+  return [...datos, info, k(`div`, {
+    class: `acciones-dex`
+  }, boton, fuera ? null : pO(e, n.dex))]
+}
+
+// GROUP in OTHER DATA: one word, the first that fits in this order (forms, the lists of the missions and the
+// legendaries, then the evolution stage from catalog.js evoluciona)
+function prGrupoDex(e, clave, n) {
+  let M = window.__PR_MISIONES?.especies ?? {},
+    L = Object.values(window.__PR_LEGENDARIOS ?? {}),
+    d = n.dex,
+    especie = d % 1e3;
+  if (clave === `missingno`) return `error`;
+  if (d >= 9e3) return `gigamax`;
+  if (d >= 7e3) return `mega`;
+  if (M.paradoja?.includes(d)) return `paradoja`;
+  if (L.some(x => !x.paradoja && x.dex === especie)) return `legendario`;
+  if (M.convergentes?.includes(d)) return `convergente`;
+  // Regional by its name, like the Pokédex filter (names.js regionDe): Mr. Rime too
+  if (prReg(clave)) return `regional`;
+  if (M.bebes?.includes(d)) return `bebe`;
+  let viene = Object.values(e.manifest.pokemon).some(p => qt(p.dex).some(x => x.a === d)),
+    va = qt(d).length > 0;
+  return viene ? va ? `intermedia` : `final` : va ? `base` : `unica`
+}
+
+// OTHER DATA: what no other screen shows (official weight, height and sex from the manifest, and its group), in two
+// columns: weight and height, then sex and group
+function prOtrosDatos(e, clave, n) {
+  let P = K().pokedex,
+    num = v => new Intl.NumberFormat(document.documentElement.lang || `es`, {
+      maximumFractionDigits: 1
+    }).format(v),
+    fila = (t, v) => [k(`span`, {
+      class: `lbl`
+    }, t), k(`span`, {
+      class: `v`
+    }, v)];
+  return k(`div`, {
+    class: `otros-datos-dex`
+  }, ...fila(P.peso, `${num(n.pesoKg)} kg`), ...fila(P.sexo, P.sexos[n.gender] ?? P.sexos.none), ...fila(P.altura, `${num(n.alturaM)} m`), ...fila(P.grupo, P.grupos[prGrupoDex(e, clave, n)]))
+}
+
+// Forms of one species, counting itself, from which it can take many shapes (the manifest numbers the forms of a
+// species as its dex plus thousands: 7006 Mega Charizard X, 9006 Gigamax Charizard; a convergent Pokémon counts as a
+// regional form of the one its manifest convergeDe names)
+var FORMAS_MUCHAS = 3,
+  // Items made for it (exclusive items, Mega Stones, Z crystals of its own; a Gigamax form counts as one): one, the
+  // merchants love it; from OBJETOS_PROPIOS on, it likes items instead
+  OBJETOS_PROPIOS = 2,
+  // Members of its evolution family (the first stage and all its evolutions, catalog.js evoluciona) from which it can
+  // take many forms
+  FAMILIA_MUCHOS = 4,
+  // The list shows only the most important ones: one more would cover the buttons
+  DETALLES_MAX = 5,
+  // Base stats of a pseudo-legendary (Dragonite)
+  PSEUDO_TOTAL = 600;
+
+// ADDITIONAL DETAILS: asked from the fight rules themselves (weather.js __PR_CLIMA, curves.js __PR_EXTREMOS) with a
+// stand-in actor, so a new Pokémon added to those lists gets its line on its own
+function prDetallesDex(e, clave, n) {
+  let C = window.__PR_CLIMA,
+    X = window.__PR_EXTREMOS,
+    // The keys of the texts: the list keeps keys and the texts are made at the end, with the sex of the species
+    D = Object.fromEntries(Object.keys(K().pokedex.detalles).map(c => [c, c])),
+    especie = n.dex % 1e3,
+    // The passives it can have (passive-data.js). A Mega uses its own Mega passive (passive-data.js megas,
+    // battle-passives.js alMega); a Gigamax keeps the passives of its species
+    PD = window.__PR_PASIVAS_DATOS,
+    mega = n.dex >= 7e3 && n.dex < 9e3,
+    suyas = mega ? [PD?.megas?.[String(n.dex)]].filter(Boolean) : Object.values(PD?.especies[String(n.dex >= 9e3 ? especie : n.dex)] ?? {}),
+    // pasiva null: the stand-in has none (without it the fight would draw one at random)
+    quieto = {
+      key: clave,
+      data: n,
+      tipos: n.tipos,
+      pasiva: null,
+      isAlive: !0,
+      isWalking: !1
+    },
+    andando = {
+      ...quieto,
+      isWalking: !0
+    },
+    vuela = n.tipos.includes(`flying`),
+    l = [];
+  // First, what only one Pokémon has: types that change with its team slot (MissingNo.: prTiposEditor)
+  new Set([0, 1, 2].map(p => prTiposEditor(clave, n.tipos, p).join())).size > 1 && l.push(D.muchosColores);
+  if (C && X) {
+    let bajo = C.bajoTierra(quieto),
+      flotaQuieto = C.flota(quieto),
+      flotaAndando = C.flota(andando),
+      salto = X.salto(quieto),
+      cruza = C.cruzaBordes(quieto),
+      vuelta = X.retirada(quieto),
+      // A Gigamax form only exists Dynamaxed, and Dynamax does not jump (curves.js, __PR_DINAMAX.bloqueaEsquiva)
+      dinamax = /-gmax$/.test(clave),
+      cansa = window.__PR_NATURALEZAS?.cansancioSalto?.(n.stats.ps),
+      esquiva = window.__PR_NATURALEZAS?.esquivaDex?.(n.stats.velocidad);
+    dinamax && l.push(D.gigante);
+    bajo || dinamax || C.sinSalto(quieto) ? l.push(D.noSalta) : (salto && !(salto === `mucho` && cansa === `nada`) && l.push(salto === `poco` ? D.saltaPoco : D.saltaMucho), cansa && !(cansa === `mucho` && salto === `poco`) && l.push(cansa === `mucho` ? D.cansaSalto : D.noSeCansa));
+    // Flying or Ghost that walks; one that floats although it does not fly; one that only floats standing still
+    (vuela || n.tipos.includes(`ghost`)) && !bajo && !flotaQuieto && !flotaAndando && l.push(D.pisa);
+    !vuela && flotaQuieto && flotaAndando && l.push(D.noPisa);
+    flotaQuieto && !flotaAndando && l.push(D.flotaQuieto);
+    C.atraviesaMuros(quieto) && l.push(D.atraviesa);
+    cruza && l.push(cruza === `excavar` ? D.cruzaCavando : D.cruzaTeletransporte);
+    // Dynamax does not dodge either
+    // A passive that brings its dodge back sooner (passive-data.js esquiva) can dodge anything too, unless it is very slow
+    C.sinEsquiva(quieto) ? l.push(D.noEsquiva) : !dinamax && (esquiva === `lenta` ? l.push(D.esquivaLenta) : (esquiva === `rapida` || suyas.some(p => PD?.pasivas[p]?.esquiva)) && l.push(D.esquivaRapida));
+    // Sandstorm wind (weather.js sinEmpujeArena): types and the shape, or any passive it can have. A Gigamax does not
+    // say it: «so huge it can barely move» already does
+    !dinamax && [null, ...suyas].some(p => C.sinEmpujeArena({ ...quieto, pasiva: p })) && l.push(D.sinViento);
+    // A Gigamax cannot be switched out at all (dynamax.js bloqueaCambio)
+    // Run Away (passive-data.js hogar) can always switch: its Poké Ball is its second home too
+    dinamax ? l.push(D.noCabe) : suyas.some(p => PD?.pasivas[p]?.hogar) ? l.push(D.vuelveRapido) : vuelta && l.push(vuelta === `rapida` ? D.vuelveRapido : D.vuelveLento);
+  }
+  let familia = p => p.convergeDe ?? p.dex % 1e3,
+    formas = Object.values(e.manifest.pokemon).filter(p => familia(p) === familia(n)).length,
+    // Only the items that name this very form: those of the species are not for its Megas or Gigamax, except that a Mega
+    // Stone counts for the species and for its Mega. A Gigamax form of its own (9000 + dex) counts as one more, like its
+    // Mega Stone, and so does each item that evolves something into it
+    // (stones, Metal Coat...: catalog.js evoluciona, piedra; it counts for the evolution, not for who uses it)
+    propios = Zt.filter(o => {
+      let f = o.efecto ?? {};
+      return [...(f.especies ?? []), f.k === `mega` ? f.base : null, f.k === `zExclusivo` ? f.dex : null].includes(n.dex) || f.k === `mega` && f.mega === clave
+    }).length + (n.dex < 1e3 && Object.values(e.manifest.pokemon).some(p => p.dex === 9e3 + n.dex) ? 1 : 0) +
+      new Set(Object.values(e.manifest.pokemon).flatMap(p => qt(p.dex)).filter(x => x.a === n.dex && x.piedra).map(x => x.piedra)).size,
+    // Its whole evolution family (from the first stage, its Megas and Gigamax by their species)
+    raiz = d => {
+      let p = Object.values(e.manifest.pokemon).find(q => qt(q.dex).some(x => x.a === d));
+      return p ? raiz(p.dex) : d
+    },
+    hay = new Set(Object.values(e.manifest.pokemon).map(p => p.dex)),
+    miembros = d => (hay.has(d) ? 1 : 0) + qt(d).reduce((s, x) => s + miembros(x.a), 0);
+  // The base form and its regional and convergent forms say it, not its Megas or Gigamax. With fewer forms, the base
+  // form of a family with a regional or convergent member has relatives in other regions (not the regional one)
+  // Regional or convergent by its name, like the Pokédex filter (names.js regionDe)
+  let parientes = Object.keys(e.manifest.pokemon).filter(k => k !== clave && e.manifest.pokemon[k].dex < 7e3 && familia(e.manifest.pokemon[k]) === familia(n));
+  // The only one in the game with its types (MissingNo., whose types change, does not count); it takes the place of
+  // «favored by nature»
+  let mios = [...n.tipos].sort().join(),
+    unico = clave !== `missingno` && !Object.entries(e.manifest.pokemon).some(([k, p]) => k !== clave && k !== `missingno` && [...p.tipos].sort().join() === mios);
+  unico && l.push(D.unico);
+  // A Mega of a species with two (X and Y) chose one of the two paths; it takes the place of «favored by nature»
+  let mega2 = n.dex >= 7e3 && n.dex < 9e3 && Object.values(e.manifest.pokemon).some(p => p !== n && p.dex >= 7e3 && p.dex < 9e3 && p.dex % 1e3 === especie);
+  mega2 && l.push(D.caminos);
+  // A convergent one (manifest convergeDe) always says it has relatives in other regions, never «favored by nature»
+  !mega2 && n.dex < 7e3 && (n.convergeDe != null ? l.push(D.otrasRegiones) : formas >= FORMAS_MUCHAS ? !unico && l.push(D.muchasFormas) : !prReg(clave) && parientes.some(k => prReg(k)) && l.push(D.otrasRegiones));
+  // Every member of a big evolution family (Eevee, Tyrogue, Oddish, Poliwag)
+  miembros(raiz(n.dex >= 7e3 ? especie : n.dex)) >= FAMILIA_MUCHOS && l.push(D.familiaNumerosa);
+  // «Chose one of two paths» already says it needs its own Mega Stone
+  propios === 1 && !mega2 && l.push(D.comerciantes);
+  // It can be left in the LABORATORY daycare (local-server.js __PR_LAB.criable); only the Kanto forms say it, not the
+  // regional ones (names.js regionDe), Megas or Gigamax
+  n.dex < 1e3 && !prReg(clave) && window.__PR_LAB?.criable?.(n.dex) && l.push(D.crianza);
+  // The babies and the paradox Pokémon of the missions (local-server.js __PR_MISIONES.especies)
+  let M = window.__PR_MISIONES?.especies ?? {};
+  M.bebes?.includes(n.dex) && l.push(D.huevo);
+  M.paradoja?.includes(n.dex) && l.push(D.paradoja);
+  // Marked in the manifest: the fossils and the three classic starters with their evolutions
+  n.fossil && l.push(D.fosil);
+  n.starter && l.push(D.inicial);
+  // Pseudo-legendary: its species' base stats add up to PSEUDO_TOTAL and it is not a legendary (its Megas and
+  // Gigamax too, by their species)
+  let base = Object.values(e.manifest.pokemon).find(p => p.dex === especie),
+    leyenda = Object.values(window.__PR_LEGENDARIOS ?? {}).some(x => x.dex === especie);
+  base && !leyenda && Object.values(base.stats).reduce((s, v) => s + v, 0) === PSEUDO_TOTAL && l.push(D.pseudo);
+  // Sex (battle-passives.js chanceEnamorar): none never; a single sex always against the other one
+  n.gender === `none` ? l.push(D.nuncaSeEnamora) : (n.gender === `male` || n.gender === `female`) && l.push(D.seEnamora);
+  propios >= OBJETOS_PROPIOS && l.push(D.objetos);
+  // Another form of its species (not a Mega or Gigamax) sets a different weather on entering (passive-data.js clima)
+  let climas = d => new Set(Object.values(PD?.especies[String(d)] ?? {}).map(p => PD.pasivas[p]?.clima).filter(Boolean)),
+    suClima = climas(n.dex);
+  n.dex < 7e3 && suClima.size && Object.values(e.manifest.pokemon).some(p => p.dex < 7e3 && p.dex !== n.dex && p.dex % 1e3 === especie && [...climas(p.dex)].some(c => !suClima.has(c))) && l.push(D.climaRegion);
+  // Last, what depends on its passives: the ones marked in passive-data.js (bayas, roba, apuros, refleja, entorno,
+  // absorbe, vista, intimida, cara, insomnio, encanto)
+  let marca = m => suyas.some(p => PD.pasivas[p]?.[m]);
+  marca(`bayas`) && l.push(D.bayas);
+  marca(`roba`) && l.push(D.roba);
+  marca(`apuros`) && l.push(D.apuros);
+  marca(`refleja`) && l.push(D.refleja);
+  marca(`entorno`) && l.push(D.entorno);
+  marca(`absorbe`) && l.push(D.absorbe);
+  marca(`vista`) && l.push(D.vista);
+  marca(`intimida`) && l.push(D.intimida);
+  marca(`cara`) && l.push(D.cara);
+  marca(`insomnio`) && l.push(D.insomnio);
+  marca(`encanto`) && l.push(D.encanto);
+  marca(`suerte`) && l.push(D.suerte);
+  marca(`alejado`) && l.push(D.alejado);
+  marca(`arrepentir`) && l.push(D.arrepentir);
+  marca(`golpes`) && l.push(D.golpes);
+  marca(`ineludible`) && l.push(D.ineludible);
+  marca(`resiste`) && l.push(D.resiste);
+  marca(`aclimata`) && l.push(D.aclimata);
+  marca(`fantasmas`) && l.push(D.fantasmas);
+  for (let c of [`enojo`, `agallas`, `piel`, `sinEstados`, `punteria`]) marca(c) && l.push(D[c]);
+  // By importance: what only one has, the only one with its types, family and region, the special rules of the fight,
+  // the shop, its stats (weight, HP, Speed, height, sex) and last its passives
+  let orden = [`muchosColores`, `unico`,
+    `caminos`, `muchasFormas`, `otrasRegiones`, `familiaNumerosa`, `crianza`, `huevo`, `fosil`, `inicial`, `pseudo`, `paradoja`,
+    `gigante`, `noSalta`, `pisa`, `noPisa`, `flotaQuieto`, `atraviesa`, `cruzaCavando`, `cruzaTeletransporte`, `noEsquiva`, `sinViento`, `noCabe`,
+    `comerciantes`, `objetos`,
+    `saltaPoco`, `saltaMucho`, `cansaSalto`, `noSeCansa`, `esquivaRapida`, `esquivaLenta`, `vuelveRapido`, `vuelveLento`, `nuncaSeEnamora`, `seEnamora`, `climaRegion`,
+    `bayas`, `roba`, `apuros`, `refleja`, `entorno`, `arrepentir`, `absorbe`, `vista`, `intimida`, `cara`, `insomnio`, `encanto`, `suerte`, `alejado`, `golpes`, `ineludible`, `resiste`, `aclimata`, `fantasmas`, `enojo`, `agallas`, `piel`, `sinEstados`, `punteria`].map(c => D[c]);
+  l.sort((a, b) => orden.indexOf(a) - orden.indexOf(b)), l.splice(DETALLES_MAX);
+  // A species that is only female says «ella» ({0#él|f:ella}: the word «Hembra» is feminine in the section genders)
+  let I = window.PR_IDIOMA,
+    sexo = n.gender === `female` ? { ref: `hub.pokedex.sexos.female` } : null;
+  return k(`ul`, {
+    class: `detalles-dex`
+  }, ...(l.length ? l : [D.nada]).map(c => k(`li`, {}, I.rellenar(I.t(`hub.pokedex.detalles.${c}`), [sexo]))))
+}
+
+// The shiny star next to the name: clicking it turns the shiny off (only its edge is left) or on again
+function prEstrellaShiny(e, dex) {
+  let n = e.cuenta;
+  if (!n?.shiny?.has(dex)) return null;
+  let oculto = n.shinyOculto?.has(dex) === !0,
+    texto = oculto ? K().pokedex.habilitarShiny : K().pokedex.deshabilitarShiny,
+    estrella = oculto ? A(`shinyContorno`, 2) : Ap(2);
+  estrella.classList.add(`brillo-shiny`);
+  let b = k(`button`, {
+    class: `estrella-shiny`,
+    type: `button`,
+    title: texto,
+    "aria-label": texto,
+    "aria-pressed": String(!oculto),
+    "data-foco": `shiny-dex`
+  }, estrella);
+  return b.addEventListener(`click`, () => {
+    let ahora = window.__PR_SHINY?.alternar(dex);
+    if (ahora == null) return;
+    ahora ? n.shinyOculto.add(dex) : n.shinyOculto.delete(dex);
+    let conFoco = document.activeElement === b;
+    n.repintar?.();
+    // The repaint takes away the focus: back to the new star (gamepad)
+    conFoco && document.querySelector(`.estrella-shiny`)?.focus({
+      preventScroll: !0
+    })
+  }), b
 }
 
 function pO(e, t) {
   let n = e.cuenta;
   if (!n?.subir || !n.enColeccion?.has(t)) return null;
-  let b = O(K().pokedex.enTuEquipo, () => n.subir?.(t), `chico subir-dex`);
+  let b = O(K().pokedex.enviarAlEquipo, () => n.subir?.(t), `chico subir-dex`);
   return b.dataset.foco = `subir-dex`, b
-}
-
-function qO(e, dex) {
-  let n = e.cuenta;
-  if (!n?.shiny?.has(dex)) return null;
-  let oculto = n.shinyOculto?.has(dex) === !0;
-  let r = O(oculto ? K().pokedex.habilitarShiny : K().pokedex.deshabilitarShiny, () => {
-    let ahora = window.__PR_SHINY?.alternar(dex);
-    if (ahora == null) return;
-    ahora ? n.shinyOculto.add(dex) : n.shinyOculto.delete(dex);
-    let conFoco = document.activeElement === r;
-    n.repintar?.();
-    // The repaint takes away the focus: back to the new button (gamepad)
-    conFoco && document.querySelector(`.shiny-dex`)?.focus({
-      preventScroll: !0
-    })
-  }, `chico subir-dex shiny-dex`);
-  return r.dataset.foco = `shiny-dex`, r
-}
-
-function zO(e, dex) {
-  let a = pO(e, dex),
-    o = qO(e, dex);
-  return !a && !o ? null : k(`div`, {
-    class: `acciones-dex`
-  }, a, o)
 }
 
 // Pokédex / Atlas title: a name that does not fit gets a smaller letter instead of being cut. Only the name inside
@@ -19465,8 +19721,9 @@ function prAtlasPantalla(e) {
     n = prAtlasIndice(e),
     r = prAtlasItems(e, n),
     // Filters add up: an entry must match all the chosen ones; ALL clears them
-    i = new Set,
-    a = ``,
+    busca = prBuscaDe(`atlas`),
+    i = new Set(busca.filtros),
+    a = busca.texto,
     o = r[0] ? `${r[0].kind}:${r[0].id}` : null,
     s = k(`div`, {
       class: `lista-atlas`
@@ -19521,7 +19778,7 @@ function prAtlasPantalla(e) {
           }, e ? n ? t.habilidad : g ? t.especial : mr(e) : t.todos);
         return r.addEventListener(`click`, () => {
           // At most 4 filters: a fifth one replaces the oldest
-          e === null ? i.clear() : i.has(e) ? i.delete(e) : (i.size >= 4 && i.delete(i.values().next().value), i.add(e)), m(), f()
+          e === null ? i.clear() : i.has(e) ? i.delete(e) : (i.size >= 4 && i.delete(i.values().next().value), i.add(e)), busca.filtros = [...i], m(), f()
         }), r
       })), antes >= 0 && p.children[antes]?.focus({
         preventScroll: !0
@@ -19535,8 +19792,8 @@ function prAtlasPantalla(e) {
       autocomplete: `off`,
       "aria-label": t.buscarEtiqueta
     });
-  h.addEventListener(`input`, () => {
-    a = h.value.slice(0, 24), f()
+  h.value = a, h.addEventListener(`input`, () => {
+    a = busca.texto = h.value.slice(0, 24), f()
   }), h.addEventListener(`keydown`, e => {
     PRk().es(e, `volver`) && h.value ? (e.stopPropagation(), h.value = ``, h.dispatchEvent(new Event(`input`))) : PRk().es(e, `abajo`) && (e.preventDefault(), s.querySelector(`[data-foco]`)?.focus())
   });
@@ -19728,6 +19985,8 @@ var xO = class {
     } = t;
     // Leaving the team editor while editing the training rival (Safari button, back…): back to your own account first
     n !== `equipos` && window.__PR_ANTES_DE_INICIO?.();
+    // Back in the hub the Pokédex is closed: its search and filters start empty next time
+    n === `hub` && (prBuscaDex = null);
     if (t.reemplazar && history.replaceState(null, ``, yC[n] || location.pathname + location.search), n === `como` || !YC(this, n)) {
       if (n === `equipos`) return VD(this);
       if (n === `pokemon`) return hO(this);

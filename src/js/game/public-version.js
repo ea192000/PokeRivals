@@ -853,7 +853,7 @@ var r, i = () => r ??= {
   "sprites/7142": `a1f4c0b8`,
   "sprites/8150": `06166de4`,
   "sprites/0000": `347a7c0b`,
-  "sprites/manifest.json": `0b848d1e`,
+  "sprites/manifest.json": `8e577200`,
   "sprites/0866": `46cd561b`,
   "music/battle-blaine.ogg": `b7de3381`,
   "music/battle-blue.ogg": `891a2676`,

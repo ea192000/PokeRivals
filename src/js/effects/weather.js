@@ -436,9 +436,13 @@ function cruzar(actor, destino, modo) {
 function sinViento(a) {
   return !!a && (bajoTierra(a) || !!CAPULLOS[especieBase(a)] || !!a.__dinamax);
 }
+// Who the sandstorm wind does not push (the Pokédex says so too)
+function sinEmpujeArena(a) {
+  return inmuneATormenta(a) || sinViento(a);
+}
 function empujeArena(a) {
   if (!a || !ultimoCtx || !hay("arena")) return null;
-  if (inmuneATormenta(a) || sinViento(a)) return null;
+  if (sinEmpujeArena(a)) return null;
   var m = marcaDe(ultimoCtx, "clima");
   return { x: (m && m.dir ? m.dir : 1) * EMPUJE_ARENA * (!a.jumping && pisa(a) ? 1 : 1.5), z: 0 };
 }
@@ -2519,7 +2523,7 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   factorVelocidad: factorVelocidad,
   bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, bloqueaMovimiento: bloqueaMovimiento, sinSalto: sinSalto, sinEsquiva: sinEsquiva, atraviesaMuros: atraviesaMuros, cruzaBordes: cruzaBordes, cruzar: cruzar, avisoGravedad: avisoGravedad,
   ignoraObjetos: ignoraObjetos,
-  empujeArena: empujeArena,
+  empujeArena: empujeArena, sinEmpujeArena: sinEmpujeArena,
   factorDano: factorDano,
   efectosAnulablesMagica: efectosAnulablesMagica,
   // Current battle (set by tick); useful for tests / tools

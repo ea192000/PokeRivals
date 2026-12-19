@@ -283,6 +283,10 @@
     fechas: function () {
       return (lista[codigo] && lista[codigo].fechas) || codigo;
     },
+    // A text with its values ({0}, {0#él|f:ella}…), for a text read with t
+    rellenar: function (texto, valores) {
+      return rellenar(String(texto || ""), valores || []);
+    },
     // A section of the language files, built as the code uses it (see armar)
     seccion: seccion,
     // What a script keeps instead of its old es / en pair: a function that gives its section in the current language

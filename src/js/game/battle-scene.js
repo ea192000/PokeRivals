@@ -125,6 +125,7 @@ import {
   Z as wt,
   _n as T,
   duracionSalto,
+  RETIRADA_ALTURA,
   at as Tt,
   bn as Et,
   c as E,
@@ -5763,12 +5764,6 @@ var Is = J.vuelo + J.apertura + Y.regreso,
   },
   Vs = .2,
   Hs = .38,
-  // Withdraw by height (official, m): up to bajo.m the body vanishes when it always did (P.retirada × Hs), at
-  // alto.m and above at alto.s, a straight line in between. The flight to the ball after that does not change.
-  RETIRADA_ALTURA = {
-    bajo: { m: .5 },
-    alto: { m: 5, s: .4 }
-  },
   Us = 16722474,
   Ws = .018,
   Gs = 18,

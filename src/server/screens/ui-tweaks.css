@@ -558,7 +558,9 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  align-self: flex-start;
+  /* The whole width: MORE INFORMATION on the left, SEND TO TEAM on the right */
+  align-self: stretch;
+  justify-content: space-between;
 }
 
 .detalle-dex .acciones-dex .subir-dex {

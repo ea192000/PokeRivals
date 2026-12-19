@@ -170,6 +170,13 @@
     return Math.max(SALTO.piso, Math.min(1, t));
   }
 
+  // Pokédex (DETALLES ADICIONALES): how tiring a jump is for the species, by its base HP. Fixed cuts and not a share
+  // of the range: Chansey and Blissey (250, 255) stretch it so far that only they would be at the top
+  var CANSA_PS = { mucho: 110, nada: 30 };
+  function cansancioSalto(baseHp) {
+    return baseHp >= CANSA_PS.mucho ? "mucho" : baseHp <= CANSA_PS.nada ? "nada" : null;
+  }
+
   // ---- Dodge recharge: the faster the Pokémon, the sooner its dodge comes back ----
   // One straight line between the extremes of the game at the fighter's level, without nature: the species with the
   // least base Speed and no EV waits ESQUIVA.lento seconds, the one with the most base Speed and every Speed EV
@@ -183,6 +190,12 @@
     var bajo = statReal("velocidad", velExtremos.min, nivel, 0), alto = statReal("velocidad", velExtremos.max, nivel, TOPE_STAT);
     var t = alto > bajo ? (velocidad - bajo) / (alto - bajo) : 0;
     return ESQUIVA.lento - (ESQUIVA.lento - ESQUIVA.rapido) * t;
+  }
+  // Pokédex (DETALLES ADICIONALES): by base Speed, the species that recover the dodge the fastest ("rapida", from
+  // ESQUIVA_DEX.rapida up) or the slowest ("lenta", up to ESQUIVA_DEX.lenta)
+  var ESQUIVA_DEX = { rapida: 110, lenta: 30 };
+  function esquivaDex(baseSpeed) {
+    return baseSpeed >= ESQUIVA_DEX.rapida ? "rapida" : baseSpeed <= ESQUIVA_DEX.lenta ? "lenta" : null;
   }
   // Trick Room turns the line around while it lasts: each fighter recharges as if it were at the mirrored point
   // (the slowest as the fastest and back). The recharge just runs at another pace, so the bar keeps its total.
@@ -280,7 +293,7 @@
     valida: valida, vacio: vacio, total: total, evValido: evValido, copiaEv: copiaEv, azar: azar,
     evAzar: evAzar, evMaximo: evMaximo, fijo: fijo, multiplicadores: multiplicadores,
     puntaje: puntaje, participo: participo, statGanada: statGanada,
-    aplicarACombatiente: aplicarACombatiente, conocerEspecies: conocerEspecies, costoSalto: costoSalto, ritmoEsquiva: ritmoEsquiva,
+    aplicarACombatiente: aplicarACombatiente, conocerEspecies: conocerEspecies, costoSalto: costoSalto, cansancioSalto: cansancioSalto, esquivaDex: esquivaDex, ritmoEsquiva: ritmoEsquiva,
     nombre: function (id) { return valida(id) ? (window.PR_IDIOMA.seccion("natures") || {})[id] || "" : ""; },
   };
 })();

@@ -1363,7 +1363,9 @@ var
     candado: [`..XXXXX..`, `.XX...XX.`, `.X.....X.`, `.X.....X.`, `XXXXXXXXX`, `XXXX.XXXX`, `XXX...XXX`, `XXXX.XXXX`, `XXXXXXXXX`],
     flecha: [`..X......`, `..XX.....`, `..XXX....`, `..XXXX...`, `..XXXXX..`, `..XXXX...`, `..XXX....`, `..XX.....`, `..X......`],
     tilde: [`.........`, `........X`, `.......XX`, `......XX.`, `X....XX..`, `XX..XX...`, `.XXXX....`, `..XX.....`, `.........`],
-    shiny: [`....l....`, `...lbb...`, `...bbd...`, `llbbbbbdd`, `.bbbbbbd.`, `..bbbbd..`, `..bbbdd..`, `.bd...dd.`, `.d.....d.`]
+    shiny: [`....l....`, `...lbb...`, `...bbd...`, `llbbbbbdd`, `.bbbbbbd.`, `..bbbbd..`, `..bbbdd..`, `.bd...dd.`, `.d.....d.`],
+    // The same star, only its edge: a shiny turned off in the Pokédex
+    shinyContorno: [`....X....`, `...X.X...`, `...X.X...`, `XXX...XXX`, `.X.....X.`, `..X...X..`, `..XXXXX..`, `.XX...XX.`, `.X.....X.`]
   },
   xr = {
     caramelo: {
@@ -1371,6 +1373,9 @@ var
       d: `#2c4f9e`,
       b: `#6f9cf0`,
       l: `#ffffff`
+    },
+    shinyContorno: {
+      X: `#8a93a6`
     },
     shiny: {
       l: `#d6ecff`,

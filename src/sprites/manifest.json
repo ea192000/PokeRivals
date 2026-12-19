@@ -3189,6 +3189,7 @@
   "pokemon": {
     "bulbasaur": {
       "dex": 1,
+      "starter": true,
       "nombre": "Bulbasaur",
       "tipos": [
         "grass",
@@ -3284,6 +3285,7 @@
     },
     "ivysaur": {
       "dex": 2,
+      "starter": true,
       "nombre": "Ivysaur",
       "tipos": [
         "grass",
@@ -3380,6 +3382,7 @@
     },
     "venusaur": {
       "dex": 3,
+      "starter": true,
       "nombre": "Venusaur",
       "tipos": [
         "grass",
@@ -3485,6 +3488,7 @@
     },
     "charmander": {
       "dex": 4,
+      "starter": true,
       "nombre": "Charmander",
       "tipos": [
         "fire"
@@ -3606,6 +3610,7 @@
     },
     "charmeleon": {
       "dex": 5,
+      "starter": true,
       "nombre": "Charmeleon",
       "tipos": [
         "fire"
@@ -3727,6 +3732,7 @@
     },
     "charizard": {
       "dex": 6,
+      "starter": true,
       "nombre": "Charizard",
       "tipos": [
         "fire",
@@ -3873,6 +3879,7 @@
     },
     "squirtle": {
       "dex": 7,
+      "starter": true,
       "nombre": "Squirtle",
       "tipos": [
         "water"
@@ -3989,6 +3996,7 @@
     },
     "wartortle": {
       "dex": 8,
+      "starter": true,
       "nombre": "Wartortle",
       "tipos": [
         "water"
@@ -4105,6 +4113,7 @@
     },
     "blastoise": {
       "dex": 9,
+      "starter": true,
       "nombre": "Blastoise",
       "tipos": [
         "water"
@@ -17182,6 +17191,7 @@
     },
     "omanyte": {
       "dex": 138,
+      "fossil": true,
       "nombre": "Omanyte",
       "tipos": [
         "rock",
@@ -17287,6 +17297,7 @@
     },
     "omastar": {
       "dex": 139,
+      "fossil": true,
       "nombre": "Omastar",
       "tipos": [
         "rock",
@@ -17400,6 +17411,7 @@
     },
     "kabuto": {
       "dex": 140,
+      "fossil": true,
       "nombre": "Kabuto",
       "tipos": [
         "rock",
@@ -17509,6 +17521,7 @@
     },
     "kabutops": {
       "dex": 141,
+      "fossil": true,
       "nombre": "Kabutops",
       "tipos": [
         "rock",
@@ -17636,6 +17649,7 @@
     },
     "aerodactyl": {
       "dex": 142,
+      "fossil": true,
       "nombre": "Aerodactyl",
       "tipos": [
         "rock",
@@ -26385,6 +26399,7 @@
     },
     "venusaur-mega": {
       "dex": 7003,
+      "starter": true,
       "nombre": "Mega Venusaur",
       "tipos": [
         "grass",
@@ -26490,6 +26505,7 @@
     },
     "charizard-mega-x": {
       "dex": 7006,
+      "starter": true,
       "nombre": "Mega Charizard X",
       "tipos": [
         "fire",
@@ -26636,6 +26652,7 @@
     },
     "charizard-mega-y": {
       "dex": 8006,
+      "starter": true,
       "nombre": "Mega Charizard Y",
       "tipos": [
         "fire",
@@ -26782,6 +26799,7 @@
     },
     "blastoise-mega": {
       "dex": 7009,
+      "starter": true,
       "nombre": "Mega Blastoise",
       "tipos": [
         "water"
@@ -27802,6 +27820,7 @@
     },
     "aerodactyl-mega": {
       "dex": 7142,
+      "fossil": true,
       "nombre": "Mega Aerodactyl",
       "tipos": [
         "rock",
@@ -30873,6 +30892,7 @@
     },
     "wiglett": {
       "dex": 960,
+      "convergeDe": 50,
       "nombre": "Wiglett",
       "tipos": [
         "water"
@@ -30939,6 +30959,7 @@
     },
     "wugtrio": {
       "dex": 961,
+      "convergeDe": 51,
       "nombre": "Wugtrio",
       "tipos": [
         "water"
@@ -31009,6 +31030,7 @@
     },
     "toedscool": {
       "dex": 948,
+      "convergeDe": 72,
       "nombre": "Toedscool",
       "tipos": [
         "ground",
@@ -31099,6 +31121,7 @@
     },
     "toedscruel": {
       "dex": 949,
+      "convergeDe": 73,
       "nombre": "Toedscruel",
       "tipos": [
         "ground",

@@ -334,9 +334,9 @@
   }
   var ULTIMO_DE_KANTO = 151;
   // Convergent Pokémon (national numbers): they are not forms of a Kanto species but they are got and used like regional
-  // ones. Kanto species that gives each one in the wonder trade -> the convergent
-  var CONVERGENTE_DE = { 50: 960, 51: 961, 72: 948, 73: 949 };
-  var KANTO_DE_CONVERGENTE = { 960: 50, 961: 51, 948: 72, 949: 73 };
+  // ones. The Kanto species that gives each one in the wonder trade and the convergent (Diglett 50 ↔ Wiglett 960),
+  // both ways: filled from the manifest (convergeDe) when it loads
+  var CONVERGENTE_DE = {}, KANTO_DE_CONVERGENTE = {};
   // With all 151 of Kanto in the Pokédex, the Safari adds the legendaries and MissingNo. (#1000, shown as #000 and
   // counted by the game as Kanto: js/rules/regions.js), after Ditto
   var SAFARI_COMPLETO = [144, 145, 146, 150, 151, 1000];
@@ -528,6 +528,8 @@
     "scream-tail": { dex: 985, nombre: "Colagrito", mapa: "copas", nivel: 50, movimientos: ["boomburst", "dazzling-gleam", "play-rough", "wish"], pasiva: "protosynthesis", paradoja: true, familia: [174, 39, 40], baya: 169 },
     "sandy-shocks": { dex: 989, nombre: "Pelarena", mapa: "meteoro", nivel: 50, movimientos: ["electro-ball", "earth-power", "scorching-sands", "rest"], pasiva: "quark-drive", paradoja: true, familia: [81, 82, 462], baya: 172 },
   };
+  // The Pokédex (GROUP in OTHER DATA) reads which species are legendary
+  window.__PR_LEGENDARIOS = LEGENDARIOS;
   // Missions and achievements: datos-misiones.js (a single list, claimed once, gold + tickets)
   var MISIONES = {};
   var ORDEN_MISIONES = [];
@@ -1373,7 +1375,11 @@
     return this.cargandoManifest.then(function (m) {
       self.manifest = m;
       self.dexAKey = {};
-      for (var k in m.pokemon) self.dexAKey[m.pokemon[k].dex] = k;
+      for (var k in m.pokemon) {
+        var p = m.pokemon[k];
+        self.dexAKey[p.dex] = k;
+        if (p.convergeDe) { KANTO_DE_CONVERGENTE[p.dex] = p.convergeDe; CONVERGENTE_DE[p.convergeDe] = p.dex; }
+      }
       // The starters screen shows these same moves (index KS)
       window.__PR_MOVS_INICIALES = function (dex, key, nivel) { return self.movimientosAlNivel(dex, key, nivel); };
       return m;
@@ -4063,14 +4069,17 @@
           this.cola.push(this.mensajeHistoria(n, "bloqueado"));
           return true;
         }
+        // Several at once (potions): all of them fit in the bag and the gold pays for all, or none is bought
+        var cantO = Math.max(1, Math.min(CANTIDAD_MAX, msg.cantidad | 0));
         var maxO = topeInventario(msg.objeto);
-        if (this.cantidadTotal(msg.objeto) >= maxO) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
+        if (this.cantidadTotal(msg.objeto) + cantO > maxO) { this.cola.push(this.mensajeHistoria(n, "objeto")); return true; }
         var compradas = e.market.objetos[msg.objeto] || 0;
-        var precioO = precioObjeto(msg.objeto, compradas);
+        var precioO = 0;
+        for (var q = 0; q < cantO; q++) precioO += precioObjeto(msg.objeto, compradas + q);
         if (e.progreso.oro < precioO) { this.cola.push(this.mensajeHistoria(n, "oro")); return true; }
         e.progreso.oro -= precioO;
-        e.market.objetos[msg.objeto] = compradas + 1;
-        this.sumarAlInventario(msg.objeto, 1);
+        e.market.objetos[msg.objeto] = compradas + cantO;
+        this.sumarAlInventario(msg.objeto, cantO);
         this.guardar();
         this.cola.push(this.estadoMarket());
         this.cola.push(this.mensajeHistoria(n));
@@ -4198,8 +4207,13 @@
     bebes.forEach(function (b) {
       var pila = [b];
       while (pila.length) {
-        (EVOLUCIONA[pila.pop()] || []).forEach(function (ev) {
-          if (out[ev.a] === undefined) { out[ev.a] = b; pila.push(ev.a); }
+        // The line also follows its regional forms' own evolutions (Galarian Mr. Mime → Mr. Rime)
+        var d = pila.pop(), desde = [d];
+        for (var r = 1; r <= LAB.regiones; r++) desde.push(r * 1000 + d);
+        desde.forEach(function (x) {
+          (EVOLUCIONA[x] || []).forEach(function (ev) {
+            if (out[ev.a] === undefined) { out[ev.a] = b; pila.push(ev.a); }
+          });
         });
       }
     });
@@ -5035,6 +5049,8 @@
   window.__PR_LAB = {
     estado: function () { return servidorActivo ? servidorActivo.estadoLab() : null; },
     enCrianza: function (slot) { return !!servidorActivo && servidorActivo.enCrianza(slot); },
+    // Pokédex: the species can be left in the daycare (a line with a baby, or Ditto as the partner)
+    criable: function (dex) { return dex === LAB.ditto || bebeDe(dex) !== undefined; },
     // Pokédex (server: estado.pokedex + the collection): used by the game (Cu in index.js)
     pokedex: function () { return servidorActivo ? Object.keys(servidorActivo.tenidos()).map(Number) : []; },
     // The start screen shows EGG READY in LABORATORY when it can already hatch

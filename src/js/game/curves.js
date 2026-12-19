@@ -370,10 +370,16 @@ var SALTO_PESO = {
 // Who does not touch the floor (flies or floats; with Gravity it does) jumps with half its weight
 var SALTO_VUELA_PESO = .5;
 
-function saltoDe(actor, campo) {
+// The weight the jump uses (null when unknown)
+function pesoSalto(actor) {
   let kg = window.__PR_PASIVAS_COMBATE?.pesoKg?.(actor);
-  if (!(kg > 0)) return E[campo];
-  if (window.__PR_CLIMA?.pisa && !window.__PR_CLIMA.pisa(actor)) kg *= SALTO_VUELA_PESO;
+  if (!(kg > 0)) return null;
+  return window.__PR_CLIMA?.pisa && !window.__PR_CLIMA.pisa(actor) ? kg * SALTO_VUELA_PESO : kg
+}
+
+function saltoDe(actor, campo) {
+  let kg = pesoSalto(actor);
+  if (kg == null) return E[campo];
   let { liviano: l, pesado: p, min, max } = SALTO_PESO,
     medio = (l.kg + p.kg) / 2,
     punta = kg <= medio ? l : p,
@@ -384,6 +390,28 @@ function saltoDe(actor, campo) {
 function duracionSalto(actor) {
   return saltoDe(actor, `duracion`)
 }
+
+// Withdraw by height (official, m): up to bajo.m the body vanishes when it always did (battle-scene.js ocultoDe), at
+// alto.m and above at alto.s, a straight line in between. The flight to the ball after that does not change.
+var RETIRADA_ALTURA = {
+  bajo: { m: .5 },
+  alto: { m: 5, s: .4 }
+};
+
+// Pokédex (DETALLES ADICIONALES): the ends of these rules. A jump stands out from SALTO_POCO_KG of jump weight up, or
+// within SALTO_DESTACA px of the light end; the withdraw, at or past either end of RETIRADA_ALTURA
+var SALTO_DESTACA = .25,
+  SALTO_POCO_KG = 160;
+typeof window < `u` && (window.__PR_EXTREMOS = {
+  salto(actor) {
+    let alto = saltoDe(actor, `altura`);
+    return pesoSalto(actor) >= SALTO_POCO_KG ? `poco` : alto >= SALTO_PESO.liviano.altura - SALTO_DESTACA ? `mucho` : null
+  },
+  retirada(actor) {
+    let h = window.__PR_PASIVAS_COMBATE?.alturaM?.(actor) ?? 0;
+    return h <= RETIRADA_ALTURA.bajo.m ? `rapida` : h >= RETIRADA_ALTURA.alto.m ? `lenta` : null
+  }
+});
 
 function Pt(e) {
   return !e.bloqueado && !e.debilitado && !e.trabado && e.enElSuelo && e.cooldown <= 0 && e.energia >= e.costo
@@ -4303,6 +4331,7 @@ export {
   zi as _,
   E as _n,
   duracionSalto,
+  RETIRADA_ALTURA,
   ra as a,
   tn as an,
   K as at,
