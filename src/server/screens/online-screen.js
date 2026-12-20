@@ -32,18 +32,6 @@
 
   var MODOS_PESTANA = ["hostear", "unirse", "espectar", "repeticiones"];
 
-  // Tab-switch hint: the previous / next tab keys with the keyboard, L / R with the gamepad
-  function pistaHombro(b, tecla) {
-    var kb = b.querySelector(".kbd");
-    if (!kb) return;
-    kb.dataset.accionMando = "hombro";
-    var tx = el("span", "rotulo-tecla", window.__PR_KEYS.rotulo(tecla));
-    var pad = el("span", "rotulo-mando");
-    pad.setAttribute("aria-hidden", "true");
-    pad.setAttribute("data-mando", tecla === "pestanaAnterior" ? "L" : "R");
-    kb.replaceChildren(tx, pad);
-  }
-
   function cantidadFija(reglas) {
     var c = reglas && reglas.cantidad;
     var modo = (reglas && reglas.modo) || "1v1";
@@ -604,34 +592,30 @@
     var api = this.api;
     var t = textos();
 
-    var pestana = function (modo, texto, foco, tecla) {
-      var b = api.boton(texto, function () {
-        if (self.c.modo === modo) return;
-        self.c.modo = modo;
-        guardar(self.c);
-        self.pintarModo();
-        self.pintarEntrenador();
-        var nueva = self.panelModo.querySelector('[data-foco="' + foco + '"]');
-        if (nueva) nueva.focus({ focusVisible: true });
-      }, tecla ? { chico: true, clase: "modo-online" + (self.c.modo === modo ? " activo" : ""), tecla: tecla }
-        : { chico: true, clase: "modo-online" + (self.c.modo === modo ? " activo" : "") });
-      b.dataset.foco = foco;
-      if (tecla) pistaHombro(b, tecla);
-      b.setAttribute("aria-pressed", String(self.c.modo === modo));
-      return b;
-    };
-    var pestanas = el("div", "pestanas-online", pestana("hostear", t.hostear, "modo-hostear", "pestanaAnterior"), pestana("unirse", t.unirse, "modo-unirse"), pestana("espectar", t.espectar, "modo-espectar"), pestana("repeticiones", t.repeticiones, "modo-repeticiones", "pestanaSiguiente"));
-    // The gamepad's L / R send the tab keys here (index.js, [data-hombros])
-    pestanas.setAttribute("data-hombros", "1");
+    // The game's tab bar (index.js, __PR_PESTANAS); data-foco stays modo-<tab> (the keys and the focus look for it)
+    var tabs = window.__PR_PESTANAS(MODOS_PESTANA.map(function (modo) {
+      return { id: modo, texto: { hostear: t.hostear, unirse: t.unirse, espectar: t.espectar, repeticiones: t.repeticiones }[modo],
+        ayuda: { hostear: t.hostearQue, unirse: t.unirseQue, espectar: t.espectarQue, repeticiones: t.repQue }[modo] };
+    }), this.c.modo, function (modo) {
+      if (self.c.modo === modo) return;
+      self.c.modo = modo;
+      guardar(self.c);
+      self.pintarModo();
+      self.pintarEntrenador();
+      var nueva = self.panelModo.querySelector('[data-foco="modo-' + modo + '"]');
+      if (nueva) nueva.focus({ focusVisible: true });
+    }, { clase: "pestanas-online" });
+    tabs.botones.forEach(function (b, i) { b.dataset.foco = "modo-" + MODOS_PESTANA[i]; });
+    var pestanas = tabs.el;
     // Gamepad / arrows: down from a tab goes to the first "?" and up from there comes back to the active tab
     // (the tabs and the "?" are in different columns, so the nearest-in-line search skipped them)
     pestanas.addEventListener("keydown", function (e) {
       // Left / right: the tab beside it (they overlap a few pixels because of their slant, and the nearest-element
-      // search skipped the next one); at either end focus stays
+      // search skipped the next one), and after the last one the tab's "?"; at either end focus stays
       var flecha = window.__PR_KEYS.flecha(e);
       if ((flecha === "izquierda" || flecha === "derecha") && !self.sala) {
         e.preventDefault();
-        var lista = [].slice.call(pestanas.querySelectorAll("[data-foco^='modo-']"));
+        var lista = [].slice.call(pestanas.querySelectorAll("[data-foco^='modo-'], [data-foco='ayuda-seccion']"));
         var junto = lista[lista.indexOf(document.activeElement) + (flecha === "derecha" ? 1 : -1)];
         if (junto) junto.focus({ focusVisible: true });
         return;
@@ -642,9 +626,8 @@
     });
 
     this.botonesFila = [];
-    // Each tab's help goes in the header's subtitle, like the other screens' help (not on top of the block)
-    var que = { hostear: t.hostearQue, unirse: t.unirseQue, espectar: t.espectarQue, repeticiones: t.repQue }[this.c.modo];
-    this.subtitulo.textContent = t.subtitulo + (que ? " · " + String(que).replace(/\.\s*$/, "").toUpperCase() : "");
+    // Each tab's help is the "?" at the end of the tab bar, like the SHOP's
+    this.subtitulo.textContent = t.subtitulo;
     var cuerpo = this.c.modo === "hostear" ? this.cuerpoHostear()
       : this.c.modo === "repeticiones" ? this.cuerpoRepeticiones()
       : this.cuerpoUnirse(this.c.modo === "espectar");
@@ -690,12 +673,14 @@
     var api = this.api;
     var t = textos();
     var f = this.campo(this.c[cual] || "", { maxlength: CLAVE_MAX, placeholder: t.clavePista, clase: "campo-clave", aria: t.clave });
-    var ver = api.boton(this.verClaves ? t.ocultarClave : t.mostrarClave, function () {
-      self.verClaves = !self.verClaves;
-      self.mostrarClaves();
-    }, { chico: true, clase: "ver-clave" });
-    ver.dataset.foco = "ver-clave";
-    this.mostrarClaves(f.label, ver);
+    // SHOW / HIDE: the game's switch (index.js, __PR_OPCIONES)
+    var ver = window.__PR_OPCIONES([{ valor: true, texto: t.mostrarClave }, { valor: false, texto: t.ocultarClave }],
+      !!this.verClaves, function (si) {
+        self.verClaves = si;
+        self.mostrarClaves();
+      }, { nombre: t.clave });
+    ver.classList.add("ver-clave");
+    this.mostrarClaves(f.label);
     f.input.addEventListener("input", function () {
       var limpio = f.input.value.replace(/\s/g, "");
       if (limpio !== f.input.value) f.input.value = limpio;
@@ -707,15 +692,21 @@
     return el("span", "clave-con-ver", f.label, ver);
   };
 
-  // Shows or hides every key on screen (fields, the room's header); with a field and its button, only those
-  Pantalla.prototype.mostrarClaves = function (campo, boton) {
-    var t = textos();
+  // Shows or hides every key on screen (fields, their switches, the room's header); with a field, only that one
+  Pantalla.prototype.mostrarClaves = function (campo) {
     var si = !!this.verClaves;
     var campos = campo ? [campo] : this.raiz ? [].slice.call(this.raiz.querySelectorAll(".campo-clave")) : [];
-    var botones = boton ? [boton] : this.raiz ? [].slice.call(this.raiz.querySelectorAll(".ver-clave")) : [];
     campos.forEach(function (c) { c.classList.toggle("clave-oculta", !si); });
-    botones.forEach(function (b) { b.textContent = si ? t.ocultarClave : t.mostrarClave; });
-    if (!campo && this.spanClave) this.spanClave.textContent = this.textoClave();
+    if (campo) return;
+    // The other switches on screen show the same (first SHOW, then HIDE)
+    if (this.raiz) [].slice.call(this.raiz.querySelectorAll(".ver-clave")).forEach(function (v) {
+      [].slice.call(v.children).forEach(function (b, i) {
+        var esta = (i === 0) === si;
+        b.classList.toggle("sel", esta);
+        b.setAttribute("aria-checked", String(esta));
+      });
+    });
+    if (this.spanClave) this.spanClave.textContent = this.textoClave();
   };
 
   // The explanation goes in a "?" beside the title, next to the control (it used to be a line below, which took room)
@@ -1135,37 +1126,14 @@
     return el("div", "fila-ajuste", el("div", "texto-ajuste", el("b", null, nombre), el("span", null, que)), control);
   };
 
-  // Several options and only one chosen
+  // Several options and only one chosen: the game's option switch (index.js, __PR_OPCIONES)
   Pantalla.prototype.opciones = function (ids, nombres, actual, elegir) {
-    var api = this.api;
-    var caja = el("div", "opciones-ia");
-    var pintar = function () {
-      var antes = posFoco(caja);
-      caja.replaceChildren.apply(caja, ids.map(function (id) {
-        var esta = actual() === id;
-        var b = api.boton(nombres[id], function () { elegir(id); pintar(); }, { chico: true, clase: "interruptor" + (esta ? " prendido" : "") });
-        b.setAttribute("aria-pressed", String(esta));
-        return b;
-      }));
-      if (caja.isConnected) api.formar(caja);
-      volverFoco(caja, antes);
-    };
-    pintar();
-    return caja;
+    return window.__PR_OPCIONES(ids.map(function (id) { return { valor: id, texto: nombres[id] }; }), actual(), elegir);
   };
 
+  // Two options (true / false) with their own texts: the same switch
   Pantalla.prototype.interruptor = function (actual, elegir, si, no) {
-    var api = this.api;
-    var b = api.boton(actual() ? si : no, function () {
-      var nuevo = !actual();
-      elegir(nuevo);
-      b.textContent = nuevo ? si : no;
-      b.classList.toggle("prendido", nuevo);
-      b.setAttribute("aria-pressed", String(nuevo));
-      if (b.parentElement) api.formar(b.parentElement);
-    }, { chico: true, clase: "interruptor" + (actual() ? " prendido" : "") });
-    b.setAttribute("aria-pressed", String(actual()));
-    return b;
+    return window.__PR_OPCIONES([{ valor: true, texto: si }, { valor: false, texto: no }], !!actual(), elegir);
   };
 
   Pantalla.prototype.cambio = function () {
@@ -2712,7 +2680,7 @@
     var paso = K.es(e, "pestanaAnterior") ? -1 : K.es(e, "pestanaSiguiente") ? 1 : 0;
     if (paso && !this.sala && !escribe) {
       var i = MODOS_PESTANA.indexOf(this.c.modo);
-      var otro = MODOS_PESTANA[i + paso];
+      var otro = MODOS_PESTANA[(i + paso + MODOS_PESTANA.length) % MODOS_PESTANA.length];
       var b = otro && raiz.querySelector('[data-foco="modo-' + otro + '"]');
       if (b) { e.preventDefault(); b.click(); }
     }

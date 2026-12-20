@@ -214,7 +214,7 @@
     var nom = P().nombre(id);
     return el("div", "seccion-dex pr-hab-dex", null,
       el("span", "etiqueta", null, tx().principal),
-      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", null,
+      el("ul", "movs-pk", null, el("li", "mov-pk pr-hab-pk", { "data-pasiva": id },
         el("i", "tipo-punto"), el("span", null, null, nom), el("i", "tipo-punto"))));
   }
 

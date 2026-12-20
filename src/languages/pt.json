@@ -3725,14 +3725,14 @@
       "movimientosDelSet": "CONJUNTO DE {@names.movimiento|plural|mayus}",
       "enviarAlEquipo": "ENVIAR PARA A EQUIPE",
       "masInfo": "MAIS INFORMAÇÕES",
-      "descripcion": "DESCRIÇÃO",
+      "descripcion": "DESCRIÇÃO OFICIAL",
       "otrosDatos": "OUTROS DADOS",
       "detallesAdicionales": "DETALHES ADICIONAIS",
       "peso": "PESO",
       "altura": "ALTURA",
       "sexo": "SEXO",
       "sexos": {
-        "any": "Macho / Fêmea",
+        "any": "Varia",
         "male": "Macho",
         "female": "Fêmea",
         "none": "Nenhum"
@@ -3750,7 +3750,8 @@
         "unica": "Único",
         "base": "Básico",
         "intermedia": "Intermediário",
-        "final": "Final"
+        "final": "Final",
+        "ramificacion": "Ramificação"
       },
       "detalles": {
         "gigante": "É tão grande que mal se mexe.",
@@ -3813,7 +3814,8 @@
         "seEnamora": "O amor às vezes bate à sua porta.",
         "climaRegion": "Adaptou-se ao clima da sua região.",
         "nada": "Não tem nada fora do comum.",
-        "punteria": "Localiza os pontos fracos do alvo."
+        "punteria": "Localiza os pontos fracos do alvo.",
+        "atrapa": "Raramente deixa seus rivais escaparem."
       },
       "habilitarShiny": "ATIVAR SHINY",
       "deshabilitarShiny": "DESATIVAR SHINY",
@@ -4293,8 +4295,8 @@
     "titulo": "{@hub.comoSeJuega}",
     "moverse": {
       "titulo": "{@trainingScreen.ias.moverse}",
-      "mover": "Mova-se",
-      "moverCon": "Mova-se (também com {0})",
+      "mover": "Mova seu {@names.pokemon}",
+      "flechas": "SETAS",
       "esquivar": "Esquivar: uma a cada poucos segundos; guarde para quando mais precisar",
       "saltar": "Pular: você passa por cima do que vem pelo chão (gasta energia)"
     },
@@ -4304,9 +4306,10 @@
       "rueda": "{@guide.ftue.ruedaTecla}",
       "elegir": "Escolha o {@names.movimiento}",
       "botonDerecho": "{@guide.ftue.botonDerecho}",
-      "apuntar": "Segure para mirar; solte para lançar",
+      "apuntar": "Segure para mirar; solte para lançar o {@names.movimiento} escolhido",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
-      "cancelar": "Enquanto mira, cancele",
+      "apuntarMando": "Mire e lance o {@names.movimiento} escolhido",
+      "cancelar": "Enquanto mira, cancele o {@names.movimiento}",
       "nota": "Alguns {@names.movimiento|plural} podem ser lançados de novo para terminá-los antes."
     },
     "cambiar": {
@@ -4316,6 +4319,19 @@
       "manteniendo": "Segurando {0}: você o lança no ponto do mouse",
       "nota": "Você pode trocar a qualquer momento, exceto no meio de um {@names.movimiento} ou se estiver preso. Enquanto volta para a Poké Bola, ainda pode receber golpes. Um {@names.pokemon} desmaiado não pode voltar."
     },
+    "tactil": {
+      "arrastra": "ARRASTE",
+      "manten": "SEGURE",
+      "toca": "TOQUE",
+      "salto": "{@match.tactil.salto}",
+      "esquiva": "{@match.esquiva.nombre}",
+      "cancelar": "{@match.tactil.cancelar}",
+      "mover": "Mova seu {@names.pokemon} com o polegar esquerdo",
+      "apuntar": "Segure um {@names.movimiento}, arraste para mirar e solte para lançá-lo",
+      "tocar": "Toque em um {@names.movimiento} para lançá-lo para onde olha",
+      "sacar": "Toque em um retrato no canto superior direito para enviá-lo",
+      "soltar": "Arraste um retrato até a arena para escolher onde ele cai"
+    },
     "camara": {
       "titulo": "CÂMERA",
       "punto": "PONTO",
@@ -4324,7 +4340,6 @@
       "descansar": "Descansar: recupera PP, mas fica exposto"
     },
     "rango": "{@guide.ftue.atacar.rango}",
-    "tecladoYMouse": "Joga-se com teclado e mouse.",
     "ajustes": "{@names.ajustes}",
     "mecanicas": [
       {
@@ -5269,6 +5284,8 @@
       "proyecto": "Projeto de fãs sem fins lucrativos · Sprites: SpriteCollab (CC BY-NC 4.0) · {@names.pokemon} © Nintendo / Creatures / GAME FREAK · ",
       "aviso": "Aviso legal",
       "tecladoYMouse": "{@settingsTabs.multiControlesOps.teclado}",
+      "mando": "{@gamepad.fila}",
+      "tactil": "TELA DE TOQUE",
       "paginaAviso": "static/legal-notice-pt.html",
       "paginaPrivacidad": "static/privacy-pt.html"
     },
@@ -6575,7 +6592,7 @@
       "cuando": "{@moveInfo.leaf-blade.cuando}"
     },
     "facade": {
-      "que": "Você dá um salto curto de 80 de alcance e cai com o corpo sobre o rival. Causa o dobro de dano se você estiver {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} ou {@statuses.paralisis.afectado}, e o status {@statuses.quemadura.nombre} não reduz seu dano.",
+      "que": "Você dá um salto curto de 85 de alcance e cai com o corpo sobre o rival. Causa o dobro de dano se você estiver {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} ou {@statuses.paralisis.afectado}, e o status {@statuses.quemadura.nombre} não reduz seu dano.",
       "cuando": "Use quando estiver com um status: com {@statuses.veneno.nombre} ou {@statuses.quemadura.nombre}, é um dos seus golpes mais fortes."
     },
     "magical-leaf": {
@@ -8105,6 +8122,7 @@
       },
       "hub": {
         "gimnasio": "{@hub.sigue.verGimnasio|minus|inicial}",
+        "orden": "{@matchFlow.transicion.ordenDeSalida|minus|inicial}",
         "ruta": "{@names.combateRuta.one}",
         "desafios": "{@names.desafioCampeon|plural}",
         "comoSeJuega": "{@hub.comoSeJuega|minus|inicial}",

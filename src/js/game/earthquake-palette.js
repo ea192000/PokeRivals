@@ -2076,14 +2076,16 @@ var Qa = class {
       bandas.forEach((n, r) => e.rect(0, r * alto / bandas.length, s.width, alto / bandas.length + X).fill(n));
       e.rect(0, alto, s.width, s.horizonY - alto + X).fill(bandas[bandas.length - 1])
     }
+    // Taller than the screen: in touch the diorama goes up (arena.js subida) and the edges still reach the bottom
     vignette() {
-      let e = new ce;
+      let e = new ce,
+        alto = s.height * 2;
       for (let t = 0; t < 6; t++) {
         let n = .05 * (6 - t);
-        e.rect(t * 3 * X, 0, 3 * X, s.height).fill({
+        e.rect(t * 3 * X, 0, 3 * X, alto).fill({
           color: 0,
           alpha: n
-        }), e.rect(s.width - (t + 1) * 3 * X, 0, 3 * X, s.height).fill({
+        }), e.rect(s.width - (t + 1) * 3 * X, 0, 3 * X, alto).fill({
           color: 0,
           alpha: n
         })

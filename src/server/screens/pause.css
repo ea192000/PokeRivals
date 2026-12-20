@@ -9,6 +9,17 @@
   pointer-events: auto;
 }
 
+/* Touch: the touch controls layer is on top of the HUD and takes every touch. While a box is open (pause, keyboard,
+   gamepad, combat log) it is hidden, so the box can be touched and no button covers it. No key chips either, like
+   outside battle */
+#arena-hud:has(.velo-cuadro) .capa-tactil {
+  display: none;
+}
+
+.modo-tactil #arena-hud .velo-cuadro .kbd {
+  display: none;
+}
+
 .cuadro-pausa {
   width: 480px;
 }

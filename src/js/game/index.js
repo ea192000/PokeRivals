@@ -742,6 +742,18 @@ function Ti(e) {
 var Ei = 3e3,
   Di = () => w().carga.servidorDormido;
 
+// A press that starts on a loading screen and ends after it is gone (the next screen already under the finger or the
+// mouse) is not a click: only one that also ends on the loading screen counts (its buttons, like RETRY)
+(() => {
+  let desdeCarga = !1;
+  document.addEventListener(`pointerdown`, e => {
+    desdeCarga = e.target instanceof Element && !!e.target.closest(`.carga`)
+  }, !0), document.addEventListener(`click`, e => {
+    if (!desdeCarga || !e.isTrusted) return;
+    desdeCarga = !1, e.target instanceof Element && e.target.closest(`.carga`) || (e.preventDefault(), e.stopPropagation())
+  }, !0)
+})();
+
 function Oi(e, t = null) {
   let n = k(`p`, {
       class: `estado-carga`,
@@ -759,7 +771,8 @@ function Oi(e, t = null) {
     o = k(`div`, {
       class: `escenario carga`
     }, _t(), k(`div`, {
-      class: `caja-carga`
+      class: `caja-carga propio`,
+      "data-forma": `/32 /32`
     }, Ti(`grande`), n, r, i, a)),
     s, c = (e, i = t) => {
       n.textContent = e, r.textContent = ``, clearTimeout(s), i && (s = setTimeout(() => {
@@ -5548,6 +5561,7 @@ var wd = (e, t = 0) => Math.hypot(e, t) >= 6,
     }
   };
 
+// Drag to reorder (past 6px). Touch only where t.tactil (the team strip; the editor's row scrolls with the finger)
 function Ed(e, t) {
   let n = null,
     r = () => {
@@ -5564,7 +5578,7 @@ function Ed(e, t) {
       PRk().es(e, `volver`) && n?.arrastrando && (e.preventDefault(), e.stopPropagation(), r())
     },
     a = e => {
-      if (e.button !== 0 || e.pointerType === `touch` || !t.puede()) return;
+      if (e.button !== 0 || e.pointerType === `touch` && !t.tactil || !t.puede()) return;
       let r = e.target instanceof Element ? e.target : null;
       if (!r || r.closest(t.ignorar)) return;
       let i = t.items(),
@@ -9084,7 +9098,14 @@ function _g(e) {
           return !PF?.coincideObj || !!(o && PF.coincideObj(e)(an(o), pg(o)))
         },
         o = n.inventario().filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto)),
-        s = n.coleccion().filter(e => e.slot !== r.slot && gg(e, i) !== void 0 && ok(gg(e, i))),
+        // Only Pokémon of this team (taking it from them), each item once, and not the ones already in the inventory
+        // (those of other teams already count there)
+        enEquipo = new Set(e.equipo().miembros.map((x, k) => e.delHueco(k)?.slot).filter(x => x != null)),
+        yaVisto = new Set(o.map(x => x.objeto)),
+        s = n.coleccion().filter(e => {
+          let id = gg(e, i);
+          return e.slot !== r.slot && enEquipo.has(e.slot) && id !== void 0 && ok(id) && !yaVisto.has(id) && (yaVisto.add(id), !0)
+        }),
         q = PF?.queryObj?.(e) || ``,
         hijos = [];
       if (q && !o.length && !s.length) hijos = [PF.nadaObj()];
@@ -11074,6 +11095,12 @@ function _v(e, t, n, r) {
     clase: `ver-gimnasio`
   }) : null;
   i && (i.dataset.foco = `gimnasio`);
+  let orden = e.tipo === `lista` && e.sigue.enMedio && r.orden ? D(v().transicion.ordenDeSalida, r.orden, {
+    chico: !0,
+    tecla: `hub.orden`,
+    clase: `ver-gimnasio ver-orden`
+  }) : null;
+  orden && (orden.dataset.foco = `orden`);
   let prD = e.tipo === `lista` && window.__PR_DEFENSA?.activa() && !e.sigue.enRun,
     a = e.tipo === `lista` ? [k(`div`, {
       class: `vs-propio`,
@@ -11085,12 +11112,13 @@ function _v(e, t, n, r) {
       class: `vs-jefe`,
       "aria-hidden": `true`
     }, Vp(prD ? `rojo` : e.sigue.jefe, 2, !0))] : [];
-  return k(`section`, {
+  let sec = k(`section`, {
     class: `heroe-hub`,
     "aria-label": K().sigue.loQueSigue
   }, k(`div`, {
     class: `textos-heroe`
-  }, ...hv(e, n, i)), ...a, gv(e, t, n, r))
+  }, ...hv(e, n, i)), ...a, gv(e, t, n, r));
+  return orden && (i?.isConnected || sec.contains(i)) && i.after(orden), sec
 }
 var vv = {
     fila: {
@@ -11402,6 +11430,7 @@ function qv(e, t) {
 
 function Jv(e, t) {
   Ed(e, {
+    tactil: !0,
     items: () => t.titulares(),
     puede: () => !t.actual().fijo && t.actual().estado !== null,
     ignorar: `.subir-tira, .obj-tira, .marca-guia, .flecha-eq`,
@@ -11544,11 +11573,11 @@ function Xv(e, t, n = {}) {
   }
 }
 
-function Zv(e, t, n) {
+function Zv(e, t, n, modo = `apagado`) {
   let r = k(`div`, {
     class: `escenario historia-c ${e}`
   }, _t({
-    modo: `apagado`
+    modo
   }), ...n.filter(e => e !== null));
   return Id(r, t), r
 }
@@ -11781,9 +11810,15 @@ var Sy = class {
   pie = k(`div`, {
     class: `pie-transicion sombra-chica`
   });
-  dicho = k(`span`, {
+  // Notices of the order (whom to swap with, where it goes out): a badge on the container's top right edge
+  dicho = k(`div`, {
     class: `dicho-transicion`,
     "aria-live": `polite`
+  });
+  recursos = k(`span`, {
+    class: `chip-cab recursos`,
+    "data-forma": `/ /`,
+    role: `group`
   });
   constructor(e) {
     this.d = e, this.orden = by(e.titulares, e.run.roster.map(e => e.slot));
@@ -11795,33 +11830,52 @@ var Sy = class {
         "data-forma": `/ /`
       }, t.ganado(e.numero - 1, e.de)), k(`h2`, {
         class: `px24 txt-duro`
-      }, t.leGanaste(e.vencido.toUpperCase())), yt(e.premio)),
+      }, t.leGanaste(e.vencido.toUpperCase())), k(`p`, {
+        class: `se-abre`
+      }, k(`b`, {}, t.sigue(e.numero, e.de))), e.premio === void 0 ? null : yt(e.premio)),
       r = k(`div`, {
         class: `sigue-transicion`
-      }, k(`span`, {
-        class: `ti`
-      }, t.sigue(e.numero, e.de)), _y(e.rival, e.numero - 1, e.especies)),
+      }, _y(e.rival, e.numero - 1, e.especies)),
+      // The order in a container like YOUR TEAM's, with its name in a badge on the top left edge
       i = k(`div`, {
         class: `equipo-transicion`
-      }, k(`div`, {
-        class: `cab-orden`
       }, k(`span`, {
-        class: `ti`
-      }, t.ordenDeSalida), this.dicho), this.lista, k(`p`, {
-        class: `nota`
-      }, `${pe(e.run.modo)}${t.tocaDos}`));
-    this.el = Zv(`encuentro-transicion`, e.contexto, [n, r, i, this.pie]), this.lista.addEventListener(`pointerenter`, () => this.frenar()), this.pintar()
+        class: `fondo-tu-equipo`,
+        "data-forma": `/12 /12`,
+        "aria-hidden": `true`
+      }), k(`span`, {
+        class: `marca marca-orden`,
+        "data-forma": `/ /`
+      }, t.ordenDeSalida), this.dicho, this.lista);
+    // What happens between battles: in a "?" next to the buttons, like on the gym screen
+    this.ayuda = tv(`${pe(e.run.modo)}${t.tocaDos}`, {
+      lado: `arriba`,
+      alinear: `der`
+    });
+    // Like the gym screen: top bar (with the potions), darkened stadium with stripes and the band in the gym's color
+    let cab = Sc({
+      miga: [{
+        texto: w().inicio,
+        ir: () => this.d.salir(!0)
+      }, {
+        texto: q().miga.gimnasio,
+        ir: () => this.d.salir()
+      }, t.ordenDeSalida],
+      derecha: [this.recursos, Cc(() => this.d.salir())]
+    });
+    this.el = Zv(`encuentro-transicion`, e.contexto, [ge(`banda-transicion`), cab, n, r, i, this.pie], `lectura`), this.lista.addEventListener(`pointerenter`, () => this.frenar()), this.pintar()
   }
   teclado(e) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (window.__PR_POCIONES_UI?.teclado(e)) return;
-    if (PRk().es(e, `volver`)) return this.d.salir();
+    if (PRk().es(e, `volver`) || PRk().es(e, `hub.gimnasio`)) return this.d.salir();
     let t = PRk().numero(e);
     if (t !== null && t >= 1 && t <= this.orden.length) return this.tocar(t - 1);
     if (PRk().es(e, `principal`) || PRk().es(e, `espacio`)) {
       if (e.target instanceof HTMLButtonElement && e.target.dataset.foco !== `primario`) return;
       e.preventDefault(), this.seguir()
     }
+    go(this.el, e, e.target instanceof Element ? e.target : null) && e.preventDefault()
   }
   soltar() {
     this.plazo && clearTimeout(this.plazo), this.plazo = null
@@ -11843,23 +11897,24 @@ var Sy = class {
     let r = xy(this.orden, this.marcado, e);
     this.orden = r.orden, this.marcado = r.marcado, r.marcado === null && n !== null && n !== e && this.d.ordenar?.(this.orden);
     let i = v().transicion;
-    this.dicho.textContent = r.marcado === null ? n !== null && n !== e ? i.saleNDicho(t(e), e + 1) : `` : i.tocaConQuien(t(e)), this.pintar(), this.lista.querySelector(`[data-lugar="${e}"]`)?.focus({
+    let dicho = r.marcado === null ? n !== null && n !== e ? i.saleNDicho(t(e), e + 1) : `` : i.tocaConQuien(t(e));
+    this.dicho.replaceChildren(...dicho ? [Gv(dicho, r.marcado === null ? `ok` : ``)] : []), this.pintar(), this.lista.querySelector(`[data-lugar="${e}"]`)?.focus({
       preventScroll: !0
     })
   }
   pintar() {
     let e = v().transicion;
-    this.lista.setAttribute(`aria-label`, e.ordenDeSalida), this.lista.replaceChildren(...this.orden.map((e, t) => this.lugar(e, t)));
+    this.recursos.replaceChildren(...PRbarra([`pociones`, `superpociones`, `hiperpociones`], this.d.estado?.() ?? null)), this.lista.setAttribute(`aria-label`, e.ordenDeSalida), this.lista.replaceChildren(...this.orden.map((e, t) => this.lugar(e, t)));
     let t = D(e.pelearContra(me(this.d.rival.entrenador).toUpperCase()), () => this.seguir(), {
       rol: `primario`,
       tecla: `principal`
     });
     t.dataset.foco = `primario`;
     let n = D(e.alGimnasio, () => this.d.salir(), {
-      tecla: `volver`
+      tecla: `hub.gimnasio`
     });
     n.dataset.foco = `gimnasio`;
-    this.pie.replaceChildren(t, n), this.el.isConnected && E(this.el)
+    this.pie.replaceChildren(t, n, this.ayuda), this.el.isConnected && E(this.el)
   }
   lugar(e, t) {
     let n = this.d.miembros.find(t => t.slot === e),
@@ -11872,6 +11927,8 @@ var Sy = class {
         class: `lugar-transicion${this.marcado===t?` marcado`:``}${a?``:` banco`}`,
         type: `button`,
         "data-lugar": String(t),
+        "data-foco": `lugar-${t}`,
+        "data-forma": `/16 /16`,
         "aria-pressed": String(this.marcado === t),
         "aria-label": `${t+1}: ${n?this.d.especies.nombre(n.key):`?`}, ${o.deVida(r)}, ${s.toLowerCase()}`
       }, k(`b`, {
@@ -12276,6 +12333,8 @@ function Hy(e, t, n = null) {
     rivales: a,
     actual: s,
     enRun: r.enRun,
+    // Between two battles of the encounter: home offers SEND-OUT ORDER
+    enMedio: !!r.enRun && r.paso > 0,
     tipo: iy(c ?? r.inicio)
   }
 }
@@ -13049,6 +13108,33 @@ var vb = 4e3,
         }
       })
     }
+    // SEND-OUT ORDER from home, in the middle of an encounter: the screen between battles again (to heal or
+    // reorder), without the prize (it was already given)
+    verOrden(titulares) {
+      let i = this.d.historia.estado;
+      if (!i?.run || !i.progreso) return;
+      let o = Ee(i.progreso, i.run),
+        lista = A_(o, i.progreso),
+        a = lista[o.paso],
+        antes = lista[o.paso - 1];
+      if (!o.enRun || !a || !antes) return;
+      let s = titulares.filter(e => i.run.roster.some(t => t.slot === e));
+      this.mostrar(new Sy({
+        rival: a,
+        numero: o.paso + 1,
+        de: o.pasos,
+        vencido: antes.nombre,
+        run: i.run,
+        miembros: this.d.miembros(),
+        titulares: s.length ? s : i.run.roster.map(e => e.slot).slice(0, Tb.lugares),
+        especies: this.d.especies,
+        contexto: ay(o),
+        ordenar: e => this.guardarOrden(e),
+        estado: () => this.d.historia.estado,
+        seguir: e => void this.encuentro(e),
+        salir: inicio => inicio ? this.d.alHub() : this.d.alGimnasio()
+      }))
+    }
     // Order chosen between battles of an encounter: also saved in the team, so going back to the gym keeps it
     guardarOrden(orden) {
       let q = this.d.tuEquipo(() => {})?.equipos,
@@ -13090,8 +13176,9 @@ var vb = 4e3,
           contexto: ay(t),
           ordenar: e => this.guardarOrden(e),
           seguir: e => c(e),
-          salir: () => {
-            c(null), this.d.alGimnasio()
+          estado: () => this.d.historia.estado,
+          salir: inicio => {
+            c(null), inicio ? this.d.alHub() : this.d.alGimnasio()
           }
         }), () => c(null))
       })
@@ -14583,8 +14670,8 @@ var cS = e => new Promise(t => setTimeout(t, e)),
       let t = e.target instanceof HTMLElement ? e.target : null;
       if (PRk().es(e, `volver`)) return this.o.volver();
       if (PRk().principal(e, () => this.el.querySelector(`[data-foco=tirar]:not(:disabled)`)?.click())) return;
-      // ↑ / ↓ add and take one throw; the MAX key (it was THROW 10) sets the most
-      if (PRk().es(e, `arriba`) || PRk().es(e, `abajo`)) return e.preventDefault(), void this.elegirCantidad(this.cantidad + (PRk().es(e, `arriba`) ? 1 : -1));
+      // ↑ / ↓ add and take one throw only on the − / + buttons; elsewhere they move like on every screen
+      if ((PRk().es(e, `arriba`) || PRk().es(e, `abajo`)) && t?.matches(`[data-foco=menos],[data-foco=mas]`)) return e.preventDefault(), void this.elegirCantidad(this.cantidad + (PRk().es(e, `arriba`) ? 1 : -1));
       if (PRk().es(e, `safari.tirar10`)) return void this.elegirCantidad(this.maxima());
       go(this.el, e, t) && e.preventDefault()
     }
@@ -14889,7 +14976,6 @@ var FS = class e {
     });
     pestanas = k(`div`, {
       class: `pestanas-market`,
-      role: `tablist`,
       "aria-label": W().objetos
     });
     grilla = k(`div`, {
@@ -15037,7 +15123,13 @@ var FS = class e {
     pintar() {
       this.recursos.replaceChildren(...PRbarra([`oro`, `caramelos`, `boletos`, `repelentes`, `superrepelentes`], this.estado()));
       let t = document.activeElement?.dataset.foco;
-      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS)), this.carta(this.ofertaDe(SRP))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), this.pestanas.replaceChildren(...gS.map((e, t) => this.botonDePestana(e, t)), this.ayudaDeSeccion());
+      this.siempre.replaceChildren(this.carta(this.ofertaDelCaramelo(1)), this.carta(this.ofertaDelBoleto()), ...window.__PR_REPELENTE ? [this.carta(this.ofertaDe(RPS)), this.carta(this.ofertaDe(SRP))] : [], ...Zt.filter(e => e.clase === `pocion`).map(e => this.carta(this.oferta(e))), this.carta(this.ofertaDelPolvo())), PRpestanas(gS.map(e => ({
+        id: e,
+        texto: (e === `entrenamiento` ? window.__PR_TIENDA_ENT?.titulo() : hg.find(t => t.clase === e)?.titulo) ?? e,
+        ayuda: (e === `entrenamiento` ? window.__PR_TIENDA_ENT?.nota() : hg.find(t => t.clase === e)?.nota) ?? ``
+      })), this.pestana, e => this.elegirPestana(e), {
+        caja: this.pestanas
+      });
       let n = Zt.filter(e => this.pestanaDe(e) === this.pestana);
       this.pestana === `cristal` && n.sort((e, t) => {
         // Exclusivos: Pikastal, Eeveestal, Snorlastal, Mewstal, Alo-Raistal, Ash-Pikastal
@@ -15060,25 +15152,6 @@ var FS = class e {
       }, ...ent ? ent.chicas().map(e => this.carta(this.ofertaDe(e))) : n.filter(e => vS(e)).map(e => this.carta(this.oferta(e))))), this.pintarFicha(), this.el.isConnected && E(this.el), t && this.el.querySelector(`[data-foco="${CSS.escape(t)}"]`)?.focus({
         preventScroll: !0
       })
-    }
-    ayudaDeSeccion() {
-      let e = tv((this.pestana === `entrenamiento` ? window.__PR_TIENDA_ENT?.nota() : hg.find(e => e.clase === this.pestana)?.nota) ?? ``, {
-        lado: `abajo`,
-        alinear: `der`
-      });
-      return e.querySelector(`.signo-ayuda`)?.setAttribute(`data-foco`, `ayuda-seccion`), e
-    }
-    botonDePestana(e, t) {
-      let n = (e === `entrenamiento` ? window.__PR_TIENDA_ENT?.titulo() : hg.find(t => t.clase === e)?.titulo) ?? e,
-        r = t === 0 ? `pestanaAnterior` : t === gS.length - 1 ? `pestanaSiguiente` : void 0,
-        i = D(n, () => this.elegirPestana(e), {
-          chico: !0,
-          clase: `pest-market${e===this.pestana?` activa`:``}`,
-          ...r ? {
-            tecla: r
-          } : {}
-        });
-      return i.setAttribute(`role`, `tab`), i.setAttribute(`aria-selected`, String(e === this.pestana)), i.dataset.foco = `pest:${e}`, prHombroKbd(i)
     }
     elegirPestana(e) {
       e !== this.pestana && (this.pestana = e, this.pintar(), this.prFocoPestana(e))
@@ -15484,18 +15557,19 @@ function RS(e) {
   }, ...e.map(dr))
 }
 
-function zS(e, t) {
+// alClic (optional): each move takes you to it (Pokédex → Atlas)
+function zS(e, t, alClic) {
   return k(`ul`, {
     class: `movs-pk`
   }, ...e.map(e => {
     let n = t.movimientos[e],
       r = n?.tipo ?? `normal`;
-    return k(`li`, {
+    return prEnlace(k(`li`, {
       class: `mov-pk`,
       "data-tipo": r
     }, k(`i`, {
       class: `tipo-punto`
-    }), k(`span`, {}, nn(e)))
+    }), k(`span`, {}, nn(e))), alClic ? () => alClic(e) : null, `dex-mov:${e}`)
   }))
 }
 var BS = e => `#${String(e%1e3).padStart(3,`0`)}`,
@@ -15944,6 +16018,10 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
       let t = nb(this.lugares(), e.run);
       if (t.length < 1) return this.d.ir(`historia`);
       this.combates.encuentro(t)
+    }
+    orden() {
+      let e = this.d.historia.estado;
+      e?.run && this.combates.verOrden(nb(this.lugares(), e.run))
     }
     mostrar(e) {
       window.__PR_FONDO?.publico?.(true), window.__PR_FONDO?.poner(null);
@@ -16497,7 +16575,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.6.3`,
+var FC = `V1.6.4`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16512,7 +16590,7 @@ function BC() {
     target: `_blank`,
     rel: `noopener`
   }, w().legal.aviso);
-  e.addEventListener(`click`, t => {
+  e.dataset.foco = `legal`, e.addEventListener(`click`, t => {
     window.__PR_LEGAL && (t.preventDefault(), window.__PR_LEGAL(Ec, e.closest(`.escenario`) ?? document.body, `aviso`))
   });
   return k(`span`, {
@@ -16523,15 +16601,13 @@ function BC() {
 function VC(...e) {
   return k(`div`, {
     class: `pie-hub`
-  }, ...e, BC(), k(`span`, {
-    class: `der`
-  }, w().legal.tecladoYMouse))
+  }, ...e, BC(), (t => (t.className = `der`, t))(prDispositivo()))
 }
 
 function HC(...e) {
   return k(`div`, {
     class: `pie-hub`
-  }, ...e, BC(), Xe())
+  }, ...e, BC(), (t => (t.dataset.foco = `cafecito`, t))(Xe()))
 }
 var UC = {
     x: 836,
@@ -16828,7 +16904,7 @@ var tw = 5e3,
         }, k(`b`, {}, e), k(`span`, {}, t)), n);
       return k(`div`, {
         class: `opciones-mando`
-      }, k(`h3`, {}, e.opciones), r(e.zona, e.zonaQue, sr(En.map(t => ({
+      }, k(`h3`, {}, e.opciones), r(e.zona, e.zonaQue, PRopciones(En.map(t => ({
         valor: t,
         texto: e.zonas[t]
       })), t.zona, e => this.cambiar({
@@ -17069,20 +17145,38 @@ var aw = e => e !== `descansar` || Qt(),
     }
   };
 
-// The game's YES / NO switch: two joined buttons, the chosen one lit. Every yes / no option uses it (also the
-// screens in server/, through window.__PR_SI_NO). on: the current value; cambiar(bool); o.nombre: its label for
-// screen readers; o.bloqueado: shown but it cannot be changed
+// The game's option switch: joined buttons, their diagonals touching, the chosen one lit. Every one-of-several
+// option uses it (also the screens in server/, through window.__PR_OPCIONES). lista: [{ valor, texto }]; actual:
+// the chosen valor; cambiar(valor); o.nombre: its label for screen readers; o.bloqueado: shown but it cannot be
+// changed. With two options it is a switch: pressing the chosen one also flips it
+function PRopciones(lista, actual, cambiar, o = {}) {
+  let r = sr(lista, actual, cambiar);
+  if (r.classList.add(`si-no`), lista.length > 2 && r.classList.add(`varias`), o.nombre && r.setAttribute(`aria-label`, o.nombre), o.bloqueado)
+    for (let e of r.children) e.disabled = !0;
+  // Keeping the focus where it was
+  lista.length === 2 && r.addEventListener(`click`, ev => {
+    let b = ev.target.closest?.(`.seg`);
+    if (!b || !b.classList.contains(`sel`) || b.disabled) return;
+    ev.stopPropagation();
+    let k = [...r.children].indexOf(b),
+      f = document.activeElement === b;
+    r.children[1 - k]?.click(), f && r.children[k]?.focus({
+      preventScroll: !0
+    })
+  }, !0);
+  return r
+}
+window.__PR_OPCIONES = PRopciones;
+
+// YES / NO: PRopciones with those two. on: the current value; cambiar(bool)
 function PRsiNo(e, t, n = {}) {
-  let r = sr([{
+  return PRopciones([{
     valor: `si`,
     texto: w().si
   }, {
     valor: `no`,
     texto: w().no
-  }], e ? `si` : `no`, e => t(e === `si`));
-  if (r.classList.add(`si-no`), n.nombre && r.setAttribute(`aria-label`, n.nombre), n.bloqueado)
-    for (let e of r.children) e.disabled = !0;
-  return r
+  }], e ? `si` : `no`, e => t(e === `si`), n)
 }
 window.__PR_SI_NO = PRsiNo;
 
@@ -17757,6 +17851,13 @@ function lT(e) {
   let t = k(`div`, {
       class: `escenario hub`
     }),
+    // While the profile's data has not arrived (signing in or out of a profile), the loading screen covers the
+    // half-built home
+    PRcarga = null,
+    PRcubrir = () => {
+      let c = r.historia?.tipo === `cargando`;
+      c && !PRcarga ? (PRcarga = Oi(K().sigue.cargandoTuProgreso.replace(/…$/, ``)), t.append(PRcarga.el), t.isConnected && E(PRcarga.el)) : !c && PRcarga && (PRcarga.soltar(), PRcarga.el.remove(), PRcarga = null)
+    },
     n = k(`div`, {
       class: `chips`
     }),
@@ -17780,6 +17881,7 @@ function lT(e) {
     a = {
       pelear: e.pelear,
       gimnasio: e.gimnasio,
+      orden: e.orden,
       ruta: e.ruta,
       eventos: e.eventos,
       starters: e.starters,
@@ -17837,7 +17939,7 @@ function lT(e) {
     derecha: [n]
   }), l, u, c.el, f, HC(k(`span`, {
     class: `gris`
-  }, e.version), pT(K().comoSeJuega, `hub.comoSeJuega`, e.comoSeJuega, `como`))), m(e.cuenta), {
+  }, e.version), pT(K().comoSeJuega, `hub.comoSeJuega`, e.comoSeJuega, `como`))), m(e.cuenta), PRcubrir(), {
     el: t,
     pintarCuenta: m,
     pintar: e => {
@@ -17870,7 +17972,7 @@ function lT(e) {
         ...e.guia === void 0 ? {} : {
           guia: e.guia
         }
-      }, e.tira && c.pintar(e.tira), (e.historia || e.tira || e.guia !== void 0) && (l = fT(l, _v(r.historia, s(), r.guia, a)), Id(t, cT(r.historia)), d()), e.historia && m(r.cuenta), e.avisos && p(e.avisos), t.isConnected && E(t), n && t.querySelector(`[data-foco="${n}"]`)?.focus({
+      }, e.tira && c.pintar(e.tira), (e.historia || e.tira || e.guia !== void 0) && (l = fT(l, _v(r.historia, s(), r.guia, a)), Id(t, cT(r.historia)), d()), e.historia && m(r.cuenta), e.avisos && p(e.avisos), PRcubrir(), t.isConnected && E(t), n && t.querySelector(`[data-foco="${n}"]`)?.focus({
         preventScroll: !0
       })
     },
@@ -18521,6 +18623,7 @@ function HD(e) {
       historia: kD(e),
       pelear: () => e.rutas.pelear(),
       gimnasio: () => e.ir(e.rutas.sinEmpezar ? `starters` : `historia`),
+      orden: () => e.rutas.orden(),
       starters: () => e.ir(`starters`),
       ruta: () => e.rutas.ruta(),
       eventos: () => e.rutas.eventos(n.el),
@@ -18588,6 +18691,7 @@ function GD(e, t, n) {
     a = [
       [`editarEquipo`, () => ND(e, null, n)],
       [`hub.gimnasio`, () => i(`gimnasio`)],
+      [`hub.orden`, () => i(`orden`)],
       [`hub.ruta`, () => i(`ruta`)],
       [`hub.desafios`, () => i(`eventos`)],
       [`hub.comoSeJuega`, () => e.ir(`como`)],
@@ -18612,6 +18716,14 @@ function GD(e, t, n) {
 var $ = window.PR_IDIOMA.dicc("howToPlay"),
   KD = e => T(e, `raton`),
   qD = (e, t = R(e)) => T(t, ``, e === `esquivar` || e === `sacar` ? e : null);
+
+// Gamepad in use (the last device used, like the shortcuts): the chips show its configured buttons; the sticks
+// (move, aim) as text, like the mouse ones, so they are not taken for the stick press
+var prComoMando = () => Jo().modo === `mando`,
+  // Touch: gestures in violet (like the mouse ones) and the on-screen buttons of the battle as chips
+  prComoTactil = () => Jo().modo === `tactil`,
+  prBotonMando = e => T(Un(e), ``, e),
+  prBotonesMando = e => e.flatMap((e, t) => t > 0 ? [` / `, prBotonMando(e)] : [prBotonMando(e)]);
 
 function JD(e) {
   let t = Ls(e);
@@ -18653,18 +18765,29 @@ function prGrupoMec(e) {
 }
 
 function QD() {
-  let e = Vs();
-  return ZD($().moverse.titulo, `grupo-grande`, YD(e.principales.map(e => T(e, ``, null)), e.otras ? $().moverse.moverCon(e.otras) : $().moverse.mover), YD([qD(`esquivar`)], $().moverse.esquivar), YD([qD(`saltar`)], $().moverse.saltar))
+  // The second key of each direction after the main ones: the arrows (default) as text, like the wheel
+  let e = Vs(),
+    o = zs.map(e => Cs(e)[1]).filter(e => e !== void 0),
+    j = e => T(e, ``, null);
+  let PRt = $().tactil;
+  if (prComoTactil()) return ZD($().moverse.titulo, `grupo-grande`, YD([KD(PRt.arrastra)], PRt.mover), YD([T(PRt.esquiva, ``, null)], $().moverse.esquivar), YD([T(PRt.salto, ``, null)], $().moverse.saltar));
+  if (prComoMando()) return ZD($().moverse.titulo, `grupo-grande`, YD([KD(Un(`mover`))], $().moverse.mover), YD([prBotonMando(`esquivar`)], $().moverse.esquivar), YD([prBotonMando(`saltar`)], $().moverse.saltar));
+  return ZD($().moverse.titulo, `grupo-grande`, YD([...e.principales.map(j), ...o.length ? [$().atacar.o, ...o.every((e, t) => e === Bs[t]) ? [KD($().moverse.flechas)] : o.map(e => j(Ns(e)))] : []], $().moverse.mover), YD([qD(`esquivar`)], $().moverse.esquivar), YD([qD(`saltar`)], $().moverse.saltar))
 }
 
 function $D() {
   let e = $().atacar,
     t = PRrotuloBotonMouse(PRbotonApuntar()),
     n = PRrotuloBotonMouse(PRbotonCancelar());
+  if (prComoTactil()) return ZD(e.titulo, `grupo-grande`, YD([KD($().tactil.manten)], $().tactil.apuntar), YD([KD($().tactil.toca)], $().tactil.tocar), YD([T($().tactil.cancelar, ``, null)], e.cancelar), XD(e.nota));
+  if (prComoMando()) return ZD(e.titulo, `grupo-grande`, YD([...prBotonesMando(Rn), e.o, KD(`${Un(`movAnterior`)} ${Un(`movSiguiente`)}`)], e.elegir), YD([KD(Un(`apuntar`)), ` / `, prBotonMando(`lanzar`)], e.apuntarMando), YD([prBotonMando(`cancelar`)], e.cancelar), XD(e.nota));
   return ZD(e.titulo, `grupo-grande`, YD([...JD(Fs()), e.o, KD(e.rueda)], e.elegir), YD([KD(t)], e.apuntar), YD([KD(n)], e.cancelar), XD(e.nota))
 }
 
 function eO() {
+  // Gamepad: no throw to a point while holding (that one is with the mouse)
+  if (prComoTactil()) return ZD($().cambiar.titulo, `grupo-grande`, YD([KD($().tactil.toca)], $().tactil.sacar), YD([KD($().tactil.arrastra)], $().tactil.soltar), XD($().cambiar.nota));
+  if (prComoMando()) return ZD($().cambiar.titulo, `grupo-grande`, YD(prBotonesMando([`bancoIzq`, `bancoDer`]), $().cambiar.elegir), YD([prBotonMando(`sacar`)], $().cambiar.alElegido), XD($().cambiar.nota));
   return ZD($().cambiar.titulo, `grupo-grande`, YD([qD(`bancoIzq`), ` / `, qD(`bancoDer`)], $().cambiar.elegir), YD([qD(`sacar`)], $().cambiar.alElegido), YD([qD(`sacar`), ` + `, ...JD(Is()), $().atacar.o, KD($().atacar.rueda)], $().cambiar.manteniendo(R(`sacar`))), XD($().cambiar.nota))
 }
 var tO = e => ({
@@ -18673,6 +18796,8 @@ var tO = e => ({
 })[R(e)] ?? R(e);
 
 function nO() {
+  // Touch: no gesture for the camera or to rest
+  if (prComoTactil()) return null;
   return ZD($().camara.titulo, ``, YD([qD(`acercar`, tO(`acercar`)), ` / `, qD(`alejar`, tO(`alejar`))], $().camara.zoom), Qt() ? YD([qD(`descansar`)], $().camara.descansar) : null)
 }
 
@@ -18689,17 +18814,35 @@ function rO() {
 }
 
 // Fixed sizes, the same in every language (the text never changes them): each column is 3 large cards + 2 gaps
-// (2 small + gap = 1 large), so a large one is (column - 2 gaps) / 3
+// (2 small + gap = 1 large), so a large one is (column - 2 gaps) / 3. The small ones of each column share what is
+// left (the same size when the column is full; taller in touch, which has no camera card)
 function prFijarAltoControlesComo(e) {
-  let t = [...e.querySelectorAll(`.grupo-grande`)],
-    n = [...e.querySelectorAll(`.grupo-teclas:not(.grupo-grande)`)],
-    r = e.querySelector(`.columna-como`);
+  let r = e.querySelector(`.columna-como`);
   if (!r || !r.clientHeight) return;
   let i = parseFloat(getComputedStyle(r).gap) || 12,
-    a = Math.floor((r.clientHeight - 2 * i) / 3),
-    o = `${Math.floor((a - i) / 2)}px`;
-  for (let e of t) e.style.minHeight = e.style.height = `${a}px`;
-  for (let e of n) e.style.minHeight = e.style.height = o
+    a = Math.floor((r.clientHeight - 2 * i) / 3);
+  for (let c of e.querySelectorAll(`.columna-como`)) {
+    let t = [...c.querySelectorAll(`.grupo-grande`)],
+      n = [...c.querySelectorAll(`.grupo-teclas:not(.grupo-grande)`)],
+      o = `${Math.floor((c.clientHeight - t.length * a - (t.length + n.length - 1) * i) / Math.max(1, n.length))}px`;
+    for (let e of t) e.style.minHeight = e.style.height = `${a}px`;
+    for (let e of n) e.style.minHeight = e.style.height = o
+  }
+}
+
+// Footer of the login and of how to play: what it is played with, by the last device used (keyboard and mouse,
+// gamepad, touch), like the shortcuts. A gamepad connected meanwhile counts as used. alCambiar: also repaints (how to
+// play's key chips)
+function prDispositivo(alCambiar) {
+  let el = k(`span`, {}),
+    conectar = () => Jo().poner(`mando`),
+    pintar = () => {
+      if (el.dataset.puesto && !el.isConnected) return Jo().oyentes.delete(pintar), void removeEventListener(`gamepadconnected`, conectar);
+      let m = Jo().modo;
+      el.textContent = m === `tactil` ? w().legal.tactil : m === `mando` ? w().legal.mando : w().legal.tecladoYMouse;
+      el.dataset.puesto && alCambiar?.(), el.dataset.puesto = `1`
+    };
+  return pintar(), Jo().alCambiar(pintar), addEventListener(`gamepadconnected`, conectar), el
 }
 
 function iO(e) {
@@ -18719,11 +18862,11 @@ function iO(e) {
     derecha: [Cc(e)]
   }), n, k(`div`, {
     class: `pie-como`
-  }, k(`span`, {}, $().tecladoYMouse), Je(`gratis`), D($().ajustes, () => cw(t, r), {
+  }, prDispositivo(r), D($().ajustes, () => cw(t, r), {
     rol: `fantasma`,
     clase: `abrir-ajustes`,
     tecla: `hub.configurar`
-  }))), requestAnimationFrame(() => {
+  }))), t.querySelectorAll(`.pie-como a, .pie-como button`).forEach((x, i) => x.dataset.foco = `pie-${i}`), requestAnimationFrame(() => {
     prFijarAltoControlesComo(n), E(n)
   }), t
 }
@@ -18816,6 +18959,30 @@ function prBuscaDe(pantalla) {
   return prBuscaDex[pantalla]
 }
 
+// Jump to the Pokédex or the Atlas with the search ready: its text, its filters and the entry to select (if it is in
+// the list; if not, the first one)
+function prSaltarA(ir, pantalla, texto, filtros, elegido) {
+  let b = prBuscaDe(pantalla);
+  b.texto = texto, b.filtros = filtros, b.elegido = elegido ?? null, ir(pantalla)
+}
+// The Pokémon number searched in the other screen, without the region thousands (#003)
+var prNroBusca = d => String(d % 1e3).padStart(3, `0`);
+
+// A text of the Pokédex or the Atlas that takes you somewhere: click, or the main key with the focus on it
+function prEnlace(el, fn, foco) {
+  if (!fn) return el;
+  el.classList.add(`enlace-dex`), el.tabIndex = 0, el.setAttribute(`role`, `button`), foco && (el.dataset.foco = foco), el.addEventListener(`click`, fn), el.addEventListener(`keydown`, ev => {
+    PRk().es(ev, `principal`) && (ev.preventDefault(), ev.stopPropagation(), fn())
+  });
+  return el
+}
+// The chosen entry in sight when the screen opens (it can be far down the list)
+function prVerElegido(lista) {
+  requestAnimationFrame(() => lista.querySelector(`.elegido`)?.scrollIntoView({
+    block: `center`
+  }))
+}
+
 // MissingNo. (#1000, shown as #000) always goes last, whatever gets added before it
 function prOrdenDex(d) {
   return d === 1e3 ? 1e9 : d % 1e3
@@ -18845,7 +19012,13 @@ function cO(e) {
       class: `detalle-dex`,
       "data-forma": `/24 /24`
     }),
-    c = t[0]?.key ?? null,
+    c = null,
+    // What the search and the filters leave in the grid. The number goes without the region thousands, as the grid
+    // shows it: 103 finds Exeggutor and its Alola form, 6 Charizard and its Megas
+    ve = ({
+      key: kk,
+      p: pp
+    }) => [...r].every(f => f === `especiales` ? Fe(pp.dex) !== void 0 || pp.dex >= 7e3 || pp.dex === 1e3 || /^(?:articuno|zapdos|moltres)-/.test(kk) && !!prReg(kk) : f === `regionales` ? !!prReg(kk) : pp.tipos.includes(f)) && Zp(i, e.nombre(kk), kk, pp.dex % 1e3),
     l = t => {
       if (t !== c) {
         c = t;
@@ -18858,10 +19031,7 @@ function cO(e) {
       s.replaceChildren(...n ? fO(e, n.key, n.p) : []), n?.p.tipos[0] && (s.dataset.tipo = n.p.tipos[0]), E(s)
     },
     d = () => {
-      let n = t.filter(({
-        key: t,
-        p: n
-      }) => [...r].every(r => r === `especiales` ? Fe(n.dex) !== void 0 || n.dex >= 7e3 || n.dex === 1e3 || /^(?:articuno|zapdos|moltres)-/.test(t) && !!prReg(t) : r === `regionales` ? !!prReg(t) : n.tipos.includes(r)) && Zp(i, e.nombre(t), t, n.dex));
+      let n = t.filter(ve);
       o.textContent = e.cuenta ? K().pokedex.tenidas(t.filter(t => t.p.dex !== 1e3 && e.cuenta.tenidas.has(t.p.dex)).length, t.filter(t => t.p.dex !== 1e3).length) : K().pokedex.deTotal(n.length, t.length), a.replaceChildren(...n.map(({
         key: t,
         p: n
@@ -18895,6 +19065,9 @@ function cO(e) {
       }, K().pokedex.ninguno))
     };
   uO(a, s);
+  // Opens on the one asked by a jump from the Atlas, or on the first one the search leaves
+  let vis = t.filter(ve);
+  c = (busca.elegido && vis.some(x => x.key === busca.elegido) ? busca.elegido : vis[0]?.key) ?? t[0]?.key ?? null, busca.elegido = null;
   let f = k(`div`, {
       class: `chips-dex`
     }),
@@ -18942,7 +19115,7 @@ function cO(e) {
   e.cuenta && (e.cuenta.repintar = () => {
     u(), d()
   });
-  return p(), d(), u(), k(`div`, {
+  return p(), d(), u(), prVerElegido(a), k(`div`, {
     class: `escenario pokedex`
   }, k(`div`, {
     class: `fondo-hub`
@@ -19007,7 +19180,15 @@ function fO(e, t, n) {
     class: `seccion-dex`
   }, k(`span`, {
     class: `etiqueta`
-  }, K().pokedex.movimientosDelSet), zS(i, e.manifest)) : null, r ? null : window.__PR_PASIVAS_UI?.dex(n.dex) ?? null], r, t)].filter(e => e !== null)
+  }, K().pokedex.movimientosDelSet), zS(i, e.manifest, e.ir ? id => prSaltarA(e.ir, `atlas`, prNroBusca(n.dex), [], `mov:${id}`) : null)) : null, r ? null : prHabDex(e, n)], r, t)].filter(e => e !== null)
+}
+
+// The ability under the move set; clicking it opens it in the Atlas (that Pokémon's abilities)
+function prHabDex(e, n) {
+  let el = window.__PR_PASIVAS_UI?.dex(n.dex) ?? null,
+    li = el?.querySelector(`[data-pasiva]`);
+  li && e.ir && prEnlace(li, () => prSaltarA(e.ir, `atlas`, prNroBusca(n.dex), [`habilidad`], `hab:${li.dataset.pasiva}`), `dex-hab`);
+  return el
 }
 
 // MORE INFO: hides the data (stats, moves, ability) and shows the description box in their place. It stays as it
@@ -19052,6 +19233,9 @@ function prGrupoDex(e, clave, n) {
   if (M.paradoja?.includes(d)) return `paradoja`;
   if (L.some(x => !x.paradoja && x.dex === especie)) return `legendario`;
   if (M.convergentes?.includes(d)) return `convergente`;
+  // One of several evolutions of the same Pokémon (Eevee, Tyrogue, Gloom...): before regional and final
+  let padre = Object.values(e.manifest.pokemon).find(p => qt(p.dex).some(x => x.a === d));
+  if (padre && new Set(qt(padre.dex).map(x => x.a)).size > 1) return `ramificacion`;
   // Regional by its name, like the Pokédex filter (names.js regionDe): Mr. Rime too
   if (prReg(clave)) return `regional`;
   if (M.bebes?.includes(d)) return `bebe`;
@@ -19060,13 +19244,21 @@ function prGrupoDex(e, clave, n) {
   return viene ? va ? `intermedia` : `final` : va ? `base` : `unica`
 }
 
+// Languages that show weight and height in pounds and feet (the official Pokédex of that language does)
+var UNIDADES_IMPERIALES = new Set([`en`]);
+
 // OTHER DATA: what no other screen shows (official weight, height and sex from the manifest, and its group), in two
 // columns: weight and height, then sex and group
 function prOtrosDatos(e, clave, n) {
   let P = K().pokedex,
-    num = v => new Intl.NumberFormat(document.documentElement.lang || `es`, {
+    lang = document.documentElement.lang || `es`,
+    num = v => new Intl.NumberFormat(lang, {
       maximumFractionDigits: 1
     }).format(v),
+    imperial = UNIDADES_IMPERIALES.has(lang.slice(0, 2)),
+    pulgadas = Math.round(n.alturaM / .0254),
+    peso = imperial ? `${num(n.pesoKg / .45359237)} lbs.` : `${num(n.pesoKg)} kg`,
+    altura = imperial ? `${Math.floor(pulgadas / 12)}′${String(pulgadas % 12).padStart(2, `0`)}″` : `${num(n.alturaM)} m`,
     fila = (t, v) => [k(`span`, {
       class: `lbl`
     }, t), k(`span`, {
@@ -19074,7 +19266,7 @@ function prOtrosDatos(e, clave, n) {
     }, v)];
   return k(`div`, {
     class: `otros-datos-dex`
-  }, ...fila(P.peso, `${num(n.pesoKg)} kg`), ...fila(P.sexo, P.sexos[n.gender] ?? P.sexos.none), ...fila(P.altura, `${num(n.alturaM)} m`), ...fila(P.grupo, P.grupos[prGrupoDex(e, clave, n)]))
+  }, ...fila(P.peso, peso), ...fila(P.sexo, P.sexos[n.gender] ?? P.sexos.none), ...fila(P.altura, altura), ...fila(P.grupo, P.grupos[prGrupoDex(e, clave, n)]))
 }
 
 // Forms of one species, counting itself, from which it can take many shapes (the manifest numbers the forms of a
@@ -19231,7 +19423,7 @@ function prDetallesDex(e, clave, n) {
   marca(`resiste`) && l.push(D.resiste);
   marca(`aclimata`) && l.push(D.aclimata);
   marca(`fantasmas`) && l.push(D.fantasmas);
-  for (let c of [`enojo`, `agallas`, `piel`, `sinEstados`, `punteria`]) marca(c) && l.push(D[c]);
+  for (let c of [`enojo`, `agallas`, `piel`, `sinEstados`, `punteria`, `atrapa`]) marca(c) && l.push(D[c]);
   // By importance: what only one has, the only one with its types, family and region, the special rules of the fight,
   // the shop, its stats (weight, HP, Speed, height, sex) and last its passives
   let orden = [`muchosColores`, `unico`,
@@ -19239,7 +19431,7 @@ function prDetallesDex(e, clave, n) {
     `gigante`, `noSalta`, `pisa`, `noPisa`, `flotaQuieto`, `atraviesa`, `cruzaCavando`, `cruzaTeletransporte`, `noEsquiva`, `sinViento`, `noCabe`,
     `comerciantes`, `objetos`,
     `saltaPoco`, `saltaMucho`, `cansaSalto`, `noSeCansa`, `esquivaRapida`, `esquivaLenta`, `vuelveRapido`, `vuelveLento`, `nuncaSeEnamora`, `seEnamora`, `climaRegion`,
-    `bayas`, `roba`, `apuros`, `refleja`, `entorno`, `arrepentir`, `absorbe`, `vista`, `intimida`, `cara`, `insomnio`, `encanto`, `suerte`, `alejado`, `golpes`, `ineludible`, `resiste`, `aclimata`, `fantasmas`, `enojo`, `agallas`, `piel`, `sinEstados`, `punteria`].map(c => D[c]);
+    `bayas`, `roba`, `apuros`, `refleja`, `entorno`, `arrepentir`, `absorbe`, `vista`, `intimida`, `cara`, `insomnio`, `encanto`, `suerte`, `alejado`, `golpes`, `ineludible`, `resiste`, `aclimata`, `fantasmas`, `enojo`, `agallas`, `piel`, `sinEstados`, `punteria`, `atrapa`].map(c => D[c]);
   l.sort((a, b) => orden.indexOf(a) - orden.indexOf(b)), l.splice(DETALLES_MAX);
   // A species that is only female says «ella» ({0#él|f:ella}: the word «Hembra» is feminine in the section genders)
   let I = window.PR_IDIOMA,
@@ -19343,6 +19535,51 @@ function prHombroKbd(chip) {
   }));
   return chip
 }
+
+// The game's tab bar (the SHOP's is the model): buttons, the chosen one lit; the previous / next tab key (gamepad
+// L / R) on the first tab, to the left of its text, and on the last one, to the right; at the right end the "?" of
+// the chosen tab (its ayuda; none, no "?"). Also for the screens in server/ (window.__PR_PESTANAS). lista:
+// [{ id, texto, ayuda }]; elegir(id) on clicking; o.caja: an existing box to fill. Q / E stay with each screen:
+// vecina(id, step) gives the tab beside it, going round. marcar(id) lights another one without repainting
+function PRpestanas(lista, actual, elegir, o = {}) {
+  let n = lista.length,
+    caja = o.caja ?? k(`div`, {}),
+    ayuda = null,
+    botones = lista.map((p, i) => {
+      let tecla = n > 1 && i === 0 ? `pestanaAnterior` : n > 1 && i === n - 1 ? `pestanaSiguiente` : void 0,
+        b = D(p.texto, () => elegir(p.id), {
+          chico: !0,
+          clase: `pest-juego${tecla === `pestanaAnterior` ? ` tecla-izq` : ``}`,
+          ...tecla ? {
+            tecla: tecla
+          } : {}
+        });
+      b.setAttribute(`role`, `tab`), b.dataset.foco = `pest:${p.id}`, prHombroKbd(b);
+      let kb = tecla === `pestanaAnterior` && b.querySelector(`.kbd`);
+      return kb && b.prepend(kb), b
+    }),
+    marcar = id => {
+      botones.forEach((b, i) => {
+        let s = lista[i].id === id;
+        b.classList.toggle(`activa`, s), b.setAttribute(`aria-selected`, String(s))
+      }), ayuda?.remove(), ayuda = null;
+      let t = lista.find(p => p.id === id)?.ayuda;
+      t && (ayuda = tv(t, {
+        lado: `abajo`,
+        alinear: `der`
+      }), ayuda.querySelector(`.signo-ayuda`)?.setAttribute(`data-foco`, `ayuda-seccion`), caja.append(ayuda))
+    };
+  return caja.classList.add(`pestanas-juego`), o.clase && caja.classList.add(...o.clase.split(` `)), caja.setAttribute(`role`, `tablist`), caja.dataset.hombros = `1`, o.nombre && caja.setAttribute(`aria-label`, o.nombre), caja.replaceChildren(...botones), marcar(actual), {
+    el: caja,
+    botones: botones,
+    marcar: marcar,
+    vecina: (id, d) => {
+      let i = lista.findIndex(p => p.id === id);
+      return lista[(((i < 0 ? 0 : i) + d) % n + n) % n].id
+    }
+  }
+}
+window.__PR_PESTANAS = PRpestanas;
 
 function prChipDexAtlas(modo, ir) {
   let t = K(),
@@ -19683,19 +19920,19 @@ function prAtlasDetalle(e, t) {
       class: `etiqueta`
     }, n.estadoZ), k(`div`, {
       class: `aprenden-atlas`
-    }, ...e.estado.map(fila => k(`div`, {
+    }, ...e.estado.map(fila => prEnlace(k(`div`, {
       class: `aprende-fila`
     }, k(`span`, {
       class: `nom`
     }, fila.ataque), k(`span`, {
       class: `ef`
-    }, fila.efecto))))) : null, sinAprenden ? null : k(`div`, {
+    }, fila.efecto)), fila.id && t.irAMov ? () => t.irAMov(t.manifest.movimientos[fila.id]?.tipo ?? e.tipo, fila.id) : null)))) : null, sinAprenden ? null : k(`div`, {
       class: `seccion-dex seccion-aprenden`
     }, k(`span`, {
       class: `etiqueta`
     }, n.aprenden), k(`div`, {
       class: `aprenden-atlas`
-    }, ...prAtlasAprenden(e.aprenden, t.tenidas).map(r => k(`div`, {
+    }, ...prAtlasAprenden(e.aprenden, t.tenidas).map(r => prEnlace(k(`div`, {
       class: `aprende-fila`
     }, k(`span`, {
       class: `nro`
@@ -19703,7 +19940,7 @@ function prAtlasDetalle(e, t) {
       class: `nom`
     }, r.oculto ? `?????` : prAtlasNombre(t.nombre(r.key), r.key)), k(`span`, {
       class: `nv`
-    }, i ? n.sinNivel : r.nivel != null && r.nivel >= 1 ? n.nivel(String(r.nivel).padStart(2, `0`)) : n.sinNivel)))))];
+    }, i ? n.sinNivel : r.nivel != null && r.nivel >= 1 ? n.nivel(String(r.nivel).padStart(2, `0`)) : n.sinNivel)), !r.oculto && t.ir ? () => prSaltarA(t.ir, `pokemon`, prNroBusca(r.dex), [], null) : null))))];
   return s.filter(Boolean)
 }
 
@@ -19724,7 +19961,7 @@ function prAtlasPantalla(e) {
     busca = prBuscaDe(`atlas`),
     i = new Set(busca.filtros),
     a = busca.texto,
-    o = r[0] ? `${r[0].kind}:${r[0].id}` : null,
+    o = busca.elegido ?? (r[0] ? `${r[0].kind}:${r[0].id}` : null),
     s = k(`div`, {
       class: `lista-atlas`
     }),
@@ -19797,9 +20034,13 @@ function prAtlasPantalla(e) {
   }), h.addEventListener(`keydown`, e => {
     PRk().es(e, `volver`) && h.value ? (e.stopPropagation(), h.value = ``, h.dispatchEvent(new Event(`input`))) : PRk().es(e, `abajo`) && (e.preventDefault(), s.querySelector(`[data-foco]`)?.focus())
   });
+  // Z crystals: a move of the status table opens here, filtered by its type
+  e.irAMov = (tipo, id) => {
+    i.clear(), i.add(tipo), busca.filtros = [...i], a = busca.texto = h.value = ``, o = `mov:${id}`, m(), f(), prVerElegido(s)
+  };
   let g = Cc(e.volver),
     _ = prChipDexAtlas(`atlas`, e.ir);
-  return m(), f(), k(`div`, {
+  return m(), f(), busca.elegido = null, prVerElegido(s), k(`div`, {
     class: `escenario pokedex atlas`
   }, k(`div`, {
     class: `fondo-hub`
@@ -19864,8 +20105,9 @@ function gO(e) {
   let t = () => {
     e.marcas.marcar(`comoSeJuega`), e.ir(`hub`)
   };
-  e.montar(iO(t)), e.teclado = n => {
-    e.app.querySelector(`.velo-cuadro`) || (PRk().es(n, `volver`) ? t() : PRk().es(n, `hub.configurar`) && (n.preventDefault(), e.app.querySelector(`.abrir-ajustes`)?.click()))
+  let el = iO(t);
+  e.montar(el), e.teclado = n => {
+    e.app.querySelector(`.velo-cuadro`) || (PRk().es(n, `volver`) ? t() : PRk().es(n, `hub.configurar`) ? (n.preventDefault(), e.app.querySelector(`.abrir-ajustes`)?.click()) : go(el, n, n.target instanceof Element ? n.target : null) && n.preventDefault())
   }
 }
 

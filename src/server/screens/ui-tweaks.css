@@ -2,15 +2,15 @@
    new screen). */
 
 /* ---- Hub: the two trainers standing at the same height and the same distance from the VS
-   (VS from 441 to 505 px: each figure sticks to its side with 6 px of air, whether narrow or wide) ---- */
+   (VS from 441 to 505 px: each figure centered in its box, 14 px from the VS) ---- */
 .hub .vs-propio {
   top: 206px;
-  left: 325px;
-  justify-content: flex-end;
+  left: 317px;
+  justify-content: center;
 }
 .hub .vs-jefe {
-  left: 511px;
-  justify-content: flex-start;
+  left: 519px;
+  justify-content: center;
 }
 .hub .vs-heroe {
   left: 441px;
@@ -520,17 +520,14 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
   color: var(--cian);
 }
 
-/* Between battles: TO THE GYM the same size as FIGHT (same height and same width).
+/* Between battles: FIGHT and TO THE GYM share the width of the send-out order (half each), the "?" after them.
    The clock that used to start the battle by itself is no longer in the footer. */
 .encuentro-transicion .pie-transicion {
-  left: auto;
+  left: 300px;
   right: 24px;
-  width: max-content;
-  max-width: calc(100% - 48px);
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
 }
 .encuentro-transicion .pie-transicion > .btn,
 .encuentro-transicion .pie-transicion > .btn-principal {
@@ -539,17 +536,12 @@ html.modo-mando .acciones-gimnasio .salir-desafio:focus {
   justify-content: center;
   box-sizing: border-box;
 }
+
 .encuentro-transicion .pie-transicion > .btn {
   padding: 0 20px 0 24px;
   font-size: var(--dato-10);
   line-height: var(--dato-10);
   letter-spacing: .4px;
-}
-.modo-tactil .encuentro-transicion .pie-transicion > .btn {
-  height: var(--toque-tactil);
-  padding: 0 24px 0 30px;
-  font-size: 18px;
-  line-height: 18px;
 }
 
 .detalle-dex .acciones-dex {

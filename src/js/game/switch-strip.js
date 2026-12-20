@@ -6,15 +6,12 @@ import { t as It } from "/js/engine/text.js";
 import { vt as S } from "/js/game/hud-stages.js";
 import { ja as _, _o as g } from "/js/rules/regions.js";
 import { w as o } from "/js/engine/canvas-pool.js";
-import { S as rn } from "/js/game/layers.js";
 import { x as tn } from "/js/game/shape-anchor.js";
 import { t as un } from "/js/game/battle-events.js";
 
 var D = 40;
 
 var Un = 4;
-
-var Wn = 96;
 
 var Gn = 16765503;
 
@@ -51,25 +48,23 @@ var Yn = class {
       this.tira.addChild(this.fondo, this.cartel), this.tira.zIndex = 1e5, this.piso.addChild(this.zona, this.marca), this.hide()
     }
     hide() {
-      this.tira.visible = !1, this.piso.visible = !1
+      // Measured again when it opens: a height kept from before (another fight, 2 bars) put it lower for a moment
+      this.yCache = null, this.tira.visible = !1, this.piso.visible = !1
     }
     draw(e, t) {
-      this.t += t, this.espejo = e.espejo === !0 || e.jugador?.ladoId === 1, this.tira.visible = !this.tactil, this.piso.visible = !0, this.tactil || this.dibujarTira(e), this.dibujarPiso(e)
+      this.t += t, this.espejo = e.espejo === !0 || e.espejo !== !1 && e.jugador?.ladoId === 1, this.tira.visible = !this.tactil, this.piso.visible = !0, this.tactil || this.dibujarTira(e), this.dibujarPiso(e)
     }
     dibujarTira(e) {
       let t = e.jugador.equipo.length;
       for (; this.retratos.length < t;) this.retratos.push(this.nuevoRetrato());
+      // Always the same place, single or multiplayer: right below the HP bars, flush with its side's edge
       let n = t * D + (t - 1) * Un,
-        r = _(e.entrenador.x, e.entrenador.z, e.camX),
-        ancla = e.ancla || e.entrenador,
-        ry = _(ancla.x, ancla.z, e.camX),
         margen = 6,
         pad = 4,
         anchoMin = 223,
         anchoFondo = Math.max(n + pad * 2, anchoMin),
-        i = e.ladoDerecho || this.espejo ? Math.round(g.width - margen - anchoFondo + pad) : e.fijo ? margen + pad : Math.round(Math.min(g.width - anchoFondo + pad, Math.max(margen + pad, r.sx - n / 2))),
-        a0 = Math.round(ry.sy - rn.alto * ry.scale - Wn - D),
-        fondoTop = e.fijo ? this.yBarras() : Math.max(a0 - 22, margen),
+        i = e.ladoDerecho || this.espejo ? Math.round(g.width - margen - anchoFondo + pad) : margen + pad,
+        fondoTop = this.yBarras(),
         a = fondoTop + 22;
       this.fondo.clear(), this.fondo.rect(i - pad, fondoTop, anchoFondo, 72).fill({
         color: 723732,
@@ -110,7 +105,7 @@ var Yn = class {
       this.cartel.text = c.toUpperCase(), this.cartel.position.set(i, a - 21), this.cartel.style.fill = e.espera > 0 && e.eligeEn === null ? 16747136 : 15263984
     }
     yBarras() {
-      if (this.yCache && this.t - this.ultY < 1) return this.yCache;
+      if (this.yCache && this.t - this.ultY < .25) return this.yCache;
       this.ultY = this.t;
       let y = 170;
       try {
@@ -129,7 +124,7 @@ var Yn = class {
     dibujarPiso(e) {
       let t = tn(e.jugador.ladoId),
         n = `${e.jugador.ladoId}|${Math.round(e.camX)}`;
-      n !== this.ultimaZona && (this.ultimaZona = n, Xn(this.zona, t, e.camX)), this.marca.visible = !this.tactil;
+      n !== this.ultimaZona && (this.ultimaZona = n, Xn(this.zona, t, e.camX)), this.marca.visible = !this.tactil || e.arrastre === !0;
       let r = {
           x: Math.min(t.xMax, Math.max(t.xMin, e.caida.x)),
           z: Math.min(t.zMax, Math.max(t.zMin, e.caida.z))

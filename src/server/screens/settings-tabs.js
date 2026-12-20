@@ -89,27 +89,23 @@
   // A row with several options and only one chosen (like SETUP in Training)
   function filaOpciones(ui, titulo, que, ids, nombres, elegida, elegir, opts) {
     opts = opts || {};
-    var opciones = el("div", "opciones-reglas", { role: "group" });
+    var opciones = el("div", "opciones-reglas");
     var fila = el("div", "fila-ajuste" + (opts.claseFila ? " " + opts.claseFila : ""));
+    // The game's option switch (index.js, __PR_OPCIONES). Repainted from outside (_prRepintar) when it turns on/off
     var pintar = function () {
       var off = typeof opts.apagado === "function" ? !!opts.apagado() : !!opts.apagado;
       fila.classList.toggle("multi-apagado", off);
       // Repainting takes away the focus: it goes back to the same place (gamepad)
-      var antes = opciones.contains(document.activeElement) ? Array.prototype.indexOf.call(opciones.children, document.activeElement) : -1;
-      opciones.replaceChildren.apply(opciones, ids.map(function (id) {
-        var esta = elegida() === id;
-        var b = ui.boton(nombres[id], function () {
-          if (typeof opts.apagado === "function" ? opts.apagado() : opts.apagado) return;
-          elegir(id);
-          pintar();
-          if (typeof opts.alCambiar === "function") opts.alCambiar();
-        }, { chico: true, clase: "interruptor" + (esta ? " prendido" : "") });
-        b.setAttribute("aria-pressed", String(esta));
-        b.disabled = off;
-        return b;
-      }));
+      var viejo = opciones.firstElementChild;
+      var antes = viejo && viejo.contains(document.activeElement) ? Array.prototype.indexOf.call(viejo.children, document.activeElement) : -1;
+      var control = window.__PR_OPCIONES(ids.map(function (id) { return { valor: id, texto: nombres[id] }; }), elegida(), function (id) {
+        if (typeof opts.apagado === "function" ? opts.apagado() : opts.apagado) return;
+        elegir(id);
+        if (typeof opts.alCambiar === "function") opts.alCambiar();
+      }, { nombre: titulo, bloqueado: off });
+      opciones.replaceChildren(control);
       if (opciones.isConnected) ui.formar(opciones);
-      if (antes >= 0 && opciones.children[antes]) opciones.children[antes].focus({ preventScroll: true });
+      if (antes >= 0 && control.children[antes]) control.children[antes].focus({ preventScroll: true });
     };
     pintar();
     var texto = el("div", "texto-ajuste");
@@ -224,34 +220,26 @@
   // Splits a modal's body into tabs: nombres (one per group), grupos (the rows of each). Q / E (gamepad L / R) and the
   // arrows on the bar change tab. memoria.i: the tab to open with, updated on choosing
   function ponerPestanas(ui, velo, cuerpo, nombres, grupos, memoria) {
-    var barra = el("div", "pestanas pestanas-ajustes", { role: "tablist", "data-hombros": "1" });
     var paneles = grupos.map(function (g) {
       var d = el("div", "panel-ajustes", { role: "tabpanel" });
       g.forEach(function (f) { d.appendChild(f); });
       return d;
     });
-    var botones = nombres.map(function (nombre, i) {
-      var b = el("button", "pest", { type: "button", role: "tab", "data-forma": "/ /" });
-      b.textContent = nombre;
-      // Previous / next tab key (gamepad L / R) hint on the first and last tab
-      var tecla = i === 0 ? "pestanaAnterior" : i === nombres.length - 1 ? "pestanaSiguiente" : null;
-      if (tecla) {
-        var kb = el("span", "kbd", { "data-forma": "/8 /8", "data-accion-mando": "hombro", "data-tecla": tecla });
-        var tx = el("span", "rotulo-tecla"); tx.textContent = window.__PR_KEYS.rotulo(tecla);
-        kb.append(tx, el("span", "rotulo-mando", { "aria-hidden": "true", "data-mando": tecla === "pestanaAnterior" ? "L" : "R" }));
-        b.appendChild(kb);
-      }
-      b.addEventListener("click", function () { elegir(i); });
+    // The game's tab bar (index.js, __PR_PESTANAS)
+    var tabs = window.__PR_PESTANAS(nombres.map(function (nombre, i) { return { id: i, texto: nombre }; }),
+      Math.min(memoria.i, paneles.length - 1), function (i) { elegir(i); }, { clase: "pestanas-ajustes" });
+    var barra = tabs.el;
+    var botones = tabs.botones;
+    // Arrows on the bar: the tab beside it, chosen at once
+    botones.forEach(function (b, i) {
       b.addEventListener("keydown", function (e) {
         var flecha = window.__PR_KEYS.flecha(e);
         var paso = flecha === "derecha" ? 1 : flecha === "izquierda" ? -1 : 0;
         if (!paso) return;
         e.preventDefault();
-        elegir((i + paso + botones.length) % botones.length);
+        elegir(tabs.vecina(i, paso));
         botones[memoria.i].focus({ preventScroll: true });
       });
-      barra.appendChild(b);
-      return b;
     });
     // Previous / next tab keys (gamepad L / R). Not with another box on top (keys being changed)
     velo.addEventListener("keydown", function (e) {
@@ -259,7 +247,7 @@
       var d = K.es(e, "pestanaAnterior") ? -1 : K.es(e, "pestanaSiguiente") ? 1 : 0;
       if (!d || K.escribiendo(e)) return;
       if (document.querySelectorAll(".velo-cuadro").length > 1) return;
-      var j = Math.max(0, Math.min(botones.length - 1, memoria.i + d));
+      var j = tabs.vecina(memoria.i, d);
       e.preventDefault();
       if (j === memoria.i) return;
       var a = document.activeElement;
@@ -286,10 +274,7 @@
     function elegir(i) {
       memoria.i = i;
       paneles.forEach(function (d, k) { d.hidden = k !== i; });
-      botones.forEach(function (b, k) {
-        b.classList.toggle("activa", k === i);
-        b.setAttribute("aria-selected", String(k === i));
-      });
+      tabs.marcar(i);
       ui.formar(velo);
     }
     elegir(Math.min(memoria.i, paneles.length - 1));

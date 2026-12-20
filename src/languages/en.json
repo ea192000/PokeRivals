@@ -3519,14 +3519,14 @@
       "movimientosDelSet": "{@names.movimiento|mayus} SET",
       "enviarAlEquipo": "SEND TO TEAM",
       "masInfo": "MORE INFO",
-      "descripcion": "DESCRIPTION",
+      "descripcion": "OFFICIAL DESCRIPTION",
       "otrosDatos": "OTHER DATA",
       "detallesAdicionales": "ADDITIONAL DETAILS",
       "peso": "WEIGHT",
       "altura": "HEIGHT",
       "sexo": "SEX",
       "sexos": {
-        "any": "Male / Female",
+        "any": "Varies",
         "male": "Male",
         "female": "Female",
         "none": "None"
@@ -3544,7 +3544,8 @@
         "unica": "Single",
         "base": "Basic",
         "intermedia": "Middle",
-        "final": "Final"
+        "final": "Final",
+        "ramificacion": "Branch"
       },
       "detalles": {
         "gigante": "It is so huge it can barely move.",
@@ -3607,7 +3608,8 @@
         "seEnamora": "Love sometimes knocks at its door.",
         "climaRegion": "It has adapted to the weather of its region.",
         "nada": "There is nothing unusual about it.",
-        "punteria": "It locates the target's weak spots."
+        "punteria": "It locates the target's weak spots.",
+        "atrapa": "It rarely lets its foes get away."
       },
       "habilitarShiny": "ENABLE SHINY",
       "deshabilitarShiny": "DISABLE SHINY",
@@ -4087,8 +4089,8 @@
     "titulo": "{@hub.comoSeJuega}",
     "moverse": {
       "titulo": "{@trainingScreen.ias.moverse}",
-      "mover": "Move around",
-      "moverCon": "Move around ({0} work too)",
+      "mover": "Move your {@names.pokemon}",
+      "flechas": "ARROWS",
       "esquivar": "Dodge: one every few seconds; save it for when you need it most",
       "saltar": "Jump: clear what travels along the ground (uses energy)"
     },
@@ -4098,9 +4100,10 @@
       "rueda": "{@guide.ftue.ruedaTecla}",
       "elegir": "Choose the {@names.movimiento}",
       "botonDerecho": "{@guide.ftue.botonDerecho}",
-      "apuntar": "Hold to aim; release to fire",
+      "apuntar": "Hold to aim; release to fire the chosen {@names.movimiento}",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
-      "cancelar": "While aiming, cancel",
+      "apuntarMando": "Aim and fire the chosen {@names.movimiento}",
+      "cancelar": "While aiming, cancel the {@names.movimiento}",
       "nota": "Some {@names.movimiento|plural} can be launched again to end them early."
     },
     "cambiar": {
@@ -4110,6 +4113,19 @@
       "manteniendo": "Holding {0}: throw them to the mouse point",
       "nota": "You can switch at any time, except mid-{@names.movimiento} or while trapped. While it returns to its Poké Ball it can still take hits. A fainted {@names.pokemon} can't come back."
     },
+    "tactil": {
+      "arrastra": "DRAG",
+      "manten": "HOLD",
+      "toca": "TAP",
+      "salto": "{@match.tactil.salto}",
+      "esquiva": "{@match.esquiva.nombre}",
+      "cancelar": "{@match.tactil.cancelar}",
+      "mover": "Move your {@names.pokemon} with your left thumb",
+      "apuntar": "Hold a {@names.movimiento}, drag to aim and release to fire it",
+      "tocar": "Tap a {@names.movimiento} to fire it where you face",
+      "sacar": "Tap a portrait at the top right to send it out",
+      "soltar": "Drag a portrait onto the arena to choose where it lands"
+    },
     "camara": {
       "titulo": "CAMERA",
       "punto": "PERIOD",
@@ -4118,7 +4134,6 @@
       "descansar": "Rest: recover PP, but you stay exposed"
     },
     "rango": "{@guide.ftue.atacar.rango}",
-    "tecladoYMouse": "Played with keyboard and mouse.",
     "ajustes": "{@names.ajustes}",
     "mecanicas": [
       {
@@ -5063,6 +5078,8 @@
       "proyecto": "Non-profit fan project · Sprites: SpriteCollab (CC BY-NC 4.0) · {@names.pokemon} © Nintendo / Creatures / GAME FREAK · ",
       "aviso": "Legal notice",
       "tecladoYMouse": "{@settingsTabs.multiControlesOps.teclado}",
+      "mando": "{@gamepad.fila}",
+      "tactil": "TOUCH SCREEN",
       "paginaAviso": "static/legal-notice-en.html",
       "paginaPrivacidad": "static/privacy-en.html"
     },
@@ -6369,7 +6386,7 @@
       "cuando": "{@moveInfo.leaf-blade.cuando}"
     },
     "facade": {
-      "que": "You make a short jump with a reach of 80 and land on the rival with your body. It deals double damage if you're {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} or {@statuses.paralisis.afectado}, and the {@statuses.quemadura.nombre} doesn't reduce its damage.",
+      "que": "You make a short jump with a reach of 85 and land on the rival with your body. It deals double damage if you're {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} or {@statuses.paralisis.afectado}, and the {@statuses.quemadura.nombre} doesn't reduce its damage.",
       "cuando": "Use it when you have a status: with {@statuses.veneno.nombre} or a {@statuses.quemadura.nombre} it's one of your strongest hits."
     },
     "magical-leaf": {
@@ -7899,6 +7916,7 @@
       },
       "hub": {
         "gimnasio": "{@hub.sigue.verGimnasio|minus|inicial}",
+        "orden": "{@matchFlow.transicion.ordenDeSalida|minus|inicial}",
         "ruta": "{@names.combateRuta.one}",
         "desafios": "{@names.desafioCampeon|plural}",
         "comoSeJuega": "{@hub.comoSeJuega|minus|inicial}",

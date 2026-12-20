@@ -6138,7 +6138,7 @@ familia: `zumbido`,
   },
   prFacade = {
     id: `facade`,
-    rules: {familia:`golpe-cuerpo`,aviso:`instantaneo`,familiaCd:`carga`,cooldown:3,ppArena:10,alcance:80,radio:39},
+    rules: {familia:`golpe-cuerpo`,aviso:`instantaneo`,familiaCd:`carga`,cooldown:3,ppArena:10,alcance:85,radio:40},
     roles: [`contacto`, `carga`]
   },
   prFlameBurst = {
@@ -6660,7 +6660,7 @@ familia: `zumbido`,
   // Sky Drop: small circle; the user rises over one of them and takes everyone inside up (attacks/sky-drop.js)
   prSkyDrop = {
     id: `sky-drop`,
-    rules: {familia:`caida-libre`,aviso:`corto`,cooldown:5,ppArena:6,alcance:150,radio:30},
+    rules: {familia:`caida-libre`,aviso:`corto`,cooldown:10,ppArena:6,alcance:75,radio:30,penalizacion:.6},
     roles: [`contacto`, `control`]
   },
   // Minimize: the user shrinks to half for 8 s (curves.js prEncoger)

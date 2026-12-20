@@ -623,14 +623,12 @@ var Ye = class {
 };
 
 // Switch strip of a human player: their gesture (TAB, the wheel, the touch strip) and the picker that shows the team.
-// P2 has their own gesture and picker, always on the right and mirrored. fijo (network and local multiplayer): the strip
-// always sits flush with its side's edge, right below the HP bars (the strip itself measures the height of 1 or 2 bars),
-// the same for everyone.
+// P2 has their own gesture and picker, on the right and mirrored. The strip always sits flush with its side's edge, right
+// below the HP bars (switch-strip.js measures the height of 1 or 2 bars), single or multiplayer.
 function tiraDeCambio(e, t, n, r, i, {
   jugId = L,
   gesto = null,
-  p2 = !1,
-  fijo = !1
+  p2 = !1
 } = {}) {
   let {
     hud: s
@@ -656,9 +654,11 @@ function tiraDeCambio(e, t, n, r, i, {
       })
     };
   d.tipo === `lanzar` && pedir(d.slot, c), d.tipo === `rapido` && pedir(d.slot, null), r.cambio && pedir(r.cambio.slot, r.cambio.caida ?? null);
-  let m = t.entrenadorDe(jugId);
+  let m = t.entrenadorDe(jugId),
+    // Touch: dragging a bench portrait shows the zone and the mark where it would come out, like holding TAB
+    enVuelo = p2 ? null : r.caidaRetrato ?? null;
   if (o)
-    if (u && m) {
+    if ((u || enVuelo) && m) {
       let datos = {
         jugador: n,
         actores: t.actoresDe(jugId),
@@ -666,14 +666,12 @@ function tiraDeCambio(e, t, n, r, i, {
         marcado: p2 ? g.marcado ?? g.elegido(n) : g.marcado,
         espera: t.esperaDeCambio(jugId),
         eligeEn: l.tiraForzada ? t.esperaTrasKo(jugId) : null,
-        caida: p2 ? c || m.pos : c,
-        camX: e.camX(),
-        fijo: fijo === !0
+        caida: p2 ? c || m.pos : enVuelo || c,
+        arrastre: !!enVuelo,
+        camX: e.camX()
       };
-      // P2: same height as P1 (in 2v2/1v2 their slot is shifted in Z and the banner used to rise above the bars, so it
-      // is anchored to the local trainer), always on the right (same margin as P1 on the left), mirrored
+      // P2: on the right (same margin as P1 on the left), mirrored
       p2 && Object.assign(datos, {
-        ancla: (t.entrenadorDe(L) || m).pos,
         espejo: !0,
         ladoDerecho: !0
       }), o.draw(datos, i)
@@ -692,8 +690,7 @@ function intencionDe(e, t, n, i, a, o, s) {
   let c = tiraDeCambio(e, t, n, a, o, {
     jugId: s?.jugId || L,
     gesto: s?.gesto,
-    p2: !!s?.sinPicker,
-    fijo: !!s?.fijo
+    p2: !!s?.sinPicker
   });
   ge(a, i, c.abierta);
   let l = [...c.acciones],
@@ -859,6 +856,8 @@ var at = 2,
       this.red = r.red && window.__PR_RED_PARTIDA?.red && !window.__PR_RED_PARTIDA.repeticion ? armarRed(r.red, !1) : null;
       this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
+      // Whose the gamepad is changes with the fight (local multiplayer): the touch buttons follow it
+      this.alCambiarDeEntrada();
       // Every fight starts without zoom and with the camera in the middle (not where the last one was left)
       this.mundo.zoomIndex = u.initialIndex, this.mundo.zoom = 1, this.mundo.camX = 0;
       // Draws made while setting up the fight come from its seed (network: the same on both PCs; any fight: a replay)
@@ -1366,7 +1365,6 @@ var at = 2,
     leerHumanos(combate, dt) {
       let lista = this.humanosDeEstaPc(),
         red = this.red,
-        fijo = !!red || !!this.controles,
         ints = [],
         motivos = [],
         aims = [],
@@ -1383,7 +1381,6 @@ var at = 2,
             jugId: h.id,
             sinPicker: h.p2,
             gesto: h.p2 ? this.gestoP2 : void 0,
-            fijo,
             omitirAim: !0
           })
         }), aims.push({
@@ -1494,7 +1491,8 @@ var at = 2,
     leerEntrada(disp, e, t) {
       let conMando = () => this.combate?.termino ? xe(this.mando.cursor()) : this.mando.leer(this.contextoTactil(e, t));
       if (disp === `mando`) return this.input.takeWheelSteps(), this.mando ? conMando() : this.teclado.leer();
-      if (disp) return this.teclado.leer();
+      // P1 with the keyboard while another player has the gamepad: on a touch screen they play by touch
+      if (disp) return disp === `teclado` && this.interfazTactil ? (this.input.takeWheelSteps(), this.tactil.leer(this.contextoTactil(e, t))) : this.teclado.leer();
       return !this.enTactil() && !this.enMando() ? this.teclado.leer() : (this.input.takeWheelSteps(), this.mando && this.enMando() ? conMando() : this.tactil.leer(this.contextoTactil(e, t)))
     }
     contextoTactil(e, t) {
@@ -1517,16 +1515,25 @@ var at = 2,
       }
     }
     pintarTactil(e, t, n) {
-      this.enTactil() && this.capaTactil.pintar(e, U(t), n.debeElegir(`local`) ? n.esperaTrasKo(L) : void 0)
+      this.botonesTactiles && (this.capaTactil.pintar(e, U(t), n.debeElegir(`local`) ? n.esperaTrasKo(L) : void 0))
     }
     pausarPorGiro(e) {
-      let g = this.enTactil() && window.innerHeight > window.innerWidth,
+      let g = this.interfazTactil && window.innerHeight > window.innerWidth,
         t = g || !!window.__PR_PAUSA?.activa;
       return this.capaTactil.girar(g), t ? this.reglas.pausadas = !0 : this.pausadaPorGiro && (this.reglas.pausadas = e), this.pausadaPorGiro = t, e || t
     }
+    // The gamepad is P1's unless P1 has the keyboard (local multiplayer, or two humans on this PC in a network battle)
+    mandoEsDeP1() {
+      return this.humanosDeEstaPc()[0]?.disp !== `teclado`
+    }
     alCambiarDeEntrada() {
-      let e = this.enTactil();
-      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(e), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), this.mundo.subida = e ? 28 : 0, this.control.picker.tactil = e, this.control.pickerP2 && (this.control.pickerP2.tactil = e), this.activa && (this.cssScale = this.ajustar())
+      // The touch interface (lift, layout, rotate notice) never changes with the gamepad: it does not say which device
+      // it is used on. Only touch puts it and only the keyboard or the mouse take it away. The touch buttons hide while
+      // P1 plays with the gamepad; when the gamepad is another player's (ally or rival), they stay.
+      let e = this.interfazTactil = this.enTactil() || this.enMando() && this.interfazTactil === !0;
+      // (P1 with a fixed gamepad, local multiplayer: touch is never read, no buttons)
+      this.botonesTactiles = e && !(this.enMando() && this.mandoEsDeP1()) && this.humanosDeEstaPc()[0]?.disp !== `mando`;
+      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(this.botonesTactiles), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), this.mundo.subida = e ? 28 : 0, this.control.picker.tactil = this.botonesTactiles, this.activa && (this.cssScale = this.ajustar())
     }
     soltarGuia() {
       this.guia.soltar()

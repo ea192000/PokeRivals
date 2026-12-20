@@ -72,7 +72,8 @@ async function Ia(e, t, n = ne) {
   s.world.addChild(p.container), e.stage.filterArea = e.screen;
   let m = new Yn,
     m2 = new Yn;
-  return s.floor.addChild(m.piso, m2.piso), s.world.addChild(m.tira, m2.tira), {
+  // The switch strips go over the screen, like the HP bars: they do not shake or rise with the diorama
+  return s.floor.addChild(m.piso, m2.piso), s.overlay.addChild(m.tira, m2.tira), {
     world: r,
     roster: i,
     actors: a,

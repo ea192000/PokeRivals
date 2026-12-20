@@ -12,16 +12,17 @@ var lo = {
     elegir: 0
   };
 
-function _o(e, t = !1) {
+// Portrait e of a bench of t, centered at the top (touch-buttons.js J.retratos)
+function _o(e, t) {
   let {
-    x: n,
+    centro: n,
     y: r,
     lado: i,
     paso: a
   } = J.retratos;
   return {
-    x: n - e * a,
-    y: t ? J.retratosConEquipos : r,
+    x: n - ((t - 1) * a + i) / 2 + e * a,
+    y: r,
     w: i,
     h: i
   }
@@ -145,7 +146,8 @@ var Co = class {
         apuntando: this.apunte(),
         retrato: t?.arrastro ? {
           slot: t.slot,
-          en: t.actual
+          en: t.actual,
+          cancela: vo(t.actual, J.cancelar)
         } : null
       }
     }
@@ -166,7 +168,7 @@ var Co = class {
       if (yo(e, r)) return this.salto = !0, {
         tipo: `nada`
       };
-      let o = this.estado.banco.findIndex((t, n) => vo(e, _o(n, this.estado.bancoBajo))),
+      let o = this.estado.banco.findIndex((t, n) => vo(e, _o(n, this.estado.banco.length))),
         s = this.estado.banco[o];
       return s === void 0 ? vo(e, i) && !this.dedoDe(`joystick`) ? {
         tipo: `joystick`,
@@ -206,13 +208,22 @@ var Co = class {
       }, this.ultimoLanzado = e.slot, this.oyenteDeGestos?.(e.arrastro ? `arrastre` : `toque`))
     }
     soltarRetrato(e) {
-      e.arrastro ? this.estado.banco.some((t, n) => vo(e.actual, _o(n, this.estado.bancoBajo))) || J.movimientos.some(t => yo(e.actual, t)) || (this.cambioPedido = {
+      e.arrastro ? this.noSale(e.actual) || (this.cambioPedido = {
         slot: e.slot,
         caida: e.actual
       }) : this.cambioPedido = {
         slot: e.slot,
         caida: null
       }
+    }
+    // Releasing a dragged portrait here does not switch: over the bench, the moves or the cancel zone
+    noSale(e) {
+      return vo(e, J.cancelar) || this.estado.banco.some((t, n) => vo(e, _o(n, this.estado.banco.length))) || J.movimientos.some(t => yo(e, t))
+    }
+    // Where the dragged portrait would come out (the finger), or null when releasing there would not switch
+    retratoEnVuelo() {
+      let e = this.dedoDe(`retrato`);
+      return !e?.arrastro || this.noSale(e.actual) ? null : e.actual
     }
     joystick() {
       let e = this.dedoDe(`joystick`);
@@ -310,8 +321,7 @@ var Io = class {
     this.gestos.ponerEstado({
       movimientos: t?.moves.length ?? 0,
       tomado: t?.tomado ?? !1,
-      banco: e.banco,
-      bancoBajo: e.bancoBajo === !0
+      banco: e.banco
     });
     let n = this.gestos.tomar(),
       {
@@ -337,6 +347,7 @@ var Io = class {
         slot: n.cambio.slot,
         caida: n.cambio.caida ? e.alMundo(n.cambio.caida) : null
       } : null,
+      caidaRetrato: (p => p ? e.alMundo(p) : null)(this.gestos.retratoEnVuelo()),
       cursor: this.enVivo
     }
   }

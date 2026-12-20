@@ -92,6 +92,7 @@ var b = 13483263,
       let t = this.decoy;
       t ? (this.paso(t, e), d(this.t, 0, r.deshace) >= 1 && (this.soltarSenuelo(), this.fase = `done`)) : this.fase = `done`
     }
+    // The decoy copies the user's current size (Dynamax, Minimize) and keeps it while it stands
     aparecerSenuelo() {
       let e = this.caster;
       if (!l(e.hp, e.maxHp)) {
@@ -101,7 +102,7 @@ var b = 13483263,
       let t = e.hp,
         a = n(e.maxHp),
         o = this.crear(e);
-      o.x = this.anchor.x, o.z = this.anchor.z, o.direction = e.direction, o.play(e.isWalking ? `Idle` : e.currentAnim, !0), o.hp = a, o.energia = e.energia, o.disguiseHp(i(t, a, o.hp) - o.hp), this.decoy = o, e.__senuelo = o, this.golpesIni = o.hitsTaken ?? 0, f(e, o), this.registrado = !0, this.avisar(`sale`, o), e.takeStatusDamage(a, b, !0), this.avisar(`paga`, void 0, a), e.makeInvisible(r.invisible), this.fase = `stand`, this.t = 0, this.liberar()
+      o.sizeFactor = e.sizeFactor, o.radioDeGolpe = e.radioDeGolpe, o.x = this.anchor.x, o.z = this.anchor.z, o.direction = e.direction, o.play(e.isWalking ? `Idle` : e.currentAnim, !0), o.hp = a, o.energia = e.energia, o.disguiseHp(i(t, a, o.hp) - o.hp), this.decoy = o, e.__senuelo = o, this.golpesIni = o.hitsTaken ?? 0, f(e, o), this.registrado = !0, this.avisar(`sale`, o), e.takeStatusDamage(a, b, !0), this.avisar(`paga`, void 0, a), e.makeInvisible(r.invisible), this.fase = `stand`, this.t = 0, this.liberar()
     }
     paso(e, t) {
       e.update(t * 60), e.x += (this.anchor.x - e.x) * Math.min(1, t * 12), e.z += (this.anchor.z - e.z) * Math.min(1, t * 12)

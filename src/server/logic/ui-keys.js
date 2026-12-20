@@ -47,28 +47,30 @@
     ] },
     { id: "tienda", usa: ["principal", "volver", "pestanaAnterior", "pestanaSiguiente"], acciones: [
       { id: "comprar", tecla: "b" },
-      { id: "vender", tecla: "s" },
+      { id: "vender", tecla: "l" },
     ] },
     { id: "laboratorio", usa: ["principal", "volver"], acciones: [
-      { id: "intercambio", tecla: "w" },
+      { id: "intercambio", tecla: "x" },
       // LEAVE IN DAYCARE and HATCH are the same button (one or the other is shown)
-      { id: "crianza", tecla: "d" },
+      { id: "crianza", tecla: "c" },
       { id: "cosechar", tecla: "g" },
     ] },
     { id: "entrenamiento", usa: ["principal", "volver", "editarEquipo"], acciones: [
-      { id: "ver", tecla: "w" },
+      { id: "ver", tecla: "v" },
       // VIEW REPLAY: also PLAY in the replays tab of network battle
       { id: "repeticion", tecla: "r", tambien: ["red:repeticiones"] },
-      { id: "editarRival", tecla: "o" },
+      { id: "editarRival", tecla: "f" },
     ] },
     { id: "hub", usa: ["principal", "volver", "editarEquipo", "cantidades"], acciones: [
       { id: "gimnasio", tecla: "g" },
+      // SEND-OUT ORDER: only in the middle of an encounter
+      { id: "orden", tecla: "l" },
       // ROUTE BATTLE: also in the gym, the welcome box and the end screens (lost gym fight, ANOTHER ROUTE)
       { id: "ruta", tecla: "r", tambien: ["gimnasio", "bienvenida", "finCombate:derrota", "finCombate:ruta"] },
       { id: "desafios", tecla: "c" },
       { id: "comoSeJuega", tecla: "p" },
       // SETTINGS here and in How to play; SET UP in training and network battle
-      { id: "configurar", tecla: "s", tambien: ["entrenamiento", "red"] },
+      { id: "configurar", tecla: "o", tambien: ["entrenamiento", "red"] },
     ] },
     // Screens with tabs and no keys of their own (Pokédex / Atlas, missions / achievements, settings): not shown
     { id: "pestanas", usa: ["pestanaAnterior", "pestanaSiguiente", "buscar"], acciones: [] },
@@ -105,10 +107,10 @@
       { id: "salir", tecla: "x", otros: true },
     ] },
     { id: "finCombate", usa: ["principal", "volver", "editarEquipo"], acciones: [
-      { id: "guardar", tecla: "s", vista: "combate" },
+      { id: "guardar", tecla: "r", vista: "combate" },
       { id: "verRegistro", tecla: "l", vista: "combate" },
       // ACHIEVEMENTS: end of a legendary encounter (lost; won, it is the main action)
-      { id: "logros", tecla: "a", vista: "legendario", otros: true },
+      { id: "logros", tecla: "c", vista: "legendario", otros: true },
     ] },
   ];
 

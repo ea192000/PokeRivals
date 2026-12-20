@@ -3519,14 +3519,14 @@
       "movimientosDelSet": "{@names.movimiento|plural|mayus}-SET",
       "enviarAlEquipo": "INS TEAM SCHICKEN",
       "masInfo": "MEHR INFOS",
-      "descripcion": "BESCHREIBUNG",
+      "descripcion": "OFFIZIELLE BESCHREIBUNG",
       "otrosDatos": "WEITERE DATEN",
       "detallesAdicionales": "WEITERE DETAILS",
       "peso": "GEWICHT",
       "altura": "GRÖSSE",
       "sexo": "GESCHLECHT",
       "sexos": {
-        "any": "Beide",
+        "any": "Variiert",
         "male": "Männlich",
         "female": "Weiblich",
         "none": "Keines"
@@ -3544,7 +3544,8 @@
         "unica": "Einzeln",
         "base": "Basis",
         "intermedia": "Mittel",
-        "final": "Final"
+        "final": "Final",
+        "ramificacion": "Verzweigung"
       },
       "detalles": {
         "gigante": "Es ist so riesig, dass es sich kaum bewegt.",
@@ -3607,7 +3608,8 @@
         "seEnamora": "Die Liebe klopft manchmal an seine Tür.",
         "climaRegion": "Es hat sich dem Klima seiner Region angepasst.",
         "nada": "An ihm ist nichts Außergewöhnliches.",
-        "punteria": "Es findet die Schwachstellen seines Ziels."
+        "punteria": "Es findet die Schwachstellen seines Ziels.",
+        "atrapa": "Es lässt seine Gegner selten entkommen."
       },
       "habilitarShiny": "SCHILLERND AN",
       "deshabilitarShiny": "SCHILLERND AUS",
@@ -4087,8 +4089,8 @@
     "titulo": "{@hub.comoSeJuega}",
     "moverse": {
       "titulo": "{@trainingScreen.ias.moverse}",
-      "mover": "Bewegen",
-      "moverCon": "Bewegen (auch mit {0})",
+      "mover": "Bewege dein {@names.pokemon}",
+      "flechas": "PFEILTASTEN",
       "esquivar": "Ausweichen: einmal alle paar Sekunden. Heb es dir für den wichtigsten Moment auf",
       "saltar": "Springen: über das, was am Boden kommt (kostet Energie)"
     },
@@ -4098,9 +4100,10 @@
       "rueda": "{@guide.ftue.ruedaTecla}",
       "elegir": "Wähle die {@names.movimiento}",
       "botonDerecho": "{@guide.ftue.botonDerecho}",
-      "apuntar": "Gedrückt halten zum Zielen, loslassen zum Werfen",
+      "apuntar": "Gedrückt halten zum Zielen, loslassen zum Werfen der gewählten {@names.movimiento}",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
-      "cancelar": "Beim Zielen: abbrechen",
+      "apuntarMando": "Ziele und wirf die gewählte {@names.movimiento}",
+      "cancelar": "Beim Zielen: die {@names.movimiento} abbrechen",
       "nota": "Manche {@names.movimiento|plural} kannst du erneut auslösen, um sie früher zu beenden."
     },
     "cambiar": {
@@ -4110,6 +4113,19 @@
       "manteniendo": "Mit {0} gedrückt: Du wirfst es zum Mauszeiger",
       "nota": "Du kannst jederzeit wechseln, außer mitten in einer {@names.movimiento} oder wenn es gefangen ist. Auf dem Weg zurück in den Pokéball kann es noch getroffen werden. Ein kampfunfähiges {@names.pokemon} kann nicht zurückkehren."
     },
+    "tactil": {
+      "arrastra": "ZIEHEN",
+      "manten": "HALTEN",
+      "toca": "TIPPEN",
+      "salto": "{@match.tactil.salto}",
+      "esquiva": "{@match.esquiva.nombre}",
+      "cancelar": "{@match.tactil.cancelar}",
+      "mover": "Bewege dein {@names.pokemon} mit dem linken Daumen",
+      "apuntar": "Halte eine {@names.movimiento}, ziehe zum Zielen und lass los zum Werfen",
+      "tocar": "Tippe auf eine {@names.movimiento}, um sie in Blickrichtung zu werfen",
+      "sacar": "Tippe oben rechts auf ein Porträt, um es einzuwechseln",
+      "soltar": "Ziehe ein Porträt in die Arena, um zu wählen, wo es landet"
+    },
     "camara": {
       "titulo": "KAMERA",
       "punto": "PUNKT",
@@ -4118,7 +4134,6 @@
       "descansar": "Ausruhen: Du erhältst AP zurück, bist aber ungeschützt"
     },
     "rango": "{@guide.ftue.atacar.rango}",
-    "tecladoYMouse": "Gespielt wird mit Tastatur und Maus.",
     "ajustes": "{@names.ajustes}",
     "mecanicas": [
       {
@@ -5063,6 +5078,8 @@
       "proyecto": "Nicht-kommerzielles Fanprojekt · Sprites: SpriteCollab (CC BY-NC 4.0) · {@names.pokemon} © Nintendo / Creatures / GAME FREAK · ",
       "aviso": "Rechtlicher Hinweis",
       "tecladoYMouse": "{@settingsTabs.multiControlesOps.teclado}",
+      "mando": "{@gamepad.fila}",
+      "tactil": "TOUCHSCREEN",
       "paginaAviso": "static/legal-notice-de.html",
       "paginaPrivacidad": "static/privacy-de.html"
     },
@@ -6369,7 +6386,7 @@
       "cuando": "{@moveInfo.leaf-blade.cuando}"
     },
     "facade": {
-      "que": "Du machst einen kurzen Sprung mit Reichweite 80 und landest mit dem Körper auf dem Gegner. Doppelter Schaden, wenn du {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} oder {@statuses.paralisis.afectado} bist, und eine {@statuses.quemadura.nombre} senkt ihren Schaden nicht.",
+      "que": "Du machst einen kurzen Sprung mit Reichweite 85 und landest mit dem Körper auf dem Gegner. Doppelter Schaden, wenn du {@statuses.quemadura.afectado}, {@statuses.veneno.afectado} oder {@statuses.paralisis.afectado} bist, und eine {@statuses.quemadura.nombre} senkt ihren Schaden nicht.",
       "cuando": "Nutze sie, wenn du einen Status hast: Mit {@statuses.veneno.nombre} oder {@statuses.quemadura.nombre} ist sie einer deiner stärksten Treffer."
     },
     "magical-leaf": {
@@ -7899,6 +7916,7 @@
       },
       "hub": {
         "gimnasio": "{@hub.sigue.verGimnasio|minus|inicial}",
+        "orden": "{@matchFlow.transicion.ordenDeSalida|minus|inicial}",
         "ruta": "{@names.combateRuta.one}",
         "desafios": "{@names.desafioCampeon|plural}",
         "comoSeJuega": "{@hub.comoSeJuega|minus|inicial}",

@@ -155,40 +155,6 @@
   justify-content: center;
 }
 
-/* HOST / JOIN tabs: the same as SETTINGS' (.cuadro-ajustes .pest in settings-tabs.css) */
-.online-pantalla .pestanas-online {
-  display: flex;
-  gap: 2px;
-}
-
-.online-pantalla .modo-online {
-  --acento: #2f3544;
-  height: 20px;
-  padding: 0 12px;
-  gap: 6px;
-  align-items: center;
-  font-family: var(--dato);
-  font-weight: 900;
-  font-size: var(--tx-dato);
-  letter-spacing: .6px;
-  white-space: nowrap;
-  background: #0b0d12cc;
-}
-
-.online-pantalla .modo-online.activo {
-  background: var(--cian);
-  --acento: var(--cian);
-  color: var(--fondo);
-}
-
-/* Gamepad focus on the active tab: the focus paints the text cyan (like the background), so it is
-   inverted like the focused main button */
-html.modo-mando .online-pantalla button[data-forma].modo-online.activo:focus {
-  background: var(--claro);
-  --acento: var(--claro);
-  color: var(--fondo);
-}
-
 .online-pantalla .cuerpo-modo-online {
   display: flex;
   flex-direction: column;

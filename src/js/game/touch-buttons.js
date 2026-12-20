@@ -40,21 +40,23 @@ var J = {
       y: 398,
       r: 30
     },
+    // Centered on the screen (960 wide)
     cancelar: {
-      x: 500,
+      x: 360,
       y: 92,
       w: 240,
       h: 44
     },
     radioDePunteria: 120,
     umbralDeArrastre: 14,
+    // The bench: at the top, between the HP bars (the only place that never changes), centered however many there are
+    // (5 fit between the bars)
     retratos: {
-      x: 884,
-      y: 120,
+      centro: 480,
+      y: 8,
       lado: 64,
-      paso: 72
-    },
-    retratosConEquipos: 150
+      paso: 66
+    }
   };
 
 var wo = {
@@ -170,9 +172,6 @@ var Oo = class {
   mostrar(e) {
     this.el.hidden = !e, e || (this.cartel.hidden = !0)
   }
-  bajarBanco(e) {
-    this.el.classList.toggle(`banco-bajo`, e)
-  }
   girar(e) {
     this.cartel.hidden = !e
   }
@@ -181,8 +180,10 @@ var Oo = class {
     this.botones.forEach((t, n) => this.pintarBoton(t, e.movimientos[n], r.apuntando?.slot === n && !r.apuntando.enVivo));
     let i = e.esquiva;
     this.esquiva.clave = Do(this.esquiva.velo, this.esquiva.seg, this.esquiva.raiz, i?.cooldown ?? 0, i?.cooldownTotal ?? 0, this.esquiva.clave), this.pintarBanco(t.map(t => e.equipo[t]).filter(e => e !== void 0), e.cambio.espera), this.pintarEleccion(n);
-    let a = r.apuntando !== null && !r.apuntando.enVivo;
-    this.cancelar.classList.toggle(`visible`, a), this.cancelar.classList.toggle(`activa`, a && r.apuntando?.cancela === !0), this.el.classList.toggle(`apuntando`, a), this.pintarJoystick(r.joystick), this.pintarFantasma(r.retrato, t, e)
+    // The cancel zone also while dragging a portrait: releasing it there does not switch
+    let a = r.apuntando !== null && !r.apuntando.enVivo,
+      c = a || r.retrato !== null;
+    this.cancelar.classList.toggle(`visible`, c), this.cancelar.classList.toggle(`activa`, c && (r.apuntando?.cancela === !0 || r.retrato?.cancela === !0)), this.el.classList.toggle(`apuntando`, a), this.el.classList.toggle(`arrastra-retrato`, r.retrato !== null), this.pintarJoystick(r.joystick), this.pintarFantasma(r.retrato, t, e)
   }
   pintarBoton(e, t, n) {
     let r = t ? `${t.id}|${t.tipo}` : ``;
@@ -216,6 +217,9 @@ var Oo = class {
     this.joyBase.style.transform = `translate(${Math.round(t.x-r)}px, ${Math.round(t.y-r)}px)`, this.joyPerilla.style.transform = `translate(${Math.round(n.x-26)}px, ${Math.round(n.y-26)}px)`
   }
   pintarFantasma(e, t, n) {
+    // The portrait being brought out stays marked (stronger) while you aim where to release it
+    let tomado = e ? t.indexOf(e.slot) : -1;
+    [...this.banco.children].forEach((r, i) => r.classList.toggle(`tomado`, i === tomado));
     if (this.fantasma.hidden = !e, !e) return;
     let r = n.equipo[e.slot]?.key ?? ``;
     this.fantasma.dataset.key !== r && (this.fantasma.dataset.key = r, this.fantasma.replaceChildren(Yt(r, `propio`, wo, n.equipo[e.slot]?.shiny === !0))), this.fantasma.style.transform = `translate(${Math.round(e.en.x-32)}px, ${Math.round(e.en.y-32)}px)`, t.includes(e.slot) || (this.fantasma.hidden = !0)

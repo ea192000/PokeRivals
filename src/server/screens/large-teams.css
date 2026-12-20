@@ -178,22 +178,22 @@
   gap: 4px;
 }
 .orden-transicion:has(> :nth-child(4)) .lugar-transicion {
-  height: 58px;
+  height: 66px;
 }
 .orden-transicion:has(> :nth-child(4)) .cromo[data-tam=fila] {
-  zoom: 0.85;
+  zoom: 0.95;
 }
 .orden-transicion:has(> :nth-child(5)) .lugar-transicion {
-  height: 50px;
+  height: 56px;
 }
 .orden-transicion:has(> :nth-child(5)) .cromo[data-tam=fila] {
-  zoom: 0.72;
+  zoom: 0.8;
 }
 .orden-transicion:has(> :nth-child(6)) .lugar-transicion {
-  height: 41px;
+  height: 46px;
 }
 .orden-transicion:has(> :nth-child(6)) .cromo[data-tam=fila] {
-  zoom: 0.6;
+  zoom: 0.68;
 }
 
 /* Gym, bottom row: with a long name (LT. SURGE) the level bar shrinks instead of

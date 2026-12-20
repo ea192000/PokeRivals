@@ -399,6 +399,23 @@
   flex-basis: 100%
 }
 
+/* Between gym battles: like the League's "5 BATTLES · ..." label */
+.cab-transicion .premio-encuentro .sin-premio {
+  font-family: var(--dato);
+  font-weight: 900;
+  font-size: var(--tx-etiqueta);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--cian)
+}
+
+/* Alone (no prize): no shadow and at the height of the gym screen's label */
+.cab-transicion .premio-encuentro:has(>.sin-premio:only-child) {
+  filter: none;
+  margin-bottom: 25px
+}
+
 .estadio .encima-estadio {
   pointer-events: none;
   position: absolute;
@@ -533,12 +550,22 @@
   margin-top: 8px
 }
 
+/* Footer links (home, how to play): underline only on hover or when reached with the arrows */
+:is(.pie-hub, .pie-como) .enlace-cafecito {
+  text-decoration: none
+}
+
+:is(.pie-hub, .pie-como) .enlace-cafecito:is(:hover, :focus-visible) {
+  outline: none;
+  text-decoration: underline
+}
+
 .pie-hub .enlace-cafecito {
   min-height: var(--toque-min);
   font-weight: 600;
   font-size: var(--tx-etiqueta);
   align-items: center;
-  margin-left: 14px;
+  margin-left: auto;
   display: inline-flex
 }
 

@@ -85,9 +85,13 @@ var SkyDropRule = class {
         break;
       case `va`: {
         let e = suave(this.t / SKY_DROP.va);
-        t.x = this.origen.x + (this.encima.x - this.origen.x) * e, t.z = this.origen.z + (this.encima.z - this.origen.z) * e, t.altura = 10 * e, this.t >= SKY_DROP.va && this.despegar();
+        t.x = this.origen.x + (this.encima.x - this.origen.x) * e, t.z = this.origen.z + (this.encima.z - this.origen.z) * e, t.altura = 10 * e, this.t >= SKY_DROP.va && (this.elegido ? this.despegar() : this.fallar());
         break
       }
+      // Missed: on the floor at the point, unable to act for a moment
+      case `falla`:
+        this.t >= (this.move.penalizacion ?? .6) && this.terminar();
+        break;
       case `sube`:
         this.updateSube();
         break;
@@ -102,7 +106,8 @@ var SkyDropRule = class {
   destroy() {
     this.soltar(), this.aterrizarUsuario()
   }
-  // The foe closest to the aimed point: the only one lifted; the user goes over it
+  // The foe closest to the aimed point: the only one lifted; the user goes over it. With nobody in the circle it
+  // still goes to the point but lands there without rising, unable to act for a moment (rules penalizacion)
   ir() {
     let e = null,
       t = 1 / 0;
@@ -112,6 +117,10 @@ var SkyDropRule = class {
       r <= this.radio + cuerpo.bodyRadius && r < t && (t = r, e = n)
     }
     this.elegido = e, this.encima = e ? e.pos : this.punto, this.fase = `va`, this.t = 0, this.origen = this.caster.pos, this.caster.estado = `aire`, this.emitirFase(`va`)
+  }
+  fallar() {
+    let e = this.caster;
+    e.x = this.encima.x, e.z = this.encima.z, e.altura = 0, e.estado === `aire` && (e.estado = `suelo`), e.play(`Idle`, !0), this.fase = `falla`, this.t = 0
   }
   despegar() {
     let e = this.caster;

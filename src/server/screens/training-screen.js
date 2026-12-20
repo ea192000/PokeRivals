@@ -367,52 +367,17 @@
     // The game's YES / NO switch (index.js, __PR_SI_NO)
     var dano = window.__PR_SI_NO(!!s.config().dano, function (nuevo) { s.guardarConfig({ dano: nuevo }); });
 
-    var opcionesIa = el("div", "opciones-ia");
-    var pintarIa = function () {
-      var antes = opcionesIa.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesIa.children, document.activeElement) : -1;
-      opcionesIa.replaceChildren.apply(opcionesIa, s.ias.map(function (ia) {
-        var elegida = s.config().ia === ia;
-        var b = api.boton(t.ias[ia], function () { s.guardarConfig({ ia: ia }); pintarIa(); },
-          { chico: true, clase: "interruptor" + (elegida ? " prendido" : "") });
-        b.setAttribute("aria-pressed", String(elegida));
-        return b;
-      }));
-      if (opcionesIa.isConnected) api.formar(opcionesIa);
-      // Repainting takes away the focus: it goes back to the same place (gamepad)
-      if (antes >= 0 && opcionesIa.children[antes]) opcionesIa.children[antes].focus({ preventScroll: true });
+    // The game's option switch (index.js, __PR_OPCIONES): each one repaints itself when chosen
+    var opciones = function (ids, nombres, actual, elegir) {
+      return window.__PR_OPCIONES(ids.map(function (id) { return { valor: id, texto: nombres[id] }; }), actual, elegir);
     };
-    pintarIa();
-
-    var opcionesModo = el("div", "opciones-ia");
-    var pintarModo = function () {
-      var antes = opcionesModo.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesModo.children, document.activeElement) : -1;
-      opcionesModo.replaceChildren.apply(opcionesModo, s.oponentes.map(function (modo) {
-        var elegido = s.config().oponentes === modo;
-        var b = api.boton(t.modos[modo], function () { s.guardarConfig({ oponentes: modo }); pintarModo(); self.pintarEntrenadores(); },
-          { chico: true, clase: "interruptor" + (elegido ? " prendido" : "") });
-        b.setAttribute("aria-pressed", String(elegido));
-        return b;
-      }));
-      if (opcionesModo.isConnected) api.formar(opcionesModo);
-      // Repainting takes away the focus: it goes back to the same place (gamepad)
-      if (antes >= 0 && opcionesModo.children[antes]) opcionesModo.children[antes].focus({ preventScroll: true });
-    };
-    pintarModo();
-
-    var opcionesEquipo = el("div", "opciones-ia");
-    var pintarEquipo = function () {
-      var antes = opcionesEquipo.contains(document.activeElement) ? Array.prototype.indexOf.call(opcionesEquipo.children, document.activeElement) : -1;
-      opcionesEquipo.replaceChildren.apply(opcionesEquipo, (s.equipos || []).map(function (modo) {
-        var elegido = s.config().equipo === modo;
-        var b = api.boton(t.modos[modo], function () { s.guardarConfig({ equipo: modo }); pintarEquipo(); self.pintarEntrenadores(); },
-          { chico: true, clase: "interruptor" + (elegido ? " prendido" : "") });
-        b.setAttribute("aria-pressed", String(elegido));
-        return b;
-      }));
-      if (opcionesEquipo.isConnected) api.formar(opcionesEquipo);
-      if (antes >= 0 && opcionesEquipo.children[antes]) opcionesEquipo.children[antes].focus({ preventScroll: true });
-    };
-    pintarEquipo();
+    var opcionesIa = el("div", "opciones-ia", opciones(s.ias, t.ias, s.config().ia, function (ia) { s.guardarConfig({ ia: ia }); }));
+    var opcionesModo = el("div", "opciones-ia", opciones(s.oponentes, t.modos, s.config().oponentes, function (modo) {
+      s.guardarConfig({ oponentes: modo }); self.pintarEntrenadores();
+    }));
+    var opcionesEquipo = el("div", "opciones-ia", opciones(s.equipos || [], t.modos, s.config().equipo, function (modo) {
+      s.guardarConfig({ equipo: modo }); self.pintarEntrenadores();
+    }));
 
     var filas = [fila(t.dano, t.danoQue, dano), fila(t.ia, t.iaQue, opcionesIa), fila(t.oponentes, t.oponentesQue, opcionesModo), fila(t.equipo, t.equipoQue, opcionesEquipo)];
     var cuadro = api.modal(this.raiz, {

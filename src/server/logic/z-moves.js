@@ -486,7 +486,7 @@
     }
     function filasEstado(ids) {
       return (ids || []).filter(function (id) { return !(F[id] && F[id].sinAprendiz); }).map(function (id) {
-        return { ataque: window.PR_IDIOMA.nombre(id), efecto: efectoDe(id) };
+        return { id: id, ataque: window.PR_IDIOMA.nombre(id), efecto: efectoDe(id) };
       }).sort(function (a, b) { return a.ataque.localeCompare(b.ataque); });
     }
     // Atlas POWER table: base power of the damaging move → its Z power (same as potenciaTabla)
@@ -535,6 +535,7 @@
         que: t.exclusivo.que,
         cuando: t.exclusivo.cuando,
         estado: F[row[4]] && F[row[4]].sinAprendiz ? [] : [{
+          id: row[4],
           ataque: window.PR_IDIOMA.nombre(row[4]),
           efecto: row[5] ? t.efectos.poder(row[5]) : t.efectos.todas(row[6])
         }],

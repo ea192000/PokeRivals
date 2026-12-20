@@ -75,7 +75,17 @@ function powerByWeightRatio(caster, rival) {
 
 // Body Slam; Heavy Slam and Heat Crash pass cfg: { tiempos, poder(caster, rival), glow: `blanco` | `fuego` }
 function createBodySlam(reglas, cfg = {}) {
-let d = { ...dBase, ...cfg.tiempos };
+let d = { ...dBase, ...cfg.tiempos },
+  // With tiempos.frena: it stops over the point for that part of the jump and then drops straight down
+  bajaDesde = d.cima + (d.frena ?? 0),
+  trayecto = d.frena ? (o, dst, e) => {
+    if (e < d.cima) {
+      let r = e / d.cima, k = 1 - (1 - r) * (1 - r);
+      return { pos: { x: o.x + (dst.x - o.x) * k, z: o.z + (dst.z - o.z) * k }, altura: dBase.altura * Math.sin(r * Math.PI / 2) };
+    }
+    let k = e < bajaDesde ? 0 : (e - bajaDesde) / (1 - bajaDesde);
+    return { pos: { x: dst.x, z: dst.z }, altura: dBase.altura * (1 - k * k) };
+  } : s;
 var H = 1.3,
   U = `#version 300 es
 precision highp float;
@@ -227,7 +237,7 @@ void main() {
         return
       }
       let e = x(this.t, 0, d.salto),
-        t = s(this.origin, this.destino, e);
+        t = trayecto(this.origin, this.destino, e);
       this.caster.x = t.pos.x, this.caster.z = t.pos.z, this.caster.altura = t.altura * d.altura / dBase.altura, e >= 1 && this.slam()
     }
     slam() {
@@ -356,8 +366,8 @@ var Y = {
         o;
       if (e.fase === `salto`) {
         let t = x(e.t, 0, d.salto);
-        if (t < d.cima) return this.glow.hide();
-        let k = (t - d.cima) / (1 - d.cima);
+        if (t < bajaDesde) return this.glow.hide();
+        let k = (t - bajaDesde) / (1 - bajaDesde);
         o = { escala: 1, alpha: Math.min(1, k * 3), stretch: .3 + .7 * k, tail: 1.4 + 2.4 * k, shock: k };
       } else if (this.slamAt >= 0) {
         let k = (this.time - this.slamAt) / GLOW_FADE;
@@ -379,8 +389,9 @@ var Y = {
       if (t < d.cima) {
         let e = t / d.cima;
         this.caster.setSquash(v(1.18, 1.05, e), v(.86, .98, e))
-      } else {
-        let n = S((t - d.cima) / (1 - d.cima));
+      } else if (t < bajaDesde) this.caster.setSquash(1.05, .98);
+      else {
+        let n = S((t - bajaDesde) / (1 - bajaDesde));
         this.caster.setSquash(v(1, .86, n), v(1, 1.2, n)), this.emitFallStreaks(e, n)
       }
       this.caster.reproject()

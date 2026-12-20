@@ -921,9 +921,12 @@
   text-decoration: underline
 }
 
-.escenario .btn.fantasma:focus-visible {
-  outline: 1px solid var(--cian);
-  outline-offset: 0
+/* Text buttons (CÓMO SE JUEGA, DESHACER...): keyboard or gamepad underline them in cyan, no frame
+   ([data-foco]: above the editor's frame, .equipo-unico [data-foco]:focus-visible) */
+.escenario .btn.fantasma:focus-visible,
+.escenario .btn.fantasma[data-foco]:focus-visible {
+  outline: none;
+  color: var(--cian)
 }
 
 .escenario .btn-principal {
@@ -1069,16 +1072,20 @@
   --acento: var(--claro)
 }
 
-/* YES / NO switch (PRsiNo): two buttons of the same width, joined, their diagonals touching. The second one is
-   drawn back over the slant (half its height); the box gives that space back on the right so it ends where the
-   other controls end */
+/* Option switch (PRopciones; YES / NO is PRsiNo): buttons of the same width, joined, their diagonals touching.
+   Each one is drawn forward over the slant (half its height) once per button after it, so the switch ends where
+   the other controls end without going past its box (a negative margin made scroll boxes overflow sideways) */
 .segmentos.si-no {
   flex: none;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 0;
-  margin-right: -8px;
   display: inline-grid
+}
+
+/* With more than two, each one as wide as its text (a long one would widen them all) */
+.segmentos.si-no.varias {
+  grid-auto-columns: auto
 }
 
 .segmentos.si-no>.seg {
@@ -1086,8 +1093,24 @@
   padding: 0 12px
 }
 
-.segmentos.si-no>.seg+.seg {
-  transform: translateX(-8px)
+.segmentos.si-no>.seg:nth-last-child(2) {
+  transform: translateX(8px)
+}
+
+.segmentos.si-no>.seg:nth-last-child(3) {
+  transform: translateX(16px)
+}
+
+.segmentos.si-no>.seg:nth-last-child(4) {
+  transform: translateX(24px)
+}
+
+.segmentos.si-no>.seg:nth-last-child(5) {
+  transform: translateX(32px)
+}
+
+.segmentos.si-no>.seg:nth-last-child(6) {
+  transform: translateX(40px)
 }
 
 /* The one not chosen looks like the game's buttons (.btn): grey block and line */
@@ -1097,9 +1120,14 @@
   color: var(--claro)
 }
 
-.segmentos.si-no>.seg:not(.sel):is(:hover, :focus-visible) {
+.segmentos.si-no>.seg:not(.sel):not(:disabled):is(:hover, :focus-visible) {
   --acento: var(--cian);
   color: var(--cian)
+}
+
+/* Turned off (e.g. PLAYER 2 rows with multiplayer off): no hand, no hover */
+.segmentos.si-no>.seg:disabled {
+  cursor: default
 }
 
 .campo {
@@ -1796,9 +1824,10 @@ button {
   text-decoration: underline
 }
 
+/* Keyboard or gamepad: underlined in cyan, no frame (the header clipped it into a vertical line) */
 .cabecera .miga .miga-ir:focus-visible {
-  outline: 1px solid var(--cian);
-  outline-offset: 1px
+  outline: none;
+  color: var(--cian)
 }
 
 .cabecera .logo-ir {
@@ -1816,9 +1845,12 @@ button {
   filter: brightness(1.15)
 }
 
-.cabecera .logo-ir:focus-visible {
-  outline: 1px solid var(--cian);
-  outline-offset: 2px
+/* Keyboard or gamepad: the letters glow in cyan instead of a frame ([data-foco]: above the editor's frame,
+   .equipo-unico [data-foco]:focus-visible) */
+.cabecera .logo-ir:focus-visible,
+.cabecera .logo-ir[data-foco]:focus-visible {
+  outline: none;
+  filter: brightness(1.15) drop-shadow(0 0 1px var(--cian)) drop-shadow(0 0 3px var(--cian))
 }
 
 .cabecera .der {
@@ -2129,6 +2161,10 @@ button {
 .cuadro-ajustes .interruptor.prendido {
   --acento: var(--cian);
   color: var(--cian)
+}
+
+.hub > .carga {
+  z-index: 30
 }
 
 .carga .caja-carga {
@@ -2612,10 +2648,13 @@ button {
 
 .hub .banda-heroe {
   z-index: 1;
-  width: 700px;
-  height: 340px;
-  top: 46px;
-  left: 0
+  width: 684px;
+  height: 338px;
+  top: 44px;
+  left: 0;
+  /* Fades out at the bottom instead of a hard edge, just above the buttons */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 8px), transparent)
 }
 
 .hub .heroe-hub {
@@ -2660,6 +2699,11 @@ button {
 .hub .titulo-heroe .ver-gimnasio {
   flex: none
 }
+
+.hub .titulo-heroe .ver-orden {
+  margin-left: -10px
+}
+
 
 .hub .regla-heroe {
   max-width: 360px;
@@ -3035,21 +3079,31 @@ button {
   letter-spacing: .3px;
   color: var(--gris);
   white-space: nowrap;
+  /* Centered on the screen, whatever is on its sides */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%)
+}
+
+/* What follows it stays on the right */
+.pie-hub .legal+* {
   margin-left: auto
 }
 
 .pie-hub .legal a {
   color: var(--claro);
-  text-decoration: underline
+  text-decoration: none
 }
 
 .pie-hub .legal a:hover,
 .pie-hub .legal a:focus-visible {
-  color: var(--cian)
+  color: var(--cian);
+  outline: none;
+  text-decoration: underline
 }
 
 .pie-hub .legal+.der {
-  margin-left: 14px
+  margin-left: auto
 }
 
 .escena {
@@ -4021,6 +4075,21 @@ button {
   font-size: var(--tx-dato)
 }
 
+/* Pokédex and Atlas texts that take you to the other screen (prEnlace) */
+.enlace-dex {
+  cursor: pointer
+}
+
+/* No mark under the mouse; with the keyboard or the gamepad, the same frame as the other focused items */
+.enlace-dex:focus {
+  outline: none
+}
+
+.enlace-dex:focus-visible {
+  outline: 1px solid var(--cian);
+  outline-offset: 0
+}
+
 .detalle-dex .subir-dex {
   grid-auto-flow: column;
   align-self: flex-start;
@@ -4603,7 +4672,8 @@ button {
 }
 
 .equipo-unico .marca,
-.online-pantalla .marca {
+.online-pantalla .marca,
+.encuentro-transicion .marca {
   font-family: var(--dato);
   background: var(--cian);
   --acento: var(--cian);
@@ -4771,6 +4841,23 @@ button {
 }
 
 .tj.marcada .tj-fondo {
+  --acento: var(--cian)
+}
+
+/* Keyboard or gamepad on a card: the whole card glows like the one being edited, no frame around the Pokémon */
+.equipo-unico .tj-pk:focus-visible,
+.equipo-unico .tj-vacio:focus-visible {
+  outline: none
+}
+
+.tj:has(>.tj-pk:focus-visible),
+.tj:has(>.tj-vacio:focus-visible) {
+  filter: drop-shadow(0 0 1px var(--cian)) drop-shadow(0 0 1px var(--cian));
+  z-index: 2
+}
+
+.tj:has(>.tj-pk:focus-visible) .tj-fondo,
+.tj:has(>.tj-vacio:focus-visible) .tj-fondo {
   --acento: var(--cian)
 }
 
@@ -5157,7 +5244,9 @@ button {
 }
 
 .tj.marcada .tj-vacio .num,
-.tj.marcada .tj-vacio b {
+.tj.marcada .tj-vacio b,
+.tj-vacio:focus-visible .num,
+.tj-vacio:focus-visible b {
   color: var(--cian)
 }
 
@@ -5528,43 +5617,20 @@ button {
   overflow: hidden
 }
 
-.modo-tactil .equipo-unico .pestanas {
-  scrollbar-width: none;
-  touch-action: pan-x;
-  max-width: 544px;
-  overflow: auto hidden
-}
-
-.modo-tactil .equipo-unico .panel-movimientos .pestanas {
-  max-width: calc(100% - 36px)
-}
-
-.modo-tactil .equipo-unico .panel-movimientos .pest {
-  height: 30px;
-  padding: 0 16px
-}
-
-.modo-tactil .equipo-unico .panel-movimientos .desliza-mov {
-  top: 72px
-}
-
-.modo-tactil .equipo-unico .panel-movimientos .detalle {
-  height: auto;
-  padding: 8px 14px;
-  top: 72px;
-  bottom: 10px
-}
 
 
-.modo-tactil .equipo-unico .pest-arquetipo .pest {
-  letter-spacing: 0;
-  gap: 3px;
-  padding: 0 9px
-}
 
-.modo-tactil .equipo-unico .pest-arquetipo .pest small {
-  font-size: var(--tx-etiqueta)
-}
+
+
+
+
+
+
+
+
+
+
+
 
 .equipo-unico .buscar {
   --acento: #2f3544;
@@ -6139,9 +6205,7 @@ button {
   width: 96px
 }
 
-.modo-tactil .equipo-unico .cob-fila .etiqueta {
-  width: 140px
-}
+
 
 .equipo-unico .cob-fila .cuantos {
   font-family: var(--dato);
@@ -6677,19 +6741,33 @@ button {
 
 .encuentro-transicion .cab-transicion {
   z-index: 4;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto auto auto;
   grid-template-columns: 1fr auto;
   align-items: end;
-  gap: 8px 16px;
+  gap: 6px 16px;
   display: grid;
   position: absolute;
-  top: 52px;
+  top: 56px;
   left: 24px;
   right: 24px
 }
 
-.cab-transicion .marca-ctx {
+.cab-transicion .se-abre {
   grid-column: 1
+}
+
+.cab-transicion .marca-ctx {
+  grid-column: 1;
+  justify-self: start
+}
+
+/* Band in the gym's color, under the top bar and down to the top of the leader's card (same size as the gym's) */
+.encuentro-transicion .banda-transicion {
+  z-index: 1;
+  width: 960px;
+  height: 112px;
+  top: 44px;
+  left: 0
 }
 
 .cab-transicion h2 {
@@ -6701,7 +6779,7 @@ button {
 }
 
 .cab-transicion .premio-encuentro {
-  grid-area: 1/2/3;
+  grid-area: 1/2/4;
   justify-content: flex-end
 }
 
@@ -6712,17 +6790,26 @@ button {
   width: 260px;
   display: flex;
   position: absolute;
-  top: 124px;
+  top: 156px;
   left: 24px
 }
 
 .sigue-transicion .ficha-rival {
   flex-direction: column;
   justify-content: flex-end;
-  height: 290px;
+  box-sizing: border-box;
+  height: 356px;
   padding: 8px 10px 10px;
   display: flex;
   position: relative
+}
+
+/* Room for 6 (2 rows of 3) even with fewer, so the card does not rearrange */
+.sigue-transicion .equipo-rival {
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(2, 62px);
+  justify-content: center;
+  display: grid
 }
 
 .sigue-transicion .ficha-rival>:not(.fondo-ficha) {
@@ -6732,27 +6819,43 @@ button {
 
 .encuentro-transicion .equipo-transicion {
   z-index: 4;
+  --acento: color-mix(in srgb, var(--cian) 55%, var(--fondo));
   flex-direction: column;
-  gap: 8px;
   width: 636px;
+  height: 318px;
+  padding: 10px;
+  box-sizing: border-box;
   display: flex;
   position: absolute;
-  top: 124px;
+  top: 156px;
   left: 300px
 }
 
-.cab-orden {
-  justify-content: space-between;
-  align-items: center;
-  height: 12px;
-  display: flex
+.equipo-transicion>.fondo-tu-equipo {
+  background: var(--bloque);
+  z-index: 0;
+  position: absolute;
+  inset: 0
 }
 
-.dicho-transicion {
-  font-weight: 900;
-  font-size: var(--tx-dato);
-  letter-spacing: .8px;
-  color: var(--cian)
+.equipo-transicion>:not(.fondo-tu-equipo) {
+  z-index: 4;
+  position: relative
+}
+
+/* Badges on the edge: the name on the left (like CHANGING), the notices on the right (like ORDER SAVED) */
+.equipo-transicion>.marca-orden {
+  z-index: 9;
+  position: absolute;
+  top: -7px;
+  left: 14px
+}
+
+.equipo-transicion>.dicho-transicion {
+  z-index: 9;
+  position: absolute;
+  top: -7px;
+  right: 0
 }
 
 .orden-transicion {
@@ -6865,8 +6968,8 @@ button {
   gap: 12px;
   display: flex;
   position: absolute;
-  top: 448px;
-  left: 24px;
+  bottom: 28px;
+  left: 300px;
   right: 24px
 }
 
@@ -7274,7 +7377,8 @@ button {
   padding-top: 4px
 }
 
-.gimnasio-pantalla .se-abre {
+.gimnasio-pantalla .se-abre,
+.encuentro-transicion .se-abre {
   font-family: var(--dato);
   max-width: 680px;
   font-weight: 800;
@@ -7286,7 +7390,8 @@ button {
   line-height: 11px
 }
 
-.gimnasio-pantalla .se-abre b {
+.gimnasio-pantalla .se-abre b,
+.encuentro-transicion .se-abre b {
   color: var(--claro);
   font-weight: 900
 }
@@ -8839,15 +8944,15 @@ button {
 .pool-safari {
   scrollbar-width: thin;
   scrollbar-color: var(--linea) transparent;
-  scrollbar-gutter: stable;
   flex: 1 1 auto;
   min-height: 0;
   grid-template-columns: repeat(8, 28px);
   grid-auto-rows: 28px;
   align-content: start;
-  gap: 2px;
+  gap: 3.7px;
   display: grid;
-  overflow: hidden auto
+  overflow-x: hidden;
+  overflow-y: auto
 }
 
 .pool-pk {
@@ -8934,17 +9039,31 @@ button {
   display: flex
 }
 
-.historia-market .pestanas-market .con-ayuda {
+
+/* The game's tab bar (PRpestanas; the SHOP's is the model). The slanted tabs sit 2 px closer (4 → 2 px apart): the
+   SHOP's 7 fit */
+.pestanas-juego {
+  align-items: center;
+  gap: 4px;
+  display: flex
+}
+
+/* The chosen tab's "?": at the right end */
+.pestanas-juego>.con-ayuda {
   margin-left: auto;
   margin-right: 4px
 }
 
-/* 7 tabs since «Training»: the slanted tabs sit 2 px closer (4 → 2 px apart) so all of them fit */
-.historia-market .pest-market + .pest-market {
+.pest-juego + .pest-juego {
   margin-left: -2px
 }
 
-.historia-market .pest-market.activa {
+/* The previous tab key goes to the left of the text (it moves that way) */
+.btn.con-tecla.pest-juego.tecla-izq {
+  grid-template-columns: auto minmax(0, auto)
+}
+
+.pest-juego.activa {
   background: var(--cian);
   --acento: var(--cian);
   color: var(--fondo)
@@ -9412,6 +9531,19 @@ button {
   display: none
 }
 
+/* At rest the buttons and the bench see-through, like the joystick, so they don't cover the fight; stronger (still
+   see-through, like the pressed joystick) while aiming a move and while a Pokémon must be chosen */
+.capa-tactil .boton-t,
+.capa-tactil .ret-t {
+  opacity: .45
+}
+
+.capa-tactil .mov-t.apuntado,
+.capa-tactil .ret-t.tomado,
+.capa-tactil .banco-t.elige .ret-t {
+  opacity: .7
+}
+
 .capa-tactil .boton-t b {
   z-index: 1;
   text-align: center;
@@ -9494,10 +9626,6 @@ button {
   left: 839px
 }
 
-.capa-tactil.apuntando .mov-t:not(.apuntado) {
-  opacity: .45
-}
-
 .capa-tactil .esq-t {
   --tipo: var(--cian);
   --tipo-tinta: var(--fondo);
@@ -9533,7 +9661,7 @@ button {
   display: none;
   position: absolute;
   top: 92px;
-  left: 500px
+  left: 360px
 }
 
 .capa-tactil .cancelar-t b {
@@ -9555,48 +9683,26 @@ button {
   color: var(--fondo)
 }
 
+/* The bench at the top, between the HP bars, centered (touch-buttons.js J.retratos: 64 px, 2 px apart) */
 .capa-tactil .banco-t {
+  justify-content: center;
+  gap: 2px;
+  display: flex;
   position: absolute;
-  inset: 0
+  top: 8px;
+  left: 0;
+  right: 0
 }
 
 .capa-tactil .ret-t {
   background: var(--panel-solido);
+  flex: none;
   width: 64px;
   height: 64px;
   box-shadow: inset 0 0 0 2px var(--gris);
   place-items: center;
   display: grid;
-  position: absolute;
-  top: 120px
-}
-
-.capa-tactil .ret-t:first-child {
-  left: 884px
-}
-
-.capa-tactil .ret-t:nth-child(2) {
-  left: 812px
-}
-
-.capa-tactil .ret-t:nth-child(3) {
-  left: 740px
-}
-
-.capa-tactil .ret-t:nth-child(4) {
-  left: 668px
-}
-
-.capa-tactil .ret-t:nth-child(5) {
-  left: 596px
-}
-
-.capa-tactil.banco-bajo .ret-t {
-  top: 150px
-}
-
-.capa-tactil.banco-bajo .elige-t {
-  top: 222px
+  position: relative
 }
 
 .capa-tactil .ret-t.ko canvas {
@@ -9625,8 +9731,14 @@ button {
   font-weight: 800;
   line-height: 14px;
   position: absolute;
-  top: 192px;
-  right: 12px
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%)
+}
+
+/* Dragging a portrait: the cancel zone takes that place */
+.capa-tactil.arrastra-retrato .elige-t {
+  display: none
 }
 
 .capa-tactil .elige-t[hidden] {
@@ -9756,18 +9868,6 @@ button {
   grid-template-columns: minmax(0, auto)
 }
 
-#arena.tactil .cartel-final .acciones-final {
-  gap: 16px
-}
-
-#arena.tactil .cartel-final .acciones-final .btn,
-#arena.tactil .cartel-final .acciones-final .btn-principal {
-  height: 62px;
-  font-size: var(--dato-20);
-  line-height: var(--dato-20);
-  padding: 0 26px 0 30px
-}
-
 #arena.tactil #arena-fin .kbd {
   display: none
 }
@@ -9776,50 +9876,25 @@ button {
   grid-template-columns: minmax(0, auto)
 }
 
-#arena.tactil #arena-fin .cartel-red .acciones {
-  gap: 16px
-}
-
-#arena.tactil #arena-fin .cartel-red .acciones .btn,
-#arena.tactil #arena-fin .cartel-red .acciones .btn-principal {
-  height: 62px;
-  font-size: var(--dato-20);
-  line-height: var(--dato-20);
-  padding: 0 26px 0 30px
-}
-
-#arena.tactil #arena-fin .fin-red .linea-fin {
-  font-size: 13px
-}
-
-#arena.tactil #arena-fin .fin-red .cartel-red .premio-red .chip-premio {
-  height: 28px;
-  padding: 0 12px;
-  font-size: 13px
-}
-
-#arena.tactil #arena-fin .fin-red .cartel-red .premio-red .chip-premio b {
-  font-size: 16px
-}
-
-#arena.tactil #arena-fin .fin-red .cartel-red .porque-fin {
-  font-size: 15px
-}
-
 .modo-tactil #app {
-  --tx-etiqueta: 12px;
-  --tx-dato: 13px;
-  --tx-cuerpo: 15px;
-  --tx-subtitulo: 18px;
-  --dato-10: 14px;
-  --toque-min: 62px;
-  --toque-tactil: 62px;
   touch-action: pan-y;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent
 }
 
-.modo-tactil #app .kbd {
+/* Touch: every list scrolls with the finger, no scrollbar (also the fight's: log, pause; over each list's own style) */
+.modo-tactil,
+.modo-tactil * {
+  scrollbar-width: none !important
+}
+
+/* Team strip in touch: the finger drags the Pokémon to reorder them (the page does not take the movement) */
+.modo-tactil #app .tira-equipo .titular {
+  touch-action: none
+}
+
+/* How to play keeps them: in touch its cards show the gestures and the battle buttons as chips */
+.modo-tactil #app .kbd:not(.columnas-como *) {
   display: none
 }
 
@@ -9839,50 +9914,21 @@ button {
   grid-template-columns: minmax(0, auto)
 }
 
-.modo-tactil #app .btn {
-  height: var(--toque-tactil);
-  font-size: var(--dato-10);
-  padding: 0 22px
-}
 
-.modo-tactil #app .btn.chico {
-  height: var(--toque-tactil);
-  padding: 0 18px
-}
 
-.modo-tactil #app .btn-principal,
-.modo-tactil #app .btn-principal.chico {
-  height: var(--toque-tactil);
-  padding: 0 24px 0 30px;
-  font-size: 18px;
-  line-height: 18px
-}
 
-.modo-tactil #app .btn-principal.grande {
-  height: var(--toque-tactil);
-  font-size: 22px;
-  line-height: 22px
-}
 
-.modo-tactil #app .btn.fantasma {
-  height: var(--toque-tactil);
-  font-size: var(--tx-dato);
-  padding: 0 12px
-}
 
-.modo-tactil #app .cuadro {
-  width: 600px;
-  max-height: 500px
-}
 
-.modo-tactil #app .cuadro .acciones-cuadro {
-  gap: 10px
-}
+
+
+
+
+
+
+
 
 .modo-tactil #app .signo-ayuda {
-  width: 32px;
-  height: 32px;
-  font-size: 16px;
   position: relative
 }
 
@@ -9897,82 +9943,35 @@ button {
   padding: 26px 4px
 }
 
-.modo-tactil #app .campo {
-  height: var(--toque-tactil)
-}
 
-.modo-tactil #app .cabecera {
-  background: linear-gradient(#000 0 62px, #0000 66px);
-  gap: 12px;
-  height: 66px;
-  padding: 0 16px
-}
 
-.modo-tactil #app .cabecera .logo-ir {
-  min-height: var(--toque-tactil)
-}
 
-.modo-tactil #app .cabecera .miga {
-  gap: 4px
-}
 
-.modo-tactil #app .cabecera .miga .miga-ir {
-  min-width: var(--toque-tactil);
-  min-height: var(--toque-tactil);
-  flex: none;
-  padding: 0 6px
-}
 
-.modo-tactil #app .cabecera .der {
-  gap: 6px
-}
 
-.modo-tactil #app .chip-cab {
-  height: 44px;
-  padding: 0 14px
-}
 
-.modo-tactil #app button.chip-cab {
-  height: var(--toque-tactil)
-}
 
-.modo-tactil #app .sonido .volumen {
-  display: none
-}
 
-.modo-tactil #app .sonido .parlante,
-.modo-tactil #app .idiomas .bandera {
-  min-width: var(--toque-tactil);
-  min-height: var(--toque-tactil);
-  border-color: #0000;
-  place-items: center;
-  display: grid
-}
 
-.modo-tactil #app .sonido,
-.modo-tactil #app .idiomas {
-  gap: 0
-}
 
-.modo-tactil #app .idiomas .bandera.activa .px {
-  outline: 1px solid var(--cian);
-  outline-offset: 2px
-}
 
-.modo-tactil #app .pie-hub .der {
-  display: none
-}
 
-.modo-tactil #app .pie-hub .legal {
-  font-size: 9px
-}
 
-.modo-tactil .barra-nivel .listo span {
-  font-size: 11px;
-  top: -7px;
-  left: auto;
-  right: 4px
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .rotulo-mando,
 .modo-mando [data-accion-mando]>.rotulo-tecla {
@@ -10036,7 +10035,7 @@ html.modo-mando .campo input:not([data-forma]):focus {
 /* Chosen option or active tab (cyan background) with the gamepad focus: the focus paints the text cyan
    too, so it is inverted like the focused main button. Covers SÍ / NO and other segments, tabs, the ALL
    filter, the level-up confirm and the Laboratory's chosen berry */
-html.modo-mando :is(.seg.sel, .interruptor.prendido, .historia-market .pest-market.activa, .equipo-unico .pest.activa, .cuadro-ajustes .pest.activa, .online-pantalla .modo-online.activo, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus {
+html.modo-mando :is(.seg.sel, .interruptor.prendido, .pest-juego.activa, .equipo-unico .pest.activa, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus {
   background: var(--claro);
   --acento: var(--claro);
   color: var(--fondo)
@@ -10875,55 +10874,19 @@ html.modo-mando .escenario .btn-principal:focus:before {
   padding-top: 2px
 }
 
-.modo-tactil .panel-final {
-  gap: 7px;
-  width: 680px;
-  height: 388px;
-  padding: 12px 24px 14px;
-  top: 40px;
-  left: 140px
-}
 
-.modo-tactil .escenario:not(.con-tira) .panel-final {
-  height: 470px
-}
 
-.modo-tactil .figura-final {
-  height: 100px
-}
 
-.modo-tactil .acciones-final {
-  gap: 12px
-}
 
-.modo-tactil .encuentro-victoria .se-abrio {
-  line-height: 16px
-}
 
-.modo-tactil .escena-medalla {
-  height: 92px
-}
 
-.modo-tactil .escenario.con-tira .tu-equipo {
-  top: 436px
-}
 
-.modo-tactil .equipo-transicion>.nota {
-  color: var(--claro);
-  background: #07080cd1;
-  margin: 0;
-  padding: 6px 10px;
-  font-size: 13px;
-  line-height: 1.35
-}
 
-.modo-tactil .encuentro-transicion .pie-transicion {
-  top: 456px
-}
 
-.modo-tactil .cab-orden {
-  height: 16px
-}
+
+
+
+
 
 .tu-equipo {
   --acento: color-mix(in srgb, var(--cian) 55%, var(--fondo));
@@ -11233,91 +11196,37 @@ html.modo-mando .escenario .btn-principal:focus:before {
   color: var(--cian)
 }
 
-.modo-tactil .tu-equipo,
-.modo-tactil .tu-equipo.con-movimientos {
-  align-items: stretch;
-  height: 96px;
-  padding: 10px 14px 10px 22px
-}
 
-.modo-tactil .cab-tu-equipo {
-  flex-flow: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2px;
-  width: 132px
-}
 
-.modo-tactil .cab-tu-equipo .ti {
-  display: none
-}
 
-.modo-tactil .cab-tu-equipo .nom-eq {
-  max-width: 132px;
-  font-size: 14px;
-  line-height: 14px
-}
 
-.modo-tactil .cuerpo-tu-equipo {
-  align-items: stretch
-}
 
-.modo-tactil .flecha-eq,
-.modo-tactil .tu-equipo.con-movimientos .flecha-eq {
-  width: 48px;
-  height: auto
-}
 
-.modo-tactil .tu-equipo .tira-equipo {
-  flex: 1;
-  min-width: 0
-}
 
-.modo-tactil .tu-equipo .tira-equipo .titular,
-.modo-tactil .tu-equipo.con-movimientos .tira-equipo .titular {
-  flex: 1;
-  width: auto;
-  min-height: 0
-}
 
-.modo-tactil .tira-equipo .fila-tira,
-.modo-tactil .tira-equipo .movs-tira {
-  display: none
-}
 
-.modo-tactil .tira-equipo .titular .retrato-tira,
-.modo-tactil .tu-equipo.con-movimientos .titular:not(.vacio) .retrato-tira {
-  width: auto;
-  height: auto;
-  inset: 0
-}
 
-.modo-tactil .tira-equipo .titular .retrato-tira .sprite-cromo {
-  top: 14px;
-  left: 8px
-}
 
-.modo-tactil .cromo[data-tam=tira]>.cabeza-cromo {
-  height: 20px
-}
 
-.modo-tactil .cromo[data-tam=tira] .nombre-cromo {
-  font-size: 13px;
-  line-height: 13px;
-  top: 5px
-}
 
-.modo-tactil .cromo[data-tam=tira] .nv-cromo {
-  top: 4px
-}
 
-.modo-tactil .tira-equipo .mas-tira {
-  font-size: 13px
-}
 
-.modo-tactil .tu-equipo .editar-eq {
-  min-width: 96px
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .cromo {
   font-family: var(--sans);
@@ -11473,180 +11382,77 @@ html.modo-mando .escenario .btn-principal:focus:before {
   right: 0
 }
 
-.modo-tactil .gimnasio-pantalla .banda-gimnasio {
-  height: 96px;
-  top: 62px
-}
 
-.modo-tactil .gimnasio-pantalla .titulo-gimnasio {
-  top: 72px
-}
 
-.modo-tactil .gimnasio-pantalla .se-abre {
-  display: none
-}
 
-.modo-tactil .gimnasio-pantalla .premio-gimnasio {
-  top: 74px
-}
 
-.modo-tactil .escalera.con-ruta>.escalon-ruta {
-  flex-basis: 196px
-}
 
-.modo-tactil .escalon-ruta>.etq,
-.modo-tactil .escalon-ruta>.fila-escalon:nth-of-type(4) {
-  display: none
-}
 
-.modo-tactil .escalon-ruta .fila-escalon {
-  height: 16px
-}
 
-.modo-tactil .escalon-ruta .ayuda-escalon {
-  bottom: 16px;
-  right: 18px
-}
 
-.modo-tactil .cab-rival {
-  height: 18px
-}
 
-.modo-tactil .gimnasio-pantalla .acciones-gimnasio {
-  height: var(--toque-tactil);
-  gap: 14px;
-  top: 384px
-}
 
-.modo-tactil .acciones-gimnasio .btn-principal,
-.modo-tactil .acciones-gimnasio .ruta-gimnasio {
-  width: 320px
-}
 
-.modo-tactil .acciones-gimnasio .ruta-gimnasio {
-  height: var(--toque-tactil);
-  font-size: 16px;
-  line-height: 16px
-}
 
-.modo-tactil .acciones-gimnasio .lado-acciones .nivel-heroe {
-  display: none
-}
 
-.modo-tactil .gimnasio-pantalla .aviso-gimnasio {
-  top: 320px
-}
 
-.modo-tactil .gimnasio-pantalla .tu-equipo,
-.modo-tactil .gimnasio-pantalla .tu-equipo.con-movimientos {
-  height: 80px;
-  padding-top: 9px;
-  padding-bottom: 9px;
-  top: 454px
-}
 
-.modo-tactil .gimnasio-pantalla .cab-tu-equipo {
-  justify-content: center
-}
 
-.modo-tactil .gimnasio-pantalla .cab-tu-equipo .nom-eq {
-  display: none
-}
 
-.modo-tactil .historia-starters .titulo-starters {
-  top: 72px
-}
 
-.modo-tactil .historia-starters .titulo-starters .nota {
-  display: none
-}
 
-.modo-tactil .historia-starters .grilla-starters {
-  top: 102px
-}
 
-.modo-tactil .escenario .starter {
-  gap: 2px;
-  height: 128px
-}
 
-.modo-tactil .escenario .starter canvas {
-  margin-top: -6px
-}
 
-.modo-tactil .starter .nom {
-  font-size: 13px
-}
 
-.modo-tactil .starter .tipos {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  margin-bottom: 6px
-}
 
-.modo-tactil .starter .tipos .chip-tipo {
-  padding: 0 6px;
-  font-size: 11px;
-  line-height: 1;
-  height: 16px
-}
 
-.modo-tactil .starter .orden {
-  width: 20px;
-  height: 20px;
-  font-size: 14px;
-  line-height: 20px
-}
 
-.modo-tactil .historia-starters .elegidos-starters {
-  padding: 12px 16px;
-  top: 366px
-}
 
-.modo-tactil .elegidos-starters>.ti {
-  display: none
-}
 
-.modo-tactil .huecos-starters {
-  gap: 8px
-}
 
-.modo-tactil .hueco-starter {
-  gap: 6px;
-  width: 181px;
-  height: 56px
-}
 
-.modo-tactil .hueco-starter .n {
-  font-size: 18px;
-  line-height: 18px
-}
 
-.modo-tactil .hueco-starter .nom {
-  font-size: 12px
-}
 
-.modo-tactil .hueco-starter .nv {
-  display: none
-}
 
-.modo-tactil .pie-starters .nota,
-.modo-tactil .pie-starters .falta {
-  font-size: 13px;
-  line-height: 15px
-}
 
-.modo-tactil .historia-starters .detalle-dex {
-  gap: 6px;
-  padding: 12px 20px;
-  top: 72px
-}
 
-.modo-tactil .detalle-dex .mov-pk {
-  height: 20px
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .cuadro.cuadro-bienvenida {
   width: 460px
@@ -11688,19 +11494,11 @@ html.modo-mando .escenario .btn-principal:focus:before {
   font-size: var(--tx-dato)
 }
 
-.modo-tactil .ingreso .caja-ingreso {
-  padding: 22px 50px 16px;
-  top: 18px
-}
 
-.modo-tactil .ingreso .nota-ingreso {
-  max-width: 400px
-}
 
-.modo-tactil .ingreso .o-cuenta,
-.modo-tactil .ingreso .etiqueta-ingreso {
-  margin-top: 12px
-}
+
+
+
 
 .cuadro.cuadro-entrega {
   width: 440px
@@ -11724,113 +11522,45 @@ html.modo-mando .escenario .btn-principal:focus:before {
   text-align: center
 }
 
-.modo-tactil .hub .banda-heroe {
-  height: 330px;
-  top: 66px
-}
-
-.modo-tactil .hub .textos-heroe {
-  gap: 8px;
-  top: 74px
-}
-
-.modo-tactil .hub .titulo-heroe {
-  gap: 14px
-}
-
-.modo-tactil .hub .pasos-hub {
-  display: none
-}
-
-.modo-tactil .hub .derecha-hub {
-  width: 296px;
-  top: 74px;
-  left: 640px
-}
-
-.modo-tactil .hub .menu-hub {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  display: grid
-}
 
 
-.modo-tactil .hub .cinta-menu,
-.modo-tactil .hub .menu-hub.bajo .cinta-menu {
-  height: var(--toque-tactil);
-  text-align: center;
-  letter-spacing: .3px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-  padding: 0 22px;
-  font-size: 12px;
-  line-height: 13px
-}
 
-.modo-tactil .hub .cinta-menu>.icono {
-  display: none
-}
 
-.modo-tactil .hub .cinta-menu .lado-cinta {
-  margin-left: 0
-}
 
-.modo-tactil .hub .acciones-heroe {
-  top: 322px
-}
 
-.modo-tactil .hub .acciones-heroe .btn-principal,
-.modo-tactil .hub .acciones-heroe .ruta-heroe {
-  width: 296px
-}
 
-.modo-tactil .hub .ruta-heroe {
-  height: var(--toque-tactil);
-  font-size: 16px;
-  line-height: 16px
-}
 
-.modo-tactil .hub .tu-equipo {
-  top: 404px
-}
 
-.modo-tactil .hub .avisos-hub {
-  top: 350px;
-  left: 640px
-}
 
-.modo-tactil .hub :is(.vs-propio, .vs-jefe, .vs-heroe) {
-  display: none
-}
 
-.modo-tactil .fila-ruta {
-  max-width: 600px
-}
 
-.modo-tactil .cinta-ruta {
-  flex-wrap: wrap;
-  row-gap: 4px;
-  height: auto;
-  min-height: 28px;
-  padding: 6px 22px 6px 24px
-}
 
-.modo-tactil .consejo-guia {
-  max-width: 600px
-}
 
-.modo-tactil .consejo-guia .gris,
-.modo-tactil .hub .btn-pie,
-.modo-tactil .hub .chip-cab.usuario .gris {
-  display: none
-}
 
-.modo-tactil #app button.chip-cab {
-  padding: 0 24px
-}
 
-.modo-tactil .hub .chip-cab.cafecito {
-  display: none
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -17,7 +17,8 @@
 // back to its Poké Ball; Regenerator: going back heals it, so it says the Poké Ball is its second home, whatever its height), esquiva (its dodge comes back sooner:
 // Tangled Feet, Sand Veil, Snow Cloak; it says it can dodge anything unless it is very slow), clima (the weather or
 // terrain it sets on entering, as battle-passives.js CLIMA_AL_ENTRAR: a form whose other form sets another one says
-// it has adapted to the weather of its region).
+// it has adapted to the weather of its region), atrapa (does not let its rivals switch out: Arena Trap, Magnet Pull,
+// Shadow Tag).
 window.__PR_PASIVAS_DATOS = {
  "pasivas": {
   "adaptability": {},
@@ -26,7 +27,7 @@ window.__PR_PASIVAS_DATOS = {
   "analytic": {},
   "anger-point": { "enojo": 1 },
   "anticipation": { "refleja": 1 },
-  "arena-trap": {},
+  "arena-trap": { "atrapa": 1 },
   "battle-armor": { "resiste": 1 },
   "berserk": {},
   "big-pecks": {},
@@ -86,7 +87,7 @@ window.__PR_PASIVAS_DATOS = {
   "liquid-ooze": {},
   "magic-bounce": {},
   "magic-guard": { "resiste": 1 },
-  "magnet-pull": {},
+  "magnet-pull": { "atrapa": 1 },
   "marvel-scale": { "resiste": 1 },
   "mega-launcher": {},
   "misty-surge": { "entorno": 1, "clima": "niebla" },
@@ -127,7 +128,7 @@ window.__PR_PASIVAS_DATOS = {
   "scrappy": { "fantasmas": 1 },
   "screen-cleaner": {},
   "serene-grace": { "punteria": 1 },
-  "shadow-tag": {},
+  "shadow-tag": { "atrapa": 1 },
   "sharpness": { "golpes": 1 },
   "shed-skin": { "sinEstados": 1 },
   "sheer-force": {},
