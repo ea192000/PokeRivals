@@ -1069,14 +1069,6 @@
     for (var i = 0; i < largo; i++) s += abc[bytes[i] % 64];
     return s;
   }
-  function codigoDe(nombre) {
-    var abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-    var h = 2166136261;
-    for (var i = 0; i < nombre.length; i++) { h ^= nombre.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    var s = "";
-    for (var j = 0; j < 8; j++) { s += abc[h % abc.length]; h = Math.imul(h ^ (h >>> 5), 16777619) >>> 0; }
-    return s;
-  }
   function tokenDe(nombre) {
     var payload = btoa(JSON.stringify({ sub: nombre })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     return "e30." + payload + ".local";
@@ -1091,9 +1083,6 @@
       v: 1,
       apodo: apodo,
       hardcore: !!hardcore,
-      // Random value of this account, made on creation: its code (codigoDe) comes from the name plus this, so
-      // two accounts with the same name on different PCs differ. Accounts made before it have none (same code as before)
-      accountSeed: azarId(16),
       marcas: [],
       progreso: null,
       coleccion: [],
@@ -1190,10 +1179,9 @@
     var m = this.inicialNuevaPartidaPlus();
     if (!m) return false;
     var nuevo = estadoInicial(e.apodo, e.hardcore);
-    ["accountSeed", "marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia"].forEach(function (k) {
+    ["marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia"].forEach(function (k) {
       if (e[k] !== undefined) nuevo[k] = JSON.parse(JSON.stringify(e[k]));
     });
-    if (!e.accountSeed) delete nuevo.accountSeed;
     var inicial = JSON.parse(JSON.stringify(m));
     inicial.slot = 0;
     inicial.nivel = 5;
@@ -4660,7 +4648,7 @@
         fase: "lista",
         jugadorId: 1,
         social: {
-          cuenta: { codigo: codigoDe(self.servidor.nombre + (e.accountSeed || "")), apodo: e.apodo, marcas: e.marcas.slice() },
+          cuenta: { codigo: window.__PR_AMIGOS.identity().code, apodo: e.apodo, marcas: e.marcas.slice() },
           amigos: [], entrantes: [], salientes: [], bloqueados: [],
           listas: true, invitaciones: [], aviso: null, borrada: null,
         },
@@ -4668,6 +4656,16 @@
       };
       self.emitirCambio();
       self.emitir({ t: "bienvenida" });
+      // FRIENDS network (friends-net.js): from now on, on any screen; "combate" while the battle (#arena) is on screen
+      var servidor = self.servidor;
+      window.__PR_AMIGOS.start({
+        apodo: function () { return servidor.estado.apodo || ""; },
+        estado: function () {
+          var arena = document.getElementById("arena");
+          if (arena && !arena.hidden) return "combate";
+          return window.__PR_RED && window.__PR_RED.alojandoAmigos() ? "sala" : "libre";
+        },
+      });
     }).catch(function () {
       self.actual = { fase: "desconectado", jugadorId: null, social: null, sala: null };
       self.emitirCambio();

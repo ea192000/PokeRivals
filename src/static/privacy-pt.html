@@ -12,11 +12,11 @@
 <body>
 <main>
   <h1>PokeRivals: política de privacidade</h1>
-  <p class="meta">Última atualização: 17 de dezembro de 2026 · <a href="/static/legal-notice-pt.html">Aviso legal e créditos</a></p>
+  <p class="meta">Última atualização: 20 de dezembro de 2026 · <a href="/static/legal-notice-pt.html">Aviso legal e créditos</a></p>
 
   <p>Esta versão do PokeRivals roda no seu computador: não tem servidores centrais nem contas, e não faz nenhuma
   conexão com a internet por conta própria, com uma exceção: o executável para Windows verifica no GitHub se há uma versão nova ao abrir o menu principal (nada sobre você é enviado; o GitHub vê o seu IP como qualquer site, e só baixa se você escolher BAIXAR). Tudo o que o jogo salva fica no seu computador. Os únicos dados que saem dele
-  são os que você escolhe enviar em uma batalha em rede (veja abaixo).</p>
+  são os que você escolhe enviar em uma batalha em rede (veja abaixo). Com o perfil aberto, ele também se conecta à rede de amigos (veja abaixo).</p>
 
   <h2>O que é salvo</h2>
   <p>Seus perfis: o nome que você escolheu, sua coleção de Pokémon, equipes, itens, Insígnias, missões e recursos.
@@ -35,6 +35,9 @@
   pessoas em quem você confia, e só em redes de confiança. Quando você sai, nada fica guardado em lugar nenhum além dos computadores
   envolvidos. Se você escolher salvar replays, eles ficam guardados apenas no seu computador (no IndexedDB do navegador ou na
   pasta save).</p>
+
+  <h2>Amigos</h2>
+  <p>Com o perfil aberto, o jogo se conecta a relays públicos do Nostr (relay.damus.io, nos.lol, relay.primal.net, nostr.mom) para encontrar seus amigos. Por eles passam seu código de usuário, seu nome de usuário e se você está conectado, em uma sala ou em batalha. As mensagens de chat e os convites são criptografados: só a outra pessoa os lê. As batalhas com amigos vão direto entre os dois computadores (WebRTC); para se encontrar, usam servidores STUN públicos (do Google e da Cloudflare), que veem seu IP. Sua lista de amigos e os chats ficam só no seu computador.</p>
 
   <h2>O que não é feito</h2>
   <p>Nenhum dado pessoal é pedido, não há contas do Google ou do Discord, nenhuma telemetria ou estatística de nenhum tipo

@@ -237,6 +237,17 @@ fn local_ips() -> Vec<String> {
         }
     }
     v.sort();
+    // The one that reaches the internet first (the real network, not a virtual adapter)
+    if let Ok(s) = UdpSocket::bind("0.0.0.0:0") {
+        if s.connect("8.8.8.8:80").is_ok() {
+            if let Ok(SocketAddr::V4(a)) = s.local_addr() {
+                if let Some(i) = v.iter().position(|ip| ip == a.ip()) {
+                    let ip = v.remove(i);
+                    v.insert(0, ip);
+                }
+            }
+        }
+    }
     v.iter().map(|ip| ip.to_string()).collect()
 }
 

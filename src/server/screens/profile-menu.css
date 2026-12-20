@@ -139,6 +139,12 @@
 .contenido-usuario .fila-apodo-cuenta > .etiqueta { grid-column: 1; grid-row: 1; }
 .contenido-usuario .fila-apodo-cuenta > .apodo-cuenta { grid-column: 1; grid-row: 2; margin-bottom: 12px; }
 .contenido-usuario .pie-amigos:not(:has(.campo)) > .btn { grid-column: 2 / 4; grid-row: 1 / 3; justify-self: end; margin-bottom: 12px; }
+/* USER CODE (friends-screen.js): right below USERNAME, like it (rows 3 and 4, COPY on the right); the rows below
+   go two rows down (--fc) */
+.contenido-usuario:has(> .fila-codigo-usuario) { --fc: 2; }
+.contenido-usuario .fila-codigo-usuario > .etiqueta { grid-column: 1; grid-row: 3; }
+.contenido-usuario .fila-codigo-usuario > .apodo-cuenta { grid-column: 1; grid-row: 4; margin-bottom: 12px; }
+.contenido-usuario .fila-codigo-usuario > .btn { grid-column: 2 / 4; grid-row: 3 / 5; justify-self: end; margin-bottom: 12px; }
 /* All the modal's buttons the same height as CLOSE (the footer ones were lower), and the new
    name field too */
 .contenido-usuario .btn.chico,
@@ -240,12 +246,12 @@ html.pr-saliendo .velo-cuadro {
 
 /* NEW GAME + (index.js PRngFila): right below USERNAME, rows 3 and 4; LAST BATTLE and REPLAY (combat-log.css) go
    two rows down */
-.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .etiqueta { grid-column: 1; grid-row: 3; }
-.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .nota-cuenta { grid-column: 1; grid-row: 4; }
-.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .btn { grid-column: 2 / 4; grid-row: 3 / 5; justify-self: end; margin: 0; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .etiqueta { grid-row: 5; margin-top: 12px; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .nota-cuenta { grid-row: 6; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .btn { grid-row: 5 / 7; margin: 12px 0 0; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .etiqueta { grid-row: 7; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .nota-cuenta { grid-row: 8; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .btn { grid-row: 7 / 9; }
+.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .etiqueta { grid-column: 1; grid-row: calc(3 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .nota-cuenta { grid-column: 1; grid-row: calc(4 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-nueva-partida-plus > .btn { grid-column: 2 / 4; grid-row: calc(3 + var(--fc, 0)) / calc(5 + var(--fc, 0)); justify-self: end; margin: 0; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .etiqueta { grid-row: calc(5 + var(--fc, 0)); margin-top: 12px; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .nota-cuenta { grid-row: calc(6 + var(--fc, 0)); }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-registro.fila-registro > .btn { grid-row: calc(5 + var(--fc, 0)) / calc(7 + var(--fc, 0)); margin: 12px 0 0; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .etiqueta { grid-row: calc(7 + var(--fc, 0)); }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .nota-cuenta { grid-row: calc(8 + var(--fc, 0)); }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-repeticion.fila-repeticion > .btn { grid-row: calc(7 + var(--fc, 0)) / calc(9 + var(--fc, 0)); }

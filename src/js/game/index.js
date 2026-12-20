@@ -16575,7 +16575,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.6.4`,
+var FC = `V1.7.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -17581,7 +17581,7 @@ function Nw(e, t, app) {
       r.hidden = !t, r.disabled = !t
     };
   // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(v.fase === `lista` ? window.__PR_AMIGOS_UI?.filaCuenta?.() ?? [] : []), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 

@@ -12,11 +12,11 @@
 <body>
 <main>
   <h1>PokeRivals: privacy policy</h1>
-  <p class="meta">Last updated: December 17, 2026 · <a href="/static/legal-notice-en.html">Legal notice and credits</a></p>
+  <p class="meta">Last updated: December 20, 2026 · <a href="/static/legal-notice-en.html">Legal notice and credits</a></p>
 
   <p>This version of PokeRivals runs on your computer: it has no central servers, no accounts and makes no
   internet connections of its own, with one exception: the Windows executable checks GitHub for a new version when the main menu opens (nothing about you is sent; GitHub sees your IP like any website, and it only downloads if you choose DOWNLOAD). Everything the game saves stays on your computer. The only data that leaves it is
-  what you choose to send in a network battle (see below).</p>
+  what you choose to send in a network battle (see below). With your profile open, it also connects to the friends network (see below).</p>
 
   <h2>What is saved</h2>
   <p>Your profiles: the name you chose, your Pokémon collection, teams, items, badges, missions and resources.
@@ -35,6 +35,9 @@
   people you trust, and only on networks you trust. When you leave, nothing is kept by anyone but the computers
   involved. If you choose to save replays, they are stored only on your computer (in the browser's IndexedDB or in
   the save folder).</p>
+
+  <h2>Friends</h2>
+  <p>With your profile open, the game connects to public Nostr relays (relay.damus.io, nos.lol, relay.primal.net, nostr.mom) to find your friends. Your user code, your username and whether you are connected, in a room or in battle go through them. Chat messages and invitations are encrypted: only the other person reads them. Battles with friends go directly between the two computers (WebRTC); to find each other they use public STUN servers (from Google and Cloudflare), which see your IP. Your friends list and chats stay only on your computer.</p>
 
   <h2>What is not done</h2>
   <p>No personal data is requested, there are no Google or Discord accounts, no telemetry or statistics of any kind

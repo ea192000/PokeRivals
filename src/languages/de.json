@@ -471,7 +471,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "LOKALES NETZ",
+    "subtitulo": "GEGEN ANDERE SPIELER, IM LOKALEN NETZWERK ODER ALS FREUNDE HINZUGEFÜGT",
     "entrenador": "DEIN TRAINER",
     "entrenadorAnterior": "Vorheriger Trainer",
     "entrenadorSiguiente": "Nächster Trainer",
@@ -586,6 +586,9 @@
     "arenaHost": "DAS KAMPFFELD WÄHLT DER HOST",
     "conectando": "Verbinde…",
     "sala": "RAUM",
+    "salaAlojar": "{@onlineScreen.titulo} {@onlineScreen.hostear}",
+    "salaUnirse": "{@onlineScreen.titulo} {@onlineScreen.unirse}",
+    "salaEspectar": "{@onlineScreen.titulo} {@onlineScreen.espectar}",
     "tu": "DU",
     "rival": "{@common.rival}",
     "aliadoSala": "{@settingsTabs.multiBandoOps.aliado}",
@@ -599,6 +602,9 @@
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NICHT BEREIT",
     "pasaleIp": "Gib deine IP und deinen Port dem anderen Spieler (Klick zum Kopieren): ",
+    "ipLocal": "Lokale IP",
+    "ipPublica": "Öffentliche IP",
+    "ipVpn": "VPN-IP",
     "copiado": "KOPIERT!",
     "conectadoA": "Verbunden mit ",
     "errorSinRele": "Der Raum konnte nicht geöffnet werden. (Im Browser das Spiel mit serve.bat ohne --no-network öffnen. Im Desktop-Spiel ist das nicht nötig.)",
@@ -670,7 +676,29 @@
       "oak": "PROF. EICH",
       "ltsurge": "MAJOR BOB"
     },
-    "configurar": "{@trainingScreen.configurar}"
+    "configurar": "{@trainingScreen.configurar}",
+    "amigos": "{@account.tituloAmigos|mayus}",
+    "amigosQue": "Füge Freunde mit ihrem Benutzercode hinzu. Tippe zweimal auf einen verbundenen, um zu chatten.",
+    "codigoAmigo": "{@account.codigoUsuario}",
+    "codigoAmigoPista": "XXXX-XXXX-XXXX",
+    "codigoAmigoNota": "Bitte einen Freund um seinen Benutzercode. Er kann ihn unter {@account.cuenta} kopieren. Mit diesem Code kannst du ihn zu deiner Freundesliste hinzufügen.",
+    "agregar": "HINZUFÜGEN",
+    "tituloAmigos": "FREUNDE ({0})",
+    "sinAmigos": "Du hast noch niemanden hinzugefügt.",
+    "amigoConectado": "{@friends.estado.conectado}",
+    "amigoDesconectado": "{@friends.estado.desconectado}",
+    "amigoEnCombate": "{@friends.estado.enCombate}",
+    "amigoBloqueado": "BLOCKIERT",
+    "codigoInvalido": "Der Code hat 12 Buchstaben und Zahlen, wie XXXX-XXXX-XXXX.",
+    "codigoPropio": "Das ist dein eigener Code.",
+    "codigoYaEsta": "{0} ist schon dein Freund.",
+    "codigoNoEncontrado": "Der Code wurde nicht gefunden. Dein Freund muss das Spiel mindestens einmal geöffnet haben.",
+    "buscandoAmigo": "Suche…",
+    "amigoAgregado": "Du hast {0} hinzugefügt.",
+    "abrirConversacion": "CHAT ÖFFNEN",
+    "amigoEnSala": "{@friends.estado.enSala}",
+    "amigoSinSala": "Der Raum deines Freundes ist nicht erreichbar. Er muss ein Spiel hosten.",
+    "salaAmigos": "RAUM FÜR FREUNDE: lade sie über ihren Chat ein"
   },
   "passives": {
     "adaptability": {
@@ -3780,6 +3808,9 @@
     "cambiarUsernameEn": "BENUTZERNAMEN ÄNDERN IN {0}",
     "salir": "ABMELDEN",
     "usuario": "{@account.busqueda.apodo}",
+    "codigoUsuario": "BENUTZERCODE",
+    "copiar": "{@account.codigoUsuario} KOPIEREN",
+    "copiado": "{@onlineScreen.copiado}",
     "usernameNuevo": "NEUER NAME",
     "usernameNuevoAria": "neuer Benutzername",
     "segundos": "{0} s",
@@ -4786,6 +4817,29 @@
     "codigo": {
       "largo": "Der Freundescode hat 8 Zeichen.",
       "inexistente": "Diesen Code gibt es nicht: Er enthält kein I, L, O, 0 oder 1."
+    },
+    "chat": {
+      "titulo": "{@onlineScreen.chat}",
+      "pista": "{@onlineScreen.chatPista}",
+      "enviar": "{@onlineScreen.chatEnviar}",
+      "rotulo": "{@onlineScreen.rotulo}",
+      "yo": "{@onlineScreen.tu}",
+      "minimizar": "Minimieren",
+      "menu": "AKTIONEN",
+      "cerrar": "{@ui.cerrar}",
+      "alojar": "{@onlineScreen.hostearAccion}",
+      "bloquear": "{@account.bloquear}",
+      "agregar": "ALS FREUND HINZUFÜGEN",
+      "conectado": "{@friends.estado.conectado}",
+      "desconectado": "{@friends.estado.desconectado}",
+      "enCombate": "{@friends.estado.enCombate}",
+      "avisoDesconectado": "{0} ist nicht verbunden. Du kannst schreiben, sobald die Verbindung steht.",
+      "conNoLeidos": "{0} ({1})",
+      "enSala": "{@friends.estado.enSala}",
+      "disponible": "VERFÜGBAR",
+      "unirse": "{@onlineScreen.unirse}",
+      "invitaste": "Du hast {0} in deinen Raum eingeladen.",
+      "teInvita": "{0} lädt dich in den Raum ein."
     }
   },
   "onlineRoom": {
@@ -7958,7 +8012,8 @@
       },
       "red": {
         "comprobar": "Online-Status {@onlineScreen.comprobar|minus}",
-        "exportar": "{@replays.etiqueta|minus|inicial} {@onlineScreen.exportar|minus}"
+        "exportar": "{@replays.etiqueta|minus|inicial} {@onlineScreen.exportar|minus}",
+        "conversacion": "{@onlineScreen.abrirConversacion|minus|inicial}"
       },
       "pausa": {
         "salir": "Kampf {@common.salir|minus}"

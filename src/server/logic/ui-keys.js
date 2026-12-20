@@ -100,6 +100,7 @@
     ] },
     { id: "red", usa: ["principal", "volver", "pestanaAnterior", "pestanaSiguiente", "borrar", "editarEquipo"], acciones: [
       { id: "comprobar", tecla: "c", vista: "salas" },
+      { id: "conversacion", tecla: "c", vista: "amigos" },
       { id: "exportar", tecla: "x", vista: "repeticiones" },
     ] },
     { id: "bienvenida", usa: ["principal", "volver"], acciones: [] },

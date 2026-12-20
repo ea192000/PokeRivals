@@ -471,7 +471,7 @@
   },
   "onlineScreen": {
     "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "REDE LOCAL",
+    "subtitulo": "CONTRA OUTROS JOGADORES, EM REDE LOCAL OU ADICIONANDO-OS COMO AMIGOS",
     "entrenador": "SEU TREINADOR",
     "entrenadorAnterior": "Treinador anterior",
     "entrenadorSiguiente": "Próximo treinador",
@@ -586,6 +586,9 @@
     "arenaHost": "O ANFITRIÃO ESCOLHE A ARENA",
     "conectando": "Conectando…",
     "sala": "SALA",
+    "salaAlojar": "{@onlineScreen.hostear} UMA {@onlineScreen.titulo}",
+    "salaUnirse": "{@onlineScreen.unirse} EM UMA {@onlineScreen.titulo}",
+    "salaEspectar": "{@onlineScreen.espectar} UMA {@onlineScreen.titulo}",
     "tu": "VOCÊ",
     "rival": "{@common.rival}",
     "aliadoSala": "{@settingsTabs.multiBandoOps.aliado}",
@@ -599,6 +602,9 @@
     "marcarListo": "{@onlineScreen.listoTxt}",
     "quitarListo": "NÃO ESTOU PRONTO",
     "pasaleIp": "Passe seu IP e porta ao outro jogador (clique para copiar): ",
+    "ipLocal": "IP local",
+    "ipPublica": "IP público",
+    "ipVpn": "IP VPN",
     "copiado": "COPIADO!",
     "conectadoA": "Conectado a ",
     "errorSinRele": "Não foi possível abrir a sala. (No navegador, é preciso abrir o jogo com serve.bat sem usar --no-network. No jogo de desktop, não.)",
@@ -670,7 +676,29 @@
       "oak": "PROF. OAK",
       "ltsurge": "LT. SURGE"
     },
-    "configurar": "{@trainingScreen.configurar}"
+    "configurar": "{@trainingScreen.configurar}",
+    "amigos": "{@account.tituloAmigos|mayus}",
+    "amigosQue": "Adicione amigos com o código de usuário deles. Toque duas vezes em um conectado para conversar.",
+    "codigoAmigo": "{@account.codigoUsuario}",
+    "codigoAmigoPista": "XXXX-XXXX-XXXX",
+    "codigoAmigoNota": "Peça o código de usuário a um amigo. Ele pode copiá-lo em {@account.cuenta}. Com esse código você pode adicioná-lo à sua lista de amigos.",
+    "agregar": "ADICIONAR",
+    "tituloAmigos": "AMIGOS ({0})",
+    "sinAmigos": "Você ainda não adicionou ninguém.",
+    "amigoConectado": "{@friends.estado.conectado}",
+    "amigoDesconectado": "{@friends.estado.desconectado}",
+    "amigoEnCombate": "{@friends.estado.enCombate}",
+    "amigoBloqueado": "BLOQUEADO",
+    "codigoInvalido": "O código tem 12 letras e números, como XXXX-XXXX-XXXX.",
+    "codigoPropio": "Esse é o seu próprio código.",
+    "codigoYaEsta": "{0} já está nos seus amigos.",
+    "codigoNoEncontrado": "Código não encontrado. Seu amigo precisa ter aberto o jogo pelo menos uma vez.",
+    "buscandoAmigo": "Buscando…",
+    "amigoAgregado": "Você adicionou {0}.",
+    "abrirConversacion": "ABRIR CONVERSA",
+    "amigoEnSala": "{@friends.estado.enSala}",
+    "amigoSinSala": "Não foi possível entrar na sala do seu amigo. Ele precisa estar hospedando uma partida.",
+    "salaAmigos": "SALA DE AMIGOS: convide pelo chat deles"
   },
   "passives": {
     "adaptability": {
@@ -3986,6 +4014,9 @@
     "cambiarUsernameEn": "MUDAR NOME DE USUÁRIO EM {0}",
     "salir": "SAIR DA CONTA",
     "usuario": "{@account.busqueda.apodo}",
+    "codigoUsuario": "CÓDIGO DE USUÁRIO",
+    "copiar": "COPIAR {@account.codigoUsuario}",
+    "copiado": "{@onlineScreen.copiado}",
     "usernameNuevo": "NOVO NOME",
     "usernameNuevoAria": "novo nome de usuário",
     "segundos": "{0} s",
@@ -4992,6 +5023,29 @@
     "codigo": {
       "largo": "O código de amigo tem 8 caracteres.",
       "inexistente": "Esse código não existe: não usa I, L, O, 0 nem 1."
+    },
+    "chat": {
+      "titulo": "{@onlineScreen.chat}",
+      "pista": "{@onlineScreen.chatPista}",
+      "enviar": "{@onlineScreen.chatEnviar}",
+      "rotulo": "{@onlineScreen.rotulo}",
+      "yo": "{@onlineScreen.tu}",
+      "minimizar": "Minimizar",
+      "menu": "AÇÕES",
+      "cerrar": "{@ui.cerrar}",
+      "alojar": "{@onlineScreen.hostearAccion}",
+      "bloquear": "{@account.bloquear}",
+      "agregar": "ADICIONAR AOS AMIGOS",
+      "conectado": "{@friends.estado.conectado}",
+      "desconectado": "{@friends.estado.desconectado}",
+      "enCombate": "{@friends.estado.enCombate}",
+      "avisoDesconectado": "{0} não está conectado. Você poderá escrever quando ele se conectar.",
+      "conNoLeidos": "{0} ({1})",
+      "enSala": "{@friends.estado.enSala}",
+      "disponible": "DISPONÍVEL",
+      "unirse": "{@onlineScreen.unirse}",
+      "invitaste": "Você convidou {0} para sua sala.",
+      "teInvita": "{0} convida você para a sala dele."
     }
   },
   "onlineRoom": {
@@ -8164,7 +8218,8 @@
       },
       "red": {
         "comprobar": "{@onlineScreen.comprobar|minus|inicial} status online",
-        "exportar": "{@onlineScreen.exportar|minus|inicial} {@replays.etiqueta|minus}"
+        "exportar": "{@onlineScreen.exportar|minus|inicial} {@replays.etiqueta|minus}",
+        "conversacion": "{@onlineScreen.abrirConversacion|minus|inicial}"
       },
       "pausa": {
         "salir": "{@common.salir|minus|inicial} do combate"

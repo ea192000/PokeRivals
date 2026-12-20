@@ -1,11 +1,11 @@
 /* GIFTS (gifts.js). ACCOUNT box: the GIFTS row below REPLAY (rows 7 and 8; 9 and 10 with NEW GAME +), its two
    buttons together on the right */
-.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-column: 1; grid-row: 7; margin-top: 12px; }
-.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-column: 1; grid-row: 8; }
-.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-column: 2 / 4; grid-row: 7 / 9; justify-self: end; margin: 12px 0 0; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-row: 9; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-row: 10; }
-.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-row: 9 / 11; }
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-column: 1; grid-row: calc(7 + var(--fc, 0)); margin-top: 12px; }
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-column: 1; grid-row: calc(8 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-column: 2 / 4; grid-row: calc(7 + var(--fc, 0)) / calc(9 + var(--fc, 0)); justify-self: end; margin: 12px 0 0; }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .etiqueta { grid-row: calc(9 + var(--fc, 0)); }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .nota-cuenta { grid-row: calc(10 + var(--fc, 0)); }
+.contenido-usuario:has(> .fila-nueva-partida-plus) .fila-usuario.fila-regalos.fila-regalos > .botones-regalo { grid-row: calc(9 + var(--fc, 0)) / calc(11 + var(--fc, 0)); }
 .botones-regalo {
   gap: 4px;
   display: flex;

@@ -12,11 +12,11 @@
 <body>
 <main>
   <h1>PokeRivals : politique de confidentialité</h1>
-  <p class="meta">Dernière mise à jour : 17 décembre 2026 · <a href="/static/legal-notice-fr.html">Mentions légales et crédits</a></p>
+  <p class="meta">Dernière mise à jour : 20 décembre 2026 · <a href="/static/legal-notice-fr.html">Mentions légales et crédits</a></p>
 
   <p>Cette version de PokeRivals tourne sur ton ordinateur : elle n’a ni serveurs centraux ni comptes, et n’établit
   aucune connexion Internet d’elle-même, à une exception près : l’exécutable Windows vérifie sur GitHub s’il existe une nouvelle version à l’ouverture du menu principal (rien sur toi n’est envoyé ; GitHub voit ton IP comme n’importe quel site, et le téléchargement n’a lieu que si tu choisis TÉLÉCHARGER). Tout ce que le jeu enregistre reste sur ton ordinateur. Les seules données qui
-  en sortent sont celles que tu choisis d’envoyer lors d’un combat en réseau (voir ci-dessous).</p>
+  en sortent sont celles que tu choisis d’envoyer lors d’un combat en réseau (voir ci-dessous). Avec ton profil ouvert, il se connecte aussi au réseau d’amis (voir plus bas).</p>
 
   <h2>Ce qui est enregistré</h2>
   <p>Tes profils : le nom que tu as choisi, ta collection de Pokémon, tes équipes, objets, Badges, missions et ressources.
@@ -35,6 +35,9 @@
   joue qu’avec des personnes en qui tu as confiance, et seulement sur des réseaux de confiance. Quand tu te déconnectes, rien
   n’est conservé, sauf sur les ordinateurs concernés. Si tu choisis d’enregistrer des rediffusions, elles restent uniquement sur ton
   ordinateur (dans l’IndexedDB du navigateur ou dans le dossier save).</p>
+
+  <h2>Amis</h2>
+  <p>Avec ton profil ouvert, le jeu se connecte à des relais Nostr publics (relay.damus.io, nos.lol, relay.primal.net, nostr.mom) pour trouver tes amis. Y passent ton code utilisateur, ton nom d’utilisateur et si tu es connecté, dans un salon ou en combat. Les messages de discussion et les invitations sont chiffrés : seule l’autre personne les lit. Les combats entre amis passent directement entre les deux ordinateurs (WebRTC) ; pour se trouver, ils utilisent des serveurs STUN publics (de Google et Cloudflare), qui voient ton IP. Ta liste d’amis et les discussions restent uniquement sur ton ordinateur.</p>
 
   <h2>Ce qui n’est pas fait</h2>
   <p>Aucune donnée personnelle n’est demandée, il n’y a pas de comptes Google ou Discord, aucune télémétrie ni statistique

@@ -444,6 +444,8 @@ enjoy this version, you can support it on
   [PokéAPI](https://pokeapi.co/).
 - **Fonts:** Press Start 2P, Oxanium and Atkinson Hyperlegible Next, under the
   SIL Open Font License 1.1.
+- **Code:** [noble-secp256k1](https://github.com/paulmillr/noble-secp256k1)
+  by Paul Miller, under the MIT License (`src/js/vendor/`).
 - **Trademarks:** Pokémon and its characters belong to Nintendo, Creatures Inc.,
   GAME FREAK inc. and The Pokémon Company. This fan project is not affiliated
   with or endorsed by them.

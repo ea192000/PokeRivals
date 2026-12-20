@@ -117,7 +117,19 @@ def local_ips():
         s.close()
     except OSError:
         pass
-    return sorted(ip for ip in ips if not ip.startswith("127."))
+    v = sorted(ip for ip in ips if not ip.startswith("127."))
+    # The one that reaches the internet first (the real network, not a virtual adapter)
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        if ip in v:
+            v.remove(ip)
+            v.insert(0, ip)
+    except OSError:
+        pass
+    return v
 
 
 class Client:

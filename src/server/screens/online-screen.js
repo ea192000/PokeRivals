@@ -30,7 +30,7 @@
     if (b && b.focus) b.focus({ preventScroll: true });
   }
 
-  var MODOS_PESTANA = ["hostear", "unirse", "espectar", "repeticiones"];
+  var MODOS_PESTANA = ["amigos", "hostear", "unirse", "espectar", "repeticiones"];
 
   function cantidadFija(reglas) {
     var c = reglas && reglas.cantidad;
@@ -179,6 +179,15 @@
   }
 
   // Copy to the clipboard (with a plan B for when the browser does not allow it)
+  // What kind of address an IP is, to name it on screen instead of showing it (someone may be recording)
+  function tipoIp(ip) {
+    var t = textos();
+    var n = String(ip).split(".").map(Number);
+    if (n[0] === 10 || n[0] === 127 || (n[0] === 172 && n[1] >= 16 && n[1] <= 31) || (n[0] === 192 && n[1] === 168)) return t.ipLocal;
+    if (n[0] === 100 && n[1] >= 64 && n[1] <= 127) return t.ipVpn;
+    return t.ipPublica;
+  }
+
   function copiarTexto(texto) {
     var viejo = function () {
       var a = document.createElement("textarea");
@@ -199,7 +208,7 @@
 
   function porDefecto() {
     return {
-      modo: "hostear",
+      modo: "amigos",
       puerto: PUERTO_BASE,
       ip: "",
       clave: "", // the one my room asks for (host)
@@ -220,7 +229,7 @@
     try {
       var g = JSON.parse(localStorage.getItem(CLAVE) || "null");
       if (g && typeof g === "object") {
-        if (g.modo === "hostear" || g.modo === "unirse" || g.modo === "espectar" || g.modo === "repeticiones") c.modo = g.modo;
+        if (MODOS_PESTANA.indexOf(g.modo) >= 0) c.modo = g.modo;
         if (typeof g.puerto === "number") c.puerto = g.puerto;
         if (typeof g.ip === "string") c.ip = g.ip;
         if (typeof g.clave === "string") c.clave = g.clave.slice(0, CLAVE_MAX);
@@ -258,7 +267,37 @@
   function writeRooms(list) {
     try { localStorage.setItem(ROOMS_KEY, JSON.stringify(list)); } catch (e) { /* unsaved */ }
   }
-  function sameRoom(r, ip, port) { return r.ip === ip && r.port === port; }
+  function sameRoom(r, ip, port) { return !!r.ip && r.ip === ip && r.port === port; }
+  function esPub(p) { return /^[0-9a-f]{64}$/.test(String(p || "")); }
+  // One entry per host: the local network (ip and port), the friend (amigo: their public key, whose code is the
+  // account's code, friends-net.js) or both. d: what was just learned { ip, port, key, host, amigo }.
+  // The same friend: that entry is updated. Another friend: a new entry (the other one stays as it was). An entry
+  // without a friend at the same address is the same room, now known: it is completed
+  function remember(d) {
+    var list = readRooms();
+    var amigo = esPub(d.amigo) ? d.amigo : null;
+    var junta = { ip: "", port: 0, key: "", host: "", date: Date.now() };
+    var resto = [];
+    list.forEach(function (r) {
+      var mismaDir = !!d.ip && !r.amigo && sameRoom(r, d.ip, d.port);
+      var es = amigo ? r.amigo === amigo || mismaDir : mismaDir;
+      if (!es) { resto.push(r); return; }
+      if (!junta.ip && r.ip) { junta.ip = r.ip; junta.port = r.port; junta.key = r.key || ""; }
+      if (!junta.host && r.host) junta.host = r.host;
+    });
+    if (d.ip) { junta.ip = d.ip; junta.port = d.port; if (d.key !== undefined) junta.key = d.key || ""; }
+    if (d.host) junta.host = String(d.host).slice(0, 24);
+    if (amigo) junta.amigo = amigo;
+    if (!junta.ip && !junta.amigo) return;
+    writeRooms([junta].concat(resto));
+  }
+  function roomKey(r) { return r.amigo ? "amigo:" + r.amigo : r.ip + ":" + r.port; }
+  // The friend of an account code (the room's "cuenta"), already known or asked on the relays
+  function amigoDeCuenta(cuenta) {
+    var A = window.__PR_AMIGOS;
+    if (!A || !A.normalizeCode(cuenta)) return Promise.resolve(null);
+    return A.findCode(cuenta).then(function (r) { return r ? r.pub : null; }, function () { return null; });
+  }
   // Is someone hosting there? The relay answers a plain GET (relay.rs / serve.py, /ping) without joining the room,
   // so the host sees nothing. No answer in 5 s (closed, another program, an old version): false. Not less: the first
   // connection to a name like "localhost" may try IPv6 first and take a couple of seconds
@@ -274,9 +313,7 @@
   }
   // Joining again with another key (or another host name) updates it
   function rememberRoom(ip, port, key, host) {
-    var list = readRooms().filter(function (r) { return !sameRoom(r, ip, port); });
-    list.unshift({ ip: ip, port: port, key: key || "", host: host || "", date: Date.now() });
-    writeRooms(list);
+    remember({ ip: ip, port: port, key: key || "", host: host || "" });
   }
 
   // ---- Screen ----------------------------------------------------------------------------
@@ -308,8 +345,11 @@
     if (aqui() && libre()) self.avisar(t.comprobandoSalas, false);
     var faltan = rooms.length;
     rooms.forEach(function (r) {
-      var k = r.ip + ":" + r.port;
-      pingRoom(r.ip, r.port).then(function (v) {
+      var k = roomKey(r);
+      // Hosting if the local network answers or if the friend's presence says so
+      var amigoAloja = !!r.amigo && !!window.__PR_AMIGOS && window.__PR_AMIGOS.status(r.amigo).estado === "sala";
+      var ping = amigoAloja ? Promise.resolve(true) : r.ip ? pingRoom(r.ip, r.port) : Promise.resolve(false);
+      ping.then(function (v) {
         self.online[k] = v;
         if (self.alComprobar) self.alComprobar();
         if (--faltan || !aqui() || self.aviso.textContent !== t.comprobandoSalas) return;
@@ -409,6 +449,11 @@
     if (primario) primario.focus({ preventScroll: true });
     // The saved rooms' first check (then every minute: see Pantalla)
     this.comprobarSalas();
+    // A friend's chat asked to host with them or to join their room (__PR_ONLINE.conAmigo)
+    window.__PR_ONLINE.actual = this;
+    var pendiente = window.__PR_ONLINE.pendiente;
+    window.__PR_ONLINE.pendiente = null;
+    if (pendiente) this.conAmigo(pendiente.accion, pendiente.pub);
   };
 
   // arena: the host's room one (if not passed, the one I chose)
@@ -594,8 +639,8 @@
 
     // The game's tab bar (index.js, __PR_PESTANAS); data-foco stays modo-<tab> (the keys and the focus look for it)
     var tabs = window.__PR_PESTANAS(MODOS_PESTANA.map(function (modo) {
-      return { id: modo, texto: { hostear: t.hostear, unirse: t.unirse, espectar: t.espectar, repeticiones: t.repeticiones }[modo],
-        ayuda: { hostear: t.hostearQue, unirse: t.unirseQue, espectar: t.espectarQue, repeticiones: t.repQue }[modo] };
+      return { id: modo, texto: { amigos: t.amigos, hostear: t.hostear, unirse: t.unirse, espectar: t.espectar, repeticiones: t.repeticiones }[modo],
+        ayuda: { amigos: t.amigosQue, hostear: t.hostearQue, unirse: t.unirseQue, espectar: t.espectarQue, repeticiones: t.repQue }[modo] };
     }), this.c.modo, function (modo) {
       if (self.c.modo === modo) return;
       self.c.modo = modo;
@@ -628,7 +673,8 @@
     this.botonesFila = [];
     // Each tab's help is the "?" at the end of the tab bar, like the SHOP's
     this.subtitulo.textContent = t.subtitulo;
-    var cuerpo = this.c.modo === "hostear" ? this.cuerpoHostear()
+    var cuerpo = this.c.modo === "amigos" ? this.cuerpoAmigos()
+      : this.c.modo === "hostear" ? this.cuerpoHostear()
       : this.c.modo === "repeticiones" ? this.cuerpoRepeticiones()
       : this.cuerpoUnirse(this.c.modo === "espectar");
     this.avisar("");
@@ -692,6 +738,42 @@
     return el("span", "clave-con-ver", f.label, ver);
   };
 
+  // IP, ports and friend codes: the key's SHOW / HIDE switch, but shown until HIDE (all of them change together; the
+  // choice lasts while the screen is open)
+  Pantalla.prototype.conVer = function (label, nombre) {
+    var self = this;
+    var t = textos();
+    label.classList.add("campo-dato");
+    var ver = window.__PR_OPCIONES([{ valor: true, texto: t.mostrarClave }, { valor: false, texto: t.ocultarClave }],
+      !this.ocultarDatos, function (si) {
+        self.ocultarDatos = !si;
+        self.mostrarDatos();
+      }, { nombre: nombre });
+    ver.classList.add("ver-dato");
+    label.classList.toggle("clave-oculta", !!this.ocultarDatos);
+    return el("span", "clave-con-ver", label, ver);
+  };
+
+  // A friend's code in a list: as dots while hidden
+  Pantalla.prototype.codigoVisible = function (code) {
+    return this.ocultarDatos ? String(code).replace(/[^-]/g, "\u2022") : code;
+  };
+
+  Pantalla.prototype.mostrarDatos = function () {
+    var si = !this.ocultarDatos;
+    var self = this;
+    if (!this.raiz) return;
+    [].slice.call(this.raiz.querySelectorAll(".campo-dato")).forEach(function (c) { c.classList.toggle("clave-oculta", !si); });
+    [].slice.call(this.raiz.querySelectorAll("[data-codigo]")).forEach(function (c) { c.textContent = self.codigoVisible(c.dataset.codigo); });
+    [].slice.call(this.raiz.querySelectorAll(".ver-dato")).forEach(function (v) {
+      [].slice.call(v.children).forEach(function (b, i) {
+        var esta = (i === 0) === si;
+        b.classList.toggle("sel", esta);
+        b.setAttribute("aria-checked", String(esta));
+      });
+    });
+  };
+
   // Shows or hides every key on screen (fields, their switches, the room's header); with a field, only that one
   Pantalla.prototype.mostrarClaves = function (campo) {
     var si = !!this.verClaves;
@@ -723,6 +805,151 @@
     return el("div", "fila-online", el("span", "ti" + (ayuda ? " ti-ayuda" : ""), titulo, ayuda), control, !ayuda && nota ? el("span", "nota-online", nota) : null);
   };
 
+  // FRIENDS (friends-net.js): the code field to add one (only to MY list) and the list with connected / not; the
+  // blocked ones at the end. Choosing a row twice (double click, Enter or A again) opens its chat
+  Pantalla.prototype.cuerpoAmigos = function () {
+    var self = this;
+    var api = this.api;
+    var t = textos();
+    var A = window.__PR_AMIGOS;
+
+    var codigo = this.campo("", { maxlength: 14, placeholder: t.codigoAmigoPista, clase: "campo-ip", aria: t.codigoAmigo });
+    codigo.input.addEventListener("keydown", function (e) { window.__PR_KEYS.principal(e, function () { self.confirmar(); }); });
+    this.inputCodigo = codigo.input;
+
+    // ADD only with something that reads as a code (12 letters and numbers, with or without dashes)
+    var agregar = api.boton(t.agregar, function () { self.confirmar(); }, { rol: "primario", tecla: "principal" });
+    agregar.dataset.foco = "primario";
+    var validar = function () { agregar.disabled = !A.normalizeCode(codigo.input.value); };
+    codigo.input.addEventListener("input", validar);
+    this.validarCodigo = validar;
+    validar();
+
+    var lista = el("div", "lista-rep");
+    var titulo = el("span", "ti");
+    var elegido = null;
+    var filas = function () {
+      var amigos = A.friends().map(function (f) { return { pub: f.pub, apodo: f.apodo, code: f.code, online: f.online, estado: f.estado, bloqueado: false }; });
+      var bloq = A.blocked().map(function (b) { return { pub: b.pub, apodo: b.apodo, code: b.code, online: false, estado: "off", bloqueado: true }; });
+      // Connected first, then by name
+      amigos.sort(function (a, b) { return (b.online - a.online) || String(a.apodo).localeCompare(String(b.apodo)); });
+      return amigos.concat(bloq);
+    };
+    var sel = function () { return filas().filter(function (f) { return f.pub === elegido; })[0] || null; };
+    var abrirChat = function (f) {
+      if (!f || f.bloqueado) return;
+      if (window.__PR_CHAT) window.__PR_CHAT.abrir(f.pub);
+    };
+    var chat = api.boton(t.abrirConversacion, function () { abrirChat(sel()); }, { tecla: "red.conversacion", clase: "config-online" });
+    chat.dataset.foco = "amigo-chat";
+    var borrar = api.boton(t.eliminar, function () {
+      var f = sel();
+      if (!f) return;
+      if (f.bloqueado) A.unblock(f.pub);
+      A.remove(f.pub);
+      elegido = null;
+      pintar();
+      self.inputCodigo.focus();
+    }, { tecla: "borrar", clase: "config-online" });
+    borrar.dataset.foco = "amigo-borrar";
+    // BLOCK is in the chat's menu; a blocked one is taken off the list here (UNBLOCK)
+    this.botonesFila = [agregar, chat, borrar];
+
+    var estadoTexto = function (f) {
+      if (f.bloqueado) return t.amigoBloqueado;
+      if (!f.online) return t.amigoDesconectado;
+      return f.estado === "combate" ? t.amigoEnCombate : f.estado === "sala" ? t.amigoEnSala : t.amigoConectado;
+    };
+    var ponerBotones = function () {
+      var f = sel();
+      chat.disabled = !f || f.bloqueado;
+      borrar.disabled = !f;
+      var etq = borrar.querySelector(".texto-btn");
+      var nuevo = f && f.bloqueado ? t.desbloquear : t.eliminar;
+      if (etq && etq.textContent !== nuevo) { etq.textContent = nuevo; delete borrar.dataset.encajeHecho; api.formar(borrar); }
+      lista.querySelectorAll(".fila-rep").forEach(function (b) {
+        var si = b.dataset.amigo === elegido;
+        b.classList.toggle("elegida", si);
+        b.setAttribute("aria-pressed", String(si));
+      });
+    };
+    var pintar = function () {
+      var todas = filas();
+      titulo.textContent = t.tituloAmigos(todas.filter(function (f) { return !f.bloqueado; }).length);
+      if (!sel()) elegido = null;
+      if (!todas.length) {
+        lista.replaceChildren(el("p", "nota-online", t.sinAmigos));
+        ponerBotones();
+        return;
+      }
+      var foco = document.activeElement && lista.contains(document.activeElement) ? document.activeElement.dataset.amigo : null;
+      lista.replaceChildren.apply(lista, todas.map(function (f) {
+        var code = el("small", "info-rep", self.codigoVisible(f.code));
+        code.dataset.codigo = f.code;
+        var fila = el("button", "fila-rep",
+          el("span", "cabeza-rep", el("b", "nombres-rep", String(f.apodo || self.codigoVisible(f.code)))), code);
+        fila.type = "button";
+        fila.dataset.foco = "amigo-" + f.code;
+        fila.dataset.amigo = f.pub;
+        fila.setAttribute("data-forma", "/16 /16");
+        fila.addEventListener("click", function () {
+          if (elegido === f.pub) { abrirChat(f); return; }
+          elegido = f.pub;
+          ponerBotones();
+        });
+        fila.addEventListener("dblclick", function () { abrirChat(f); });
+        var marca = el("span", "marca " + (f.online ? "sala-online" : "sala-offline"), estadoTexto(f));
+        marca.dataset.forma = "/ /";
+        marca.addEventListener("click", function () { fila.click(); });
+        return el("div", "caja", fila, marca);
+      }));
+      ponerBotones();
+      if (lista.isConnected) api.formar(lista);
+      if (foco) {
+        var vuelta = lista.querySelector('[data-amigo="' + foco + '"]');
+        if (vuelta) vuelta.focus({ preventScroll: true });
+      }
+    };
+    this.pintarAmigos = pintar;
+    // Live: presence and list changes repaint while the tab is on screen
+    if (this.quitarAmigos) this.quitarAmigos();
+    var quitar = A.on(function (e) {
+      if (!lista.isConnected) { quitar(); return; }
+      if (e.t === "presence" || e.t === "friends") pintar();
+    });
+    this.quitarAmigos = quitar;
+    pintar();
+
+    return el("div", "cuerpo-modo-online",
+      this.fila(t.codigoAmigo, this.conVer(codigo.label, t.codigoAmigo), t.codigoAmigoNota),
+      titulo,
+      marco(el("div", "marco-rep", lista)));
+  };
+
+  // ADD: looks the code up on the relays (a few seconds) and adds it to MY friends
+  Pantalla.prototype.agregarAmigo = function () {
+    var self = this;
+    var t = textos();
+    var A = window.__PR_AMIGOS;
+    var texto = this.inputCodigo ? this.inputCodigo.value : "";
+    if (!A.normalizeCode(texto)) { this.avisar(t.codigoInvalido, true); if (this.inputCodigo) this.inputCodigo.focus(); return; }
+    if (this.buscandoAmigo) return;
+    this.buscandoAmigo = true;
+    this.avisar(t.buscandoAmigo);
+    A.add(texto).then(function (r) {
+      self.buscandoAmigo = false;
+      if (r.ok) {
+        if (self.inputCodigo) { self.inputCodigo.value = ""; if (self.validarCodigo) self.validarCodigo(); }
+        self.avisar(t.amigoAgregado(String(r.friend.apodo || A.codeOf(r.friend.pub))));
+      } else {
+        self.avisar(r.error === "propio" ? t.codigoPropio
+          : r.error === "yaEsta" ? t.codigoYaEsta(String(r.friend.apodo || A.codeOf(r.friend.pub)))
+          : r.error === "noEncontrado" ? t.codigoNoEncontrado : t.codigoInvalido, true);
+      }
+      if (self.pintarAmigos) self.pintarAmigos();
+    });
+  };
+
   Pantalla.prototype.cuerpoHostear = function () {
     var self = this;
     var api = this.api;
@@ -736,7 +963,7 @@
     this.pintarResumen();
 
     return el("div", "cuerpo-modo-online",
-      this.fila(t.puerto, this.campoPuerto(), t.firewall),
+      this.fila(t.puerto, this.conVer(this.campoPuerto(), t.puerto), t.firewall),
       this.fila(t.clave, this.campoClave("clave"), t.claveNota),
       el("span", "ti", t.resumen),
       this.resumen);
@@ -838,7 +1065,7 @@
     var lista = el("div", "lista-rep");
     var titulo = el("span", "ti", t.tituloSalas(rooms.length));
     var chosen = null;
-    var keyOf = function (r) { return r.ip + ":" + r.port; };
+    var keyOf = roomKey;
     // ONLINE / OFFLINE per room (the replays' tag), from comprobarSalas
     var online = this.online;
     var showStatus = function () {
@@ -859,6 +1086,7 @@
       rooms = rooms.filter(function (r) { return keyOf(r) !== k; });
       writeRooms(rooms);
       chosen = null;
+      self.amigoElegido = null;
       paint();
       self.inputIp.focus();
     }, { tecla: "borrar", clase: "config-online" });
@@ -879,7 +1107,10 @@
       var ipv = self.inputIp.value.trim();
       var portv = parseInt(self.inputPuerto.value, 10);
       var hit = rooms.filter(function (r) { return sameRoom(r, ipv, portv); })[0];
+      // A chosen friend without an address stays chosen while the fields are empty
+      if (!hit && !ipv && self.amigoElegido && chosen === "amigo:" + self.amigoElegido) { mark(); return; }
       chosen = hit ? keyOf(hit) : null;
+      self.amigoElegido = hit && hit.amigo || null;
       mark();
     };
     var paint = function () {
@@ -894,10 +1125,14 @@
         // A lock after the address if the room had a key
         var candado = r.key && api.icono ? el("span", "candado-sala", api.icono("candado", 1)) : null;
         if (candado) { candado.setAttribute("role", "img"); candado.setAttribute("aria-label", t.clave); candado.title = t.clave; }
+        // Only the name (a friend's, the one heard now; until their presence arrives, the one saved) and the date:
+        // no address or code on screen (recordings)
+        var A = window.__PR_AMIGOS;
+        var oido = r.amigo && A ? A.nameOf(r.amigo) : "";
+        var titulo = String((r.amigo && oido && oido !== A.codeOf(r.amigo) ? oido : r.host) || "?");
         var fila = el("button", "fila-rep",
-          el("span", "cabeza-rep", el("b", "nombres-rep", keyOf(r)), candado),
-          // Who hosted it (when it was saved) - date
-          el("small", "info-rep", r.host ? String(r.host) + " - " + cuando : cuando));
+          el("span", "cabeza-rep", el("b", "nombres-rep", titulo), candado),
+          el("small", "info-rep", cuando));
         var marca = el("span", "marca sin-dato", t.salaOffline);
         marca.dataset.forma = "/ /";
         marca.dataset.sala = keyOf(r);
@@ -908,6 +1143,9 @@
         fila.setAttribute("data-forma", "/16 /16");
         fila.addEventListener("click", function () {
           chosen = keyOf(r);
+          self.amigoElegido = r.amigo || null;
+          // Only a friend (never on the local network): the fields stay empty
+          if (!r.ip) { self.inputIp.value = ""; claveInput.value = ""; mark(); return; }
           self.inputIp.value = r.ip;
           self.inputPuerto.value = String(r.port);
           claveInput.value = r.key || "";
@@ -929,8 +1167,8 @@
     matchFields();
 
     return el("div", "cuerpo-modo-online",
-      this.fila(t.ip, ip.label, t.ipNota),
-      this.fila(t.puerto, puerto, t.puertoNotaInv),
+      this.fila(t.ip, this.conVer(ip.label, t.ip), t.ipNota),
+      this.fila(t.puerto, this.conVer(puerto, t.puerto), t.puertoNotaInv),
       this.fila(t.clave, clave, t.claveNotaInv),
       titulo,
       marco(el("div", "marco-rep", lista)));
@@ -1098,6 +1336,9 @@
   // HOST / JOIN: validates what was typed and saves it. The real connection arrives in stage 2.
   Pantalla.prototype.confirmar = function () {
     var t = textos();
+    if (this.c.modo === "amigos") { this.agregarAmigo(); return; }
+    // JOIN / SPECTATE a friend without an address: only through the friend
+    if (this.c.modo !== "hostear" && this.amigoElegido && !(this.inputIp && this.inputIp.value.trim())) { this.conectar({ amigo: this.amigoElegido }); return; }
     var puerto = parseInt(this.inputPuerto ? this.inputPuerto.value : "", 10);
     if (!(puerto >= 1024 && puerto <= 65535)) {
       this.avisar(t.errorPuerto, true);
@@ -1117,7 +1358,8 @@
       this.c.ip = ip;
     }
     guardar(this.c);
-    this.conectar();
+    // With the chosen friend too: the local network first, then the friend
+    this.conectar(this.c.modo !== "hostear" && this.amigoElegido ? { amigo: this.amigoElegido, conIp: true } : null);
   };
 
   // ---- Modals (same rows as SETTINGS) --------------------------------------------------
@@ -1534,29 +1776,71 @@
     if (r) r.cerrar();
   };
 
-  Pantalla.prototype.conectar = function () {
+  // Hosting always takes the local network and friends (__PR_RED.alojar). amigos (optional): { invitar: pub } invites
+  // them once the room is open; { amigo: pub } joins theirs through the friend, { amigo, conIp } the local network first
+  Pantalla.prototype.conectar = function (amigos) {
     var self = this;
     var t = textos();
     var host = this.c.modo === "hostear";
     if (!window.__PR_RED) { this.avisar(t.errorSinRele, true); return; }
     this.cerrarRed();
+    var amigo = amigos && amigos.amigo || null;
     var sala = { host: host, espectador: this.c.modo === "espectar", espectadores: [], ips: [], otro: null, yoListo: false, reglas: null, conectado: false,
-      ip: host ? "127.0.0.1" : this.c.ip, puerto: this.c.puerto, empezando: false };
+      ip: host ? "127.0.0.1" : amigo && !amigos.conIp ? "" : this.c.ip, puerto: amigo && !amigos.conIp ? 0 : this.c.puerto, empezando: false,
+      amigo: amigo, invitar: amigos && amigos.invitar || null };
     this.sala = sala;
     this.avisar(t.conectando, false);
-    this.red = window.__PR_RED.conectar({
+    var op = {
       rol: host ? "host" : "guest",
       ip: sala.ip,
       puerto: sala.puerto,
+      amigo: sala.amigo,
       alMensaje: function (m) { if (self.sala === sala) self.alMensaje(m); },
       alCerrar: function (motivo) { if (self.sala === sala) self.alCortar(motivo); },
-    });
+    };
+    this.red = host ? window.__PR_RED.alojar(op) : window.__PR_RED.unirse(op);
   };
+
+  // From a friend's chat (friends-screen.js): HOST GAME opens a friends room and invites them; JOIN enters theirs
+  Pantalla.prototype.conAmigo = function (accion, pub) {
+    if (this.sala) {
+      // Already hosting: only the invitation
+      if (accion === "alojar" && this.sala.host) { invitar(pub); return; }
+      this.salirDeSala();
+    }
+    this.c.modo = accion === "alojar" ? "hostear" : "unirse";
+    // Joining: with their saved address, the local network first
+    var guardada = readRooms().filter(function (r) { return r.amigo === pub && r.ip; })[0];
+    if (accion !== "alojar" && guardada) { this.c.ip = guardada.ip; this.c.puerto = guardada.port; this.c.claveInv = guardada.key || ""; }
+    guardar(this.c);
+    this.pintarModo();
+    this.pintarEntrenador();
+    this.conectar(accion === "alojar" ? { invitar: pub } : { amigo: pub, conIp: !!guardada });
+  };
+
+  // Guest / spectator in a room: saved in JOIN with what is known of the host, the address and the friend (the friend
+  // from the room's account code when it came in through the local network)
+  Pantalla.prototype.recordarSala = function (m) {
+    var s = this.sala;
+    var apodo = m.perfil && m.perfil.apodo;
+    var porAmigo = s.amigo && this.red && this.red.via ? this.red.via() === "amigo" : !s.ip;
+    var dir = porAmigo ? s.lanHost || null : { ip: s.ip, port: s.puerto };
+    var base = { host: apodo };
+    if (dir && dir.ip) { base.ip = dir.ip; base.port = dir.port; if (!porAmigo) base.key = this.c.claveInv; }
+    if (s.amigo) { base.amigo = s.amigo; remember(base); return; }
+    remember(base);
+    amigoDeCuenta(m.perfil && m.perfil.cuenta).then(function (p) { if (p) remember({ ip: base.ip, port: base.port, amigo: p, host: apodo }); });
+  };
+
+  function invitar(pub) {
+    if (window.__PR_AMIGOS) window.__PR_AMIGOS.send(pub, { t: "invitacion" }).catch(function () { /* the chat shows the state */ });
+    if (window.__PR_CHAT) window.__PR_CHAT.invitacionEnviada(pub);
+  }
 
   Pantalla.prototype.alCortar = function (motivo) {
     var t = textos();
     var s = this.sala;
-    var texto = !s.conectado ? (s.host ? (motivo === "puertoOcupado" ? t.puertoOcupado : t.errorSinRele) : t.errorSinAnfitrion) : t.seCorto;
+    var texto = !s.conectado ? (s.host ? (motivo === "puertoOcupado" ? t.puertoOcupado : t.errorSinRele) : s.amigo ? t.amigoSinSala : t.errorSinAnfitrion) : t.seCorto;
     this.red = null;
     this.salirDeSala(texto, true);
   };
@@ -1586,7 +1870,10 @@
       s.conectado = true;
       var self = this;
       if (s.host) s.ips = m.ips || [];
-      else huellaJuego().then(function (h) {
+      if (s.host && s.invitar) { invitar(s.invitar); s.invitar = null; }
+      // In through the friend: the host's local network address, to try it first next time
+      if (!s.host && m.lan && Array.isArray(m.lan.ips) && m.lan.ips.length) s.lanHost = { ip: String(m.lan.ips[0]), port: Number(m.lan.puerto) || 0 };
+      huellaJuego().then(function (h) {
         if (self.sala !== s || !self.red) return;
         s.huella = h;
         if (s.espectador) self.red.enviar({ t: "hola", rol: "espectador", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", clave: self.c.claveInv || "" });
@@ -1619,7 +1906,8 @@
         return;
       }
       // Room key: the one sent by whoever enters must match exactly (none, if the room has none)
-      if (String(m.clave || "") !== (this.c.clave || "")) { this.red.enviar({ t: "rechazo", motivo: "clave", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
+      // Friends (WebRTC ids a1..a3) do not need the key: they come in by their own key pair
+      if (!/^a\d/.test(String(m.de)) && String(m.clave || "") !== (this.c.clave || "")) { this.red.enviar({ t: "rechazo", motivo: "clave", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
       // Blocked account (BLOCK): it does not get in, as player or spectator
       var cuenta = String(m.cuenta || "").slice(0, 32);
       if (cuenta && this.bloqueado(cuenta)) { this.red.enviar({ t: "rechazo", motivo: "bloqueado", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
@@ -1636,6 +1924,10 @@
       var equipoRecibido = Array.isArray(m.equipo) ? m.equipo.slice(0, 6).map(soloCamposValidos) : [];
       // The host checks what the guest sends (species, level, attacks, passive, items) before letting them in
       if (this.invalidos(equipoRecibido).length) { this.red.enviar({ t: "rechazo", motivo: "equipo", para: m.de }); this.red.enviar({ t: "echar", id: m.de }); return; }
+      // Whoever came in stays in JOIN as a friend if their key is known (their presence says when they host)
+      var pubOtro = this.red.pubDe ? this.red.pubDe(m.de) : null;
+      if (pubOtro) remember({ amigo: pubOtro, host: m.apodo });
+      else amigoDeCuenta(cuenta).then(function (p) { if (p) remember({ amigo: p, host: m.apodo }); });
       s.otro = { id: m.de, apodo: String(m.apodo || "").slice(0, 24), cuenta: cuenta, entrenador: String(m.entrenador || ""), entrenador2: String(m.entrenador2 || m.entrenador || ""), sorteados: this.sorteadosValidos(m.sorteados), p2: m.p2 === true, equipo: equipoRecibido, pokemon: equipoRecibido.length, listo: false };
       this.enviarSala();
     } else if (m.t === "equipo") {
@@ -1670,7 +1962,7 @@
     var s = this.sala;
     if (s.espectador) { this.mensajeEspectador(m); return; }
     if (m.t === "sala") {
-      if (!s.conocida) { s.conocida = true; rememberRoom(s.ip, s.puerto, this.c.claveInv, m.perfil && m.perfil.apodo); }
+      if (!s.conocida) { s.conocida = true; this.recordarSala(m); }
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
       s.otro = { apodo: (m.perfil && m.perfil.apodo) || "", cuenta: String((m.perfil && m.perfil.cuenta) || "").slice(0, 32), entrenador: (m.perfil && m.perfil.entrenador) || "", entrenador2: (m.perfil && m.perfil.entrenador2) || "", p2: !!(m.perfil && m.perfil.p2), pokemon: m.perfil && m.perfil.pokemon, listo: !(m.perfil && m.perfil.listo === false) };
       // A host I blocked: out of the room
@@ -2426,7 +2718,7 @@
     var t = textos();
     var s = this.sala;
     if (m.t === "salaEsp") {
-      if (!s.conocida) { s.conocida = true; rememberRoom(s.ip, s.puerto, this.c.claveInv, m.perfil && m.perfil.apodo); }
+      if (!s.conocida) { s.conocida = true; this.recordarSala(m); }
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
       s.anfitrion = m.perfil || null;
       s.otro = m.rival || null;
@@ -2467,7 +2759,7 @@
     var tecleando = this.enfocadoEnChat();
     if (this.miniEnSala !== true) this.pintarEquipoMini(); // in the room it is repainted only when the team changes
     // Where you are connected goes in the header's subtitle, with the room
-    this.subtitulo.textContent = t.sala + " · " + t.espectar + " · " + t.conectadoA.toUpperCase() + s.ip + ":" + s.puerto;
+    this.subtitulo.textContent = t.salaEspectar + " · " + t.conectadoA.toUpperCase() + String((s.anfitrion && s.anfitrion.apodo) || tipoIp(s.ip)).toUpperCase();
     this.panelModo.replaceChildren(cartas, this.zonaSala());
     if (this.raiz && this.raiz.isConnected) api.formar(this.panelModo);
     if (tecleando) this.devolverFocoAlChat();
@@ -2538,24 +2830,34 @@
 
     // In the header's subtitle, after the room: the IPs to give (click copies) or where you are connected
     var info = el("span", "info-sala");
-    if (s.host) {
-      var ips = (s.ips && s.ips.length ? s.ips : ["127.0.0.1"]).map(function (ip) { return ip + ":" + s.puerto; });
+    var porAmigo = !s.host && s.amigo && (!this.red || !this.red.via || this.red.via() === "amigo");
+    if (s.host && !(s.ips && s.ips.length)) {
+      info.textContent = t.salaAmigos.toUpperCase();
+    } else if (porAmigo) {
+      info.textContent = t.conectadoA.toUpperCase() + String(window.__PR_AMIGOS ? window.__PR_AMIGOS.nameOf(s.amigo) : "").toUpperCase();
+    } else if (s.host) {
+      // Each address by its kind (LOCAL IP, VPN IP...; numbered if there are several of one), the click copies it
+      var ips = s.ips && s.ips.length ? s.ips : ["127.0.0.1"];
+      var tipos = ips.map(tipoIp);
       info.appendChild(document.createTextNode(t.pasaleIp.toUpperCase()));
-      ips.forEach(function (texto, i) {
+      ips.forEach(function (ip, i) {
         if (i) info.appendChild(document.createTextNode("  ·  "));
-        var b = el("span", "ip-copiable", texto);
+        var iguales = tipos.filter(function (x) { return x === tipos[i]; }).length;
+        var nombre = (tipos[i] + (iguales > 1 ? " " + (tipos.slice(0, i).filter(function (x) { return x === tipos[i]; }).length + 1) : "")).toUpperCase();
+        var texto = ip + ":" + s.puerto;
+        var b = el("span", "ip-copiable", nombre);
         b.setAttribute("role", "button");
         b.addEventListener("click", function () {
           copiarTexto(texto);
           b.textContent = t.copiado;
-          setTimeout(function () { b.textContent = texto; }, 1000);
+          setTimeout(function () { b.textContent = nombre; }, 1000);
         });
         info.appendChild(b);
       });
       this.spanClave = el("span", "clave-sala", this.textoClave());
       info.appendChild(this.spanClave);
     } else {
-      info.textContent = t.conectadoA.toUpperCase() + s.ip + ":" + s.puerto;
+      info.textContent = t.conectadoA.toUpperCase() + String((s.otro && s.otro.apodo) || tipoIp(s.ip)).toUpperCase();
     }
 
     this.resumen = marco(el("div", "resumen-online compacto"));
@@ -2611,7 +2913,7 @@
     // EDIT follows the lock (READY on / off)
     var editar = this.raiz.querySelector('[data-foco="equipo"]');
     if (editar) { if (this.equipoBloqueo()) editar.setAttribute("aria-disabled", "true"); else editar.removeAttribute("aria-disabled"); }
-    this.subtitulo.replaceChildren(document.createTextNode(t.sala + " · " + (s.host ? t.hostear : t.unirse) + " · "), info);
+    this.subtitulo.replaceChildren(document.createTextNode((s.host ? t.salaAlojar : t.salaUnirse) + " · "), info);
     this.panelModo.replaceChildren.apply(this.panelModo, [cartas]
       .concat([this.zonaSala()]));
     igualarAcciones(cartas);
@@ -2666,6 +2968,16 @@
         return;
       }
     }
+    // FRIENDS: erase / chat with the chosen one (not while typing in a field)
+    if (this.c.modo === "amigos" && !this.sala && !escribe) {
+      var am = K.es(e, "borrar") ? "amigo-borrar" : K.es(e, "red.conversacion") ? "amigo-chat" : null;
+      if (am) {
+        e.preventDefault();
+        var bam = raiz.querySelector('[data-foco="' + am + '"]:not(:disabled)');
+        if (bam) bam.click();
+        return;
+      }
+    }
     // JOIN / SPECTATE: check the saved rooms, erase the chosen one (not while typing in a field)
     if ((this.c.modo === "unirse" || this.c.modo === "espectar") && !this.sala && !escribe) {
       var salas = K.es(e, "red.comprobar") ? "salas-comprobar" : K.es(e, "borrar") ? "sala-borrar" : null;
@@ -2695,5 +3007,12 @@
     // For replay-files.js: the game's fingerprint and the recorded intentions as the network's messages
     huella: function () { return huellaJuego(); },
     Pantalla: Pantalla, // for tests from the console
+    // From a friend's chat: host with them or join their room (opens NETWORK BATTLE if it is not on screen)
+    conAmigo: function (accion, pub) {
+      var p = window.__PR_ONLINE.actual;
+      if (p && p.raiz && p.raiz.isConnected) { p.conAmigo(accion, pub); return; }
+      window.__PR_ONLINE.pendiente = { accion: accion, pub: pub };
+      if (window.__PR_IR) window.__PR_IR("enRed");
+    },
   };
 })();

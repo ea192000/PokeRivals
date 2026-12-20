@@ -189,14 +189,14 @@
 
 /* ACCOUNT box (profile-menu.css places each row in a fixed grid and hides the code and ACCOUNT rows): LAST BATTLE
    goes right below USERNAME, rows 3 and 4 (USERNAME already leaves the space below it) */
-.contenido-usuario .fila-usuario.fila-registro.fila-registro > .etiqueta { grid-column: 1; grid-row: 3; }
-.contenido-usuario .fila-usuario.fila-registro.fila-registro > .nota-cuenta { grid-column: 1; grid-row: 4; }
-.contenido-usuario .fila-usuario.fila-registro.fila-registro > .btn { grid-column: 2 / 4; grid-row: 3 / 5; justify-self: end; margin: 0; }
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .etiqueta { grid-column: 1; grid-row: calc(3 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .nota-cuenta { grid-column: 1; grid-row: calc(4 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-registro.fila-registro > .btn { grid-column: 2 / 4; grid-row: calc(3 + var(--fc, 0)) / calc(5 + var(--fc, 0)); justify-self: end; margin: 0; }
 
 /* REPLAY (replay-files.js): below LAST BATTLE, rows 5 and 6 */
-.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .etiqueta { grid-column: 1; grid-row: 5; margin-top: 12px; }
-.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .nota-cuenta { grid-column: 1; grid-row: 6; }
-.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .btn { grid-column: 2 / 4; grid-row: 5 / 7; justify-self: end; margin: 12px 0 0; }
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .etiqueta { grid-column: 1; grid-row: calc(5 + var(--fc, 0)); margin-top: 12px; }
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .nota-cuenta { grid-column: 1; grid-row: calc(6 + var(--fc, 0)); }
+.contenido-usuario .fila-usuario.fila-repeticion.fila-repeticion > .btn { grid-column: 2 / 4; grid-row: calc(5 + var(--fc, 0)) / calc(7 + var(--fc, 0)); justify-self: end; margin: 12px 0 0; }
 
 /* VIEW REPLAY notices (another version, unreadable file) */
 .cuadro-repeticion { width: 420px; }

@@ -1,0 +1,220 @@
+/* FRIENDS (friends-screen.js). Chat windows: a stage of their own over the screens (outside #app, same scale),
+   docked at the bottom, from the left (the screens' buttons are usually on the right), side by side. Each window is the game's box (cabeza-bloque + cuerpo-bloque) and the
+   inside copies the room's chat (online-screen.css: chat-msgs, chat-fila, nick-chat) */
+.capa-chats {
+  position: fixed;
+  z-index: 30;
+  overflow: visible;
+  pointer-events: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 24px;
+}
+.capa-chats[hidden] {
+  display: none;
+}
+.capa-chats .ventana-chat {
+  pointer-events: auto;
+  /* 4 fill the screen's content width (24 px margins, as the home's YOUR TEAM): (960 - 48 - 3 * 12) / 4 */
+  width: 219px;
+}
+/* Minimized and without the mouse over it: 75% opacity, so it does not hide the screen */
+.capa-chats .ventana-chat.minimizada {
+  opacity: .75;
+  transition: opacity .15s;
+}
+.capa-chats .ventana-chat.minimizada:hover,
+.capa-chats .ventana-chat.minimizada:focus-within {
+  opacity: 1;
+}
+/* Minimized: no ACTIONS (the bar is only for opening it again) */
+.capa-chats .ventana-chat.minimizada .caja-opciones-chat {
+  display: none;
+}
+.capa-chats .ventana-chat .cabeza-bloque {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.capa-chats .ventana-chat .titulo-bloque {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.capa-chats .botones-chat {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  margin-right: -10px;
+}
+.capa-chats .botones-chat .btn {
+  height: 16px;
+  padding: 0 6px;
+  color: var(--claro);
+}
+.capa-chats .ventana-chat > .marco-bloque > .cuerpo-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+  height: 210px;
+  padding: 8px 12px;
+}
+.capa-chats .ventana-chat.minimizada > .marco-bloque > .cuerpo-bloque {
+  display: none;
+}
+/* Next to the name: green connected, red not */
+.capa-chats .punto-chat {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 -2px 0 -12px;
+  transform: translateY(-1px);
+  border-radius: 50%;
+  background: #ff3b3b;
+}
+.capa-chats .punto-chat.conectado {
+  background: #2fdc5c;
+}
+/* A message of theirs not seen yet: the name breathes white / black until the chat is clicked */
+.capa-chats .ventana-chat.sin-ver .titulo-bloque {
+  animation: respirar-chat 1.6s ease-in-out infinite;
+}
+@keyframes respirar-chat {
+  0%, 100% { color: #fff; }
+  50% { color: #000; }
+}
+/* ACTIONS: the gym's HEAL dropdown (potions.css), the list below the button */
+.capa-chats .caja-opciones-chat {
+  position: relative;
+}
+.capa-chats .caja-opciones-chat.abierta {
+  z-index: 2;
+}
+.capa-chats .botones-chat .opciones-chat {
+  padding: 0 10px;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 4px;
+}
+.capa-chats .opciones-chat .pr-flecha {
+  font-style: normal;
+  color: var(--gris);
+}
+.capa-chats .caja-opciones-chat.abierta .opciones-chat,
+.capa-chats .opciones-chat:hover {
+  --acento: var(--cian);
+}
+.capa-chats .lista-opciones-chat {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 6px;
+  background: var(--bloque);
+  box-shadow: 0 0 0 1px var(--cian);
+  filter: var(--sombra-chica);
+}
+.capa-chats .lista-opciones-chat .btn {
+  height: 24px;
+  padding: 0 14px;
+  justify-content: start;
+  color: var(--claro);
+}
+.capa-chats .estado-chat {
+  flex: none;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+  color: var(--gris);
+}
+.capa-chats .estado-chat.libre {
+  color: var(--cian);
+}
+.capa-chats .estado-chat[hidden],
+.capa-chats .lista-opciones-chat[hidden],
+.capa-chats .lista-opciones-chat .btn[hidden],
+.capa-chats .aviso-chat[hidden] {
+  display: none;
+}
+.capa-chats .aviso-chat {
+  flex: none;
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--tx-dato);
+  line-height: 1.45;
+  color: var(--gris);
+}
+.capa-chats .chat-msgs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: var(--dato);
+  font-weight: 700;
+  font-size: var(--tx-dato);
+  line-height: 1.35;
+  color: var(--claro);
+  overflow-wrap: anywhere;
+  padding-right: 4px;
+}
+.capa-chats .chat-msgs::-webkit-scrollbar {
+  width: 6px;
+}
+.capa-chats .chat-msgs::-webkit-scrollbar-track {
+  background: var(--bloque-2);
+}
+.capa-chats .chat-msgs::-webkit-scrollbar-thumb {
+  background: var(--cian);
+  border-radius: 0;
+}
+.capa-chats .chat-msgs::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+.capa-chats .nick-chat {
+  font-weight: 900;
+  letter-spacing: .5px;
+  color: var(--cian);
+}
+.capa-chats .nick-chat.rol-guest {
+  color: var(--magenta);
+}
+.capa-chats .msg-sistema {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  color: var(--gris);
+}
+.capa-chats .msg-sistema .btn {
+  height: 16px;
+}
+.capa-chats .chat-fila {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.capa-chats .chat-fila .campo {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  padding: 0 8px;
+}
+.capa-chats .chat-fila .campo input {
+  font-size: var(--tx-dato);
+  letter-spacing: .3px;
+}
+.capa-chats .chat-fila .btn {
+  flex: none;
+  height: 18px;
+}
