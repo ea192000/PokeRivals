@@ -226,6 +226,7 @@ import {
   mt as Mn,
   pt as Nn,
   y as Pn,
+  prKeyCampo,
   zt as Fn
 } from "/js/game/index.js";
 import {
@@ -4655,13 +4656,13 @@ var ls = class {
       }
       this.verFin(), this.terminada && this.retirarAlFinal(), this.marcarIguales()
     }
-    // Two that look the same on the field (same species, both shiny or both not): P1 over the ones on your side (you and your ally), P2 over the rivals.
+    // Two that look the same on the field (same sprite, prKeyCampo, both shiny or both not): P1 over the ones on your side (you and your ally), P2 over the rivals.
     // Off in SETTINGS > INTERFACE (P1 / P2 MARKS). Without a local player (spectator, replay) "your side" is the first trainer's
     marcarIguales() {
       let yo = (this.jugadores.find(e => e.def.local) ?? this.jugadores[0])?.def.ladoId,
         vivos = this.jugadores.map(e => this.actorVisibleDe(e.def.id)).filter(e => e && e.isAlive && !e.isRetired),
         cuantos = new Map,
-        igual = e => `${e.key}|${!!e.__shiny}`;
+        igual = e => `${prKeyCampo(e)}|${!!e.__shiny}`;
       for (let e of vivos) cuantos.set(igual(e), (cuantos.get(igual(e)) ?? 0) + 1);
       for (let e of this.jugadores)
         for (let t of e.def.actores) {

@@ -3615,7 +3615,7 @@ window.__PR_UI = {
   iconoObjeto: (e, t) => sg(e, t),
   // Sprite sizes of the shop's Pokémon cards (Rainbow Dust, vitamins...)
   tamCarta: () => DS,
-  // HALL OF FAME: a champion team's photo (team [{dex, shiny, unown, baya}], arena, when it was won)
+  // HALL OF FAME: a champion team's photo (team [{dex, shiny, baya}], arena, when it was won)
   fotoCampeones: (e, t, n) => PRfotoCampeones(e, t, n),
   // A challenge mode's key by its number (run.modo: 0 the story, 10 the single tournament)
   claveModo: e => Ve[e] ?? null
@@ -5218,7 +5218,8 @@ function Uu(e, t) {
     // Megas / species held items / exclusive Z crystals: not a generic "equip anyone" tip
     if (n.clase === `evolucion` || n.clase === `pocion` || ef?.k === `mega` || ef?.especies || ef?.k === `zExclusivo`) continue;
     let esUnico = n.clase === `baya` || n.clase === `consumible` || n.clase === `cristal`,
-      t = e.find(e => esUnico ? !e.conBaya : !e.conEquipable);
+      // Not a second Z crystal or policy next to the one in its item slot
+      t = e.find(e => esUnico ? !e.conBaya && prCabeJunto(Yt(n.objeto), e.equipable) : !e.conEquipable);
     if (t) return {
       k: `equipar`,
       hueco: t.hueco,
@@ -5376,6 +5377,31 @@ function prSirveDeBaya(e) {
   if (!(e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal`)) return !1;
   // Exclusive Z crystals only fit their species (same idea as Light Ball / mega stones)
   return Yt(e.objeto)?.efecto?.k !== `zExclusivo`
+}
+
+// One of each per Pokémon: "cristal" (Z crystal) or "seguro" (policy), they fit both slots; null for the rest
+function prUnico(o) {
+  let k = o?.efecto?.k;
+  return k === `seguro` || k === `seguroFallo` ? `seguro` : k === `zTipo` || k === `zExclusivo` ? `cristal` : null
+}
+// Whether an item fits a slot (equipable = item slot, baya = berry slot)
+function prCabeEnHueco(o, hueco) {
+  return hueco === `equipable` ? o?.clase === `equipable` || !!prUnico(o) : o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal`
+}
+// It can go next to what the other slot holds (otroId): never two Z crystals or two policies
+function prCabeJunto(o, otroId) {
+  let u = prUnico(o);
+  return !u || u !== prUnico(otroId == null ? void 0 : Yt(otroId))
+}
+// Like hf, but each empty slot only takes what permite(slot, itemId) allows
+function prRepartir(vacio, lista, permite) {
+  let n = lista.map(e => ({
+    ...e
+  }));
+  return vacio.map((e, r) => {
+    let t = e ? n.find(e => e.cantidad > 0 && permite(r, e.objeto)) : void 0;
+    return t ? (t.cantidad--, t.objeto) : null
+  })
 }
 
 // Exclusive Z crystal ↔ team member (by species key or dex)
@@ -6331,7 +6357,8 @@ function gf(e, t, n) {
   if (!r) return;
   let i = r.inventario().filter(e => {
       let o = Yt(e.objeto);
-      return n === `baya` ? o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal` : o?.clase === n
+      // Suggested: the item slot only gets held items (a crystal or a policy is chosen by hand there)
+      return n === `baya` ? prCabeEnHueco(o, `baya`) : o?.clase === n
     }).map(e => ({
       ...e
     })),
@@ -6365,10 +6392,11 @@ function gf(e, t, n) {
         resto.push(a);
         continue
       }
-      let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && prEncajaZEx(o.efecto, e.delHueco(r)));
+      let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && prEncajaZEx(o.efecto, e.delHueco(r)) && prCabeJunto(o, e.delHueco(r)?.equipable));
       s >= 0 && a.cantidad > 0 && (puesto[s] = a.objeto, a.cantidad--)
     }
-    let l = hf(vacio.map((e, t) => e && puesto[t] == null), resto),
+    // Never a second Z crystal or policy next to the one in the item slot
+    let l = prRepartir(vacio.map((e, t) => e && puesto[t] == null), resto, (r, id) => prCabeJunto(Yt(id), e.delHueco(r)?.equipable)),
       c = puesto[t] ?? l[t];
     return c == null ? void 0 : Yt(c)
   }
@@ -7064,6 +7092,7 @@ function Tp(e, t, n, r, i) {
 }
 
 function Ep(e, t, n, r, i, a, o = !1) {
+  e = prMissingVisto(e);
   let s = document.createElement(`canvas`);
   return s.className = `retrato`, s.width = 1, s.height = 1, s.dataset.key = e, xp(e, t, o).then(e => {
     if (!e) return;
@@ -7099,6 +7128,7 @@ function Ap(e = 1) {
 }
 
 function jp(e, t, n, r = !1) {
+  e = prMissingVisto(e);
   let i = document.createElement(`span`);
   i.className = `celda-retrato`, i.style.width = `${n.w}px`, i.style.height = `${n.h}px`, n.arriba && i.style.setProperty(`--arriba`, `${n.arriba}px`);
   let a = document.createElement(`canvas`);
@@ -7253,9 +7283,10 @@ var Yp = {
   },
   Xp = e => e.normalize(`NFD`).replace(/\p{M}/gu, ``).toLowerCase();
 
+// A number matches the one shown (#000 for MissingNo., #052 for a regional 1052)
 function Zp(e, t, n, r) {
   let i = Xp(e.trim());
-  return !i || Xp(t).includes(i) || n.includes(i) || String(r) === i.replace(/^#?0*/, ``)
+  return !i || Xp(t).includes(i) || n.includes(i) || /^#?\d+$/.test(i) && String(r % 1e3) === (i.replace(/^#?0*/, ``) || `0`)
 }
 
 function Qp(e, t) {
@@ -7474,17 +7505,39 @@ var _m = () => Gp().coleccion,
 function prTiposEditor(key, tipos, puesto) {
   return key === `missingno` ? [[`ghost`, `flying`, `rock`][((puesto % 3) + 3) % 3]] : tipos ?? []
 }
-// The picture of MissingNo.: the Unown its team gave it (cosmetic, random; the slot only decides the type).
-// ? is the default sheets (missingno = folder 1000); the others are missingno-a ... missingno-z and -exclamacion (1000-A ... 1000-!).
+// The picture of MissingNo. follows its type (its team slot, m.puesto): Ghost = missingno-ghost (folder 1000),
+// Flying = missingno-flying (2000), Rock = missingno-rock (3000). Without a slot it stays missingno, which the
+// portraits show as one of the three at random (prMissingVisto).
 function prSpriteKey(m) {
-  let u = m?.unown;
   // Easter egg: Pikachu holding the Ash-Pikastal Z (156) wears Ash's cap in its portraits (sprites/0025/AshPortrait)
-  if (m?.key === `pikachu` && m?.baya === 156) return `pikachu-gorra`;
-  return m?.key === `missingno` && typeof u === `string` && /^[a-z]$|^exclamacion$/.test(u) ? `missingno-${u}` : m?.key
+  if (m?.key === `pikachu` && [m?.baya, m?.objeto, m?.equipable].includes(156)) return `pikachu-gorra`;
+  if (m?.key === `missingno` && typeof m.puesto === `number`) return prFormaMissing(prTiposEditor(`missingno`, null, m.puesto)[0]);
+  return m?.key
+}
+function prFormaMissing(tipo) {
+  return tipo === `flying` ? `missingno-flying` : tipo === `rock` ? `missingno-rock` : `missingno-ghost`
+}
+// MissingNo. outside a team (Pokédex, shop, Safari…): a random form on every screen, with its type
+// (manifest.js reads window.__PR_MISSING_TIPO), so the picture and the type always go together
+function prMissingSortear() {
+  window.__PR_MISSING_TIPO = [`ghost`, `flying`, `rock`][Math.random() * 3 | 0]
+}
+prMissingSortear();
+// Key of the sprite on the field (P1/P2 marks): transformation, mega/Gigamax, MissingNo. form
+function prKeyCampo(e) {
+  return e && (e.__transformado || (e.data?.dex >= 7e3 && (e.data.dex >= 9e3 ? e.__gmax?.key : e.__mega?.key)) || e.__spriteMissing || e.key)
+}
+// Key of the HUD portrait (fogged token too): the field one, plus Pikachu's cap (only on the portrait)
+function prKeyHud(e) {
+  return e && (e.__transformado || (e.data?.dex >= 7e3 && (e.data.dex >= 9e3 ? e.__gmax?.key : e.__mega?.key)) || e.__spriteMissing || e.__gorra || e.key)
+}
+
+function prMissingVisto(e) {
+  return e === `missingno` ? prFormaMissing(window.__PR_MISSING_TIPO) : e
 }
 window.__PR_SPRITE_KEY = prSpriteKey;
 function prClaveEditor(key, puesto, miembro) {
-  return prSpriteKey({ key, unown: miembro?.unown, baya: miembro?.baya })
+  return prSpriteKey({ key, puesto, baya: miembro?.baya, objeto: miembro?.objeto, equipable: miembro?.equipable })
 }
 
 function bm(e) {
@@ -8763,10 +8816,6 @@ function LhCalcular(e, t) {
       ...e.ev && e.naturaleza ? {
         ev: e.ev,
         naturaleza: e.naturaleza
-      } : {},
-      // The Unown MissingNo. wears in the active team (picture only)
-      ...e.dex === 1000 && typeof e.unown === `string` ? {
-        unown: e.unown
       } : {}
     }]
   })
@@ -9199,11 +9248,11 @@ function _g(e) {
     hueco: a
   } = t, c = gg(r, i), l = rm(`detalle-objeto`), u = t => l.ver(yg(e, a, i, t ?? c ?? null, t !== null && t !== c, c));
   u(null);
-  let cabeEnPestana = o => i === `equipable` ? o?.clase === `equipable` : o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal`,
-    d = e => n.inventario().filter(t => {
-      let o = Yt(t.objeto);
-      return e === `baya` ? o?.clase === `baya` || o?.clase === `consumible` || o?.clase === `cristal` : o?.clase === e
-    }).reduce((e, t) => e + t.cantidad, 0),
+  // What the other slot holds: a Z crystal or a policy there leaves out a second one here
+  let otroHueco = i === `equipable` ? `baya` : `equipable`,
+    enOtro = gg(r, otroHueco),
+    cabeEnPestana = o => prCabeEnHueco(o, i) && prCabeJunto(o, enOtro),
+    d = e => n.inventario().filter(t => prCabeEnHueco(Yt(t.objeto), e)).reduce((e, t) => e + t.cantidad, 0),
     PF = window.__PR_FILTROS,
     listaObj, pintarLista = () => {
       let ok = id => {
@@ -9215,10 +9264,15 @@ function _g(e) {
         // (those of other teams already count there)
         enEquipo = new Set(e.equipo().miembros.map((x, k) => e.delHueco(k)?.slot).filter(x => x != null)),
         yaVisto = new Set(o.map(x => x.objeto)),
-        s = n.coleccion().filter(e => {
-          let id = gg(e, i);
-          return e.slot !== r.slot && enEquipo.has(e.slot) && id !== void 0 && ok(id) && !yaVisto.has(id) && (yaVisto.add(id), !0)
-        }),
+        // A Z crystal or a policy also comes from the other slot of a teammate
+        s = n.coleccion().flatMap(e => e.slot !== r.slot && enEquipo.has(e.slot) ? [i, otroHueco].map(h => ({
+          t: e,
+          id: gg(e, h),
+          h
+        })) : []).filter(({
+          id,
+          h
+        }) => id !== void 0 && (h === i || prUnico(Yt(id))) && cabeEnPestana(Yt(id)) && ok(id) && !yaVisto.has(id) && (yaVisto.add(id), !0)),
         q = PF?.queryObj?.(e) || ``,
         hijos = [];
       if (q && !o.length && !s.length) hijos = [PF.nadaObj()];
@@ -9235,12 +9289,13 @@ function _g(e) {
         }
         s.length > 0 && hijos.push(k(`span`, {
           class: `sub-lista`
-        }, G().enOtros), ...s.map(t => {
-          let n = gg(t, i) ?? 0;
-          return vg(e, n, `de:${t.slot}`, k(`span`, {
-            class: `quien`
-          }, G().lleva(e.nombre(t.key).toUpperCase())), () => e.ponerObjeto(a, i, n, t.slot), u)
-        }))
+        }, G().enOtros), ...s.map(({
+          t,
+          id: n,
+          h
+        }) => vg(e, n, `de:${t.slot}:${h}`, k(`span`, {
+          class: `quien`
+        }, G().lleva(e.nombre(t.key).toUpperCase())), () => e.ponerObjeto(a, i, n, t.slot, h), u)))
       }
       listaObj.replaceChildren(...hijos), E(listaObj)
     },
@@ -9288,7 +9343,7 @@ function yg(e, t, n, r, i, a) {
     });
   // REMOVE with the gamepad (the editor's arrows only go through data-foco)
   s && (s.dataset.foco = `quitar-objeto`);
-  let pie = n === `equipable` || o && (o.efecto?.k === `seguro` || o.efecto?.k === `seguroFallo`) ? G().noSeGasta : o && o.clase === `cristal` ? G().cristalGasta : G().bayaGasta;
+  let pie = prUnico(o) === `seguro` ? G().noSeGasta : prUnico(o) === `cristal` ? G().cristalGasta : n === `equipable` ? G().noSeGasta : G().bayaGasta;
   // Same rows as the moves' SALE / ENTRA: the one it holds like the one going out and, below it, the one being looked at like the one coming in
   let fila = (x, q, c) => k(`div`, {
       class: `cmp-fila fila-objeto`
@@ -9488,9 +9543,10 @@ var Ng = (e, t, n) => e === `equipable` ? {
     baya: n
   } : {}
 };
-async function Pg(e, t, n, r, i) {
+// h: the slot it is taken from on the teammate i (a Z crystal or a policy can come from the other one)
+async function Pg(e, t, n, r, i, h = n) {
   let a = e.delHueco(t);
-  if (a && (i === void 0 || await kg(e, t, Ng(n, i, null))) && !await kg(e, t, Ng(n, a.slot, r)) && i !== void 0 && r) {
+  if (a && (i === void 0 || await kg(e, t, Ng(h, i, null))) && !await kg(e, t, Ng(n, a.slot, r)) && i !== void 0 && r) {
     let t = Yt(r);
     e.avisar(`error`, z().pedidos.noSePuso(t ? an(t) : z().pedidos.elObjeto))
   }
@@ -9744,8 +9800,8 @@ function Jg(e, t, n, r, i) {
     let n = a.miembros[t];
     return k(`span`, {
       class: `mini`,
-      "data-tipo": n ? e.ctx.manifest.pokemon[n.key]?.tipos[0] : void 0
-    }, n ? jp(prSpriteKey({ key: n.key, unown: n.key === `missingno` ? window.__PR_PASIVAS_SRV?.unownDe?.(idxEq, n.lugar) : void 0 }), `frente`, Bg) : null)
+      "data-tipo": n ? prTiposEditor(n.key, e.ctx.manifest.pokemon[n.key]?.tipos, t)[0] : void 0
+    }, n ? jp(prSpriteKey({ key: n.key, puesto: t }), `frente`, Bg) : null)
   })), r ? k(`span`, {
     class: `acc nota`
   }, ...z().selector.guardaEsc(PRk().rotulo(`principal`), PRk().rotulo(`volver`)).split(` · `).map(t => k(`span`, {}, t))) : Yg(e, n, t.equipos.length, i))
@@ -10342,11 +10398,11 @@ var D_ = class {
     evolucionar(e, t, a) {
       this.u.enviando.includes(e) || jg(this, e, t, a)
     }
-    ponerObjeto(e, t, n, r) {
+    ponerObjeto(e, t, n, r, h) {
       this.u.enviando.includes(e) || (this.e.esperando?.k === `objeto` && (this.e = {
         ...this.e,
         esperando: null
-      }), Pg(this, e, t, n, r))
+      }), Pg(this, e, t, n, r, h))
     }
     moverOrden(e, t) {
       let n = lf(this.e, this.equipo(), e, t);
@@ -11264,8 +11320,9 @@ var vv = {
     mini: `/8 /8`
   };
 
+// The type colour of a card; MissingNo. in a team slot takes that slot's type
 function bv(e, t = f) {
-  return (e.tipos ?? t(e.key))[0]
+  return (e.key === `missingno` && typeof e.puesto === `number` ? prTiposEditor(`missingno`, null, e.puesto) : e.tipos ?? t(e.key))[0]
 }
 
 function xv(e) {
@@ -11377,11 +11434,11 @@ function jv(e, t) {
     class: `titular cromo${i}`,
     "data-slot": String(e.slot),
     "data-tam": `tira`,
-    "data-tipo": bv(n)
+    "data-tipo": bv({ ...n, puesto: e.slot })
   }, ...Sv(`tira`), k(`b`, {
     class: `nombre-cromo`,
     "aria-hidden": `true`
-  }, n.nombre), Cv(n.nivel, `tira`), Av(`retrato-tira`, a, r, wv(n, `tira`, `frente`, n.shiny === !0)), k(`div`, {
+  }, n.nombre), Cv(n.nivel, `tira`), Av(`retrato-tira`, a, r, wv({ ...n, puesto: e.slot }, `tira`, `frente`, n.shiny === !0)), k(`div`, {
     class: `fila-tira`
   }, e.subir ? Pv(Lv(e.slot, n, e.subir, t), n) : Nv(e.slot, n, t), Fv(e.slot, n, t)), n.movimientos ? Iv(e.slot, n, t) : null)
 }
@@ -12050,7 +12107,7 @@ var Sy = class {
         class: `dato20 n-lugar`
       }, String(t + 1)), n ? Tv({
         key: n.key,
-        unown: n.unown,
+        puesto: t,
         nombre: this.d.especies.nombre(n.key),
         nivel: n.nivel
       }, {
@@ -12499,9 +12556,6 @@ function Gy(e, t, n, r, i) {
         ...n.baya ? {
           baya: n.baya
         } : {},
-        ...n.key === `missingno` && typeof n.unown === `string` ? {
-          unown: n.unown
-        } : {},
         ...window.__PR_BRILLA?.(n) ? {
           shiny: !0
         } : {}
@@ -12634,7 +12688,8 @@ function ib(e) {
     nuevos: $u(e.learnset(t), t.movimientos, e.visto(t.slot), t.nivel),
     evoluciona: e.evoluciona(t),
     conEquipable: t.equipable !== void 0,
-    conBaya: t.baya !== void 0
+    conBaya: t.baya !== void 0,
+    equipable: t.equipable
   }] : [])
 }
 
@@ -12725,7 +12780,8 @@ function cb(e, t, n) {
   let i = e.nivel,
     a = i !== null && i.equipo >= i.listo,
     o = t.inventario.find(prSirveDeBaya),
-    s = t.inventario.find(prSirveDeEquipo);
+    s = t.inventario.find(prSirveDeEquipo),
+    ob;
   for (let c of t.titulares) {
     if (c.hueco >= n || r[c.hueco]) continue;
     let l = at(c.nivel) > c.movimientos ? {
@@ -12738,12 +12794,12 @@ function cb(e, t, n) {
     } : c.evoluciona ? {
       k: `evolucion`,
       hueco: c.hueco
-    } : !c.conBaya && o ? {
+    } : !c.conBaya && (ob = o && prCabeJunto(Yt(o.objeto), c.equipable) ? o : t.inventario.find(x => prSirveDeBaya(x) && prCabeJunto(Yt(x.objeto), c.equipable))) ? {
       k: `equipar`,
       hueco: c.hueco,
       cual: `baya`,
-      objeto: o.objeto,
-      objetoNombre: prNombreObjeto(o),
+      objeto: ob.objeto,
+      objetoNombre: prNombreObjeto(ob),
       nombre: c.nombre
     } : !c.conEquipable && s ? {
       k: `equipar`,
@@ -12866,7 +12922,7 @@ function mb(e) {
 
 // Team strip right after the arrows: the collection still has the attacks of the team the server has active
 // (it loads the new team's set when it answers). While the team shown is not the server's active one, take
-// attacks / item / berry / Unown from that team's set (the server sends them in `equipos[].sets`), so the strip is
+// attacks / item / berry from that team's set (the server sends them in `equipos[].sets`), so the strip is
 // right at the same instant (no flicker). Without sets (a new team) nothing changes and `repintarAlGuardar` repaints.
 function ponerSetsDelEquipo(e, t, n) {
   let r = t?.equipos[t.activo],
@@ -12877,7 +12933,7 @@ function ponerSetsDelEquipo(e, t, n) {
     let n = {
       ...e
     };
-    return Array.isArray(t.movimientos) && t.movimientos.length > 0 && (n.movimientos = Vc(t.movimientos)), t.objeto !== void 0 && (t.objeto === null ? delete n.equipable : n.equipable = t.objeto), t.baya !== void 0 && (t.baya === null ? delete n.baya : n.baya = t.baya), e.dex === 1000 && typeof t.unown == `string` && (n.unown = t.unown), n
+    return Array.isArray(t.movimientos) && t.movimientos.length > 0 && (n.movimientos = Vc(t.movimientos)), t.objeto !== void 0 && (t.objeto === null ? delete n.equipable : n.equipable = t.objeto), t.baya !== void 0 && (t.baya === null ? delete n.baya : n.baya = t.baya), n
   })
 }
 
@@ -14076,8 +14132,7 @@ var vx = {
             ...e,
             movimientos: 0,
             equipable: 0,
-            baya: 0,
-            unown: 0
+            baya: 0
           }))
         }, this.aviso, gu ? {
           ...gu,
@@ -15176,7 +15231,7 @@ var FS = class e {
         cantidad: c,
         abierto: hS(e, t?.progreso?.newGamePlus > 0 ? -1 : t?.progreso?.medallas ?? 0),
         // Shop only: "tiene" = in the inventory + equipped on a Pokémon; "libres" = only the unequipped ones (the ones that can be sold)
-        tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal` ? this.o.coleccion().filter(t => (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
+        tiene: (t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0) + (e.clase === `equipable` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal` ? this.o.coleccion().filter(t => e.clase === `cristal` ? t.equipable === e.id || t.baya === e.id : (e.clase === `equipable` ? t.equipable : t.baya) === e.id).length : 0),
         libres: t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0,
         // what can be sold: the unequipped ones minus what any team (not just the active one) still needs
         vendibles: window.__PR_VENTA?.vendibles(e.id) ?? t?.inventario.find(t => t.objeto === e.id)?.cantidad ?? 0
@@ -16622,6 +16677,7 @@ var MC = class {
     })
   }
   crearFijo(e, t, n, r = !1) {
+    e = prMissingVisto(e);
     let i = document.createElement(`span`);
     return i.className = `sprite`, i.dataset.key = e, r && (i.dataset.shiny = `1`), i.dataset.fija = String(Math.max(1, Math.round(t))), n && (i.dataset.entra = `${n.w}x${n.h}`), this.observador.observe(i), i
   }
@@ -16746,7 +16802,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.7.2`,
+var FC = `V1.7.3`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16850,27 +16906,33 @@ var PR_VITRINA_MEDIDA = `charizard`,
     pedido: 0
   };
 
-// The team's sprites (equipo: [{dex, shiny, unown, baya}]), measured on their still frame, all at one scale: the one
+// The team's sprites (equipo: [{dex, shiny, baya}]), measured on their still frame, all at one scale: the one
 // that makes the measure Pokémon (PR_VITRINA_MEDIDA) as tall as Red. For the login's showcase and the HALL OF FAME's
 // photos. Gives Red's sheet, his height and the list from the tallest to the shortest
 function PRcargarCampeones(equipo, sprites, manifest) {
   let porDex = {};
   for (let [key, p] of Object.entries(manifest.pokemon)) porDex[p.dex] = key;
-  return Promise.all([Pp(Wf.rojo).catch(() => null), sprites.def(PR_VITRINA_MEDIDA, !1).then(t => t && PRcontenido(t, t.def, NC(t))).catch(() => null), ...equipo.map(async m => {
+  return Promise.all([Pp(Wf.rojo).catch(() => null), sprites.def(PR_VITRINA_MEDIDA, !1).then(t => t && PRcontenido(t, t.def, NC(t))).catch(() => null), ...equipo.map(async (m, puesto) => {
     let key = porDex[m.dex];
     if (!key) return null;
+    // MissingNo. here takes a random form (and its type) every time it is shown, not its slot's
+    if (key === `missingno`) puesto = Math.floor(Math.random() * 3);
     let clave = prSpriteKey({
         key,
-        unown: m.unown,
-        baya: m.baya
+        puesto,
+        baya: m.baya,
+        objeto: m.objeto,
+        equipable: m.equipable
       }),
       t = await sprites.def(clave, !!m.shiny);
     if (!t) return null;
-    let c = await PRcontenido(t, t.def, NC(t)).catch(() => null),
+    let tipos = prTiposEditor(key, manifest.pokemon[key].tipos, puesto),
+      c = await PRcontenido(t, t.def, NC(t)).catch(() => null),
+      // By the sheet shown: MissingNo.'s ghost floats, its Flying form flies and its Rock one stands
       flota = !!window.__PR_CLIMA?.flota?.({
-        key,
+        key: clave,
         data: manifest.pokemon[key],
-        tipos: manifest.pokemon[key].tipos,
+        tipos,
         pasiva: null,
         isAlive: !0,
         isWalking: !1
@@ -16881,7 +16943,7 @@ function PRcargarCampeones(equipo, sprites, manifest) {
       kilos: manifest.pokemon[key].pesoKg ?? 0,
       // Hovers when still (weather.js flota); a Flying type that does waits in the air
       flota: flota,
-      vuela: flota && !!manifest.pokemon[key].tipos?.includes(`flying`),
+      vuela: flota && tipos.includes(`flying`),
       c
     } : null
   })]).then(([rojo, medida, ...lista]) => {
@@ -17005,7 +17067,7 @@ function PRvitrina(escena, nombre, sprites, manifest) {
 // the sides may be cut): an aerial curve of up to 3 hovering flyers (like the login: 1st left, 2nd right, the 3rd in
 // the middle and higher); the rest on the ground, the 4 biggest of the group in the middle line (four places in a
 // half moon) and the rest in the front line (three places), the biggest in each line's center; one that hovers on the
-// ground a little further back. Nothing random. equipo: [{dex, shiny, unown,
+// ground a little further back. Nothing random. equipo: [{dex, shiny,
 // baya}]; mapa: the arena (null: the usual floor); fecha: when it was won (the sky and the lamps of that time of day,
 // the big screen on). Gives the photo at once, filled when loaded
 var PR_FOTO_LADO = 288,
@@ -17017,6 +17079,20 @@ var PR_FOTO_LADO = 288,
     abajo: 505
   };
 
+// The photo ages: a new one has no sepia, and it gets 1 % more every 2 days since it was won, up to 90 %
+var PR_FOTO_SEPIA = {
+  nueva: 0,
+  porPaso: .01,
+  diasPorPaso: 2,
+  max: .9
+};
+
+function PRsepiaFoto(fecha) {
+  let s = PR_FOTO_SEPIA,
+    dias = fecha ? Math.max(0, (Date.now() - fecha) / 864e5) : 0;
+  return Math.min(s.max, s.nueva + Math.floor(dias / s.diasPorPaso) * s.porPaso)
+}
+
 function PRfotoCampeones(equipo, mapa, fecha) {
   let lado = PR_FOTO_LADO,
     foto = k(`div`, {
@@ -17024,6 +17100,7 @@ function PRfotoCampeones(equipo, mapa, fecha) {
       "aria-hidden": `true`
     }),
     app = PRvit.app;
+  foto.style.filter = `sepia(${PRsepiaFoto(fecha)})`;
   // The stadium (960x540) at the size that fills the square with PR_FOTO_VISTA, centered; with the arena's floor and
   // seats, and not the screen's (data-fijo: arena-background.js leaves it alone)
   let escala = lado / (PR_FOTO_VISTA.abajo - PR_FOTO_VISTA.arriba),
@@ -19937,8 +20014,10 @@ function prDetallesDex(e, clave, n) {
     mega = n.dex >= 7e3 && n.dex < 9e3,
     suyas = mega ? [PD?.megas?.[String(n.dex)]].filter(Boolean) : Object.values(PD?.especies[String(n.dex >= 9e3 ? especie : n.dex)] ?? {}),
     // pasiva null: the stand-in has none (without it the fight would draw one at random)
+    // MissingNo.: the form shown now (prMissingVisto), so what it does goes with its picture and type
     quieto = {
       key: clave,
+      __spriteMissing: prMissingVisto(clave),
       data: n,
       tipos: n.tipos,
       pasiva: null,
@@ -20276,8 +20355,8 @@ function prAtlasIndice(e) {
     a = new Map;
   for (let [n, r] of Object.entries(e.manifest.pokemon)) a.set(r.dex, n);
   for (let [i, a] of Object.entries(e.manifest.pokemon)) {
-    // Megas: no van en "lo aprenden" del atlas (ni movimientos ni habilidades de especie).
-    // MissingNo. solo figura en su habilidad (Error), no en los movimientos.
+    // Megas are not in the atlas' "learned by" (neither moves nor species abilities).
+    // MissingNo. only shows up in its ability (Error), not in the moves.
     let missing = i === `missingno`;
     if (!missing && (a.dex === 1e3 || ga.has(i) || i.includes(`-mega`) || i.includes(`-gmax`) || !e.reglas.esEspecie(i))) continue;
     for (let n of missing ? [] : e.reglas.legalesDe(i)) {
@@ -20862,6 +20941,7 @@ var xO = class {
     location.hash !== t && history.pushState(null, ``, t || location.pathname + location.search), this.mostrar()
   }
   mostrar() {
+    prMissingSortear();
     ie(`pantalla`), this.sesionArena?.then(e => e.salir()).catch(() => void 0), this.rutas.soltarEquipo(), this.soltarPantalla?.(), this.soltarPantalla = null, this.teclado = null, this.fijaAlCambiarIdioma = null, this.arenaEl.hidden = !0, this.app.hidden = !1, window.scrollTo(0, 0);
     let e = Il({
       hecho: c(Pl) === `1`,
@@ -21001,5 +21081,7 @@ function EO(e) {
 }
 B_(), Go(), Zo(), ro(() => void TO().catch(EO));
 export {
+  prKeyCampo,
+  prKeyHud,
   Em as $, lh as A, ns as At, Vm as B, na as Bt, Hm as C, Is as Ct, qm as D, Cs as Dt, uh as E, Ss as Et, Rm as F, va as Ft, dh as G, Xm as H, ki as Ht, Pm as I, sh as J, ch as K, Jm as L, ua as Lt, Km as M, _o as Mt, th as N, fo as Nt, Um as O, ls as Ot, Lm as P, co as Pt, Zm as Q, zm as R, Im as S, R as St, Gm as T, Ts as Tt, Qm as U, Oi as Ut, Mm as V, Ji as Vt, $m as W, oh as X, Ym as Y, rh as Z, _h as _, Hf as _t, IT as a, eh as b, Rc as bt, fg as c, wp as ct, wh as d, ap as dt, Om as et, xh as f, rp as ft, vh as g, Vf as gt, yh as h, Uf as ht, jm as it, fh as j, ts as jt, Bm as k, hs as kt, Ch as l, jp as lt, bh as m, ip as mt, Am as nt, iC as o, Th as p, mp as pt, ah as q, NT as r, Dm as rt, vv as s, Cp as st, km as tt, Eh as u, gh as v, Wm as w, Os as wt, Fm as x, Rs as xt, mh as y, Nm as z, la as zt
 };

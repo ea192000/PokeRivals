@@ -3,13 +3,6 @@
 (function () {
   "use strict";
 
-  // The Unown a MissingNo. wears (cosmetic)
-  var UNOWN = "abcdefghijklmnopqrstuvwxyz".split("").concat(["exclamacion", "pregunta"]);
-  function azarUnown() { return UNOWN[(Math.random() * UNOWN.length) | 0]; }
-  function conUnown(m) {
-    if (m.key === "missingno" && UNOWN.indexOf(m.unown) === -1) m.unown = azarUnown();
-  }
-
   // MissingNo. only (dex 1000): the slot in the original roster, before any doubles split, picks
   // Ghost / Flying / Rock. Other species ignore `puesto`.
   function marcarPuesto(lista) {
@@ -17,8 +10,6 @@
       if (!m || typeof m !== "object") return;
       m.puesto = i;
       m.puestoFijo = true;
-      // Decided here so both PCs of a network battle see the same one
-      conUnown(m);
     });
   }
   function cerrarPuesto(lista) {
@@ -26,7 +17,6 @@
       if (!m || typeof m !== "object") return;
       if (!m.puestoFijo) m.puesto = i;
       delete m.puestoFijo;
-      conUnown(m);
     });
   }
 
@@ -132,8 +122,6 @@
   }
 
   window.__PR_ARMADO_PELEA = {
-    UNOWN: UNOWN,
-    azarUnown: azarUnown,
     empezarPelea: empezarPelea,
     prepararEquipos: prepararEquipos,
   };

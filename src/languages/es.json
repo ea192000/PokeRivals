@@ -178,7 +178,8 @@
     "rival": "RIVAL",
     "cpu": "CPU",
     "nivel": "NV {0}",
-    "continuar": "CONTINUAR"
+    "continuar": "CONTINUAR",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "ENTRENAMIENTO",
@@ -853,8 +854,8 @@
       "cuando": "Elígela si tu equipo usa muchos {@names.movimiento|plural} de tipo {@types.electric}."
     },
     "error": {
-      "nombre": "Error",
-      "que": "Puede usar cualquier {@names.movimiento}. Su forma cambia al azar y sus tipos, según su posición en el equipo. Al entrar en combate, esta habilidad cambia por otra al azar.",
+      "nombre": "Fallo Técnico",
+      "que": "Puede usar cualquier {@names.movimiento}. Su forma y su tipo cambian según su posición en el equipo. Los objetos que usas en combate no se consumen y pueden volver a activarse al pasar 5 s desde su último uso.",
       "cuando": "Un error del programa: no se puede predecir lo que pueda ocurrir."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Cosecha",
-      "que": "A los 4 s de gastar lo que llevas, tiene un 50% de probabilidad de volver.",
+      "que": "A los 4 s de gastar tu consumible, tiene un 50% de probabilidad de volver.",
       "cuando": "Elígela si llevas algo que quieres recuperar."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "Los efectos del {@fieldKinds.clima|minus} y del {@fieldKinds.terreno|minus} desaparecieron",
     "presion": "¡{0} ejerce presión!",
-    "error": "{@passives.error.nombre}: {0}",
     "gasDeshabilito": "¡{@passives.neutralizing-gas.nombre} ha deshabilitado {0}!",
     "transformado": "¡{0} se ha transformado!",
     "sinEfecto": "No le afecta",
@@ -2183,7 +2183,7 @@
     "gengar": "En luna llena, a este {@names.pokemon} le gusta imitar las sombras de la gente y burlarse de sus miedos.",
     "onix": "Cuando crece, las partes rocosas de su cuerpo se endurecen. Acaba pareciéndose a un diamante negro.",
     "drowzee": "Adormece a sus enemigos y se come sus sueños. A veces se pone enfermo si come pesadillas.",
-    "hypno": "Cuando mira al enemigo, usa una mezcla de movimientos psíquicos, como {@moves.hypnosis} y {@moves.confusion}.",
+    "hypno": "Cuando mira al enemigo, usa una mezcla de {@names.movimiento|plural} psíquicos, como {@moves.hypnosis} y {@moves.confusion}.",
     "krabby": "Sus pinzas son potentes armas, además de usarlas para equilibrarse cuando camina lateralmente.",
     "kingler": "Le cuesta levantar su exagerada y desproporcionada pinza. Su tamaño le impide apuntar correctamente.",
     "voltorb": "Suele vivir en centrales de energía. Mucha gente muere al confundirlo con una Poké Ball.",
@@ -2336,7 +2336,7 @@
     "marowak-alola": "El hueso que lleva en la mano es de su madre. La pena que siente por su hijo es tan intensa que lo protege con llamas más allá de la muerte.",
     "meowth-galar": "Algunas partes de su cuerpo se volvieron metálicas tras una larga convivencia con aguerrida gente del mar.",
     "ponyta-galar": "Su pequeño cuerno posee poderes curativos capaces de sanar heridas no muy graves con tan solo un leve roce.",
-    "rapidash-galar": "El movimiento {@moves.psycho-cut} que realiza con su cuerno posee tal poder destructivo que hasta puede atravesar gruesas placas de metal.",
+    "rapidash-galar": "El {@names.movimiento} {@moves.psycho-cut} que realiza con su cuerno posee tal poder destructivo que hasta puede atravesar gruesas placas de metal.",
     "slowpoke-galar": "Siempre está distraído, pero, de vez en cuando, muestra un extraño rictus en el rostro, tal vez debido a su alimentación.",
     "slowbro-galar": "La impresión del mordisco del {@pokemon.shellder} provocó una reacción química con las especias que había ingerido, tras lo cual adquirió el tipo {@types.poison}.",
     "farfetchd-galar": "Este es el aspecto de los {@pokemon.farfetchd} que habitan en {@regions.galar}. Son guerreros fieros y osados que luchan blandiendo un puerro grueso y firme.",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "Destaca en el combate cuerpo a cuerpo gracias a su constitución musculosa. Ataca los puntos vitales del enemigo con sus cortos cuernos.",
     "tauros-paldea-blaze": "Sus cuernos alcanzan los 1000 °C cuando los calienta con energía ígnea. Quienes reciben una de sus cornadas sufren heridas y quemaduras.",
     "tauros-paldea-aqua": "Perfora a sus rivales lanzando chorros de agua a alta presión por la cavidad que tiene en la punta de los cuernos.",
-    "missingno": "ENTRADA NO ENCONTRADA. Es un error del código y no debería existir. Está hecho de restos de datos de otros {@names.pokemon}."
+    "missingno": "ERROR: NO SE ENCONTRARON DATOS"
   },
   "moves": {
     "shadow-ball": "Bola Sombra",
@@ -3740,7 +3740,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MEGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "Ningún {@names.pokemon} con ese nombre o número",
       "todos": "{@editorFilters.todos}",
@@ -3846,7 +3846,7 @@
         "paradoja": "Le cuesta ubicarse en el espacio-tiempo.",
         "nuncaSeEnamora": "No cree en el amor ni le interesa.",
         "seEnamora": "El amor a veces golpea su puerta.",
-        "climaRegion": "Se ha adaptado al clima de su región.",
+        "climaRegion": "Se ha adaptado al {@fieldKinds.clima|minus} de su región.",
         "nada": "No tiene nada fuera de lo común.",
         "punteria": "Localiza los puntos débiles del objetivo.",
         "atrapa": "No suele permitir que sus rivales se escapen."
@@ -3877,7 +3877,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -5020,7 +5020,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Escribe el código que muestra {@transfer.exportar} en el otro dispositivo.",
     "conNavegador": "{0} (NAVEGADOR)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -5111,7 +5111,7 @@
       "avisoSala": "{0} está en una sala.",
       "avisoCombate": "{0} está en un combate.",
       "avisoSinChat": "{@settingsTabs.conversaciones} desactivadas en {@names.ajustes}.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "DISPONIBLE",
       "unirse": "{@onlineScreen.unirse}",
@@ -8339,7 +8339,7 @@
     "creado": "FECHA DE CREACIÓN",
     "tiempo": "TIEMPO JUGADO",
     "horas": "{0} h {1} min",
-    "medallas": "MEDALLAS",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} de {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} de {1} · shiny: {2}",

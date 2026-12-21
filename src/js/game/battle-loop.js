@@ -305,7 +305,8 @@ export class RelojDeTicks {
         ko: n,
         vista: erroresDeVista(),
         eficaces: this.eficaces,
-        bayas: e.actoresDe(yoId).map(e => !!e?.objetos?.bayaGastada),
+        // Glitch (battle-passives.js __recargaError): an item still waiting to come back is not used up
+        bayas: e.actoresDe(yoId).map(e => !!e?.objetos?.bayaGastada && !(e.objetos.__recargaError?.bayaGastada > 0)),
         // EV (Effort Training): what each of your Pokémon did, by collection slot; the server decides (route only)
         esfuerzo: e.actoresDe(yoId).filter(a => a && a.slotColeccion != null).map(a => {
           let s = esfuerzoDe(a);

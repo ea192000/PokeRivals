@@ -178,7 +178,8 @@
     "rival": "GEGNER",
     "cpu": "CPU",
     "nivel": "LV {0}",
-    "continuar": "WEITER"
+    "continuar": "WEITER",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "TRAINING",
@@ -853,8 +854,8 @@
       "cuando": "Wähle sie, wenn dein Team viele {@names.movimiento|plural} vom Typ {@types.electric} nutzt."
     },
     "error": {
-      "nombre": "Fehler",
-      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form ändert sich zufällig, seine Typen je nach Position im Team. Beim Kampfbeginn wird diese Fähigkeit zu einer zufälligen anderen.",
+      "nombre": "Glitch",
+      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form und sein Typ ändern sich je nach Position im Team. Die Items, die du im Kampf einsetzt, werden nicht verbraucht und können 5 s nach ihrem letzten Einsatz wieder wirken.",
       "cuando": "Ein Programmfehler: Was passieren kann, ist nicht vorhersehbar."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Reiche Ernte",
-      "que": "4 s nachdem du dein Item verbraucht hast, kommt es mit 50% Wahrscheinlichkeit zurück.",
+      "que": "4 s nachdem du dein Verbrauchsitem verbraucht hast, kommt es mit 50% Wahrscheinlichkeit zurück.",
       "cuando": "Wähle sie, wenn du etwas trägst, das du zurückhaben willst."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "Die Effekte von {@fieldKinds.clima} und {@fieldKinds.terreno} sind verschwunden",
     "presion": "{0} übt Druck aus!",
-    "error": "{@passives.error.nombre}: {0}",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} hat {0} deaktiviert!",
     "transformado": "{0} hat sich verwandelt!",
     "sinEfecto": "Keine Wirkung",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "Dank seines muskulösen Körpers glänzt es im Nahkampf. Mit seinen kurzen Hörnern trifft es die Schwachstellen des Gegners.",
     "tauros-paldea-blaze": "Mit Feuerenergie erhitzt, werden seine Hörner über 1000 °C heiß. Wen sie aufspießen, der erleidet Wunden und Verbrennungen.",
     "tauros-paldea-aqua": "Aus Öffnungen an den Hornspitzen schießt es Wasser. Die Hochdruckstrahlen durchbohren seine Gegner.",
-    "missingno": "EINTRAG NICHT GEFUNDEN. Es ist ein Programmfehler und dürfte nicht existieren. Es besteht aus Datenresten anderer {@names.pokemon}."
+    "missingno": "FEHLER: KEINE DATEN GEFUNDEN"
   },
   "moves": {
     "shadow-ball": "Spukball",
@@ -3534,7 +3534,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MEGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "Kein {@names.pokemon} mit diesem Namen oder dieser Nummer",
       "todos": "{@editorFilters.todos}",
@@ -3640,7 +3640,7 @@
         "paradoja": "Es findet sich in der Raumzeit kaum zurecht.",
         "nuncaSeEnamora": "Es glaubt nicht an die Liebe und will sie nicht.",
         "seEnamora": "Die Liebe klopft manchmal an seine Tür.",
-        "climaRegion": "Es hat sich dem Klima seiner Region angepasst.",
+        "climaRegion": "Es hat sich dem {@fieldKinds.clima} seiner Region angepasst.",
         "nada": "An ihm ist nichts Außergewöhnliches.",
         "punteria": "Es findet die Schwachstellen seines Ziels.",
         "atrapa": "Es lässt seine Gegner selten entkommen."
@@ -3671,7 +3671,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -4814,7 +4814,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Gib den Code ein, den {@transfer.exportar} auf dem anderen Gerät zeigt.",
     "conNavegador": "{0} (BROWSER)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -4905,7 +4905,7 @@
       "avisoSala": "{0} ist in einem Raum.",
       "avisoCombate": "{0} ist in einem Kampf.",
       "avisoSinChat": "{@settingsTabs.conversaciones} in {@names.ajustes} ausgeschaltet.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "VERFÜGBAR",
       "unirse": "{@onlineScreen.unirse}",
@@ -8133,7 +8133,7 @@
     "creado": "ERSTELLT",
     "tiempo": "SPIELZEIT",
     "horas": "{0} h {1} min",
-    "medallas": "ORDEN",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} von {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} von {1} · schillernd: {2}",

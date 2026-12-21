@@ -916,8 +916,7 @@
       var foco = document.activeElement && lista.contains(document.activeElement) ? document.activeElement.dataset.amigo : null;
       lista.replaceChildren.apply(lista, todas.map(function (f) {
         // Below the name, like a saved room: the date (here, last seen connected), or a note if never seen
-        var code = el("small", "info-rep", f.visto ? new Date(f.visto).toLocaleString(window.PR_IDIOMA.fechas(),
-          { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : t.nuncaVisto);
+        var code = el("small", "info-rep", f.visto ? window.PR_IDIOMA.fecha(f.visto, "diaHora") : t.nuncaVisto);
         var fila = el("button", "fila-rep",
           el("span", "cabeza-rep", el("b", "nombres-rep", String(f.apodo || self.codigoVisible(f.code)))), code);
         fila.type = "button";
@@ -1153,7 +1152,7 @@
         return;
       }
       lista.replaceChildren.apply(lista, rooms.map(function (r, i) {
-        var cuando = new Date(r.date).toLocaleString(window.PR_IDIOMA.fechas(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        var cuando = window.PR_IDIOMA.fecha(r.date, "diaHora");
         // A lock after the address if the room had a key
         var candado = r.key && api.icono ? el("span", "candado-sala", api.icono("candado", 1)) : null;
         if (candado) { candado.setAttribute("role", "img"); candado.setAttribute("aria-label", t.clave); }
@@ -1726,7 +1725,7 @@
   };
 
   // Fields a team member may carry over the network (anything else is dropped: it could be an edited copy of the game)
-  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "unown", "slot", "ev", "naturaleza"];
+  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "slot", "ev", "naturaleza"];
   function soloCamposValidos(m) {
     var out = {};
     if (!m || typeof m !== "object") return out;
@@ -1774,6 +1773,8 @@
         var cabe = window.__PR_EQUIPO && window.__PR_EQUIPO.objetoValido;
         if (m.equipable != null && !(Number.isInteger(m.equipable) && (!cabe || cabe("equipable", m.equipable)))) mal = true;
         if (m.baya != null && !(Number.isInteger(m.baya) && (!cabe || cabe("baya", m.baya)))) mal = true;
+        var juntos = window.__PR_EQUIPO && window.__PR_EQUIPO.objetosJuntos;
+        if (juntos && !juntos(m.equipable, m.baya)) mal = true;
       }
       if (mal) malos.push(t.equipoInvalido(p ? String(api.nombre(m.key)).toUpperCase() : "?"));
     });
@@ -2372,7 +2373,7 @@
         var res = otra ? null : el("span", "res-rep", m.ganador === 0 || m.ganador === 1 ? t.repGana(String(lados[m.ganador] || "?").toUpperCase()) : t.repEmpate);
         var marca = null;
         if (otra) { marca = el("span", "marca otra-version", t.repOtraCorta); marca.dataset.forma = "/ /"; }
-        var cuando = new Date(m.fecha).toLocaleString(window.PR_IDIOMA.fechas(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        var cuando = window.PR_IDIOMA.fecha(m.fecha, "diaHora");
         var que = [cuando, etiqueta(t.modos, m.modo), api.mapa(m.mapa), duracion(m.ticks)].join(" · ");
         var fila = el("button", "fila-rep" + (otra ? " otra" : ""),
           el("span", "cabeza-rep", el("b", "nombres-rep", t.repContra(String(lados[0]), String(lados[1]))), res),

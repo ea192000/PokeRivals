@@ -137,8 +137,7 @@
   height: 288px;
   overflow: hidden;
   background: #000;
-  /* An old photo's tone, light */
-  filter: sepia(.25);
+  /* The sepia comes with its age: index.js PRsepiaFoto */
 }
 .foto-campeones .lienzo-foto-campeones {
   position: absolute;

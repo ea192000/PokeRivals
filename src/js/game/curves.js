@@ -3048,6 +3048,8 @@ var Y = {
     puedeEvolucionar;
     bayaGastada = !1;
     bandaGastada = !1;
+    // A Z crystal in the item slot, exhausted for this fight (in the berry slot it is bayaGastada)
+    equipableGastado = !1;
     // Life Orb: one charge per cast identity (not per mon or per stray hit).
     // Each damaging cast opens an id; the first damage of that id charges; when the process ends
     // without charging, the id is closed and leaves no balance for another attack.
@@ -3232,7 +3234,7 @@ function oi(e, t, n, r, i) {
 
 function si(e, t, n) {
   let r = t.objetos;
-  return !r?.lleva(`banda`) || r.bandaGastada || n < t.hp || t.hp <= 1 || t.isInvulnerable ? n : (r.bandaGastada = !0, V(e, {
+  return !r?.lleva(`banda`) || r.bandaGastada || n < t.hp || t.hp <= 1 || t.isInvulnerable ? n : (window.__PR_PASIVAS_COMBATE?.rumiaSalva?.(e, t, `bandaGastada`) || (r.bandaGastada = !0, window.__PR_PASIVAS_COMBATE?.trasGastarObjeto?.(e, t, `bandaGastada`)), V(e, {
     tipo: `objeto`,
     a: t,
     objeto: r.equipable?.id ?? 0
@@ -3466,15 +3468,17 @@ function wi(e) {
 
 function prSeguroDe(actor, k) {
   if (!actor?.objetos || window.__PR_CLIMA?.ignoraObjetos?.()) return;
-  let b = actor.objetos.baya;
-  if (!b || actor.objetos.bayaGastada || b.efecto?.k !== k) return;
-  return b
+  // In either slot (a policy fits both)
+  let b = actor.objetos.baya,
+    q = actor.objetos.equipable;
+  if (b && !actor.objetos.bayaGastada && b.efecto?.k === k) return b;
+  if (q && q.efecto?.k === k) return q
 }
 
 function prSeguroFallo(e, actor) {
   let seg = prSeguroDe(actor, `seguroFallo`);
   if (!seg || actor.objetos.seguroFalloGastado) return;
-  actor.objetos.seguroFalloGastado = !0, V(e, {
+  window.__PR_PASIVAS_COMBATE?.rumiaSalva?.(e, actor, `seguroFalloGastado`) || (actor.objetos.seguroFalloGastado = !0, window.__PR_PASIVAS_COMBATE?.trasGastarObjeto?.(e, actor, `seguroFalloGastado`)), V(e, {
     tipo: `objeto`,
     a: actor,
     objeto: seg.id
@@ -3554,7 +3558,7 @@ function Ti(e, t, n, r, i = t.pos) {
     // It sits in the consumable slot.
     let seg = prSeguroDe(n, `seguro`);
     if (s > 0 && o.r.efectividad > 1 && n.isAlive && seg && !n.objetos.seguroGastado) {
-      n.objetos.seguroGastado = !0, V(e, {
+      window.__PR_PASIVAS_COMBATE?.rumiaSalva?.(e, n, `seguroGastado`) || (n.objetos.seguroGastado = !0, window.__PR_PASIVAS_COMBATE?.trasGastarObjeto?.(e, n, `seguroGastado`)), V(e, {
         tipo: `objeto`,
         a: n,
         objeto: seg.id

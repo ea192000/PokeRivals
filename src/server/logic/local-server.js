@@ -673,6 +673,10 @@
     agregar(187, 188, "cristal", 250, 5);
     OBJETOS[187].precioComo = "equipable";
     OBJETOS[188].precioComo = "equipable";
+    // Z crystals and policies fit both slots (berry and item), one of each kind per Pokémon
+    for (var un = 137; un <= 160; un++) OBJETOS[un].unico = "cristal";
+    OBJETOS[187].unico = "seguro";
+    OBJETOS[188].unico = "seguro";
     // Consumibles 161–186: herbs 50 from badge 2, seeds 50 from badge 4, gems 75 from badge 6.
     // Herbs and seeds are cultivable.
     agregar(161, 164, "consumible", 50, 2);
@@ -717,6 +721,26 @@
   }
   function esSlotBaya(clase) {
     return clase === "baya" || clase === "consumible" || clase === "cristal";
+  }
+  // Whether an item fits a member's slot: campo "baya" (berries, consumables, crystals, policies) or "objeto"
+  // (held items, crystals, policies)
+  function cabeEnCampo(id, campo) {
+    var o = OBJETOS[id];
+    if (!o) return false;
+    return campo === "baya" ? esSlotBaya(o.clase) : o.clase === "equipable" || !!o.unico;
+  }
+  function otroCampo(campo) { return campo === "baya" ? "objeto" : "baya"; }
+  // Fits next to what the other slot holds: never two Z crystals or two policies
+  function cabeJuntoA(id, otroId) {
+    var u = OBJETOS[id] && OBJETOS[id].unico;
+    return !u || !(OBJETOS[otroId] && OBJETOS[otroId].unico === u);
+  }
+  // The slots of a member where this item can be (a crystal or a policy: both)
+  function camposDe(id) {
+    var o = OBJETOS[id];
+    if (!o) return [];
+    if (o.unico) return ["baya", "objeto"];
+    return esSlotBaya(o.clase) ? ["baya"] : o.clase === "equipable" ? ["objeto"] : [];
   }
   function esCristalZ(id) {
     var o = OBJETOS[id];
@@ -1211,7 +1235,7 @@
     // Passives (pasivas.js): Pokémon from older profiles get a random one
     if (window.__PR_PASIVAS && window.__PR_PASIVAS.completarTodos(this.estado.coleccion)) this.guardar();
     // (after the passives, so the sets also copy them) and the active team's set is loaded
-    // (saved always: it may have created sets / rolled Unowns that must not change on the next load)
+    // (saved always: it may have created sets that must not change on the next load)
     if (this.estado.progreso) { activarEquipo(this.estado); this.guardar(); }
     var rivalEntreno = this.estado.entrenamiento && this.estado.entrenamiento.rival;
     if (arreglarDittos(this.estado.coleccion) | arreglarDittos(rivalEntreno && rivalEntreno.coleccion)) this.guardar();
@@ -1971,7 +1995,7 @@
         fecha: c.fecha || 0,
         modo: c.modo || 0,
         mapa: mapa || null,
-        equipo: (c.miembros || []).map(function (m) { return { dex: m.dex, shiny: !!m.shiny, unown: m.unown, baya: m.baya }; }),
+        equipo: (c.miembros || []).map(function (m) { return { dex: m.dex, shiny: !!m.shiny, baya: m.baya, objeto: m.objeto }; }),
       };
     }).reverse();
   };
@@ -2019,7 +2043,7 @@
       miembros = ((eq && eq.lugares) || []).map(function (slot) { return this.buscarSlot(slot); }, this).filter(Boolean);
     }
     return miembros.slice(0, 6).map(function (m) {
-      return { key: this.keyDe(m.dex), shiny: !!m.shiny, unown: m.unown, baya: m.baya };
+      return { key: this.keyDe(m.dex), shiny: !!m.shiny, baya: m.baya, objeto: m.objeto };
     }, this).filter(function (m) { return !!m.key; });
   };
 
@@ -2241,11 +2265,10 @@
   // Shop only: units owned = inventory + the ones equipped (item / berry) on any Pokémon
   ServidorLocal.prototype.cantidadTotal = function (id) {
     var total = this.cantidadEnInventario(id);
-    var o = OBJETOS[id];
-    var campo = o && esSlotBaya(o.clase) ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
-    if (campo) {
-      var col = this.estado.coleccion;
-      for (var i = 0; i < col.length; i++) if (col[i][campo] === id) total++;
+    var campos = camposDe(id);
+    var col = this.estado.coleccion;
+    for (var i = 0; i < col.length; i++) {
+      for (var c = 0; c < campos.length; c++) if (col[i][campos[c]] === id) total++;
     }
     return total;
   };
@@ -2256,10 +2279,9 @@
   // a berry equipped in team A came back to the inventory when team B was loaded, and selling it left A short.
   ServidorLocal.prototype.cantidadVendible = function (id) {
     var e = this.estado;
-    var o = OBJETOS[id];
-    var campo = o && esSlotBaya(o.clase) ? "baya" : o && o.clase === "equipable" ? "objeto" : null;
+    var campos = camposDe(id);
     var enInv = this.cantidadEnInventario(id);
-    if (!campo) return enInv;
+    if (!campos.length) return enInv;
     var activo = equipoActivoDe(e);
     var necesarias = 0;
     ((e.equipos && e.equipos.equipos) || []).forEach(function (eq) {
@@ -2268,8 +2290,10 @@
         var m = miembroPorSlot(e, s);
         if (!m) return;
         var set = eq.sets && eq.sets[s];
-        var quiere = set && set[campo] !== undefined ? set[campo] : (eq === activo ? m[campo] : null);
-        if (quiere === id) n++;
+        campos.forEach(function (campo) {
+          var quiere = set && set[campo] !== undefined ? set[campo] : (eq === activo ? m[campo] : null);
+          if (quiere === id) n++;
+        });
       });
       if (n > necesarias) necesarias = n;
     });
@@ -2315,14 +2339,9 @@
     var i = Math.min(Math.max(0, e.equipos.activo | 0), lista.length - 1);
     return lista[i] || null;
   }
-  // MissingNo. (dex 1000) wears a random Unown: A (the default sheets, folder 1000), B-Z, !, ?
-  // It is only the picture: the type comes from the party slot. Each team keeps its own.
-  var UNOWN = window.__PR_ARMADO_PELEA.UNOWN;
-  var azarUnown = window.__PR_ARMADO_PELEA.azarUnown;
   function fotoDeSet(m) {
     var f = { movimientos: (m.movimientos || []).slice(), objeto: m.objeto || null, baya: m.baya || null };
     if (m.pasiva) f.pasiva = m.pasiva;
-    if (m.dex === 1000 && UNOWN.indexOf(m.unown) !== -1) f.unown = m.unown;
     return f;
   }
   // The passive is also per team. A team's passive is only valid if the Pokémon has it unlocked
@@ -2341,19 +2360,15 @@
   function sembrarSets(e) {
     if (!e || !e.progreso || !e.equipos || !Array.isArray(e.equipos.equipos)) return;
     var porSlot = {};
-    (e.coleccion || []).forEach(function (m) { porSlot[m.slot] = m; });
+    // MissingNo. no longer wears an Unown: older saves lose it
+    (e.coleccion || []).forEach(function (m) { porSlot[m.slot] = m; delete m.unown; });
     e.equipos.equipos.forEach(function (eq) {
       if (!eq.sets || typeof eq.sets !== "object") eq.sets = {};
       (eq.lugares || []).forEach(function (s) {
-        if (!eq.sets[s] && porSlot[s]) {
-          eq.sets[s] = fotoDeSet(porSlot[s]);
-          // A Pokémon that enters a team rolls its own Unown, also in the active team (a new team is the active one)
-          delete eq.sets[s].unown;
-        }
+        if (!eq.sets[s] && porSlot[s]) eq.sets[s] = fotoDeSet(porSlot[s]);
         // Sets made before passives were per team: they take the global one at that moment
         else if (eq.sets[s] && !eq.sets[s].pasiva && porSlot[s] && porSlot[s].pasiva) eq.sets[s].pasiva = porSlot[s].pasiva;
-        // MissingNo.: each team rolls its own Unown when it gets it (not the global one)
-        if (eq.sets[s] && porSlot[s] && porSlot[s].dex === 1000 && UNOWN.indexOf(eq.sets[s].unown) === -1) eq.sets[s].unown = azarUnown();
+        if (eq.sets[s]) delete eq.sets[s].unown;
       });
       Object.keys(eq.sets).forEach(function (k) { if (!porSlot[k]) delete eq.sets[k]; });
     });
@@ -2364,8 +2379,6 @@
     var m = miembroPorSlot(e, slot);
     if (!eq || !m || (eq.lugares || []).indexOf(slot) === -1) return;
     if (!eq.sets || typeof eq.sets !== "object") eq.sets = {};
-    // The Unown of MissingNo. is the team's: if the global one is not loaded yet, the set's is kept
-    if (m.dex === 1000 && UNOWN.indexOf(m.unown) === -1) m.unown = (eq.sets[slot] && eq.sets[slot].unown) || azarUnown();
     eq.sets[slot] = fotoDeSet(m);
   }
   // Loads the active team's sets into the global ones: attacks and the items of each Pokémon in the team.
@@ -2386,8 +2399,6 @@
         var igual = ids.length === (m.movimientos || []).length && ids.every(function (id, i) { return m.movimientos[i] === id; });
         if (!igual) { m.movimientos = ids; cambio = true; }
       }
-      // MissingNo.: the Unown this team got
-      if (m.dex === 1000 && UNOWN.indexOf(set.unown) !== -1 && m.unown !== set.unown) { m.unown = set.unown; cambio = true; }
       // The team's passive; if it no longer applies (it evolved, or it is not unlocked) the set takes the global one
       if (set.pasiva && set.pasiva !== m.pasiva) {
         if (pasivaValida(m, set.pasiva, todasLasPasivas)) { m.pasiva = set.pasiva; cambio = true; }
@@ -2410,12 +2421,16 @@
       lugares.forEach(function (s) {
         var m = miembroPorSlot(e, s), id = quiere(s);
         if (!id || m[campo] === id || !OBJETOS[id]) return;
-        if (campo === "baya") {
-          if (!esSlotBaya(OBJETOS[id].clase)) return;
-        } else if (OBJETOS[id].clase !== clase) return;
+        if (!cabeEnCampo(id, campo)) return;
         if (invCant(e, id) > 0) { invSumar(e, id, -1); m[campo] = id; cambio = true; return; }
-        var otro = (e.coleccion || []).filter(function (x) { return !enEquipo[x.slot] && x[campo] === id; })[0];
-        if (otro) { delete otro[campo]; m[campo] = id; cambio = true; }
+        // From a Pokémon outside the team, in any slot it can be in
+        var donde = null;
+        var otro = (e.coleccion || []).filter(function (x) {
+          if (enEquipo[x.slot]) return false;
+          donde = camposDe(id).filter(function (c) { return x[c] === id; })[0] || null;
+          return !!donde;
+        })[0];
+        if (otro) { delete otro[donde]; m[campo] = id; cambio = true; }
       });
     });
     return cambio;
@@ -2436,14 +2451,10 @@
     });
     nuevos.forEach(function (eq, i) {
       if (origen[i] && origen[i].sets) eq.sets = JSON.parse(JSON.stringify(origen[i].sets));
-      // MissingNo. that enters a team now (it was not in it) rolls its Unown again
-      if (eq.sets) (eq.lugares || []).forEach(function (s) {
-        if (eq.sets[s] && eq.sets[s].unown && !(origen[i] && (origen[i].lugares || []).indexOf(s) !== -1)) delete eq.sets[s].unown;
-      });
     });
   }
   // The client sees the global sets (collection) and, per team, only what the strip needs to show the attacks, item,
-  // berry and Unown of a team BEFORE the server answers a team change (arrows): the team strip paints at once
+  // and berry of a team BEFORE the server answers a team change (arrows): the team strip paints at once
   // with these instead of waiting for the answer. Passives and the rest of the set stay on the server.
   function equiposParaCliente(eqs) {
     if (!eqs || !Array.isArray(eqs.equipos)) return eqs;
@@ -2454,7 +2465,7 @@
           o.sets = {};
           Object.keys(eq.sets).forEach(function (k) {
             var s = eq.sets[k];
-            o.sets[k] = { movimientos: (s.movimientos || []).slice(), objeto: s.objeto, baya: s.baya, unown: s.unown };
+            o.sets[k] = { movimientos: (s.movimientos || []).slice(), objeto: s.objeto, baya: s.baya };
           });
         }
         return o;
@@ -2470,16 +2481,18 @@
     if (!m || !e.progreso) return this.mensajeHistoria(n, "slot");
     sembrarSets(e);
     var prestado = null;
+    var prestadoDe = null;
     if (id !== undefined) {
-      if (!OBJETOS[id]) return this.mensajeHistoria(n, "objeto");
-      if (campo === "baya") {
-        if (!esSlotBaya(OBJETOS[id].clase)) return this.mensajeHistoria(n, "objeto");
-      } else if (OBJETOS[id].clase !== clase) return this.mensajeHistoria(n, "objeto");
+      if (!cabeEnCampo(id, campo)) return this.mensajeHistoria(n, "objeto");
+      // One Z crystal and one policy per Pokémon, counting the other slot
+      if (!cabeJuntoA(id, m[otroCampo(campo)])) return this.mensajeHistoria(n, "objeto");
       if (this.cantidadEnInventario(id) <= 0) {
         var eq = equipoActivoDe(e);
         if (eq && (eq.lugares || []).indexOf(slot) !== -1) {
           prestado = (e.coleccion || []).filter(function (x) {
-            return x.slot !== slot && (eq.lugares || []).indexOf(x.slot) === -1 && x[campo] === id;
+            if (x.slot === slot || (eq.lugares || []).indexOf(x.slot) !== -1) return false;
+            prestadoDe = camposDe(id).filter(function (c) { return x[c] === id; })[0] || null;
+            return !!prestadoDe;
           })[0] || null;
         }
         if (!prestado) return this.mensajeHistoria(n, "objeto");
@@ -2489,7 +2502,7 @@
     if (m[campo] !== undefined) this.sumarAlInventario(m[campo], 1);
     if (id === undefined) delete m[campo];
     else {
-      if (prestado) delete prestado[campo]; else this.sumarAlInventario(id, -1);
+      if (prestado) delete prestado[prestadoDe]; else this.sumarAlInventario(id, -1);
       m[campo] = id;
     }
     espejarSet(e, slot);
@@ -2545,7 +2558,6 @@
     if (m.objeto) out.equipable = m.objeto;
     if (m.baya) out.baya = m.baya;
     if (m.pasiva) out.pasiva = m.pasiva;
-    if (m.dex === 1000 && UNOWN.indexOf(m.unown) !== -1) out.unown = m.unown;
     if (m.slot != null) out.slot = m.slot;
     // Its EV and nature (a Pokémon added since the last save gets them here; they are saved on the next save)
     completarEvNat([m]);
@@ -4556,7 +4568,7 @@
   // Only Pokémon in none of your teams nor in the daycare, and only items no team needs (like selling).
   var FORMATO_REGALO = "pokerivals-gift";
   // The member fields a gifted Pokémon keeps
-  var CAMPOS_REGALO = ["dex", "nivel", "movimientos", "shiny", "ev", "naturaleza", "pasiva", "pasivas", "pasivaDex", "unown"];
+  var CAMPOS_REGALO = ["dex", "nivel", "movimientos", "shiny", "ev", "naturaleza", "pasiva", "pasivas", "pasivaDex"];
   // Signature of a gift: a hash of its content (keys in order) with a key of the game, so editing the file (another
   // Pokémon, level, amount) makes it "damaged". Not unbreakable: the key is in the code. v 2 = signed
   var CLAVE_REGALO = "pkr-regalo-7f3c91e2-a6d4";
@@ -4596,7 +4608,7 @@
     var self = this;
     return this.estado.coleccion.filter(function (m) {
       return !self.enAlgunEquipo(m.slot) && !self.enCrianza(m.slot) && !!self.keyDe(m.dex);
-    }).map(function (m) { return { slot: m.slot, dex: m.dex, key: self.keyDe(m.dex), nivel: m.nivel, shiny: !!m.shiny, unown: m.unown }; })
+    }).map(function (m) { return { slot: m.slot, dex: m.dex, key: self.keyDe(m.dex), nivel: m.nivel, shiny: !!m.shiny }; })
       .sort(function (a, b) { return a.dex - b.dex; });
   };
   ServidorLocal.prototype.objetosRegalables = function () {
@@ -4693,13 +4705,13 @@
     return r;
   };
 
-  // What a gift holds, to show it before receiving it (NETWORK BATTLE's chat): { tipo, key, dex, nivel, shiny, unown }
+  // What a gift holds, to show it before receiving it (NETWORK BATTLE's chat): { tipo, key, dex, nivel, shiny }
   // or { tipo, objeto, cantidad }; null if it is not a gift
   ServidorLocal.prototype.resumenRegalo = function (d) {
     if (!regaloValido(d)) return null;
     if (d.tipo === "pokemon" && d.pokemon && this.keyDe(Number(d.pokemon.dex))) {
       var p = d.pokemon;
-      return { tipo: "pokemon", key: this.keyDe(Number(p.dex)), dex: Number(p.dex), nivel: Math.max(1, Math.min(100, Number(p.nivel) | 0)), shiny: p.shiny === true, unown: p.unown };
+      return { tipo: "pokemon", key: this.keyDe(Number(p.dex)), dex: Number(p.dex), nivel: Math.max(1, Math.min(100, Number(p.nivel) | 0)), shiny: p.shiny === true };
     }
     if (d.tipo === "objeto" && d.objeto && OBJETOS[d.objeto.id]) return { tipo: "objeto", objeto: d.objeto.id, cantidad: Math.max(1, d.objeto.cantidad | 0) };
     return null;
@@ -5065,7 +5077,11 @@
     // and consumables, esSlotBaya). The network host checks the guest's team with it (online-screen.js)
     objetoValido: function (hueco, id) {
       var o = OBJETOS[id];
-      return !!o && (hueco === "baya" ? esSlotBaya(o.clase) : o.clase === "equipable");
+      return !!o && cabeEnCampo(id, hueco === "baya" ? "baya" : "objeto");
+    },
+    // Both slots together: never two Z crystals or two policies
+    objetosJuntos: function (equipable, baya) {
+      return equipable == null || baya == null || cabeJuntoA(equipable, baya);
     },
   };
 
@@ -5304,12 +5320,6 @@
       return true;
     },
     ultimoParche: function () { return servidorActivo ? servidorActivo.ultimoParche || null : null; },
-    // The Unown (sprite) that team `indice` gave to the MissingNo. in `slot` (the client only sees the active team's)
-    unownDe: function (indice, slot) {
-      var s = servidorActivo, q = s && s.estado && s.estado.equipos, eq = q && q.equipos && q.equipos[indice];
-      var set = eq && eq.sets && eq.sets[slot];
-      return set && typeof set.unown === "string" ? set.unown : null;
-    },
   };
   function accionLab(f) {
     var s = servidorActivo;
@@ -5323,26 +5333,31 @@
   // The berry that is lost (eaten or stolen) is erased on the spot, so that reloading does not
   // bring it back. The one that is won (stolen from the rival) waits until the end of the fight: if abandoned, it does not
   // stay (otherwise, stealing and leaving gave infinite berries). The expensive item does not go through here.
+  // campo: "baya" (default) or "objeto" (a Z crystal or a policy in the item slot)
   var bayasGanadas = {};
   function vaciarBayasGanadas() { bayasGanadas = {}; }
   function guardarBayasGanadas() {
     var hay = false;
-    for (var slot in bayasGanadas) {
-      escribirBaya("propio", Number(slot), bayasGanadas[slot], true);
+    for (var k in bayasGanadas) {
+      var g = bayasGanadas[k];
+      escribirBaya("propio", g.slot, g.id, true, g.campo);
       hay = true;
     }
     bayasGanadas = {};
     if (hay && servidorActivo) servidorActivo.guardar();
   }
-  window.__PR_BAYA = function (bolsillo, slot, id) {
+  window.__PR_BAYA = function (bolsillo, slot, id, campo) {
     if (slot == null) return;
+    campo = campo === "objeto" ? "objeto" : "baya";
     if (bolsillo === "propio") {
-      if (id) { bayasGanadas[slot] = id; return; }
-      delete bayasGanadas[slot];
+      var k = slot + ":" + campo;
+      if (id) { bayasGanadas[k] = { slot: slot, id: id, campo: campo }; return; }
+      delete bayasGanadas[k];
     }
-    escribirBaya(bolsillo, slot, id);
+    escribirBaya(bolsillo, slot, id, false, campo);
   };
-  function escribirBaya(bolsillo, slot, id, sinGuardar) {
+  function escribirBaya(bolsillo, slot, id, sinGuardar, campo) {
+    campo = campo || "baya";
     if (!servidorActivo || slot == null) return;
     var jugador = servidorActivo.real || servidorActivo.estado;
     var col = bolsillo === "rival"
@@ -5352,7 +5367,7 @@
     var m = null;
     for (var i = 0; i < col.length; i++) if (col[i].slot === slot) { m = col[i]; break; }
     if (!m) return;
-    if (id) m.baya = id; else delete m.baya;
+    if (id) m[campo] = id; else delete m[campo];
     // The rival team's or your team's set follows the berry (or reloading the team would bring it back)
     var dueno = bolsillo === "rival" ? jugador.entrenamiento && jugador.entrenamiento.rival : jugador;
     if (dueno) espejarSet(dueno, slot);
@@ -5529,7 +5544,6 @@
         }).slice(0, Math.max(1, huecosAbiertos(rm.nivel)));
         var set = { movimientos: ids.length ? ids : (rm.movimientos || []).slice(), objeto: origen.objeto || null, baya: origen.baya || null };
         if (origen.pasiva) set.pasiva = origen.pasiva;
-        if (rm.dex === 1000 && origen.unown) set.unown = origen.unown;
         sets[rm.slot] = set;
         lugares.push(rm.slot);
         keys.push(s.keyDe(rm.dex));
@@ -5625,7 +5639,7 @@
       var e = crudo ? JSON.parse(crudo) : null;
       var lista = (e && e.equiposCampeones) || [];
       var ultimo = lista[lista.length - 1];
-      return ultimo ? ultimo.miembros.map(function (m) { return { dex: m.dex, shiny: !!m.shiny, unown: m.unown, baya: m.baya }; }) : [];
+      return ultimo ? ultimo.miembros.map(function (m) { return { dex: m.dex, shiny: !!m.shiny, baya: m.baya, objeto: m.objeto }; }) : [];
     } catch (err) {
       return [];
     }

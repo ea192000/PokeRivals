@@ -371,8 +371,9 @@ function bajoTierra(a) {
 // shown for what they cannot do anyway
 var CAPULLOS = { metapod: 1, kakuna: 1 };
 var SIN_ESQUIVA = { metapod: 1, kakuna: 1, magikarp: 1 };
+// MissingNo. counts as the form it shows (megas.js __spriteMissing: missingno-ghost / -flying / -rock)
 function especieBase(a) {
-  return String((a && (a.__transformado || a.key)) || "").replace(/-(gmax|mega(-[xy])?)$/, "");
+  return String((a && (a.__transformado || a.__spriteMissing || a.key)) || "").replace(/-(gmax|mega(-[xy])?)$/, "");
 }
 function sinSalto(a) {
   return !!a && bajoTierra(a);
@@ -380,16 +381,16 @@ function sinSalto(a) {
 function sinEsquiva(a) {
   return !!a && !!SIN_ESQUIVA[especieBase(a)];
 }
-// Ghosts: the Gastly family (its Mega and Gigantamax too, also Dynamaxed) goes through walls, fences, planters and the
+// Ghosts: the Gastly family (its Mega and Gigantamax too, also Dynamaxed) and MissingNo.'s ghost go through walls, fences, planters and the
 // other solid props of every arena. Not the arena's border, holes or the void, nor what lies on the floor
 // (regions.js no, option atraviesa). If it stops inside one, it drifts out on its own (curves.js salirDelMuro)
-var ATRAVIESA_MUROS = { gastly: 1, haunter: 1, gengar: 1 };
+var ATRAVIESA_MUROS = { gastly: 1, haunter: 1, gengar: 1, "missingno-ghost": 1 };
 function atraviesaMuros(a) {
   return !!a && !!ATRAVIESA_MUROS[especieBase(a)];
 }
 // Void arenas (Nest, Collapse): walking against the edge of a platform they reach the next one in that direction
-// (curves.js empujarBorde). The Diglett family digs under it; Kadabra and Alakazam teleport
-var CRUZA_BORDES = { kadabra: "teletransporte", alakazam: "teletransporte" };
+// (curves.js empujarBorde). The Diglett family and MissingNo.'s Rock form dig under it; Kadabra and Alakazam teleport
+var CRUZA_BORDES = { kadabra: "teletransporte", alakazam: "teletransporte", "missingno-rock": "excavar" };
 function cruzaBordes(a) {
   if (!a) return null;
   return bajoTierra(a) ? "excavar" : CRUZA_BORDES[especieBase(a)] || null;
@@ -474,7 +475,8 @@ function flota(a) {
   // Mega / Gigantamax: the actor keeps its base key, the form is in __mega / __gmax (megas.js)
   var mega = a.__mega && a.__mega.data && a.data && a.data.dex === a.__mega.data.dex ? a.__mega.key : null;
   var gmax = a.__gmax && a.__antesDeGigamax ? a.__gmax.key : null;
-  var clave = String(a.__transformado || gmax || mega || a.key || "");
+  // MissingNo. goes by the form it shows (megas.js __spriteMissing): its Rock one walks
+  var clave = String(a.__transformado || gmax || mega || a.__spriteMissing || a.key || "");
   var noPisa = typeof globalThis !== "undefined" && globalThis.__PR_NO_PISA;
   // Forms that walk although their base floats
   if (clave === "charizard-mega-x") return false;
@@ -2182,6 +2184,9 @@ function efectoEquipableConsumido(mon, k) {
   if (!mon || !mon.objetos) return false;
   if (k === "banda" && mon.objetos.bandaGastada) return true;
   if ((k === "seguro" && mon.objetos.seguroGastado) || (k === "seguroFallo" && mon.objetos.seguroFalloGastado)) return true;
+  // Z crystal in the item slot, already used in this fight
+  var eq = mon.objetos.equipable;
+  if ((k === "zTipo" || k === "zExclusivo") && mon.objetos.equipableGastado && eq && eq.efecto && eq.efecto.k === k) return true;
   return false;
 }
 

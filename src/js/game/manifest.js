@@ -42,6 +42,14 @@ function m(e) {
   // Each entry knows its key: names come from the language files by key (PR_IDIOMA.nombre)
   for (let [e, n] of Object.entries(t.pokemon)) n.clave = e;
   for (let [e, n] of Object.entries(t.movimientos)) n.clave = e;
+  // MissingNo. outside a team takes the type of the form it shows now (window.__PR_MISSING_TIPO, rolled on every
+  // screen by the game); a team slot and a battle give it their own
+  let m = t.pokemon.missingno;
+  m && Object.defineProperty(m, `tipos`, {
+    get: () => [window.__PR_MISSING_TIPO || `ghost`],
+    enumerable: !0,
+    configurable: !0
+  });
   return t
 }
 

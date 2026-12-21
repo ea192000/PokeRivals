@@ -178,7 +178,8 @@
     "rival": "AVVERSARIO",
     "cpu": "CPU",
     "nivel": "LV {0}",
-    "continuar": "CONTINUA"
+    "continuar": "CONTINUA",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "ALLENAMENTO",
@@ -853,8 +854,8 @@
       "cuando": "Sceglila se la tua squadra usa molte {@names.movimiento|plural} di tipo {@types.electric}."
     },
     "error": {
-      "nombre": "Errore",
-      "que": "Può usare qualsiasi {@names.movimiento}. La sua forma cambia a caso e i suoi tipi in base alla sua posizione nella squadra. All'ingresso in lotta, questa abilità diventa un'altra a caso.",
+      "nombre": "Glitch",
+      "que": "Può usare qualsiasi {@names.movimiento}. La sua forma e il suo tipo cambiano in base alla sua posizione nella squadra. Gli strumenti che usi in lotta non si consumano e possono riattivarsi 5 s dopo l'ultimo uso.",
       "cuando": "Un errore del programma: impossibile prevedere cosa può succedere."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Coglibacche",
-      "que": "4 s dopo aver consumato ciò che tieni, ha il 50% di probabilità di tornare.",
+      "que": "4 s dopo aver consumato il tuo consumabile, ha il 50% di probabilità di tornare.",
       "cuando": "Sceglila se tieni qualcosa che vuoi recuperare."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "Gli effetti di {@fieldKinds.clima|minus} e {@fieldKinds.terreno|minus} sono svaniti",
     "presion": "{0} esercita pressione!",
-    "error": "{@passives.error.nombre}: {0}",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} ha disattivato {0}!",
     "transformado": "{0} si è trasformato!",
     "sinEfecto": "Non ha effetto",
@@ -2183,7 +2183,7 @@
     "gengar": "Nelle notti di luna piena ama mimare le ombre della gente e deridere il loro terrore.",
     "onix": "Crescendo, la parte rocciosa del suo corpo si indurisce diventando simile a un diamante nero.",
     "drowzee": "Addormenta i suoi nemici e poi si nutre dei loro sogni. A volte fa indigestione di incubi.",
-    "hypno": "Quando cattura lo sguardo del nemico usa un mix di mosse psichiche come {@moves.hypnosis} e {@moves.confusion}.",
+    "hypno": "Quando cattura lo sguardo del nemico usa un mix di {@names.movimiento|plural} psichiche come {@moves.hypnosis} e {@moves.confusion}.",
     "krabby": "Le sue chele, potenti armi, lo mantengono in equilibrio quando cammina lateralmente.",
     "kingler": "Gli è difficile sollevare le sue enormi chele. La dimensione rende difficile usarle efficacemente.",
     "voltorb": "Di solito vive nelle centrali elettriche. Se confuso con una Poké Ball, può essere fatale.",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "Grazie al corpo muscoloso eccelle nella lotta corpo a corpo. Colpisce i punti deboli del nemico con le corna corte.",
     "tauros-paldea-blaze": "Riscaldate dall'energia del fuoco, le sue corna raggiungono i 1000 °C. Chi viene incornato subisce ferite e ustioni.",
     "tauros-paldea-aqua": "Spara acqua dai fori sulla punta delle corna. I getti ad alta pressione trafiggono i nemici.",
-    "missingno": "VOCE NON TROVATA. È un errore del codice e non dovrebbe esistere. È fatto di resti di dati di altri {@names.pokemon}."
+    "missingno": "ERRORE: NESSUN DATO TROVATO"
   },
   "moves": {
     "shadow-ball": "Palla Ombra",
@@ -3740,7 +3740,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MEGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "Nessun {@names.pokemon} con quel nome o numero",
       "todos": "{@editorFilters.todos}",
@@ -3846,7 +3846,7 @@
         "paradoja": "Fatica a orientarsi nello spazio-tempo.",
         "nuncaSeEnamora": "Non crede nell'amore e non {0#gli|f:le} interessa.",
         "seEnamora": "L'amore a volte bussa alla sua porta.",
-        "climaRegion": "Si è {0#adattato|f:adattata} al clima della sua regione.",
+        "climaRegion": "Si è {0#adattato|f:adattata} al {@fieldKinds.clima|minus} della sua regione.",
         "nada": "Non ha niente di insolito.",
         "punteria": "Individua i punti deboli del bersaglio.",
         "atrapa": "Raramente lascia scappare i suoi avversari."
@@ -3877,7 +3877,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -5020,7 +5020,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Scrivi il codice che {@transfer.exportar} mostra sull'altro dispositivo.",
     "conNavegador": "{0} (BROWSER)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -5111,7 +5111,7 @@
       "avisoSala": "{0} è in una stanza.",
       "avisoCombate": "{0} è in una lotta.",
       "avisoSinChat": "{@settingsTabs.conversaciones} disattivate in {@names.ajustes}.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "DISPONIBILE",
       "unirse": "{@onlineScreen.unirse}",
@@ -8339,7 +8339,7 @@
     "creado": "CREATO IL",
     "tiempo": "TEMPO DI GIOCO",
     "horas": "{0} h {1} min",
-    "medallas": "MEDAGLIE",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} su {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} su {1} · cromatici: {2}",

@@ -61,7 +61,7 @@
     r.equipo = (Array.isArray(d.equipo) ? d.equipo : []).slice(0, 6).filter(function (m) {
       return m && typeof m.key === "string" && /^[a-z0-9-]{1,40}$/.test(m.key);
     }).map(function (m) {
-      return { key: m.key, shiny: m.shiny === true, unown: typeof m.unown === "string" ? m.unown.slice(0, 12) : undefined, baya: n(m.baya) || undefined };
+      return { key: m.key, shiny: m.shiny === true, baya: n(m.baya) || undefined };
     });
     return r;
   }
@@ -75,7 +75,7 @@
     var nombre = d.apodo + (d.hardcore ? " " + tp.marcaHardcore : "") + (d.newGamePlus ? " " + tp.marcaNuevaPartidaPlus : "");
     var lista = [
       [t.usuario, nombre],
-      [t.creado, d.creado ? new Date(d.creado).toLocaleDateString(window.PR_IDIOMA.fechas()) : "—"],
+      [t.creado, d.creado ? window.PR_IDIOMA.fecha(d.creado, "dia") : "—"],
       [t.tiempo, t.horas(Math.floor(min / 60), min % 60)],
       [t.medallas, de(d.medallas, 8)],
       [t.pokedex, d.pokedexTotal ? t.shiny(d.pokedex, d.pokedexTotal, d.shiny) : "—"],
@@ -92,9 +92,9 @@
     // FEATURED TEAM: first, one row across both columns, the shop's cards without the level, centered
     var ui = window.__PR_UI;
     if (ui && d.equipo.length) {
-      var cartas = d.equipo.map(function (m) {
+      var cartas = d.equipo.map(function (m, puesto) {
         var foto = null;
-        try { foto = ui.sprite(window.__PR_SPRITE_KEY ? window.__PR_SPRITE_KEY(m) : m.key, "frente", ui.tamCarta(), m.shiny); } catch (err) { foto = null; }
+        try { foto = ui.sprite(window.__PR_SPRITE_KEY ? window.__PR_SPRITE_KEY(Object.assign({ puesto: puesto }, m)) : m.key, "frente", ui.tamCarta(), m.shiny); } catch (err) { foto = null; }
         return el("span", "cand-brillo", null, foto);
       });
       celdas.unshift(el("div", "dato-resumen equipo-resumen", null, el("span", "etiqueta", null, t.equipo), el.apply(null, ["div", "cartas-resumen", null].concat(cartas))));
@@ -259,7 +259,7 @@
       if (armado) desarmar();
       var c = lista[i];
       titulo.textContent = nombreModo(c.modo);
-      fecha.textContent = c.fecha ? new Date(c.fecha).toLocaleDateString(window.PR_IDIOMA.fechas()) : "—";
+      fecha.textContent = c.fecha ? window.PR_IDIOMA.fecha(c.fecha, "dia") : "—";
       var foto = ui.fotoCampeones(c.equipo, c.mapa, c.fecha);
       marco.replaceChildren(foto);
       if (flash) {

@@ -178,7 +178,8 @@
     "rival": "RIVAL",
     "cpu": "CPU",
     "nivel": "LV {0}",
-    "continuar": "CONTINUE"
+    "continuar": "CONTINUE",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "TRAINING",
@@ -853,8 +854,8 @@
       "cuando": "Pick it if your team runs many {@types.electric}-type {@names.movimiento|plural}."
     },
     "error": {
-      "nombre": "Error",
-      "que": "It can use any {@names.movimiento}. Its form changes at random and its types, according to its position in the team. On entering battle, this ability changes to a random one.",
+      "nombre": "Glitch",
+      "que": "It can use any {@names.movimiento}. Its form and its type change according to its position in the team. The items you use in battle are not used up and can activate again 5 s after their last use.",
       "cuando": "A program error: there's no predicting what might happen."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Harvest",
-      "que": "4 s after you use up what you hold, it has a 50% chance to come back.",
+      "que": "4 s after you use up your consumable, it has a 50% chance to come back.",
       "cuando": "Pick it if you hold something you want to get back."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "The effects of {@fieldKinds.clima|minus} and {@fieldKinds.terreno|minus} disappeared",
     "presion": "{0} is exerting its pressure!",
-    "error": "{@passives.error.nombre}: {0}",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} disabled {0}!",
     "transformado": "{0} transformed!",
     "sinEfecto": "No effect",
@@ -2183,7 +2183,7 @@
     "gengar": "Under a full moon, this {@names.pokemon} likes to mimic the shadows of people and laugh at their fright.",
     "onix": "As it grows, the stone portions of its body harden to become similar to a diamond, but colored black.",
     "drowzee": "Puts enemies to sleep then eats their dreams. Occasionally gets sick from eating bad dreams.",
-    "hypno": "When it locks eyes with an enemy, it will use a mix of psychic moves such as {@moves.hypnosis} and {@moves.confusion}.",
+    "hypno": "When it locks eyes with an enemy, it will use a mix of psychic {@names.movimiento|plural} such as {@moves.hypnosis} and {@moves.confusion}.",
     "krabby": "Its pincers are not only powerful weapons, they are used for balance when walking sideways.",
     "kingler": "It can hardly lift its massive, overgrown pincer. The pincer's size makes it difficult to aim properly.",
     "voltorb": "Usually found in power plants. Easily mistaken for a Poké Ball, they have zapped many people.",
@@ -2336,7 +2336,7 @@
     "marowak-alola": "The bones it possesses were once its mother's. Its mother's regrets have become like a vengeful spirit protecting this {@names.pokemon}.",
     "meowth-galar": "Living with a savage, seafaring people has toughened this {@names.pokemon}'s body so much that parts of it have turned to iron.",
     "ponyta-galar": "Its small horn hides a healing power. With a few rubs from this {@names.pokemon}'s horn, any slight wound you have will be healed.",
-    "rapidash-galar": "Little can stand up to its {@moves.psycho-cut}. Unleashed from this {@names.pokemon}'s horn, the move will punch a hole right through a thick metal sheet.",
+    "rapidash-galar": "Little can stand up to its {@moves.psycho-cut}. Unleashed from this {@names.pokemon}'s horn, the {@names.movimiento} will punch a hole right through a thick metal sheet.",
     "slowpoke-galar": "Although this {@names.pokemon} is normally zoned out, its expression abruptly sharpens on occasion. The cause for this seems to lie in {@pokemon.slowpoke}'s diet.",
     "slowbro-galar": "A {@pokemon.shellder} bite set off a chemical reaction with the spices inside {@pokemon.slowbro}'s body, causing {@pokemon.slowbro} to become a {@types.poison}-type {@names.pokemon}.",
     "farfetchd-galar": "The {@pokemon.farfetchd} of the {@regions.galar} region are brave warriors, and they wield thick, tough leeks in battle.",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "This {@names.pokemon} has a muscular body and excels at close-quarters combat. It uses its short horns to strike the opponent's weak spots.",
     "tauros-paldea-blaze": "When heated by fire energy, its horns can get hotter than 1,800 degrees Fahrenheit. Those gored by them will suffer both wounds and burns.",
     "tauros-paldea-aqua": "This {@names.pokemon} blasts water from holes on the tips of its horns—the high-pressure jets pierce right through {@pokemon.tauros}'s enemies.",
-    "missingno": "ENTRY NOT FOUND. It is a code error and should not exist. It is made of leftover data from other {@names.pokemon}."
+    "missingno": "ERROR: NO DATA FOUND"
   },
   "moves": {
     "shadow-ball": "Shadow Ball",
@@ -3534,7 +3534,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MEGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "No {@names.pokemon} with that name or number",
       "todos": "{@editorFilters.todos}",
@@ -3640,7 +3640,7 @@
         "paradoja": "It struggles to find its place in space-time.",
         "nuncaSeEnamora": "It doesn't believe in love, nor care for it.",
         "seEnamora": "Love sometimes knocks at its door.",
-        "climaRegion": "It has adapted to the weather of its region.",
+        "climaRegion": "It has adapted to the {@fieldKinds.clima|minus} of its region.",
         "nada": "There is nothing unusual about it.",
         "punteria": "It locates the target's weak spots.",
         "atrapa": "It rarely lets its foes get away."
@@ -3671,7 +3671,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -4814,7 +4814,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Type the code that {@transfer.exportar} shows on the other device.",
     "conNavegador": "{0} (BROWSER)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -4905,7 +4905,7 @@
       "avisoSala": "{0} is in a room.",
       "avisoCombate": "{0} is in a battle.",
       "avisoSinChat": "{@settingsTabs.conversaciones} turned off in {@names.ajustes}.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "AVAILABLE",
       "unirse": "{@onlineScreen.unirse}",
@@ -8133,7 +8133,7 @@
     "creado": "CREATED",
     "tiempo": "TIME PLAYED",
     "horas": "{0} h {1} min",
-    "medallas": "BADGES",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} of {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} of {1} · shiny: {2}",

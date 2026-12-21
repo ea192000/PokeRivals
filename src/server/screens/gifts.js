@@ -153,7 +153,7 @@
       if (op) {
         var p = elegido.pokemon;
         op.enviar(pedido, enPokemon()
-          ? { tipo: "pokemon", key: p.key, dex: p.dex, nivel: p.nivel, shiny: !!p.shiny, unown: p.unown }
+          ? { tipo: "pokemon", key: p.key, dex: p.dex, nivel: p.nivel, shiny: !!p.shiny }
           : { tipo: "objeto", objeto: pedido.objeto, cantidad: pedido.cantidad });
         if (cuadro) cuadro.cerrar();
         return;
@@ -238,7 +238,7 @@
     return el("span", "safari-ball", null, parte("tapa"), parte("base"));
   }
 
-  // r: { tipo: "pokemon", key, dex, nivel, shiny, unown, nuevo } or { tipo: "objeto", objeto, cantidad }.
+  // r: { tipo: "pokemon", key, dex, nivel, shiny, nuevo } or { tipo: "objeto", objeto, cantidad }.
   // llega: true = it was received (the ball opens and it comes out); false = it was sent (it goes into the ball, which
   // closes)
   function animar(r, llega) {

@@ -373,7 +373,7 @@
     var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     var dia = new Date(d); dia.setHours(0, 0, 0, 0);
     var dias = Math.round((hoy - dia) / 86400000);
-    var texto = dias === 0 ? t.hoy(hora) : dias === 1 ? t.ayer(hora) : d.toLocaleDateString(idioma, { day: "numeric", month: "numeric" }) + " " + hora;
+    var texto = dias === 0 ? t.hoy(hora) : dias === 1 ? t.ayer(hora) : window.PR_IDIOMA.fecha(m.at, "diaMes") + " " + hora;
     return el("div", "msg-hora", null, texto);
   }
   function lineas(v, m, antes) {

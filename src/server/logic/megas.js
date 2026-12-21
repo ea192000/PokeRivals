@@ -52,11 +52,10 @@
   };
 
   // MissingNo. (dex 1000) only. The TYPE comes from the party slot: 1/4 Ghost, 2/5 Flying, 3/6 Rock.
-  // The SPRITE is a random Unown (def.unown, decided by the server; if it is missing, one is rolled here):
-  // ? = the default sheets (missingno, folder 1000), the others missingno-a ... missingno-z and
-  // missingno-exclamacion (folders 1000-A ... 1000-Z, 1000-!). It does not decide the type. Not saved: applied when the actor is built.
+  // The SPRITE follows the type: Ghost = its own sheets (missingno, folder 1000), Flying = missingno-flying
+  // (Aerodactyl fossil, folder 2000), Rock = missingno-rock (Kabutops fossil, folder 3000). Not saved: applied when the actor is built.
   var TIPOS_MISSING = ["ghost", "flying", "rock"];
-  var UNOWN = "abcdefghijklmnopqrstuvwxyz".split("").concat(["exclamacion", "pregunta"]);
+  var SPRITE_MISSING = { ghost: null, flying: "missingno-flying", rock: "missingno-rock" };
 
   async function aplicarMissingNo(roster, actor, def) {
     if (!actor || !actor.data || actor.data.dex !== 1000 || actor.key !== "missingno") return;
@@ -66,9 +65,9 @@
     actor.tipos = tipos.slice();
     actor.data = Object.assign({}, actor.data, { tipos: tipos.slice() });
     actor.__tiposDePuesto = true;
-    var letra = def && UNOWN.indexOf(def.unown) !== -1 ? def.unown : UNOWN[(Math.random() * UNOWN.length) | 0];
-    // "?" (pregunta) is the sheet it already has (missingno = folder 1000): nothing to swap
-    var sprite = letra === "pregunta" ? null : "missingno-" + letra;
+    // Ghost is the sheet it already has: nothing to swap (its portraits use missingno-ghost, never a random form)
+    var sprite = SPRITE_MISSING[tipo];
+    if (!sprite) actor.__spriteMissing = "missingno-ghost";
     if (!sprite || !actor.transformarEn || !roster || !roster.crearActor) return;
     try {
       var forma = await roster.crearActor(sprite, def && def.movimientos, def && def.nivel, !!(def && def.shiny));
@@ -114,7 +113,7 @@
       // Battle passive (pasivas-combate.js): the team's or a random one
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alCrear(actor, def, esTuyo);
       // Ash-Pikastal Z on Pikachu: its HUD portrait wears Ash's cap (only the portrait, see prSpriteKey)
-      if (def && def.baya === 156 && actor.key === "pikachu") actor.__gorra = "pikachu-gorra";
+      if (def && (def.baya === 156 || def.equipable === 156 || def.objeto === 156) && actor.key === "pikachu") actor.__gorra = "pikachu-gorra";
       // Shiny for the HUD portrait and the team minis (arena.js prShinyHud checks the Pokédex hidden-shiny per form)
       actor.__shiny = !!(def && def.shiny);
       actor.__dexBase = actor.data && actor.data.dex;

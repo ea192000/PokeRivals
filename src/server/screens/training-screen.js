@@ -46,7 +46,6 @@
           if (m.equipable) t2.objeto = m.equipable;
           if (m.baya) t2.baya = m.baya;
           if (m.shiny) t2.shiny = true;
-          if (m.key === "missingno" && typeof m.unown === "string") t2.unown = m.unown;
           return t2;
         }),
       },

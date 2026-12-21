@@ -9,7 +9,8 @@
 
   // Where the releases are (change it for a fork) and the name of the zip each release carries
   var REPOSITORIO = "ea192000/PokeRivals";
-  var ARCHIVO = "PokeRivals.zip";
+  // One zip per device from 1.8.0 on: this is the Windows one
+  var ARCHIVO = "PokeRivals-Windows.zip";
 
   var VISTO = "pr.escritorio.versionRevisada";
 

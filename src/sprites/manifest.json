@@ -21013,16 +21013,16 @@
         "ghost"
       ],
       "stats": {
-        "ps": 80,
-        "ataque": 80,
-        "defensa": 80,
-        "ataqueEspecial": 80,
-        "defensaEspecial": 80,
-        "velocidad": 80
+        "ps": 211,
+        "ataque": 155,
+        "defensa": 11,
+        "ataqueEspecial": 29,
+        "defensaEspecial": 29,
+        "velocidad": 29
       },
-      "arquetipo": "rango",
-      "alturaM": 0.5,
-      "pesoKg": 5.0,
+      "arquetipo": "melee",
+      "alturaM": 1.0,
+      "pesoKg": 1590.8,
       "gender": "none",
       "movimientosArena": [
         "absorb",

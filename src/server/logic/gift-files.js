@@ -89,7 +89,7 @@
       var q = R.quitar(d);
       if (q.error) throw new Error(t.noGuardo);
       return d.tipo === "pokemon"
-        ? { tipo: "pokemon", key: key, dex: d.pokemon.dex, nivel: d.pokemon.nivel, shiny: !!d.pokemon.shiny, unown: d.pokemon.unown }
+        ? { tipo: "pokemon", key: key, dex: d.pokemon.dex, nivel: d.pokemon.nivel, shiny: !!d.pokemon.shiny }
         : { tipo: "objeto", objeto: d.objeto.id, cantidad: d.objeto.cantidad };
     });
   }

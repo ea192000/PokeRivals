@@ -4917,7 +4917,8 @@ function ie(e) {
 
 function ae(e) {
   let t = e ? $.get(e) : void 0;
-  return t?.clase === `equipable` ? t : void 0
+  // Item slot: held items, and Z crystals / policies (they fit both slots)
+  return t?.clase === `equipable` || t?.clase === `cristal` ? t : void 0
 }
 
 function oe(e) {

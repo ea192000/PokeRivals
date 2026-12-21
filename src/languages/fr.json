@@ -178,7 +178,8 @@
     "rival": "RIVAL",
     "cpu": "CPU",
     "nivel": "NV {0}",
-    "continuar": "CONTINUER"
+    "continuar": "CONTINUER",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "ENTRAÎNEMENT",
@@ -853,8 +854,8 @@
       "cuando": "Choisis-le si ton équipe utilise beaucoup de {@names.movimiento|plural} de type {@types.electric}."
     },
     "error": {
-      "nombre": "Erreur",
-      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme change au hasard et ses types, selon sa place dans l'équipe. En entrant au combat, ce talent devient un autre au hasard.",
+      "nombre": "Bug",
+      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme et son type changent selon sa place dans l'équipe. Les objets que tu utilises en combat ne s'épuisent pas et peuvent se réactiver 5 s après leur dernière utilisation.",
       "cuando": "Une erreur du programme : impossible de prévoir ce qui peut arriver."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Récolte",
-      "que": "4 s après avoir épuisé ce que tu tiens, il a 50% de chances de revenir.",
+      "que": "4 s après avoir épuisé ton consommable, il a 50% de chances de revenir.",
       "cuando": "Choisis-le si tu tiens quelque chose que tu veux récupérer."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "Effets dissipés : {@fieldKinds.clima|minus} et {@fieldKinds.terreno|minus}",
     "presion": "{0} exerce sa pression !",
-    "error": "{@passives.error.nombre} : {0}",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} a neutralisé {0} !",
     "transformado": "{0} s'est transformé !",
     "sinEfecto": "Aucun effet",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "Grâce à son corps musclé, il excelle au corps à corps. Il frappe les points faibles de l'ennemi avec ses cornes courtes.",
     "tauros-paldea-blaze": "Chauffées par l'énergie du feu, ses cornes atteignent 1 000 °C. Ceux qu'il encorne subissent blessures et brûlures.",
     "tauros-paldea-aqua": "Il projette de l'eau par les orifices au bout de ses cornes. Ces jets à haute pression transpercent ses ennemis.",
-    "missingno": "ENTRÉE INTROUVABLE. C'est une erreur de code qui ne devrait pas exister. Il est fait de restes de données d'autres {@names.pokemon}."
+    "missingno": "ERREUR : AUCUNE DONNÉE TROUVÉE"
   },
   "moves": {
     "shadow-ball": "Ball’Ombre",
@@ -3740,7 +3740,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MÉGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "Aucun {@names.pokemon} avec ce nom ou ce numéro",
       "todos": "{@editorFilters.todos}",
@@ -3846,7 +3846,7 @@
         "paradoja": "{0#Il|f:Elle} a du mal à se situer dans l'espace-temps.",
         "nuncaSeEnamora": "{0#Il|f:Elle} ne croit pas en l'amour et s'en moque.",
         "seEnamora": "L'amour frappe parfois à sa porte.",
-        "climaRegion": "{0#Il s'est adapté|f:Elle s'est adaptée} au climat de sa région.",
+        "climaRegion": "{0#Il s'est adapté|f:Elle s'est adaptée} à la {@fieldKinds.clima|minus} de sa région.",
         "nada": "{0#Il|f:Elle} n'a rien d'inhabituel.",
         "punteria": "{0#Il|f:Elle} repère les points faibles de sa cible.",
         "atrapa": "{0#Il|f:Elle} laisse rarement ses adversaires s'échapper."
@@ -3877,7 +3877,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -5020,7 +5020,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Saisis le code affiché par {@transfer.exportar} sur l'autre appareil.",
     "conNavegador": "{0} (NAVIGATEUR)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -5111,7 +5111,7 @@
       "avisoSala": "{0} est dans un salon.",
       "avisoCombate": "{0} est en combat.",
       "avisoSinChat": "{@settingsTabs.conversaciones} désactivées dans {@names.ajustes}.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "DISPONIBLE",
       "unirse": "{@onlineScreen.unirse}",
@@ -8339,7 +8339,7 @@
     "creado": "CRÉÉ LE",
     "tiempo": "TEMPS DE JEU",
     "horas": "{0} h {1} min",
-    "medallas": "BADGES",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} sur {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} sur {1} · chromatiques : {2}",

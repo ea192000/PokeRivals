@@ -106,7 +106,7 @@ the Kanto Pokémon and their families:
   Shocks), which are the reward of a special challenge. MissingNo. is a special
   extra. Any other Pokémon that is not part of a Kanto family is not in the game.
 - **Passives (abilities).** Every Pokémon has up to three passives, and some are
-  hidden. There are 147, and each one has its own effect in battle.
+  hidden. There are 148, and each one has its own effect in battle.
 - **The items that matter for battle:** the held items, the berries, the herbs,
   seeds and type gems, the Z-Crystals and policies, the Mega Stones, the
   evolution items and the potions, plus the Dynamax and Tera items that go with
@@ -140,7 +140,7 @@ better state than when this project started. From here on, the aim is:
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
 | Moves | 379 |
-| Abilities | 147, each with its own effect |
+| Abilities | 148, each with its own effect |
 | Types | 18 |
 | Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Tera items |
 | Missions and achievements | 67 missions and 44 achievements |

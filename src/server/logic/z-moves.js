@@ -150,16 +150,25 @@
     return String(k).replace(/-gmax$/, "").replace(/-mega(-[xy])?$/, "");
   }
 
+  function esZ(cosa) {
+    var k = cosa && cosa.efecto && cosa.efecto.k;
+    return k === "zTipo" || k === "zExclusivo";
+  }
+  // The crystal fits both slots: the berry one (bayaGastada) or the item one (equipableGastado)
+  function huecoDelCristal(obj, cosa) {
+    if (!obj || !cosa) return null;
+    if (obj.baya === cosa) return "bayaGastada";
+    if (obj.equipable === cosa) return "equipableGastado";
+    return null;
+  }
   function cristalDe(actor) {
     var obj = actor && actor.objetos;
-    if (!obj || obj.bayaGastada) return null;
+    if (!obj) return null;
     if (window.__PR_CLIMA && window.__PR_CLIMA.ignoraObjetos && window.__PR_CLIMA.ignoraObjetos()) return null;
     if (window.__PR_PASIVAS_COMBATE && window.__PR_PASIVAS_COMBATE.bloqueaBaya && window.__PR_PASIVAS_COMBATE.bloqueaBaya(actor.__zCast && actor.__zCast.ctx, actor)) return null;
-    var b = obj.baya;
-    if (!b || !b.efecto) return null;
-    var k = b.efecto.k;
-    if (k !== "zTipo" && k !== "zExclusivo") return null;
-    return b;
+    if (!obj.bayaGastada && esZ(obj.baya)) return obj.baya;
+    if (!obj.equipableGastado && esZ(obj.equipable)) return obj.equipable;
+    return null;
   }
 
   function efectoCoincide(actor, move, ef) {
@@ -182,9 +191,8 @@
   function reservaVigente(actor, move, z) {
     if (!actor || !move || !z || !z.cristal || z.moveId !== move.id) return false;
     var obj = actor.objetos;
-    if (!obj || obj.bayaGastada || !obj.baya) return false;
-    var b = obj.baya;
-    if (b !== z.cristal && b.id !== z.cristal.id) return false;
+    var hueco = huecoDelCristal(obj, z.cristal);
+    if (!hueco || obj[hueco]) return false;
     return efectoCoincide(actor, move, z.cristal.efecto);
   }
 
@@ -267,9 +275,22 @@
     });
   }
 
-  function gastar(ctx, actor) {
+  function gastar(ctx, actor, cristal) {
     var obj = actor && actor.objetos;
-    if (!obj || obj.bayaGastada) return;
+    if (!obj) return;
+    // In the item slot: exhausted for the fight, never erased (Glitch brings it back)
+    if (huecoDelCristal(obj, cristal) === "equipableGastado") {
+      if (obj.equipableGastado) return;
+      var PC = window.__PR_PASIVAS_COMBATE;
+      // Cud Chew: the first time it is not used up
+      if (!(PC && PC.rumiaSalva && PC.rumiaSalva(ctx, actor, "equipableGastado"))) {
+        obj.equipableGastado = true;
+        if (PC && PC.trasGastarObjeto) PC.trasGastarObjeto(ctx, actor, "equipableGastado");
+      }
+      if (ctx && ctx.eventos && ctx.eventos.emitir) ctx.eventos.emitir({ tipo: "objeto", a: actor, objeto: cristal.id });
+      return;
+    }
+    if (obj.bayaGastada) return;
     // Same path as berries / gems (cartel + bayaGastada)
     if (typeof window.__PR_GASTAR_BAYA === "function") {
       window.__PR_GASTAR_BAYA(ctx, actor, obj);
@@ -399,7 +420,7 @@
     z.listo = true;
     actor.__zUsada = true;
     var mundo = ctx || z.ctx;
-    gastar(mundo, actor);
+    gastar(mundo, actor, c);
     fxZ(mundo, actor, c);
     if (c.efecto && c.efecto.k === "zExclusivo" && c.efecto.boost) {
       aplicarExclusivoExtra(mundo, actor, c);

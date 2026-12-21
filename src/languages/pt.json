@@ -178,7 +178,8 @@
     "rival": "RIVAL",
     "cpu": "CPU",
     "nivel": "NV {0}",
-    "continuar": "CONTINUAR"
+    "continuar": "CONTINUAR",
+    "entreParentesis": "{0} ({1})"
   },
   "names": {
     "entrenamiento": "TREINO",
@@ -853,8 +854,8 @@
       "cuando": "Escolha se sua equipe usa muitos {@names.movimiento|plural} do tipo {@types.electric}."
     },
     "error": {
-      "nombre": "Erro",
-      "que": "Pode usar qualquer {@names.movimiento}. Sua forma muda ao acaso, e seus tipos, conforme sua posição na equipe. Ao entrar na batalha, esta habilidade vira outra ao acaso.",
+      "nombre": "Falha Técnica",
+      "que": "Pode usar qualquer {@names.movimiento}. Sua forma e seu tipo mudam conforme sua posição na equipe. Os itens que você usa em batalha não se gastam e podem voltar a funcionar 5 s após o último uso.",
       "cuando": "Um erro do programa: não dá para prever o que pode acontecer."
     },
     "filter": {
@@ -909,7 +910,7 @@
     },
     "harvest": {
       "nombre": "Harvest",
-      "que": "4 s depois de gastar o que você carrega, há 50% de chance de ele voltar.",
+      "que": "4 s depois de gastar seu consumível, há 50% de chance de ele voltar.",
       "cuando": "Escolha se você carrega algo que quer recuperar."
     },
     "healer": {
@@ -1769,7 +1770,6 @@
     "haCopiado": "{@banners.pasivaCopio}",
     "sinCampos": "Os efeitos do {@fieldKinds.clima|minus} e do {@fieldKinds.terreno|minus} sumiram",
     "presion": "{0} exerce pressão!",
-    "error": "{@passives.error.nombre}: {0}",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} desativou {0}!",
     "transformado": "{0} se transformou!",
     "sinEfecto": "Não afeta",
@@ -2183,7 +2183,7 @@
     "gengar": "Em noites de lua cheia, este {@names.pokemon} gosta de imitar as sombras das pessoas e rir do susto delas.",
     "onix": "À medida que cresce, as partes de pedra de seu corpo endurecem até parecer um diamante negro.",
     "drowzee": "Faz os inimigos dormirem e come seus sonhos. Às vezes passa mal por comer pesadelos.",
-    "hypno": "Quando encara o inimigo, usa uma mistura de golpes psíquicos, como {@moves.hypnosis} e {@moves.confusion}.",
+    "hypno": "Quando encara o inimigo, usa uma mistura de {@names.movimiento|plural} psíquicos, como {@moves.hypnosis} e {@moves.confusion}.",
     "krabby": "Suas pinças são armas poderosas e também servem para manter o equilíbrio ao andar de lado.",
     "kingler": "Mal consegue levantar sua pinça enorme e desproporcional. O tamanho dela atrapalha a mira.",
     "voltorb": "Costuma viver em usinas de energia. Muita gente leva choques ao confundi-lo com uma Poké Ball.",
@@ -2336,7 +2336,7 @@
     "marowak-alola": "O osso que carrega era de sua mãe. A tristeza dela virou um espírito vingativo que protege este {@names.pokemon}.",
     "meowth-galar": "Viver com um povo de marinheiros aguerridos endureceu tanto seu corpo que algumas partes viraram ferro.",
     "ponyta-galar": "Seu pequeno chifre esconde um poder de cura. Basta um leve toque para curar ferimentos pequenos.",
-    "rapidash-galar": "Pouca coisa resiste ao seu {@moves.psycho-cut}. Lançado do chifre, o golpe atravessa até grossas placas de metal.",
+    "rapidash-galar": "Pouca coisa resiste ao seu {@moves.psycho-cut}. Lançado do chifre, o {@names.movimiento} atravessa até grossas placas de metal.",
     "slowpoke-galar": "Costuma estar distraído, mas de vez em quando sua expressão fica afiada de repente. A causa parece ser sua alimentação.",
     "slowbro-galar": "A mordida de um {@pokemon.shellder} provocou uma reação química com os temperos em seu corpo, e assim ele ganhou o tipo {@types.poison}.",
     "farfetchd-galar": "Os {@pokemon.farfetchd} da região de {@regions.galar} são guerreiros valentes que lutam empunhando um alho-poró grosso e firme.",
@@ -2353,7 +2353,7 @@
     "tauros-paldea-combat": "Graças ao corpo musculoso, se destaca no combate corpo a corpo. Ataca os pontos fracos do inimigo com os chifres curtos.",
     "tauros-paldea-blaze": "Aquecidos pela energia do fogo, seus chifres chegam a 1000 °C. Quem leva uma chifrada sofre ferimentos e queimaduras.",
     "tauros-paldea-aqua": "Dispara água pelos orifícios na ponta dos chifres. Os jatos de alta pressão perfuram os inimigos.",
-    "missingno": "ENTRADA NÃO ENCONTRADA. É um erro de código e não deveria existir. É feito de restos de dados de outros {@names.pokemon}."
+    "missingno": "ERRO: NENHUM DADO ENCONTRADO"
   },
   "moves": {
     "shadow-ball": "Bola Sombria",
@@ -3740,7 +3740,7 @@
       "galar": "GALAR",
       "hisui": "HISUI",
       "paldea": "PALDEA",
-      "mega": "MEGA",
+      "mega": "{@hub.pokedex.grupos.mega|mayus}",
       "gigamax": "GIGA",
       "ninguno": "Nenhum {@names.pokemon} com esse nome ou número",
       "todos": "{@editorFilters.todos}",
@@ -3846,7 +3846,7 @@
         "paradoja": "Tem dificuldade em se situar no espaço-tempo.",
         "nuncaSeEnamora": "Não acredita no amor nem se importa.",
         "seEnamora": "O amor às vezes bate à sua porta.",
-        "climaRegion": "Adaptou-se ao clima da sua região.",
+        "climaRegion": "Adaptou-se ao {@fieldKinds.clima|minus} da sua região.",
         "nada": "Não tem nada fora do comum.",
         "punteria": "Localiza os pontos fracos do alvo.",
         "atrapa": "Raramente deixa seus rivais escaparem."
@@ -3877,7 +3877,7 @@
       "dinamaxTag": "{@onlineScreen.dinamax}",
       "zTag": "Z",
       "tipo": "{@common.tipo}",
-      "formaRegional": "{0} ({1})",
+      "formaRegional": "{@common.entreParentesis}",
       "regiones": {
         "alola": "{@regions.alola}",
         "galar": "{@regions.galar}",
@@ -5020,7 +5020,7 @@
     "codigoPista": "XXXXX-XXXXX",
     "notaImportar": "Digite o código que {@transfer.exportar} mostra no outro dispositivo.",
     "conNavegador": "{0} (NAVEGADOR)",
-    "enNavegador": "{0} ({1})",
+    "enNavegador": "{@common.entreParentesis}",
     "sistemas": {
       "windows": "WINDOWS",
       "android": "ANDROID",
@@ -5111,7 +5111,7 @@
       "avisoSala": "{0} está em uma sala.",
       "avisoCombate": "{0} está em uma batalha.",
       "avisoSinChat": "{@settingsTabs.conversaciones} desativadas em {@names.ajustes}.",
-      "conNoLeidos": "{0} ({1})",
+      "conNoLeidos": "{@common.entreParentesis}",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "DISPONÍVEL",
       "unirse": "{@onlineScreen.unirse}",
@@ -8339,7 +8339,7 @@
     "creado": "CRIADO EM",
     "tiempo": "TEMPO JOGADO",
     "horas": "{0} h {1} min",
-    "medallas": "INSÍGNIAS",
+    "medallas": "{@ui.recursos.nombre.medallas.1|mayus}",
     "deN": "{0} de {1}",
     "pokedex": "{@names.pokedex|mayus}",
     "shiny": "{0} de {1} · brilhantes: {2}",
