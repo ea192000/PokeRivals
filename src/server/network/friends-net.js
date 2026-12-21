@@ -16,7 +16,11 @@ const BLOCKED_KEY = "pr.amigos.bloqueados.v1";
 // Usernames heard (presence, messages, code lookups), so a name is shown and not the code, also before their
 // presence arrives
 const NAMES_KEY = "pr.amigos.nombres.v1";
+// This device (not copied with the profile to another one: local-server.js): tells apart the devices of one profile
+const DEVICE_KEY = "pr.dispositivo.v1";
 const NAMES_MAX = 200;
+// When each friend was last seen connected (ms; from the time of their last presence or message)
+const SEEN_KEY = "pr.amigos.vistos.v1";
 // Crockford base32: no I, L, O, U, so a code read aloud or typed by hand is not mistaken
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const CODE_CHARS = 12;
@@ -101,11 +105,18 @@ async function sha256Hex(text) {
   return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(text))));
 }
 
-async function makeEvent(kind, tags, content) {
+// The keys an event is signed and encrypted with: the profile's, or a channel's (ks: { sk, pub, shared })
+const sharedKeys = new Map();
+function ownKeys() {
   identity();
-  const ev = { pubkey: cache.id.pub, created_at: now(), kind, tags, content };
+  return { sk: cache.sk, pub: cache.id.pub, shared: sharedKeys };
+}
+
+async function makeEvent(kind, tags, content, ks) {
+  const k = ks || ownKeys();
+  const ev = { pubkey: k.pub, created_at: now(), kind, tags, content };
   ev.id = await sha256Hex(JSON.stringify([0, ev.pubkey, ev.created_at, ev.kind, ev.tags, ev.content]));
-  ev.sig = toHex(await schnorr.signAsync(fromHex(ev.id), cache.sk));
+  ev.sig = toHex(await schnorr.signAsync(fromHex(ev.id), k.sk));
   return ev;
 }
 
@@ -121,24 +132,23 @@ async function validEvent(ev) {
 }
 
 // AES-GCM key shared with another public key (ECDH: the same on both sides)
-const sharedKeys = new Map();
-async function sharedKey(pub) {
-  if (sharedKeys.has(pub)) return sharedKeys.get(pub);
-  identity();
-  const x = getSharedSecret(cache.sk, fromHex("02" + pub)).slice(1);
+async function sharedKey(pub, ks) {
+  const k = ks || ownKeys();
+  if (k.shared.has(pub)) return k.shared.get(pub);
+  const x = getSharedSecret(k.sk, fromHex("02" + pub)).slice(1);
   const raw = await crypto.subtle.digest("SHA-256", new Uint8Array([...utf8(APP_TAG), ...x]));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
-  sharedKeys.set(pub, key);
+  k.shared.set(pub, key);
   return key;
 }
-async function encrypt(pub, obj) {
+async function encrypt(pub, obj, ks) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await sharedKey(pub), utf8(JSON.stringify(obj)));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await sharedKey(pub, ks), utf8(JSON.stringify(obj)));
   return b64(iv) + "?" + b64(new Uint8Array(ct));
 }
-async function decrypt(pub, text) {
+async function decrypt(pub, text, ks) {
   const [iv, ct] = String(text).split("?");
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv) }, await sharedKey(pub), unb64(ct));
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv) }, await sharedKey(pub, ks), unb64(ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
@@ -151,6 +161,7 @@ class Relay {
     this.net = net;
     this.ws = null;
     this.open = false;
+    this.closed = false;
     this.wait = 2000;
     this.queue = [];
     this.connect();
@@ -184,7 +195,8 @@ class Relay {
     ws.onerror = () => { /* onclose follows */ };
   }
   retry() {
-    setTimeout(() => this.connect(), this.wait);
+    if (this.closed) return;
+    setTimeout(() => { if (!this.closed) this.connect(); }, this.wait);
     this.wait = Math.min(this.wait * 2, 60000);
   }
   send(m) {
@@ -192,6 +204,10 @@ class Relay {
       try { this.ws.send(JSON.stringify(m)); return; } catch (e) { /* queued */ }
     }
     if (m[0] === "EVENT" && this.queue.length < 20) this.queue.push(m);
+  }
+  close() {
+    this.closed = true;
+    try { if (this.ws) this.ws.close(); } catch (e) { /* closed */ }
   }
 }
 
@@ -244,7 +260,12 @@ const net = {
       if (l) l.found(ev);
       return;
     }
-    if (ev.pubkey === me || isBlocked(ev.pubkey)) return;
+    // From this same profile on another device (only to sync it, profile-transfer.js)
+    if (ev.pubkey === me) {
+      if (ev.kind === KIND_MESSAGE && Math.abs(now() - ev.created_at) <= SKEW_S) return this.onSelf(ev);
+      return;
+    }
+    if (isBlocked(ev.pubkey)) return;
     if (Math.abs(now() - ev.created_at) > SKEW_S) return;
     if (ev.kind === KIND_PRESENCE) return this.onPresence(ev);
     if (ev.kind === KIND_MESSAGE && ev.tags.some(t => t[0] === "p" && t[1] === me)) return this.onMessage(ev);
@@ -262,6 +283,7 @@ const net = {
       estado: c.estado === "off" ? "off" : String(c.estado || "libre"),
     });
     updateName(ev.pubkey, c.apodo);
+    markSeen(ev.pubkey, ev.created_at * 1000);
     this.emit({ t: "presence", pub: ev.pubkey });
   },
 
@@ -272,13 +294,22 @@ const net = {
     // Whoever writes is connected: no need to wait for the presence
     const p = this.presence.get(ev.pubkey);
     if (data.apodo) updateName(ev.pubkey, data.apodo);
+    markSeen(ev.pubkey, ev.created_at * 1000);
     if (!p || p.estado === "off" || Date.now() - p.heard > ONLINE_MS || p.estado !== data.estado) {
       this.presence.set(ev.pubkey, { at: ev.created_at, heard: Date.now(), apodo: String(data.apodo || p?.apodo || "").slice(0, 24), estado: String(data.estado || "libre") });
       this.emit({ t: "presence", pub: ev.pubkey });
     }
     this.watch(ev.pubkey);
     if (data.t === "ping") return this.answerPing();
-    this.emit({ t: "message", from: ev.pubkey, data, apodo: data.apodo || nameOf(ev.pubkey) });
+    this.emit({ t: "message", from: ev.pubkey, data, apodo: data.apodo || nameOf(ev.pubkey), at: ev.created_at });
+  },
+
+  async onSelf(ev) {
+    let data;
+    const me = identity().pub;
+    try { data = await decrypt(me, ev.content); } catch (e) { return; }
+    if (!data || typeof data !== "object" || data.dev === deviceId()) return;
+    this.emit({ t: "self", data });
   },
 
   // Someone asks if I am here: I send the presence (at most once every 5 s)
@@ -323,8 +354,20 @@ const net = {
 };
 
 function friendsList() { return readList(FRIENDS_KEY); }
-function blockedList() { return readList(BLOCKED_KEY); }
-function isBlocked(pub) { return blockedList().some(b => b.pub === pub); }
+// BLOCKED: the only list, for every way of blocking (a chat, a room, the FRIENDS tab). By account code (the same in
+// rooms and here); pub when known. oculto: taken off the FRIENDS tab (ELIMINATE), still blocked
+function blockedList() {
+  let a = [];
+  try { a = JSON.parse(localStorage.getItem(BLOCKED_KEY) || "[]"); } catch (e) { /* none */ }
+  if (!Array.isArray(a)) return [];
+  return a.filter(b => b && (typeof b.code === "string" && b.code || isPub(b.pub)))
+    .map(b => ({ code: b.code || codeOf(b.pub), pub: isPub(b.pub) ? b.pub : undefined, apodo: String(b.apodo || "").slice(0, 24), fecha: b.fecha || 0, oculto: b.oculto === true }));
+}
+function writeBlocked(l) {
+  localStorage.setItem(BLOCKED_KEY, JSON.stringify(l));
+}
+function isCodeBlocked(code) { return !!code && blockedList().some(b => b.code === code); }
+function isBlocked(pub) { return blockedList().some(b => b.pub === pub || b.code === codeOf(pub)); }
 function isFriend(pub) { return friendsList().some(f => f.pub === pub); }
 
 function readNames() {
@@ -352,6 +395,24 @@ function updateName(pub, apodo) {
   const f = l.find(x => x.pub === pub);
   if (f && f.apodo !== apodo) { f.apodo = apodo; writeList(FRIENDS_KEY, l); net.emit({ t: "friends" }); }
 }
+function readSeen() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
+    return o && typeof o === "object" ? o : {};
+  } catch (e) {
+    return {};
+  }
+}
+function markSeen(pub, ms) {
+  if (!isPub(pub) || !(ms > 0)) return;
+  const seen = readSeen();
+  if ((seen[pub] || 0) >= ms) return;
+  delete seen[pub];
+  seen[pub] = Math.min(ms, Date.now());
+  const keys = Object.keys(seen);
+  keys.slice(0, Math.max(0, keys.length - NAMES_MAX)).forEach(k => delete seen[k]);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* unsaved */ }
+}
 function nameOf(pub) {
   return net.presence.get(pub)?.apodo || friendsList().find(f => f.pub === pub)?.apodo || readNames()[pub] || blockedList().find(b => b.pub === pub)?.apodo || codeOf(pub);
 }
@@ -361,26 +422,62 @@ function nameOf(pub) {
 // Called once the profile is open (local-server.js, when the account is ready). apodo() and estado() are read on each
 // presence: estado is "libre", "sala" or "combate"
 function start(opts) {
-  if (net.started) return;
-  net.started = true;
   net.opts = opts;
+  // NETWORK GAME off (SETTINGS > MULTIPLAYER): the game does not connect
+  if (net.started || !onFlag(RED_KEY)) return;
+  net.started = true;
   const me = identity().pub;
   net.relays = RELAYS.map(u => new Relay(u, net));
   net.subscribe("msg", [{ kinds: [KIND_MESSAGE], "#p": [me], since: now() - 30 }]);
   net.resubscribePresence();
   net.beat();
-  setInterval(() => net.beat(), HEARTBEAT_MS);
+  net.timer = setInterval(() => net.beat(), HEARTBEAT_MS);
   // Friends already connected answer the ping at once
   setTimeout(() => friendsList().forEach(f => net.ping(f.pub)), 1500);
-  window.addEventListener("pagehide", () => {
-    makeEvent(KIND_PRESENCE, [["t", APP_TAG]], JSON.stringify({ apodo: opts.apodo(), estado: "off" })).then(ev => net.publish(ev));
-  });
+  if (!net.onHide) {
+    net.onHide = () => { if (net.started) sayOff(); };
+    window.addEventListener("pagehide", net.onHide);
+  }
+  net.emit({ t: "ajustes" });
+}
+function sayOff() {
+  return makeEvent(KIND_PRESENCE, [["t", APP_TAG]], JSON.stringify({ apodo: net.opts.apodo(), estado: "off" })).then(ev => net.publish(ev));
+}
+// Disconnects everything (NETWORK GAME turned off): first says "off" so friends see it at once
+function stop() {
+  if (!net.started) return;
+  net.started = false;
+  clearInterval(net.timer);
+  const relays = net.relays;
+  sayOff().catch(() => {}).then(() => setTimeout(() => relays.forEach(r => r.close()), 500));
+  net.relays = [];
+  net.presence.clear();
+  net.emit({ t: "ajustes" });
+}
+
+// SETTINGS > MULTIPLAYER: NETWORK GAME and CHATS (both on unless turned off; saved with the profile)
+const RED_KEY = "pr.juegoEnRed", CHAT_KEY = "pr.conversaciones";
+function onFlag(k) {
+  try { return localStorage.getItem(k) !== "0"; } catch (e) { return true; }
+}
+function setFlag(k, on) {
+  try { localStorage.setItem(k, on ? "1" : "0"); } catch (e) { /* unsaved */ }
+}
+function setNetwork(on) {
+  setFlag(RED_KEY, on);
+  if (!on) stop();
+  else if (net.opts) start(net.opts);
+  net.emit({ t: "ajustes" });
+}
+function setChats(on) {
+  setFlag(CHAT_KEY, on);
+  net.emit({ t: "ajustes" });
 }
 
 function status(pub) {
   const p = net.presence.get(pub);
   const online = !!p && p.estado !== "off" && Date.now() - p.heard < ONLINE_MS;
-  return { online, estado: online ? p.estado : "off", apodo: nameOf(pub) };
+  return { online, estado: online ? p.estado : "off", apodo: nameOf(pub), visto: online ? Date.now() : readSeen()[pub] || 0 };
 }
 
 // Looks a code up on the relays: the public key whose start is that code (checked here, a relay cannot lie)
@@ -438,25 +535,98 @@ function addPub(pub, apodo) {
 }
 function remove(pub) {
   writeList(FRIENDS_KEY, friendsList().filter(f => f.pub !== pub));
-  net.emit({ t: "friends" });
+  net.emit({ t: "friends", removed: pub });
 }
 function block(pub) {
-  const apodo = nameOf(pub);
-  remove(pub);
+  // A friend stays a friend (UNBLOCK leaves them as before); the conversation stays too
+  blockCode(codeOf(pub), nameOf(pub), pub);
+}
+// Blocks an account code (a room knows only the code; pub when known)
+function blockCode(code, apodo, pub) {
+  if (!code) return;
   const l = blockedList();
-  if (!l.some(b => b.pub === pub)) { l.push({ pub, apodo }); writeList(BLOCKED_KEY, l); }
+  const b = l.find(x => x.code === code);
+  if (b) { if (pub) b.pub = pub; b.oculto = false; }
+  else l.unshift({ code, pub: pub || pubForCode(code) || undefined, apodo: String(apodo || code).slice(0, 24), fecha: Date.now() });
+  writeBlocked(l);
   net.emit({ t: "friends" });
 }
-function unblock(pub) {
+// ELIMINATE on a blocked one (NETWORK > FRIENDS): off that list and its conversation gone, but still blocked (it is
+// undone in the room's SETUP › BLOCKED USERS)
+function hide(pub) {
   const l = blockedList();
-  if (!l.some(b => b.pub === pub)) return;
-  writeList(BLOCKED_KEY, l.filter(b => b.pub !== pub));
+  const b = l.find(x => x.pub === pub);
+  if (!b) return;
+  b.oculto = true;
+  writeBlocked(l);
+  net.emit({ t: "friends", removed: pub });
+}
+// By pub or by code
+function unblock(x) {
+  const l = blockedList();
+  const queda = l.filter(b => b.pub !== x && b.code !== x && !(isPub(x) && b.code === codeOf(x)));
+  if (queda.length === l.length) return;
+  writeBlocked(queda);
   net.emit({ t: "friends" });
 }
+
+// This device's id, made the first time
+function deviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!/^[0-9a-f]{16}$/.test(id || "")) {
+    id = toHex(crypto.getRandomValues(new Uint8Array(8)));
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+// To this same profile on its other devices (they tell it by dev; this device ignores its own)
+async function sendSelf(data) {
+  if (!net.started) throw new Error("sin red");
+  const me = identity().pub;
+  const body = Object.assign({}, data, { dev: deviceId() });
+  net.publish(await makeEvent(KIND_MESSAGE, [["p", me]], await encrypt(me, body)));
+}
+
+// A channel of its own key (not the profile's; also with no profile open, in the login screen): its own relays,
+// encrypted messages to and from other keys. PROFILE TRANSFER (profile-transfer.js) makes both keys from the code
+function channel(skHex) {
+  const sk = fromHex(skHex);
+  const ks = { sk, pub: toHex(schnorr.getPublicKey(sk)), shared: new Map() };
+  const listeners = new Set();
+  const ch = {
+    subs: new Map([["msg", [{ kinds: [KIND_MESSAGE], "#p": [ks.pub], since: now() - 30 }]]]),
+    seen: new Set(),
+    emit(e) { listeners.forEach(f => { try { f(e); } catch (err) { console.error(err); } }); },
+    async fromRelay(relay, m) {
+      if (m[0] !== "EVENT" || !m[2]) return;
+      const ev = m[2];
+      if (this.seen.has(ev.id)) return;
+      this.seen.add(ev.id);
+      if (ev.kind !== KIND_MESSAGE || ev.pubkey === ks.pub || !Array.isArray(ev.tags) || !ev.tags.some(t => t[0] === "p" && t[1] === ks.pub)) return;
+      if (Math.abs(now() - ev.created_at) > SKEW_S || !(await validEvent(ev))) return;
+      let data;
+      try { data = await decrypt(ev.pubkey, ev.content, ks); } catch (e) { return; }
+      if (data && typeof data === "object") this.emit({ t: "message", from: ev.pubkey, data });
+    },
+  };
+  const relays = RELAYS.map(u => new Relay(u, ch));
+  return {
+    pub: ks.pub,
+    on(f) { listeners.add(f); return () => listeners.delete(f); },
+    async send(pub, data) {
+      const ev = await makeEvent(KIND_MESSAGE, [["p", pub]], await encrypt(pub, data, ks), ks);
+      relays.forEach(r => r.send(["EVENT", ev]));
+    },
+    close() { relays.forEach(r => r.close()); listeners.clear(); },
+  };
+}
+const pubOf = skHex => toHex(schnorr.getPublicKey(fromHex(skHex)));
 
 // Sends an encrypted message (chat, invitation, call). My name and state go with it
 async function send(pub, data) {
   if (!net.started || !isPub(pub)) throw new Error("sin red");
+  if (data && data.t === "chat" && !onFlag(CHAT_KEY)) throw new Error("sin chat");
   const body = Object.assign({}, data, { apodo: net.opts.apodo(), estado: net.opts.estado() });
   net.publish(await makeEvent(KIND_MESSAGE, [["p", pub]], await encrypt(pub, body)));
 }
@@ -465,7 +635,7 @@ async function send(pub, data) {
 function pubForCode(text) {
   const code = normalizeCode(text);
   if (!code) return null;
-  const pubs = [...friendsList().map(f => f.pub), ...blockedList().map(b => b.pub), ...Object.keys(readNames()), ...net.presence.keys()];
+  const pubs = [...friendsList().map(f => f.pub), ...blockedList().map(b => b.pub).filter(Boolean), ...Object.keys(readNames()), ...net.presence.keys()];
   return pubs.find(p => codeOf(p) === code) || null;
 }
 // The same, asking the relays if it was never heard: { pub, apodo } or null
@@ -483,13 +653,17 @@ function on(f) {
 }
 
 window.__PR_AMIGOS = {
-  identity, codeOf, normalizeCode, start, status, add, addPub, remove, block, unblock, send, on,
+  identity, codeOf, normalizeCode, start, status, add, addPub, remove, block, unblock, hide, send, on,
   watch: pub => net.watch(pub),
   ping: pub => net.ping(pub),
   friends: () => friendsList().map(f => Object.assign({ code: codeOf(f.pub) }, f, status(f.pub), { apodo: f.apodo || nameOf(f.pub) })),
-  blocked: () => blockedList().map(b => Object.assign({ code: codeOf(b.pub) }, b)),
+  blocked: () => blockedList(),
+  blockCode, isCodeBlocked,
   isFriend, isBlocked, nameOf, pubForCode, findCode,
   started: () => net.started,
+  network: () => onFlag(RED_KEY), setNetwork,
+  chats: () => onFlag(CHAT_KEY), setChats,
   connected: () => net.relays.filter(r => r.open).length,
   beat: () => net.beat(),
+  deviceId, sendSelf, channel, pubOf,
 };

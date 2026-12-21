@@ -4390,6 +4390,24 @@ button {
   margin-top: 6px
 }
 
+/* Profiles: notices floating like the HOME ones, always in the same place (outside the box, whose frame would cut
+   them): down on the left, centered between the box at its tallest (the most profiles, bottom 436) and the footer
+   (520), the same room above and below */
+.ingreso .avisos-ingreso {
+  z-index: 3;
+  position: absolute;
+  top: 478px;
+  left: 24px;
+  width: 360px;
+  transform: translateY(-50%);
+  /* all in capitals: the import steps come in capitals, the errors do not */
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left
+}
+
 .ingreso .error-ingreso:empty {
   min-height: 0;
   margin-top: 0
@@ -4717,7 +4735,8 @@ button {
   padding: 2px 0
 }
 
-.equipo-unico [data-foco]:focus-visible {
+/* Editor's focus frame; not on buttons with a shape (data-forma), which light up their own edge */
+.equipo-unico [data-foco]:not([data-forma]):focus-visible {
   outline: 1px solid var(--cian);
   outline-offset: 1px
 }
@@ -4844,9 +4863,12 @@ button {
   --acento: var(--cian)
 }
 
-/* Keyboard or gamepad on a card: the whole card glows like the one being edited, no frame around the Pokémon */
+/* Keyboard or gamepad on a card: the whole card glows like the one being edited, no frame around the Pokémon
+   ([data-foco]: above the editor's frame, .equipo-unico [data-foco]:focus-visible) */
 .equipo-unico .tj-pk:focus-visible,
-.equipo-unico .tj-vacio:focus-visible {
+.equipo-unico .tj-vacio:focus-visible,
+.equipo-unico .tj-pk[data-foco]:focus-visible,
+.equipo-unico .tj-vacio[data-foco]:focus-visible {
   outline: none
 }
 
@@ -6175,6 +6197,11 @@ button {
   height: 32px;
   font-size: 16px;
   line-height: 16px
+}
+
+/* UNDO: a secondary button as tall as READY */
+.pie-equipo .btn.deshacer {
+  height: 32px
 }
 
 .pie-equipo .btn-principal.apagado {
@@ -9295,22 +9322,9 @@ button {
   display: block
 }
 
-.ficha-market .fila-precios>.btn-principal {
+.ficha-market .fila-precios>.btn {
   flex: 0 1 auto;
   min-width: 0
-}
-
-.btn-principal.vender {
-  background: var(--bloque-2);
-  --acento: var(--linea);
-  color: var(--claro)
-}
-
-.btn-principal.vender:hover:not(:disabled),
-.btn-principal.vender:focus-visible {
-  filter: none;
-  --acento: var(--cian);
-  color: var(--cian)
 }
 
 .ficha-market .acciones-ficha button[disabled] {
@@ -10022,7 +10036,9 @@ button {
   grid-template-columns: minmax(0, auto)
 }
 
-html.modo-mando :is(button, a[href], input, select, [tabindex]):not([data-forma]):focus {
+/* The gamepad's focus frame, for what has no focus look of its own: light (:where), so each element's own rule
+   (cards that glow, underlined text buttons, the logo...) wins over it */
+:where(html.modo-mando :is(button, a[href], input, select, [tabindex]):not([data-forma])):focus {
   outline: 2px solid var(--cian);
   outline-offset: 2px
 }
@@ -10337,11 +10353,17 @@ html.modo-mando .escenario .btn-principal:focus:before {
 .sonido .parlante {
   cursor: pointer;
   opacity: .8;
-  min-height: var(--toque-min);
+  /* Always the same square, whatever the icon's size */
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: 0 0;
   border: 1px solid #0000;
   margin: 0;
-  padding: 2px;
+  padding: 0;
   line-height: 0
 }
 
@@ -10369,6 +10391,10 @@ html.modo-mando .escenario .btn-principal:focus:before {
   accent-color: var(--cian);
   cursor: pointer;
   margin: 0
+}
+
+.fila-ajuste .sonido .volumen {
+  width: 96px
 }
 
 .sonido .volumen:focus-visible {

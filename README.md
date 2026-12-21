@@ -2,9 +2,10 @@
 
 PokeRivals is a fan-made Pokémon game with real-time battles in arenas. This
 repository is a local, offline version of it: it runs entirely on your own
-computer, with no server, no accounts and no internet connection needed. You
-can play it in a browser or as a Windows executable, alone, with a friend on the
-same computer, or against other players on the same network.
+computer, with no server, no accounts and no internet connection needed to play
+alone. You can play it in a browser or as a Windows executable, alone, with a
+friend on the same computer, against other players on the same network, or
+online with friends.
 
 The original game was played online at [pokerivals.xyz](https://pokerivals.xyz/).
 At the time of writing its server is offline and may not come back, which is one
@@ -35,7 +36,7 @@ into a version that works without any of that:
   (`serve.bat`), or as a Windows executable built with Tauri that contains the
   whole game.
 - **More features.** On top of the original battles and content, this version
-  adds local multiplayer, network battles, missions and achievements,
+  adds local multiplayer, network and online battles, friends, missions and achievements,
   replays, and other systems described below.
 
 The goal was to keep everything that made the original fun to play, make it
@@ -48,7 +49,7 @@ friends.
 |---|---|---|
 | Where it runs | Online, on the author's server | On your computer, offline |
 | Accounts and saves | Online accounts | Local profiles, saved on your computer |
-| Playing with others | Online | Local multiplayer on one computer, and network battles over a local network |
+| Playing with others | Online | Local multiplayer on one computer, network battles over a local network, and online battles and chat with friends |
 | Content | The original game's content | Adds more arenas, moves, passives, items, Mega Evolutions, Gigantamax forms, new evolutions and regional forms, weather/terrain/room mechanics, Dynamax, Terastallization and Z-Moves, tournaments, a laboratory, a berry garden, training and replays (see the tables below) |
 | Market, rankings, matchmaking | Shared with other players | None: everything is local |
 
@@ -191,6 +192,10 @@ Added in this version:
 - **Network battles:** one player hosts and others join by IP address and port;
   up to two more players can spectate, and battles can be saved as replays.
   See [Network battle](#network-battle).
+- **Friends:** add players by their user code, see who is online, chat, send
+  gifts and battle them over the internet. See [Friends](#friends).
+- **Profile transfer:** copy a profile to another device, or bring its progress
+  back from one (ACCOUNT EXPORT in the account menu).
 - **Replays** of network battles, stored on your computer. Any battle can also be
   saved as a replay file and watched again from the account menu.
 - Profiles, training, pause menu, controller support, regional forms, new
@@ -214,10 +219,12 @@ What has been built and played during development:
   2 vs 2 as allies or rivals, and spectators), tested between browser windows
   and the Windows executable on one computer.
 - Replays of network battles, saved on your computer.
+- Friends, chat, gifts and online battles, and profile transfer, tested between
+  two browsers on one computer.
 
 What is still open:
 
-- Network battles still need testing between two different computers,
+- Network and online battles still need testing between two different computers,
   including the firewall prompt. Every computer must
   run the same version of the game, and a replay only plays back in the version
   that recorded it.
@@ -227,9 +234,9 @@ What is still open:
   They can be played. The list, and a note for anyone who has those sheets, is
   in [Missing sprites](#missing-sprites), which also lists the sprites we are
   looking for to add more content (Gigantamax forms and a few newer species).
-- Network battles are not encrypted and only work on the same network or
-  computer. Playing over the internet would need the host's router to open the
-  port, which this game does not set up.
+- Battles joined by IP address are not encrypted and only work on the same
+  network or computer. To play over the internet, add the other player as a
+  friend.
 - There are no accounts, no shared market and no central server, so there is
   no matchmaking and no leaderboard.
 
@@ -258,7 +265,7 @@ data also deletes those profiles.
 ## Network battle
 
 Network battles work over a local network or on the same computer, with no
-central server. One player hosts (**HOST** in the NETWORK BATTLE screen), and
+central server. One player hosts (**HOST** in the ONLINE screen), and
 the others join with the host's IP address and port (47800 by default).
 Everyone must run the same version of the game; the browser (with `serve.bat`)
 and the Windows executable can play together.
@@ -269,12 +276,24 @@ and the Windows executable can play together.
 - **Browser:** the browser cannot open a port, so `serve.bat` also starts the
   relay that connects the players (port 47800 by default). Run `serve.bat`
   and keep the window open; it prints the IP addresses to share. Then everyone,
-  host included, opens the game and uses the NETWORK BATTLE screen. The first
+  host included, opens the game and uses the ONLINE screen. The first
   time, Windows Firewall may ask for permission: allow access on private
   networks. To serve the game without the relay, run
   `python -B tauri\serve.py --no-network` (or `serve.bat --no-network`); to change the ports,
   `python -B tauri\serve.py [web port] --network-port [relay port]`.
   The relay only passes messages along; each computer runs the battle itself.
+
+## Friends
+
+In the ONLINE screen, **FRIENDS** lists your friends and whether they are
+online, in a room or in a battle. Add a friend with their user code, shown in
+the account menu. Double-click a friend to open a chat; its ACTIONS menu hosts a
+battle, sends a gift, removes or blocks them.
+
+Friends are found and messages passed through public Nostr relays, encrypted;
+this project has no server of its own. Battles with friends use a direct WebRTC
+connection, which some networks block. It can be turned off in Settings >
+Multiplayer.
 
 ## Build for Windows
 
@@ -342,12 +361,13 @@ pokerivals/
 │   │   ├── effects/     Shared visual pieces for the attacks
 │   │   ├── rules/       Attack rules and tables
 │   │   ├── engine/      PixiJS and rendering utilities
-│   │   └── game/        Main game modules (battle, HUD, catalog, screens...)
+│   │   ├── game/        Main game modules (battle, HUD, catalog, screens...)
+│   │   └── vendor/      Third-party code (noble-secp256k1)
 │   ├── css/             Styles of the game modules
 │   ├── server/          Local game server logic, screens and their styles
 │   │   ├── data/        Game data (moves, trainers, events, missions...)
 │   │   ├── logic/       Local server, passives, stats, Dynamax, music, rules...
-│   │   ├── network/     Network client and multiplayer
+│   │   ├── network/     Network client, multiplayer, friends and profile transfer
 │   │   └── screens/     Screens and their styles
 │   ├── sprites/         Pokémon sprites and data
 │   ├── trainers/        Trainer images

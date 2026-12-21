@@ -35,6 +35,7 @@
     "si": "{@common.si}, {@profileMenu.accion}",
     "no": "{@common.no}",
     "seguro": "Are you sure?",
+    "corto": "{@friends.apodo.corto}",
     "sinNombre": "Type a name.",
     "yaExiste": "That profile already exists.",
     "lleno": "Up to {0} profiles.",
@@ -77,7 +78,7 @@
       "{@names.multijugador}"
     ],
     "marca": "HIGHLIGHT MOUSE",
-    "marcaQue": "A circle on the floor shows where the mouse points. Hidden when using a controller.",
+    "marcaQue": "A circle on the floor shows where the mouse points. Hidden when using a {@gamepad.fila|minus}.",
     "teclas": "SHOW SHORTCUTS",
     "teclasQue": "Each button shows the key that presses it. The keys work the same even when hidden.",
     "marcasIguales": "{@ui.jugador|mayus} MARKS",
@@ -107,16 +108,20 @@
       "normal": "{@common.normal}",
       "lenta": "SLOW"
     },
-    "multiActivo": "ENABLE {@names.multijugador}",
+    "juegoEnRed": "ONLINE PLAY",
+    "juegoEnRedQue": "With {@common.no}, the game does not connect to the internet or the local network: you cannot play online or talk to your friends.",
+    "conversaciones": "CHATS",
+    "conversacionesQue": "With {@common.no}, you cannot send or receive messages from your friends.",
+    "multiActivo": "LOCAL {@names.multijugador}",
     "multiActivoQue": "With {@common.no}, the game works as usual. With {@common.si}, {@names.jugador2} uses the controls and side below.",
     "multiControles": "{@names.jugador2} {@settingsTabs.pestanas.2}",
     "multiControlesQue": "What {@names.jugador2} uses. {@names.jugador1} gets the other (keyboard & mouse or controller).",
     "multiControlesOps": {
       "teclado": "KEYBOARD & MOUSE",
-      "mando": "JOYSTICK"
+      "mando": "{@gamepad.fila}"
     },
     "multiBando": "{@names.jugador2} SIDE",
-    "multiBandoQue": "Rival: {@names.entrenamiento} only (1v1, 2v2, etc.). Ally: 2v1/2v2 {@names.entrenamiento} or double tournament.",
+    "multiBandoQue": "Rival: {@names.entrenamiento} only (1v1, 2v2, etc.). Ally: 2v1/2v2 {@names.entrenamiento} or {@stadiumScreen.torneoDobles}.",
     "multiBandoOps": {
       "rival": "{@common.rival}",
       "aliado": "ALLY"
@@ -470,8 +475,8 @@
     "kanto": "Kanto"
   },
   "onlineScreen": {
-    "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "AGAINST OTHER PLAYERS, ON A LOCAL NETWORK OR BY ADDING THEM AS FRIENDS",
+    "titulo": "{@hub.enLinea}",
+    "subtitulo": "PLAY WITH OTHER USERS, ON A LOCAL NETWORK OR BY ADDING THEM AS FRIENDS",
     "entrenador": "YOUR TRAINER",
     "entrenadorAnterior": "Previous trainer",
     "entrenadorSiguiente": "Next trainer",
@@ -525,6 +530,7 @@
     "equipoEnSala": "You are ready: press {@onlineScreen.quitarListo} to change the team.",
     "chat": "CHAT",
     "chatPista": "Type a message…",
+    "chatApagado": "{@friends.chat.avisoSinChat}",
     "chatEnviar": "SEND",
     "pocosN": "NEEDS {0} {@names.pokemon|mayus}",
     "modo": "MODE",
@@ -534,7 +540,7 @@
       "aliado": "2 VS 2 · ALLIES",
       "rival": "2 VS 2 · RIVALS"
     },
-    "entrenador2": "TRAINER 2 · P2 / CPU",
+    "entrenador2": "SECOND TRAINER",
     "pocos": "NEEDS 2 {@names.pokemon|mayus} OR MORE",
     "baneados": "{0} {@names.pokemon|mayus}",
     "yMas": "{@guide.cartel.mas}",
@@ -583,12 +589,11 @@
     "errorIp": "Type a valid IP (for example 192.168.0.15) or 127.0.0.1.",
     "pendiente": "Connecting is not ready in this version yet. Your setup was saved.",
     "firewall": "Others connect through this number. If unsure, leave 47800. The first time, if Windows asks, allow access on private networks.",
-    "arenaHost": "THE HOST CHOOSES THE ARENA",
     "conectando": "Connecting…",
     "sala": "ROOM",
-    "salaAlojar": "{@onlineScreen.hostear} {@onlineScreen.titulo}",
-    "salaUnirse": "{@onlineScreen.unirse} {@onlineScreen.titulo}",
-    "salaEspectar": "{@onlineScreen.espectar} {@onlineScreen.titulo}",
+    "salaAlojar": "{@onlineScreen.hostear} {@hub.combateEnRedEtiqueta|mayus}",
+    "salaUnirse": "{@onlineScreen.unirse} {@hub.combateEnRedEtiqueta|mayus}",
+    "salaEspectar": "{@onlineScreen.espectar} {@hub.combateEnRedEtiqueta|mayus}",
     "tu": "YOU",
     "rival": "{@common.rival}",
     "aliadoSala": "{@settingsTabs.multiBandoOps.aliado}",
@@ -638,7 +643,6 @@
     "espectarAccion": "SPECTATE MATCH",
     "espectarQue": "Type the host's IP and port. Join before it starts: you watch the battle without controlling anything.",
     "espectadorTitulo": "SPECTATOR",
-    "espectadorNota": "You only watch: {@names.movimiento|plural} and reserve {@names.pokemon} are not shown.",
     "espectadores": "SPECTATORS",
     "expulsarEsp": "{@onlineScreen.expulsar}",
     "esperandoInicio": "Waiting for the host to start the battle…",
@@ -656,7 +660,7 @@
     "sinRepeticiones": "No replays saved yet.",
     "tituloSalas": "SAVED ROOMS ({0})",
     "sinSalas": "No saved rooms yet.",
-    "salaOnline": "ONLINE",
+    "salaOnline": "{@hub.enLinea}",
     "salaOffline": "OFFLINE",
     "comprobar": "CHECK",
     "comprobandoSalas": "Checking saved rooms…",
@@ -682,9 +686,10 @@
     "codigoAmigo": "{@account.codigoUsuario}",
     "codigoAmigoPista": "XXXX-XXXX-XXXX",
     "codigoAmigoNota": "Ask a friend for their user code. They can copy it from {@account.cuenta}. With that code you can add them to your friends list.",
-    "agregar": "ADD",
+    "agregar": "ADD FRIEND",
     "tituloAmigos": "FRIENDS ({0})",
     "sinAmigos": "You have not added anyone yet.",
+    "nuncaVisto": "Not seen online yet.",
     "amigoConectado": "{@friends.estado.conectado}",
     "amigoDesconectado": "{@friends.estado.desconectado}",
     "amigoEnCombate": "{@friends.estado.enCombate}",
@@ -3008,11 +3013,11 @@
     },
     "jugarRed": {
       "titulo": "PLAY A NETWORK BATTLE",
-      "texto": "Play a match against another player in {@onlineScreen.titulo}."
+      "texto": "Play a match against another player {@onlineScreen.titulo|minus}."
     },
     "ganarRed": {
       "titulo": "WIN A NETWORK BATTLE",
-      "texto": "Win a match against another player in {@onlineScreen.titulo}."
+      "texto": "Win a match against another player {@onlineScreen.titulo|minus}."
     },
     "verRepeticion": {
       "titulo": "WATCH A REPLAY",
@@ -3184,27 +3189,27 @@
     },
     "redCombates10": {
       "titulo": "10 NETWORK BATTLES",
-      "texto": "Play 10 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Play 10 matches against another player {@onlineScreen.titulo|minus}."
     },
     "redCombates50": {
       "titulo": "50 NETWORK BATTLES",
-      "texto": "Play 50 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Play 50 matches against another player {@onlineScreen.titulo|minus}."
     },
     "redCombates100": {
       "titulo": "100 NETWORK BATTLES",
-      "texto": "Play 100 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Play 100 matches against another player {@onlineScreen.titulo|minus}."
     },
     "redVictorias5": {
       "titulo": "5 NETWORK WINS",
-      "texto": "Win 5 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Win 5 matches against another player {@onlineScreen.titulo|minus}."
     },
     "redVictorias25": {
       "titulo": "25 NETWORK WINS",
-      "texto": "Win 25 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Win 25 matches against another player {@onlineScreen.titulo|minus}."
     },
     "redVictorias50": {
       "titulo": "50 NETWORK WINS",
-      "texto": "Win 50 matches against another player in {@onlineScreen.titulo}."
+      "texto": "Win 50 matches against another player {@onlineScreen.titulo|minus}."
     },
     "repeticiones5": {
       "titulo": "5 REPLAYS WATCHED",
@@ -3807,6 +3812,7 @@
     "cambiarUsername": "CHANGE USERNAME",
     "cambiarUsernameEn": "CHANGE USERNAME IN {0}",
     "salir": "LOG OUT",
+    "cerrandoSesion": "Signing out",
     "usuario": "{@account.busqueda.apodo}",
     "codigoUsuario": "USER CODE",
     "copiar": "COPY {@account.codigoUsuario}",
@@ -4784,6 +4790,57 @@
       "other": "{0} stages (+{1}%)"
     }
   },
+  "transfer": {
+    "etiqueta": "ACCOUNT EXPORT",
+    "nota": "Transfer this profile to another device or bring the progress from another one.",
+    "exportar": "{@onlineScreen.exportar}",
+    "sincronizar": "SYNC",
+    "tituloExportar": "EXPORT PROFILE",
+    "notaExportar": "On the other device, in the login screen, choose {@transfer.importar} and type this code. Keep this window open until it finishes.",
+    "tituloSincronizar": "SYNC PROFILE",
+    "notaSincronizar": "Bring this profile's progress from another device where it is open. The one on this device is replaced.",
+    "seguro": "This device's progress is replaced by the one on {0}. Are you sure?",
+    "si": "{@common.si}",
+    "no": "{@common.no}",
+    "sinDispositivos": "No other device has this profile open.",
+    "enviadoAOtro": "{@transfer.estados.listo}",
+    "fallo": "The profile could not be copied. It stayed as it was.",
+    "importar": "IMPORT PROFILE",
+    "importarAccion": "IMPORT",
+    "copiar": "COPY",
+    "copiado": "{@onlineScreen.copiado}",
+    "codigo": "Code to import",
+    "codigoPista": "XXXXX-XXXXX",
+    "notaImportar": "Type the code that {@transfer.exportar} shows on the other device.",
+    "conNavegador": "{0} (BROWSER)",
+    "enNavegador": "{0} ({1})",
+    "sistemas": {
+      "windows": "WINDOWS",
+      "android": "ANDROID",
+      "linux": "LINUX",
+      "mac": "MAC",
+      "ios": "IPHONE",
+      "otro": "DEVICE"
+    },
+    "estados": {
+      "esperando": "WAITING FOR THE OTHER DEVICE…",
+      "conectando": "{@onlineScreen.conectando|mayus}",
+      "enviando": "SENDING THE PROFILE…",
+      "listo": "DONE! THE PROFILE IS ON THE OTHER DEVICE.",
+      "error": "COULD NOT CONNECT TO THE OTHER DEVICE.",
+      "vencido": "THE CODE EXPIRED. EXPORT AGAIN.",
+      "buscando": "LOOKING FOR THE SOURCE DEVICE…",
+      "recibiendo": "RECEIVING THE PROFILE…",
+      "buscandoDispositivos": "LOOKING FOR DEVICES…",
+      "yaEsta": "THE OTHER DEVICE ALREADY HAS THIS PROFILE: GO TO {@transfer.sincronizar}."
+    },
+    "errores": {
+      "codigo": "That code is not valid.",
+      "sinRespuesta": "The other device was not found.",
+      "yaEsta": "This profile is already on this device and cannot be imported.",
+      "error": "{@transfer.estados.error}"
+    }
+  },
   "friends": {
     "errores": {
       "sinCuenta": "Sign in with your account to use friends.",
@@ -4828,12 +4885,24 @@
       "menu": "ACTIONS",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
-      "bloquear": "{@account.bloquear}",
+      "bloquear": "BLOCK USER",
       "agregar": "ADD TO FRIENDS",
       "conectado": "{@friends.estado.conectado}",
       "desconectado": "{@friends.estado.desconectado}",
       "enCombate": "{@friends.estado.enCombate}",
       "avisoDesconectado": "{0} is not connected. You can write when they connect.",
+      "hoy": "TODAY {0}",
+      "ayer": "YESTERDAY {0}",
+      "regalo": "{@gifts.enviarObsequio}",
+      "desbloquear": "UNBLOCK USER",
+      "avisoBloqueado": "You blocked {0}: you do not get their messages.",
+      "bloqueaste": "You blocked {0}.",
+      "desbloqueaste": "You unblocked {0}.",
+      "quitarAmigo": "REMOVE FRIEND",
+      "comprobando": "CHECKING…",
+      "avisoSala": "{0} is in a room.",
+      "avisoCombate": "{0} is in a battle.",
+      "avisoSinChat": "{@settingsTabs.conversaciones} turned off in {@names.ajustes}.",
       "conNoLeidos": "{0} ({1})",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "AVAILABLE",
@@ -5056,7 +5125,9 @@
       "pausa": "{@pause.titulo|minus|inicial}",
       "salir": "{@common.salir|minus|inicial}",
       "confirmar": "Confirm",
-      "volver": "Back"
+      "volver": "Back",
+      "sumar": "Add amount",
+      "restar": "Subtract amount"
     },
     "cambiarAccion": "{@controls.cambiarAccion}",
     "apreta": "PRESS A BUTTON…",
@@ -5249,6 +5320,8 @@
       "activar": "Unmute sound ({0})",
       "silenciarEfectos": "Mute sound effects",
       "activarEfectos": "Unmute sound effects",
+      "silenciarGeneral": "Mute everything",
+      "activarGeneral": "Unmute everything",
       "volumen": "Sound effects volume",
       "musica": "Music volume",
       "callarMusica": "Mute music",
@@ -5260,16 +5333,20 @@
       "camaraLentaQue": "While aiming a ready {@names.movimiento} or choosing a switch, the battle slows down and gradually returns to normal.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "All game audio. Press {0} to mute or unmute.",
+      "general": "MASTER",
+      "generalQue": "The volume of all the game's sound. The speaker icon mutes it.",
       "efectos": "{@hub.atlas.estadoZ}",
-      "efectosQue": "Hits, cries and menus. The speaker icon mutes them.",
+      "efectosQue": "Hits, cries and menus. The spark icon mutes them.",
       "musica": "MUSIC",
       "musicaQue": "Menu and battle music. The note icon mutes it.",
+      "notificaciones": "NOTIFICATIONS",
+      "notificacionesQue": "Plays a sound when you get a message from a friend.",
       "idioma": "LANGUAGE",
       "idiomaQue": "The language of the whole game.",
       "pixelExacto": "EXACT PIXEL",
       "pixelExactoQue": "Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.",
       "pantalla": "SCREEN",
-      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps; {0} works too.",
+      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps. Press {0} to turn it on or off.",
       "datos": "PERFORMANCE DATA"
     }
   },
@@ -5653,7 +5730,7 @@
     "preparar": "{@gifts.titulo}",
     "recibir": "{@gifts.tituloRecibir}",
     "titulo": "PREPARE GIFT",
-    "tituloRecibir": "RECEIVE GIFT",
+    "tituloRecibir": "OPEN GIFT",
     "pestanaPokemon": "{@names.pokemon|mayus}",
     "pestanaObjetos": "{@market.objetos|mayus}",
     "buscarPokemon": "{@hub.pokedex.buscar}",

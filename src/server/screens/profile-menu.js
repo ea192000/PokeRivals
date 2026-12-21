@@ -10,9 +10,10 @@
   "use strict";
 
   var textos = window.PR_IDIOMA.dicc("profileMenu");
+  var textosTraspaso = window.PR_IDIOMA.dicc("transfer");
 
   // Menu state: survives the game repainting the screen (language change)
-  var estado = { elegido: null, creando: false, borrando: null, hardcore: false };
+  var estado = { elegido: null, creando: false, borrando: null, hardcore: false, importando: false };
 
   function elegidoPorDefecto(perfiles, lista) {
     if (estado.elegido && lista.indexOf(estado.elegido) !== -1) return estado.elegido;
@@ -53,7 +54,8 @@
     marcas.forEach(function (x) {
       var s = document.createElement("span");
       s.className = "marca-perfil " + x[1];
-      s.title = x[2];
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", x[2]);
       s.appendChild(icono(x[0], 1));
       donde.appendChild(s);
     });
@@ -120,6 +122,8 @@
     var crear = function () {
       var nombre = m.perfiles.normalizar(entrada.value);
       if (!nombre) { m.decir(t.sinNombre); entrada.focus(); return; }
+      // The name is also the username: at least 3 characters, like changing it later
+      if (m.perfiles.nombreVisible(entrada.value).length < 3) { m.decir(t.corto); entrada.focus(); return; }
       if (lista.indexOf(nombre) !== -1) { m.decir(t.yaExiste); entrada.focus(); return; }
       if (lista.length >= m.perfiles.max) { m.decir(t.lleno(m.perfiles.max)); return; }
       // The typed text (not the key) goes along: the name shown keeps its capitals and spaces
@@ -129,14 +133,79 @@
     entrada.addEventListener("keydown", function (e) {
       var K = window.__PR_KEYS;
       if (K.es(e, "principal")) { e.preventDefault(); e.stopPropagation(); crear(); }
-      if (K.es(e, "volver") && lista.length) { e.preventDefault(); e.stopPropagation(); volver(); }
+      if (K.es(e, "volver")) { e.preventDefault(); e.stopPropagation(); volver(); }
     });
 
     var bVolver = conFoco(m.boton(t.volver, volver, { rol: "primario", clase: "secundario-perfiles" }), "volver-perfiles");
-    bVolver.disabled = lista.length === 0;
     conFoco(entrada, "nombre-perfil");
     m.foco = entrada;
     return [campo, filaHardcore(m, t), fila("acciones-perfiles", conFoco(m.boton(t.entrar, crear, { rol: "primario" }), "primario"), bVolver)];
+  }
+
+  // IMPORT PROFILE: the code that EXPORT shows on the other device (profile-transfer.js); the profile comes and opens
+  function vistaImportar(m, t, lista) {
+    var tt = textosTraspaso();
+    var T = window.__PR_TRASPASO;
+    var entrada = document.createElement("input");
+    entrada.type = "text";
+    entrada.maxLength = 11;
+    entrada.spellcheck = false;
+    entrada.autocomplete = "off";
+    entrada.placeholder = tt.codigoPista;
+    entrada.setAttribute("aria-label", tt.codigo);
+    var campo = document.createElement("label");
+    campo.className = "campo campo-ingreso";
+    campo.setAttribute("data-forma", "/ /");
+    campo.appendChild(entrada);
+    var trayendo = false;
+    var volver = function () { if (trayendo) return; estado.importando = false; m.decir(""); m.pintar(); };
+    var bImportar = null;
+    var importar = function () {
+      if (trayendo) return;
+      var codigo = T && T.normalizar(entrada.value);
+      if (!codigo) { m.decir(tt.errores.codigo); entrada.focus(); return; }
+      // While it looks for the other device nothing can be changed: the code, IMPORT nor BACK
+      trayendo = true;
+      bImportar.disabled = true;
+      bVolver.disabled = true;
+      entrada.disabled = true;
+      T.importarPerfil(codigo, function (e) { m.decir(tt.estados[e] || "", e === "error" || e === "vencido" || e === "yaEsta" ? "error" : "info"); }).catch(function (err) {
+        trayendo = false;
+        bImportar.disabled = false;
+        bVolver.disabled = false;
+        entrada.disabled = false;
+        entrada.focus();
+        m.decir(err.message === "lleno" ? t.lleno(m.perfiles.max) : tt.errores[err.message] || tt.errores.error);
+      });
+    };
+    entrada.addEventListener("input", function () { m.decir(""); });
+    entrada.addEventListener("keydown", function (e) {
+      var K = window.__PR_KEYS;
+      if (K.es(e, "principal")) { e.preventDefault(); e.stopPropagation(); importar(); }
+      if (K.es(e, "volver")) { e.preventDefault(); e.stopPropagation(); volver(); }
+    });
+    bImportar = conFoco(m.boton(tt.importarAccion, importar, { rol: "primario" }), "primario");
+    var bVolver = conFoco(m.boton(t.volver, volver, { rol: "primario", clase: "secundario-perfiles" }), "volver-perfiles");
+    conFoco(entrada, "codigo-importar");
+    m.foco = entrada;
+    return [el("p", "nota-importar", tt.notaImportar), campo, fila("acciones-perfiles", bImportar, bVolver)];
+  }
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    e.className = clase;
+    e.textContent = texto;
+    return e;
+  }
+  // IMPORT PROFILE under the profiles list, as wide as their names: a hidden ✕ keeps the delete column (only when
+  // there is room for one more profile)
+  function filaImportar(m, lista) {
+    var tt = textosTraspaso();
+    var b = m.boton(tt.importar, function () { estado.importando = true; estado.creando = false; estado.borrando = null; m.decir(""); m.pintar(); }, { chico: true, clase: "perfil importar-perfil" });
+    if (lista.length >= m.perfiles.max || !window.__PR_TRASPASO) b.disabled = true;
+    var hueco = m.boton("✕", function () {}, { chico: true, clase: "hueco-borrar" });
+    hueco.tabIndex = -1;
+    hueco.setAttribute("aria-hidden", "true");
+    return fila("fila-perfil fila-importar", conFoco(b, "importar-perfil"), hueco);
   }
 
   // data-foco: the game's gamepad navigation (d-pad) only goes through those elements
@@ -149,6 +218,7 @@
     estado.elegido = elegidoPorDefecto(m.perfiles, lista);
     var listado = fila("lista-perfiles");
     listado.setAttribute("role", "listbox");
+    var importar = filaImportar(m, lista);
     lista.forEach(function (nombre) {
       if (estado.borrando === nombre) {
         var pregunta = document.createElement("span");
@@ -185,7 +255,10 @@
     var bNuevo = m.boton(t.nuevo, function () { estado.creando = true; estado.borrando = null; estado.hardcore = false; m.decir(""); m.pintar(); }, { rol: "primario", clase: "secundario-perfiles" });
     if (lista.length >= m.perfiles.max) bNuevo.disabled = true;
     var bEntrar = m.boton(t.entrar, function () { m.perfiles.entrar(estado.elegido); }, { rol: "primario" });
-    return [listado, fila("acciones-perfiles", conFoco(bEntrar, "primario"), conFoco(bNuevo, "nuevo-perfil"))];
+    // No profiles yet (a new device): only IMPORT PROFILE and NEW PROFILE
+    bEntrar.disabled = !lista.length;
+    if (!lista.length) m.foco = bNuevo;
+    return [listado, importar, fila("acciones-perfiles", conFoco(bEntrar, "primario"), conFoco(bNuevo, "nuevo-perfil"))];
   }
 
   window.__PR_MENU_INGRESO = function (piezas) {
@@ -199,12 +272,13 @@
       boton: piezas.boton,
       icono: piezas.icono,
       foco: null,
-      decir: function (txt) { if (piezas.error) piezas.error.textContent = txt; },
+      // tipo: error (default) or info (a step of the import); the game shows it as a floating notice
+      decir: function (txt, tipo) { if (piezas.decir) piezas.decir(txt, tipo); else if (piezas.error) piezas.error.textContent = txt; },
       pintar: function () {
         var t = textos();
         var lista = perfiles.lista();
         m.foco = null;
-        var hijos = estado.creando || lista.length === 0 ? vistaNuevo(m, t, lista) : vistaLista(m, t, lista);
+        var hijos = estado.importando ? vistaImportar(m, t, lista) : estado.creando ? vistaNuevo(m, t, lista) : vistaLista(m, t, lista);
         raiz.replaceChildren.apply(raiz, hijos);
         // Already mounted: the game does not shape again, the whole box is shaped (its height changes)
         var caja = raiz.closest(".caja-ingreso");

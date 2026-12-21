@@ -34,6 +34,11 @@
   function guardado() {
     try {
       var cuenta = leer.call(window.localStorage, CUENTA);
+      // A profile copied from another device is written later (local-server.js): its language comes from the copy
+      var copia = cuenta ? leer.call(window.localStorage, "pr-syncpending:" + cuenta) : null;
+      if (copia) {
+        try { var idioma = JSON.parse(copia)[CLAVE]; if (idioma) return idioma; } catch (e) { /* broken copy */ }
+      }
       return leer.call(window.localStorage, cuenta ? PREFIJO + cuenta + ":" + CLAVE : CLAVE);
     } catch (e) {
       return null;

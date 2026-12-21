@@ -73,7 +73,8 @@ var T = window.PR_IDIOMA.dicc("match"),
   Le = [E.ARRIBA, E.ABAJO, E.IZQUIERDA, E.DERECHA],
   Re = 16,
   D = [`lanzar`, `mov1`, `mov2`, `mov3`, `mov4`, `esquivar`, `saltar`, `cancelar`, `sacar`, `bancoIzq`, `bancoDer`, `movAnterior`, `movSiguiente`, `pausa`, `salir`],
-  O = [`confirmar`, `volver`],
+  // sumar / restar: one more / one less in a number field (amounts), menus only
+  O = [`confirmar`, `volver`, `sumar`, `restar`],
   ze = [...D, ...O],
   Be = [`mov1`, `mov2`, `mov3`, `mov4`],
   Ve = {
@@ -103,7 +104,9 @@ var T = window.PR_IDIOMA.dicc("match"),
     pausa: [k(E.START)],
     salir: [k(E.BACK)],
     confirmar: [k(E.A)],
-    volver: [k(E.B)]
+    volver: [k(E.B)],
+    sumar: [k(E.Y)],
+    restar: [k(E.X)]
   },
   A = {
     mapeo: Ue,
@@ -192,7 +195,8 @@ function Ye(e, t) {
 }
 
 function Xe(e, t) {
-  let n = e.map(e => [e, Ye(e, t[e])]),
+  // An action the saved mapping does not have yet (added in a later version) takes its default
+  let n = e.map(e => [e, Ye(e, t[e] === void 0 ? Ue[e] : t[e])]),
     r = n.flatMap(([, e]) => e),
     i = r.some((e, t) => r.findIndex(t => j(t, e)) !== t),
     a = n.some(([, e]) => e.length === 0),
@@ -540,9 +544,12 @@ function Et(e, t) {
   n(Tt(e => (n(e), t.scrollWidth > t.clientWidth + .5)))
 }
 
+// Fits each keyed button's text (smaller steps if it does not fit). Done again only when something that changes the
+// room changes: the text, the width, touch mode or gamepad mode (the key shown is ENTER or A, of different widths)
 function Dt(e) {
   let t = e instanceof HTMLElement && e.matches(wt) ? [e] : [],
-    n = document.documentElement.classList.contains(`modo-tactil`);
+    h = document.documentElement.classList,
+    n = `${h.contains(`modo-tactil`)}|${h.contains(`modo-mando`)}`;
   for (let r of [...t, ...e.querySelectorAll(wt)]) {
     let e = r.querySelector(`:scope > .texto-btn`);
     if (!e) continue;
@@ -1360,6 +1367,13 @@ var
     caramelo: [`.........`, `w.......w`, `ww.ddd.ww`, `wwdlbbdww`, `.wdlbbdw.`, `.wdbbbdw.`, `wwdbbbdww`, `ww.ddd.ww`, `w.......w`],
     medalla: [`XX.....XX`, `.XX...XX.`, `..XX.XX..`, `...XXX...`, `..XXXXX..`, `.XXX.XXX.`, `.XX...XX.`, `.XXX.XXX.`, `..XXXXX..`],
     boleto: [`.........`, `XXXXXXXXX`, `XX.XXXXXX`, `.XXXXXXX.`, `.X.XXXXX.`, `XXXXXXXXX`, `XX.XXXXXX`, `XXXXXXXXX`, `.........`],
+    // Chat ACTIONS (friends-screen.js): HOST GAME, SEND GIFT, REMOVE FRIEND, BLOCK, ADD TO FRIENDS, UNBLOCK
+    monitor: [`XXXXXXXXX`, `X.......X`, `X.......X`, `X.......X`, `X.......X`, `XXXXXXXXX`, `....X....`, `...XXX...`, `.XXXXXXX.`],
+    regalo: [`.XX...XX.`, `X..XXX..X`, `XXXXXXXXX`, `XXXX.XXXX`, `.........`, `.XXX.XXX.`, `.XXX.XXX.`, `.XXX.XXX.`, `.XXX.XXX.`],
+    basura: [`...XXX...`, `XXXXXXXXX`, `.........`, `.XXXXXXX.`, `.X.X.X.X.`, `.X.X.X.X.`, `.X.X.X.X.`, `.X.X.X.X.`, `.XXXXXXX.`],
+    prohibido: [`..XXXXX..`, `.XX....X.`, `X.XX....X`, `X..XX...X`, `X...XX..X`, `X....XX.X`, `X.....XXX`, `.X.....X.`, `..XXXXX..`],
+    manos: [`.........`, `XX.....XX`, `XXXX.XXXX`, `.XXXXXXX.`, `..XXXXX..`, `..X.X.X..`, `...X.X...`, `.........`, `.........`],
+    candadoAbierto: [`..XXXXX..`, `.XX...XX.`, `.X.....X.`, `.X.......`, `XXXXXXXXX`, `XXXX.XXXX`, `XXX...XXX`, `XXXX.XXXX`, `XXXXXXXXX`],
     candado: [`..XXXXX..`, `.XX...XX.`, `.X.....X.`, `.X.....X.`, `XXXXXXXXX`, `XXXX.XXXX`, `XXX...XXX`, `XXXX.XXXX`, `XXXXXXXXX`],
     flecha: [`..X......`, `..XX.....`, `..XXX....`, `..XXXX...`, `..XXXXX..`, `..XXXX...`, `..XXX....`, `..XX.....`, `..X......`],
     tilde: [`.........`, `........X`, `.......XX`, `......XX.`, `X....XX..`, `XX..XX...`, `.XXXX....`, `..XX.....`, `.........`],

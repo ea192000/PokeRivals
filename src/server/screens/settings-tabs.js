@@ -141,9 +141,39 @@
   }
 
   // avisar (optional): called after any change, for the screen that shows them to repaint
+  // A YES / NO row greyed out and locked while «apagado()» (repainted with _prRepintar)
+  function filaSiNoDependiente(ui, titulo, que, on, poner, apagado) {
+    var lugar = el("div");
+    var fila = filaSiNo(ui, titulo, que, on(), poner);
+    var pintar = function () {
+      var off = apagado();
+      fila.classList.toggle("multi-apagado", off);
+      var nuevo = window.__PR_SI_NO(on(), poner, { nombre: titulo, bloqueado: off });
+      fila.lastElementChild.replaceWith(nuevo);
+      if (fila.isConnected) ui.formar(fila);
+    };
+    pintar();
+    fila._prRepintar = pintar;
+    return fila;
+  }
+
+  // NETWORK GAME (off: the game does not connect, friends-net.js) and CHATS (off: nothing can be sent)
+  function filasRed(ui) {
+    var A = window.__PR_AMIGOS;
+    if (!A || !A.setNetwork) return [];
+    var t = textos();
+    var chats = filaSiNoDependiente(ui, t.conversaciones, t.conversacionesQue,
+      function () { return A.chats(); }, function (on) { A.setChats(on); }, function () { return !A.network(); });
+    var red = filaSiNo(ui, t.juegoEnRed, t.juegoEnRedQue, A.network(), function (on) {
+      A.setNetwork(on);
+      chats._prRepintar();
+    });
+    return [red, chats];
+  }
+
   function panelMultijugador(ui, avisar) {
     var M = window.__PR_MULTIJUGADOR;
-    if (!M) return [];
+    if (!M) return filasRed(ui);
     var t = textos();
     var dependientes = [];
     var cambio = function () { if (typeof avisar === "function") avisar(); };
@@ -166,7 +196,7 @@
       function (id) { M.ponerBandoP2(id); },
       { apagado: function () { return !M.activo(); }, alCambiar: cambio });
     dependientes.push(controles, bando);
-    return [activo, controles, bando];
+    return filasRed(ui).concat([activo, controles, bando]);
   }
 
   function salirAlPie(ui, velo, fila) {
@@ -188,7 +218,9 @@
     var cuerpo = velo.querySelector(".cuadro-ajustes .cuerpo-cuadro");
     if (!ui || !cuerpo || cuerpo.dataset.prPestanas || !cuerpo.querySelector(".abrir-teclado")) return;
 
-    var filas = Array.prototype.slice.call(cuerpo.children);
+    var general = cuerpo.querySelector(":scope > .fila-general");
+    var avisos = cuerpo.querySelector(":scope > .fila-notificaciones");
+    var filas = Array.prototype.slice.call(cuerpo.children).filter(function (f) { return f !== general && f !== avisos; });
     var con = function (sel) { return filas.filter(function (f) { return f.querySelector(sel); })[0] || null; };
     var pantalla = con(".pantalla-completa");
     var idioma = con(".bandera");
@@ -206,7 +238,7 @@
 
     var grupos = [
       [pixel, pantalla, filaMarcasIguales(ui), filaPausaFoco(ui), idioma],
-      [sonido, efectos, musica],
+      [sonido, avisos, general, efectos, musica],
       [interfaz, teclado, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
       [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara],
       panelMultijugador(ui),

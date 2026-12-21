@@ -123,12 +123,6 @@
   margin-top: 0;
 }
 
-/* Spectator help (takes the arena's place in SPECTATE and REPLAYS) */
-.online-pantalla .grupo-arena .nota-espectador {
-  text-align: center;
-  line-height: 1.35;
-}
-
 .online-pantalla .selector-online {
   display: flex;
   align-items: center;
@@ -661,14 +655,6 @@
 }
 
 /* Room: you and the other player, already connected */
-.online-pantalla .nota-arena-host {
-  flex-basis: auto;
-  text-align: center;
-  font-weight: 800;
-  letter-spacing: .8px;
-  color: var(--claro);
-}
-
 .online-pantalla .cartas-sala {
   display: flex;
   gap: 12px;

@@ -35,6 +35,7 @@
     "si": "{@common.si}, {@profileMenu.accion}",
     "no": "{@common.no}",
     "seguro": "Bist du sicher?",
+    "corto": "{@friends.apodo.corto}",
     "sinNombre": "Gib einen Namen ein.",
     "yaExiste": "Dieses Profil gibt es schon.",
     "lleno": "Höchstens {0} Profile.",
@@ -77,7 +78,7 @@
       "{@names.multijugador}"
     ],
     "marca": "MAUS MARKIEREN",
-    "marcaQue": "Ein Kreis am Boden zeigt, wohin die Maus zeigt. Mit Controller wird er nicht angezeigt.",
+    "marcaQue": "Ein Kreis am Boden zeigt, wohin die Maus zeigt. Mit {@gamepad.fila|minus|inicial} wird er nicht angezeigt.",
     "teclas": "TASTENKÜRZEL ZEIGEN",
     "teclasQue": "Jeder Knopf zeigt die Taste, die ihn auslöst. Die Tasten funktionieren auch, wenn sie verborgen sind.",
     "marcasIguales": "{@ui.jugador|mayus}MARKEN",
@@ -107,16 +108,20 @@
       "normal": "{@common.normal}",
       "lenta": "LANGSAM"
     },
-    "multiActivo": "{@names.multijugador} AKTIVIEREN",
+    "juegoEnRed": "ONLINE-SPIEL",
+    "juegoEnRedQue": "Bei {@common.no} verbindet sich das Spiel weder mit dem Internet noch mit dem lokalen Netzwerk: Du kannst nicht online spielen und nicht mit Freunden reden.",
+    "conversaciones": "CHATS",
+    "conversacionesQue": "Bei {@common.no} kannst du keine Nachrichten an deine Freunde senden oder von ihnen empfangen.",
+    "multiActivo": "LOKALER {@names.multijugador}",
     "multiActivoQue": "Bei {@common.no} läuft das Spiel wie immer. Bei {@common.si} nutzt {@names.jugador2} die Steuerung und die untere Seite.",
     "multiControles": "{@settingsTabs.pestanas.2} {@names.jugador2}",
     "multiControlesQue": "Womit {@names.jugador2} spielt. {@names.jugador1} nutzt den Rest (Tastatur und Maus oder Controller).",
     "multiControlesOps": {
       "teclado": "TASTATUR UND MAUS",
-      "mando": "CONTROLLER"
+      "mando": "{@gamepad.fila}"
     },
     "multiBando": "SEITE {@names.jugador2}",
-    "multiBandoQue": "Gegner: nur im {@names.entrenamiento} (1v1, 2v2 usw.). Verbündeter: in 2v1/2v2-Kämpfen im {@names.entrenamiento} oder im Doppelturnier.",
+    "multiBandoQue": "Gegner: nur im {@names.entrenamiento} (1v1, 2v2 usw.). Verbündeter: in 2v1/2v2-Kämpfen im {@names.entrenamiento} oder im {@stadiumScreen.torneoDobles}.",
     "multiBandoOps": {
       "rival": "{@common.rival}",
       "aliado": "VERBÜNDETER"
@@ -470,8 +475,8 @@
     "kanto": "Kanto"
   },
   "onlineScreen": {
-    "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "GEGEN ANDERE SPIELER, IM LOKALEN NETZWERK ODER ALS FREUNDE HINZUGEFÜGT",
+    "titulo": "{@hub.enLinea}",
+    "subtitulo": "SPIELE MIT ANDEREN NUTZERN, IM LOKALEN NETZWERK ODER ALS FREUNDE HINZUGEFÜGT",
     "entrenador": "DEIN TRAINER",
     "entrenadorAnterior": "Vorheriger Trainer",
     "entrenadorSiguiente": "Nächster Trainer",
@@ -525,6 +530,7 @@
     "equipoEnSala": "Du bist bereit: Drücke {@onlineScreen.quitarListo}, um das Team zu ändern.",
     "chat": "CHAT",
     "chatPista": "Schreib eine Nachricht…",
+    "chatApagado": "{@friends.chat.avisoSinChat}",
     "chatEnviar": "SENDEN",
     "pocosN": "BRAUCHT {0} {@names.pokemon|mayus}",
     "modo": "MODUS",
@@ -534,7 +540,7 @@
       "aliado": "2 VS 2 · VERBÜNDETE",
       "rival": "2 VS 2 · GEGNER"
     },
-    "entrenador2": "TRAINER 2 · P2 / CPU",
+    "entrenador2": "ZWEITER TRAINER",
     "pocos": "BRAUCHT 2 {@names.pokemon|mayus} ODER MEHR",
     "baneados": "{0} {@names.pokemon|mayus}",
     "yMas": "{@guide.cartel.mas}",
@@ -583,12 +589,11 @@
     "errorIp": "Gib eine gültige IP ein (zum Beispiel 192.168.0.15) oder 127.0.0.1.",
     "pendiente": "Die Verbindung ist in dieser Version noch nicht fertig. Deine Einstellungen wurden gespeichert.",
     "firewall": "Über diese Nummer verbinden sich die anderen. Wenn du unsicher bist, lass 47800. Fragt Windows beim ersten Mal, erlaube den Zugriff in privaten Netzwerken.",
-    "arenaHost": "DAS KAMPFFELD WÄHLT DER HOST",
     "conectando": "Verbinde…",
     "sala": "RAUM",
-    "salaAlojar": "{@onlineScreen.titulo} {@onlineScreen.hostear}",
-    "salaUnirse": "{@onlineScreen.titulo} {@onlineScreen.unirse}",
-    "salaEspectar": "{@onlineScreen.titulo} {@onlineScreen.espectar}",
+    "salaAlojar": "{@hub.combateEnRedEtiqueta|mayus} {@onlineScreen.hostear}",
+    "salaUnirse": "{@hub.combateEnRedEtiqueta|mayus} {@onlineScreen.unirse}",
+    "salaEspectar": "{@hub.combateEnRedEtiqueta|mayus} {@onlineScreen.espectar}",
     "tu": "DU",
     "rival": "{@common.rival}",
     "aliadoSala": "{@settingsTabs.multiBandoOps.aliado}",
@@ -638,7 +643,6 @@
     "espectarAccion": "SPIEL ZUSCHAUEN",
     "espectarQue": "Gib IP und Port des Hosts ein. Tritt vor dem Start bei: Du siehst den Kampf, ohne etwas zu steuern.",
     "espectadorTitulo": "ZUSCHAUER",
-    "espectadorNota": "Du schaust nur zu: {@names.movimiento|plural} und {@names.pokemon} in Reserve werden nicht gezeigt.",
     "espectadores": "ZUSCHAUER",
     "expulsarEsp": "{@onlineScreen.expulsar}",
     "esperandoInicio": "Warte, bis der Host den Kampf startet…",
@@ -656,7 +660,7 @@
     "sinRepeticiones": "Noch keine Aufnahmen gespeichert.",
     "tituloSalas": "GESPEICHERTE RÄUME ({0})",
     "sinSalas": "Noch keine gespeicherten Räume.",
-    "salaOnline": "ONLINE",
+    "salaOnline": "{@hub.enLinea}",
     "salaOffline": "OFFLINE",
     "comprobar": "PRÜFEN",
     "comprobandoSalas": "Gespeicherte Räume werden geprüft…",
@@ -682,9 +686,10 @@
     "codigoAmigo": "{@account.codigoUsuario}",
     "codigoAmigoPista": "XXXX-XXXX-XXXX",
     "codigoAmigoNota": "Bitte einen Freund um seinen Benutzercode. Er kann ihn unter {@account.cuenta} kopieren. Mit diesem Code kannst du ihn zu deiner Freundesliste hinzufügen.",
-    "agregar": "HINZUFÜGEN",
+    "agregar": "FREUND HINZUFÜGEN",
     "tituloAmigos": "FREUNDE ({0})",
     "sinAmigos": "Du hast noch niemanden hinzugefügt.",
+    "nuncaVisto": "Noch nicht online gesehen.",
     "amigoConectado": "{@friends.estado.conectado}",
     "amigoDesconectado": "{@friends.estado.desconectado}",
     "amigoEnCombate": "{@friends.estado.enCombate}",
@@ -3008,11 +3013,11 @@
     },
     "jugarRed": {
       "titulo": "SPIELE EINEN NETZWERKKAMPF",
-      "texto": "Spiele eine Partie gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Spiele eine Partie gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "ganarRed": {
       "titulo": "GEWINNE EINEN NETZWERKKAMPF",
-      "texto": "Gewinne eine Partie gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Gewinne eine Partie gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "verRepeticion": {
       "titulo": "SIEH DIR EIN REPLAY AN",
@@ -3184,27 +3189,27 @@
     },
     "redCombates10": {
       "titulo": "10 NETZWERKKÄMPFE",
-      "texto": "Spiele 10 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Spiele 10 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "redCombates50": {
       "titulo": "50 NETZWERKKÄMPFE",
-      "texto": "Spiele 50 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Spiele 50 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "redCombates100": {
       "titulo": "100 NETZWERKKÄMPFE",
-      "texto": "Spiele 100 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Spiele 100 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "redVictorias5": {
       "titulo": "5 NETZWERKSIEGE",
-      "texto": "Gewinne 5 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Gewinne 5 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "redVictorias25": {
       "titulo": "25 NETZWERKSIEGE",
-      "texto": "Gewinne 25 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Gewinne 25 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "redVictorias50": {
       "titulo": "50 NETZWERKSIEGE",
-      "texto": "Gewinne 50 Partien gegen einen anderen Spieler unter {@onlineScreen.titulo}."
+      "texto": "Gewinne 50 Partien gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
     "repeticiones5": {
       "titulo": "5 REPLAYS ANGESEHEN",
@@ -3807,6 +3812,7 @@
     "cambiarUsername": "BENUTZERNAMEN ÄNDERN",
     "cambiarUsernameEn": "BENUTZERNAMEN ÄNDERN IN {0}",
     "salir": "ABMELDEN",
+    "cerrandoSesion": "Abmelden",
     "usuario": "{@account.busqueda.apodo}",
     "codigoUsuario": "BENUTZERCODE",
     "copiar": "{@account.codigoUsuario} KOPIEREN",
@@ -4784,6 +4790,57 @@
       "other": "{0} Stufen (+{1}%)"
     }
   },
+  "transfer": {
+    "etiqueta": "KONTOEXPORT",
+    "nota": "Übertrage dieses Profil auf ein anderes Gerät oder hol den Fortschritt von einem anderen.",
+    "exportar": "{@onlineScreen.exportar}",
+    "sincronizar": "SYNCHRONISIEREN",
+    "tituloExportar": "PROFIL EXPORTIEREN",
+    "notaExportar": "Wähle auf dem anderen Gerät bei der Anmeldung {@transfer.importar} und gib diesen Code ein. Lass dieses Fenster offen, bis es fertig ist.",
+    "tituloSincronizar": "PROFIL SYNCHRONISIEREN",
+    "notaSincronizar": "Hol den Fortschritt dieses Profils von einem anderen Gerät, auf dem es offen ist. Der auf diesem Gerät wird ersetzt.",
+    "seguro": "Der Fortschritt auf diesem Gerät wird durch den von {0} ersetzt. Sicher?",
+    "si": "{@common.si}",
+    "no": "{@common.no}",
+    "sinDispositivos": "Kein anderes Gerät hat dieses Profil offen.",
+    "enviadoAOtro": "{@transfer.estados.listo}",
+    "fallo": "Das Profil konnte nicht kopiert werden. Es ist unverändert.",
+    "importar": "PROFIL IMPORTIEREN",
+    "importarAccion": "IMPORTIEREN",
+    "copiar": "KOPIEREN",
+    "copiado": "{@onlineScreen.copiado}",
+    "codigo": "Code zum Importieren",
+    "codigoPista": "XXXXX-XXXXX",
+    "notaImportar": "Gib den Code ein, den {@transfer.exportar} auf dem anderen Gerät zeigt.",
+    "conNavegador": "{0} (BROWSER)",
+    "enNavegador": "{0} ({1})",
+    "sistemas": {
+      "windows": "WINDOWS",
+      "android": "ANDROID",
+      "linux": "LINUX",
+      "mac": "MAC",
+      "ios": "IPHONE",
+      "otro": "GERÄT"
+    },
+    "estados": {
+      "esperando": "WARTE AUF DAS ANDERE GERÄT…",
+      "conectando": "{@onlineScreen.conectando|mayus}",
+      "enviando": "SENDE DAS PROFIL…",
+      "listo": "FERTIG! DAS PROFIL IST AUF DEM ANDEREN GERÄT.",
+      "error": "KEINE VERBINDUNG ZUM ANDEREN GERÄT.",
+      "vencido": "DER CODE IST ABGELAUFEN. EXPORTIERE ERNEUT.",
+      "buscando": "SUCHE DAS URSPRUNGSGERÄT…",
+      "recibiendo": "EMPFANGE DAS PROFIL…",
+      "buscandoDispositivos": "SUCHE GERÄTE…",
+      "yaEsta": "DAS ANDERE GERÄT HAT DIESES PROFIL SCHON: GEH ZU {@transfer.sincronizar}."
+    },
+    "errores": {
+      "codigo": "Dieser Code ist ungültig.",
+      "sinRespuesta": "Das andere Gerät wurde nicht gefunden.",
+      "yaEsta": "Dieses Profil ist schon auf diesem Gerät und kann nicht importiert werden.",
+      "error": "{@transfer.estados.error}"
+    }
+  },
   "friends": {
     "errores": {
       "sinCuenta": "Melde dich mit deinem Konto an, um Freunde zu nutzen.",
@@ -4828,12 +4885,24 @@
       "menu": "AKTIONEN",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
-      "bloquear": "{@account.bloquear}",
+      "bloquear": "NUTZER BLOCKIEREN",
       "agregar": "ALS FREUND HINZUFÜGEN",
       "conectado": "{@friends.estado.conectado}",
       "desconectado": "{@friends.estado.desconectado}",
       "enCombate": "{@friends.estado.enCombate}",
       "avisoDesconectado": "{0} ist nicht verbunden. Du kannst schreiben, sobald die Verbindung steht.",
+      "hoy": "HEUTE {0}",
+      "ayer": "GESTERN {0}",
+      "regalo": "{@gifts.enviarObsequio}",
+      "desbloquear": "NUTZER ENTSPERREN",
+      "avisoBloqueado": "Du hast {0} blockiert: Du bekommst keine Nachrichten mehr.",
+      "bloqueaste": "Du hast {0} blockiert.",
+      "desbloqueaste": "Du hast {0} entsperrt.",
+      "quitarAmigo": "FREUND ENTFERNEN",
+      "comprobando": "WIRD GEPRÜFT…",
+      "avisoSala": "{0} ist in einem Raum.",
+      "avisoCombate": "{0} ist in einem Kampf.",
+      "avisoSinChat": "{@settingsTabs.conversaciones} in {@names.ajustes} ausgeschaltet.",
       "conNoLeidos": "{0} ({1})",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "VERFÜGBAR",
@@ -5056,7 +5125,9 @@
       "pausa": "{@pause.titulo|minus|inicial}",
       "salir": "{@common.salir|minus|inicial}",
       "confirmar": "Bestätigen",
-      "volver": "Zurück"
+      "volver": "Zurück",
+      "sumar": "Menge erhöhen",
+      "restar": "Menge verringern"
     },
     "cambiarAccion": "{@controls.cambiarAccion}",
     "apreta": "DRÜCKE EINE TASTE…",
@@ -5249,6 +5320,8 @@
       "activar": "Ton einschalten ({0})",
       "silenciarEfectos": "Effekte stummschalten",
       "activarEfectos": "Effekte einschalten",
+      "silenciarGeneral": "Alles stumm schalten",
+      "activarGeneral": "Alles einschalten",
       "volumen": "Effektlautstärke",
       "musica": "Musiklautstärke",
       "callarMusica": "Musik stummschalten",
@@ -5260,16 +5333,20 @@
       "camaraLentaQue": "Beim Zielen mit einer bereiten {@names.movimiento} oder beim Wählen eines Wechsels wird der Kampf langsamer und kehrt allmählich zur Normalität zurück.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Der gesamte Spielton. Die Taste {0} schaltet ihn ein oder aus.",
+      "general": "GESAMT",
+      "generalQue": "Die Lautstärke aller Töne im Spiel. Das Lautsprecher-Symbol schaltet sie stumm.",
       "efectos": "{@hub.atlas.estadoZ}",
-      "efectosQue": "Treffer, Rufe und Menüs. Das Lautsprecher-Symbol schaltet sie stumm.",
+      "efectosQue": "Treffer, Rufe und Menüs. Das Funken-Symbol schaltet sie stumm.",
       "musica": "MUSIK",
       "musicaQue": "Musik in Menüs und Kämpfen. Das Notensymbol schaltet sie stumm.",
+      "notificaciones": "BENACHRICHTIGUNGEN",
+      "notificacionesQue": "Spielt einen Ton, wenn du eine Nachricht von einem Freund bekommst.",
       "idioma": "SPRACHE",
       "idiomaQue": "Die Sprache des ganzen Spiels.",
       "pixelExacto": "PIXELGENAU",
       "pixelExactoQue": "Nur ganzzahlige Skalierung: Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt. Hilft auch bei langsamen Computern.",
       "pantalla": "BILDSCHIRM",
-      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig. {0} geht auch.",
+      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig. Die Taste {0} schaltet sie ein oder aus.",
       "datos": "LEISTUNGSDATEN"
     }
   },
@@ -5653,7 +5730,7 @@
     "preparar": "{@gifts.titulo}",
     "recibir": "{@gifts.tituloRecibir}",
     "titulo": "GESCHENK VORBEREITEN",
-    "tituloRecibir": "GESCHENK EMPFANGEN",
+    "tituloRecibir": "GESCHENK ÖFFNEN",
     "pestanaPokemon": "{@names.pokemon|mayus}",
     "pestanaObjetos": "{@market.objetos|mayus}",
     "buscarPokemon": "{@hub.pokedex.buscar}",

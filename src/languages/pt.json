@@ -35,6 +35,7 @@
     "si": "{@common.si}, {@profileMenu.accion}",
     "no": "{@common.no}",
     "seguro": "Tem certeza?",
+    "corto": "{@friends.apodo.corto}",
     "sinNombre": "Digite um nome.",
     "yaExiste": "Esse perfil já existe.",
     "lleno": "Máximo de {0} perfis.",
@@ -77,7 +78,7 @@
       "{@names.multijugador}"
     ],
     "marca": "DESTACAR MOUSE",
-    "marcaQue": "Um círculo no chão marca para onde o mouse aponta. Com controle, não aparece.",
+    "marcaQue": "Um círculo no chão marca para onde o mouse aponta. Com {@gamepad.fila|minus}, não aparece.",
     "teclas": "MOSTRAR ATALHOS",
     "teclasQue": "Cada botão mostra a tecla que o ativa. As teclas funcionam mesmo quando ocultas.",
     "marcasIguales": "MARCAS DE {@ui.jugador|mayus}",
@@ -107,16 +108,20 @@
       "normal": "{@common.normal}",
       "lenta": "LENTA"
     },
-    "multiActivo": "ATIVAR {@names.multijugador}",
+    "juegoEnRed": "JOGO EM REDE",
+    "juegoEnRedQue": "Em {@common.no}, o jogo não se conecta à internet nem à rede local: você não pode jogar em rede nem falar com seus amigos.",
+    "conversaciones": "CONVERSAS",
+    "conversacionesQue": "Em {@common.no}, você não pode enviar nem receber mensagens dos seus amigos.",
+    "multiActivo": "{@names.multijugador} LOCAL",
     "multiActivoQue": "Em {@common.no}, o jogo funciona como sempre. Em {@common.si}, o {@names.jugador2} usa os controles e o lado de baixo.",
     "multiControles": "{@settingsTabs.pestanas.2} {@names.jugador2}",
     "multiControlesQue": "Com o que o {@names.jugador2} joga. O {@names.jugador1} usa o que sobrar (teclado e mouse ou controle).",
     "multiControlesOps": {
       "teclado": "TECLADO E MOUSE",
-      "mando": "CONTROLE"
+      "mando": "{@gamepad.fila}"
     },
     "multiBando": "LADO {@names.jugador2}",
-    "multiBandoQue": "Rival: só no {@names.entrenamiento} (1v1, 2v2 etc.). Aliado: em batalhas 2v1/2v2 do {@names.entrenamiento} ou torneio duplo.",
+    "multiBandoQue": "Rival: só no {@names.entrenamiento} (1v1, 2v2 etc.). Aliado: em batalhas 2v1/2v2 do {@names.entrenamiento} ou {@stadiumScreen.torneoDobles}.",
     "multiBandoOps": {
       "rival": "{@common.rival}",
       "aliado": "ALIADO"
@@ -470,8 +475,8 @@
     "kanto": "Kanto"
   },
   "onlineScreen": {
-    "titulo": "{@hub.combateEnRedEtiqueta|mayus}",
-    "subtitulo": "CONTRA OUTROS JOGADORES, EM REDE LOCAL OU ADICIONANDO-OS COMO AMIGOS",
+    "titulo": "{@hub.enLinea}",
+    "subtitulo": "JOGUE COM OUTROS USUÁRIOS, EM REDE LOCAL OU ADICIONANDO-OS COMO AMIGOS",
     "entrenador": "SEU TREINADOR",
     "entrenadorAnterior": "Treinador anterior",
     "entrenadorSiguiente": "Próximo treinador",
@@ -525,6 +530,7 @@
     "equipoEnSala": "Você está pronto: toque em {@onlineScreen.quitarListo} para trocar a equipe.",
     "chat": "CHAT",
     "chatPista": "Digite uma mensagem…",
+    "chatApagado": "{@friends.chat.avisoSinChat}",
     "chatEnviar": "ENVIAR",
     "pocosN": "PRECISA DE {0} {@names.pokemon|mayus}",
     "modo": "MODO",
@@ -534,7 +540,7 @@
       "aliado": "2 VS 2 · ALIADOS",
       "rival": "2 VS 2 · RIVAIS"
     },
-    "entrenador2": "TREINADOR 2 · P2 / CPU",
+    "entrenador2": "SEGUNDO TREINADOR",
     "pocos": "PRECISA DE 2 {@names.pokemon|mayus} OU MAIS",
     "baneados": "{0} {@names.pokemon|mayus}",
     "yMas": "{@guide.cartel.mas}",
@@ -583,12 +589,11 @@
     "errorIp": "Digite um IP válido (por exemplo 192.168.0.15) ou 127.0.0.1.",
     "pendiente": "A conexão ainda não está pronta nesta versão. Sua configuração foi salva.",
     "firewall": "É por este número que os outros se conectam. Se não souber qual usar, deixe 47800. Na primeira vez, se o Windows perguntar, permita o acesso em redes privadas.",
-    "arenaHost": "O ANFITRIÃO ESCOLHE A ARENA",
     "conectando": "Conectando…",
     "sala": "SALA",
-    "salaAlojar": "{@onlineScreen.hostear} UMA {@onlineScreen.titulo}",
-    "salaUnirse": "{@onlineScreen.unirse} EM UMA {@onlineScreen.titulo}",
-    "salaEspectar": "{@onlineScreen.espectar} UMA {@onlineScreen.titulo}",
+    "salaAlojar": "{@onlineScreen.hostear} UMA {@hub.combateEnRedEtiqueta|mayus}",
+    "salaUnirse": "{@onlineScreen.unirse} EM UMA {@hub.combateEnRedEtiqueta|mayus}",
+    "salaEspectar": "{@onlineScreen.espectar} UMA {@hub.combateEnRedEtiqueta|mayus}",
     "tu": "VOCÊ",
     "rival": "{@common.rival}",
     "aliadoSala": "{@settingsTabs.multiBandoOps.aliado}",
@@ -638,7 +643,6 @@
     "espectarAccion": "ASSISTIR PARTIDA",
     "espectarQue": "Digite o IP e a porta de quem hospeda a partida. Entre antes de começar: você assiste à batalha sem controlar nada.",
     "espectadorTitulo": "ESPECTADOR",
-    "espectadorNota": "Você só assiste: não vê os {@names.movimiento|plural} nem os {@names.pokemon} de reserva.",
     "espectadores": "ESPECTADORES",
     "expulsarEsp": "{@onlineScreen.expulsar}",
     "esperandoInicio": "Esperando o anfitrião começar a batalha…",
@@ -656,7 +660,7 @@
     "sinRepeticiones": "Ainda não há replays salvos.",
     "tituloSalas": "SALAS SALVAS ({0})",
     "sinSalas": "Ainda não há salas salvas.",
-    "salaOnline": "ONLINE",
+    "salaOnline": "{@hub.enLinea}",
     "salaOffline": "OFFLINE",
     "comprobar": "VERIFICAR",
     "comprobandoSalas": "Verificando salas salvas…",
@@ -682,9 +686,10 @@
     "codigoAmigo": "{@account.codigoUsuario}",
     "codigoAmigoPista": "XXXX-XXXX-XXXX",
     "codigoAmigoNota": "Peça o código de usuário a um amigo. Ele pode copiá-lo em {@account.cuenta}. Com esse código você pode adicioná-lo à sua lista de amigos.",
-    "agregar": "ADICIONAR",
+    "agregar": "ADICIONAR AMIGO",
     "tituloAmigos": "AMIGOS ({0})",
     "sinAmigos": "Você ainda não adicionou ninguém.",
+    "nuncaVisto": "Ainda não se conectou.",
     "amigoConectado": "{@friends.estado.conectado}",
     "amigoDesconectado": "{@friends.estado.desconectado}",
     "amigoEnCombate": "{@friends.estado.enCombate}",
@@ -3008,11 +3013,11 @@
     },
     "jugarRed": {
       "titulo": "JOGUE UMA BATALHA EM REDE",
-      "texto": "Jogue uma partida contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Jogue uma partida contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "ganarRed": {
       "titulo": "VENÇA UMA BATALHA EM REDE",
-      "texto": "Vença uma partida contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Vença uma partida contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "verRepeticion": {
       "titulo": "ASSISTA A UM REPLAY",
@@ -3184,27 +3189,27 @@
     },
     "redCombates10": {
       "titulo": "10 BATALHAS EM REDE",
-      "texto": "Jogue 10 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Jogue 10 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "redCombates50": {
       "titulo": "50 BATALHAS EM REDE",
-      "texto": "Jogue 50 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Jogue 50 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "redCombates100": {
       "titulo": "100 BATALHAS EM REDE",
-      "texto": "Jogue 100 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Jogue 100 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "redVictorias5": {
       "titulo": "5 VITÓRIAS EM REDE",
-      "texto": "Vença 5 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Vença 5 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "redVictorias25": {
       "titulo": "25 VITÓRIAS EM REDE",
-      "texto": "Vença 25 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Vença 25 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "redVictorias50": {
       "titulo": "50 VITÓRIAS EM REDE",
-      "texto": "Vença 50 partidas contra outro jogador em {@onlineScreen.titulo}."
+      "texto": "Vença 50 partidas contra outro jogador {@onlineScreen.titulo|minus}."
     },
     "repeticiones5": {
       "titulo": "5 REPLAYS ASSISTIDOS",
@@ -4013,6 +4018,7 @@
     "cambiarUsername": "MUDAR NOME DE USUÁRIO",
     "cambiarUsernameEn": "MUDAR NOME DE USUÁRIO EM {0}",
     "salir": "SAIR DA CONTA",
+    "cerrandoSesion": "Encerrando sessão",
     "usuario": "{@account.busqueda.apodo}",
     "codigoUsuario": "CÓDIGO DE USUÁRIO",
     "copiar": "COPIAR {@account.codigoUsuario}",
@@ -4990,6 +4996,57 @@
       "other": "{0} estágios (+{1}%)"
     }
   },
+  "transfer": {
+    "etiqueta": "EXPORTAÇÃO DE CONTA",
+    "nota": "Transfira este perfil para outro dispositivo ou traga o progresso de outro.",
+    "exportar": "{@onlineScreen.exportar}",
+    "sincronizar": "SINCRONIZAR",
+    "tituloExportar": "EXPORTAR PERFIL",
+    "notaExportar": "No outro dispositivo, no login, escolha {@transfer.importar} e digite este código. Deixe esta janela aberta até terminar.",
+    "tituloSincronizar": "SINCRONIZAR PERFIL",
+    "notaSincronizar": "Traga o progresso deste perfil de outro dispositivo onde ele esteja aberto. O deste dispositivo é substituído.",
+    "seguro": "O progresso deste dispositivo será substituído pelo de {0}. Tem certeza?",
+    "si": "{@common.si}",
+    "no": "{@common.no}",
+    "sinDispositivos": "Nenhum outro dispositivo tem este perfil aberto.",
+    "enviadoAOtro": "{@transfer.estados.listo}",
+    "fallo": "Não foi possível copiar o perfil. Ele ficou como estava.",
+    "importar": "IMPORTAR PERFIL",
+    "importarAccion": "IMPORTAR",
+    "copiar": "COPIAR",
+    "copiado": "{@onlineScreen.copiado}",
+    "codigo": "Código para importar",
+    "codigoPista": "XXXXX-XXXXX",
+    "notaImportar": "Digite o código que {@transfer.exportar} mostra no outro dispositivo.",
+    "conNavegador": "{0} (NAVEGADOR)",
+    "enNavegador": "{0} ({1})",
+    "sistemas": {
+      "windows": "WINDOWS",
+      "android": "ANDROID",
+      "linux": "LINUX",
+      "mac": "MAC",
+      "ios": "IPHONE",
+      "otro": "DISPOSITIVO"
+    },
+    "estados": {
+      "esperando": "AGUARDANDO O OUTRO DISPOSITIVO…",
+      "conectando": "{@onlineScreen.conectando|mayus}",
+      "enviando": "ENVIANDO O PERFIL…",
+      "listo": "PRONTO! O PERFIL JÁ ESTÁ NO OUTRO DISPOSITIVO.",
+      "error": "NÃO FOI POSSÍVEL CONECTAR AO OUTRO DISPOSITIVO.",
+      "vencido": "O CÓDIGO EXPIROU. EXPORTE DE NOVO.",
+      "buscando": "PROCURANDO O DISPOSITIVO DE ORIGEM…",
+      "recibiendo": "RECEBENDO O PERFIL…",
+      "buscandoDispositivos": "PROCURANDO DISPOSITIVOS…",
+      "yaEsta": "O OUTRO DISPOSITIVO JÁ TEM ESTE PERFIL: VÁ PARA {@transfer.sincronizar}."
+    },
+    "errores": {
+      "codigo": "Esse código não é válido.",
+      "sinRespuesta": "O outro dispositivo não foi encontrado.",
+      "yaEsta": "Este perfil já está neste dispositivo e não pode ser importado.",
+      "error": "{@transfer.estados.error}"
+    }
+  },
   "friends": {
     "errores": {
       "sinCuenta": "Entre com sua conta para usar amigos.",
@@ -5034,12 +5091,24 @@
       "menu": "AÇÕES",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
-      "bloquear": "{@account.bloquear}",
+      "bloquear": "BLOQUEAR USUÁRIO",
       "agregar": "ADICIONAR AOS AMIGOS",
       "conectado": "{@friends.estado.conectado}",
       "desconectado": "{@friends.estado.desconectado}",
       "enCombate": "{@friends.estado.enCombate}",
       "avisoDesconectado": "{0} não está conectado. Você poderá escrever quando ele se conectar.",
+      "hoy": "HOJE {0}",
+      "ayer": "ONTEM {0}",
+      "regalo": "{@gifts.enviarObsequio}",
+      "desbloquear": "DESBLOQUEAR USUÁRIO",
+      "avisoBloqueado": "Você bloqueou {0}: não recebe as mensagens dele.",
+      "bloqueaste": "Você bloqueou {0}.",
+      "desbloqueaste": "Você desbloqueou {0}.",
+      "quitarAmigo": "REMOVER AMIGO",
+      "comprobando": "VERIFICANDO…",
+      "avisoSala": "{0} está em uma sala.",
+      "avisoCombate": "{0} está em uma batalha.",
+      "avisoSinChat": "{@settingsTabs.conversaciones} desativadas em {@names.ajustes}.",
       "conNoLeidos": "{0} ({1})",
       "enSala": "{@friends.estado.enSala}",
       "disponible": "DISPONÍVEL",
@@ -5262,7 +5331,9 @@
       "pausa": "{@pause.titulo|minus|inicial}",
       "salir": "{@common.salir|minus|inicial}",
       "confirmar": "Confirmar",
-      "volver": "Voltar"
+      "volver": "Voltar",
+      "sumar": "Somar quantidade",
+      "restar": "Subtrair quantidade"
     },
     "cambiarAccion": "{@controls.cambiarAccion}",
     "apreta": "APERTE UM BOTÃO…",
@@ -5455,6 +5526,8 @@
       "activar": "Ativar o som ({0})",
       "silenciarEfectos": "Silenciar os efeitos",
       "activarEfectos": "Ativar os efeitos",
+      "silenciarGeneral": "Silenciar tudo",
+      "activarGeneral": "Ativar tudo",
       "volumen": "Volume dos efeitos",
       "musica": "Volume da música",
       "callarMusica": "Silenciar a música",
@@ -5466,16 +5539,20 @@
       "camaraLentaQue": "Ao mirar um {@names.movimiento} pronto ou ao escolher a troca, a batalha fica lenta e volta aos poucos ao normal.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Todo o som do jogo. A tecla {0} ativa ou silencia.",
+      "general": "GERAL",
+      "generalQue": "O volume de todo o som do jogo. O ícone do alto-falante o silencia.",
       "efectos": "{@hub.atlas.estadoZ}",
-      "efectosQue": "Golpes, vozes e menus. O ícone do alto-falante os silencia.",
+      "efectosQue": "Golpes, vozes e menus. O ícone da faísca os silencia.",
       "musica": "MÚSICA",
       "musicaQue": "A música dos menus e das batalhas. O ícone da nota a silencia.",
+      "notificaciones": "NOTIFICAÇÕES",
+      "notificacionesQue": "Toca um som quando você recebe uma mensagem de um amigo.",
       "idioma": "IDIOMA",
       "idiomaQue": "O idioma de todo o jogo.",
       "pixelExacto": "PIXEL EXATO",
       "pixelExactoQue": "Só escalas inteiras: pixel art sem suavização, mesmo que o jogo fique menor. Se seu computador estiver lento, também ajuda.",
       "pantalla": "TELA",
-      "pantallaQue": "O jogo tem resolução de 960×540 e escala em inteiros. {0} também funciona.",
+      "pantallaQue": "O jogo tem resolução de 960×540 e escala em inteiros. A tecla {0} ativa ou desativa.",
       "datos": "DADOS DE DESEMPENHO"
     }
   },
@@ -5859,7 +5936,7 @@
     "preparar": "{@gifts.titulo}",
     "recibir": "{@gifts.tituloRecibir}",
     "titulo": "PREPARAR PRESENTE",
-    "tituloRecibir": "RECEBER PRESENTE",
+    "tituloRecibir": "ABRIR PRESENTE",
     "pestanaPokemon": "{@names.pokemon|mayus}",
     "pestanaObjetos": "{@market.objetos|mayus}",
     "buscarPokemon": "{@hub.pokedex.buscar}",

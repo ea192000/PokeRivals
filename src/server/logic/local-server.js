@@ -102,6 +102,69 @@
     },
   });
 
+  // ---------- A profile copied from another device (profile-transfer.js) ----------
+  // What stays with each device and is not copied: controls, screen, local multiplayer, open chat windows, this device's
+  // id and notices
+  var SOLO_DEL_DISPOSITIVO = {
+    "poketournament.teclado": 1, "poketournament.mando": 1, "pr.uiKeys": 1, "pr.mouseApuntar": 1, "pr.invertirEleccion": 1,
+    "pr.mostrarTeclas": 1, "pr.marcaMouse": 1, "pr.multi.activo": 1, "pr.multi.controlesP2": 1, "pr.multi.bandoP2": 1,
+    "poketournament.pixelExacto": 1, "pokerivals.sinAceleracion": 1, "pr.pausaFueraFoco": 1, "pr.dispositivo.v1": 1,
+    "pr.escritorio.versionRevisada": 1, "pr.selectorArchivosFalla": 1, "pokerivals.giftPickerFails": 1,
+    "arena.recargaPorVersion": 1, "arena.ultimoError": 1, "poketournament.telemetria": 1,
+    "pr.amigos.chats.v1": 1, "pr.amigos.chats.cerradosMin.v1": 1,
+  };
+  // The copy waits outside the profile until the next start (nothing of the game is running yet, so nothing writes the
+  // old state over it); while it is written, the old profile is kept apart and comes back if something fails
+  var PREFIJO_PENDIENTE = "pr-syncpending:";
+  var PREFIJO_RESPALDO_SYNC = "pr-syncbackup:";
+  var CLAVE_FALLO_SYNC = "pr-syncfailed";
+
+  function clavesDe(u) {
+    var p = PREFIJO + u + ":";
+    var r = [];
+    for (var i = 0; i < l0.call(real); i++) {
+      var clave = k0.call(real, i);
+      if (clave.indexOf(p) === 0) r.push(clave.slice(p.length));
+    }
+    return r;
+  }
+  // The profile u as { key: value }, without what belongs to this device
+  function datosDePerfil(u) {
+    var d = {};
+    clavesDe(u).forEach(function (k) { if (!SOLO_DEL_DISPOSITIVO[k]) d[k] = g0.call(real, PREFIJO + u + ":" + k); });
+    return d;
+  }
+  function escribirPerfil(u, datos) {
+    clavesDe(u).forEach(function (k) { if (!SOLO_DEL_DISPOSITIVO[k]) r0.call(real, PREFIJO + u + ":" + k); });
+    Object.keys(datos).forEach(function (k) { if (!SOLO_DEL_DISPOSITIVO[k]) s0.call(real, PREFIJO + u + ":" + k, String(datos[k])); });
+  }
+  (function aplicarCopias() {
+    var claves = [];
+    try { for (var i = 0; i < l0.call(real); i++) claves.push(k0.call(real, i)); } catch (e) { return; }
+    // A copy that was cut halfway (the game closed while writing): the old profile comes back
+    claves.forEach(function (c) {
+      if (c.indexOf(PREFIJO_RESPALDO_SYNC) !== 0) return;
+      var u = c.slice(PREFIJO_RESPALDO_SYNC.length);
+      try { escribirPerfil(u, JSON.parse(g0.call(real, c))); r0.call(real, c); s0.call(real, CLAVE_FALLO_SYNC, u); } catch (e) { /* stays for the next start */ }
+    });
+    claves.forEach(function (c) {
+      if (c.indexOf(PREFIJO_PENDIENTE) !== 0) return;
+      var u = c.slice(PREFIJO_PENDIENTE.length);
+      var datos;
+      try { datos = JSON.parse(g0.call(real, c)); } catch (e) { r0.call(real, c); return; }
+      r0.call(real, c);
+      var antes = datosDePerfil(u);
+      try {
+        s0.call(real, PREFIJO_RESPALDO_SYNC + u, JSON.stringify(antes));
+        escribirPerfil(u, datos);
+        r0.call(real, PREFIJO_RESPALDO_SYNC + u);
+      } catch (e) {
+        try { escribirPerfil(u, antes); r0.call(real, PREFIJO_RESPALDO_SYNC + u); } catch (e2) { /* next start */ }
+        s0.call(real, CLAVE_FALLO_SYNC, u);
+      }
+    });
+  })();
+
   // Telemetry opt-out through the game's own mechanism
   try {
     if (g0.call(real, "poketournament.telemetria") === null) {
@@ -5493,8 +5556,48 @@
     } catch (err) { return 0; }
   }
 
+  // PROFILE TRANSFER (profile-transfer.js). Where a profile from another device goes: a new one with its name (another
+  // one if it is taken). Not if it is already here (the same key pair, the same friends identity): that is SYNC
+  var CLAVE_IDENTIDAD = "pr.amigos.clave.v1";
+  function destinoDeCopia(datos, nombre) {
+    // A copy without data (no profile open on the other side) is not a profile
+    if (!datos || !Object.keys(datos).length) return { error: "error" };
+    var id = datos[CLAVE_IDENTIDAD];
+    var lista = perfiles();
+    var mismo = id ? lista.filter(function (u) { return g0.call(real, PREFIJO + u + ":" + CLAVE_IDENTIDAD) === id; })[0] : null;
+    if (mismo) return { error: "yaEsta" };
+    if (lista.length >= MAX_PERFILES) return { error: "lleno" };
+    var base = normalizar(nombre) || "perfil";
+    var u = base;
+    for (var n = 2; lista.indexOf(u) !== -1; n++) u = base.slice(0, 22) + n;
+    return { u: u, nuevo: true };
+  }
+  // Leaves the copy for the next start and opens that profile. false if there is no room to keep it
+  function recibirCopia(u, datos) {
+    // An imported profile (new here) takes the login screen's language, like a profile created here
+    if (perfiles().indexOf(u) === -1) {
+      datos = Object.assign({}, datos);
+      datos["poketournament.idioma"] = idiomaDeIngreso();
+    }
+    try { s0.call(real, PREFIJO_PENDIENTE + u, JSON.stringify(datos)); } catch (e) { return false; }
+    s0.call(real, CLAVE_ULTIMO, u);
+    s0.call(real, CLAVE_ACTUAL, u);
+    location.reload();
+    return true;
+  }
+  // The profile whose copy failed at the last start (once), or null
+  function falloDeCopia() {
+    var u = null;
+    try { u = g0.call(real, CLAVE_FALLO_SYNC); if (u) r0.call(real, CLAVE_FALLO_SYNC); } catch (e) { u = null; }
+    return u;
+  }
+
   window.__PR_PERFILES = {
     max: MAX_PERFILES,
+    datos: function (u) { return datosDePerfil(u || activo()); },
+    destinoDeCopia: destinoDeCopia,
+    recibirCopia: recibirCopia,
+    falloDeCopia: falloDeCopia,
     lista: perfiles,
     ultimo: ultimo,
     normalizar: normalizar,

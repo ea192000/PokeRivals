@@ -1,0 +1,63 @@
+/* PROFILE TRANSFER (profile-transfer-screen.js, profile-menu.js) */
+
+/* ACCOUNT box: ACCOUNT EXPORT goes under USER CODE (profile-menu.css), rows 5-6; the rows after it go two more down */
+.contenido-usuario:has(> .fila-codigo-usuario):has(> .fila-traspaso) { --fc: 4; }
+.contenido-usuario .fila-usuario.fila-traspaso.fila-traspaso > .etiqueta { grid-column: 1; grid-row: 5; }
+.contenido-usuario .fila-usuario.fila-traspaso.fila-traspaso > .nota-cuenta { grid-column: 1; grid-row: 6; margin-bottom: 12px; }
+.contenido-usuario .fila-usuario.fila-traspaso.fila-traspaso > .botones-traspaso { grid-column: 2 / 4; grid-row: 5 / 7; justify-self: end; margin-bottom: 12px; }
+.botones-traspaso {
+  display: flex;
+  gap: 4px;
+}
+
+/* EXPORT's code: big, in the data font, to copy it by hand on the other device */
+.cuadro-traspaso .codigo-traspaso {
+  display: block;
+  margin: 14px 0 6px;
+  text-align: center;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: var(--cian);
+}
+.cuadro-traspaso .estado-traspaso {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-family: var(--dato);
+  font-weight: 800;
+  font-size: var(--tx-dato);
+  letter-spacing: .6px;
+  color: var(--cian);
+}
+.cuadro-traspaso .estado-traspaso.error {
+  color: var(--error);
+}
+.cuadro-traspaso .lista-traspaso {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+/* SYNC: the devices, one per row as wide as the box, like the login screen's profiles; the chosen one in cyan */
+.cuadro-traspaso .lista-traspaso .dispositivo-traspaso {
+  width: 100%;
+}
+.cuadro-traspaso .lista-traspaso .dispositivo-traspaso.elegida {
+  --acento: var(--cian);
+  color: var(--cian);
+}
+
+/* Login screen: IMPORT PROFILE under the profiles (profile-menu.css .fila-perfil), and its note */
+.ingreso .fila-importar {
+  margin-top: 14px;
+}
+.ingreso .fila-importar .hueco-borrar {
+  visibility: hidden;
+}
+.ingreso .nota-importar {
+  margin: 0 0 10px;
+  font-size: var(--tx-dato);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--gris);
+}

@@ -518,5 +518,7 @@
 
   window.__PR_RED = { conectar: conectar, alojar: alojar, unirse: unirse, disponible: disponible, hay: hay,
     // A friends room open in this page (friends-net.js shows "sala" in the presence)
-    alojandoAmigos: function () { return !!salaAmigos; } };
+    alojandoAmigos: function () { return !!salaAmigos; },
+    // The same STUN servers and ICE gathering for PROFILE TRANSFER (profile-transfer.js)
+    ice: ICE, juntado: juntado };
 })();

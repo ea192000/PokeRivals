@@ -2317,7 +2317,9 @@ function ho(e, t, n, r) {
 function go(e, t, n) {
   let r = PRk().flecha(t);
   if (!r) return !1;
-  let i = [...e.querySelectorAll(`[data-foco]`)].filter(e => e.offsetParent !== null && !(e instanceof HTMLButtonElement && e.disabled)),
+  // On a screen of #app the chat windows count too (prEnPantalla)
+  let c = e.closest?.(`#app`) ? [...document.querySelectorAll(`.capa-chats [data-foco]`)] : [],
+    i = [...e.querySelectorAll(PR_PARADAS), ...c].filter(e => e.offsetParent !== null && !(e instanceof HTMLButtonElement && e.disabled) && !(c.length && prTapado(e)) && !prSaltaMando(e, n)),
     a = i.findIndex(e => e === n || e.contains(n));
   if (a < 0) return i[0]?.focus(), i.length > 0;
   let o = mo(i.map(e => {
@@ -2367,7 +2369,7 @@ function xo(e) {
     r = e.ejes[1] ?? 0;
   return Math.hypot(n, r) < yo ? null : Math.abs(n) > Math.abs(r) ? n > 0 ? `derecha` : `izquierda` : r > 0 ? `abajo` : `arriba`
 }
-var So = [`confirmar`, `volver`, `pausa`, `salir`],
+var So = [`confirmar`, `volver`, `pausa`, `salir`, `sumar`, `restar`],
   Co = class {
     servicio;
     botones = new _o(So);
@@ -2387,13 +2389,54 @@ var So = [`confirmar`, `volver`, `pausa`, `salir`],
       let n = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : document.body;
       l && !antes[0] ? Ao(n, PRk().tecla(`pestanaAnterior`)) : r && !antes[1] && Ao(n, PRk().tecla(`pestanaSiguiente`))
     }
+    // Add / subtract (Y / X by default, CONTROLS): one more / one less in a number field (held, it repeats like the
+    // arrows), so amounts are set by gamepad. The focused field, else the nearest one around the focus (the amount
+    // next to BUY) or a + / − pair ([data-sumar] / [data-restar], SAFARI). Number field: type number, inputmode numeric
+    // or a value that is only digits; from its min (else 1) to its max
+    prSumaResta(e, t) {
+      let y = !!this.botones.estado.get(`sumar`),
+        x = !!this.botones.estado.get(`restar`),
+        d = y && !x ? 1 : x && !y ? -1 : 0,
+        num = e => e instanceof HTMLInputElement && wo(e) && !e.disabled && !e.readOnly && (e.type === `number` || e.inputMode === `numeric` || /^\d+$/.test(e.value)),
+        r = To(),
+        c = document.activeElement,
+        b = null;
+      if (d && !num(c)) {
+        let q = d > 0 ? `[data-sumar]` : `[data-restar]`;
+        c = null;
+        for (let a = document.activeElement instanceof HTMLElement && r.contains(document.activeElement) ? document.activeElement : r; a && !c && !b; a = a === r ? null : a.parentElement) c = [...a.querySelectorAll(`input`)].find(num) ?? null, b = c ? null : [...a.querySelectorAll(q)].find(wo) ?? null
+      }
+      if (!d || !c && !b) {
+        this.prPaso = null;
+        return
+      }
+      if (this.prPaso === d && t < this.prPasoProximo) return;
+      this.prPasoProximo = t + (this.prPaso === d ? vo.cada : vo.primera), this.prPaso = d;
+      if (b) {
+        b.disabled || b.click();
+        return
+      }
+      let mi = c.min === `` ? 1 : +c.min,
+        ma = c.max === `` ? 1 / 0 : +c.max,
+        v = Math.min(ma, Math.max(mi, (parseInt(c.value, 10) || 0) + d * (c.type === `number` && +c.step > 0 ? +c.step : 1)));
+      if (String(v).length > (c.maxLength > 0 ? c.maxLength : 1 / 0)) return;
+      // A field next to the focus: as if typed and left, and the focus stays where it was (the repaint may move it)
+      let f = c !== document.activeElement && document.activeElement instanceof HTMLElement ? document.activeElement.dataset.foco : null;
+      c.value = String(v), c.dispatchEvent(new Event(`input`, {
+        bubbles: !0
+      })), c.dispatchEvent(new Event(`change`, {
+        bubbles: !0
+      })), f && (c.dispatchEvent(new FocusEvent(`blur`)), r.querySelector(`[data-foco="${CSS.escape(f)}"]`)?.focus({
+        preventScroll: !0
+      }))
+    }
     cuadro(e) {
       if (this.botones.leer(e, this.servicio.config()), !e || this.servicio.capturando || document.hidden) {
         this.direccion = null;
         return
       }
       let t = To();
-      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) ? Fo() : this.botones.recien(`salir`) && prSalirMando()) : (this.prHombros(e, t), this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) ? No() : this.botones.recien(`salir`) ? window.__PR_PAUSA?.salir?.() || No() : this.botones.recien(`pausa`) && (document.documentElement.classList.contains(`con-pausa`) && !document.querySelector(`.velo-cuadro`) ? Fo() : Po()), this.flechas(xo(e), performance.now() / 1e3))
+      this.servicio.combateTieneElMando() && (t.id === `app` || t === document.body) ? (this.direccion = null, this.botones.recien(`pausa`) ? Fo() : this.botones.recien(`salir`) && prSalirMando()) : (this.prHombros(e, t), this.prSumaResta(e, performance.now() / 1e3), this.botones.recien(`confirmar`) ? Mo() : this.botones.recien(`volver`) ? No() : this.botones.recien(`salir`) ? window.__PR_PAUSA?.salir?.() || No() : this.botones.recien(`pausa`) && (document.documentElement.classList.contains(`con-pausa`) && !document.querySelector(`.velo-cuadro`) ? Fo() : Po()), this.flechas(xo(e), performance.now() / 1e3))
     }
     flechas(e, t) {
       e === null ? this.direccion = null : e === this.direccion && t < this.proxima || (this.proxima = t + (e === this.direccion ? vo.cada : vo.primera), this.direccion = e, Io(e))
@@ -2415,9 +2458,61 @@ function To() {
 }
 var Eo = `button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])`;
 
-function Do(e) {
-  let t = e.id === `app` ? [...e.querySelectorAll(`[data-foco]`)].filter(e => wo(e) && !(e instanceof HTMLButtonElement && e.disabled)) : [];
-  return t.length > 0 ? t : [...e.querySelectorAll(Eo)].filter(wo)
+// With the gamepad every focus shows as :focus-visible (Chrome only gives it after the keyboard): the focus looks of
+// cards, logo, text buttons... are written for :focus-visible, and without it the gamepad's general frame showed instead
+(function () {
+  let e = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (t) {
+    // A tab (changed with L / R), the game's title or the breadcrumb never take the gamepad's focus, whoever asks: it
+    // goes to the main button, else the tab bar's "?", else the first stop of that screen or box
+    // A whole switch asked for (by its data-foco): its option not chosen, else the first one
+    if (this.matches(`.segmentos`)) {
+      let o = this.querySelector(`:scope > .seg:not(.sel)`) ?? this.querySelector(`:scope > .seg`);
+      return o?.focus(t)
+    }
+    if (document.documentElement.classList.contains(`modo-mando`) && this.matches(PR_SIN_MANDO)) {
+      let r = this.closest(`.velo-cuadro, [role=dialog], #app`) ?? document.body,
+        o = r.querySelector(`[data-foco="primario"]:not(:disabled)`) ?? r.querySelector(`.pestanas-juego .signo-ayuda`) ?? Do(r, null)[0];
+      o && o !== this && o.focus(t);
+      return
+    }
+    return e.call(this, document.documentElement.classList.contains(`modo-mando`) && t?.focusVisible === void 0 ? {
+      ...t,
+      focusVisible: !0
+    } : t)
+  }
+})();
+
+// The chat windows (friends-screen.js, outside #app) are part of the screen for the gamepad: it reaches them and leaves them
+function prEnPantalla(e, t) {
+  return e.contains(t) || e.id === `app` && t instanceof HTMLElement && !!t.closest(`.capa-chats`)
+}
+
+// An element of the screen under a chat window: the gamepad skips it (it goes to the window, which is on top)
+function prTapado(e) {
+  if (e.closest(`.capa-chats`) || !document.querySelector(`.capa-chats:not([hidden]) .ventana-chat`)) return !1;
+  let t = e.getBoundingClientRect(),
+    n = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+  return !!n?.closest(`.capa-chats`)
+}
+
+// Gamepad stops it skips, so a screen offers only what is worth going to: the tabs changed with L / R (their "?"
+// stays), the game's title and the breadcrumb (B already goes back) and, in a switch (SÍ / NO, several options), the
+// option already chosen. Where the focus already is still counts as the starting point (a: the current element)
+// A screen's stops: its [data-foco]; a switch (SÍ / NO, several options) with a data-foco on the whole is entered by its
+// options, which are the buttons
+var PR_PARADAS = `[data-foco]:not(.segmentos), .segmentos[data-foco] > .seg`;
+var PR_SIN_MANDO = `.pestanas-juego > .pest-juego, .miga-ir, [data-foco="logo-home"]`;
+function prSaltaMando(e, a) {
+  return e !== a && document.documentElement.classList.contains(`modo-mando`) && e instanceof Element && e.matches(`${PR_SIN_MANDO}, .segmentos > .seg.sel`)
+}
+
+// On a screen (#app) the stops are [data-foco], plus where the focus already is (a field without data-foco, such as
+// the IP or the port), so the gamepad can leave it towards its neighbours
+function Do(e, a) {
+  let t = e.id === `app` ? [...e.querySelectorAll(PR_PARADAS), ...document.querySelectorAll(`.capa-chats [data-foco]`)].filter(e => wo(e) && !(e instanceof HTMLButtonElement && e.disabled) && !prTapado(e) && !prSaltaMando(e, a)) : [];
+  t.length > 0 && a instanceof HTMLElement && e.contains(a) && a.matches(Eo) && !t.some(e => e === a || e.contains(a)) && t.push(a);
+  return t.length > 0 ? t : [...e.querySelectorAll(Eo)].filter(e => wo(e) && !prSaltaMando(e, a))
 }
 
 // Keyboard arrows inside a container (dialog or screen): focus goes to the nearest element in that direction.
@@ -2428,7 +2523,7 @@ function prFlechas(e, t, n = !1) {
     i = t.target;
   if (!r || t.defaultPrevented || t.ctrlKey || t.altKey || t.metaKey || !(i instanceof HTMLElement) || !e.contains(i)) return !1;
   if (i instanceof HTMLSelectElement || i instanceof HTMLTextAreaElement || i instanceof HTMLInputElement && !jo(i) && (r === `izquierda` || r === `derecha`)) return !1;
-  let a = [...e.querySelectorAll(n ? Eo : `[data-foco], input:not([type="hidden"]):not(:disabled)`)].filter(e => wo(e) && !(e instanceof HTMLButtonElement && e.disabled)),
+  let a = [...e.querySelectorAll(n ? Eo : `${PR_PARADAS}, input:not([type="hidden"]):not(:disabled)`)].filter(e => wo(e) && !(e instanceof HTMLButtonElement && e.disabled) && !prSaltaMando(e, i)),
     o = a.findIndex(e => e === i || e.contains(i));
   // A field without data-foco (IP, port) also takes part, so up / down can leave it
   if (o < 0 && i.matches(Eo)) o = a.push(i) - 1;
@@ -2456,7 +2551,7 @@ function Oo(e) {
 
 function ko(e) {
   let t = document.activeElement;
-  if (t instanceof HTMLElement && t !== document.body && e.contains(t) && wo(t)) return {
+  if (t instanceof HTMLElement && t !== document.body && prEnPantalla(e, t) && wo(t)) return {
     el: t,
     recien: !1
   };
@@ -2485,7 +2580,7 @@ function jo(e) {
 function Mo() {
   let e = To(),
     t = document.activeElement,
-    n = t instanceof HTMLElement && t !== document.body && e.contains(t);
+    n = t instanceof HTMLElement && t !== document.body && prEnPantalla(e, t);
   if (!n && e.id !== `app`) {
     ko(e);
     return
@@ -2498,6 +2593,15 @@ function No() {
   let e = To(),
     t = e.id === `app` ? null : ko(e),
     n = document.activeElement;
+  // B in a text field only leaves it: the focus goes to the nearest stop, its own row first (it does not go back nor
+  // close the box)
+  if (n instanceof HTMLElement && n.matches(`textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit])`)) {
+    let a = n.getBoundingClientRect(),
+      c = r => (r.left + r.width / 2 - a.left - a.width / 2) ** 2 + 16 * (r.top + r.height / 2 - a.top - a.height / 2) ** 2,
+      m = Do(e, n).filter(e => e !== n && !e.contains(n) && !e.matches(`textarea, input`)).sort((x, y) => c(x.getBoundingClientRect()) - c(y.getBoundingClientRect()))[0];
+    m ? Oo(m) : n.blur();
+    return
+  }
   Ao(t?.el ?? (n instanceof HTMLElement ? n : document.body), PRk().tecla(`volver`))
 }
 
@@ -2537,7 +2641,7 @@ function Io(e) {
     }));
     return
   }
-  let r = Do(t),
+  let r = Do(t, n.el),
     i = r.findIndex(e => e === n.el || e.contains(n.el));
   if (i < 0) {
     r[0] && Oo(r[0]);
@@ -3292,8 +3396,12 @@ function sc() {
 }
 var cc = [`....W......`, `...WW....C.`, `WWWWW..C..C`, `WWWWW.C.C.C`, `WWWWW.C.C.C`, `WWWWW.C.C.C`, `WWWWW..C..C`, `...WW....C.`, `....W......`],
   lc = [`....W......`, `...WW......`, `WWWWW.R...R`, `WWWWW..R.R.`, `WWWWW...R..`, `WWWWW..R.R.`, `WWWWW.R...R`, `...WW......`, `....W......`],
-  uc = [`...WW..`, `...WWW.`, `...W.WW`, `...W..W`, `...W...`, `.WWW...`, `WWWW...`, `WWWW...`, `.WW....`],
-  dc = [`R..WW..`, `.R.WWW.`, `..RW.WW`, `...R..W`, `...WR..`, `.WWW.R.`, `WWWW..R`, `WWWW...`, `.WW....`],
+  // Effects: a hit spark (fighting game / comic)
+  PRchispa = [`.....W.....`, `.W...W...W.`, `..W.WWW.W..`, `...WWWWW...`, `..WWWCWWW..`, `WWWWCCCWWWW`, `..WWWCWWW..`, `...WWWWW...`, `..W.WWW.W..`, `.W...W...W.`, `.....W.....`],
+  PRchispaMuda = [`R....W.....`, `.R...W...W.`, `..R.WWW.W..`, `...RWWWW...`, `..WWRCWWW..`, `WWWWCRCWWWW`, `..WWWCRWW..`, `...WWWWR...`, `..W.WWW.R..`, `.W...W...R.`, `.....W....R`],
+  // Music: two beamed notes
+  uc = [`...WWWWWWWW`, `...WWWWWWWW`, `...W......W`, `...W......W`, `...W......W`, `...W......W`, `.WWW....WWW`, `WWWW...WWWW`, `WWWW...WWWW`, `.WW.....WW.`],
+  dc = [`R..WWWWWWWW`, `.R.WWWWWWWW`, `..RW......W`, `...R......W`, `...WR.....W`, `...W..R...W`, `.WWW...RWWW`, `WWWW...WRWW`, `WWWW...WWRW`, `.WW.....WWR`],
   fc = {
     W: `#f2f4f8`,
     C: `#19e6ff`,
@@ -3313,7 +3421,7 @@ function mc({
     musica: o,
     musicaMuda: s
   } = se.ajustes, c = w().sonido;
-  e.replaceChildren(tr(i ? lc : cc, fc, pc)), e.setAttribute(`aria-pressed`, String(i)), e.setAttribute(`aria-label`, i ? c.activarEfectos : c.silenciarEfectos), e.classList.toggle(`mudo`, i), t.value = String(Math.round(a * 100));
+  e.replaceChildren(tr(i ? PRchispaMuda : PRchispa, fc, pc)), e.setAttribute(`aria-pressed`, String(i)), e.setAttribute(`aria-label`, i ? c.activarEfectos : c.silenciarEfectos), e.classList.toggle(`mudo`, i), t.value = String(Math.round(a * 100));
   let l = s || o === 0;
   n.replaceChildren(tr(l ? dc : uc, fc, pc)), n.setAttribute(`aria-pressed`, String(l)), n.setAttribute(`aria-label`, l ? c.activarMusica : c.callarMusica), n.classList.toggle(`mudo`, l), r.value = String(Math.round(o * 100))
 }
@@ -7341,8 +7449,7 @@ function prStatsReales(base, m) {
       });
     i.style.width = pct(lleno, 1), c.style.width = pct(iv, 1), v.style.left = pct(lleno - verde, 1), v.style.width = pct(verde, 1);
     let a = k(`span`, {
-      class: `barra`,
-      title: `IV 31 · EV ${e}`
+      class: `barra`
     }, i, c, v);
     return k(`div`, {
       class: `stat ${tono}`.trim()
@@ -8864,7 +8971,9 @@ function KhQuitar(e) {
   if (marca?.k !== `movimiento`) return null;
   let eq = e.equipo(), m = eq.miembros[marca.hueco];
   if (!m || m.movimientos.length < 2 || marca.mov >= m.movimientos.length) return null;
-  return D(U().quitar, () => {
+  // REMOVE with the gamepad: data-foco (the editor's arrows only go through those)
+  let qm;
+  return qm = D(U().quitar, () => {
     let eq2 = e.equipo(), m2 = eq2.miembros[marca.hueco];
     if (!m2 || m2.movimientos.length < 2) return;
     e.poner({
@@ -8879,7 +8988,7 @@ function KhQuitar(e) {
     chico: !0,
     tecla: `borrar`,
     clase: `quitar-objeto`
-  })
+  }), qm.dataset.foco = `quitar-movimiento`, qm
 }
 
 function $h(e, t, n, r, i, a) {
@@ -9173,6 +9282,8 @@ function yg(e, t, n, r, i, a) {
       tecla: `borrar`,
       clase: `quitar-objeto`
     });
+  // REMOVE with the gamepad (the editor's arrows only go through data-foco)
+  s && (s.dataset.foco = `quitar-objeto`);
   let pie = n === `equipable` || o && (o.efecto?.k === `seguro` || o.efecto?.k === `seguroFallo`) ? G().noSeGasta : o && o.clase === `cristal` ? G().cristalGasta : G().bayaGasta;
   // Same rows as the moves' SALE / ENTRA: the one it holds like the one going out and, below it, the one being looked at like the one coming in
   let fila = (x, q, c) => k(`div`, {
@@ -9395,12 +9506,12 @@ function Fg(e, t, n) {
 }
 
 function Ig(e, t) {
+  // UNDO: a secondary button next to the main one (it was floating text)
   let n = D(z().pie.deshacer, t.alDeshacer, {
-    rol: `fantasma`,
     tecla: `editor.deshacer`,
     clase: `deshacer`
   });
-  n.disabled = e.estado.deshacer === null;
+  n.dataset.foco = `deshacer`, n.disabled = e.estado.deshacer === null;
   let r = D(t.primario.texto, t.alPrimario, {
     rol: `primario`,
     tecla: t.primario.listo ? `principal` : void 0,
@@ -14756,7 +14867,8 @@ var cS = e => new Promise(t => setTimeout(t, e)),
         // drawn in the key chip looked like a second button)
         m = (n, r, s, c) => {
           let l = O(n, () => this.elegirCantidad(r()));
-          return s && l.append(T(s)), l.dataset.foco = c, l.disabled = ocupado || !e || !t || r() === this.cantidad, l
+          // − / + also with the gamepad's subtract / add (prSumaResta)
+          return s && l.append(T(s)), l.dataset.foco = c, c === `mas` ? l.dataset.sumar = `` : c === `menos` && (l.dataset.restar = ``), l.disabled = ocupado || !e || !t || r() === this.cantidad, l
         },
         c = this.sacados ? [k(`span`, {
           class: `rayos-safari fijos`
@@ -15021,7 +15133,7 @@ var FS = class e {
         class: `izq-market`
       }, k(`span`, {
         class: `ti`
-      }, W().cabecera), this.siempre, this.pestanas, this.grilla), this.ficha, this.linea), this.quitar = e.historia.alCambiar(() => this.pintar()), this.pintar(), e.historia.pedir({
+      }, W().cabecera), this.siempre, this.pestanas, this.grilla), this.ficha, this.linea), this.el.addEventListener(`click`, ev => this.prConMando(ev)), this.quitar = e.historia.alCambiar(() => this.pintar()), this.pintar(), e.historia.pedir({
         t: `market`
       }).then(e => {
         e.ok || this.decir(kS(e), !0)
@@ -15029,7 +15141,7 @@ var FS = class e {
     }
     teclado(e) {
       if (e.ctrlKey || e.altKey || e.metaKey || this.el.querySelector(`.velo-cuadro`)) return;
-      if (PRk().es(e, `volver`)) return this.o.volver();
+      if (PRk().es(e, `volver`)) return document.documentElement.classList.contains(`modo-mando`) && this.prAtras() ? e.preventDefault() : this.o.volver();
       // In the amount field the letters and ← → are for typing; ↑ ↓ still move between buttons
       if (e.target instanceof HTMLInputElement) return (PRk().es(e, `arriba`) || PRk().es(e, `abajo`)) && go(this.el, e, e.target) && e.preventDefault();
       if (PRk().es(e, `tienda.comprar`)) return this.confirmar();
@@ -15282,8 +15394,8 @@ var FS = class e {
         });
       c.disabled = n !== null || this.enviando, c.dataset.foco = `comprar`;
       let venta = t.o && t.precio !== null ? Math.max(5, Math.round(t.precio / 2 / 5) * 5) : null,
+        // SELL: the standard secondary button next to BUY (the main one)
         v = t.o ? D(venta === null ? a.ficha.verbos.vender : oro([a.ficha.verbos.vender, venta]), () => this.confirmarVenta(), {
-          rol: `primario`,
           chico: !0,
           tecla: `tienda.vender`,
           clase: `vender`
@@ -15387,7 +15499,8 @@ var FS = class e {
         if (!t) return [];
         let n = k(`button`, {
           class: `en-inventario`,
-          type: `button`
+          type: `button`,
+          "data-foco": `inv:${e.objeto}`
         }, cg(t, 2), k(`b`, {}, `×${e.cantidad}`));
         return n.addEventListener(`click`, () => {
           let p = this.pestanaDe(t);
@@ -15466,6 +15579,45 @@ var FS = class e {
     prFocoPestana(e) {
       let a = document.activeElement;
       (!a || a === document.body || !a.isConnected || !a.dataset?.foco || a.dataset.foco.startsWith(`pest:`)) && this.el.querySelector(`[data-foco="pest:${e}"]`)?.focus({
+        preventScroll: !0
+      })
+    }
+    // Gamepad / keyboard (a click without a pointer, after the button's own handler): an item's card, or one of the
+    // inventory, chosen with A takes the focus on to what comes next: the Pokémon it is for if it asks for one,
+    // otherwise BUY (SELL first for one from the inventory); choosing the Pokémon, on to BUY / SELL
+    prConMando(ev) {
+      if (ev.detail !== 0) return;
+      // (the button may have been drawn again by then: it was inside, the event came here)
+      let b = ev.target instanceof Element ? ev.target.closest(`button`) : null;
+      if (!b) return;
+      let inv = b.classList.contains(`en-inventario`);
+      if (b.classList.contains(`carta-objeto`) || inv) {
+        let q = this.ficha.querySelector(`.brillo-market .cand-brillo.elegido`) ?? this.ficha.querySelector(`.brillo-market .cand-brillo`);
+        q ? q.focus({
+          preventScroll: !0
+        }) : this.prIrAAccion(inv)
+      } else b.classList.contains(`cand-brillo`) && this.prIrAAccion(!1)
+    }
+    // Gamepad B goes back one step: from the item's buttons to the «who?» list (the Pokémon unchosen), from the list or
+    // the inventory to the item's card; only from a card it leaves the shop
+    prAtras() {
+      let a = document.activeElement;
+      if (!(a instanceof HTMLElement) || !this.ficha.contains(a)) return !1;
+      let l = this.ficha.querySelector(`.brillo-market`),
+        c = this.el.querySelector(`[data-foco="ob:${this.viendo}"]`);
+      if (l?.querySelector(`.cand-brillo`) && !l.contains(a)) {
+        this.paraBrillar = this.paraEntrenar = this.paraParche = null, this.pintarFicha(), E(this.ficha);
+        return this.ficha.querySelector(`.brillo-market .cand-brillo`)?.focus({
+          preventScroll: !0
+        }), !0
+      }
+      return c ? (c.focus({
+        preventScroll: !0
+      }), !0) : !1
+    }
+    prIrAAccion(vender) {
+      let e = (vender ? [`vender`, `comprar`] : [`comprar`, `vender`]).map(e => this.ficha.querySelector(`[data-foco="${e}"]`)).find(e => e && !e.disabled);
+      e?.focus({
         preventScroll: !0
       })
     }
@@ -16294,6 +16446,12 @@ var fC = [`starters`, `historia`, `market`, `safari`, `misiones`, `logros`, `ent
         soltar: () => t.soltar()
       }
     }
+    // Pokédex: whether that number's species is in the active team already (SEND TO TEAM goes disabled)
+    enElEquipoActivo(e) {
+      let n = this.d.codigos.especieDe(e),
+        r = this.equipos.guardados();
+      return !!n && (r?.equipos[r.activo]?.miembros.some(e => e.key === n) ?? !1)
+    }
     equipoDesdeLaPokedex(e, t) {
       let n = this.d.codigos.especieDe(e);
       if (!n) return !1;
@@ -16575,7 +16733,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.7.0`,
+var FC = `V1.7.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16620,13 +16778,27 @@ function GC(e) {
       class: `error-ingreso`,
       role: `alert`
     }, e.aviso ?? ``),
+    // Profiles: the messages float under the box, like the HOME notices (with × to close them), not as a red line
+    av = k(`div`, {
+      class: `avisos-ingreso`,
+      "aria-live": `polite`
+    }),
+    // (a step of the import, tipo info, has no ×: it stays until the import ends)
+    decir = (x, tipo) => {
+      av.replaceChildren(...x ? [vi({
+        tipo: tipo ?? `error`,
+        texto: x,
+        alCerrar: tipo === `info` ? void 0 : () => void 0
+      })] : []), av.isConnected && E(av)
+    },
     // Local profiles menu (profile-menu.js) in place of the online's sign-in buttons
     n = e.modo === `username` ? KC(e, t) : [window.__PR_MENU_INGRESO({
       error: t,
+      decir: decir,
       boton: D,
       formar: E,
       icono: A
-    }), t],
+    })],
     r = k(`div`, {
       class: `caja-ingreso propio`,
       "data-forma": `/32 /32`
@@ -16643,13 +16815,14 @@ function GC(e) {
       target: `_blank`,
       rel: `noopener`
     }, M().alEntrar.privacidad), M().alEntrar.fin));
+  e.modo !== `username` && e.aviso && decir(e.aviso);
   // The language flags sit on a box in the game's style (cut corners) so the stadium behind does not hide them
   return k(`div`, {
     class: `escenario ingreso`
   }, _t(), k(`div`, {
     class: `escena`,
     "aria-hidden": `true`
-  }, ...Hp(UC)), r, VC(k(`span`, {
+  }, ...Hp(UC)), r, e.modo === `username` ? null : av, VC(k(`span`, {
     class: `gris`
   }, e.version)), (t => (t.dataset.forma = `/8 /8`, t.classList.add(`propio`), t))(sc()))
 }
@@ -16851,21 +17024,22 @@ var tw = 5e3,
     }
     pintarGrupos(e) {
       let t = xr();
-      this.grupos.replaceChildren(this.grupo(t.combate, Mn.filter(e => e !== `salir`), !0), this.grupo(t.menus, [...Pn, `salir`], !1)), this.grupos.isConnected && E(this.grupos), e && this.grupos.querySelector(`[data-foco="mando:${e}"]`)?.focus({
+      this.grupos.replaceChildren(this.grupo(t.combate, Mn, !0), this.grupo(t.menus, Pn, !1)), this.grupos.isConnected && E(this.grupos), e && this.grupos.querySelector(`[data-foco="mando:${e}"]`)?.focus({
         preventScroll: !0
       })
     }
     grupo(e, t, n) {
       let r = xr(),
         i = this.config(),
-        a = e => k(`div`, {
+        // The sticks (fixed): aim and move in one row
+        a = () => k(`div`, {
           class: `fila-mando`
-        }, k(`span`, {}, r.acciones[e]), k(`span`, {
+        }, k(`span`, {}, `${r.acciones.apuntar} / ${r.acciones.mover}`), k(`span`, {
           class: `fijo`
-        }, _n(e, i, this.s.tipo)));
+        }, `${_n(`apuntar`, i, this.s.tipo)} / ${_n(`mover`, i, this.s.tipo)}`));
       return k(`div`, {
         class: `grupo-mando`
-      }, k(`h3`, {}, e), ...n ? [a(`apuntar`)] : [], ...t.map(e => this.fila(e)), ...n ? [a(`mover`)] : [])
+      }, k(`h3`, {}, e), ...n ? [a()] : [], ...t.map(e => this.fila(e)))
     }
     fila(e) {
       let t = xr(),
@@ -17153,6 +17327,14 @@ function PRopciones(lista, actual, cambiar, o = {}) {
   let r = sr(lista, actual, cambiar);
   if (r.classList.add(`si-no`), lista.length > 2 && r.classList.add(`varias`), o.nombre && r.setAttribute(`aria-label`, o.nombre), o.bloqueado)
     for (let e of r.children) e.disabled = !0;
+  // Gamepad (prSaltaMando): after choosing one of two, the focus goes to the other one, the only stop, so A switches back
+  lista.length === 2 && r.addEventListener(`click`, () => {
+    if (!document.documentElement.classList.contains(`modo-mando`) || !r.contains(document.activeElement)) return;
+    let o = [...r.children].find(e => !e.classList.contains(`sel`) && !e.disabled);
+    o && o !== document.activeElement && o.focus({
+      preventScroll: !0
+    })
+  });
   // Keeping the focus where it was
   lista.length === 2 && r.addEventListener(`click`, ev => {
     let b = ev.target.closest?.(`.seg`);
@@ -17167,6 +17349,8 @@ function PRopciones(lista, actual, cambiar, o = {}) {
   return r
 }
 window.__PR_OPCIONES = PRopciones;
+// The game's pixel icons for the scripts outside this module (friends-screen.js): name, scale
+window.__PR_ICONO = (e, t) => A(e, t);
 
 // YES / NO: PRopciones with those two. on: the current value; cambiar(bool)
 function PRsiNo(e, t, n = {}) {
@@ -17201,6 +17385,28 @@ function PRsonido() {
   }, r, i)]
 }
 
+// GENERAL: one bar and one mute over every sound (effects, music, chat notice)
+function PRvolumenGeneral() {
+  let e = hc(`general`, w().ajustes.general, e => se.fijarVolumenGeneral(e)),
+    b = k(`button`, {
+      class: `parlante`,
+      type: `button`,
+      "data-foco": `sonido-general`
+    }),
+    g = k(`div`, {
+      class: `sonido`,
+      role: `group`
+    }, b, e),
+    t = () => {
+      if (!g.isConnected && n) return void n();
+      let m = se.ajustes.generalMudo,
+        c = w().sonido;
+      b.replaceChildren(tr(m ? lc : cc, fc, pc)), b.setAttribute(`aria-pressed`, String(m)), b.setAttribute(`aria-label`, m ? c.activarGeneral : c.silenciarGeneral), b.classList.toggle(`mudo`, m), e.value = String(Math.round(se.ajustes.general * 100))
+    },
+    n = null;
+  return b.addEventListener(`click`, () => se.alternarGeneral()), t(), n = se.escuchar(t), g
+}
+
 function cw(e, t) {
   let n = cr(),
     // .pantalla-completa: settings-tabs.js finds the row by it
@@ -17228,7 +17434,11 @@ function cw(e, t) {
       prendido: !se.ajustes.silencio,
       cambiar: e => se.ajustes.silencio === e && se.alternarSilencio(),
       que: w().ajustes.sonidoQue(PRk().rotulo(`global.silenciar`))
-    }), ...(([e, t]) => [k(`div`, {
+    }), k(`div`, {
+      class: `fila-ajuste fila-general`
+    }, k(`div`, {
+      class: `texto-ajuste`
+    }, k(`b`, {}, w().ajustes.general), k(`span`, {}, w().ajustes.generalQue)), PRvolumenGeneral()), ...(([e, t]) => [k(`div`, {
       class: `fila-ajuste`
     }, k(`div`, {
       class: `texto-ajuste`
@@ -17236,7 +17446,13 @@ function cw(e, t) {
       class: `fila-ajuste`
     }, k(`div`, {
       class: `texto-ajuste`
-    }, k(`b`, {}, w().ajustes.musica), k(`span`, {}, w().ajustes.musicaQue)), t)])(PRsonido()), k(`div`, {
+    }, k(`b`, {}, w().ajustes.musica), k(`span`, {}, w().ajustes.musicaQue)), t)])(PRsonido()), sw({
+      nombre: w().ajustes.notificaciones,
+      prendido: se.ajustes.notificaciones,
+      cambiar: e => se.fijarNotificaciones(e),
+      que: w().ajustes.notificacionesQue,
+      clase: `fila-notificaciones`
+    }), k(`div`, {
       class: `fila-ajuste`
     }, k(`div`, {
       class: `texto-ajuste`
@@ -17464,7 +17680,6 @@ function _w(e) {
       length: s ? Math.min(o.newGamePlus?.(s) || 0, 5) : 0
     }, () => [`mas`, `nueva-partida-plus`, pm.marcaNuevaPartidaPlus])].filter(Boolean).map(([e, t, n]) => k(`span`, {
       class: `marca-perfil ${t}`,
-      title: n,
       "aria-label": n,
       role: `img`
     }, A(e, 1)));
@@ -17571,7 +17786,8 @@ function PRngFila(e, t) {
 function Nw(e, t, app) {
   let n = null,
     r = D(X().salir, () => {
-      n?.cerrar(), t.control.salir()
+      // (the loading screen that follows says SIGNING OUT, not LOADING)
+      window.__PR_CERRANDO = !0, n?.cerrar(), t.control.salir()
     }, {
       clase: `cerrar-cuadro`
     }),
@@ -17581,7 +17797,7 @@ function Nw(e, t, app) {
       r.hidden = !t, r.disabled = !t
     };
   // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(v.fase === `lista` ? window.__PR_AMIGOS_UI?.filaCuenta?.() ?? [] : []), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(v.fase === `lista` ? window.__PR_AMIGOS_UI?.filaCuenta?.() ?? [] : []), ...(v.fase === `lista` ? window.__PR_TRASPASO_UI?.filaCuenta?.(e) ?? [] : []), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 
@@ -17856,7 +18072,7 @@ function lT(e) {
     PRcarga = null,
     PRcubrir = () => {
       let c = r.historia?.tipo === `cargando`;
-      c && !PRcarga ? (PRcarga = Oi(K().sigue.cargandoTuProgreso.replace(/…$/, ``)), t.append(PRcarga.el), t.isConnected && E(PRcarga.el)) : !c && PRcarga && (PRcarga.soltar(), PRcarga.el.remove(), PRcarga = null)
+      c && !PRcarga ? (PRcarga = Oi(window.__PR_CERRANDO ? X().cerrandoSesion : K().sigue.cargandoTuProgreso.replace(/…$/, ``)), t.append(PRcarga.el), t.isConnected && E(PRcarga.el)) : !c && PRcarga && (PRcarga.soltar(), PRcarga.el.remove(), PRcarga = null)
     },
     n = k(`div`, {
       class: `chips`
@@ -18143,12 +18359,25 @@ function PRonline(e) {
   }, A(`red`, 1), K().combateEnRed);
   // Always visible. It is disabled only once the check says a battle cannot be hosted here
   // (exe: never; browser: serve-network.py is not running). Hiding it made it pop in late.
+  // NETWORK GAME off (SETTINGS > MULTIPLAYER): disabled too, and nothing is checked
   let prRed = window.__PR_RED,
+    prA = window.__PR_AMIGOS,
+    prHay = !0,
     prPoner = ok => {
-      t.disabled = !ok
+      prHay = ok, t.disabled = !ok || prA?.network?.() === !1
+    },
+    prQuitar = prA?.on?.(e => {
+      if (e.t !== `ajustes`) return;
+      if (!t.isConnected) return void prQuitar?.();
+      prPoner(prHay), prA.network() && !prPedido && pedir()
+    }),
+    prPedido = !1,
+    pedir = () => {
+      prPedido = !0, prRed?.disponible && prRed.disponible(prPoner)
     };
+  prPoner(!0);
   // Checked once per page load (network-client.js keeps the answer): no polling.
-  prRed?.disponible && prRed.disponible(prPoner);
+  prA?.network?.() !== !1 && pedir();
   return t.addEventListener(`click`, e), t
 }
 
@@ -18704,6 +18933,8 @@ function GD(e, t, n) {
     boton: D,
     contenedor: n.el
   });
+  // In the browser (there is no quitting the game): back on HOME opens SETTINGS
+  if (PRk().es(t, `volver`)) return t.preventDefault(), i(`ajustes`);
   let o = a.find(([e]) => PRk().es(t, e))?.[1];
   if (o) return t.preventDefault(), o();
   // 1-9 and 0: the cards of the menu, in order
@@ -18932,8 +19163,9 @@ function prOrigenExtra(d, nom) {
   return null
 }
 
-function aO(e, t, n) {
+function aO(e, t, n, enEquipo) {
   if (e?.progreso) return {
+    enEquipo: enEquipo,
     tenidas: new Set([...Cu(e.coleccion), ...window.__PR_MEGAS?.vistas() ?? []]),
     origen: e => prOrigenExtra(e, t) ?? et(e, t),
     enColeccion: new Set(e.coleccion.map(e => e.dex)),
@@ -18976,11 +19208,17 @@ function prEnlace(el, fn, foco) {
   });
   return el
 }
-// The chosen entry in sight when the screen opens (it can be far down the list)
+// The chosen entry in sight when the screen opens (it can be far down the list), and with the focus (the first one
+// unless the screen was opened on another), so the gamepad starts in the list
 function prVerElegido(lista) {
-  requestAnimationFrame(() => lista.querySelector(`.elegido`)?.scrollIntoView({
-    block: `center`
-  }))
+  requestAnimationFrame(() => {
+    let e = lista.querySelector(`.elegido[data-foco]`) ?? lista.querySelector(`[data-foco]`);
+    e?.scrollIntoView({
+      block: `center`
+    }), e && lista.isConnected && !lista.contains(document.activeElement) && e.focus({
+      preventScroll: !0
+    })
+  })
 }
 
 // MissingNo. (#1000, shown as #000) always goes last, whatever gets added before it
@@ -19115,7 +19353,7 @@ function cO(e) {
   e.cuenta && (e.cuenta.repintar = () => {
     u(), d()
   });
-  return p(), d(), u(), prVerElegido(a), k(`div`, {
+  return p(), d(), u(), prVerElegido(a), prVolverDex(k(`div`, {
     class: `escenario pokedex`
   }, k(`div`, {
     class: `fondo-hub`
@@ -19131,7 +19369,7 @@ function cO(e) {
     class: `etiqueta der`
   }, K().pokedex.soloMirar)), f, k(`div`, {
     class: `desliza-dex`
-  }, a), s)
+  }, a), s), m, a, s)
 }
 
 function lO(e, t) {
@@ -19139,10 +19377,34 @@ function lO(e, t) {
   n !== void 0 && (!e.cuenta || e.cuenta.tenidas.has(n)) && h(t)
 }
 
+// Back (B / ESC) in the Pokédex and the Atlas, one step at a time: from the card to the chosen one of the list; in
+// the list it clears the search text first; otherwise it leaves
+function prVolverDex(raiz, campo, lista, ficha) {
+  return raiz.addEventListener(`keydown`, e => {
+    if (!PRk().es(e, `volver`) || e.defaultPrevented) return;
+    let a = document.activeElement,
+      el = ficha.contains(a) ? lista.querySelector(`.elegido[data-foco]`) : null;
+    if (el) return e.preventDefault(), e.stopPropagation(), el.focus({
+      preventScroll: !0
+    }), void el.scrollIntoView({
+      block: `nearest`
+    });
+    if (!campo.value || !lista.contains(a)) return;
+    e.preventDefault(), e.stopPropagation(), campo.value = ``, campo.dispatchEvent(new Event(`input`));
+    // The list is drawn again: the focus goes back to the chosen one
+    (document.activeElement === document.body || !document.activeElement?.isConnected) && (lista.querySelector(`.elegido[data-foco]`) ?? lista.querySelector(`[data-foco]`))?.focus({
+      preventScroll: !0
+    })
+  }), raiz
+}
+
+// The main key (A / ENTER) on a Pokémon of the list: to its card, on MORE INFO (SEND TO TEAM only with its button)
 function uO(e, t) {
   e.addEventListener(`keydown`, e => {
-    let n = t.querySelector(`.subir-dex`);
-    PRk().es(e, `principal`) && n && e.target instanceof HTMLElement && e.target.dataset.foco && (e.preventDefault(), n.click())
+    let n = t.querySelector(`[data-foco="info-dex"]`);
+    PRk().es(e, `principal`) && n && e.target instanceof HTMLElement && e.target.dataset.foco && (e.preventDefault(), n.focus({
+      preventScroll: !0
+    }))
   })
 }
 var dO = {
@@ -19452,7 +19714,6 @@ function prEstrellaShiny(e, dex) {
   let b = k(`button`, {
     class: `estrella-shiny`,
     type: `button`,
-    title: texto,
     "aria-label": texto,
     "aria-pressed": String(!oculto),
     "data-foco": `shiny-dex`
@@ -19474,7 +19735,8 @@ function pO(e, t) {
   let n = e.cuenta;
   if (!n?.subir || !n.enColeccion?.has(t)) return null;
   let b = O(K().pokedex.enviarAlEquipo, () => n.subir?.(t), `chico subir-dex`);
-  return b.dataset.foco = `subir-dex`, b
+  // Already in the active team: nothing to send
+  return b.dataset.foco = `subir-dex`, b.disabled = n.enEquipo?.(t) === !0, b
 }
 
 // Pokédex / Atlas title: a name that does not fit gets a smaller letter instead of being cut. Only the name inside
@@ -19805,7 +20067,8 @@ function prAtlasItems(e, t) {
 // d-pad scrolls them; at the edge the arrow goes on and moves the focus
 function prListasMando(panel) {
   panel.querySelectorAll(`.aprenden-atlas`).forEach((l, i) => {
-    if (l.scrollHeight <= l.clientHeight + 2) return;
+    // (a list whose rows are stops already scrolls by itself, following the focus)
+    if (l.scrollHeight <= l.clientHeight + 2 || l.querySelector(`[data-foco]`)) return;
     l.tabIndex = 0, l.dataset.foco = `atlas-lista-${i}`, l.addEventListener(`keydown`, e => {
       let paso = PRk().es(e, `abajo`) ? 60 : PRk().es(e, `arriba`) ? -60 : 0;
       if (!paso) return;
@@ -19940,7 +20203,7 @@ function prAtlasDetalle(e, t) {
       class: `nom`
     }, r.oculto ? `?????` : prAtlasNombre(t.nombre(r.key), r.key)), k(`span`, {
       class: `nv`
-    }, i ? n.sinNivel : r.nivel != null && r.nivel >= 1 ? n.nivel(String(r.nivel).padStart(2, `0`)) : n.sinNivel)), !r.oculto && t.ir ? () => prSaltarA(t.ir, `pokemon`, prNroBusca(r.dex), [], null) : null))))];
+    }, i ? n.sinNivel : r.nivel != null && r.nivel >= 1 ? n.nivel(String(r.nivel).padStart(2, `0`)) : n.sinNivel)), !r.oculto && t.ir ? () => prSaltarA(t.ir, `pokemon`, prNroBusca(r.dex), [], null) : null, `aprende:${r.key}`))))];
   return s.filter(Boolean)
 }
 
@@ -19993,6 +20256,12 @@ function prAtlasPantalla(e) {
         let n = `${t.kind}:${t.id}`,
           r = prAtlasFila(t, e, n === o);
         for (let e of [`click`, `focus`]) r.addEventListener(e, () => d(n));
+        // A with the gamepad: to the first one of LEARNED BY, if it has any
+        r.addEventListener(`click`, ev => {
+          ev.detail === 0 && document.documentElement.classList.contains(`modo-mando`) && l.querySelector(`.seccion-aprenden [data-foco]`)?.focus({
+            preventScroll: !0
+          })
+        });
         return r
       })), n.length === 0 && s.append(k(`div`, {
         class: `nada`
@@ -20040,7 +20309,7 @@ function prAtlasPantalla(e) {
   };
   let g = Cc(e.volver),
     _ = prChipDexAtlas(`atlas`, e.ir);
-  return m(), f(), busca.elegido = null, prVerElegido(s), k(`div`, {
+  return m(), f(), busca.elegido = null, prVerElegido(s), prVolverDex(k(`div`, {
     class: `escenario pokedex atlas`
   }, k(`div`, {
     class: `fondo-hub`
@@ -20054,7 +20323,7 @@ function prAtlasPantalla(e) {
     "data-forma": `/ /`
   }, h), c, prEtiquetaLineas(t.soloMirar)), p, k(`div`, {
     class: `desliza-dex desliza-atlas`
-  }, s), l)
+  }, s), l), h, s, l)
 }
 
 function prAtlasAbrir(e) {
@@ -20078,7 +20347,7 @@ function prAtlasAbrir(e) {
 }
 
 function hO(e) {
-  let t = aO(e.historia.estado, t => e.nombre(e.codigos.especieDe(t) ?? ``), t => void e.rutas.equipoDesdeLaPokedex(t, () => void 0)),
+  let t = aO(e.historia.estado, t => e.nombre(e.codigos.especieDe(t) ?? ``), t => void e.rutas.equipoDesdeLaPokedex(t, () => void 0), t => e.rutas.enElEquipoActivo?.(t) === !0),
     n = cO({
       manifest: e.manifest,
       reglas: e.reglas,
@@ -20248,8 +20517,20 @@ var xO = class {
   rutaActual() {
     return EC(location.hash)
   }
+  // Leaving HOME for a section (mouse, keyboard or gamepad) and coming back, the focus is where it was, not on the main
+  // button (FIGHT): a slip of A / ENTER must not start a battle
   montar(e) {
-    this.app.replaceChildren(e), br(e), E(e), document.fonts.ready.then(() => E(e))
+    let a = document.activeElement,
+      v = this.app.firstElementChild;
+    v?.classList.contains(`hub`) && v.contains(a) && a.dataset?.foco && (this.prFocoHub = a.dataset.foco);
+    this.app.replaceChildren(e), br(e), E(e), document.fonts.ready.then(() => E(e));
+    let f = e.classList.contains(`hub`) && this.prFocoHub;
+    f && requestAnimationFrame(() => {
+      let x = e.isConnected && e.querySelector(`[data-foco="${CSS.escape(f)}"]`);
+      x && wo(x) && !x.disabled && x.focus({
+        preventScroll: !0
+      })
+    })
   }
   ponerPantalla(e) {
     this.soltarPantalla?.(), this.soltarPantalla = () => e.soltar(), this.teclado = e.teclado

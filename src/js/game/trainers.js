@@ -6261,7 +6261,10 @@ var xf = {
     volumen: .7,
     musica: .35,
     musicaMuda: !1,
-    efectosMudos: !1
+    efectosMudos: !1,
+    general: 1,
+    generalMudo: !1,
+    notificaciones: !0
   },
   Sf = (e, t) => typeof e == `number` && Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : t;
 
@@ -6274,14 +6277,20 @@ function Cf(e) {
       v: r,
       m: i,
       mm: a,
-      em: o
+      em: o,
+      g,
+      gm,
+      nt
     } = t;
     return {
       silencio: n === !0,
       volumen: Sf(r, xf.volumen),
       musica: Sf(i, xf.musica),
       musicaMuda: a === !0,
-      efectosMudos: o === !0
+      efectosMudos: o === !0,
+      general: Sf(g, xf.general),
+      generalMudo: gm === !0,
+      notificaciones: nt !== !1
     }
   } catch {
     return xf
@@ -6295,7 +6304,10 @@ function Tf(e) {
     v: wf(e.volumen),
     m: wf(e.musica),
     mm: e.musicaMuda,
-    em: e.efectosMudos
+    em: e.efectosMudos,
+    g: wf(e.general),
+    gm: e.generalMudo,
+    nt: e.notificaciones
   })
 }
 var Ef = class {
@@ -6313,7 +6325,32 @@ var Ef = class {
       return !this.ajustesActuales.silencio && !this.oculta
     }
     get ganancia() {
-      return this.audible && !this.ajustesActuales.efectosMudos ? this.ajustesActuales.volumen : 0
+      return this.audible && !this.ajustesActuales.generalMudo && !this.ajustesActuales.efectosMudos ? this.ajustesActuales.volumen * this.ajustesActuales.general : 0
+    }
+    // Chat notice: only SOUND and GENERAL count (it also rings with the window in the background)
+    get gananciaDeAviso() {
+      let e = this.ajustesActuales;
+      return !e.silencio && !e.generalMudo && e.notificaciones ? e.general : 0
+    }
+    fijarVolumenGeneral(e) {
+      let t = Math.min(1, Math.max(0, e));
+      this.cambiar({
+        ...this.ajustesActuales,
+        general: t,
+        generalMudo: t > 0 ? !1 : this.ajustesActuales.generalMudo
+      })
+    }
+    alternarGeneral() {
+      this.cambiar({
+        ...this.ajustesActuales,
+        generalMudo: !this.ajustesActuales.generalMudo
+      })
+    }
+    fijarNotificaciones(e) {
+      this.cambiar({
+        ...this.ajustesActuales,
+        notificaciones: !!e
+      })
     }
     alternarEfectos() {
       this.cambiar({
@@ -6322,7 +6359,7 @@ var Ef = class {
       })
     }
     get gananciaDeMusica() {
-      return this.audible && !this.ajustesActuales.musicaMuda ? this.ajustesActuales.musica : 0
+      return this.audible && !this.ajustesActuales.generalMudo && !this.ajustesActuales.musicaMuda ? this.ajustesActuales.musica * this.ajustesActuales.general : 0
     }
     alternarSilencio() {
       this.cambiar({
@@ -6705,6 +6742,25 @@ function qf() {
   return $ && Q?.state === `running` && Z.audible ? $ : null
 }
 // Weather background sound (clima.js): same engine and same effects volume as the rest
+// Chat message notice (friends-screen.js): a short two-note ding, synthesized
+window.__PR_DING = function () {
+  let e = Z.gananciaDeAviso;
+  if (!Q || e <= 0 || Q.state === `closed`) return;
+  (Q.state === `suspended` ? Hf(Q) : Promise.resolve()).then(() => {
+    let t = Q.currentTime + .01,
+      n = Q.createGain();
+    n.gain.value = .25 * e, n.connect(Q.destination);
+    [
+      [880, 0],
+      [1318.5, .09]
+    ].forEach(([r, i]) => {
+      let a = Q.createOscillator(),
+        o = Q.createGain();
+      a.type = `sine`, a.frequency.value = r, o.gain.setValueAtTime(0, t + i), o.gain.linearRampToValueAtTime(1, t + i + .01), o.gain.exponentialRampToValueAtTime(.001, t + i + .5), a.connect(o), o.connect(n), a.start(t + i), a.stop(t + i + .55)
+    });
+    setTimeout(() => n.disconnect(), 900)
+  })
+};
 window.__PR_SFX_FONDO = {
   motor: qf,
   ctx: () => Q,

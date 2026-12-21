@@ -463,15 +463,6 @@
     window.__PR_FONDO.publico(true);
     var a = arena || (this.sala && !this.sala.host && this.sala.reglas ? this.sala.reglas.arena : this.c.arena);
     window.__PR_FONDO.poner(a);
-    if (this.notaArena) this.notaArena.textContent = this.nombreArenaInvitado();
-  };
-
-  // For the one who joins: the arena is the host's (known on connecting)
-  Pantalla.prototype.nombreArenaInvitado = function () {
-    var t = textos();
-    var s = this.sala;
-    if (s && s.reglas && s.reglas.arena) return this.api.mapa(s.reglas.arena);
-    return t.arenaHost;
   };
 
   // The trainer card's frame (cyan line and cut corners) for the dark panels: summary, chat, replays
@@ -597,15 +588,8 @@
       },
     });
 
-    // The one who joins does not choose an arena: the host sets it
-    var invitado = this.c.modo !== "hostear";
-    // When spectating and in REPLAYS an arena is not chosen either: the spectator help goes in its place
-    var mirando = this.c.modo === "espectar" || this.c.modo === "repeticiones";
-    this.notaArena = invitado && !mirando ? el("span", "nota-online nota-arena-host", this.nombreArenaInvitado()) : null;
-    // The four tabs carry the same thing (your trainer and the ally); the last one, stuck to the bottom, changes
-    var pie = mirando
-      ? el("div", "grupo-arena", el("span", "ti ti-arena", t.espectadorTitulo), el("p", "nota-online nota-espectador", t.espectadorNota))
-      : el("div", "grupo-arena", el("span", "ti ti-arena", t.arena), invitado ? this.notaArena : selArena);
+    // Every tab carries the same four (trainer, ally, team, arena); the arena only counts when hosting
+    var pie = el("div", "grupo-arena", el("span", "ti ti-arena", t.arena), selArena);
     // Your team: its name with arrows, like the trainer (EDIT, on the card, edits it)
     this.filaEquipo = this.selector({
       clase: "selector-equipo",
@@ -657,6 +641,8 @@
     pestanas.addEventListener("keydown", function (e) {
       // Left / right: the tab beside it (they overlap a few pixels because of their slant, and the nearest-element
       // search skipped the next one), and after the last one the tab's "?"; at either end focus stays
+      // (not with the gamepad: it does not stop on the tabs, it moves like on any screen)
+      if (document.documentElement.classList.contains("modo-mando")) return;
       var flecha = window.__PR_KEYS.flecha(e);
       if ((flecha === "izquierda" || flecha === "derecha") && !self.sala) {
         e.preventDefault();
@@ -726,6 +712,7 @@
         self.mostrarClaves();
       }, { nombre: t.clave });
     ver.classList.add("ver-clave");
+    focoEnOpciones(ver, "ver-clave-" + cual);
     this.mostrarClaves(f.label);
     f.input.addEventListener("input", function () {
       var limpio = f.input.value.replace(/\s/g, "");
@@ -750,9 +737,15 @@
         self.mostrarDatos();
       }, { nombre: nombre });
     ver.classList.add("ver-dato");
+    focoEnOpciones(ver, "ver-dato-" + nombre);
     label.classList.toggle("clave-oculta", !!this.ocultarDatos);
     return el("span", "clave-con-ver", label, ver);
   };
+
+  // SHOW / HIDE with the gamepad: each half of the switch gets a data-foco (the screen's arrows only go through those)
+  function focoEnOpciones(ver, nombre) {
+    [].slice.call(ver.children).forEach(function (b, i) { b.dataset.foco = nombre + ":" + i; });
+  }
 
   // A friend's code in a list: as dots while hidden
   Pantalla.prototype.codigoVisible = function (code) {
@@ -798,7 +791,7 @@
     var self = this;
     var signo = ayuda && ayuda.querySelector(".signo-ayuda");
     if (signo) signo.addEventListener("keydown", function (e) {
-      if (!window.__PR_KEYS.es(e, "arriba") || !self.raiz || self.raiz.querySelector(".fila-online .signo-ayuda") !== signo) return;
+      if (!window.__PR_KEYS.es(e, "arriba") || document.documentElement.classList.contains("modo-mando") || !self.raiz || self.raiz.querySelector(".fila-online .signo-ayuda") !== signo) return;
       var tab = self.raiz.querySelector('[data-foco="modo-' + self.c.modo + '"]');
       if (tab) { e.preventDefault(); tab.focus(); }
     });
@@ -829,15 +822,24 @@
     var titulo = el("span", "ti");
     var elegido = null;
     var filas = function () {
-      var amigos = A.friends().map(function (f) { return { pub: f.pub, apodo: f.apodo, code: f.code, online: f.online, estado: f.estado, bloqueado: false }; });
-      var bloq = A.blocked().map(function (b) { return { pub: b.pub, apodo: b.apodo, code: b.code, online: false, estado: "off", bloqueado: true }; });
+      // A blocked friend shows once, as blocked
+      var amigos = A.friends().filter(function (f) { return !A.isBlocked(f.pub); }).map(function (f) { return { pub: f.pub, apodo: f.apodo, code: f.code, online: f.online, estado: f.estado, visto: f.visto, bloqueado: false }; });
+      var bloq = A.blocked().filter(function (b) { return b.pub && !b.oculto; }).map(function (b) { return { pub: b.pub, apodo: b.apodo, code: b.code, online: false, estado: "off", visto: A.status(b.pub).visto, bloqueado: true }; });
       // Connected first, then by name
       amigos.sort(function (a, b) { return (b.online - a.online) || String(a.apodo).localeCompare(String(b.apodo)); });
       return amigos.concat(bloq);
     };
     var sel = function () { return filas().filter(function (f) { return f.pub === elegido; })[0] || null; };
+    // OPEN CHAT; on a blocked one it is UNBLOCK
     var abrirChat = function (f) {
-      if (!f || f.bloqueado) return;
+      if (!f) return;
+      if (f.bloqueado) {
+        A.unblock(f.pub);
+        if (window.__PR_CHAT) window.__PR_CHAT.lineaBloqueo(f.pub, false);
+        elegido = null;
+        pintar();
+        return;
+      }
       if (window.__PR_CHAT) window.__PR_CHAT.abrir(f.pub);
     };
     var chat = api.boton(t.abrirConversacion, function () { abrirChat(sel()); }, { tecla: "red.conversacion", clase: "config-online" });
@@ -845,14 +847,15 @@
     var borrar = api.boton(t.eliminar, function () {
       var f = sel();
       if (!f) return;
-      if (f.bloqueado) A.unblock(f.pub);
+      // A blocked one stays blocked (SETUP › BLOCKED USERS undoes it)
       A.remove(f.pub);
+      if (f.bloqueado) A.hide(f.pub);
       elegido = null;
       pintar();
       self.inputCodigo.focus();
     }, { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "amigo-borrar";
-    // BLOCK is in the chat's menu; a blocked one is taken off the list here (UNBLOCK)
+    // BLOCK is in the chat's menu; a blocked one is unblocked here with OPEN CHAT (UNBLOCK)
     this.botonesFila = [agregar, chat, borrar];
 
     var estadoTexto = function (f) {
@@ -862,11 +865,11 @@
     };
     var ponerBotones = function () {
       var f = sel();
-      chat.disabled = !f || f.bloqueado;
+      chat.disabled = !f;
       borrar.disabled = !f;
-      var etq = borrar.querySelector(".texto-btn");
-      var nuevo = f && f.bloqueado ? t.desbloquear : t.eliminar;
-      if (etq && etq.textContent !== nuevo) { etq.textContent = nuevo; delete borrar.dataset.encajeHecho; api.formar(borrar); }
+      var etq = chat.querySelector(".texto-btn");
+      var nuevo = f && f.bloqueado ? t.desbloquear : t.abrirConversacion;
+      if (etq && etq.textContent !== nuevo) { etq.textContent = nuevo; delete chat.dataset.encajeHecho; api.formar(chat); }
       lista.querySelectorAll(".fila-rep").forEach(function (b) {
         var si = b.dataset.amigo === elegido;
         b.classList.toggle("elegida", si);
@@ -884,8 +887,9 @@
       }
       var foco = document.activeElement && lista.contains(document.activeElement) ? document.activeElement.dataset.amigo : null;
       lista.replaceChildren.apply(lista, todas.map(function (f) {
-        var code = el("small", "info-rep", self.codigoVisible(f.code));
-        code.dataset.codigo = f.code;
+        // Below the name, like a saved room: the date (here, last seen connected), or a note if never seen
+        var code = el("small", "info-rep", f.visto ? new Date(f.visto).toLocaleString(window.PR_IDIOMA.fechas(),
+          { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : t.nuncaVisto);
         var fila = el("button", "fila-rep",
           el("span", "cabeza-rep", el("b", "nombres-rep", String(f.apodo || self.codigoVisible(f.code)))), code);
         fila.type = "button";
@@ -1124,7 +1128,7 @@
         var cuando = new Date(r.date).toLocaleString(window.PR_IDIOMA.fechas(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
         // A lock after the address if the room had a key
         var candado = r.key && api.icono ? el("span", "candado-sala", api.icono("candado", 1)) : null;
-        if (candado) { candado.setAttribute("role", "img"); candado.setAttribute("aria-label", t.clave); candado.title = t.clave; }
+        if (candado) { candado.setAttribute("role", "img"); candado.setAttribute("aria-label", t.clave); }
         // Only the name (a friend's, the one heard now; until their presence arrives, the one saved) and the date:
         // no address or code on screen (recordings)
         var A = window.__PR_AMIGOS;
@@ -1245,9 +1249,11 @@
     msgs.setAttribute("aria-live", "polite");
     msgs.setAttribute("role", "log");
     var campo = this.campo("", { maxlength: CHAT_MAX, placeholder: t.chatPista, aria: t.chat, clase: "campo-chat" });
+    // CHATS off (SETTINGS > MULTIPLAYER): the box shows the room's lines but nothing can be sent
+    var habla = !window.__PR_AMIGOS || window.__PR_AMIGOS.chats();
     var enviar = function () {
       var texto = limpiarTexto(campo.input.value);
-      if (!texto || !self.red || self.sala !== s) return;
+      if (!habla || !texto || !self.red || self.sala !== s) return;
       campo.input.value = "";
       if (s.host) self.chatDifundir("host", self.api.apodo(), texto);
       else self.red.enviar({ t: "chat", texto: texto });
@@ -1258,6 +1264,7 @@
     });
     var boton = this.api.boton(t.chatEnviar, enviar, { chico: true, clase: "chat-enviar" });
     boton.dataset.foco = "chat-enviar";
+    if (!habla) { campo.input.disabled = true; boton.disabled = true; campo.input.placeholder = textos().chatApagado; }
     var caja = marco(el("div", "chat-online", msgs, el("div", "chat-fila", campo.label, boton)));
     caja.setAttribute("role", "group");
     caja.setAttribute("aria-label", t.chat);
@@ -1267,7 +1274,8 @@
 
   // A new line in the box (on screen only: the history is lost on leaving the room)
   Pantalla.prototype.chatAgregar = function (rol, quien, texto, cuenta) {
-    if (!this.sala) return;
+    // CHATS off (SETTINGS > MULTIPLAYER): nothing is received either (a host still passes them on to the others)
+    if (!this.sala || window.__PR_AMIGOS && !window.__PR_AMIGOS.chats()) return;
     var c = this.cajaChat();
     var abajo = c.msgs.scrollHeight - c.msgs.scrollTop - c.msgs.clientHeight < 28;
     var linea = el("div", "msg-chat", el("b", "nick-chat rol-" + rol, textos().rotulo(quien)), " " + texto);
@@ -1400,6 +1408,7 @@
     var cuadro = null;
     var aceptar = this.api.boton(t.aceptar, function () {
       self.borrador = false;
+      if (self.alAceptarBloqueos) self.alAceptarBloqueos();
       self.cambio();
       if (cuadro) cuadro.cerrar();
     }, { rol: "primario" });
@@ -1451,8 +1460,17 @@
     var self = this;
     var api = this.api;
     var t = textos();
-    var todos = (this.c.bloqueados || []).slice();
+    // All the blocked ones, however they were blocked (friends-net.js); the marked ones are unblocked on ACCEPT
+    var A = this.bloqueos();
+    var todos = (A ? A.blocked() : []).map(function (b) { return { cuenta: b.code, apodo: b.apodo || b.code, pub: b.pub }; });
     var marcados = {};
+    this.alAceptarBloqueos = function () {
+      todos.forEach(function (x) {
+        if (!marcados[x.cuenta]) return;
+        A.unblock(x.cuenta);
+        if (x.pub && window.__PR_CHAT) window.__PR_CHAT.lineaBloqueo(x.pub, false);
+      });
+    };
 
     var buscador = this.campo("", { maxlength: 24, placeholder: t.buscarUsuario, clase: "campo-busqueda", aria: t.buscarUsuario });
     var lista = el("div", "lista-banlist");
@@ -1470,7 +1488,6 @@
         var ficha = api.boton(String(b.apodo || "—").toUpperCase(), function () {
           if (marcados[b.cuenta]) delete marcados[b.cuenta]; else marcados[b.cuenta] = true;
           // What ACCEPT will keep: the ones not marked
-          self.c.bloqueados = todos.filter(function (x) { return !marcados[x.cuenta]; });
           self.cambio();
           pintar();
         }, { chico: true, clase: "interruptor ficha-ban" + (on ? " prendido" : "") });
@@ -2668,14 +2685,26 @@
 
   // BLOCK (host): kicks them and adds their account to the blocked list (SETUP › BLOCKED USERS). Without an
   // account code (it cannot happen with this version) it only kicks
+  // The only blocked list is friends-net.js's (by account code): blocking in a room, a chat or FRIENDS is the same.
+  // The room's old list (saved here before) goes into it once
+  Pantalla.prototype.bloqueos = function () {
+    var A = window.__PR_AMIGOS;
+    if (!A || !A.blockCode) return null;
+    if (this.c.bloqueados && this.c.bloqueados.length) {
+      this.c.bloqueados.forEach(function (b) { A.blockCode(b.cuenta, b.apodo); });
+      this.c.bloqueados = [];
+      guardar(this.c);
+    }
+    return A;
+  };
   Pantalla.prototype.bloqueado = function (cuenta) {
-    return (this.c.bloqueados || []).some(function (b) { return b.cuenta === cuenta; });
+    var A = this.bloqueos();
+    return !!A && A.isCodeBlocked(cuenta);
   };
   Pantalla.prototype.anotarBloqueo = function (quien) {
-    if (!quien.cuenta || this.bloqueado(quien.cuenta)) return;
-    if (!this.c.bloqueados) this.c.bloqueados = [];
-    this.c.bloqueados.unshift({ cuenta: quien.cuenta, apodo: quien.apodo || "", fecha: Date.now() });
-    guardar(this.c);
+    var A = this.bloqueos();
+    if (!quien.cuenta || !A || A.isCodeBlocked(quien.cuenta)) return;
+    A.blockCode(quien.cuenta, quien.apodo || "");
   };
   Pantalla.prototype.bloquear = function (quien) {
     if (!quien) return;

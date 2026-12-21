@@ -7,7 +7,8 @@
   overflow: visible;
   pointer-events: none;
   display: flex;
-  flex-direction: row;
+  /* From right to left: the left corner keeps the notices visible */
+  flex-direction: row-reverse;
   justify-content: flex-start;
   align-items: flex-end;
   gap: 12px;
@@ -21,10 +22,14 @@
   /* 4 fill the screen's content width (24 px margins, as the home's YOUR TEAM): (960 - 48 - 3 * 12) / 4 */
   width: 219px;
 }
-/* Minimized and without the mouse over it: 75% opacity, so it does not hide the screen */
+/* Minimized and without the mouse over it: 25% opacity, so it does not hide the screen; 75% while a message is
+   unread (the name breathing) */
 .capa-chats .ventana-chat.minimizada {
-  opacity: .75;
+  opacity: .25;
   transition: opacity .15s;
+}
+.capa-chats .ventana-chat.minimizada.sin-ver {
+  opacity: .75;
 }
 .capa-chats .ventana-chat.minimizada:hover,
 .capa-chats .ventana-chat.minimizada:focus-within {
@@ -46,6 +51,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* The title is the minimize button for keyboard and gamepad: with the focus the whole window glows, like the card
+   being edited in the team editor (no frame around the title) */
+.capa-chats .ventana-chat .titulo-bloque:focus,
+html.modo-mando .capa-chats .ventana-chat .titulo-bloque:focus {
+  outline: none;
+}
+.capa-chats .ventana-chat:has(.titulo-bloque:focus-visible),
+html.modo-mando .capa-chats .ventana-chat:has(.titulo-bloque:focus) {
+  filter: drop-shadow(0 0 1px var(--cian)) drop-shadow(0 0 1px var(--cian));
 }
 .capa-chats .botones-chat {
   display: flex;
@@ -79,8 +94,22 @@
   border-radius: 50%;
   background: #ff3b3b;
 }
+.capa-chats .lista-opciones-chat .ico-opcion {
+  /* Cyan, like the home's menu icons */
+  color: var(--cian);
+  display: inline-flex;
+  flex: none;
+  margin-right: 8px;
+  line-height: 0;
+}
 .capa-chats .punto-chat.conectado {
   background: #2fdc5c;
+}
+.capa-chats .punto-chat.ocupado {
+  background: #ffd23f;
+}
+.capa-chats .punto-chat.comprobando {
+  background: var(--gris);
 }
 /* A message of theirs not seen yet: the name breathes white / black until the chat is clicked */
 .capa-chats .ventana-chat.sin-ver .titulo-bloque {
@@ -128,19 +157,18 @@
   padding: 0 14px;
   justify-content: start;
   color: var(--claro);
+  /* The icon beside the text, not over it (.btn is a grid) */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
 }
-.capa-chats .estado-chat {
-  flex: none;
-  font-family: var(--dato);
-  font-weight: 800;
-  font-size: var(--tx-dato);
-  letter-spacing: .6px;
-  color: var(--gris);
+.capa-chats .lista-opciones-chat .btn .texto-btn {
+  width: auto;
 }
-.capa-chats .estado-chat.libre {
-  color: var(--cian);
+.capa-chats .ventana-chat.cargando {
+  visibility: hidden;
 }
-.capa-chats .estado-chat[hidden],
 .capa-chats .lista-opciones-chat[hidden],
 .capa-chats .lista-opciones-chat .btn[hidden],
 .capa-chats .aviso-chat[hidden] {
@@ -194,6 +222,28 @@
   align-items: center;
   gap: 4px 6px;
   color: var(--gris);
+}
+.capa-chats .regalo-chat .icono-regalo {
+  width: 12px;
+  height: 12px;
+  vertical-align: -2px;
+  image-rendering: pixelated;
+}
+.capa-chats .regalo-chat .enlace-regalo {
+  color: var(--cian);
+  cursor: pointer;
+}
+.capa-chats .regalo-chat .enlace-regalo:hover,
+.capa-chats .regalo-chat .enlace-regalo:focus-visible {
+  text-decoration: underline;
+}
+.capa-chats .regalo-chat .estado-regalo {
+  color: var(--gris);
+}
+.capa-chats .msg-hora {
+  text-align: center;
+  color: var(--gris);
+  margin: 4px 0 2px;
 }
 .capa-chats .msg-sistema .btn {
   height: 16px;
