@@ -1058,6 +1058,11 @@ function focosPsiquico(A) {
       focos.push({ x0: x, z0: z, x: x, z: A.depth / 2 + z, fila: j, demora: Math.hypot(x, z) / PSI.onda });
     }
   }
+  // Rings reach a little over half the step: only the spots next to each other (one step away) can touch. The
+  // honeycomb turns whole, so these neighbours never change
+  focos.forEach(function (a) {
+    a.cerca = focos.filter(function (b) { return b !== a && Math.hypot(b.x0 - a.x0, b.z0 - a.z0) < S * 1.2; });
+  });
   return focos;
 }
 
@@ -1078,14 +1083,18 @@ function puntosAnillo(f, radio, A, cam, P, otros) {
   return trozos;
 }
 
-// Rings of other spots that touch this one (radius scaled by k), as {x, z, r}
-function vecinos(anillos, a, k) {
-  var out = [];
-  for (var i = 0; i < anillos.length; i++) {
-    var b = anillos[i];
-    if (b === a || b.foco === a.foco || b.alfa < 0.01) continue;
-    var d = Math.hypot(b.foco.x - a.foco.x, b.foco.z - a.foco.z);
-    if (d < (a.radio + b.radio) * k) out.push({ x: b.foco.x, z: b.foco.z, r: b.radio * k });
+// Rings of the neighbouring spots that touch this one (radius scaled by k), as {x, z, r}
+function vecinos(a, k) {
+  var out = [], cerca = a.foco.cerca;
+  for (var c = 0; c < cerca.length; c++) {
+    var suyos = cerca[c].anillos;
+    if (!suyos) continue;
+    for (var i = 0; i < suyos.length; i++) {
+      var b = suyos[i];
+      if (b.alfa < 0.01) continue;
+      var d = Math.hypot(b.foco.x - a.foco.x, b.foco.z - a.foco.z);
+      if (d < (a.radio + b.radio) * k) out.push({ x: b.foco.x, z: b.foco.z, r: b.radio * k });
+    }
   }
   return out;
 }
@@ -1134,7 +1143,7 @@ function pintarTrozos(g, trozos, ancho, color, alfa) {
     if (pts.length < 4) continue;
     g.moveTo(pts[0], pts[1]);
     for (var i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]);
-    g.stroke({ width: ancho, color: color, alpha: alfa, cap: "round", join: "round" });
+    g.stroke({ width: ancho, color: color, alpha: alfa, cap: "butt", join: "miter" });
   }
 }
 
@@ -1156,6 +1165,9 @@ function campoPsiquico(fx, dt) {
   var paso = dt / PSI.fundido;
   P.fuerza = hay ? Math.min(1, P.fuerza + paso) : Math.max(0, P.fuerza - paso);
   P.t += dt;
+  // Drawn again every other frame (it moves slowly: it does not show) — building it is the heavy part
+  P.cuadro = (P.cuadro || 0) + 1;
+  if (P.cuadro % 2 && P.fuerza > 0) return;
   var g = P.g;
   g.clear();
   if (P.fuerza <= 0) {
@@ -1178,20 +1190,27 @@ function campoPsiquico(fx, dt) {
   // Rings just reach the neighbouring spots' rings; where they touch they melt into one outline
   var rmax = PSI.paso * 0.54;
   var anillos = [];
+  // A spot whose biggest ring falls whole off the floor draws nothing (and cuts nothing that is drawn): left out
+  var lx = A.halfWidth - 8, z0 = 12, z1 = A.depth - 12, alcance = rmax * 1.03;
   for (var s = 0; s < P.focos.length; s++) {
     var foco = P.focos[s];
+    foco.anillos = null;
+    if (foco.x + alcance < -lx || foco.x - alcance > lx || foco.z + alcance < z0 || foco.z - alcance > z1) continue;
+    foco.anillos = [];
     for (var n = 0; n < PSI.anillos; n++) {
       var edad = P.t - foco.demora - n * PSI.hueco;
       if (edad < 0) continue;
       var k = (edad % vida) / vida;
       // Grows fast at first and slows down; it lights up at once and fades out
-      anillos.push({
+      var anillo = {
         foco: foco, k: k,
         radio: rmax * (1 - (1 - k) * (1 - k)),
         alfa: Math.pow(1 - k, 1.1) * Math.min(1, k * 7) * f,
         c1: (n + foco.fila) % 2 ? PSI.rosa : PSI.purpura,
         n: n
-      });
+      };
+      anillos.push(anillo);
+      foco.anillos.push(anillo);
     }
   }
   // First the pink circles on the floor, then the rings on top
@@ -1206,7 +1225,7 @@ function campoPsiquico(fx, dt) {
     a = anillos[i];
     if (a.alfa < 0.01) continue;
     // The part of a ring inside a touching ring of a neighbour is not drawn: both become one outline
-    var otros = vecinos(anillos, a, 1), otrosDentro = vecinos(anillos, a, 0.84);
+    var otros = vecinos(a, 1), otrosDentro = vecinos(a, 0.84);
     var trozos = puntosAnillo(a.foco, a.radio, A, cam, P, otros);
     var c2 = a.c1 === PSI.rosa ? PSI.purpura : PSI.rosa;
     pintarTrozos(g, trozos, 7, a.c1, 0.2 * a.alfa);
@@ -1688,6 +1707,9 @@ function campoHierba(fx, dt) {
   var paso = dt / HIERBA.fundido;
   H.fuerza = hay ? Math.min(1, H.fuerza + paso) : Math.max(0, H.fuerza - paso);
   H.t += dt;
+  // Drawn again every other frame (it sways slowly: it does not show) — building it is the heavy part
+  H.cuadro = (H.cuadro || 0) + 1;
+  if (H.cuadro % 2 && H.fuerza > 0) return;
   var g = H.g;
   g.clear();
   if (H.fuerza <= 0) {
@@ -1733,7 +1755,6 @@ function dibujarPlanta(g, pl, cam, f, t) {
   var mecer = Math.sin(t * 2.6 + pl.fase) * 1.2 * s * crece;
   var alto = pl.alto * s * crece;
   var baseX = p.sx, baseY = p.sy;
-  var claro = mezclaColor(pl.verde, 16777164, 0.35);
   var h, tipX, tipY, lado, midX, midY, w;
   // Shadows on the floor: each blade casts a thin one, lying to the right
   var sombra = { color: 4007184, alpha: 0.16 * f };
@@ -1764,12 +1785,10 @@ function dibujarPlanta(g, pl, cam, f, t) {
       midX = baseX + lado * 0.7 + mecer * 0.35;
       midY = baseY - alto * 0.5;
       w = 0.95 * s;
-      // Dark side, then the lit side on top (half of the blade)
-      var tono = (h % 2) ? pl.verde : mezclaColor(pl.verde, 0, 0.15);
+      // One shape per blade, lit and dark blades in turn
+      var tono = (h % 2) ? mezclaColor(pl.verde, 16777164, 0.2) : mezclaColor(pl.verde, 0, 0.25);
       g.poly([baseX + lado * 0.3 - w, baseY, midX - w, midY, tipX, tipY, midX + w, midY, baseX + lado * 0.3 + w, baseY])
-        .fill({ color: mezclaColor(tono, 0, 0.3), alpha: f });
-      g.poly([baseX + lado * 0.3 - w, baseY, midX - w, midY, tipX, tipY, midX, midY + 0.5 * s, baseX + lado * 0.3, baseY])
-        .fill({ color: mezclaColor(tono, 16777164, 0.25), alpha: f });
+        .fill({ color: tono, alpha: f });
     }
     return;
   }
@@ -1783,11 +1802,11 @@ function dibujarPlanta(g, pl, cam, f, t) {
   var gw = Math.max(0.5, 0.45 * s), erx = rCab * 0.8, ery = rCab * 0.3;
   var delta = Math.asin(Math.min(1, gw / Math.max(ery, 0.01)));
   var silueta = [baseX, baseY - gw];
-  for (var th = Math.PI + delta; th <= 3 * Math.PI - delta + 1e-6; th += (2 * Math.PI - 2 * delta) / 16) silueta.push(finX + Math.cos(th) * erx, finY + Math.sin(th) * ery);
+  for (var th = Math.PI + delta; th <= 3 * Math.PI - delta + 1e-6; th += (2 * Math.PI - 2 * delta) / 8) silueta.push(finX + Math.cos(th) * erx, finY + Math.sin(th) * ery);
   silueta.push(baseX, baseY + gw);
   g.poly(silueta).fill(sombra);
   g.moveTo(baseX, baseY).quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
-  g.stroke({ width: Math.max(1, 1.1 * s), color: mezclaColor(pl.verde, 0, 0.15), alpha: f, cap: "round" });
+  g.stroke({ width: Math.max(1, 1.1 * s), color: mezclaColor(pl.verde, 0, 0.15), alpha: f });
   for (var q = 0; q < pl.hojasFlor.length; q++) {
     var hf = pl.hojasFlor[q], u = hf.u, iu = 1 - u;
     // Point of the stem at u (same curve as the stem)
@@ -1798,8 +1817,7 @@ function dibujarPlanta(g, pl, cam, f, t) {
     var mx = (hx + px2) / 2, my = (hy + py2) / 2;
     var ax = -(py2 - hy), ay = px2 - hx, al = Math.hypot(ax, ay) || 1;
     ax = ax / al * lh * 0.32; ay = ay / al * lh * 0.32;
-    g.poly([hx, hy, mx + ax, my + ay, px2, py2, mx, my]).fill({ color: claro, alpha: f });
-    g.poly([hx, hy, mx, my, px2, py2, mx - ax, my - ay]).fill({ color: pl.verde, alpha: f });
+    g.poly([hx, hy, mx + ax, my + ay, px2, py2, mx - ax, my - ay]).fill({ color: pl.verde, alpha: f });
   }
   var r = rCab;
   var sombraFlor = mezclaColor(pl.flor, 0, 0.14);
@@ -1824,15 +1842,11 @@ function dibujarPlanta(g, pl, cam, f, t) {
       tipX + dx * largo * 0.85 - nx * 0.8, tipY + dy * largo * 0.85 - ny * 0.8,
       tipX + dx * largo * 0.45 - nx, tipY + dy * largo * 0.45 - ny
     ]).fill({ color: color, alpha: f });
-    // Vein / darker line in the middle of the petal
-    g.moveTo(tipX, tipY).lineTo(tipX + dx * largo * 0.7, tipY + dy * largo * 0.7);
-    g.stroke({ width: Math.max(0.6, 0.5 * s), color: mezclaColor(pl.flor, 0, 0.22), alpha: 0.5 * f });
   }
-  // Center: orange ring, yellow disc and a white glint
+  // Center: yellow disc and a white glint
   px = tipX; py = tipY;
   var marron = pl.flor === HIERBA.amarilla;
-  g.ellipse(px, py, r * 0.5, r * 0.36).fill({ color: marron ? 5913114 : 13924864, alpha: f });
-  g.ellipse(px - r * 0.06, py - r * 0.05, r * 0.38, r * 0.26).fill({ color: marron ? 9067051 : 16766720, alpha: f });
+  g.ellipse(px, py, r * 0.44, r * 0.31).fill({ color: marron ? 9067051 : 16766720, alpha: f });
   g.circle(px - r * 0.16, py - r * 0.12, Math.max(0.5, r * 0.11)).fill({ color: 16777215, alpha: 0.9 * f });
 }
 

@@ -77,6 +77,30 @@ async fn save_file(
     Ok(true)
 }
 
+// Saves a HALL OF FAME photo (a PNG) choosing where, like save_file; starts in save/photos. true = saved, false =
+// cancelled.
+#[tauri::command]
+async fn save_image(app: tauri::AppHandle, name: String, content: Vec<u8>, title: String, kind: String) -> Result<bool, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let mut dialog = app
+        .dialog()
+        .file()
+        .set_title(&title)
+        .set_file_name(&name)
+        .set_directory(save_subfolder("photos")?)
+        .add_filter(&kind, &["png"]);
+    if let Some(w) = app.get_webview_window(MAIN_WINDOW) {
+        dialog = dialog.set_parent(&w);
+    }
+    let Some(path) = dialog.blocking_save_file() else { return Ok(false) };
+    let mut path = path.into_path().map_err(|e| e.to_string())?;
+    if !has_type(&path, &["png"]) {
+        path.set_extension("png");
+    }
+    std::fs::write(path, content).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
 // Opens a file (replay or gift) with Windows' "Open" window, starting in save/<folder> (replays, gifts), created if
 // missing. [content, path], or None if cancelled. The path: a received gift is deleted afterwards (delete_gift).
 #[tauri::command]
@@ -197,6 +221,7 @@ fn main() {
             relay_open,
             relay_close,
             save_file,
+            save_image,
             open_file,
             delete_gift,
             update_download,

@@ -17,7 +17,7 @@
 }
 
 /* ---- Start screen: Red's shadow centered under his feet (it was 11 px too far left) ---- */
-.escenario.ingreso .escena .sombra {
+.escenario.ingreso .escena > .sombra {
   margin-left: 11px;
 }
 /* ---- Level bar (hub, gym, end of battle): "READY N" beside the rival's level,

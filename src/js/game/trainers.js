@@ -6761,6 +6761,38 @@ window.__PR_DING = function () {
     setTimeout(() => n.disconnect(), 900)
   })
 };
+// HALL OF FAME photo change (account-summary.js): a camera's "chuiii", synthesized: a short hiss (the shutter) and a
+// band of noise sweeping up; at the effects volume
+window.__PR_OBTURADOR = function () {
+  let e = Z.ganancia;
+  if (!Q || e <= 0 || Q.state === `closed`) return;
+  (Q.state === `suspended` ? Hf(Q) : Promise.resolve()).then(() => {
+    let t = Q.currentTime + .01,
+      n = Q.createGain(),
+      largo = Math.round(Q.sampleRate * .1),
+      ruido = Q.createBuffer(1, largo, Q.sampleRate),
+      datos = ruido.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = Math.random() * 2 - 1;
+    n.gain.value = .5 * e, n.connect(Q.destination);
+    // "ch": noise through a middle band, short
+    let o = Q.createBufferSource(),
+      c = Q.createBiquadFilter(),
+      l = Q.createGain();
+    o.buffer = ruido, c.type = `bandpass`, c.frequency.value = 2400, c.Q.value = 1;
+    l.gain.setValueAtTime(.9, t), l.gain.exponentialRampToValueAtTime(.001, t + .07);
+    o.connect(c), c.connect(l), l.connect(n), o.start(t), o.stop(t + .08);
+    // "uiii": only noise, no tone (a tone sounds like a voice): a narrow band that sweeps up and fades, like air
+    let a = Q.createBufferSource(),
+      f = Q.createBiquadFilter(),
+      g = Q.createGain(),
+      r = t + .05;
+    a.buffer = ruido, a.loop = !0, f.type = `bandpass`, f.Q.value = 3;
+    f.frequency.setValueAtTime(1600, r), f.frequency.exponentialRampToValueAtTime(3200, r + .35);
+    g.gain.setValueAtTime(0, r), g.gain.linearRampToValueAtTime(.7, r + .03), g.gain.exponentialRampToValueAtTime(.001, r + .38);
+    a.connect(f), f.connect(g), g.connect(n), a.start(r), a.stop(r + .4);
+    setTimeout(() => n.disconnect(), 1200)
+  })
+};
 window.__PR_SFX_FONDO = {
   motor: qf,
   ctx: () => Q,

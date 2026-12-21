@@ -285,6 +285,8 @@
         if (caja && piezas.formar) piezas.formar(caja);
         var foco = m.foco;
         if (foco) setTimeout(function () { if (foco.isConnected) foco.focus({ preventScroll: true }); }, 0);
+        // The chosen profile (none while creating or importing): the game pictures its champion team
+        if (piezas.alElegir) piezas.alElegir(estado.importando || estado.creando ? null : estado.elegido);
       },
     };
     m.pintar();

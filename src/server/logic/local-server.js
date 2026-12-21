@@ -1160,7 +1160,36 @@
       reclamadas: [],
       // Accumulated mission counters (datos-misiones.js)
       stats: { victorias: 0, eficaces: 0, liderSinEvolucionar: 0, tiradas: 0, intercambios: 0, crianzas: 0, levelUps: 0 },
+      // ACCOUNT SUMMARY: when it was created and the time played (ms)
+      creado: Date.now(),
+      tiempoJugado: 0,
     };
+  }
+
+  // Time played: counted in memory once a minute while the game is visible (a longer gap is a sleeping computer and
+  // does not count) and added to the profile on each save, so it adds no writes; hiding the game saves it
+  var jugado = { pendiente: 0, ultimo: Date.now(), servidor: null };
+  function contarJugado() {
+    var ahora = Date.now();
+    var d = ahora - jugado.ultimo;
+    jugado.ultimo = ahora;
+    if (document.visibilityState === "visible" && d > 0 && d < 5 * 60000) jugado.pendiente += d;
+  }
+  setInterval(contarJugado, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { jugado.ultimo = Date.now(); return; }
+    contarJugado();
+    if (jugado.servidor && jugado.pendiente) jugado.servidor.guardar();
+  });
+  window.addEventListener("pagehide", function () {
+    contarJugado();
+    if (jugado.servidor && jugado.pendiente) jugado.servidor.guardar();
+  });
+  function sumarJugado(e) {
+    contarJugado();
+    if (!jugado.pendiente || !e) return;
+    e.tiempoJugado = (e.tiempoJugado || 0) + jugado.pendiente;
+    jugado.pendiente = 0;
   }
 
   function ServidorLocal(nombre) {
@@ -1168,6 +1197,15 @@
     this.clave = PREFIJO + nombre + ":" + CLAVE_SERVIDOR;
     this.estado = this.cargar();
     var servidor = this;
+    // The time counted so far was another profile's (or before logging in): it starts again here
+    contarJugado();
+    jugado.pendiente = 0;
+    jugado.servidor = this;
+    // Older profiles: their creation date is the first time they open in this version
+    if (this.estado.progreso && !this.estado.creado) { this.estado.creado = Date.now(); this.guardar(); }
+    window.__PR_RESUMEN_SERVIDOR = function () { return servidor.resumenCuenta(); };
+    window.__PR_SALON_SERVIDOR = function () { return servidor.salonDeLaFama(); };
+    window.__PR_SALON_BORRAR = function (fecha) { return servidor.borrarDelSalon(fecha); };
     window.__PR_PUBLICO_PERFIL = function () { return publicoDelPerfil(servidor.estado && servidor.estado.progreso); };
     // Each team gets its own set (attacks + items) for each Pokémon: a copy of the one it has now
     // Passives (pasivas.js): Pokémon from older profiles get a random one
@@ -1242,7 +1280,8 @@
     var m = this.inicialNuevaPartidaPlus();
     if (!m) return false;
     var nuevo = estadoInicial(e.apodo, e.hardcore);
-    ["marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia"].forEach(function (k) {
+    sumarJugado(e);
+    ["marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia", "creado", "tiempoJugado", "equiposCampeones"].forEach(function (k) {
       if (e[k] !== undefined) nuevo[k] = JSON.parse(JSON.stringify(e[k]));
     });
     var inicial = JSON.parse(JSON.stringify(m));
@@ -1406,6 +1445,7 @@
       // When editing the training rival, what is saved is the real profile with the rival inside
       var base = this.real || this.estado;
       if (this.real) base.entrenamiento.rival = this.estado;
+      if (jugado.servidor === this) sumarJugado(base);
       anotarPokedex(base);
       // Passives: new ones come with a random one; if it evolved, they carry over by slot
       if (window.__PR_PASIVAS) window.__PR_PASIVAS.completarTodos(base.coleccion);
@@ -1900,6 +1940,87 @@
         if (cuenta.indexOf("tipo:") === 0) return (s.tipos && s.tipos[cuenta.slice(5)]) || 0;
         return 0;
     }
+  };
+
+  // Champion teams (beating Blue in any offline mode, or a single tournament won), all of them in order (the last one
+  // is the last of the list): a copy of each member as it fought (the whole team of the run, else the ones that
+  // fought), with the date and the mode. Kept for later use.
+  ServidorLocal.prototype.anotarEquipoCampeon = function (pedido, modo) {
+    var e = this.estado;
+    var slots = e.run && Array.isArray(e.run.roster) ? e.run.roster.map(function (r) { return r.slot; }) : (pedido.titulares || []);
+    var miembros = slots.map(function (slot) { return this.buscarSlot(slot); }, this).filter(Boolean).map(function (m) {
+      var copia = JSON.parse(JSON.stringify(m));
+      delete copia.slot;
+      return copia;
+    });
+    if (!miembros.length) return;
+    if (!Array.isArray(e.equiposCampeones)) e.equiposCampeones = [];
+    // The arena of the battle just won (its photo in the HALL OF FAME)
+    var mapa = window.__PR_FONDO && window.__PR_FONDO.mapa ? window.__PR_FONDO.mapa() : null;
+    e.equiposCampeones.push({ fecha: Date.now(), modo: modo || 0, mapa: mapa || null, miembros: miembros });
+  };
+
+  // HALL OF FAME (account-summary.js): every champion team, the newest first. One saved before its arena was kept: Blue's
+  // field when it was won against him, the usual one in a tournament
+  ServidorLocal.prototype.salonDeLaFama = function () {
+    var e = this.real || this.estado;
+    var fondo = window.__PR_FONDO;
+    return (e.equiposCampeones || []).map(function (c) {
+      var mapa = c.mapa !== undefined ? c.mapa : (c.modo === TORNEO.individual || !fondo || !fondo.deEtapa ? null : fondo.deEtapa(13));
+      return {
+        fecha: c.fecha || 0,
+        modo: c.modo || 0,
+        mapa: mapa || null,
+        equipo: (c.miembros || []).map(function (m) { return { dex: m.dex, shiny: !!m.shiny, unown: m.unown, baya: m.baya }; }),
+      };
+    }).reverse();
+  };
+
+  // HALL OF FAME: DELETE takes a photo out (the champion team won at that moment)
+  ServidorLocal.prototype.borrarDelSalon = function (fecha) {
+    var e = this.real || this.estado;
+    var lista = e.equiposCampeones || [];
+    var i = lista.findIndex(function (c) { return (c.fecha || 0) === fecha; });
+    if (i < 0) return false;
+    lista.splice(i, 1);
+    this.guardar();
+    return true;
+  };
+
+  // ACCOUNT SUMMARY (account-summary.js): what this profile shows of itself, also to a friend (VIEW PROFILE)
+  ServidorLocal.prototype.resumenCuenta = function () {
+    var e = this.real || this.estado;
+    var p = e.progreso || {};
+    var s = e.stats || {};
+    contarJugado();
+    return {
+      apodo: String(e.apodo || ""),
+      hardcore: !!e.hardcore,
+      newGamePlus: p.newGamePlus || 0,
+      creado: e.creado || 0,
+      tiempoJugado: (e.tiempoJugado || 0) + (jugado.servidor === this ? jugado.pendiente : 0),
+      shiny: (e.coleccion || []).filter(function (m) { return m.shiny; }).length,
+      combates: e.combates || 0,
+      victorias: s.victorias || 0,
+      combatesRed: s.combatesRed || 0,
+      victoriasRed: s.victoriasRed || 0,
+      torneosIndividual: s.torneosIndividual || 0,
+      torneosDobles: s.torneosDobles || 0,
+      equipo: this.equipoDestacado(e),
+    };
+  };
+
+  // FEATURED TEAM of the summary: the last champion team, or else the active one; for each, what its picture needs
+  ServidorLocal.prototype.equipoDestacado = function (e) {
+    var campeones = e.equiposCampeones || [];
+    var miembros = campeones.length ? campeones[campeones.length - 1].miembros : null;
+    if (!miembros) {
+      var eq = equipoActivoDe(e);
+      miembros = ((eq && eq.lugares) || []).map(function (slot) { return this.buscarSlot(slot); }, this).filter(Boolean);
+    }
+    return miembros.slice(0, 6).map(function (m) {
+      return { key: this.keyDe(m.dex), shiny: !!m.shiny, unown: m.unown, baya: m.baya };
+    }, this).filter(function (m) { return !!m.key; });
   };
 
   ServidorLocal.prototype.estadoMisiones = function (n) {
@@ -3454,6 +3575,8 @@
         }
         // Beating Blue (again) recovers the title
         if (lider && etapa === 13 && !enTorneo) { e.progreso.tituloPerdido = false; delete e.progreso.ligaPaso; }
+        // Beating Blue in any mode (League, challenges, Last Stand): the last champion team
+        if (lider && etapa === 13) this.anotarEquipoCampeon(pedido, e.run ? e.run.modo : 0);
         // With the title lost, the League is walked again in order (progreso.ligaPaso)
         if (lider && etapa >= 9 && etapa <= 12 && !enTorneo && e.progreso.ligaPaso === etapa - 9) e.progreso.ligaPaso++;
       }
@@ -3482,6 +3605,8 @@
             if (!e.stats) e.stats = {};
             if (e.run.modo === TORNEO.dobles) e.stats.torneosDobles = (e.stats.torneosDobles || 0) + 1;
             else if (e.run.modo === TORNEO.individual) e.stats.torneosIndividual = (e.stats.torneosIndividual || 0) + 1;
+            // A single tournament won: also the last champion team
+            if (e.run.modo === TORNEO.individual) this.anotarEquipoCampeon(pedido, e.run.modo);
             e.run = null;
           } else {
             e.run.etapa = e.run.torneo.pasos[e.run.paso].etapa;
@@ -5491,6 +5616,20 @@
     return window.PR_IDIOMA.codigo();
   }
 
+  // LOGIN: the last champion team of a profile (equiposCampeones), for its picture next to the trainer
+  function ultimoEquipoCampeon(nombre) {
+    var u = normalizar(nombre);
+    if (!u) return [];
+    try {
+      var crudo = g0.call(real, PREFIJO + u + ":" + CLAVE_SERVIDOR);
+      var e = crudo ? JSON.parse(crudo) : null;
+      var lista = (e && e.equiposCampeones) || [];
+      var ultimo = lista[lista.length - 1];
+      return ultimo ? ultimo.miembros.map(function (m) { return { dex: m.dex, shiny: !!m.shiny, unown: m.unown, baya: m.baya }; }) : [];
+    } catch (err) {
+      return [];
+    }
+  }
   function esHardcore(nombre) {
     var u = normalizar(nombre);
     if (!u) return false;
@@ -5608,5 +5747,6 @@
     borrar: borrar,
     hardcore: esHardcore,
     newGamePlus: rondasNuevaPartidaPlus,
+    campeones: ultimoEquipoCampeon,
   };
 })();

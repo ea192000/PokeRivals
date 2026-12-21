@@ -32,7 +32,7 @@ import {
   v as oe,
   y as se
 } from "/js/game/hud-stages.js";
-import { CAPAS, FONDO, LucesVivas, cieloCss, urlCapa } from "/js/game/stadium-art.js";
+import { CAPAS, FONDO, LucesVivas, cieloCss, desfaseDe, urlCapa } from "/js/game/stadium-art.js";
 import {
   DEFAULT_FLOOR
 } from "/js/game/arena-art.js";
@@ -54,10 +54,16 @@ var b = [
   barandaFondo = (b.find(c => c[1] === `franja`)[4] + Math.floor(FONDO.franja / 2) - FONDO.baranda) * 2;
 
 // The lights of a background, alive while the background is on screen; its big screen stays off (only battles
-// show the advert). e.quieto: lamps off and nothing moves
-function animarLuces(lienzo, quieto) {
-  let vivas = new LucesVivas({ pantalla: !1, apagadas: quieto }),
-    g = lienzo.getContext(`2d`);
+// show the advert). e.quieto: lamps off and nothing moves. hora (a photo: the HALL OF FAME's): drawn once at that
+// time of day, the lamps as they were then and the big screen on
+function animarLuces(lienzo, quieto, hora) {
+  let g = lienzo.getContext(`2d`);
+  if (typeof hora == `number`) {
+    // 4.5 s into the advert: the logo is in and the pokéball has stopped wobbling (upright)
+    let foto = new LucesVivas({ pantalla: !0, desfase: desfaseDe(hora) });
+    return foto.pintar(4.5), g.drawImage(foto.canvas, 0, 0)
+  }
+  let vivas = new LucesVivas({ pantalla: !1, apagadas: quieto });
   // Still (training's arena preview): the lamps off, drawn once
   if (quieto) return g.drawImage(vivas.canvas, 0, 0);
   let minuto = new Date().getMinutes(),
@@ -91,7 +97,7 @@ function de(e = {}) {
         draggable: `false`,
         "data-capa": capa
       });
-      return capa === `lights` && animarLuces(i, !!e.quieto), i.style.top = `${arriba*2}px`, i.style.width = `${ancho*2}px`, i.style.height = `${alto*2}px`, i.style.marginLeft = `${capa === `lights` ? -960 : -ancho}px`, i
+      return capa === `lights` && animarLuces(i, !!e.quieto, e.hora), i.style.top = `${arriba*2}px`, i.style.width = `${ancho*2}px`, i.style.height = `${alto*2}px`, i.style.marginLeft = `${capa === `lights` ? -960 : -ancho}px`, i
     }),
     r = v(`div`, {
       class: `piso`
@@ -118,8 +124,8 @@ function de(e = {}) {
       class: `encima-estadio ${e}`,
       "aria-hidden": `true`
     })));
-  // The sky by the real time of day, over the lights (twice their size here)
-  return estadio.style.background = cieloCss(CAPAS.luces.alto * 2), estadio
+  // The sky by the real time of day (or e.hora's), over the lights (twice their size here)
+  return estadio.style.background = cieloCss(CAPAS.luces.alto * 2, e.hora), estadio
 }
 
 function fe(e = ``) {

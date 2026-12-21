@@ -37,10 +37,11 @@ var PIEL = [`#f6d2b0`, `#e8b48c`, `#c98a5c`, `#9c6440`, `#6b4128`],
   PELO = [`#2a1a12`, `#4a2c1a`, `#7a4a24`, `#c88a3a`, `#e8d070`, `#1c1c24`, `#b04030`, `#8a8a96`],
   ROPA = [`#d04040`, `#3870d0`, `#e8e8f0`, `#f0c030`, `#40a060`, `#8050c0`, `#f08030`, `#30b0c0`, `#e060a0`, `#505868`];
 
-function lienzo(ancho, alto) {
+// leer: its pixels are read back (kept off the GPU, so reading them does not stall the frame)
+function lienzo(ancho, alto, leer) {
   let c = document.createElement(`canvas`);
   c.width = ancho, c.height = alto;
-  let g = c.getContext(`2d`);
+  let g = c.getContext(`2d`, leer ? { willReadFrequently: !0 } : void 0);
   return g.imageSmoothingEnabled = !1, [c, g]
 }
 
@@ -324,7 +325,7 @@ function armarLogo() {
   m.font = fuente;
   let w = Math.ceil(m.measureText(texto).width) + 4,
     hacer = (relleno, contorno) => {
-      let [c, g] = lienzo(w, 12);
+      let [c, g] = lienzo(w, 12, !0);
       g.font = fuente, g.textBaseline = `top`, g.fillStyle = contorno;
       for (let [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [0, 2], [1, 2]]) g.fillText(texto, 2 + dx, 2 + dy);
       g.fillStyle = relleno, g.fillText(texto, 2, 2);
@@ -369,7 +370,7 @@ function rotulo(texto, relleno = `#8ff0ff`, contorno = `#0c1838`) {
   let [, m] = lienzo(1, 1);
   m.font = FUENTE;
   let w = Math.ceil(m.measureText(texto).width) + 4,
-    [c, g] = lienzo(w, 12);
+    [c, g] = lienzo(w, 12, !0);
   g.font = FUENTE, g.textBaseline = `top`, g.fillStyle = contorno;
   for (let [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [0, 2], [1, 2]]) g.fillText(texto, 2 + dx, 2 + dy);
   g.fillStyle = relleno, g.fillText(texto, 2, 2);
@@ -850,9 +851,10 @@ export function cieloAhora(n = 8, h = horaActual()) {
   })
 }
 
-// The same as a CSS background: the bands over the lights layer (alto px), then the last colour down
-export function cieloCss(alto) {
-  let c = cieloAhora(),
+// The same as a CSS background: the bands over the lights layer (alto px), then the last colour down; hora: another
+// time of day (0..24; none: now)
+export function cieloCss(alto, hora) {
+  let c = cieloAhora(8, hora ?? horaActual()),
     paso = alto / c.length;
   return `linear-gradient(to bottom, ${c.map((x, i) => `${x} ${(i * paso).toFixed(1)}px ${((i + 1) * paso).toFixed(1)}px`).join(`, `)}, ${c[c.length - 1]} ${alto}px)`
 }

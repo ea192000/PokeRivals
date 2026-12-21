@@ -167,6 +167,34 @@
   function repBorrar(id) {
     return repHacer("readwrite", function (m, d) { m.delete(id); d.delete(id); return null; });
   }
+  // DELETE that asks first, like deleting a team: the first press turns it into "DELETE? YES" for 3 s, the second
+  // deletes (only if the same one is still chosen; another one asks again). cual: the chosen one's key (null: none);
+  // borrar(key) deletes it. Gives the click handler; boton() the button, once made
+  function borrarConfirmado(boton, cual, borrar) {
+    var armado = null, para = null;
+    var texto = function (s) { var b = boton(); (b.querySelector(".texto-btn") || b).textContent = s; };
+    var desarmar = function () {
+      clearTimeout(armado);
+      armado = null;
+      para = null;
+      boton().classList.remove("armado");
+      texto(textos().eliminar);
+    };
+    return function () {
+      var x = cual();
+      if (x === null || x === undefined) return;
+      if (!armado || para !== x) {
+        if (armado) desarmar();
+        para = x;
+        armado = setTimeout(desarmar, 3000);
+        boton().classList.add("armado");
+        texto(textos().eliminarSeguro);
+        return;
+      }
+      desarmar();
+      borrar(x);
+    };
+  }
   function el(tag, clase) {
     var n = document.createElement(tag);
     if (clase) n.className = clase;
@@ -844,7 +872,7 @@
     };
     var chat = api.boton(t.abrirConversacion, function () { abrirChat(sel()); }, { tecla: "red.conversacion", clase: "config-online" });
     chat.dataset.foco = "amigo-chat";
-    var borrar = api.boton(t.eliminar, function () {
+    var borrar = api.boton(t.eliminar, borrarConfirmado(function () { return borrar; }, function () { var f = sel(); return f ? f.pub : null; }, function () {
       var f = sel();
       if (!f) return;
       // A blocked one stays blocked (SETUP › BLOCKED USERS undoes it)
@@ -853,7 +881,7 @@
       elegido = null;
       pintar();
       self.inputCodigo.focus();
-    }, { tecla: "borrar", clase: "config-online" });
+    }), { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "amigo-borrar";
     // BLOCK is in the chat's menu; a blocked one is unblocked here with OPEN CHAT (UNBLOCK)
     this.botonesFila = [agregar, chat, borrar];
@@ -1084,7 +1112,7 @@
       });
     };
     this.alComprobar = function () { if (lista.isConnected) showStatus(); };
-    var borrar = api.boton(t.eliminar, function () {
+    var borrar = api.boton(t.eliminar, borrarConfirmado(function () { return borrar; }, function () { return chosen || null; }, function () {
       if (!chosen) return;
       var k = chosen;
       rooms = rooms.filter(function (r) { return keyOf(r) !== k; });
@@ -1093,7 +1121,7 @@
       self.amigoElegido = null;
       paint();
       self.inputIp.focus();
-    }, { tecla: "borrar", clase: "config-online" });
+    }), { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "sala-borrar";
     var comprobar = api.boton(t.comprobar, function () { self.comprobarSalas(); }, { tecla: "red.comprobar", clase: "config-online" });
     comprobar.dataset.foco = "salas-comprobar";
@@ -2301,7 +2329,7 @@
       }).catch(function () { self.avisar(t.repError, true); });
     }, { tecla: "red.exportar", clase: "config-online" });
     exportar.dataset.foco = "rep-exportar";
-    var borrar = api.boton(t.eliminar, function () {
+    var borrar = api.boton(t.eliminar, borrarConfirmado(function () { return borrar; }, function () { var m = sel(); return m ? m.id : null; }, function () {
       var m = sel();
       if (!m) return;
       repBorrar(m.id).then(function () {
@@ -2314,7 +2342,7 @@
         var foco = self.panelModo.querySelector('[data-foco="' + (sig ? "rep-" + sig.id : "guardar-rep") + '"]');
         if (foco) foco.focus({ focusVisible: true });
       }).catch(function () { self.avisar(t.repError, true); });
-    }, { tecla: "borrar", clase: "config-online" });
+    }), { tecla: "borrar", clase: "config-online" });
     borrar.dataset.foco = "rep-borrar";
     this.botonesFila = [jugar, exportar, borrar];
     var ponerBotones = function () {

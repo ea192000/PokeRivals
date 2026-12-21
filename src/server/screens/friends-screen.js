@@ -163,6 +163,40 @@
   function mandar(pub, data) {
     return window.__PR_AMIGOS.send(pub, data).then(function () { return true; }, function () { return false; });
   }
+
+  // VIEW PROFILE: the box opens at once and fills when their summary comes (perfil); no answer, it says so
+  var PERFIL_ESPERA = 8000;
+  var perfiles = {};
+  function pedirPerfil(pub) {
+    var R = window.__PR_RESUMEN_UI;
+    var A = window.__PR_AMIGOS;
+    if (!R) return;
+    var id = Math.random().toString(36).slice(2, 10);
+    var caja = R.mostrar(null, R.tituloDe(A.nameOf(pub)), lugarRegalo());
+    if (!caja) return;
+    var p = perfiles[id] = { pub: pub, caja: caja };
+    var fallo = function () {
+      if (perfiles[id] !== p) return;
+      delete perfiles[id];
+      if (caja.el.isConnected) caja.error(R.noResponde(A.nameOf(pub)));
+    };
+    p.espera = setTimeout(fallo, PERFIL_ESPERA);
+    mandar(pub, { t: "perfilPedir", id: id }).then(function (ok) { if (!ok) { clearTimeout(p.espera); fallo(); } });
+  }
+  function mensajePerfil(pub, m) {
+    var R = window.__PR_RESUMEN_UI;
+    var A = window.__PR_AMIGOS;
+    var id = String(m.id || "").slice(0, 16);
+    if (m.t === "perfilPedir") {
+      if (R && !A.isBlocked(pub)) mandar(pub, { t: "perfil", id: id, datos: R.datos() });
+      return;
+    }
+    var p = perfiles[id];
+    if (!p || p.pub !== pub) return;
+    clearTimeout(p.espera);
+    delete perfiles[id];
+    if (p.caja.el.isConnected) p.caja.poner(m.datos);
+  }
   function regaloMio(pub) {
     for (var id in regalos) {
       var x = regalos[id];
@@ -393,6 +427,7 @@
     v.input.disabled = !habla;
     v.enviar.disabled = !habla;
     v.alojar.disabled = !st.online || bloqueado;
+    v.perfil.disabled = !st.online || bloqueado || !window.__PR_RESUMEN_UI;
     v.regalo.disabled = !st.online || bloqueado || !!regaloMio(v.pub) || !window.__PR_REGALOS_UI;
     v.bloquear.querySelector(".texto-btn").textContent = bloqueado ? t.desbloquear : t.bloquear;
     if (window.__PR_ICONO && v.bloquear.dataset.icono !== String(bloqueado)) {
@@ -437,6 +472,8 @@
       lista.append(b);
       return b;
     };
+    // VIEW PROFILE: their ACCOUNT SUMMARY (account-summary.js), asked to them (only connected)
+    v.perfil = opcion(t.verPerfil, function () { pedirPerfil(pub); }, "persona");
     // HOST GAME: NETWORK BATTLE with the room open, and the invitation in their chat
     v.alojar = opcion(t.alojar, function () { if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo("alojar", pub); }, "monitor");
     // SEND GIFT: as in the room (only connected, one at a time)
@@ -629,6 +666,7 @@
     var A = window.__PR_AMIGOS;
     A.on(function (e) {
       if (e.t === "message" && /^obsequio./.test(e.data.t)) { mensajeRegalo(e.from, e.data); return; }
+      if (e.t === "message" && (e.data.t === "perfilPedir" || e.data.t === "perfil")) { mensajePerfil(e.from, e.data); return; }
       if (e.t === "message" && (e.data.t === "chat" || e.data.t === "invitacion" || e.data.t === "obsequio")) {
         if (e.data.t === "obsequio" && !regaloLlego(e.from, e.data)) return;
         var texto = e.data.t === "chat" ? limpiarTexto(e.data.texto) : "";

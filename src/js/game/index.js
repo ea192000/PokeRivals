@@ -3614,7 +3614,11 @@ window.__PR_UI = {
   // An item's icon as the shop draws it (id, size: 2 in the inventory grid); for GIFTS (gifts.js)
   iconoObjeto: (e, t) => sg(e, t),
   // Sprite sizes of the shop's Pokémon cards (Rainbow Dust, vitamins...)
-  tamCarta: () => DS
+  tamCarta: () => DS,
+  // HALL OF FAME: a champion team's photo (team [{dex, shiny, unown, baya}], arena, when it was won)
+  fotoCampeones: (e, t, n) => PRfotoCampeones(e, t, n),
+  // A challenge mode's key by its number (run.modo: 0 the story, 10 the single tournament)
+  claveModo: e => Ve[e] ?? null
 };
 var Dc = {
     nivel: `facil`,
@@ -16663,6 +16667,8 @@ var MC = class {
     }
     // Pokédex showcase: the species' sprite JSON can force the scale (escalaDex); otherwise the computed one
     e.dataset.entra && t.escalaDex && (i = t.escalaDex);
+    // A scale that is not whole (the login's champion team: PRvitrina)
+    e.dataset.real && (i = Number(e.dataset.real));
     let a = e => `${e*i}px`;
     e.style.width = a(n.frameAncho), e.style.height = a(n.frameAlto), e.style.marginBottom = `-${a(r)}`, e.style.backgroundImage = `url("${t.url}")`, e.style.backgroundSize = `${a(n.frameAncho*n.frames)} ${a(n.frameAlto*n.filas)}`;
     let o = this.vivos.get(e) ?? {
@@ -16672,7 +16678,9 @@ var MC = class {
       cuadro: 0,
       ticks: 0
     };
-    this.pintar(o), this.vivos.set(e, o), this.pedido ||= (this.ultimo = performance.now(), requestAnimationFrame(this.paso))
+    // Still (the login's champion team): the first frame, not animated
+    if (this.pintar(o), e.dataset.quieto) return;
+    this.vivos.set(e, o), this.pedido ||= (this.ultimo = performance.now(), requestAnimationFrame(this.paso))
   }
   pintar(e) {
     let t = e.def.filas > 1 ? kC : 0;
@@ -16718,12 +16726,17 @@ function PRcontenido(t, n, r) {
     g.drawImage(i, 0, f * H, W, H, 0, 0, W, H);
     let d = g.getImageData(0, 0, W, H).data,
       y0 = H,
-      ax = 0;
+      ax = 0,
+      // The first frame's own left and right edges (a still sprite shows only that one)
+      x0 = W,
+      x1 = 0;
     for (let y = 0; y < H; y++)
-      for (let x = 0; x < W; x++) d[(y * W + x) * 4 + 3] && (y < y0 && (y0 = y), ax = Math.max(ax, Math.abs(x % n.frameAncho + .5 - n.frameAncho / 2)));
+      for (let x = 0; x < W; x++) d[(y * W + x) * 4 + 3] && (y < y0 && (y0 = y), ax = Math.max(ax, Math.abs(x % n.frameAncho + .5 - n.frameAncho / 2)), x < n.frameAncho && (x < x0 && (x0 = x), x >= x1 && (x1 = x + 1)));
     return y0 >= H ? null : {
       w: Math.ceil(2 * ax),
-      h: Math.max(1, H - r - y0)
+      h: Math.max(1, H - r - y0),
+      izq: x0 < x1 ? n.frameAncho / 2 - x0 : ax,
+      der: x0 < x1 ? x1 - n.frameAncho / 2 : ax
     }
   }), p.catch(() => PRcont.delete(q)), PRcont.set(q, p)), p
 }
@@ -16733,7 +16746,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.7.1`,
+var FC = `V1.7.2`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -16792,12 +16805,17 @@ function GC(e) {
       })] : []), av.isConnected && E(av)
     },
     // Local profiles menu (profile-menu.js) in place of the online's sign-in buttons
+    escena = k(`div`, {
+      class: `escena`,
+      "aria-hidden": `true`
+    }, ...Hp(UC)),
     n = e.modo === `username` ? KC(e, t) : [window.__PR_MENU_INGRESO({
       error: t,
       decir: decir,
       boton: D,
       formar: E,
-      icono: A
+      icono: A,
+      alElegir: nombre => PRvitrina(escena, nombre, e.sprites, e.manifest)
     })],
     r = k(`div`, {
       class: `caja-ingreso propio`,
@@ -16819,12 +16837,346 @@ function GC(e) {
   // The language flags sit on a box in the game's style (cut corners) so the stadium behind does not hide them
   return k(`div`, {
     class: `escenario ingreso`
-  }, _t(), k(`div`, {
-    class: `escena`,
-    "aria-hidden": `true`
-  }, ...Hp(UC)), r, e.modo === `username` ? null : av, VC(k(`span`, {
+  }, _t(), escena, r, e.modo === `username` ? null : av, VC(k(`span`, {
     class: `gris`
   }, e.version)), (t => (t.dataset.forma = `/8 /8`, t.classList.add(`propio`), t))(sc()))
+}
+
+// LOGIN: the chosen profile's last champion team (equiposCampeones), still, all at one scale (the one that makes
+// Charizard, PR_VITRINA_MEDIDA, as tall as Red): the ones that walk
+// on the ground up to Red, the hovering flyers in an arc above; the tallest at the ends of each line.
+var PR_VITRINA_MEDIDA = `charizard`,
+  PRvit = {
+    pedido: 0
+  };
+
+// The team's sprites (equipo: [{dex, shiny, unown, baya}]), measured on their still frame, all at one scale: the one
+// that makes the measure Pokémon (PR_VITRINA_MEDIDA) as tall as Red. For the login's showcase and the HALL OF FAME's
+// photos. Gives Red's sheet, his height and the list from the tallest to the shortest
+function PRcargarCampeones(equipo, sprites, manifest) {
+  let porDex = {};
+  for (let [key, p] of Object.entries(manifest.pokemon)) porDex[p.dex] = key;
+  return Promise.all([Pp(Wf.rojo).catch(() => null), sprites.def(PR_VITRINA_MEDIDA, !1).then(t => t && PRcontenido(t, t.def, NC(t))).catch(() => null), ...equipo.map(async m => {
+    let key = porDex[m.dex];
+    if (!key) return null;
+    let clave = prSpriteKey({
+        key,
+        unown: m.unown,
+        baya: m.baya
+      }),
+      t = await sprites.def(clave, !!m.shiny);
+    if (!t) return null;
+    let c = await PRcontenido(t, t.def, NC(t)).catch(() => null),
+      flota = !!window.__PR_CLIMA?.flota?.({
+        key,
+        data: manifest.pokemon[key],
+        tipos: manifest.pokemon[key].tipos,
+        pasiva: null,
+        isAlive: !0,
+        isWalking: !1
+      });
+    return c ? {
+      clave,
+      shiny: !!m.shiny,
+      kilos: manifest.pokemon[key].pesoKg ?? 0,
+      // Hovers when still (weather.js flota); a Flying type that does waits in the air
+      flota: flota,
+      vuela: flota && !!manifest.pokemon[key].tipos?.includes(`flying`),
+      c
+    } : null
+  })]).then(([rojo, medida, ...lista]) => {
+    let altoRojo = (rojo?.altura ?? 68) * Lp,
+      esc = medida?.h ? altoRojo / medida.h : Lp;
+    return {
+      rojo,
+      altoRojo,
+      lista: lista.filter(Boolean).map(p => ({
+        ...p,
+        alto: p.c.h * esc,
+        esc,
+        // The still frame's width, and how far its center sits from the box's left edge
+        ancho: (p.c.izq + p.c.der) * esc,
+        centro: p.c.izq * esc
+      })).sort((a, b) => b.alto - a.alto)
+    }
+  })
+}
+
+// The flyers that hover wait in the air, the rest on the ground; with more flyers than ground ones, the heaviest
+// flyers come down until the air has no more than the ground (lista: from PRcargarCampeones, keeps its order)
+function PRaireYSuelo(lista) {
+  let aire = lista.filter(p => p.vuela),
+    suelo = lista.filter(p => !p.vuela);
+  for (let p of [...aire].sort((a, b) => b.kilos - a.kilos)) {
+    if (aire.length <= suelo.length) break;
+    aire.splice(aire.indexOf(p), 1), suelo.push(p)
+  }
+  return {
+    aire,
+    suelo
+  }
+}
+
+function PRvitrina(escena, nombre, sprites, manifest) {
+  let capa = escena.querySelector(`.vitrina-campeones`);
+  capa || (capa = k(`div`, {
+    class: `vitrina-campeones`
+  }), escena.prepend(capa));
+  let pedido = ++PRvit.pedido;
+  capa.replaceChildren();
+  let equipo = nombre && sprites && manifest ? window.__PR_PERFILES?.campeones?.(nombre) ?? [] : [];
+  if (!equipo.length) return;
+  PRcargarCampeones(equipo, sprites, manifest).then(({
+    rojo,
+    altoRojo,
+    lista
+  }) => {
+    if (pedido !== PRvit.pedido || !capa.isConnected || !lista.length) return;
+    let hueco = 6,
+      // Red's half width (from his sheet's feet point); his margin to the right edge is the team's to the left one
+      medio = (rojo?.pies?.x ?? 43) * Lp / 2,
+      inicio = Math.max(0, (escena.offsetWidth || 960) - UC.x - medio),
+      limite = UC.x - medio,
+      {
+        aire,
+        suelo
+      } = PRaireYSuelo(lista);
+    // On the ground, one that hovers is drawn a little lower and its shadow further down still: it seems to float, a
+    // step ahead of the line, and its top stays where the others' is
+    for (let p of suelo) p.baja = p.flota ? 6 : 0;
+    suelo.sort((a, b) => b.alto - a.alto);
+    let ancho = escena.offsetWidth || 960,
+      // The flyers' arc: the middle one at its top, the ones at the ends hang this much lower
+      arco = altoRojo * .45;
+    // The flyers are a bit further back: ⅞ of the scale (×3.5 by ×4), and their shadow a little behind the line
+    for (let p of aire) p.esc *= .875, p.alto *= .875, p.ancho *= .875, p.centro *= .875;
+    let sombraAtras = UC.pie - altoRojo * .3,
+      // The arc's top: just under the language bar (the scene's top without it)
+      base0 = escena.getBoundingClientRect(),
+      barra = escena.parentElement?.querySelector(`.idiomas`)?.getBoundingClientRect(),
+      techoAire = barra ? (barra.bottom - base0.top) / (base0.width / ancho || 1) + 4 : 0;
+    // One Pokémon standing (lowered by baja), or flying (its top on the arc); the shadow on the ground
+    let poner = (p, x, alzado) => {
+        let lado = Math.min(1, Math.abs(x + p.ancho / 2 - ancho / 2) / (ancho / 2)),
+          // In the air: the middle one's top a bit over the language bar's bottom; the side ones by their middle, on the
+          // arc (where a flyer as tall as Red would have its middle)
+          pie = alzado === `centro` ? techoAire - 28 + p.alto : alzado ? techoAire + (altoRojo * .875 + p.alto) / 2 + arco * lado * lado : UC.pie + p.baja,
+          el = sprites.crearFijo(p.clave, 1, void 0, p.shiny);
+        el.dataset.real = String(p.esc), el.dataset.quieto = `1`;
+        let [sombra, parado] = Bp(el, {
+          x: Math.round(x + p.centro),
+          pie
+        }, Math.round(p.ancho * (alzado ? .5 : .7)));
+        sombra.style.top = `${alzado ? sombraAtras + (alzado === `centro` ? -8 : 0) : UC.pie - 4 + p.baja * 2.5}px`, capa.append(sombra, parado)
+      },
+      // A row from desde to hasta, left to right: they fit, the spare room is shared as even gaps (also after the
+      // last one); they do not, the steps shrink so the last one ends at hasta
+      tramo = (grupo, desde, hasta, alzado) => {
+        if (!grupo.length) return;
+        let total = grupo.reduce((s, p) => s + p.ancho, 0) + hueco * (grupo.length - 1),
+          sobra = hasta - desde - total,
+          ultimo = grupo[grupo.length - 1].ancho,
+          junta = sobra >= 0 ? 1 : Math.max(0, (hasta - desde - ultimo) / (total - ultimo)),
+          paso = hueco + (sobra > 0 ? sobra / grupo.length : 0),
+          x = desde;
+        for (let p of grupo) poner(p, x, alzado), x += (p.ancho + paso) * junta
+      },
+      // Tallest at both ends, shortest in the middle: 1st left, 2nd right, 3rd left, 4th right…
+      izquierda = g => g.filter((p, i) => i % 2 === 0),
+      derecha = g => g.filter((p, i) => i % 2).reverse();
+    // The flyers (3 at most: never more than on the ground): the tallest on the login box's left, the next on its right,
+    // each centered halfway between the box's edge and the one below at that end (the first on the ground, Red), so
+    // they do not stand right above it; the third in the middle
+    let caja = escena.parentElement?.querySelector(`.caja-ingreso`)?.getBoundingClientRect(),
+      base = escena.getBoundingClientRect(),
+      escala = base.width / ancho || 1,
+      cajaIzq = caja ? (caja.left - base.left) / escala : ancho / 2,
+      cajaDer = caja ? (caja.right - base.left) / escala : ancho / 2;
+    let abajoIzq = suelo.length ? inicio + suelo[0].ancho / 2 : inicio,
+      centroEn = (p, c) => Math.min(ancho - p.ancho, Math.max(0, c - p.ancho / 2));
+    aire.forEach((p, i) => i === 2 ? poner(p, (ancho - p.ancho) / 2, `centro`) : poner(p, centroEn(p, i === 0 ? (abajoIzq + cajaIzq) / 2 : (UC.x + cajaDer) / 2), `lado`));
+    // The rest on the ground, from the left margin up to Red
+    tramo([...izquierda(suelo), ...derecha(suelo)], inicio, limite, !1);
+  })
+}
+
+// HALL OF FAME (account-summary.js): one champion team as a square team photo on its arena's stadium, full stands,
+// seen from above the front railing. Crowded like a photo where nobody hides anyone, zoomed to fill it (the ones at
+// the sides may be cut): an aerial curve of up to 3 hovering flyers (like the login: 1st left, 2nd right, the 3rd in
+// the middle and higher); the rest on the ground, the 4 biggest of the group in the middle line (four places in a
+// half moon) and the rest in the front line (three places), the biggest in each line's center; one that hovers on the
+// ground a little further back. Nothing random. equipo: [{dex, shiny, unown,
+// baya}]; mapa: the arena (null: the usual floor); fecha: when it was won (the sky and the lamps of that time of day,
+// the big screen on). Gives the photo at once, filled when loaded
+var PR_FOTO_LADO = 288,
+  // The biggest a sprite gets in a photo
+  PR_FOTO_ESCALA_MAX = 3.5,
+  // The stadium's strip the photo shows (960x540 stadium px): from its screen to just above the front railing
+  PR_FOTO_VISTA = {
+    arriba: 5,
+    abajo: 505
+  };
+
+function PRfotoCampeones(equipo, mapa, fecha) {
+  let lado = PR_FOTO_LADO,
+    foto = k(`div`, {
+      class: `foto-campeones`,
+      "aria-hidden": `true`
+    }),
+    app = PRvit.app;
+  // The stadium (960x540) at the size that fills the square with PR_FOTO_VISTA, centered; with the arena's floor and
+  // seats, and not the screen's (data-fijo: arena-background.js leaves it alone)
+  let escala = lado / (PR_FOTO_VISTA.abajo - PR_FOTO_VISTA.arriba),
+    cuando = fecha ? new Date(fecha) : null,
+    estadio = _t({
+      modo: `natural`,
+      quieto: !0,
+      hora: cuando ? cuando.getHours() + cuando.getMinutes() / 60 : void 0
+    });
+  estadio.dataset.fijo = `1`;
+  let lienzo = k(`div`, {
+    class: `lienzo-foto-campeones`
+  }, estadio);
+  lienzo.style.transform = `translate(${Math.round((lado - 960 * escala) / 2)}px, ${Math.round(-PR_FOTO_VISTA.arriba * escala)}px) scale(${escala})`;
+  let piso = estadio.querySelector(`.piso`),
+    url = mapa && window.__PR_PISO ? (() => {
+      try {
+        return window.__PR_PISO(mapa)
+      } catch (err) {
+        return null
+      }
+    })() : null;
+  if (piso && url) {
+    piso.style.backgroundImage = `url("${url}")`;
+    let img = new Image;
+    img.onload = () => piso.style.backgroundSize = `${img.naturalWidth*2}px ${img.naturalHeight*2}px`, img.src = url
+  }
+  let butacas = mapa && window.__PR_ARENAS ? window.__PR_ARENAS.decorado(mapa)?.butacas ?? null : null;
+  [
+    [`high-stands`, `gradasAltas`],
+    [`low-stands`, `gradasBajas`]
+  ].forEach(([capa, nombre]) => {
+    let g = estadio.querySelector(`[data-capa="${capa}"]`);
+    g && window.__PR_ESTADIO && (g.src = window.__PR_ESTADIO.urlCapa(nombre, 1, 1, butacas))
+  });
+  let escena = k(`div`, {
+    class: `escena`
+  });
+  foto.append(lienzo, escena);
+  // Ready (data-lista and the "lista" event): the stadium shown with the team placed. Until then hidden (the stadium
+  // moves by the team): the HALL OF FAME's flash stays white for the wait
+  let listo = () => (lienzo.style.visibility = ``, foto.dataset.lista = `1`, foto.dispatchEvent(new Event(`lista`)));
+  if (!app || !equipo?.length) return foto.dataset.lista = `1`, foto;
+  lienzo.style.visibility = `hidden`;
+  PRcargarCampeones(equipo, app.sprites, app.manifest).then(({
+    altoRojo,
+    lista
+  }) => {
+    if (!lista.length) return void listo();
+    let achicar = (p, f) => (p.esc *= f, p.alto *= f, p.ancho *= f, p.centro *= f, p),
+      copia = lista.map(p => ({
+        ...p
+      })),
+      // The air: up to 3 hovering flyers (the heaviest come down); the rest go to the ground lines
+      aire = copia.filter(p => p.vuela).sort((a, b) => a.kilos - b.kilos).slice(0, 3),
+      suelo = copia.filter(p => aire.indexOf(p) === -1).sort((a, b) => b.alto - a.alto);
+    // The flyers a bit further back: ⅞ of the others
+    aire.forEach(p => achicar(p, .875));
+    // Big and small within the ground group (from the tallest): the biggest 4 in the middle line, the rest (the
+    // smallest, up to 3) in the front line; the biggest in each line's center
+    let medio = suelo.slice(0, 4),
+      frente = suelo.slice(4, 7),
+      pisoY = ((parseFloat(piso?.style.top) || 372) - PR_FOTO_VISTA.arriba) * escala,
+      pieMedio = frente.length ? pisoY + (lado - pisoY) * .4 : pisoY + (lado - pisoY) * .6,
+      // The middle line in a half moon: its ends this much forward
+      curva = (lado - pisoY) * .2,
+      altoDe = g => g.reduce((m, p) => Math.max(m, p.alto), 0),
+      monta = .15,
+      anchoDe = g => g.reduce((s, p, i) => s + p.ancho * (i < g.length - 1 ? 1 - monta : 1), 0);
+    // Zoom: four of the middle line's average width, a little over each other, a little wider than the photo (the ends
+    // cut), unless the line with the flyers over it (only their lowest quarter over its heads) would not fit under the
+    // photo's top, and never past PR_FOTO_ESCALA_MAX (bigger, the pixels show): then the middle line spreads instead
+    let caida = lado * .08,
+      ancho = medio.length ? anchoDe(medio) / medio.length * (4 * (1 - monta) + monta) : 0,
+      zoom = ancho ? lado * 1.06 / ancho : 1,
+      alto = altoDe(medio) + (aire.length ? caida + altoDe(aire) * .75 : 0);
+    alto && (zoom = Math.min(zoom, (pieMedio - 2) / alto));
+    zoom = Math.min(zoom, PR_FOTO_ESCALA_MAX / copia.reduce((m, p) => Math.max(m, p.esc), 0));
+    copia.forEach(p => achicar(p, zoom));
+    // The stadium a little to a side, by the team (looks random, it is not; the same team, the same photo), in stadium
+    // px: each flyer to the right, a full middle line to the left, each one in front a little to the right, the
+    // team's Pokédex numbers a touch, and when it was won another: an even hour to the right, an odd one to the left,
+    // and the day of the month by thirds (left, center, right)
+    let corrimiento = aire.length * 18 - (medio.length === 4 ? 12 : 0) + frente.length * 5 +
+      (equipo.reduce((s, m) => s + (+m.dex || 0), 0) % 7 - 3) * 6 +
+      (cuando ? (cuando.getHours() % 2 ? -10 : 10) + (cuando.getDate() % 3 - 1) * 8 : 0);
+    corrimiento = Math.max(-70, Math.min(70, corrimiento));
+    lienzo.style.transform = `translate(${Math.round((lado - 960 * escala) / 2 + corrimiento * escala)}px, ${Math.round(-PR_FOTO_VISTA.arriba * escala)}px) scale(${escala})`;
+    listo();
+    let poner = (p, x, pie, sombraY) => {
+      let el = app.sprites.crearFijo(p.clave, 1, void 0, p.shiny);
+      el.dataset.real = String(p.esc), el.dataset.quieto = `1`;
+      let [sombra, parado] = Bp(el, {
+        x: Math.round(x + p.centro),
+        pie
+      }, Math.round(p.ancho * .6));
+      sombra.style.top = `${Math.round(sombraY ?? pie - 4)}px`, escena.append(sombra, parado)
+    };
+    // The aerial curve, like the login: the 1st on the left, the 2nd on the right, lower; the 3rd in the middle,
+    // touching the top
+    // Each one a hair to a side and up or down by another rule of when it was won (weekday, month and the ten minutes),
+    // so they do not follow the ground's pattern: -4 to +4 px across, -2 to +2 px up and down
+    // The two at the sides come a little closer to the middle: 6 px when no third one is between them, and 0 to 6 px
+    // more by the hour (every 4 hours the cycle starts again)
+    let vuelo = cuando ? cuando.getDay() + cuando.getMonth() * 2 + Math.floor(cuando.getMinutes() / 10) : 0,
+      junta = (aire.length < 3 ? 6 : 0) + (cuando ? cuando.getHours() % 4 * 2 : 0);
+    aire.forEach((p, i) => {
+      let cx = (i === 2 ? lado / 2 : i === 0 ? lado * .2 + junta : lado * .8 - junta) + ((vuelo + i * 2) % 5 - 2) * 2,
+        arriba = (i === 2 ? 2 : 2 + caida) + ((vuelo + i) % 3 - 1) * 2;
+      poner(p, cx - p.ancho / 2, arriba + p.alto, pisoY + 2)
+    });
+    // The middle line: four places across the photo, in a half moon (the ends forward, and a little further out); the
+    // biggest in the two middle ones, then the left end, then the right one (3-1-2-4). Drawn from the back to the front.
+    // One that hovers stands a little further back, its shadow on its line
+    // With four, the line fills the photo's width (the ends a little out of it): the gaps between them even, wider when
+    // they are small
+    let afuera = Math.round(lado * .03),
+      lugares = [1, 2, 0, 3].slice(0, medio.length),
+      centros = [];
+    if (medio.length === 4) {
+      let fila = [2, 0, 1, 3].map(i => medio[i]),
+        largo = lado * 1.06 + 2 * afuera,
+        hueco = (largo - fila.reduce((s, p) => s + p.ancho, 0)) / 3,
+        x = (lado - largo) / 2;
+      fila.forEach(p => (centros.push(x + p.ancho / 2), x += p.ancho + hueco))
+    } else lugares.forEach(lugar => centros[lugar] = lado * (2 * lugar + 1) / 8);
+    // Each place on the ground a hair to a side by when it was won (minute, hour and day; the same win, the same
+    // photo): -4 to +4 px, so they come a little closer or further apart
+    let pulso = cuando ? cuando.getMinutes() + cuando.getHours() * 7 + cuando.getDate() * 3 : 0,
+      toque = k => ((pulso + k * 3) % 5 - 2) * 2;
+    lugares.forEach(lugar => centros[lugar] += toque(lugar));
+    lugares.map((lugar, i) => {
+      let p = medio[i],
+        cx = centros[lugar],
+        t = Math.min(1, Math.abs(cx - lado / 2) / (lado / 2));
+      return {
+        p,
+        x: cx - p.ancho / 2,
+        pie: pieMedio + curva * t * t
+      }
+    }).sort((a, b) => a.pie - b.pie).forEach(({
+      p,
+      x,
+      pie
+    }) => poner(p, x, pie - (p.flota ? Math.round(lado * .04) : 0), pie - 4));
+    // The front line, its feet just above the photo's bottom, in the gaps between the middle line's places (-3-1-2-):
+    // the biggest in the middle gap, the 2nd on the right, the 3rd on the left; two go in the outer gaps
+    let pieFrente = lado - 8,
+      entre = (a, b) => centros.length === 4 ? (centros[a] + centros[b]) / 2 : lado * (a + b + 1) / 8,
+      huecos = frente.length === 1 ? [entre(1, 2)] : frente.length === 2 ? [entre(0, 1), entre(2, 3)] : [entre(1, 2), entre(2, 3), entre(0, 1)];
+    frente.forEach((p, i) => poner(p, huecos[i] + toque(4 + i) - p.ancho / 2, pieFrente - (p.flota ? Math.round(lado * .04) : 0), pieFrente - 4))
+  }).catch(listo);
+  return foto
 }
 
 function KC(e, t) {
@@ -17376,6 +17728,24 @@ function sw(e) {
   }, k(`b`, {}, e.nombre), k(`span`, {}, e.bloqueado ?? e.que)), n)
 }
 
+// SOUND on NO: GENERAL, EFFECTS, MUSIC and NOTIFICATIONS greyed out and locked, like the LOCAL MULTIPLAYER options
+// (settings-tabs.js); only what this unlocks again is unlocked
+function PRsonidoDepende(raiz) {
+  let filas = [...raiz.querySelectorAll(`.depende-sonido`)],
+    n = null,
+    t = () => {
+      if (!raiz.isConnected && n) return void n();
+      let off = se.ajustes.silencio;
+      filas.forEach(f => {
+        f.classList.toggle(`multi-apagado`, off);
+        f.querySelectorAll(`button, input`).forEach(c => {
+          off && !c.disabled ? (c.disabled = !0, c.dataset.sinSonido = `1`) : !off && c.dataset.sinSonido && (c.disabled = !1, delete c.dataset.sinSonido)
+        })
+      })
+    };
+  t(), n = se.escuchar(t)
+}
+
 function PRsonido() {
   let e = gc(),
     [t, n, r, i] = [...e.children];
@@ -17416,7 +17786,7 @@ function cw(e, t) {
       });
       return n.classList.add(`pantalla-completa`), n
     });
-  Ec(e, {
+  PRsonidoDepende(Ec(e, {
     titulo: w().ajustes.titulo,
     clase: `cuadro-ajustes`,
     alCerrar: t,
@@ -17435,15 +17805,15 @@ function cw(e, t) {
       cambiar: e => se.ajustes.silencio === e && se.alternarSilencio(),
       que: w().ajustes.sonidoQue(PRk().rotulo(`global.silenciar`))
     }), k(`div`, {
-      class: `fila-ajuste fila-general`
+      class: `fila-ajuste fila-general depende-sonido`
     }, k(`div`, {
       class: `texto-ajuste`
     }, k(`b`, {}, w().ajustes.general), k(`span`, {}, w().ajustes.generalQue)), PRvolumenGeneral()), ...(([e, t]) => [k(`div`, {
-      class: `fila-ajuste`
+      class: `fila-ajuste depende-sonido`
     }, k(`div`, {
       class: `texto-ajuste`
     }, k(`b`, {}, w().ajustes.efectos), k(`span`, {}, w().ajustes.efectosQue)), e), k(`div`, {
-      class: `fila-ajuste`
+      class: `fila-ajuste depende-sonido`
     }, k(`div`, {
       class: `texto-ajuste`
     }, k(`b`, {}, w().ajustes.musica), k(`span`, {}, w().ajustes.musicaQue)), t)])(PRsonido()), sw({
@@ -17451,7 +17821,7 @@ function cw(e, t) {
       prendido: se.ajustes.notificaciones,
       cambiar: e => se.fijarNotificaciones(e),
       que: w().ajustes.notificacionesQue,
-      clase: `fila-notificaciones`
+      clase: `fila-notificaciones depende-sonido`
     }), k(`div`, {
       class: `fila-ajuste`
     }, k(`div`, {
@@ -17478,7 +17848,7 @@ function cw(e, t) {
     }), {
       chico: !0
     }))])(window.__PR_SALIR_JUEGO.ajuste()) : [])]
-  })
+  }).el)
 }
 
 function lw(e) {
@@ -17797,7 +18167,7 @@ function Nw(e, t, app) {
       r.hidden = !t, r.disabled = !t
     };
   // LAST BATTLE row with VIEW LOG (combat log, combat-log.js): it opens on top of this box (e)
-  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(v.fase === `lista` ? window.__PR_AMIGOS_UI?.filaCuenta?.() ?? [] : []), ...(v.fase === `lista` ? window.__PR_TRASPASO_UI?.filaCuenta?.(e) ?? [] : []), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
+  return n = Mw(e, X().tituloCuenta, `usuario`, t, (v, n, a) => (i(v), [...kw(v, t, n, a), ...(v.fase === `lista` ? window.__PR_AMIGOS_UI?.filaCuenta?.() ?? [] : []), ...(v.fase === `lista` ? window.__PR_TRASPASO_UI?.filaCuenta?.(e) ?? [] : []), ...(v.fase === `lista` ? window.__PR_RESUMEN_UI?.filaCuenta?.(e) ?? [] : []), ...PRngFila(e, app), ...(window.__PR_REGISTRO?.filaCuenta?.(e) ?? []), ...(window.__PR_REGALOS_UI?.filaCuenta?.(e) ?? [])]), [r]), i(t.control.vista()), n
 }
 
 
@@ -18841,6 +19211,13 @@ function PRe(e) {
 
 function HD(e) {
   window.__PR_FONDO?.publico?.(true), window.__PR_FONDO?.poner(null), iC(`hub`);
+  // ACCOUNT SUMMARY (account-summary.js): the home screen's numbers (Pokédex, badges) and the missions
+  // HALL OF FAME's photos (PRfotoCampeones): the app's sprites and manifest
+  PRvit.app = e;
+  window.__PR_HUB_RESUMEN = () => ({
+    hub: kD(e),
+    misiones: e.historia.estado?.misiones ?? null
+  });
   let t = jD(e),
     n = lT({
       version: FC,
@@ -20399,6 +20776,8 @@ function yO(e, t) {
 function bO(e) {
   iC(`ingreso`), e.montar(GC({
     modo: `cuenta`,
+    sprites: e.sprites,
+    manifest: e.manifest,
     version: FC,
     aviso: e.cuenta.vista().aviso,
     elegir: () => void 0,

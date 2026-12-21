@@ -96,9 +96,10 @@
   }
 
   function refrescar() {
+    // A stadium with data-fijo keeps its own floor and seats (the HALL OF FAME's photos)
     var todos = function () {
-      document.querySelectorAll(".estadio .piso").forEach(aplicar);
-      document.querySelectorAll(".estadio").forEach(aplicarGradas);
+      document.querySelectorAll(".estadio:not([data-fijo]) .piso").forEach(aplicar);
+      document.querySelectorAll(".estadio:not([data-fijo])").forEach(aplicarGradas);
       repintar();
     };
     todos();
@@ -128,5 +129,8 @@
     publico: publico,
     porcentaje: function () { return porcentaje; },
     butacas: butacas,
+    // The arena on screen now (null: the usual floor), and a stage's gym field (local-server.js: the champion teams)
+    mapa: function () { return actual; },
+    deEtapa: mapaDeEtapa,
   };
 })();
