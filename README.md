@@ -184,7 +184,8 @@ things; they are not counted as items above.
 - **Gyms, tournaments and the Champion's challenges**, including defending your
   title.
 - **Training** against a configurable AI, or watching a battle between AI teams.
-- **Missions and achievements** with gold and ticket rewards.
+- **Missions and achievements** with gold and ticket rewards, and a **Hall of Fame**
+  with your winning teams.
 
 Added in this version:
 
