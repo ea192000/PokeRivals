@@ -63,9 +63,19 @@
   grid-template-columns: repeat(3, max-content);
 }
 
+/* Attack categories: two columns of the same width, so their counts line up */
+.equipo-unico .pr-opciones.columnas-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .equipo-unico .pr-opcion {
   justify-content: space-between;
   gap: 18px;
+}
+
+.equipo-unico .pr-opcion:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 
 .equipo-unico .pr-opcion .chip-tipo {

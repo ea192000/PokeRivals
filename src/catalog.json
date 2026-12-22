@@ -1280,6 +1280,866 @@
      "id": "iron-defense"
     }
    ]
+  },
+  {
+   "id": "sanacion",
+   "numero": 11,
+   "titulo": "Sanación (curarse)",
+   "frase": "Las que curan PS: las curaciones de apoyo, Deseo y los golpes que drenan.",
+   "movimientos": [
+    {
+     "id": "roost"
+    },
+    {
+     "id": "recover"
+    },
+    {
+     "id": "soft-boiled"
+    },
+    {
+     "id": "milk-drink"
+    },
+    {
+     "id": "synthesis"
+    },
+    {
+     "id": "morning-sun"
+    },
+    {
+     "id": "moonlight"
+    },
+    {
+     "id": "slack-off"
+    },
+    {
+     "id": "rest"
+    },
+    {
+     "id": "wish"
+    },
+    {
+     "id": "absorb"
+    },
+    {
+     "id": "mega-drain"
+    },
+    {
+     "id": "giga-drain"
+    },
+    {
+     "id": "leech-life"
+    },
+    {
+     "id": "dream-eater"
+    },
+    {
+     "id": "draining-kiss"
+    }
+   ]
+  },
+  {
+   "id": "campo",
+   "numero": 12,
+   "titulo": "Campo",
+   "frase": "Cambian el clima, el terreno o la sala para todos.",
+   "movimientos": [
+    {
+     "id": "sunny-day"
+    },
+    {
+     "id": "rain-dance"
+    },
+    {
+     "id": "sandstorm"
+    },
+    {
+     "id": "snowscape"
+    },
+    {
+     "id": "defog"
+    },
+    {
+     "id": "electric-terrain"
+    },
+    {
+     "id": "grassy-terrain"
+    },
+    {
+     "id": "psychic-terrain"
+    },
+    {
+     "id": "mist"
+    },
+    {
+     "id": "trick-room"
+    },
+    {
+     "id": "wonder-room"
+    },
+    {
+     "id": "magic-room"
+    },
+    {
+     "id": "gravity"
+    }
+   ]
+  },
+  {
+   "id": "debilitamiento",
+   "numero": 13,
+   "titulo": "Debilitamiento",
+   "frase": "Debilitan de un golpe, debilitan al que los usa o se llevan al rival.",
+   "movimientos": [
+    {
+     "id": "fissure"
+    },
+    {
+     "id": "guillotine"
+    },
+    {
+     "id": "horn-drill"
+    },
+    {
+     "id": "sheer-cold"
+    },
+    {
+     "id": "self-destruct"
+    },
+    {
+     "id": "explosion"
+    },
+    {
+     "id": "misty-explosion"
+    },
+    {
+     "id": "final-gambit"
+    },
+    {
+     "id": "memento"
+    },
+    {
+     "id": "healing-wish"
+    },
+    {
+     "id": "destiny-bond"
+    },
+    {
+     "id": "perish-song"
+    }
+   ]
+  },
+  {
+   "id": "danoVariable",
+   "numero": 14,
+   "titulo": "Daño variable",
+   "frase": "El daño se calcula en el momento: fijo, por nivel, por PS, peso o velocidad, doble por una condición, al encadenar o al azar.",
+   "movimientos": [
+    {
+     "id": "seismic-toss"
+    },
+    {
+     "id": "night-shade"
+    },
+    {
+     "id": "sonic-boom"
+    },
+    {
+     "id": "dragon-rage"
+    },
+    {
+     "id": "super-fang"
+    },
+    {
+     "id": "psywave"
+    },
+    {
+     "id": "final-gambit"
+    },
+    {
+     "id": "counter"
+    },
+    {
+     "id": "mirror-coat"
+    },
+    {
+     "id": "bide"
+    },
+    {
+     "id": "low-kick"
+    },
+    {
+     "id": "grass-knot"
+    },
+    {
+     "id": "heavy-slam"
+    },
+    {
+     "id": "heat-crash"
+    },
+    {
+     "id": "gyro-ball"
+    },
+    {
+     "id": "electro-ball"
+    },
+    {
+     "id": "eruption"
+    },
+    {
+     "id": "water-spout"
+    },
+    {
+     "id": "reversal"
+    },
+    {
+     "id": "flail"
+    },
+    {
+     "id": "facade"
+    },
+    {
+     "id": "hex"
+    },
+    {
+     "id": "venoshock"
+    },
+    {
+     "id": "payback"
+    },
+    {
+     "id": "assurance"
+    },
+    {
+     "id": "fury-cutter"
+    },
+    {
+     "id": "rollout"
+    },
+    {
+     "id": "triple-kick"
+    },
+    {
+     "id": "present"
+    }
+   ]
+  },
+  {
+   "id": "critico",
+   "numero": 15,
+   "titulo": "Crítico",
+   "frase": "Pueden salir críticos, o hacen crítico el próximo golpe.",
+   "movimientos": [
+    {
+     "id": "karate-chop"
+    },
+    {
+     "id": "slash"
+    },
+    {
+     "id": "cross-chop"
+    },
+    {
+     "id": "aeroblast"
+    },
+    {
+     "id": "cross-poison"
+    },
+    {
+     "id": "leaf-blade"
+    },
+    {
+     "id": "sky-attack"
+    },
+    {
+     "id": "air-cutter"
+    },
+    {
+     "id": "attack-order"
+    },
+    {
+     "id": "blaze-kick"
+    },
+    {
+     "id": "poison-tail"
+    },
+    {
+     "id": "psycho-cut"
+    },
+    {
+     "id": "spacial-rend"
+    },
+    {
+     "id": "shadow-claw"
+    },
+    {
+     "id": "night-slash"
+    },
+    {
+     "id": "focus-energy"
+    }
+   ]
+  },
+  {
+   "id": "enEquipo",
+   "numero": 16,
+   "titulo": "En equipo",
+   "frase": "Ayudan a tu equipo o afectan a varios rivales a la vez.",
+   "movimientos": [
+    {
+     "id": "captivate"
+    },
+    {
+     "id": "charm"
+    },
+    {
+     "id": "cotton-spore"
+    },
+    {
+     "id": "dark-void"
+    },
+    {
+     "id": "glare"
+    },
+    {
+     "id": "growl"
+    },
+    {
+     "id": "haze"
+    },
+    {
+     "id": "kinesis"
+    },
+    {
+     "id": "leer"
+    },
+    {
+     "id": "light-screen"
+    },
+    {
+     "id": "poison-powder"
+    },
+    {
+     "id": "reflect"
+    },
+    {
+     "id": "roar"
+    },
+    {
+     "id": "sand-attack"
+    },
+    {
+     "id": "scary-face"
+    },
+    {
+     "id": "screech"
+    },
+    {
+     "id": "sing"
+    },
+    {
+     "id": "sleep-powder"
+    },
+    {
+     "id": "spikes"
+    },
+    {
+     "id": "stealth-rock"
+    },
+    {
+     "id": "stun-spore"
+    },
+    {
+     "id": "tail-whip"
+    },
+    {
+     "id": "toxic-spikes"
+    },
+    {
+     "id": "whirlwind"
+    },
+    {
+     "id": "wish"
+    },
+    {
+     "id": "flash"
+    },
+    {
+     "id": "healing-wish"
+    },
+    {
+     "id": "memento"
+    },
+    {
+     "id": "perish-song"
+    }
+   ]
+  },
+  {
+   "id": "deContacto",
+   "numero": 17,
+   "titulo": "De contacto",
+   "frase": "Golpean tocando al rival.",
+   "movimientos": [
+    {
+     "id": "fire-punch"
+    },
+    {
+     "id": "thunder-punch"
+    },
+    {
+     "id": "ice-punch"
+    },
+    {
+     "id": "poison-jab"
+    },
+    {
+     "id": "x-scissor"
+    },
+    {
+     "id": "tackle"
+    },
+    {
+     "id": "scratch"
+    },
+    {
+     "id": "fury-swipes"
+    },
+    {
+     "id": "vine-whip"
+    },
+    {
+     "id": "bite"
+    },
+    {
+     "id": "double-kick"
+    },
+    {
+     "id": "karate-chop"
+    },
+    {
+     "id": "low-kick"
+    },
+    {
+     "id": "astonish"
+    },
+    {
+     "id": "pursuit"
+    },
+    {
+     "id": "bug-bite"
+    },
+    {
+     "id": "metal-claw"
+    },
+    {
+     "id": "pound"
+    },
+    {
+     "id": "stomp"
+    },
+    {
+     "id": "slam"
+    },
+    {
+     "id": "horn-attack"
+    },
+    {
+     "id": "slash"
+    },
+    {
+     "id": "fury-attack"
+    },
+    {
+     "id": "double-slap"
+    },
+    {
+     "id": "rage"
+    },
+    {
+     "id": "fire-fang"
+    },
+    {
+     "id": "ice-fang"
+    },
+    {
+     "id": "thunder-fang"
+    },
+    {
+     "id": "zen-headbutt"
+    },
+    {
+     "id": "assurance"
+    },
+    {
+     "id": "brick-break"
+    },
+    {
+     "id": "crabhammer"
+    },
+    {
+     "id": "crunch"
+    },
+    {
+     "id": "headbutt"
+    },
+    {
+     "id": "lick"
+    },
+    {
+     "id": "sucker-punch"
+    },
+    {
+     "id": "mach-punch"
+    },
+    {
+     "id": "close-combat"
+    },
+    {
+     "id": "superpower"
+    },
+    {
+     "id": "power-whip"
+    },
+    {
+     "id": "iron-tail"
+    },
+    {
+     "id": "dragon-tail"
+    },
+    {
+     "id": "bullet-punch"
+    },
+    {
+     "id": "cross-chop"
+    },
+    {
+     "id": "cross-poison"
+    },
+    {
+     "id": "dynamic-punch"
+    },
+    {
+     "id": "fury-cutter"
+    },
+    {
+     "id": "iron-head"
+    },
+    {
+     "id": "reversal"
+    },
+    {
+     "id": "rock-smash"
+    },
+    {
+     "id": "steel-wing"
+    },
+    {
+     "id": "triple-kick"
+    },
+    {
+     "id": "rapid-spin"
+    },
+    {
+     "id": "thief"
+    },
+    {
+     "id": "covet"
+    },
+    {
+     "id": "cut"
+    },
+    {
+     "id": "mega-punch"
+    },
+    {
+     "id": "mega-kick"
+    },
+    {
+     "id": "hyper-fang"
+    },
+    {
+     "id": "dizzy-punch"
+    },
+    {
+     "id": "leech-life"
+    },
+    {
+     "id": "comet-punch"
+    },
+    {
+     "id": "super-fang"
+    },
+    {
+     "id": "flail"
+    },
+    {
+     "id": "focus-punch"
+    },
+    {
+     "id": "arm-thrust"
+    },
+    {
+     "id": "blaze-kick"
+    },
+    {
+     "id": "crush-claw"
+    },
+    {
+     "id": "dragon-claw"
+    },
+    {
+     "id": "knock-off"
+    },
+    {
+     "id": "meteor-mash"
+    },
+    {
+     "id": "needle-arm"
+    },
+    {
+     "id": "payback"
+    },
+    {
+     "id": "poison-tail"
+    },
+    {
+     "id": "sky-uppercut"
+    },
+    {
+     "id": "gyro-ball"
+    },
+    {
+     "id": "smart-strike"
+    },
+    {
+     "id": "shadow-claw"
+    },
+    {
+     "id": "night-slash"
+    },
+    {
+     "id": "double-edge"
+    },
+    {
+     "id": "last-resort"
+    },
+    {
+     "id": "flare-blitz"
+    },
+    {
+     "id": "wild-charge"
+    },
+    {
+     "id": "drill-peck"
+    },
+    {
+     "id": "flame-charge"
+    },
+    {
+     "id": "take-down"
+    },
+    {
+     "id": "rollout"
+    },
+    {
+     "id": "flame-wheel"
+    },
+    {
+     "id": "spark"
+    },
+    {
+     "id": "megahorn"
+    },
+    {
+     "id": "brave-bird"
+    },
+    {
+     "id": "outrage"
+    },
+    {
+     "id": "play-rough"
+    },
+    {
+     "id": "raging-bull"
+    },
+    {
+     "id": "high-horsepower"
+    },
+    {
+     "id": "liquidation"
+    },
+    {
+     "id": "wave-crash"
+    },
+    {
+     "id": "aqua-jet"
+    },
+    {
+     "id": "body-slam"
+    },
+    {
+     "id": "extreme-speed"
+    },
+    {
+     "id": "aerial-ace"
+    },
+    {
+     "id": "supercell-slam"
+    },
+    {
+     "id": "bounce"
+    },
+    {
+     "id": "triple-dive"
+    },
+    {
+     "id": "high-jump-kick"
+    },
+    {
+     "id": "phantom-force"
+    },
+    {
+     "id": "feint-attack"
+    },
+    {
+     "id": "lunge"
+    },
+    {
+     "id": "strength"
+    },
+    {
+     "id": "leaf-blade"
+    },
+    {
+     "id": "jump-kick"
+    },
+    {
+     "id": "volt-tackle"
+    },
+    {
+     "id": "thrash"
+    },
+    {
+     "id": "sky-attack"
+    },
+    {
+     "id": "meteor-assault"
+    },
+    {
+     "id": "facade"
+    },
+    {
+     "id": "pounce"
+    },
+    {
+     "id": "shadow-punch"
+    },
+    {
+     "id": "wood-hammer"
+    },
+    {
+     "id": "heavy-slam"
+    },
+    {
+     "id": "heat-crash"
+    },
+    {
+     "id": "quick-attack"
+    },
+    {
+     "id": "u-turn"
+    },
+    {
+     "id": "flip-turn"
+    },
+    {
+     "id": "dig"
+    },
+    {
+     "id": "dive"
+    },
+    {
+     "id": "fly"
+    },
+    {
+     "id": "peck"
+    },
+    {
+     "id": "wing-attack"
+    },
+    {
+     "id": "dragon-ascent"
+    },
+    {
+     "id": "shadow-force"
+    },
+    {
+     "id": "giga-impact"
+    },
+    {
+     "id": "night-shade"
+    },
+    {
+     "id": "rock-throw"
+    },
+    {
+     "id": "sludge-bomb"
+    },
+    {
+     "id": "earth-power"
+    },
+    {
+     "id": "waterfall"
+    },
+    {
+     "id": "electroweb"
+    },
+    {
+     "id": "magma-storm"
+    },
+    {
+     "id": "water-spout"
+    },
+    {
+     "id": "sky-drop"
+    },
+    {
+     "id": "stone-edge"
+    },
+    {
+     "id": "brutal-swing"
+    },
+    {
+     "id": "rolling-kick"
+    },
+    {
+     "id": "eruption"
+    },
+    {
+     "id": "circle-throw"
+    },
+    {
+     "id": "bind"
+    },
+    {
+     "id": "bide"
+    },
+    {
+     "id": "draco-meteor"
+    },
+    {
+     "id": "aqua-tail"
+    },
+    {
+     "id": "fissure"
+    },
+    {
+     "id": "guillotine"
+    },
+    {
+     "id": "horn-drill"
+    }
+   ]
   }
  ],
  "sinCategoria": []

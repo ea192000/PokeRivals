@@ -13,6 +13,8 @@
   // vista: actions shown at different moments of the same screen (only those of the same vista clash)
   // otros: a loose action of a very specific moment; it works like the others of its screen but is listed under
   // OTHER CONTROLS
+  // conAyuda: a screen action that may share its key with HELP (general.ayuda), because its screen has no "?"
+  // and HELP only takes the key where there is one
   var SECCIONES = [
     { id: "general", acciones: [
       { id: "principal", tecla: "Enter", siempre: true },
@@ -68,7 +70,8 @@
       // ROUTE BATTLE: also in the gym, the welcome box and the end screens (lost gym fight, ANOTHER ROUTE)
       { id: "ruta", tecla: "r", tambien: ["gimnasio", "bienvenida", "finCombate:derrota", "finCombate:ruta"] },
       { id: "desafios", tecla: "c" },
-      { id: "comoSeJuega", tecla: "p" },
+      // HOW TO PLAY shares its key with HELP (conAyuda): the home screen has no "?", so HELP lets the key through
+      { id: "comoSeJuega", tecla: "h", conAyuda: true },
       // SETTINGS here and in How to play; SET UP in training and network battle
       { id: "configurar", tecla: "o", tambien: ["entrenamiento", "red"] },
     ] },
@@ -268,9 +271,10 @@
       return lista;
     }
     todas(global, function (b) { return b.id !== "pausa"; });
-    // General keys never share a key with each other nor with any screen key, wherever they work
+    // General keys never share a key with each other nor with any screen key, wherever they work (HELP may with
+    // the conAyuda ones)
     if (s.id === "general") {
-      SECCIONES.forEach(function (sec) { if (sec.id !== "fijas" && sec !== global) todas(sec); });
+      SECCIONES.forEach(function (sec) { if (sec.id !== "fijas" && sec !== global) todas(sec, function (b) { return !(a.id === "ayuda" && b.conAyuda); }); });
       return lista;
     }
     // Screen keys: every key of its own section, those of other sections that share a screen (and a vista) with it,
@@ -279,7 +283,7 @@
     SECCIONES.forEach(function (sec) {
       if (sec !== s && sec !== general && sec !== global && sec.id !== "fijas") todas(sec, function (b) { return juntos(a, b); });
     });
-    todas(general);
+    todas(general, function (b) { return !(a.conAyuda && b.id === "ayuda"); });
     return lista;
   }
 

@@ -376,21 +376,24 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "fly": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 90,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "dig": {
       "tipo": "ground",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "earthquake": {
       "tipo": "ground",
@@ -404,14 +407,16 @@
       "clase": "fisico",
       "poder": 100,
       "precision": 75,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "waterfall": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "flamethrower": {
       "tipo": "fire",
@@ -425,7 +430,8 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "ice-beam": {
       "tipo": "ice",
@@ -439,21 +445,24 @@
       "clase": "fisico",
       "poder": 75,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "fire-punch": {
       "tipo": "fire",
       "clase": "fisico",
       "poder": 75,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "thunder-punch": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 75,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "fire-blast": {
       "tipo": "fire",
@@ -474,7 +483,8 @@
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "thunderbolt": {
       "tipo": "electric",
@@ -530,42 +540,48 @@
       "clase": "especial",
       "poder": 90,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "poison-jab": {
       "tipo": "poison",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "dragon-tail": {
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 60,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "sucker-punch": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "crunch": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "x-scissor": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "dazzling-gleam": {
       "tipo": "fairy",
@@ -579,7 +595,8 @@
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "air-slash": {
       "tipo": "flying",
@@ -600,7 +617,8 @@
       "clase": "fisico",
       "poder": 75,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "hyper-beam": {
       "tipo": "normal",
@@ -614,21 +632,24 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "double-edge": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "headbutt": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "tri-attack": {
       "tipo": "normal",
@@ -677,7 +698,8 @@
       "clase": "fisico",
       "poder": 100,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "ice-shard": {
       "tipo": "ice",
@@ -698,7 +720,8 @@
       "clase": "fisico",
       "poder": 50,
       "precision": 90,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "stealth-rock": {
       "tipo": "rock",
@@ -726,7 +749,8 @@
       "clase": "fisico",
       "poder": 30,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "psybeam": {
       "tipo": "psychic",
@@ -782,14 +806,16 @@
       "clase": "fisico",
       "poder": 90,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "power-whip": {
       "tipo": "grass",
       "clase": "fisico",
       "poder": 120,
       "precision": 85,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "solar-beam": {
       "tipo": "grass",
@@ -887,56 +913,64 @@
       "clase": "fisico",
       "poder": 85,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "quick-attack": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "extreme-speed": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "phantom-force": {
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 90,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "mach-punch": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "high-jump-kick": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 130,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "wild-charge": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 90,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "supercell-slam": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 100,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "discharge": {
       "tipo": "electric",
@@ -950,42 +984,48 @@
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "dive": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "flip-turn": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "flame-charge": {
       "tipo": "fire",
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "aerial-ace": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 60,
       "precision": null,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "bounce": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 85,
       "precision": 85,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "icy-wind": {
       "tipo": "ice",
@@ -1027,7 +1067,8 @@
       "clase": "fisico",
       "poder": 60,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "counter": {
       "tipo": "fighting",
@@ -1055,7 +1096,8 @@
       "clase": "especial",
       "poder": 55,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "string-shot": {
       "tipo": "bug",
@@ -1076,28 +1118,32 @@
       "clase": "fisico",
       "poder": 100,
       "precision": 80,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "close-combat": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "megahorn": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 120,
       "precision": 85,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "brave-bird": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "hurricane": {
       "tipo": "flying",
@@ -1139,7 +1185,8 @@
       "clase": "especial",
       "poder": 90,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "aura-sphere": {
       "tipo": "fighting",
@@ -1153,14 +1200,16 @@
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "scratch": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "water-gun": {
       "tipo": "water",
@@ -1188,21 +1237,24 @@
       "clase": "fisico",
       "poder": 45,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "fury-swipes": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 18,
       "precision": 80,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "peck": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 35,
       "precision": 100,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "bubble": {
       "tipo": "water",
@@ -1230,14 +1282,16 @@
       "clase": "fisico",
       "poder": 15,
       "precision": 85,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "bite": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "confusion": {
       "tipo": "psychic",
@@ -1279,14 +1333,16 @@
       "clase": "fisico",
       "poder": 30,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "wing-attack": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "bubble-beam": {
       "tipo": "water",
@@ -1307,21 +1363,25 @@
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "low-kick": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "astonish": {
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 30,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "absorb": {
       "tipo": "grass",
@@ -1356,21 +1416,24 @@
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "bug-bite": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "metal-claw": {
       "tipo": "steel",
       "clase": "fisico",
       "poder": 50,
       "precision": 95,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "screech": {
       "tipo": "normal",
@@ -1461,70 +1524,81 @@
       "clase": "fisico",
       "poder": 90,
       "precision": 85,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "rollout": {
       "tipo": "rock",
       "clase": "fisico",
       "poder": 30,
       "precision": 90,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "pound": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 35
+      "pp": 35,
+      "deContacto": true
     },
     "stomp": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 65,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "slam": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
       "precision": 75,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "horn-attack": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 65,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "slash": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "fury-attack": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
       "precision": 85,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "double-slap": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 15,
       "precision": 85,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "rage": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 20,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "water-pulse": {
       "tipo": "water",
@@ -1538,49 +1612,56 @@
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "spark": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 65,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "fire-fang": {
       "tipo": "fire",
       "clase": "fisico",
       "poder": 65,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "ice-fang": {
       "tipo": "ice",
       "clase": "fisico",
       "poder": 65,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "thunder-fang": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 65,
       "precision": 95,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "zen-headbutt": {
       "tipo": "psychic",
       "clase": "fisico",
       "poder": 80,
       "precision": 90,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "assurance": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "fire-spin": {
       "tipo": "fire",
@@ -1594,7 +1675,8 @@
       "clase": "especial",
       "poder": 60,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "sludge": {
       "tipo": "poison",
@@ -1706,63 +1788,73 @@
       "clase": "fisico",
       "poder": 10,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "rock-smash": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "dynamic-punch": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
       "precision": 50,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "cross-chop": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
       "precision": 80,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "reversal": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 0,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "steel-wing": {
       "tipo": "steel",
       "clase": "fisico",
       "poder": 70,
       "precision": 90,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "feint-attack": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
       "precision": null,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "fury-cutter": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 40,
       "precision": 95,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "rapid-spin": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 40
+      "pp": 40,
+      "deContacto": true
     },
     "sacred-fire": {
       "tipo": "fire",
@@ -1778,7 +1870,8 @@
       "poder": 100,
       "precision": 95,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "conCritico": 0.25
     },
     "octazooka": {
       "tipo": "water",
@@ -1928,28 +2021,33 @@
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "cross-poison": {
       "tipo": "poison",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "lunge": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "bullet-punch": {
       "tipo": "steel",
       "clase": "fisico",
       "poder": 40,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "hydro-pump": {
       "tipo": "water",
@@ -2054,14 +2152,16 @@
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "covet": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true
     },
     "rock-polish": {
       "tipo": "rock",
@@ -2152,35 +2252,41 @@
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 30
+      "pp": 30,
+      "deContacto": true
     },
     "strength": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "mega-punch": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "leaf-blade": {
       "tipo": "grass",
       "clase": "fisico",
       "poder": 90,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true,
+      "conCritico": 0.5
     },
     "brutal-swing": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "egg-bomb": {
       "tipo": "normal",
@@ -2194,49 +2300,56 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "jump-kick": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 100,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "rolling-kick": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "hyper-fang": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "dizzy-punch": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "leech-life": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "volt-tackle": {
       "tipo": "electric",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "sonic-boom": {
       "tipo": "normal",
@@ -2271,7 +2384,8 @@
       "clase": "fisico",
       "poder": 18,
       "precision": 85,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "pin-missile": {
       "tipo": "bug",
@@ -2390,14 +2504,16 @@
       "clase": "fisico",
       "poder": 0,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "flail": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "pay-day": {
       "tipo": "normal",
@@ -2411,7 +2527,8 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "petal-dance": {
       "tipo": "grass",
@@ -2432,14 +2549,17 @@
       "clase": "fisico",
       "poder": 140,
       "precision": 90,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "meteor-assault": {
       "tipo": "fighting",
       "clase": "fisico",
       "poder": 150,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "psystrike": {
       "tipo": "psychic",
@@ -2453,14 +2573,16 @@
       "clase": "fisico",
       "poder": 150,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "bide": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
       "precision": null,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "perish-song": {
       "tipo": "normal",
@@ -2551,28 +2673,32 @@
       "clase": "fisico",
       "poder": 85,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "wave-crash": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "raging-bull": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 90,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "air-cutter": {
       "tipo": "flying",
       "clase": "especial",
       "poder": 60,
       "precision": 95,
-      "pp": 25
+      "pp": 25,
+      "conCritico": 0.25
     },
     "arm-thrust": {
       "tipo": "fighting",
@@ -2580,7 +2706,8 @@
       "poder": 15,
       "precision": 100,
       "pp": 20,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "attack-order": {
       "tipo": "bug",
@@ -2588,7 +2715,8 @@
       "poder": 90,
       "precision": 100,
       "pp": 15,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "conCritico": 0.25
     },
     "blast-burn": {
       "tipo": "fire",
@@ -2602,7 +2730,9 @@
       "clase": "fisico",
       "poder": 85,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "bullet-seed": {
       "tipo": "grass",
@@ -2623,7 +2753,8 @@
       "clase": "fisico",
       "poder": 75,
       "precision": 95,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "dark-void": {
       "tipo": "dark",
@@ -2647,14 +2778,16 @@
       "poder": 120,
       "precision": 100,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "dragon-claw": {
       "tipo": "dragon",
       "clase": "fisico",
       "poder": 80,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "draining-kiss": {
       "tipo": "fairy",
@@ -2669,14 +2802,16 @@
       "poder": 150,
       "precision": 100,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "facade": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "flame-burst": {
       "tipo": "fire",
@@ -2719,7 +2854,8 @@
       "clase": "fisico",
       "poder": 65,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "luster-purge": {
       "tipo": "psychic",
@@ -2742,14 +2878,16 @@
       "poder": 100,
       "precision": 75,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "meteor-mash": {
       "tipo": "steel",
       "clase": "fisico",
       "poder": 90,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "mist-ball": {
       "tipo": "psychic",
@@ -2765,7 +2903,8 @@
       "poder": 60,
       "precision": 100,
       "pp": 15,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "overheat": {
       "tipo": "fire",
@@ -2779,21 +2918,25 @@
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "poison-tail": {
       "tipo": "poison",
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 25
+      "pp": 25,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "pounce": {
       "tipo": "bug",
       "clase": "fisico",
       "poder": 50,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "psycho-boost": {
       "tipo": "psychic",
@@ -2808,7 +2951,8 @@
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 20
+      "pp": 20,
+      "conCritico": 0.25
     },
     "roar-of-time": {
       "tipo": "dragon",
@@ -2839,14 +2983,16 @@
       "poder": 120,
       "precision": 100,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "deContacto": true
     },
     "shadow-punch": {
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 60,
       "precision": null,
-      "pp": 20
+      "pp": 20,
+      "deContacto": true
     },
     "shock-wave": {
       "tipo": "electric",
@@ -2867,7 +3013,8 @@
       "clase": "fisico",
       "poder": 85,
       "precision": 90,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "spacial-rend": {
       "tipo": "dragon",
@@ -2875,7 +3022,8 @@
       "poder": 100,
       "precision": 95,
       "pp": 5,
-      "sinAprendiz": true
+      "sinAprendiz": true,
+      "conCritico": 0.25
     },
     "struggle-bug": {
       "tipo": "bug",
@@ -2889,14 +3037,16 @@
       "clase": "especial",
       "poder": 150,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "wood-hammer": {
       "tipo": "grass",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true
     },
     "yawn": {
       "tipo": "normal",
@@ -2924,14 +3074,16 @@
       "clase": "especial",
       "poder": 130,
       "precision": 90,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "aqua-tail": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 90,
       "precision": 90,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "muddy-water": {
       "tipo": "water",
@@ -2952,21 +3104,24 @@
       "clase": "fisico",
       "poder": 0,
       "precision": 30,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "guillotine": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
       "precision": 30,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "horn-drill": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 0,
       "precision": 30,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "sheer-cold": {
       "tipo": "ice",
@@ -3036,49 +3191,58 @@
       "clase": "fisico",
       "poder": 150,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "smart-strike": {
       "tipo": "steel",
       "clase": "fisico",
       "poder": 70,
       "precision": null,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "shadow-claw": {
       "tipo": "ghost",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "night-slash": {
       "tipo": "dark",
       "clase": "fisico",
       "poder": 70,
       "precision": 100,
-      "pp": 15
+      "pp": 15,
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "last-resort": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 140,
       "precision": 100,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "giga-impact": {
       "tipo": "normal",
       "clase": "fisico",
       "poder": 150,
       "precision": 90,
-      "pp": 5
+      "pp": 5,
+      "deContacto": true
     },
     "triple-dive": {
       "tipo": "water",
       "clase": "fisico",
       "poder": 30,
       "precision": 95,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "reflect-type": {
       "tipo": "normal",
@@ -3113,7 +3277,8 @@
       "clase": "fisico",
       "poder": 95,
       "precision": 95,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "toxic-spikes": {
       "tipo": "poison",
@@ -3162,21 +3327,24 @@
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "heat-crash": {
       "tipo": "fire",
       "clase": "fisico",
       "poder": 120,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "sky-drop": {
       "tipo": "flying",
       "clase": "fisico",
       "poder": 60,
       "precision": 100,
-      "pp": 10
+      "pp": 10,
+      "deContacto": true
     },
     "minimize": {
       "tipo": "normal",

@@ -5212,23 +5212,33 @@ function Hu(e) {
   } : null
 }
 
+// Best item of the inventory for a team member's empty slot (cual: equipable / baya), like the editor's item list:
+// what fits the slot and does something for it, in prRangoObj order. usados counts what other members already got.
+function prMejorObjeto(inv, tit, cual, usados = new Map) {
+  let lista = inv.filter(n => {
+    if (n.clase === `evolucion` || n.clase === `pocion` || n.cantidad - (usados.get(n.objeto) ?? 0) <= 0) return !1;
+    let o = Yt(n.objeto);
+    // The item slot only gets held items here (a crystal or a policy is chosen by hand there)
+    return (cual === `baya` ? prCabeEnHueco(o, `baya`) && prCabeJunto(o, tit.equipable) : o?.clase === `equipable`) && (tit.sirve ? tit.sirve(o) : !(o?.efecto?.k === `mega` || o?.efecto?.especies || o?.efecto?.k === `zExclusivo`))
+  });
+  let mejor = lista.sort((x, y) => prRangoObj(Yt(x.objeto), tit.miembro) - prRangoObj(Yt(y.objeto), tit.miembro))[0];
+  return mejor && usados.set(mejor.objeto, (usados.get(mejor.objeto) ?? 0) + 1), mejor
+}
+
 function Uu(e, t) {
-  for (let n of t) {
-    let ef = Yt(n.objeto)?.efecto;
-    // Megas / species held items / exclusive Z crystals: not a generic "equip anyone" tip
-    if (n.clase === `evolucion` || n.clase === `pocion` || ef?.k === `mega` || ef?.especies || ef?.k === `zExclusivo`) continue;
-    let esUnico = n.clase === `baya` || n.clase === `consumible` || n.clase === `cristal`,
-      // Not a second Z crystal or policy next to the one in its item slot
-      t = e.find(e => esUnico ? !e.conBaya && prCabeJunto(Yt(n.objeto), e.equipable) : !e.conEquipable);
-    if (t) return {
-      k: `equipar`,
-      hueco: t.hueco,
-      cual: esUnico ? `baya` : n.clase,
-      objeto: n.objeto,
-      nombre: t.nombre,
-      objetoNombre: prNombreObjeto(n)
+  for (let r of e)
+    for (let cual of [`equipable`, `baya`]) {
+      if (cual === `baya` ? r.conBaya : r.conEquipable) continue;
+      let n = prMejorObjeto(t, r, cual);
+      if (n) return {
+        k: `equipar`,
+        hueco: r.hueco,
+        cual,
+        objeto: n.objeto,
+        nombre: r.nombre,
+        objetoNombre: prNombreObjeto(n)
+      }
     }
-  }
   return null
 }
 
@@ -5367,18 +5377,6 @@ function prNombres(e) {
   return e.length < 2 ? e[0] ?? `` : e.length === 2 ? e.join(n.o) : n.tusPokemon
 }
 
-function prSirveDeEquipo(e) {
-  if (e.clase === `evolucion` || e.clase === `pocion` || e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal`) return !1;
-  let t = Yt(e.objeto);
-  return !(t?.efecto.k === `mega` || t?.efecto.especies)
-}
-
-function prSirveDeBaya(e) {
-  if (!(e.clase === `baya` || e.clase === `consumible` || e.clase === `cristal`)) return !1;
-  // Exclusive Z crystals only fit their species (same idea as Light Ball / mega stones)
-  return Yt(e.objeto)?.efecto?.k !== `zExclusivo`
-}
-
 // One of each per Pokémon: "cristal" (Z crystal) or "seguro" (policy), they fit both slots; null for the rest
 function prUnico(o) {
   let k = o?.efecto?.k;
@@ -5404,6 +5402,53 @@ function prRepartir(vacio, lista, permite) {
   })
 }
 
+// Item made for some species (Mega Stone, species item, exclusive Z crystal): whether it is this member's; null for the rest
+function prEsDeEspecie(o, m) {
+  let f = o?.efecto;
+  if (!f || !m) return null;
+  if (f.k === `mega`) return m.dex === f.base;
+  if (f.especies) return f.especies.includes(m.dex);
+  if (f.k === `zExclusivo`) return prEncajaZEx(f, m);
+  return null
+}
+// Whether an item does something for this member (m, at team place puesto), after the slot's own filter: a type booster
+// (Z crystal, gem, type item) needs a move of its type (any move for a Z crystal, a damaging one for the rest), a resist
+// berry needs a super effective hit of its type to stop (unless it holds the Tera Orb: its types may change), the
+// Eviolite needs an evolution left, a Choice item at most one move, Muscle Band / Wise Glasses / Choice Band / Choice
+// Specs a damaging move of their class, Heavy-Duty Boots a Pokémon that touches the floor,
+// Shell Bell a contact move, Scope Lens a move with critical hits (or Sniper), and an item of a species only goes to that species
+function prSirveA(o, m, puesto, manifest) {
+  let f = o?.efecto;
+  if (!f || !m || !manifest) return !0;
+  let propio = prEsDeEspecie(o, m);
+  if (propio !== null) return propio;
+  if (f.k === `zTipo` || f.k === `gema` || f.k === `tipo`) return (m.movimientos || []).some(id => {
+    let mv = manifest.movimientos[id];
+    return !!mv && mv.tipo === f.tipo && (f.k === `zTipo` || mv.poder > 0)
+  });
+  if (f.k === `mineral`) return qt(m.dex).length > 0;
+  if ((f.k === `panuelo` || f.k === `cintaEleccion` || f.k === `gafasEleccion`) && (m.movimientos || []).filter(id => id != null).length > 1) return !1;
+  if (f.k === `cintaFuerte` || f.k === `gafas` || f.k === `cintaEleccion` || f.k === `gafasEleccion`) return (m.movimientos || []).some(id => {
+    let mv = manifest.movimientos[id];
+    return !!mv && mv.poder > 0 && mv.clase === (f.k === `gafas` || f.k === `gafasEleccion` ? `especial` : `fisico`)
+  });
+  // Shell Bell: a contact move; Scope Lens: a move that can already land a critical hit, or Sniper (manifest.json
+  // deContacto / conCritico, the same hits the fight checks)
+  if (f.k === `cascabel`) return (m.movimientos || []).some(id => !!manifest.movimientos[id]?.deContacto);
+  if (f.k === `periscopio`) return window.__PR_PASIVAS_SRV?.de(m.slot)?.pasiva === `sniper` || (m.movimientos || []).some(id => manifest.movimientos[id]?.conCritico > 0);
+  if (f.k === `botas`) return !(window.__PR_PASIVAS_SRV?.de(m.slot)?.pasiva === `levitate` || globalThis.__PR_NO_PISA?.((m.key || ``).split(`#`)[0]));
+  if (f.k === `resiste` && f.tipo !== `normal`) {
+    if (Yt(m.equipable)?.efecto?.k === `teraAstral`) return !0;
+    return Dt(manifest.efectividad, f.tipo, prTiposEditor(m.key, manifest.pokemon[m.key]?.tipos, puesto)) >= 2
+  }
+  return !0
+}
+// Order of suggested items: the member's species items, Tera / Dynamax items, the rest of held items, Z crystals,
+// policies, herbs, seeds, gems and berries last
+function prRangoObj(o, m) {
+  let k = o?.efecto?.k ?? ``;
+  return prEsDeEspecie(o, m) === !0 ? 0 : k === `teraNatural` || k === `teraAstral` || k === `dinamax` ? 1 : o?.clase === `baya` ? 8 : prUnico(o) === `cristal` ? 3 : prUnico(o) === `seguro` ? 4 : k.startsWith(`hierba`) ? 5 : k.startsWith(`semilla`) ? 6 : k === `gema` ? 7 : 2
+}
 // Exclusive Z crystal ↔ team member (by species key or dex)
 function prEncajaZEx(efecto, m) {
   if (!efecto || efecto.k !== `zExclusivo` || !m) return !1;
@@ -5419,11 +5464,12 @@ function prConsejosHub(e) {
   let t = L().guia,
     r = Lu(e),
     i = r !== null && r.equipo >= r.listo,
-    a = e.inventario.find(prSirveDeBaya),
-    o = e.inventario.find(prSirveDeEquipo),
+    // Each member's best item for each empty slot (same rule as the editor), grouped by item: "EQUIP X TO A, B"
+    a = new Map,
+    o = new Map,
+    usadosBaya = new Map,
+    usadosEquipo = new Map,
     s = [],
-    c = [],
-    l = [],
     u = [],
     h = [],
     m = [],
@@ -5433,8 +5479,10 @@ function prConsejosHub(e) {
     at(r.nivel) > r.movimientos && h.push(d);
     r.nuevos > 0 && m.push([d, r.nuevos]);
     r.evoluciona && v.push(d);
-    !r.conBaya && a && c.push(d);
-    !r.conEquipable && o && l.push(d);
+    let mb = r.conBaya ? null : prMejorObjeto(e.inventario, r, `baya`, usadosBaya),
+      me = r.conEquipable ? null : prMejorObjeto(e.inventario, r, `equipable`, usadosEquipo);
+    mb && (a.has(mb.objeto) || a.set(mb.objeto, [mb, []]), a.get(mb.objeto)[1].push(d));
+    me && (o.has(me.objeto) || o.set(me.objeto, [me, []]), o.get(me.objeto)[1].push(d));
     !i && e.caramelos > 0 && r.nivel < e.tope && u.push(d)
   }
   // Free move slots, new moves and evolutions go in one line each however many: "DRAGONITE AND 2 MORE…"
@@ -5450,13 +5498,11 @@ function prConsejosHub(e) {
     texto: v.length === 1 ? `${v[0]} ${t.puedeEvolucionar}` : t.puedeEvolucionarVarios(v[0], v.length - 1),
     accion: !0
   });
-  return a && c.length && s.push({
-    texto: t.equipar(prNombreObjeto(a).toUpperCase(), prNombres(c)),
+  for (let [n, quienes] of [...o.values(), ...a.values()]) s.push({
+    texto: t.equipar(prNombreObjeto(n).toUpperCase(), prNombres(quienes)),
     accion: !0
-  }), o && l.length && s.push({
-    texto: t.equipar(prNombreObjeto(o).toUpperCase(), prNombres(l)),
-    accion: !0
-  }), u.length && s.push({
+  });
+  return u.length && s.push({
     texto: t.subir(prNombres(u)),
     accion: !0
   }), s
@@ -6378,7 +6424,8 @@ function gf(e, t, n) {
       let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && (o.efecto.especies ? o.efecto.especies.includes(e.delHueco(r)?.dex) : e.delHueco(r)?.dex === o.efecto.base));
       s >= 0 && a.cantidad > 0 && (puesto[s] = a.objeto, a.cantidad--)
     }
-    let l = hf(vacio.map((e, t) => e && puesto[t] == null), resto),
+    resto.sort((x, y) => prRangoObj(Yt(x.objeto)) - prRangoObj(Yt(y.objeto)));
+    let l = prRepartir(vacio.map((e, t) => e && puesto[t] == null), resto, (r, id) => prSirveA(Yt(id), e.delHueco(r), r, e.ctx.manifest)),
       c = puesto[t] ?? l[t];
     return c == null ? void 0 : Yt(c)
   }
@@ -6395,8 +6442,9 @@ function gf(e, t, n) {
       let s = e.equipo().miembros.findIndex((i, r) => vacio[r] && puesto[r] == null && prEncajaZEx(o.efecto, e.delHueco(r)) && prCabeJunto(o, e.delHueco(r)?.equipable));
       s >= 0 && a.cantidad > 0 && (puesto[s] = a.objeto, a.cantidad--)
     }
-    // Never a second Z crystal or policy next to the one in the item slot
-    let l = prRepartir(vacio.map((e, t) => e && puesto[t] == null), resto, (r, id) => prCabeJunto(Yt(id), e.delHueco(r)?.equipable)),
+    // Never a second Z crystal or policy next to the one in the item slot; same order as the item list
+    resto.sort((x, y) => prRangoObj(Yt(x.objeto)) - prRangoObj(Yt(y.objeto)));
+    let l = prRepartir(vacio.map((e, t) => e && puesto[t] == null), resto, (r, id) => prCabeJunto(Yt(id), e.delHueco(r)?.equipable) && prSirveA(Yt(id), e.delHueco(r), r, e.ctx.manifest)),
       c = puesto[t] ?? l[t];
     return c == null ? void 0 : Yt(c)
   }
@@ -8574,7 +8622,9 @@ var xh = {
   },
   Sh = new Set([`night-shade`]),
   // Variable power (it depends on the fight): the move sheets show "—" like Flail's
-  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`, `grass-knot`, `heavy-slam`, `heat-crash`]),
+  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`, `grass-knot`, `heavy-slam`, `heat-crash`, `water-spout`, `eruption`]),
+  // Moves whose power is one of several options: the editor shows the lowest one
+  prPoderMinimo = new Map([[`present`, 40]]),
   Ch = {
     still: .6,
     dryTime: 2.4
@@ -8718,6 +8768,55 @@ var kh = [{
       return z().pestanas.apoyo
     },
     categorias: [`defensa`, `subidas`]
+  }, {
+    id: `sanacion`,
+    get titulo() {
+      return z().pestanas.sanacion
+    },
+    categorias: [`sanacion`],
+    aparte: !0
+  }, {
+    id: `campo`,
+    get titulo() {
+      return z().pestanas.campo
+    },
+    categorias: [`campo`],
+    aparte: !0
+  }, {
+    id: `debilitamiento`,
+    get titulo() {
+      return z().pestanas.debilitamiento
+    },
+    categorias: [`debilitamiento`],
+    aparte: !0
+  }, {
+    id: `danoVariable`,
+    get titulo() {
+      return z().pestanas.danoVariable
+    },
+    categorias: [`danoVariable`],
+    aparte: !0
+  }, {
+    id: `critico`,
+    get titulo() {
+      return z().pestanas.critico
+    },
+    categorias: [`critico`],
+    aparte: !0
+  }, {
+    id: `enEquipo`,
+    get titulo() {
+      return z().pestanas.enEquipo
+    },
+    categorias: [`enEquipo`],
+    aparte: !0
+  }, {
+    id: `deContacto`,
+    get titulo() {
+      return z().pestanas.deContacto
+    },
+    categorias: [`deContacto`],
+    aparte: !0
   }],
   Ah = {
     id: `otros`,
@@ -8727,9 +8826,16 @@ var kh = [{
     categorias: []
   };
 
+// Tabs marked aparte (healing, weather, crits…) gather moves that also stay in their usual tab, so their
+// categories are left out of the one-category-per-move split (hi) and read straight from the catalog
 function jh(e, t) {
-  let n = hi(e, t),
-    r = e => e.categorias.flatMap(e => n.find(t => t.categoria.id === e)?.movimientos ?? []).map(Oh),
+  let aparte = new Set(kh.filter(e => e.aparte).flatMap(e => e.categorias)),
+    tiene = new Set(e),
+    n = hi(e, {
+      ...t,
+      categorias: t.categorias.filter(e => !aparte.has(e.id))
+    }),
+    r = e => (e.aparte ? t.categorias.filter(t => e.categorias.includes(t.id)).flatMap(e => e.movimientos.filter(e => tiene.has(e.id))) : e.categorias.flatMap(e => n.find(t => t.categoria.id === e)?.movimientos ?? [])).map(Oh),
     i = new Set(kh.flatMap(e => e.categorias)),
     a = n.filter(e => !i.has(e.categoria.id)).flatMap(e => e.movimientos).map(Oh),
     o = kh.map(e => ({
@@ -8846,7 +8952,7 @@ function Vh(e) {
   return t.every(e => e !== void 0) ? t : null
 }
 var U = () => Gp().movimientos,
-  Hh = (e, t) => lh[t]?.danoFijo === `nivel` || Sh.has(t) || prPoderVariable.has(t) ? 0 : e.ctx.manifest.movimientos[t]?.poder ?? 0,
+  Hh = (e, t) => lh[t]?.danoFijo === `nivel` || Sh.has(t) || prPoderVariable.has(t) ? 0 : prPoderMinimo.get(t) ?? e.ctx.manifest.movimientos[t]?.poder ?? 0,
   Uh = (e, t) => {
     let n = gi(t);
     return {
@@ -9251,7 +9357,10 @@ function _g(e) {
   // What the other slot holds: a Z crystal or a policy there leaves out a second one here
   let otroHueco = i === `equipable` ? `baya` : `equipable`,
     enOtro = gg(r, otroHueco),
-    cabeEnPestana = o => prCabeEnHueco(o, i) && prCabeJunto(o, enOtro),
+    // After the slot's filter, only what does something for this Pokémon, in the order of prRangoObj
+    cabeEnHueco = o => prCabeEnHueco(o, i) && prCabeJunto(o, enOtro),
+    cabeEnPestana = o => cabeEnHueco(o) && prSirveA(o, r, a, e.ctx.manifest),
+    primeroPropios = l => l.sort((x, y) => prRangoObj(Yt(x.objeto ?? x.id), r) - prRangoObj(Yt(y.objeto ?? y.id), r)),
     d = e => n.inventario().filter(t => prCabeEnHueco(Yt(t.objeto), e)).reduce((e, t) => e + t.cantidad, 0),
     PF = window.__PR_FILTROS,
     listaObj, pintarLista = () => {
@@ -9259,23 +9368,35 @@ function _g(e) {
           let o = Yt(id);
           return !PF?.coincideObj || !!(o && PF.coincideObj(e)(an(o), pg(o)))
         },
-        o = n.inventario().filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto)),
+        o = primeroPropios(n.inventario().filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
+        // What fits the slot but does nothing for this Pokémon goes to a last list
+        oSin = primeroPropios(n.inventario().filter(e => cabeEnHueco(Yt(e.objeto)) && !cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
         // Only Pokémon of this team (taking it from them), each item once, and not the ones already in the inventory
         // (those of other teams already count there)
         enEquipo = new Set(e.equipo().miembros.map((x, k) => e.delHueco(k)?.slot).filter(x => x != null)),
         yaVisto = new Set(o.map(x => x.objeto)),
         // A Z crystal or a policy also comes from the other slot of a teammate
-        s = n.coleccion().flatMap(e => e.slot !== r.slot && enEquipo.has(e.slot) ? [i, otroHueco].map(h => ({
+        enOtrosDeEquipo = n.coleccion().flatMap(e => e.slot !== r.slot && enEquipo.has(e.slot) ? [i, otroHueco].map(h => ({
           t: e,
           id: gg(e, h),
           h
         })) : []).filter(({
           id,
           h
-        }) => id !== void 0 && (h === i || prUnico(Yt(id))) && cabeEnPestana(Yt(id)) && ok(id) && !yaVisto.has(id) && (yaVisto.add(id), !0)),
+        }) => id !== void 0 && (h === i || prUnico(Yt(id))) && cabeEnHueco(Yt(id)) && ok(id)),
+        s = enOtrosDeEquipo.filter(({
+          id
+        }) => cabeEnPestana(Yt(id)) && !yaVisto.has(id) && (yaVisto.add(id), !0));
+      oSin.forEach(x => yaVisto.add(x.objeto));
+      let sSin = enOtrosDeEquipo.filter(({
+        id
+      }) => !yaVisto.has(id) && (yaVisto.add(id), !0));
+      // Teammates' less useful items go after their useful ones
+      primeroPropios(s), s.push(...primeroPropios(sSin));
+      let
         q = PF?.queryObj?.(e) || ``,
         hijos = [];
-      if (q && !o.length && !s.length) hijos = [PF.nadaObj()];
+      if (q && !o.length && !s.length && !oSin.length) hijos = [PF.nadaObj()];
       else {
         if (!q || o.length) {
           hijos.push(k(`span`, {
@@ -9295,7 +9416,12 @@ function _g(e) {
           h
         }) => vg(e, n, `de:${t.slot}:${h}`, k(`span`, {
           class: `quien`
-        }, G().lleva(e.nombre(t.key).toUpperCase())), () => e.ponerObjeto(a, i, n, t.slot, h), u)))
+        }, G().lleva(e.nombre(t.key).toUpperCase())), () => e.ponerObjeto(a, i, n, t.slot, h), u)));
+        oSin.length > 0 && hijos.push(k(`span`, {
+          class: `sub-lista`
+        }, G().otros), ...oSin.map(t => vg(e, t.objeto, `inv:${t.objeto}`, k(`span`, {
+          class: `cant num`
+        }, `×${t.cantidad}`), () => e.ponerObjeto(a, i, t.objeto), u)))
       }
       listaObj.replaceChildren(...hijos), E(listaObj)
     },
@@ -11091,9 +11217,7 @@ function uv(e) {
   }, String(e.jugadas)), ...s, lv(), ...a);
   return k(`div`, {
     class: `fila-ruta`
-  }, c, tv(dv(), {
-    lado: `abajo`
-  }))
+  }, c)
 }
 var dv = () => K().sigue.ayudaDeRuta({
   oroGanado: g.ruta.oro.ganado,
@@ -12689,7 +12813,9 @@ function ib(e) {
     evoluciona: e.evoluciona(t),
     conEquipable: t.equipable !== void 0,
     conBaya: t.baya !== void 0,
-    equipable: t.equipable
+    equipable: t.equipable,
+    miembro: t,
+    sirve: o => prSirveA(o, t, n, e.manifest)
   }] : [])
 }
 
@@ -12779,9 +12905,10 @@ function cb(e, t, n) {
   if (t.enRun) return r;
   let i = e.nivel,
     a = i !== null && i.equipo >= i.listo,
-    o = t.inventario.find(prSirveDeBaya),
-    s = t.inventario.find(prSirveDeEquipo),
-    ob;
+    usadosBaya = new Map,
+    usadosEquipo = new Map,
+    ob,
+    s;
   for (let c of t.titulares) {
     if (c.hueco >= n || r[c.hueco]) continue;
     let l = at(c.nivel) > c.movimientos ? {
@@ -12794,14 +12921,14 @@ function cb(e, t, n) {
     } : c.evoluciona ? {
       k: `evolucion`,
       hueco: c.hueco
-    } : !c.conBaya && (ob = o && prCabeJunto(Yt(o.objeto), c.equipable) ? o : t.inventario.find(x => prSirveDeBaya(x) && prCabeJunto(Yt(x.objeto), c.equipable))) ? {
+    } : !c.conBaya && (ob = prMejorObjeto(t.inventario, c, `baya`, usadosBaya)) ? {
       k: `equipar`,
       hueco: c.hueco,
       cual: `baya`,
       objeto: ob.objeto,
       objetoNombre: prNombreObjeto(ob),
       nombre: c.nombre
-    } : !c.conEquipable && s ? {
+    } : !c.conEquipable && (s = prMejorObjeto(t.inventario, c, `equipable`, usadosEquipo)) ? {
       k: `equipar`,
       hueco: c.hueco,
       cual: s.clase,
@@ -12831,7 +12958,7 @@ function prExcedidos(e) {
   return n.length === 0 ? [] : [n.length === 1 ? L().guia.superaTope(t, n[0]) : L().guia.superaTopeVarios(t, n[0], n.length - 1)]
 }
 // Hub hints: at most this many lines; past that, the last one says "AND N MORE" (the list does not fit)
-var prMaxConsejos = 9;
+var prMaxConsejos = 11;
 
 function prRecortarConsejos(e) {
   return e.length <= prMaxConsejos ? e : [...e.slice(0, prMaxConsejos - 1), {
@@ -16802,7 +16929,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.7.3`,
+var FC = `V1.7.4`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -19039,7 +19166,8 @@ function jD(e) {
     nombre: e.nombre,
     learnset: t => e.rutas.equipos.ataques.learnset(t),
     evoluciona: e => Sg(e.dex, e.nivel, t => a(t) && !n.coleccion.some(e => e.dex === t))[0]?.tipo === `ya`,
-    visto: e => i.visto[e]
+    visto: e => i.visto[e],
+    manifest: e.manifest
   })
 }
 
@@ -20313,7 +20441,7 @@ function prChipDexAtlas(modo, ir) {
 
 function prAtlasStats(manifest, id) {
   let n = gi(id),
-    r = lh[id]?.danoFijo === `nivel` || Sh.has(id) || prPoderVariable.has(id) ? 0 : manifest.movimientos[id]?.poder ?? 0;
+    r = lh[id]?.danoFijo === `nivel` || Sh.has(id) || prPoderVariable.has(id) ? 0 : prPoderMinimo.get(id) ?? manifest.movimientos[id]?.poder ?? 0;
   return {
     poder: r,
     aviso: n?.aviso ?? 0,

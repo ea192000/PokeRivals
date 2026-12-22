@@ -211,18 +211,6 @@
   height: 30px;
   font-size: 10px;
 }
-/* ROUTE help ("?"): on the start screen it goes below the guide ("DO ROUTE BATTLES…"), aligned
-   with its arrow, so the balloon does not cover the row or the right panel. In the gym it is not
-   there (the ROUTE card already says the same and the balloon covered the rival's card). While the balloon
-   is open, the block comes to the front. */
-.hub .fila-ruta > .con-ayuda {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 8px);
-}
-.hub .textos-heroe:has(.con-ayuda:hover, .con-ayuda.abierta, .con-ayuda:focus-within) {
-  z-index: 7;
-}
 .escalera > .escalon-ruta > .ayuda-escalon {
   display: none;
 }

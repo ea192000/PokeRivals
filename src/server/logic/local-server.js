@@ -2424,12 +2424,16 @@
         if (!cabeEnCampo(id, campo)) return;
         if (invCant(e, id) > 0) { invSumar(e, id, -1); m[campo] = id; cambio = true; return; }
         // From a Pokémon outside the team, in any slot it can be in
-        var donde = null;
-        var otro = (e.coleccion || []).filter(function (x) {
+        // (stop at the first one: the Pokémon and its slot are kept together)
+        var donde = null, otro = null;
+        (e.coleccion || []).some(function (x) {
           if (enEquipo[x.slot]) return false;
-          donde = camposDe(id).filter(function (c) { return x[c] === id; })[0] || null;
-          return !!donde;
-        })[0];
+          var c = camposDe(id).filter(function (c) { return x[c] === id; })[0];
+          if (!c) return false;
+          otro = x;
+          donde = c;
+          return true;
+        });
         if (otro) { delete otro[donde]; m[campo] = id; cambio = true; }
       });
     });
@@ -2489,11 +2493,15 @@
       if (this.cantidadEnInventario(id) <= 0) {
         var eq = equipoActivoDe(e);
         if (eq && (eq.lugares || []).indexOf(slot) !== -1) {
-          prestado = (e.coleccion || []).filter(function (x) {
+          // The first one outside the team that holds it, and in which slot (stop there: both are kept together)
+          (e.coleccion || []).some(function (x) {
             if (x.slot === slot || (eq.lugares || []).indexOf(x.slot) !== -1) return false;
-            prestadoDe = camposDe(id).filter(function (c) { return x[c] === id; })[0] || null;
-            return !!prestadoDe;
-          })[0] || null;
+            var c = camposDe(id).filter(function (c) { return x[c] === id; })[0];
+            if (!c) return false;
+            prestado = x;
+            prestadoDe = c;
+            return true;
+          });
         }
         if (!prestado) return this.mensajeHistoria(n, "objeto");
       }

@@ -4563,13 +4563,20 @@
       "faltan": "FALTAN {0} {@names.pokemon|mayus}"
     },
     "pestanas": {
-      "cerca": "DE CERCA",
-      "distancia": "{@teamEditor.arquetipos.rango.nombre}",
-      "areas": "ÁREAS",
-      "entrar": "ENTRAR Y SALIR",
+      "cerca": "CERCANO",
+      "distancia": "RANGO",
+      "areas": "ÁREA",
+      "entrar": "EMBESTIDA",
       "control": "CONTROL",
       "apoyo": "APOYO",
-      "otros": "OTROS"
+      "otros": "OTROS",
+      "sanacion": "SANACIÓN",
+      "campo": "{@fieldKinds.terreno|mayus}",
+      "debilitamiento": "DEBILITAMIENTO",
+      "danoVariable": "VARIABLE",
+      "critico": "{@combatLog.critico|mayus}",
+      "deContacto": "CONTACTO",
+      "enEquipo": "{@savedTeams.prefijo|mayus}"
     },
     "stats": {
       "ps": "{@stats.ps}",
@@ -4668,11 +4675,12 @@
       "regla": "Es de este equipo: en otros equipos puede llevar otro.",
       "equipables": "EQUIPABLES",
       "bayas": "CONSUMIBLES",
-      "enInventario": "EN TU INVENTARIO",
+      "enInventario": "{@market.objetos|mayus} ÚTILES DE TU INVENTARIO",
       "noTenes": "No tienes {0}: se compran en la {@hub.tarjetas.market}.",
       "pluralEquipables": "equipables",
       "pluralBayas": "consumibles",
-      "enOtros": "EN OTROS {@names.pokemon|mayus} · SE LO QUITAS Y SE LO PONES",
+      "enOtros": "{@market.objetos|mayus} EN OTROS {@names.pokemon|mayus} · SE LO QUITAS Y LO EQUIPAS A ESTE {@names.pokemon|mayus}",
+      "otros": "{@market.objetos|mayus} MENOS ÚTILES DE TU INVENTARIO",
       "lleva": "LO LLEVA {0}",
       "noLleva": "Sin equipable. No se consume: puede cambiarse en cualquier momento.",
       "noLlevaBaya": "Sin consumible. Se activa solo en el combate y se consume.",
@@ -6214,7 +6222,7 @@
     },
     "68": {
       "nombre": "Gigapuñición",
-      "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 12 s. Tu aliado recibe lo mismo. Se aplica al acertar un {@names.movimiento} de tipo {@types.fighting} con la forma Gigamax.",
+      "que": "Tu próximo golpe con daño será un golpe crítico (+50%) si lo usas antes de 12 s. Tu aliado recibe lo mismo. Se aplica al acertar un {@names.movimiento} de tipo {@types.fighting} con la forma Gigamax.",
       "cuando": "Lánzalo justo antes de tu golpe más potente para que salga crítico."
     },
     "94": {
@@ -7757,7 +7765,7 @@
       "cuando": "Utilízalo si combinas golpes físicos y especiales."
     },
     "focus-energy": {
-      "que": "Tu próximo golpe con daño sale crítico (+50%) si lo usas antes de 10 s. No sube estadísticas.",
+      "que": "Tu próximo golpe con daño será un golpe crítico (+50%) si lo usas antes de 10 s. No sube estadísticas.",
       "cuando": "Utilízalo antes de tu golpe más fuerte para buscar críticos."
     },
     "belly-drum": {
@@ -8213,6 +8221,7 @@
     "marcador": "{0} {@hub.vs} {1}",
     "ko": "KO",
     "quedan": "LE QUEDAN {0}",
+    "queda": "LE QUEDA {0}",
     "terminado": "EL COMBATE HA TERMINADO",
     "haGanado": "¡HA GANADO!",
     "hanGanado": "¡HAN GANADO!",

@@ -1,7 +1,7 @@
 // Filters and order of the team editor's lists (index.js calls them):
 // - Pokémon (bm): TYPE and ORDER (number, level, type, name) with ↑/↓ direction, above the
 //   grid. The text search is the game's own.
-// - Attacks (Wh): text search, CATEGORY (ALL or the usual ones: melee, ranged…)
+// - Attacks (Wh): text search, TYPE (as for Pokémon), CATEGORY (ALL or the usual ones: melee, ranged…)
 //   and ORDER (power, type, class, warning, wait, charges, name) with ↑/↓ direction.
 // - Items / berries (_g): text search (same SEARCH control as the header).
 // State is kept in ed.ui.prPk / prMov / prObj while the panel is open.
@@ -31,6 +31,11 @@
   }
   function ui() { return window.__PR_UI || {}; }
   function nombreTipo(t) { return ui().tipo ? ui().tipo(t) : t.toUpperCase(); }
+  function opcionesTipo() {
+    return [{ valor: "todos", texto: txt().todos }].concat(TIPOS.map(function (x) {
+      return { valor: x, texto: nombreTipo(x), nodo: chipTipo(x) };
+    }));
+  }
   function chipTipo(t) { return el("span", "chip-tipo", { "data-tipo": t, "data-forma": "/ /" }, nombreTipo(t)); }
   function normalizar(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
 
@@ -51,6 +56,8 @@
         "data-forma": "/ /", "data-foco": "pr-" + o.id + ":" + x.valor,
       }, x.nodo || x.texto, x.cuenta === undefined ? null : el("small", null, null, String(x.cuenta)),
         x.punto ? el("i", "punto-guia", { "aria-hidden": "true" }) : null);
+      // An empty choice can't be picked (unless it is the current one)
+      if (x.vacia && x !== actual) b.disabled = true;
       // Focus returns to the list's button: the editor restores it after repainting
       b.addEventListener("click", function () { cerrar(); boton.focus({ preventScroll: true }); o.alElegir(x.valor); });
       lista.append(b);
@@ -106,11 +113,8 @@
     var t = txt();
     var f = estadoPk(ed);
     var poner = function (cambio) { ed.ponerUi({ prPk: Object.assign({}, f, cambio) }); };
-    var opcionesTipo = [{ valor: "todos", texto: t.todos }].concat(TIPOS.map(function (x) {
-      return { valor: x, texto: nombreTipo(x), nodo: chipTipo(x) };
-    }));
     return el("div", "pestanas pr-filtros", null,
-      desplegable({ id: "pk-tipo", etiqueta: t.tipo, opciones: opcionesTipo, valor: f.tipo, columnas: 3, alElegir: function (v) { poner({ tipo: v }); } }),
+      desplegable({ id: "pk-tipo", etiqueta: t.tipo, opciones: opcionesTipo(), valor: f.tipo, columnas: 3, alElegir: function (v) { poner({ tipo: v }); } }),
       desplegable({
         id: "pk-orden", etiqueta: t.orden, valor: f.orden,
         opciones: ORDEN_PK.map(function (x) { return { valor: x, texto: t.ordenes[x] }; }),
@@ -140,6 +144,7 @@
   function estadoMov(ed) {
     var u = ed.ui.prMov || {};
     return {
+      tipo: TIPOS.indexOf(u.tipo) === -1 ? "todos" : u.tipo,
       cat: u.cat || "todos",
       orden: ORDEN_MOV.indexOf(u.orden) === -1 ? "poder" : u.orden,
       dir: u.dir === 1 ? 1 : -1,
@@ -154,11 +159,14 @@
     var poner = function (cambio) { ed.ponerUi({ prMov: Object.assign({}, f, cambio) }); };
     var esNuevo = function (c) { return c.movimientos.some(function (m) { return nuevos.indexOf(m.id) !== -1; }); };
     var total = todos(cats).length;
-    var opciones = [{ valor: "todos", texto: t.todos, cuenta: total, punto: cats.some(esNuevo) }].concat(cats.map(function (c) {
-      return { valor: c.id, texto: c.titulo, cuenta: c.movimientos.length, punto: esNuevo(c) };
+    var idioma = window.PR_IDIOMA.codigo();
+    var porNombre = cats.slice().sort(function (a, b) { return a.titulo.localeCompare(b.titulo, idioma); });
+    var opciones = [{ valor: "todos", texto: t.todos, cuenta: total, punto: cats.some(esNuevo) }].concat(porNombre.map(function (c) {
+      return { valor: c.id, texto: c.titulo, cuenta: c.movimientos.length, vacia: !c.movimientos.length, punto: esNuevo(c) };
     }));
     return el("div", "pestanas pr-filtros", null,
-      desplegable({ id: "mov-cat", etiqueta: t.categoria, opciones: opciones, valor: f.cat, alElegir: function (v) { poner({ cat: v }); } }),
+      desplegable({ id: "mov-tipo", etiqueta: t.tipo, opciones: opcionesTipo(), valor: f.tipo, columnas: 3, alElegir: function (v) { poner({ tipo: v }); } }),
+      desplegable({ id: "mov-cat", etiqueta: t.categoria, opciones: opciones, valor: f.cat, columnas: 2, alElegir: function (v) { poner({ cat: v }); } }),
       desplegable({
         id: "mov-orden", etiqueta: t.orden, valor: f.orden,
         opciones: ORDEN_MOV.map(function (x) { return { valor: x, texto: t.ordenes[x] }; }),
@@ -183,6 +191,7 @@
     var lista = f.cat === "todos" || !cat ? todos(cats) : cat.movimientos.slice();
     var cache = {};
     var d = function (m) { return cache[m.id] || (cache[m.id] = datos(m.id)); };
+    if (f.tipo !== "todos") lista = lista.filter(function (m) { return d(m).tipo === f.tipo; });
     var q = normalizar(f.busqueda.trim());
     if (q) {
       lista = lista.filter(function (m) {
@@ -285,7 +294,7 @@
 
   function clave(ed) {
     var f = estadoMov(ed);
-    return f.cat + ":" + f.orden + ":" + f.dir;
+    return f.tipo + ":" + f.cat + ":" + f.orden + ":" + f.dir;
   }
 
   function nada() { return el("p", "nada", null, txt().nada); }

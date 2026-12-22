@@ -660,7 +660,7 @@ export class LucesVivas {
     this.avisar([
       { tipo: `flash`, dura: AVISO.flash },
       { ...grande(textoDeAviso(`ko`)), lineas: armarCartel(nombre, void 0, void 0, 2), dura: AVISO.ko },
-      ...quedan > 0 ? [{ lineas: armarCartel(textoDeAviso(`quedan`, quedan)), dura: AVISO.quedan }] : [],
+      ...quedan > 0 ? [{ lineas: armarCartel(textoDeAviso(quedan === 1 ? `queda` : `quedan`, quedan)), dura: AVISO.quedan }] : [],
       { ...grande(textoDeAviso(`marcador`, mios, otros)), dura: AVISO.marcador }
     ], 2)
   }
