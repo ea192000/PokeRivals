@@ -4,6 +4,8 @@
 /tauri/dist/
 /tauri/prebuild/
 /tauri/gen/
+/tauri/.venv-linux/
+/tauri/android-tools/
 /tauri/tauri.conf.json.antes-copia
 *.md
 !/README.md

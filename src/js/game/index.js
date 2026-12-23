@@ -2245,7 +2245,16 @@ function co(e) {
   return e === `compu` ? `teclado` : e
 }
 
+// The mode to start with: the one the previous screen left (the page reloads between some screens); on Android touch
+// (its WebView may say "fine pointer"); otherwise what the browser says
+var PRModoGuardado = `arena.modoEntrada`;
+
 function lo(e = window) {
+  try {
+    let t = sessionStorage.getItem(PRModoGuardado);
+    if (t === `tactil` || t === `compu`) return t
+  } catch {}
+  if (window.__PR_SISTEMA === `android`) return `tactil`;
   try {
     return e.matchMedia(`(pointer: coarse)`).matches ? `tactil` : `compu`
   } catch {
@@ -2259,8 +2268,11 @@ var uo = !1,
     soltar;
     constructor(e = window, t = gr()) {
       this.modoActual = uo && t?.hayMando ? `mando` : lo(e);
+      // Only what the player really did: a key the program simulates (Android's Back is an Escape) does not mean a
+      // keyboard, and neither does writing in a text field (the phone's keyboard sends real keys)
       let n = e => {
-          if (oo(e)) return;
+          if (oo(e) || e.isTrusted === !1) return;
+          if (e.type === `keydown` && (e.key === `Unidentified` || e.keyCode === 229 || e.target?.closest?.(`input, textarea, [contenteditable]`))) return;
           let t = e;
           this.poner(so(e.type, t.pointerType, (t.movementX ?? 0) !== 0 || (t.movementY ?? 0) !== 0))
         },
@@ -2280,6 +2292,9 @@ var uo = !1,
     poner(e) {
       if (e && e !== this.modoActual) {
         this.modoActual = e, uo = e === `mando`;
+        if (e !== `mando`) try {
+          sessionStorage.setItem(PRModoGuardado, e)
+        } catch {}
         for (let t of this.oyentes) t(e)
       }
     }
@@ -9706,7 +9721,7 @@ function Ig(e, t) {
   r.dataset.foco = `primario`, t.primario.listo || r.setAttribute(`aria-disabled`, `true`);
   let i = t.confirmandoSalida ? vi({
     tipo: `error`,
-    texto: z().pie.descartar(t.primario.texto.toLowerCase(), PRk().rotulo(`volver`))
+    texto: z().pie.descartar(t.primario.texto.toLowerCase(), PRk().rotuloTexto(`volver`))
   }) : t.aviso ? vi(t.aviso) : Rg(e);
   return k(`footer`, {
     class: `pie-equipo`
@@ -9867,7 +9882,7 @@ function prListaCopiar(e) {
     }, jp(prSpriteKey({ key: t }), `frente`, Bg)))))
   })), k(`p`, {
     class: `nota-selector`
-  }, z().selector.copiarNota(PRk().rotulo(`volver`))))
+  }, z().selector.copiarNota(PRk().rotuloTexto(`volver`))))
 }
 
 function qg(e, t) {
@@ -9889,7 +9904,7 @@ function qg(e, t) {
     class: `filas-eq`
   }, ...n.equipos.map((i, a) => Jg(e, n, a, r === a, t)), prCopiaRival(e) ? prFilaNuevos(e, n, t) : i), k(`p`, {
     class: `nota-selector`
-  }, z().selector.nota(PRk().rotulo(`principal`))))
+  }, (PRk().tactil() ? z().selector.nota : `${z().selector.nota} · ${z().selector.notaTeclas(PRk().rotulo(`principal`))}`)))
 }
 
 function Jg(e, t, n, r, i) {
@@ -9930,7 +9945,7 @@ function Jg(e, t, n, r, i) {
     }, n ? jp(prSpriteKey({ key: n.key, puesto: t }), `frente`, Bg) : null)
   })), r ? k(`span`, {
     class: `acc nota`
-  }, ...z().selector.guardaEsc(PRk().rotulo(`principal`), PRk().rotulo(`volver`)).split(` · `).map(t => k(`span`, {}, t))) : Yg(e, n, t.equipos.length, i))
+  }, ...z().selector.guardaEsc(PRk().rotulo(`principal`), PRk().rotuloTexto(`volver`)).split(` · `).map(t => k(`span`, {}, t))) : Yg(e, n, t.equipos.length, i))
 }
 
 function Yg(e, t, n, r) {
@@ -10747,7 +10762,7 @@ var D_ = class {
     }
     ayuda() {
       let e = this.e.esperando;
-      return e?.k === `pokemon` ? z().enLugarDe(this.nombre(e.key), PRk().rotulo(`volver`)) : e?.k === `objeto` ? z().quienLoLleva(z().clase[e.cual] ?? ``, PRk().rotulo(`volver`)) : z().ayuda
+      return e?.k === `pokemon` ? z().enLugarDe(this.nombre(e.key), PRk().rotuloTexto(`volver`)) : e?.k === `objeto` ? z().quienLoLleva(z().clase[e.cual] ?? ``, PRk().rotuloTexto(`volver`)) : z().ayuda
     }
     cabecera() {
       let e = [...(this.entrada.origen === `entrenamiento` ? [`HOME`, K().entrenamiento] : Hd(this.entrada.origen)).map((x, i) => i > 0 && typeof x == `string` ? {
@@ -11736,7 +11751,7 @@ function Jv(e, t) {
       });
       let r = t.actual().estado?.titulares[e]?.nombre;
       if (n === null || !r) return t.decir(null);
-      t.decir(Gv(n === e ? K().tuEquipo.soltarSobreOtro(PRk().rotulo(`volver`)) : K().tuEquipo.soltar(Vv(r, n), PRk().rotulo(`volver`))))
+      t.decir(Gv(n === e ? K().tuEquipo.soltarSobreOtro(PRk().rotuloTexto(`volver`)) : K().tuEquipo.soltar(Vv(r, n), PRk().rotuloTexto(`volver`))))
     },
     alSoltar: (e, n) => t.ordenar(e, n)
   }), e.addEventListener(`keydown`, e => {
@@ -14135,17 +14150,19 @@ function px(e, t) {
 function mx(e, t) {
   let n = q().gimnasio;
   if (!t) return {
-    linea: n.necesita3(PRk().rotulo(`editarEquipo`)),
+    linea: PRk().tactil() ? n.necesita3Tactil : n.necesita3(PRk().rotulo(`editarEquipo`)),
     detalle: n.pelea
   };
-  let r = n.detalle(pe(e.modo));
+  // The story's League (from stage 9): each rival starts with the team fully healed and losing goes back to
+  // Lorelei (local-server.js); in the gyms and the challenges losing ends the encounter
+  let liga = e.modo === 0 && e.inicio > 8,
+    r = liga ? n.detalleLiga(pe(e.modo)) : n.detalle(pe(e.modo));
   if (e.enRun) return {
     linea: n.aMedias,
     detalle: r
   };
-  let i = e.pasos > 3 ? n.perderVuelve : n.perderCierra;
   return {
-    linea: n.reglas(e.pasos, i),
+    linea: liga ? n.reglasLiga(e.pasos, n.perderVuelve) : n.reglas(e.pasos, n.perderCierra),
     detalle: r
   }
 }
@@ -16929,7 +16946,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.7.4`,
+var FC = `V1.8.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18003,11 +18020,11 @@ function cw(e, t) {
       class: `fila-ajuste`
     }, k(`div`, {
       class: `texto-ajuste`
-    }, k(`b`, {}, w().ajustes.pantalla), k(`span`, {}, w().ajustes.pantallaQue(PRk().rotulo(`global.pantallaCompleta`)))), r), sw({
+    }, k(`b`, {}, w().ajustes.pantalla), k(`span`, {}, PRk().tactil() ? w().ajustes.pantallaQue : `${w().ajustes.pantallaQue} ${w().ajustes.pantallaTecla(PRk().rotulo(`global.pantallaCompleta`))}`)), r), sw({
       nombre: w().ajustes.sonido,
       prendido: !se.ajustes.silencio,
       cambiar: e => se.ajustes.silencio === e && se.alternarSilencio(),
-      que: w().ajustes.sonidoQue(PRk().rotulo(`global.silenciar`))
+      que: PRk().tactil() ? w().ajustes.sonidoQue : `${w().ajustes.sonidoQue} ${w().ajustes.sonidoTecla(PRk().rotulo(`global.silenciar`))}`
     }), k(`div`, {
       class: `fila-ajuste fila-general depende-sonido`
     }, k(`div`, {

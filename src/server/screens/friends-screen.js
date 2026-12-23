@@ -392,7 +392,9 @@
     // Invitations: a line of the game (grey), the received one with JOIN
     if (m.invitacion === "enviada") return el("div", "msg-chat msg-sistema", null, t.invitaste(nombre));
     if (m.invitacion === "recibida") {
+      // Hosting or joining from the chat minimizes it: the room's screen is left in sight
       var unirse = window.__PR_UI.boton(t.unirse, function () {
+        minimizar(v, true);
         if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo("unirse", v.pub);
       }, { clase: "chico" });
       return el("div", "msg-chat msg-sistema", null, el("span", null, null, t.teInvita(nombre)), unirse);
@@ -475,7 +477,7 @@
     // VIEW PROFILE: their ACCOUNT SUMMARY (account-summary.js), asked to them (only connected)
     v.perfil = opcion(t.verPerfil, function () { pedirPerfil(pub); }, "persona");
     // HOST GAME: NETWORK BATTLE with the room open, and the invitation in their chat
-    v.alojar = opcion(t.alojar, function () { if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo("alojar", pub); }, "monitor");
+    v.alojar = opcion(t.alojar, function () { minimizar(v, true); if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo("alojar", pub); }, "monitor");
     // SEND GIFT: as in the room (only connected, one at a time)
     v.regalo = opcion(t.regalo, function () { elegirRegalo(pub); }, "regalo");
     // ADD TO FRIENDS: only while they are not one
@@ -719,8 +721,9 @@
   window.__PR_CHAT = {
     abrir: abrir,
     cerrarTodas: function () { ventanas.slice().forEach(cerrar); },
-    // The room asked the friend in (online-screen.js): the line in their chat
-    invitacionEnviada: function (pub) { abrir(pub, false); agregarLinea(pub, { yo: true, invitacion: "enviada" }); },
+    // The room asked the friend in (online-screen.js): the line in their chat. An open chat stays as it is (hosting
+    // from the chat minimized it: opening it again would cover the room)
+    invitacionEnviada: function (pub) { if (!ventanaDe(pub)) abrir(pub, false); agregarLinea(pub, { yo: true, invitacion: "enviada" }); },
     // Unblocked from the FRIENDS tab (online-screen.js): the line, if there is a conversation
     lineaBloqueo: function (pub, si) { if (historias[pub] || ventanaDe(pub)) agregarLinea(pub, { yo: true, bloqueo: si ? "si" : "no" }); },
   };

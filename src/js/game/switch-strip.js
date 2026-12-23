@@ -51,7 +51,11 @@ var Yn = class {
       // Measured again when it opens: a height kept from before (another fight, 2 bars) put it lower for a moment
       this.yCache = null, this.tira.visible = !1, this.piso.visible = !1
     }
+    // In a replay, as a spectator or in WATCH BATTLE nobody plays here: no strip nor floor zone, not even when the CPU
+    // has to pick after a KO (arena.js alCambiarDeEntrada: mira)
+    mira = !1;
     draw(e, t) {
+      if (this.mira) return this.hide();
       this.t += t, this.espejo = e.espejo === !0 || e.espejo !== !1 && e.jugador?.ladoId === 1, this.tira.visible = !this.tactil, this.piso.visible = !0, this.tactil || this.dibujarTira(e), this.dibujarPiso(e)
     }
     dibujarTira(e) {

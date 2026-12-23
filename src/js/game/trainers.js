@@ -6491,7 +6491,8 @@ var PRArchivos = {
   PRFundido = .6,
   PREspera = 8e3,
   PRDescargar = e => {
-    e.pause(), e.removeAttribute(`src`), e.load()
+    let t = e.src;
+    e.pause(), e.removeAttribute(`src`), e.load(), t.startsWith(`blob:`) && URL.revokeObjectURL(t)
   };
 class PRMusica {
   actual = null;
@@ -6504,11 +6505,22 @@ class PRMusica {
   }
   cargar(e, t = !1) {
     if (!this.pistas.has(e)) {
-      let n = new Audio(`/music/${e}.ogg`);
+      // The file is read whole and played from memory (a blob: address), the same on every system: WebKit on Linux
+      // cannot play audio straight from the program's own address (it fails as if the format were wrong)
+      let n = new Audio,
+        PRVencida = !1;
       n.loop = !0, n.preload = `auto`, this.pistas.set(e, new Promise(i => {
         let r = t ? null : setTimeout(() => {
-          this.pistas.delete(e), PRDescargar(n), i(null)
+          PRVencida = !0, this.pistas.delete(e), PRDescargar(n), i(null)
         }, PREspera);
+        fetch(`/music/${e}.ogg`).then(s => {
+          if (!s.ok) throw Error(window.PR_CONSOLA.texto(`noCargarEstado`, [e, s.status]));
+          return s.blob()
+        }).then(s => {
+          PRVencida || (n.src = URL.createObjectURL(s))
+        }).catch(() => {
+          clearTimeout(r), i(null)
+        });
         n.addEventListener(`canplay`, () => {
           clearTimeout(r), i(n)
         }, {

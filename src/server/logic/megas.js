@@ -42,6 +42,12 @@
     return dex === base;
   }
 
+  // A replay (file or network, arena.js) shows a past battle: its megas are not recorded in the
+  // Pokédex nor its missions (the replays mission is counted when it ends, local-server.js)
+  function enRepeticion() {
+    return !!(window.__PR_REPRO_ACTIVA || (window.__PR_RED_PARTIDA && window.__PR_RED_PARTIDA.repeticion));
+  }
+
   // Gigamax: Kanto number -> key of its Gigantamax form (sprites 9000 + number). A Pokémon with the
   // Dynamax Band (dynamax.js, item 134) takes that form while the Dynamax lasts.
   var BANDA_DINAMAX = 134;
@@ -192,7 +198,7 @@
       actor.tipos = d.tipos;
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alMega(actor, d.dex);
       if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
-      if (actor.__megaTuyo && window.__PR_MEGAS) window.__PR_MEGAS.registrar(d.dex, actor.__megaShiny);
+      if (actor.__megaTuyo && !enRepeticion() && window.__PR_MEGAS) window.__PR_MEGAS.registrar(d.dex, actor.__megaShiny);
     },
 
     // Called by pasivas-combate.js on every tick: flash, sound and banner for the mega already on
@@ -224,7 +230,7 @@
       // the extra life comes from the Dynamax
       var d = gmax.data || {};
       actor.data = Object.assign({}, actor.data, { nombre: d.nombre, clave: d.clave, dex: d.dex });
-      if (actor.__gmaxTuyo && window.__PR_MEGAS && gmax.data) window.__PR_MEGAS.registrar(gmax.data.dex, actor.__gmaxShiny);
+      if (actor.__gmaxTuyo && !enRepeticion() && window.__PR_MEGAS && gmax.data) window.__PR_MEGAS.registrar(gmax.data.dex, actor.__gmaxShiny);
       return antes;
     },
 

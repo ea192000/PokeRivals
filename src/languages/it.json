@@ -16,7 +16,8 @@
     "textoRed": "La lotta NON si ferma: il tuo avversario continua a giocare.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Uscire conta come sconfitta."
+      "aviso": "Uscire conta come sconfitta.",
+      "salirSeguro": "{@common.salir}? {@common.si}"
     },
     "tutorial": {
       "salir": "SALTA {@names.tutorial}",
@@ -4294,11 +4295,14 @@
     },
     "gimnasio": {
       "necesita3": "LA TUA SQUADRA ATTIVA È VUOTA: COMPONILA CON {0}",
+      "necesita3Tactil": "LA TUA SQUADRA ATTIVA È VUOTA",
       "pelea": "Lotta la tua squadra attiva, nel suo ordine di entrata. Scegli i membri in {@trainingScreen.equipo}.",
       "detalle": "{0} Se perdi, la sfida finisce e incassi ciò che hai guadagnato. La prima vittoria contro ogni avversario dà ticket una sola volta. La Medaglia dà {@names.caramelo|plural}. Durante la sfida la squadra è bloccata: sceglila prima di iniziare. Il percorso non fa avanzare la scalata: dà oro e ticket.",
       "aMedias": "SFIDA IN CORSO · RIPRENDI DA DOVE AVEVI LASCIATO, CON I {@stats.ps|mayus} CHE AVEVANO",
       "perderVuelve": "SE PERDI TORNI DA {@trainers.lorelei|mayus}",
       "perderCierra": "SE PERDI LA SFIDA FINISCE",
+      "reglasLiga": "{0} LOTTE DI FILA · TRA UNA LOTTA E L'ALTRA LA SQUADRA SI CURA · {1}",
+      "detalleLiga": "{0} Se perdi torni da {@trainers.lorelei} e incassi ciò che hai guadagnato. La prima vittoria contro ogni avversario dà ticket una sola volta. La Medaglia dà {@names.caramelo|plural}. Tra una lotta e l'altra puoi cambiare la squadra. Il percorso non fa avanzare la scalata: dà oro e ticket.",
       "reglas": "{0} LOTTE DI FILA · TRA UNA LOTTA E L'ALTRA RECUPERI METÀ DI CIÒ CHE HAI PERSO · {1}",
       "reglasDelEncuentro": "Regole della sfida",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4538,7 +4542,8 @@
       "copiarUno": "Copia una delle tue squadre",
       "copiarNota": "SI COPIA CON {@names.movimiento|plural|mayus}, STRUMENTI E ABILITÀ · {0} CHIUDE",
       "tenes": "HAI {0} SU {1}",
-      "nota": "★ = ACCESSO RAPIDO IN HOME E NELLA STANZA · ↑↓ E {0} CAMBIANO L'ATTIVA",
+      "nota": "★ = ACCESSO RAPIDO IN HOME E NELLA STANZA",
+      "notaTeclas": "↑↓ E {0} CAMBIANO L'ATTIVA",
       "sacarFavorito": "togli dai preferiti",
       "favoritoPorDefecto": "preferita predefinita: segnarla",
       "marcarFavorito": "segna come preferita",
@@ -5548,7 +5553,8 @@
       "camaraLenta": "RALLENTATORE",
       "camaraLentaQue": "Mentre miri con una {@names.movimiento} pronta o scegli il cambio, la lotta rallenta e torna piano piano normale.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Tutto l'audio del gioco. Il tasto {0} lo attiva o lo disattiva.",
+      "sonidoQue": "Tutto l'audio del gioco.",
+      "sonidoTecla": "Il tasto {0} lo attiva o lo disattiva.",
       "general": "GENERALE",
       "generalQue": "Il volume di tutto l'audio del gioco. L'icona dell'altoparlante lo disattiva.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5562,7 +5568,8 @@
       "pixelExacto": "PIXEL ESATTO",
       "pixelExactoQue": "Solo scale intere: pixel art nitida, anche se il gioco si vedrà più piccolo. Aiuta anche se il computer è lento.",
       "pantalla": "SCHERMO",
-      "pantallaQue": "Il gioco ha una risoluzione di 960×540 e scala a passi interi. Il tasto {0} lo attiva o lo disattiva.",
+      "pantallaQue": "Il gioco ha una risoluzione di 960×540 e scala a passi interi.",
+      "pantallaTecla": "Il tasto {0} lo attiva o lo disattiva.",
       "datos": "DATI DI PRESTAZIONE"
     }
   },
@@ -8203,6 +8210,7 @@
     "descargar": "SCARICA",
     "bajando": "Download della versione {0}: {1} %",
     "listo": "La versione {0} è nella cartella del gioco. La installi ora? Il gioco si chiude e si riapre.",
+    "listoAndroid": "La versione {0} è stata scaricata. La installi ora? Il gioco si chiude e si apre il programma di installazione di Android.",
     "instalar": "INSTALLA"
   },
   "stadiumScreen": {
@@ -8229,6 +8237,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "INDIETRO",
     "filaQue": "Quale tasto fa cosa nei menu e nelle schermate.",
     "titulo": "CONTROLLI DELL'INTERFACCIA",
     "intro": "Premi un'azione e poi il tasto che vuoi. Quelli di {@uiKeys.secciones.navegacion} non si cambiano.",

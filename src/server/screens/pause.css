@@ -29,7 +29,7 @@
 }
 
 .cuadro-pausa .aviso-pausa {
-  color: var(--gris);
+  color: var(--error);
 }
 
 /* Same rows as SETTINGS (sound, slow motion, keyboard/gamepad setup) */

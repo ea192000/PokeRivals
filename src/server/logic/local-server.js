@@ -3296,7 +3296,9 @@
     a.entrenamiento = a.entrenamiento || {};
     this.arranques[pelea] = { pedido: pedido, rival: a.rival, repeticion: true };
     fondoDePantalla("poner", a.mapa, typeof a.publico === "number" ? a.publico : a.publico !== false ? 1 : 0);
-    if (window.__PR_MUSICA) window.__PR_MUSICA.paraPelea({ entrenador: a.red ? null : a.rival.entrenador, sinEntrenador: !!a.rival.sinEntrenador, mapa: a.mapa });
+    // The music the fight played; a replay saved before it was kept: the same rule as the fight (training: the arena's)
+    var entreno = !!(rep.arranque && rep.arranque.entrenamiento);
+    if (window.__PR_MUSICA) window.__PR_MUSICA.paraPelea(a.musicaPelea || { entrenador: a.red || entreno ? null : a.rival.entrenador, sinEntrenador: !entreno && !!a.rival.sinEntrenador, mapa: a.mapa });
     this.cola.push(this.mensajeHistoria(n));
     this.cola.push(a);
   };
@@ -3341,15 +3343,15 @@
     // Network spectators and WATCH BATTLE do not play: they unlock nothing
     var desbloquea = (red && red.espectador === true) || pedido.ver ? null : unlocksOfFight(rival, aliados, mapa, red);
     this.arranques[pelea] = { pedido: pedido, rival: rival, desbloquea: desbloquea, desde: Date.now() };
-    if (window.__PR_MUSICA) {
-      // Training: the chosen arena's, not the rival's (Blue has the league final's)
-      // NETWORK BATTLE, same on BOTH sides: each one hears the music of the trainer it is facing (the main one of the
-      // opposing team) if that trainer has its own (leaders, Elite Four, Blue, Team Rocket...); if not, the arena's.
-      // Each PC decides from its own side (red.yo), so there is no roll and no sync needed.
-      var skinRivalRed = red ? ((red.yo === "bot" || red.yo === "bot2") ? red.skinLocal : red.skinBot) : null;
-      var entrenadorRed = red ? skinRivalRed : (entrenamiento ? null : rival.entrenador);
-      window.__PR_MUSICA.paraPelea({ musica: musica, entrenador: entrenadorRed, sinEntrenador: !entrenamiento && !!rival.sinEntrenador, mapa: mapa });
-    }
+    // Training: the chosen arena's, not the rival's (Blue has the league final's)
+    // NETWORK BATTLE, same on BOTH sides: each one hears the music of the trainer it is facing (the main one of the
+    // opposing team) if that trainer has its own (leaders, Elite Four, Blue, Team Rocket...); if not, the arena's.
+    // Each PC decides from its own side (red.yo), so there is no roll and no sync needed.
+    // Kept in the start (musicaPelea): its replay plays the same music
+    var skinRivalRed = red ? ((red.yo === "bot" || red.yo === "bot2") ? red.skinLocal : red.skinBot) : null;
+    var entrenadorRed = red ? skinRivalRed : (entrenamiento ? null : rival.entrenador);
+    var musicaPelea = { musica: musica || null, entrenador: entrenadorRed || null, sinEntrenador: !entrenamiento && !!rival.sinEntrenador, mapa: mapa };
+    if (window.__PR_MUSICA) window.__PR_MUSICA.paraPelea(musicaPelea);
     // First the state (resolves the request), then the fight's start
     this.cola.push(this.mensajeHistoria(n));
     // Local controls per player (keyboard/gamepad). Can be sent by opciones.controles
@@ -3375,6 +3377,8 @@
       hora: red && typeof red.hora === "number" ? red.hora : horaDelDia(),
       // Training rules applied by the client (rival AI)
       entrenamiento: entrenamiento || undefined,
+      // The music this fight played (its replay plays the same)
+      musicaPelea: musicaPelea,
       // Who controls each side with which device (null = everything as usual)
       controles: controles || undefined,
       // NETWORK BATTLE: which side I am on (local = host, bot = the one who joins) and how they look
@@ -3600,6 +3604,9 @@
         // With the title lost, the League is walked again in order (progreso.ligaPaso)
         if (lider && etapa >= 9 && etapa <= 12 && !enTorneo && e.progreso.ligaPaso === etapa - 9) e.progreso.ligaPaso++;
       }
+      // Losing in the story's League goes back to Lorelei: the League is walked again in order (progreso.ligaPaso,
+      // removed on beating Blue). Challenges and tournaments end on losing, as always.
+      if (!gane && etapa >= 9 && !enTorneo && !(e.run && e.run.modo)) e.progreso.ligaPaso = 0;
       var oro = pagaHoy ? (gane ? RECOMPENSA.oro.ganado : RECOMPENSA.oro.perdido) * (lider ? RECOMPENSA.oro.factorLider : 1) : 0;
       oro += monedas;
       if (enTorneo) oro = 0;

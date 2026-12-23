@@ -236,6 +236,11 @@
     return String(r).toUpperCase();
   }
   function rotulo(id) { return rotuloTecla(tecla(id)); }
+  // For texts: in touch mode the back key is the device's back button
+  function rotuloTexto(id) {
+    return id === "volver" && document.documentElement.classList.contains("modo-tactil") ? textos().atras : rotulo(id);
+  }
+  function tactil() { return document.documentElement.classList.contains("modo-tactil"); }
 
   // Gamepad button shown next to the label, for the actions the gamepad also has in menus
   function mando(id) {
@@ -361,6 +366,8 @@
     flecha: flecha,
     tecla: tecla,
     rotulo: rotulo,
+    rotuloTexto: rotuloTexto,
+    tactil: tactil,
     rotuloTecla: rotuloTecla,
     mando: mando,
     existe: function (id) { return !!porId[id]; },

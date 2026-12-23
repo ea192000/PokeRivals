@@ -76,7 +76,7 @@
     var caja = el("div", "opciones-pausa");
     var A = ui.textosAjustes && ui.textosAjustes();
     if (A && ui.sonidoPrendido && ui.ponerSonido) {
-      caja.appendChild(filaSiNo(ui, A.sonido, A.sonidoQue(window.__PR_KEYS.rotulo("global.silenciar")), ui.sonidoPrendido, ui.ponerSonido));
+      caja.appendChild(filaSiNo(ui, A.sonido, (window.__PR_KEYS.tactil() ? A.sonidoQue : A.sonidoQue + " " + A.sonidoTecla(window.__PR_KEYS.rotulo("global.silenciar"))), ui.sonidoPrendido, ui.ponerSonido));
     }
     // In a network battle there is no slow motion (both PCs must run at the same pace)
     if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA) {
@@ -109,21 +109,47 @@
     var ui = window.__PR_UI;
     if (cuadro || !combate || !combate.jugando() || !ui) return;
     var t = textos();
-    var v = t[combate.tipo] || t.combate;
+    // A replay (file or network) is left like a spectated battle: nothing of the profile changes (local-server.js)
+    var repeticion = !!(window.__PR_REPRO_ACTIVA || (window.__PR_RED_PARTIDA && window.__PR_RED_PARTIDA.repeticion));
+    var v = repeticion ? t.libre : (t[combate.tipo] || t.combate);
     var saliendo = false;
     pausa.activa = true;
     var continuar = ui.boton(t.continuar, function () { cuadro && cuadro.cerrar(); }, { rol: "primario", tecla: "volver" });
-    var salir = ui.boton(v.salir, function () { saliendo = true; cuadro && cuadro.cerrar(); }, { tecla: "pausa.salir" });
+    // Leaving that counts as a loss asks first, like deleting a replay: the first press turns it into "LEAVE? YES"
+    // for 3 s, the second leaves. The button is shaped again when its text changes
+    var armado = null;
+    var textoSalir = function (s) {
+      (salir.querySelector(".texto-btn") || salir).textContent = s;
+      if (ui.formar) ui.formar(salir);
+    };
+    var desarmar = function () {
+      clearTimeout(armado);
+      armado = null;
+      salir.classList.remove("armado");
+      textoSalir(v.salir);
+    };
+    var salir = ui.boton(v.salir, function () {
+      if (v.salirSeguro && !armado) {
+        armado = setTimeout(desarmar, 3000);
+        salir.classList.add("armado");
+        textoSalir(v.salirSeguro);
+        return;
+      }
+      clearTimeout(armado);
+      saliendo = true;
+      cuadro && cuadro.cerrar();
+    }, { tecla: "pausa.salir" });
     botonSalir = salir;
     var cuerpo = [el("p")];
     // A replay is paused like a battle against the CPU (arena.js freezes it): only a live network battle keeps going
     var partida = window.__PR_RED_PARTIDA;
     var enRed = !!partida && !partida.repeticion;
     cuerpo[0].textContent = enRed ? t.textoRed : t.texto;
+    // What leaving does goes on the same line, in red
     if (v.aviso) {
-      var aviso = el("p", "aviso-pausa");
+      var aviso = el("span", "aviso-pausa");
       aviso.textContent = v.aviso;
-      cuerpo.push(aviso);
+      cuerpo[0].append(" ", aviso);
     }
     // Inside the HUD stage: the game's styles (buttons, boxes) hang from .escenario
     var contenedor = document.querySelector("#arena-hud .escenario") || document.body;
@@ -135,6 +161,7 @@
       cuerpo: cuerpo,
       acciones: [continuar, salir],
       alCerrar: function () {
+        clearTimeout(armado);
         cuadro = null;
         botonSalir = null;
         pausa.activa = false;

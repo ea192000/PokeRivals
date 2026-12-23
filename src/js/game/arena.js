@@ -853,8 +853,6 @@ var at = 2,
       this.red = r.red && window.__PR_RED_PARTIDA?.red && !window.__PR_RED_PARTIDA.repeticion ? armarRed(r.red, !1) : null;
       this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
-      // Whose the gamepad is changes with the fight (local multiplayer): the touch buttons follow it
-      this.alCambiarDeEntrada();
       // Every fight starts without zoom and with the camera in the middle (not where the last one was left)
       this.mundo.zoomIndex = u.initialIndex, this.mundo.zoom = 1, this.mundo.camX = 0;
       // Draws made while setting up the fight come from its seed (network: the same on both PCs; any fight: a replay)
@@ -867,6 +865,9 @@ var at = 2,
         let esp = !!this.red?.espectador || window.__PR_REPRO_ACTIVA;
         esp !== !!this.hudEsp && this.hud.limpiar(), this.hudEsp = esp
       }
+      // Whose the gamepad is changes with the fight (local multiplayer), and in a replay or WATCH BATTLE nobody plays
+      // here: the touch buttons follow it
+      this.alCambiarDeEntrada();
       let o = ++this.tanda;
       a(`pelea`), i([...e, ...t].map(e => typeof e == `string` ? e : e.key)), this.soltarLoAnterior();
       let s = await this.armarLaPartida(e, t, r);
@@ -1528,9 +1529,11 @@ var at = 2,
       // it is used on. Only touch puts it and only the keyboard or the mouse take it away. The touch buttons hide while
       // P1 plays with the gamepad; when the gamepad is another player's (ally or rival), they stay.
       let e = this.interfazTactil = this.enTactil() || this.enMando() && this.interfazTactil === !0;
-      // (P1 with a fixed gamepad, local multiplayer: touch is never read, no buttons)
-      this.botonesTactiles = e && !(this.enMando() && this.mandoEsDeP1()) && this.humanosDeEstaPc()[0]?.disp !== `mando`;
-      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(this.botonesTactiles), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), this.mundo.subida = e ? 28 : 0, this.control.picker.tactil = this.botonesTactiles, this.activa && (this.cssScale = this.ajustar())
+      // (P1 with a fixed gamepad, local multiplayer: touch is never read, no buttons). Only for someone playing here:
+      // never in a replay, as a spectator or in WATCH BATTLE
+      let mira = !!(this.red?.espectador || this.red?.repeticion || window.__PR_REPRO_ACTIVA || this.localEsBot);
+      this.botonesTactiles = e && !mira && !(this.enMando() && this.mandoEsDeP1()) && this.humanosDeEstaPc()[0]?.disp !== `mando`;
+      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(this.botonesTactiles), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), this.mundo.subida = e ? 28 : 0, this.control.picker.tactil = this.botonesTactiles, this.control.picker.mira = mira, this.control.pickerP2 && (this.control.pickerP2.mira = mira), this.activa && (this.cssScale = this.ajustar())
     }
     soltarGuia() {
       this.guia.soltar()

@@ -2,7 +2,7 @@
 // out of the profile only once the file was written; receiving one adds it (window.__PR_REGALOS) and, in the exe,
 // deletes the file (main.rs delete_gift). The profile notes each gift it received, so the same file is not taken
 // twice (in the browser the file cannot be deleted).
-// Also files dropped on the window, out of a fight: a gift is received, a replay (.pkr) is played.
+// Also files dropped on the window, out of a fight: a gift is received, a replay (.prr) is played.
 (function () {
   "use strict";
 
@@ -155,7 +155,7 @@
   function soltado(texto, ruta, ext) {
     if (!sePuedeSoltar()) return;
     ext = String(ext || "").toLowerCase();
-    if (ext === "pkr") {
+    if (ext === "prr") {
       if (window.__PR_REPETICION) window.__PR_REPETICION.leerTexto(texto, lugar());
     } else if (ext === "prp" || ext === "pro") {
       recibirTexto(texto, ruta, null);
@@ -172,7 +172,7 @@
     if (!f) return;
     e.preventDefault();
     var ext = (f.name.split(".").pop() || "").toLowerCase();
-    if (["pkr", "prp", "pro"].indexOf(ext) === -1) return;
+    if (["prr", "prp", "pro"].indexOf(ext) === -1) return;
     f.text().then(function (texto) { soltado(texto, null, ext); });
   });
 

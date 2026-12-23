@@ -187,7 +187,15 @@
         '<foreignObject width="100%" height="100%">' + new XMLSerializer().serializeToString(envoltura) + "</foreignObject></svg>";
       return new Promise(function (ok, mal) {
         var img = new Image();
+        // WebKit (Linux) says the SVG is loaded before the images inside it are: drawn at once, some sprites are
+        // missing. It is drawn once to make it paint them, and copied a moment later
         img.onload = function () {
+          var previa = document.createElement("canvas");
+          previa.width = previa.height = 1;
+          previa.getContext("2d").drawImage(img, 0, 0);
+          setTimeout(function () { copiarFoto(img); }, 300);
+        };
+        var copiarFoto = function (img) {
           var lienzo = document.createElement("canvas");
           lienzo.width = w * ESCALA_FOTO;
           lienzo.height = h * ESCALA_FOTO;

@@ -1,4 +1,4 @@
-// REPLAYS as files (.pkr, "PokeRivals Replay", JSON inside): SAVE REPLAY on the end screen of every fight (won or lost) and ACCOUNT › VIEW REPLAY.
+// REPLAYS as files (.prr, "PokeRivals Replay", JSON inside): SAVE REPLAY on the end screen of every fight (won or lost) and ACCOUNT › VIEW REPLAY.
 // The file holds the fight's start as the local server sent it (historiaArranque: teams, arena, seed, local-server.js
 // keeps a copy in __PR_ULTIMO_ARRANQUE), the rules it was played with and what each human did per tick (arena.js:
 // prGrab in fights against the CPU, red.grab in network ones; left in __PR_ULTIMA_GRABACION when the fight ends).
@@ -41,7 +41,7 @@
   function nombreArchivo(d) {
     var f = new Date(d.fecha);
     return "pokerivals-" + f.getFullYear() + "-" + dosCifras(f.getMonth() + 1) + "-" + dosCifras(f.getDate()) + "-" +
-      dosCifras(f.getHours()) + dosCifras(f.getMinutes()) + ".pkr";
+      dosCifras(f.getHours()) + dosCifras(f.getMinutes()) + ".prr";
   }
   // Resolves true when saved and false when cancelled. In the exe a "Save as" window asks where, starting in
   // save/replays, created if missing (the WebView2 sends downloads to the Downloads folder without asking); in the
@@ -50,7 +50,7 @@
     var tauri = window.__TAURI_INTERNALS__;
     if (tauri) {
       var t = tx();
-      return tauri.invoke("save_file", { name: nombreArchivo(datos), content: JSON.stringify(datos), title: t.dondeGuardar, kind: t.tipoArchivo, folder: "replays", ext: "pkr" });
+      return tauri.invoke("save_file", { name: nombreArchivo(datos), content: JSON.stringify(datos), title: t.dondeGuardar, kind: t.tipoArchivo, folder: "replays", ext: "prr" });
     }
     var url = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
     var a = document.createElement("a");
@@ -200,9 +200,9 @@
       aviso(contenedor, t.noSeLee);
     });
   }
-  // Only .pkr files, under the name "PokeRivals Replay" where the browser allows it (Chrome / WebView2: file picker
-  // with types); otherwise the usual file input, also only .pkr
-  var TIPO_ARCHIVO = { description: "PokeRivals Replay", accept: { "application/x-pokerivals-replay": [".pkr"] } };
+  // Only .prr files, under the name "PokeRivals Replay" where the browser allows it (Chrome / WebView2: file picker
+  // with types); otherwise the usual file input, also only .prr
+  var TIPO_ARCHIVO = { description: "PokeRivals Replay", accept: { "application/x-pokerivals-replay": [".prr"] } };
   // A browser where the picker failed once (it has it but it does not work there) goes straight to the file input:
   // otherwise every VIEW REPLAY asked for the file twice
   var CLAVE_FALLA = "pr.selectorArchivosFalla";
@@ -219,7 +219,7 @@
     if (tauri) {
       var t = tx();
       abierto = true;
-      tauri.invoke("open_file", { title: t.titulo, kind: t.tipoArchivo, folder: "replays", exts: ["pkr"] }).then(function (r) {
+      tauri.invoke("open_file", { title: t.titulo, kind: t.tipoArchivo, folder: "replays", exts: ["prr"] }).then(function (r) {
         abierto = false;
         if (r) leerTexto(r[0], contenedor);
       }).catch(function (e) {
@@ -258,7 +258,7 @@
   function campoArchivo(contenedor) {
     var input = document.createElement("input");
     input.type = "file";
-    input.accept = ".pkr";
+    input.accept = ".prr";
     input.addEventListener("change", function () {
       if (input.files && input.files[0]) leerArchivo(input.files[0], contenedor);
     });
@@ -294,7 +294,7 @@
     bajar: bajar,
     leer: function (d) { if (valido(d)) lanzar(d); }, // for tests: plays a replay already parsed
     leerArchivo: leerArchivo, // for tests: what VIEW REPLAY does with the chosen file
-    leerTexto: leerTexto, // a .pkr dropped on the window (gift-files.js)
+    leerTexto: leerTexto, // a .prr dropped on the window (gift-files.js)
     textos: tx,
   };
 })();

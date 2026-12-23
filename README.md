@@ -3,9 +3,9 @@
 PokeRivals is a fan-made Pokémon game with real-time battles in arenas. This
 repository is a local, offline version of it: it runs entirely on your own
 computer, with no server, no accounts and no internet connection needed to play
-alone. You can play it in a browser or as a Windows executable, alone, with a
-friend on the same computer, against other players on the same network, or
-online with friends.
+alone. You can play it in a browser or as a program for Windows, Linux or
+Android, alone, with a friend on the same computer, against other players on the
+same network, or online with friends.
 
 The original game was played online at [pokerivals.xyz](https://pokerivals.xyz/).
 At the time of writing its server is offline and may not come back, which is one
@@ -31,10 +31,10 @@ into a version that works without any of that:
 - **No server.** The logic the official server used to run is reimplemented in
   JavaScript and runs inside the game (`src/server/logic/local-server.js`). Each
   profile has its own progress, saved on your computer: in the browser's local
-  storage, or in the `save` folder next to the executable.
+  storage, or in the `save` folder next to the program (on Android, inside the app).
 - **Two ways to run it.** In a browser, through a small local file server
-  (`serve.bat`), or as a Windows executable built with Tauri that contains the
-  whole game.
+  (`serve.bat`), or as a program for Windows, Linux or Android built with Tauri;
+  the game itself goes apart, in `data.pkr`, the same for all three.
 - **More features.** On top of the original battles and content, this version
   adds local multiplayer, network and online battles, friends, missions and achievements,
   replays, and other systems described below.
@@ -201,12 +201,14 @@ Added in this version:
   saved as a replay file and watched again from the account menu.
 - Profiles, training, pause menu, controller support, regional forms, new
   evolutions, Mega Evolutions, potions, berries and the berry garden.
-- The Windows executable checks GitHub for a new version and can update itself.
+- The program checks GitHub for a new version and can update itself (on Android,
+  it opens the installer).
 - Natures and Effort Points.
 - A **How to Play** guide with cards for the main mechanics (route, gyms,
   safari, shop and laboratory).
 
-Controls can be used with the keyboard and mouse or with a controller; keys and
+Controls can be used with the keyboard and mouse, with a controller or on a
+touch screen (on Android, the Back button opens the pause menu); keys and
 mouse buttons can be remapped. The
 game is available in English, Spanish, German, French, Italian and Portuguese.
 
@@ -241,6 +243,24 @@ What is still open:
 - There are no accounts, no shared market and no central server, so there is
   no matchmaking and no leaderboard.
 
+## Download
+
+Each [release](https://github.com/ea192000/PokeRivals/releases) has four files:
+
+- `PokeRivals-Windows.zip`: the Windows program (`PokeRivals.exe`).
+- `PokeRivals-Linux.zip`: the Linux program (`PokeRivals.AppImage`).
+- `PokeRivals-Android.zip`: the Android app (`PokeRivals.apk`).
+- `PokeRivals-Data.zip`: the game itself (`data.pkr`), the same for all three.
+
+The game goes apart from the program to save space. On Windows and Linux,
+extract the program and `data.pkr` into the same folder; if `data.pkr` is
+missing, the program downloads it the first time it opens. On Android, install
+the APK: the app downloads `data.pkr` by itself. If the download fails, download
+`PokeRivals-Data.zip` by hand and press CHOOSE FILE on the loading screen: the
+program copies the game to its own folder. The program checks for a new
+version when it opens and updates both files (on Android it downloads the new
+APK and opens the installer).
+
 ## Play in a browser
 
 Python 3.7 or later, including its standard library, and a modern browser are
@@ -269,9 +289,9 @@ Network battles work over a local network or on the same computer, with no
 central server. One player hosts (**HOST** in the ONLINE screen), and
 the others join with the host's IP address and port (47800 by default).
 Everyone must run the same version of the game; the browser (with `serve.bat`)
-and the Windows executable can play together.
+and the programs for Windows, Linux and Android can play together.
 
-- **Windows executable:** the relay that connects the players is built in.
+- **Program:** the relay that connects the players is built in.
   The host only needs to click HOST. The first time, Windows Firewall may ask
   for permission: allow access on private networks.
 - **Browser:** the browser cannot open a port, so `serve.bat` also starts the
@@ -299,8 +319,9 @@ Multiplayer.
 ## Build for Windows
 
 The `tauri` folder in this repository already contains the project that wraps the
-game in a Windows executable (the Rust code and its configuration). Nothing else
-has to be downloaded or created by hand: `build.bat` does the rest.
+game in an executable for Windows, Linux and Android (the Rust code and its
+configuration). Nothing else has to be downloaded or created by hand: the build
+scripts do the rest.
 
 Install these once (all free):
 
@@ -315,29 +336,38 @@ Install these once (all free):
 
 You do not need Node.js or the Tauri command-line tool.
 
-Then run `build.bat` from the project root (double-click it). The first time it
+Then run `build-windows.bat` from the project root (double-click it). The first time it
 needs an internet connection: it installs `jsbeautifier` and `rcssmin` with pip
 if they are missing, and Cargo downloads and compiles the Rust dependencies. That
 first build takes several minutes and leaves a few GB in `tauri\target`; later
 builds are much faster. If Python or Rust is missing, the script says so; if the
 build itself fails, check that the C++ build tools are installed.
 
-The executable is created at `tauri\dist\PokeRivals.exe`. To create an
-unminified copy, run `build.bat --no-minify`; the result is
-`tauri\dist\PokeRivals-unminified.exe`.
+The executable is created at `tauri\dist\PokeRivals.exe`, and next to it
+`data.pkr` (the game, which the executable needs next to it) and the release
+files: `PokeRivals-Windows.zip` with only the executable inside and
+`PokeRivals-Data.zip` with only `data.pkr` (`--no-zip` skips them). To create
+an unminified copy, run `build-windows.bat --no-minify`; the result goes to
+`tauri\dist\unminified`.
 
-Before building, `build.bat` runs `tauri\check.py`, which checks the source
+The build scripts only redo what changed: the executable is built again only if
+its own sources changed (the Rust code, `tauri.conf.json`, the version,
+`tauri\loader` or the icons), and `data.pkr` only if `src` changed. The three
+scripts share the same `data.pkr`. `--force` makes everything again, and
+`--verbose` shows every step of the build, to find out why it fails.
+
+Before building, `build-windows.bat` runs `tauri\check.py`, which checks the source
 (JSON files, JS syntax, that every import points to an existing module and name,
 and that every referenced file exists) and stops the build if something fails.
 It runs the same checks again on `tauri\prebuild` after preparing the copy,
 except for the source line-length check. The build stops if this check fails or
 the syntax checker is unavailable.
-`build.bat` installs the Python libraries it needs if they are missing (the
+`build-windows.bat` installs the Python libraries it needs if they are missing (the
 minifier, `tree-sitter` for the syntax check and, with `--browser`, Playwright).
 You can run the check on its own with `python tauri\check.py`; without
 `tree-sitter` the source syntax check is skipped and marked WARN. Use
 `python tauri\check.py --prebuild` to check the prepared copy. With `--browser`
-(also accepted by `build.bat`) it starts the game in Edge or Chrome and imports
+(also accepted by `build-windows.bat`) it starts the game in Edge or Chrome and imports
 every module in both checks.
 
 The build never modifies `src`: it works on a copy in `tauri\prebuild`. The
@@ -350,6 +380,44 @@ the above.
 The executable saves its data in the `save` folder next to the `.exe` file.
 Its profiles are independent of browser profiles: keep that folder to preserve
 saved games when moving or backing up the game.
+
+## Build for Linux
+
+Run `./build-linux.sh` from the project root on Ubuntu 22.04 or later (or
+Debian 12 or later: older versions lack WebKitGTK 4.1). It installs
+what is missing (system packages with apt, which asks for the sudo password,
+Rust, and the Python libraries in `tauri/.venv-linux`), runs the same checks as
+`build-windows.bat` and builds an AppImage, a single file that runs on most
+Linux systems.
+
+The Linux program carries its own WebRTC, compiled into it (`tauri/src/rtc.rs`):
+the WebKitGTK of most distributions, Ubuntu's included, comes without it, and
+without WebRTC the friends, battles online and profile transfer do not work.
+Nothing extra needs to be installed for it. If it cannot be built, the script
+builds again without it and the game uses the system's WebRTC, if there is one.
+
+The result is `tauri/dist/PokeRivals.AppImage`, and next to it `data.pkr` and
+the release files `PokeRivals-Linux.zip` and `PokeRivals-Data.zip`. It accepts
+the same options as `build-windows.bat` (`--no-minify`, `--browser`, `--no-zip`,
+`--force`, `--verbose`). `data.pkr` has to stay next to the AppImage, and saved games go in
+the `save` folder next to it.
+
+## Build for Android
+
+Run `build-android.bat` on Windows (or `./build-android.sh` on Linux). Besides
+Python and Rust, it needs nothing installed: the first time it downloads Java 17,
+the Android SDK and NDK into `tauri\android-tools` (or uses Android Studio's, if
+it is installed). That first build takes a long time and needs several GB.
+
+The result is `tauri\dist\PokeRivals.apk`, for phones (64 and 32 bit) and
+emulators, and next to it `data.pkr` and the release files
+`PokeRivals-Android.zip` and `PokeRivals-Data.zip`. It accepts the same options
+as `build-windows.bat`. The app downloads `data.pkr` the first time it opens,
+and saved games are stored inside the app.
+
+The APK is signed with a key created on the first build in
+`tauri\android-tools\key`. Keep a copy of that folder: an update only installs
+over an APK signed with the same key. `tauri\android-tools` is not in Git.
 
 ## Structure
 
@@ -382,8 +450,10 @@ pokerivals/
 │   ├── favicon.svg, favicon-32.png   Browser icon
 │   └── catalog.json     Catalog text and data
 ├── serve.bat            Start the server on Windows
-├── build.bat            Build the executable (runs tauri/check.py first)
-├── tauri/               Windows executable project (Rust + config) and the scripts: build (check.py, prepare-build.py) and browser server (serve.py, local file server + relay for network battles); build output is not in Git
+├── build-windows.bat    Build the Windows executable, data.pkr and their zips (runs tauri/check.py first)
+├── build-linux.sh       Build the Linux AppImage, data.pkr and their zips
+├── build-android.bat    Build the Android APK, data.pkr and their zips (build-android.sh on Linux)
+├── tauri/               Executable project (Rust + config; loader/ the page that downloads data.pkr; android/ the Kotlin part for Android: update, Back button and hidden system bars) and the scripts: build (check.py, prepare-build.py) and browser server (serve.py, local file server + relay for network battles); build output is not in Git
 ├── README.md
 └── LICENSE
 ```

@@ -16,7 +16,8 @@
     "textoRed": "A batalha NÃO pausa: seu rival continua jogando.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Sair conta como derrota."
+      "aviso": "Sair conta como derrota.",
+      "salirSeguro": "{@common.salir}? {@common.si}"
     },
     "tutorial": {
       "salir": "PULAR {@names.tutorial}",
@@ -4294,11 +4295,14 @@
     },
     "gimnasio": {
       "necesita3": "SUA EQUIPE ATIVA ESTÁ VAZIA: MONTE-A COM {0}",
+      "necesita3Tactil": "SUA EQUIPE ATIVA ESTÁ VAZIA",
       "pelea": "Sua equipe ativa luta, na ordem de entrada. Você escolhe os integrantes em {@trainingScreen.equipo}.",
       "detalle": "{0} Perder encerra o encontro e você recebe o que ganhou. A primeira vitória contra cada rival paga tickets uma única vez; a insígnia paga os {@names.caramelo|plural}. Durante o encontro sua equipe fica fixa: escolha antes de começar. A rota não avança a escada: paga ouro e tickets.",
       "aMedias": "ENCONTRO EM ANDAMENTO · CONTINUE DE ONDE PAROU, COM OS {@stats.ps|mayus} QUE TINHAM",
       "perderVuelve": "PERDER VOLTA PARA {@trainers.lorelei|mayus}",
       "perderCierra": "PERDER ENCERRA O ENCONTRO",
+      "reglasLiga": "{0} BATALHAS SEGUIDAS · SUA EQUIPE SE CURA ENTRE BATALHAS · {1}",
+      "detalleLiga": "{0} Perder te leva de volta para {@trainers.lorelei} e você recebe o que ganhou. A primeira vitória contra cada rival paga tickets uma única vez; a insígnia paga os {@names.caramelo|plural}. Entre uma batalha e outra você pode trocar sua equipe. A rota não avança a escada: paga ouro e tickets.",
       "reglas": "{0} BATALHAS SEGUIDAS · RECUPERA METADE DO PERDIDO ENTRE BATALHAS · {1}",
       "reglasDelEncuentro": "Regras do encontro",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4538,7 +4542,8 @@
       "copiarUno": "Copiar uma das suas equipes",
       "copiarNota": "COPIA COM {@names.movimiento|plural|mayus}, ITENS E HABILIDADES · {0} FECHA",
       "tenes": "VOCÊ TEM {0} DE {1}",
-      "nota": "★ = ACESSO RÁPIDO NO INÍCIO E NA SALA · ↑↓ E {0} TROCAM A ATIVA",
+      "nota": "★ = ACESSO RÁPIDO NO INÍCIO E NA SALA",
+      "notaTeclas": "↑↓ E {0} TROCAM A ATIVA",
       "sacarFavorito": "tirar dos favoritos",
       "favoritoPorDefecto": "favorita padrão: marcar",
       "marcarFavorito": "marcar favorita",
@@ -5548,7 +5553,8 @@
       "camaraLenta": "CÂMERA LENTA",
       "camaraLentaQue": "Ao mirar um {@names.movimiento} pronto ou ao escolher a troca, a batalha fica lenta e volta aos poucos ao normal.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Todo o som do jogo. A tecla {0} ativa ou silencia.",
+      "sonidoQue": "Todo o som do jogo.",
+      "sonidoTecla": "A tecla {0} ativa ou silencia.",
       "general": "GERAL",
       "generalQue": "O volume de todo o som do jogo. O ícone do alto-falante o silencia.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5562,7 +5568,8 @@
       "pixelExacto": "PIXEL EXATO",
       "pixelExactoQue": "Só escalas inteiras: pixel art sem suavização, mesmo que o jogo fique menor. Se seu computador estiver lento, também ajuda.",
       "pantalla": "TELA",
-      "pantallaQue": "O jogo tem resolução de 960×540 e escala em inteiros. A tecla {0} ativa ou desativa.",
+      "pantallaQue": "O jogo tem resolução de 960×540 e escala em inteiros.",
+      "pantallaTecla": "A tecla {0} ativa ou desativa.",
       "datos": "DADOS DE DESEMPENHO"
     }
   },
@@ -8203,6 +8210,7 @@
     "descargar": "BAIXAR",
     "bajando": "Baixando a versão {0}: {1} %",
     "listo": "A versão {0} já está na pasta do jogo. Instalar agora? O jogo fecha e abre de novo.",
+    "listoAndroid": "A versão {0} já foi baixada. Instalar agora? O jogo fecha e abre o instalador do Android.",
     "instalar": "INSTALAR"
   },
   "stadiumScreen": {
@@ -8229,6 +8237,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "VOLTAR",
     "filaQue": "Que tecla faz cada coisa nos menus e nas telas.",
     "titulo": "CONTROLES DA INTERFACE",
     "intro": "Aperte uma ação e depois a tecla que quiser. As de {@uiKeys.secciones.navegacion} não mudam.",

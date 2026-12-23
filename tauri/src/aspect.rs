@@ -1,11 +1,45 @@
 // Fixed shape of the window: while the player drags an edge or a corner, Windows asks (WM_SIZING) and the game area is
 // kept at the game's proportion (960x540), never smaller than that. Maximized, full screen and Windows snap do not go
 // through WM_SIZING: there the size depends on the monitor, as before. Only the Windows API, no extra crates.
+// On Linux, once the player stops resizing (window.rs), the game area takes the proportion and the minimum size again
+// (GTK's hints are not used: they count the title bar and the shadow, and they break maximizing). Maximized or in full
+// screen it is left as it is, as on Windows.
 use tauri::WebviewWindow;
 
 const WIDTH: f64 = crate::window::NATIVE_WIDTH;
 const HEIGHT: f64 = crate::window::NATIVE_HEIGHT;
+#[cfg(any(windows, target_os = "linux"))]
 const MIN_WIDTH: f64 = crate::window::MIN_WIDTH;
+
+// The size asked for last, and whether the window manager has not answered it yet
+#[cfg(target_os = "linux")]
+static LAST: std::sync::Mutex<(f64, f64, bool)> = std::sync::Mutex::new((0.0, 0.0, false));
+
+// The side the player moved the most decides: the other one follows it. Only once per resize: what the window manager
+// gives after it (it may not give exactly that) is taken as it is, so they never answer each other back and forth.
+#[cfg(target_os = "linux")]
+pub fn snap(window: &WebviewWindow) {
+    let Ok(size) = window.inner_size() else { return };
+    let s = size.to_logical::<f64>(window.scale_factor().unwrap_or(1.0));
+    let mut last = LAST.lock().unwrap();
+    let normal = !window.is_maximized().unwrap_or(true)
+        && !window.is_fullscreen().unwrap_or(true)
+        && !window.is_minimized().unwrap_or(true);
+    if !normal || last.2 {
+        *last = (s.width, s.height, false);
+        return;
+    }
+    let ratio = WIDTH / HEIGHT;
+    let (dw, dh) = ((s.width - last.0).abs(), (s.height - last.1).abs());
+    let width = (if dh * ratio > dw { s.height * ratio } else { s.width }).max(MIN_WIDTH).round();
+    let height = (width / ratio).round();
+    if (width - s.width).abs() > 2.0 || (height - s.height).abs() > 2.0 {
+        *last = (width, height, true);
+        let _ = window.set_size(tauri::LogicalSize::new(width, height));
+    } else {
+        *last = (s.width, s.height, false);
+    }
+}
 
 #[cfg(windows)]
 mod win {
@@ -110,6 +144,8 @@ pub fn lock(window: &WebviewWindow) {
     if let Ok(h) = window.hwnd() {
         win::lock(h.0 as *mut std::ffi::c_void);
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
+    snap(window);
+    #[cfg(not(any(windows, target_os = "linux")))]
     let _ = window;
 }

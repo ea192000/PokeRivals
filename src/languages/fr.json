@@ -16,7 +16,8 @@
     "textoRed": "Le combat N'est PAS en pause : ton rival continue de jouer.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Quitter compte comme une défaite."
+      "aviso": "Quitter compte comme une défaite.",
+      "salirSeguro": "{@common.salir} ? {@common.si}"
     },
     "tutorial": {
       "salir": "PASSER LE {@names.tutorial}",
@@ -4294,11 +4295,14 @@
     },
     "gimnasio": {
       "necesita3": "TON ÉQUIPE ACTIVE EST VIDE : FORME-LA AVEC {0}",
+      "necesita3Tactil": "TON ÉQUIPE ACTIVE EST VIDE",
       "pelea": "Ton équipe active combat dans son ordre d'entrée. Tu choisis les membres dans {@trainingScreen.equipo}.",
       "detalle": "{0} Perdre met fin à la rencontre et tu gardes tes gains. La première victoire contre chaque rival rapporte des tickets une seule fois. Le Badge rapporte les {@names.caramelo|plural}. Pendant la rencontre, ton équipe est figée : choisis-la avant de commencer. La route ne fait pas avancer l'échelle : elle rapporte de l'or et des tickets.",
       "aMedias": "RENCONTRE EN COURS · TU REPRENDS LÀ OÙ TU EN ÉTAIS, AVEC LEURS {@stats.ps|mayus} RESTANTS",
       "perderVuelve": "PERDRE TE RENVOIE À {@trainers.lorelei|mayus}",
       "perderCierra": "PERDRE MET FIN À LA RENCONTRE",
+      "reglasLiga": "{0} COMBATS D'AFFILÉE · TON ÉQUIPE EST SOIGNÉE ENTRE LES COMBATS · {1}",
+      "detalleLiga": "{0} Perdre te renvoie à {@trainers.lorelei} et tu gardes tes gains. La première victoire contre chaque rival rapporte des tickets une seule fois. Le Badge rapporte les {@names.caramelo|plural}. Entre deux combats, tu peux changer ton équipe. La route ne fait pas avancer l'échelle : elle rapporte de l'or et des tickets.",
       "reglas": "{0} COMBATS D'AFFILÉE · TU RÉCUPÈRES LA MOITIÉ DES PERTES ENTRE LES COMBATS · {1}",
       "reglasDelEncuentro": "Règles de la rencontre",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4538,7 +4542,8 @@
       "copiarUno": "Copier une de tes équipes",
       "copiarNota": "COPIÉE AVEC SES {@names.movimiento|plural|mayus}, OBJETS ET TALENTS · {0} FERME",
       "tenes": "TU EN AS {0} SUR {1}",
-      "nota": "★ = ACCÈS RAPIDE À L'ACCUEIL ET DANS LE SALON · ↑↓ ET {0} CHANGENT L'ÉQUIPE ACTIVE",
+      "nota": "★ = ACCÈS RAPIDE À L'ACCUEIL ET DANS LE SALON",
+      "notaTeclas": "↑↓ ET {0} CHANGENT L'ÉQUIPE ACTIVE",
       "sacarFavorito": "retirer des favoris",
       "favoritoPorDefecto": "favori par défaut : le marquer",
       "marcarFavorito": "marquer en favori",
@@ -5548,7 +5553,8 @@
       "camaraLenta": "RALENTI",
       "camaraLentaQue": "En visant avec une {@names.movimiento} prête ou en choisissant un changement, le combat ralentit puis revient peu à peu à la normale.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Tout le son du jeu. La touche {0} l'active ou le coupe.",
+      "sonidoQue": "Tout le son du jeu.",
+      "sonidoTecla": "La touche {0} l'active ou le coupe.",
       "general": "GÉNÉRAL",
       "generalQue": "Le volume de tout le son du jeu. L'icône du haut-parleur le coupe.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5562,7 +5568,8 @@
       "pixelExacto": "PIXEL EXACT",
       "pixelExactoQue": "Échelles entières uniquement : pixel art net, même si le jeu paraît plus petit. Ça aide aussi si ton ordinateur est lent.",
       "pantalla": "ÉCRAN",
-      "pantallaQue": "Le jeu est en 960×540 et s'agrandit par paliers entiers. La touche {0} l'active ou la désactive.",
+      "pantallaQue": "Le jeu est en 960×540 et s'agrandit par paliers entiers.",
+      "pantallaTecla": "La touche {0} l'active ou la désactive.",
       "datos": "DONNÉES DE PERFORMANCE"
     }
   },
@@ -8203,6 +8210,7 @@
     "descargar": "TÉLÉCHARGER",
     "bajando": "Téléchargement de la version {0} : {1} %",
     "listo": "La version {0} est dans le dossier du jeu. L'installer maintenant ? Le jeu se ferme et se rouvre.",
+    "listoAndroid": "La version {0} est téléchargée. L'installer maintenant ? Le jeu se ferme et l'installateur d'Android s'ouvre.",
     "instalar": "INSTALLER"
   },
   "stadiumScreen": {
@@ -8229,6 +8237,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "RETOUR",
     "filaQue": "Quelle touche fait quoi dans les menus et les écrans.",
     "titulo": "COMMANDES DE L'INTERFACE",
     "intro": "Appuie sur une action, puis sur la touche voulue. Celles de {@uiKeys.secciones.navegacion} ne se changent pas.",

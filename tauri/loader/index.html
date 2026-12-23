@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokeRivals</title>
+<!-- The page the program carries inside: shown while data.pkr (the game, tauri/src/data.rs) is missing or belongs to
+     another version, it downloads the one of this version and then reloads into the game. It copies the game's
+     loading screen (src/css/index.css: .carga, .logo-pt, .btn-principal, .aviso; shapes from hud-stages.js) over
+     black, with the game's fonts (copies in loader/fonts) -->
+<style>
+  @font-face { font-family: "PokeRivals Start"; font-weight: 400; font-display: block; src: url(fonts/pokerivals-start-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Oxanium"; font-weight: 600 800; font-display: block; src: url(fonts/oxanium-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400 800; font-display: block; src: url(fonts/atkinson-hyperlegible-next-latin.woff2) format("woff2"); }
+  :root {
+    --fondo: #07080c; --panel: #11131be6; --bloque: #11131b; --bloque-2: #1a1d28; --linea: #2b3040;
+    --cian: #19e6ff; --claro: #f2f4f8; --gris: #8a93a6; --gris-osc: #454b5c; --error: #ff2d95;
+    --fuego-1: #ffd23f; --fuego-2: #f08030; --fuego-3: #ff3b30;
+    --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif; --dato: "Oxanium", system-ui, sans-serif;
+    --logo: "PokeRivals Start", monospace;
+    --tx-subtitulo: 14px; --tx-cuerpo: 11px; --tx-dato: 8px; --dato-10: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .escenario { transform-origin: 0 0; width: 960px; height: 540px; font-family: var(--sans); font-size: var(--tx-dato); color: var(--claro); line-height: 1; position: absolute; top: 0; left: 0; overflow: hidden; }
+  .escenario button { color: inherit; cursor: pointer; border: 0; }
+  .px, .px svg { display: block; }
+  [data-forma] { background: var(--panel); position: relative; }
+  [data-forma]::before, [data-forma]::after { content: ""; pointer-events: none; z-index: 3; position: absolute; inset: 0; }
+  [data-forma]::before { background: var(--fondo); clip-path: var(--anillo-ext); }
+  [data-forma]::after { background: var(--acento); clip-path: var(--anillo-int); }
+  .propio { --acento: var(--cian); }
+  .logo-pt { --k: 5px; --sombra: 3px; align-items: center; gap: calc(var(--k) * 2); font-family: var(--logo); letter-spacing: 0; white-space: nowrap; user-select: none; filter: drop-shadow(var(--sombra) var(--sombra) 0 var(--fondo)); flex-direction: column; font-weight: 400; line-height: 1; display: inline-flex; }
+  .logo-pt .linea { align-items: flex-start; display: flex; }
+  .logo-pt .letras { font-size: calc(var(--k) * 8); height: calc(var(--k) * 8); color: #0000; background: linear-gradient(180deg, var(--fuego-1) 0 calc(var(--k) * 2), var(--fuego-2) calc(var(--k) * 2) calc(var(--k) * 5), var(--fuego-3) calc(var(--k) * 5)); -webkit-background-clip: text; background-clip: text; display: block; }
+  .logo-pt .o { width: calc(var(--k) * 8); height: calc(var(--k) * 8); justify-content: flex-start; align-items: flex-start; display: flex; }
+  .carga .caja-carga { z-index: 2; text-align: center; background: var(--panel); flex-direction: column; align-items: center; gap: 10px; width: 500px; padding: 30px 40px 26px; display: flex; position: absolute; top: 50%; translate: 0 -50%; left: 230px; }
+  /* Centered on the screen: with the help and the buttons the box is taller than while loading */
+  .carga .estado-carga { min-height: 14px; font-family: var(--dato); font-weight: 800; font-size: var(--tx-subtitulo); letter-spacing: 1px; color: var(--cian); margin: 10px 0 0; }
+  .carga .estado-carga:not(:empty)::after { content: ""; background: currentColor; width: 4px; height: 4px; margin-left: 6px; animation: .9s steps(2, end) infinite titila-carga; display: inline-block; }
+  .carga .demora-carga, .carga .detalle-carga { min-height: 12px; font-weight: 600; font-size: var(--tx-cuerpo); color: var(--gris); margin: 0; }
+  .carga .detalle-carga { font-weight: 900; font-size: var(--tx-dato); letter-spacing: 2px; color: var(--cian); }
+  .carga .pie-carga { flex-direction: column; align-items: stretch; gap: 10px; width: 100%; display: flex; }
+  .carga .demora-carga a { color: var(--cian); word-break: break-all; }
+  .carga .acciones-carga { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; justify-content: center; gap: 8px; margin: 0 auto; }
+  .aviso { background: var(--bloque); --acento: var(--linea); min-height: 24px; font-family: var(--sans); font-weight: 700; font-size: var(--tx-dato); color: var(--claro); align-items: center; gap: 8px; padding: 4px 14px 4px 10px; line-height: 1.4; display: flex; text-align: left; }
+  .aviso.error { --acento: var(--error); }
+  .aviso .marca-aviso { background: var(--gris); flex: 0 0 auto; align-self: stretch; width: 4px; }
+  .aviso.error .marca-aviso { background: var(--error); }
+  .aviso .texto-aviso { flex: 1 1 0%; min-width: 0; }
+  .btn-principal { background: var(--cian); --acento: #9df4ff; height: 30px; color: var(--fondo); font-family: var(--dato); font-weight: 800; font-size: var(--dato-10); line-height: var(--dato-10); letter-spacing: .4px; white-space: nowrap; flex-shrink: 0; place-items: center; justify-content: center; padding: 0 14px 0 18px; display: inline-grid; grid-template-columns: minmax(0, auto) auto; grid-auto-flow: column; gap: 6px; }
+  .btn-principal:hover { filter: brightness(1.15); }
+  .btn-principal:focus-visible { --acento: var(--fondo); outline: none; }
+  .btn-principal:focus-visible::before { background: var(--claro); }
+  .btn-principal .texto-btn { align-items: center; white-space: nowrap; display: inline-flex; }
+  .btn { background: var(--bloque-2); --acento: var(--linea); height: 22px; font-family: var(--dato); font-weight: 800; font-size: var(--tx-dato); letter-spacing: .8px; color: var(--claro); place-items: center; padding: 0 16px; display: inline-grid; }
+  /* Next to REINTENTAR: the same height */
+  .carga .acciones-carga .btn { height: 30px; }
+  .btn:hover, .btn:focus-visible { --acento: var(--cian); color: var(--cian); outline: none; }
+  .sin-teclas .kbd { display: none; }
+  .sin-teclas .btn-principal { grid-template-columns: minmax(0, auto); }
+  .kbd { background: var(--fondo); --acento: var(--fondo); min-width: 16px; color: var(--claro); font-family: var(--dato); font-weight: 800; font-size: var(--tx-dato); text-align: center; white-space: nowrap; flex: 0 0 auto; padding: 2px 6px; line-height: 8px; display: inline-block; }
+  @keyframes titila-carga { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .carga .estado-carga::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="escenario carga" id="stage">
+  <div class="caja-carga propio" data-forma="/32 /32">
+    <div class="logo-pt grande" role="img" aria-label="PokeRivals">
+      <span class="linea"><span class="letras">P</span><span class="o" aria-hidden="true"><span class="px"><svg width="35" height="35" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="1" fill="#0b0d12"/><rect x="3" y="0" width="1" height="1" fill="#0b0d12"/><rect x="4" y="0" width="1" height="1" fill="#0b0d12"/><rect x="1" y="1" width="1" height="1" fill="#0b0d12"/><rect x="2" y="1" width="1" height="1" fill="#e3350d"/><rect x="3" y="1" width="1" height="1" fill="#e3350d"/><rect x="4" y="1" width="1" height="1" fill="#ff8a6e"/><rect x="5" y="1" width="1" height="1" fill="#0b0d12"/><rect x="0" y="2" width="1" height="1" fill="#0b0d12"/><rect x="1" y="2" width="1" height="1" fill="#e3350d"/><rect x="2" y="2" width="1" height="1" fill="#e3350d"/><rect x="3" y="2" width="1" height="1" fill="#e3350d"/><rect x="4" y="2" width="1" height="1" fill="#e3350d"/><rect x="5" y="2" width="1" height="1" fill="#e3350d"/><rect x="6" y="2" width="1" height="1" fill="#0b0d12"/><rect x="0" y="3" width="1" height="1" fill="#0b0d12"/><rect x="1" y="3" width="1" height="1" fill="#0b0d12"/><rect x="2" y="3" width="1" height="1" fill="#0b0d12"/><rect x="3" y="3" width="1" height="1" fill="#f2f4f8"/><rect x="4" y="3" width="1" height="1" fill="#0b0d12"/><rect x="5" y="3" width="1" height="1" fill="#0b0d12"/><rect x="6" y="3" width="1" height="1" fill="#0b0d12"/><rect x="0" y="4" width="1" height="1" fill="#0b0d12"/><rect x="1" y="4" width="1" height="1" fill="#f2f4f8"/><rect x="2" y="4" width="1" height="1" fill="#f2f4f8"/><rect x="3" y="4" width="1" height="1" fill="#f2f4f8"/><rect x="4" y="4" width="1" height="1" fill="#f2f4f8"/><rect x="5" y="4" width="1" height="1" fill="#f2f4f8"/><rect x="6" y="4" width="1" height="1" fill="#0b0d12"/><rect x="1" y="5" width="1" height="1" fill="#0b0d12"/><rect x="2" y="5" width="1" height="1" fill="#f2f4f8"/><rect x="3" y="5" width="1" height="1" fill="#f2f4f8"/><rect x="4" y="5" width="1" height="1" fill="#f2f4f8"/><rect x="5" y="5" width="1" height="1" fill="#0b0d12"/><rect x="2" y="6" width="1" height="1" fill="#0b0d12"/><rect x="3" y="6" width="1" height="1" fill="#0b0d12"/><rect x="4" y="6" width="1" height="1" fill="#0b0d12"/></svg>
+</span></span><span class="letras">KE</span></span>
+      <span class="linea"><span class="letras">RIVALS</span></span>
+    </div>
+    <p class="estado-carga" id="message" role="status"></p>
+    <p class="detalle-carga" id="progress"></p>
+    <div class="pie-carga" id="help" hidden>
+      <div class="aviso error" role="alert" data-forma="| /"><span class="marca-aviso" aria-hidden="true"></span><span class="texto-aviso" id="error"></span></div>
+      <p class="demora-carga" id="where"></p>
+      <p class="demora-carga"><a id="link" href="#"></a></p>
+      <p class="demora-carga" id="placeIt"></p>
+      <div class="acciones-carga">
+        <button class="btn-principal" id="retry" type="button" data-forma="/ /"><span class="texto-btn" id="retryText"></span><span class="kbd" data-forma="/8 /8">ENTER</span></button>
+        <button class="btn" id="choose" type="button" data-forma="/ /"><span class="texto-btn" id="chooseText"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  // The language files are inside data.pkr: these texts live here
+  var TEXTS = {
+    es: { downloading: "Descargando el juego", error: "No se pudo descargar data.pkr.", where: "Se puede conseguir en:", placeIt: "Extrae data.pkr de PokeRivals-Data.zip y déjalo ubicado al lado del programa.", chooseIt: "Baja PokeRivals-Data.zip y elige dónde quedó descargado el archivo.", retry: "REINTENTAR", choose: "ELEGIR ARCHIVO", copying: "Copiando el juego", wrongFile: "El archivo seleccionado no corresponde a esta versión del juego." },
+    en: { downloading: "Downloading the game", error: "Couldn't download data.pkr.", where: "You can get it at:", placeIt: "Extract data.pkr from PokeRivals-Data.zip and place it next to the program.", chooseIt: "Download PokeRivals-Data.zip and choose where the file was saved.", retry: "RETRY", choose: "CHOOSE FILE", copying: "Copying the game", wrongFile: "The selected file doesn't match this version of the game." },
+    de: { downloading: "Spiel wird heruntergeladen", error: "data.pkr konnte nicht heruntergeladen werden.", where: "Du bekommst es hier:", placeIt: "Entpacke data.pkr aus PokeRivals-Data.zip und leg es neben das Programm.", chooseIt: "Lade PokeRivals-Data.zip herunter und wähle, wo die Datei gespeichert wurde.", retry: "WIEDERHOLEN", choose: "DATEI WÄHLEN", copying: "Spiel wird kopiert", wrongFile: "Die gewählte Datei passt nicht zu dieser Version des Spiels." },
+    fr: { downloading: "Téléchargement du jeu", error: "Impossible de télécharger data.pkr.", where: "Tu peux l'obtenir ici :", placeIt: "Extrais data.pkr de PokeRivals-Data.zip et place-le à côté du programme.", chooseIt: "Télécharge PokeRivals-Data.zip et choisis où le fichier a été enregistré.", retry: "RÉESSAYER", choose: "CHOISIR UN FICHIER", copying: "Copie du jeu", wrongFile: "Le fichier choisi ne correspond pas à cette version du jeu." },
+    it: { downloading: "Download del gioco", error: "Impossibile scaricare data.pkr.", where: "Puoi trovarlo qui:", placeIt: "Estrai data.pkr da PokeRivals-Data.zip e collocalo accanto al programma.", chooseIt: "Scarica PokeRivals-Data.zip e scegli dove è stato salvato il file.", retry: "RIPROVA", choose: "SCEGLI FILE", copying: "Copia del gioco", wrongFile: "Il file selezionato non corrisponde a questa versione del gioco." },
+    pt: { downloading: "Baixando o jogo", error: "Não foi possível baixar data.pkr.", where: "Você pode obtê-lo em:", placeIt: "Extraia data.pkr de PokeRivals-Data.zip e coloque-o ao lado do programa.", chooseIt: "Baixe PokeRivals-Data.zip e escolha onde o arquivo foi salvo.", retry: "TENTAR DE NOVO", choose: "ESCOLHER ARQUIVO", copying: "Copiando o jogo", wrongFile: "O arquivo selecionado não corresponde a esta versão do jogo." }
+  };
+  // The language chosen in the game (same keys as language-files.js), or the system's
+  function language() {
+    try {
+      var account = localStorage.getItem("pokerivals.cuentaLocal");
+      var chosen = localStorage.getItem(account ? "pr-local:" + account + ":poketournament.idioma" : "poketournament.idioma");
+      if (chosen && TEXTS[chosen]) return chosen;
+    } catch (e) { /* no storage */ }
+    var system = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().split("-")[0];
+    return TEXTS[system] ? system : "en";
+  }
+
+  // The stage is 960x540 like the game's, scaled to the window and centered
+  var stage = document.getElementById("stage");
+  function fit() {
+    var s = Math.min(window.innerWidth / 960, window.innerHeight / 540);
+    stage.style.transform = "translate(" + Math.round((window.innerWidth - 960 * s) / 2) + "px, " +
+      Math.round((window.innerHeight - 540 * s) / 2) + "px) scale(" + s + ")";
+  }
+
+  // The game's cut-corner shapes (hud-stages.js): data-forma "<left> <right>", "/" or "\\" with an optional size
+  function edge(f, row, h) {
+    var c = f[0], n = f.length > 1 ? Math.min(h, Number(f.slice(1)) || h) : h;
+    return c === "/" ? (row < n ? Math.floor((n - 1 - row) / 2) : 0) : c === "\\" && row >= h - n ? Math.floor((row - (h - n)) / 2) : 0;
+  }
+  function outline(w, h, left, right, inset) {
+    var mirror = (right[0] === "/" ? "\\" : right[0] === "\\" ? "/" : "|") + right.slice(1), rows = [];
+    for (var r = inset; r < h - inset; r++) rows.push([r, inset + edge(left, r, h), w - inset - edge(mirror, r, h)]);
+    var pts = [];
+    rows.forEach(function (x) { pts.push([x[1], x[0]], [x[1], x[0] + 1]); });
+    rows.slice().reverse().forEach(function (x) { pts.push([x[2], x[0] + 1], [x[2], x[0]]); });
+    return pts;
+  }
+  function path(p) { return "M" + p.map(function (q) { return q[0] + " " + q[1]; }).join(" L") + " Z"; }
+  function shape() {
+    document.querySelectorAll("[data-forma]").forEach(function (el) {
+      var w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      var f = el.dataset.forma.split(" "), p = [0, 1, 2].map(function (i) { return outline(w, h, f[0] || "|", f[1] || "|", i); });
+      el.style.clipPath = "polygon(" + p[0].map(function (q) { return q[0] + "px " + q[1] + "px"; }).join(",") + ")";
+      el.style.setProperty("--anillo-ext", 'path(evenodd, "' + path(p[0]) + " " + path(p[1]) + '")');
+      el.style.setProperty("--anillo-int", 'path(evenodd, "' + path(p[1]) + " " + path(p[2]) + '")');
+    });
+  }
+  window.addEventListener("resize", fit);
+  // Drawn again whenever a shaped box changes size (texts shown or hidden, fonts loaded)
+  if (window.ResizeObserver) {
+    var resized = new ResizeObserver(shape);
+    document.querySelectorAll("[data-forma]").forEach(function (el) { resized.observe(el); });
+  }
+  if (document.fonts) document.fonts.ready.then(shape);
+
+  var t = TEXTS[language()];
+  document.documentElement.lang = language();
+  var message = document.getElementById("message");
+  var progress = document.getElementById("progress");
+  var help = document.getElementById("help");
+  var link = document.getElementById("link");
+  var button = document.getElementById("retry");
+  document.getElementById("retryText").textContent = t.retry;
+  // Android has no keyboard: no key chips
+  if (window.__PR_SISTEMA === "android") document.documentElement.classList.add("sin-teclas");
+  var choose = document.getElementById("choose");
+  document.getElementById("chooseText").textContent = t.choose;
+  var error = document.getElementById("error");
+  document.getElementById("where").textContent = t.where;
+  // On Android the app's folder cannot be reached by hand: the downloaded file is chosen (CHOOSE FILE copies it there)
+  document.getElementById("placeIt").textContent = window.__PR_SISTEMA === "android" ? t.chooseIt : t.placeIt;
+  var tauri = window.__TAURI_INTERNALS__;
+  var url = "https://github.com/ea192000/PokeRivals/releases";
+
+  function megabytes(bytes) { return Math.round(bytes / 1048576); }
+
+  // The link opens in the system's browser (desktop.js sends it there)
+  function failed(s) {
+    error.textContent = s && s.error === "wrongFile" ? t.wrongFile : t.error;
+    message.textContent = "";
+    progress.textContent = "";
+    link.href = link.textContent = url;
+    help.hidden = false;
+    button.focus({ preventScroll: true });
+  }
+
+  function poll() {
+    tauri.invoke("data_status", {}).then(function (s) {
+      if (s.url) url = s.url;
+      if (s.ready) return location.reload();
+      if (s.downloading) {
+        message.textContent = s.copying ? t.copying : t.downloading;
+        progress.textContent = s.total ? megabytes(s.bytes) + " / " + megabytes(s.total) + " MB" : "";
+        return setTimeout(poll, 500);
+      }
+      failed(s);
+    }, failed);
+  }
+
+  function start() {
+    help.hidden = true;
+    message.textContent = t.downloading;
+    progress.textContent = "";
+    tauri.invoke("data_download", {}).then(poll, failed);
+  }
+
+  button.addEventListener("click", start);
+  // The system's file window; cancelled, the error screen stays as it was
+  choose.addEventListener("click", function () {
+    tauri.invoke("data_choose", { title: t.choose }).then(function (picked) {
+      if (!picked) return;
+      help.hidden = true;
+      message.textContent = t.copying;
+      progress.textContent = "";
+      poll();
+    }, failed);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !help.hidden && document.activeElement !== button) { e.preventDefault(); start(); }
+  });
+  fit();
+  shape();
+  if (tauri) start(); else failed();
+})();
+</script>
+</body>
+</html>

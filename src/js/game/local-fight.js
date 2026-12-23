@@ -159,7 +159,8 @@ var k = class {
       texto: e.salir,
       titulo: e.consecuencia,
       accion: () => this.tocarSalir()
-    }), window.__PR_PAUSA?.enCombate(() => this.estado === `jugando`, () => this.abandonar(this.esEspectador() ? null : b()), this.esEspectador() ? `libre` : void 0)
+    // Spectators and practice fights (one player or two on this PC) are left with no loss: plain EXIT in the pause (pause.js)
+    }), window.__PR_PAUSA?.enCombate(() => this.estado === `jugando`, () => this.abandonar(this.esEspectador() ? null : b()), this.esEspectador() || this.o.arranque.entrenamiento ? `libre` : void 0)
   }
   // Someone only watching a network battle: leaving is not abandoning (it does not count as a loss nor touch anything)
   esEspectador() {

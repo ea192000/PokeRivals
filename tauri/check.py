@@ -15,7 +15,7 @@ Static checks:
   - no minified-looking lines (longer than MAX_LINE) in js/css
   - no leftover temporary files
   - every file of the network fingerprint list exists (server/data/fingerprint-files.json); with --prebuild, the
-    copy's huella.txt is the fingerprint of src (minifying must not change it)
+    copy's fingerprint.txt is the fingerprint of src (minifying must not change it)
   - language files (warnings, they don't stop the build): every language has the same keys as Spanish, no empty
     texts, every {@reference} exists and is not circular, the same {variables} and references as Spanish, at most one
     default language. A missing key shows nothing on screen (there is no fallback) and can break a screen.
@@ -185,6 +185,24 @@ def exports_of(text):
     return names, bool(re.search(r"export\s*\*\s*from", text))
 
 
+_LISTINGS = {}
+
+
+def exists_exact(path):
+    """Whether a path relative to src exists with exactly that case (Windows does not tell; Linux and Android do)."""
+    folder = SRC
+    for part in [x for x in path.replace("\\", "/").split("/") if x and x != "."]:
+        if folder not in _LISTINGS:
+            try:
+                _LISTINGS[folder] = set(os.listdir(folder))
+            except OSError:
+                return False
+        if part not in _LISTINGS[folder]:
+            return False
+        folder = os.path.join(folder, part)
+    return True
+
+
 def check_imports():
     mods = {"/" + rel(p): read(p) for p in files((".js",), ("js", "server"))}
     exported = {path: exports_of(text) for path, text in mods.items()}
@@ -196,7 +214,7 @@ def check_imports():
         for m in DYNAMIC_IMPORT.finditer(text):
             targets.append((m.group(1), None))
         for target, m in targets:
-            if target not in mods and not os.path.exists(os.path.join(SRC, target.lstrip("/").replace("/", os.sep))):
+            if target not in mods and not exists_exact(target.lstrip("/")):
                 fail("imports", f"{path}: imports {target}, which does not exist")
                 continue
             if m is None or target not in exported:
@@ -226,7 +244,7 @@ def check_paths():
         for m in PATH_LITERAL.finditer(read(p)):
             count += 1
             target = m.group(1).lstrip("/").lstrip("./") if m.group(1).startswith(("/", "./")) else m.group(1)
-            if not os.path.exists(os.path.join(SRC, target.replace("/", os.sep))):
+            if not exists_exact(target):
                 fail("paths", f"{rel(p)}: {m.group(1)} does not exist")
     return f"{count} paths"
 
@@ -246,7 +264,7 @@ def check_html():
             if re.match(r"[a-z]+:|//|data:", ref):
                 continue
             count += 1
-            if not os.path.exists(os.path.join(SRC, ref.lstrip("/").replace("/", os.sep))):
+            if not exists_exact(ref.lstrip("/")):
                 fail("html", f"{name}: {ref} does not exist")
     return f"{count} references"
 
@@ -448,12 +466,12 @@ def check_fingerprint():
             fail("fingerprint", f"folder {c} is in the list but does not exist")
     huella = fingerprint.calcular(src)
     if SRC != src:
-        p = os.path.join(SRC, "huella.txt")
+        p = os.path.join(SRC, "fingerprint.txt")
         copia = read(p).strip() if os.path.isfile(p) else None
         if copia != huella:
-            fail("fingerprint", f"huella.txt of the copy is {copia}, src gives {huella}")
-    elif os.path.exists(os.path.join(SRC, "huella.txt")):
-        fail("fingerprint", "src/huella.txt must not exist (serve.py computes it; only the build copy has it)")
+            fail("fingerprint", f"fingerprint.txt of the copy is {copia}, src gives {huella}")
+    elif os.path.exists(os.path.join(SRC, "fingerprint.txt")):
+        fail("fingerprint", "src/fingerprint.txt must not exist (serve.py computes it; only the build copy has it)")
     return f"{huella}, {len(fingerprint.archivos(src))} files"
 
 

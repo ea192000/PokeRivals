@@ -89,7 +89,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         # Game fingerprint for NETWORK BATTLE (fingerprint.py), computed now over src: the exe has it as a file
-        if self.path.split("?", 1)[0] == "/huella.txt":
+        if self.path.split("?", 1)[0] == "/fingerprint.txt":
             cuerpo = fingerprint.calcular(ROOT).encode("ascii")
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")

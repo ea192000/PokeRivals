@@ -2,8 +2,8 @@
 """Game fingerprint for NETWORK BATTLE: two PCs only play together if theirs match.
 
 It is computed over src (never over the minified copy), so the browser and the exe give the same one:
-  - serve.py serves it at /huella.txt, computed at that moment (always matches the code being played);
-  - prepare-build.py writes it as huella.txt into the build copy (the exe has no Python).
+  - serve.py serves it at /fingerprint.txt, computed at that moment (always matches the code being played);
+  - prepare-build.py writes it as fingerprint.txt into the build copy (the exe has no Python).
 The files are listed in src/server/data/fingerprint-files.json: the game core and every file of its folders.
 The \\r are ignored (CRLF or LF gives the same). A missing file counts too.
 

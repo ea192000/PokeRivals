@@ -16,7 +16,8 @@
     "textoRed": "The battle is NOT paused: your rival keeps playing.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Leaving counts as a loss."
+      "aviso": "Leaving counts as a loss.",
+      "salirSeguro": "{@common.salir}? {@common.si}"
     },
     "tutorial": {
       "salir": "SKIP {@names.tutorial}",
@@ -4088,11 +4089,14 @@
     },
     "gimnasio": {
       "necesita3": "YOUR ACTIVE TEAM IS EMPTY: BUILD IT WITH {0}",
+      "necesita3Tactil": "YOUR ACTIVE TEAM IS EMPTY",
       "pelea": "Your active team fights, in its lineup order. You pick the members in {@trainingScreen.equipo}.",
       "detalle": "{0} Losing ends the encounter and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. During the encounter your team is locked: pick it before starting. Routes don't advance the ladder: they pay gold and tickets.",
       "aMedias": "ENCOUNTER IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH THEIR CURRENT {@stats.ps}",
       "perderVuelve": "LOSING SENDS YOU BACK TO {@trainers.lorelei|mayus}",
       "perderCierra": "LOSING ENDS THE ENCOUNTER",
+      "reglasLiga": "{0} BATTLES IN A ROW · YOUR TEAM HEALS BETWEEN BATTLES · {1}",
+      "detalleLiga": "{0} Losing sends you back to {@trainers.lorelei} and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. You can change your team between battles. Routes don't advance the ladder: they pay gold and tickets.",
       "reglas": "{0} BATTLES IN A ROW · YOU RECOVER HALF OF WHAT YOU LOST BETWEEN BATTLES · {1}",
       "reglasDelEncuentro": "Encounter rules",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4332,7 +4336,8 @@
       "copiarUno": "Copy one of your teams",
       "copiarNota": "COPIED WITH ITS {@names.movimiento|plural|mayus}, ITEMS AND ABILITIES · {0} CLOSES",
       "tenes": "YOU HAVE {0} OF {1}",
-      "nota": "★ = QUICK ACCESS IN HOME AND THE ROOM · ↑↓ AND {0} SWITCH THE ACTIVE TEAM",
+      "nota": "★ = QUICK ACCESS IN HOME AND THE ROOM",
+      "notaTeclas": "↑↓ AND {0} SWITCH THE ACTIVE TEAM",
       "sacarFavorito": "remove favorite",
       "favoritoPorDefecto": "default favorite: mark it",
       "marcarFavorito": "mark as favorite",
@@ -5342,7 +5347,8 @@
       "camaraLenta": "SLOW MOTION",
       "camaraLentaQue": "While aiming a ready {@names.movimiento} or choosing a switch, the battle slows down and gradually returns to normal.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "All game audio. Press {0} to mute or unmute.",
+      "sonidoQue": "All game audio.",
+      "sonidoTecla": "Press {0} to mute or unmute.",
       "general": "MASTER",
       "generalQue": "The volume of all the game's sound. The speaker icon mutes it.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5356,7 +5362,8 @@
       "pixelExacto": "EXACT PIXEL",
       "pixelExactoQue": "Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.",
       "pantalla": "SCREEN",
-      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps. Press {0} to turn it on or off.",
+      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps.",
+      "pantallaTecla": "Press {0} to turn it on or off.",
       "datos": "PERFORMANCE DATA"
     }
   },
@@ -7997,6 +8004,7 @@
     "descargar": "DOWNLOAD",
     "bajando": "Downloading version {0}: {1} %",
     "listo": "Version {0} is in the game folder. Install it now? The game closes and opens again.",
+    "listoAndroid": "Version {0} is downloaded. Install it now? The game closes and Android's installer opens.",
     "instalar": "INSTALL"
   },
   "stadiumScreen": {
@@ -8023,6 +8031,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "BACK",
     "filaQue": "Which key does what in menus and screens.",
     "titulo": "INTERFACE CONTROLS",
     "intro": "Press an action, then the key you want. Those under {@uiKeys.secciones.navegacion} cannot be changed.",

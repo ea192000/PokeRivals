@@ -70,15 +70,15 @@
   // that the battle does not desync, each PC has a fingerprint of the code that decides how a fight turns out, and
   // the host rejects whoever does not match. Only the game core counts (server/data/fingerprint-files.json), never a
   // screen, so a design tweak does not make it another version nor invalidate the replays. It is computed over src,
-  // before minifying (tauri/fingerprint.py): serve.py serves it at huella.txt and the exe carries it as that file,
+  // before minifying (tauri/fingerprint.py): serve.py serves it at fingerprint.txt and the exe carries it as that file,
   // so the browser and the exe give the same one.
-  // Without huella.txt (another web server) it is computed here over the listed files as they are served: it only
+  // Without fingerprint.txt (another web server) it is computed here over the listed files as they are served: it only
   // matches another copy served the same way.
   var huellaPromesa = null;
   function huellaJuego() {
     if (huellaPromesa) return huellaPromesa;
     var url = function (a) { return new URL(a, document.baseURI).href; };
-    huellaPromesa = fetch(url("huella.txt"), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }).then(function (t) {
+    huellaPromesa = fetch(url("fingerprint.txt"), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }).then(function (t) {
       t = String(t || "").trim();
       if (/^[0-9a-f]{8}$/.test(t)) return t;
       return fetch(url("server/data/fingerprint-files.json")).then(function (r) { return r.json(); }).then(function (lista) {
@@ -145,7 +145,7 @@
   function repGuardar(meta, datos) {
     return repHacer("readwrite", function (m, d) {
       m.put(meta);
-      // archivo: the same replay as a .pkr file (replay-files.js), for EXPORT; older ones do not have it
+      // archivo: the same replay as a .prr file (replay-files.js), for EXPORT; older ones do not have it
       d.put({ id: meta.id, cfg: datos.cfg, ints: datos.ints, archivo: datos.archivo || null });
       // Past the cap, the oldest ones are deleted
       var q = m.getAll();
@@ -2320,7 +2320,7 @@
     var sel = function () { return datos.filter(function (x) { return x.id === elegida; })[0] || null; };
     var jugar = api.boton(t.reproducir, function () { var m = sel(); if (m) self.reproducir(m); }, { rol: "primario", tecla: "entrenamiento.repeticion" });
     jugar.dataset.foco = "primario";
-    // EXPORT: downloads it as a .pkr file (only those saved since it exists keep the file)
+    // EXPORT: downloads it as a .prr file (only those saved since it exists keep the file)
     var exportar = api.boton(t.exportar, function () {
       var m = sel();
       if (!m) return;

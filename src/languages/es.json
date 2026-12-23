@@ -16,7 +16,8 @@
     "textoRed": "El combate NO se pausa: tu rival sigue jugando.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Salir cuenta como derrota."
+      "aviso": "Salir cuenta como derrota.",
+      "salirSeguro": "¿{@common.salir}? {@common.si}"
     },
     "tutorial": {
       "salir": "SALTAR {@names.tutorial}",
@@ -4294,11 +4295,14 @@
     },
     "gimnasio": {
       "necesita3": "TU EQUIPO ACTIVO ESTÁ VACÍO: ÁRMALO CON {0}",
+      "necesita3Tactil": "TU EQUIPO ACTIVO ESTÁ VACÍO",
       "pelea": "Tu equipo activo combate, en su orden de salida. Eliges los integrantes en {@trainingScreen.equipo}.",
       "detalle": "{0} Perder cierra el encuentro y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. Durante el encuentro tu equipo queda fijo: se elige antes de comenzar. La ruta no avanza la escalera: paga oro y boletos.",
       "aMedias": "ENCUENTRO A MEDIAS · CONTINÚAS DESDE DONDE LO DEJASTE, CON LOS {@stats.ps|mayus} QUE TENÍAN",
       "perderVuelve": "PERDER VUELVE A {@trainers.lorelei|mayus}",
       "perderCierra": "PERDER CIERRA EL ENCUENTRO",
+      "reglasLiga": "{0} COMBATES SEGUIDOS · TU EQUIPO SE CURA ENTRE COMBATES · {1}",
+      "detalleLiga": "{0} Perder te devuelve a {@trainers.lorelei} y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. Entre un combate y otro puedes cambiar tu equipo. La ruta no avanza la escalera: paga oro y boletos.",
       "reglas": "{0} COMBATES SEGUIDOS · RECUPERAS LA MITAD DE LO PERDIDO ENTRE COMBATES · {1}",
       "reglasDelEncuentro": "Reglas del encuentro",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4538,7 +4542,8 @@
       "copiarUno": "Copiar uno de tus equipos",
       "copiarNota": "SE COPIA CON SUS {@names.movimiento|plural|mayus}, OBJETOS Y HABILIDADES · {0} CIERRA",
       "tenes": "TIENES {0} DE {1}",
-      "nota": "★ = ACCESO RÁPIDO EN EL INICIO Y LA SALA · ↑↓ Y {0} CAMBIAN EL ACTIVO",
+      "nota": "★ = ACCESO RÁPIDO EN EL INICIO Y LA SALA",
+      "notaTeclas": "↑↓ Y {0} CAMBIAN EL ACTIVO",
       "sacarFavorito": "sacar de favoritos",
       "favoritoPorDefecto": "favorito por defecto: marcarlo",
       "marcarFavorito": "marcar favorito",
@@ -5548,7 +5553,8 @@
       "camaraLenta": "CÁMARA LENTA",
       "camaraLentaQue": "Al apuntar un {@names.movimiento} listo o al elegir el cambio, la batalla se ralentiza y vuelve poco a poco a la normalidad.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Todo el sonido del juego. La tecla {0} lo activa o lo silencia.",
+      "sonidoQue": "Todo el sonido del juego.",
+      "sonidoTecla": "La tecla {0} lo activa o lo silencia.",
       "general": "GENERAL",
       "generalQue": "El volumen de todo el sonido del juego. El icono del altavoz lo silencia.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5562,7 +5568,8 @@
       "pixelExacto": "PÍXEL EXACTO",
       "pixelExactoQue": "Solo escalas enteras: el pixel art sin suavizado, aunque el juego se verá más pequeño. Si tu ordenador va lento, también ayuda.",
       "pantalla": "PANTALLA",
-      "pantallaQue": "El juego tiene una resolución de 960×540 y escala en enteros. La tecla {0} la activa o la desactiva.",
+      "pantallaQue": "El juego tiene una resolución de 960×540 y escala en enteros.",
+      "pantallaTecla": "La tecla {0} la activa o la desactiva.",
       "datos": "DATOS DE RENDIMIENTO"
     }
   },
@@ -8203,6 +8210,7 @@
     "descargar": "DESCARGAR",
     "bajando": "Descargando la versión {0}: {1} %",
     "listo": "La versión {0} ya está en la carpeta del juego. ¿La instalas ahora? El juego se cierra y se vuelve a abrir.",
+    "listoAndroid": "La versión {0} ya se descargó. ¿La instalas ahora? El juego se cierra y se abre el instalador de Android.",
     "instalar": "INSTALAR"
   },
   "stadiumScreen": {
@@ -8229,6 +8237,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "ATRÁS",
     "filaQue": "Qué tecla hace cada cosa en los menús y las pantallas.",
     "titulo": "CONTROLES DE LA INTERFAZ",
     "intro": "Pulsa una acción y después la tecla que quieras. Las de {@uiKeys.secciones.navegacion} no se cambian.",

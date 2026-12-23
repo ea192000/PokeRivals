@@ -1,4 +1,4 @@
-// Size, position and maximized state of the window: saved on close in save\ventana.json and restored on open. The
+// Size, position and maximized state of the window: saved on close in save\window.json (ventana.json in older versions) and restored on open. The
 // first time, the game area is 960x540 (its native resolution), which is also the smallest it can be.
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -55,12 +55,20 @@ pub fn on_change(window: &WebviewWindow) {
         let state = w.state::<WindowState>();
         if state.1.load(Ordering::SeqCst) == turn {
             note(&w, &state);
+            #[cfg(target_os = "linux")]
+            crate::aspect::snap(&w);
         }
     });
 }
 
 pub fn file(save: &Path) -> PathBuf {
-    save.join("ventana.json")
+    let file = save.join("window.json");
+    // The name of older versions: renamed the first time
+    let old = save.join("ventana.json");
+    if !file.exists() && old.exists() {
+        let _ = std::fs::rename(&old, &file);
+    }
+    file
 }
 
 pub fn read(save: &Path) -> Saved {

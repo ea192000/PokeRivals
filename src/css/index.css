@@ -9908,12 +9908,14 @@ button {
 }
 
 /* How to play keeps them: in touch its cards show the gestures and the battle buttons as chips */
-.modo-tactil #app .kbd:not(.columnas-como *) {
-  display: none
+/* Anywhere in the page (screens, the fight, windows put loose in the page such as the chat's and notices): in touch
+   no button shows a key */
+.modo-tactil .kbd:not(.columnas-como *) {
+  display: none !important
 }
 
-.modo-tactil #app .btn.con-tecla,
-.modo-tactil #app .btn-principal.con-tecla {
+.modo-tactil .btn.con-tecla,
+.modo-tactil .btn-principal.con-tecla {
   grid-template-columns: minmax(0, auto)
 }
 

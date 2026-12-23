@@ -16,7 +16,8 @@
     "textoRed": "Der Kampf wird NICHT pausiert: Dein Gegner spielt weiter.",
     "combate": {
       "salir": "{@common.salir}",
-      "aviso": "Verlassen zählt als Niederlage."
+      "aviso": "Verlassen zählt als Niederlage.",
+      "salirSeguro": "{@common.salir}? {@common.si}"
     },
     "tutorial": {
       "salir": "{@names.tutorial} ÜBERSPRINGEN",
@@ -4088,11 +4089,14 @@
     },
     "gimnasio": {
       "necesita3": "DEIN AKTIVES TEAM IST LEER: STELLE ES MIT {0} AUF",
+      "necesita3Tactil": "DEIN AKTIVES TEAM IST LEER",
       "pelea": "Dein aktives Team kämpft in seiner Startreihenfolge. Die Mitglieder wählst du in {@trainingScreen.equipo}.",
       "detalle": "{0} Eine Niederlage beendet den Durchgang, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Im Durchgang ist dein Team fest: Wähle es vor dem Start. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
       "aMedias": "DURCHGANG LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT IHREN AKTUELLEN {@stats.ps|mayus}",
       "perderVuelve": "NIEDERLAGE: ZURÜCK ZU {@trainers.lorelei|mayus}",
       "perderCierra": "NIEDERLAGE BEENDET DEN DURCHGANG",
+      "reglasLiga": "{0} KÄMPFE IN FOLGE · ZWISCHEN DEN KÄMPFEN WIRD DEIN TEAM GEHEILT · {1}",
+      "detalleLiga": "{0} Eine Niederlage schickt dich zurück zu {@trainers.lorelei}, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Zwischen den Kämpfen kannst du dein Team ändern. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
       "reglas": "{0} KÄMPFE IN FOLGE · ZWISCHEN DEN KÄMPFEN HEILST DU DIE HÄLFTE DES VERLUSTS · {1}",
       "reglasDelEncuentro": "Regeln des Durchgangs",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4332,7 +4336,8 @@
       "copiarUno": "Eines deiner Teams kopieren",
       "copiarNota": "MIT {@names.movimiento|plural|mayus}, ITEMS UND FÄHIGKEITEN KOPIERT · {0} SCHLIESST",
       "tenes": "DU HAST {0} VON {1}",
-      "nota": "★ = SCHNELLZUGRIFF AUF STARTSEITE UND IM RAUM · ↑↓ UND {0} WECHSELN DAS AKTIVE TEAM",
+      "nota": "★ = SCHNELLZUGRIFF AUF STARTSEITE UND IM RAUM",
+      "notaTeclas": "↑↓ UND {0} WECHSELN DAS AKTIVE TEAM",
       "sacarFavorito": "aus Favoriten entfernen",
       "favoritoPorDefecto": "Standardfavorit: markieren",
       "marcarFavorito": "als Favorit markieren",
@@ -5342,7 +5347,8 @@
       "camaraLenta": "ZEITLUPE",
       "camaraLentaQue": "Beim Zielen mit einer bereiten {@names.movimiento} oder beim Wählen eines Wechsels wird der Kampf langsamer und kehrt allmählich zur Normalität zurück.",
       "sonido": "{@settingsTabs.pestanas.1}",
-      "sonidoQue": "Der gesamte Spielton. Die Taste {0} schaltet ihn ein oder aus.",
+      "sonidoQue": "Der gesamte Spielton.",
+      "sonidoTecla": "Die Taste {0} schaltet ihn ein oder aus.",
       "general": "GESAMT",
       "generalQue": "Die Lautstärke aller Töne im Spiel. Das Lautsprecher-Symbol schaltet sie stumm.",
       "efectos": "{@hub.atlas.estadoZ}",
@@ -5356,7 +5362,8 @@
       "pixelExacto": "PIXELGENAU",
       "pixelExactoQue": "Nur ganzzahlige Skalierung: Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt. Hilft auch bei langsamen Computern.",
       "pantalla": "BILDSCHIRM",
-      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig. Die Taste {0} schaltet sie ein oder aus.",
+      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig.",
+      "pantallaTecla": "Die Taste {0} schaltet sie ein oder aus.",
       "datos": "LEISTUNGSDATEN"
     }
   },
@@ -7997,6 +8004,7 @@
     "descargar": "HERUNTERLADEN",
     "bajando": "Version {0} wird heruntergeladen: {1} %",
     "listo": "Version {0} liegt im Spielordner. Jetzt installieren? Das Spiel schließt sich und startet neu.",
+    "listoAndroid": "Version {0} ist heruntergeladen. Jetzt installieren? Das Spiel schließt sich und der Android-Installer öffnet sich.",
     "instalar": "INSTALLIEREN"
   },
   "stadiumScreen": {
@@ -8023,6 +8031,7 @@
   },
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
+    "atras": "ZURÜCK",
     "filaQue": "Welche Taste in Menüs und Bildschirmen was macht.",
     "titulo": "STEUERUNG DER OBERFLÄCHE",
     "intro": "Drücke eine Aktion und dann die gewünschte Taste. Die unter {@uiKeys.secciones.navegacion} lassen sich nicht ändern.",

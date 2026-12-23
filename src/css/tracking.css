@@ -3,6 +3,11 @@
   z-index: 2
 }
 
+/* A box open inside the HUD (pause, combat log) goes over the tutorial's notice and the touch buttons */
+.hud-a:has(.velo-cuadro) {
+  z-index: 4
+}
+
 .hud-a .lado {
   width: 306px;
   height: 104px;

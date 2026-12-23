@@ -1,7 +1,8 @@
 // NEW VERSION notice (exe only): when the main menu opens, once each time the program is opened, it asks GitHub
 // for the repository's latest release. If its tag is a newer version than the game's, a window shows its release
-// notes and offers to download it: the exe downloads the release's zip to the game folder (with what Windows brings:
-// tauri/src/update.rs) and then asks whether to install it (the game closes and opens again with the new one).
+// notes and offers to download it: the exe downloads its system's zip of the release and PokeRivals-Data.zip (the
+// game) to the game folder (tauri/src/update.rs) and then asks whether to install it (the game closes and opens again
+// with the new one; on Android, Android's installer opens with the new APK and the game closes).
 // A release without the zip, or a download that fails, opens it in the browser. Without internet it says nothing.
 // The hub calls window.__PR_AVISO_VERSION.revisar({ modal, boton, contenedor, version }) (index.js).
 (function () {
@@ -9,8 +10,8 @@
 
   // Where the releases are (change it for a fork) and the name of the zip each release carries
   var REPOSITORIO = "ea192000/PokeRivals";
-  // One zip per device from 1.8.0 on: this is the Windows one
-  var ARCHIVO = "PokeRivals-Windows.zip";
+  // One zip per system from 1.8.0 on (lib.rs says which one in __PR_SISTEMA)
+  var ARCHIVO = { linux: "PokeRivals-Linux.zip", android: "PokeRivals-Android.zip" }[window.__PR_SISTEMA] || "PokeRivals-Windows.zip";
 
   var VISTO = "pr.escritorio.versionRevisada";
 
@@ -73,12 +74,12 @@
         window.open(enlace, "_blank");
       });
     }, { rol: "primario", tecla: "principal" });
-    abierto = ventana(juego, { titulo: t.titulo, cuerpo: [parrafo(t.listo(nueva))], acciones: [instalar] });
+    abierto = ventana(juego, { titulo: t.titulo, cuerpo: [parrafo((window.__PR_SISTEMA === "android" ? t.listoAndroid : t.listo)(nueva))], acciones: [instalar] });
   }
 
-  // Downloads the zip with a window that shows how far it is (closing it does not stop it: at the end it asks to
-  // install if the menu is still there; the zip stays in the folder anyway)
-  function descargar(juego, zip, nueva, enlace) {
+  // Downloads the zip and then PokeRivals-Data.zip (the game) with a window that shows how far it is (closing it does not stop
+  // it: at the end it asks to install if the menu is still there; the files stay in the folder anyway)
+  function descargar(juego, files, nueva, enlace) {
     var t = window.PR_IDIOMA.seccion("updateNotice");
     var A = window.__PR_ACTUALIZAR;
     var linea = parrafo(t.bajando(nueva, 0));
@@ -88,21 +89,31 @@
       if (abierto) abierto.cerrar();
       window.open(enlace, "_blank");
     };
-    A.bajar(zip.browser_download_url, zip.name).then(function () {
-      var mirar = function () {
-        A.estado().then(function (d) {
-          if (d.error) return fallo(d.error);
-          if (d.listo) {
-            if (abierto) abierto.cerrar();
-            return preguntarInstalar(juego, zip.name, nueva, enlace);
-          }
-          var total = zip.size > 0 ? zip.size : 0;
-          linea.textContent = t.bajando(nueva, total ? Math.min(99, Math.floor(d.bytes * 100 / total)) : 0);
-          setTimeout(mirar, 500);
-        }).catch(fallo);
-      };
-      mirar();
-    }).catch(fallo);
+    var sizeOf = function (a) { return a.size > 0 ? a.size : 0; };
+    var total = files.reduce(function (s, a) { return s + sizeOf(a); }, 0);
+    var done = 0;
+    var next = function (i) {
+      if (i >= files.length) {
+        if (abierto) abierto.cerrar();
+        return preguntarInstalar(juego, files[0].name, nueva, enlace);
+      }
+      var a = files[i];
+      A.bajar(a.browser_download_url, a.name).then(function () {
+        var mirar = function () {
+          A.estado().then(function (d) {
+            if (d.error) return fallo(d.error);
+            if (d.listo) {
+              done += sizeOf(a);
+              return next(i + 1);
+            }
+            linea.textContent = t.bajando(nueva, total ? Math.min(99, Math.floor((done + d.bytes) * 100 / total)) : 0);
+            setTimeout(mirar, 500);
+          }).catch(fallo);
+        };
+        mirar();
+      }).catch(fallo);
+    };
+    next(0);
   }
 
   // The window: the new version, the notes (if the release has any) and DOWNLOAD (in the exe, the release's zip to
@@ -111,12 +122,17 @@
     var t = window.PR_IDIOMA.seccion("updateNotice");
     var cuerpo = [parrafo(t.texto(nueva, actual))];
     if (String(release.body || "").trim()) cuerpo.push(notas(release.body));
-    var zip = (release.assets || []).filter(function (a) { return a && a.name === ARCHIVO && a.browser_download_url; })[0];
+    var asset = function (name) {
+      return (release.assets || []).filter(function (a) { return a && a.name === name && a.browser_download_url; })[0];
+    };
+    var zip = asset(ARCHIVO);
+    // The game itself (data.pkr) comes with the program; without it the new program downloads it when it opens
+    var dataZip = asset("PokeRivals-Data.zip");
     var enlace = zip ? zip.browser_download_url : "https://github.com/" + REPOSITORIO + "/releases";
     var abierto = null;
     var bajar = juego.boton(t.descargar, function () {
       if (abierto) abierto.cerrar();
-      if (zip && window.__PR_ACTUALIZAR) descargar(juego, zip, nueva, enlace);
+      if (zip && window.__PR_ACTUALIZAR) descargar(juego, dataZip ? [zip, dataZip] : [zip], nueva, enlace);
       else window.open(enlace, "_blank");
     }, { rol: "primario", tecla: "principal" });
     abierto = juego.modal(juego.contenedor, { titulo: t.titulo, clase: "cuadro-legal", cuerpo: cuerpo, acciones: [bajar] });

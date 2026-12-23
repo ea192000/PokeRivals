@@ -1,18 +1,30 @@
 @echo off
-rem Builds the Windows exe into tauri\dist without modifying src.
-rem Use --no-minify to keep the JS, CSS and JSON unminified (--sin-minificar is the old name, still accepted).
+rem Builds the Windows exe into tauri\dist without modifying src, next to it data.pkr (the game: the exe needs it next
+rem to it) and the release zips: PokeRivals-Windows.zip (only the exe) and PokeRivals-Data.zip (only data.pkr),
+rem replaced if they exist. --no-zip skips the zips. The exe is only built again if something of its own changed
+rem (Rust, tauri.conf.json, the version, tauri\loader, icons): when only the game changed, only data.pkr is; and
+rem data.pkr only if src changed. --force makes everything again.
+rem Use --no-minify to keep the JS, CSS and JSON unminified (--sin-minificar is the old name, still accepted): that
+rem build goes to tauri\dist\unminified, with its own data.pkr.
 rem Before building, tauri\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
+rem --verbose shows every step of the exe build (to see why it fails: it prints a lot).
 setlocal
 set "OPCION="
 set "SALIDA=PokeRivals.exe"
+set "DESTINO=dist"
+set "ZIP=PokeRivals-Windows.zip"
+set "ZIP_DATOS=PokeRivals-Data.zip"
+set "CON_ZIP=1"
 set "SIN_MINIFICAR="
+set "FORZAR="
+set "VERBOSO="
 set "CHECK_ARGS="
 set "USO_INCORRECTO="
 for %%A in (%*) do (
-  if "%%~A"=="--no-minify" (set "SIN_MINIFICAR=1") else if "%%~A"=="--sin-minificar" (set "SIN_MINIFICAR=1") else if "%%~A"=="--browser" (set "CHECK_ARGS=--browser") else set "USO_INCORRECTO=1"
+  if "%%~A"=="--no-minify" (set "SIN_MINIFICAR=1") else if "%%~A"=="--sin-minificar" (set "SIN_MINIFICAR=1") else if "%%~A"=="--browser" (set "CHECK_ARGS=--browser") else if "%%~A"=="--no-zip" (set "CON_ZIP=") else if "%%~A"=="--force" (set "FORZAR=--force") else if "%%~A"=="--verbose" (set "VERBOSO=--verbose") else set "USO_INCORRECTO=1"
 )
 if defined USO_INCORRECTO (
-  echo Usage: build.bat [--no-minify] [--browser]
+  echo Usage: build-windows.bat [--no-minify] [--browser] [--no-zip] [--force] [--verbose]
   pause
   exit /b 1
 )
@@ -20,6 +32,9 @@ if defined SIN_MINIFICAR (
   rem --no-minify is also the flag of tauri\prepare-build.py
   set "OPCION=--no-minify"
   set "SALIDA=PokeRivals-unminified.exe"
+  set "DESTINO=dist\unminified"
+  set "ZIP=PokeRivals-Windows-unminified.zip"
+  set "ZIP_DATOS=PokeRivals-Data-unminified.zip"
 )
 if not exist "%~dp0tauri\prepare-build.py" (
   echo The local Tauri folder or its preparation script was not found.
@@ -65,7 +80,7 @@ echo Checking the source...
 call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
 
 echo Preparing the site copy...
-call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% || (echo Could not prepare the copy. & pause & exit /b 1)
+call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% %FORZAR% || (echo Could not prepare the copy. & pause & exit /b 1)
 
 echo Checking the prepared site...
 call %PYTHON% "%~dp0tauri\check.py" --prebuild %CHECK_ARGS%
@@ -76,9 +91,27 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Building PokeRivals...
-call cargo build --release
-set "ERR=%ERRORLEVEL%"
+echo Packing the game into data.pkr...
+set "ZIP_DATOS_ARG="
+if defined CON_ZIP set "ZIP_DATOS_ARG=%ZIP_DATOS%"
+call %PYTHON% "%~dp0tauri\prepare-build.py" %FORZAR% --pack "%DESTINO%" %ZIP_DATOS_ARG%
+if errorlevel 1 (
+  call %PYTHON% "%~dp0tauri\prepare-build.py" --restore
+  echo Could not create data.pkr.
+  pause
+  exit /b 1
+)
+
+set "COMPILAR=1"
+call %PYTHON% "%~dp0tauri\prepare-build.py" %FORZAR% --binary-up-to-date "%DESTINO%\%SALIDA%" && set "COMPILAR="
+set "ERR=0"
+if defined COMPILAR (
+  echo Building PokeRivals...
+  call cargo build --release %VERBOSO%
+) else (
+  echo The exe did not change: it is not built again ^(--force builds it^).
+)
+if defined COMPILAR set "ERR=%ERRORLEVEL%"
 call %PYTHON% "%~dp0tauri\prepare-build.py" --restore
 set "RESTORE_ERR=%ERRORLEVEL%"
 if not "%RESTORE_ERR%"=="0" (
@@ -93,10 +126,18 @@ if not "%ERR%"=="0" (
   exit /b %ERR%
 )
 
-if not exist dist mkdir dist
-copy /y "target\release\pokerivals.exe" "dist\%SALIDA%" >nul || (echo Could not copy the executable to dist. & pause & exit /b 1)
-echo Done: %~dp0tauri\dist\%SALIDA%
-echo Saved games are stored in the "save" folder next to the exe.
+if not exist "%DESTINO%" mkdir "%DESTINO%"
+if defined COMPILAR (
+  copy /y "target\release\pokerivals.exe" "%DESTINO%\%SALIDA%" >nul || (echo Could not copy the executable to dist. & pause & exit /b 1)
+  call %PYTHON% "%~dp0tauri\prepare-build.py" --binary-mark "%DESTINO%\%SALIDA%"
+)
+echo Done: %~dp0tauri\%DESTINO%\%SALIDA%
+echo Game: %~dp0tauri\%DESTINO%\data.pkr
+if defined CON_ZIP (
+  call %PYTHON% -c "import sys, zipfile; z = zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED); z.write(sys.argv[2], sys.argv[3]); z.close()" "%DESTINO%\%ZIP%" "%DESTINO%\%SALIDA%" "%SALIDA%" || (echo Could not create the zip. & pause & exit /b 1)
+  echo Zip: %~dp0tauri\%DESTINO%\%ZIP%
+)
+echo data.pkr has to stay next to the exe. Saved games are stored in the "save" folder next to the exe.
 pause
 exit /b 0
 
