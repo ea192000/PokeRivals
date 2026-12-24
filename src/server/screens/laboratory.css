@@ -354,7 +354,8 @@ html.modo-mando .cuadro-lab .opcion-lab:focus {
 .historia-lab .capa-lab,
 .capa-regalo.capa-lab {
   position: absolute;
-  inset: 0;
+  /* Over the visual margin too (hud-stages.js Nn); its content stays centred */
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px));
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -439,18 +440,17 @@ html.modo-mando .cuadro-lab .opcion-lab:focus {
 /* ---- Background (laboratorio.js, fondoLab): 240x135 canvas enlarged like the safari's ---- */
 .historia-lab .fondo-lab {
   position: absolute;
-  inset: 0;
+  /* Over the visual margin too (hud-stages.js Nn); the canvas keeps its place (laboratory.js BLEED_X) */
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px));
   z-index: 0;
   overflow: hidden;
   background: #26344a;
 }
 
+/* Size and place set by laboratory.js (lienzo), from the game area's corner */
 .historia-lab .fondo-lab canvas {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 960px;
-  height: 540px;
+  margin: var(--visual-margin-y, 0px) var(--visual-margin-x, 0px);
   image-rendering: pixelated;
 }
 
@@ -467,7 +467,9 @@ html.modo-mando .cuadro-lab .opcion-lab:focus {
 .historia-lab .velo-lab {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#0b0d12b3 0, #0b0d1240 64px 470px, #0b0d12d9 520px);
+  /* In .fondo-lab (over the visual margin): the same stops from the game area's top; past it, the first and the
+     last shade */
+  background: linear-gradient(#0b0d12b3 var(--visual-margin-y, 0px), #0b0d1240 calc(64px + var(--visual-margin-y, 0px)) calc(470px + var(--visual-margin-y, 0px)), #0b0d12d9 calc(520px + var(--visual-margin-y, 0px)));
 }
 /* Like the safari box: the panels take the whole height, the content stays in the middle
    (between the title and the buttons) and the action buttons are centered */

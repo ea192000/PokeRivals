@@ -6,6 +6,7 @@ rem (Rust, tauri.conf.json, the version, tauri\loader, icons): when only the gam
 rem data.pkr only if src changed. --force makes everything again.
 rem Use --no-minify to keep the JS, CSS and JSON unminified (--sin-minificar is the old name, still accepted): that
 rem build goes to tauri\dist\unminified, with its own data.pkr.
+rem --binary-only builds only the exe (no check, copy or data.pkr); --data-only makes only data.pkr and its zip.
 rem Before building, tauri\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
 rem --verbose shows every step of the exe build (to see why it fails: it prints a lot).
 setlocal
@@ -20,11 +21,12 @@ set "FORZAR="
 set "VERBOSO="
 set "CHECK_ARGS="
 set "USO_INCORRECTO="
+set "SOLO="
 for %%A in (%*) do (
-  if "%%~A"=="--no-minify" (set "SIN_MINIFICAR=1") else if "%%~A"=="--sin-minificar" (set "SIN_MINIFICAR=1") else if "%%~A"=="--browser" (set "CHECK_ARGS=--browser") else if "%%~A"=="--no-zip" (set "CON_ZIP=") else if "%%~A"=="--force" (set "FORZAR=--force") else if "%%~A"=="--verbose" (set "VERBOSO=--verbose") else set "USO_INCORRECTO=1"
+  if "%%~A"=="--no-minify" (set "SIN_MINIFICAR=1") else if "%%~A"=="--sin-minificar" (set "SIN_MINIFICAR=1") else if "%%~A"=="--browser" (set "CHECK_ARGS=--browser") else if "%%~A"=="--no-zip" (set "CON_ZIP=") else if "%%~A"=="--force" (set "FORZAR=--force") else if "%%~A"=="--verbose" (set "VERBOSO=--verbose") else if "%%~A"=="--binary-only" (set "SOLO=binary") else if "%%~A"=="--data-only" (set "SOLO=data") else set "USO_INCORRECTO=1"
 )
 if defined USO_INCORRECTO (
-  echo Usage: build-windows.bat [--no-minify] [--browser] [--no-zip] [--force] [--verbose]
+  echo Usage: build-windows.bat [--no-minify] [--browser] [--no-zip] [--force] [--verbose] [--binary-only ^| --data-only]
   pause
   exit /b 1
 )
@@ -76,6 +78,8 @@ call %PYTHON% -c "%PRUEBA%" >nul 2>nul
 if errorlevel 1 call :dependencias
 if errorlevel 1 (pause & exit /b 1)
 
+if "%SOLO%"=="binary" goto :solo_programa
+
 echo Checking the source...
 call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
 
@@ -101,6 +105,14 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if "%SOLO%"=="data" goto :solo_datos
+goto :programa
+
+:solo_programa
+rem Only the program: it carries tauri\loader, the game is not checked, copied nor packed
+call %PYTHON% "%~dp0tauri\prepare-build.py" --loader || (echo Could not point tauri.conf.json to tauri\loader. & pause & exit /b 1)
+
+:programa
 
 set "COMPILAR=1"
 call %PYTHON% "%~dp0tauri\prepare-build.py" %FORZAR% --binary-up-to-date "%DESTINO%\%SALIDA%" && set "COMPILAR="
@@ -138,6 +150,12 @@ if defined CON_ZIP (
   echo Zip: %~dp0tauri\%DESTINO%\%ZIP%
 )
 echo data.pkr has to stay next to the exe. Saved games are stored in the "save" folder next to the exe.
+pause
+exit /b 0
+
+:solo_datos
+call %PYTHON% "%~dp0tauri\prepare-build.py" --restore
+echo Done (only the game): %~dp0tauri\%DESTINO%\data.pkr
 pause
 exit /b 0
 

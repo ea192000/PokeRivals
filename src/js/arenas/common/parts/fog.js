@@ -5,6 +5,7 @@ import { l as C, s as w } from "/js/engine/filter.js";
 import { Vn } from "/js/engine/alpha-filter.js";
 import { ja as _, _o as g, Ra as h, Za as ie, bo as oe, ho as se, ka as v, uo as y } from "/js/rules/regions.js";
 import { et as it } from "/js/game/curves.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { a as n, w as o } from "/js/engine/canvas-pool.js";
 
 var Hn = Vn;
@@ -201,7 +202,7 @@ var Ri = class {
         geometry: o,
         shader: this.bruma.shader,
         texture: r
-      }), this.capa.addChild(this.malla), this.capa.filters = [new Hn({
+      }), this.fitToCanvas(), this.capa.addChild(this.malla), this.capa.filters = [new Hn({
         alpha: 1,
         resolution: Ii
       })], this.capa.zIndex = Fi, t.addChild(this.capa), this.cuadros = bn(), zi(e).forEach((e, n) => {
@@ -218,7 +219,18 @@ var Ri = class {
         })
       })
     }
+    // Over the visual margin of the canvas too (canvas-scale.js): the quad grows by the margin, with its UVs past 0..1
+    // so the shader keeps the same screen coordinates; redone when the margin changes
+    fitToCanvas() {
+      let m = currentVisualMargin();
+      if (this.fitMargin && this.fitMargin.x === m.x && this.fitMargin.y === m.y) return;
+      this.fitMargin = { x: m.x, y: m.y };
+      let i = g.width, a = g.height, x0 = -m.x, y0 = -m.y, x1 = i + m.x, y1 = a + m.y, geo = this.malla.geometry;
+      geo.positions = new Float32Array([x0, y0, x1, y0, x1, y1, x0, y1]);
+      geo.uvs = new Float32Array([x0 / i, y0 / a, x1 / i, y0 / a, x1 / i, y1 / a, x0 / i, y1 / a]);
+    }
     update(e, t, n, r) {
+      this.fitToCanvas();
       this.tiempo = (this.tiempo + t) % 3600, r && Math.abs(r.x) <= this.mapa.halfWidth && r.z >= 0 && r.z <= this.mapa.depth && (this.ojo = r.pos), this.bruma.avanzar(t, this.ojo, e, this.entrenadoresALaVista()), this.dibujarSiluetas(n);
       for (let r of this.fantasmas) this.moverFantasma(r, e, t, n)
     }

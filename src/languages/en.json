@@ -856,7 +856,7 @@
     },
     "error": {
       "nombre": "Glitch",
-      "que": "It can use any {@names.movimiento}. Its form and its type change according to its position in the team. The items you use in battle are not used up and can activate again 5 s after their last use.",
+      "que": "It can use any {@names.movimiento}. Its form and its type change according to its position in the team. The items you use in battle are not used up and can activate again every time it enters the field.",
       "cuando": "A program error: there's no predicting what might happen."
     },
     "filter": {
@@ -3017,6 +3017,22 @@
       "titulo": "PLAY A NETWORK BATTLE",
       "texto": "Play a match against another player {@onlineScreen.titulo|minus}."
     },
+    "amigo1": {
+      "titulo": "ADD A FRIEND",
+      "texto": "Add a friend with their {@account.codigoUsuario|minus} in {@hub.enLinea}."
+    },
+    "regalo1": {
+      "titulo": "SEND A GIFT",
+      "texto": "Prepare a gift or send it to a friend."
+    },
+    "redAmigo": {
+      "titulo": "PLAY AGAINST A FRIEND",
+      "texto": "Play a match {@onlineScreen.titulo|minus} against someone in your friends list."
+    },
+    "recuerdoInolvidable": {
+      "titulo": "UNFORGETTABLE MEMORY",
+      "texto": "Save a photo of your team in the {@accountSummary.salon}."
+    },
     "ganarRed": {
       "titulo": "WIN A NETWORK BATTLE",
       "texto": "Win a match against another player {@onlineScreen.titulo|minus}."
@@ -3951,6 +3967,30 @@
       "sinGuardar": "Not saved yet: still trying.",
       "sinGuardarTope": "Couldn't save (no connection or the server is busy). It will try again with your next change."
     }
+  },
+  "touchControls": {
+    "fila": "TOUCH CONTROLS",
+    "filaQue": "Change the position, size and visibility of each touch button, to fit them to your screen.",
+    "configurar": "{@controls.configurar}",
+    "titulo": "{@touchControls.fila}",
+    "intro": "Drag a control to move it, or one of its corners to resize it. Touching it shows it as when you use it.",
+    "opacidad": "OPACITY",
+    "botonesReposo": "Buttons at rest",
+    "botonesUso": "Buttons in use",
+    "palancaReposo": "Stick at rest",
+    "palancaUso": "Stick in use",
+    "equipoReposo": "{@names.pokemon} at rest",
+    "equipoUso": "{@names.pokemon} in use",
+    "mov1": "{@controls.acciones.mov1}",
+    "mov2": "{@controls.acciones.mov2}",
+    "mov3": "{@controls.acciones.mov3}",
+    "mov4": "{@controls.acciones.mov4}",
+    "esquiva": "{@match.esquiva.nombre}",
+    "salto": "{@match.tactil.salto}",
+    "cancelar": "{@match.tactil.cancelar}",
+    "equipo": "{@controls.cambiar}",
+    "restablecer": "{@controls.restablecer}",
+    "restablecido": "The controls are back in place."
   },
   "controls": {
     "fila": "KEYBOARD",

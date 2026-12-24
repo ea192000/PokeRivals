@@ -856,7 +856,7 @@
     },
     "error": {
       "nombre": "Falha Técnica",
-      "que": "Pode usar qualquer {@names.movimiento}. Sua forma e seu tipo mudam conforme sua posição na equipe. Os itens que você usa em batalha não se gastam e podem voltar a funcionar 5 s após o último uso.",
+      "que": "Pode usar qualquer {@names.movimiento}. Sua forma e seu tipo mudam conforme sua posição na equipe. Os itens que você usa em batalha não se gastam e podem voltar a funcionar toda vez que ele entra em campo.",
       "cuando": "Um erro do programa: não dá para prever o que pode acontecer."
     },
     "filter": {
@@ -3017,6 +3017,22 @@
       "titulo": "JOGUE UMA BATALHA EM REDE",
       "texto": "Jogue uma partida contra outro jogador {@onlineScreen.titulo|minus}."
     },
+    "amigo1": {
+      "titulo": "ADICIONE UM AMIGO",
+      "texto": "Adicione um amigo com o {@account.codigoUsuario|minus} dele em {@hub.enLinea}."
+    },
+    "regalo1": {
+      "titulo": "ENVIE UM PRESENTE",
+      "texto": "Prepare um presente ou envie-o a um amigo."
+    },
+    "redAmigo": {
+      "titulo": "JOGUE CONTRA UM AMIGO",
+      "texto": "Jogue uma partida {@onlineScreen.titulo|minus} contra alguém da sua lista de amigos."
+    },
+    "recuerdoInolvidable": {
+      "titulo": "LEMBRANÇA INESQUECÍVEL",
+      "texto": "Salve uma foto da sua equipe no {@accountSummary.salon}."
+    },
     "ganarRed": {
       "titulo": "VENÇA UMA BATALHA EM REDE",
       "texto": "Vença uma partida contra outro jogador {@onlineScreen.titulo|minus}."
@@ -4157,6 +4173,30 @@
       "sinGuardar": "Ainda não foi salvo: tentando de novo.",
       "sinGuardarTope": "Não foi possível salvar (sem conexão ou servidor ocupado). Na próxima mudança, tenta de novo."
     }
+  },
+  "touchControls": {
+    "fila": "CONTROLES DE TOQUE",
+    "filaQue": "Mude a posição, o tamanho e a visibilidade de cada botão de toque, para adaptá-los à sua tela.",
+    "configurar": "{@controls.configurar}",
+    "titulo": "{@touchControls.fila}",
+    "intro": "Arraste um controle para movê-lo, ou um dos cantos para mudar o tamanho. Ao tocá-lo, ele aparece como quando você o usa.",
+    "opacidad": "OPACIDADE",
+    "botonesReposo": "Botões sem usar",
+    "botonesUso": "Botões em uso",
+    "palancaReposo": "Alavanca sem usar",
+    "palancaUso": "Alavanca em uso",
+    "equipoReposo": "{@names.pokemon} sem usar",
+    "equipoUso": "{@names.pokemon} em uso",
+    "mov1": "{@controls.acciones.mov1}",
+    "mov2": "{@controls.acciones.mov2}",
+    "mov3": "{@controls.acciones.mov3}",
+    "mov4": "{@controls.acciones.mov4}",
+    "esquiva": "{@match.esquiva.nombre}",
+    "salto": "{@match.tactil.salto}",
+    "cancelar": "{@match.tactil.cancelar}",
+    "equipo": "{@controls.cambiar}",
+    "restablecer": "{@controls.restablecer}",
+    "restablecido": "Os controles voltaram ao lugar."
   },
   "controls": {
     "fila": "TECLADO",

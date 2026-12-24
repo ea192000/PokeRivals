@@ -328,7 +328,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  overflow: hidden
+  /* Cut at the game area plus the visual margin (hud-stages.js Nn: the leftover black bars, none in pixel exact). A
+     clip-path and not overflow-clip-margin: what is drawn in the margin also gets the clicks */
+  clip-path: inset(calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px)))
 }
 
 .escenario * {
@@ -1400,6 +1402,13 @@ button {
   inset: 0
 }
 
+/* A screen's background stadium reaches past the game area by the visual margin (hud-stages.js Nn); what it holds
+   keeps its place (--sky-offset). The framed ones (training's arena preview, HALL OF FAME photo) do not */
+.escenario > .estadio {
+  --sky-offset: var(--visual-margin, 0px);
+  inset: calc(-1 * var(--visual-margin, 0px))
+}
+
 .estadio .capa {
   image-rendering: pixelated;
   position: absolute;
@@ -1410,17 +1419,6 @@ button {
   image-rendering: pixelated;
   background-repeat: repeat;
   background-size: 400px 400px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0
-}
-
-.estadio .primer-plano {
-  height: 32px;
-  image-rendering: pixelated;
-  background-repeat: repeat-x;
-  background-size: 864px 32px;
   position: absolute;
   bottom: 0;
   left: 0;
@@ -1772,16 +1770,18 @@ button {
 
 .cabecera {
   z-index: 6;
-  background: linear-gradient(#000 0 40px, #0000 46px);
+  /* Up to the real top and across the whole width (the visual margin, hud-stages.js Nn); what it holds stays in
+     place */
+  background: linear-gradient(#000 0 calc(40px + var(--visual-margin-y, 0px)), #0000 calc(46px + var(--visual-margin-y, 0px)));
   align-items: center;
   gap: 18px;
-  height: 46px;
-  padding: 0 24px;
+  height: calc(46px + var(--visual-margin-y, 0px));
   display: flex;
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0
+  top: calc(-1 * var(--visual-margin-y, 0px));
+  left: calc(-1 * var(--visual-margin-x, 0px));
+  right: calc(-1 * var(--visual-margin-x, 0px));
+  padding: var(--visual-margin-y, 0px) calc(24px + var(--visual-margin-x, 0px)) 0
 }
 
 .cabecera .miga {
@@ -1896,7 +1896,8 @@ button {
   align-items: center;
   display: flex;
   position: absolute;
-  inset: 0
+  /* Over the visual margin too (hud-stages.js Nn, Pn) */
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px))
 }
 
 .cuadro {
@@ -2117,7 +2118,8 @@ button {
   align-items: center;
   display: flex;
   position: absolute;
-  bottom: 10px;
+  /* At the real bottom, like the HOME's (the visual margin, hud-stages.js Nn) */
+  bottom: calc(10px - var(--visual-margin-y, 0px));
   left: 24px;
   right: 24px
 }
@@ -2632,10 +2634,13 @@ button {
 
 .fondo-hub {
   background-color: var(--fondo);
+  /* Over the visual margin too (hud-stages.js Nn): the grid keeps its place in the game area; the glow is measured on
+     the whole screen, so it rises from the real bottom as in 16:9 */
   background-image: radial-gradient(at 50% 120%, #1b2033 0, #0000 60%), linear-gradient(#0000 31px, #10131c 32px), linear-gradient(90deg, #0000 31px, #10131c 32px);
   background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: 0 0, var(--visual-margin-x, 0px) var(--visual-margin-y, 0px), var(--visual-margin-x, 0px) var(--visual-margin-y, 0px);
   position: absolute;
-  inset: 0
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px))
 }
 
 .hub .ti {
@@ -2646,15 +2651,20 @@ button {
   color: var(--cian)
 }
 
-.hub .banda-heroe {
+/* The band's shadow, like the buttons' (.sombra): on a layer around it, since its shape (clip-path) would cut its own */
+.hub .hero-band-shadow {
   z-index: 1;
-  width: 684px;
-  height: 338px;
+  pointer-events: none;
+  position: absolute;
+  inset: 0
+}
+
+/* Ends as far above the buttons as they are above YOUR TEAM (10 px) */
+.hub .banda-heroe {
+  width: 682px;
+  height: 332px;
   top: 44px;
-  left: 0;
-  /* Fades out at the bottom instead of a hard edge, just above the buttons */
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 8px), transparent)
+  left: 0
 }
 
 .hub .heroe-hub {
@@ -3050,12 +3060,13 @@ button {
   background: #0b0d12b8;
   align-items: center;
   gap: 12px;
-  padding: 0 24px;
   display: flex;
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0
+  /* At the real bottom and across the whole width (the visual margin, hud-stages.js Nn); its text stays in place */
+  bottom: calc(-1 * var(--visual-margin-y, 0px));
+  left: calc(-1 * var(--visual-margin-x, 0px));
+  right: calc(-1 * var(--visual-margin-x, 0px));
+  padding: 0 calc(24px + var(--visual-margin-x, 0px))
 }
 
 .pie-hub .gris {
@@ -3130,6 +3141,15 @@ button {
   filter: none;
   height: 8px;
   position: absolute
+}
+
+/* Login and the HALL OF FAME's photo: the shadows a bit bigger (from their center) and blurred, so they fade out
+   evenly with no hard edge */
+.ingreso .escena .sombra,
+.foto-campeones .escena .sombra {
+  filter: blur(3px);
+  transform: scale(1.2);
+  opacity: .7
 }
 
 .figura-entrenador {
@@ -6547,7 +6567,8 @@ button {
   gap: 10px;
   display: flex;
   position: absolute;
-  inset: 0
+  /* Over the visual margin too (hud-stages.js Nn); its content stays centred */
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px))
 }
 
 .escena-evo {
@@ -8295,11 +8316,12 @@ button {
   color: var(--magenta)
 }
 
+/* Over the visual margin too (hud-stages.js Nn); what it holds keeps its place from the game area's corner */
 .fondo-safari {
   z-index: 0;
   background: #24476a;
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px));
   overflow: hidden
 }
 
@@ -8310,9 +8332,9 @@ button {
   left: 0
 }
 
+/* Size and place set by index.js (qx: SAFARI_BLEED_X) */
 .fondo-safari .prado {
-  width: 960px;
-  height: 540px
+  margin: var(--visual-margin-y, 0px) var(--visual-margin-x, 0px)
 }
 
 .fondo-safari .prado.viento {
@@ -8329,17 +8351,19 @@ button {
   }
 }
 
+/* Across the whole width; the clouds start a screen to the left, so they keep their place in the game area */
 .cielo-safari {
-  width: 960px;
   height: 176px;
   position: absolute;
-  top: 0;
+  top: var(--visual-margin-y, 0px);
   left: 0;
+  right: 0;
   overflow: hidden
 }
 
 .fondo-safari .nubes {
-  width: 1920px;
+  left: calc(var(--visual-margin-x, 0px) - 960px);
+  width: 3840px;
   height: 176px;
   animation: 180s steps(240, end) infinite nubes-safari
 }
@@ -8350,8 +8374,9 @@ button {
   }
 }
 
+/* In .fondo-safari (over the visual margin): the same stops from the game area's top */
 .velo-safari {
-  background: linear-gradient(#0b0d12b3 0, #0b0d1200 64px 470px, #0b0d12d9 520px);
+  background: linear-gradient(#0b0d12b3 var(--visual-margin-y, 0px), #0b0d1200 calc(64px + var(--visual-margin-y, 0px)) calc(470px + var(--visual-margin-y, 0px)), #0b0d12d9 calc(520px + var(--visual-margin-y, 0px)));
   position: absolute;
   inset: 0
 }
@@ -9497,6 +9522,13 @@ button {
   display: none
 }
 
+/* Touches over the visual margin reach the layer too: the controls can be moved there (touch-layout.js) */
+.capa-tactil:before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--visual-margin-y, 0px)) calc(-1 * var(--visual-margin-x, 0px))
+}
+
 .capa-tactil * {
   pointer-events: none
 }
@@ -9510,7 +9542,7 @@ button {
 }
 
 .capa-tactil .joy-base {
-  opacity: .45;
+  opacity: var(--touch-stick, .45);
   background: #0b0d1240;
   border: 3px solid #f2f4f859;
   width: 112px;
@@ -9518,7 +9550,7 @@ button {
 }
 
 .capa-tactil .joy-perilla {
-  opacity: .45;
+  opacity: var(--touch-stick, .45);
   background: #f2f4f88c;
   width: 52px;
   height: 52px;
@@ -9527,7 +9559,7 @@ button {
 
 .capa-tactil.joy-activo .joy-base,
 .capa-tactil.joy-activo .joy-perilla {
-  opacity: 1
+  opacity: var(--touch-stick-on, .7)
 }
 
 .capa-tactil .boton-t {
@@ -9546,16 +9578,23 @@ button {
 }
 
 /* At rest the buttons and the bench see-through, like the joystick, so they don't cover the fight; stronger (still
-   see-through, like the pressed joystick) while aiming a move and while a Pokémon must be chosen */
-.capa-tactil .boton-t,
-.capa-tactil .ret-t {
-  opacity: .45
+   see-through, like the pressed joystick) while aiming a move and while a Pokémon must be chosen. The player sets
+   both levels (touch-layout.js setOpacityVars) */
+.capa-tactil .boton-t {
+  opacity: var(--touch-buttons, .45)
 }
 
-.capa-tactil .mov-t.apuntado,
+.capa-tactil .ret-t {
+  opacity: var(--touch-bench, .45)
+}
+
+.capa-tactil .mov-t.apuntado {
+  opacity: var(--touch-buttons-on, .7)
+}
+
 .capa-tactil .ret-t.tomado,
 .capa-tactil .banco-t.elige .ret-t {
-  opacity: .7
+  opacity: var(--touch-bench-on, .7)
 }
 
 .capa-tactil .boton-t b {
@@ -9701,6 +9740,7 @@ button {
 .capa-tactil .banco-t {
   justify-content: center;
   gap: 2px;
+  transform-origin: 50% 0;
   display: flex;
   position: absolute;
   top: 8px;
@@ -9794,6 +9834,131 @@ button {
 
 .capa-tactil .fantasma-t[hidden] {
   display: none
+}
+
+/* KEYBOARD while on keyboard and mouse, TOUCH CONTROLS while on touch (SETTINGS and the pause): the row follows the
+   device in use, like the key chips */
+.modo-tactil .fila-ajuste.fila-teclado,
+:root:not(.modo-tactil) .fila-ajuste.fila-tactil {
+  display: none
+}
+
+/* TOUCH CONTROLS: the controls at full screen under the box (index.js PReditorTactil); one 90% or more under it
+   goes over it (.encima; index.js sets each piece's z-index, the smaller on top). The layer makes no stacking of its own, so its pieces can go either side of the box. Only
+   the pieces take touches */
+.capa-tactil.plantilla-tactil,
+#arena-hud .velo-cuadro .plantilla-tactil {
+  z-index: auto;
+  pointer-events: none;
+  position: absolute;
+  inset: var(--visual-margin-y, 0px) var(--visual-margin-x, 0px)
+}
+
+.plantilla-tactil .pieza-t {
+  z-index: 1;
+  pointer-events: auto;
+  outline: 1px solid var(--cian);
+  position: absolute
+}
+
+.plantilla-tactil .pieza-t>.boton-t {
+  transform-origin: 0 0;
+  top: 0;
+  left: 0
+}
+
+.plantilla-tactil .pieza-t>.cancelar-t {
+  width: auto;
+  height: auto;
+  inset: 0
+}
+
+.plantilla-tactil .pieza-t>.banco-t {
+  transform-origin: 0 0;
+  width: 328px;
+  top: 0;
+  left: 0;
+  right: auto
+}
+
+/* The bench's name, under its portraits where battle shows "choose another" (inside the bench: it grows and
+   shrinks with it) */
+.plantilla-tactil .rotulo-t {
+  color: var(--claro);
+  font-family: var(--dato);
+  letter-spacing: .4px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16px;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0
+}
+
+.plantilla-tactil .zona-t {
+  border: 2px dashed var(--gris);
+  position: absolute;
+  inset: 0
+}
+
+.plantilla-tactil .usando .boton-t {
+  opacity: var(--touch-buttons-on, .7)
+}
+
+.plantilla-tactil .usando .ret-t {
+  opacity: var(--touch-bench-on, .7)
+}
+
+.plantilla-tactil .usando :is(.joy-base, .joy-perilla) {
+  opacity: var(--touch-stick-on, .7)
+}
+
+/* A square on each corner to resize; it takes touches a bit around it */
+.plantilla-tactil .punta-t {
+  z-index: 4;
+  pointer-events: auto;
+  background: var(--cian);
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 1px var(--fondo);
+  position: absolute
+}
+
+.plantilla-tactil .punta-t:before {
+  content: "";
+  position: absolute;
+  inset: -9px
+}
+
+.plantilla-tactil .punta-t[data-punta=nw] {
+  top: -5px;
+  left: -5px
+}
+
+.plantilla-tactil .punta-t[data-punta=ne] {
+  top: -5px;
+  right: -5px
+}
+
+.plantilla-tactil .punta-t[data-punta=sw] {
+  bottom: -5px;
+  left: -5px
+}
+
+.plantilla-tactil .punta-t[data-punta=se] {
+  bottom: -5px;
+  right: -5px
+}
+
+.velo-cuadro>.cuadro-tactil {
+  z-index: 20
+}
+
+.cuadro-tactil .sonido .volumen {
+  width: 96px
 }
 
 .cartel-girar {

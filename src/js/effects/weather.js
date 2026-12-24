@@ -1,5 +1,6 @@
 import { t as texturas } from "/js/game/textures.js";
-import { ja as pantalla, bo as arenaMundo } from "/js/rules/regions.js";
+import { ja as pantalla, bo as arenaMundo, Wa as isOverVoid } from "/js/rules/regions.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 
 // Size of the current battle floor (dojo narrower than the stadium, etc.).
 // If it has not yet arrived from arena-*.js, uses the ctx map or the standard one (380×480).
@@ -14,6 +15,71 @@ function pisoDe(fx) {
     halfWidth: typeof hw === "number" && hw > 0 ? hw : arenaMundo.halfWidth,
     depth: typeof d === "number" && d > 0 ? d : arenaMundo.depth
   };
+}
+
+// Arenas you can fall from (mapa.abismo: Nido, Derrumbe): the terrains are drawn only on the floor you step on, never
+// over the void. The fight map (ctx.mapa) already holds the holes that opened during the fight. Other arenas: the whole floor
+function overVoid(x, z) {
+  var m = ultimoCtx && ultimoCtx.mapa;
+  return !!(m && m.obstaculos && isOverVoid(m, { x: x, z: z }));
+}
+
+// A floor point for a terrain drawing, out of the void (null if none came up)
+function pointOffVoid(sortear) {
+  for (var i = 0; i < 12; i++) {
+    var p = sortear();
+    if (!overVoid(p.x, p.z)) return p;
+  }
+  return null;
+}
+
+// A shape of the map on screen (circle, capsule or rectangle), as a polygon
+function shapePolygon(f, cam) {
+  var pts = [], i, a, p;
+  function put(x, z) { p = pantalla(x, z, cam); pts.push(p.sx, p.sy); }
+  if (f.forma === "circulo") {
+    for (i = 0; i < 40; i++) { a = (i / 40) * 6.2832; put(f.x + Math.cos(a) * f.radio, f.z + Math.sin(a) * f.radio); }
+  } else if (f.forma === "capsula") {
+    var ang = Math.atan2(f.z2 - f.z1, f.x2 - f.x1);
+    for (i = 0; i <= 20; i++) { a = ang + Math.PI / 2 + (i / 20) * Math.PI; put(f.x1 + Math.cos(a) * f.radio, f.z1 + Math.sin(a) * f.radio); }
+    for (i = 0; i <= 20; i++) { a = ang - Math.PI / 2 + (i / 20) * Math.PI; put(f.x2 + Math.cos(a) * f.radio, f.z2 + Math.sin(a) * f.radio); }
+  } else if (f.forma === "rect") {
+    put(f.xMin, f.zMin); put(f.xMax, f.zMin); put(f.xMax, f.zMax); put(f.xMin, f.zMax);
+  }
+  return pts;
+}
+
+// Mask with the floor you step on, for a terrain drawn as a whole (tint, rings): each floor circle of the "afuera"
+// hole, minus the holes inside it. Without void (other arenas) the drawing has no mask. Goes away with the drawing.
+function maskToFloor(fx, drawing) {
+  var m = ultimoCtx && ultimoCtx.mapa;
+  if (!m || m.abismo !== true || !m.obstaculos) {
+    if (drawing.mask) { drawing.mask.destroy(); drawing.mask = null; }
+    return;
+  }
+  var mask = drawing.mask;
+  if (!mask) {
+    mask = new drawing.constructor();
+    fx.floor.addChild(mask);
+    drawing.mask = mask;
+    drawing.once("destroyed", function () { if (!mask.destroyed) mask.destroy(); });
+  }
+  mask.clear();
+  var cam = fx.camX || 0;
+  var holes = m.obstaculos.filter(function (o) { return o.tipo === "hoyo"; });
+  holes.forEach(function (o) {
+    if (o.forma.forma !== "afuera") return;
+    o.forma.circulos.forEach(function (c) {
+      mask.poly(shapePolygon({ forma: "circulo", x: c.x, z: c.z, radio: c.radio }, cam)).fill({ color: 16777215 });
+      holes.forEach(function (h) {
+        var f = h.forma;
+        if (f.forma === "afuera") return;
+        var cx = f.forma === "circulo" ? f.x : f.forma === "capsula" ? (f.x1 + f.x2) / 2 : (f.xMin + f.xMax) / 2;
+        var cz = f.forma === "circulo" ? f.z : f.forma === "capsula" ? (f.z1 + f.z2) / 2 : (f.zMin + f.zMax) / 2;
+        if (Math.hypot(cx - c.x, cz - c.z) < c.radio) mask.poly(shapePolygon(f, cam)).cut();
+      });
+    });
+  });
 }
 
 // Three independent marks: weather, terrain and room (1 of each). Set by attacks and passives.
@@ -830,21 +896,22 @@ function armarElectro(fx) {
 
 function rayoDeCampo(fx, E, cerca) {
   var A = pisoDe(fx);
-  var x, z;
-  if (cerca) {
-    x = cerca.x + azar(-40, 40);
-    z = Math.max(20, Math.min(A.depth - 20, cerca.z + azar(-30, 30)));
-  } else {
-    x = azar(-A.halfWidth + 30, A.halfWidth - 30);
-    z = azar(25, A.depth - 25);
-  }
+  var punto = pointOffVoid(function () {
+    return cerca
+      ? { x: cerca.x + azar(-40, 40), z: Math.max(20, Math.min(A.depth - 20, cerca.z + azar(-30, 30))) }
+      : { x: azar(-A.halfWidth + 30, A.halfWidth - 30), z: azar(25, A.depth - 25) };
+  });
+  if (!punto) return null;
+  var x = punto.x, z = punto.z;
   var ang = Math.random() * 6.283;
   var largo = azar(ELECTRO.largo[0], ELECTRO.largo[1]);
+  var x2 = x + Math.cos(ang) * largo, z2 = z + Math.sin(ang) * largo * 0.6;
   var r = {
     x: x, z: z,
-    x2: x + Math.cos(ang) * largo,
-    z2: z + Math.sin(ang) * largo * 0.6,
-    vertical: Math.random() < ELECTRO.vertical,
+    x2: x2,
+    z2: z2,
+    // An arc whose other end falls in the void rises instead
+    vertical: Math.random() < ELECTRO.vertical || overVoid(x2, z2),
     alto: azar(ELECTRO.alto[0], ELECTRO.alto[1]),
     inclina: azar(-0.4, 0.4),
     arco: azar(4, 9),
@@ -989,9 +1056,9 @@ function campoElectrico(fx, dt) {
     E.prox -= dt;
     while (E.prox <= 0) {
       var r = rayoDeCampo(fx, E, null);
-      if (Math.random() < ELECTRO.doble) {
+      if (r && Math.random() < ELECTRO.doble) {
         var r2 = rayoDeCampo(fx, E, r);
-        r2.t = -azar(0.04, 0.12);
+        if (r2) r2.t = -azar(0.04, 0.12);
       }
       E.prox += azar(ELECTRO.hueco[0], ELECTRO.hueco[1]) / Math.max(0.4, E.fuerza);
     }
@@ -1179,6 +1246,7 @@ function campoPsiquico(fx, dt) {
   var f = P.fuerza * P.fuerza * (3 - 2 * P.fuerza);
   var A = pisoDe(fx);
   var cam = fx.camX || 0;
+  maskToFloor(fx, g);
   var clave = A.halfWidth + "x" + A.depth;
   if (P.clave !== clave) { P.clave = clave; P.focos = focosPsiquico(A); }
   // Turns slowly clockwise (seen from above) around the center of the floor
@@ -1573,14 +1641,16 @@ function rafagaArena(fx) {
   var h = fx.climaAlto || 540;
   // Blowing toward the right (dir 1) or the left (dir -1): positions are mirrored and the speed changes sign
   var dir = fx.climaDir === -1 ? -1 : 1;
+  // Also over the visual margin of the canvas (canvas-scale.js)
+  var mg = currentVisualMargin();
   var i;
   for (i = 0; i < 5; i++) {
     var vel = 380 + Math.random() * 340;
-    var px = -24 + Math.random() * (w + 48);
+    var px = -24 - mg.x + Math.random() * (w + 48 + 2 * mg.x);
     fx.particles.spawn({
       texture: Math.random() < 0.7 ? tex.puff : tex.rock,
       x: dir === 1 ? px : w - px,
-      y: 16 + Math.random() * (h * 0.86),
+      y: 16 - mg.y + Math.random() * (h * 0.86 + 2 * mg.y),
       vx: vel * dir,
       vy: (Math.random() - 0.4) * 80,
       drag: 0.35,
@@ -1598,11 +1668,11 @@ function rafagaArena(fx) {
     });
   }
   for (i = 0; i < 2; i++) {
-    var sx = -40 + Math.random() * (w * 0.75);
+    var sx = -40 - mg.x + Math.random() * (w * 0.75 + mg.x);
     fx.particles.spawn({
       texture: tex.streak,
       x: dir === 1 ? sx : w - sx,
-      y: 24 + Math.random() * (h * 0.8),
+      y: 24 - mg.y + Math.random() * (h * 0.8 + 2 * mg.y),
       vx: (700 + Math.random() * 380) * dir,
       vy: (Math.random() - 0.5) * 36,
       life: 0.22 + Math.random() * 0.16,
@@ -1650,8 +1720,12 @@ function armarHierba(fx) {
   var i, x, z, tipo, cx, cz;
   // Tufts: several stems close together (looks like a clump that sprouted)
   for (i = 0; i < HIERBA.nPasto; i++) {
-    cx = -A.halfWidth + 16 + Math.random() * (A.halfWidth * 2 - 32);
-    cz = 14 + Math.random() * (A.depth - 28);
+    var spot = pointOffVoid(function () {
+      return { x: -A.halfWidth + 16 + Math.random() * (A.halfWidth * 2 - 32), z: 14 + Math.random() * (A.depth - 28) };
+    });
+    if (!spot) continue;
+    cx = spot.x;
+    cz = spot.z;
     plantas.push({
       x: cx + (Math.random() - 0.5) * 10,
       z: cz + (Math.random() - 0.5) * 8,
@@ -1668,8 +1742,12 @@ function armarHierba(fx) {
     });
   }
   for (i = 0; i < HIERBA.nFlores; i++) {
-    x = -A.halfWidth + 20 + Math.random() * (A.halfWidth * 2 - 40);
-    z = 20 + Math.random() * (A.depth - 40);
+    var place = pointOffVoid(function () {
+      return { x: -A.halfWidth + 20 + Math.random() * (A.halfWidth * 2 - 40), z: 20 + Math.random() * (A.depth - 40) };
+    });
+    if (!place) continue;
+    x = place.x;
+    z = place.z;
     plantas.push({
       x: x,
       z: z,
@@ -1714,14 +1792,24 @@ function campoHierba(fx, dt) {
   if (H.cuadro % 2 && H.fuerza > 0) return;
   var g = H.g;
   g.clear();
+  if (H.tint) H.tint.clear();
   if (H.fuerza <= 0) {
     if (!hay) { g.destroy(); fx._hierba = null; }
     return;
   }
   var f = H.fuerza * H.fuerza * (3 - 2 * H.fuerza);
   var cam = fx.camX || 0;
-  dibujarTinteHierba(g, cam, f, pisoDe(fx));
-  for (var i = 0; i < H.plantas.length; i++) dibujarPlanta(g, H.plantas[i], cam, f, H.t);
+  // The tint goes in its own drawing, cut to the floor you step on; the plants are not cut (they stand up)
+  if (!H.tint) {
+    var tint = H.tint = new g.constructor();
+    fx.floor.addChildAt(tint, fx.floor.getChildIndex(g));
+    g.once("destroyed", function () { if (!tint.destroyed) tint.destroy(); });
+  }
+  H.tint.clear();
+  maskToFloor(fx, H.tint);
+  dibujarTinteHierba(H.tint, cam, f, pisoDe(fx));
+  // A plant left over a hole that opened during the fight is not drawn
+  for (var i = 0; i < H.plantas.length; i++) if (!overVoid(H.plantas[i].x, H.plantas[i].z)) dibujarPlanta(g, H.plantas[i], cam, f, H.t);
 }
 
 function dibujarTinteHierba(g, cam, f, A) {
@@ -1866,8 +1954,10 @@ function particula(fx, id) {
   var tex = texturas();
   var w = fx.climaAncho || 960;
   var h = fx.climaAlto || 540;
-  var x = Math.random() * w;
-  var y = 36 + Math.random() * (h * 0.72);
+  // Also over the visual margin of the canvas (canvas-scale.js)
+  var mg = currentVisualMargin();
+  var x = -mg.x + Math.random() * (w + 2 * mg.x);
+  var y = 36 - mg.y + Math.random() * (h * 0.72 + mg.y);
   if (id === "sol") {
     fx.particles.spawn({
       texture: tex.glow,
@@ -1972,7 +2062,9 @@ var LLUVIA = {
   vida: [0.28, 0.55],
   radio: [3, 6.5],
   tint: 1710618, // #1A1A2A damp dark
-  splash: 3
+  splash: 3,
+  // Ripple on water: lasts longer than a stain (life ×), opens up to 0.4 + opens times its radius
+  ripple: { life: 1.6, opens: 1.6, alpha: 0.7, color: 14544639 }
 };
 
 function armarLluvia(fx) {
@@ -2048,10 +2140,14 @@ function campoLluvia(fx, dt) {
     if (imp.t < 0) continue;
     L.impactos.splice(i, 1);
     if (!hay && L.fuerza < 0.15) continue;
-    vida = LLUVIA.vida[0] + Math.random() * (LLUVIA.vida[1] - LLUVIA.vida[0]);
+    // A drop over the void (Nido, Derrumbe) falls on: no stain nor splash
+    if (overVoid(imp.x, imp.z)) continue;
+    // On a water arena (superficie "agua": Agua, Remolinos) it leaves a small ripple instead of the dark stain
+    var ripple = !!(ultimoCtx && ultimoCtx.mapa && ultimoCtx.mapa.superficie === "agua");
+    vida = (LLUVIA.vida[0] + Math.random() * (LLUVIA.vida[1] - LLUVIA.vida[0])) * (ripple ? LLUVIA.ripple.life : 1);
     radio = LLUVIA.radio[0] + Math.random() * (LLUVIA.radio[1] - LLUVIA.radio[0]);
     if (L.manchas.length >= LLUVIA.maxManchas) L.manchas.shift();
-    L.manchas.push({ x: imp.x, z: imp.z, t: 0, vida: vida, radio: radio });
+    L.manchas.push({ x: imp.x, z: imp.z, t: 0, vida: vida, radio: radio, ripple: ripple });
     salpicaduraLluvia(fx, imp.x, imp.z);
   }
   // Drying
@@ -2071,11 +2167,19 @@ function campoLluvia(fx, dt) {
   for (i = 0; i < L.manchas.length; i++) {
     m = L.manchas[i];
     prog = m.t / m.vida;
-    // Appears strong and dries quickly (curve at the end)
-    alfa = (1 - prog) * (1 - prog * prog) * 0.42 * f;
+    // A stain appears strong and dries quickly (curve at the end); a ripple fades evenly
+    alfa = m.ripple ? (1 - prog) * LLUVIA.ripple.alpha * f : (1 - prog) * (1 - prog * prog) * 0.42 * f;
     if (alfa < 0.02) continue;
     p = pantalla(m.x, m.z, cam);
     esc = p.scale || 1;
+    if (m.ripple) {
+      // Ripple: a thin ring that opens and fades, and a second smaller one behind it
+      rx = m.radio * esc * (0.4 + LLUVIA.ripple.opens * prog);
+      ry = rx * 0.32;
+      g.ellipse(p.sx, p.sy, rx, ry).stroke({ width: 1.1 * esc, color: LLUVIA.ripple.color, alpha: alfa });
+      if (prog > 0.25) g.ellipse(p.sx, p.sy, rx * 0.55, ry * 0.55).stroke({ width: 0.9 * esc, color: LLUVIA.ripple.color, alpha: alfa * 0.6 });
+      continue;
+    }
     rx = m.radio * esc * (0.85 + 0.35 * prog);
     ry = rx * 0.32;
     g.ellipse(p.sx, p.sy, rx, ry).fill({ color: LLUVIA.tint, alpha: alfa });

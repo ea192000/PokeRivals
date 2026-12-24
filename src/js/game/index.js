@@ -1,5 +1,6 @@
 import { azarConSemilla as Ir, lienzo as Qr } from "/js/arenas/common/pixels.js";
 import { XT } from "/js/game/pixels-to-canvas.js";
+import { loadTouchLayout, saveTouchLayout, resetTouchLayout, fitTouchLayout, benchGeometry, stickRest, marginOf, setOpacityVars, BENCH_SLOTS, STICK_RADIUS } from "/js/game/touch-layout.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/attacks/shadow-ball.js", "js/rules/regions.js", "js/game/curves.js",
   "js/engine/canvas-pool.js", "js/game/catalog.js", "js/game/manifest.js", "js/game/public-version.js", "js/engine/init.js",
   "js/engine/filter.js", "js/engine/canvas-utils.js", "js/engine/cache.js", "js/game/textures.js", "js/engine/render-target-system.js",
@@ -6780,7 +6781,7 @@ function Rf(e) {
     mano: i,
     salida: e.cuadros[a]?.salida ?? n(a),
     suelta: e.suelta,
-    sombra: e.sombra ?? 1
+    sombra: e.sombra
   }
 }
 
@@ -6923,6 +6924,11 @@ async function tp(e) {
 function np(e) {
   let t = Zf.get(e);
   return t || (t = tp(e).catch(t => window.PR_CONSOLA.warn(`hojaEntrenador`, [e], t)), Zf.set(e, t)), t
+}
+
+// The sheets of the given trainers (ids), to wait for them before a fight shows them
+function preloadTrainerSheets(e) {
+  return Promise.all([...new Set(e)].filter(e => Wf[e]).map(e => np(Wf[e])))
 }
 
 function rp() {
@@ -7164,12 +7170,12 @@ function Ep(e, t, n, r, i, a, o = !1) {
   }).catch(() => void 0), s
 }
 
-function Dp(e, t, n, r, i, a) {
+function Dp(e, t, n, r, i, a, alRecortar) {
   let o = document.createElement(`canvas`);
   o.className = `retrato`, o.width = 1, o.height = 1;
   let s = Math.max(1, Math.round(a));
   return bp(e, t, n, r, i).then(e => {
-    e && Sp(o, e, s)
+    e && (Sp(o, e, s), alRecortar?.(e, s))
   }).catch(t => window.PR_CONSOLA.warn(`sinCuadro`, null, e, t)), o
 }
 
@@ -7228,20 +7234,34 @@ function Bp(e, t, n) {
   return i.style.left = `${t.x-n/2}px`, i.style.top = `${t.pie-4}px`, i.style.width = `${n}px`, [i, r]
 }
 
-function Vp(e = `rojo`, t = Lp, n = !1) {
+function Vp(e = `rojo`, t = Lp, n = !1, alCargar) {
   let r = k(`span`, {
       class: `figura-entrenador${n?` espejo`:``}`
     }),
-    // "desconocido" (a silhouette with a question mark) is not a playable trainer: it only pictures RANDOM
-    i = e === `desconocido` ? e : Wf[e];
+    // "unknown" (a silhouette with a question mark) is not a playable trainer: it only pictures RANDOM
+    i = e === `unknown` ? e : Wf[e];
   return Pp(i).then(e => {
-    let n = e.poses.quieto[0] ?? 0;
-    r.append(Dp(cn(`${Kf}${i}.png`), n * e.cuadro.ancho, e.filas.conBola * e.cuadro.alto, e.cuadro.ancho, e.cuadro.alto, t))
+    let n = e.poses.quieto[0] ?? 0,
+      x0 = n * e.cuadro.ancho,
+      y0 = e.filas.conBola * e.cuadro.alto;
+    r.append(Dp(cn(`${Kf}${i}.png`), x0, y0, e.cuadro.ancho, e.cuadro.alto, t, (c, k) => alCargar?.(e, {
+      x: c.x - x0,
+      y: c.y - y0,
+      w: c.w,
+      h: c.h
+    }, k)))
   }).catch(t => window.PR_CONSOLA.warn(`sinEntrenador`, null, e, t)), r
 }
 
 function Hp(e, t = `rojo`, n = !1) {
-  return Bp(Vp(t, Lp, n), e, zp)
+  // The shadow as the champions' showcase does it for a Pokémon on the ground (PRvitrina): 70% of the drawing's width,
+  // centered on it, on the floor line (8 px high, from the CSS)
+  let r = Bp(Vp(t, Lp, n, (d, c, k) => {
+    let w = Math.round(c.w * k * .7);
+    r[0].style.left = `${e.x - w / 2}px`, r[0].style.top = `${e.pie - 4}px`, r[0].style.width = `${w}px`, r[0].style.visibility = ``
+  }), e, zp);
+  // Hidden until it has its size: it shows up together with the figure
+  return r[0].style.visibility = `hidden`, r
 }
 
 function Up(e, t, n, r = 3, i, a = !1) {
@@ -14618,21 +14638,24 @@ var vx = {
     tronco: 28
   },
   wx = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5],
-  Tx = (e, t, n) => (wx[t % 4 * 4 + e % 4] ?? 0) < n * 16,
+  Tx = (e, t, n) => (wx[(t % 4 + 4) % 4 * 4 + (e % 4 + 4) % 4] ?? 0) < n * 16,
+  // A pixel buffer of a scene of w x h; bx, by: also drawn that much past each side (x0..x1, y0..y1)
   Ex = class {
     px;
     w;
     h;
-    constructor(e, t) {
-      this.w = e, this.h = t, this.px = new Uint8Array(e * t)
+    constructor(e, t, bx = 0, by = 0) {
+      this.w = e, this.h = t, this.x0 = -bx, this.x1 = e + bx, this.y0 = -by, this.y1 = t + by, this.anchoTotal = e + 2 * bx, this.altoTotal = t + 2 * by, this.px = new Uint8Array(this.anchoTotal * this.altoTotal)
     }
     pon(e, t, n) {
-      let r = Math.round(e),
-        i = Math.round(t);
-      r < 0 || i < 0 || r >= this.w || i >= this.h || (this.px[i * this.w + r] = n)
+      let r = Math.round(e) - this.x0,
+        i = Math.round(t) - this.y0;
+      r < 0 || i < 0 || r >= this.anchoTotal || i >= this.altoTotal || (this.px[i * this.anchoTotal + r] = n)
     }
     de(e, t) {
-      return e < 0 || t < 0 || e >= this.w || t >= this.h ? 0 : this.px[t * this.w + e] ?? 0
+      let r = e - this.x0,
+        i = t - this.y0;
+      return r < 0 || i < 0 || r >= this.anchoTotal || i >= this.altoTotal ? 0 : this.px[i * this.anchoTotal + r] ?? 0
     }
     disco(e, t, n, r) {
       for (let i = -n; i <= n; i++)
@@ -14647,17 +14670,20 @@ var vx = {
 function Dx(e) {
   let t = [1, 2, 3, 4, 5],
     n = 60 / t.length;
+  // Above the scene (bleed): the first colour
+  for (let r = e.y0; r < 0; r++)
+    for (let n = e.x0; n < e.x1; n++) e.pon(n, r, t[0]);
   for (let r = 0; r < 60; r++) {
     let i = r / n,
       a = Math.min(t.length - 1, Math.floor(i)),
       o = t[Math.min(t.length - 1, a + 1)] ?? 5;
-    for (let n = 0; n < e.w; n++) e.pon(n, r, Tx(n, r, (i - a) * .9) ? o : t[a] ?? 1)
+    for (let n = e.x0; n < e.x1; n++) e.pon(n, r, Tx(n, r, (i - a) * .9) ? o : t[a] ?? 1)
   }
 }
 var Ox = (e, t, n, r) => t - n * (.6 + .4 * Math.sin(e / 23 + r)) - n / 3 * Math.sin(e / 9 + r * 2);
 
 function kx(e) {
-  for (let t = 0; t < e.w; t++) {
+  for (let t = e.x0; t < e.x1; t++) {
     for (let n = Math.round(Ox(t, 54, 9, 1.3)); n < 64; n++) e.pon(t, n, Y.lomaLejos);
     for (let n = Math.round(Ox(t, 60, 6, 4.1)); n < 66; n++) e.pon(t, n, Y.lomaCerca)
   }
@@ -14670,7 +14696,7 @@ function Ax(e, t, n, r) {
 }
 
 function jx(e, t) {
-  for (let n = 4; n < e.w; n += 9 + Math.floor(t() * 14)) Math.abs(n - Mx(60)) < 10 || Ax(e, n, 62 + Math.floor(t() * 3), 3 + Math.floor(t() * 4))
+  for (let n = e.x0 + 4; n < e.x1; n += 9 + Math.floor(t() * 14)) Math.abs(n - Mx(60)) < 10 || Ax(e, n, 62 + Math.floor(t() * 3), 3 + Math.floor(t() * 4))
 }
 
 function Mx(e) {
@@ -14679,13 +14705,13 @@ function Mx(e) {
 var Nx = e => 1 + (e - 60) * .22;
 
 function Px(e, t) {
-  for (let t = 60; t < e.h; t++)
-    for (let n = 0; n < e.w; n++) {
+  for (let t = 60; t < e.y1; t++)
+    for (let n = e.x0; n < e.x1; n++) {
       let r = Math.sin(n / 17 + t / 7) + Math.sin(n / 31 - t / 11) * .8,
         i = r > .9 ? Tx(n, t, Math.min(1, r - .9)) ? Y.pradoClaro : Y.prado : r < -.9 && Tx(n, t, Math.min(1, -r - .9)) ? Y.pradoOscuro : Y.prado;
       e.pon(n, t, t < 63 && Tx(n, t, .5) ? Y.pradoOscuro : i)
     }
-  for (let n = 61; n < e.h; n++) {
+  for (let n = 61; n < e.y1; n++) {
     let r = Mx(n),
       i = Nx(n);
     for (let a = Math.floor(r - i); a <= Math.ceil(r + i); a++) {
@@ -14723,9 +14749,9 @@ function Lx(e, t, n, r, i, a) {
 }
 
 function Rx(e, t, n) {
-  for (let r = 64; r < e.h + 3; r++) {
+  for (let r = 64; r < e.y1 + 3; r++) {
     let i = (r - 60) / (e.h - 60);
-    for (let a = 0; a < e.w; a += 1) {
+    for (let a = e.x0; a < e.x1; a += 1) {
       let o = Ix(a, r);
       t() > (o ? .18 : .012 + .02 * i) || Math.abs(a - Mx(r)) < Nx(r) + 1 || Lx(e, a, r, Math.max(2, Math.round((o ? 4 : 2) + i * 3)), o || t() < .5 ? n : 0, o)
     }
@@ -14735,8 +14761,8 @@ function Rx(e, t, n) {
 function zx(e, t) {
   let n = [Y.florRosa, Y.florAmarilla, Y.florBlanca];
   for (let r = 0; r < 70; r++) {
-    let i = 66 + Math.floor(t() * (e.h - 60 - 6)),
-      a = Math.floor(t() * e.w);
+    let i = 66 + Math.floor(t() * (e.y1 - 60 - 6)),
+      a = e.x0 + Math.floor(t() * (e.x1 - e.x0));
     if (Ix(a, i) || Math.abs(a - Mx(i)) < Nx(i) + 2) continue;
     let o = n[r % n.length] ?? Y.florBlanca;
     e.pon(a, i, o), i > 100 && (e.pon(a + 1, i, o), e.pon(a, i + 1, Y.pradoOscuro))
@@ -14746,10 +14772,10 @@ function zx(e, t) {
 function Bx(e) {
   let t = Mx(73),
     n = Nx(73) + 4;
-  for (let r = 0; r < e.w; r++)
+  for (let r = e.x0; r < e.x1; r++)
     if (!(Math.abs(r - t) < n))
       for (let t of [73, 77]) e.pon(r, t, Y.maderaLuz), e.pon(r, t + 1, Y.madera), e.pon(r, t + 2, Y.maderaSombra);
-  for (let r = 3; r < e.w; r += 10) Math.abs(r - t) < n + 1 || (e.rect(r, 70, 2, 12, Y.madera), e.rect(r + 1, 70, 1, 12, Y.maderaSombra), e.pon(r, 70, Y.maderaLuz))
+  for (let r = 3 - 10 * Math.ceil(-e.x0 / 10); r < e.x1; r += 10) Math.abs(r - t) < n + 1 || (e.rect(r, 70, 2, 12, Y.madera), e.rect(r + 1, 70, 1, 12, Y.maderaSombra), e.pon(r, 70, Y.maderaLuz))
 }
 var Vx = {
   S: [`###`, `#..`, `###`, `..#`, `###`],
@@ -14769,9 +14795,23 @@ function Hx(e, t, n) {
   })
 }
 
+// Art drawn past the 240x135 meadow on each side (art px, shown x4): seen only on screens that are not 16:9 (the
+// visual margin, hud-stages.js Nn)
+var SAFARI_BLEED_X = 60,
+  SAFARI_BLEED_Y = 40;
+
+function prado(t, e) {
+  return Dx(t), kx(t), jx(t, Ir(7)), Px(t, Ir(11)), Bx(t), Hx(t, 26, 65), zx(t, Ir(23)), Rx(t, Ir(31), e), t
+}
+
+// The meadow with its bleed: the wide one drawn past the edges (hills, fence, path and grass go on), with the
+// 240x135 one exactly as it is in the middle (its random trees and flowers are not those of the wide one)
 function Ux(e) {
-  let t = new Ex(240, 135);
-  return Dx(t), kx(t), jx(t, Ir(7)), Px(t, Ir(11)), Bx(t), Hx(t, 26, 65), zx(t, Ir(23)), Rx(t, Ir(31), e), t.px
+  let t = prado(new Ex(240, 135, SAFARI_BLEED_X, SAFARI_BLEED_Y), e),
+    n = prado(new Ex(240, 135), e);
+  for (let r = 0; r < 135; r++)
+    for (let i = 0; i < 240; i++) t.pon(i, r, n.de(i, r));
+  return t.px
 }
 
 function Wx(e, t, n, r, i) {
@@ -14794,9 +14834,10 @@ function Gx() {
       [150, 9, 34],
       [212, 30, 14]
     ]) Wx(e, n, r, i, t);
-  let n = new Ex(480, 44);
+  // Four times: the sky band is as wide as the screen with its visual margin, all along the scroll
+  let n = new Ex(960, 44);
   for (let t = 0; t < 44; t++)
-    for (let r = 0; r < 480; r++) n.pon(r, t, e.de(r % 240, t));
+    for (let r = 0; r < 960; r++) n.pon(r, t, e.de(r % 240, t));
   return n.px
 }
 
@@ -14820,9 +14861,9 @@ function qx() {
   return k(`div`, {
     class: `fondo-safari`,
     "aria-hidden": `true`
-  }, Kx(Ux(0), 240, 135, `prado`), Kx(Ux(1), 240, 135, `prado viento`), k(`div`, {
+  }, ...[Kx(Ux(0), 240 + 2 * SAFARI_BLEED_X, 135 + 2 * SAFARI_BLEED_Y, `prado`), Kx(Ux(1), 240 + 2 * SAFARI_BLEED_X, 135 + 2 * SAFARI_BLEED_Y, `prado viento`)].map(c => (c.style.left = `${-SAFARI_BLEED_X * 4}px`, c.style.top = `${-SAFARI_BLEED_Y * 4}px`, c.style.width = `${c.width * 4}px`, c.style.height = `${c.height * 4}px`, c)), k(`div`, {
     class: `cielo-safari`
-  }, Kx(Gx(), 480, 44, `nubes`)), k(`div`, {
+  }, Kx(Gx(), 960, 44, `nubes`)), k(`div`, {
     class: `velo-safari`
   }))
 }
@@ -16946,7 +16987,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.8.0`,
+var FC = `V1.8.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18052,7 +18093,7 @@ function cw(e, t) {
       return i.addEventListener(`click`, a => {
         a.target.closest(`.bandera:not(.activa)`) && setTimeout(() => document.querySelector(`.cabecera [data-foco="ajustes"], .abrir-ajustes`)?.click(), 50)
       }, !0), i
-    })()), PRfilaInterfaz(e), lw(e), uw(e), sw({
+    })()), PRfilaInterfaz(e), lw(e), PRfilaTactil(e), uw(e), sw({
       nombre: w().ajustes.camaraLenta,
       prendido: localStorage.getItem(`pr.camaraLenta`) !== `0`,
       cambiar: e => localStorage.setItem(`pr.camaraLenta`, e ? `1` : `0`),
@@ -18079,11 +18120,357 @@ function lw(e) {
       clase: `abrir-teclado`
     });
   return k(`div`, {
-    class: `fila-ajuste`
+    class: `fila-ajuste fila-teclado`
   }, k(`div`, {
     class: `texto-ajuste`
   }, k(`b`, {}, t.fila), k(`span`, {}, t.filaQue)), n)
 }
+
+// TOUCH CONTROLS row: in KEYBOARD's place while on touch (index.css .fila-teclado / .fila-tactil follow the device)
+var PRtt = window.PR_IDIOMA.dicc(`touchControls`);
+
+function PRfilaTactil(e) {
+  let t = PRtt(),
+    n = D(t.configurar, () => new PReditorTactil().abrir(e), {
+      chico: !0,
+      clase: `abrir-tactil`
+    });
+  return k(`div`, {
+    class: `fila-ajuste fila-tactil`
+  }, k(`div`, {
+    class: `texto-ajuste`
+  }, k(`b`, {}, t.fila), k(`span`, {}, t.filaQue)), n)
+}
+
+// Some Pokémon on the bench, drawn as in battle (touch-buttons.js wo), so its opacity can be seen
+var PRmuestraTactil = [`bulbasaur`, `charmander`, `squirtle`, `pikachu`, `pidgey`];
+
+// Whether two controls' shapes overlap (touching is fine): circles {x, y, r} or boxes {x, y, w, h}
+var PRsePisan = (a, b) => {
+  let ca = `r` in a,
+    cb = `r` in b;
+  if (ca && cb) return Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r - .5;
+  if (!ca && !cb) return a.x < b.x + b.w - .5 && b.x < a.x + a.w - .5 && a.y < b.y + b.h - .5 && b.y < a.y + a.h - .5;
+  let c = ca ? a : b,
+    r = ca ? b : a,
+    x = Math.max(r.x, Math.min(c.x, r.x + r.w)),
+    y = Math.max(r.y, Math.min(c.y, r.y + r.h));
+  return Math.hypot(c.x - x, c.y - y) < c.r - .5
+};
+
+// Which see-through level a control follows (touch-layout.js opacity); the cancel zone has none of its own
+var PRgrupoTactil = e => e === `bench` ? `bench` : e === `stick` ? `stick` : e === `cancel` ? null : `buttons`;
+
+// TOUCH CONTROLS box: the opacity bars, RESET and CLOSE. The controls go at full screen over it, drawn as in battle
+// without text, each in a frame with a square on each corner: dragging moves it, a corner resizes it, kept inside the
+// screen. Touching one (or moving an "in use" bar) shows that level. Saved on this device (touch-layout.js)
+var PReditorTactil = class {
+  nota = k(`p`, {
+    class: `nota-mando`,
+    role: `status`,
+    "aria-live": `polite`
+  });
+  plantilla = k(`div`, {
+    class: `capa-tactil plantilla-tactil`,
+    "aria-hidden": `true`
+  });
+  piezas = {};
+  barras = [];
+  usando = null;
+  tocado = null;
+  abrir(e) {
+    let t = PRtt();
+    this.margen = marginOf(e), this.acomodo = loadTouchLayout();
+    let fila = (g, i, nombre) => {
+        let b = k(`input`, {
+          class: `volumen`,
+          type: `range`,
+          min: `0`,
+          max: `100`,
+          step: `5`,
+          "aria-label": nombre
+        });
+        return b.addEventListener(`input`, () => {
+          this.acomodo.opacity[g][i] = Number(b.value) / 100, this.usando = i ? g : null, this.colocar()
+        }), b.addEventListener(`change`, () => {
+          this.usando = null, this.colocar(), this.guardar()
+        }), this.barras.push([g, i, b]), k(`div`, {
+          class: `fila-mando`
+        }, k(`span`, {}, nombre), k(`div`, {
+          class: `sonido`
+        }, b))
+      },
+      n = D(t.restablecer, () => {
+        resetTouchLayout(), this.acomodo = loadTouchLayout(), this.colocar(), this.decir(t.restablecido)
+      }, {
+        chico: !0,
+        rol: `peligro`
+      }),
+      r = Ec(e, {
+        titulo: t.titulo,
+        clase: `cuadro-mando cuadro-tactil`,
+        cuerpo: [k(`div`, {
+          class: `cuerpo-mando`
+        }, k(`p`, {
+          class: `estado-mando`
+        }, t.intro), k(`div`, {
+          class: `grupo-mando`
+        }, k(`h3`, {}, t.opacidad), fila(`buttons`, 0, t.botonesReposo), fila(`buttons`, 1, t.botonesUso), fila(`stick`, 0, t.palancaReposo), fila(`stick`, 1, t.palancaUso), fila(`bench`, 0, t.equipoReposo), fila(`bench`, 1, t.equipoUso)))],
+        acciones: [n]
+      });
+    prNotaEnPie(r.el, this.nota), this.cuadro = r.el.querySelector(`.cuadro-tactil`), this.armar(), r.el.append(this.plantilla), this.colocar(),
+      // Touching the veil around the box would close it: here that is where the controls are placed
+      r.el.addEventListener(`pointerdown`, e => {
+        e.target === r.el && e.stopImmediatePropagation()
+      }, !0), E(r.el)
+  }
+  decir(e) {
+    this.nota.textContent = e ?? ``, window.__PR_MENSAJE?.mostrar(this.nota)
+  }
+  guardar() {
+    saveTouchLayout(this.ver)
+  }
+  // The pieces, once (they are only moved after that, so a drag keeps its finger)
+  armar() {
+    let t = PRtt(),
+      // The battle's sizes for a long name (touch-buttons.js Eo)
+      largo = e => {
+        let t = Math.max(0, ...e.split(/\s+/).map(e => e.length));
+        return t <= 6 ? `corto` : t <= 8 ? `medio` : `largo`
+      },
+      puntas = () => [`nw`, `ne`, `sw`, `se`].map(e => k(`i`, {
+        class: `punta-t`,
+        "data-punta": e
+      })),
+      pieza = (id, ...hijos) => this.piezas[id] = k(`div`, {
+        class: `pieza-t`,
+        "data-pieza": id
+      }, ...hijos, ...puntas()),
+      boton = (e, n) => k(`div`, {
+        class: `boton-t ${e}`,
+        "data-largo": largo(n)
+      }, k(`b`, {}, n));
+    this.plantilla.replaceChildren(...[0, 1, 2, 3].map(e => pieza(`mov${e}`, boton(`mov-t`, t[`mov${e+1}`]))), pieza(`dodge`, boton(`esq-t`, t.esquiva)), pieza(`jump`, boton(`salto-t`, t.salto)), pieza(`bench`, k(`div`, {
+      class: `banco-t`
+    }, ...PRmuestraTactil.slice(0, BENCH_SLOTS).map(e => k(`div`, {
+      class: `ret-t`
+    }, jp(e, `propio`, {
+      w: 60,
+      h: 60,
+      piso: 0,
+      escala: vv.mini.escala,
+      centrar: !0
+    }))), k(`b`, {
+      class: `rotulo-t`
+    }, t.equipo))), pieza(`cancel`, k(`div`, {
+      class: `cancelar-t visible`
+    }, k(`b`, {}, t.cancelar))), pieza(`stick`, k(`span`, {
+      class: `zona-t`
+    }, k(`span`, {
+      class: `joy-base`
+    }), k(`span`, {
+      class: `joy-perilla`
+    })))), this.plantilla.addEventListener(`pointerdown`, e => this.tomar(e)), this.colocar()
+  }
+  colocar() {
+    let a = this.ver = fitTouchLayout(this.acomodo, this.margen),
+      b = benchGeometry(a.bench),
+      caja = (id, c) => Object.assign(this.piezas[id].style, {
+        left: `${c.x}px`,
+        top: `${c.y}px`,
+        width: `${c.w}px`,
+        height: `${c.h}px`
+      }),
+      circulo = c => ({
+        x: c.x - c.r,
+        y: c.y - c.r,
+        w: 2 * c.r,
+        h: 2 * c.r
+      });
+    // A button grows or shrinks whole, text included, as in battle (touch-buttons.js acomodar): base radius
+    let boton = (id, c, base) => {
+        caja(id, circulo(c)), Object.assign(this.piezas[id].firstChild.style, {
+          width: `${2*base}px`,
+          height: `${2*base}px`,
+          transform: `scale(${c.r/base})`
+        })
+      };
+    a.moves.forEach((c, i) => boton(`mov${i}`, c, i === 0 ? 40 : 35)), boton(`dodge`, a.dodge, 34), boton(`jump`, a.jump, 30), caja(`bench`, b.box), caja(`cancel`, a.cancel), caja(`stick`, a.stick), this.piezas.bench.firstChild.style.transform = `scale(${b.scale})`;
+    let p = stickRest(a.stick),
+      [base, perilla] = this.piezas.stick.firstChild.children;
+    base.style.transform = `translate(${Math.round(p.x-a.stick.x-STICK_RADIUS)}px, ${Math.round(p.y-a.stick.y-STICK_RADIUS)}px)`, perilla.style.transform = `translate(${Math.round(p.x-a.stick.x-26)}px, ${Math.round(p.y-a.stick.y-26)}px)`;
+    for (let [e, t] of Object.entries(this.piezas)) t.classList.toggle(`usando`, this.usando !== null && PRgrupoTactil(e) === this.usando);
+    // The cancel zone, while touched, as when a move is released on it (magenta)
+    this.piezas.cancel.firstChild.classList.toggle(`activa`, this.tocado === `cancel`);
+    // A control 90% or more under the box goes over it, so it can still be taken; otherwise it stays under it
+    let m = this.cajaDelCuadro();
+    for (let e of Object.values(this.piezas)) {
+      let t = parseFloat(e.style.left),
+        n = parseFloat(e.style.top),
+        r = parseFloat(e.style.width),
+        i = parseFloat(e.style.height),
+        o = m ? Math.max(0, Math.min(t + r, m.x + m.w) - Math.max(t, m.x)) * Math.max(0, Math.min(n + i, m.y + m.h) - Math.max(n, m.y)) : 0;
+      e.classList.toggle(`encima`, r * i > 0 && o >= .9 * r * i)
+    }
+    // The smaller ones on top, so one in among bigger ones can still be taken (under the box 1-9, over it 21-29)
+    Object.values(this.piezas).sort((e, t) => parseFloat(t.style.width) * parseFloat(t.style.height) - parseFloat(e.style.width) * parseFloat(e.style.height)).forEach((e, t) => e.style.zIndex = String((e.classList.contains(`encima`) ? 21 : 1) + t));
+    setOpacityVars(this.plantilla, a.opacity);
+    for (let [e, t, n] of this.barras) n.value = String(Math.round(a.opacity[e][t] * 100))
+  }
+  // The box in game px of the controls' area, or null before it is on screen
+  cajaDelCuadro() {
+    let e = this.plantilla.getBoundingClientRect(),
+      t = this.cuadro?.getBoundingClientRect();
+    if (!t || !e.width || !t.width) return null;
+    let n = 960 / e.width;
+    return {
+      x: (t.left - e.left) * n,
+      y: (t.top - e.top) * n,
+      w: t.width * n,
+      h: t.height * n
+    }
+  }
+  punto(e) {
+    let t = this.plantilla.getBoundingClientRect(),
+      n = t.width > 0 ? 960 / t.width : 1;
+    return {
+      x: (e.clientX - t.left) * n,
+      y: (e.clientY - t.top) * n
+    }
+  }
+  tomar(e) {
+    let t = e.target instanceof Element ? e.target.closest(`.pieza-t`) : null;
+    if (!t) return;
+    e.preventDefault(), e.stopPropagation();
+    try {
+      t.setPointerCapture(e.pointerId)
+    } catch {}
+    let n = t.dataset.pieza,
+      r = e.target.closest(`.punta-t`)?.dataset.punta ?? null,
+      i = this.punto(e),
+      a = structuredClone(this.ver),
+      // Controls it already overlaps (as the defaults do) do not stop it
+      f = this.formas(a),
+      sueltos = new Set(Object.keys(f).filter(e => e !== n && PRsePisan(f[n], f[e])));
+    this.usando = PRgrupoTactil(n), this.tocado = n, this.colocar();
+    let o = s => {
+        if (s.pointerId !== e.pointerId) return;
+        let c = this.punto(s);
+        this.sinPisar(n, r, a, c.x - i.x, c.y - i.y, sueltos), this.colocar()
+      },
+      s = c => {
+        c.pointerId === e.pointerId && (t.removeEventListener(`pointermove`, o), t.removeEventListener(`pointerup`, s), t.removeEventListener(`pointercancel`, s), this.usando = null, this.tocado = null, this.colocar(), this.guardar())
+      };
+    t.addEventListener(`pointermove`, o), t.addEventListener(`pointerup`, s), t.addEventListener(`pointercancel`, s)
+  }
+  // Each control's shape in layout l (circles and boxes, PRsePisan)
+  formas(l) {
+    let e = {
+      bench: benchGeometry(l.bench).box,
+      cancel: l.cancel,
+      stick: l.stick,
+      dodge: l.dodge,
+      jump: l.jump
+    };
+    return l.moves.forEach((t, n) => e[`mov${n}`] = t), e
+  }
+  // Like arrastrar, but a control stops at another one as at the screen edge (sueltos: the ones it may overlap).
+  // Along one axis first and then the other, so it slides along what stops it
+  sinPisar(id, c, a, dx, dy, sueltos) {
+    let vale = (x, y) => {
+        this.arrastrar(id, c, a, x, y);
+        let e = this.formas(fitTouchLayout(this.acomodo, this.margen));
+        return Object.keys(e).every(t => t === id || sueltos.has(t) || !PRsePisan(e[id], e[t]))
+      },
+      hasta = (x0, y0, x, y) => {
+        if (vale(x0 + x, y0 + y)) return 1;
+        let e = 0,
+          t = 1;
+        for (let n = 0; n < 12; n++) {
+          let r = (e + t) / 2;
+          vale(x0 + x * r, y0 + y * r) ? e = r : t = r
+        }
+        return e
+      },
+      bx = dx * hasta(0, 0, dx, 0),
+      by = dy * hasta(bx, 0, 0, dy);
+    this.arrastrar(id, c, a, bx, by)
+  }
+  // From the layout a (when the finger went down), moved by dx, dy: the whole piece, or the corner c with the opposite
+  // one fixed (circles and the bench keep their shape)
+  arrastrar(id, c, a, dx, dy) {
+    let l = structuredClone(a),
+      sx = c?.includes(`e`) ? 1 : -1,
+      sy = c?.includes(`s`) ? 1 : -1,
+      opuesta = b => ({
+        x: sx > 0 ? b.x : b.x + b.w,
+        y: sy > 0 ? b.y : b.y + b.h
+      }),
+      punta = b => ({
+        x: (sx > 0 ? b.x + b.w : b.x) + dx,
+        y: (sy > 0 ? b.y + b.h : b.y) + dy
+      }),
+      circulo = e => {
+        if (!c) return {
+          x: e.x + dx,
+          y: e.y + dy,
+          r: e.r
+        };
+        let b = {
+            x: e.x - e.r,
+            y: e.y - e.r,
+            w: 2 * e.r,
+            h: 2 * e.r
+          },
+          o = opuesta(b),
+          p = punta(b),
+          r = Math.max(8, (Math.abs(dx) >= Math.abs(dy) ? sx * (p.x - o.x) : sy * (p.y - o.y)) / 2);
+        return {
+          x: o.x + sx * r,
+          y: o.y + sy * r,
+          r: r
+        }
+      },
+      rect = e => {
+        if (!c) return {
+          ...e,
+          x: e.x + dx,
+          y: e.y + dy
+        };
+        let o = opuesta(e),
+          p = punta(e),
+          w = Math.max(8, sx * (p.x - o.x)),
+          h = Math.max(8, sy * (p.y - o.y));
+        return {
+          x: sx > 0 ? o.x : o.x - w,
+          y: sy > 0 ? o.y : o.y - h,
+          w: w,
+          h: h
+        }
+      };
+    if (id.startsWith(`mov`)) l.moves[Number(id.slice(3))] = circulo(a.moves[Number(id.slice(3))]);
+    else if (id === `dodge` || id === `jump`) l[id] = circulo(a[id]);
+    else if (id === `cancel` || id === `stick`) l[id] = rect(a[id]);
+    else if (c) {
+      let b = benchGeometry(a.bench).box,
+        o = opuesta(b),
+        p = punta(b),
+        // The shape is kept: the axis the finger moved most decides the size
+        w = Math.max(8, Math.abs(dx) >= Math.abs(dy) * b.w / b.h ? sx * (p.x - o.x) : b.w / b.h * sy * (p.y - o.y)),
+        side = a.bench.side * w / b.w;
+      l.bench = {
+        x: o.x + sx * w / 2,
+        y: sy > 0 ? o.y : o.y - side,
+        side: side
+      }
+    } else l.bench = {
+      ...a.bench,
+      x: a.bench.x + dx,
+      y: a.bench.y + dy
+    };
+    this.acomodo = l
+  }
+};
 
 // INTERFACE row (SETTINGS > CONTROLS, above KEYBOARD): the keys of menus and screens (ui-keys.js)
 function PRfilaInterfaz(e) {
@@ -18245,6 +18632,8 @@ Object.assign(window.__PR_UI, {
     localStorage.setItem(`pr.camaraLenta`, e ? `1` : `0`)
   },
   abrirTeclado: e => new ow().abrir(e),
+  abrirTactil: e => new PReditorTactil().abrir(e),
+  textosTactil: () => PRtt(),
   abrirMando: e => {
     let t = gr();
     t && new nw(t).abrir(e)
@@ -18742,7 +19131,10 @@ function lT(e) {
   };
   return Id(t, cT(e.historia)), t.append(_t({
     modo: `lectura`
-  }), ge(`banda-heroe`), Sc({
+  }), k(`div`, {
+    class: `hero-band-shadow sombra`,
+    "aria-hidden": `true`
+  }, ge(`banda-heroe`)), Sc({
     derecha: [n]
   }), l, u, c.el, f, HC(k(`span`, {
     class: `gris`
@@ -21174,7 +21566,8 @@ function SO(e) {
     e.repintarPorIdioma()
   }), window.addEventListener(`resize`, () => {
     let t = e.app.querySelector(`.escenario`);
-    t && !e.app.hidden && br(t)
+    // The shapes again: the bands' width follows the visual margin
+    t && !e.app.hidden && (br(t), E(t))
   }), window.addEventListener(`keydown`, t => {
     if (e.app.hidden) return;
     e.teclado?.(t);
@@ -21228,5 +21621,6 @@ B_(), Go(), Zo(), ro(() => void TO().catch(EO));
 export {
   prKeyCampo,
   prKeyHud,
+  preloadTrainerSheets,
   Em as $, lh as A, ns as At, Vm as B, na as Bt, Hm as C, Is as Ct, qm as D, Cs as Dt, uh as E, Ss as Et, Rm as F, va as Ft, dh as G, Xm as H, ki as Ht, Pm as I, sh as J, ch as K, Jm as L, ua as Lt, Km as M, _o as Mt, th as N, fo as Nt, Um as O, ls as Ot, Lm as P, co as Pt, Zm as Q, zm as R, Im as S, R as St, Gm as T, Ts as Tt, Qm as U, Oi as Ut, Mm as V, Ji as Vt, $m as W, oh as X, Ym as Y, rh as Z, _h as _, Hf as _t, IT as a, eh as b, Rc as bt, fg as c, wp as ct, wh as d, ap as dt, Om as et, xh as f, rp as ft, vh as g, Vf as gt, yh as h, Uf as ht, jm as it, fh as j, ts as jt, Bm as k, hs as kt, Ch as l, jp as lt, bh as m, ip as mt, Am as nt, iC as o, Th as p, mp as pt, ah as q, NT as r, Dm as rt, vv as s, Cp as st, km as tt, Eh as u, gh as v, Wm as w, Os as wt, Fm as x, Rs as xt, mh as y, Nm as z, la as zt
 };

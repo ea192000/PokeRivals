@@ -856,7 +856,7 @@
     },
     "error": {
       "nombre": "Bug",
-      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme et son type changent selon sa place dans l'équipe. Les objets que tu utilises en combat ne s'épuisent pas et peuvent se réactiver 5 s après leur dernière utilisation.",
+      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme et son type changent selon sa place dans l'équipe. Les objets que tu utilises en combat ne s'épuisent pas et peuvent se réactiver chaque fois qu'il entre sur le terrain.",
       "cuando": "Une erreur du programme : impossible de prévoir ce qui peut arriver."
     },
     "filter": {
@@ -3017,6 +3017,22 @@
       "titulo": "JOUE UN COMBAT EN RÉSEAU",
       "texto": "Joue une partie contre un autre joueur {@onlineScreen.titulo|minus}."
     },
+    "amigo1": {
+      "titulo": "AJOUTE UN AMI",
+      "texto": "Ajoute un ami avec son {@account.codigoUsuario|minus} dans {@hub.enLinea}."
+    },
+    "regalo1": {
+      "titulo": "ENVOIE UN CADEAU",
+      "texto": "Prépare un cadeau ou envoie-le à un ami."
+    },
+    "redAmigo": {
+      "titulo": "JOUE CONTRE UN AMI",
+      "texto": "Joue une partie {@onlineScreen.titulo|minus} contre quelqu'un de ta liste d'amis."
+    },
+    "recuerdoInolvidable": {
+      "titulo": "SOUVENIR INOUBLIABLE",
+      "texto": "Enregistre une photo de ton équipe dans le {@accountSummary.salon}."
+    },
     "ganarRed": {
       "titulo": "GAGNE UN COMBAT EN RÉSEAU",
       "texto": "Gagne une partie contre un autre joueur {@onlineScreen.titulo|minus}."
@@ -4157,6 +4173,30 @@
       "sinGuardar": "Pas encore sauvegardé : nouvel essai en cours.",
       "sinGuardarTope": "Sauvegarde impossible (pas de connexion ou serveur occupé). Nouvel essai au prochain changement."
     }
+  },
+  "touchControls": {
+    "fila": "COMMANDES TACTILES",
+    "filaQue": "Change la position, la taille et la visibilité de chaque bouton tactile, pour les adapter à ton écran.",
+    "configurar": "{@controls.configurar}",
+    "titulo": "{@touchControls.fila}",
+    "intro": "Fais glisser une commande pour la déplacer, ou un de ses coins pour changer sa taille. En la touchant, tu la vois comme quand tu l'utilises.",
+    "opacidad": "OPACITÉ",
+    "botonesReposo": "Boutons au repos",
+    "botonesUso": "Boutons utilisés",
+    "palancaReposo": "Joystick au repos",
+    "palancaUso": "Joystick utilisé",
+    "equipoReposo": "{@names.pokemon} au repos",
+    "equipoUso": "{@names.pokemon} utilisés",
+    "mov1": "{@controls.acciones.mov1}",
+    "mov2": "{@controls.acciones.mov2}",
+    "mov3": "{@controls.acciones.mov3}",
+    "mov4": "{@controls.acciones.mov4}",
+    "esquiva": "{@match.esquiva.nombre}",
+    "salto": "{@match.tactil.salto}",
+    "cancelar": "{@match.tactil.cancelar}",
+    "equipo": "{@controls.cambiar}",
+    "restablecer": "{@controls.restablecer}",
+    "restablecido": "Les commandes sont revenues à leur place."
   },
   "controls": {
     "fila": "CLAVIER",

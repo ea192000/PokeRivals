@@ -445,6 +445,10 @@
 }
 
 .banda-ctx[data-forma] {
+  /* The bands start at the screen's left edge: they grow that way by the visual margin (hud-stages.js Nn) */
+  box-sizing: content-box;
+  margin-left: calc(-1 * var(--visual-margin-x, 0px));
+  padding-left: var(--visual-margin-x, 0px);
   pointer-events: none;
   background: repeating-linear-gradient(116.57deg, transparent 0 10px, #0000002e 10px 12px), linear-gradient(180deg, color-mix(in srgb, var(--ctx) 70%, #000) 0%, var(--ctx-osc) 100%);
   position: absolute

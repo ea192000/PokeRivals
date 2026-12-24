@@ -489,10 +489,18 @@
   // safari's): wall with panels, shelves with jars, table with a computer, the trade
   // machine, a plant and a tiled floor. The lights flicker on another layer. ----------
   var ANCHO = 240, ALTO = 135;
+  // Art drawn past the 240x135 on each side (art px, shown x4): seen only on screens that are not 16:9 (the visual
+  // margin, hud-stages.js Nn); the wall and the floor go on, the furniture keeps its place
+  var BLEED_X = 60, BLEED_Y = 40;
   function lienzo(clase) {
     var c = document.createElement("canvas");
-    c.width = ANCHO;
-    c.height = ALTO;
+    c.width = ANCHO + 2 * BLEED_X;
+    c.height = ALTO + 2 * BLEED_Y;
+    c.style.left = -BLEED_X * 4 + "px";
+    c.style.top = -BLEED_Y * 4 + "px";
+    c.style.width = c.width * 4 + "px";
+    c.style.height = c.height * 4 + "px";
+    c.getContext("2d").translate(BLEED_X, BLEED_Y);
     c.className = clase;
     c.setAttribute("aria-hidden", "true");
     return c;
@@ -500,13 +508,15 @@
   function dibujarLab(ctx) {
     var r = function (x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
     var i;
-    // Wall
-    r(0, 0, ANCHO, 84, "#26344a");
-    r(0, 0, ANCHO, 6, "#1b2638");
-    for (i = 0; i < ANCHO; i += 32) { r(i, 6, 1, 76, "#1f2b3f"); r(i + 1, 6, 1, 76, "#2e3e57"); }
-    r(0, 44, ANCHO, 1, "#1f2b3f");
-    r(0, 78, ANCHO, 6, "#18202e");
-    r(0, 78, ANCHO, 1, "#3a4a63");
+    // Wall (over the bleed too: above it, the top strip's colour)
+    var x0 = -BLEED_X, ancho = ANCHO + 2 * BLEED_X;
+    r(x0, -BLEED_Y, ancho, BLEED_Y, "#1b2638");
+    r(x0, 0, ancho, 84, "#26344a");
+    r(x0, 0, ancho, 6, "#1b2638");
+    for (i = -32 * Math.ceil(BLEED_X / 32); i < ANCHO + BLEED_X; i += 32) { r(i, 6, 1, 76, "#1f2b3f"); r(i + 1, 6, 1, 76, "#2e3e57"); }
+    r(x0, 44, ancho, 1, "#1f2b3f");
+    r(x0, 78, ancho, 6, "#18202e");
+    r(x0, 78, ancho, 1, "#3a4a63");
     // Poké Ball emblem on the wall
     var cx = 120, cy = 24;
     for (var yy = -9; yy <= 9; yy++) {
@@ -556,14 +566,14 @@
     r(221, 64, 10, 3, "#6b4a2f");
     [[224, 50], [219, 54], [229, 53], [226, 58], [216, 60], [232, 60]].forEach(function (h) { r(h[0], h[1], 4, 8, "#3f8a4a"); r(h[0] + 1, h[1] + 1, 2, 5, "#5bb066"); });
     // Tiled floor
-    for (var y = 84; y < ALTO; y += 9) {
-      for (var x = ((y / 9) % 2) * 10 - 10; x < ANCHO; x += 20) {
+    for (var y = 84; y < ALTO + BLEED_Y; y += 9) {
+      for (var x = ((y / 9) % 2) * 10 - 10 - 20 * Math.ceil(BLEED_X / 20); x < ANCHO + BLEED_X; x += 20) {
         r(x, y, 20, 9, ((x + y) / 1) % 2 ? "#b9bfcc" : "#aeb4c2");
         r(x, y, 20, 1, "#c9cfda");
         r(x, y, 1, 9, "#9aa1b1");
       }
     }
-    r(0, 84, ANCHO, 2, "#7f8797");
+    r(x0, 84, ancho, 2, "#7f8797");
   }
   function dibujarLuces(ctx) {
     var r = function (x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };

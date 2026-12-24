@@ -45,10 +45,12 @@ var co = class {
     }
     attachPointer(e) {
       let t = t => {
-          let n = e.getBoundingClientRect();
+          // Measured from the game area, not from the visual margin around it (canvas-scale.js)
+          let n = e.getBoundingClientRect(),
+            m = e.__visualMargin;
           this.mouseScene = {
-            x: t.clientX - n.left,
-            y: t.clientY - n.top
+            x: t.clientX - n.left - (m ? m.x : 0),
+            y: t.clientY - n.top - (m ? m.y : 0)
           }
         },
         // Aim/cancel buttons come from settings (default: right aims, left cancels).

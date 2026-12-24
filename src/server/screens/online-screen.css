@@ -750,6 +750,12 @@
   user-select: all;
 }
 
+/* The IPs are copied by the click: not selectable text */
+.online-pantalla .info-sala .ip-copiable {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .online-pantalla .info-sala .ip-copiable:hover,
 .online-pantalla .regalo-chat .enlace-regalo:hover,
 .online-pantalla .regalo-chat .enlace-regalo:focus-visible {

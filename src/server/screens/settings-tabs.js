@@ -227,19 +227,21 @@
     var interfaz = con(".abrir-interfaz");
     var teclado = con(".abrir-teclado");
     var mando = con(".abrir-mando");
+    // TOUCH CONTROLS: in KEYBOARD's place (only one of the two shows, by the device in use)
+    var tactil = con(".abrir-tactil");
     var salir = filas.filter(function (f) { return f.classList.contains("salir-juego"); })[0] || null;
     var p = filas.indexOf(pantalla);
     if (p < 1 || !idioma || !teclado) return;
     var pixel = filas[p - 1], sonido = filas[p + 1], efectos = filas[p + 2], musica = filas[p + 3];
     if (!sonido || !efectos || !musica || [sonido, efectos, musica].indexOf(idioma) >= 0) return;
     var camara = filas.filter(function (f) { return f.classList.contains("camara-lenta"); })[0] || null;
-    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, mando, salir, camara];
+    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, tactil, mando, salir, camara];
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
       [pixel, pantalla, filaMarcasIguales(ui), filaPausaFoco(ui), idioma],
       [sonido, avisos, general, efectos, musica],
-      [interfaz, teclado, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
+      [interfaz, teclado, tactil, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
       [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara],
       panelMultijugador(ui),
     ].map(function (g) { return g.filter(Boolean); });

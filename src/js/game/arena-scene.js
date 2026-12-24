@@ -9,6 +9,7 @@ import { t as T } from "/js/game/textures.js";
 import { Yn } from "/js/game/switch-strip.js";
 import { r as _t, T as dt, i as ht, w as vt } from "/js/game/battle-scene.js";
 import { br } from "/js/game/switch-picker.js";
+import { stageFilterArea } from "/js/game/visual-margin.js";
 import { t as en } from "/js/game/charge-aura.js";
 import { _o as g, Pa as ne } from "/js/rules/regions.js";
 import { ur } from "/js/game/offscreen-indicator.js";
@@ -69,7 +70,7 @@ async function Ia(e, t, n = ne) {
   let f = new dt;
   s.floor.addChild(f.container);
   let p = new en;
-  s.world.addChild(p.container), e.stage.filterArea = e.screen;
+  s.world.addChild(p.container), e.stage.filterArea = stageFilterArea(e);
   let m = new Yn,
     m2 = new Yn;
   // The switch strips go over the screen, like the HP bars: they do not shake or rise with the diorama

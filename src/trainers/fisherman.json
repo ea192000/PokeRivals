@@ -11,6 +11,11 @@
   "x": 28,
   "y": 68
  },
+ "sombra": {
+  "x": 30,
+  "y": 66,
+  "ancho": 62
+ },
  "filas": {
   "conBola": 0,
   "sinBola": 1

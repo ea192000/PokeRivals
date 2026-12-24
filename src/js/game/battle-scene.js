@@ -227,6 +227,7 @@ import {
   pt as Nn,
   y as Pn,
   prKeyCampo,
+  preloadTrainerSheets,
   zt as Fn
 } from "/js/game/index.js";
 import {
@@ -1716,7 +1717,8 @@ void main() {
     camShift = 0;
     flashState = null;
     constructor() {
-      this.behind.addChild(this.smoke.container), this.world.addChild(this.particles.container), this.flashRect.rect(0, 0, Ae.width, Ae.height).fill(16777215), this.flashRect.alpha = 0, this.overlay.addChild(this.flashRect)
+      // The screen flash goes one screen past each edge: it also covers the visual margin of the canvas (canvas-scale.js)
+      this.behind.addChild(this.smoke.container), this.world.addChild(this.particles.container), this.flashRect.rect(-Ae.width, -Ae.height, Ae.width * 3, Ae.height * 3).fill(16777215), this.flashRect.alpha = 0, this.overlay.addChild(this.flashRect)
     }
     add(e) {
       window.__PR_Z_LANZA && e && (e.__golpeZ = window.__PR_Z_LANZA), this.effects.push(e)
@@ -4460,7 +4462,8 @@ var ls = class {
       let t = this.estado(e);
       if (!t) return Gn(0, this.mapa);
       let n = this.jugadores.filter(e => e.def.ladoId === t.def.ladoId),
-        base = Gn(t.def.ladoId, this.mapa, n.indexOf(t), n.length),
+        // With two on a side, the first one's Pokémon comes out at the bottom, like its trainer (Ys)
+        base = Gn(t.def.ladoId, this.mapa, n.length - 1 - n.indexOf(t), n.length),
         // Training with AI «none» (ponerQuieto): no AI rule at all, it always throws to its usual point
         lejos = t.def.local || this.quietos?.has(e) ? 0 : t.bot?.alejaSalida ?? 0;
       if (!(lejos > 0)) return base;
@@ -5975,14 +5978,13 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     tiro = null;
     destruido = !1;
     constructor(e, t, n, r, i = {}) {
-      this.ctx = e, this.ladoId = t, this.jugadorId = n, this.lado = r, this.pos = As(r, i.indice, i.de, y(e).halfWidth), this.mira = r === `izquierda` ? 1 : -1, this.skin = i.skin ?? (r === `izquierda` ? `rojo` : `azul`), this.arte = On(this.skin), this.arteFinal = Mn(this.skin), this.seq = Dn(this.arte, Y), this.accion = {
+      this.ctx = e, this.ladoId = t, this.jugadorId = n, this.lado = r, // With two on a side, the first one goes at the bottom, the second at the top (as their HP bars read; the
+      // teams and their Pokémon keep their order)
+      this.pos = As(r, i.de - 1 - i.indice, i.de, y(e).halfWidth), this.mira = r === `izquierda` ? 1 : -1, this.skin = i.skin ?? (r === `izquierda` ? `rojo` : `azul`), this.arte = On(this.skin), this.arteFinal = Mn(this.skin), this.seq = Dn(this.arte, Y), this.accion = {
         cuadros: this.seq.quieto,
         loop: !0,
         hasta: 1 / 0
-      }, this.cuadro = this.seq.quieto[0], this.arte.fuente === `codigo` && kn(), this.sprite = new A(this.textura()), this.anclar(), this.sprite.scale.x = this.mira, this.sombra.ellipse(0, 0, 9, 3.2).fill({
-        color: 0,
-        alpha: .32
-      }), this.container.label = `entrenador`, this.container.addChild(this.sombra, this.sprite), e.fx.behind.addChild(this.container), this.ubicar()
+      }, this.cuadro = this.seq.quieto[0], this.arte.fuente === `codigo` && kn(), this.sprite = new A(this.textura()), this.anclar(), this.sprite.scale.x = this.mira, this.container.label = `entrenador`, this.container.addChild(this.sombra, this.sprite), e.fx.behind.addChild(this.container), this.ubicar()
     }
     tirar(e, t, n) {
       this.destruido || (!this.arteFinal && Mn(this.skin) && (this.arte = On(this.skin), this.arteFinal = !0, this.seq = Dn(this.arte, Y), this.anclar()), this.empezar(this.seq.tiro, !1, jn(this.seq.tiro)), this.tiro = {
@@ -6070,14 +6072,32 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     anclar() {
       let {
         cuadro: e,
-        pies: t
-      } = this.arte;
-      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.scale.set(this.arte.altura / 44 * (this.arte.sombra ?? 1), this.arte.altura / 44)
+        pies: t,
+        altura: n
+      } = this.arte,
+        // The shadow comes from the sheet's JSON (center and width in the frame's pixels, like the feet point); it turns
+        // with the trainer. Without one, it goes under the feet
+        r = this.arte.sombra ?? {
+          x: t.x + .5,
+          y: t.y + 1,
+          ancho: 18 * n / 44
+        };
+      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.clear().ellipse(r.x - t.x - .5, r.y - t.y - 1, r.ancho / 2, 3.2 * n / 44).fill({
+        color: 0,
+        alpha: .32
+      }), this.sombra.scale.set(this.mira, 1)
     }
+    // Its sheet, during the fight's loading; when it arrives it replaces the stand-in before the first frame
+    cargarHoja() {
+      return preloadTrainerSheets([this.skin]).then(() => this.destruido || this.cambiarDeArte())
+    }
+    // The stand-in (Red's sheet or the code drawing) gives way to its own sheet as soon as it is there, also in the
+    // middle of a throw (the first throws start before the sheets arrive): the action goes on where it was
     cambiarDeArte() {
-      if (this.arteFinal || this.tiro || this.accion.cuadros !== this.seq.quieto) return;
-      let e = On(this.skin);
-      e !== this.arte && (this.arte = e, this.arteFinal = Mn(this.skin), this.seq = Dn(e, Y), this.anclar(), this.empezar(this.seq.quieto, !0, 1 / 0))
+      if (this.arteFinal) return;
+      let e = On(this.skin),
+        t = this.accion.cuadros === this.seq.tiro ? `tiro` : this.accion.cuadros === this.seq.quieto ? `quieto` : null;
+      e === this.arte || !t || (this.arte = e, this.arteFinal = Mn(this.skin), this.seq = Dn(e, Y), this.anclar(), this.accion.cuadros = this.seq[t], this.cuadro = this.cuadroActual(), this.sprite.texture = this.textura())
     }
     soltar() {
       let e = this.tiro;
@@ -7294,6 +7314,9 @@ var fl = class {
   }
   entrenadorDe(e) {
     return this.entrenadores.get(e)
+  }
+  cargarHojas() {
+    return Promise.all([...this.entrenadores.values()].map(e => e.cargarHoja()))
   }
   cambioDe(e) {
     return this.reglas.cambioDe(e)

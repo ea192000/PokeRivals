@@ -5,6 +5,7 @@ import { t as i } from "/js/game/textures.js";
 import { t as a } from "/js/game/visual-random.js";
 import { r as o } from "/js/effects/orb-shared.js";
 import { t as s } from "/js/effects/vignette.js";
+import { coverCanvas } from "/js/game/visual-margin.js";
 var c = {
     final: 1,
     casi: .75,
@@ -54,7 +55,7 @@ var f = class {
       let t = new r(u.streak);
       t.anchor.set(.05, .5), t.blendMode = `add`, t.tint = e % 2 ? o.nucleo : o.halo, t.visible = !1, this.rayos.push(t), this.angulos.push(e / l * Math.PI * 2 + a(-.35, .35))
     }
-    this.vineta.tint = o.sombra ?? 460044, this.vineta.width = e.width, this.vineta.height = e.height, this.vineta.alpha = 0, t.fx.behind.addChild(this.halo, ...this.rayos, this.nucleo), t.fx.floor.addChild(this.piso), t.fx.world.addChild(this.soplo, this.fogonazo, this.fogonazoNucleo), t.fx.overlay.addChildAt(this.vineta, 0)
+    this.vineta.tint = o.sombra ?? 460044, coverCanvas(this.vineta, e), this.vineta.alpha = 0, t.fx.behind.addChild(this.halo, ...this.rayos, this.nucleo), t.fx.floor.addChild(this.piso), t.fx.world.addChild(this.soplo, this.fogonazo, this.fogonazoNucleo), t.fx.overlay.addChildAt(this.vineta, 0)
   }
   cargar(e) {
     this.soltoEn >= 0 || this.cortado || (this.k = n(e))

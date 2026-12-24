@@ -1387,7 +1387,7 @@
     ["victorias", "eficaces", "liderSinEvolucionar", "tiradas", "intercambios", "crianzas", "pociones", "evolucionesForma",
       "cosechas", "ganarForma", "ganarConvergente", "ganarBebe", "rutasVs2", "torneosIndividual", "torneosDobles",
       "combatesMulti", "victoriasMulti", "combatesRed", "victoriasRed",
-      "repeticiones", "dinamaxUsos", "teraUsos", "zUsos", "mentas", "vitaminas"].forEach(function (k) {
+      "repeticiones", "dinamaxUsos", "teraUsos", "zUsos", "mentas", "vitaminas", "regalos", "combatesRedAmigo", "fotos"].forEach(function (k) {
       if (typeof e.stats[k] !== "number") e.stats[k] = 0;
     });
     // The League with the title lost: without ligaPaso it starts from Lorelei. A League encounter
@@ -1896,8 +1896,11 @@
       case "combatesMulti": case "victoriasMulti": case "combatesRed": case "victoriasRed":
       case "repeticiones": case "dinamaxUsos": case "teraUsos": case "zUsos": case "mentas": case "vitaminas":
       case "cosechas": case "ganarForma": case "ganarConvergente": case "ganarBebe": case "rutasVs2":
-      case "torneosIndividual": case "torneosDobles":
+      case "torneosIndividual": case "torneosDobles": case "regalos": case "combatesRedAmigo": case "fotos":
         return s[cuenta] || 0;
+      // Friends in the list now (friends-net.js; each profile has its own)
+      case "amigos":
+        return window.__PR_AMIGOS && window.__PR_AMIGOS.friends ? window.__PR_AMIGOS.friends().length : 0;
       case "torneos":
         return (s.torneosIndividual || 0) + (s.torneosDobles || 0);
       // The two finals (datos-misiones.js): how many missions / achievements you already claimed. ALL ACHIEVEMENTS
@@ -2107,6 +2110,8 @@
     if (pedido.red) {
       if (pedido.red.espectador === true) return;
       s.combatesRed = (s.combatesRed || 0) + 1;
+      // Against someone in the friends list (online-screen.js lanzar)
+      if (pedido.red.amigo === true) s.combatesRedAmigo = (s.combatesRedAmigo || 0) + 1;
       if (ganador === 0 && motivo !== "abandono") s.victoriasRed = (s.victoriasRed || 0) + 1;
     } else if (pedido.multi) {
       s.combatesMulti = (s.combatesMulti || 0) + 1;
@@ -4675,6 +4680,8 @@
       if (d.objeto.cantidad > this.cantidadVendible(d.objeto.id)) return { error: "objeto" };
       this.sumarAlInventario(d.objeto.id, -d.objeto.cantidad);
     }
+    // Sent (by any of the three ways): the ENVÍA UN REGALO mission, whether it is received or not
+    e.stats.regalos = (e.stats.regalos || 0) + 1;
     this.guardar();
     return { ok: true };
   };
@@ -5213,6 +5220,13 @@
       var s = servidorActivo;
       if (!s || !s.estado) return;
       s.estado.stats.repeticiones = (s.estado.stats.repeticiones || 0) + 1;
+      s.guardar();
+    },
+    // A HALL OF FAME photo saved (account-summary.js): RECUERDO INOLVIDABLE
+    fotoGuardada: function () {
+      var s = servidorActivo;
+      if (!s || !s.estado) return;
+      s.estado.stats.fotos = (s.estado.stats.fotos || 0) + 1;
       s.guardar();
     },
   };

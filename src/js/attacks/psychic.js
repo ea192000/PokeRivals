@@ -1,4 +1,5 @@
 import { azarConSemilla as s } from "/js/arenas/common/pixels.js";
+import { coverCanvas } from "/js/game/visual-margin.js";
 import {
   Io as e,
   _o as t,
@@ -169,7 +170,7 @@ var j = {
       let r = f();
       this.eyeGlow = new u(r.glow), this.heldGlow = new u(r.glow), this.eyeFlare = [new u(r.streak), new u(r.streak)];
       for (let e of [this.eyeGlow, this.heldGlow, ...this.eyeFlare]) e.anchor.set(.5), e.blendMode = `add`, e.visible = !1;
-      this.eyeGlow.tint = j.pink, this.heldGlow.tint = j.magenta, this.eyeFlare[0].tint = j.core, this.eyeFlare[1].tint = j.pink, this.eyeFlare[1].rotation = Math.PI / 2, this.vignette = new u(S()), this.vignette.width = t.width, this.vignette.height = t.height, this.vignette.tint = j.vignette, this.vignette.alpha = 0, this.ghosts = new C(e.fx.behind, [j.magenta, j.cyan]), e.fx.floor.addChild(this.floorG), e.fx.behind.addChild(this.heldGlow), e.fx.world.addChild(this.casterAura.mesh, this.targetAura.mesh, this.worldG, this.eyeGlow, ...this.eyeFlare), e.fx.overlay.addChildAt(this.vignette, 0), this.soltarOyente = l(e).escuchar(e => {
+      this.eyeGlow.tint = j.pink, this.heldGlow.tint = j.magenta, this.eyeFlare[0].tint = j.core, this.eyeFlare[1].tint = j.pink, this.eyeFlare[1].rotation = Math.PI / 2, this.vignette = new u(S()), coverCanvas(this.vignette, t), this.vignette.tint = j.vignette, this.vignette.alpha = 0, this.ghosts = new C(e.fx.behind, [j.magenta, j.cyan]), e.fx.floor.addChild(this.floorG), e.fx.behind.addChild(this.heldGlow), e.fx.world.addChild(this.casterAura.mesh, this.targetAura.mesh, this.worldG, this.eyeGlow, ...this.eyeFlare), e.fx.overlay.addChildAt(this.vignette, 0), this.soltarOyente = l(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === n.id && this.onFase(e.nombre, e.a, e.dano ?? 0)
       })
     }

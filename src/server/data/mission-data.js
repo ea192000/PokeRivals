@@ -75,6 +75,11 @@
     m("ganarMultijugador", "mision", "victoriasMulti", 1, 50, 0),
     m("jugarRed", "mision", "combatesRed", 1, 0, 5),
     m("ganarRed", "mision", "victoriasRed", 1, 100, 0),
+    // Friends (NETWORK): having one in the list, sending a gift (a file, to a friend or in a network battle; it counts
+    // when sent) and a network battle against one
+    m("amigo1", "mision", "amigos", 1, 50, 0),
+    m("regalo1", "mision", "regalos", 1, 50, 0),
+    m("redAmigo", "mision", "combatesRedAmigo", 1, 0, 5),
     m("verRepeticion", "mision", "repeticiones", 1, 0, 1),
     m("usarDinamax", "mision", "dinamaxUsos", 1, 0, 1),
     m("usarTera", "mision", "teraUsos", 1, 0, 1),
@@ -133,6 +138,8 @@
     m("redVictorias50", "logro", "victoriasRed", 50, 1000, 0, "oro"),
     m("repeticiones5", "logro", "repeticiones", 5, 50, 0, "bronce"),
     m("repeticiones25", "logro", "repeticiones", 25, 250, 0, "plata"),
+    // A HALL OF FAME photo saved (account-summary.js)
+    m("recuerdoInolvidable", "logro", "fotos", 1, 0, 5, "bronce"),
   ]);
 
   // The two finals (1000 gold each): claim all the missions and all the achievements. The goal is the

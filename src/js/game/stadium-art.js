@@ -8,7 +8,9 @@
 import { azarConSemilla } from "/js/arenas/common/pixels.js";
 
 export const CAPAS = {
-  luces: { ancho: 992, alto: 64 },
+  // halo: rows above the layer for the lamps' glow (its widest radius, 58 from y 12), so it is not cut where a
+  // screen or the battle shows the sky above the lights
+  luces: { ancho: 992, alto: 64, halo: 48 },
   gradasAltas: { ancho: 864, alto: 50 },
   gradasBajas: { ancho: 864, alto: 53 },
   franja: { ancho: 864, alto: 13 },
@@ -601,7 +603,7 @@ function lamparas(g, t, apagadas, desfase = 0) {
         radio = 30 + 16 * Math.min(1, noche) + 8 * Math.max(0, noche - 1) + 8 * vive,
         luz = g.createRadialGradient(tx, 12, 4, tx, 12, radio);
       luz.addColorStop(0, `rgba(210,230,255,${Math.min(.85, (.34 + .1 * vive) * noche)})`), luz.addColorStop(.45, `rgba(190,215,255,${Math.min(.4, (.14 + .05 * vive) * noche)})`), luz.addColorStop(1, `rgba(180,205,255,0)`);
-      g.fillStyle = luz, g.fillRect(tx - radio, 0, radio * 2, Math.min(12 + radio, CAPAS.luces.alto))
+      g.fillStyle = luz, g.fillRect(tx - radio, 12 - radio, radio * 2, Math.min(radio * 2, CAPAS.luces.alto - 12 + radio))
     }
     for (let f = 0; f < 3; f++)
       for (let k = 0; k < 5; k++) {
@@ -621,14 +623,15 @@ var quietas = null;
 // screen (arena.js pantallaDelEstadio)
 export class LucesVivas {
   constructor(opciones = {}) {
-    [this.canvas, this.g] = lienzo(CAPAS.luces.ancho, CAPAS.luces.alto), this.origen = 0, this.aviso = null, this.pantalla = opciones.pantalla !== !1, this.apagadas = !!opciones.apagadas, this.desfase = opciones.desfase ?? 0, this.cartel = opciones.cartel ? { texto: opciones.cartel } : null, this.ultimo = -1, this.pintar(0)
+    [this.canvas, this.g] = lienzo(CAPAS.luces.ancho, CAPAS.luces.alto + CAPAS.luces.halo), this.origen = 0, this.aviso = null, this.pantalla = opciones.pantalla !== !1, this.apagadas = !!opciones.apagadas, this.desfase = opciones.desfase ?? 0, this.cartel = opciones.cartel ? { texto: opciones.cartel } : null, this.ultimo = -1, this.pintar(0)
   }
   // Repaints at most 20 times a second; true when it changed
   pintar(t) {
     if (this.ultimo >= 0 && t - this.ultimo < .05) return !1;
     this.ultimo = t;
     let g = this.g;
-    return quietas ??= dibujarLucesQuietas(), g.clearRect(0, 0, this.canvas.width, this.canvas.height), g.drawImage(quietas, 0, 0), lamparas(g, t, this.apagadas, this.desfase), this.pantalla ? this.pintarPantalla(g, t) : (g.save(), fondoDelVisor(g), R(g, VISOR.x, VISOR.y, VISOR.ancho, VISOR.alto, `rgba(5,10,26,0.55)`), g.restore()), !0
+    // The layer is drawn CAPAS.luces.halo rows down: the rows above hold only the glow
+    return quietas ??= dibujarLucesQuietas(), g.clearRect(0, 0, this.canvas.width, this.canvas.height), g.save(), g.translate(0, CAPAS.luces.halo), g.drawImage(quietas, 0, 0), lamparas(g, t, this.apagadas, this.desfase), this.pantalla ? this.pintarPantalla(g, t) : (g.save(), fondoDelVisor(g), R(g, VISOR.x, VISOR.y, VISOR.ancho, VISOR.alto, `rgba(5,10,26,0.55)`), g.restore()), g.restore(), !0
   }
   // The advert runs from this.origen; a message of the battle (this.aviso) cuts it and takes the screen while it
   // lasts, and then the advert starts again
@@ -852,11 +855,12 @@ export function cieloAhora(n = 8, h = horaActual()) {
 }
 
 // The same as a CSS background: the bands over the lights layer (alto px), then the last colour down; hora: another
-// time of day (0..24; none: now)
+// time of day (0..24; none: now). The bands start --sky-offset lower (a screen's stadium past the game area), the first
+// colour above them
 export function cieloCss(alto, hora) {
   let c = cieloAhora(8, hora ?? horaActual()),
     paso = alto / c.length;
-  return `linear-gradient(to bottom, ${c.map((x, i) => `${x} ${(i * paso).toFixed(1)}px ${((i + 1) * paso).toFixed(1)}px`).join(`, `)}, ${c[c.length - 1]} ${alto}px)`
+  return `linear-gradient(to bottom, ${c.map((x, i) => `${x} calc(${(i * paso).toFixed(1)}px + var(--sky-offset, 0px)) calc(${((i + 1) * paso).toFixed(1)}px + var(--sky-offset, 0px))`).join(`, `)}, ${c[c.length - 1]} calc(${alto}px + var(--sky-offset, 0px)))`
 }
 
 // For the classic scripts (arena-background.js)

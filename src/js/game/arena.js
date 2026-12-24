@@ -992,6 +992,9 @@ var at = 2,
       return c && window.__PR_MULTIJUGADOR?.esDispositivo?.(c[id]) ? c[id] : null
     }
     async ensayarYPrecargar(e, t, n, r) {
+      // The trainers' sheets go first and are waited for on their own (not inside the Pokémon's time limit): otherwise,
+      // with many sheets to load, the fight starts with the stand-in and the trainer changes after its first throw
+      let hojas = Promise.race([n.cargarHojas?.(), new Promise(e => setTimeout(e, 1e4))]);
       let i = await this.ensayos.ensayarEnFila(e, t, r).catch(e => (window.PR_CONSOLA.warn(`noEnsayoEfectos`, null, e), {
           hojasPorEspecie: new Map,
           movimientos: 0,
@@ -1005,7 +1008,7 @@ var at = 2,
           key: e.key,
           shiny: e.shiny === !0
         }))]);
-      await Promise.race([a, new Promise(e => setTimeout(e, ot))]), await this.escena.roster.subirHojas(ue, ct)
+      await Promise.race([a, new Promise(e => setTimeout(e, ot))]), await hojas, await this.escena.roster.subirHojas(ue, ct)
     }
     asentar(e, t) {
       this.escena.gesto.reiniciar(), this.asegurarGestoP2(), this.gestoP2.reiniciar(), this.mundo.camX = 0, t.guia && this.guia.poner(t.guia), t.alArrancar?.(), this.cssScale = this.ajustar();
@@ -1150,7 +1153,8 @@ var at = 2,
         fx = this.escena.fx,
         mapa = this.ctx.mapa;
       fx.climaId = m.clima.id, fx.terrenoId = m.terreno.id, fx.salaId = m.sala.id;
-      fx.climaAncho = this.app.screen.width, fx.climaAlto = this.app.screen.height;
+      // The game area, without the visual margin of the canvas (canvas-scale.js)
+      fx.climaAncho = c.width, fx.climaAlto = c.height;
       // Real floor (the dojo is narrower than the stadium): terrains/rooms do not use the base size
       fx.arenaHalfWidth = mapa?.halfWidth ?? 380, fx.arenaDepth = mapa?.depth ?? 480;
       this.hud.ponerCampo?.(m)

@@ -220,7 +220,10 @@
       if (tauri) {
         var t = tx();
         return blob.arrayBuffer().then(function (buf) {
-          return tauri.invoke("save_image", { name: nombre, content: Array.from(new Uint8Array(buf)), title: t.dondeGuardar, kind: t.tipoArchivo });
+          return tauri.invoke("save_image", { name: nombre, content: Array.from(new Uint8Array(buf)), title: t.dondeGuardar, kind: t.tipoArchivo }).then(function (ok) {
+            if (ok) contarFoto();
+            return ok;
+          });
         });
       }
       var url = URL.createObjectURL(blob);
@@ -231,8 +234,13 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+      contarFoto();
       return true;
     });
+  }
+  // RECUERDO INOLVIDABLE (missions): a photo saved (in the exe, not if the save window was cancelled)
+  function contarFoto() {
+    if (window.__PR_MISIONES_SRV && window.__PR_MISIONES_SRV.fotoGuardada) window.__PR_MISIONES_SRV.fotoGuardada();
   }
 
   // HALL OF FAME: what was won (the League for the story, else the challenge's name) and when, in cyan; below, the

@@ -19,6 +19,8 @@
 }
 .capa-chats .ventana-chat {
   pointer-events: auto;
+  /* On the real bottom (the visual margin, hud-stages.js Nn) */
+  margin-bottom: calc(-1 * var(--visual-margin-y, 0px));
   /* 4 fill the screen's content width (24 px margins, as the home's YOUR TEAM): (960 - 48 - 3 * 12) / 4 */
   width: 219px;
 }

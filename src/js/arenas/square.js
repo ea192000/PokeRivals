@@ -7,6 +7,7 @@ import { t as T } from "/js/game/textures.js";
 import { ja as _, _o as g, ka as v, ro as PR_flor_region, uo as PR_flor_cuerpo } from "/js/rules/regions.js";
 import { $e as PR_flor_colores, et as PR_flor_matas, k as PR_flor_base } from "/js/arenas/common/effects-base.js";
 import { k as PR_flor_k } from "/js/arenas/common/piece-texture.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { l as PR_flor_Contenedor, s as PR_flor_Sprite } from "/js/engine/filter.js";
 import { $ as PR_flor_D } from "/js/game/shape-distance.js";
 
@@ -335,7 +336,8 @@ var PR_seg_qs = class {
     let r = Math.random() * this.area.depth,
       i = v(r);
     return {
-      x: (e >= 0 ? -16 : g.width + 16) + e * n * g.width,
+      // Born past the visual margin of the canvas too (canvas-scale.js): it comes in from the real edge of the screen
+      x: (e >= 0 ? -16 - currentVisualMargin().x : g.width + 16 + currentVisualMargin().x) + e * n * g.width,
       y: _(0, r, t).sy,
       s: i
     }

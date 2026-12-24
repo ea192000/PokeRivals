@@ -3,13 +3,19 @@ import { U as De, vt as S, H as Se, Ht as b, G as be, ot as x } from "/js/game/h
 import { lt as Yt, s as Zt } from "/js/game/index.js";
 import { _o as g } from "/js/rules/regions.js";
 import { n as l } from "/js/game/language.js";
+import { loadTouchLayout, fitTouchLayout, onTouchLayoutChange, benchGeometry, stickRest, setOpacityVars } from "/js/game/touch-layout.js";
 
 var J = {
     zonaJoystick: {
       x: 0,
-      y: 130,
+      y: 136,
       w: 480,
-      h: 410
+      h: 404
+    },
+    // Where the idle joystick is drawn (touch-layout.js stickRest: inside its area)
+    reposo: {
+      x: 120,
+      y: 430
     },
     radioJoystick: 56,
     zonaMuerta: .18,
@@ -152,6 +158,8 @@ var Oo = class {
   esperaDeBanco = ``;
   enRed;
   dejarElIdioma;
+  dejarElAcomodo;
+  claveDeAcomodo = ``;
   constructor(e, t = {}) {
     this.fuente = e, this.enRed = t.enRed === !0, this.esquiva.raiz.append(this.rotulos.esquiva, this.esquiva.velo, this.esquiva.seg), this.cancelar.append(this.rotulos.cancelar), this.el = x(`div`, {
       class: `escenario capa-tactil`,
@@ -160,10 +168,50 @@ var Oo = class {
       class: `boton-t salto-t`
     }, this.rotulos.salto)), this.el.hidden = !0, this.cartel = x(`div`, {
       class: `cartel-girar`
-    }, this.rotulos.girar, this.rotulos.horizontal, this.pantallaCompleta), this.cartel.hidden = !0, this.elige.hidden = !0, this.ponerTextos(), this.dejarElIdioma = l(() => this.ponerTextos()), this.escuchar()
+    }, this.rotulos.girar, this.rotulos.horizontal, this.pantallaCompleta), this.cartel.hidden = !0, this.elige.hidden = !0, this.ponerTextos(), this.dejarElIdioma = l(() => this.ponerTextos()), this.dejarElAcomodo = onTouchLayoutChange(() => this.acomodar(!0)), this.acomodar(!0), this.escuchar()
   }
   soltar() {
-    this.dejarElIdioma(), this.el.remove(), this.cartel.remove()
+    this.dejarElIdioma(), this.dejarElAcomodo(), this.el.remove(), this.cartel.remove()
+  }
+  // Where the player put each control (touch-layout.js): the touch areas (J) and the drawing follow it, kept inside the
+  // screen. Again when the margin changes (another window size) or the layout is saved
+  acomodar(forzar) {
+    let s = this.el.style,
+      mx = s.getPropertyValue(`--visual-margin-x`),
+      my = s.getPropertyValue(`--visual-margin-y`),
+      clave = `${mx}|${my}`;
+    if (!forzar && clave === this.claveDeAcomodo) return;
+    this.claveDeAcomodo = clave;
+    let a = fitTouchLayout(loadTouchLayout(), {
+        x: parseFloat(mx) || 0,
+        y: parseFloat(my) || 0
+      }),
+      b = benchGeometry(a.bench),
+      // A button keeps its drawing (text included) and grows or shrinks around its centre
+      boton = (e, c, base) => {
+        e.style.left = `${c.x-base}px`, e.style.top = `${c.y-base}px`, e.style.transform = `scale(${c.r/base})`
+      };
+    a.moves.forEach((c, i) => {
+      J.movimientos[i] = c, boton(this.botones[i].raiz, c, i === 0 ? 40 : 35)
+    }), J.esquivar = a.dodge, boton(this.esquiva.raiz, a.dodge, 34), J.saltar = a.jump, boton(this.el.querySelector(`.salto-t`), a.jump, 30), J.cancelar = a.cancel, Object.assign(this.cancelar.style, {
+      left: `${a.cancel.x}px`,
+      top: `${a.cancel.y}px`,
+      width: `${a.cancel.w}px`,
+      height: `${a.cancel.h}px`
+    }), J.zonaJoystick = a.stick, J.reposo = stickRest(a.stick), J.retratos = {
+      centro: a.bench.x,
+      y: a.bench.y,
+      lado: b.side,
+      paso: b.step
+    }, Object.assign(this.banco.style, {
+      left: `${a.bench.x-480}px`,
+      right: `${480-a.bench.x}px`,
+      top: `${a.bench.y}px`,
+      transform: `scale(${b.scale})`
+    }), Object.assign(this.elige.style, {
+      left: `${a.bench.x}px`,
+      top: `${a.bench.y+b.side+6}px`
+    }), setOpacityVars(this.el, a.opacity)
   }
   ponerTextos() {
     let e = b();
@@ -176,6 +224,7 @@ var Oo = class {
     this.cartel.hidden = !e
   }
   pintar(e, t, n) {
+    this.acomodar();
     let r = this.fuente.gestos.vista();
     this.botones.forEach((t, n) => this.pintarBoton(t, e.movimientos[n], r.apuntando?.slot === n && !r.apuntando.enVivo));
     let i = e.esquiva;
@@ -208,10 +257,7 @@ var Oo = class {
   }
   pintarJoystick(e) {
     this.el.classList.toggle(`joy-activo`, e !== null);
-    let t = e?.origen ?? {
-        x: 120,
-        y: 430
-      },
+    let t = e?.origen ?? J.reposo,
       n = e?.perilla ?? t,
       r = J.radioJoystick;
     this.joyBase.style.transform = `translate(${Math.round(t.x-r)}px, ${Math.round(t.y-r)}px)`, this.joyPerilla.style.transform = `translate(${Math.round(n.x-26)}px, ${Math.round(n.y-26)}px)`

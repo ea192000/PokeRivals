@@ -8,6 +8,7 @@
 # also signs the APK with the game's own key (kept in tauri/android-tools/key: keep a copy).
 # Use --no-minify to keep the JS, CSS and JSON unminified (--sin-minificar is the old name, still accepted): that
 # build goes to tauri/dist/unminified.
+# --binary-only builds only the APK (no check, copy or data.pkr); --data-only makes only data.pkr and its zip.
 # Before building, tauri/check.py checks the source. --browser also starts the game in a browser (needs Playwright).
 # --verbose shows every step of the APK build (to see why it fails: it prints a lot).
 # What is missing is installed: the system packages (apt, asks for the sudo password), Rust and the Python libraries
@@ -25,6 +26,7 @@ CON_ZIP=1
 CHECK_ARGS=""
 FORZAR=""
 VERBOSO=""
+SOLO=""
 for A in "$@"; do
   case "$A" in
     --no-minify|--sin-minificar) OPCION="--no-minify"; SALIDA="PokeRivals-unminified.apk"; DESTINO="dist/unminified"; ZIP="PokeRivals-Android-unminified.zip"; ZIP_DATOS="PokeRivals-Data-unminified.zip" ;;
@@ -32,7 +34,9 @@ for A in "$@"; do
     --no-zip) CON_ZIP="" ;;
     --force) FORZAR="--force" ;;
     --verbose) VERBOSO="--verbose" ;;
-    *) echo "Usage: ./build-android.sh [--no-minify] [--browser] [--no-zip] [--force] [--verbose]"; exit 1 ;;
+    --binary-only) SOLO="binary" ;;
+    --data-only) SOLO="data" ;;
+    *) echo "Usage: ./build-android.sh [--no-minify] [--browser] [--no-zip] [--force] [--verbose] [--binary-only | --data-only]"; exit 1 ;;
   esac
 done
 if [ ! -f "$RAIZ/tauri/prepare-build.py" ]; then
@@ -84,6 +88,11 @@ if ! "$PYTHON" -c "$PRUEBA" >/dev/null 2>&1; then
   "$PYTHON" -c "$PRUEBA" || { echo "The installed libraries cannot be loaded."; exit 1; }
 fi
 
+if [ "$SOLO" = "binary" ]; then
+  # Only the program: it carries tauri/loader, the game is not checked, copied nor packed
+  "$PYTHON" "$RAIZ/tauri/prepare-build.py" --loader || { echo "Could not point tauri.conf.json to tauri/loader."; exit 1; }
+  trap '"$PYTHON" "$RAIZ/tauri/prepare-build.py" --restore' EXIT
+else
 echo "Checking the source..."
 "$PYTHON" "$RAIZ/tauri/check.py" $CHECK_ARGS || { echo "The source check failed: fix the problems above before building."; exit 1; }
 
@@ -97,6 +106,11 @@ echo "Checking the prepared site..."
 
 echo "Packing the game into data.pkr..."
 "$PYTHON" "$RAIZ/tauri/prepare-build.py" $FORZAR --pack "$RAIZ/tauri/$DESTINO" ${CON_ZIP:+"$ZIP_DATOS"} || { echo "Could not create data.pkr."; exit 1; }
+fi
+if [ "$SOLO" = "data" ]; then
+  echo "Done (only the game): $RAIZ/tauri/$DESTINO/data.pkr"
+  exit 0
+fi
 
 echo "Building PokeRivals for Android..."
 if [ -n "$CON_ZIP" ]; then

@@ -4,7 +4,7 @@
 // is frozen: arena.js (pausarPorGiro) checks window.__PR_PAUSA.activa.
 // peleaLocal.js (story) and index.js (tutorial and free) report when there is a battle in
 // progress with enCombate(jugando, salir, tipo) and when it ends with fuera().
-// It also brings SETTINGS shortcuts: sound, slow motion, keyboard and gamepad (via __PR_UI).
+// It also brings SETTINGS shortcuts: sound, slow motion, keyboard (touch controls on touch) and gamepad (via __PR_UI).
 (function () {
   "use strict";
 
@@ -59,7 +59,7 @@
     obs.observe(encima.parentNode || document.body, { childList: true });
   }
 
-  function filaConfig(ui, nombre, que, etiquetaBoton, alAbrir) {
+  function filaConfig(ui, nombre, que, etiquetaBoton, alAbrir, clase) {
     var boton = ui.boton(etiquetaBoton, function () {
       conCuadroEncima(alAbrir);
     }, { chico: true });
@@ -67,7 +67,7 @@
     var b = el("b"); b.textContent = nombre;
     var s = el("span"); s.textContent = que;
     texto.append(b, s);
-    var fila = el("div", "fila-ajuste");
+    var fila = el("div", "fila-ajuste" + (clase ? " " + clase : ""));
     fila.append(texto, boton);
     return fila;
   }
@@ -86,7 +86,14 @@
       var teclado = ui.textosTeclado();
       caja.appendChild(filaConfig(ui, teclado.fila, teclado.filaQue, teclado.configurar, function () {
         ui.abrirTeclado(contenedor);
-      }));
+      }, "fila-teclado"));
+    }
+    // TOUCH CONTROLS in KEYBOARD's place while on touch (index.css: the row follows the device in use)
+    if (ui.abrirTactil && ui.textosTactil) {
+      var tactil = ui.textosTactil();
+      caja.appendChild(filaConfig(ui, tactil.fila, tactil.filaQue, tactil.configurar, function () {
+        ui.abrirTactil(contenedor);
+      }, "fila-tactil"));
     }
     if (ui.hayMando && ui.hayMando() && ui.abrirMando && ui.textosMando) {
       var mando = ui.textosMando();

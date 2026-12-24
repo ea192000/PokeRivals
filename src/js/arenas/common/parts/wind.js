@@ -3,6 +3,7 @@ import { At as $e, Mt as et, Pt as tt } from "/js/game/curves.js";
 import { PR_ens_yl as F, PR_ens_vl as P, Vi } from "/js/arenas/common/art-base.js";
 import { t as T } from "/js/game/textures.js";
 import { ja as _, _o as g, ka as v } from "/js/rules/regions.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { k } from "/js/arenas/common/piece-texture.js";
 
 var Hi = {
@@ -67,7 +68,8 @@ var Ki = class {
         i = v(r),
         a = _(0, r, t);
       return {
-        x: (e >= 0 ? -16 : g.width + 16) + e * n * g.width,
+        // Born past the visual margin of the canvas too (canvas-scale.js): it comes in from the real edge of the screen
+      x: (e >= 0 ? -16 - currentVisualMargin().x : g.width + 16 + currentVisualMargin().x) + e * n * g.width,
         y: a.sy,
         s: i
       }

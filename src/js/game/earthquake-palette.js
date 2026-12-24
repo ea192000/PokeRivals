@@ -28,6 +28,7 @@ import {
   yo as d
 } from "/js/rules/regions.js";
 import { t as f } from "/js/game/public-version.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { CAPAS, FONDO, LucesVivas, PublicoVivo, capaEstadio, cieloAhora, desfaseDe, horaActual } from "/js/game/stadium-art.js";
 import {
   DEFAULT_FLOOR,
@@ -2014,7 +2015,7 @@ var Qa = class {
       vivas && vivas.prVivas.pintar(performance.now() / 1e3) && vivas.source.update();
       for (let p of this.publicos ?? []) p.prVivo.pintar(performance.now() / 1e3) && p.source.update();
       // The dark edges belong to the screen: with the zoom they would show inside the field
-      this.bordes && (this.bordes.visible = this.front.worldTransform.a < 1.01);
+      this.bordes && (this.bordes.visible = this.front.worldTransform.a < 1.01, currentVisualMargin().x !== this.edgesMargin && this.paintEdges(this.bordes));
       new Date().getMinutes() !== this.minutoCielo && this.pintarCielo();
       for (let t of this.layers) {
         let n = -(e * t.factor);
@@ -2073,19 +2074,28 @@ var Qa = class {
         bandas = cieloAhora(8, horaActual(this.lucesVivas?.prVivas.desfase ?? 0)),
         alto = CAPAS.luces.alto + 2;
       this.minutoCielo = new Date().getMinutes(), e.clear();
-      bandas.forEach((n, r) => e.rect(0, r * alto / bandas.length, s.width, alto / bandas.length + X).fill(n));
-      e.rect(0, alto, s.width, s.horizonY - alto + X).fill(bandas[bandas.length - 1])
+      // One screen wider on each side and one higher with the top colour: it also fills the visual margin of the canvas
+      // (canvas-scale.js), behind the stands
+      e.rect(-s.width, -s.height, s.width * 3, s.height + X).fill(bandas[0]);
+      bandas.forEach((n, r) => e.rect(-s.width, r * alto / bandas.length, s.width * 3, alto / bandas.length + X).fill(n));
+      e.rect(-s.width, alto, s.width * 3, s.horizonY - alto + X).fill(bandas[bandas.length - 1])
     }
     // Taller than the screen: in touch the diorama goes up (arena.js subida) and the edges still reach the bottom
     vignette() {
-      let e = new ce,
-        alto = s.height * 2;
+      return this.paintEdges(new ce)
+    }
+    // At the canvas edges, also when it has a visual margin (canvas-scale.js): repainted when the margin changes; from
+    // a screen above, like the sky, so they reach the real top too
+    paintEdges(e) {
+      let alto = s.height * 2,
+        m = this.edgesMargin = currentVisualMargin().x;
+      e.clear();
       for (let t = 0; t < 6; t++) {
         let n = .05 * (6 - t);
-        e.rect(t * 3 * X, 0, 3 * X, alto).fill({
+        e.rect(-m + t * 3 * X, -s.height, 3 * X, alto + s.height).fill({
           color: 0,
           alpha: n
-        }), e.rect(s.width - (t + 1) * 3 * X, 0, 3 * X, alto).fill({
+        }), e.rect(s.width + m - (t + 1) * 3 * X, -s.height, 3 * X, alto + s.height).fill({
           color: 0,
           alpha: n
         })

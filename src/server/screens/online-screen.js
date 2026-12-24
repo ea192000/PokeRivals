@@ -59,7 +59,7 @@
   // "azar" is a choice in the trainer selectors: it is shown as an unknown trainer (a silhouette) and the real
   // trainer is drawn by the host when the battle is built (armarPartida), so both PCs see the same one.
   var AZAR = "azar";
-  function figuraDe(id) { return id === AZAR ? "desconocido" : id; }
+  function figuraDe(id) { return id === AZAR ? "unknown" : id; }
 
   var textos = window.PR_IDIOMA.dicc("onlineScreen");
   var textosRegalo = window.PR_IDIOMA.dicc("gifts");
@@ -2219,6 +2219,10 @@
     if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(cfg.reglas);
     // Host: the relay id of the guest who plays (any other who enters or leaves does not cut the battle)
     var rivalId = (quien === "host" && this.sala && this.sala.otro) ? String(this.sala.otro.id || "") || null : null;
+    // Against someone in the friends list (the JUEGA CONTRA UN AMIGO mission; not as allies against the CPU)
+    var A = window.__PR_AMIGOS;
+    var cuentaRival = !repro && this.sala && this.sala.otro ? this.sala.otro.cuenta : "";
+    var amigo = !!(A && cuentaRival && cfg.modo !== "aliado" && A.isFriend(A.pubForCode(cuentaRival)));
     this.sala = null;
     // My sides: P1 and, if there is 2 vs 2 and I have P2 enabled, P2 (with its device)
     // The spectator controls no side: sees the fight from the host's side
@@ -2250,7 +2254,7 @@
       if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(null);
       // When done, it returns to the NETWORK screen with everything as it was (to play again)
       if (api.alEnRed) api.alEnRed(); else api.alHub();
-    }, Object.assign({}, cfg, { yo: yo, yo2: yo2, disp: disp, nombreRival: nombreRival, quien: quien, espectador: esp, nombresLados: nombresLados, rivalId: rivalId }));
+    }, Object.assign({}, cfg, { yo: yo, yo2: yo2, disp: disp, nombreRival: nombreRival, quien: quien, espectador: esp, nombresLados: nombresLados, rivalId: rivalId, amigo: amigo }));
   };
 
   // Name of each side (team 0 / team 1), for the list and the final banner
@@ -2894,7 +2898,7 @@
     } else if (porAmigo) {
       info.textContent = t.conectadoA.toUpperCase() + String(window.__PR_AMIGOS ? window.__PR_AMIGOS.nameOf(s.amigo) : "").toUpperCase();
     } else if (s.host) {
-      // Each address by its kind (LOCAL IP, VPN IP...; numbered if there are several of one), the click copies it
+      // Each address by its kind (LOCAL IP, VPN IP...; numbered if there are several of one), the click copies it (without the port)
       var ips = s.ips && s.ips.length ? s.ips : ["127.0.0.1"];
       var tipos = ips.map(tipoIp);
       info.appendChild(document.createTextNode(t.pasaleIp.toUpperCase()));
@@ -2902,7 +2906,7 @@
         if (i) info.appendChild(document.createTextNode("  ·  "));
         var iguales = tipos.filter(function (x) { return x === tipos[i]; }).length;
         var nombre = (tipos[i] + (iguales > 1 ? " " + (tipos.slice(0, i).filter(function (x) { return x === tipos[i]; }).length + 1) : "")).toUpperCase();
-        var texto = ip + ":" + s.puerto;
+        var texto = ip;
         var b = el("span", "ip-copiable", nombre);
         b.setAttribute("role", "button");
         b.addEventListener("click", function () {

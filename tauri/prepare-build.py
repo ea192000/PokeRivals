@@ -16,6 +16,7 @@ reused as they are (the three build scripts share them): only tauri.conf.json is
   --binary-up-to-date <program> [<file>...]  exit 0 if <program> was built from the same program sources (Rust,
                            tauri.conf.json, tauri/loader, icons, version and the given files): only data.pkr changes
   --binary-mark <program> [<file>...]  note those sources after building <program>
+  --loader                 only point tauri.conf.json to tauri/loader (to build the program alone: --binary-only)
   --restore                point tauri.conf.json back to ../src
 
 The old homemade CSS minifier removed spaces that change the meaning
@@ -334,6 +335,10 @@ def main():
     sys.argv[:] = [a for a in sys.argv if a != "--force"]
     if "--restore" in sys.argv or "--restaurar" in sys.argv:
         restaurar()
+        return 0
+    if "--loader" in sys.argv:
+        restaurar()
+        point_to_loader()
         return 0
     if "--pack" in sys.argv:
         i = sys.argv.index("--pack")

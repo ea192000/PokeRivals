@@ -11,6 +11,7 @@ import { t as b } from "/js/rules/beam-rule.js";
 import { i as x } from "/js/effects/beam-profiles.js";
 import { i as S, t as C } from "/js/effects/hyper-beam-shared.js";
 import { t as w } from "/js/effects/vignette.js";
+import { coverCanvas } from "/js/game/visual-margin.js";
 import { t as T } from "/js/effects/recharge.js";
 import { t as E } from "/js/effects/visual-clock.js";
 import { a as D, c as O, i as k, l as A, n as j, o as M, r as N, t as P } from "/js/effects/hyper-beam-shader.js";
@@ -74,7 +75,7 @@ var F = {
     constructor(e, t) {
       this.ctx = e, this.regla = t, this.caster = t.caster, this.geo = new y(e, t, 16);
       let r = u();
-      this.mouthGlow = _(r.glow, F.glow), this.headGlow = _(r.glow, F.hot), this.shock = _(r.glow, F.hot), this.aura = _(r.glow, F.glow), this.floorWave = _(r.ring, F.glow), this.vignette = new l(w()), this.vignette.tint = F.shade, this.vignette.width = n.width, this.vignette.height = n.height, this.vignette.alpha = 0;
+      this.mouthGlow = _(r.glow, F.glow), this.headGlow = _(r.glow, F.hot), this.shock = _(r.glow, F.hot), this.aura = _(r.glow, F.glow), this.floorWave = _(r.ring, F.glow), this.vignette = new l(w()), this.vignette.tint = F.shade, coverCanvas(this.vignette, n), this.vignette.alpha = 0;
       for (let e of [this.mouthGlow, this.headGlow, this.shock, this.aura, this.floorWave]) e.visible = !1;
       this.node.addChild(this.beam.mesh, this.blast.mesh, this.mouthGlow, this.mouthOrb.mesh, this.headGlow, this.shock), e.fx.world.addChildAt(this.node, 0), e.fx.floor.addChild(this.scorch.mesh, this.floorWave), e.fx.behind.addChild(this.aura), e.fx.overlay.addChildAt(this.vignette, 0), this.recharge = new T(e, this.caster), this.geo.locateMouth(), this.fases = new h(e, t, {
         ahogo: () => this.fizzle(),

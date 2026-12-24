@@ -1260,8 +1260,12 @@ function Mn(e, t) {
 function Nn(e) {
   let t = jn().css,
     n = Mn(window.innerWidth, f.width * t),
-    r = Mn(window.innerHeight, f.height * t);
-  return e.style.transform = `translate(${n}px, ${r}px) scale(${t})`, t
+    r = Mn(window.innerHeight, f.height * t),
+    // The leftover black bars (game px) on screens that are not 16:9: the screen shows that much more of what it draws
+    // past its edges (index.css .escenario). Pixel exact: none
+    x = Cn() === `exacto` ? 0 : Math.max(0, Math.ceil((window.innerWidth / t - f.width) / 2)),
+    y = Cn() === `exacto` ? 0 : Math.max(0, Math.ceil((window.innerHeight / t - f.height) / 2));
+  return e.style.setProperty(`--visual-margin`, `${Math.max(x, y)}px`), e.style.setProperty(`--visual-margin-x`, `${x}px`), e.style.setProperty(`--visual-margin-y`, `${y}px`), e.style.transform = `translate(${n}px, ${r}px) scale(${t})`, t
 }
 
 function Pn(e, t) {
@@ -1270,7 +1274,14 @@ function Pn(e, t) {
       left: 0,
       top: 0
     },
-    i = n.width / f.width;
+    m = t.__visualMargin;
+  // The fight canvas may be wider than the game by a visual margin (canvas-scale.js): align to the game area inside it
+  m && (n = { left: n.left + m.x, top: n.top + m.y, width: n.width - 2 * m.x });
+  let i = n.width / f.width,
+    // The same margin in game px, for what reaches the canvas edges (index.css: .escenario, .velo-cuadro)
+    x = m ? Math.ceil(m.x / i) : 0,
+    y = m ? Math.ceil(m.y / i) : 0;
+  e.style.setProperty(`--visual-margin`, `${Math.max(x, y)}px`), e.style.setProperty(`--visual-margin-x`, `${x}px`), e.style.setProperty(`--visual-margin-y`, `${y}px`);
   e.style.transform = `translate(${Math.round(n.left-r.left)}px, ${Math.round(n.top-r.top)}px) scale(${i})`
 }
 var Y = window.PR_IDIOMA.dicc("friends"),

@@ -85,10 +85,12 @@ function de(e = {}) {
   // The loading background / screens follows __PR_FONDO (how full the stands are, the arena's seats)
   let publico = window.__PR_FONDO?.porcentaje?.() ?? 1,
     n = b.map(([capa, nombre, ancho, alto, arriba]) => {
-      let i = capa === `lights` ? v(`canvas`, {
+      // The lights' canvas also holds the glow above them (CAPAS.luces.halo)
+      let halo = capa === `lights` ? CAPAS.luces.halo : 0,
+        i = capa === `lights` ? v(`canvas`, {
         class: `capa`,
         width: ancho,
-        height: alto,
+        height: alto + halo,
         "data-capa": capa
       }) : v(`img`, {
         class: `capa`,
@@ -97,30 +99,28 @@ function de(e = {}) {
         draggable: `false`,
         "data-capa": capa
       });
-      return capa === `lights` && animarLuces(i, !!e.quieto, e.hora), i.style.top = `${arriba*2}px`, i.style.width = `${ancho*2}px`, i.style.height = `${alto*2}px`, i.style.marginLeft = `${capa === `lights` ? -960 : -ancho}px`, i
+      return capa === `lights` && animarLuces(i, !!e.quieto, e.hora), i.style.top = `calc(${(arriba - halo)*2}px + var(--sky-offset, 0px))`, i.style.width = `${ancho*2}px`, i.style.height = `${(alto + halo)*2}px`, i.style.marginLeft = `${capa === `lights` ? -960 : -ancho}px`, i
     }),
     r = v(`div`, {
       class: `piso`
     });
-  r.style.top = `${le}px`, r.style.backgroundImage = `url("${DEFAULT_FLOOR}")`, window.__PR_FONDO?.aplicar(r);
-  let i = v(`div`, {
-    class: `primer-plano`
-  });
-  i.style.backgroundImage = `url("${urlCapa(`primerPlano`)}")`;
-  // The railing at the back, on the strip of plates (the same as the one in front)
+  r.style.top = `calc(${le}px + var(--sky-offset, 0px))`, r.style.backgroundImage = `url("${DEFAULT_FLOOR}")`, window.__PR_FONDO?.aplicar(r);
+  // The railing's image: only the one at the back (the screens have no railing in front)
+  let baranda = `url("${urlCapa(`primerPlano`)}")`;
+  // The railing at the back, on the strip of plates (the battle's front railing)
   let atras = v(`div`, {
     class: `baranda-fondo`
   });
-  atras.style.top = `${barandaFondo}px`, atras.style.backgroundImage = i.style.backgroundImage;
+  atras.style.top = `calc(${barandaFondo}px + var(--sky-offset, 0px))`, atras.style.backgroundImage = baranda;
   let a = v(`div`, {
     class: `velo-gradas`
   });
-  a.style.height = `${le}px`;
+  a.style.height = `calc(${le}px + var(--sky-offset, 0px))`;
   let o = e.modo ?? `natural`,
     estadio = v(`div`, {
       class: `estadio`,
       "data-modo": o
-    }, ...n, atras, a, r, i, ...ue(o).map(e => v(`div`, {
+    }, ...n, atras, a, r, ...ue(o).map(e => v(`div`, {
       class: `encima-estadio ${e}`,
       "aria-hidden": `true`
     })));

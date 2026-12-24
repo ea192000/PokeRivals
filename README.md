@@ -354,7 +354,9 @@ The build scripts only redo what changed: the executable is built again only if
 its own sources changed (the Rust code, `tauri.conf.json`, the version,
 `tauri\loader` or the icons), and `data.pkr` only if `src` changed. The three
 scripts share the same `data.pkr`. `--force` makes everything again, and
-`--verbose` shows every step of the build, to find out why it fails.
+`--verbose` shows every step of the build, to find out why it fails. `--binary-only` builds
+only the program, without checking or packing the game, and `--data-only` makes
+only `data.pkr` and its zip.
 
 Before building, `build-windows.bat` runs `tauri\check.py`, which checks the source
 (JSON files, JS syntax, that every import points to an existing module and name,
@@ -399,7 +401,7 @@ builds again without it and the game uses the system's WebRTC, if there is one.
 The result is `tauri/dist/PokeRivals.AppImage`, and next to it `data.pkr` and
 the release files `PokeRivals-Linux.zip` and `PokeRivals-Data.zip`. It accepts
 the same options as `build-windows.bat` (`--no-minify`, `--browser`, `--no-zip`,
-`--force`, `--verbose`). `data.pkr` has to stay next to the AppImage, and saved games go in
+`--force`, `--verbose`, `--binary-only`, `--data-only`). `data.pkr` has to stay next to the AppImage, and saved games go in
 the `save` folder next to it.
 
 ## Build for Android

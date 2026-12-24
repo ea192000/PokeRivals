@@ -817,13 +817,23 @@
   // Item names come from the catalog (src/languages, section "items")
   var UMBRAL_BAYA = { zidra: 0.5, lichi: 0.25, aranja: 0.5, gonlan: 0.25, aslac: 0.25 };
   var COSECHA_S = 4;
-  // Glitch (MissingNo.): its one-use items (berry, gem, herb, seed, Z crystal, insurances, Focus Sash) are not used up: they work
-  // again this many seconds after each use, and stay in the save. They can still be stolen
-  var RECARGA_ERROR_S = 5;
+  // Glitch (MissingNo.): its one-use items (berry, gem, herb, seed, Z crystal, insurances, Focus Sash) are not used up: they
+  // work again the next time it enters the field (alEntrar), and stay in the save. They can still be stolen
   function recargaError(objetos, campo) {
     if (!objetos) return;
     if (!objetos.__recargaError) objetos.__recargaError = {};
-    objetos.__recargaError[campo] = RECARGA_ERROR_S;
+    objetos.__recargaError[campo] = true;
+  }
+  function recargarError(ctx, actor) {
+    var o = actor && actor.objetos;
+    if (!o || !o.__recargaError) return;
+    Object.keys(o.__recargaError).forEach(function (campo) {
+      delete o.__recargaError[campo];
+      if (!o[campo]) return;
+      o[campo] = false;
+      var cosa = campo === "bandaGastada" || campo === "equipableGastado" ? o.equipable : o.baya;
+      if (cosa) avisoRecupera(ctx, actor, cosa);
+    });
   }
   // In the player's language
   function nombreCosa(cosa) {
@@ -1653,6 +1663,8 @@
         }
         return;
       }
+      // Glitch: the items it used come back when it enters
+      if (pas(actor) === "error") recargarError(ctx, actor);
       // A Trace that was waiting for its direct rival copies it when it enters
       if (sim && sim.arena) {
         sim.arena.forEach(function (c) {
@@ -2464,17 +2476,6 @@
               avisoRecupera(ctx, a, a.objetos.baya);
             }
           }
-        }
-        // Glitch: each used item comes back after its wait (on the field or not)
-        if (a && a.objetos && a.objetos.__recargaError) {
-          Object.keys(a.objetos.__recargaError).forEach(function (campo) {
-            if ((a.objetos.__recargaError[campo] -= dt) > 0) return;
-            delete a.objetos.__recargaError[campo];
-            if (!a.objetos[campo]) return;
-            a.objetos[campo] = false;
-            var cosa = campo === "bandaGastada" || campo === "equipableGastado" ? a.objetos.equipable : a.objetos.baya;
-            if (cosa && enCampo(a)) avisoRecupera(ctx, a, cosa);
-          });
         }
         if (a && a.__absorbeFuego > 0) a.__absorbeFuego = Math.max(0, a.__absorbeFuego - dt);
         // Sturdy and Berserk by status damage: the banner, one frame after the hit

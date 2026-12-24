@@ -856,7 +856,7 @@
     },
     "error": {
       "nombre": "Glitch",
-      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form und sein Typ ändern sich je nach Position im Team. Die Items, die du im Kampf einsetzt, werden nicht verbraucht und können 5 s nach ihrem letzten Einsatz wieder wirken.",
+      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form und sein Typ ändern sich je nach Position im Team. Die Items, die du im Kampf einsetzt, werden nicht verbraucht und können jedes Mal wieder wirken, wenn es das Feld betritt.",
       "cuando": "Ein Programmfehler: Was passieren kann, ist nicht vorhersehbar."
     },
     "filter": {
@@ -3017,6 +3017,22 @@
       "titulo": "SPIELE EINEN NETZWERKKAMPF",
       "texto": "Spiele eine Partie gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
     },
+    "amigo1": {
+      "titulo": "FÜGE EINEN FREUND HINZU",
+      "texto": "Füge einen Freund mit seinem {@account.codigoUsuario|minus} unter {@hub.enLinea} hinzu."
+    },
+    "regalo1": {
+      "titulo": "SENDE EIN GESCHENK",
+      "texto": "Bereite ein Geschenk vor oder schicke es einem Freund."
+    },
+    "redAmigo": {
+      "titulo": "SPIELE GEGEN EINEN FREUND",
+      "texto": "Spiele eine Partie {@onlineScreen.titulo|minus} gegen jemanden aus deiner Freundesliste."
+    },
+    "recuerdoInolvidable": {
+      "titulo": "UNVERGESSLICHE ERINNERUNG",
+      "texto": "Speichere ein Foto deines Teams in der {@accountSummary.salon}."
+    },
     "ganarRed": {
       "titulo": "GEWINNE EINEN NETZWERKKAMPF",
       "texto": "Gewinne eine Partie gegen einen anderen Spieler {@onlineScreen.titulo|minus}."
@@ -3951,6 +3967,30 @@
       "sinGuardar": "Noch nicht gespeichert: Wir versuchen es weiter.",
       "sinGuardarTope": "Speichern fehlgeschlagen (keine Verbindung oder Server ausgelastet). Bei der nächsten Änderung wird es erneut versucht."
     }
+  },
+  "touchControls": {
+    "fila": "TOUCH-STEUERUNG",
+    "filaQue": "Ändere Position, Größe und Sichtbarkeit jeder Touch-Taste, um sie an deinen Bildschirm anzupassen.",
+    "configurar": "{@controls.configurar}",
+    "titulo": "{@touchControls.fila}",
+    "intro": "Ziehe ein Steuerelement, um es zu verschieben, oder eine seiner Ecken, um die Größe zu ändern. Beim Berühren siehst du es wie bei der Benutzung.",
+    "opacidad": "DECKKRAFT",
+    "botonesReposo": "Tasten in Ruhe",
+    "botonesUso": "Tasten in Benutzung",
+    "palancaReposo": "Stick in Ruhe",
+    "palancaUso": "Stick in Benutzung",
+    "equipoReposo": "{@names.pokemon} in Ruhe",
+    "equipoUso": "{@names.pokemon} in Benutzung",
+    "mov1": "{@controls.acciones.mov1}",
+    "mov2": "{@controls.acciones.mov2}",
+    "mov3": "{@controls.acciones.mov3}",
+    "mov4": "{@controls.acciones.mov4}",
+    "esquiva": "{@match.esquiva.nombre}",
+    "salto": "{@match.tactil.salto}",
+    "cancelar": "{@match.tactil.cancelar}",
+    "equipo": "{@controls.cambiar}",
+    "restablecer": "{@controls.restablecer}",
+    "restablecido": "Die Steuerung ist wieder an ihrem Platz."
   },
   "controls": {
     "fila": "TASTATUR",

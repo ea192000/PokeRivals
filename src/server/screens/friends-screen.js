@@ -121,6 +121,11 @@
       var esc = document.querySelector("#app > .escenario");
       var tr = esc ? esc.style.transform : "";
       if (capa.style.transform !== tr) capa.style.transform = tr;
+      // The screen's visual margin too (hud-stages.js Nn): the windows sit on the real bottom
+      ["--visual-margin", "--visual-margin-x", "--visual-margin-y"].forEach(function (k) {
+        var v = esc ? esc.style.getPropertyValue(k) : "";
+        if (capa.style.getPropertyValue(k) !== v) capa.style.setProperty(k, v);
+      });
       // Hidden in battles and on loading screens
       // NETWORK GAME off: no chats either
       var oculta = !window.__PR_AMIGOS.started() || enCombate() || !esc || esc.classList.contains("carga") || !!document.querySelector("#app .escenario.carga") || document.getElementById("app").hidden;
