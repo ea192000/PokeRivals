@@ -4,7 +4,7 @@
   },
   "potions": {
     "curar": "CURAR",
-    "cura": "+{0}%",
+    "cura": "HASTA {0}%",
     "curaTodo": "TODO",
     "aria": "Curar a {0}"
   },
@@ -551,7 +551,7 @@
     "no": "{@common.no}",
     "sinMega": "SIN MEGA",
     "sinDinamax": "SIN DINAMAX",
-    "sinTera": "SIN TERA",
+    "sinTera": "SIN {@onlineScreen.tera}",
     "sinZ": "SIN {@names.cristalZ|plural|mayus}",
     "sinObjetos": "SIN OBJETOS",
     "sinEv": "SIN PUNTOS DE ESFUERZO",
@@ -674,7 +674,6 @@
     "repGana": "GANA {0}",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "objetoEn": "objeto en {0}",
     "equipoInvalido": "{0} (no válido)",
     "equipoRechazado": "El anfitrión rechazó tu equipo: tiene algo que el juego no permite.",
     "partidaInvalida": "La partida que envió el anfitrión no respeta las reglas de la sala.",
@@ -856,7 +855,7 @@
     },
     "error": {
       "nombre": "Fallo Técnico",
-      "que": "Puede usar cualquier {@names.movimiento}. Su forma y su tipo cambian según su posición en el equipo. Los objetos que usas en combate no se consumen y pueden volver a activarse cada vez que entra al campo.",
+      "que": "Puede usar cualquier {@names.movimiento}. Su forma y su tipo cambian según su posición en el equipo. Los objetos pueden equiparse en cualquier hueco, y los que se usan en combate no se consumen y pueden volver a activarse cada vez que entra al campo.",
       "cuando": "Un error del programa: no se puede predecir lo que pueda ocurrir."
     },
     "filter": {
@@ -3046,7 +3045,7 @@
       "texto": "Equipa la {@items.134} a un {@names.pokemon} y sácalo al campo en combate."
     },
     "usarTera": {
-      "titulo": "USA UN TERA",
+      "titulo": "TERACRISTALIZA A UN {@names.pokemon|mayus}",
       "texto": "Equipa el {@items.135} o el {@items.136} a un {@names.pokemon} y sácalo al campo en combate."
     },
     "usarZ": {
@@ -4339,10 +4338,14 @@
       "pelea": "Tu equipo activo combate, en su orden de salida. Eliges los integrantes en {@trainingScreen.equipo}.",
       "detalle": "{0} Perder cierra el encuentro y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. Durante el encuentro tu equipo queda fijo: se elige antes de comenzar. La ruta no avanza la escalera: paga oro y boletos.",
       "aMedias": "ENCUENTRO A MEDIAS · CONTINÚAS DESDE DONDE LO DEJASTE, CON LOS {@stats.ps|mayus} QUE TENÍAN",
+      "torneoAMedias": "TORNEO A MEDIAS · CONTINÚAS DESDE DONDE LO DEJASTE, CON TODOS LOS {@stats.ps|mayus}",
       "perderVuelve": "PERDER VUELVE A {@trainers.lorelei|mayus}",
       "perderCierra": "PERDER CIERRA EL ENCUENTRO",
       "reglasLiga": "{0} COMBATES SEGUIDOS · TU EQUIPO SE CURA ENTRE COMBATES · {1}",
-      "detalleLiga": "{0} Perder te devuelve a {@trainers.lorelei} y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. Entre un combate y otro puedes cambiar tu equipo. La ruta no avanza la escalera: paga oro y boletos.",
+      "detalleLiga": "Entre combates tu equipo se cura por completo y puedes cambiarlo. Perder te devuelve a {@trainers.lorelei} y cobras lo jugado. La primera victoria contra cada rival paga boletos una sola vez, y la medalla paga los {@names.caramelo|plural}. La ruta no avanza la escalera: paga oro y boletos.",
+      "detalleDesafio": "{0} Perder cierra el desafío y cobras lo jugado. Completarlo paga {1} boletos, solo la primera vez. Durante el desafío tu equipo queda fijo: se elige antes de comenzar.",
+      "detalleUltima": "{0} Perder cierra el desafío y cobras lo jugado. Completarlo paga {1} de oro, solo la primera vez. Durante el desafío tu equipo queda fijo: se elige antes de comenzar.",
+      "detalleTorneo": "{0} Los combates no pagan oro ni boletos: ganar los {1} paga {2} de oro, todas las veces. Perder cierra el torneo. Durante el torneo tu equipo queda fijo: se elige antes de comenzar.",
       "reglas": "{0} COMBATES SEGUIDOS · RECUPERAS LA MITAD DE LO PERDIDO ENTRE COMBATES · {1}",
       "reglasDelEncuentro": "Reglas del encuentro",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4858,6 +4861,21 @@
         "paraSiempre": "PARA SIEMPRE",
         "todoBrilla": "Toda tu colección ya brilla."
       },
+      "buscador": {
+        "restablecer": "{@onlineScreen.restablecer}",
+        "campo": {
+          "pokemon": "BUSCAR POR NOMBRE O Nº",
+          "objeto": "{@gifts.buscarObjeto}"
+        },
+        "etiqueta": {
+          "pokemon": "{@hub.pokedex.buscarEtiqueta}",
+          "objeto": "{@editorFilters.buscarAriaObj}"
+        },
+        "nada": {
+          "pokemon": "{@hub.pokedex.ninguno}.",
+          "objeto": "{@editorFilters.nadaObj}"
+        }
+      },
       "tenes": {
         "objeto": {
           "zero": "No tienes ninguno.",
@@ -5041,7 +5059,7 @@
     "teraAstral": "Potencia su segundo tipo (si es monotipo, uno según sus {@names.movimiento|plural}): sus {@names.movimiento|plural} de ese tipo reciben el doble de bonificación por tipo, y al recibir golpes solo cuentan las debilidades y resistencias de ese tipo.",
     "piedra": "Hace evolucionar a los {@names.pokemon} que evolucionan con ella. Se usa una vez.",
     "cable": "Hace evolucionar a los {@names.pokemon} que evolucionan por intercambio. Se usa una vez.",
-    "pocion": "Cura el {0}% de los {@stats.ps} perdidos de un {@names.pokemon}. Se usa en el gimnasio, entre combates, desde {@potions.curar} en el orden de salida. Se consume.",
+    "pocion": "Cura a un {@names.pokemon} hasta el {0}% de sus {@stats.ps}. Se usa en el gimnasio, entre combates, desde {@potions.curar} en el orden de salida. Se consume.",
     "pocionTodo": "Cura todos los {@stats.ps} perdidos de un {@names.pokemon}. Se usa en el gimnasio, entre combates, desde {@potions.curar} en el orden de salida. Se consume.",
     "mega": "Megaevoluciona en {0} la primera vez que entra al campo y vuelve a su forma al volver al banco.",
     "megaHabilidad": "Megaevoluciona en {0} la primera vez que entra al campo y vuelve a su forma al volver al banco. Cambia su habilidad por {1}: {2}",
@@ -5146,6 +5164,7 @@
       "menu": "ACCIONES",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
+      "unirseAccion": "{@onlineScreen.unirseAccion}",
       "bloquear": "BLOQUEAR USUARIO",
       "agregar": "AGREGAR A AMIGOS",
       "conectado": "{@friends.estado.conectado}",
@@ -5350,6 +5369,7 @@
       "rival": "{@common.rival}",
       "seCorto": "SE CORTÓ EL COMBATE",
       "alguienSeFue": "Alguien se fue.",
+      "dejoLaPartida": "{0} dejó la partida.",
       "gana": "{@onlineScreen.repGana}",
       "empate": "{@onlineScreen.repEmpate}"
     }
@@ -5592,6 +5612,9 @@
       "titulo": "{@names.ajustes}",
       "camaraLenta": "CÁMARA LENTA",
       "camaraLentaQue": "Al apuntar un {@names.movimiento} listo o al elegir el cambio, la batalla se ralentiza y vuelve poco a poco a la normalidad.",
+      "distanciaCamara": "DISTANCIA DE CÁMARA",
+      "distanciaCamaraQue": "Qué tan cerca se ve el combate.",
+      "distanciaCamaraTeclas": "La tecla {0} acerca la cámara y la tecla {1} la aleja.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Todo el sonido del juego.",
       "sonidoTecla": "La tecla {0} lo activa o lo silencia.",
@@ -5607,8 +5630,8 @@
       "idiomaQue": "El idioma de todo el juego.",
       "pixelExacto": "PÍXEL EXACTO",
       "pixelExactoQue": "Solo escalas enteras: el pixel art sin suavizado, aunque el juego se verá más pequeño. Si tu ordenador va lento, también ayuda.",
-      "pantalla": "PANTALLA",
-      "pantallaQue": "El juego tiene una resolución de 960×540 y escala en enteros.",
+      "pantalla": "{@match.pantalla.entrar}",
+      "pantallaQue": "El juego ocupa toda la pantalla, sin bordes de ventana.",
       "pantallaTecla": "La tecla {0} la activa o la desactiva.",
       "datos": "DATOS DE RENDIMIENTO"
     }
@@ -5770,7 +5793,11 @@
       "primeraVictoria": "PRIMERA VICTORIA",
       "cinta": "¡CINTA {0}!",
       "sinRecuperacion": "Entre combates no hay recuperación: cada {@names.pokemon} sigue con los {@stats.ps} que le quedaron.",
-      "conRecuperacion": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió y los debilitados vuelven con un tercio."
+      "conRecuperacion": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió y los debilitados vuelven con un tercio.",
+      "conRecuperacionExtremo": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió.",
+      "curaTorneo": "Entre combates tu equipo se cura por completo, también los debilitados.",
+      "curaTorneoExtremo": "Entre combates tu equipo se cura por completo.",
+      "curaUltima": "Al superar un gimnasio o a un rival del {@names.altoMando}, tu equipo se cura por completo."
     },
     "estado": {
       "sinCuenta": "Tu cuenta no contesta: reintentando…",
@@ -5943,6 +5970,7 @@
     },
     "fin": {
       "abandonoPropio": "Dejaste la partida: cuenta como derrota.",
+      "abandonoNoCuenta": "Dejaste la partida en los primeros segundos: no cuenta.",
       "tuLado": "Tu lado",
       "elRival": "El rival",
       "enPie": "{0} de {1} en pie",
@@ -7704,7 +7732,7 @@
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "rest": {
-      "que": "Te curas todos los {@stats.ps} y te quitas los otros estados, pero te quedas {@statuses.sueno.afectado} 8 s. Despiertas con el primer golpe.",
+      "que": "Te curas todos los {@stats.ps} y te quitas los otros estados, pero te quedas {@statuses.sueno.afectado} 12 s. Cada golpe que recibes tiene un 50% de probabilidad de despertarte.",
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "bide": {

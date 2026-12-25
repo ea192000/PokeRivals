@@ -377,7 +377,7 @@
   window.addEventListener("pagehide", function () { if (reg && !reg.repeticion) guardar(soloDatos(reg)); });
   // Network battle: the other side left and this one wins (arena.js, redCortada)
   // quienes: player ids of the humans who left; their trainers are noted (in a 2v2 one person leaves, not their
-  // CPU ally, and with ALLIES mode the one who leaves is on your side)
+  // CPU ally, and with ALLIES mode the one who leaves is on your side). None: a spectator who only knows it was cut
   function desconexion(ladoGanador, quienes) {
     if (!reg) return;
     var skins = [];
@@ -386,7 +386,7 @@
         if (j && j.def && (quienes || []).indexOf(j.def.id) !== -1) skins.push(j.def.skin || "");
       });
     } catch (e) { /* only the side then */ }
-    anotarFin({ f: "desconecto", g: ladoGanador, q: skins });
+    anotarFin(quienes && !quienes.length ? { f: "corte" } : { f: "desconecto", g: ladoGanador, q: skins });
   }
   // The fight closes (arena.js avisarFin): if nothing marked the end yet (time ran out), the result does now
   function fin(res) {
@@ -539,6 +539,7 @@
     if (x.f === "empate") return t.empate;
     if (!ini || !ini.lados) return x.f === "empate" ? t.empate : "";
     if (x.f === "abandono") return t.abandono(nombreLocal(ini));
+    if (x.f === "corte") return window.PR_IDIOMA.t("onlineScreen.seCorto");
     var gana = x.g === 0 || x.g === 1 ? nombresLado(ini, x.g) : t.rival;
     if (x.f === "desconecto") {
       var quien = (x.q || []).map(nombreEntrenador).filter(Boolean);

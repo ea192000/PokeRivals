@@ -129,7 +129,9 @@ class Pesadilla extends ReglaPorFases {
       contacto: `proyectil`,
       knockback: 0,
       stun: .1,
-      danoFijo: Math.max(1, b.maxHp * PARTE) / BASE
+      danoFijo: Math.max(1, b.maxHp * PARTE) / BASE,
+      // It always wakes them, also from Rest
+      wakes: !0
     }, this.pos);
     this.emitirFase(`pesadilla`, {
       a: b,

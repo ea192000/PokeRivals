@@ -1,6 +1,6 @@
 [package]
 name = "pokerivals"
-version = "1.8.1"
+version = "1.8.2"
 description = "PokeRivals local para Windows, Linux y Android"
 authors = ["ea192000 <ea192000@gmail.com>"]
 repository = "https://github.com/ea192000/PokeRivals"
@@ -42,7 +42,7 @@ webkit2gtk = { version = "3.1", features = ["v2_38"] }
 # el exe buscaria un servidor de desarrollo.
 default = ["custom-protocol", "own-webrtc"]
 custom-protocol = ["tauri/custom-protocol"]
-# Linux: the program's own WebRTC (rtc.rs). Without it (build-linux.sh, if it cannot be built) the system's WebKitGTK one.
+# Linux: the program's own WebRTC (rtc.rs). build-linux.sh always builds with it. Without it, the system's WebKitGTK one.
 own-webrtc = ["dep:webrtc", "dep:tokio", "dep:rustls"]
 
 [profile.release]

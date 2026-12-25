@@ -291,7 +291,7 @@
         });
         return b;
       }));
-      return [h.k("span", { class: "ti" }, t.quien), lista];
+      return [h.k("span", { class: "ti" }, t.quien)].concat(c.length ? m.buscador(lista, c, "pokemon") : lista);
     },
     confirmar: function (m, h, oferta, costo, oro) {
       var x = elegido(m);

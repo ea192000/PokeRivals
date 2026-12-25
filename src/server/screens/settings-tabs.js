@@ -1,34 +1,34 @@
 // SETTINGS in five tabs: INTERFACE, SOUND, CONTROLS, RULES and MULTIPLAYER.
-// - RULES: DIFFICULTY and REDUCE DAMAGE (reglas-juego.js) and SLOW MOTION, which index.js builds and which is taken out of
-//   CONTROLS (recognized by its title).
+// - RULES: DIFFICULTY and REDUCE DAMAGE (reglas-juego.js), and SLOW MOTION and CAMERA DISTANCE, which index.js builds
+//   (recognized by their class).
 // - MULTIPLAYER: options of __PR_MULTIJUGADOR (multijugador.js).
 // - The modal is built by index.js (cw) with one row per option; here they are distributed when it appears
 //   (recognized by the keyboard row). If the rows are not the expected ones, nothing is touched.
 // - QUIT GAME (only in the exe, tauri\src\desktop.js) moves to the footer, next to CLOSE,
 //   outside the tabs.
 // - HIGHLIGHT MOUSE: window.__PR_MARCA_MOUSE is read by the arena (arena.js, prMarca); it is stored
-//   in pr.marcaMouse ("0" = off).
+//   in pr.marcaMouse ("1" = on).
 // - SHOW SHORTCUTS: off, <html> gets .sin-teclas and the key chips on the buttons are hidden (index.css); the keys
 //   still work. Stored in pr.mostrarTeclas ("0" = off).
 // - P1 / P2 MARKS: window.__PR_MARCAS_IGUALES is read by the battle (battle-scene.js, marcarIguales); stored in
-//   pr.marcasIguales ("0" = off).
+//   pr.marcasIguales ("1" = on).
 // - PAUSE WHEN UNFOCUSED: window.__PR_PAUSA_FUERA_FOCO; off, a battle against the CPU keeps going with the window hidden
-//   (arena.js, the same heartbeat as the network battle, which never pauses). Stored in pr.pausaFueraFoco ("0" = off).
+//   (arena.js, the same heartbeat as the network battle, which never pauses). Stored in pr.pausaFueraFoco ("1" = on).
 // - window.__PR_AJUSTES_PESTANAS: the tab bar and the MULTIPLAYER rows, also used by TRAINING's SET UP
 //   (training-screen.js), so both places change the same options.
 (function () {
   "use strict";
 
   var CLAVE = "pr.marcaMouse";
-  try { window.__PR_MARCA_MOUSE = localStorage.getItem(CLAVE) !== "0"; } catch (e) { window.__PR_MARCA_MOUSE = true; }
+  try { window.__PR_MARCA_MOUSE = localStorage.getItem(CLAVE) === "1"; } catch (e) { window.__PR_MARCA_MOUSE = false; }
   var CLAVE_TECLAS = "pr.mostrarTeclas";
   var teclasVisibles = true;
   try { teclasVisibles = localStorage.getItem(CLAVE_TECLAS) !== "0"; } catch (e) { /* shown */ }
   document.documentElement.classList.toggle("sin-teclas", !teclasVisibles);
   var CLAVE_MARCAS = "pr.marcasIguales";
-  try { window.__PR_MARCAS_IGUALES = localStorage.getItem(CLAVE_MARCAS) !== "0"; } catch (e) { window.__PR_MARCAS_IGUALES = true; }
+  try { window.__PR_MARCAS_IGUALES = localStorage.getItem(CLAVE_MARCAS) === "1"; } catch (e) { window.__PR_MARCAS_IGUALES = false; }
   var CLAVE_PAUSA = "pr.pausaFueraFoco";
-  try { window.__PR_PAUSA_FUERA_FOCO = localStorage.getItem(CLAVE_PAUSA) !== "0"; } catch (e) { window.__PR_PAUSA_FUERA_FOCO = true; }
+  try { window.__PR_PAUSA_FUERA_FOCO = localStorage.getItem(CLAVE_PAUSA) === "1"; } catch (e) { window.__PR_PAUSA_FUERA_FOCO = false; }
 
   var textos = window.PR_IDIOMA.dicc("settingsTabs");
 
@@ -235,14 +235,15 @@
     var pixel = filas[p - 1], sonido = filas[p + 1], efectos = filas[p + 2], musica = filas[p + 3];
     if (!sonido || !efectos || !musica || [sonido, efectos, musica].indexOf(idioma) >= 0) return;
     var camara = filas.filter(function (f) { return f.classList.contains("camara-lenta"); })[0] || null;
-    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, tactil, mando, salir, camara];
+    var distancia = filas.filter(function (f) { return f.classList.contains("distancia-camara"); })[0] || null;
+    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, tactil, mando, salir, camara, distancia];
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
       [pixel, pantalla, filaMarcasIguales(ui), filaPausaFoco(ui), idioma],
       [sonido, avisos, general, efectos, musica],
       [interfaz, teclado, tactil, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
-      [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara],
+      [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara, distancia],
       panelMultijugador(ui),
     ].map(function (g) { return g.filter(Boolean); });
 

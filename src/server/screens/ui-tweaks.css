@@ -498,8 +498,8 @@
   text-overflow: ellipsis;
 }
 /* LEAVE CHALLENGE: same proportions as ROUTE BATTLE (class ruta-gimnasio);
-   only the gamepad focus, because our sheets override the game's --acento */
-html.modo-mando .acciones-gimnasio .salir-desafio:focus {
+   its focus (keyboard and gamepad), because our sheets override the game's --acento */
+html:root .acciones-gimnasio .salir-desafio:focus-visible {
   --acento: var(--cian);
   color: var(--cian);
 }

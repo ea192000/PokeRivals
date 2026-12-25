@@ -2,11 +2,15 @@
 import { l as C, s as w } from "/js/engine/filter.js";
 import { n as E } from "/js/engine/canvas-renderer.js";
 import { _o as g } from "/js/rules/regions.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 
 var rr = {
   sigue: .45,
   desvanece: .15,
-  margen: 4
+  margen: 4,
+  // Room for the blocks of the corners, which would cover it: the HP bars (one or two) above, the moves below
+  arriba: 170,
+  abajo: 70
 };
 
 function ir(e, t, n) {
@@ -17,16 +21,32 @@ function ar(e) {
   return Math.min(1, Math.max(0, e / rr.desvanece))
 }
 
-function or(e, t, n = g, r = rr.margen) {
-  if (e.x >= 0 && e.x <= n.width) return null;
-  let i = e.x < 0 ? -1 : 1,
-    a = i < 0 ? r + t.ancho / 2 : n.width - r - t.ancho / 2,
-    o = Math.min(n.height - r, Math.max(r + t.alto, e.y));
+// e: the feet on the screen; alto: how tall it is seen there (with the camera closer it may also be above or below).
+// The screen is the game area and the visual margin around it
+function or(e, t, alto, n = g, r = rr.margen) {
+  let m = currentVisualMargin(),
+    i = e.x < n.width / 2 ? -1 : 1,
+    a = i < 0 ? r - m.x + t.ancho / 2 : n.width + m.x - r - t.ancho / 2,
+    o = Math.min(n.height + m.y - rr.abajo, Math.max(rr.arriba - m.y + t.alto, e.y));
   return {
     x: Math.round(a),
     y: Math.round(o),
-    lado: i
+    lado: i,
+    fuera: e.x < -m.x || e.x > n.width + m.x || e.y < alto / 2 - m.y || e.y > n.height + m.y + alto / 2
   }
+}
+
+// The portraits of all the trainers. At each edge they keep the order of their trainers and never overlap: the one below
+// stops under the other. A trainer without a portrait keeps its place too, so the others do not jump when it gets one
+function drawPortraits(portraits, trainerOf, base, zoom, dt) {
+  let boxes = portraits.map(e => e.inset.measure(trainerOf(e.id), base, zoom, dt)).filter(Boolean);
+  for (let side of [-1, 1]) {
+    let column = boxes.filter(e => e.lado === side).sort((e, t) => e.pies - t.pies),
+      bottom = Math.round(g.height + currentVisualMargin().y - rr.abajo);
+    column.forEach((e, t) => t && (e.y = Math.max(e.y, column[t - 1].y + rr.margen + e.alto)));
+    for (let e of column.reverse()) e.y = Math.min(e.y, bottom), bottom = e.y - e.alto - rr.margen
+  }
+  for (let e of boxes) e.inset.draw(e)
 }
 
 var sr = 4;
@@ -44,24 +64,39 @@ var ur = class {
     constructor() {
       this.container.label = `retrato-entrenador`, this.container.visible = !1, this.container.addChild(this.marco, this.sprite)
     }
-    draw(e, t, n, r) {
+    // Its place at the edge, alone there; null without a trainer
+    measure(e, t, n, r) {
       if (!e) {
         this.hide();
-        return
+        return null
       }
       let i = e.vista();
       this.resta = ir(this.resta, i.pose, r);
-      let a = i.escala * n,
-        o = Math.round(i.altura * a) + 8,
-        s = Math.round(i.altura * cr * a) + 8,
-        c = this.resta > 0 ? or({
+      // The portrait keeps its size at any camera distance (n: its zoom)
+      let a = i.escala,
+        alto = Math.round(i.altura * a) + 8,
+        ancho = Math.round(i.altura * cr * a) + 8,
+        pies = t.y + i.pie.y * n;
+      return {
+        ...or({
           x: t.x + i.pie.x * n,
-          y: t.y + i.pie.y * n
+          y: pies
         }, {
-          ancho: s,
-          alto: o
-        }) : null;
-      c ? (this.dibujarMarco(c, s, o), this.sprite.texture = i.textura, this.sprite.anchor.set(i.ancla.x, i.ancla.y), this.sprite.scale.set(i.mira * a, a), this.sprite.position.set(c.x, c.y - sr), this.container.alpha = ar(this.resta), this.container.visible = !0) : this.container.visible = !1
+          ancho,
+          alto
+        }, i.altura * a * n),
+        ancho,
+        alto,
+        pies,
+        vista: i,
+        inset: this
+      }
+    }
+    draw(e) {
+      let {
+        vista: t
+      } = e;
+      this.container.visible = e.fuera && this.resta > 0, this.container.visible && (this.dibujarMarco(e, e.ancho, e.alto), this.sprite.texture = t.textura, this.sprite.anchor.set(t.ancla.x, t.ancla.y), this.sprite.scale.set(t.mira * t.escala, t.escala), this.sprite.position.set(e.x, e.y - sr), this.container.alpha = ar(this.resta))
     }
     hide() {
       this.resta = 0, this.container.visible = !1
@@ -93,4 +128,4 @@ var ur = class {
     }
   };
 
-export { ur };
+export { drawPortraits, ur };

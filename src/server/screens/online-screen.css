@@ -966,6 +966,15 @@
   transform: scaleX(-1);
 }
 
+/* Banned by the rules: the whole box dark, with a red cross as thin as its border from corner to corner */
+.online-pantalla .ficha-propia .pk-rival.prohibido::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --raya: transparent calc(50% - .5px), var(--vida-baja) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px);
+  background: linear-gradient(to top right, var(--raya)), linear-gradient(to bottom right, var(--raya)), rgb(0 0 0 / .6);
+}
+
 /* EDIT, on the right of the name */
 .online-pantalla .ficha-propia > .cab-rival {
   height: 18px;

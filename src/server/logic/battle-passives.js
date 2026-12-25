@@ -827,13 +827,24 @@
   function recargarError(ctx, actor) {
     var o = actor && actor.objetos;
     if (!o || !o.__recargaError) return;
+    // Two of the same kind (two berries): a single notice
+    var avisados = {};
     Object.keys(o.__recargaError).forEach(function (campo) {
       delete o.__recargaError[campo];
       if (!o[campo]) return;
       o[campo] = false;
-      var cosa = campo === "bandaGastada" || campo === "equipableGastado" ? o.equipable : o.baya;
-      if (cosa) avisoRecupera(ctx, actor, cosa);
+      var cosa = cosaDeMarca(o, campo);
+      if (!cosa || avisados[tipoHueco(cosa)]) return;
+      avisados[tipoHueco(cosa)] = true;
+      avisoRecupera(ctx, actor, cosa);
     });
+  }
+  // The item each "used up" flag is about: some go by slot, the Focus Sash and the policies by what they are
+  var EFECTO_DE_MARCA = { bandaGastada: "banda", seguroGastado: "seguro", seguroFalloGastado: "seguroFallo" };
+  function cosaDeMarca(o, campo) {
+    var k = EFECTO_DE_MARCA[campo];
+    if (!k) return campo === "equipableGastado" ? o.equipable : o.baya;
+    return [o.equipable, o.baya].filter(function (c) { return c && c.efecto && c.efecto.k === k; })[0];
   }
   // In the player's language
   function nombreCosa(cosa) {
@@ -854,21 +865,28 @@
   function avisoRecupera(ctx, actor, cosa) {
     cartel(ctx, actor, "recupera", [{ hueco: tipoHueco(cosa) }], COLOR_CURA);
   }
-  function guardarBaya(actor) {
+  // The save follows what gets used up, a Z crystal or a policy that left or came into a slot; a held item only moves in
+  // the fight. hueco: "baya" or "equipable". perdida: the item that left it (without it, the one used up there)
+  function guardarHueco(actor, hueco, perdida) {
     if (!actor || actor.slotColeccion == null || !actor.bolsillo || !window.__PR_BAYA) return;
-    var o = actor.objetos;
+    var o = actor.objetos, cosa = o && o[hueco];
     // Z crystal: stays equipped after use (only exhausted for this fight). Real berries are erased.
-    var id = null;
-    if (o && o.baya) {
-      if (!o.bayaGastada || esCristalZ(o.baya)) id = o.baya.id;
-    }
-    window.__PR_BAYA(actor.bolsillo, actor.slotColeccion, id);
+    var id = cosa && (!o[MARCA_DE[hueco]] || esCristalZ(cosa)) ? cosa.id : null;
+    perdida = perdida || cosa;
+    window.__PR_BAYA(actor.bolsillo, actor.slotColeccion, id, hueco === "baya" ? "baya" : "objeto", perdida && perdida.id);
   }
-  // A Z crystal or a policy in the item slot moves in the save too (like berries; other held items do not)
-  function guardarEquipable(actor) {
-    if (!actor || actor.slotColeccion == null || !actor.bolsillo || !window.__PR_BAYA) return;
+  // Harvest: a while after eating a berry, 50% that it comes back (each slot counts its own)
+  function cosechar(ctx, actor, dt) {
     var o = actor.objetos;
-    window.__PR_BAYA(actor.bolsillo, actor.slotColeccion, o && o.equipable ? o.equipable.id : null, "objeto");
+    Object.keys(o.__cosecha).forEach(function (h) {
+      o.__cosecha[h] -= dt;
+      if (o.__cosecha[h] > 0) return;
+      delete o.__cosecha[h];
+      if (!o[h] || !o[MARCA_DE[h]] || esCristalZ(o[h]) || pas(actor) !== "harvest" || rndSim(ctx) >= 0.5) return;
+      o[MARCA_DE[h]] = false;
+      guardarHueco(actor, h);
+      avisoRecupera(ctx, actor, o[h]);
+    });
   }
   // One of each per Pokémon: "cristal" (Z crystal) or "seguro" (policy); null for the rest. Both fit either slot
   function unicoDe(cosa) {
@@ -877,29 +895,38 @@
     if (k === "zTipo" || k === "zExclusivo") return "cristal";
     return null;
   }
-  function llevaUnico(obj, tipo) {
-    return !!obj && (unicoDe(obj.baya) === tipo || unicoDe(obj.equipable) === tipo);
+  // The slots, and the flag of what is used up in each one
+  var MARCA_DE = { baya: "bayaGastada", equipable: "equipableGastado" };
+  function otroHueco(hueco) { return hueco === "baya" ? "equipable" : "baya"; }
+  function esTera(cosa) {
+    var k = cosa && cosa.efecto && cosa.efecto.k;
+    return k === "teraNatural" || k === "teraAstral";
+  }
+  // MissingNo. holds any item in either slot (also while it is transformed)
+  function llevaTodo(actor) {
+    var f = actor && (actor.__formaAntesDeTransformar || actor);
+    return !!(f && f.data && f.data.dex === MISSINGNO);
   }
   // Truly used up and gone (berries, herbs, seeds, gems): Harvest and Unburden only count these. Crystals and
   // policies stay equipped
   function seVa(cosa) {
     return !!cosa && (cosa.clase === "baya" || cosa.clase === "consumible");
   }
-  // Something in this slot that gets used up and is not yet: anything in the berry slot, or a Z crystal, a policy or a
-  // Focus Sash in the item slot (Incinerate burns them)
+  // Kept in the save when it changes hands or is lost: what gets used up, Z crystals and policies. Held items are not
+  function seGuarda(cosa) { return seVa(cosa) || !!unicoDe(cosa); }
+  // Something in this slot that gets used up and is not yet: a berry, herb, seed or gem, a Z crystal, a policy or a
+  // Focus Sash (Incinerate burns them)
   function consumibleVivo(vo, campo) {
     var cosa = vo && vo[campo];
     if (!cosa) return false;
     var k = cosa.efecto && cosa.efecto.k;
     if (k === "seguro") return !vo.seguroGastado;
     if (k === "seguroFallo") return !vo.seguroFalloGastado;
-    if (campo === "baya") return !vo.bayaGastada;
     if (k === "banda") return !vo.bandaGastada;
-    return unicoDe(cosa) === "cristal" && !vo.equipableGastado;
+    return seGuarda(cosa) && !vo[MARCA_DE[campo]];
   }
   function tieneCosa(obj, campo) {
-    if (!obj) return false;
-    return campo === "baya" ? !!(obj.baya && !obj.bayaGastada) : !!(obj.equipable && !obj.equipableGastado);
+    return !!(obj && obj[campo] && !obj[MARCA_DE[campo]]);
   }
   function cascaron(molde, campo, cosa) {
     var base = {
@@ -913,31 +940,44 @@
   function esBanda(cosa) {
     return !!(cosa && cosa.efecto && cosa.efecto.k === "banda");
   }
-  // campo: the thief's slot, which must be empty. It takes the victim's item in that same slot; if there is nothing it
-  // can take there, a Z crystal or a policy in the victim's other slot. Never a second crystal or policy.
-  // Covet / Bug Bite / Pickup (berry slot) also take a Focus Sash not used yet, into the thief's empty item slot; the
-  // sash is only for this fight (never saved: it stays with its owner)
+  // campo: what it takes, by what the item is and in whichever slot the victim holds it: "baya" (berries, herbs, seeds,
+  // gems) or "equipable" (held items). If there is nothing of that it can take, a Z crystal or a policy, first the one in
+  // the slot of that name. Covet / Bug Bite / Pickup ("baya") also take a Focus Sash not used yet; the sash, like any held
+  // item, is only for this fight (never saved: it stays with its owner).
+  // It goes to the thief's slot for that kind of item, which must be empty (MissingNo.: or to its other slot). Never the
+  // same item twice, nor two crystals, two policies or two Tera items.
   function robarCampo(ctx, ladron, victima, campo, marca, desdeAtaque) {
     var vo = victima && victima.objetos;
     if (!ladron || !vo || ladron === victima) return false;
     var lo = ladron.objetos;
-    // An exhausted Z crystal still takes its slot (it stays equipped)
+    // Used up and gone leaves its slot free; an exhausted Z crystal does not (it stays equipped)
     var libre = function (c) {
-      return c === "baya" ? !tieneCosa(lo, c) && !(lo && unicoDe(lo.baya)) : !(lo && lo.equipable);
+      return !(lo && lo[c]) || (!tieneCosa(lo, c) && !unicoDe(lo[c]));
     };
-    var otro = campo === "baya" ? "equipable" : "baya";
-    var bandaDelOtro = campo === "baya" && esBanda(vo.equipable) && !vo.bandaGastada;
-    var sirve = function (c) {
-      if (!tieneCosa(vo, c)) return false;
-      if (c !== campo && bandaDelOtro) return libre("equipable");
-      if (!libre(campo)) return false;
-      var u = unicoDe(vo[c]);
-      if (c !== campo && !u) return false;
-      return !u || !llevaUnico(lo, u);
+    var choca = function (cosa, c) {
+      var suya = lo && lo[otroHueco(c)], u = unicoDe(cosa);
+      return !!suya && (suya.id === cosa.id || !!u && u === unicoDe(suya) || esTera(cosa) && esTera(suya));
     };
-    var origen = sirve(campo) ? campo : sirve(otro) ? otro : null;
+    var lugarPara = function (cosa, c) {
+      if (libre(c) && !choca(cosa, c)) return c;
+      var o = otroHueco(c);
+      return llevaTodo(ladron) && libre(o) && !choca(cosa, o) ? o : null;
+    };
+    var otro = otroHueco(campo), origen = null, destino = null;
+    var probar = function (c, sirve, a) {
+      if (origen || !tieneCosa(vo, c) || !sirve(vo[c])) return;
+      destino = lugarPara(vo[c], a);
+      if (destino) origen = c;
+    };
+    var suyo = function (cosa) { return !unicoDe(cosa) && seVa(cosa) === (campo === "baya"); };
+    var bandaViva = function (cosa) { return campo === "baya" && esBanda(cosa) && !vo.bandaGastada; };
+    probar(campo, suyo, campo);
+    probar(otro, suyo, campo);
+    probar(campo, unicoDe, campo);
+    probar("equipable", bandaViva, "equipable");
+    probar("baya", bandaViva, "equipable");
+    probar(otro, unicoDe, campo);
     if (!origen) return false;
-    var destino = origen !== campo && bandaDelOtro ? "equipable" : campo;
     if (pas(victima) === "sticky-hold" && (!desdeAtaque || efecto(ctx, victima, ladron, "sticky-hold"))) {
       cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
       return false;
@@ -947,27 +987,24 @@
       return false;
     }
     var cosa = vo[origen];
-    var unico = !!unicoDe(cosa);
     vo[origen] = null;
-    if (origen === "equipable" && window.__PR_ELECCION_PERDIDA) window.__PR_ELECCION_PERDIDA(victima, cosa);
-    if (origen === "baya") vo.bayaGastada = false;
-    else vo.equipableGastado = false;
+    if (window.__PR_ELECCION_PERDIDA) window.__PR_ELECCION_PERDIDA(victima, cosa);
+    vo[MARCA_DE[origen]] = false;
     if (!ladron.objetos) ladron.objetos = cascaron(vo, destino, cosa);
     else {
       ladron.objetos[destino] = cosa;
-      if (destino === "baya") ladron.objetos.bayaGastada = false;
-      else ladron.objetos.equipableGastado = false;
+      ladron.objetos[MARCA_DE[destino]] = false;
     }
-    if (destino !== campo) ladron.objetos.bandaGastada = false;
+    if (esBanda(cosa)) ladron.objetos.bandaGastada = false;
     if (vo.vacio || (!vo.equipable && !vo.baya)) victima.objetos = null;
-    if (origen === "baya") guardarBaya(victima);
-    else if (unico) guardarEquipable(victima);
-    if (destino === "baya") guardarBaya(ladron);
-    else if (unico) guardarEquipable(ladron);
+    if (seGuarda(cosa)) {
+      guardarHueco(victima, origen, cosa);
+      guardarHueco(ladron, destino);
+    }
     if (seVa(cosa) && pas(victima) === "unburden") victima.__liviano = true;
     // Tera Orb: the extra type goes with the item (victim loses it; thief gains it).
-    if (origen === "equipable") aplicarTipoExtraOrbe(victima);
-    if (destino === "equipable") {
+    if (esTera(cosa)) {
+      aplicarTipoExtraOrbe(victima);
       aplicarTipoExtraOrbe(ladron);
       colaAvisoTera(ladron);
     }
@@ -975,12 +1012,13 @@
     if (marca && window.__PR_MARCA) window.__PR_MARCA(ctx, victima, marca);
     return true;
   }
-  // Incinerate: what gets used up is burned (berry slot first, else a Z crystal, a policy or a Focus Sash in the item
-  // slot) and erased from the save, except the Focus Sash (only lost for this fight); it does not go to the attacker
-  // (that is Bug Bite / Covet).
+  // Incinerate: what gets used up is burned (a berry, herb, seed or gem in any slot; else a Z crystal, a policy or a Focus
+  // Sash, berry slot first) and erased from the save, except the Focus Sash (only lost for this fight); it does not go
+  // to the attacker (that is Bug Bite / Covet).
   function destruirBaya(ctx, atacante, victima) {
     var vo = victima && victima.objetos;
-    var campo = consumibleVivo(vo, "baya") ? "baya" : consumibleVivo(vo, "equipable") ? "equipable" : null;
+    var vivos = ["baya", "equipable"].filter(function (c) { return consumibleVivo(vo, c); });
+    var campo = vivos.filter(function (c) { return seVa(vo[c]); })[0] || vivos[0];
     if (!vo || !campo || atacante === victima) return false;
     if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
       cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
@@ -992,25 +1030,28 @@
     }
     var cosa = vo[campo];
     vo[campo] = null;
-    if (campo === "baya") {
-      vo.bayaGastada = false;
-      guardarBaya(victima);
-    } else {
-      vo.equipableGastado = false;
-      if (window.__PR_ELECCION_PERDIDA) window.__PR_ELECCION_PERDIDA(victima, cosa);
-      if (unicoDe(cosa)) guardarEquipable(victima);
-    }
+    vo[MARCA_DE[campo]] = false;
+    if (seGuarda(cosa)) guardarHueco(victima, campo, cosa);
     if (seVa(cosa) && pas(victima) === "unburden") victima.__liviano = true;
     if (vo.vacio || (!vo.equipable && !vo.baya)) victima.objetos = null;
     cartel(ctx, victima, "quemo", [{ poke: victima }, { objeto: cosa }], COLOR_NEUTRO);
     return true;
+  }
+  // Slot of what Knock Off would throw away: what is in the item slot unless it is a berry, herb, seed or gem; else a held
+  // item in the berry slot. null: nothing (its extra damage asks the same, hoenn-swipe.js)
+  function huecoTirable(actor) {
+    var vo = actor && actor.objetos;
+    if (!vo) return null;
+    if (vo.equipable && !seVa(vo.equipable)) return "equipable";
+    return vo.baya && !seGuarda(vo.baya) ? "baya" : null;
   }
   // Knock Off: the hit throws away the held item (not the berry); Sticky Hold keeps it.
   // The item is lost for the rest of the fight; it does NOT go to the attacker (that is Thief).
   // Returns the item id, or undefined if nothing was lost.
   function quitarEquipable(ctx, atacante, victima) {
     var vo = victima && victima.objetos;
-    if (!vo || !vo.equipable || atacante === victima) return undefined;
+    var hueco = huecoTirable(victima);
+    if (!hueco || atacante === victima) return undefined;
     if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
       cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
       return undefined;
@@ -1019,10 +1060,11 @@
       avisoDespiste(ctx, atacante, victima);
       return undefined;
     }
-    var cosa = vo.equipable;
-    vo.equipable = null;
+    var cosa = vo[hueco];
+    vo[hueco] = null;
+    vo[MARCA_DE[hueco]] = false;
     if (window.__PR_ELECCION_PERDIDA) window.__PR_ELECCION_PERDIDA(victima, cosa);
-    if (vo.vacio || !vo.baya) victima.objetos = null;
+    if (vo.vacio || (!vo.equipable && !vo.baya)) victima.objetos = null;
     aplicarTipoExtraOrbe(victima);
     cartel(ctx, victima, "perdio", [{ poke: victima }, { objeto: cosa }], COLOR_NEUTRO);
     return cosa.id;
@@ -1094,8 +1136,11 @@
     var nombres = window.PR_IDIOMA.seccion("types") || {};
     return (tipos || []).map(function (t) { return nombres[t] || t; }).join("/");
   }
-  function efectoEquipableDe(actor) {
-    return actor && actor.objetos && actor.objetos.equipable && actor.objetos.equipable.efecto;
+  // The effect of the Tera item it holds, in either slot (never two)
+  function efectoTeraDe(actor) {
+    var o = actor && actor.objetos;
+    var cosa = o && (esTera(o.equipable) ? o.equipable : esTera(o.baya) ? o.baya : null);
+    return cosa ? cosa.efecto : null;
   }
   function baseTiposOrbe(actor) {
     if (actor && actor.__tiposAntesOrbe) return actor.__tiposAntesOrbe.slice();
@@ -1135,7 +1180,7 @@
   // Without an Orb: restores base types and clears the cache.
   function aplicarTipoExtraOrbe(actor) {
     if (!actor) return null;
-    var ef = efectoEquipableDe(actor);
+    var ef = efectoTeraDe(actor);
     if (!ef || ef.k !== "teraAstral") {
       restaurarTiposBaseOrbe(actor);
       delete actor.__teraExtra;
@@ -1161,7 +1206,7 @@
   function tipoTera(actor) {
     var C = window.__PR_CLIMA;
     if (C && C.ignoraObjetos && C.ignoraObjetos()) return null;
-    var ef = efectoEquipableDe(actor);
+    var ef = efectoTeraDe(actor);
     if (!ef) return null;
     var tipos = actor.tipos || [];
     if (ef.k === "teraNatural") return tipos[0] || null;
@@ -1317,9 +1362,8 @@
     if (actor && actor.__dinamax) f *= 1.5;
     // Type gem (unspent): its type's damaging moves reach further. Same value as gemaMedida in curves.js
     var obj = actor && actor.objetos;
-    var gema = obj && obj.bayaSinGastar && !(window.__PR_CLIMA && window.__PR_CLIMA.ignoraObjetos && window.__PR_CLIMA.ignoraObjetos()) ? obj.bayaSinGastar("gema") : null;
     var ficha = move && (move.poder != null || move.danoFijo != null ? move : (window.__PR_FICHAS && window.__PR_FICHAS[move.id]) || move);
-    if (gema && ficha && gema.tipo === (move.tipo || ficha.tipo) && (ficha.poder > 0 || ficha.danoFijo > 0)) f *= 1.5;
+    if (obj && obj.bayaSinGastar && ficha && (ficha.poder > 0 || ficha.danoFijo > 0) && obj.bayaSinGastar("gema", move.tipo || ficha.tipo)) f *= 1.5;
     return f;
   }
   function envolverMedidas(actor) {
@@ -1494,7 +1538,7 @@
       if (!actor) return;
       actor.__teraAviso = null;
       // Removes the invented 2nd type from the bench snapshot; keeps its own extra if the Orb remains.
-      var sigueOrbe = !!(efectoEquipableDe(actor) && efectoEquipableDe(actor).k === "teraAstral");
+      var tera = efectoTeraDe(actor), sigueOrbe = !!(tera && tera.k === "teraAstral");
       restaurarTiposBaseOrbe(actor);
       if (actor.__teraExtraGuardado != null) {
         actor.__teraExtra = actor.__teraExtraGuardado;
@@ -2393,10 +2437,12 @@
       });
     },
     // Cud Chew: the first meal does not use it up. It is not eaten again until the condition goes away.
-    alGastarBaya: function (ctx, actor, objetos) {
+    // marca: the flag of the slot it was in
+    alGastarBaya: function (ctx, actor, objetos, marca) {
       if (!actor || !objetos || pas(actor) !== "cud-chew" || objetos.__rumia) return false;
       objetos.__rumia = true;
-      var k = objetos.baya && objetos.baya.efecto && objetos.baya.efecto.k;
+      var cosa = objetos[objetos.__rumiaHueco = marca === MARCA_DE.equipable ? "equipable" : "baya"];
+      var k = cosa && cosa.efecto && cosa.efecto.k;
       objetos.__rumiaEspera = k === "ziuela" ? "estado" : "hp";
       return true;
     },
@@ -2417,20 +2463,22 @@
         if (!mal) objetos.__rumiaEspera = false;
         return !!objetos.__rumiaEspera;
       }
-      var k = objetos.baya && objetos.baya.efecto && objetos.baya.efecto.k;
+      var cosa = objetos[objetos.__rumiaHueco], k = cosa && cosa.efecto && cosa.efecto.k;
       var umbral = UMBRAL_BAYA[k] || 0.5;
       if (pas(actor) === "gluttony" && umbral === 0.25) umbral = 0.5;
       if (actor.hp / actor.maxHp >= umbral) objetos.__rumiaEspera = false;
       return !!objetos.__rumiaEspera;
     },
     // Berry truly used up → erased from the save. Z crystal only exhausts for the fight (stays equipped).
-    trasGastarBaya: function (ctx, actor, objetos) {
-      if (pas(actor) === "error") return void recargaError(objetos, "bayaGastada");
-      guardarBaya(actor);
+    // marca: the flag of its slot (the berry slot's by default)
+    trasGastarBaya: function (ctx, actor, objetos, marca) {
+      var hueco = marca === MARCA_DE.equipable ? "equipable" : "baya";
+      if (pas(actor) === "error") return void recargaError(objetos, MARCA_DE[hueco]);
+      guardarHueco(actor, hueco);
       if (!actor) return;
-      if (esCristalZ(objetos && objetos.baya)) return;
+      if (esCristalZ(objetos && objetos[hueco])) return;
       if (pas(actor) === "unburden") actor.__liviano = true;
-      if (pas(actor) === "harvest" && objetos) objetos.__cosecha = COSECHA_S;
+      if (pas(actor) === "harvest" && objetos) (objetos.__cosecha = objetos.__cosecha || {})[hueco] = COSECHA_S;
     },
     // Weakness Policy, Blunder Policy or Focus Sash just used (curves.js): campo is its flag
     trasGastarObjeto: function (ctx, actor, campo) {
@@ -2438,11 +2486,14 @@
     },
     // Gigamax Replenish (gigamax.js): the berry it already ate comes back equipped. Not for Z crystals (one per fight).
     devolverBaya: function (ctx, actor) {
-      if (!actor || !actor.objetos || !actor.objetos.baya || !actor.objetos.bayaGastada) return false;
-      if (esCristalZ(actor.objetos.baya)) return false;
-      actor.objetos.bayaGastada = false;
-      guardarBaya(actor);
-      avisoRecupera(ctx, actor, actor.objetos.baya);
+      var o = actor && actor.objetos;
+      var hueco = o && ["baya", "equipable"].filter(function (h) { return seVa(o[h]) && o[MARCA_DE[h]]; })[0];
+      if (!hueco) return false;
+      o[MARCA_DE[hueco]] = false;
+      // With Glitch the save never lost it: it is not something won
+      if (o.__recargaError && o.__recargaError[MARCA_DE[hueco]]) delete o.__recargaError[MARCA_DE[hueco]];
+      else guardarHueco(actor, hueco);
+      avisoRecupera(ctx, actor, o[hueco]);
       return true;
     },
     tick: function (ctx, actores, dt) {
@@ -2466,17 +2517,7 @@
       campo.indefenso = (actores || []).some(function (a) { return enCampo(a) && pas(a) === "no-guard"; });
       (actores || []).forEach(function (a) {
         if (a) a.__polvoEscudo = a.__golpeado = a.__golpeo = false;
-        if (a && a.objetos && a.objetos.__cosecha > 0 && enCampo(a)) {
-          a.objetos.__cosecha -= dt;
-          if (a.objetos.__cosecha <= 0) {
-            delete a.objetos.__cosecha;
-            if (a.objetos.baya && a.objetos.bayaGastada && !esCristalZ(a.objetos.baya) && pas(a) === "harvest" && rndSim(ctx) < 0.5) {
-              a.objetos.bayaGastada = false;
-              guardarBaya(a);
-              avisoRecupera(ctx, a, a.objetos.baya);
-            }
-          }
-        }
+        if (a && a.objetos && a.objetos.__cosecha && enCampo(a)) cosechar(ctx, a, dt);
         if (a && a.__absorbeFuego > 0) a.__absorbeFuego = Math.max(0, a.__absorbeFuego - dt);
         // Sturdy and Berserk by status damage: the banner, one frame after the hit
         if (a && a.__aguante > 0) a.__aguante = Math.max(0, a.__aguante - dt);
@@ -2544,6 +2585,7 @@
     quitarEquipable: function (ctx, atacante, defensor) {
       return quitarEquipable(ctx, atacante, defensor);
     },
+    huecoTirable: huecoTirable,
     // No Guard: the Shift dodge and the jump, for both. canDash and canJump check it.
     // Light Metal always can (it is not blocked by No Guard).
     bloqueaEsquiva: function (actor) {

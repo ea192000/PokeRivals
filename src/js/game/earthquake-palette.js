@@ -1708,8 +1708,15 @@ function za(e) {
       esquinas: [r(e, 0, 0), r(n, 0, 0), r(n, t, 0), r(e, t, 0)],
       columnas: [i, i + Fa.ancho],
       filas: [Ia.caraFrente.fila + t, Ia.caraFrente.fila]
+    }),
+    // Past the zone only its plates go on, for a screen wider than 16:9 (visual margin, up to one screen on each side):
+    // six a piece, from joint to joint (the same columns as the Delantal's)
+    placas = (e, i) => ({
+      esquinas: [r(e, t, 0), r(e + 240, t, 0), r(e + 240, t, Pa), r(e, t, Pa)],
+      columnas: [i, i + 240],
+      filas: [Pa, 0]
     });
-  return [i(-n, -e, 0), i(e, n, Fa.ancho), a(-e, Ia.caraIzquierda.fila), a(e, Ia.caraDerecha.fila), o(-n, -e, 0), o(e, n, Fa.ancho)]
+  return [i(-n, -e, 0), i(e, n, Fa.ancho), a(-e, Ia.caraIzquierda.fila), a(e, Ia.caraDerecha.fila), o(-n, -e, 0), o(e, n, Fa.ancho), ...[0, 240, 480, 720].flatMap(i => [placas(e + 286 + i, 366), placas(-e - 527 - i, 33)])]
 }
 
 function Ba(e, t, n) {
@@ -2014,12 +2021,13 @@ var Qa = class {
       let vivas = this.lucesVivas;
       vivas && vivas.prVivas.pintar(performance.now() / 1e3) && vivas.source.update();
       for (let p of this.publicos ?? []) p.prVivo.pintar(performance.now() / 1e3) && p.source.update();
-      // The dark edges belong to the screen: with the zoom they would show inside the field
-      this.bordes && (this.bordes.visible = this.front.worldTransform.a < 1.01, currentVisualMargin().x !== this.edgesMargin && this.paintEdges(this.bordes));
+      this.bordes && currentVisualMargin().x !== this.edgesMargin && this.paintEdges(this.bordes);
       new Date().getMinutes() !== this.minutoCielo && this.pintarCielo();
+      // From before the canvas edge, which may be past the game area (visual margin)
+      let m = currentVisualMargin().x;
       for (let t of this.layers) {
-        let n = -(e * t.factor);
-        t.node.x = (n % t.period + t.period) % t.period - t.period
+        let n = m - e * t.factor;
+        t.node.x = (n % t.period + t.period) % t.period - t.period - m
       }
       this.zona.update(e), this.delantal.update(e), this.trasera.update(e), this.drawFloor(e), this.drawLines(e), this.pokeball.update(e)
     }
@@ -2053,7 +2061,8 @@ var Qa = class {
     addImageLayer(e, t, n, r, i) {
       let a = t.width * n,
         o = new h,
-        c = Math.ceil(s.width / a) + 2;
+        // Enough for a visual margin of up to one screen on each side, like the sky
+        c = Math.ceil(3 * s.width / a) + 1;
       for (let e = 0; e < c; e++) {
         let r = new g(t);
         r.scale.set(n), r.x = e * a, o.addChild(r)
@@ -2083,6 +2092,12 @@ var Qa = class {
     // Taller than the screen: in touch the diorama goes up (arena.js subida) and the edges still reach the bottom
     vignette() {
       return this.paintEdges(new ce)
+    }
+    // The dark edges belong to the screen, not to the field: as the camera comes closer (arena.js acercar: where the
+    // scene goes and its zoom) they fade away, at its sides meanwhile
+    keepEdges(at, zoom) {
+      let e = this.bordes;
+      e && (e.alpha = Math.max(0, 1 - (zoom - 1) * 4), e.visible = e.alpha > 0, e.scale.set(1 / zoom), e.position.set(-at.x / zoom, -at.y / zoom))
     }
     // At the canvas edges, also when it has a visual margin (canvas-scale.js): repainted when the margin changes; from
     // a screen above, like the sky, so they reach the real top too

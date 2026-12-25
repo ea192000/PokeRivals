@@ -4,7 +4,7 @@
   },
   "potions": {
     "curar": "CURA",
-    "cura": "+{0}%",
+    "cura": "FINO AL {0}%",
     "curaTodo": "TUTTO",
     "aria": "Cura {0}"
   },
@@ -551,7 +551,7 @@
     "no": "{@common.no}",
     "sinMega": "SENZA MEGA",
     "sinDinamax": "SENZA DYNAMAX",
-    "sinTera": "SENZA TERA",
+    "sinTera": "SENZA {@onlineScreen.tera}",
     "sinZ": "SENZA {@names.cristalZ|plural|mayus}",
     "sinObjetos": "SENZA STRUMENTI",
     "sinEv": "SENZA PUNTI ALLENAMENTO",
@@ -674,7 +674,6 @@
     "repGana": "VINCE {0}",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "objetoEn": "strumento su {0}",
     "equipoInvalido": "{0} (non valida)",
     "equipoRechazado": "L'host ha rifiutato la tua squadra: contiene qualcosa che il gioco non permette.",
     "partidaInvalida": "La partita inviata dall'host non rispetta le regole della stanza.",
@@ -856,7 +855,7 @@
     },
     "error": {
       "nombre": "Glitch",
-      "que": "Può usare qualsiasi {@names.movimiento}. La sua forma e il suo tipo cambiano in base alla sua posizione nella squadra. Gli strumenti che usi in lotta non si consumano e possono riattivarsi ogni volta che entra in campo.",
+      "que": "Può usare qualsiasi {@names.movimiento}. La sua forma e il suo tipo cambiano in base alla sua posizione nella squadra. Gli strumenti si possono equipaggiare in qualsiasi slot, e quelli usati in lotta non si consumano e possono riattivarsi ogni volta che entra in campo.",
       "cuando": "Un errore del programma: impossibile prevedere cosa può succedere."
     },
     "filter": {
@@ -3046,7 +3045,7 @@
       "texto": "Dai il {@items.134} a un {@names.pokemon} e mandalo in campo in lotta."
     },
     "usarTera": {
-      "titulo": "USA IL TERA",
+      "titulo": "TERACRISTALLIZZA UN {@names.pokemon|mayus}",
       "texto": "Dai {@items.135} o {@items.136} a un {@names.pokemon} e mandalo in campo in lotta."
     },
     "usarZ": {
@@ -4339,10 +4338,14 @@
       "pelea": "Lotta la tua squadra attiva, nel suo ordine di entrata. Scegli i membri in {@trainingScreen.equipo}.",
       "detalle": "{0} Se perdi, la sfida finisce e incassi ciò che hai guadagnato. La prima vittoria contro ogni avversario dà ticket una sola volta. La Medaglia dà {@names.caramelo|plural}. Durante la sfida la squadra è bloccata: sceglila prima di iniziare. Il percorso non fa avanzare la scalata: dà oro e ticket.",
       "aMedias": "SFIDA IN CORSO · RIPRENDI DA DOVE AVEVI LASCIATO, CON I {@stats.ps|mayus} CHE AVEVANO",
+      "torneoAMedias": "TORNEO IN CORSO · RIPRENDI DA DOVE AVEVI LASCIATO, CON TUTTI I {@stats.ps|mayus}",
       "perderVuelve": "SE PERDI TORNI DA {@trainers.lorelei|mayus}",
       "perderCierra": "SE PERDI LA SFIDA FINISCE",
       "reglasLiga": "{0} LOTTE DI FILA · TRA UNA LOTTA E L'ALTRA LA SQUADRA SI CURA · {1}",
-      "detalleLiga": "{0} Se perdi torni da {@trainers.lorelei} e incassi ciò che hai guadagnato. La prima vittoria contro ogni avversario dà ticket una sola volta. La Medaglia dà {@names.caramelo|plural}. Tra una lotta e l'altra puoi cambiare la squadra. Il percorso non fa avanzare la scalata: dà oro e ticket.",
+      "detalleLiga": "Tra una lotta e l'altra la squadra si cura del tutto e puoi cambiarla. Se perdi torni da {@trainers.lorelei} e incassi ciò che hai guadagnato. La prima vittoria contro ogni avversario dà ticket una sola volta. La Medaglia dà {@names.caramelo|plural}. Il percorso non fa avanzare la scalata: dà oro e ticket.",
+      "detalleDesafio": "{0} Se perdi, la sfida finisce e incassi ciò che hai guadagnato. Completarla dà {1} ticket, solo la prima volta. Durante la sfida la squadra è bloccata: sceglila prima di iniziare.",
+      "detalleUltima": "{0} Se perdi, la sfida finisce e incassi ciò che hai guadagnato. Completarla dà {1} oro, solo la prima volta. Durante la sfida la squadra è bloccata: sceglila prima di iniziare.",
+      "detalleTorneo": "{0} Le lotte non danno né oro né ticket: vincerle tutte e {1} dà {2} oro, ogni volta. Se perdi, il torneo finisce. Durante il torneo la squadra è bloccata: sceglila prima di iniziare.",
       "reglas": "{0} LOTTE DI FILA · TRA UNA LOTTA E L'ALTRA RECUPERI METÀ DI CIÒ CHE HAI PERSO · {1}",
       "reglasDelEncuentro": "Regole della sfida",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4858,6 +4861,21 @@
         "paraSiempre": "PER SEMPRE",
         "todoBrilla": "Tutta la tua collezione brilla già."
       },
+      "buscador": {
+        "restablecer": "{@onlineScreen.restablecer}",
+        "campo": {
+          "pokemon": "CERCA PER NOME O N°",
+          "objeto": "{@gifts.buscarObjeto}"
+        },
+        "etiqueta": {
+          "pokemon": "{@hub.pokedex.buscarEtiqueta}",
+          "objeto": "{@editorFilters.buscarAriaObj}"
+        },
+        "nada": {
+          "pokemon": "{@hub.pokedex.ninguno}.",
+          "objeto": "{@editorFilters.nadaObj}"
+        }
+      },
       "tenes": {
         "objeto": {
           "zero": "Non ne hai.",
@@ -5041,7 +5059,7 @@
     "teraAstral": "Potenzia il suo secondo tipo (se ha un solo tipo, uno in base alle sue {@names.movimiento|plural}): le sue {@names.movimiento|plural} di quel tipo hanno il doppio del bonus di tipo e, quando subisce colpi, contano solo debolezze e resistenze di quel tipo.",
     "piedra": "Fa evolvere i {@names.pokemon} che si evolvono con essa. Si usa una volta.",
     "cable": "Fa evolvere i {@names.pokemon} che si evolvono tramite scambio. Si usa una volta.",
-    "pocion": "Cura il {0}% dei {@stats.ps} persi da un {@names.pokemon}. Si usa in Palestra, tra una lotta e l'altra, da {@potions.curar} nell'ordine di uscita. Si consuma.",
+    "pocion": "Cura un {@names.pokemon} fino al {0}% dei suoi {@stats.ps}. Si usa in Palestra, tra una lotta e l'altra, da {@potions.curar} nell'ordine di uscita. Si consuma.",
     "pocionTodo": "Cura tutti i {@stats.ps} persi da un {@names.pokemon}. Si usa in Palestra, tra una lotta e l'altra, da {@potions.curar} nell'ordine di uscita. Si consuma.",
     "mega": "Megaevolve in {0} la prima volta che entra in campo e torna normale quando rientra in panchina.",
     "megaHabilidad": "Megaevolve in {0} la prima volta che entra in campo e torna normale quando rientra in panchina. La sua abilità diventa {1}: {2}",
@@ -5146,6 +5164,7 @@
       "menu": "AZIONI",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
+      "unirseAccion": "{@onlineScreen.unirseAccion}",
       "bloquear": "BLOCCA UTENTE",
       "agregar": "AGGIUNGI AGLI AMICI",
       "conectado": "{@friends.estado.conectado}",
@@ -5350,6 +5369,7 @@
       "rival": "{@common.rival}",
       "seCorto": "LOTTA INTERROTTA",
       "alguienSeFue": "Qualcuno è uscito.",
+      "dejoLaPartida": "{0} ha lasciato la partita.",
       "gana": "{@onlineScreen.repGana}",
       "empate": "{@onlineScreen.repEmpate}"
     }
@@ -5592,6 +5612,9 @@
       "titulo": "{@names.ajustes}",
       "camaraLenta": "RALLENTATORE",
       "camaraLentaQue": "Mentre miri con una {@names.movimiento} pronta o scegli il cambio, la lotta rallenta e torna piano piano normale.",
+      "distanciaCamara": "DISTANZA DELLA CAMERA",
+      "distanciaCamaraQue": "Quanto da vicino si vede la lotta.",
+      "distanciaCamaraTeclas": "Il tasto {0} avvicina la camera e il tasto {1} la allontana.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Tutto l'audio del gioco.",
       "sonidoTecla": "Il tasto {0} lo attiva o lo disattiva.",
@@ -5607,8 +5630,8 @@
       "idiomaQue": "La lingua di tutto il gioco.",
       "pixelExacto": "PIXEL ESATTO",
       "pixelExactoQue": "Solo scale intere: pixel art nitida, anche se il gioco si vedrà più piccolo. Aiuta anche se il computer è lento.",
-      "pantalla": "SCHERMO",
-      "pantallaQue": "Il gioco ha una risoluzione di 960×540 e scala a passi interi.",
+      "pantalla": "{@match.pantalla.entrar}",
+      "pantallaQue": "Il gioco occupa tutto lo schermo, senza i bordi della finestra.",
       "pantallaTecla": "Il tasto {0} lo attiva o lo disattiva.",
       "datos": "DATI DI PRESTAZIONE"
     }
@@ -5770,7 +5793,11 @@
       "primeraVictoria": "PRIMA VITTORIA",
       "cinta": "FIOCCO {0}!",
       "sinRecuperacion": "Tra una lotta e l'altra non c'è recupero: ogni {@names.pokemon} resta con i {@stats.ps} che gli rimanevano.",
-      "conRecuperacion": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi e quelli esausti tornano con un terzo."
+      "conRecuperacion": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi e quelli esausti tornano con un terzo.",
+      "conRecuperacionExtremo": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi.",
+      "curaTorneo": "Tra una lotta e l'altra la squadra si cura del tutto, anche chi è esausto.",
+      "curaTorneoExtremo": "Tra una lotta e l'altra la squadra si cura del tutto.",
+      "curaUltima": "Quando superi una Palestra o uno dei {@names.altoMando}, la squadra si cura del tutto."
     },
     "estado": {
       "sinCuenta": "Il tuo account non risponde: nuovo tentativo…",
@@ -5943,6 +5970,7 @@
     },
     "fin": {
       "abandonoPropio": "Hai lasciato la partita: conta come sconfitta.",
+      "abandonoNoCuenta": "Hai lasciato la partita nei primi secondi: non conta.",
       "tuLado": "La tua parte",
       "elRival": "L'avversario",
       "enPie": "{0} di {1} in piedi",
@@ -7704,7 +7732,7 @@
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "rest": {
-      "que": "Recuperi tutti i {@stats.ps} e ti liberi degli altri stati, ma resti {@statuses.sueno.afectado} per 8 s. Ti svegli al primo colpo.",
+      "que": "Recuperi tutti i {@stats.ps} e ti liberi degli altri stati, ma resti {@statuses.sueno.afectado} per 12 s. Ogni colpo che subisci ha il 50% di probabilità di svegliarti.",
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "bide": {

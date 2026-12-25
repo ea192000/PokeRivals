@@ -1456,6 +1456,8 @@ var zn = class {
     confuseDuration = m.duracion;
     confuseStumbles = 0;
     sleepLeft = 0;
+    // How likely each hit is to wake it: 1 (the first one does) in every sleep but Rest's (attacks/rest.js)
+    wakeChance = 1;
     raizLeft = 0;
     stages = new Map;
     menores = new zn(this);
@@ -1582,8 +1584,8 @@ var zn = class {
         left: Math.max(0, n)
       }), this.drawBars(), o - i
     }
-    sleep(e = ge.duracion) {
-      return this.fainted || this.retired || this.sleepLeft > 0 || !(e > 0) ? !1 : (this.sleepLeft = e, this.hitsTaken += 1, this.play(`Sleep`, !0) || this.play(`Idle`, !0), this.drawBars(), !0)
+    sleep(e = ge.duracion, wakeChance = 1) {
+      return this.fainted || this.retired || this.sleepLeft > 0 || !(e > 0) ? !1 : (this.sleepLeft = e, this.wakeChance = wakeChance, this.hitsTaken += 1, this.play(`Sleep`, !0) || this.play(`Idle`, !0), this.drawBars(), !0)
     }
     wake() {
       return this.sleepLeft <= 0 ? !1 : (this.sleepLeft = 0, this.retornos.terminar(`dormir`, this.clock), !this.fainted && this.anim.nombre === `Sleep` && this.play(`Idle`, !0), this.drawBars(), !0)
@@ -1645,7 +1647,8 @@ var zn = class {
           transcurrido: this.paraTime
         } : null,
         sueno: this.sleepLeft > 0 ? {
-          restante: this.sleepLeft
+          restante: this.sleepLeft,
+          wakeChance: this.wakeChance
         } : null,
         congelado: this.freezeLeft > 0 ? {
           restante: this.freezeLeft
@@ -1708,7 +1711,7 @@ var zn = class {
       e.quemadura && (this.burnTime = e.quemadura.transcurrido), e.veneno && (this.poisonTime = e.veneno.transcurrido, this.poisonGrave = e.veneno.grave, this.toxicTicks = e.veneno.pinchazos), e.paralisis && (this.paraTime = e.paralisis.transcurrido), this.freezeLeft = e.congelado?.restante ?? 0
     }
     dormirDelBanco(e) {
-      e.sueno && (this.sleepLeft = e.sueno.restante, this.play(`Sleep`, !0) || this.play(`Idle`, !0))
+      e.sueno && (this.sleepLeft = e.sueno.restante, this.wakeChance = e.sueno.wakeChance ?? 1, this.play(`Sleep`, !0) || this.play(`Idle`, !0))
     }
     tickHielo(e) {
       this.freezeLeft > 0 && (this.freezeLeft = Math.max(0, this.freezeLeft - e), this.freezeLeft <= 0 && this.drawBars())
@@ -2517,7 +2520,9 @@ var Yn = {
       !(this.holdFrame !== null && this.anim.nombre === this.holdName && this.anim.frame >= this.holdFrame && !this.anim.loop) && this.freezeLeft <= 0 && (this.anim = ln(this.anim, n, e * (this.anim.ritmo ?? 1))), this.anim.done && !r.done && (this.anim = this.fainted ? {
         ...this.anim,
         done: !0
-      } : F(this.idleName, !0)), this.refreshTexture()
+      } : F(this.idleName, !0));
+      // Still asleep after a hit (Rest): back to lying down, not standing
+      this.sleepLeft > 0 && this.anim.nombre === this.idleName && this.play(`Sleep`, !0), this.refreshTexture()
     }
     tickTimers(e) {
       this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e * (window.__PR_NATURALEZAS?.ritmoEsquiva?.(this) ?? 1)), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
@@ -3048,7 +3053,7 @@ var Y = {
     puedeEvolucionar;
     bayaGastada = !1;
     bandaGastada = !1;
-    // A Z crystal in the item slot, exhausted for this fight (in the berry slot it is bayaGastada)
+    // What gets used up in the item slot (a Z crystal, or MissingNo.'s berry) is spent; in the berry slot it is bayaGastada
     equipableGastado = !1;
     // Life Orb: one charge per cast identity (not per mon or per stray hit).
     // Each damaging cast opens an id; the first damage of that id charges; when the process ends
@@ -3061,23 +3066,36 @@ var Y = {
     vidaVista = -1;
     restosAcumulado = 0;
     constructor(e, t) {
-      this.equipable = Je(e.equipable), this.baya = Xe(e.baya), this.puedeEvolucionar = t == null ? 0 : pasosEvo(t)
+      // MissingNo. holds any item in either slot
+      let any = t === 1e3 && (id => Je(id) ?? Xe(id));
+      this.equipable = (any || Je)(e.equipable), this.baya = (any || Xe)(e.baya), this.puedeEvolucionar = t == null ? 0 : t === 1e3 ? 2 : pasosEvo(t)
     }
     get vacio() {
       return !this.equipable && !this.baya
     }
-    lleva(e) {
-      // Magic Room: equipped items have no effect
-      if (window.__PR_CLIMA?.ignoraObjetos?.()) return;
-      let t = this.equipable?.efecto;
-      return t?.k === e ? t : void 0
+    // An item does the same in either slot (MissingNo. holds any item in both), so an effect is looked up in the two.
+    // type: only the item of that type (gems, resist berries, type boosters).
+    // item: the one with this effect, used up or not, Magic Room or not
+    item(k, type) {
+      return prEsEfecto(this.equipable, k, type) ? this.equipable : prEsEfecto(this.baya, k, type) ? this.baya : void 0
     }
-    bayaSinGastar(e) {
-      if (window.__PR_CLIMA?.ignoraObjetos?.()) return;
-      let t = this.bayaGastada ? void 0 : this.baya?.efecto;
-      return t?.k === e ? t : void 0
+    // unspent: the effect of what gets used up, while it was not used up yet
+    unspent(k, type) {
+      return !this.bayaGastada && prEsEfecto(this.baya, k, type) ? this.baya.efecto : !this.equipableGastado && prEsEfecto(this.equipable, k, type) ? this.equipable.efecto : void 0
+    }
+    // Magic Room: equipped items have no effect
+    lleva(k, type) {
+      return prIgnoraObjetos() ? void 0 : this.item(k, type)?.efecto
+    }
+    bayaSinGastar(k, type) {
+      return prIgnoraObjetos() ? void 0 : this.unspent(k, type)
     }
   };
+
+function prEsEfecto(item, k, type) {
+  let f = item?.efecto;
+  return f?.k === k && (type === void 0 || f.tipo === type)
+}
 
 // "Choice" items with a single attack: Band and Specs give that attack one more charge;
 // the Scarf, one more dodge (canDash / startDash)
@@ -3087,18 +3105,18 @@ function prIgnoraObjetos() {
 }
 
 function prExclusivoSinTransformar(e, k) {
-  if (prIgnoraObjetos()) return !1;
-  let PX = e.objetos?.equipable?.efecto;
-  return !!(PX && PX.k === k && PX.especies?.includes(e.data?.dex) && !window.__PR_PASIVAS_COMBATE?.transformado?.(e))
+  return !!e.objetos?.lleva(k)?.especies?.includes(e.data?.dex) && !window.__PR_PASIVAS_COMBATE?.transformado?.(e)
 }
 
 function prEleccion(e) {
-  let o = e.objetos?.equipable?.efecto?.k;
+  let o = e.objetos;
   if (!o || !e.moves || e.moves.length !== 1) return;
-  if (e.moves[0]) e.moves[0].__eleccionPerdida = !1;
-  if (o === `panuelo`) return e.dashExtraMax = 1, void(e.dashExtra = 1);
-  if (o !== `cintaEleccion` && o !== `gafasEleccion`) return;
-  let m = e.moves[0];
+  let m = e.moves[0],
+    // Band and Specs together: one charge each
+    n = (o.item(`cintaEleccion`) ? 1 : 0) + (o.item(`gafasEleccion`) ? 1 : 0);
+  if (m) m.__eleccionPerdida = 0;
+  if (o.item(`panuelo`)) e.dashExtraMax = 1, e.dashExtra = 1;
+  if (!n) return;
   // Bases only once: when leaving Magic Room charges are not duplicated
   if (m.__eleccionBaseCargas == null) m.__eleccionBaseCargas = Math.floor(m.cargas ?? 1);
   if (m.__eleccionBaseCooldown == null) m.__eleccionBaseCooldown = m.cooldown;
@@ -3108,23 +3126,26 @@ function prEleccion(e) {
   if (!yaMulti) {
     m.recargaS = m.__eleccionBaseCooldown, m.cooldown = Math.min(m.__eleccionBaseCooldown, .6), m.__eleccionCorta = !0
   } else m.__eleccionCorta = !1;
-  // Only marks an extra charge if the item could add one (natural 3 → 0)
-  m.__cargaEleccion = c < 3 ? 1 : 0, m.cargas = Math.min(3, c + m.__cargaEleccion), e.setMoves?.(e.moves), e.recursos?.sincronizarEleccion?.(e.moves)
+  // How many of them it started with (and which), and only the charges they could add (3 at most: natural 3 → 0)
+  m.__eleccionObjetos = n, m.__eleccionSuyos = [`cintaEleccion`, `gafasEleccion`].filter(k => o.item(k));
+  m.__cargaEleccion = Math.max(0, Math.min(3 - c, n)), m.cargas = Math.min(3, c + m.__cargaEleccion), e.setMoves?.(e.moves), e.recursos?.sincronizarEleccion?.(e.moves)
 }
 
 function prDashExtraActiva(e) {
-  return e.dashExtra > 0 && !(prIgnoraObjetos() && e.objetos?.equipable?.efecto?.k === `panuelo`)
+  return e.dashExtra > 0 && !(prIgnoraObjetos() && e.objetos?.item(`panuelo`))
 }
 
-// The Choice item was lost in the fight (Knock Off, Thief…): the extra dodge (Scarf) or the extra charge and the
-// short wait (Band / Specs) go with it. The charge is parked like in Magic Room (catalogo-*.js reads __eleccionPerdida).
+// The Choice item was lost in the fight (Knock Off, Thief…): the extra dodge (Scarf) or its extra charge go with it, and
+// the short wait with the last one (Band / Specs). The charge is parked like in Magic Room (catalog.js reads how many
+// were lost, __eleccionPerdida). One stolen in the fight never gave a charge: losing it takes nothing away.
 function prEleccionPerdida(e, cosa) {
   let o = cosa?.efecto?.k;
   if (o === `panuelo`) return e.dashExtraMax = 0, void(e.dashExtra = 0);
   if (o !== `cintaEleccion` && o !== `gafasEleccion`) return;
   let m = e.moves && e.moves.length === 1 ? e.moves[0] : null;
-  if (!m) return;
-  m.__eleccionPerdida = !0, e.recursos?.sincronizarEleccion?.(e.moves)
+  if (!m?.__eleccionSuyos?.includes(o)) return;
+  m.__eleccionSuyos = m.__eleccionSuyos.filter(k => k !== o);
+  m.__eleccionPerdida = (m.__eleccionPerdida || 0) + 1, e.recursos?.sincronizarEleccion?.(e.moves)
 }
 if (typeof window < `u`) window.__PR_ELECCION_PERDIDA = prEleccionPerdida;
 if (typeof window < `u`) window.__PR_POLVO_VELOZ = e => prExclusivoSinTransformar(e, `polvoVeloz`) ? Y.polvoVeloz : 1;
@@ -3133,17 +3154,15 @@ if (typeof window < `u`) window.__PR_POLVO_VELOZ = e => prExclusivoSinTransforma
 function prMultStatObjeto(e, k) {
   let n = e?.objetos;
   if (!n || prIgnoraObjetos()) return 1;
-  let PX = n.equipable?.efecto,
-    f = 1,
-    uno = e.moves?.length === 1;
+  let f = 1,
+    uno = e.moves?.length === 1,
+    dex = e.data?.dex;
   // Exclusives, only on their species: Thick Club (Attack ×2), Light Ball (Attack and Sp. Atk ×2)
-  if (PX?.especies && PX.especies.includes(e.data?.dex)) {
-    PX.k === `hueso` && k === `ataque` && (f *= Y.exclusivo);
-    PX.k === `bolaLuminosa` && (k === `ataque` || k === `ataqueEspecial`) && (f *= Y.exclusivo)
-  }
+  k === `ataque` && n.lleva(`hueso`)?.especies.includes(dex) && (f *= Y.exclusivo);
+  (k === `ataque` || k === `ataqueEspecial`) && n.lleva(`bolaLuminosa`)?.especies.includes(dex) && (f *= Y.exclusivo);
   // Choice items: ×1.5 only with a single attack (the game's own condition)
-  PX?.k === `cintaEleccion` && k === `ataque` && uno && (f *= Y.eleccion);
-  PX?.k === `gafasEleccion` && k === `ataqueEspecial` && uno && (f *= Y.eleccion);
+  k === `ataque` && uno && n.lleva(`cintaEleccion`) && (f *= Y.eleccion);
+  k === `ataqueEspecial` && uno && n.lleva(`gafasEleccion`) && (f *= Y.eleccion);
   k === `velocidad` && n.lleva(`panuelo`) && uno && (f *= Y.eleccion);
   // Untransformed Ditto: Quick Powder (Speed ×2) and Metal Powder (Defense ×2)
   k === `velocidad` && prExclusivoSinTransformar(e, `polvoVeloz`) && (f *= Y.polvoVeloz);
@@ -3170,23 +3189,16 @@ function ii(ctx, e, t) {
   // Magic Room: no item bonus (also exclusives / Choice items that read the effect directly)
   if (prIgnoraObjetos()) return 1;
   let r = Y,
-    f = 1,
-    PX = n.equipable?.efecto;
-  if (PX) {
-    // Exclusives (Thick Club, Light Ball) and Choice Band / Specs change the stat: prMultStatObjeto
-    if (PX.especies || PX.k === `cintaEleccion` || PX.k === `gafasEleccion`) f = 1;
-    else if (n.lleva(`cintaFuerte`)) f = t.clase === `fisico` ? r.cinta : 1;
-    else if (n.lleva(`gafas`)) f = t.clase === `especial` ? r.cinta : 1;
-    else if (n.lleva(`vidasfera`)) f = r.vidasfera.factor;
-    else {
-      let i = n.lleva(`tipo`);
-      f = i && i.tipo === t.tipo ? r.tipo : 1
-    }
-  }
-  // Type gem (berry slot): first matching-type damaging move hits harder, then consumes
-  let g = n.bayaSinGastar(`gema`);
-  if (g && g.tipo === t.tipo && (t.poder > 0 || (t.danoFijo ?? 0) > 0) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(ctx, e)) {
-    f *= r.gema, li(ctx, e, n)
+    f = 1;
+  // Two held items multiply. Exclusives (Thick Club, Light Ball) and Choice Band / Specs change the stat: prMultStatObjeto
+  t.clase === `fisico` && n.lleva(`cintaFuerte`) && (f *= r.cinta);
+  t.clase === `especial` && n.lleva(`gafas`) && (f *= r.cinta);
+  n.lleva(`vidasfera`) && (f *= r.vidasfera.factor);
+  n.lleva(`tipo`, t.tipo) && (f *= r.tipo);
+  // Type gem: first matching-type damaging move hits harder, then consumes
+  let g = n.bayaSinGastar(`gema`, t.tipo);
+  if (g && (t.poder > 0 || (t.danoFijo ?? 0) > 0) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(ctx, e)) {
+    f *= r.gema, li(ctx, e, n, g)
   }
   // Z crystal: damage × (Z power / base), once per cast (prepared in battle-scene before cast)
   f *= window.__PR_Z?.factorDano?.(e, t) ?? 1;
@@ -3228,8 +3240,8 @@ function ai(e, t) {
 function oi(e, t, n, r, i) {
   if (!t.objetos && !n.objetos) return 1;
   let a = i > 1 && t.objetos?.lleva(`experto`) ? Y.experto : 1,
-    o = n.objetos?.bayaSinGastar(`resiste`);
-  return o && o.tipo === r.tipo && (i > 1 || o.tipo === `normal`) && n.objetos && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, n) && (a *= Y.resiste, li(e, n, n.objetos)), a
+    o = n.objetos?.bayaSinGastar(`resiste`, r.tipo);
+  return o && (i > 1 || o.tipo === `normal`) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, n) && (a *= Y.resiste, li(e, n, n.objetos, o)), a
 }
 
 function si(e, t, n) {
@@ -3237,7 +3249,7 @@ function si(e, t, n) {
   return !r?.lleva(`banda`) || r.bandaGastada || n < t.hp || t.hp <= 1 || t.isInvulnerable ? n : (window.__PR_PASIVAS_COMBATE?.rumiaSalva?.(e, t, `bandaGastada`) || (r.bandaGastada = !0, window.__PR_PASIVAS_COMBATE?.trasGastarObjeto?.(e, t, `bandaGastada`)), V(e, {
     tipo: `objeto`,
     a: t,
-    objeto: r.equipable?.id ?? 0
+    objeto: r.item(`banda`)?.id ?? 0
   }), t.hp - 1)
 }
 
@@ -3253,13 +3265,14 @@ function ci(e, t, n, r, i) {
   t.objetos && (t.objetos.sinDano = 0), n.objetos?.lleva(`casco`) && prEsContacto(r) && r.clase === `fisico` && t.isAlive && t.takeStatusDamage(Math.max(1, Math.round(i * Y.casco))) > 0 && V(e, {
     tipo: `objeto`,
     a: n,
-    objeto: n.objetos.equipable?.id ?? 0
+    objeto: n.objetos.item(`casco`)?.id ?? 0
   });
   // Shell Bell: whoever hits on contact recovers part of the damage
   t.objetos?.lleva(`cascabel`) && prEsContacto(r) && t.isAlive && t.heal(Math.max(1, Math.round(i * Y.cascabel)));
   // Jaboca (physical) and Rowap (special): the attacker loses part of their max HP and the berry is consumed
-  let PB = n.objetos;
-  PB && t.isAlive && (r.clase === `fisico` && PB.bayaSinGastar(`jaboca`) || r.clase === `especial` && PB.bayaSinGastar(`rowap`)) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, n) && (li(e, n, PB), t.takeStatusDamage(Math.max(1, Math.round(t.maxHp * Y.jaboca))));
+  let PB = n.objetos,
+    PJ = PB && t.isAlive && (r.clase === `fisico` ? PB.bayaSinGastar(`jaboca`) : r.clase === `especial` ? PB.bayaSinGastar(`rowap`) : void 0);
+  PJ && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, n) && (li(e, n, PB, PJ), t.takeStatusDamage(Math.max(1, Math.round(t.maxHp * Y.jaboca))));
   let a = t.objetos;
   // Once per cast identity. Magic Room (carries null) neither charges nor leaves a
   // crossed balance: the id stays open until a hit with the item active or until
@@ -3281,13 +3294,16 @@ function prIdVidasfera(e, t) {
   return i ?? e.__vidasferaLanzo
 }
 
-function li(e, t, n) {
-  // Cud Chew: the first time the effect fires, but the berry remains
-  let r = window.__PR_PASIVAS_COMBATE?.alGastarBaya?.(e, t, n);
-  r || (n.bayaGastada = !0, window.__PR_PASIVAS_COMBATE?.trasGastarBaya?.(e, t, n)), V(e, {
+// used: the effect that fired (what bayaSinGastar gave), to spend the item of its slot; without it, the berry slot's
+function li(e, t, n, used) {
+  let flag = used && n.equipable?.efecto === used ? `equipableGastado` : `bayaGastada`,
+    id = (flag === `bayaGastada` ? n.baya : n.equipable)?.id ?? 0,
+    // Cud Chew: the first time the effect fires, but the berry remains
+    r = window.__PR_PASIVAS_COMBATE?.alGastarBaya?.(e, t, n, flag);
+  r || (n[flag] = !0, window.__PR_PASIVAS_COMBATE?.trasGastarBaya?.(e, t, n, flag)), V(e, {
     tipo: `objeto`,
     a: t,
-    objeto: n.baya?.id ?? 0
+    objeto: id
   })
 }
 typeof window < `u` && (window.__PR_GASTAR_BAYA = li);
@@ -3817,11 +3833,11 @@ function Oi(e, t, n, r) {
     c = r.critico ?? 0;
   if (PC?.chanceCritico?.(t)) c = Math.max(c, kn.alto);
   // Scope Lens / Leek / Lucky Punch: Magic Room turns them off
-  let PO = prIgnoraObjetos() ? null : t.objetos?.equipable?.efecto;
-  c > 0 && PO?.k === `periscopio` && (c = Math.min(1, c + Y.periscopio));
-  c > 0 && PO?.k === `puerro` && PO.especies.includes(t.data?.dex) && (c = Math.min(1, c * 2));
+  let PO = t.objetos;
+  c > 0 && PO?.lleva(`periscopio`) && (c = Math.min(1, c + Y.periscopio));
+  c > 0 && PO?.lleva(`puerro`)?.especies.includes(t.data?.dex) && (c = Math.min(1, c * 2));
   // Lucky Punch: Chansey only; its damaging hits have a high crit chance (+2 stages → 50%)
-  PO?.k === `punoSuerte` && PO.especies.includes(t.data?.dex) && (c = Math.max(c, Y.punoSuerte));
+  PO?.lleva(`punoSuerte`)?.especies.includes(t.data?.dex) && (c = Math.max(c, Y.punoSuerte));
   if (!t.menores.enfocado && !(c > 0)) return 1;
   let i = Rn(t.menores.gastarFoco(), c, L(e).siguiente);
   // Battle Armor / Shell Armor: never a crit (not even with focus)
@@ -3882,6 +3898,16 @@ function Ai(e, t, n, r, i, a, o) {
   i > 0 && ci(e, t, n, r, i)
 }
 
+// A hit that takes HP wakes whoever sleeps: always, or with the chance its own sleep gives (Rest). That chance is rolled
+// with the fight's seeded random, the same one on every device of a network battle and in the replay; the other sleeps
+// roll nothing. sure: a hit that wakes no matter what (Nightmare)
+function wakeByHit(e, t, n, sure) {
+  n > 0 && t.isAsleep && ze(1, n) === 0 && (sure || t.wakeChance >= 1 || h(t.wakeChance, L(e).siguiente)) && t.wake() && V(e, {
+    tipo: `desperto`,
+    a: t
+  })
+}
+
 function ji(e, t, n, r, i, a) {
   let {
     dano: o,
@@ -3896,10 +3922,7 @@ function ji(e, t, n, r, i, a) {
     efectividad: s,
     movimiento: r.moveId,
     desde: a
-  }), c.barrera && o > 0 && c.barrera.alAbsorber?.(a), o > 0 && n.menores.marcarGolpe(), o > 0 && n.isAsleep && ze(1, o) === 0 && n.wake() && V(e, {
-    tipo: `desperto`,
-    a: n
-  }), o > 0 && n.isAlive && n.menores.subirPorFuria() && Ji(e, n, `ataque`, 1, _.baja, 6)
+  }), c.barrera && o > 0 && c.barrera.alAbsorber?.(a), o > 0 && n.menores.marcarGolpe(), wakeByHit(e, n, o, r.wakes), o > 0 && n.isAlive && n.menores.subirPorFuria() && Ji(e, n, `ataque`, 1, _.baja, 6)
 }
 
 function Mi(e, t, n, r) {
@@ -3988,10 +4011,7 @@ function Fi(e, t, n, r, i, o = t.pos) {
     movimiento: i.moveId,
     desde: o,
     devolucion: !0
-  }), c > 0 && n.isAsleep && ze(1, c) === 0 && n.wake() && V(e, {
-    tipo: `desperto`,
-    a: n
-  }), {
+  }), wakeByHit(e, n, c, i.wakes), {
     defender: n,
     dano: c,
     efectividad: 1

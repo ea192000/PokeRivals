@@ -65,7 +65,8 @@ var T = .22,
     }
   };
 
-var O = e => !!e.objetos?.equipable,
+// Knock Off hits harder a foe that holds something it can throw away
+var O = e => !!window.__PR_PASIVAS_COMBATE?.huecoTirable?.(e),
   k = {
     carga: n.corto,
     alcance: 46,

@@ -1,7 +1,7 @@
 // FRIENDS screens. ACCOUNT box: the USER CODE row (under the username) with COPY, to give the code to a friend.
 // CHAT windows: docked at the bottom from the left, side by side, over any screen but battles (hidden while a
 // battle is on screen). Each one: clicking its title bar minimizes it (only the bar stays, with the unread count) or
-// opens it again, its ACTIONS list (HOST GAME, ADD TO FRIENDS, BLOCK; the dropdown of the gym's HEAL) and close. Opening a chat does not open it for the other; to them it opens when a message arrives.
+// opens it again, its ACTIONS list (HOST GAME or JOIN GAME, ADD TO FRIENDS, BLOCK; the dropdown of the gym's HEAL) and close. Opening a chat does not open it for the other; to them it opens when a message arrives.
 // The network is friends-net.js (window.__PR_AMIGOS).
 (function () {
   "use strict";
@@ -434,6 +434,10 @@
     v.input.disabled = !habla;
     v.enviar.disabled = !habla;
     v.alojar.disabled = !st.online || bloqueado;
+    // Their room is open: HOST GAME is JOIN GAME, into theirs (its width may change with the list open: shapes again)
+    v.joins = st.estado === "sala";
+    var jugar = v.alojar.querySelector(".texto-btn"), queJugar = v.joins ? t.unirseAccion : t.alojar;
+    if (jugar.textContent !== queJugar) { jugar.textContent = queJugar; window.__PR_UI.formar(v.alojar.parentNode); }
     v.perfil.disabled = !st.online || bloqueado || !window.__PR_RESUMEN_UI;
     v.regalo.disabled = !st.online || bloqueado || !!regaloMio(v.pub) || !window.__PR_REGALOS_UI;
     v.bloquear.querySelector(".texto-btn").textContent = bloqueado ? t.desbloquear : t.bloquear;
@@ -481,8 +485,8 @@
     };
     // VIEW PROFILE: their ACCOUNT SUMMARY (account-summary.js), asked to them (only connected)
     v.perfil = opcion(t.verPerfil, function () { pedirPerfil(pub); }, "persona");
-    // HOST GAME: NETWORK BATTLE with the room open, and the invitation in their chat
-    v.alojar = opcion(t.alojar, function () { minimizar(v, true); if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo("alojar", pub); }, "monitor");
+    // HOST GAME: NETWORK BATTLE with the room open, and the invitation in their chat (JOIN GAME: see pintarEstado)
+    v.alojar = opcion(t.alojar, function () { minimizar(v, true); if (window.__PR_ONLINE) window.__PR_ONLINE.conAmigo(v.joins ? "unirse" : "alojar", pub); }, "monitor");
     // SEND GIFT: as in the room (only connected, one at a time)
     v.regalo = opcion(t.regalo, function () { elegirRegalo(pub); }, "regalo");
     // ADD TO FRIENDS: only while they are not one

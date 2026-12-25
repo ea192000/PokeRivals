@@ -1,8 +1,9 @@
-// Linux only (lib.rs adds it): WebKitGTK comes without WebRTC, so RTCPeerConnection is the program's own (rtc.rs).
+// Linux only (lib.rs adds it): WebKitGTK comes without WebRTC in most distributions, so RTCPeerConnection is the
+// program's own (rtc.rs). Also where WebKitGTK has one: every Linux connects with the same, tested one.
 // Only what the game uses: data channels with text, offer and answer with every candidate already in the SDP
 // (iceGatheringState is "complete" as soon as the description is set), connectionState and close.
 (function () {
-  if (typeof window.RTCPeerConnection === "function" || !window.__TAURI_INTERNALS__) return;
+  if (!window.__TAURI_INTERNALS__) return;
   var call = function (cmd, args) { return window.__TAURI_INTERNALS__.invoke(cmd, args || {}); };
   var quiet = function () { /* closed */ };
 

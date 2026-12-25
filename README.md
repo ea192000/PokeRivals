@@ -309,7 +309,8 @@ and the programs for Windows, Linux and Android can play together.
 In the ONLINE screen, **FRIENDS** lists your friends and whether they are
 online, in a room or in a battle. Add a friend with their user code, shown in
 the account menu. Double-click a friend to open a chat; its ACTIONS menu hosts a
-battle, sends a gift, removes or blocks them.
+battle, or joins theirs if they are already hosting (as a spectator when the
+rival's place is taken), sends a gift, removes or blocks them.
 
 Friends are found and messages passed through public Nostr relays, encrypted;
 this project has no server of its own. Battles with friends use a direct WebRTC
@@ -396,7 +397,7 @@ The Linux program carries its own WebRTC, compiled into it (`tauri/src/rtc.rs`):
 the WebKitGTK of most distributions, Ubuntu's included, comes without it, and
 without WebRTC the friends, battles online and profile transfer do not work.
 Nothing extra needs to be installed for it. If it cannot be built, the script
-builds again without it and the game uses the system's WebRTC, if there is one.
+stops and no AppImage is made.
 
 The result is `tauri/dist/PokeRivals.AppImage`, and next to it `data.pkr` and
 the release files `PokeRivals-Linux.zip` and `PokeRivals-Data.zip`. It accepts

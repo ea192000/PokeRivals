@@ -4,7 +4,7 @@
   },
   "potions": {
     "curar": "HEAL",
-    "cura": "+{0}%",
+    "cura": "UP TO {0}%",
     "curaTodo": "ALL",
     "aria": "Heal {0}"
   },
@@ -551,7 +551,7 @@
     "no": "{@common.no}",
     "sinMega": "NO MEGA",
     "sinDinamax": "NO DYNAMAX",
-    "sinTera": "NO TERA",
+    "sinTera": "NO {@onlineScreen.tera}",
     "sinZ": "NO {@names.cristalZ|plural|mayus}",
     "sinObjetos": "NO ITEMS",
     "sinEv": "NO EFFORT POINTS",
@@ -674,7 +674,6 @@
     "repGana": "{0} WINS",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "objetoEn": "item on {0}",
     "equipoInvalido": "{0} (invalid)",
     "equipoRechazado": "The host rejected your team: it has something the game does not allow.",
     "partidaInvalida": "The battle the host sent does not follow the room rules.",
@@ -856,7 +855,7 @@
     },
     "error": {
       "nombre": "Glitch",
-      "que": "It can use any {@names.movimiento}. Its form and its type change according to its position in the team. The items you use in battle are not used up and can activate again every time it enters the field.",
+      "que": "It can use any {@names.movimiento}. Its form and its type change according to its position in the team. Items can be equipped in any slot, and the ones used in battle are not used up and can activate again every time it enters the field.",
       "cuando": "A program error: there's no predicting what might happen."
     },
     "filter": {
@@ -3046,7 +3045,7 @@
       "texto": "Equip the {@items.134} on a {@names.pokemon} and send it out in battle."
     },
     "usarTera": {
-      "titulo": "USE A TERA",
+      "titulo": "TERASTALLIZE A {@names.pokemon|mayus}",
       "texto": "Equip the {@items.135} or the {@items.136} on a {@names.pokemon} and send it out in battle."
     },
     "usarZ": {
@@ -4133,10 +4132,14 @@
       "pelea": "Your active team fights, in its lineup order. You pick the members in {@trainingScreen.equipo}.",
       "detalle": "{0} Losing ends the encounter and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. During the encounter your team is locked: pick it before starting. Routes don't advance the ladder: they pay gold and tickets.",
       "aMedias": "ENCOUNTER IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH THEIR CURRENT {@stats.ps}",
+      "torneoAMedias": "TOURNAMENT IN PROGRESS · YOU PICK UP WHERE YOU LEFT OFF, WITH FULL {@stats.ps}",
       "perderVuelve": "LOSING SENDS YOU BACK TO {@trainers.lorelei|mayus}",
       "perderCierra": "LOSING ENDS THE ENCOUNTER",
       "reglasLiga": "{0} BATTLES IN A ROW · YOUR TEAM HEALS BETWEEN BATTLES · {1}",
-      "detalleLiga": "{0} Losing sends you back to {@trainers.lorelei} and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. You can change your team between battles. Routes don't advance the ladder: they pay gold and tickets.",
+      "detalleLiga": "Between battles your team heals completely and you can change it. Losing sends you back to {@trainers.lorelei} and you keep what you earned. The first win against each rival pays tickets only once; the badge pays the {@names.caramelo|plural}. Routes don't advance the ladder: they pay gold and tickets.",
+      "detalleDesafio": "{0} Losing ends the challenge and you keep what you earned. Completing it pays {1} tickets, only the first time. During the challenge your team is locked: pick it before starting.",
+      "detalleUltima": "{0} Losing ends the challenge and you keep what you earned. Completing it pays {1} gold, only the first time. During the challenge your team is locked: pick it before starting.",
+      "detalleTorneo": "{0} The battles pay no gold or tickets: winning all {1} pays {2} gold, every time. Losing ends the tournament. During the tournament your team is locked: pick it before starting.",
       "reglas": "{0} BATTLES IN A ROW · YOU RECOVER HALF OF WHAT YOU LOST BETWEEN BATTLES · {1}",
       "reglasDelEncuentro": "Encounter rules",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4652,6 +4655,21 @@
         "paraSiempre": "FOREVER",
         "todoBrilla": "Your whole collection already shines."
       },
+      "buscador": {
+        "restablecer": "{@onlineScreen.restablecer}",
+        "campo": {
+          "pokemon": "SEARCH BY NAME OR NO.",
+          "objeto": "{@gifts.buscarObjeto}"
+        },
+        "etiqueta": {
+          "pokemon": "{@hub.pokedex.buscarEtiqueta}",
+          "objeto": "{@editorFilters.buscarAriaObj}"
+        },
+        "nada": {
+          "pokemon": "{@hub.pokedex.ninguno}.",
+          "objeto": "{@editorFilters.nadaObj}"
+        }
+      },
       "tenes": {
         "objeto": {
           "zero": "You have none.",
@@ -4835,7 +4853,7 @@
     "teraAstral": "Powers up its second type (if single-typed, one based on its {@names.movimiento|plural}): its {@names.movimiento|plural} of that type get double the type bonus, and when taking hits only that type's weaknesses and resistances apply.",
     "piedra": "Evolves the {@names.pokemon} that evolve with it. Used once.",
     "cable": "Evolves the {@names.pokemon} that evolve by trade. Used once.",
-    "pocion": "Heals {0}% of the {@stats.ps} a {@names.pokemon} has lost. Used at the gym, between battles, from {@potions.curar} in the lineup. Consumed.",
+    "pocion": "Heals a {@names.pokemon} up to {0}% of its {@stats.ps}. Used at the gym, between battles, from {@potions.curar} in the lineup. Consumed.",
     "pocionTodo": "Heals all the {@stats.ps} a {@names.pokemon} has lost. Used at the gym, between battles, from {@potions.curar} in the lineup. Consumed.",
     "mega": "Mega Evolves into {0} the first time it enters the field and goes back to normal when it returns to the bench.",
     "megaHabilidad": "Mega Evolves into {0} the first time it enters the field and goes back to normal when it returns to the bench. Changes its Ability to {1}: {2}",
@@ -4940,6 +4958,7 @@
       "menu": "ACTIONS",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
+      "unirseAccion": "{@onlineScreen.unirseAccion}",
       "bloquear": "BLOCK USER",
       "agregar": "ADD TO FRIENDS",
       "conectado": "{@friends.estado.conectado}",
@@ -5144,6 +5163,7 @@
       "rival": "{@common.rival}",
       "seCorto": "MATCH CUT SHORT",
       "alguienSeFue": "A player left.",
+      "dejoLaPartida": "{0} left the match.",
       "gana": "{@onlineScreen.repGana}",
       "empate": "{@onlineScreen.repEmpate}"
     }
@@ -5386,6 +5406,9 @@
       "titulo": "{@names.ajustes}",
       "camaraLenta": "SLOW MOTION",
       "camaraLentaQue": "While aiming a ready {@names.movimiento} or choosing a switch, the battle slows down and gradually returns to normal.",
+      "distanciaCamara": "CAMERA DISTANCE",
+      "distanciaCamaraQue": "How close the camera is in battles.",
+      "distanciaCamaraTeclas": "Press {0} to zoom in and {1} to zoom out.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "All game audio.",
       "sonidoTecla": "Press {0} to mute or unmute.",
@@ -5401,8 +5424,8 @@
       "idiomaQue": "The language of the whole game.",
       "pixelExacto": "EXACT PIXEL",
       "pixelExactoQue": "Whole-number scales only: crisp pixel art, even if the game looks smaller. It also helps if your computer is slow.",
-      "pantalla": "SCREEN",
-      "pantallaQue": "The game's resolution is 960×540 and it scales in whole steps.",
+      "pantalla": "{@match.pantalla.entrar}",
+      "pantallaQue": "The game fills the whole screen, with no window borders.",
       "pantallaTecla": "Press {0} to turn it on or off.",
       "datos": "PERFORMANCE DATA"
     }
@@ -5541,7 +5564,7 @@
         "evolutivos": "{0} evolution items",
         "megas": "{0} {@names.megapiedra|plural}",
         "cristalesZ": "{0} {@names.cristalZ|plural}",
-        "especiales": "Dynamax and Terastal"
+        "especiales": "Dynamax and Terastallization"
       },
       "safari": "{@names.safari}: {0}",
       "especiesNuevas": "{0} NEW SPECIES",
@@ -5564,7 +5587,11 @@
       "primeraVictoria": "FIRST WIN",
       "cinta": "{0} RIBBON!",
       "sinRecuperacion": "There is no recovery between battles: each {@names.pokemon} keeps the {@stats.ps} it had left.",
-      "conRecuperacion": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost, and fainted ones come back with a third."
+      "conRecuperacion": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost, and fainted ones come back with a third.",
+      "conRecuperacionExtremo": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost.",
+      "curaTorneo": "Between battles your team heals completely, fainted ones included.",
+      "curaTorneoExtremo": "Between battles your team heals completely.",
+      "curaUltima": "When you beat a gym or an {@names.altoMando} rival, your team heals completely."
     },
     "estado": {
       "sinCuenta": "Your account isn't answering: retrying…",
@@ -5737,6 +5764,7 @@
     },
     "fin": {
       "abandonoPropio": "You left the match: it counts as a loss.",
+      "abandonoNoCuenta": "You left the match in the first seconds: it doesn't count.",
       "tuLado": "Your side",
       "elRival": "The rival",
       "enPie": "{0} of {1} standing",
@@ -7498,7 +7526,7 @@
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "rest": {
-      "que": "You heal all your {@stats.ps} and clear your other statuses, but you fall {@statuses.sueno.afectado} for 8 s. You wake up with the first hit.",
+      "que": "You heal all your {@stats.ps} and clear your other statuses, but you fall {@statuses.sueno.afectado} for 12 s. Each hit you take has a 50% chance to wake you up.",
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "bide": {

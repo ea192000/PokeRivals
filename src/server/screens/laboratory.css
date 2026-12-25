@@ -153,7 +153,7 @@
 
 .historia-lab .quitar-slot:hover,
 .historia-lab .quitar-slot:focus-visible,
-html.modo-mando .historia-lab .quitar-slot:focus {
+html:root .historia-lab .quitar-slot:focus-visible {
   color: var(--claro);
 }
 
@@ -336,7 +336,7 @@ html.modo-mando .historia-lab .quitar-slot:focus {
 
 .cuadro-lab .opcion-lab:hover,
 .cuadro-lab .opcion-lab:focus-visible,
-html.modo-mando .cuadro-lab .opcion-lab:focus {
+html:root .cuadro-lab .opcion-lab:focus-visible {
   background: color-mix(in srgb, var(--cian) 14%, transparent);
   box-shadow: 0 0 0 1px var(--cian);
 }
@@ -363,6 +363,11 @@ html.modo-mando .cuadro-lab .opcion-lab:focus {
   justify-content: center;
   gap: 10px;
   background: #0b0d12f0;
+}
+
+/* The same as the boxes (index.css .cuadro:focus) */
+.capa-regalo.capa-lab:focus {
+  outline: none;
 }
 
 .historia-lab .centro-lab,
@@ -522,7 +527,7 @@ html.modo-mando .cuadro-lab .opcion-lab:focus {
 
 .historia-lab .caja-baya:hover:not(:disabled),
 .historia-lab .caja-baya:focus-visible,
-html.modo-mando .historia-lab .caja-baya:focus {
+html:root .historia-lab .caja-baya:focus-visible {
   --acento: var(--cian);
 }
 
@@ -619,7 +624,7 @@ html.modo-mando .historia-lab .caja-baya:focus {
 
 .cuadro-lab .opcion-baya:hover,
 .cuadro-lab .opcion-baya:focus-visible,
-html.modo-mando .cuadro-lab .opcion-baya:focus {
+html:root .cuadro-lab .opcion-baya:focus-visible {
   --acento: var(--cian);
   color: var(--cian);
 }

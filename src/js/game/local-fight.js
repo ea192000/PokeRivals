@@ -74,10 +74,17 @@ function PRfinEspectador(red, fin) {
     nombres = Array.isArray(red.nombresLados) ? red.nombresLados : [],
     gano = fin.ganador === 0 || fin.ganador === 1,
     lado = gano ? String(nombres[fin.ganador] || (fin.ganador === 0 ? x.anfitrion : x.rival)).toUpperCase() : null;
-  if (fin.motivo === `abandono`) return {
-    titulo: x.seCorto,
-    texto: x.alguienSeFue
-  };
+  // Someone left: whoever stayed wins. Who it was is not known if my own connection never came back: it was cut
+  if (fin.motivo === `abandono`) {
+    let quien = q => red.nombres?.[q] || (q === `host` ? x.anfitrion : x.rival);
+    return red.leftBy ? {
+      titulo: x.gana(String(quien(red.leftBy === `host` ? `guest` : `host`)).toUpperCase()),
+      texto: x.dejoLaPartida(quien(red.leftBy))
+    } : {
+      titulo: x.seCorto,
+      texto: red.sinRed ? x.sinRed : x.alguienSeFue
+    }
+  }
   if (gano) return {
     titulo: x.gana(lado),
     texto: ``
@@ -213,11 +220,12 @@ var k = class {
       rival: this.o.arranque.rival.entrenador
     })
   }
+  // In its first seconds a fight that is left does not count, and the notice says so
   abandonar(e) {
     this.alIrse(this.snapshotVida()), this.cerrar({
       tipo: `jugado`,
       ...e ? {
-        aviso: e
+        aviso: window.__PR_LEAVE?.counted(this.o.arranque.pelea) === !1 ? r().fin.abandonoNoCuenta : e
       } : {},
       rival: this.o.arranque.rival.entrenador
     })
@@ -239,7 +247,6 @@ var k = class {
         vista: t.vista,
         eficaces: t.eficaces,
         vida: t.vida,
-        bayas: t.bayas,
         usos: t.usos,
         esfuerzo: t.esfuerzo,
         iluminacion: !!t.iluminacion,

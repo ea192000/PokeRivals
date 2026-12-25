@@ -1,16 +1,20 @@
 import { Qa as k } from "/js/game/gated-events.js";
 import { Tr as I } from "/js/game/shown-hp.js";
 import { Ia as A, Va as j, za as z } from "/js/game/arena-scene.js";
-import { wr as M, Cr as R } from "/js/game/canvas-scale.js";
+import { wr as M } from "/js/game/canvas-scale.js";
+import { cameraDistance, cameraZoom, setCameraDistance, setSceneGrid, toSceneGrid } from "/js/game/camera-distance.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { Or as F, eo as V, Fo as U, $a as Ae } from "/js/game/switch-picker.js";
 import { Zn as pe, go as ve } from "/js/game/camera-target.js";
 import { Yo as he, Zo as Se } from "/js/game/gamepad-rumble.js";
 import { to as ge, uo as xe, mo as we, Za as ke, ro as je } from "/js/game/move-input.js";
 import { ho as ye } from "/js/game/fog-veil.js";
-import { nr as N, tr as P, Qn as fe } from "/js/game/camera-follow.js";
+import { nr as N, tr as P, Qn as fe, frameOf, placeScene } from "/js/game/camera-follow.js";
+import { drawPortraits } from "/js/game/offscreen-indicator.js";
 import { Xa as H } from "/js/game/battle-hud.js";
 import { Io as _e } from "/js/game/touch-input.js";
 import { co as be } from "/js/game/input-state.js";
+import { t as SceneText } from "/js/engine/text.js";
 import { Oo as De } from "/js/game/touch-buttons.js";
 import { skinDelBot } from "/js/game/bot-skin.js";
 import { textoDelCartel } from "/js/game/stadium-art.js";
@@ -54,6 +58,7 @@ import {
   enviarIntenciones,
   esperarRival,
   fuenteDeRed,
+  hasNextTick,
   vigilarRed
 } from "/js/game/network-lockstep.js";
 import {
@@ -61,7 +66,6 @@ import {
   Na as s,
   _o as c,
   uo as l,
-  xo as u,
   ja as prProy
 } from "/js/rules/regions.js";
 import {
@@ -125,20 +129,45 @@ import {
 import "/js/game/ai-profile.js";
 var Re = class {
   camX = 0;
+  // Closer camera: its zoom now, what it looks at (scene px; null: it goes straight there), who it was following last
+  // time and where they were, and who it keeps in sight (null: your own fighter)
   zoom = 1;
-  zoomIndex = u.initialIndex;
+  mira = null;
+  seguidos = null;
+  blanco = null;
+  encuadrados = null;
+  // The zoom the texts of the scene are drawn for
+  nitidez = 1;
+  // When a held zoom key moves the camera again (ms)
+  repiteTecla = 0;
   // NETWORK BATTLE: which side I am on and who my opponent is (null = local / the usual bot)
   yoId = null;
   rivalId = null;
   subida = 0;
   filtersKey = ``;
+  // Everyone the camera follows has come out once; the fight is over (avisarFin)
+  salieron = !1;
+  acabo = !1;
   dioramaBase = {
     x: 0,
     y: 0
   };
   p;
   constructor(e) {
-    this.p = e
+    this.p = e;
+    let {
+      lens: t,
+      world: n
+    } = e.escena.fx, r = t.add;
+    // Water drops on the lens: they do not grow with the zoom and fall around where what wets it is seen now
+    t.add = e => r.call(t, this.mira ? {
+      ...e,
+      x: e.x + this.dioramaBase.x + this.mira.x * (this.zoom - 1)
+    } : e), n.on(`childAdded`, e => this.afinar(e))
+  }
+  // A text of the scene (damage, notices): as sharp with the camera closer as in the usual view
+  afinar(e) {
+    e instanceof SceneText && (e.resolution = 2 * this.nitidez)
   }
   cursor(e) {
     let {
@@ -160,10 +189,10 @@ var Re = class {
       camara: dtTicks => this.camara(t, i, dtTicks, e),
       tramo: x => this.p.tramo?.(x),
       proyectar: () => this.proyectar(),
-      encuadrar: dt => this.encuadrar(e, t, dt)
+      encuadrar: dt => this.encuadrar(e, t, dt, n.congelada ? 0 : n.dtTicks)
     }), this.p.input.endFrame(), w(`hojas`, () => r.roster.subirUnaHoja()), r.roster.flush(), i
   }
-  // Where the camera goes: the local fighter (and the rival, or the two humans of local multiplayer)
+  // Where the camera goes: your fighter or, if the arena says so (sujetosCamara), the middle of those it frames
   camara(e, t, n, combate) {
     let {
       escena: i,
@@ -171,28 +200,25 @@ var Re = class {
     } = this.p;
     ye(a, e);
     let half = fe(o(a).halfWidth),
-      // Local multiplayer: midpoint between the 2 humans (allies or rivals).
       multi = this.p.sujetosCamara?.(combate),
-      seVe = x => x?.isAlive && !x.isInvisible && x.veloDeNiebla !== `oculto`;
-    // Watching (spectator, replay, WATCH BATTLE): the camera frames every fighter in sight, from the leftmost to the
-    // rightmost (in 2 vs 2 the four of them)
-    if (multi?.todos) {
-      let xs = multi.todos.filter(seVe).map(x => x.pos?.x ?? x.x);
-      if (xs.length) multi = {
-        a: { isAlive: !0, x: Math.min(...xs), z: 240 },
-        b: { isAlive: !0, x: Math.max(...xs), z: 240 }
-      };
-      else multi = null
-    }
-    let a1 = multi?.a || e,
-      cand = multi?.b || t,
-      s = cand && (multi ? cand.isAlive : seVe(cand)) ? cand : void 0,
-      // negative margin => no bias towards P1; only the map clamp applies.
-      alvo = multi && a1?.isAlive && s ? P(`ambos`, a1, s, half, -1e6) : P(this.p.modoCamara, e, s, half);
+      seVe = x => x?.isAlive && !x.isInvisible && x.veloDeNiebla !== `oculto`,
+      alvo;
+    // The closer camera keeps all of them in sight, also who is falling, coming in or hidden: it does not come and go
+    // with each one
+    this.encuadrados = multi?.lista ?? null;
+    if (multi) {
+      let xs = multi.lista.filter(x => !multi.aLaVista || seVe(x)).map(x => x.x);
+      // Nobody in sight for a moment: it waits where it is
+      if (!xs.length) return;
+      // From the leftmost to the rightmost
+      alvo = P(`propio`, {
+        x: (Math.min(...xs) + Math.max(...xs)) / 2
+      }, void 0, half)
+    } else alvo = P(this.p.modoCamara, e, seVe(t) ? t : void 0, half);
     this.camX = N(this.camX, alvo, n)
   }
   proyectar() {
-    this.filtros();
+    this.filtros(), setSceneGrid(this.zoom === 1 ? 1 : this.zoom * this.p.app.renderer.resolution);
     for (let e of this.p.escena.actors) e.applyProjection(this.camX)
   }
   sinFiltros() {
@@ -204,17 +230,84 @@ var Re = class {
     } = this.p.escena, t = `${+!!e.heat.active}${+!!e.lens.active}`;
     t !== this.filtersKey && (this.filtersKey = t, this.p.app.stage.filters = e.screenFilters)
   }
-  encuadrar(e, t, n) {
+  encuadrar(e, t, n, i) {
+    let {
+      escena: r
+    } = this.p;
+    this.teclasDeDistancia(), this.acercar(t, n, i, this.desdeLejos(e, t));
+    for (let t of r.retratos) {
+      let i = e.entrenadorDe(t.id);
+      // The trainer stays on its spot of the floor while the camera moves (battle-scene.js places it a step behind)
+      i && (i.container.x = toSceneGrid(prProy(i.pos.x, i.pos.z, this.camX).sx))
+    }
+    drawPortraits(r.retratos, t => e.entrenadorDe(t), this.dioramaBase, this.zoom, n);
+    let s = r.fx.shakeOffset();
+    r.diorama.position.set(this.dioramaBase.x + s.x, this.dioramaBase.y + s.y)
+  }
+  // The zoom keys move the camera 1% closer or farther; held, they repeat like the keyboard does. Not with a team strip
+  // open (a network guest's is P2's): the camera is in the usual view, and a key may be both (input-state.js codigosDe)
+  teclasDeDistancia() {
+    let {
+      input: e,
+      escena: a
+    } = this.p;
+    if (a.picker.t > 0 || a.pickerP2.t > 0) return;
+    let t = W(`alejar`), n = W(`acercar`), r = +!!e.justPressed(t) - !!e.justPressed(n), i = performance.now();
+    if (r) this.repiteTecla = i + 400;
+    else {
+      if (r = +!!e.isDown(t) - !!e.isDown(n), !r || i < this.repiteTecla) return;
+      this.repiteTecla = i + 33
+    }
+    setCameraDistance(cameraDistance() + r)
+  }
+  // When the camera opens to the usual view: at the start, until those it follows are out (before that they are nowhere),
+  // while you choose who comes in (longer than a tap), since where they can land does not fit in a closer one, and once
+  // the fight is over (by the last KO, the time or the other PC leaving)
+  desdeLejos(combate, propio) {
+    let {
+      picker: e,
+      pickerP2: t
+    } = this.p.escena;
+    this.salieron ||= (this.encuadrados ?? [propio]).every(e => [...combate.lados.keys()].some(t => combate.actorVisibleDe(t) === e));
+    return !this.salieron || this.acabo || combate.termino || e.t > .2 || t.t > .2
+  }
+  // The camera at its distance (camera-distance.js): a window of the usual view on your fighter (propio), or on everyone
+  // the camera follows (as close as they all fit). It glides there: the zoom with the time (dt: seconds) and what it
+  // looks at with the fight (ticks). On the frames in between (ticks: 0) it goes along with whom it was following, who
+  // only move with camX: otherwise the fighter would shake on screens faster than the fight
+  acercar(propio, dt, ticks, lejos) {
     let {
       escena: r,
-      input: i
-    } = this.p, {
-      diorama: a
-    } = r, o = +!!i.justPressed(W(`acercar`)) - !!i.justPressed(W(`alejar`));
-    this.zoomIndex = Math.min(u.levels.length - 1, Math.max(0, this.zoomIndex + o)), this.zoom = u.levels[this.zoomIndex] ?? 1, R(a, this.zoom, t.bodyScreenPoint), a.y -= this.subida, this.dioramaBase.x = a.x, this.dioramaBase.y = a.y;
-    for (let t of r.retratos) t.inset.draw(e.entrenadorDe(t.id), this.dioramaBase, this.zoom, n);
-    let s = r.fx.shakeOffset();
-    a.position.set(a.x + s.x, a.y + s.y)
+      app: e
+    } = this.p, m = this.mira, b = this.blanco, q = e.renderer.resolution;
+    (!m || ticks > 0) && (this.seguidos = this.encuadrados?.length ? this.encuadrados : [propio]);
+    let t = frameOf(this.seguidos.map(x => this.cuerpoDe(x)), lejos ? 1 : cameraZoom());
+    this.zoom = m ? N(this.zoom, t.zoom, dt * 60) : t.zoom, Math.abs(this.zoom - t.zoom) < .001 && (this.zoom = t.zoom), this.blanco = t, this.mira = m ? ticks > 0 ? {
+      x: N(m.x, t.x, ticks),
+      y: N(m.y, t.y, ticks)
+    } : {
+      x: m.x + t.x - b.x,
+      y: m.y + t.y - b.y
+    } : {
+      x: t.x,
+      y: t.y
+    };
+    let o = placeScene(this.mira, this.zoom, this.subida, currentVisualMargin());
+    // Whole px of the canvas, so everything in the scene moves together
+    this.dioramaBase.x = Math.round(o.x * q) / q, this.dioramaBase.y = Math.round(o.y * q) / q, r.diorama.scale.set(this.zoom), r.diorama.position.copyFrom(this.dioramaBase), r.arena.keepEdges(this.dioramaBase, this.zoom);
+    let k = Math.round(this.zoom * 20) / 20;
+    k !== this.nitidez && (this.nitidez = k, r.fx.world.children.forEach(e => this.afinar(e)))
+  }
+  // The middle of a fighter's body in the scene and its height, standing still: the camera does not go up and down with
+  // its jumps nor with the frames of its attacks
+  cuerpoDe(e) {
+    let t = prProy(e.x, e.z, this.camX),
+      n = (e.data?.altoPx ?? 0) * t.scale * (e.sizeFactor ?? 1);
+    return {
+      x: t.sx,
+      y: t.sy - n / 2,
+      height: n
+    }
   }
 };
 
@@ -619,6 +712,11 @@ var Ye = class {
   }
 };
 
+// Whether a player has to choose who comes in after a KO (with nobody left, their ally fights on: nothing to choose)
+function eligeOtro(e, t) {
+  return e.debeElegir(t) && e.jugador(t).equipo.some(e => !e.ko)
+}
+
 // Switch strip of a human player: their gesture (TAB, the wheel, the touch strip) and the picker that shows the team.
 // P2 has their own gesture and picker, on the right and mirrored. The strip always sits flush with its side's edge, right
 // below the HP bars (switch-strip.js measures the height of 1 or 2 bars), single or multiplayer.
@@ -633,7 +731,7 @@ function tiraDeCambio(e, t, n, r, i, {
     ahora: t.reloj,
     ...r.tira,
     rueda: 0,
-    tiraForzada: t.debeElegir(jugId)
+    tiraForzada: eligeOtro(t, jugId)
   }, u = g.abierta(l), d = g.paso({
     ...l,
     rueda: u ? r.rueda : 0
@@ -826,7 +924,7 @@ var at = 2,
         ctx: this.ctx,
         fx: n.fx,
         mapa: () => g(n.mapa),
-        zoom: () => this.mundo.zoomIndex,
+        zoom: () => Math.round(this.mundo.zoom) - 1,
         actorLocal: () => this.actorLocal(),
         entrada: () => Fe(this.detector.modo),
         etapaGuia: () => this.guia.etapaActual()
@@ -853,8 +951,8 @@ var at = 2,
       this.red = r.red && window.__PR_RED_PARTIDA?.red && !window.__PR_RED_PARTIDA.repeticion ? armarRed(r.red, !1) : null;
       this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
-      // Every fight starts without zoom and with the camera in the middle (not where the last one was left)
-      this.mundo.zoomIndex = u.initialIndex, this.mundo.zoom = 1, this.mundo.camX = 0;
+      // Every fight starts with the camera in the middle (not where the last one was left), at its distance
+      this.mundo.camX = 0, this.mundo.mira = null, this.mundo.salieron = this.mundo.acabo = !1;
       // Draws made while setting up the fight come from its seed (network: the same on both PCs; any fight: a replay)
       window.__PR_AZAR_RED = r.historia ? r.historia?.lados?.semilla ?? null : null;
       // Replay (against the CPU or a network one; replay-files.js, online-screen.js): known before the Pokémon enter
@@ -1013,7 +1111,11 @@ var at = 2,
     asentar(e, t) {
       this.escena.gesto.reiniciar(), this.asegurarGestoP2(), this.gestoP2.reiniciar(), this.mundo.camX = 0, t.guia && this.guia.poner(t.guia), t.alArrancar?.(), this.cssScale = this.ajustar();
       let n = e.jugador(L),
-        r = e.actorVisibleDe(`local`) ?? e.actoresDe(`local`)[0];
+        r = e.actorVisibleDe(`local`) ?? e.actoresDe(`local`)[0],
+        yo = this.red?.yo ?? L,
+        mio = e.actorVisibleDe(yo) ?? e.actoresDe(yo)[0];
+      // This still picture is already the usual view (desdeLejos)
+      mio && (this.mundo.camara(mio, void 0, 0, e), this.mundo.acercar(mio, 0, 0, !0));
       n && r && this.prHud(q(e, n, r, e.actorVisibleDe(`bot`), this.manifest, this.escena.gesto, this.controles, this.gestoP2), 0), this.app.renderer.render(this.app.stage)
     }
     prHud(p, s) {
@@ -1050,7 +1152,7 @@ var at = 2,
     // A human's slow-motion reason: switch (TAB) or aiming a ready attack.
     motivoLento(e, t, n, jugId = L) {
       let r = e.apuntando ? n?.moves[e.apuntando.slot ?? n.selected] : null,
-        i = localStorage.getItem(`pr.camaraLenta`) !== `0` && !!n?.isAlive,
+        i = localStorage.getItem(`pr.camaraLenta`) === `1` && !!n?.isAlive,
         a = i && !!r && n.recursos.alcanza(r) && !n.menores.estaAnulado(r.id) && !n.menores.enamorado,
         o = i && !!e.tira?.tabApretado && !!t?.equipo?.some((mon, idx) => !mon.ko && idx !== t.activo) && this.combate?.esperaDeCambio(jugId) === 0 && !window.__PR_PASIVAS_COMBATE?.bloqueaCambio?.(this.combate?.reglas, n);
       return o ? `cambio` : a ? `apuntar` : null
@@ -1083,8 +1185,9 @@ var at = 2,
         dt = paso / 60,
         // SPEED (SETTINGS › RULES): slows the whole battle evenly
         velocidad = window.__PR_REGLAS_JUEGO?.factorVelocidad?.() ?? 1;
-      // NETWORK BATTLE: the other one left, I win
-      if (reloj && red?.cortada && !red.terminada) return void this.redAbandonada(combate, jug, reloj);
+      // NETWORK BATTLE: the other one left, I win. A spectator runs a little behind: first it sees what it has left (the
+      // fight may have ended there)
+      if (reloj && red?.cortada && !red.terminada && !(red.espectador && hasNextTick(red))) return void this.redAbandonada(combate, jug, reloj);
       // NETWORK BATTLE: heartbeat and drops (a notice while the other one is missing)
       red && this.redAviso(reloj ? vigilarRed(red) : null);
       // Paused (menu, phone held upright, the tutorial's guide). A live network battle never pauses: it would stall the
@@ -1260,15 +1363,19 @@ var at = 2,
       let t = PRtextos().contraLaCpu;
       this.hud.avisar(estado.esHost ? t.esperandoQueVuelva(estado.resta) : t.reconectando(estado.resta), .3)
     }
-    // The other one left: I win
+    // The other one left: I win. For a spectator, whoever stayed (leftBy: who left, network-lockstep.js)
     redAbandonada(combate, jug, reloj) {
-      let red = this.red;
+      let red = this.red,
+        { leftBy, asientos } = red.arranque,
+        seats = red.espectador && leftBy && asientos ? asientos : null,
+        side = seats ? combate.jugador(seats[leftBy === `host` ? `guest` : `host`][0])?.ladoId ?? jug.ladoId : jug.ladoId;
       red.terminada = !0;
-      // Combat log: who disconnected (the humans not on this PC) and who wins (combat-log.js)
-      window.__PR_REGISTRO?.desconexion?.(jug.ladoId, red.humanos.filter(id => !red.mios.includes(id)));
-      let fin = reloj.fin(combate, jug.ladoId, red.yo, red.aliadoId);
+      // Combat log: who disconnected (the humans not on this PC) and who wins (combat-log.js); nobody if it was this PC's
+      // own connection
+      window.__PR_REGISTRO?.desconexion?.(side, red.humanos.filter(id => seats ? seats[leftBy].includes(id) : !red.espectador && !red.arranque.sinRed && !red.mios.includes(id)));
+      let fin = reloj.fin(combate, side, red.yo, red.aliadoId);
       this.avisarFin({
-        ganador: jug.ladoId
+        ganador: side
       }, jug, fin), this.historia = null, this.input.endFrame()
     }
     // NETWORK BATTLE with the tab/window in the background: the browser throttles requestAnimationFrame and the
@@ -1402,36 +1509,30 @@ var at = 2,
     asegurarGestoP2() {
       this.gestoP2 || (this.gestoP2 = new this.escena.gesto.constructor)
     }
-    // Who the camera frames: { a, b } (the 2 humans of this PC) or { todos } (everyone, when nobody here plays)
+    // Who the camera frames (null: just your fighter), always someone with Pokémon left: whoever plays on this PC; with
+    // their teams out, the other real player (first your ally) or, if there is none, everyone left. And everyone when
+    // nobody here plays: spectator, replay (watched like a spectator) and WATCH BATTLE of the training (localEsBot).
+    // aLaVista: only those who can be seen count
     sujetosCamara(combate) {
-      // Spectator, replay (watched like a spectator) and WATCH BATTLE of the training (localEsBot): every side,
-      // 4 fighters in 2 vs 2
-      if (!this.red?.yo2 && (this.red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot) && combate) {
-        let todos = [...combate.lados.keys()].map(id => combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0]).filter(Boolean);
-        return todos.length > 1 ? { todos } : null
+      if (!combate) return null;
+      let red = this.red,
+        yo = red?.yo ?? L,
+        sigue = id => combate.jugador(id)?.equipo.some(e => !e.ko),
+        actores = ids => ids.map(id => combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0]).filter(Boolean);
+      if (red?.yo2 || !(red?.espectador || window.__PR_REPRO_ACTIVA || this.localEsBot)) {
+        let humanos = (red?.humanos ?? window.__PR_MULTIJUGADOR?.humanosDe?.(this.controles) ?? [yo]).filter(sigue),
+          mios = red ? humanos.filter(id => red.mios.includes(id)) : humanos,
+          aliados = humanos.filter(id => combate.lados.get(id) === combate.lados.get(yo)),
+          otros = aliados.length ? aliados : humanos;
+        if (mios.length === 1 && mios[0] === yo) return null;
+        if (mios.length || otros.length === 1) return {
+          lista: actores(mios.length ? mios : otros)
+        }
       }
-      // NETWORK BATTLE with two humans on this PC: the camera frames both of them
-      let y2 = this.red?.yo2;
-      if (y2 && combate) {
-        let y1 = this.red?.yo ?? `local`,
-          a = combate.actorVisibleDe(y1) ?? combate.actoresDe(y1)[0],
-          b = combate.actorVisibleDe(y2) ?? combate.actoresDe(y2)[0];
-        return a && b ? {
-          a,
-          b
-        } : null
-      }
-      let c = this.controles;
-      if (!c || !combate) return null;
-      let ids = window.__PR_MULTIJUGADOR?.humanosDe?.(c);
-      if (!ids || ids.length < 2) return null;
-      let p2 = ids.find(id => id !== L);
-      if (!p2) return null;
-      let a = combate.actorVisibleDe(L) ?? combate.actoresDe(L)[0],
-        b = combate.actorVisibleDe(p2) ?? combate.actoresDe(p2)[0];
-      return a && b ? {
-        a,
-        b
+      let lista = actores([...combate.lados.keys()].filter(sigue));
+      return lista.length ? {
+        lista,
+        aLaVista: !0
       } : null
     }
     mundoQuieto(e, t, n, r) {
@@ -1467,6 +1568,7 @@ var at = 2,
       // The log always marks the end, also when the time runs out (no KO, verFin never ends it)
       e && window.__PR_REGISTRO?.fin?.(e);
       if (!e || !this.alTerminar) return;
+      this.mundo.acabo = !0;
       let r = this.alTerminar;
       this.alTerminar = null, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.soltarGuia(), a(`resultado`);
       let i = `empate` in e ? `empate` : e.ganador === t.ladoId ? `ganaste` : `perdiste`;
@@ -1517,7 +1619,7 @@ var at = 2,
       }
     }
     pintarTactil(e, t, n) {
-      this.botonesTactiles && (this.capaTactil.pintar(e, U(t), n.debeElegir(`local`) ? n.esperaTrasKo(L) : void 0))
+      this.botonesTactiles && (this.capaTactil.pintar(e, U(t), eligeOtro(n, L) ? n.esperaTrasKo(L) : void 0))
     }
     pausarPorGiro(e) {
       let g = this.interfazTactil && window.innerHeight > window.innerWidth,
@@ -1575,7 +1677,7 @@ var at = 2,
           color: 16777215,
           alpha: a * .45
         });
-        g.position.set(Math.round(q.sx), Math.round(q.sy))
+        g.position.set(toSceneGrid(q.sx), toSceneGrid(q.sy))
       } catch {
         this.prG && (this.prG.visible = !1)
       }

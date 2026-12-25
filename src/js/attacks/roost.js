@@ -46,8 +46,10 @@ var d = {
   ...reglas,
   ...curaPropia,
   ...curaVista,
-  // AI: in the Nest only if it has footing (otherwise it would die falling into the hole).
+  // AI: in the Nest only if it has footing (otherwise it would die falling into the hole). soloApoyo: used only as a heal,
+  // by the HP it is missing (battle-scene.js healsFrom), never as one more attack
   bot: {
+    soloApoyo: true,
     wants(e, { self: t }) {
       return hacePieParaRespiro(t);
     }

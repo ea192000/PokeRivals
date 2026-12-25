@@ -109,6 +109,7 @@
     "poketournament.teclado": 1, "poketournament.mando": 1, "pr.uiKeys": 1, "pr.mouseApuntar": 1, "pr.invertirEleccion": 1,
     "pr.mostrarTeclas": 1, "pr.marcaMouse": 1, "pr.multi.activo": 1, "pr.multi.controlesP2": 1, "pr.multi.bandoP2": 1,
     "poketournament.pixelExacto": 1, "pokerivals.sinAceleracion": 1, "pr.pausaFueraFoco": 1, "pr.dispositivo.v1": 1,
+    "pr.cameraDistance": 1, "pr.touchLayout": 1,
     "pr.escritorio.versionRevisada": 1, "pr.selectorArchivosFalla": 1, "pokerivals.giftPickerFails": 1,
     "arena.recargaPorVersion": 1, "arena.ultimoError": 1, "poketournament.telemetria": 1,
     "pr.amigos.chats.v1": 1, "pr.amigos.chats.cerradosMin.v1": 1,
@@ -677,6 +678,9 @@
     for (var un = 137; un <= 160; un++) OBJETOS[un].unico = "cristal";
     OBJETOS[187].unico = "seguro";
     OBJETOS[188].unico = "seguro";
+    // Neither the two Tera items together (they still fit only their slot, except on MissingNo.)
+    OBJETOS[135].unico = "tera";
+    OBJETOS[136].unico = "tera";
     // Consumibles 161–186: herbs 50 from badge 2, seeds 50 from badge 4, gems 75 from badge 6.
     // Herbs and seeds are cultivable.
     agregar(161, 164, "consumible", 50, 2);
@@ -710,7 +714,7 @@
   // Berries, consumables and crystals no longer rise with each purchase (they are used up and bought
   // over and over). Equipables, policies (precioComo equipable) and evolution items still rise. Client copy: pS in index.js.
   var PASO_PRECIO = { baya: { paso: 0, tope: 1 }, consumible: { paso: 0, tope: 1 }, cristal: { paso: 0, tope: 1 }, equipable: { paso: 0.25, tope: 2 }, evolucion: { paso: 0.25, tope: 2 }, pocion: { paso: 0, tope: 1 } };
-  // Potions: how much of the lost HP they heal (in %), between gym battles
+  // Potions: the HP (in %) they leave a Pokémon with, between gym battles; no use to one that already has that much
   var CURA_POCION = { 99: 50, 100: 75, 101: 100 };
   var MAX_POR_OBJETO = 20;
   var MAX_POR_BAYA = 99;
@@ -723,24 +727,25 @@
     return clase === "baya" || clase === "consumible" || clase === "cristal";
   }
   // Whether an item fits a member's slot: campo "baya" (berries, consumables, crystals, policies) or "objeto"
-  // (held items, crystals, policies)
-  function cabeEnCampo(id, campo) {
+  // (held items, crystals, policies). dex: MissingNo. (1000) holds any of them in either slot
+  function cabeEnCampo(id, campo, dex) {
     var o = OBJETOS[id];
     if (!o) return false;
-    return campo === "baya" ? esSlotBaya(o.clase) : o.clase === "equipable" || !!o.unico;
+    var enBaya = esSlotBaya(o.clase), enObjeto = o.clase === "equipable" || o.clase === "cristal";
+    return dex === 1000 ? enBaya || enObjeto : campo === "baya" ? enBaya : enObjeto;
   }
   function otroCampo(campo) { return campo === "baya" ? "objeto" : "baya"; }
-  // Fits next to what the other slot holds: never two Z crystals or two policies
+  // Fits next to what the other slot holds: never the same item twice, two Z crystals, two policies or two Tera items
   function cabeJuntoA(id, otroId) {
-    var u = OBJETOS[id] && OBJETOS[id].unico;
-    return !u || !(OBJETOS[otroId] && OBJETOS[otroId].unico === u);
+    var a = OBJETOS[id], b = OBJETOS[otroId];
+    return !a || !b || (a !== b && !(a.unico && a.unico === b.unico));
   }
-  // The slots of a member where this item can be (a crystal or a policy: both)
+  // The slots of a member where this item can be, its usual one first (a crystal or a policy fits both; MissingNo.
+  // holds anything in either)
   function camposDe(id) {
     var o = OBJETOS[id];
     if (!o) return [];
-    if (o.unico) return ["baya", "objeto"];
-    return esSlotBaya(o.clase) ? ["baya"] : o.clase === "equipable" ? ["objeto"] : [];
+    return esSlotBaya(o.clase) ? ["baya", "objeto"] : o.clase === "equipable" ? ["objeto", "baya"] : [];
   }
   function esCristalZ(id) {
     var o = OBJETOS[id];
@@ -1982,6 +1987,13 @@
     });
     if (!miembros.length) return;
     if (!Array.isArray(e.equiposCampeones)) e.equiposCampeones = [];
+    // The same team as the last one, won in the same mode: the last photo stays as it is. Same team: the same Pokémon,
+    // shiny, item and berry, in any order (what the HALL OF FAME photo shows)
+    var huella = function (lista) {
+      return lista.map(function (m) { return [m.dex, !!m.shiny, m.objeto || 0, m.baya || 0].join(":"); }).sort().join("|");
+    };
+    var ultimo = e.equiposCampeones[e.equiposCampeones.length - 1];
+    if (ultimo && (ultimo.modo || 0) === (modo || 0) && huella(ultimo.miembros || []) === huella(miembros)) return;
     // The arena of the battle just won (its photo in the HALL OF FAME)
     var mapa = window.__PR_FONDO && window.__PR_FONDO.mapa ? window.__PR_FONDO.mapa() : null;
     e.equiposCampeones.push({ fecha: Date.now(), modo: modo || 0, mapa: mapa || null, miembros: miembros });
@@ -2410,23 +2422,26 @@
         else if (m.pasiva) set.pasiva = m.pasiva;
       }
     });
-    [["objeto", "equipable"], ["baya", "baya"]].forEach(function (par) {
-      var campo = par[0], clase = par[1];
-      var quiere = function (s) {
-        var set = eq.sets[s], m = miembroPorSlot(e, s);
-        return set[campo] === undefined ? (m[campo] || null) : set[campo];
-      };
-      // 1) what does not match goes back to the inventory (so swaps inside the team work)
+    var campos = ["objeto", "baya"];
+    var quiere = function (s, campo) {
+      var set = eq.sets[s], m = miembroPorSlot(e, s);
+      return set[campo] === undefined ? (m[campo] || null) : set[campo];
+    };
+    // 1) in both slots, what does not match goes back to the inventory (so swaps inside the team, or between the two
+    // slots of a Pokémon, work)
+    campos.forEach(function (campo) {
       lugares.forEach(function (s) {
         var m = miembroPorSlot(e, s);
-        if (!m[campo] || m[campo] === quiere(s)) return;
+        if (!m[campo] || m[campo] === quiere(s, campo)) return;
         invSumar(e, m[campo], 1); delete m[campo]; cambio = true;
       });
-      // 2) what it wants comes from the inventory or from a Pokémon outside the team
+    });
+    // 2) what it wants comes from the inventory or from a Pokémon outside the team
+    campos.forEach(function (campo) {
       lugares.forEach(function (s) {
-        var m = miembroPorSlot(e, s), id = quiere(s);
+        var m = miembroPorSlot(e, s), id = quiere(s, campo);
         if (!id || m[campo] === id || !OBJETOS[id]) return;
-        if (!cabeEnCampo(id, campo)) return;
+        if (!cabeEnCampo(id, campo, m.dex)) return;
         if (invCant(e, id) > 0) { invSumar(e, id, -1); m[campo] = id; cambio = true; return; }
         // From a Pokémon outside the team, in any slot it can be in
         // (stop at the first one: the Pokémon and its slot are kept together)
@@ -2492,8 +2507,8 @@
     var prestado = null;
     var prestadoDe = null;
     if (id !== undefined) {
-      if (!cabeEnCampo(id, campo)) return this.mensajeHistoria(n, "objeto");
-      // One Z crystal and one policy per Pokémon, counting the other slot
+      if (!cabeEnCampo(id, campo, m.dex)) return this.mensajeHistoria(n, "objeto");
+      // One Z crystal, one policy and one Tera item per Pokémon, and never the same item twice, counting the other slot
       if (!cabeJuntoA(id, m[otroCampo(campo)])) return this.mensajeHistoria(n, "objeto");
       if (this.cantidadEnInventario(id) <= 0) {
         var eq = equipoActivoDe(e);
@@ -3124,10 +3139,12 @@
       if (s != null) slots[s] = true;
     });
     (this.estado.coleccion || []).forEach(function (m) {
-      if (!slots[m.slot] || !m.objeto) return;
-      if (m.objeto === ID_BANDA_DINAMAX) out.dinamax = true;
-      else if (m.objeto === ID_TERALITO) out.teraNatural = true;
-      else if (m.objeto === ID_ORBE_TERA) out.teraAstral = true;
+      if (!slots[m.slot]) return;
+      [m.objeto, m.baya].forEach(function (id) {
+        if (id === ID_BANDA_DINAMAX) out.dinamax = true;
+        else if (id === ID_TERALITO) out.teraNatural = true;
+        else if (id === ID_ORBE_TERA) out.teraAstral = true;
+      });
     });
     return out;
   };
@@ -3294,6 +3311,10 @@
     var a = rep && rep.arranque ? JSON.parse(JSON.stringify(rep.arranque)) : null;
     if (!a || !a.propio || !a.rival || !a.mapa) { this.cola.push(this.mensajeHistoria(n, "noEncontrado")); return; }
     delete a.apodoLocal;
+    // Without a pocket, a berry eaten or stolen in the replay does not touch the one the Pokémon holds now
+    [a.propio].concat((a.aliados || []).map(function (x) { return x && x.equipo; })).forEach(function (equipo) {
+      (equipo || []).forEach(function (m) { if (m) delete m.bolsillo; });
+    });
     vaciarBayasGanadas();
     window.__PR_ARMADO_PELEA.empezarPelea(!!(a.entrenamiento && a.entrenamiento.sinDano));
     var pelea = azarId(22);
@@ -3387,7 +3408,7 @@
       // Who controls each side with which device (null = everything as usual)
       controles: controles || undefined,
       // NETWORK BATTLE: which side I am on (local = host, bot = the one who joins) and how they look
-      red: red ? { yo: red.yo || "local", yo2: red.yo2 || null, humanos: red.humanos, disp: red.disp, skinLocal: red.skinLocal, reglas: red.reglas, quien: red.quien, espectador: red.espectador === true, espectadores: red.espectadores, rivalId: red.rivalId, nombresLados: red.nombresLados } : undefined,
+      red: red ? { yo: red.yo || "local", yo2: red.yo2 || null, humanos: red.humanos, disp: red.disp, skinLocal: red.skinLocal, reglas: red.reglas, quien: red.quien, espectador: red.espectador === true, espectadores: red.espectadores, rivalId: red.rivalId, nombresLados: red.nombresLados, nombres: red.espectador === true ? red.nombres : undefined, asientos: red.espectador === true ? red.asientos : undefined } : undefined,
       semilla: red && red.semilla ? red.semilla : ((Math.random() * 0x7ffffffe) | 0) + 1,
       // Tick cap of the fight (60/s). With 0 the simulation never advances;
       // 36000 is the protocol maximum (10 minutes).
@@ -3399,6 +3420,13 @@
     // The replay keeps who played it, for its final banner (local-fight.js mostrarFinal); never sent to the game
     if (window.__PR_ULTIMO_ARRANQUE) window.__PR_ULTIMO_ARRANQUE.apodoLocal = (this.estado && this.estado.apodo) || null;
   };
+
+  // Losing one of the story's League battles, or leaving it, goes back to Lorelei: the League is walked again in order
+  // (progreso.ligaPaso, removed on beating Blue). Challenges and tournaments just end, as always (e.run still uncut here)
+  function backToLorelei(e, pedido) {
+    var rival = pedido.t === "historiaPelear" && !(e.run && e.run.modo) && ENTRENADORES[pedido.entrenador];
+    if (rival && rival.etapa >= 9 && e.progreso) e.progreso.ligaPaso = 0;
+  }
 
   // EV of a route battle (nature-data.js): each of your starters that fought gets 1 point in the stat it trained the
   // most (if its 127 are not full). esfuerzo comes from the fight (arena.js), one entry per Pokémon by collection
@@ -3475,18 +3503,6 @@
       });
       this.cola.push(this.mensajeHistoria());
       return;
-    }
-    // Berries / consumables that were eaten are used up (msg.bayas = order of pedido.titulares).
-    // Z crystals only exhaust for the fight: they stay equipped unless stolen mid-battle.
-    if (Array.isArray(msg.bayas)) {
-      pedido.titulares.forEach(function (slot, i) {
-        if (msg.bayas[i] !== true) return;
-        var m = e.coleccion.filter(function (x) { return x.slot === slot; })[0];
-        if (!m || !m.baya) return;
-        if (esCristalZ(m.baya)) return;
-        delete m.baya;
-        espejarSet(e, slot);
-      });
     }
     // Hardcore: KOs are lost (item/berry already return in soltarMiembro)
     this.hardcoreBorrarKOs(pedido, msg.vida);
@@ -3609,9 +3625,7 @@
         // With the title lost, the League is walked again in order (progreso.ligaPaso)
         if (lider && etapa >= 9 && etapa <= 12 && !enTorneo && e.progreso.ligaPaso === etapa - 9) e.progreso.ligaPaso++;
       }
-      // Losing in the story's League goes back to Lorelei: the League is walked again in order (progreso.ligaPaso,
-      // removed on beating Blue). Challenges and tournaments end on losing, as always.
-      if (!gane && etapa >= 9 && !enTorneo && !(e.run && e.run.modo)) e.progreso.ligaPaso = 0;
+      if (!gane) backToLorelei(e, pedido);
       var oro = pagaHoy ? (gane ? RECOMPENSA.oro.ganado : RECOMPENSA.oro.perdido) * (lider ? RECOMPENSA.oro.factorLider : 1) : 0;
       oro += monedas;
       if (enTorneo) oro = 0;
@@ -4054,6 +4068,7 @@
           return true;
         }
         e.countedAbandon = msg.pelea;
+        backToLorelei(e, arranque.pedido);
         this.guardar();
         // Hardcore: only those that had already fallen are lost (msg.vida); abandoning does not kill the rest
         if (arranque && arranque.pedido && !msg.sinCortarRun) {
@@ -5095,13 +5110,12 @@
     saca: function (id) {
       return cuantosSaca(id, servidorActivo ? (servidorActivo.real || servidorActivo.estado).progreso : null);
     },
-    // Whether an item fits a slot, by the game's own table: "equipable" (held item) or "baya" (berries, crystals
-    // and consumables, esSlotBaya). The network host checks the guest's team with it (online-screen.js)
-    objetoValido: function (hueco, id) {
-      var o = OBJETOS[id];
-      return !!o && cabeEnCampo(id, hueco === "baya" ? "baya" : "objeto");
+    // Whether an item fits a slot of that species, by the game's own table: "equipable" (held item) or "baya" (berries,
+    // crystals and consumables, esSlotBaya). The network host checks the guest's team with it (online-screen.js)
+    objetoValido: function (hueco, id, dex) {
+      return cabeEnCampo(id, hueco === "baya" ? "baya" : "objeto", dex);
     },
-    // Both slots together: never two Z crystals or two policies
+    // Both slots together (cabeJuntoA)
     objetosJuntos: function (equipable, baya) {
       return equipable == null || baya == null || cabeJuntoA(equipable, baya);
     },
@@ -5152,6 +5166,11 @@
     ultima: function () { return servidorActivo ? servidorActivo.ultimaDefensa || null : null; },
   };
 
+  // Whether leaving that fight counted as a loss: not in its first seconds (GRACIA_ABANDONO_MS)
+  window.__PR_LEAVE = {
+    counted: function (pelea) { return !servidorActivo || servidorActivo.estado.countedAbandon === pelea; },
+  };
+
   // Shop: how many of an item can be sold (see cantidadVendible); null if there is no local server
   window.__PR_VENTA = {
     vendibles: function (id) { return servidorActivo ? servidorActivo.cantidadVendible(id) : null; },
@@ -5176,8 +5195,8 @@
       var s = servidorActivo;
       if (!s || !window.__PR_POCIONES.puedeCurar() || !CURA_POCION[id] || s.cantidadEnInventario(id) <= 0) return null;
       var r = s.estado.run.roster.filter(function (x) { return x.slot === slot; })[0];
-      if (!r || r.ps >= 100) return null;
-      r.ps = Math.min(100, r.ps + Math.ceil((100 - r.ps) * CURA_POCION[id] / 100));
+      if (!r || r.ps >= CURA_POCION[id]) return null;
+      r.ps = CURA_POCION[id];
       s.sumarAlInventario(id, -1);
       s.estado.stats.pociones = (s.estado.stats.pociones || 0) + 1;
       s.guardar();
@@ -5362,7 +5381,8 @@
   // The berry that is lost (eaten or stolen) is erased on the spot, so that reloading does not
   // bring it back. The one that is won (stolen from the rival) waits until the end of the fight: if abandoned, it does not
   // stay (otherwise, stealing and leaving gave infinite berries). The expensive item does not go through here.
-  // campo: "baya" (default) or "objeto" (a Z crystal or a policy in the item slot)
+  // campo: "baya" (default) or "objeto" (a Z crystal or a policy in the item slot, or MissingNo.'s berry).
+  // perdida: the id that was lost; if the save has something else in that slot, it stays
   var bayasGanadas = {};
   function vaciarBayasGanadas() { bayasGanadas = {}; }
   function guardarBayasGanadas() {
@@ -5375,17 +5395,18 @@
     bayasGanadas = {};
     if (hay && servidorActivo) servidorActivo.guardar();
   }
-  window.__PR_BAYA = function (bolsillo, slot, id, campo) {
+  window.__PR_BAYA = function (bolsillo, slot, id, campo, perdida) {
     if (slot == null) return;
     campo = campo === "objeto" ? "objeto" : "baya";
     if (bolsillo === "propio") {
       var k = slot + ":" + campo;
       if (id) { bayasGanadas[k] = { slot: slot, id: id, campo: campo }; return; }
-      delete bayasGanadas[k];
+      // It loses what it won in this fight: the save never had it
+      if (bayasGanadas[k]) { delete bayasGanadas[k]; return; }
     }
-    escribirBaya(bolsillo, slot, id, false, campo);
+    escribirBaya(bolsillo, slot, id, false, campo, perdida);
   };
-  function escribirBaya(bolsillo, slot, id, sinGuardar, campo) {
+  function escribirBaya(bolsillo, slot, id, sinGuardar, campo, perdida) {
     campo = campo || "baya";
     if (!servidorActivo || slot == null) return;
     var jugador = servidorActivo.real || servidorActivo.estado;
@@ -5396,7 +5417,14 @@
     var m = null;
     for (var i = 0; i < col.length; i++) if (col[i].slot === slot) { m = col[i]; break; }
     if (!m) return;
-    if (id) m[campo] = id; else delete m[campo];
+    if (!id) {
+      if (perdida != null && m[campo] !== perdida) return;
+      delete m[campo];
+    } else if (m[campo] !== undefined && m[campo] !== id || !cabeJuntoA(id, m[otroCampo(campo)])) {
+      // Its own item is still there (thrown away only for the fight, or left at home), or it cannot go next to the
+      // other slot's: what it won goes to the inventory
+      if (bolsillo !== "rival" && invCant(jugador, id) < topeInventario(id)) invSumar(jugador, id, 1);
+    } else m[campo] = id;
     // The rival team's or your team's set follows the berry (or reloading the team would bring it back)
     var dueno = bolsillo === "rival" ? jugador.entrenamiento && jugador.entrenamiento.rival : jugador;
     if (dueno) espejarSet(dueno, slot);

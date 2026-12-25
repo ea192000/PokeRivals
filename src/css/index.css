@@ -1904,6 +1904,13 @@ button {
   width: 420px
 }
 
+/* A click on an empty part leaves the focus on the box itself or on the part that scrolls (index.js Ec): no frame
+   around them */
+.cuadro:focus,
+.cuadro [tabindex="-1"]:focus {
+  outline: none
+}
+
 .cuadro>.marco-bloque>.cuerpo-bloque {
   flex-direction: column;
   gap: 12px;
@@ -3143,13 +3150,15 @@ button {
   position: absolute
 }
 
-/* Login and the HALL OF FAME's photo: the shadows a bit bigger (from their center) and blurred, so they fade out
-   evenly with no hard edge */
-.ingreso .escena .sombra,
-.foto-campeones .escena .sombra {
-  filter: blur(3px);
-  transform: scale(1.2);
-  opacity: .7
+/* Login and the HALL OF FAME's photo: made of dots like the floor's (index.js dottedShadow) */
+.escena .sombra {
+  background: none;
+  opacity: .22
+}
+
+.escena .sombra canvas {
+  display: block;
+  image-rendering: pixelated
 }
 
 .figura-entrenador {
@@ -5871,11 +5880,11 @@ button {
   display: flex
 }
 
+/* Only the edge lights up: with a filter or a z-index the browser draws the list on other layers, and at a fractional
+   scale the text of the rows jumped a pixel */
 .equipo-unico .cand:hover,
 .equipo-unico .cand:focus-visible {
   --acento: var(--cian);
-  filter: drop-shadow(0 0 1px var(--cian));
-  z-index: 6;
   outline: none
 }
 
@@ -9439,6 +9448,19 @@ button {
   height: 18px
 }
 
+/* The search over the card's lists: the same row, as wide as them */
+.ficha-market .buscar-market {
+  width: 252px
+}
+
+.ficha-market .buscar-market .campo {
+  flex: 1
+}
+
+.ficha-market :is(.brillo-market, .inventario-market)>.nota {
+  grid-column: 1 / -1
+}
+
 .ficha-market .brillo-market,
 .cuadro-regalo .brillo-market {
   flex: 1;
@@ -10167,31 +10189,32 @@ button {
   content: attr(data-mando)
 }
 
-.modo-mando :not(.cian)[data-cara="0"]>.rotulo-mando {
+/* The buttons' colours, for dark backgrounds: on cyan (.kbd.cian, the chosen move's tab) the letter stays dark */
+.modo-mando :not(.cian, .pestana)[data-cara="0"]>.rotulo-mando {
   color: #6ee36e
 }
 
-.modo-mando :not(.cian)[data-cara="1"]>.rotulo-mando {
+.modo-mando :not(.cian, .pestana)[data-cara="1"]>.rotulo-mando {
   color: #ff6b6b
 }
 
-.modo-mando :not(.cian)[data-cara="2"]>.rotulo-mando {
+.modo-mando :not(.cian, .pestana)[data-cara="2"]>.rotulo-mando {
   color: #5cb2ff
 }
 
-.modo-mando :not(.cian)[data-cara="3"]>.rotulo-mando {
+.modo-mando :not(.cian, .pestana)[data-cara="3"]>.rotulo-mando {
   color: #ffd84a
 }
 
-.modo-mando.mando-ps :not(.cian)[data-cara="0"]>.rotulo-mando {
+.modo-mando.mando-ps :not(.cian, .pestana)[data-cara="0"]>.rotulo-mando {
   color: #8fb4ff
 }
 
-.modo-mando.mando-ps :not(.cian)[data-cara="2"]>.rotulo-mando {
+.modo-mando.mando-ps :not(.cian, .pestana)[data-cara="2"]>.rotulo-mando {
   color: #ff9ae0
 }
 
-.modo-mando.mando-ps :not(.cian)[data-cara="3"]>.rotulo-mando {
+.modo-mando.mando-ps :not(.cian, .pestana)[data-cara="3"]>.rotulo-mando {
   color: #5fe0aa
 }
 
@@ -10203,38 +10226,52 @@ button {
   grid-template-columns: minmax(0, auto)
 }
 
-/* The gamepad's focus frame, for what has no focus look of its own: light (:where), so each element's own rule
-   (cards that glow, underlined text buttons, the logo...) wins over it */
-:where(html.modo-mando :is(button, a[href], input, select, [tabindex]):not([data-forma])):focus {
+/* The focus looks of the keyboard and the gamepad are the same rules: :focus-visible (with the gamepad every focus is
+   one) and html:root in front, the weight they had when they were gamepad only (html.modo-mando), so they win over
+   each element's hover look as before.
+   The focus frame, for what has no focus look of its own: light (:where), so each element's own rule (cards that
+   glow, underlined text buttons, the logo...) wins over it */
+:where(html:root :is(button, a[href], input, select, [tabindex]):not([data-forma])):focus-visible {
   outline: 2px solid var(--cian);
   outline-offset: 2px
 }
 
 /* Text fields already show the focus with their own cyan edge */
-html.modo-mando .campo input:not([data-forma]):focus {
+html:root .campo input:not([data-forma]):focus-visible {
   outline: none
 }
 
-/* Chosen option or active tab (cyan background) with the gamepad focus: the focus paints the text cyan
-   too, so it is inverted like the focused main button. Covers SÍ / NO and other segments, tabs, the ALL
+/* Chosen option or active tab (cyan background) under the mouse: the hover of buttons and segments paints the text
+   cyan or white, which vanishes on the cyan; it keeps its dark text (the rival's magenta one, its light text) */
+:is(.seg.sel, .pest-juego.activa, .equipo-unico .pest.activa, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):hover {
+  color: var(--fondo)
+}
+
+.seg.sel.rival:hover {
+  color: var(--claro)
+}
+
+/* Chosen option or active tab (cyan background) with the focus, of the keyboard or the gamepad alike: the focus paints
+   the text cyan too, so it is inverted like the focused main button. Covers SÍ / NO and other segments, tabs, the ALL
    filter, the level-up confirm and the Laboratory's chosen berry */
-html.modo-mando :is(.seg.sel, .interruptor.prendido, .pest-juego.activa, .equipo-unico .pest.activa, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus {
+:is(.seg.sel, .interruptor.prendido, .pest-juego.activa, .equipo-unico .pest.activa, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus-visible,
+html:root :is(.seg.sel, .interruptor.prendido, .pest-juego.activa, .equipo-unico .pest.activa, .escenario .chip-filtro:not([data-tipo]).sel, .tj .subir.confirmar, .cuadro-lab .opcion-baya.activa):focus-visible {
   background: var(--claro);
   --acento: var(--claro);
   color: var(--fondo)
 }
 
-html.modo-mando [data-forma]:is(button, a[href], [tabindex]):not(.btn-principal):focus {
+html:root [data-forma]:is(button, a[href], [tabindex]):not(.btn-principal):focus-visible {
   --acento: var(--cian);
   color: var(--cian)
 }
 
-html.modo-mando .escenario .btn-principal:focus {
+html:root .escenario .btn-principal:focus-visible {
   --acento: var(--fondo);
   color: var(--fondo)
 }
 
-html.modo-mando .escenario .btn-principal:focus:before {
+html:root .escenario .btn-principal:focus-visible:before {
   background: var(--claro)
 }
 

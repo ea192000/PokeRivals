@@ -47,7 +47,7 @@
       { id: "silenciar", tecla: "m" },
       { id: "pantallaCompleta", tecla: "F11" },
     ] },
-    { id: "tienda", usa: ["principal", "volver", "pestanaAnterior", "pestanaSiguiente"], acciones: [
+    { id: "tienda", usa: ["principal", "volver", "pestanaAnterior", "pestanaSiguiente", "buscar"], acciones: [
       { id: "comprar", tecla: "b" },
       { id: "vender", tecla: "l" },
     ] },
@@ -57,7 +57,7 @@
       { id: "crianza", tecla: "c" },
       { id: "cosechar", tecla: "g" },
     ] },
-    { id: "entrenamiento", usa: ["principal", "volver", "editarEquipo"], acciones: [
+    { id: "entrenamiento", usa: ["principal", "volver", "editarEquipo", "pestanaAnterior", "pestanaSiguiente"], acciones: [
       { id: "ver", tecla: "v" },
       // VIEW REPLAY: also PLAY in the replays tab of network battle
       { id: "repeticion", tecla: "r", tambien: ["red:repeticiones"] },
@@ -259,7 +259,7 @@
   function deCodigo(c) {
     var m = /^Key([A-Z])$/.exec(c) || /^(?:Digit|Numpad)([0-9])$/.exec(c);
     if (m) return m[1].toLowerCase();
-    return c === "Space" ? " " : c;
+    return { Space: " ", NumpadAdd: "+", NumpadSubtract: "-" }[c] || c;
   }
 
   // Sections whose keys work at the same time as a key of section s (vista v)

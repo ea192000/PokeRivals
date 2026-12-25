@@ -44,11 +44,12 @@
     return PC && PC.textoCartel ? PC.textoCartel(aviso.c, aviso.v) : "";
   }
 
+  // In either slot (MissingNo. can hold it in the berry one)
   function llevaBanda(actor) {
-    var eq = actor && actor.objetos && actor.objetos.equipable;
-    if (!eq) return false;
-    if (eq.id === ID) return true;
-    return !!(eq.efecto && eq.efecto.k === "dinamax");
+    var o = actor && actor.objetos;
+    return !!o && [o.equipable, o.baya].some(function (c) {
+      return !!c && (c.id === ID || !!(c.efecto && c.efecto.k === "dinamax"));
+    });
   }
 
   function activo(actor) {

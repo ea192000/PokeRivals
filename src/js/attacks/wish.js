@@ -210,10 +210,8 @@ function lanzar(ctx, caster, move, ver) {
 
 var r = {
   ...reglas,
+  // No bot of its own: the AI uses it as one more heal (battle-scene.js healsFrom)
   cast: (ctx, caster, move) => lanzar(ctx, caster, move, a => ctx.fx.add(new Vista(ctx, a))),
-  bot: {
-    wants: (move, { self: yo }) => yo.hp / Math.max(1, yo.maxHp) < .6
-  },
   indicator: {
     draw(e, { caster, move }) {
       e.ring(caster.pos, { x: 1, z: 0 }, move.radio || RADIO, { gap: 0, fill: .22 });

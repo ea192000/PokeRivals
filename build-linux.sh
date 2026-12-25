@@ -42,11 +42,10 @@ if [ ! -f "$RAIZ/tauri/prepare-build.py" ]; then
   exit 1
 fi
 
-# System packages: what Tauri needs on Linux (WebKitGTK), GStreamer (music and the WebRTC of the friends' battles,
-# put inside the AppImage) and Python
+# System packages: what Tauri needs on Linux (WebKitGTK), GStreamer (the sound, put inside the AppImage) and Python
 PAQUETES="build-essential curl wget file patchelf pkg-config libwebkit2gtk-4.1-dev libxdo-dev libssl-dev
   libayatana-appindicator3-dev librsvg2-dev python3 python3-venv python3-pip
-  gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-nice
+  gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa
   libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev"
 FALTAN=""
 for P in $PAQUETES; do
@@ -127,19 +126,28 @@ if "$PYTHON" "$RAIZ/tauri/prepare-build.py" $FORZAR --binary-up-to-date "$DESTIN
 else
   echo "Building PokeRivals..."
   rm -rf target/release/bundle/appimage
+  # Only the GStreamer plugins the game's sound uses (Ogg Vorbis files and Web Audio) go inside the AppImage: without
+  # this folder Tauri's packer copies every plugin installed here, with their libraries (more than 100 MB). WebKitGTK
+  # asks for some by name: deinterleave (in interleave) and scaletempo (in audiofx). tauriasset is added by Tauri
+  PLUGINS="coreelements app playback typefindfunctions audioconvert audioresample audiofx interleave volume autodetect
+    pulseaudio alsa ogg vorbis opus audioparsers gio"
+  PLUGINS_DIR="$(pkg-config --variable=pluginsdir gstreamer-1.0)"
+  export GSTREAMER_PLUGINS_DIR="$RAIZ/tauri/target/gstreamer-plugins"
+  rm -rf "$GSTREAMER_PLUGINS_DIR"
+  mkdir -p "$GSTREAMER_PLUGINS_DIR"
+  for P in $PLUGINS; do
+    cp "$PLUGINS_DIR/libgst$P.so" "$GSTREAMER_PLUGINS_DIR/" || { echo "The GStreamer plugin $P is missing."; exit 1; }
+  done
   # Only for this build: the AppImage, with the PNG icon and GStreamer inside. The AppImage tools run without FUSE and
   # without stripping (it fails on recent systems)
   CONFIG='{"bundle":{"active":true,"targets":["appimage"],"icon":["icons/icon.png"],"linux":{"appimage":{"bundleMediaFramework":true}}}}'
   # With the program's own WebRTC (friends, battles online, profile transfer: Ubuntu's WebKitGTK has none). If it cannot
-  # be downloaded or built, again without it: then the system's WebKitGTK one is used, if it has one
+  # be downloaded or built, the build stops: a program without it cannot transfer profiles
   # An error inside WebRTC's own tasks ends only that task, not the whole game (on Linux only: Cargo.toml says abort)
   export CARGO_PROFILE_RELEASE_PANIC=unwind
   APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=true cargo tauri build $VERBOSO --bundles appimage --config "$CONFIG" || {
-    echo "The program's own WebRTC could not be built: building again with the system's (online play may not work)."
-    APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=true cargo tauri build $VERBOSO --bundles appimage --config "$CONFIG" -- --no-default-features --features custom-protocol || {
-      echo "The build failed. Check the error above."
-      exit 1
-    }
+    echo "The build failed: no new AppImage was made. Check the error above."
+    exit 1
   }
   HECHO="$(ls -t target/release/bundle/appimage/*.AppImage 2>/dev/null | head -n 1 || true)"
   [ -n "$HECHO" ] || { echo "The AppImage was not created."; exit 1; }

@@ -8,11 +8,13 @@
   z-index: 4
 }
 
+/* The blocks in the corners (HP bars, moves, switch and what goes with them) keep the same distance to the edges of the
+   screen on any window: past the game area by the visual margin (none with exact pixel) */
 .hud-a .lado {
   width: 306px;
   height: 104px;
   position: absolute;
-  top: 6px
+  top: calc(6px - var(--visual-margin-y, 0px))
 }
 
 /* 2v2: strip of 6 the same as always (top 66); ally's bar below */
@@ -55,11 +57,11 @@
 }
 
 .hud-a .lado.propio {
-  left: 6px
+  left: calc(6px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .lado.rival {
-  right: 6px
+  right: calc(6px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .lado.rival.en-niebla {
@@ -332,13 +334,13 @@
   gap: 2px;
   display: flex;
   position: absolute;
-  bottom: 6px;
-  left: 6px
+  bottom: calc(6px - var(--visual-margin-y, 0px));
+  left: calc(6px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .movs.movs-p2 {
   left: auto;
-  right: 6px;
+  right: calc(6px - var(--visual-margin-x, 0px));
   flex-direction: row-reverse
 }
 
@@ -356,9 +358,19 @@
   display: none
 }
 
+/* The same room for all, also with charges: their dots are hidden */
 .hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .mov-in {
-  padding: 0 8px;
-  gap: 0
+  gap: 0;
+  padding: 0 14px 0 15px
+}
+
+/* The chosen move's text, clear of the slanted sides */
+.hud-a.multi .movs .hueco-mov.sel .mov-in {
+  padding-left: 23px
+}
+
+.hud-a.multi .movs .hueco-mov.sel .mov-in:not(:has(>.cargas)) {
+  padding-right: 17px
 }
 
 .hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) {
@@ -375,9 +387,47 @@
   transform: scaleX(-1)
 }
 
-/* Number tab: the bevel stays mirrored (parent); the label is un-mirrored */
+/* P2: the texts of the chosen move and of the dodge against its side, and the room of the sides mirrored too */
+.hud-a .movs.movs-p2 .hueco-mov:is(.sel, .esquiva) .mov-txt {
+  align-items: flex-end
+}
+
+.hud-a .movs.movs-p2 .hueco-mov.sel .mov-in {
+  padding-left: 17px
+}
+
+/* P2's dodge: the key on the outer side */
+.hud-a .movs.movs-p2 .hueco-mov.esquiva .mov-in {
+  flex-direction: row-reverse;
+  padding: 0 12px 0 14px
+}
+
+.hud-a .movs.movs-p2 .hueco-mov.sel .mov-in,
+.hud-a .movs.movs-p2 .hueco-mov.sel .mov-in:not(:has(>.cargas)) {
+  padding-right: 23px
+}
+
+/* P2: the charge dots (moves and dodge) on the inner side, slanted as its buttons */
+.hud-a .movs.movs-p2 .hueco-mov .cargas {
+  right: auto;
+  left: 12px;
+  transform: translateY(-50%) scaleX(-1)
+}
+
+.hud-a .movs.movs-p2 .hueco-mov:is(.sel, .esquiva) .mov-in:has(>.cargas) {
+  padding-left: 44px
+}
+
+.hud-a .movs.movs-p2 .hueco-mov:is(.sel, .esquiva) .mov-in:has(>.cargas>.punto:nth-child(3)) {
+  padding-left: 60px
+}
+
+/* Number tab: the bevel stays mirrored (parent); the label is un-mirrored (flex: an inline label could not be) */
+.hud-a .movs.movs-p2 .hueco-mov .pestana {
+  display: flex
+}
+
 .hud-a .movs.movs-p2 .hueco-mov .pestana > * {
-  display: inline-block;
   transform: scaleX(-1)
 }
 
@@ -394,8 +444,8 @@
   width: 196px;
   height: 56px;
   position: absolute;
-  bottom: 6px;
-  right: 6px
+  bottom: calc(6px - var(--visual-margin-y, 0px));
+  right: calc(6px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .cambio .titulo {
@@ -448,8 +498,8 @@
 .hud-a .cambio-sprite {
   z-index: 4;
   position: absolute;
-  bottom: 9px;
-  right: 148px
+  bottom: calc(9px - var(--visual-margin-y, 0px));
+  right: calc(148px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .aviso-hud {
@@ -502,8 +552,8 @@
   padding: 3px 10px 3px 5px;
   display: flex;
   position: absolute;
-  top: 128px;
-  left: 12px
+  top: calc(128px - var(--visual-margin-y, 0px));
+  left: calc(12px - var(--visual-margin-x, 0px))
 }
 
 .hud-a .objeto-activado[hidden] {
@@ -527,18 +577,15 @@
 .hud-a .chip-clima,
 .hud-a .chip-terreno,
 .hud-a .chip-sala {
+  --acento: var(--cian);
   font-family: var(--dato);
-  background: var(--panel-solido);
   color: var(--gris);
   font-weight: 800;
   font-size: var(--tx-dato);
   letter-spacing: 1px;
   white-space: nowrap;
-  padding: 2px 8px;
-  position: static;
-  left: auto;
-  top: auto;
-  transform: none
+  /* Capitals sit high in their line: this centres them */
+  padding: 4px 13px 2px
 }
 
 .hud-a .chip-arena[hidden],
@@ -678,30 +725,30 @@
   content: attr(data-mando)
 }
 
-.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="0"]>.rotulo-mando {
+.hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="0"]>.rotulo-mando {
   color: #6ee36e
 }
 
-.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="1"]>.rotulo-mando {
+.hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="1"]>.rotulo-mando {
   color: #ff6b6b
 }
 
-.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="2"]>.rotulo-mando {
+.hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="2"]>.rotulo-mando {
   color: #5cb2ff
 }
 
-.hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="3"]>.rotulo-mando {
+.hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="3"]>.rotulo-mando {
   color: #ffd84a
 }
 
-.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="0"]>.rotulo-mando {
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="0"]>.rotulo-mando {
   color: #8fb4ff
 }
 
-.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="2"]>.rotulo-mando {
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="2"]>.rotulo-mando {
   color: #ff9ae0
 }
 
-.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian)[data-cara="3"]>.rotulo-mando {
+.mando-ps .hud-a .movs[data-disp="mando"] :not(.cian, .pestana)[data-cara="3"]>.rotulo-mando {
   color: #5fe0aa
 }

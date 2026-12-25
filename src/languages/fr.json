@@ -4,7 +4,7 @@
   },
   "potions": {
     "curar": "SOIGNER",
-    "cura": "+{0}%",
+    "cura": "JUSQU'À {0}%",
     "curaTodo": "TOUT",
     "aria": "Soigner {0}"
   },
@@ -551,7 +551,7 @@
     "no": "{@common.no}",
     "sinMega": "SANS MÉGA",
     "sinDinamax": "SANS DYNAMAX",
-    "sinTera": "SANS TÉRA",
+    "sinTera": "SANS {@onlineScreen.tera}",
     "sinZ": "SANS {@names.cristalZ|plural|mayus}",
     "sinObjetos": "SANS OBJETS",
     "sinEv": "SANS POINTS EFFORT",
@@ -674,7 +674,6 @@
     "repGana": "{0} GAGNE",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "objetoEn": "objet sur {0}",
     "equipoInvalido": "{0} (non valide)",
     "equipoRechazado": "L'hôte a refusé ton équipe : elle contient quelque chose que le jeu n'autorise pas.",
     "partidaInvalida": "La partie envoyée par l'hôte ne respecte pas les règles du salon.",
@@ -856,7 +855,7 @@
     },
     "error": {
       "nombre": "Bug",
-      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme et son type changent selon sa place dans l'équipe. Les objets que tu utilises en combat ne s'épuisent pas et peuvent se réactiver chaque fois qu'il entre sur le terrain.",
+      "que": "Il peut utiliser n'importe quelle {@names.movimiento}. Sa forme et son type changent selon sa place dans l'équipe. Les objets peuvent être équipés dans n'importe quel emplacement, et ceux utilisés en combat ne s'épuisent pas et peuvent se réactiver chaque fois qu'il entre sur le terrain.",
       "cuando": "Une erreur du programme : impossible de prévoir ce qui peut arriver."
     },
     "filter": {
@@ -3046,7 +3045,7 @@
       "texto": "Fais tenir l'objet {@items.134} à un {@names.pokemon} et envoie-le au combat."
     },
     "usarTera": {
-      "titulo": "UTILISE LE TÉRACRISTAL",
+      "titulo": "TÉRACRISTALLISE UN {@names.pokemon|mayus}",
       "texto": "Fais tenir l'objet {@items.135} ou {@items.136} à un {@names.pokemon} et envoie-le au combat."
     },
     "usarZ": {
@@ -4339,10 +4338,14 @@
       "pelea": "Ton équipe active combat dans son ordre d'entrée. Tu choisis les membres dans {@trainingScreen.equipo}.",
       "detalle": "{0} Perdre met fin à la rencontre et tu gardes tes gains. La première victoire contre chaque rival rapporte des tickets une seule fois. Le Badge rapporte les {@names.caramelo|plural}. Pendant la rencontre, ton équipe est figée : choisis-la avant de commencer. La route ne fait pas avancer l'échelle : elle rapporte de l'or et des tickets.",
       "aMedias": "RENCONTRE EN COURS · TU REPRENDS LÀ OÙ TU EN ÉTAIS, AVEC LEURS {@stats.ps|mayus} RESTANTS",
+      "torneoAMedias": "TOURNOI EN COURS · TU REPRENDS LÀ OÙ TU EN ÉTAIS, AVEC TOUS LEURS {@stats.ps|mayus}",
       "perderVuelve": "PERDRE TE RENVOIE À {@trainers.lorelei|mayus}",
       "perderCierra": "PERDRE MET FIN À LA RENCONTRE",
       "reglasLiga": "{0} COMBATS D'AFFILÉE · TON ÉQUIPE EST SOIGNÉE ENTRE LES COMBATS · {1}",
-      "detalleLiga": "{0} Perdre te renvoie à {@trainers.lorelei} et tu gardes tes gains. La première victoire contre chaque rival rapporte des tickets une seule fois. Le Badge rapporte les {@names.caramelo|plural}. Entre deux combats, tu peux changer ton équipe. La route ne fait pas avancer l'échelle : elle rapporte de l'or et des tickets.",
+      "detalleLiga": "Entre les combats, ton équipe est entièrement soignée et tu peux la changer. Perdre te renvoie à {@trainers.lorelei} et tu gardes tes gains. La première victoire contre chaque rival rapporte des tickets une seule fois. Le Badge rapporte les {@names.caramelo|plural}. La route ne fait pas avancer l'échelle : elle rapporte de l'or et des tickets.",
+      "detalleDesafio": "{0} Perdre met fin au défi et tu gardes tes gains. Le terminer rapporte {1} tickets, la première fois seulement. Pendant le défi, ton équipe est figée : choisis-la avant de commencer.",
+      "detalleUltima": "{0} Perdre met fin au défi et tu gardes tes gains. Le terminer rapporte {1} or, la première fois seulement. Pendant le défi, ton équipe est figée : choisis-la avant de commencer.",
+      "detalleTorneo": "{0} Les combats ne rapportent ni or ni tickets : gagner les {1} rapporte {2} or, à chaque fois. Perdre met fin au tournoi. Pendant le tournoi, ton équipe est figée : choisis-la avant de commencer.",
       "reglas": "{0} COMBATS D'AFFILÉE · TU RÉCUPÈRES LA MOITIÉ DES PERTES ENTRE LES COMBATS · {1}",
       "reglasDelEncuentro": "Règles de la rencontre",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4858,6 +4861,21 @@
         "paraSiempre": "POUR TOUJOURS",
         "todoBrilla": "Toute ta collection brille déjà."
       },
+      "buscador": {
+        "restablecer": "{@onlineScreen.restablecer}",
+        "campo": {
+          "pokemon": "CHERCHER PAR NOM OU N°",
+          "objeto": "{@gifts.buscarObjeto}"
+        },
+        "etiqueta": {
+          "pokemon": "{@hub.pokedex.buscarEtiqueta}",
+          "objeto": "{@editorFilters.buscarAriaObj}"
+        },
+        "nada": {
+          "pokemon": "{@hub.pokedex.ninguno}.",
+          "objeto": "{@editorFilters.nadaObj}"
+        }
+      },
       "tenes": {
         "objeto": {
           "zero": "Tu n'en as aucun.",
@@ -5041,7 +5059,7 @@
     "teraAstral": "Renforce son second type (s'il n'a qu'un type, un selon ses {@names.movimiento|plural}) : ses {@names.movimiento|plural} de ce type ont le double du bonus de type, et face aux coups seules comptent les faiblesses et résistances de ce type.",
     "piedra": "Fait évoluer les {@names.pokemon} qui évoluent avec elle. Usage unique.",
     "cable": "Fait évoluer les {@names.pokemon} qui évoluent par échange. Usage unique.",
-    "pocion": "Soigne {0}% des {@stats.ps} perdus d'un {@names.pokemon}. S'utilise à l'Arène, entre deux combats, depuis {@potions.curar} dans l'ordre de passage. Se consomme.",
+    "pocion": "Soigne un {@names.pokemon} jusqu'à {0}% de ses {@stats.ps}. S'utilise à l'Arène, entre deux combats, depuis {@potions.curar} dans l'ordre de passage. Se consomme.",
     "pocionTodo": "Soigne tous les {@stats.ps} perdus d'un {@names.pokemon}. S'utilise à l'Arène, entre deux combats, depuis {@potions.curar} dans l'ordre de passage. Se consomme.",
     "mega": "Méga-évolue en {0} à sa première entrée sur le terrain et reprend sa forme en retournant sur le banc.",
     "megaHabilidad": "Méga-évolue en {0} à sa première entrée sur le terrain et reprend sa forme en retournant sur le banc. Son talent devient {1} : {2}",
@@ -5146,6 +5164,7 @@
       "menu": "ACTIONS",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
+      "unirseAccion": "{@onlineScreen.unirseAccion}",
       "bloquear": "BLOQUER L'UTILISATEUR",
       "agregar": "AJOUTER AUX AMIS",
       "conectado": "{@friends.estado.conectado}",
@@ -5350,6 +5369,7 @@
       "rival": "{@common.rival}",
       "seCorto": "COMBAT INTERROMPU",
       "alguienSeFue": "Quelqu'un est parti.",
+      "dejoLaPartida": "{0} a quitté la partie.",
       "gana": "{@onlineScreen.repGana}",
       "empate": "{@onlineScreen.repEmpate}"
     }
@@ -5592,6 +5612,9 @@
       "titulo": "{@names.ajustes}",
       "camaraLenta": "RALENTI",
       "camaraLentaQue": "En visant avec une {@names.movimiento} prête ou en choisissant un changement, le combat ralentit puis revient peu à peu à la normale.",
+      "distanciaCamara": "DISTANCE DE LA CAMÉRA",
+      "distanciaCamaraQue": "La distance à laquelle tu vois le combat.",
+      "distanciaCamaraTeclas": "La touche {0} rapproche la caméra et la touche {1} l'éloigne.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Tout le son du jeu.",
       "sonidoTecla": "La touche {0} l'active ou le coupe.",
@@ -5607,9 +5630,9 @@
       "idiomaQue": "La langue de tout le jeu.",
       "pixelExacto": "PIXEL EXACT",
       "pixelExactoQue": "Échelles entières uniquement : pixel art net, même si le jeu paraît plus petit. Ça aide aussi si ton ordinateur est lent.",
-      "pantalla": "ÉCRAN",
-      "pantallaQue": "Le jeu est en 960×540 et s'agrandit par paliers entiers.",
-      "pantallaTecla": "La touche {0} l'active ou la désactive.",
+      "pantalla": "{@match.pantalla.entrar}",
+      "pantallaQue": "Le jeu occupe tout l'écran, sans bordure de fenêtre.",
+      "pantallaTecla": "La touche {0} l'active ou le désactive.",
       "datos": "DONNÉES DE PERFORMANCE"
     }
   },
@@ -5747,7 +5770,7 @@
         "evolutivos": "{0} objets d'évolution",
         "megas": "{0} {@names.megapiedra|plural}",
         "cristalesZ": "{0} {@names.cristalZ|plural}",
-        "especiales": "Dynamax et Téracristal"
+        "especiales": "Dynamax et Téracristallisation"
       },
       "safari": "{@names.safari} : {0}",
       "especiesNuevas": "{0} NOUVELLES ESPÈCES",
@@ -5770,7 +5793,11 @@
       "primeraVictoria": "PREMIÈRE VICTOIRE",
       "cinta": "RUBAN {0} !",
       "sinRecuperacion": "Pas de soin entre les combats : chaque {@names.pokemon} garde les {@stats.ps} qui lui restent.",
-      "conRecuperacion": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus, et ceux K.O. reviennent avec un tiers."
+      "conRecuperacion": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus, et ceux K.O. reviennent avec un tiers.",
+      "conRecuperacionExtremo": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus.",
+      "curaTorneo": "Entre les combats, ton équipe est entièrement soignée, même les K.O.",
+      "curaTorneoExtremo": "Entre les combats, ton équipe est entièrement soignée.",
+      "curaUltima": "Quand tu bats une Arène ou un membre du {@names.altoMando}, ton équipe est entièrement soignée."
     },
     "estado": {
       "sinCuenta": "Ton compte ne répond pas : nouvel essai…",
@@ -5943,6 +5970,7 @@
     },
     "fin": {
       "abandonoPropio": "Tu as quitté la partie : elle compte comme une défaite.",
+      "abandonoNoCuenta": "Tu as quitté la partie dans les premières secondes : elle ne compte pas.",
       "tuLado": "Ton camp",
       "elRival": "L'adversaire",
       "enPie": "{0} sur {1} debout",
@@ -7704,7 +7732,7 @@
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "rest": {
-      "que": "Tu récupères tous tes {@stats.ps} et soignes tes autres statuts, mais tu restes {@statuses.sueno.afectado} 8 s. Le premier coup te réveille.",
+      "que": "Tu récupères tous tes {@stats.ps} et soignes tes autres statuts, mais tu restes {@statuses.sueno.afectado} 12 s. Chaque coup reçu a 50% de chances de te réveiller.",
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "bide": {

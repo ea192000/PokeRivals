@@ -42,6 +42,8 @@
         type: "button", role: "option", "data-forma": "/ /", "data-foco": "pocion:" + o.slot + ":" + p.id,
       }, icono(p.id), el("span", "nom", null, window.PR_IDIOMA.seccion("items")[p.id] || "#" + p.id), el("b", "cura", null, p.cura === 100 ? t.curaTodo : t.cura(p.cura)),
         el("small", "cuantas", null, "×" + p.cantidad));
+      // It already has as much HP as this one leaves it with: turned off, but it keeps the focus (the list stays open)
+      if (o.ps >= p.cura) b.setAttribute("aria-disabled", "true");
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         var ps = srv.usar(o.slot, p.id);
@@ -65,7 +67,7 @@
       abrir.setAttribute("aria-expanded", "true");
       menu.classList.add("abierta");
       formar(lista);
-      var primera = lista.querySelector("button");
+      var primera = lista.querySelector("button:not([aria-disabled])") || lista.querySelector("button");
       if (primera) primera.focus({ preventScroll: true });
     });
     menu.addEventListener("focusout", function (e) {

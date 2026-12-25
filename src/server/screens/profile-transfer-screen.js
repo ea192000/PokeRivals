@@ -132,8 +132,10 @@
       importar.hidden = false;
       importar.disabled = !elegido;
       formar();
-      if (foco && (!cuadro.el.contains(document.activeElement) || lista.contains(document.activeElement) || document.activeElement === importar)) {
-        (document.activeElement === importar ? importar : foco).focus({ preventScroll: true });
+      // (the box itself focused: none of its controls is)
+      var act = document.activeElement;
+      if (foco && (!cuadro.el.contains(act) || act.classList.contains("cuadro") || lista.contains(act) || act === importar)) {
+        (act === importar ? importar : foco).focus({ preventScroll: true });
       }
     };
     // Replacing this profile is asked once more

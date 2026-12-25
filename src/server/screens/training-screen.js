@@ -81,6 +81,8 @@
     var tuya = el("div", "zona-entrenamiento");
     this.zonaRival = el("div", "zona-entrenamiento rival");
     this.selector = el("div", "arena-entrenamiento");
+    // Gamepad L / R send the previous / next tab keys here too (index.js prHombros): they change the arena
+    this.selector.dataset.hombros = "1";
     this.pintarArena();
     // Who plays: a trainer card on each side of the arena, like the gyms' (yours left, the rival's right)
     this.entrenadores = el("div", "entrenadores-entrenamiento");
@@ -457,6 +459,9 @@
     else if (K.es(e, "entrenamiento.repeticion")) tocar("repeticion");
     else if (K.es(e, "hub.configurar")) tocar("configurar");
     else if (K.es(e, "entrenamiento.ver")) tocar("ver");
+    // Previous / next tab keys (gamepad L / R): the arena, like its arrows (no key shown on them)
+    else if (K.es(e, "pestanaAnterior")) tocar("arena-antes");
+    else if (K.es(e, "pestanaSiguiente")) tocar("arena-despues");
   };
 
   window.__PR_ENTRENAMIENTO = {

@@ -92,18 +92,22 @@ var Xa = class {
   });
   arenaEl = x(`div`, {
     class: `chip-arena`,
+    "data-forma": `< >`,
     hidden: ``
   });
   climaEl = x(`div`, {
     class: `chip-clima`,
+    "data-forma": `< >`,
     hidden: ``
   });
   terrenoEl = x(`div`, {
     class: `chip-terreno`,
+    "data-forma": `< >`,
     hidden: ``
   });
   salaEl = x(`div`, {
     class: `chip-sala`,
+    "data-forma": `< >`,
     hidden: ``
   });
   duenoIzqEl = x(`div`, {
@@ -152,7 +156,7 @@ var Xa = class {
     t && (this.objetoHasta = performance.now() + Wa * 1e3, this.objetoEl.replaceChildren(Kt(e, 2) ?? ``, x(`span`, {}, b().hud.objetoActivado(he(t).toUpperCase()))), this.objetoEl.hidden = !1)
   }
   ponerArena(e) {
-    this._ensureChips(), this.arenaEl.hidden = e === null, this.arenaEl.textContent = e === null ? `` : b().hud.arena(e)
+    this._ensureChips(), this.arenaEl.hidden = e === null, this.arenaEl.textContent = e === null ? `` : b().hud.arena(e), this.sucio = !0
   }
   ponerClima(e, s) {
     this.ponerCampo({
@@ -180,7 +184,7 @@ var Xa = class {
       }
       // The field's name: section "fields"
       let n = fn(window.PR_IDIOMA.t(`fields.${fila.id}.nombre`) ?? fila.id) + (fila.queda > 0 ? ` · ${Math.ceil(fila.queda)}` : ``);
-      el.hidden = !1, el.textContent !== n && (el.textContent = n)
+      el.hidden = !1, el.textContent !== n && (el.textContent = n, this.sucio = !0)
     };
     chip(this.climaEl, h.clima, m && m.clima);
     chip(this.terrenoEl, h.terreno, m && m.terreno);

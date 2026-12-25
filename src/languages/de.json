@@ -4,7 +4,7 @@
   },
   "potions": {
     "curar": "HEILEN",
-    "cura": "+{0}%",
+    "cura": "BIS {0}%",
     "curaTodo": "ALLE",
     "aria": "{0} heilen"
   },
@@ -551,7 +551,7 @@
     "no": "{@common.no}",
     "sinMega": "OHNE MEGA",
     "sinDinamax": "OHNE DYNAMAX",
-    "sinTera": "OHNE TERA",
+    "sinTera": "OHNE {@onlineScreen.tera}",
     "sinZ": "OHNE {@names.cristalZ|plural|mayus}",
     "sinObjetos": "OHNE ITEMS",
     "sinEv": "OHNE FLEISS-PUNKTE",
@@ -574,7 +574,7 @@
     "megaQue": "Verbietet Mega-Entwicklungen in diesem Raum.",
     "dinamax": "DYNAMAX",
     "dinamaxQue": "Verbietet das {@items.134} in diesem Raum.",
-    "tera": "TERA-KRISTALLISIERUNG",
+    "tera": "TERAKRISTALLISIERUNG",
     "teraQue": "Verbietet das {@items.135} und den {@items.136} in diesem Raum.",
     "z": "{@names.cristalZ|plural|mayus}",
     "zQue": "Verbietet {@names.cristalZ|plural} in diesem Raum.",
@@ -674,7 +674,6 @@
     "repGana": "{0} GEWINNT",
     "repContra": "{0} VS {1}",
     "repEmpate": "{@combatLog.empate|mayus}",
-    "objetoEn": "Item bei {0}",
     "equipoInvalido": "{0} (ungültig)",
     "equipoRechazado": "Der Host hat dein Team abgelehnt: Es enthält etwas, das das Spiel nicht erlaubt.",
     "partidaInvalida": "Der vom Host gesendete Kampf hält die Raumregeln nicht ein.",
@@ -856,7 +855,7 @@
     },
     "error": {
       "nombre": "Glitch",
-      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form und sein Typ ändern sich je nach Position im Team. Die Items, die du im Kampf einsetzt, werden nicht verbraucht und können jedes Mal wieder wirken, wenn es das Feld betritt.",
+      "que": "Kann jede {@names.movimiento} einsetzen. Seine Form und sein Typ ändern sich je nach Position im Team. Items können auf jedem Platz getragen werden, und die im Kampf eingesetzten werden nicht verbraucht und können jedes Mal wieder wirken, wenn es das Feld betritt.",
       "cuando": "Ein Programmfehler: Was passieren kann, ist nicht vorhersehbar."
     },
     "filter": {
@@ -3046,7 +3045,7 @@
       "texto": "Rüste ein {@names.pokemon} mit dem {@items.134} aus und schick es in den Kampf."
     },
     "usarTera": {
-      "titulo": "NUTZE TERA",
+      "titulo": "TERAKRISTALLISIERE EIN {@names.pokemon|mayus}",
       "texto": "Rüste ein {@names.pokemon} mit dem {@items.135} oder dem {@items.136} aus und schick es in den Kampf."
     },
     "usarZ": {
@@ -4133,10 +4132,14 @@
       "pelea": "Dein aktives Team kämpft in seiner Startreihenfolge. Die Mitglieder wählst du in {@trainingScreen.equipo}.",
       "detalle": "{0} Eine Niederlage beendet den Durchgang, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Im Durchgang ist dein Team fest: Wähle es vor dem Start. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
       "aMedias": "DURCHGANG LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT IHREN AKTUELLEN {@stats.ps|mayus}",
+      "torneoAMedias": "TURNIER LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT VOLLEN {@stats.ps|mayus}",
       "perderVuelve": "NIEDERLAGE: ZURÜCK ZU {@trainers.lorelei|mayus}",
       "perderCierra": "NIEDERLAGE BEENDET DEN DURCHGANG",
       "reglasLiga": "{0} KÄMPFE IN FOLGE · ZWISCHEN DEN KÄMPFEN WIRD DEIN TEAM GEHEILT · {1}",
-      "detalleLiga": "{0} Eine Niederlage schickt dich zurück zu {@trainers.lorelei}, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Zwischen den Kämpfen kannst du dein Team ändern. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
+      "detalleLiga": "Zwischen den Kämpfen wird dein Team vollständig geheilt, und du kannst es ändern. Eine Niederlage schickt dich zurück zu {@trainers.lorelei}, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
+      "detalleDesafio": "{0} Eine Niederlage beendet die Herausforderung, und du behältst das Erspielte. Schaffst du sie, bekommst du {1} Tickets, aber nur beim ersten Mal. In der Herausforderung ist dein Team fest: Wähle es vor dem Start.",
+      "detalleUltima": "{0} Eine Niederlage beendet die Herausforderung, und du behältst das Erspielte. Schaffst du sie, bekommst du {1} Gold, aber nur beim ersten Mal. In der Herausforderung ist dein Team fest: Wähle es vor dem Start.",
+      "detalleTorneo": "{0} Die Kämpfe bringen weder Gold noch Tickets: Gewinnst du alle {1}, bekommst du {2} Gold, und zwar jedes Mal. Eine Niederlage beendet das Turnier. Im Turnier ist dein Team fest: Wähle es vor dem Start.",
       "reglas": "{0} KÄMPFE IN FOLGE · ZWISCHEN DEN KÄMPFEN HEILST DU DIE HÄLFTE DES VERLUSTS · {1}",
       "reglasDelEncuentro": "Regeln des Durchgangs",
       "armarEquipo": "{@hub.sigue.armarEquipo}",
@@ -4652,6 +4655,21 @@
         "paraSiempre": "FÜR IMMER",
         "todoBrilla": "Deine ganze Sammlung schillert schon."
       },
+      "buscador": {
+        "restablecer": "{@onlineScreen.restablecer}",
+        "campo": {
+          "pokemon": "NAME ODER NR. SUCHEN",
+          "objeto": "{@gifts.buscarObjeto}"
+        },
+        "etiqueta": {
+          "pokemon": "{@hub.pokedex.buscarEtiqueta}",
+          "objeto": "{@editorFilters.buscarAriaObj}"
+        },
+        "nada": {
+          "pokemon": "{@hub.pokedex.ninguno}.",
+          "objeto": "{@editorFilters.nadaObj}"
+        }
+      },
       "tenes": {
         "objeto": {
           "zero": "Du hast keins.",
@@ -4835,7 +4853,7 @@
     "teraAstral": "Stärkt seinen zweiten Typ (bei nur einem Typ einen passend zu seinen {@names.movimiento|plural}): Seine {@names.movimiento|plural} dieses Typs erhalten den doppelten Typ-Bonus, und bei erlittenen Treffern zählen nur Schwächen und Resistenzen dieses Typs.",
     "piedra": "Entwickelt die {@names.pokemon}, die sich damit entwickeln. Einmal nutzbar.",
     "cable": "Entwickelt die {@names.pokemon}, die sich durch Tausch entwickeln. Einmal nutzbar.",
-    "pocion": "Heilt {0}% der verlorenen {@stats.ps} eines {@names.pokemon}. Wird in der Arena zwischen den Kämpfen über {@potions.curar} in der Startreihenfolge benutzt. Wird verbraucht.",
+    "pocion": "Heilt ein {@names.pokemon} auf bis zu {0}% seiner {@stats.ps}. Wird in der Arena zwischen den Kämpfen über {@potions.curar} in der Startreihenfolge benutzt. Wird verbraucht.",
     "pocionTodo": "Heilt alle verlorenen {@stats.ps} eines {@names.pokemon}. Wird in der Arena zwischen den Kämpfen über {@potions.curar} in der Startreihenfolge benutzt. Wird verbraucht.",
     "mega": "Mega-entwickelt sich beim ersten Betreten des Feldes zu {0} und kehrt auf der Bank zur Normalform zurück.",
     "megaHabilidad": "Mega-entwickelt sich beim ersten Betreten des Feldes zu {0} und kehrt auf der Bank zur Normalform zurück. Seine Fähigkeit wird zu {1}: {2}",
@@ -4940,6 +4958,7 @@
       "menu": "AKTIONEN",
       "cerrar": "{@ui.cerrar}",
       "alojar": "{@onlineScreen.hostearAccion}",
+      "unirseAccion": "{@onlineScreen.unirseAccion}",
       "bloquear": "NUTZER BLOCKIEREN",
       "agregar": "ALS FREUND HINZUFÜGEN",
       "conectado": "{@friends.estado.conectado}",
@@ -5144,6 +5163,7 @@
       "rival": "{@common.rival}",
       "seCorto": "KAMPF ABGEBROCHEN",
       "alguienSeFue": "Jemand ist gegangen.",
+      "dejoLaPartida": "{0} hat die Partie verlassen.",
       "gana": "{@onlineScreen.repGana}",
       "empate": "{@onlineScreen.repEmpate}"
     }
@@ -5386,6 +5406,9 @@
       "titulo": "{@names.ajustes}",
       "camaraLenta": "ZEITLUPE",
       "camaraLentaQue": "Beim Zielen mit einer bereiten {@names.movimiento} oder beim Wählen eines Wechsels wird der Kampf langsamer und kehrt allmählich zur Normalität zurück.",
+      "distanciaCamara": "KAMERAABSTAND",
+      "distanciaCamaraQue": "Wie nah die Kamera in Kämpfen ist.",
+      "distanciaCamaraTeclas": "Die Taste {0} zoomt heran, die Taste {1} heraus.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Der gesamte Spielton.",
       "sonidoTecla": "Die Taste {0} schaltet ihn ein oder aus.",
@@ -5401,9 +5424,9 @@
       "idiomaQue": "Die Sprache des ganzen Spiels.",
       "pixelExacto": "PIXELGENAU",
       "pixelExactoQue": "Nur ganzzahlige Skalierung: Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt. Hilft auch bei langsamen Computern.",
-      "pantalla": "BILDSCHIRM",
-      "pantallaQue": "Das Spiel hat eine Auflösung von 960×540 und skaliert ganzzahlig.",
-      "pantallaTecla": "Die Taste {0} schaltet sie ein oder aus.",
+      "pantalla": "{@match.pantalla.entrar}",
+      "pantallaQue": "Das Spiel füllt den ganzen Bildschirm, ohne Fensterrahmen.",
+      "pantallaTecla": "Die Taste {0} schaltet es ein oder aus.",
       "datos": "LEISTUNGSDATEN"
     }
   },
@@ -5541,7 +5564,7 @@
         "evolutivos": "{0} Entwicklungs-Items",
         "megas": "{0} {@names.megapiedra|plural}",
         "cristalesZ": "{0} {@names.cristalZ|plural}",
-        "especiales": "Dynamax und Tera-Kristallisierung"
+        "especiales": "Dynamax und Terakristallisierung"
       },
       "safari": "{@names.safari}: {0}",
       "especiesNuevas": "{0} NEUE ARTEN",
@@ -5564,7 +5587,11 @@
       "primeraVictoria": "ERSTER SIEG",
       "cinta": "{0}-BAND!",
       "sinRecuperacion": "Zwischen den Kämpfen gibt es keine Heilung: jedes {@names.pokemon} behält die {@stats.ps}, die ihm geblieben sind.",
-      "conRecuperacion": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück, und kampfunfähige kehren mit einem Drittel zurück."
+      "conRecuperacion": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück, und kampfunfähige kehren mit einem Drittel zurück.",
+      "conRecuperacionExtremo": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück.",
+      "curaTorneo": "Zwischen den Kämpfen wird dein Team vollständig geheilt, auch wer kampfunfähig ist.",
+      "curaTorneoExtremo": "Zwischen den Kämpfen wird dein Team vollständig geheilt.",
+      "curaUltima": "Besiegst du eine Arena oder ein Mitglied der {@names.altoMando}, wird dein Team vollständig geheilt."
     },
     "estado": {
       "sinCuenta": "Dein Konto antwortet nicht: neuer Versuch…",
@@ -5737,6 +5764,7 @@
     },
     "fin": {
       "abandonoPropio": "Du hast die Partie verlassen: Das zählt als Niederlage.",
+      "abandonoNoCuenta": "Du hast die Partie in den ersten Sekunden verlassen: Das zählt nicht.",
       "tuLado": "Deine Seite",
       "elRival": "Der Gegner",
       "enPie": "{0} von {1} stehen noch",
@@ -7498,7 +7526,7 @@
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "rest": {
-      "que": "Du heilst alle {@stats.ps} und entfernst andere Status, bist aber 8 s lang {@statuses.sueno.afectado}. Der erste Treffer weckt dich.",
+      "que": "Du heilst alle {@stats.ps} und entfernst andere Status, bist aber 12 s lang {@statuses.sueno.afectado}. Jeder Treffer, den du einsteckst, weckt dich mit 50% Wahrscheinlichkeit.",
       "cuando": "{@moveInfo.roost.cuando}"
     },
     "bide": {

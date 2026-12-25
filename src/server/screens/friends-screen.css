@@ -57,11 +57,11 @@
 /* The title is the minimize button for keyboard and gamepad: with the focus the whole window glows, like the card
    being edited in the team editor (no frame around the title) */
 .capa-chats .ventana-chat .titulo-bloque:focus,
-html.modo-mando .capa-chats .ventana-chat .titulo-bloque:focus {
+html:root .capa-chats .ventana-chat .titulo-bloque:focus-visible {
   outline: none;
 }
 .capa-chats .ventana-chat:has(.titulo-bloque:focus-visible),
-html.modo-mando .capa-chats .ventana-chat:has(.titulo-bloque:focus) {
+html:root .capa-chats .ventana-chat:has(.titulo-bloque:focus-visible) {
   filter: drop-shadow(0 0 1px var(--cian)) drop-shadow(0 0 1px var(--cian));
 }
 .capa-chats .botones-chat {

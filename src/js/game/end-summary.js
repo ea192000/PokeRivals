@@ -796,9 +796,14 @@ function Gt(e, t = 0) {
   return j(t) ? e <= 0 : e === Et.debilitado
 }
 
+// What a mode heals between fights, for the "?" of the gym screen and of the send-out order. In a hardcore profile the
+// fainted ones are lost, so nothing is said about them coming back
 function Kt(e = 0) {
-  let t = V().lecturas;
-  return j(e) ? t.sinRecuperacion : t.conRecuperacion
+  let t = V().lecturas,
+    p = window.__PR_PERFILES,
+    x = !!p?.hardcore(p.activo()),
+    r = x ? t.conRecuperacionExtremo : t.conRecuperacion;
+  return window.__PR_TORNEO?.es(e) ? x ? t.curaTorneoExtremo : t.curaTorneo : j(e) ? t.sinRecuperacion : k(e) === `ultima` ? `${r} ${t.curaUltima}` : r
 }
 var G = window.PR_IDIOMA.dicc("matchFlow");
 

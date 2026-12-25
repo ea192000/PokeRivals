@@ -61,7 +61,7 @@
     r.equipo = (Array.isArray(d.equipo) ? d.equipo : []).slice(0, 6).filter(function (m) {
       return m && typeof m.key === "string" && /^[a-z0-9-]{1,40}$/.test(m.key);
     }).map(function (m) {
-      return { key: m.key, shiny: m.shiny === true, baya: n(m.baya) || undefined };
+      return { key: m.key, shiny: m.shiny === true, baya: n(m.baya) || undefined, objeto: n(m.objeto) || undefined };
     });
     return r;
   }
@@ -150,6 +150,24 @@
       });
     });
   }
+  // Only the frame of a sprite sheet that is seen, at its own size: WebKit (Linux) decodes big pictures apart and draws
+  // the SVG without them
+  function visibleFrame(url, cs) {
+    return new Promise(function (ok, mal) {
+      var img = new Image();
+      img.onload = function () {
+        var size = cs.size.split(" ").map(parseFloat), pos = cs.pos.split(" ").map(parseFloat);
+        var fx = img.naturalWidth / size[0], fy = img.naturalHeight / size[1];
+        var c = document.createElement("canvas");
+        c.width = Math.round(cs.w * fx);
+        c.height = Math.round(cs.h * fy);
+        c.getContext("2d").drawImage(img, Math.round(pos[0] * fx), Math.round(pos[1] * fy));
+        ok(c.toDataURL("image/png"));
+      };
+      img.onerror = mal;
+      img.src = url;
+    });
+  }
   function imagenDeFoto(marco) {
     var esperas = [];
     var copiar = function (orig) {
@@ -168,7 +186,14 @@
       }
       var fondo = cs.backgroundImage;
       var url = /url\("([^"]+)"\)/.exec(fondo);
-      if (url && !/^data:/.test(url[1])) esperas.push(comoDato(url[1]).then(function (d) { copia.style.backgroundImage = fondo.replace(url[0], 'url("' + d + '")'); }));
+      if (url && orig.classList.contains("sprite")) {
+        var seen = { size: cs.backgroundSize, pos: cs.backgroundPosition, w: parseFloat(cs.width), h: parseFloat(cs.height) };
+        esperas.push(visibleFrame(url[1], seen).then(function (d) {
+          copia.style.backgroundImage = 'url("' + d + '")';
+          copia.style.backgroundSize = "100% 100%";
+          copia.style.backgroundPosition = "0 0";
+        }));
+      } else if (url && !/^data:/.test(url[1])) esperas.push(comoDato(url[1]).then(function (d) { copia.style.backgroundImage = fondo.replace(url[0], 'url("' + d + '")'); }));
       if (copia instanceof HTMLImageElement && !/^data:/.test(copia.src)) esperas.push(comoDato(copia.src).then(function (d) { copia.src = d; }));
       orig.childNodes.forEach(function (h) { var c = copiar(h); if (c) copia.append(c); });
       return copia;
@@ -291,6 +316,8 @@
     // Same cut corners as the training's arena selector
     var fondo = el("span", "fondo-salon", { "aria-hidden": "true", "data-forma": "/16 /16" });
     var cuerpo = el("div", "contenido-salon", null, el("div", "recuadro-salon", null, fondo, titulo, izq, marco, der, fecha));
+    // Gamepad L / R send the previous / next tab keys here too (index.js prHombros): they change the photo
+    cuerpo.dataset.hombros = "1";
     pintar(true);
     var guardar = ui.boton(t.guardar, function () {
       guardar.disabled = true;
@@ -330,7 +357,7 @@
       acciones: [guardar, eliminar],
       alCerrar: function () { document.removeEventListener("keydown", suprimir, true); },
     });
-    // DELETE's key wherever the focus is (also with none), while this box is the top one
+    // DELETE's key and the previous / next tab keys wherever the focus is (also with none), while this box is the top one
     function suprimir(e) {
       if (!cuadro.el.isConnected) { document.removeEventListener("keydown", suprimir, true); return; }
       var velos = document.querySelectorAll(".velo-cuadro");
@@ -339,6 +366,12 @@
         e.preventDefault();
         e.stopPropagation();
         eliminar.click();
+      }
+      // Previous / next tab keys (gamepad L / R): the photo, like its arrows (no key shown on them)
+      else if (window.__PR_KEYS && lista.length > 1 && !window.__PR_KEYS.escribiendo(e) && (window.__PR_KEYS.es(e, "pestanaAnterior") || window.__PR_KEYS.es(e, "pestanaSiguiente"))) {
+        e.preventDefault();
+        e.stopPropagation();
+        (window.__PR_KEYS.es(e, "pestanaAnterior") ? izq : der).click();
       }
     }
     document.addEventListener("keydown", suprimir, true);

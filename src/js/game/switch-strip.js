@@ -8,6 +8,7 @@ import { ja as _, _o as g } from "/js/rules/regions.js";
 import { w as o } from "/js/engine/canvas-pool.js";
 import { x as tn } from "/js/game/shape-anchor.js";
 import { t as un } from "/js/game/battle-events.js";
+import { currentVisualMargin } from "/js/game/visual-margin.js";
 
 var D = 40;
 
@@ -42,6 +43,7 @@ var Yn = class {
     });
     zona = new E;
     marca = new E;
+    // How long it has been open (s)
     t = 0;
     ultimaZona = ``;
     constructor() {
@@ -49,7 +51,7 @@ var Yn = class {
     }
     hide() {
       // Measured again when it opens: a height kept from before (another fight, 2 bars) put it lower for a moment
-      this.yCache = null, this.tira.visible = !1, this.piso.visible = !1
+      this.yCache = null, this.t = 0, this.tira.visible = !1, this.piso.visible = !1
     }
     // In a replay, as a spectator or in WATCH BATTLE nobody plays here: no strip nor floor zone, not even when the CPU
     // has to pick after a KO (arena.js alCambiarDeEntrada: mira)
@@ -61,9 +63,9 @@ var Yn = class {
     dibujarTira(e) {
       let t = e.jugador.equipo.length;
       for (; this.retratos.length < t;) this.retratos.push(this.nuevoRetrato());
-      // Always the same place, single or multiplayer: right below the HP bars, flush with its side's edge
+      // Always the same place, single or multiplayer: right below the HP bars, flush with its side's edge of the screen
       let n = t * D + (t - 1) * Un,
-        margen = 6,
+        margen = 6 - currentVisualMargin().x,
         pad = 4,
         anchoMin = 223,
         anchoFondo = Math.max(n + pad * 2, anchoMin),
@@ -109,18 +111,19 @@ var Yn = class {
       this.cartel.text = c.toUpperCase(), this.cartel.position.set(i, a - 21), this.cartel.style.fill = e.espera > 0 && e.eligeEn === null ? 16747136 : 15263984
     }
     yBarras() {
-      if (this.yCache && this.t - this.ultY < .25) return this.yCache;
+      if (this.yCache !== null && this.t - this.ultY < .25) return this.yCache;
       this.ultY = this.t;
-      let y = 170;
+      let my = currentVisualMargin().y,
+        y = 170 - my;
       try {
         let h = document.querySelector(`.hud-a`);
         if (h) {
           let hr = h.getBoundingClientRect(),
             k = hr.width / g.width,
-            m = 0;
+            m = -my;
           h.querySelectorAll(`.lado`).forEach(l => {
             m = Math.max(m, (l.getBoundingClientRect().bottom - hr.top) / k)
-          }), m > 40 && m < 260 && (y = Math.round(m))
+          }), m > 40 - my && m < 260 - my && (y = Math.round(m))
         }
       } catch {}
       return this.yCache = y

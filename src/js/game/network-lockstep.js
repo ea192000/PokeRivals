@@ -99,8 +99,13 @@ export function abrirRed(red, trans, cola, alCortar) {
     for (let k = 0; k < red.D; k++) red.buf[id][k] = red.hist[id][k] = intencionNeutra(puntoInicial(0))
   }
   red.enviado = red.D;
-  let corte = () => { cortarRed(red), alCortar?.() };
-  red.corte = corte, red.arranque && (red.arranque.sinRed = !1);
+  let corte = () => {
+    // Those watching only hear from the host: it tells them that the guest is gone
+    red.esHost && !red.cortada && !red.terminada && red.espectadores.forEach(id => trans.enviar({ t: `left`, para: id }));
+    cortarRed(red), alCortar?.()
+  };
+  // leftBy (`host` or `guest`, for a spectator): who left. Null: not known, only that it was cut
+  red.corte = corte, red.arranque && (red.arranque.sinRed = !1, red.arranque.leftBy = null);
   trans.oyentes(m => mensajeDeRed(red, m, corte), corte);
   // A guest or spectator keeps trying through a drop (network-client.js); the battle decides when to give up
   !red.esHost && trans.mantener?.(() => { red.caido = !0 });
@@ -152,9 +157,12 @@ function mensajeDeRed(red, m, corte) {
   else if (m.t === `pronto`) red.rivalListo = !0;
   else if (m.t === `cargado`) red.rivalCargado = !0;
   // Host: the guest's connection fell. It may come back (volvio): the wait is in vigilarRed
-  else if (m.t === `salio`) red.esHost ? red.caido = !0 : corte();
+  // (guest or spectator: it is their own connection, unless the end was already told)
+  else if (m.t === `salio`) red.esHost ? red.caido = !0 : (red.cortada || (red.arranque.sinRed = !0), corte());
   // The host fell, or the other one left on purpose (closed the battle)
-  else if (m.t === `hostCayo` || m.t === `meVoy`) corte();
+  else if (m.t === `hostCayo` || m.t === `meVoy`) red.espectador && (red.arranque.leftBy ??= `host`), corte();
+  // Spectator: the host says that the guest is gone
+  else if (m.t === `left`) red.espectador && (red.arranque.leftBy ??= `guest`, corte());
   // Guest or spectator back in: the host says from which tick it lacks mine
   else if (m.t === `retomar`) {
     red.caido = !1, m.cargado && (red.rivalCargado = !0), m.pronto && (red.rivalListo = !0);
@@ -180,7 +188,9 @@ function volvio(red, m) {
     pronto: red.yoPronto,
     para: m.de
   });
-  reenviar(red, m.tengo, m.esp ? red.humanos : red.mios, m.de)
+  reenviar(red, m.tengo, m.esp ? red.humanos : red.mios, m.de);
+  // A spectator back in when the guest has already left: it was not there to be told
+  m.esp && red.cortada && red.trans.enviar({ t: `left`, para: m.de })
 }
 
 // The first tick for which some intention from the other PC is missing
@@ -240,12 +250,17 @@ export async function esperarRival(red, sigue, alEsperar) {
   red.ultimo = performance.now()
 }
 
+// Every human's intention for the next tick is already here
+export function hasNextTick(red) {
+  return red.humanos.every(id => red.buf[id][red.tick])
+}
+
 // Where each tick's intentions come from (battle-loop.js correrTicks): every human's intention for that tick, once
 // it has arrived from both PCs. Every second, after the tick, both PCs compare the state of the fight.
 export function fuenteDeRed(red, combate) {
   return {
     tick: () => {
-      if (!red.humanos.every(id => red.buf[id][red.tick])) return red.esperando++, null;
+      if (!hasNextTick(red)) return red.esperando++, null;
       return red.esperando = 0, {
         propia: red.buf[LOCAL][red.tick],
         extras: red.humanos.filter(id => id !== LOCAL).map(id => ({

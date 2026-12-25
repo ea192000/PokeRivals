@@ -4,8 +4,8 @@
 //
 // The network: public Nostr relays (no account, no own server). Three kinds of event, all signed:
 // - PROFILE (stored, replaceable): the code and the username, so a code can be looked up (tag "c").
-// - PRESENCE (ephemeral, every 30 s): "I am here" with the username and the state; a friend counts as connected if
-//   heard less than 90 s ago.
+// - PRESENCE (ephemeral, every 30 s and when the state changes): "I am here" with the username and the state; a friend
+//   counts as connected if heard less than 90 s ago.
 // - MESSAGE (ephemeral, to one person, tag "p"): chat, invitations and the WebRTC call, encrypted between the two
 //   (ECDH + AES-GCM). Ephemeral: whoever is not connected does not get it.
 import { schnorr, utils, getSharedSecret } from "../../js/vendor/noble-secp256k1.js";
@@ -31,6 +31,8 @@ const KIND_PRESENCE = 21078;
 const KIND_MESSAGE = 21079;
 const APP_TAG = "pokerivals-v1";
 const HEARTBEAT_MS = 30000;
+// The state (a room opened or closed, a battle) is looked at this often, to tell it at once
+const STATE_MS = 1000;
 const ONLINE_MS = 90000;
 const LOOKUP_MS = 6000;
 // Events older or newer than this (s) are not trusted: a replayed message, or a clock far off
@@ -334,7 +336,7 @@ const net = {
   async beat() {
     if (!this.started) return;
     const apodo = this.opts.apodo();
-    const estado = this.opts.estado();
+    const estado = this.lastState = this.opts.estado();
     this.publish(await makeEvent(KIND_PRESENCE, [["t", APP_TAG]], JSON.stringify({ apodo, estado })));
     // The PROFILE (code lookup) again when the name changes, and once per session
     if (this.lastProfile !== apodo) {
@@ -432,6 +434,7 @@ function start(opts) {
   net.resubscribePresence();
   net.beat();
   net.timer = setInterval(() => net.beat(), HEARTBEAT_MS);
+  net.stateTimer = setInterval(() => { if (net.opts.estado() !== net.lastState) net.beat(); }, STATE_MS);
   // Friends already connected answer the ping at once
   setTimeout(() => friendsList().forEach(f => net.ping(f.pub)), 1500);
   if (!net.onHide) {
@@ -448,6 +451,7 @@ function stop() {
   if (!net.started) return;
   net.started = false;
   clearInterval(net.timer);
+  clearInterval(net.stateTimer);
   const relays = net.relays;
   sayOff().catch(() => {}).then(() => setTimeout(() => relays.forEach(r => r.close()), 500));
   net.relays = [];

@@ -39,6 +39,12 @@
     if (c === 6) return 6;
     return 0;
   }
+  // How many boxes of the card the rules want filled: the fixed number or, in TEAM, one (2 vs 2: an even number,
+  // because the team is split between two)
+  function boxesNeeded(reglas, tiene) {
+    if (!reglas) return 0;
+    return cantidadFija(reglas) || ((reglas.modo || "1v1") === "1v1" ? 1 : Math.max(2, tiene + tiene % 2));
+  }
   // Room modes: 1v1, 2v2 with the guest as ally or as rival
   var MODOS = ["1v1", "aliado", "rival"];
   // Sides of the fight handled by each PC (the first is its P1, the second its P2 or the CPU)
@@ -539,6 +545,13 @@
     if (this.pintarFigura) this.pintarFigura(); // the card shows the team
   };
 
+  // The rules that count for your team now: the room's, or yours while you set up the one you will host
+  Pantalla.prototype.rulesInForce = function () {
+    var s = this.sala;
+    if (s ? s.espectador : this.c.modo !== "hostear") return null;
+    return !s || s.host ? this.reglasSala() : s.reglas;
+  };
+
   // Left: your trainer (with arrows) and the arena
   Pantalla.prototype.pintarEntrenador = function () {
     var self = this;
@@ -552,14 +565,22 @@
     var pintarFigura = function () {
       var ui = window.__PR_UI;
       if (ui && ui.fichaPropia && api.tipos && api.nombre) {
-        var miembros = self.miMiembros().map(function (m) { return { especie: m.key, nivel: m.nivel }; });
+        // With the level of the rules, and what they ban crossed out
+        var r = self.rulesInForce(), nivel = Number(r && r.reglas.nivel), ban = (r && r.baneados) || [];
+        var miembros = self.miMiembros().map(function (m) {
+          return { especie: m.key, nivel: nivel > 0 ? nivel : m.nivel, shiny: m.shiny, baya: m.baya, equipable: m.equipable, prohibido: ban.indexOf(m.key) >= 0 };
+        });
+        // Always six boxes: the empty ones the rules want filled are crossed out too
+        for (var i = miembros.length, faltan = boxesNeeded(r && r.reglas, i); i < 6; i++) miembros.push({ prohibido: i < faltan });
         var nombre = (api.apodo && api.apodo()) || nombreEntrenador(self.c.entrenador);
         vitrina.classList.add("con-ficha");
         var ficha = ui.fichaPropia(figuraDe(self.c.entrenador), nombre, miembros, { tipos: api.tipos, nombre: api.nombre });
         // EDIT, on the right of the name (like the hub's team strip): opens the team editor
         var cab = ficha.querySelector(".cab-rival");
         if (cab) cab.appendChild(self.botonEquipo());
+        var enEditar = vitrina.contains(document.activeElement);
         vitrina.replaceChildren(ficha);
+        if (enEditar) ficha.querySelector('[data-foco="equipo"]').focus({ preventScroll: true });
         return;
       }
       vitrina.replaceChildren(api.entrenador ? api.entrenador(figuraDe(self.c.entrenador), 2, false) : el("span"));
@@ -1418,6 +1439,7 @@
     if (this.borrador) return;
     guardar(this.c);
     if (this.resumen && this.resumen.isConnected) this.pintarResumen();
+    if (this.pintarFigura) this.pintarFigura(); // the card follows the rules
     // With the room open, the one who joins receives the new rules
     if (this.sala && this.sala.host) this.enviarSala();
   };
@@ -1438,7 +1460,7 @@
       if (self.alAceptarBloqueos) self.alAceptarBloqueos();
       self.cambio();
       if (cuadro) cuadro.cerrar();
-    }, { rol: "primario" });
+    }, { rol: "primario", tecla: "principal" });
     cuadro = this.api.modal(this.raiz, {
       titulo: t.titulo,
       clase: "cuadro-ajustes cuadro-online",
@@ -1669,7 +1691,7 @@
 
   Pantalla.prototype.miEquipo = function () {
     return this.miMiembros().map(function (m) {
-      return { key: m.key, nivel: m.nivel, objeto: !!(m.equipable || m.baya) };
+      return { key: m.key, nivel: m.nivel };
     });
   };
 
@@ -1706,7 +1728,8 @@
     return this.sobrantes(this.miEquipo(), sala).concat(this.invalidos(this.miMiembros()));
   };
 
-  // What a team has in excess according to the room rules
+  // What stops a team according to the room rules: too few Pokémon or a banned one. Banned items do not: they stay
+  // out of the fight (limpiarEquipo)
   Pantalla.prototype.sobrantes = function (equipo, sala) {
     var t = textos();
     var api = this.api;
@@ -1717,9 +1740,7 @@
     if (fija) { if ((equipo || []).length < fija) malos.push(t.pocosN(fija)); }
     else if (sala && sala.reglas && sala.reglas.modo && sala.reglas.modo !== "1v1" && (equipo || []).length < 2) malos.push(t.pocos);
     (equipo || []).forEach(function (m) {
-      var nombre = String(api.nombre(m.key)).toUpperCase();
-      if (ban.indexOf(m.key) >= 0) malos.push(nombre);
-      else if (sala && sala.mecanicas && sala.mecanicas.objetos && (m.objeto || m.equipable || m.baya)) malos.push(t.objetoEn(nombre));
+      if (ban.indexOf(m.key) >= 0) malos.push(String(api.nombre(m.key)).toUpperCase());
     });
     return malos;
   };
@@ -1769,10 +1790,10 @@
           else if (permitidas && p.dex !== 1000 && Object.keys(permitidas).every(function (s) { return permitidas[s] !== m.pasiva; })) mal = true;
         }
         // Items: each one must exist and fit its slot, by the game's own table (local-server.js); the berry slot
-        // also takes crystals and consumables
+        // also takes crystals and consumables, and MissingNo. any item in both
         var cabe = window.__PR_EQUIPO && window.__PR_EQUIPO.objetoValido;
-        if (m.equipable != null && !(Number.isInteger(m.equipable) && (!cabe || cabe("equipable", m.equipable)))) mal = true;
-        if (m.baya != null && !(Number.isInteger(m.baya) && (!cabe || cabe("baya", m.baya)))) mal = true;
+        if (m.equipable != null && !(Number.isInteger(m.equipable) && (!cabe || cabe("equipable", m.equipable, p.dex)))) mal = true;
+        if (m.baya != null && !(Number.isInteger(m.baya) && (!cabe || cabe("baya", m.baya, p.dex)))) mal = true;
         var juntos = window.__PR_EQUIPO && window.__PR_EQUIPO.objetosJuntos;
         if (juntos && !juntos(m.equipable, m.baya)) mal = true;
       }
@@ -1802,6 +1823,8 @@
       if (this.invalidos(host).length || this.sobrantes(host, sala).length) return t.partidaInvalida;
       var nivel = Number(sala.reglas.nivel);
       if (nivel > 0 && host.concat(guest).some(function (m) { return m.nivel !== nivel; })) return t.partidaInvalida;
+      // Nobody with items in a room without them
+      if (sala.mecanicas && sala.mecanicas.objetos && host.concat(guest).some(function (m) { return m.equipable != null || m.baya != null; })) return t.partidaInvalida;
       var mios = this.miMiembros();
       if (guest.length > mios.length) return t.partidaInvalida;
       // EV and nature: mine as I sent them (0 EV if the room bans them), and nobody with EV in a room without them
@@ -1823,7 +1846,8 @@
   };
 
   // Hosting always takes the local network and friends (__PR_RED.alojar). amigos (optional): { invitar: pub } invites
-  // them once the room is open; { amigo: pub } joins theirs through the friend, { amigo, conIp } the local network first
+  // them once the room is open; { amigo: pub } joins theirs through the friend, { amigo, conIp } the local network first;
+  // watchIfFull: with the rival's place taken it goes in as a spectator
   Pantalla.prototype.conectar = function (amigos) {
     var self = this;
     var t = textos();
@@ -1833,7 +1857,7 @@
     var amigo = amigos && amigos.amigo || null;
     var sala = { host: host, espectador: this.c.modo === "espectar", espectadores: [], ips: [], otro: null, yoListo: false, reglas: null, conectado: false,
       ip: host ? "127.0.0.1" : amigo && !amigos.conIp ? "" : this.c.ip, puerto: amigo && !amigos.conIp ? 0 : this.c.puerto, empezando: false,
-      amigo: amigo, invitar: amigos && amigos.invitar || null };
+      amigo: amigo, invitar: amigos && amigos.invitar || null, watchIfFull: !!(amigos && amigos.watchIfFull) };
     this.sala = sala;
     this.avisar(t.conectando, false);
     var op = {
@@ -1847,11 +1871,14 @@
     this.red = host ? window.__PR_RED.alojar(op) : window.__PR_RED.unirse(op);
   };
 
-  // From a friend's chat (friends-screen.js): HOST GAME opens a friends room and invites them; JOIN enters theirs
+  // From a friend's chat (friends-screen.js): HOST GAME opens a friends room and invites them; JOIN enters theirs, as
+  // the rival or, with that place taken, to watch
   Pantalla.prototype.conAmigo = function (accion, pub) {
     if (this.sala) {
       // Already hosting: only the invitation
       if (accion === "alojar" && this.sala.host) { invitar(pub); return; }
+      // Already in their room (a spectator goes on if the rival's place is free now)
+      if (accion !== "alojar" && this.sala.amigo === pub && this.sala.otro) return;
       this.salirDeSala();
     }
     this.c.modo = accion === "alojar" ? "hostear" : "unirse";
@@ -1861,7 +1888,7 @@
     guardar(this.c);
     this.pintarModo();
     this.pintarEntrenador();
-    this.conectar(accion === "alojar" ? { invitar: pub } : { amigo: pub, conIp: !!guardada });
+    this.conectar(accion === "alojar" ? { invitar: pub } : { amigo: pub, conIp: !!guardada, watchIfFull: true });
   };
 
   // Guest / spectator in a room: saved in JOIN with what is known of the host, the address and the friend (the friend
@@ -1922,13 +1949,22 @@
       huellaJuego().then(function (h) {
         if (self.sala !== s || !self.red) return;
         s.huella = h;
-        if (s.espectador) self.red.enviar({ t: "hola", rol: "espectador", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", clave: self.c.claveInv || "" });
-        else self.red.enviar({ t: "hola", version: api.version, huella: h, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", entrenador: self.c.entrenador, entrenador2: self.c.entrenador2, sorteados: self.sorteados(), p2: self.p2Local(), clave: self.c.claveInv || "", equipo: self.miMiembros() });
+        self.sendHello();
       });
       this.pintarSala();
       return;
     }
     if (s.host) this.mensajeAnfitrion(m); else this.mensajeInvitado(m);
+  };
+
+  // Asks the host to let me in, as the rival or to watch
+  Pantalla.prototype.sendHello = function () {
+    var api = this.api;
+    var s = this.sala;
+    var m = { t: "hola", version: api.version, huella: s.huella, apodo: api.apodo(), cuenta: api.codigo ? api.codigo() : "", clave: this.c.claveInv || "" };
+    if (s.espectador) m.rol = "espectador";
+    else Object.assign(m, { entrenador: this.c.entrenador, entrenador2: this.c.entrenador2, sorteados: this.sorteados(), p2: this.p2Local(), equipo: this.miMiembros() });
+    this.red.enviar(m);
   };
 
   Pantalla.prototype.mensajeAnfitrion = function (m) {
@@ -2009,7 +2045,9 @@
     if (s.espectador) { this.mensajeEspectador(m); return; }
     if (m.t === "sala") {
       if (!s.conocida) { s.conocida = true; this.recordarSala(m); }
+      var antes = JSON.stringify(s.reglas);
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
+      if (this.pintarFigura && JSON.stringify(s.reglas) !== antes) this.pintarFigura(); // the card follows the rules
       s.otro = { apodo: (m.perfil && m.perfil.apodo) || "", cuenta: String((m.perfil && m.perfil.cuenta) || "").slice(0, 32), entrenador: (m.perfil && m.perfil.entrenador) || "", entrenador2: (m.perfil && m.perfil.entrenador2) || "", p2: !!(m.perfil && m.perfil.p2), pokemon: m.perfil && m.perfil.pokemon, listo: !(m.perfil && m.perfil.listo === false) };
       // A host I blocked: out of the room
       if (s.otro.cuenta && this.bloqueado(s.otro.cuenta)) { this.salirDeSala(t.anfitrionBloqueado, true); return; }
@@ -2033,6 +2071,11 @@
       this.chatRecibido(m);
     } else if (/^obsequio/.test(m.t)) {
       this.mensajeObsequio(m);
+    } else if (m.t === "rechazo" && m.motivo === "llena" && s.watchIfFull) {
+      // The rival's place is taken: the same connection asks again, to watch
+      s.espectador = true;
+      this.sendHello();
+      this.pintarSala();
     } else if (m.t === "rechazo") {
       this.salirDeSala(m.motivo === "version" ? t.versionDistinta(m.version, this.api.version + " (" + (s.huella || "?") + ")") : m.motivo === "clave" ? t.claveIncorrecta : m.motivo === "bloqueado" ? t.teBloquearon : m.motivo === "enCurso" ? t.enCurso : m.motivo === "equipo" ? t.equipoRechazado : m.motivo === "llenaEsp" ? t.salaLlenaEsp : t.releLlena, true);
     } else if (m.t === "patear") {
@@ -2098,7 +2141,7 @@
     this.lanzar(cfg, "host");
   };
 
-  // Team as it fights: the room's forced level and without the items of the banned mechanics
+  // Team as it fights: the room's forced level and without the items the room bans (the player's team keeps them)
   // cuantos: cap of Pokémon that fight (the first ones of the team)
   Pantalla.prototype.limpiarEquipo = function (miembros, sala, cuantos) {
     var M = sala.mecanicas || {};
@@ -2106,10 +2149,11 @@
     var mega = window.__PR_MEGA_COMBATE;
     return (miembros || []).slice(0, Math.min(6, cuantos > 0 ? cuantos : 6)).map(function (m) {
       var c = JSON.parse(JSON.stringify(m));
-      var id = c.equipable;
-      if (id != null && ((M.mega && mega && mega.piedra(id)) || (M.dinamax && id === 134) || (M.tera && (id === 135 || id === 136)))) delete c.equipable;
-      // Z-Crystals (items 137–160, z-moves.js) go in the berry slot
-      if (M.z && c.baya >= 137 && c.baya <= 160) delete c.baya;
+      // In both slots: a Z crystal (items 137–160, z-moves.js) fits either, and MissingNo. holds any item in both
+      ["equipable", "baya"].forEach(function (hueco) {
+        var id = c[hueco];
+        if (id != null && (M.objetos || (M.mega && mega && mega.piedra(id)) || (M.dinamax && id === 134) || (M.tera && (id === 135 || id === 136)) || (M.z && id >= 137 && id <= 160))) delete c[hueco];
+      });
       if (nivel > 0) c.nivel = nivel;
       // EV banned in the room: everyone fights with 0 (saved EV are not touched; the nature still counts)
       if (M.ev && window.__PR_NATURALEZAS) c.ev = window.__PR_NATURALEZAS.vacio();

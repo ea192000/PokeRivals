@@ -1,11 +1,7 @@
-// Canvas size and scene zoom
+// Canvas size
 import { J as Ce, K as we, B as ye } from "/js/game/hud-stages.js";
 import { _o as g } from "/js/rules/regions.js";
 import { setVisualMargin, placeStageFilterArea } from "/js/game/visual-margin.js";
-
-function Cr(e, t, n) {
-  e.scale.set(t), t === 1 ? e.position.set(0, 0) : e.position.set(Math.round(g.width / 2 - n.x * t), Math.round(g.height / 2 - n.y * t))
-}
 
 // Visual margin: when the window is not 16:9 (maximized, full screen), the canvas grows by the black bars that are
 // left and the whole drawing moves that much (stage), so the game stays on the same pixel and shows a bit more of the
@@ -29,4 +25,4 @@ function wr(e) {
   return e.renderer.resize(g.width + 2 * m.x, g.height + 2 * m.y, n.fisica), e.stage.position.set(m.x, m.y), placeStageFilterArea(e), e.canvas.style.width = `${Math.round((g.width+2*m.x)*n.css*t)/t}px`, e.canvas.style.height = `${Math.round((g.height+2*m.y)*n.css*t)/t}px`, e.canvas.style.imageRendering = n.entera ? `pixelated` : `auto`, n.css
 }
 
-export { Cr, wr };
+export { wr };

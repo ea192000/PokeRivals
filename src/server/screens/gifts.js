@@ -256,7 +256,8 @@
     var bolaEl = el("div", "bola-safari", null, el("i", "rayos-safari"), bola(esPokemon ? "/items/poke-ball.png" : caja()), el("i", "sombra-bola"));
     var centro = el("div", "centro-safari centro-lab");
     var texto = el("div", "texto-lab");
-    var capa = el("div", "capa-lab capa-regalo", { role: "dialog", "aria-modal": "true", "aria-label": titulo }, centro, texto);
+    // tabindex: as in the game's boxes, a click on an empty part keeps the focus here (index.js Ec)
+    var capa = el("div", "capa-lab capa-regalo", { role: "dialog", "aria-modal": "true", "aria-label": titulo, tabindex: "-1" }, centro, texto);
     var listo = false;
     var cerrar = function () { if (listo) capa.remove(); };
     capa.addEventListener("keydown", function (e) {

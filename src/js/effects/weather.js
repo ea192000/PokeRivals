@@ -2284,14 +2284,11 @@ function transformacionYaHecha(mon, k) {
   return false;
 }
 
-function efectoEquipableConsumido(mon, k) {
-  if (!mon || !mon.objetos) return false;
-  if (k === "banda" && mon.objetos.bandaGastada) return true;
-  if ((k === "seguro" && mon.objetos.seguroGastado) || (k === "seguroFallo" && mon.objetos.seguroFalloGastado)) return true;
-  // Z crystal in the item slot, already used in this fight
-  var eq = mon.objetos.equipable;
-  if ((k === "zTipo" || k === "zExclusivo") && mon.objetos.equipableGastado && eq && eq.efecto && eq.efecto.k === k) return true;
-  return false;
+// What a slot holds is used up in this fight (hueco: "equipable" or "baya")
+function objetoGastado(mon, hueco) {
+  var o = mon.objetos, k = o[hueco] && o[hueco].efecto && o[hueco].efecto.k;
+  if (hueco === "baya" ? o.bayaGastada : o.equipableGastado) return true;
+  return !!((k === "banda" && o.bandaGastada) || (k === "seguro" && o.seguroGastado) || (k === "seguroFallo" && o.seguroFalloGastado));
 }
 
 // Does the item contribute anything now? If not, cancelling it does not change the fight.
@@ -2301,7 +2298,6 @@ function efectoEquipableAporta(mon, eq) {
   k = eq.efecto.k;
   if (!k) return false;
   if ((k === "mega" || k === "dinamax") && transformacionYaHecha(mon, k)) return false;
-  if (efectoEquipableConsumido(mon, k)) return false;
   // Tera Orb: dual (2nd type) or mono-type (invents a 2nd one from the attacks)
   if (k === "teraAstral") return true;
   // Choice: only with a single attack
@@ -2329,31 +2325,21 @@ function pesoEquipableMagica(mon, eq) {
   return 1;
 }
 
-function bayaCuenta(mon) {
-  var k;
-  if (!mon || !mon.objetos || !mon.objetos.baya || mon.objetos.bayaGastada) return 0;
-  k = mon.objetos.baya.efecto && mon.objetos.baya.efecto.k;
-  if (efectoEquipableConsumido(mon, k)) return 0;
-  return 1;
-}
-
+// Both slots: a held item by its weight, the rest (berries, herbs, crystals, policies) count one while unspent
 function efectosAnulablesMagica(mon) {
-  var n = 0, eq;
+  var n = 0;
   if (!mon || !mon.objetos) return 0;
-  eq = mon.objetos.equipable;
-  n += pesoEquipableMagica(mon, eq);
-  if (mon.objetos.baya) n += bayaCuenta(mon);
+  ["equipable", "baya"].forEach(function (hueco) {
+    var cosa = mon.objetos[hueco];
+    if (!cosa || objetoGastado(mon, hueco)) return;
+    n += cosa.clase === "equipable" ? pesoEquipableMagica(mon, cosa) : 1;
+  });
   return n;
 }
 
 // How much it hurts to lose our items (includes Life Orb at half: it also loses the damage).
 function efectosPropiosMagica(mon) {
-  var n = 0, eq;
-  if (!mon || !mon.objetos) return 0;
-  eq = mon.objetos.equipable;
-  n += pesoEquipableMagica(mon, eq);
-  if (mon.objetos.baya) n += bayaCuenta(mon);
-  return n;
+  return efectosAnulablesMagica(mon);
 }
 
 function sumaAnulablesMagica(mons) {

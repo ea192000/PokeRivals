@@ -262,6 +262,12 @@ const RTC_JS: &str = include_str!("rtc.js");
 #[cfg(not(all(target_os = "linux", feature = "own-webrtc")))]
 const RTC_JS: &str = "";
 
+// Linux: what WebKitGTK draws differently from the other systems' Chromium
+#[cfg(target_os = "linux")]
+const LINUX_JS: &str = include_str!("linux.js");
+#[cfg(not(target_os = "linux"))]
+const LINUX_JS: &str = "";
+
 // The label of the game's window
 const MAIN_WINDOW: &str = "main";
 
@@ -272,7 +278,7 @@ fn save_folder() -> PathBuf {
 // The script injected into the page: whether the window starts in full screen, on which system it runs (windows,
 // linux, android) and desktop.js
 fn page_script(fullscreen: bool) -> String {
-    format!("window.__PR_INITIAL_FULLSCREEN={};\nwindow.__PR_SISTEMA={:?};\n{}{}", fullscreen, std::env::consts::OS, DESKTOP_JS, RTC_JS)
+    format!("window.__PR_INITIAL_FULLSCREEN={};\nwindow.__PR_SISTEMA={:?};\n{}{}{}", fullscreen, std::env::consts::OS, DESKTOP_JS, RTC_JS, LINUX_JS)
 }
 
 // Only the game's own pages open inside; any other link goes to the system's browser

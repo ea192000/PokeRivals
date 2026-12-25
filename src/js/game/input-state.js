@@ -1,14 +1,27 @@
 // Raw state of keys, mouse buttons and wheel
-import { wt as Qt, Tt as Wt } from "/js/game/index.js";
+import { wt as Qt, Tt as Wt, Dt as teclasDe } from "/js/game/index.js";
 
-function so(e) {
-  return e instanceof HTMLSelectElement || e instanceof HTMLInputElement
+// A field keeps its keys. A bar only uses the arrows: the others go on working with it (the pause's, in a network battle)
+function so(e, c) {
+  return e instanceof HTMLSelectElement || e instanceof HTMLInputElement && (e.type !== `range` || c.startsWith(`Arrow`))
+}
+
+// What a key counts as: its place on the keyboard (code). The + and − of the main row, wherever each keyboard has them
+// (on some, + goes with =), are the numeric keypad's, unless their place has an action of its own or the character is
+// pause's, mute's or full screen's. On the team strip's 5 and 6 they are both (French: the − is on the 6): with the
+// strip open the camera keys rest (arena.js)
+function codigosDe(e) {
+  let c = e.key === `+` || e.code === `Equal` && e.key === `=` ? `NumpadAdd` : e.key === `-` ? `NumpadSubtract` : null;
+  return !c || window.__PR_KEYS.globalDeCodigo(e.key) ? [e.code] : !Wt(e.code) ? [c] : [`tira5`, `tira6`].some(a => teclasDe(a).includes(e.code)) ? [e.code, c] : [e.code]
 }
 
 var co = class {
     down = new Set;
     pressed = new Set;
     released = new Set;
+    // What each held key was taken as (codigosDe): it stays so until released, also if its character changes meanwhile
+    // (with Shift)
+    tomadas = new Map;
     leftClicks = 0;
     wheelSteps = 0;
     mouseScene = {
@@ -25,14 +38,16 @@ var co = class {
         signal: this.corte.signal
       };
       e.addEventListener(`keydown`, e => {
-        e.altKey || e.ctrlKey || e.metaKey || so(e.target) || ((e.code === `Tab` || e.code === `Space` || e.code.startsWith(`Arrow`) || Wt(e.code)) && e.preventDefault(), e.shiftKey || Qt(e.code, e.key), e.repeat || this.pressed.add(e.code), this.down.add(e.code))
+        let t = this.tomadas.get(e.code) ?? codigosDe(e);
+        e.altKey || e.ctrlKey || e.metaKey || so(e.target, e.code) || (t.some(c => c === `Tab` || c === `Space` || c.startsWith(`Arrow`) || Wt(c)) && e.preventDefault(), e.shiftKey || Qt(e.code, e.key), t.forEach(c => (e.repeat || this.pressed.add(c), this.down.add(c))), this.tomadas.set(e.code, t))
       }, t), e.addEventListener(`keyup`, e => {
-        this.down.delete(e.code) && this.released.add(e.code)
+        for (let c of this.tomadas.get(e.code) ?? [e.code]) this.down.delete(c) && this.released.add(c);
+        this.tomadas.delete(e.code)
       }, t), e.addEventListener(`blur`, () => {
         for (let e of this.down) this.released.add(e);
-        this.down.clear(), this.mouseHeld = !1, this.aimHeld = !1
+        this.down.clear(), this.tomadas.clear(), this.mouseHeld = !1, this.aimHeld = !1
       }, t), e.document.addEventListener(`visibilitychange`, () => {
-        e.document.hidden && this.down.clear()
+        e.document.hidden && (this.down.clear(), this.tomadas.clear())
       }, t), e.addEventListener(`wheel`, e => {
         e.preventDefault(), this.wheelSteps += e.deltaY < 0 ? 1 : e.deltaY > 0 ? -1 : 0
       }, {

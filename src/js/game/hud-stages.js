@@ -558,14 +558,15 @@ function Dt(e) {
   }
 }
 
+// How far in a side starts on row t of n. Sides: / and \ (slanted, whole or only some px: /12), < (a point), | (straight)
 function Ot(e, t, n) {
   let r = e[0],
     i = e.length > 1 ? Math.min(n, Number(e.slice(1)) || n) : n;
-  return r === `/` ? t < i ? Math.floor((i - 1 - t) / 2) : 0 : r === `\\` && t >= n - i ? Math.floor((t - (n - i)) / 2) : 0
+  return r === `<` ? Math.floor(Math.abs(2 * t - n + 1) / 2) : r === `/` ? t < i ? Math.floor((i - 1 - t) / 2) : 0 : r === `\\` && t >= n - i ? Math.floor((t - (n - i)) / 2) : 0
 }
 
 function kt(e, t, n, r, i = 0) {
-  let a = (r[0] === `/` ? `\\` : r[0] === `\\` ? `/` : `|`) + r.slice(1),
+  let a = ({ "/": `\\`, "\\": `/`, ">": `<` }[r[0]] ?? `|`) + r.slice(1),
     o = [];
   for (let r = i; r < t - i; r++) o.push([r, i + Ot(n, r, t), e - i - Ot(a, r, t)]);
   let s = o.flatMap(([e, t]) => [

@@ -4,7 +4,8 @@
 // is frozen: arena.js (pausarPorGiro) checks window.__PR_PAUSA.activa.
 // peleaLocal.js (story) and index.js (tutorial and free) report when there is a battle in
 // progress with enCombate(jugando, salir, tipo) and when it ends with fuera().
-// It also brings SETTINGS shortcuts: sound, slow motion, keyboard (touch controls on touch) and gamepad (via __PR_UI).
+// It also brings SETTINGS shortcuts: sound, camera distance, slow motion, keyboard (touch controls on touch) and gamepad
+// (via __PR_UI).
 (function () {
   "use strict";
 
@@ -75,9 +76,9 @@
   function opcionesPausa(ui, contenedor) {
     var caja = el("div", "opciones-pausa");
     var A = ui.textosAjustes && ui.textosAjustes();
-    if (A && ui.sonidoPrendido && ui.ponerSonido) {
-      caja.appendChild(filaSiNo(ui, A.sonido, (window.__PR_KEYS.tactil() ? A.sonidoQue : A.sonidoQue + " " + A.sonidoTecla(window.__PR_KEYS.rotulo("global.silenciar"))), ui.sonidoPrendido, ui.ponerSonido));
-    }
+    if (ui.filaSonido) caja.appendChild(ui.filaSonido());
+    // The fight behind the box is seen moving with it
+    if (ui.filaDistancia) caja.appendChild(ui.filaDistancia());
     // In a network battle there is no slow motion (both PCs must run at the same pace)
     if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA) {
       caja.appendChild(filaSiNo(ui, A.camaraLenta, A.camaraLentaQue, ui.camaraLenta, ui.ponerCamaraLenta));
@@ -180,13 +181,21 @@
       },
     });
     if (ui.formar) ui.formar(cuadro.el);
+    // Nothing is right under the loudspeaker: down goes to the next row, not to the buttons at the bottom
+    cuadro.el.addEventListener("keydown", function (e) {
+      if (window.__PR_KEYS.flecha(e) !== "abajo" || !e.target.closest(".parlante")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.target.closest(".fila-ajuste").nextElementSibling.querySelector("input, button").focus({ focusVisible: true });
+    }, true);
     cuadro.el.addEventListener("keydown", function (e) {
       // If keyboard/gamepad is on top, do not steal keys (EXIT, arrows, BACK via CONTINUE)
       if (document.querySelectorAll(".velo-cuadro").length > 1) return;
       var K = window.__PR_KEYS;
       if (K.es(e, "pausa.salir")) {
         e.preventDefault();
-        salir.click();
+        // Held down it does not confirm by itself
+        if (!e.repeat) salir.click();
         return;
       }
       // The pause key again: back to the battle (like CONTINUE)
@@ -196,17 +205,20 @@
         continuar.click();
         return;
       }
-      // Arrows (keyboard or gamepad d-pad): move from one button to the other. They are cut here so
-      // they do not reach the battle, which uses them to move
-      var paso = { izquierda: -1, arriba: -1, derecha: 1, abajo: 1 }[K.flecha(e)];
+      // Arrows (keyboard or gamepad d-pad): the box moves the focus (index.js prFlechas); here, past the last option it
+      // goes on from the first one, and the other way round. They are cut here so they do not reach the battle, which
+      // uses them to move
+      var flecha = K.flecha(e);
+      var paso = { izquierda: -1, arriba: -1, derecha: 1, abajo: 1 }[flecha];
       if (!paso) return;
-      e.preventDefault();
       e.stopPropagation();
-      var botones = Array.prototype.slice.call(cuadro.el.querySelectorAll("button:not([hidden])"));
-      if (!botones.length) return;
-      var i = botones.indexOf(document.activeElement);
-      var siguiente = botones[i < 0 ? 0 : (i + paso + botones.length) % botones.length];
-      siguiente.focus({ focusVisible: true });
+      // Left and right on a bar move the bar
+      if (e.defaultPrevented || (e.target.type === "range" && (flecha === "izquierda" || flecha === "derecha"))) return;
+      e.preventDefault();
+      var paradas = Array.prototype.filter.call(cuadro.el.querySelectorAll("button, input"), function (n) { return n.offsetParent; });
+      if (!paradas.length) return;
+      var i = paradas.indexOf(document.activeElement);
+      paradas[i < 0 ? 0 : (i + paso + paradas.length) % paradas.length].focus({ focusVisible: true });
     });
   }
 

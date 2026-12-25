@@ -1,5 +1,6 @@
 import { Kc } from "/js/game/fence-hit.js";
 import { aa, oa, sa } from "/js/game/map-at-time.js";
+import { shadowTexture } from "/js/game/dotted-shadow.js";
 import { Y as rr } from "/js/arenas/common/pair-colors.js";
 import { w as Gn, C as nr } from "/js/game/shape-anchor.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/engine/web-gpu-renderer.js", "js/engine/canvas-pool.js", "js/engine/filter.js", "js/engine/render-target-system.js", "js/engine/gc-managed-hash.js", "js/engine/get-texture-batch-bind-group.js", "js/engine/get-texel-range-rects.js", "js/engine/web-gl-renderer.js", "js/engine/canvas-renderer.js", "js/engine/canvas-utils.js", "js/engine/graphics-context.js"]))) => i.map(i => d[i]);
@@ -164,6 +165,7 @@ import {
 } from "/js/engine/filter.js";
 import {
   dibujar as dibujarClima,
+  fraccionCura,
   limpiarFx as limpiarFxClima
 } from "/js/effects/weather.js";
 import {
@@ -3899,13 +3901,18 @@ var G = {
     range: 120,
     castGap: .5,
     castJitter: .5,
-    healHp: .6,
+    // The least and the most HP left (0 to 1) with which it heals: see healsFrom
+    healFrom: [.25, .5],
     substituteHp: .6,
     supportEvery: 3,
     airCombo: .15,
     salidaEspera: 1.2,
     trasCarga: 1.5
   },
+  // The HP left (0 to 1) from which the CPU uses a healing move: when it is missing what the move gives back right now (its
+  // amount, with the weather and the hour), so none of it is wasted; not at the very last, nor with more than half left.
+  // Rest gives back all of it: with a quarter left; Recover, half of it: with half left
+  healsFrom = (ctx, move) => Math.min(G.healFrom[1], Math.max(G.healFrom[0], 1 - fraccionCura(ctx, move, move.curar))),
   ts = class {
     perillas;
     azar = St;
@@ -4211,9 +4218,9 @@ var G = {
       let i = C(e.pos, t.pos),
         a = e.hp / e.maxHp,
         argsCura = this.argsDe(e, t, n, r),
-        // Roost in the nest: only if it has footing (otherwise the AI kills itself on falling).
+        // Roost and Rest over the void: only if it has footing (they put it on the floor and it would fall)
         curaIa = mov => {
-          if (mov.id === `roost`) {
+          if (mov.id === `roost` || mov.id === `rest`) {
             let c = e,
               P = window.__PR_PASIVAS_COMBATE;
             if (c.mapa?.abismo && !(P && P.noCae && P.noCae(c)) && $h(c.mapa, c.pos)) return !1
@@ -4221,16 +4228,20 @@ var G = {
           let w = N(mov.id)?.bot?.wants;
           return !w || !!w(mov, argsCura)
         },
-        // AI 6: <15% with a heal → use it no matter what; if on cooldown and there is a reserve → urgent switch
-        u = this.perillas.curaCritica && a < .15 ? e.moves.find(mov => mov.familia === `curacion` && curaIa(mov)) : null;
-      if (u) {
-        if (e.canCast(u)) return this.supportTimer = G.supportEvery, Ai(n, e, u, e.pos);
+        curas = e.moves.filter(mov => mov.familia === `curacion` && curaIa(mov)),
+        // Of the ones it can use now, the one that gives back the most of the HP it is missing
+        repone = mov => Math.min(1 - a, fraccionCura(n, mov, mov.curar)),
+        mejorCura = vale => curas.filter(mov => e.canCast(mov) && vale(mov)).reduce((m, mov) => m && repone(m) >= repone(mov) ? m : mov, null);
+      // AI 6: <15% with a heal → use it no matter what; if on cooldown and there is a reserve → urgent switch
+      if (this.perillas.curaCritica && a < .15 && curas.length) {
+        let u = mejorCura(() => !0);
+        if (u) return this.supportTimer = G.supportEvery, Ai(n, e, u, e.pos);
         return this.pideCambioUrgente = !0, this.supportTimer = G.supportEvery, !1
       }
-      let o = e.moves.find(mov => mov.familia === `curacion` && e.canCast(mov) && curaIa(mov)),
+      // With the rival glued to it, only when little HP is left
+      let o = i > B.escapeClose || a <= G.healFrom[0] ? mejorCura(mov => a <= healsFrom(n, mov)) : null,
         s = e.moves.find(mov => mov.familia === `sustituto` && e.canCast(mov)),
-        c = Math.max(G.healHp, r.sostenerBajo),
-        l = o && a < c && i > B.escapeClose ? o : s && a > G.substituteHp && i > B.escapeClose && Mt(e.hp, e.maxHp) && this.azar.siguiente() < .4 ? s : void 0;
+        l = o ? o : s && a > G.substituteHp && i > B.escapeClose && Mt(e.hp, e.maxHp) && this.azar.siguiente() < .4 ? s : void 0;
       if (!l) {
         let o = this.argsDe(e, t, n, r),
           // Variety among convenient support moves: the first in the list does not always win.
@@ -4293,12 +4304,14 @@ var ls = class {
       })
     }
     bayas(e, t, dt = 0) {
+      // b: the effect that fires, to spend the item of its slot (two berries on MissingNo.: one per tick, each on its own)
       let P = window.__PR_PASIVAS_COMBATE,
-        tras = window.__PR_TRAS_ETAPA;
+        tras = window.__PR_TRAS_ETAPA,
+        b;
       // White Herb: keep clearing for ~0.55 s, then consume (covers Close Combat / Shell Smash)
       if (t.__blancaVentana > 0) {
         if (t.__blancaVentana -= dt, !(t.__blancaVentana > 0)) {
-          t.__blancaVentana = 0, t.bayaGastada || Jt(this.reglas, e, t);
+          t.__blancaVentana = 0, (b = t.unspent(`hierbaBlanca`)) && Jt(this.reglas, e, t, b);
           return
         }
       }
@@ -4306,17 +4319,17 @@ var ls = class {
       let n = e.hp / e.maxHp,
         r = ht,
         u = (k, a) => P?.umbralBaya?.(e, k, a) ?? a;
-      if (t.bayaSinGastar(`zidra`) && n < u(`zidra`, r.zidra.umbral)) {
-        Jt(this.reglas, e, t);
+      if ((b = t.bayaSinGastar(`zidra`)) && n < u(`zidra`, r.zidra.umbral)) {
+        Jt(this.reglas, e, t, b);
         let n = e.heal(Math.round(e.maxHp * r.zidra.cura));
         n > 0 && O(this.reglas, {
           tipo: `cura`,
           a: e,
           cuanto: n
         })
-      } else if (t.bayaSinGastar(`lichi`) && n < u(`lichi`, r.lichi.umbral)) {
+      } else if ((b = t.bayaSinGastar(`lichi`)) && n < u(`lichi`, r.lichi.umbral)) {
         // Direct changeStat: Misty Terrain must not block berries; herbs still see the raise
-        Jt(this.reglas, e, t);
+        Jt(this.reglas, e, t, b);
         for (let t of [`ataque`, `ataqueEspecial`]) {
           let n = e.changeStat(t, r.lichi.etapas, r.lichi.segundos);
           n !== 0 && (tras ? tras(this.reglas, e, t, n, r.lichi.segundos) : O(this.reglas, {
@@ -4326,16 +4339,16 @@ var ls = class {
             cambio: n
           }))
         }
-      } else if (t.bayaSinGastar(`aranja`) && n < u(`aranja`, r.aranja.umbral)) {
-        Jt(this.reglas, e, t);
+      } else if ((b = t.bayaSinGastar(`aranja`)) && n < u(`aranja`, r.aranja.umbral)) {
+        Jt(this.reglas, e, t, b);
         let n = e.heal(r.aranja.ps);
         n > 0 && O(this.reglas, {
           tipo: `cura`,
           a: e,
           cuanto: n
         })
-      } else if (t.bayaSinGastar(`gonlan`) && n < u(`gonlan`, r.gonlan.umbral)) {
-        Jt(this.reglas, e, t);
+      } else if ((b = t.bayaSinGastar(`gonlan`)) && n < u(`gonlan`, r.gonlan.umbral)) {
+        Jt(this.reglas, e, t, b);
         for (let t of [`defensa`, `defensaEspecial`]) {
           let n = e.changeStat(t, r.gonlan.etapas, r.gonlan.segundos);
           n !== 0 && (tras ? tras(this.reglas, e, t, n, r.gonlan.segundos) : O(this.reglas, {
@@ -4345,8 +4358,8 @@ var ls = class {
             cambio: n
           }))
         }
-      } else if (t.bayaSinGastar(`aslac`) && n < u(`aslac`, r.aslac.umbral)) {
-        Jt(this.reglas, e, t);
+      } else if ((b = t.bayaSinGastar(`aslac`)) && n < u(`aslac`, r.aslac.umbral)) {
+        Jt(this.reglas, e, t, b);
         for (let t of [`velocidad`]) {
           let n = e.changeStat(t, r.aslac.etapas, r.aslac.segundos);
           n !== 0 && (tras ? tras(this.reglas, e, t, n, r.aslac.segundos) : O(this.reglas, {
@@ -4356,17 +4369,17 @@ var ls = class {
             cambio: n
           }))
         }
-      } else if (t.bayaSinGastar(`ziuela`) && cs(e)) {
-        Jt(this.reglas, e, t);
+      } else if ((b = t.bayaSinGastar(`ziuela`)) && cs(e)) {
+        Jt(this.reglas, e, t, b);
         for (let t of ss) e.curarEstado(t)
-      } else if (t.bayaSinGastar(`hierbaMental`) && (e.menores.enamorado || e.menores.anulado || e.isTaunted)) {
+      } else if ((b = t.bayaSinGastar(`hierbaMental`)) && (e.menores.enamorado || e.menores.anulado || e.isTaunted)) {
         // Mental Herb: any move-nullifying status we have
-        Jt(this.reglas, e, t);
+        Jt(this.reglas, e, t, b);
         e.menores.anuladoId = null, e.menores.anuladoLeft = 0, e.menores.enamoradoLeft = 0, e.curarEstado(`mofa`), e.drawBars()
       } else if (t.__espejoActiva) {
-        t.__espejoActiva = !1, Jt(this.reglas, e, t)
+        t.__espejoActiva = !1, (b = t.unspent(`hierbaEspejo`)) && Jt(this.reglas, e, t, b)
       } else if (t.__poderPendiente) {
-        t.__poderPendiente = !1, t.bayaGastada || Jt(this.reglas, e, t)
+        t.__poderPendiente = !1, (b = t.unspent(`hierbaPoder`)) && Jt(this.reglas, e, t, b)
       } else {
         // Stage rebalance: every terrain seed raises Defense AND Special Defense
         // (it was Defense for Electric/Grassy and Special Defense for Misty/Psychic)
@@ -4377,9 +4390,9 @@ var ls = class {
           [`semillaPsique`, `psiquico`]
         ], se = ht.semilla;
         for (let [k, terreno] of S) {
-          if (!t.bayaSinGastar(k) || !window.__PR_CLIMA?.hay?.(terreno)) continue;
+          if (!(b = t.bayaSinGastar(k)) || !window.__PR_CLIMA?.hay?.(terreno)) continue;
           // Seeds keep direct changeStat so Misty Terrain does not block Misty Seed
-          Jt(this.reglas, e, t);
+          Jt(this.reglas, e, t, b);
           for (let stat of [`defensa`, `defensaEspecial`]) {
             let n = e.changeStat(stat, se.etapas, se.segundos);
             n !== 0 && (tras ? tras(this.reglas, e, stat, n, se.segundos) : O(this.reglas, {
@@ -5966,7 +5979,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     arteFinal;
     seq;
     sprite;
-    sombra = new M;
+    sombra = new A;
     escalaMundo = 1;
     mira;
     accion;
@@ -6082,10 +6095,8 @@ var Is = J.vuelo + J.apertura + Y.regreso,
           y: t.y + 1,
           ancho: 18 * n / 44
         };
-      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.clear().ellipse(r.x - t.x - .5, r.y - t.y - 1, r.ancho / 2, 3.2 * n / 44).fill({
-        color: 0,
-        alpha: .32
-      }), this.sombra.scale.set(this.mira, 1)
+      // Rounded: its dots fall on the sheet's px
+      this.sprite.anchor.set((t.x + .5) / e.ancho, (t.y + 1) / e.alto), this.sombra.texture = shadowTexture(r.ancho, 6.4 * n / 44), this.sombra.anchor.set(.5), this.sombra.position.set(this.mira * (Math.round(r.x) - t.x - .5), Math.round(r.y) - t.y - 1)
     }
     // Its sheet, during the fight's loading; when it arrives it replaces the stand-in before the first frame
     cargarHoja() {

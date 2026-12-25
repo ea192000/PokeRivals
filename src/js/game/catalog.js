@@ -384,16 +384,21 @@ function _(e, t) {
 }
 var v = 1e-9;
 
+// Choice Band / Specs that still work for this move: none under Magic Room, and not the ones lost in the fight
+function eleccionActiva(e) {
+  return typeof window < `u` && window.__PR_CLIMA?.ignoraObjetos?.() ? 0 : (e.__eleccionObjetos || 0) - (e.__eleccionPerdida || 0)
+}
+
 function y(e) {
   let t = Math.floor(e.cargas ?? 1);
-  // Magic Room: only removes the charge that Choice managed to add (__cargaEleccion > 0)
-  if (e.__cargaEleccion > 0 && (e.__eleccionPerdida || typeof window < `u` && window.__PR_CLIMA?.ignoraObjetos?.())) t = Math.max(1, t - e.__cargaEleccion);
+  // Only the charges Choice managed to add (__cargaEleccion > 0) go away
+  if (e.__cargaEleccion > 0) t = Math.max(1, Math.min(t, e.__eleccionBaseCargas + eleccionActiva(e)));
   return !(t > 1) || !(e.recargaS !== void 0 && e.recargaS > 0) ? 1 : Math.min(3, t)
 }
 
 // Effective CD: under Magic Room, Choice Band/Specs do not shorten the wait
 function cooldownEleccion(e) {
-  if (e && e.__eleccionCorta && e.__eleccionBaseCooldown != null && (e.__eleccionPerdida || typeof window < `u` && window.__PR_CLIMA?.ignoraObjetos?.())) return e.__eleccionBaseCooldown;
+  if (e && e.__eleccionCorta && e.__eleccionBaseCooldown != null && eleccionActiva(e) < 1) return e.__eleccionBaseCooldown;
   return e ? e.cooldown : 0
 }
 
