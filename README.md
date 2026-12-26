@@ -466,9 +466,8 @@ pokerivals/
 ## Missing sprites
 
 These Pokémon can be used, but they do not have a complete, official animation
-sheet. Some actions are borrowed from another form or reuse the walking
-animation, so they can look off when they attack. Several of the Mega
-Evolutions were rebuilt from partial sheets. If you have the missing sheets
+sheet. The missing actions reuse the ones they do have, mostly walking, so
+they can look off when they attack. If you have the missing sheets
 and want to contribute them, that would be appreciated, especially if
 someone starts working on this project.
 
@@ -478,21 +477,19 @@ A sheet needs to match the ones already in the game: eight directions, in the
 allow the same use. A pull request with the sheets is the simplest way to
 send them.
 
-- **Mr. Rime.** Only the walking animation. Every other action uses it.
+- **Mr. Rime.** Only walking, and an idle made from it. Every other action uses
+  those.
 - **Sirfetch'd.** Only walking, idle, swing, double and rotate. Attack, hurt,
   shoot, charge and strike borrow those.
-- **Mega Evolutions with only a walking animation:** Mega Scizor, Mega Raichu X,
-  Mega Raichu Y, Mega Clefable, Mega Victreebel, Mega Starmie and Mega
-  Dragonite.
-- **Mega Evolutions rebuilt from partial sheets** (a walking sheet, with the
-  rest borrowed from the normal form): Mega Venusaur, Mega Charizard Y, Mega
-  Blastoise, Mega Beedrill, Mega Pidgeot, Mega Pinsir, Mega Gyarados and Mega
-  Mewtwo X. Mega Slowbro has most of its own sheets, but not hurt, sleep or
-  shoot.
+- **Mega Evolutions with only a walking animation:** Mega Venusaur, Mega
+  Charizard Y, Mega Blastoise, Mega Beedrill, Mega Pidgeot, Mega Raichu X, Mega
+  Raichu Y, Mega Clefable, Mega Victreebel, Mega Starmie, Mega Pinsir, Mega
+  Gyarados, Mega Dragonite, Mega Mewtwo X and Mega Scizor.
+- **Mega Slowbro.** Has most of its own sheets, but not hurt, sleep or shoot.
 - **Gigantamax forms** (from PokéSurvivor). Venusaur and Butterfree have walking,
   idle, attack, shoot, charge and hurt. The other ten (Charizard, Blastoise,
   Pikachu, Meowth, Machamp, Gengar, Kingler, Lapras, Eevee and Snorlax) only have
-  walking and idle; every other action uses those. Their cries come from
+  a walking animation; every other action uses it. Their cries come from
   PokéAPI.
 
 A few shinies are recolors made for this version. An official shiny sheet
@@ -506,11 +503,11 @@ know (an issue or a pull request is fine). The same format and license as above
 apply.
 
 - **Complete sheets for the Gigantamax forms** (all but Venusaur and Butterfree
-  only have walking and idle). When last checked (December 2026), SpriteCollab
+  only have walking). When last checked (December 2026), SpriteCollab
   only had portraits for them.
 - **Complete sheets for Toedscool and Toedscruel**, which are in the game with
-  partial ones: Toedscool lacks Attack, Hurt, Hop and Charge, and Toedscruel only
-  has walking and idle.
+  partial ones: Toedscool lacks Idle, Attack, Hurt, Hop and Charge, and Toedscruel
+  only has walking.
 - **An animated sheet for Pikachu wearing Ash's cap.** Holding Pikashunium Z it
   already wears the cap in its portraits; a complete set of battle animations in
   eight directions would let it wear it in battle too.
