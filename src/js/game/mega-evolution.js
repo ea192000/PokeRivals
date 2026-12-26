@@ -19,9 +19,10 @@ function sonar(ctx) {
 
 export function avisar(ctx, actor, texto) {
   if (!ctx || !ctx.fx || !actor) return;
+  actor.reproject && actor.reproject();
   let fx = ctx.fx,
     tx = texturas(),
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || {
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || {
       x: 0,
       y: 0
     },

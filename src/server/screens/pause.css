@@ -20,8 +20,9 @@
   display: none;
 }
 
+/* Wide, so what each row does takes one line and the box fits whole on low screens too */
 .cuadro-pausa {
-  width: 480px;
+  width: 600px;
 }
 
 .cuadro-pausa .cerrar-cuadro {
@@ -44,6 +45,12 @@
   align-items: center;
   gap: 16px;
   display: flex;
+}
+
+/* HIGHLIGHT MOUSE only while on keyboard and mouse: with a gamepad or on touch there is no mark */
+.modo-mando .cuadro-pausa .mouse-row,
+.modo-tactil .cuadro-pausa .mouse-row {
+  display: none;
 }
 
 .cuadro-pausa .texto-ajuste {

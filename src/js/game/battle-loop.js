@@ -286,6 +286,15 @@ export class RelojDeTicks {
       s.hpPrev !== null && a.hp < s.hpPrev && (s.perdido += (s.hpPrev - a.hp) / max), s.hpPrev = a.hp, s.maxPrev = max
     }
   }
+  // HP each of your Pokémon has now, 0 (fainted) to 1: also for a fight left halfway (local-fight.js snapshotVida)
+  hpLeft(e, yoId = LOCAL, aliadoId = `aliado2`) {
+    let pct = (jug, key) => {
+      if (!jug) return [];
+      let n = e.actorVisibleDe?.(key);
+      return jug.equipo.map((m, r) => m.ko ? 0 : Math.max(0, Math.min(1, (r === jug.activo && n?.isAlive ? n.hp : m.hp) / m.maxHp)))
+    };
+    return [...pct(e.jugador(yoId), yoId), ...pct(e.jugador(aliadoId), aliadoId)]
+  }
   // forzado: the side that wins because the other abandoned (network battle). yoId: which side I count for (network: mine).
   fin(e, forzado, yoId = LOCAL, aliadoParam) {
     let t = forzado !== void 0 ? {
@@ -321,14 +330,7 @@ export class RelojDeTicks {
           };
         })(),
         // Order = the request's starters: first those in `local`, then yours in `aliado2` (2v2).
-        vida: (() => {
-          let pct = (jug, key) => {
-            if (!jug) return [];
-            let n = e.actorVisibleDe?.(key);
-            return jug.equipo.map((m, r) => m.ko ? 0 : Math.max(0, Math.min(1, (r === jug.activo && n?.isAlive ? n.hp : m.hp) / m.maxHp)))
-          };
-          return [...pct(e.jugador(yoId), yoId), ...pct(e.jugador(aliadoId), aliadoId)]
-        })()
+        vida: this.hpLeft(e, yoId, aliadoId)
       };
     return t ? {
       ...r,

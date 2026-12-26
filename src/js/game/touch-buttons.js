@@ -239,10 +239,10 @@ var Oo = class {
     r !== e.clave && (e.clave = r, e.raiz.hidden = !t, t && (e.raiz.dataset.tipo = t.tipo, e.raiz.dataset.largo = Eo(t.nombre), e.nombre.textContent = t.nombre)), e.raiz.classList.toggle(`apuntado`, n), t && (e.enfriado = Do(e.velo, e.seg, e.raiz, t.cooldown, t.cooldownTotal, e.enfriado))
   }
   pintarBanco(e, t) {
-    let n = e.map(e => `${e.key}${e.ko?`x`:``}${e.shiny?`*`:``}`).join(`,`);
+    let n = e.map(e => `${e.forma}${e.ko?`x`:``}${e.formaShiny?`*`:``}`).join(`,`);
     n !== this.claveDeBanco && (this.claveDeBanco = n, this.banco.replaceChildren(...e.map(e => x(`div`, {
       class: `ret-t${e.ko?` ko`:``}`
-    }, Yt(e.key, `propio`, wo, e.shiny === !0), x(`span`, {
+    }, Yt(e.forma, `frente`, wo, e.formaShiny === !0), x(`span`, {
       class: `seg-t`
     })))));
     let r = t > 0 ? S(t) : ``;
@@ -267,8 +267,8 @@ var Oo = class {
     let tomado = e ? t.indexOf(e.slot) : -1;
     [...this.banco.children].forEach((r, i) => r.classList.toggle(`tomado`, i === tomado));
     if (this.fantasma.hidden = !e, !e) return;
-    let r = n.equipo[e.slot]?.key ?? ``;
-    this.fantasma.dataset.key !== r && (this.fantasma.dataset.key = r, this.fantasma.replaceChildren(Yt(r, `propio`, wo, n.equipo[e.slot]?.shiny === !0))), this.fantasma.style.transform = `translate(${Math.round(e.en.x-32)}px, ${Math.round(e.en.y-32)}px)`, t.includes(e.slot) || (this.fantasma.hidden = !0)
+    let r = n.equipo[e.slot]?.forma ?? ``;
+    this.fantasma.dataset.key !== r && (this.fantasma.dataset.key = r, this.fantasma.replaceChildren(Yt(r, `frente`, wo, n.equipo[e.slot]?.formaShiny === !0))), this.fantasma.style.transform = `translate(${Math.round(e.en.x-32)}px, ${Math.round(e.en.y-32)}px)`, t.includes(e.slot) || (this.fantasma.hidden = !0)
   }
   escuchar() {
     let {

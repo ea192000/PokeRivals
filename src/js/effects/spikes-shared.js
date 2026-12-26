@@ -7,6 +7,12 @@ import {
 import {
   t as VistaDisparo
 } from "/js/effects/body-shot.js";
+import {
+  ja as project
+} from "/js/rules/regions.js";
+import {
+  n as readPixels
+} from "/js/game/pixels.js";
 
 // Spikes that fly straight: needles (Pin Missile, Twineedle), icicles and spines (Spike Cannon).
 var ESTILOS = {
@@ -15,7 +21,8 @@ var ESTILOS = {
     borde: 9079434,
     largo: 9,
     ancho: 1.1,
-    estela: 15132350
+    estela: 15132350,
+    fromTail: !0
   },
   // Twineedle: stingers, longer and a bit thicker than Pin Missile's needles
   veneno: {
@@ -23,7 +30,8 @@ var ESTILOS = {
     borde: 7027599,
     largo: 13,
     ancho: 1.8,
-    estela: 11562208
+    estela: 11562208,
+    fromTail: !0
   },
   carambano: {
     relleno: 12576767,
@@ -54,6 +62,23 @@ function dibujarPunta(g, x, y, ax, ay, s, e) {
   });
 }
 
+// Stingers leave from the low part of the body, where the tail is: this fraction of the drawing, from its lowest px
+var TAIL_RISE = .14;
+
+function tailHeight(caster, camX) {
+  let px = readPixels(caster.currentTexture);
+  if (!px) return null;
+  let top = -1, bottom = -1;
+  for (let i = 0; i < px.alpha.length; i++) {
+    if (px.alpha[i] < 128) continue;
+    let y = Math.floor(i / px.width);
+    top < 0 && (top = y), bottom = y + 1;
+  }
+  if (top < 0) return null;
+  let y = caster.bodyScreenPoint.y + (bottom - (bottom - top) * TAIL_RISE - px.height / 2) * Math.abs(caster.renderScale.y);
+  return Math.max(3, (caster.feetScreenPoint.y - y) / project(caster.x, caster.z, camX).scale);
+}
+
 function vistaPunta(nombre) {
   let e = ESTILOS[nombre];
   return class extends VistaDisparo {
@@ -66,6 +91,9 @@ function vistaPunta(nombre) {
     }
     enCarga() {
       this.g.clear();
+    }
+    alSalir() {
+      e.fromTail && (this.altura = tailHeight(this.caster, this.ctx.fx.camX) ?? this.altura);
     }
     enVuelo(p, dt) {
       this.g.clear();

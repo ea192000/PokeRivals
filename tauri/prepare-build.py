@@ -186,6 +186,12 @@ def write_mark(path, value):
     open(path, "w", encoding="ascii").write(value)
 
 
+# Files the systems leave in the folders by themselves (picture previews, folder looks): never part of the game
+def is_system_file(name):
+    name = name.lower()
+    return name.startswith(("thumbs.db", "ehthumbs", "._")) or name in ("desktop.ini", ".ds_store")
+
+
 # What the copy comes from: every file of src (name, size and date), the version, the minify option and the scripts
 # that make it
 def source_fingerprint(no_minify):
@@ -198,6 +204,8 @@ def source_fingerprint(no_minify):
     for root, dirs, files in os.walk(SITIO):
         dirs.sort()
         for name in sorted(files):
+            if is_system_file(name):
+                continue
             path = os.path.join(root, name)
             st = os.stat(path)
             inner = os.path.relpath(path, SITIO).replace(os.sep, "/")
@@ -226,7 +234,7 @@ def preparar(no_minify=False):
     if os.path.isdir(COPIA):
         shutil.rmtree(COPIA)
     print("Copying the site to tauri\\prebuild ...")
-    shutil.copytree(SITIO, COPIA)
+    shutil.copytree(SITIO, COPIA, ignore=lambda folder, names: [n for n in names if is_system_file(n)])
     # The network fingerprint is computed over src (minifying must not change it): the exe reads this file
     game_print = fingerprint.calcular(SITIO)
     open(os.path.join(COPIA, "fingerprint.txt"), "w", encoding="ascii", newline="\n").write(game_print)

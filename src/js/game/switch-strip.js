@@ -1,5 +1,5 @@
 // Team strip to switch Pokemon and the zone drawn on the floor
-import { xt as $t, Ct as Lt } from "/js/game/index.js";
+import { xt as $t, Ct as Lt, frontTexture, prKeyHud } from "/js/game/index.js";
 import { l as C, s as w } from "/js/engine/filter.js";
 import { n as E } from "/js/engine/canvas-renderer.js";
 import { t as It } from "/js/engine/text.js";
@@ -91,15 +91,19 @@ var Yn = class {
           width: l || n === e.marcado ? 2 : 1
         });
         let p = d > .5 ? 6086748 : d > .25 ? 15909198 : 14701133;
-        if (r.caja.rect(s, a + D + 2, D, 4).fill({
-            color: 0,
-            alpha: .8
-          }), d > 0 && r.caja.rect(s, a + D + 2, Math.max(1, Math.round(D * d)), 4).fill(p), c) {
-          r.sprite.texture = c.currentTexture;
-          let e = c.currentTexture,
-            t = Math.max(1, Math.floor(Math.min(D / Math.max(1, e.width), D / Math.max(1, e.height))));
-          r.sprite.scale.set(t), r.sprite.position.set(s + D / 2, a + D / 2 + 2)
-        } else r.sprite.texture = o.EMPTY;
+        r.caja.rect(s, a + D + 2, D, 4).fill({
+          color: 0,
+          alpha: .8
+        }), d > 0 && r.caja.rect(s, a + D + 2, Math.max(1, Math.round(D * d)), 4).fill(p);
+        // Always the Pokédex's picture of what it is now (mega, Dynamax, transformed, Pikachu's cap), not what it is doing
+        let pic = frontTexture(c ? prKeyHud(c) : t.key, c ? e.brilla(c) : t.shiny === !0);
+        // Until the picture of a new form is ready, the one it had
+        pic ? (r.last = pic, r.lastOwner = c ?? t) : r.lastOwner === (c ?? t) && (pic = r.last);
+        if (r.sprite.texture = pic ?? o.EMPTY, pic) {
+          // Only the giants are made smaller; one a bit too wide loses its edges
+          let k = Math.min(1, D * 1.25 / Math.max(pic.width, pic.height));
+          r.sprite.scale.set(k), r.sprite.position.set(Math.round(s + (D - pic.width * k) / 2) + pic.width * k / 2, Math.round(a + (D - pic.height * k) / 2 + 1) + pic.height * k / 2)
+        }
         r.sprite.tint = t.ko ? 5592416 : 16777215, r.sprite.alpha = t.ko ? .55 : 1, r.mascara.clear(), r.mascara.rect(s + 1, a + 1, 38, 38).fill(16777215), r.numero.text = `${n+1}`, r.numero.position.set(s + 2, a + 2), r.caja.visible = r.sprite.visible = r.numero.visible = !0
       });
       for (let e = t; e < this.retratos.length; e++) {
@@ -129,8 +133,8 @@ var Yn = class {
       return this.yCache = y
     }
     dibujarPiso(e) {
-      let t = tn(e.jugador.ladoId),
-        n = `${e.jugador.ladoId}|${Math.round(e.camX)}`;
+      let t = tn(e.jugador.ladoId, e.mapa),
+        n = `${e.mapa?.id}|${e.jugador.ladoId}|${Math.round(e.camX)}`;
       n !== this.ultimaZona && (this.ultimaZona = n, Xn(this.zona, t, e.camX)), this.marca.visible = !this.tactil || e.arrastre === !0;
       let r = {
           x: Math.min(t.xMax, Math.max(t.xMin, e.caida.x)),

@@ -32,4 +32,5 @@ function cast(ctx, caster, move) {
   return true;
 }
 
-export default { id: "flash", cast };
+// The AI does not use it as one more attack: it throws it as soon as it loses sight of the rivals (battle-scene.js lookFor)
+export default { id: "flash", cast, bot: { soloApoyo: true, revealsHidden: true, wants: () => false } };

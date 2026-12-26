@@ -487,7 +487,10 @@
     window.__PR_ONLINE.actual = this;
     var pendiente = window.__PR_ONLINE.pendiente;
     window.__PR_ONLINE.pendiente = null;
+    var back = roomToReturn;
+    roomToReturn = null;
     if (pendiente) this.conAmigo(pendiente.accion, pendiente.pub);
+    else if (back && Date.now() - back.at < BACK_FRESH_MS) this.returnToRoom(back);
   };
 
   // arena: the host's room one (if not passed, the one I chose)
@@ -1823,8 +1826,8 @@
       if (this.invalidos(host).length || this.sobrantes(host, sala).length) return t.partidaInvalida;
       var nivel = Number(sala.reglas.nivel);
       if (nivel > 0 && host.concat(guest).some(function (m) { return m.nivel !== nivel; })) return t.partidaInvalida;
-      // Nobody with items in a room without them
-      if (sala.mecanicas && sala.mecanicas.objetos && host.concat(guest).some(function (m) { return m.equipable != null || m.baya != null; })) return t.partidaInvalida;
+      // Nobody with an item the room bans
+      if (host.concat(guest).some(function (m) { return bannedItem(m.equipable, sala.mecanicas) || bannedItem(m.baya, sala.mecanicas); })) return t.partidaInvalida;
       var mios = this.miMiembros();
       if (guest.length > mios.length) return t.partidaInvalida;
       // EV and nature: mine as I sent them (0 EV if the room bans them), and nobody with EV in a room without them
@@ -1845,6 +1848,40 @@
     if (r) r.cerrar();
   };
 
+  // ---- Back to the same room after a battle ------------------------------------------------------------
+  // Each PC gets here when it closes its own result: the host opens the room again, and the rival and the spectators
+  // keep calling until it is open (the host may still be in the battle). LEAVE stops it.
+  var roomToReturn = null; // set when a battle ends (lanzar), used by the next NETWORK BATTLE screen (mostrar)
+  var BACK_FRESH_MS = 15000;
+  var BACK_LIMIT_MS = 90000; // without finding the host at all
+  var BACK_HOST_MS = 10000; // the port of the battle's own room may take a moment to be free
+  var BACK_EVERY_MS = 1500;
+  var BACK_FRIEND_MS = 5000; // a call to a friend costs more
+
+  Pantalla.prototype.returnToRoom = function (back) {
+    this.c.modo = back.modo;
+    this.pintarModo();
+    this.pintarEntrenador();
+    back.until = Date.now() + (back.host ? BACK_HOST_MS : BACK_LIMIT_MS);
+    this.conectar(back.host ? { back: back } : { back: back, amigo: back.amigo, conIp: back.conIp, watchIfFull: back.watchIfFull });
+  };
+
+  // The room is not open yet: try again in a moment. false: not on the way back, or too long without the host
+  Pantalla.prototype.retryReturn = function () {
+    var self = this;
+    var s = this.sala;
+    var back = s && s.back;
+    if (!back || Date.now() > back.until) return false;
+    this.cerrarRed();
+    s.conectado = false;
+    clearTimeout(s.retry);
+    s.retry = setTimeout(function () {
+      if (self.sala !== s || !self.raiz || !self.raiz.isConnected) return;
+      self.conectar({ back: back, amigo: back.amigo, conIp: back.conIp, watchIfFull: back.watchIfFull });
+    }, back.amigo && !back.conIp ? BACK_FRIEND_MS : back.host ? 500 : BACK_EVERY_MS);
+    return true;
+  };
+
   // Hosting always takes the local network and friends (__PR_RED.alojar). amigos (optional): { invitar: pub } invites
   // them once the room is open; { amigo: pub } joins theirs through the friend, { amigo, conIp } the local network first;
   // watchIfFull: with the rival's place taken it goes in as a spectator
@@ -1855,11 +1892,13 @@
     if (!window.__PR_RED) { this.avisar(t.errorSinRele, true); return; }
     this.cerrarRed();
     var amigo = amigos && amigos.amigo || null;
-    var sala = { host: host, espectador: this.c.modo === "espectar", espectadores: [], ips: [], otro: null, yoListo: false, reglas: null, conectado: false,
+    var back = amigos && amigos.back || null;
+    var sala = { host: host, back: back, espectador: this.c.modo === "espectar" || !!(back && back.espectador), espectadores: [], ips: [], otro: null, yoListo: false, reglas: null, conectado: false,
       ip: host ? "127.0.0.1" : amigo && !amigos.conIp ? "" : this.c.ip, puerto: amigo && !amigos.conIp ? 0 : this.c.puerto, empezando: false,
       amigo: amigo, invitar: amigos && amigos.invitar || null, watchIfFull: !!(amigos && amigos.watchIfFull) };
     this.sala = sala;
-    this.avisar(t.conectando, false);
+    if (back && !host) this.pintarSala(); // the room itself, waiting, with its LEAVE
+    else this.avisar(t.conectando, false);
     var op = {
       rol: host ? "host" : "guest",
       ip: sala.ip,
@@ -1913,6 +1952,7 @@
   Pantalla.prototype.alCortar = function (motivo) {
     var t = textos();
     var s = this.sala;
+    if (this.retryReturn()) return;
     var texto = !s.conectado ? (s.host ? (motivo === "puertoOcupado" ? t.puertoOcupado : t.errorSinRele) : s.amigo ? t.amigoSinSala : t.errorSinAnfitrion) : t.seCorto;
     this.red = null;
     this.salirDeSala(texto, true);
@@ -1937,10 +1977,12 @@
     var s = this.sala;
     if (m.t === "rele") {
       if (m.error) {
+        if (this.retryReturn()) return;
         this.salirDeSala(m.error === "ocupado" ? t.releOcupado : m.error === "llena" ? t.releLlena : t.releSinAnfitrion, true);
         return;
       }
       s.conectado = true;
+      if (s.back) { if (s.host) s.back = null; else s.back.until = Date.now() + BACK_LIMIT_MS; }
       var self = this;
       if (s.host) s.ips = m.ips || [];
       if (s.host && s.invitar) { invitar(s.invitar); s.invitar = null; }
@@ -2042,8 +2084,16 @@
   Pantalla.prototype.mensajeInvitado = function (m) {
     var t = textos();
     var s = this.sala;
+    // On the way back and the battle's old room is still there: it is not the new one yet
+    if (s.back && (m.t === "hostCayo" || (m.t === "rechazo" && m.motivo === "enCurso"))) {
+      s.back.until = Date.now() + BACK_LIMIT_MS;
+      this.retryReturn();
+      return;
+    }
     if (s.espectador) { this.mensajeEspectador(m); return; }
     if (m.t === "sala") {
+      var isBack = !!s.back;
+      s.back = null;
       if (!s.conocida) { s.conocida = true; this.recordarSala(m); }
       var antes = JSON.stringify(s.reglas);
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
@@ -2056,6 +2106,8 @@
         return { apodo: String((x && x.apodo) || "").slice(0, 24), cuenta: String((x && x.cuenta) || "").slice(0, 32) };
       });
       if (this.misProblemas(s.reglas).length) s.yoListo = false;
+      // Back from a battle: READY again, as before it
+      else if (isBack && this.miEquipo().length) { s.yoListo = true; this.red.enviar({ t: "listo", si: true }); }
       this.pintarFondo(m.arena);
       this.pintarSala();
     } else if (m.t === "perfil") {
@@ -2141,18 +2193,25 @@
     this.lanzar(cfg, "host");
   };
 
+  // Whether the room bans an item. Each one answers to a single rule: the mega stones, the Dynamax, Terastallization and
+  // Z items to their own mechanic, and ITEMS bans all the others
+  function bannedItem(id, mechanics) {
+    if (id == null || !mechanics) return false;
+    var mega = window.__PR_MEGA_COMBATE;
+    var rule = mega && mega.piedra(id) ? "mega" : id === 134 ? "dinamax" : id === 135 || id === 136 ? "tera" : id >= 137 && id <= 160 ? "z" : "objetos";
+    return !!mechanics[rule];
+  }
+
   // Team as it fights: the room's forced level and without the items the room bans (the player's team keeps them)
   // cuantos: cap of Pokémon that fight (the first ones of the team)
   Pantalla.prototype.limpiarEquipo = function (miembros, sala, cuantos) {
     var M = sala.mecanicas || {};
     var nivel = Number(sala.reglas && sala.reglas.nivel);
-    var mega = window.__PR_MEGA_COMBATE;
     return (miembros || []).slice(0, Math.min(6, cuantos > 0 ? cuantos : 6)).map(function (m) {
       var c = JSON.parse(JSON.stringify(m));
       // In both slots: a Z crystal (items 137–160, z-moves.js) fits either, and MissingNo. holds any item in both
       ["equipable", "baya"].forEach(function (hueco) {
-        var id = c[hueco];
-        if (id != null && (M.objetos || (M.mega && mega && mega.piedra(id)) || (M.dinamax && id === 134) || (M.tera && (id === 135 || id === 136)) || (M.z && id >= 137 && id <= 160))) delete c[hueco];
+        if (bannedItem(c[hueco], M)) delete c[hueco];
       });
       if (nivel > 0) c.nivel = nivel;
       // EV banned in the room: everyone fights with 0 (saved EV are not touched; the nature still counts)
@@ -2267,6 +2326,9 @@
     var A = window.__PR_AMIGOS;
     var cuentaRival = !repro && this.sala && this.sala.otro ? this.sala.otro.cuenta : "";
     var amigo = !!(A && cuentaRival && cfg.modo !== "aliado" && A.isFriend(A.pubForCode(cuentaRival)));
+    var was = this.sala;
+    var back = repro || !was ? null : { host: was.host, modo: this.c.modo, amigo: was.amigo, conIp: !!(was.amigo && was.ip),
+      espectador: was.espectador, watchIfFull: was.watchIfFull };
     this.sala = null;
     // My sides: P1 and, if there is 2 vs 2 and I have P2 enabled, P2 (with its device)
     // The spectator controls no side: sees the fight from the host's side
@@ -2296,7 +2358,8 @@
       if (repro && window.__PR_MISIONES_SRV) window.__PR_MISIONES_SRV.repeticionVista();
       if (repro) window.__PR_REPRO = null;
       if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(null);
-      // When done, it returns to the NETWORK screen with everything as it was (to play again)
+      // When done, it returns to the NETWORK screen and to the same room (to play again)
+      if (back) { back.at = Date.now(); roomToReturn = back; }
       if (api.alEnRed) api.alEnRed(); else api.alHub();
     }, Object.assign({}, cfg, { yo: yo, yo2: yo2, disp: disp, nombreRival: nombreRival, quien: quien, espectador: esp, nombresLados: nombresLados, rivalId: rivalId, amigo: amigo }));
   };
@@ -2824,6 +2887,7 @@
     var t = textos();
     var s = this.sala;
     if (m.t === "salaEsp") {
+      s.back = null;
       if (!s.conocida) { s.conocida = true; this.recordarSala(m); }
       s.reglas = { reglas: m.reglas, mecanicas: m.mecanicas, baneados: m.baneados || [], arena: m.arena };
       s.anfitrion = m.perfil || null;
@@ -2869,7 +2933,7 @@
     this.panelModo.replaceChildren(cartas, this.zonaSala());
     if (this.raiz && this.raiz.isConnected) api.formar(this.panelModo);
     if (tecleando) this.devolverFocoAlChat();
-    this.avisar(s.empezando ? t.combateProximo : t.esperandoInicio, false);
+    this.avisar(s.empezando ? t.combateProximo : s.back ? t.volviendoSala : t.esperandoInicio, false);
     // Gamepad: LEAVE (the only button)
     var foco = this.raiz.querySelector('[data-foco="salir"]');
     if (foco && (document.activeElement === document.body || !document.activeElement.isConnected)) foco.focus({ preventScroll: true });
@@ -3031,6 +3095,7 @@
     else if (misSobran.length) this.avisar(t.prohibidoTuyo(misSobran.join(", ")), true);
     else if (suyoSobran.length) this.avisar(t.prohibidoRival(suyoSobran.join(", ")), true);
     else if (s.empezando) this.avisar(t.combateProximo, false);
+    else if (s.back && !s.host) this.avisar(t.volviendoSala, false);
     else if (s.host && s.otro && !s.otro.listo) this.avisar(t.faltaListo, false);
     // Gamepad: the main button or, while it cannot be used (EMPEZAR waiting for the rival), SETUP or LEAVE
     var foco = this.raiz.querySelector('[data-foco="primario"]:not(:disabled)') || this.raiz.querySelector('[data-foco="configurar"]') ||

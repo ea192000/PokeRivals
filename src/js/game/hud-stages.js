@@ -815,10 +815,6 @@ function Kt({
   });
   return r.append(W(Vt, e ? Wt : Ut, n)), r
 }
-var qt = [`XXXXXXX`, `.XXXXX.`, `..XXX..`, `...X...`],
-  Jt = (e, t, n = 1) => W(e, {
-    X: t
-  }, n, `flecha`);
 
 function Yt(e, t, n, r, i, a) {
   let o = B(`i`, {
@@ -1562,5 +1558,5 @@ function ci(e) {
 }
 export {
   PRpantallaSiNo,
-  Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, qt as X, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, Jt as ct, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
+  Zt as $, rt as At, jn as B, Pe as Bt, yt as Ct, tr as D, at as Dt, tt as Et, Vn as F, E as Ft, J as G, Me as Gt, On as H, T as Ht, Zn as I, He as It, gn as J, Cn as K, je as Kt, Ke as Lt, D as Mt, O as Nt, ar as O, dt as Ot, Be as Pt, Ht as Q, qe as Rt, bt as St, P as Tt, An as U, Pn as V, Fe as Vt, xn as W, w as Wt, fn as Y, Gt as Z, Or as _, H as _t, ai as a, un as at, z as bt, Hr as c, $t as dt, K as et, W as ft, Nr as g, en as gt, Br as h, rn as ht, oi as i, on as it, N as jt, it as kt, Ur as l, Lt as lt, zr as m, dn as mt, Qr as n, cn as nt, ii as o, B as ot, Vr as p, Kt as pt, _n as q, Ne as qt, Nt as rt, zt as st, ci as t, sn as tt, Gr as u, V as ut, Tr as v, G as vt, I as wt, er as x, Ct as xt, Sr as y, Qt as yt, Nn as z, Ie as zt
 };

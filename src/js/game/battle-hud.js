@@ -1,9 +1,20 @@
 // Battle HUD: life bars, portraits, team and messages
-import { lt as Be, Pt as Ee, gt as Fe, ht as Ie, ct as Ne, X as Oe, dt as Pe, vt as S, rt as Ue, pt as Ve, st as We, $ as _e, Ht as b, bt as je, _t as ke, yt as qe, ot as x } from "/js/game/hud-stages.js";
-import { Ot as Ht, c as Kt, St as Ut, ct as qt } from "/js/game/index.js";
+import { ft as pixelArt, lt as Be, Pt as Ee, gt as Fe, ht as Ie, dt as Pe, vt as S, rt as Ue, pt as Ve, st as We, $ as _e, Ht as b, bt as je, _t as ke, yt as qe, ot as x } from "/js/game/hud-stages.js";
+import { fitPortrait, Ot as Ht, c as Kt, St as Ut, ct as qt } from "/js/game/index.js";
 import { o as Je, s as Xe, r as Ye } from "/js/game/life.js";
 import { o as fe } from "/js/game/catalog.js";
 import { r as he } from "/js/game/names.js";
+
+// What a Pokémon of the team strip may take of its 50 × 34 box (tracking.css .miembro): the bar is at the bottom and the
+// slanted sides may cut its corners
+var MINI_FIT = [46, 28];
+
+// The arrow of the one chosen for the switch: its first two rows cover the edge of the card, the rest has a black edge like the speech bubbles
+var ARROW = [`.XXXXXXX.`, `.XXXXXXX.`, `.KXXXXXK.`, `..KXXXK..`, `...KXK...`, `....K....`],
+  chosenArrow = color => pixelArt(ARROW, {
+    K: `#000000`,
+    X: color
+  }, 1, `flecha`);
 
 function Ha(e, t) {
   e.hidden = t === null, e.replaceChildren(...t ? [x(`span`, {
@@ -254,6 +265,7 @@ var Xa = class {
         n = Ja(f);
       (!this.rivalAliado || this.rivalAliado.clave !== n || !this.rivalAliado.raiz.classList.contains(`propio`)) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(f, !1, n, !0, !0), this.propio?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.propio?.raiz && this.propio?.raiz.append(this.rivalAliado.raiz);
       let r = this.rivalAliado;
+      r.raiz.classList.toggle(`en-niebla`, e.rivalAliado.rival.enNiebla === !0);
       r.barra.pintar(f.vida, t);
       let i = Xe(f.vida);
       r.numero.textContent !== i && (r.numero.textContent = i)
@@ -278,7 +290,7 @@ var Xa = class {
     if (hayR) {
       let n = Ja(e.derechaAliado);
       (!this.rivalAliado || this.rivalAliado.clave !== n) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(e.derechaAliado, !0, n, !0, !0), this.rival?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.rival?.raiz && this.rival?.raiz.append(this.rivalAliado.raiz);
-      this.rivalAliado.barra.pintar(e.derechaAliado.vida, t);
+      this.rivalAliado.raiz.classList.toggle(`en-niebla`, e.derechaAliado.enNiebla === !0), this.rivalAliado.barra.pintar(e.derechaAliado.vida, t);
       let i = Xe(e.derechaAliado.vida);
       this.rivalAliado.numero.textContent !== i && (this.rivalAliado.numero.textContent = i)
     } else {
@@ -316,11 +328,11 @@ var Xa = class {
       }, x(`div`, {
         class: `miembro${e.activo?` activo`:``}${e.elegido?` elegido`:``}${e.ko?` ko`:``}`,
         "data-forma": `/ /`
-      }, qt(e.key, `propio`, 1, e.shiny === !0), this.minis[t] ?? x(`span`, {
+      }, fitPortrait(e.key, `propio`, ...MINI_FIT, e.shiny === !0), this.minis[t] ?? x(`span`, {
         class: `x`
       }, `×`)), e.elegido && !e.activo ? x(`span`, {
-        class: `sobre`
-      }, Ne(Oe, `#19e6ff`, 1)) : null))), this.sucio = !0)
+        class: `sobre${e.lower ? ` lower` : ``}`
+      }, chosenArrow(`#19e6ff`)) : null))), this.sucio = !0)
     }
   }
   renderRival(e, t) {
@@ -331,6 +343,7 @@ var Xa = class {
       s = Ja(t),
       c = e;
     if ((!c || c.clave !== s) && (c?.raiz.remove(), c = t ? this.lado(t, !0, s, !num) : null, c && (c.raiz.append(i), this.el.prepend(c.raiz)), this.claves[a] = ``, this.claves.bancoEstructura = ``), !c || !t) return c;
+    c.raiz.classList.toggle(`en-niebla`, t.enNiebla === !0);
     if (num) {
       c.barra.pintar(Ye(t.hp, t.maxHp), o);
       let hpTxt = String(Je(t.hp));
@@ -354,11 +367,11 @@ var Xa = class {
       }, x(`div`, {
         class: `miembro${mon.activo?` activo`:``}${mon.elegido?` elegido`:``}${mon.ko?` ko`:``}`,
         "data-forma": `\\ \\`
-      }, qt(mon.key, `rival`, 1, mon.shiny === !0), this.minisRival[idx] ?? x(`span`, {
+      }, fitPortrait(mon.key, `rival`, ...MINI_FIT, mon.shiny === !0), this.minisRival[idx] ?? x(`span`, {
         class: `x`
       }, `×`)), mon.elegido && !mon.activo ? x(`span`, {
-        class: `sobre`
-      }, Ne(Oe, `#19e6ff`, 1)) : null))), this.sucio = !0)
+        class: `sobre${mon.lower ? ` lower` : ``}`
+      }, chosenArrow(`#ff2d95`)) : null))), this.sucio = !0)
     }
     return c
   }
@@ -439,6 +452,7 @@ var Xa = class {
         n = Ja(riv);
       (!this.rivalAliado || this.rivalAliado.clave !== n) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(riv, !0, n, !num, !0), this.rival?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.rival?.raiz && this.rival?.raiz.append(this.rivalAliado.raiz);
       let r = this.rivalAliado;
+      r.raiz.classList.toggle(`en-niebla`, e.rivalAliado.rival.enNiebla === !0);
       if (num) {
         r.barra.pintar(Ye(riv.hp, riv.maxHp), t);
         let hpTxt = String(Je(riv.hp));

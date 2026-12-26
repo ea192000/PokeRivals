@@ -2398,9 +2398,9 @@ button {
   --acento: var(--linea);
   align-items: center;
   gap: 8px;
-  width: 176px;
+  width: 181px;
   height: 62px;
-  padding: 0 10px;
+  padding: 0 8px;
   display: flex;
   position: relative
 }

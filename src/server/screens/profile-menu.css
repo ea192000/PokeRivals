@@ -161,35 +161,56 @@ html.pr-saliendo .velo-cuadro {
   display: none;
 }
 
-/* Hardcore checkbox when creating a profile (NEW view).
+/* Start mode when creating a profile: the three options share the width of the name field. The option switch moves each one
+   over the diagonal of the next (index.css .segmentos.si-no): 16 px in all, given back here */
+.ingreso .start-mode-row {
+  width: 100%;
+  margin-top: 8px;
+}
+.ingreso .start-mode-row > .segmentos.si-no {
+  display: grid;
+  width: calc(100% + 16px);
+  margin-left: -16px;
+  grid-auto-columns: 1fr;
+}
+.ingreso .start-mode-row .seg {
+  height: 22px;
+  padding: 0;
+}
+
+/* The "?" of IMPORT PROFILE, in the middle of the delete column (a hidden ✕ gives it its size) */
+.ingreso .import-help {
+  display: grid;
+}
+.ingreso .import-help > * {
+  grid-area: 1 / 1;
+  place-self: center;
+}
+
+/* Hardcore switch when creating a profile (NEW view).
    The ? uses con-ayuda / signo-ayuda / globo-ayuda from the game (resumenDeFin.css);
    signo-ayuda lives under .escenario in the game, here we repeat it for the login. */
 .ingreso .fila-hardcore {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  margin: 6px 0 2px;
+  margin: 8px 0 2px;
   width: 100%;
   font-family: var(--dato);
   font-weight: 800;
   font-size: var(--tx-dato);
   letter-spacing: 0.8px;
-  color: var(--claro);
+  /* The red of its skull (.marca-perfil.hardcore) */
+  color: var(--vida-baja);
   user-select: none;
 }
-.ingreso .fila-hardcore .texto-hardcore {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+/* The "?" on the left, the text in the middle (under the second start mode) and the switch at the other end */
+.ingreso .fila-hardcore > .con-ayuda {
+  justify-self: start;
 }
-.ingreso .fila-hardcore input[type="checkbox"] {
-  width: var(--toque-min);
-  height: var(--toque-min);
-  accent-color: var(--magenta, #c44);
-  cursor: pointer;
-  margin: 0;
+.ingreso .fila-hardcore > .segmentos {
+  justify-self: end;
 }
 .ingreso .signo-ayuda {
   width: var(--toque-min);
@@ -210,9 +231,30 @@ html.pr-saliendo .velo-cuadro {
   color: var(--claro);
   box-shadow: inset 0 0 0 1px var(--claro);
 }
+/* The help is centred on its row, not on the "?": the login box cuts whatever comes out of it */
+.ingreso .fila-hardcore,
+.ingreso .fila-importar {
+  position: relative;
+}
+.ingreso .con-ayuda {
+  position: static;
+}
 .ingreso .globo-ayuda {
-  max-width: min(220px, 70vw);
+  max-width: min(360px, 90vw);
   z-index: 40;
+  text-align: left;
+}
+.ingreso .globo-ayuda .help-line {
+  display: block;
+}
+.ingreso .globo-ayuda .help-line + .help-line {
+  margin-top: 4px;
+}
+.ingreso .globo-ayuda .help-line b {
+  color: var(--cian);
+}
+.ingreso .globo-ayuda .help-line b.hardcore {
+  color: var(--vida-baja);
 }
 
 /* Hardcore (red skull) and NEW GAME + (gold plus) next to the profile's name, here and in the account */

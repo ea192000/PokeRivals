@@ -1,5 +1,5 @@
 // CAMERA DISTANCE: how close the fights are seen, from 0 (closest) to 100 (farthest and default: the whole view the
-// arenas are drawn for). Moved by its bar (SETTINGS > RULES and the pause) and by the zoom keys; saved per profile and
+// arenas are drawn for). Moved by its bar (SETTINGS > INTERFACE and the pause) and by the zoom keys; saved per profile and
 // device. Only how the fight looks: nothing of it changes. No imports, so the fight and the settings can both use it.
 var STORAGE_KEY = `pr.cameraDistance`,
   FARTHEST = 100,

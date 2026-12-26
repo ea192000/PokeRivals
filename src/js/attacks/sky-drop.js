@@ -36,6 +36,8 @@ import {
 var SKY_DROP = {
     aviso: .2,
     va: .14,          // the user moves over the chosen foe
+    salto: 10,        // height it arrives with
+    bajaFallo: .4,    // missed: it comes down slowly from there
     sube: .4,          // up and out of the screen, like Fly
     arriba: .2,
     cae: .22,         // the foes fall fast
@@ -85,12 +87,12 @@ var SkyDropRule = class {
         break;
       case `va`: {
         let e = suave(this.t / SKY_DROP.va);
-        t.x = this.origen.x + (this.encima.x - this.origen.x) * e, t.z = this.origen.z + (this.encima.z - this.origen.z) * e, t.altura = 10 * e, this.t >= SKY_DROP.va && (this.elegido ? this.despegar() : this.fallar());
+        t.x = this.origen.x + (this.encima.x - this.origen.x) * e, t.z = this.origen.z + (this.encima.z - this.origen.z) * e, t.altura = SKY_DROP.salto * e, this.t >= SKY_DROP.va && (this.atrapa() ? this.despegar() : this.fallar());
         break
       }
-      // Missed: on the floor at the point, unable to act for a moment
+      // Missed: it comes down slowly at the point, unable to act for a moment
       case `falla`:
-        this.t >= (this.move.penalizacion ?? .6) && this.terminar();
+        t.altura = SKY_DROP.salto * (1 - suave(this.t / SKY_DROP.bajaFallo)), this.t >= (this.move.penalizacion ?? .6) && this.terminar();
         break;
       case `sube`:
         this.updateSube();
@@ -120,16 +122,20 @@ var SkyDropRule = class {
   }
   fallar() {
     let e = this.caster;
-    e.x = this.encima.x, e.z = this.encima.z, e.altura = 0, e.estado === `aire` && (e.estado = `suelo`), e.play(`Idle`, !0), this.fase = `falla`, this.t = 0
+    e.x = this.encima.x, e.z = this.encima.z, e.estado === `aire` && (e.estado = `suelo`), e.play(`Idle`, !0), this.fase = `falla`, this.t = 0
+  }
+  // Whether the chosen foe is still there and can be lifted once the user is over it: it may have moved away, dodged or
+  // be too heavy. If not, the user does not rise
+  atrapa() {
+    let t = this.elegido;
+    return !!t && t.isAlive && !t.isRetired && Math.hypot(t.x - this.encima.x, t.z - this.encima.z) <= this.radio + cuerpo.bodyRadius && levantable(t, this.caster)
   }
   despegar() {
     let e = this.caster;
     e.x = this.encima.x, e.z = this.encima.z, this.fase = `sube`, this.t = 0, e.playOnce(`Hover`, `Hop`);
-    let t = this.elegido;
-    if (t && t.isAlive && !t.isRetired && Math.hypot(t.x - this.encima.x, t.z - this.encima.z) <= this.radio + cuerpo.bodyRadius && levantable(t, e)) {
-      let n = SKY_DROP.sube + SKY_DROP.arriba + SKY_DROP.cae + .1;
-      t.startLaunchGrace(n), t.immobilize(.15), t.cortarPorAgarre(), t.play(`Hurt`, !1), t.estado = `aire`, this.llevados.push(t)
-    }
+    let t = this.elegido,
+      n = SKY_DROP.sube + SKY_DROP.arriba + SKY_DROP.cae + .1;
+    t.startLaunchGrace(n), t.immobilize(.15), t.cortarPorAgarre(), t.play(`Hurt`, !1), t.estado = `aire`, this.llevados.push(t);
     this.emitirFase(`despega`)
   }
   updateSube() {
@@ -142,7 +148,7 @@ var SkyDropRule = class {
         alturaRival: a
       } = SKY_DROP,
       o = t < n ? 1 - (1 - t / n) ** 3 : 1;
-    e.altura = (10 + (i - 10) * o) / (e.sizeFactor || 1);
+    e.altura = (SKY_DROP.salto + (i - SKY_DROP.salto) * o) / (e.sizeFactor || 1);
     for (let e of this.llevados) e.isAlive && !e.isRetired && (e.immobilize(.15), e.estado = `aire`, e.altura = a * o / (e.sizeFactor || 1));
     t >= n + r && (this.fase = `cae`, this.t = 0, e.playOnce(`Attack`, `Hover`), this.emitirFase(`cae`))
   }

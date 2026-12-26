@@ -233,13 +233,14 @@ window.__PR_EV_FIJOS = {
     ["machamp", "adamant", [63, 63, 1, 0, 0, 0]],
   ],
   "evento:entrenamiento-emboscada": [
+    ["arbok", "adamant", [1, 63, 0, 0, 0, 63]],
     ["meowth", "adamant", [1, 63, 0, 0, 0, 63]],
     ["lickitung", "adamant", [63, 63, 1, 0, 0, 0]],
-    ["arbok", "adamant", [1, 63, 0, 0, 0, 63]],
   ],
   "evento:entrenamiento-emboscada:extra0": [
-    ["victreebel", "adamant", [63, 63, 1, 0, 0, 0]],
     ["weezing", "modest", [63, 0, 1, 63, 0, 0]],
+    ["victreebel", "adamant", [63, 63, 1, 0, 0, 0]],
+    ["magikarp", "adamant", [1, 63, 0, 0, 0, 63]],
   ],
   "evento:misteriosos-faro": [
     ["dragonite", "adamant", [1, 63, 0, 0, 0, 63]],

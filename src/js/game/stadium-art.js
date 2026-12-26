@@ -445,13 +445,48 @@ function extraDelCartel(cartel) {
   return lineas ? .4 + (cartel.dura ??= duracionDelCartel(lineas)) : 0
 }
 
+// The field live, after the advert: the Pokémon of each side as it is right now (its own frame), mine on the left and the
+// other on the right, with a diagonal line between them. quienes: [mine, others], each a list of { cuadro, pies, altura }:
+// frame, from its middle to the feet and height over the floor. All at their own size. Several on a side take turns
+var EN_VIVO = 6,
+  SESGO = 9;
+
+function enVivo(g, s, quienes) {
+  let { x, y, ancho: w, alto: h } = VISOR,
+    medio = x + w / 2,
+    entra = Math.round((1 - suave(s / .35) + (s > EN_VIVO - .35 ? suave((s - EN_VIVO + .35) / .35) : 0)) * (w / 2 + SESGO));
+  quienes.forEach((lista, i) => {
+    let signo = i ? 1 : -1,
+      corre = signo * entra,
+      borde = i ? x + w + SESGO : x - SESGO,
+      p = lista.length ? lista[Math.floor(s / EN_VIVO * lista.length) % lista.length] : null;
+    g.save(), g.beginPath(), g.moveTo(medio + SESGO + corre, y), g.lineTo(medio - SESGO + corre, y + h), g.lineTo(borde + corre, y + h), g.lineTo(borde + corre, y), g.closePath(), g.clip();
+    for (let k = 0; k < h; k++) R(g, x, y + k, w, 1, i ? k % 3 ? `#5a1d3c` : `#4a1732` : k % 3 ? `#175068` : `#124256`);
+    let suelo = y + h - 7;
+    R(g, x, suelo - 3, w, h, i ? `#7c2c50` : `#226c86`);
+    if (p) try {
+      let f = p.cuadro.frame,
+        cx = medio + signo * (w / 4 + 1) + corre,
+        sube = Math.min(12, Math.round(p.altura / 2));
+      R(g, Math.round(cx - 9), suelo - 1, 18, 3, `rgba(0,0,0,.35)`);
+      g.drawImage(p.cuadro.source.resource, f.x, f.y, f.width, f.height, Math.round(cx - f.width / 2), Math.round(suelo - sube - f.height / 2 - p.pies), f.width, f.height)
+    } catch {}
+    g.restore()
+  });
+  // The line, in px (no smooth edges)
+  for (let k = 0; k < h; k++) {
+    let lx = Math.round(medio + SESGO - k / (h - 1) * SESGO * 2);
+    entra < 2 && (R(g, lx - 2, y + k, 4, 1, `#1a2a5a`), R(g, lx - 1, y + k, 2, 1, `#ffd84a`))
+  }
+}
+
 // The advert of the big screen in a loop: the mode of the battle typed (a line too wide runs across), then a
 // pokéball comes in spinning and wobbles, the logo comes in over it with a zoom and a shine, sparkles, everything
 // slides out and a flash starts it again
-function anuncio(g, t, cartel) {
+function anuncio(g, t, cartel, campo) {
   let { x, y, ancho: w, alto: h } = VISOR,
     extra = extraDelCartel(cartel),
-    r = t % (extra + 8);
+    r = t % (extra + 8 + (campo ? EN_VIVO : 0));
   g.save(), g.beginPath(), g.rect(x, y, w, h), g.clip(), fondoDelVisor(g);
   // Flash at the start of each loop
   let destello = a => R(g, x, y, w, h, `rgba(235,245,255,${a})`);
@@ -460,6 +495,7 @@ function anuncio(g, t, cartel) {
     r < .15 && destello((1 - r / .15) * .6);
     return g.restore()
   }
+  if (r >= extra + 8) return enVivo(g, r - extra - 8, campo()), g.restore();
   let s = r - extra,
     fuera = s > 6.5 ? suave((s - 6.5) / .8) * (w + 20) : 0,
     // The pokéball: in spinning with a bounce, then it wobbles less and less
@@ -625,6 +661,8 @@ export class LucesVivas {
   constructor(opciones = {}) {
     [this.canvas, this.g] = lienzo(CAPAS.luces.ancho, CAPAS.luces.alto + CAPAS.luces.halo), this.origen = 0, this.aviso = null, this.pantalla = opciones.pantalla !== !1, this.apagadas = !!opciones.apagadas, this.desfase = opciones.desfase ?? 0, this.cartel = opciones.cartel ? { texto: opciones.cartel } : null, this.ultimo = -1, this.pintar(0)
   }
+  // Who is on the field, for its live view (arena.js pantallaDelEstadio); without it the advert has none
+  campo = null;
   // Repaints at most 20 times a second; true when it changed
   pintar(t) {
     if (this.ultimo >= 0 && t - this.ultimo < .05) return !1;
@@ -638,7 +676,7 @@ export class LucesVivas {
   pintarPantalla(g, t) {
     let e = this.aviso;
     if (e && t >= e.inicio && t < e.inicio + e.dura) return pintarAvisos(g, e, t - e.inicio);
-    anuncio(g, Math.max(0, t - this.origen), this.cartel)
+    anuncio(g, Math.max(0, t - this.origen), this.cartel, this.campo)
   }
   // A message from now; prioridad: a later one with less does not cut it while it is on (a KO cuts everything)
   avisar(pasos, prioridad = 1) {

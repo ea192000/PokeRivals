@@ -170,6 +170,8 @@ things; they are not counted as items above.
 - **Sex, weight and height** for each Pokémon, which affect how it moves in battle.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
   (electric, grassy, psychic and misty).
+- **Start modes** (chosen when a profile is created): Classic (1 starter, 2 team
+  slots), Quick (2 starters, 3 slots) or Direct (3 starters, all 6 slots).
 - **Hardcore mode** (chosen when a profile is created): at the end of a battle
   (except in Training), Pokémon that fainted are removed from the collection and
   the teams.

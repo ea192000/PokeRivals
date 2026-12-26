@@ -62,9 +62,10 @@ function chispas(fx, tx, p, s, haciaDentro) {
 
 export function avisar(ctx, actor, texto) {
   if (!ctx || !ctx.fx || !actor) return;
+  actor.reproject && actor.reproject();
   let fx = ctx.fx,
     tx = texturas(),
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
     s = actor.depthScale || 1;
   try {
     actor.flashTint && actor.flashTint(16746530, .5);
@@ -105,9 +106,10 @@ export function avisar(ctx, actor, texto) {
 // On returning to normal size: glow + closing rings
 export function avisarSalida(ctx, actor, texto) {
   if (!ctx || !ctx.fx || !actor) return;
+  actor.reproject && actor.reproject();
   let fx = ctx.fx,
     tx = texturas(),
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
     s = actor.depthScale || 1;
   try {
     actor.flashTint && actor.flashTint(16746530, .5);

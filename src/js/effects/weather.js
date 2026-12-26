@@ -530,8 +530,8 @@ function enSuelo(a) {
   return true;
 }
 
-// Their sprite hovers when idle and walks when moving (their pre-evolutions and megas are in the always-floating list)
-var FLOTA_QUIETO = { kadabra: 1, alakazam: 1, pidgeot: 1 };
+// Their sprite hovers when idle and walks when moving (Abra and their megas are in the always-floating list)
+var FLOTA_QUIETO = { kadabra: 1, alakazam: 1, pidgey: 1, pidgeotto: 1, pidgeot: 1 };
 
 // Floats over the arena floor: Levitate or a sprite that hovers (regions.js __PR_NO_PISA); Flying types that walk
 // (Scyther, Doduo…) do touch it. Gravity, Roost and being asleep ground it. Ground moves and Arena Trap keep the official enSuelo.
@@ -636,7 +636,7 @@ function goteoCampo(ctx, actores, dt) {
     if (clima.arena >= GOTEO_CADA) {
       clima.arena -= GOTEO_CADA;
       for (var a of actores || []) {
-        if (!a || !a.isAlive || a.fainted || a.isRetired || a.hp <= 0) continue;
+        if (!a || !a.isAlive || a.fainted || a.isRetired || a.peleaTerminada || a.hp <= 0) continue;
         if (inmuneATormenta(a)) continue;
         // "No damage" training: the sandstorm does not take HP either
         if (window.__PR_SIN_DANO) continue;

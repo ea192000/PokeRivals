@@ -102,18 +102,34 @@ function orientar(p, ang, sx, sy) {
 var Dragones = class extends Base {
   dragones;
   corto = -1;
+  // Where the ring goes: the middle of the drawn body over the feet, and its radius
+  sobrePies = null;
+  radio = 0;
   constructor(e, t, n, r) {
     super(e, t, n, r);
     let i = t.container.parent ?? e.fx.world;
     this.dragones = [crearDragon(i, 3067840), crearDragon(i, 11071610), crearDragon(i, 16765514)]
   }
-  draw() {
+  // The poses have their body at different heights and widths: the ring follows them slowly, without jumps
+  centrar(dt) {
+    let e = this.caster,
+      pies = e.feetScreenPoint,
+      medio = e.bodyCenter ?? e.spriteScreenCenter,
+      x = medio.x - pies.x,
+      y = medio.y - pies.y,
+      radio = Math.max(22 * e.depthScale, (e.bodyHalfWidth ?? 0) * 1.1),
+      k = this.sobrePies ? Math.min(1, dt * 6) : 1;
+    this.sobrePies ??= { x, y };
+    this.sobrePies.x += (x - this.sobrePies.x) * k, this.sobrePies.y += (y - this.sobrePies.y) * k;
+    this.radio = this.radio ? this.radio + (radio - this.radio) * k : radio;
+    return { x: pies.x + this.sobrePies.x, y: pies.y + this.sobrePies.y }
+  }
+  draw(dt) {
     this.aborted && this.corto < 0 && (this.corto = this.t);
     let e = this.caster,
-      t = e.spriteScreenCenter,
-      n = e.feetScreenPoint,
+      t = this.centrar(dt),
       o = e.depthScale,
-      r = Math.max(22 * o, (n.y - t.y) * .62),
+      r = this.radio,
       i = this.t * (1.15 + this.windup * 1.5),
       a = this.apagado() * (this.applied ? 1 - avance(this.sinceApply, 0, .28) : 1);
     this.dragones.forEach((dr, s) => {
@@ -122,8 +138,9 @@ var Dragones = class extends Base {
         u = this.ondear(t, c + .1, r, o),
         d = Math.atan2(u.y - l.y, u.x - l.x),
         vivo = a > .02 && e.isAlive,
-        z = e.container.zIndex;
-      dr.cabeza.visible = vivo, dr.cabeza.position.set(l.x, l.y), orientar(dr.cabeza, d, 15 * o / 64, 15 * o / 64), dr.cabeza.alpha = a, dr.cabeza.zIndex = z + .03;
+        // The far half of the turn goes behind the Pokémon
+        z = ang => e.container.zIndex + (Math.sin(ang) < 0 ? -.031 : .019);
+      dr.cabeza.visible = vivo, dr.cabeza.position.set(l.x, l.y), orientar(dr.cabeza, d, 15 * o / 64, 15 * o / 64), dr.cabeza.alpha = a, dr.cabeza.zIndex = z(c) + .011;
       let paso = .082,
         ultimo = null;
       dr.cuerpo.forEach((pieza, f) => {
@@ -131,12 +148,12 @@ var Dragones = class extends Base {
           m = this.ondear(t, p, r, o),
           q = this.ondear(t, p + .03, r, o),
           tam = (7.4 - f * .34) * o / 22;
-        pieza.visible = vivo, pieza.position.set(m.x, m.y), orientar(pieza, Math.atan2(q.y - m.y, q.x - m.x), tam, tam), pieza.alpha = a, pieza.zIndex = z + .02 + (SEGMENTOS - f) * 1e-4, ultimo = p
+        pieza.visible = vivo, pieza.position.set(m.x, m.y), orientar(pieza, Math.atan2(q.y - m.y, q.x - m.x), tam, tam), pieza.alpha = a, pieza.zIndex = z(p) + .001 + (SEGMENTOS - f) * 1e-4, ultimo = p
       });
       let mc = this.ondear(t, ultimo - paso * .9, r, o),
         qc = this.ondear(t, ultimo - paso * .6, r, o),
         tc = 7 * o / 32;
-      dr.cola.visible = vivo, dr.cola.position.set(mc.x, mc.y), orientar(dr.cola, Math.atan2(qc.y - mc.y, qc.x - mc.x), tc, tc), dr.cola.alpha = a, dr.cola.zIndex = z + .019
+      dr.cola.visible = vivo, dr.cola.position.set(mc.x, mc.y), orientar(dr.cola, Math.atan2(qc.y - mc.y, qc.x - mc.x), tc, tc), dr.cola.alpha = a, dr.cola.zIndex = z(ultimo - paso * .9)
     })
   }
   ondear(e, t, n, o) {

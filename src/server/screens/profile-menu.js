@@ -13,7 +13,7 @@
   var textosTraspaso = window.PR_IDIOMA.dicc("transfer");
 
   // Menu state: survives the game repainting the screen (language change)
-  var estado = { elegido: null, creando: false, borrando: null, hardcore: false, importando: false };
+  var estado = { elegido: null, creando: false, borrando: null, hardcore: false, starters: 1, importando: false };
 
   function elegidoPorDefecto(perfiles, lista) {
     if (estado.elegido && lista.indexOf(estado.elegido) !== -1) return estado.elegido;
@@ -61,29 +61,47 @@
     });
   }
 
-  function filaHardcore(m, t) {
-    // Same classes as the game (con-ayuda / signo-ayuda / globo-ayuda from resumenDeFin.js)
-    var wrap = document.createElement("div");
-    wrap.className = "fila-hardcore";
-    var lab = document.createElement("label");
-    lab.className = "texto-hardcore";
-    var check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = !!estado.hardcore;
-    check.addEventListener("change", function () { estado.hardcore = !!check.checked; });
-    var txt = document.createElement("span");
-    txt.textContent = t.hardcore;
-    lab.appendChild(check);
-    lab.appendChild(txt);
+  // START MODE: how many starters the profile picks, 1 / 2 / 3 (local-server.js startersOf). The game's option switch, as
+  // wide as the name field
+  function startModeRow(m, t) {
+    var row = fila("start-mode-row");
+    var paint = function (focus) {
+      var control = window.__PR_OPCIONES(t.modosInicio.map(function (x, i) { return { valor: i + 1, texto: x.nombre }; }), estado.starters, function (n) {
+        estado.starters = n;
+        paint(true);
+      }, { nombre: t.modoInicio });
+      Array.prototype.forEach.call(control.children, function (b, i) { conFoco(b, "modo-inicio:" + (i + 1)); });
+      row.replaceChildren(control);
+      if (row.isConnected && m.formar) m.formar(row);
+      if (focus) control.children[estado.starters - 1].focus({ preventScroll: true });
+    };
+    paint(false);
+    return row;
+  }
+
+  // The "?" with its box, same classes as the game (con-ayuda / signo-ayuda / globo-ayuda, end-summary.css). lines:
+  // [{ nombre (optional), que, clase (optional, of the name) }], one under the other
+  function helpBox(label, lines) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "signo-ayuda";
     btn.textContent = "?";
-    btn.setAttribute("aria-label", t.hardcore);
+    btn.setAttribute("aria-label", label);
     var globo = document.createElement("span");
     globo.className = "globo-ayuda arriba centro";
     globo.setAttribute("role", "tooltip");
-    globo.textContent = t.hardcoreTip;
+    lines.forEach(function (x) {
+      var line = document.createElement("span");
+      line.className = "help-line";
+      if (x.nombre) {
+        var name = document.createElement("b");
+        name.textContent = x.nombre;
+        if (x.clase) name.className = x.clase;
+        line.append(name, " ");
+      }
+      line.append(x.que);
+      globo.appendChild(line);
+    });
     var ayuda = document.createElement("span");
     ayuda.className = "con-ayuda";
     ayuda.appendChild(btn);
@@ -100,9 +118,18 @@
       if (ayuda.classList.contains("abierta")) cerrar();
       else abrir();
     });
-    wrap.appendChild(lab);
-    wrap.appendChild(ayuda);
-    return wrap;
+    return ayuda;
+  }
+
+  // HARDCORE MODE: the game's YES / NO switch, and the "?" that explains the start modes and hardcore, one line each
+  function filaHardcore(m, t) {
+    var txt = document.createElement("span");
+    txt.textContent = t.hardcore;
+    var control = window.__PR_SI_NO(!!estado.hardcore, function (on) { estado.hardcore = !!on; }, { nombre: t.hardcore });
+    Array.prototype.forEach.call(control.children, function (b, i) { conFoco(b, "modo-extremo:" + i); });
+    return fila("fila-hardcore", helpBox(t.modoInicio, t.modosInicio.concat([{ nombre: t.hardcore, que: t.hardcoreTip, clase: "hardcore" }]).map(function (x) {
+      return { nombre: t.modoNombre(x.nombre), que: x.que, clase: x.clase };
+    })), txt, control);
   }
 
   function vistaNuevo(m, t, lista) {
@@ -118,7 +145,7 @@
     campo.setAttribute("data-forma", "/ /");
     campo.appendChild(entrada);
 
-    var volver = function () { estado.creando = false; estado.hardcore = false; m.decir(""); m.pintar(); };
+    var volver = function () { estado.creando = false; estado.hardcore = false; estado.starters = 1; m.decir(""); m.pintar(); };
     var crear = function () {
       var nombre = m.perfiles.normalizar(entrada.value);
       if (!nombre) { m.decir(t.sinNombre); entrada.focus(); return; }
@@ -127,7 +154,7 @@
       if (lista.indexOf(nombre) !== -1) { m.decir(t.yaExiste); entrada.focus(); return; }
       if (lista.length >= m.perfiles.max) { m.decir(t.lleno(m.perfiles.max)); return; }
       // The typed text (not the key) goes along: the name shown keeps its capitals and spaces
-      m.perfiles.entrar(entrada.value, { hardcore: !!estado.hardcore });
+      m.perfiles.entrar(entrada.value, { hardcore: !!estado.hardcore, starters: estado.starters });
     };
     entrada.addEventListener("input", function () { m.decir(""); });
     entrada.addEventListener("keydown", function (e) {
@@ -139,7 +166,7 @@
     var bVolver = conFoco(m.boton(t.volver, volver, { rol: "primario", clase: "secundario-perfiles" }), "volver-perfiles");
     conFoco(entrada, "nombre-perfil");
     m.foco = entrada;
-    return [campo, filaHardcore(m, t), fila("acciones-perfiles", conFoco(m.boton(t.entrar, crear, { rol: "primario" }), "primario"), bVolver)];
+    return [campo, startModeRow(m, t), filaHardcore(m, t), fila("acciones-perfiles", conFoco(m.boton(t.entrar, crear, { rol: "primario" }), "primario"), bVolver)];
   }
 
   // IMPORT PROFILE: the code that EXPORT shows on the other device (profile-transfer.js); the profile comes and opens
@@ -196,8 +223,8 @@
     e.textContent = texto;
     return e;
   }
-  // IMPORT PROFILE under the profiles list, as wide as their names: a hidden ✕ keeps the delete column (only when
-  // there is room for one more profile)
+  // IMPORT PROFILE under the profiles list, as wide as their names: a hidden ✕ keeps the delete column and its "?" goes
+  // there (only when there is room for one more profile)
   function filaImportar(m, lista) {
     var tt = textosTraspaso();
     var b = m.boton(tt.importar, function () { estado.importando = true; estado.creando = false; estado.borrando = null; m.decir(""); m.pintar(); }, { chico: true, clase: "perfil importar-perfil" });
@@ -205,7 +232,7 @@
     var hueco = m.boton("✕", function () {}, { chico: true, clase: "hueco-borrar" });
     hueco.tabIndex = -1;
     hueco.setAttribute("aria-hidden", "true");
-    return fila("fila-perfil fila-importar", conFoco(b, "importar-perfil"), hueco);
+    return fila("fila-perfil fila-importar", conFoco(b, "importar-perfil"), fila("import-help", hueco, helpBox(tt.importar, [{ que: tt.importarQue }])));
   }
 
   // data-foco: the game's gamepad navigation (d-pad) only goes through those elements
@@ -252,7 +279,7 @@
       listado.appendChild(fila("fila-perfil", conFoco(b, "perfil:" + nombre), conFoco(x, "borrar:" + nombre)));
     });
 
-    var bNuevo = m.boton(t.nuevo, function () { estado.creando = true; estado.borrando = null; estado.hardcore = false; m.decir(""); m.pintar(); }, { rol: "primario", clase: "secundario-perfiles" });
+    var bNuevo = m.boton(t.nuevo, function () { estado.creando = true; estado.borrando = null; estado.hardcore = false; estado.starters = 1; m.decir(""); m.pintar(); }, { rol: "primario", clase: "secundario-perfiles" });
     if (lista.length >= m.perfiles.max) bNuevo.disabled = true;
     var bEntrar = m.boton(t.entrar, function () { m.perfiles.entrar(estado.elegido); }, { rol: "primario" });
     // No profiles yet (a new device): only IMPORT PROFILE and NEW PROFILE
@@ -271,6 +298,7 @@
       perfiles: perfiles,
       boton: piezas.boton,
       icono: piezas.icono,
+      formar: piezas.formar,
       foco: null,
       // tipo: error (default) or info (a step of the import); the game shows it as a floating notice
       decir: function (txt, tipo) { if (piezas.decir) piezas.decir(txt, tipo); else if (piezas.error) piezas.error.textContent = txt; },

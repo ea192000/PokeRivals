@@ -440,7 +440,7 @@ void main() {
     }
     seguirGirando() {
       let e = P.find(e => this.caster.animNames.includes(e));
-      e && this.caster.currentAnim !== e && this.caster.playOnce(e)
+      e ? this.caster.currentAnim !== e && this.caster.playOnce(e) : this.caster.canTurn && !this.caster.isTurning && this.caster.playOnce(...P)
     }
     terminarGiro() {
       this.conecto || this.emitirFase(`fallo`, {

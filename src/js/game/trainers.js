@@ -6257,7 +6257,8 @@ var xf = {
     musicaMuda: !1,
     efectosMudos: !1,
     general: 1,
-    notificaciones: !0
+    notificaciones: !0,
+    muteInBackground: !1
   },
   Sf = (e, t) => typeof e == `number` && Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : t;
 
@@ -6273,7 +6274,8 @@ function Cf(e) {
       em: o,
       g,
       gm,
-      nt
+      nt,
+      mb
     } = t;
     return {
       // SOUND on NO and GENERAL muted are one state (gm: the second one, saved apart until 1.8.1)
@@ -6283,7 +6285,8 @@ function Cf(e) {
       musicaMuda: a === !0,
       efectosMudos: o === !0,
       general: Sf(g, xf.general),
-      notificaciones: nt !== !1
+      notificaciones: nt !== !1,
+      muteInBackground: mb === !0
     }
   } catch {
     return xf
@@ -6299,12 +6302,15 @@ function Tf(e) {
     mm: e.musicaMuda,
     em: e.efectosMudos,
     g: wf(e.general),
-    nt: e.notificaciones
+    nt: e.notificaciones,
+    mb: e.muteInBackground
   })
 }
 var Ef = class {
     ajustesActuales;
     oculta = !1;
+    // Another window has the focus
+    fueraDeFoco = !1;
     oyentes = new Set;
     almacen;
     constructor(e) {
@@ -6314,7 +6320,9 @@ var Ef = class {
       return this.ajustesActuales
     }
     get audible() {
-      return !this.ajustesActuales.silencio && !this.oculta
+      // MUTE IN BACKGROUND: on, it only sounds with the game in front; off, it keeps sounding even with the window minimized
+      let e = this.ajustesActuales;
+      return !e.silencio && !(e.muteInBackground && (this.oculta || this.fueraDeFoco))
     }
     get ganancia() {
       return this.audible && !this.ajustesActuales.efectosMudos ? this.ajustesActuales.volumen * this.ajustesActuales.general : 0
@@ -6337,6 +6345,15 @@ var Ef = class {
         ...this.ajustesActuales,
         notificaciones: !!e
       })
+    }
+    setMuteInBackground(e) {
+      this.cambiar({
+        ...this.ajustesActuales,
+        muteInBackground: !!e
+      })
+    }
+    fijarFueraDeFoco(e) {
+      e !== this.fueraDeFoco && (this.fueraDeFoco = e, this.avisar())
     }
     alternarEfectos() {
       this.cambiar({
@@ -6429,6 +6446,8 @@ var Ef = class {
   Af = {
     pantalla: `lobby`,
     pelea: `arena`,
+    // Between the last KO and the box of the end
+    silencio: null,
     resultado: `lobby`
   },
   jf = class {
@@ -6536,6 +6555,7 @@ class PRMusica {
   }
   tocar(e) {
     this.actual = e;
+    if (!e) return this.turno++, this.sint.tocar(null), this.soltar(), Promise.resolve();
     let o = ++this.turno,
       l = window.__PR_MUSICA?.archivos(e) ?? PRArchivos[e] ?? [];
     return this.buscar(l, e === `arena`).then(async a => {
@@ -6853,7 +6873,13 @@ function ip(e = window) {
     capture: !0,
     passive: !0
   });
-  e.addEventListener(`keydown`, rp), e.document.addEventListener(`visibilitychange`, () => Z.fijarOculta(e.document.hidden)), Z.escuchar(Uf), Gf()
+  e.addEventListener(`keydown`, rp), e.document.addEventListener(`visibilitychange`, () => Z.fijarOculta(e.document.hidden)), Z.escuchar(Uf), Gf();
+  // isTrusted: the battle sends blur events of its own to release the keys
+  e.addEventListener(`blur`, t => t.isTrusted && !e.document.hasFocus() && Z.fijarFueraDeFoco(!0));
+  for (let t of [`focus`, `pointerdown`, `keydown`]) e.addEventListener(t, t => t.isTrusted && Z.fijarFueraDeFoco(!1), {
+    capture: !0,
+    passive: !0
+  })
 }
 var ap = `camper.hiker.brock.swimmer.picnicker.misty.sailor.rocker.ltsurge.beauty.lass.erika.juggler.tamer.koga.psychic.channeler.sabrina.supernerd.burglar.blaine.rocketgrunt.teamrocket.lorelei.bruno.agatha.lance.jessie.james.karateka.bugcatcher.fisherman.engineer.birdkeeper.scientist.gentleman.pokemaniac.biker.youngster.oak`.split(`.`),
   // Trainers in the stands of each arena (in its file, js/arenas/<id>.js)

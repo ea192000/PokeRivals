@@ -18,10 +18,10 @@
     { id: "furia", color: 0x8c1c2c, hay: function (a) { var m = a.menores; return !!(m && (m.enfurecido || m.rachaDeRodar > 0)) || !!a.__calculoPendiente; } },
     { id: "foco", color: 0xff2a2a, hay: function (a) { var m = a.menores; return !!(m && (m.enfocado || (m.fijadoDe && (m.fijadoDe("fisico") || m.fijadoDe("especial"))))); } },
     { id: "revelado", color: 0xffffff, hay: function (a) { return a.__destelloHasta > (a.clock || 0); } },
-    { id: "invisible", color: 0xd0d0d0, hay: function (a) { return a.invisibleLeft > 0; } },
+    { id: "invisible", color: 0xd0d0d0, hay: function (a) { return a.invisibleLeft > 0 || !!a.hundido; } },
   ];
 
-  // Invisible (Substitute) must not tell the rival: its chip and square only show for whoever plays it on this
+  // Invisible (Substitute, the holes of AMBUSH) must not tell the rival: its chip and square only show for whoever plays it on this
   // screen. arena.js marks those Pokémon every frame it builds their panel.
   var PROPIOS = new WeakMap();
   function esPropio(actor) {

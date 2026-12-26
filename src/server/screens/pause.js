@@ -4,8 +4,8 @@
 // is frozen: arena.js (pausarPorGiro) checks window.__PR_PAUSA.activa.
 // peleaLocal.js (story) and index.js (tutorial and free) report when there is a battle in
 // progress with enCombate(jugando, salir, tipo) and when it ends with fuera().
-// It also brings SETTINGS shortcuts: sound, camera distance, slow motion, keyboard (touch controls on touch) and gamepad
-// (via __PR_UI).
+// It also brings SETTINGS shortcuts: sound, camera distance, player marks, highlight mouse, slow motion, keyboard
+// (touch controls on touch) and gamepad (via __PR_UI).
 (function () {
   "use strict";
 
@@ -79,6 +79,9 @@
     if (ui.filaSonido) caja.appendChild(ui.filaSonido());
     // The fight behind the box is seen moving with it
     if (ui.filaDistancia) caja.appendChild(ui.filaDistancia());
+    // What is seen on the field: the same rows as SETTINGS (settings-tabs.js)
+    var rows = window.__PR_AJUSTES_PESTANAS;
+    if (rows) caja.append(rows.playerMarks(), rows.highlightMouse());
     // In a network battle there is no slow motion (both PCs must run at the same pace)
     if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA) {
       caja.appendChild(filaSiNo(ui, A.camaraLenta, A.camaraLentaQue, ui.camaraLenta, ui.ponerCamaraLenta));
@@ -156,7 +159,7 @@
     // What leaving does goes on the same line, in red
     if (v.aviso) {
       var aviso = el("span", "aviso-pausa");
-      aviso.textContent = v.aviso;
+      aviso.textContent = typeof v.aviso === "function" ? v.aviso(window.__PR_EQUIPO.starters()) : v.aviso;
       cuerpo[0].append(" ", aviso);
     }
     // Inside the HUD stage: the game's styles (buttons, boxes) hang from .escenario

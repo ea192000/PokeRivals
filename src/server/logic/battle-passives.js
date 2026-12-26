@@ -343,8 +343,8 @@
     return hecho;
   }
   function pierde(a, n) {
-    // "No damage" training: nobody loses HP, not even from per-tick drips
-    if (window.__PR_SIN_DANO) return;
+    // "No damage" training: nobody loses HP, not even from per-tick drips. Nor once the fight is over
+    if (window.__PR_SIN_DANO || a.peleaTerminada) return;
     a.hp = Math.max(0, a.hp - n);
     if (a.drawBars) a.drawBars();
     if (a.hp <= 0 && a.faint) a.faint();
@@ -2087,6 +2087,7 @@
     },
     esInsonoro: function (actor) { return pas(actor) === "soundproof"; },
     debilitar: function (ctx, a) {
+      if (a.peleaTerminada) return;
       a.hp = 0;
       if (a.drawBars) a.drawBars();
       if (a.faint) a.faint();

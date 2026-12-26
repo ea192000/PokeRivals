@@ -1,6 +1,6 @@
 // SETTINGS in five tabs: INTERFACE, SOUND, CONTROLS, RULES and MULTIPLAYER.
-// - RULES: DIFFICULTY and REDUCE DAMAGE (reglas-juego.js), and SLOW MOTION and CAMERA DISTANCE, which index.js builds
-//   (recognized by their class).
+// - RULES: DIFFICULTY and REDUCE DAMAGE (game-rules.js), PAUSE WHEN UNFOCUSED, and SLOW MOTION, which index.js builds
+//   like CAMERA DISTANCE, in INTERFACE (both recognized by their class).
 // - MULTIPLAYER: options of __PR_MULTIJUGADOR (multijugador.js).
 // - The modal is built by index.js (cw) with one row per option; here they are distributed when it appears
 //   (recognized by the keyboard row). If the rows are not the expected ones, nothing is touched.
@@ -12,6 +12,8 @@
 //   still work. Stored in pr.mostrarTeclas ("0" = off).
 // - P1 / P2 MARKS: window.__PR_MARCAS_IGUALES is read by the battle (battle-scene.js, marcarIguales); stored in
 //   pr.marcasIguales ("1" = on).
+// - TRAINER DIALOGS: window.__PR_TRAINER_DIALOGS is read by the battle (js/game/trainer-speech.js); stored in
+//   pr.trainerDialogs ("0" = off).
 // - PAUSE WHEN UNFOCUSED: window.__PR_PAUSA_FUERA_FOCO; off, a battle against the CPU keeps going with the window hidden
 //   (arena.js, the same heartbeat as the network battle, which never pauses). Stored in pr.pausaFueraFoco ("1" = on).
 // - window.__PR_AJUSTES_PESTANAS: the tab bar and the MULTIPLAYER rows, also used by TRAINING's SET UP
@@ -27,6 +29,8 @@
   document.documentElement.classList.toggle("sin-teclas", !teclasVisibles);
   var CLAVE_MARCAS = "pr.marcasIguales";
   try { window.__PR_MARCAS_IGUALES = localStorage.getItem(CLAVE_MARCAS) === "1"; } catch (e) { window.__PR_MARCAS_IGUALES = false; }
+  var DIALOGS_KEY = "pr.trainerDialogs";
+  try { window.__PR_TRAINER_DIALOGS = localStorage.getItem(DIALOGS_KEY) !== "0"; } catch (e) { window.__PR_TRAINER_DIALOGS = true; }
   var CLAVE_PAUSA = "pr.pausaFueraFoco";
   try { window.__PR_PAUSA_FUERA_FOCO = localStorage.getItem(CLAVE_PAUSA) === "1"; } catch (e) { window.__PR_PAUSA_FUERA_FOCO = false; }
 
@@ -58,7 +62,7 @@
     return filaSiNo(ui, t.marca, t.marcaQue, window.__PR_MARCA_MOUSE !== false, function (on) {
       window.__PR_MARCA_MOUSE = on;
       try { localStorage.setItem(CLAVE, on ? "1" : "0"); } catch (e) { /* unsaved */ }
-    });
+    }, "mouse-row");
   }
   function filaTeclas(ui) {
     var t = textos();
@@ -76,6 +80,13 @@
     return filaSiNo(ui, t.marcasIguales, t.marcasIgualesQue, window.__PR_MARCAS_IGUALES !== false, function (on) {
       window.__PR_MARCAS_IGUALES = on;
       try { localStorage.setItem(CLAVE_MARCAS, on ? "1" : "0"); } catch (e) { /* unsaved */ }
+    });
+  }
+  function trainerDialogsRow(ui) {
+    var t = textos();
+    return filaSiNo(ui, t.trainerDialogs, t.trainerDialogsAbout, window.__PR_TRAINER_DIALOGS !== false, function (on) {
+      window.__PR_TRAINER_DIALOGS = on;
+      try { localStorage.setItem(DIALOGS_KEY, on ? "1" : "0"); } catch (e) { /* unsaved */ }
     });
   }
   function filaPausaFoco(ui) {
@@ -220,7 +231,8 @@
 
     var general = cuerpo.querySelector(":scope > .fila-general");
     var avisos = cuerpo.querySelector(":scope > .fila-notificaciones");
-    var filas = Array.prototype.slice.call(cuerpo.children).filter(function (f) { return f !== general && f !== avisos; });
+    var segundoPlano = cuerpo.querySelector(":scope > .fila-segundo-plano");
+    var filas = Array.prototype.slice.call(cuerpo.children).filter(function (f) { return f !== general && f !== avisos && f !== segundoPlano; });
     var con = function (sel) { return filas.filter(function (f) { return f.querySelector(sel); })[0] || null; };
     var pantalla = con(".pantalla-completa");
     var idioma = con(".bandera");
@@ -240,10 +252,10 @@
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
-      [pixel, pantalla, filaMarcasIguales(ui), filaPausaFoco(ui), idioma],
-      [sonido, avisos, general, efectos, musica],
+      [pixel, pantalla, distancia, filaMarcasIguales(ui), trainerDialogsRow(ui), idioma],
+      [sonido, avisos, segundoPlano, general, efectos, musica],
       [interfaz, teclado, tactil, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
-      [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara, distancia],
+      [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara, filaPausaFoco(ui)],
       panelMultijugador(ui),
     ].map(function (g) { return g.filter(Boolean); });
 
@@ -319,6 +331,9 @@
     pestanas: function (velo, cuerpo, nombres, grupos, memoria) {
       ponerPestanas(window.__PR_UI, velo, cuerpo, nombres, grupos, memoria);
     },
+    // PLAYER MARKS and HIGHLIGHT MOUSE, also in the pause (pause.js)
+    playerMarks: function () { return filaMarcasIguales(window.__PR_UI); },
+    highlightMouse: function () { return filaMarca(window.__PR_UI); },
     multijugador: function (avisar) { return panelMultijugador(window.__PR_UI, avisar); },
   };
 

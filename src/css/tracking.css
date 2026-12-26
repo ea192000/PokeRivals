@@ -64,7 +64,8 @@
   right: calc(6px - var(--visual-margin-x, 0px))
 }
 
-.hud-a .lado.rival.en-niebla {
+.hud-a .lado.en-niebla > :not(.panel-aliado),
+.hud-a .panel-aliado.en-niebla {
   opacity: .55;
   filter: grayscale(.7)
 }
@@ -257,12 +258,17 @@
 
 .hud-a .miembro {
   --acento: var(--gris);
+  --team: var(--cian);
   place-items: end center;
   width: 50px;
   height: 34px;
   padding-bottom: 5px;
   display: grid;
   position: relative
+}
+
+.hud-a .rival .miembro {
+  --team: var(--magenta)
 }
 
 .hud-a .miembro canvas {
@@ -276,12 +282,18 @@
   height: 2px;
   position: absolute;
   bottom: 4px;
-  left: 10px;
-  right: 10px
+  left: 6px;
+  right: 18px
+}
+
+/* The box is slanted: down there its middle is towards the side it leans to */
+.hud-a .miembro[data-forma="\\ \\"] .mini {
+  left: 18px;
+  right: 6px
 }
 
 .hud-a .mini i {
-  background: var(--cian);
+  background: var(--team, var(--cian));
   position: absolute;
   top: 0;
   bottom: 0;
@@ -301,7 +313,7 @@
 }
 
 .hud-a .miembro.elegido {
-  --acento: var(--cian)
+  --acento: var(--team)
 }
 
 .hud-a .miembro.ko canvas {
@@ -324,9 +336,16 @@
 .hud-a .sobre {
   z-index: 5;
   position: absolute;
-  top: -7px;
+  top: -8px;
   left: 50%;
   transform: translate(-50%)
+}
+
+/* Chosen by the player of the lower card: from their card, pointing up */
+.hud-a .sobre.lower {
+  top: auto;
+  bottom: -8px;
+  transform: translate(-50%) scaleY(-1)
 }
 
 .hud-a .movs {

@@ -6,12 +6,11 @@ import {
   _ as MeshGeometry,
   d as vertexSrc,
   g as Mesh,
-  o as fbmSrc,
   t as texturas,
   u as noiseSrc
 } from "/js/game/textures.js";
 
-// Tera (Tera Shard / Orb): crystals in the type's color stuck to the silhouette
+// Tera (Tera Shard / Orb): the body as if cut in crystal, diamonds in the type's color stuck to the silhouette
 // (child of the actor's container, no trail) + sparks. No aura/halo.
 // On entry: rings that open (like mega / Dynamax), in the type's color.
 
@@ -51,9 +50,10 @@ function sonar(ctx) {
 // Entry flash: growing rings + sparks + banner (same gesture as mega/Dynamax).
 export function avisar(ctx, actor, texto, tipo) {
   if (!ctx || !ctx.fx || !actor) return;
+  actor.reproject && actor.reproject();
   var fx = ctx.fx,
     tx = texturas(),
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || {
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || {
       x: 0,
       y: 0
     },
@@ -150,12 +150,14 @@ uniform float uSeed;
 uniform float uAlpha;
 uniform vec3 uTint;
 ${noiseSrc}
-${fbmSrc}
 
 float body(vec2 px) {
   if (px.x < 0.0 || px.y < 0.0 || px.x >= uSize.x || px.y >= uSize.y) return 0.0;
   return texture(uTexture, uFrame.xy + (px / uSize) * uFrame.zw).a;
 }
+
+// Size of each diamond, in px of the sprite
+const vec2 CUT = vec2(8.0, 11.0);
 
 // Contorno SOLO por fuera: 1 px vacío junto al cuerpo.
 float bordeSilueta(vec2 px, float alphaBody) {
@@ -169,54 +171,53 @@ float bordeSilueta(vec2 px, float alphaBody) {
   return borde;
 }
 
-vec2 voronoi(vec2 p) {
-  vec2 n = floor(p);
-  vec2 f = fract(p);
-  float md = 8.0;
-  float md2 = 8.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
-      vec2 g = vec2(float(i), float(j));
-      vec2 o = hash2(n + g);
-      vec2 r = g + o - f;
-      float d = dot(r, r);
-      if (d < md) { md2 = md; md = d; }
-      else if (d < md2) { md2 = d; }
-    }
-  }
-  return vec2(sqrt(md), sqrt(md2));
-}
-
 void main() {
-  vec2 px = vUV;
+  // Everything by whole px of the sprite: cut like pixel art, not smooth
+  vec2 px = floor(vUV) + 0.5;
   float alphaBody = body(px);
-  float borde = bordeSilueta(px, alphaBody);
-  // Contorno 100% opaco del color del tipo: tapa el desfaze en el borde del sprite.
-  if (borde > 0.5) {
+  // The outline tells the type, and covers the gap at the edge of the sprite
+  if (bordeSilueta(px, alphaBody) > 0.5) {
     finalColor = vec4(uTint, 1.0);
     return;
   }
-
-  float inside = smoothstep(0.25, 0.6, alphaBody);
-  if (inside < 0.01) {
+  if (alphaBody < 0.4) {
     finalColor = vec4(0.0);
     return;
   }
 
-  vec2 p = px / max(uSize.y, 1.0) * 6.2 + vec2(uSeed * 0.13, uSeed * 0.07);
-  vec2 v = voronoi(p);
-  float edge = 1.0 - smoothstep(0.0, 0.065, v.y - v.x);
-  float face = 1.0 - edge * 0.9;
+  // Diamonds side by side, each one cut in four faces from its center, lit from above on the left
+  vec2 q = (px - uSize * 0.5) / CUT;
+  vec2 d = vec2(q.x + q.y, q.x - q.y) + 0.5;
+  vec2 cell = floor(d);
+  vec2 f = fract(d) - 0.5;
+  bool left = f.x + f.y < 0.0;
+  bool top = f.x - f.y < 0.0;
+  float face = top ? (left ? 1.5 : 1.1) : (left ? 0.85 : 0.6);
 
-  // Haz fino y frecuente: pow alto = banda angosta; brillo contenido (no quema el sprite).
-  float sweep = sin(p.x * 2.2 - p.y * 1.4 + uTime * 3.8 + uSeed);
-  float spark = pow(max(0.0, sweep), 18.0) * face;
-  float micro = pow(max(0.0, 1.0 - abs(sin(p.x * 7.5 + p.y * 6.0 + uTime * 3.2))), 10.0) * face * 0.3;
+  // Each diamond lights up on its own, and now and then a shine goes through them one by one
+  float own = hash(cell + uSeed);
+  float twinkle = pow(max(0.0, sin(uTime * (1.3 + own) + own * 40.0)), 10.0);
+  vec2 center = vec2(cell.x + cell.y, cell.x - cell.y) * 0.5;
+  float sweep = fract(uTime * 0.38 + uSeed * 0.1) * 16.0 - 8.0;
+  float light = min(1.0, max(twinkle * 0.85, 1.0 - abs(center.x - center.y * 0.5 - sweep) * 0.8));
 
-  vec3 hi = mix(uTint, vec3(1.0), 0.28);
-  vec3 glass = uTint * (0.58 + 0.42 * face) + hi * (edge * 0.35 + spark * 0.75 + micro * 0.4);
-  float a = (0.48 * face + 0.45 * edge + 0.4 * spark + 0.18 * micro) * inside * uAlpha;
-  finalColor = vec4(glass, clamp(a, 0.0, 0.9));
+  // The body in the type's color, with the light and dark of its drawing: it looks made of the crystal
+  vec4 texel = texture(uTexture, uFrame.xy + (px / uSize) * uFrame.zw);
+  vec3 drawn = texel.rgb / max(texel.a, 0.01);
+  float tone = 0.5 * dot(drawn, vec3(0.299, 0.587, 0.114)) + 0.5 * max(drawn.r, max(drawn.g, drawn.b));
+  // Dark types (ghost, dark) would look black: brighter, the same hue
+  vec3 tint = mix(uTint / max(uTint.r, max(uTint.g, uTint.b)), uTint, 0.2);
+  vec3 glass = tint * (0.12 + tone) * face;
+  glass += (1.0 - glass) * max(0.0, face - 1.0) * 1.2 * min(1.0, tone * 2.0);
+  glass += (0.8 + tint * 0.2 - glass) * light * 0.75 * (0.4 + 0.6 * min(1.0, face)) * min(1.0, 0.25 + tone * 1.5);
+
+  // A four-pointed glint in the middle of the brightest ones
+  vec2 g = abs(px - floor(center * CUT + uSize * 0.5) - 0.5);
+  float arm = twinkle > 0.8 ? 2.5 : twinkle > 0.45 ? 1.5 : 0.0;
+  bool glint = own > 0.45 && min(g.x, g.y) < 0.5 && max(g.x, g.y) < arm;
+
+  float a = (glint ? 1.0 : 0.82 + 0.12 * light) * uAlpha;
+  finalColor = vec4((glint ? vec3(1.0) : clamp(glass, 0.0, 1.0)) * a, a);
 }
 `;
 
@@ -391,6 +392,11 @@ export function tick(ctx, actores, dt) {
     activos.add(a);
     var color = COLORES[tipo] || COLORES.normal;
     var entry = cloakDe(a);
+    // The body is hidden (the recall beam took it, or it is out of sight in a move): its crystals and sparks too
+    if (!a.sprite.visible) {
+      entry.cristal.hide();
+      continue;
+    }
     entry.t = (entry.t || 0) + dt;
 
     // Sprite local coordinates: the mesh travels with the container (no offset).
@@ -403,7 +409,7 @@ export function tick(ctx, actores, dt) {
           scaleY: a.sprite.scale.y,
           texture: a.currentTexture,
           time: tiempo,
-          alpha: 0.95,
+          alpha: 1,
           tint: rgbDe(color)
         });
       }

@@ -428,7 +428,7 @@ var It = class {
     alto;
     constructor(e) {
       // Taken on takeoff: the whole jump keeps the weight it had then
-      this.actor = e, this.duracion = duracionSalto(e), this.alto = saltoDe(e, `altura`), e.startJump(), e.estado = `aire`
+      this.actor = e, this.duracion = duracionSalto(e), this.alto = saltoDe(e, `altura`), e.hopping = !1, e.startJump(), e.estado = `aire`, e.playJump(this.duracion)
     }
     update(e) {
       let t = this.actor;
@@ -665,6 +665,24 @@ function F(e, t) {
     tick: 0,
     loop: t,
     done: !1
+  }
+}
+
+// A form with no spin sheet of its own (alias Rotate / Twirl to another one) turns by going through the 8 directions of
+// that sheet, at the pace of the real ones: 2 ticks each, one whole turn
+var TURN_NAMES = [`Rotate`, `Twirl`],
+  TURN_TICKS = 2;
+
+function turnsByRows(data, asked, sheet) {
+  return !!sheet && sheet !== asked && TURN_NAMES.includes(asked) && !TURN_NAMES.includes(sheet) && data.animaciones[sheet]?.filas === 8
+}
+
+function advanceTurn(anim, ticks) {
+  let turn = anim.turn + ticks;
+  return {
+    ...anim,
+    turn,
+    done: !anim.loop && turn >= TURN_TICKS * 9
   }
 }
 
@@ -1220,9 +1238,24 @@ var Dn = class {
     return this.currentAnim === this.walkAnim
   }
   play(e, t) {
+    // In a jump nobody walks: its own animation plays once and waits for the floor (playJump)
+    if ((this.jumping || this.playingJump) && t && (e === `Idle` || e === this.idleName || e === this.walkAnim)) return !0;
     let n = et(this.data, e);
     e === `Hurt` && n === this.idleName && !this.fainted && (t = !0);
-    return n ? (this.anim.nombre === n && this.anim.loop === t && !this.anim.done || (this.anim = F(n, t), this.refreshTexture()), !0) : !1
+    let turns = turnsByRows(this.data, e, n);
+    return n ? (this.anim.nombre === n && this.anim.loop === t && !this.anim.done && (this.anim.turn !== void 0) === turns || (this.anim = F(n, t), turns && (this.anim.turn = 0), this.refreshTexture()), !0) : !1
+  }
+  get isTurning() {
+    return this.anim.turn !== void 0
+  }
+  // Has no spin sheet of its own but can turn by rows
+  get canTurn() {
+    return TURN_NAMES.some(e => turnsByRows(this.data, e, et(this.data, e)))
+  }
+  // The direction drawn: the one it faces, or the one the turn is going through
+  get drawnDirection() {
+    let turn = this.anim.turn;
+    return turn === void 0 ? this.direction : (this.direction + 8 - Math.floor(turn / TURN_TICKS) % 8) % 8
   }
   playOnce(...e) {
     for (let t of e)
@@ -1254,6 +1287,21 @@ var Dn = class {
   }
   releaseHold() {
     this.holdFrame = null
+  }
+  // The jump's animation, once, over the whole jump: Hop or, for the few without it, a single Walk. An attack or a hit on
+  // the way cuts it
+  playJump(e) {
+    this.jumpSheet = et(this.data, `Hop`) ?? et(this.data, `Walk`), this.jumpSheet && this.playSpan(this.jumpSheet, 0, e)
+  }
+  // Those that cannot leave the ground (weather.js sinSalto): the same animation where they are, just for show. It costs
+  // nothing and stops nothing
+  playGroundHop() {
+    if (this.isBusy || this.playingJump || !et(this.data, `Hop`)) return;
+    this.jumpSheet = et(this.data, `Hop`), this.hopping = !0, this.anim = F(this.jumpSheet, !1), this.holdFrame = null, this.refreshTexture()
+  }
+  // Back on the floor: straight to walking if it is moving (a standing frame in between is seen as a flicker)
+  landJump() {
+    this.holdName === this.jumpSheet && (this.holdFrame = null), this.anim.nombre === this.jumpSheet && !this.anim.loop && !this.isLocked && !this.fainted && (this.anim = F(Math.hypot(this.vel.x, this.vel.z) > 20 && et(this.data, this.walkAnim) || this.idleName, !0), this.refreshTexture())
   }
   face(e) {
     this.direction = e
@@ -1892,6 +1940,8 @@ var Yn = {
     alGolpeDeZona = null;
     locked = !1;
     jumping = !1;
+    // A jump animation on the ground (playGroundHop)
+    hopping = !1;
     caeAlAbismo = !1;
     prev = {
       x: 0,
@@ -1932,7 +1982,10 @@ var Yn = {
       }, this.pedidoEnHielo = {
         x: 0,
         z: 0
-      }))), this.mapa.viento && this.soplarViento(e), this.soplarArena(e), this.salirDelMuro(e, t), this.mapa.abismo && this.verSiCae(), this.mapa.avisos && this.pasoDeHorario(e), this.mapa.obstaculos.length > 0 && (this.pisarLava(e), this.pisarZonas(e))
+      })));
+      // The fight is over: the arena does nothing else to anyone (wind, falls, lava, fences, conveyors, whirlpools...)
+      if (this.peleaTerminada) return;
+      this.mapa.viento && this.soplarViento(e), this.soplarArena(e), this.salirDelMuro(e, t), this.mapa.abismo && this.verSiCae(), this.mapa.avisos && this.pasoDeHorario(e), this.mapa.obstaculos.length > 0 && (this.pisarLava(e), this.pisarZonas(e))
     }
     // Ghost inside a wall, fence or planter and not walking (stopped, asleep, stunned…): it drifts out, as if it walked
     // out, toward where it was going (walking, dodging or pushed): the first free spot that way; if there is none, the
@@ -2233,6 +2286,8 @@ var Yn = {
     invisibleLeft = 0;
     reveladoLeft = 0;
     seEscondeEnSombras = !1;
+    // The fight is over (battle-scene.js verFin): no damage and nothing from the arena reaches it
+    peleaTerminada = !1;
     sombraConteo = 0;
     reveladoPorGolpeLeft = 0;
     shownHpExtra = 0;
@@ -2271,7 +2326,7 @@ var Yn = {
       return this.invulnerableLeft > 0
     }
     get isBusy() {
-      return this.locked || this.jumping || this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0 || this.fainted || !this.anim.loop && !this.anim.done
+      return this.locked || this.jumping || this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0 || this.fainted || !this.playingJump && !this.anim.loop && !this.anim.done
     }
     get isAttacking() {
       return on({
@@ -2293,8 +2348,12 @@ var Yn = {
     get isLocked() {
       return this.locked
     }
+    // Its jump animation plays only once, but it does not stop it from moving
+    get playingJump() {
+      return !this.locked && (this.jumping || this.hopping) && !this.anim.loop && !this.anim.done && this.anim.nombre === this.jumpSheet
+    }
     get canMove() {
-      return this.enCinta || this.fainted || this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0 || this.raizLeft > 0 ? !1 : this.locked ? this.allowMoveWhileLocked : !(!this.anim.loop && !this.anim.done)
+      return this.enCinta || this.fainted || this.stunLeft > 0 || this.freezeLeft > 0 || this.sleepLeft > 0 || this.raizLeft > 0 ? !1 : this.locked ? this.allowMoveWhileLocked : this.playingJump || this.anim.loop || this.anim.done
     }
     get canDash() {
       // No Guard (global), Dynamax (this actor), Gravity or its shape (weather.js sinEsquiva): no dodge
@@ -2372,6 +2431,7 @@ var Yn = {
       this.energia = Math.max(0, this.energia - this.costoSalto), this.jumpCooldownLeft = E.cooldown, this.jumping = !0, A(`saltos`), this.drawBars()
     }
     endJump() {
+      this.landJump();
       if (this.jumping = !1, !this.porArriba) {
         if (ue(this.mapa, this.pos)) this.caeAlAbismo = !0;
         else if (this.mapa.volantesSobreHoyos && prLlevaBotas(this)) return;
@@ -2390,7 +2450,7 @@ var Yn = {
       this.dashCooldownLeft > 0 && prDashExtraActiva(this) ? this.dashExtra-- : this.dashCooldownLeft = this.esquivaTotal, A(`esquivas`), this.drawBars()
     }
     takeHit(e, t, n = x.knockback, r = x.hitStun) {
-      if (this.fainted || this.invulnerableLeft > 0) return 0;
+      if (this.peleaTerminada || this.fainted || this.invulnerableLeft > 0) return 0;
       let i = this.isResting,
         a = qe(e, i);
       // Sturdy: at full HP, the hit that would kill it leaves it at 1
@@ -2420,7 +2480,7 @@ var Yn = {
     }
     // n: damage that no passive prevents (the fall into the void). Magic Guard: pasivas-combate.js
     takeStatusDamage(e, t = Qn, n = !1) {
-      if (this.fainted || this.retired || !n && window.__PR_PASIVAS_COMBATE?.sinDanoIndirecto?.(this)) return 0;
+      if (this.peleaTerminada || this.fainted || this.retired || !n && window.__PR_PASIVAS_COMBATE?.sinDanoIndirecto?.(this)) return 0;
       let r = this.hp;
       return Ut(this, e), this.hp = Math.max(0, this.hp - (window.__PR_SIN_DANO ? 0 : e)), window.__PR_PASIVAS_COMBATE?.alDano?.(null, this, r), this.flashTint(t, .12), this.hp <= 0 && this.faint(), this.drawBars(), e
     }
@@ -2517,10 +2577,10 @@ var Yn = {
       let n = this.data.animaciones[this.anim.nombre];
       if (!n) return;
       let r = this.anim;
-      !(this.holdFrame !== null && this.anim.nombre === this.holdName && this.anim.frame >= this.holdFrame && !this.anim.loop) && this.freezeLeft <= 0 && (this.anim = ln(this.anim, n, e * (this.anim.ritmo ?? 1))), this.anim.done && !r.done && (this.anim = this.fainted ? {
+      !(this.holdFrame !== null && this.anim.nombre === this.holdName && this.anim.frame >= this.holdFrame && !this.anim.loop) && this.freezeLeft <= 0 && (this.anim = ln(this.anim, n, e * (this.anim.ritmo ?? 1)), this.anim.turn !== void 0 && (this.anim = advanceTurn(this.anim, e))), this.anim.done && !r.done && (this.anim = this.fainted ? {
         ...this.anim,
         done: !0
-      } : F(this.idleName, !0));
+      } : F(r.nombre === this.jumpSheet && this.hopping && !this.locked && Math.hypot(this.vel.x, this.vel.z) > 20 && et(this.data, this.walkAnim) || this.idleName, !0));
       // Still asleep after a hit (Rest): back to lying down, not standing
       this.sleepLeft > 0 && this.anim.nombre === this.idleName && this.play(`Sleep`, !0), this.refreshTexture()
     }

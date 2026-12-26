@@ -19,13 +19,13 @@ export function avisar(ctx, actor, texto, tipo) {
   if (!ctx || !ctx.fx || !actor) return;
   var fx = ctx.fx,
     tx = texturas(),
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || { x: 0, y: 0 },
     s = actor.depthScale || 1,
     color = (tipo && colorTipo[tipo]) || 16777215,
     hi = 16777215;
   try {
     actor.reproject && actor.reproject();
-    p = actor.bodyScreenPoint || actor.spriteScreenCenter || actor.feetScreenPoint || p;
+    p = actor.bodyCenter || actor.spriteScreenCenter || actor.feetScreenPoint || p;
     s = actor.depthScale || s;
     actor.flashTint && actor.flashTint(color, 0.5);
     fx.flash && fx.flash(color, 0.22, 0.2);

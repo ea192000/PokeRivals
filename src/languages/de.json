@@ -21,7 +21,10 @@
     },
     "tutorial": {
       "salir": "{@names.tutorial} ÜBERSPRINGEN",
-      "aviso": "Du gehst direkt zur Wahl deines Starters."
+      "aviso": {
+        "one": "Du gehst direkt zur Wahl deines Starters.",
+        "other": "Du gehst direkt zur Wahl deiner Starter."
+      }
     },
     "libre": {
       "salir": "{@common.salir}"
@@ -41,8 +44,24 @@
     "yaExiste": "Dieses Profil gibt es schon.",
     "lleno": "Höchstens {0} Profile.",
     "borrar": "{0|mayus} {@profileMenu.accion}",
+    "modoInicio": "STARTMODUS",
+    "modoNombre": "{0}:",
+    "modosInicio": [
+      {
+        "nombre": "KLASSISCH",
+        "que": "1 Starter und 2 Teamplätze; alle 2 Orden kommt einer dazu."
+      },
+      {
+        "nombre": "SCHNELL",
+        "que": "2 Starter und 3 Teamplätze; alle 2 Orden kommt einer dazu."
+      },
+      {
+        "nombre": "DIREKT",
+        "que": "3 Starter und alle 6 Teamplätze von Anfang an."
+      }
+    ],
     "hardcore": "EXTREMMODUS",
-    "hardcoreTip": "Wird ein {@names.pokemon} kampfunfähig, ist es für immer verloren. Lässt sich später nicht abschalten.",
+    "hardcoreTip": "Wird ein {@names.pokemon} kampfunfähig, ist es für immer verloren.",
     "marcaHardcore": "(extrem)",
     "marcaNuevaPartidaPlus": "({@names.nuevaPartidaPlus})"
   },
@@ -79,42 +98,44 @@
       "{@names.multijugador}"
     ],
     "marca": "MAUS MARKIEREN",
-    "marcaQue": "Ein Kreis am Boden zeigt, wohin die Maus zeigt. Mit {@gamepad.fila|minus|inicial} wird er nicht angezeigt.",
+    "marcaQue": "Ein Kreis am Boden zeigt, wohin du zielst.",
     "teclas": "TASTENKÜRZEL ZEIGEN",
-    "teclasQue": "Jeder Knopf zeigt die Taste, die ihn auslöst. Die Tasten funktionieren auch, wenn sie verborgen sind.",
+    "teclasQue": "Jeder Knopf zeigt die Taste, die ihn auslöst.",
     "marcasIguales": "{@ui.jugador|mayus}MARKEN",
-    "marcasIgualesQue": "Sind zwei gleiche {@names.pokemon} auf dem Feld, zeigt eine Marke über jedem seine Seite.",
+    "marcasIgualesQue": "Bei zwei gleichen {@names.pokemon} zeigt eine Marke, zu welcher Seite jedes gehört.",
+    "trainerDialogs": "TRAINER-DIALOGE",
+    "trainerDialogsAbout": "Die Trainer sagen während des Kampfes Sätze.",
     "pausaFoco": "PAUSE OHNE FOKUS",
-    "pausaFocoQue": "Der Kampf hält an, solange das Spielfenster verdeckt oder minimiert ist. Ein {@hub.combateEnRedEtiqueta} hält nie an.",
+    "pausaFocoQue": "Der Kampf pausiert, wenn du das Spiel minimierst oder verdeckst, außer im Netzwerk.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "reducir": "SCHADEN SENKEN",
-    "reducirQue": "Senkt den Schaden jedes Treffers, deiner und der des Gegners. {@names.movimiento|plural} mit festem Schaden sind nicht betroffen.",
+    "reducirQue": "Alle Treffer machen weniger Schaden, außer solche mit festem Schaden.",
     "niveles": {
       "deshabilitado": "AUS",
       "normal": "{@common.normal}",
       "alta": "HOCH"
     },
     "dificultad": "SCHWIERIGKEIT",
-    "dificultadQue": "Wie gut die Gegner spielen: wie sie reagieren, zielen, ausweichen und {@names.pokemon} wechseln.",
+    "dificultadQue": "Wie gut die Gegner spielen.",
     "dificultades": {
       "facil": "LEICHT",
       "normal": "{@common.normal}",
       "dificil": "SCHWER"
     },
     "velocidad": "TEMPO",
-    "velocidadQue": "Wie schnell Kämpfe ablaufen. Alles ändert sich gleichmäßig, auch Abklingzeiten und Wetter.",
+    "velocidadQue": "Das Tempo der Kämpfe.",
     "velocidades": {
       "rapida": "SCHNELL",
       "normal": "{@common.normal}",
       "lenta": "LANGSAM"
     },
     "juegoEnRed": "ONLINE-SPIEL",
-    "juegoEnRedQue": "Bei {@common.no} verbindet sich das Spiel weder mit dem Internet noch mit dem lokalen Netzwerk: Du kannst nicht online spielen und nicht mit Freunden reden.",
+    "juegoEnRedQue": "Bei {@common.no} kannst du nicht online spielen und nicht mit Freunden reden.",
     "conversaciones": "CHATS",
     "conversacionesQue": "Bei {@common.no} kannst du keine Nachrichten an deine Freunde senden oder von ihnen empfangen.",
     "multiActivo": "LOKALER {@names.multijugador}",
-    "multiActivoQue": "Bei {@common.no} läuft das Spiel wie immer. Bei {@common.si} nutzt {@names.jugador2} die Steuerung und die untere Seite.",
+    "multiActivoQue": "Bei {@common.si} nutzt {@names.jugador2} die Steuerung und die untere Seite.",
     "multiControles": "{@settingsTabs.pestanas.2} {@names.jugador2}",
     "multiControlesQue": "Womit {@names.jugador2} spielt. {@names.jugador1} nutzt den Rest (Tastatur und Maus oder Controller).",
     "multiControlesOps": {
@@ -143,22 +164,22 @@
     "multiOff": "Aktiviere {@names.multijugador} in den {@names.ajustes}, um zu zweit zu kämpfen.",
     "config": "{@names.entrenamiento}",
     "dano": "SCHADEN AKTIVIEREN",
-    "danoQue": "Bei {@common.no} verliert niemand {@stats.ps}, weder du noch der Gegner: Jeder Treffer zeigt seinen Schaden, aber die {@stats.ps} sinken nicht.",
+    "danoQue": "Bei {@common.no} zeigen Treffer ihren Schaden, aber niemand verliert {@stats.ps}.",
     "ia": "GEGNER-KI",
-    "iaQue": "Keine: bleibt stehen. Bewegen: läuft über das Kampffeld und weicht aus, ohne anzugreifen. Angreifen: kämpft wie die {@common.cpu}.",
+    "iaQue": "Keine: bleibt stehen. Bewegen: läuft, springt, weicht aus und nutzt das Kampffeld wie die {@common.cpu}, greift aber nicht an. Angreifen: kämpft wie die {@common.cpu}.",
     "ias": {
       "ninguna": "KEINE",
       "moverse": "BEWEGEN",
       "atacar": "ANGREIFEN"
     },
     "oponentes": "GEGNER",
-    "oponentesQue": "Einzel: ein Gegner. Doppel: Die ersten kämpfen mit {@trainers.azul}, der Rest mit {@trainers.brock}. Mit nur einem {@names.pokemon} bleibt es ein Gegner.",
+    "oponentesQue": "Einzel: ein Gegner. Doppel: {@trainers.azul} nutzt die erste Hälfte des gegnerischen Teams, {@trainers.brock} den Rest. Mit nur einem {@names.pokemon} gibt es nur einen Gegner.",
     "modos": {
       "individual": "EINZEL",
       "doble": "DOPPEL"
     },
     "equipo": "{@savedTeams.prefijo|mayus}",
-    "equipoQue": "Einzel: Du steuerst dein ganzes Team. Doppel: Die ersten steuerst du, der Rest geht an {@trainers.misty}, eine Verbündete der {@common.cpu}. Mit nur einem {@names.pokemon} gibt es keinen Verbündeten.",
+    "equipoQue": "Einzel: Du nutzt dein ganzes Team. Doppel: Du nutzt die erste Hälfte, {@trainers.misty}, deine Verbündete, den Rest. Mit nur einem {@names.pokemon} gibt es keine Verbündete.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "jugador1": "{@names.jugador1}",
@@ -356,6 +377,1656 @@
     "lance": "Siegfried",
     "blackbelt": "Schwarzgurt"
   },
+  "trainerLines": {
+    "rojo": {
+      "send": [
+        "{0}, ich wähle dich!",
+        "Los, {0}! Ich vertraue dir!"
+      ],
+      "favorites": {
+        "pikachu": "{0}, ich wähle dich! Geben wir alles!",
+        "bulbasaur": "Ich zähle auf dich, {0}! Wie immer!",
+        "charmander": "Lass deine Flamme lodern, {0}!",
+        "squirtle": "Jetzt wird's nass, {0}! Volle Kraft!",
+        "snorlax": "Aufstehen, {0}! Danach gibt's was zu futtern!",
+        "caterpie": "{0}, ich vergesse nie, was wir erlebt haben! Los!",
+        "pidgeot": "{0}, zeig ihnen, wie man richtig fliegt!",
+        "lapras": "{0}, trag uns zum Sieg!"
+      },
+      "beat": [
+        "Ja! Wir haben's geschafft, {0}!",
+        "Klasse gemacht, {0}! Das war unglaublich!"
+      ],
+      "partner": [
+        "Das nenne ich Teamwork!",
+        "Super! Weiter so!",
+        "Unglaublich! Jetzt bin ich dran!"
+      ],
+      "faint": [
+        "{0}! Alles in Ordnung? Ruh dich aus, du hast es verdient.",
+        "Du hast alles gegeben, {0}. Danke!"
+      ],
+      "recall": [
+        "{0}, komm zurück! Gute Arbeit!",
+        "Zurück, {0}! Ich hab eine Idee!"
+      ],
+      "win": [
+        "Gewonnen! Das haben wir alle zusammen geschafft!",
+        "Wieder ein Schritt näher am {@names.pokemon}-Meister!"
+      ],
+      "lose": [
+        "Ich gebe nicht auf! Nächstes Mal gewinnen wir!",
+        "Was für ein Kampf! Ich will eine Revanche!"
+      ]
+    },
+    "azul": {
+      "send": [
+        "Sieh zu und lerne! Los, {0}!",
+        "{0} reicht mir hier dreimal."
+      ],
+      "favorites": {
+        "eevee": "{0}, zeig ihnen, was Klasse ist!",
+        "pidgeot": "{0}, zeig ihnen, wem der Himmel gehört!",
+        "arcanine": "{0}, bringen wir's schnell hinter uns.",
+        "alakazam": "{0} weiß schon, wie das ausgeht. Und ich auch!",
+        "only-blastoise": "{0}, ziel gut mit deinen Kanonen!",
+        "rhydon": "{0}, walz alles nieder!",
+        "electabuzz": "{0}, verpass ihnen einen ordentlichen Schlag!",
+        "only-charizard": "{0}, sie sollen es bereuen, mich gefordert zu haben!",
+        "only-gyarados": "{0}, dein Anblick allein soll sie zittern lassen!",
+        "exeggcute": "{0}, du hast mehr Köpfchen als die da. Beweis es!",
+        "only-scizor": "{0}, schneid ihnen den Weg zum Sieg ab!",
+        "pinsir": "{0}, pack sie und lass nicht mehr los!"
+      },
+      "beat": [
+        "Einer weniger! War das schon alles?",
+        "Heh! Ich hab noch nicht mal angefangen."
+      ],
+      "partner": [
+        "Nicht übel… dafür, dass du nicht ich bist.",
+        "He, das war meiner!",
+        "Wurde auch Zeit, dass du mal hilfst."
+      ],
+      "faint": [
+        "Pah! Reines Glück. Zurück, {0}!",
+        "Was? {0}, das war so nicht geplant!"
+      ],
+      "recall": [
+        "Zurück, {0}. Ich hab eine bessere Idee.",
+        "Genug Vorsprung verschenkt, {0}. Wechsel!"
+      ],
+      "win": [
+        "Man sieht sich, ihr Verlierer!",
+        "Hattest du Zweifel? Ich bin der Beste!"
+      ],
+      "lose": [
+        "Was?! Dabei hatte ich doch das beste Team!",
+        "Glück gehabt! Nächstes Mal entkommst du mir nicht!"
+      ]
+    },
+    "oak": {
+      "send": [
+        "Mal sehen, was du uns heute lehrst, {0}.",
+        "Nur zu, {0}! Es gibt viel zu lernen."
+      ],
+      "favorites": {
+        "type-grass": "Ein prächtiges Exemplar zum Einstieg. Los, {0}!",
+        "tauros": "{0}, ganz wie in alten Zeiten!",
+        "dragonite": "{0}, zeig ihnen, dass ich alter Mann noch kämpfen kann.",
+        "exeggcute": "Viele Köpfe denken besser als einer, {0}.",
+        "mew": "Unglaublich! Der Ursprung von allem, {0}!",
+        "eevee": "{0}, wie viele Wege dir doch offenstehen!",
+        "porygon": "Mit dir macht die Wissenschaft Fortschritte, {0}!"
+      },
+      "beat": [
+        "Faszinierend! Das muss ich mir notieren.",
+        "Gut gemacht, {0}! Eine tolle Vorführung."
+      ],
+      "partner": [
+        "Welch gute Abstimmung!",
+        "Man merkt, dass ihr gelernt habt.",
+        "Ausgezeichnet! Von dir lerne ich viel."
+      ],
+      "faint": [
+        "Du hast hart gearbeitet, {0}. Ruh dich aus.",
+        "Auch aus Niederlagen lernt man, {0}."
+      ],
+      "recall": [
+        "Zurück, {0}. Ich möchte etwas anderes beobachten.",
+        "Eine Pause zur rechten Zeit ist auch Weisheit."
+      ],
+      "win": [
+        "Was für ein Kampf! Der verdient einen Bericht.",
+        "Erfahrung zählt eben auch, nicht wahr?"
+      ],
+      "lose": [
+        "Großartig! Du hast dein Team bestens aufgezogen.",
+        "Es gibt noch so viel zu erforschen…"
+      ]
+    },
+    "brock": {
+      "send": [
+        "Hart wie Fels, {0}!",
+        "Bleib ruhig und halte stand, {0}."
+      ],
+      "favorites": {
+        "onix": "Stark, wie du bist, kannst du nicht verlieren, {0}!",
+        "type-rock": "Lass sie gegen eine Wand rennen! Los, {0}!",
+        "geodude": "{0}, wir zwei sind seit Anfang an dabei!",
+        "kabuto": "Jahrmillionen voller Ausdauer, {0}.",
+        "zubat": "{0}, du kennst die Dunkelheit gut!",
+        "vulpix": "Mit Gefühl und ganz viel Liebe, {0}!",
+        "chansey": "{0}, pass auf uns alle auf!",
+        "aerodactyl": "Erwache aus dem Stein, {0}! Der Himmel gehört dir!"
+      },
+      "beat": [
+        "Das nenne ich Willenskraft!",
+        "An diesem Fels zerschellt jeder. Gut, {0}!"
+      ],
+      "partner": [
+        "Gut gemacht! Ich halte dir den Rücken frei.",
+        "Zusammen sind wir ein Bollwerk.",
+        "Gute Arbeit! Bleib standhaft."
+      ],
+      "faint": [
+        "Du hast tapfer standgehalten, {0}. Komm zurück.",
+        "Du hast genug getan, {0}. Ich kümmere mich um dich."
+      ],
+      "recall": [
+        "Zurück, {0}. Spar dir deine Kräfte.",
+        "Geduld, {0}. Deine Zeit kommt noch."
+      ],
+      "win": [
+        "Auf eine solide Abwehr ist immer Verlass!",
+        "An meinem Team beißt man sich die Zähne aus."
+      ],
+      "lose": [
+        "Du hast den Fels gespalten. Respekt!",
+        "Dein Wille ist härter als meiner."
+      ]
+    },
+    "misty": {
+      "send": [
+        "Ab ins Wasser, {0}!",
+        "Lass sie dich nicht kommen sehen, {0}!"
+      ],
+      "favorites": {
+        "starmie": "Funkle, {0}! Jetzt kommt dein großer Auftritt!",
+        "only-psyduck": "{0}, konzentrier dich… und lass deinen Kopf los!",
+        "type-water": "Meine Strategie: Angriff mit voller Kraft! Los, {0}!",
+        "horsea": "Zielen und Feuer frei, {0}!",
+        "goldeen": "{0}, die Eleganz der Tiefe!",
+        "poliwag": "Spring, so hoch du kannst, {0}!",
+        "only-gyarados": "{0}, ich hab keine Angst mehr vor dir! Brüll los!",
+        "only-blastoise": "{0}, Kanonen bereit! Das wird eine Sintflut!",
+        "lapras": "Wir schwimmen zusammen, {0}! Gegen den Strom!"
+      },
+      "beat": [
+        "Die hat die Strömung weggespült!",
+        "Super gemacht, {0}! Immer weiterschwimmen!"
+      ],
+      "partner": [
+        "Toll! Aber ich hätte das schneller geschafft!",
+        "Schöne Welle! Jetzt kommt meine!",
+        "Genau so, lass sie nicht zu Atem kommen!"
+      ],
+      "faint": [
+        "Oh nein, {0}! Komm her, ruh dich aus.",
+        "Du hast dich so angestrengt, {0}. Ich übernehme!"
+      ],
+      "recall": [
+        "{0}, komm mal kurz aus dem Wasser!",
+        "Die Gezeiten wechseln. Zurück, {0}!"
+      ],
+      "win": [
+        "Niemand schwimmt schneller als ich!",
+        "Gesehen? Mich hält keiner auf!"
+      ],
+      "lose": [
+        "Das ist unfair! Ich war so nah dran!",
+        "Na gut, ich geb's zu: Du warst klasse!"
+      ]
+    },
+    "ltsurge": {
+      "send": [
+        "An die Front, {0}! Das ist ein Befehl!",
+        "Erste Reihe, {0}! Vorwärts, marsch!"
+      ],
+      "favorites": {
+        "raichu": "{0}, maximale Leistung!",
+        "type-electric": "Die sollen die Entladung spüren, {0}!",
+        "voltorb": "{0}, Vorsicht mit dem Zünder!",
+        "zapdos": "Luftunterstützung! Lass es blitzen, {0}!",
+        "electabuzz": "{0}, schwere Artillerie!",
+        "magnemite": "{0}, Magnete auf Maximum! Keiner entkommt!",
+        "only-jolteon": "Schneller als der Blitz, {0}! Attacke!"
+      },
+      "beat": [
+        "Ziel ausgeschaltet!",
+        "Ha, ha! Gut durchgebraten!"
+      ],
+      "partner": [
+        "Guter Schuss, Truppe!",
+        "Das nenne ich Feuerschutz!",
+        "Wir rücken vor! Formation halten!"
+      ],
+      "faint": [
+        "Soldat am Boden! Rückzug, {0}!",
+        "Du hast ehrenvoll gedient, {0}. Rühren!"
+      ],
+      "recall": [
+        "Zurückfallen lassen, {0}!",
+        "Ablösung! Zurück zur Basis, {0}!"
+      ],
+      "win": [
+        "Mission erfüllt!",
+        "So kämpft man in der Armee!"
+      ],
+      "lose": [
+        "Das nenne ich mal einen Stromschlag!",
+        "Jetzt ist mein Akku leer!"
+      ]
+    },
+    "erika": {
+      "send": [
+        "Ganz behutsam, {0}. Du bist an der Reihe.",
+        "Erblühe, {0}."
+      ],
+      "favorites": {
+        "vileplume": "{0}, teile deinen Duft mit ihnen.",
+        "type-grass": "Der ganze Garten steht hinter dir, {0}.",
+        "tangela": "{0}, umschlinge sie, aber mit Bedacht.",
+        "victreebel": "Ganz lieblich, {0}… bis sie nahe genug sind.",
+        "bulbasaur": "{0}, öffne deine Blüte der Sonne.",
+        "only-leafeon": "Welch angenehme Brise du mitbringst, {0}."
+      },
+      "beat": [
+        "Wie schnell sie doch verwelkt sind…",
+        "Wie wunderschön das war, {0}."
+      ],
+      "partner": [
+        "Wie feinfühlig du vorgehst.",
+        "In Gesellschaft blüht man schöner.",
+        "Das war bezaubernd. Bitte, fahre fort."
+      ],
+      "faint": [
+        "Schlaf ein wenig, {0}. Du wirst wieder erblühen.",
+        "Oh, {0}… Ruh dich im Schatten aus."
+      ],
+      "recall": [
+        "Komm zurück, {0}. Genieße etwas Sonne.",
+        "Verzeihung, ich stecke das Gesteck kurz um."
+      ],
+      "win": [
+        "Welch angenehmer Kampf… Trinken wir einen Tee?",
+        "Auch meine Blumen haben Dornen."
+      ],
+      "lose": [
+        "Oh… Ich gebe auf. Du warst großartig.",
+        "Ich glaube… ich bin kurz eingenickt."
+      ]
+    },
+    "koga": {
+      "send": [
+        "Aus den Schatten… {0}!",
+        "Niemand soll deine Schritte hören, {0}."
+      ],
+      "favorites": {
+        "type-poison": "Das Gift wird seine Arbeit tun, {0}.",
+        "venomoth": "{0}, dein Puder soll ihre Sinne trüben.",
+        "weezing": "{0}, der Nebel ist unser Verbündeter.",
+        "grimer": "Nichts soll sauber bleiben, wo du gehst, {0}.",
+        "zubat": "Absolute Stille, {0}. Greif bei Nacht an.",
+        "only-beedrill": "Ein einziger Stich genügt, {0}. Ungesehen.",
+        "tentacool": "{0}, deine Tentakel schließen die Falle."
+      },
+      "beat": [
+        "Gefallen, ohne zu wissen, was geschah.",
+        "Ein sauberer Treffer, {0}. So handelt ein Ninja."
+      ],
+      "partner": [
+        "Ein perfekter Hinterhalt.",
+        "Deine Lautlosigkeit überrascht mich.",
+        "Zwei Schatten, ein einziger Schlag."
+      ],
+      "faint": [
+        "Du hast deine Mission erfüllt, {0}. Verschwinde.",
+        "Deine Ehre bleibt unversehrt, {0}."
+      ],
+      "recall": [
+        "Taktischer Rückzug, {0}.",
+        "Rauchbombe! Zurück, {0}."
+      ],
+      "win": [
+        "Du hast das Ende nicht einmal kommen sehen.",
+        "Geduld ist die beste Waffe."
+      ],
+      "lose": [
+        "Hmpf! Du hast bewiesen, was in dir steckt.",
+        "Meine Ninja-Techniken… übertroffen?"
+      ]
+    },
+    "sabrina": {
+      "send": [
+        "Diesen Moment sah ich bereits. Geh, {0}.",
+        "Dein Geist und meiner sind eins, {0}."
+      ],
+      "favorites": {
+        "alakazam": "{0}, zeig ihnen ihr Schicksal.",
+        "type-psychic": "Berühre sie nicht, {0}. Ein Gedanke genügt.",
+        "mr-mime": "{0}, errichte die unsichtbare Wand.",
+        "haunter": "{0}, du bringst mich wirklich zum Lachen.",
+        "only-espeon": "{0}, spüre die Luft und komm ihnen zuvor.",
+        "jynx": "{0}, dein Tanz war schon in meiner Vision."
+      },
+      "beat": [
+        "Das habe ich schon vorher gewusst.",
+        "Ihr Wille ist gebrochen."
+      ],
+      "partner": [
+        "Ich hatte schon gesehen, dass du das tust.",
+        "Derselbe Gedanke, im selben Augenblick.",
+        "Gut. Genau das habe ich von dir erwartet."
+      ],
+      "faint": [
+        "Auch das habe ich vorhergesehen, {0}.",
+        "Dein Geist braucht Stille, {0}. Komm zurück."
+      ],
+      "recall": [
+        "Die Zukunft ändert sich. Zurück, {0}.",
+        "Ich höre eine andere Stimme. Kehr um, {0}."
+      ],
+      "win": [
+        "Das Ergebnis stand längst fest.",
+        "Das war kein Glück. Das war Voraussicht."
+      ],
+      "lose": [
+        "Das… hatte ich nicht vorhergesehen.",
+        "Dein Wille ist stärker als meine Visionen."
+      ]
+    },
+    "blaine": {
+      "send": [
+        "Heiz ihnen ein, {0}!",
+        "Quizfrage: Wer brennt am heißesten? {0}!"
+      ],
+      "favorites": {
+        "magmar": "{0}, dreh die Temperatur hoch!",
+        "type-fire": "Hoffentlich habt ihr Brandsalbe dabei! Los, {0}!",
+        "arcanine": "{0}, glühend heiß wie ein Vulkan!",
+        "ponyta": "Im Galopp, {0}! Zieh eine Feuerspur!",
+        "moltres": "Quizfrage: Welcher Vogel friert nie? {0}!",
+        "ninetales": "Quizfrage: Was strahlt heller, die Sonne oder {0}?",
+        "only-flareon": "Quizfrage: Was wärmt besser als ein Ofen? {0}!",
+        "only-charizard": "{0}, da wird selbst der Vulkan neidisch!"
+      },
+      "beat": [
+        "Schön knusprig geröstet!",
+        "Richtige Antwort, {0}!"
+      ],
+      "partner": [
+        "Wir zwei entfachen ein echtes Freudenfeuer!",
+        "Ha! Du bist ja Feuer und Flamme!",
+        "Quizfrage: Wer kämpft besser als wir? Niemand!"
+      ],
+      "faint": [
+        "Die Flamme ist aus, {0}… aber die Glut bleibt!",
+        "Autsch, das war heiß! Ruh dich aus, {0}."
+      ],
+      "recall": [
+        "Zeit zum Abkühlen, {0}!",
+        "Nächste Frage… Zurück, {0}!"
+      ],
+      "win": [
+        "Ha! Wieder mal brandheiß!",
+        "Das Quiz ist vorbei! Ich gewinne!"
+      ],
+      "lose": [
+        "Nicht mal Asche ist übrig!",
+        "Falsche Antwort… und zwar meine!"
+      ]
+    },
+    "giovanni": {
+      "send": [
+        "Enttäusche mich nicht, {0}.",
+        "Tu, was deine Aufgabe ist, {0}."
+      ],
+      "favorites": {
+        "persian": "{0}, kümmere dich um dieses Ärgernis.",
+        "type-ground": "Begrabe sie, {0}.",
+        "nidoking": "{0}, erinnere sie daran, wer hier herrscht.",
+        "nidoran-f": "{0}, verschaffe dir Respekt.",
+        "mewtwo": "{0}, beweise, dass du die Investition wert warst.",
+        "rhydon": "Reiß alles nieder, {0}.",
+        "kangaskhan": "{0}, kenne mit niemandem Gnade.",
+        "machop": "Setz deine Kraft ein, {0}. Dafür bist du hier.",
+        "diglett": "{0}, nimm ihnen den Boden unter den Füßen."
+      },
+      "beat": [
+        "Ein Hindernis weniger.",
+        "Effizient, {0}. So gefällt mir das."
+      ],
+      "partner": [
+        "Akzeptabel. Mach weiter.",
+        "Vielleicht habe ich einen Posten für dich.",
+        "Gut. Verschwende nicht meine Zeit."
+      ],
+      "faint": [
+        "Inakzeptabel. Zurück, {0}.",
+        "Für heute bist du mir nicht mehr von Nutzen, {0}."
+      ],
+      "recall": [
+        "Zurück, {0}. Mit dir habe ich andere Pläne.",
+        "Strategiewechsel."
+      ],
+      "win": [
+        "Geschäft ist Geschäft.",
+        "Du hättest mir nie in die Quere kommen sollen."
+      ],
+      "lose": [
+        "Was?! Das ist unmöglich!",
+        "Das werde ich mir merken. Wir sehen uns wieder."
+      ]
+    },
+    "lorelei": {
+      "send": [
+        "Lass die Temperatur sinken, {0}.",
+        "Mit Eleganz, {0}."
+      ],
+      "favorites": {
+        "lapras": "{0}, dein Gesang lässt sie erstarren.",
+        "type-ice": "Auf meinem Eis rührt sich niemand. Los, {0}.",
+        "dewgong": "{0}, gleite heran und schlag zu.",
+        "shellder": "Schließ die Schale und halte durch, {0}.",
+        "articuno": "Ein Blizzard mit Flügeln… Vorwärts, {0}.",
+        "jynx": "{0}, ein eisiger Kuss von mir.",
+        "slowbro": "Keine Eile, {0}. Das Eis schmilzt nicht."
+      },
+      "beat": [
+        "Eingefroren, bevor es auch nur auffiel.",
+        "Makellos, {0}. Nicht ein einziger Riss."
+      ],
+      "partner": [
+        "Ein eleganter Schlag. Das gefällt mir.",
+        "Nur die Ruhe. Die gehören schon uns.",
+        "Du bremst sie, ich friere sie ein."
+      ],
+      "faint": [
+        "Selbst Eis zerbricht einmal. Ruh dich aus, {0}.",
+        "Keine Sorge, {0}. Du hast uns Zeit verschafft."
+      ],
+      "recall": [
+        "Zurück, {0}. Bewahre einen kühlen Kopf.",
+        "Zum Schmelzen ist es noch zu früh."
+      ],
+      "win": [
+        "Spürst du das Frösteln? Das ist die Niederlage.",
+        "Kaltblütigkeit. Das ist das Geheimnis."
+      ],
+      "lose": [
+        "So sollte das nicht laufen!",
+        "Du hast meine Abwehr zum Schmelzen gebracht…"
+      ]
+    },
+    "bruno": {
+      "send": [
+        "Kraft und Ehre, {0}!",
+        "Zeig, was du trainiert hast, {0}!"
+      ],
+      "favorites": {
+        "only-machamp": "{0}, nutz alle vier Arme!",
+        "type-fighting": "Dafür haben wir trainiert, {0}!",
+        "onix": "{0}, zermalme sie mit deinem Gewicht!",
+        "only-hitmonlee": "Kräftiger Tritt, {0}! Wie im Training!",
+        "only-hitmonchan": "Deckung hoch, {0}! Eins, zwei!",
+        "only-hitmontop": "Dreh dich und halte die Achse, {0}!",
+        "only-poliwrath": "{0}, feste Fäuste, ruhiger Geist!"
+      },
+      "beat": [
+        "Das Training zahlt sich aus!",
+        "Guter Schlag, {0}! Hu, ha!"
+      ],
+      "partner": [
+        "Starker Treffer! Hu, ha!",
+        "Man merkt, dass du trainiert hast!",
+        "Schulter an Schulter!"
+      ],
+      "faint": [
+        "Aufrecht gefallen, {0}. Kehr mit Ehre zurück!",
+        "Morgen trainieren wir noch härter, {0}."
+      ],
+      "recall": [
+        "Atme durch, {0}. Später geht es weiter.",
+        "Ablösung, {0}! Gute Runde!"
+      ],
+      "win": [
+        "Stärke verdient man sich jeden Tag!",
+        "Guter Kampf. Trainiere weiter."
+      ],
+      "lose": [
+        "Wie konnte ich nur verlieren?",
+        "Deine Stärke ist echt. Ich respektiere dich."
+      ]
+    },
+    "agatha": {
+      "send": [
+        "Hehe… Geh ein bisschen spuken, {0}.",
+        "Fürchte nicht die Dunkelheit. Fürchte {0}."
+      ],
+      "favorites": {
+        "gengar": "{0}, Schätzchen, spiel mit ihnen.",
+        "type-ghost": "Spürst du die Kälte? Das ist {0}, hinter dir.",
+        "arbok": "{0}, sie sollen den Blick nicht abwenden können.",
+        "golbat": "{0}, mein alter Schatten, beiß ohne Vorwarnung.",
+        "grimer": "Drück sie schön klebrig an dich, {0}. Hehe…",
+        "mewtwo": "Sogar die Geister fürchten dich, {0}. Hehe…"
+      },
+      "beat": [
+        "Hohoho! Wieder einer, der sich in Luft auflöst!",
+        "Zu meiner Zeit haben sie länger durchgehalten."
+      ],
+      "partner": [
+        "Hehe… Gar nicht schlecht, mein Kind.",
+        "Ja! Lass sie zittern!",
+        "Sogar meine Geister applaudieren dir."
+      ],
+      "faint": [
+        "Zurück in die Schatten, {0}.",
+        "Auch Geister werden mal müde, {0}."
+      ],
+      "recall": [
+        "Verschwinde, {0}. Du darfst sie später erschrecken.",
+        "Hehe… Wo ist {0} nur hin?"
+      ],
+      "win": [
+        "Um mich alte Frau zu schlagen, musst du noch viel lernen!",
+        "Süße Albträume wünsche ich dir."
+      ],
+      "lose": [
+        "Na so was… Jetzt verstehe ich, was man in dir sieht.",
+        "Pah! Die Jugend von heute…"
+      ]
+    },
+    "lance": {
+      "send": [
+        "Entfalte deine Macht, {0}!",
+        "Für die Ehre meines Clans, {0}!"
+      ],
+      "favorites": {
+        "dragonite": "{0}, lass den Himmel erbeben!",
+        "type-dragon": "Sieh die Macht eines Drachen! Los, {0}!",
+        "only-gyarados": "{0}, entfessle deinen Zorn!",
+        "aerodactyl": "Der Himmel erinnert sich an dein Brüllen, {0}.",
+        "only-charizard": "{0}, dein Feuer steht dem eines Drachen in nichts nach!",
+        "horsea": "Vom Grund des Meeres, erhebe dich, {0}!"
+      },
+      "beat": [
+        "Nichts widersteht einem Drachen!",
+        "Prachtvoll, {0}. Einer Legende würdig."
+      ],
+      "partner": [
+        "Du hast ehrenvoll gekämpft!",
+        "Wir fliegen in dieselbe Richtung.",
+        "Das war der Liga würdig!"
+      ],
+      "faint": [
+        "Du hast edel gekämpft, {0}.",
+        "Leg die Flügel an und ruh dich aus, {0}."
+      ],
+      "recall": [
+        "Kehr zurück, {0}. Spar dir deinen Zorn auf.",
+        "Ein guter Meister weiß, wann er warten muss."
+      ],
+      "win": [
+        "Drachen sind unbesiegbar!",
+        "Gut gekämpft, doch der Himmel gehört uns."
+      ],
+      "lose": [
+        "Ich gebe es ungern zu, aber du bist unglaublich!",
+        "Du hast meine Drachen gezähmt. Beeindruckend."
+      ]
+    },
+    "jessie": {
+      "send": [
+        "Jetzt gibt es Ärger! {0}!",
+        "Licht, Kamera und… {0}!"
+      ],
+      "favorites": {
+        "arbok": "{0}, zeig ihnen deine Giftzähne!",
+        "lickitung": "{0}, schleck sie mal so richtig ab!",
+        "type-poison": "Gift mit Stil! Auf die Bühne, {0}!",
+        "meowth": "{0}, hör auf zu meckern und ab auf die Bühne!"
+      },
+      "beat": [
+        "Schönheit und Talent! Ich habe einfach alles!",
+        "Applaus für {0}… und für mich!"
+      ],
+      "partner": [
+        "Gut! Aber der Star bin ich!",
+        "Eine reizende Nebenrolle!",
+        "So strahle ich gleich noch mehr!"
+      ],
+      "faint": [
+        "Mein Haar! Äh, ich meine… {0}! Zurück!",
+        "Das stand nicht im Drehbuch, {0}!"
+      ],
+      "recall": [
+        "Du hast Drehschluss, {0}!",
+        "Kostümwechsel! Zurück, {0}!"
+      ],
+      "win": [
+        "Ein Star verliert nie!",
+        "Endlich weiß das Publikum mich zu schätzen!"
+      ],
+      "lose": [
+        "Schon wieder ein Schuss in den Ofen für {@trainers.teamrocket}!",
+        "Du hast mir die Frisur ruiniert!"
+      ]
+    },
+    "james": {
+      "send": [
+        "Und es kommt noch härter! Vorwärts, {0}!",
+        "Eine Rose für die Gegenseite… und {0} als Zugabe!"
+      ],
+      "favorites": {
+        "weezing": "{0}, Rauchvorhang!",
+        "victreebel": "{0}, schnapp sie dir! Nein, nicht mich!",
+        "growlithe": "{0}, treu an meiner Seite! Los!",
+        "mr-mime": "{0}, welch ein Schauspieltalent!",
+        "only-magikarp": "{0}! Sag bitte, dass man mich nicht reingelegt hat…",
+        "meowth": "Du gehst, {0}? Puh, da bin ich aber erleichtert!"
+      },
+      "beat": [
+        "Haben wir's geschafft? Wir haben's geschafft!",
+        "Welche Eleganz, {0}!"
+      ],
+      "partner": [
+        "Bravo! Was für ein rührender Moment!",
+        "Zum Glück bist du auf meiner Seite!",
+        "Wir haben's geschafft! Na ja… du hast es geschafft."
+      ],
+      "faint": [
+        "Neiiin, {0}! Sag doch was!",
+        "Schnief… Du warst so tapfer, {0}."
+      ],
+      "recall": [
+        "Zurück, {0}, bevor die noch Ernst machen!",
+        "Vorsicht ist besser als Nachsicht! Zurück, {0}!"
+      ],
+      "win": [
+        "Gewonnen! Ist das ein Traum? Bloß nicht wecken!",
+        "Das ist meiner Kronkorkensammlung würdig!"
+      ],
+      "lose": [
+        "Schon wieder fliegen wir durch die Luft!",
+        "Ich hätte heute im Bett bleiben sollen…"
+      ]
+    },
+    "teamrocket": {
+      "send": [
+        "Macht euch auf {0} gefasst!",
+        "Dieser Plan kann nicht schiefgehen! Los, {0}!"
+      ],
+      "favorites": {
+        "meowth": "{0}, die Drecksarbeit ist heute dein Job!",
+        "weezing": "{0}, neble hier alles ein!",
+        "arbok": "{0}, jetzt wird zugebissen!",
+        "pikachu": "Das glaubt uns der Boss nie! {0} ist auf unserer Seite!"
+      },
+      "beat": [
+        "Der Plan klappt! Bloß nichts anfassen!",
+        "Der Boss wird uns befördern!"
+      ],
+      "partner": [
+        "Das gehörte auch zum Plan!",
+        "Dem Boss sagen wir, dass wir das waren!",
+        "Mit so viel Hilfe kann nichts schiefgehen!"
+      ],
+      "faint": [
+        "Das gehörte nicht zum Plan! Zurück, {0}!",
+        "{0}, lass uns nicht allein!"
+      ],
+      "recall": [
+        "Plan B! Zurück, {0}!",
+        "Strategischer Rückzug, {0}!"
+      ],
+      "win": [
+        "Gewonnen! Und was macht man jetzt?",
+        "Diesmal fliegen wir nicht durch die Luft!"
+      ],
+      "lose": [
+        "Wir wurden schon wieder besieeeegt!",
+        "Wessen Idee war das? Deine! Nein, deine!"
+      ]
+    },
+    "karateka": {
+      "send": [
+        "Verbeug dich und kämpfe, {0}!",
+        "Starker Geist, {0}! Kiai!"
+      ],
+      "favorites": {
+        "only-hitmonlee": "{0}, lass deine Tritte sprechen!",
+        "only-hitmonchan": "{0}, schnelle Fäuste!",
+        "type-fighting": "Mach dem Dojo Ehre, {0}!",
+        "mankey": "Verwandle deine Wut in Stärke, {0}!",
+        "only-hitmontop": "{0}, sei das Auge des Wirbels!",
+        "machop": "{0}, zeig die Früchte deines Trainings!"
+      },
+      "beat": [
+        "Ippon!",
+        "Ein Schlag, ein Sieg! Gut, {0}!"
+      ],
+      "partner": [
+        "Dein Geist ehrt das Dojo.",
+        "Gute Technik! Kiai!",
+        "Zwei Fäuste treffen härter als eine."
+      ],
+      "faint": [
+        "Du hast dem Dojo Ehre gemacht, {0}. Ruh dich aus.",
+        "Siebenmal fallen, achtmal aufstehen, {0}!"
+      ],
+      "recall": [
+        "Zurück auf die Matte, {0}!",
+        "Ein Schritt zurück, um Schwung zu holen."
+      ],
+      "win": [
+        "Disziplin besiegt rohe Gewalt.",
+        "Danke für den Kampf! Verbeugt euch!"
+      ],
+      "lose": [
+        "Ich gebe auf! Das Dojo verneigt sich vor dir!",
+        "Dann fange ich wieder beim weißen Gürtel an…"
+      ]
+    },
+    "camper": {
+      "send": [
+        "Auf Entdeckungstour, {0}!",
+        "Allzeit bereit! Los, {0}!"
+      ],
+      "favorites": {
+        "type-ground": "{0}, grab uns den besten Graben!",
+        "type-bug": "{0} hab ich unter einem Stein gefunden! Los!",
+        "sandshrew": "{0}, ab in den Sand!",
+        "diglett": "{0}, streck den Kopf raus!"
+      },
+      "beat": [
+        "Noch ein Abzeichen für meine Uniform!",
+        "Das steht nicht im Handbuch! Super, {0}!"
+      ],
+      "partner": [
+        "Das nenne ich Kameradschaft!",
+        "Wir sind ein klasse Spähtrupp!",
+        "Dafür gibt's eine Extrarunde Marshmallows!"
+      ],
+      "faint": [
+        "Komm ins Zelt, {0}. Du brauchst Ruhe.",
+        "Verbandskasten! Schnell, {0}!"
+      ],
+      "recall": [
+        "Zurück ins Lager, {0}!",
+        "Kurze Rast, {0}!"
+      ],
+      "win": [
+        "Heute Abend gibt's Marshmallows für alle!",
+        "Was für ein Abenteuer! Das wird am Lagerfeuer erzählt!"
+      ],
+      "lose": [
+        "Ich glaub, ich hab die Karte verloren… und den Kampf.",
+        "Wow! Das haut ja die Heringe aus dem Boden!"
+      ]
+    },
+    "hiker": {
+      "send": [
+        "Hahaha! Rauf auf den Berg, {0}!",
+        "Fester Tritt, {0}!"
+      ],
+      "favorites": {
+        "type-rock": "Achtung, Steinschlag! Los, {0}!",
+        "machop": "{0}, trag das mal!",
+        "type-ground": "Bring den Berg zum Beben, {0}!"
+      },
+      "beat": [
+        "Und ab geht's den Hang hinunter!",
+        "Mit Ruhe kommt man auf den Gipfel, {0}!"
+      ],
+      "partner": [
+        "Haha! So klettert man, als Seilschaft!",
+        "Gut! Ich halte das Seil!",
+        "Mit deiner Hilfe ist der Berg nur halb so hoch!"
+      ],
+      "faint": [
+        "Schöne Wanderung, {0}. Setz dich ein Weilchen.",
+        "Uff! Selbst Berge werden mal müde, {0}."
+      ],
+      "recall": [
+        "Ab in den Rucksack, {0}!",
+        "Zeit für eine Pause, {0}."
+      ],
+      "win": [
+        "Hahaha! Was für eine Aussicht vom Gipfel!",
+        "Auf Wandererbeine ist Verlass!"
+      ],
+      "lose": [
+        "Ich gebe auf! Du hast die bessere Technik!",
+        "Da ist ja eine ganze Lawine über mich gerollt!"
+      ]
+    },
+    "swimmer": {
+      "send": [
+        "Rein ins Wasser, nicht lange überlegen, {0}!",
+        "Drei, zwei, eins… spring, {0}!"
+      ],
+      "favorites": {
+        "type-water": "Ganz in deinem Element, {0}!",
+        "tentacool": "{0}, ab auf Tauchgang!",
+        "only-magikarp": "{0}, heute ist dein Tag! Hoffe ich zumindest!"
+      },
+      "beat": [
+        "Neuer Rekord!",
+        "Eine ganze Bahn Vorsprung, {0}!"
+      ],
+      "partner": [
+        "Was für ein perfekter Staffelwechsel!",
+        "Wir schwimmen im selben Takt!",
+        "Guter Zug! Jetzt ich!"
+      ],
+      "faint": [
+        "Blubb! Tauch auf und hol Luft, {0}!",
+        "Ein Handtuch für {0}!"
+      ],
+      "recall": [
+        "Wechsel, {0}! Schlag an der Wand an!",
+        "Zurück ans Ufer, {0}!"
+      ],
+      "win": [
+        "Goldmedaille!",
+        "Und ich hab sogar noch Luft!"
+      ],
+      "lose": [
+        "Blubb, blubb! Ich gehe unter!",
+        "Ich hatte einen Krampf. Ehrlich!"
+      ]
+    },
+    "picnicker": {
+      "send": [
+        "Große Pause, {0}!",
+        "{0}, erst gewinnen wir, dann wird gepicknickt!"
+      ],
+      "favorites": {
+        "type-water": "Spritz sie nass, {0}!",
+        "poliwag": "{0}, mach sie schwindelig!",
+        "type-flying": "Was für ein schöner Tag zum Fliegen, {0}!",
+        "farfetchd": "{0}, bring du den Lauch für den Salat mit!"
+      },
+      "beat": [
+        "Juhu! Doppelte Portion für {0}!",
+        "Das war ja ein Zuckerschlecken!"
+      ],
+      "partner": [
+        "Wie toll! Ich heb dir ein Sandwich auf!",
+        "Zu zweit macht alles mehr Spaß!",
+        "Gib mir fünf!"
+      ],
+      "faint": [
+        "Komm, {0}. Ich hab dir ein Häppchen aufgehoben.",
+        "Du Ärmstes! Ruh dich auf der Decke aus, {0}."
+      ],
+      "recall": [
+        "{0}, komm, es gibt Kuchen!",
+        "Zurück, {0}, das Essen wird kalt!"
+      ],
+      "win": [
+        "Was für ein perfekter Tag!",
+        "Das wird gefeiert! Wer möchte Torte?"
+      ],
+      "lose": [
+        "Oh! Mein Picknick ist voller Ameisen!",
+        "Ich will nach Hause!"
+      ]
+    },
+    "sailor": {
+      "send": [
+        "Alle Mann an Deck! {0}!",
+        "Leinen los, {0}!"
+      ],
+      "favorites": {
+        "type-water": "Volle Segel, {0}!",
+        "dratini": "{0}, der Schatz der hohen See!",
+        "type-electric": "Sturm in Sicht! Gib's ihnen, {0}!",
+        "krabby": "Zeig, was deine Scheren können, {0}!"
+      },
+      "beat": [
+        "Treffer, versenkt!",
+        "Mann über Bord!"
+      ],
+      "partner": [
+        "Gut gemacht, Crew!",
+        "Wir rudern im Gleichtakt!",
+        "Wer so gut zielt, gehört an die Kanone!"
+      ],
+      "faint": [
+        "{0}, in die Rettungsboote!",
+        "Gute Fahrt, {0}! Ab in die Kajüte!"
+      ],
+      "recall": [
+        "Hart Backbord, {0}!",
+        "Anker lichten! Zurück, {0}!"
+      ],
+      "win": [
+        "Volle Fahrt voraus!",
+        "Dieses Schiff versenkt keiner!"
+      ],
+      "lose": [
+        "Argh! Wir gehen unter!",
+        "Ich glaube, ich bin seekrank…"
+      ]
+    },
+    "rocker": {
+      "send": [
+        "Rauf auf die Bühne, {0}!",
+        "Eins, zwei, drei und… {0}!"
+      ],
+      "favorites": {
+        "type-electric": "Stöpsel den Verstärker ein, {0}!",
+        "only-jolteon": "{0}, ein Solo mit Hochspannung!",
+        "type-dragon": "Heavy Metal vom Feinsten! Brüll, {0}!",
+        "jynx": "{0}, du singst Background!"
+      },
+      "beat": [
+        "Da ist wohl eine Saite gerissen!",
+        "Das ist mal ein Refrain, {0}!"
+      ],
+      "partner": [
+        "Was für ein Duett! Klingt fantastisch!",
+        "Hammersolo! Jetzt komm ich!",
+        "Wir sind perfekt gestimmt!"
+      ],
+      "faint": [
+        "Stromausfall, {0}. Ruh dich aus.",
+        "Tolles Solo, {0}! Runter von der Bühne!"
+      ],
+      "recall": [
+        "Gitarrenwechsel! Zurück, {0}!",
+        "Ab in die Garderobe, {0}!"
+      ],
+      "win": [
+        "Danke, Leute! Gute Nacht!",
+        "Zugabe, Zugabe!"
+      ],
+      "lose": [
+        "Bei dieser Niederlage springt kein Funke über…",
+        "Ausgerechnet am Schluss lag ich daneben."
+      ]
+    },
+    "beauty": {
+      "send": [
+        "Zeig deine schönste Pose, {0}!",
+        "Der Laufsteg gehört dir, {0}."
+      ],
+      "favorites": {
+        "type-grass": "Ein Hauch von Blumen passt immer. Los, {0}!",
+        "only-oddish": "{0}, wie hübsch deine Blätter frisiert sind!",
+        "type-normal": "Schlicht ist immer elegant, {0}.",
+        "jigglypuff": "{0}, ein Lied für dein Publikum!"
+      },
+      "beat": [
+        "So was von aus der Mode!",
+        "Göttlich, {0}! Und die Frisur sitzt!"
+      ],
+      "partner": [
+        "Wie gut wir zusammenpassen!",
+        "Entzückend! Merk dir das, Publikum!",
+        "Diese Pose war perfekt!"
+      ],
+      "faint": [
+        "Oh, {0}! Einen Spiegel, schnell!",
+        "Du strahlst immer noch, {0}. Ruh dich aus."
+      ],
+      "recall": [
+        "Make-up auffrischen, {0}!",
+        "Zurück, {0}. Zeit für ein neues Outfit."
+      ],
+      "win": [
+        "Siegen steht mir ausgezeichnet!",
+        "Ein Siegerfoto? Aber von meiner Schokoladenseite!"
+      ],
+      "lose": [
+        "Mein Make-up!",
+        "Schon vorbei? Wie stillos…"
+      ]
+    },
+    "lass": {
+      "send": [
+        "Los, {0}! Zeigen wir's ihnen!",
+        "Bereit? {0} ist es nämlich!"
+      ],
+      "favorites": {
+        "type-fairy": "Lass dich nicht täuschen, so süß es aussieht! Los, {0}!",
+        "type-grass": "{0}, deck sie mit Pollen ein!",
+        "only-gloom": "{0}… riecht komisch, haut aber ordentlich rein!",
+        "clefairy": "{0}, tanz im Mondschein!",
+        "pikachu": "{0}, zuckersüß und tausend Volt stark!"
+      },
+      "beat": [
+        "Ja, genau!",
+        "Hab ich's nicht gesagt? {0} ist spitze!"
+      ],
+      "partner": [
+        "Das war genial!",
+        "Was für ein tolles Team wir sind!",
+        "Ich wusste, dass ich auf dich zählen kann!"
+      ],
+      "faint": [
+        "He! Was machst du mit {0}?!",
+        "Nicht schlimm, {0}, du warst super!"
+      ],
+      "recall": [
+        "{0}, komm her! Ich hab einen Plan!",
+        "Ein Weilchen in die Tasche, {0}."
+      ],
+      "win": [
+        "Ich wusste es, ich wusste es!",
+        "Das erzähle ich allen meinen Freundinnen!"
+      ],
+      "lose": [
+        "He! So was macht man nicht!",
+        "Verloren, aber lachen muss ich trotzdem."
+      ]
+    },
+    "juggler": {
+      "send": [
+        "Was kommt wohl? Tadaa! {0}!",
+        "Hier ist nichts, und da ist… {0}!"
+      ],
+      "favorites": {
+        "type-psychic": "Ganz ohne Hände! Schau dir {0} an!",
+        "drowzee": "{0}, Hypnose der Extraklasse!",
+        "koffing": "{0}, der Ballon der Vorstellung!",
+        "scyther": "Und nun die Messernummer! {0}!",
+        "mr-mime": "Verehrtes Publikum: große Pantomime mit {0}!"
+      },
+      "beat": [
+        "Und schon verschwunden! Magie!",
+        "Einen Applaus für {0}!"
+      ],
+      "partner": [
+        "Was für eine perfekt abgestimmte Nummer!",
+        "Du wirfst und ich fange!",
+        "Das Publikum will mehr von diesem Duo!"
+      ],
+      "faint": [
+        "Ups! Mir ist einer runtergefallen. Zurück, {0}!",
+        "Ende deiner Nummer, {0}. Bravo!"
+      ],
+      "recall": [
+        "Eben noch da… und jetzt ist es weg!",
+        "Ballwechsel! Zurück, {0}!"
+      ],
+      "win": [
+        "Tricks werden nie verraten!",
+        "Danke, danke! Morgen ist wieder Vorstellung!"
+      ],
+      "lose": [
+        "Außergewöhnlich! Wie hast du das gemacht?",
+        "Mir sind alle auf einmal runtergefallen…"
+      ]
+    },
+    "tamer": {
+      "send": [
+        "Raus aus dem Käfig, {0}!",
+        "Auf mein Kommando, {0}!"
+      ],
+      "favorites": {
+        "arbok": "{0}, im Takt meiner Peitsche!",
+        "type-poison": "Vorsicht vor diesen Zähnen! Los, {0}!",
+        "type-fighting": "Pure, wilde Kraft! Greif an, {0}!",
+        "kangaskhan": "Niemand beschützt die Seinen so wie du, {0}!",
+        "tauros": "{0}, stürm los, wenn die Peitsche knallt!"
+      },
+      "beat": [
+        "Die Bestie hat das Sagen!",
+        "Gute Arbeit, {0}! Doppelte Ration!"
+      ],
+      "partner": [
+        "So beherrscht man die Manege!",
+        "Guter Peitschenhieb! Äh… guter Treffer!",
+        "Uns beiden entkommt keiner!"
+      ],
+      "faint": [
+        "Halt, {0}! Das reicht.",
+        "Zurück, {0}. Niemand tut dir mehr weh."
+      ],
+      "recall": [
+        "Hierher, {0}! Sofort!",
+        "Zurück in den Käfig, {0}!"
+      ],
+      "win": [
+        "Ich zähme jede Bestie!",
+        "Und die Manege gehört mir!"
+      ],
+      "lose": [
+        "Diese Niederlage war ein echter Peitschenhieb!",
+        "Der Schuss ging wohl nach hinten los!"
+      ]
+    },
+    "psychic": {
+      "send": [
+        "Ich spüre deine Energie, {0}. Vorwärts!",
+        "Ich weiß, was du denkst… und {0} auch!"
+      ],
+      "favorites": {
+        "type-psychic": "Vereine deinen Geist mit meinem, {0}!",
+        "type-ghost": "Da ist eine Präsenz… Es ist {0}!",
+        "only-abra": "{0}, wach auf… wenigstens ein bisschen.",
+        "slowpoke": "{0}? Dein Geist… lädt wohl noch."
+      },
+      "beat": [
+        "Ich wusste, dass das passiert!",
+        "Unsere Gedanken sind im Einklang, {0}."
+      ],
+      "partner": [
+        "Unsere Gedanken sind verbunden!",
+        "Die Idee kam per Telepathie von mir. Gern geschehen.",
+        "Ich hab's gedacht, und du hast es getan!"
+      ],
+      "faint": [
+        "Ich habe die Verbindung zu {0} verloren!",
+        "Deine Energie ist erloschen. Ruh dich aus, {0}."
+      ],
+      "recall": [
+        "Ich rufe dich im Geiste! Zurück, {0}!",
+        "Ich spüre Gefahr. Zurück, {0}."
+      ],
+      "win": [
+        "Meine mentale Kraft wächst!",
+        "Siehst du? Das stand in deinen Gedanken."
+      ],
+      "lose": [
+        "Ich konnte mich nicht konzentrieren!",
+        "Das hätte ich nie gedacht!"
+      ]
+    },
+    "channeler": {
+      "send": [
+        "Die Geister rufen… {0}!",
+        "Huuuh… Zeige dich, {0}!"
+      ],
+      "favorites": {
+        "type-ghost": "Komm aus dem Jenseits, {0}…",
+        "haunter": "{0}… flüstere ihnen ins Ohr.",
+        "marowak": "{0}… ehre jene, die nicht mehr da sind."
+      },
+      "beat": [
+        "Noch eine Seele im Nebel…",
+        "Hehe… Die Geister sind zufrieden."
+      ],
+      "partner": [
+        "Die Geister wachen auch über dich…",
+        "Hehe… Welch gute Gesellschaft.",
+        "Jemand hat deine Hand geführt…"
+      ],
+      "faint": [
+        "Möge dein Geist Ruhe finden, {0}…",
+        "{0}… folge dem Licht…"
+      ],
+      "recall": [
+        "Kehre auf die andere Seite zurück, {0}…",
+        "Weiche, böses Omen! Zurück, {0}!"
+      ],
+      "win": [
+        "Die Geister hatten dich gewarnt…",
+        "Hihihi… Niemand entkommt."
+      ],
+      "lose": [
+        "Uuuh… Der Geist ist verschwunden.",
+        "Hä? Wo bin ich? Habe ich gekämpft?"
+      ]
+    },
+    "supernerd": {
+      "send": [
+        "Nach meinen Berechnungen ist {0} ideal!",
+        "Theorie bestätigt! Vorwärts, {0}!"
+      ],
+      "favorites": {
+        "type-fire": "Kontrollierte Verbrennung! Los, {0}!",
+        "type-electric": "Wende das ohmsche Gesetz an, {0}!",
+        "only-vulpix": "{0}, sechs Schweife, sechs Variablen!",
+        "omanyte": "Dieses Fossil gehört mir! Los, {0}!"
+      },
+      "beat": [
+        "Genau wie in der Formel!",
+        "Fehlerquote: 0 %. Gut, {0}!"
+      ],
+      "partner": [
+        "Zwei Gehirne, doppelte Leistung!",
+        "Genau wie berechnet!",
+        "Deine Effizienz verbessert meine Statistik."
+      ],
+      "faint": [
+        "Berechnungsfehler! Zurück, {0}!",
+        "Unzureichende Daten… Ruh dich aus, {0}."
+      ],
+      "recall": [
+        "Ich muss eine Variable anpassen. Zurück, {0}!",
+        "Hypothese verworfen! Zurück, {0}!"
+      ],
+      "win": [
+        "Die Wissenschaft gewinnt immer!",
+        "Das war mathematisch unvermeidlich."
+      ],
+      "lose": [
+        "Dass ich verloren habe, entbehrt jeder Logik!",
+        "Da hab ich mich wohl gewaltig verrechnet!"
+      ]
+    },
+    "burglar": {
+      "send": [
+        "Schleich dich leise rein, {0}!",
+        "Lenk du sie ab, {0}. Ich stehe Schmiere!"
+      ],
+      "favorites": {
+        "type-fire": "{0}, mach mir Licht für den Tresor!",
+        "growlithe": "{0}, warst du nicht bei der Polizei?",
+        "type-ghost": "Geh durch die Wand, {0}!",
+        "chansey": "{0}, versteck die Beute unter dem Ei!"
+      },
+      "beat": [
+        "Den Sieg haben wir ihnen geklaut!",
+        "Sauber und ohne Spuren, {0}!"
+      ],
+      "partner": [
+        "Guter Coup! Wir teilen uns die Beute!",
+        "Ich passe auf, mach du weiter!",
+        "Mit dir würde ich jedes Ding drehen!"
+      ],
+      "faint": [
+        "Wir sind aufgeflogen! Lauf, {0}!",
+        "In den Sack, {0}! Schnell!"
+      ],
+      "recall": [
+        "Da kommt jemand! Versteck dich, {0}!",
+        "Wir wechseln das Versteck, {0}!"
+      ],
+      "win": [
+        "Was für ein Riesencoup!",
+        "Und hier ist nie etwas passiert!"
+      ],
+      "lose": [
+        "Oh nein! Meine Beute!",
+        "Du hast mir den Sieg geklaut!"
+      ]
+    },
+    "rocketgrunt": {
+      "send": [
+        "Mach sie platt, {0}!",
+        "{@trainers.teamrocket} kennt keine Gnade! {0}!"
+      ],
+      "favorites": {
+        "type-poison": "Spiel mit schmutzigen Tricks, {0}!",
+        "raticate": "{0}, beiß ihnen in die Knöchel!",
+        "zubat": "{0}, an die Arbeit, wie immer!"
+      },
+      "beat": [
+        "Hehe! Das kommt davon, wenn man sich mit uns anlegt!",
+        "Dieses {@names.pokemon} würde ich glatt behalten!"
+      ],
+      "partner": [
+        "Gut! Aber dem Boss erzähle ich das!",
+        "So erledigt man die Drecksarbeit!",
+        "Nicht schlecht! Willst du eine Uniform?"
+      ],
+      "faint": [
+        "Du Nichts…! Äh, ich meine… zurück, {0}!",
+        "Mist! Was sage ich jetzt dem Boss?"
+      ],
+      "recall": [
+        "Zurück, {0}! Wir müssen uns neu formieren!",
+        "Weg da, {0}!"
+      ],
+      "win": [
+        "Der Boss wird stolz sein!",
+        "Geh nach Hause und heul dich aus!"
+      ],
+      "lose": [
+        "Verflixt!",
+        "Erzähl {@trainers.giovanni} bloß nichts davon!"
+      ]
+    },
+    "bugcatcher": {
+      "send": [
+        "Guck mal, was ich gefangen hab! {0}!",
+        "Raus aus dem Glas, {0}!"
+      ],
+      "favorites": {
+        "type-bug": "Käfer sind das Größte! Los, {0}!",
+        "only-caterpie": "{0}, eines Tages wirst du fliegen!",
+        "beedrill": "{0}, pass auf mit dem Stachel!",
+        "paras": "Käfer und Pilz in einem! Du bist das Größte, {0}!",
+        "pinsir": "{0}, was hast du für große Zangen!"
+      },
+      "beat": [
+        "Käfer an die Macht!",
+        "Ja, ja, ja! Gut, {0}!"
+      ],
+      "partner": [
+        "Boah! Bring mir das bei!",
+        "Wir sind ein Schwarm!",
+        "Super, super, super!"
+      ],
+      "faint": [
+        "Oh nein! {0} kann nicht mehr!",
+        "Zurück ins Glas, {0}. Ich leg dir Blätter rein."
+      ],
+      "recall": [
+        "Summ, summ! Flieg zurück, {0}!",
+        "In mein Netz, {0}!"
+      ],
+      "win": [
+        "Sind meine Käfer nicht klasse?",
+        "Ich fange gleich noch hundert mehr!"
+      ],
+      "lose": [
+        "Ich fange mir stärkere {@names.pokemon}!",
+        "Neiiin! Der Sieg ist mir entwischt!"
+      ]
+    },
+    "fisherman": {
+      "send": [
+        "Da hat was angebissen! Es ist {0}!",
+        "Wirf den Köder aus, {0}."
+      ],
+      "favorites": {
+        "type-water": "Frisch aus dem Fluss! Los, {0}!",
+        "only-magikarp": "{0}! Der größte Fang von allen, ich schwör's.",
+        "only-gyarados": "{0}! Daran wäre fast meine Angel zerbrochen!",
+        "goldeen": "Was für schöne Schuppen! Zeig sie, {0}!"
+      },
+      "beat": [
+        "Hat glatt angebissen!",
+        "Guter Fang, {0}!"
+      ],
+      "partner": [
+        "Schöner Fang! Ich halte den Kescher bereit.",
+        "Zu zweit angelt es sich besser.",
+        "Das war ein ganz dicker Fisch!"
+      ],
+      "faint": [
+        "Die Schnur ist gerissen. Ruh dich aus, {0}.",
+        "Ab in den Eimer, {0}. Erhol dich."
+      ],
+      "recall": [
+        "Ich hole die Schnur ein! Zurück, {0}!",
+        "Zeit für einen neuen Köder, {0}."
+      ],
+      "win": [
+        "Heute Abend gibt's Fisch!",
+        "Geduld wird immer belohnt."
+      ],
+      "lose": [
+        "Was hab ich gefangen? Eine saftige Niederlage!",
+        "Mir ist der Größte von der Angel gegangen!"
+      ]
+    },
+    "engineer": {
+      "send": [
+        "Motor läuft, {0}!",
+        "Alles überprüft! Starte durch, {0}!"
+      ],
+      "favorites": {
+        "type-electric": "Schalt den Strom ein, {0}!",
+        "magnemite": "{0}, zieh die Schrauben gut fest!",
+        "voltorb": "{0}! Keiner fasst diesen Knopf an!",
+        "electabuzz": "Dreh die Spannung hoch, {0}!",
+        "sandy-shocks": "Jahrtausendealte Magnete! Los, {0}!"
+      },
+      "beat": [
+        "Da ist wohl die Batterie leer!",
+        "Läuft wie geschmiert, {0}!"
+      ],
+      "partner": [
+        "Wir greifen ineinander wie Zahnräder!",
+        "Gut justiert! Nur weiter!",
+        "Perfekte Verbindung!"
+      ],
+      "faint": [
+        "Kurzschluss! Zurück, {0}!",
+        "In die Werkstatt, {0}. Du wirst generalüberholt."
+      ],
+      "recall": [
+        "Boxenstopp, {0}!",
+        "Wartung ist fällig. Zurück, {0}!"
+      ],
+      "win": [
+        "Auftrag erledigt!",
+        "Das nenne ich Leistung!"
+      ],
+      "lose": [
+        "Bei mir sind die Sicherungen durchgebrannt.",
+        "Wow! Du stehst ja unter Hochspannung!"
+      ]
+    },
+    "birdkeeper": {
+      "send": [
+        "Breite die Flügel aus, {0}!",
+        "Nutz den Wind, {0}!"
+      ],
+      "favorites": {
+        "type-flying": "Dir gehört der Himmel, {0}!",
+        "pidgeot": "{0}, so hoch du kannst!",
+        "fearow": "{0}, im Sturzflug!",
+        "doduo": "Man muss nicht fliegen, um schnell zu sein, {0}!"
+      },
+      "beat": [
+        "Aus dem Nest gefallen!",
+        "Was für ein sauberer Flug, {0}!"
+      ],
+      "partner": [
+        "Wir fliegen in Formation!",
+        "Schön gesegelt!",
+        "Der Schwarm steht hinter dir!"
+      ],
+      "faint": [
+        "Leg die Flügel an, {0}. Du fliegst bald wieder.",
+        "{0}! Zurück ins Nest."
+      ],
+      "recall": [
+        "Zurück auf meinen Arm, {0}!",
+        "Der Wind dreht. Zurück, {0}!"
+      ],
+      "win": [
+        "Der Wind steht günstig für mich!",
+        "Wir fliegen höher als alle anderen!"
+      ],
+      "lose": [
+        "Du hast mir die Flügel gestutzt.",
+        "Das war eine Bruchlandung…"
+      ]
+    },
+    "scientist": {
+      "send": [
+        "Das Experiment beginnt: {0}!",
+        "Testobjekt: {0}!"
+      ],
+      "favorites": {
+        "type-poison": "Vorsicht, giftig! Los, {0}!",
+        "porygon": "{0}, Programm ausführen!",
+        "ditto": "{0}! Die kurioseste Probe im ganzen Labor!",
+        "missingno": "{0}? Das dürfte gar nicht hier sein…"
+      },
+      "beat": [
+        "Positives Ergebnis!",
+        "Notiert! Tolle Reaktion, {0}!"
+      ],
+      "partner": [
+        "Eine sehr produktive Zusammenarbeit!",
+        "Ich zitiere dich in meinem nächsten Bericht!",
+        "Die Mischung funktioniert!"
+      ],
+      "faint": [
+        "Die Probe ist aufgebraucht. Ruh dich aus, {0}.",
+        "Experiment gescheitert! Zurück, {0}!"
+      ],
+      "recall": [
+        "Zurück ins Reagenzglas, {0}!",
+        "Wir ändern die Mischung. Zurück, {0}!"
+      ],
+      "win": [
+        "Heureka!",
+        "Diese Ergebnisse müssen veröffentlicht werden!"
+      ],
+      "lose": [
+        "Argh! Mist! Mist! Mist!",
+        "Ich muss das Experiment wiederholen…"
+      ]
+    },
+    "gentleman": {
+      "send": [
+        "Sie gestatten… {0}!",
+        "Gute Manieren gehen vor, {0}."
+      ],
+      "favorites": {
+        "type-psychic": "Verstand vor Muskelkraft, {0}.",
+        "growlithe": "{0}, aus sehr gutem Hause.",
+        "type-ghost": "Der Butler des Anwesens: {0}!"
+      },
+      "beat": [
+        "Ich bitte um Verzeihung. Es war notwendig.",
+        "Vorzüglich, {0}! Welch ein Stil!"
+      ],
+      "partner": [
+        "Gestatten Sie mir zu gratulieren. Großartig!",
+        "Es ist mir eine Ehre, an Ihrer Seite zu kämpfen.",
+        "Welch schlagkräftige Manieren."
+      ],
+      "faint": [
+        "Eine wohlverdiente Ruhepause, {0}.",
+        "Erlaube mir, dich zu begleiten, {0}."
+      ],
+      "recall": [
+        "Zieh dich mit Eleganz zurück, {0}.",
+        "Wenn Sie uns entschuldigen… Zurück, {0}."
+      ],
+      "win": [
+        "Es war mir ein wahres Vergnügen.",
+        "Ich fühle mich wieder jung!"
+      ],
+      "lose": [
+        "Ich muss Ihnen gratulieren.",
+        "Vor fünfzehn Jahren hätte ich gewonnen!"
+      ]
+    },
+    "pokemaniac": {
+      "send": [
+        "Limitierte Auflage! {0}!",
+        "Das Prunkstück meiner Sammlung! {0}!"
+      ],
+      "favorites": {
+        "type-fire": "Grrr! Ich bin genau wie {0}!",
+        "only-charmander": "{0}! Mein Kostüm bist du!",
+        "type-dragon": "Ein Einzelstück! Los, {0}!",
+        "scream-tail": "Ein Relikt aus der Urzeit! {0}!",
+        "cubone": "{0}, dein Helm ist mein Lieblingsstück!"
+      },
+      "beat": [
+        "Das hatte ich noch nicht doppelt!",
+        "Ich mag dich mehr als meine ganze Sammlung, {0}!"
+      ],
+      "partner": [
+        "Das will ich in meiner Sammlung haben!",
+        "Wir sind ein komplettes Set!",
+        "Was für ein Spielzug, echt limitiert!"
+      ],
+      "faint": [
+        "Vorsicht, das gibt Kratzer! Zurück, {0}!",
+        "Ab in die Vitrine, {0}! Ausruhen!"
+      ],
+      "recall": [
+        "Zurück in die Originalverpackung, {0}!",
+        "Jetzt will ich was anderes vorzeigen! Zurück, {0}!"
+      ],
+      "win": [
+        "Dieser Tag kommt in mein Album!",
+        "Beim {@names.pokemon}-Wissen macht mir keiner was vor!"
+      ],
+      "lose": [
+        "Argh! Ich platze vor Neid!",
+        "Wie peinlich… und das auch noch im Kostüm!"
+      ]
+    },
+    "biker": {
+      "send": [
+        "Gib Gas, {0}!",
+        "Platz da für {0}!"
+      ],
+      "favorites": {
+        "type-rock": "Roll über sie drüber, {0}!",
+        "type-ground": "Wirble Staub auf, {0}!",
+        "weezing": "{0}, du qualmst mehr als mein Motorrad!",
+        "rhyhorn": "Volle Kanne, ohne Bremsen, {0}!"
+      },
+      "beat": [
+        "Glatt überfahren!",
+        "Mit Vollgas, {0}!"
+      ],
+      "partner": [
+        "Ja, bleib in meinem Windschatten!",
+        "Mit dir geh ich gern auf Tour!",
+        "Gut! Schalt noch einen Gang hoch!"
+      ],
+      "faint": [
+        "Reifenpanne! Zurück, {0}!",
+        "Du hast die Kurve gut gehalten, {0}."
+      ],
+      "recall": [
+        "Brems ab, {0}! Ab in die Garage!",
+        "Gangwechsel, {0}!"
+      ],
+      "win": [
+        "Uns überholt keiner!",
+        "Heh, du hast Mut. Aber verloren hast du trotzdem!"
+      ],
+      "lose": [
+        "Mir ist der Sprit ausgegangen.",
+        "Du hast Mumm. Ich lass dich durch."
+      ]
+    },
+    "youngster": {
+      "send": [
+        "Mein allerbestes {@names.pokemon}! {0}!",
+        "Los, {0}! Heute gewinnen wir wirklich!"
+      ],
+      "favorites": {
+        "rattata": "{0} gehört zur absoluten Spitzenklasse!",
+        "type-normal": "Normal ist auch super! Los, {0}!",
+        "pidgey": "{0}, mein allererster Fang!"
+      },
+      "beat": [
+        "Oberspitzenmäßig!",
+        "Da habt ihr's! Gut, {0}!"
+      ],
+      "partner": [
+        "Na bitte! Was für ein Superteam!",
+        "Das glauben mir meine Freunde nie!",
+        "Noch mal, noch mal!"
+      ],
+      "faint": [
+        "Zurück, {0}! Ich kauf dir ein Eis!",
+        "Das gilt nicht! {0} war abgelenkt!"
+      ],
+      "recall": [
+        "Zurück, {0}, jetzt kommt erst das Beste!",
+        "Auszeit, Auszeit! Zurück, {0}!"
+      ],
+      "win": [
+        "Gewonnen! Und das in kurzen Hosen!",
+        "Das erzähl ich der ganzen Welt!"
+      ],
+      "lose": [
+        "Ich hab verloren! Wie peinlich…",
+        "Revanche! Revanche!"
+      ]
+    }
+  },
   "teams": {
     "primero": "Starter",
     "rival": "{@common.rival}"
@@ -536,7 +2207,7 @@
     "chatEnviar": "SENDEN",
     "pocosN": "BRAUCHT {0} {@names.pokemon|mayus}",
     "modo": "MODUS",
-    "modoQue": "1 gegen 1 oder 2 gegen 2: Der Gast ist dein Verbündeter (ihr beide gegen den P2 jedes PCs) oder dein Gegner (jeder P1 mit dem P2 seines PCs). Ist an einem PC kein P2 aktiviert, spielt ihn die {@common.cpu}.",
+    "modoQue": "2 gegen 2, Verbündete: du und der andere Nutzer gegen {@names.jugador2} jedes PCs. Gegner: jeder Nutzer mit {@names.jugador2} seines PCs. Gibt es an einem PC keinen {@names.jugador2}, übernimmt die {@common.cpu}.",
     "modos": {
       "1v1": "1 VS 1",
       "aliado": "2 VS 2 · VERBÜNDETE",
@@ -567,7 +2238,7 @@
       "normal": "{@common.normal}",
       "alta": "{@settingsTabs.niveles.alta}"
     },
-    "reducirQue": "Senkt den Schaden jedes Treffers, für beide Spieler. {@names.movimiento|plural} mit festem Schaden sind nicht betroffen.",
+    "reducirQue": "{@settingsTabs.reducirQue}",
     "permitida": "ERLAUBT",
     "prohibida": "VERBOTEN",
     "mega": "MEGA-ENTWICKLUNG",
@@ -579,7 +2250,7 @@
     "z": "{@names.cristalZ|plural|mayus}",
     "zQue": "Verbietet {@names.cristalZ|plural} in diesem Raum.",
     "objetos": "{@market.objetos|mayus}",
-    "objetosQue": "Verbietet alle Items des Spiels in diesem Raum.",
+    "objetosQue": "Verbietet alle Items in diesem Raum, außer denen der Mechaniken oben.",
     "ev": "FLEISS-PUNKTE",
     "evQue": "Verbietet Fleiß-Punkte in diesem Raum.",
     "buscar": "{@hub.pokedex.buscar}",
@@ -621,6 +2292,7 @@
     "puertoOcupado": "Dieser Port wird schon von einem anderen Programm genutzt (noch ein Raum offen?). Versuch einen anderen Port.",
     "releSinAnfitrion": "Niemand hat an dieser IP und diesem Port einen Raum offen.",
     "releLlena": "Der Raum ist voll.",
+    "volviendoSala": "Warten, bis der Host den Raum wieder öffnet…",
     "hostCayo": "Der Host hat den Raum geschlossen.",
     "versionDistinta": "Verschiedene Versionen: Der Host hat {0} und du {1}. Beide brauchen genau dasselbe Spiel.",
     "equipoSinNada": "Du hast kein Team zum Kämpfen.",
@@ -654,7 +2326,7 @@
     "repeticiones": "AUFNAHMEN",
     "tituloRep": "AUFNAHMEN ({0}/{1})",
     "guardarRep": "AUFNAHMEN SPEICHERN",
-    "repQue": "Jeder beendete Kampf wird automatisch gespeichert, ob du spielst oder zuschaust. Bis zu 20: Ist alles voll, wird die älteste gelöscht. Du siehst sie als Zuschauer: Du kannst nur gehen.",
+    "repQue": "Kämpfe werden am Ende automatisch gespeichert, auch die, bei denen du zuschaust. Die letzten 20 bleiben erhalten.",
     "repOtraCorta": "ANDERE VERSION",
     "reproducir": "ABSPIELEN",
     "eliminar": "LÖSCHEN",
@@ -3465,7 +5137,10 @@
     "nParaReclamar": "{0} ZUM EINLÖSEN",
     "sigue": {
       "pelear": "KÄMPFEN",
-      "elegirStarters": "STARTER WÄHLEN",
+      "elegirStarters": {
+        "one": "STARTER WÄHLEN",
+        "other": "STARTER WÄHLEN"
+      },
       "armarEquipo": "TEAM BAUEN",
       "continuar": "WEITER · {0}",
       "pelearContra": "KÄMPFEN · {0}",
@@ -3479,7 +5154,7 @@
       "mas": "MEHR",
       "jugaste": "GESPIELT",
       "combateDeRuta": "{@names.combateRuta|mayus}",
-      "ayudaDeRuta": "Ein zufälliger Rivale. Ein Sieg bringt {oroGanado} Gold und {boletosGanados} Tickets, eine Niederlage {oroPerdido} und {boletosPerdidos}. Die ersten {porDia} Kämpfe pro Tag zahlen, Arena-Meilensteine zahlen immer. Mit dem Gold gibt es {@names.caramelo|plural} im {@hub.tarjetas.market}.",
+      "ayudaDeRuta": "Ein zufälliger Gegner. Bei einem Sieg bekommst du {oroGanado} Gold und {boletosGanados} Tickets, bei einer Niederlage {oroPerdido} und {boletosPerdidos}. Nur die ersten {porDia} Kämpfe pro Tag bringen eine Belohnung.",
       "tuEquipo": "{@onlineScreen.equipoTitulo}",
       "listoN": "BEREIT {0}",
       "barra": "Dein Team: Level {0}, bereit ab {1}, {2} Level {3}",
@@ -3487,8 +5162,14 @@
       "nivel": " LV {0}",
       "proximo": "NÄCHSTES · {0} · {1}",
       "empeza": "STARTEN",
-      "eligiTusStarters": "WÄHLE DEINEN STARTER",
-      "tresPokemon": "Dein erstes {@names.pokemon}. Das zweite gibt es in der Safari.",
+      "eligiTusStarters": {
+        "one": "WÄHLE DEINEN STARTER",
+        "other": "WÄHLE DEINE {0} STARTER"
+      },
+      "tresPokemon": {
+        "one": "Dein erstes {@names.pokemon}. Das zweite gibt es in der Safari.",
+        "other": "Deine ersten {0} {@names.pokemon}. Die anderen gibt es in der Safari."
+      },
       "sigueMarca": "WEITER",
       "cargandoTuProgreso": "Lade deinen Fortschritt…",
       "gimnasios": "ARENEN",
@@ -3499,7 +5180,10 @@
     "primerosPasos": {
       "titulo": "ERSTE SCHRITTE",
       "pasos": {
-        "starters": "{@hub.sigue.eligiTusStarters}",
+        "starters": {
+          "one": "{@hub.sigue.eligiTusStarters}",
+          "other": "{@hub.sigue.eligiTusStarters|plural}"
+        },
         "ruta": "SPIELE EINEN {@names.combateRuta|mayus}",
         "market": "KAUFE {@names.caramelo|plural|mayus} IM SHOP",
         "subir": "LEVELE EIN {@names.pokemon|mayus} MIT ▲",
@@ -3971,7 +5655,7 @@
   },
   "touchControls": {
     "fila": "TOUCH-STEUERUNG",
-    "filaQue": "Ändere Position, Größe und Sichtbarkeit jeder Touch-Taste, um sie an deinen Bildschirm anzupassen.",
+    "filaQue": "Tasten verschieben, vergrößern oder ausblenden.",
     "configurar": "{@controls.configurar}",
     "titulo": "{@touchControls.fila}",
     "intro": "Ziehe ein Steuerelement, um es zu verschieben, oder eine seiner Ecken, um die Größe zu ändern. Beim Berühren siehst du es wie bei der Benutzung.",
@@ -3995,7 +5679,7 @@
   },
   "controls": {
     "fila": "TASTATUR",
-    "filaQue": "Welche Taste im Kampf was macht. Bei Zielen/Abbrechen klickst du mit der gewünschten Maustaste.",
+    "filaQue": "Ändere die Tasten für den Kampf.",
     "configurar": "{@trainingScreen.configurar}",
     "titulo": "TASTATURSTEUERUNG",
     "intro": "Drück eine Aktion und dann die gewünschte Taste. Bei Zielen und Abbrechen klickst du mit der gewünschten Maustaste auf die Beschriftung.",
@@ -4060,19 +5744,41 @@
       "starters": "{@teams.primero|mayus}"
     },
     "starters": {
-      "titulo": "WÄHLE DEIN ERSTES {@names.pokemon|mayus}",
-      "nota": "Es startet auf Level {0} und steigt mit {@names.caramelo|plural}. Das zweite bekommst du in der Safari mit dem, was du auf der Route verdienst.",
+      "titulo": {
+        "one": "WÄHLE DEIN ERSTES {@names.pokemon|mayus}",
+        "other": "WÄHLE DEINE {0} STARTER"
+      },
+      "nota": {
+        "one": "Es startet auf Level {1} und steigt mit {@names.caramelo|plural}. Das zweite bekommst du in der Safari mit dem, was du auf der Route verdienst.",
+        "other": "Sie starten auf Level {1} und steigen mit {@names.caramelo|plural}. Die anderen bekommst du in der Safari mit dem, was du auf der Route verdienst."
+      },
       "lineaEvolutiva": "ENTWICKLUNGSREIHE",
       "formaBase": "BASIS",
       "arrancaCon": "STARTET MIT · LV {0}",
       "seAbre": "AB LV {0} FREI",
       "nv": "{@common.nivel}",
       "empezando": "STARTE…",
-      "empezar": "MIT DIESEM STARTEN",
+      "empezar": {
+        "one": "MIT DIESEM STARTEN",
+        "other": "MIT DIESEN STARTEN"
+      },
       "elegiUno": "WÄHLE EINS",
-      "tus3": "DEIN STARTER",
-      "falta": "Wähle deinen Starter.",
-      "lista": "Fertig: Das ist dein erstes {@names.pokemon}."
+      "tus3": {
+        "one": "DEIN STARTER",
+        "other": "DEINE STARTER"
+      },
+      "falta": {
+        "one": "Wähle deinen Starter.",
+        "other": "Wähle {0} Starter."
+      },
+      "faltan": {
+        "one": "Noch {0} Starter zu wählen.",
+        "other": "Noch {0} Starter zu wählen."
+      },
+      "lista": {
+        "one": "Fertig: Das ist dein erstes {@names.pokemon}.",
+        "other": "Fertig: Das sind deine ersten {@names.pokemon}."
+      }
     },
     "rutas": {
       "cargando": "LADE DEINEN FORTSCHRITT…",
@@ -4132,13 +5838,13 @@
       "necesita3": "DEIN AKTIVES TEAM IST LEER: STELLE ES MIT {0} AUF",
       "necesita3Tactil": "DEIN AKTIVES TEAM IST LEER",
       "pelea": "Dein aktives Team kämpft in seiner Startreihenfolge. Die Mitglieder wählst du in {@trainingScreen.equipo}.",
-      "detalle": "{0} Eine Niederlage beendet den Durchgang, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Im Durchgang ist dein Team fest: Wähle es vor dem Start. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
+      "detalle": "{0} Bei einer Niederlage endet der Durchgang, aber du behältst das Erspielte. Der erste Sieg gegen jeden Gegner bringt Tickets, der Orden bringt {@names.caramelo|plural}. Im Durchgang kannst du dein Team nicht ändern.",
       "aMedias": "DURCHGANG LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT IHREN AKTUELLEN {@stats.ps|mayus}",
       "torneoAMedias": "TURNIER LÄUFT · DU MACHST WEITER, WO DU AUFGEHÖRT HAST, MIT VOLLEN {@stats.ps|mayus}",
       "perderVuelve": "NIEDERLAGE: ZURÜCK ZU {@trainers.lorelei|mayus}",
       "perderCierra": "NIEDERLAGE BEENDET DEN DURCHGANG",
       "reglasLiga": "{0} KÄMPFE IN FOLGE · ZWISCHEN DEN KÄMPFEN WIRD DEIN TEAM GEHEILT · {1}",
-      "detalleLiga": "Zwischen den Kämpfen wird dein Team vollständig geheilt, und du kannst es ändern. Eine Niederlage schickt dich zurück zu {@trainers.lorelei}, und du behältst das Erspielte. Der erste Sieg gegen jeden Rivalen bringt nur einmal Tickets. Der Orden bringt die {@names.caramelo|plural}. Die Route bringt dich auf der Leiter nicht weiter: Sie zahlt Gold und Tickets.",
+      "detalleLiga": "Zwischen den Kämpfen wird dein Team vollständig geheilt und du kannst es ändern. Bei einer Niederlage geht es zurück zu {@trainers.lorelei}, aber du behältst das Erspielte. Der erste Sieg gegen jeden Gegner bringt Tickets, der Orden bringt {@names.caramelo|plural}.",
       "detalleDesafio": "{0} Eine Niederlage beendet die Herausforderung, und du behältst das Erspielte. Schaffst du sie, bekommst du {1} Tickets, aber nur beim ersten Mal. In der Herausforderung ist dein Team fest: Wähle es vor dem Start.",
       "detalleUltima": "{0} Eine Niederlage beendet die Herausforderung, und du behältst das Erspielte. Schaffst du sie, bekommst du {1} Gold, aber nur beim ersten Mal. In der Herausforderung ist dein Team fest: Wähle es vor dem Start.",
       "detalleTorneo": "{0} Die Kämpfe bringen weder Gold noch Tickets: Gewinnst du alle {1}, bekommst du {2} Gold, und zwar jedes Mal. Eine Niederlage beendet das Turnier. Im Turnier ist dein Team fest: Wähle es vor dem Start.",
@@ -4880,6 +6586,7 @@
     "enviadoAOtro": "{@transfer.estados.listo}",
     "fallo": "Das Profil konnte nicht kopiert werden. Es ist unverändert.",
     "importar": "PROFIL IMPORTIEREN",
+    "importarQue": "Holt ein Profil von einem anderen Gerät mit dem ganzen Fortschritt auf dieses. Tippe auf dem anderen Gerät auf deinen Benutzernamen und wähle {@transfer.exportar}: Du bekommst einen Code, den du hier eingibst.",
     "importarAccion": "IMPORTIEREN",
     "copiar": "KOPIEREN",
     "copiado": "{@onlineScreen.copiado}",
@@ -5153,8 +6860,14 @@
       "preparandoLosEfectos": "Effekte werden vorbereitet · {0}%",
       "arena": "{@match.hud.arena}",
       "errorDeCarga": "Das Kampffeld konnte nicht geladen werden. Prüfe deine Verbindung und versuch es erneut.",
-      "finDePrueba": "Ob Sieg oder Niederlage: Jetzt wählst du dein erstes {@names.pokemon}.",
-      "elegirStarters": "MEINEN STARTER WÄHLEN",
+      "finDePrueba": {
+        "one": "Ob Sieg oder Niederlage: Jetzt wählst du dein erstes {@names.pokemon}.",
+        "other": "Ob Sieg oder Niederlage: Jetzt wählst du deine ersten {0} {@names.pokemon}."
+      },
+      "elegirStarters": {
+        "one": "MEINEN STARTER WÄHLEN",
+        "other": "MEINE STARTER WÄHLEN"
+      },
       "esperandoAlRival": "Warte auf den Gegner…",
       "reconectando": "Verbindung unterbrochen · neu verbinden… {0} s",
       "esperandoQueVuelva": "{@common.rival|minus|inicial} getrennt · warte… {0} s",
@@ -5175,7 +6888,7 @@
     "desconectado": "Controller getrennt",
     "eje": "ACHSE",
     "fila": "CONTROLLER",
-    "filaQue": "Welche Taste was macht, Totzone der Sticks, invertiertes Zielen und Vibration.",
+    "filaQue": "Ändere Tasten, Sticks und Vibration.",
     "configurar": "{@trainingScreen.configurar}",
     "titulo": "CONTROLLER-STEUERUNG",
     "sinMando": "Schließe einen Controller an und drücke eine Taste, um ihn hier zu sehen.",
@@ -5216,7 +6929,7 @@
       "cruzEnMenu": "Das Steuerkreuz steuert die Menüs: wähle eine andere Taste."
     },
     "zona": "TOTZONE",
-    "zonaQue": "Wie weit die Sticks geneigt werden müssen, bevor sie zählen.",
+    "zonaQue": "Wie weit du die Sticks neigen musst, damit sie reagieren.",
     "zonas": {
       "baja": "NIEDRIG",
       "media": "MITTEL",
@@ -5225,7 +6938,7 @@
     "invertirY": "ZIELEN INVERTIEREN",
     "invertirYQue": "Stick nach oben zielt nach unten.",
     "vibracion": "VIBRATION",
-    "vibracionQue": "Bei harten Treffern und beim K.O., wenn Controller und Browser es unterstützen.",
+    "vibracionQue": "Der Controller vibriert bei harten Treffern und wenn dein {@names.pokemon} besiegt wird.",
     "zurdo": "STICKS TAUSCHEN",
     "zurdoQue": "Für Linkshänder: der rechte Stick läuft, der linke zielt.",
     "autoapuntado": "AUTOMATISCHES ZIELEN",
@@ -5407,7 +7120,7 @@
     "ajustes": {
       "titulo": "{@names.ajustes}",
       "camaraLenta": "ZEITLUPE",
-      "camaraLentaQue": "Beim Zielen mit einer bereiten {@names.movimiento} oder beim Wählen eines Wechsels wird der Kampf langsamer und kehrt allmählich zur Normalität zurück.",
+      "camaraLentaQue": "Der Kampf wird beim Zielen oder Wechseln langsamer.",
       "distanciaCamara": "KAMERAABSTAND",
       "distanciaCamaraQue": "Wie nah die Kamera in Kämpfen ist.",
       "distanciaCamaraTeclas": "Die Taste {0} zoomt heran, die Taste {1} heraus.",
@@ -5415,17 +7128,19 @@
       "sonidoQue": "Der gesamte Spielton.",
       "sonidoTecla": "Die Taste {0} schaltet ihn ein oder aus.",
       "general": "GESAMT",
-      "generalQue": "Die Lautstärke aller Töne im Spiel. Das Lautsprecher-Symbol schaltet sie stumm.",
+      "generalQue": "Die Lautstärke des ganzen Spiels.",
       "efectos": "{@hub.atlas.estadoZ}",
-      "efectosQue": "Treffer, Rufe und Menüs. Das Funken-Symbol schaltet sie stumm.",
+      "efectosQue": "Treffer, Rufe und Menüs.",
       "musica": "MUSIK",
-      "musicaQue": "Musik in Menüs und Kämpfen. Das Notensymbol schaltet sie stumm.",
+      "musicaQue": "Musik in Menüs und Kämpfen.",
       "notificaciones": "BENACHRICHTIGUNGEN",
       "notificacionesQue": "Spielt einen Ton, wenn du eine Nachricht von einem Freund bekommst.",
+      "segundoPlano": "IM HINTERGRUND STUMM",
+      "segundoPlanoQue": "Das Spiel verstummt, wenn du zu einem anderen Fenster wechselst oder es minimierst. Benachrichtigungen sind weiter zu hören.",
       "idioma": "SPRACHE",
       "idiomaQue": "Die Sprache des ganzen Spiels.",
       "pixelExacto": "PIXELGENAU",
-      "pixelExactoQue": "Nur ganzzahlige Skalierung: Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt. Hilft auch bei langsamen Computern.",
+      "pixelExactoQue": "Pixel-Art ohne Glättung, auch wenn das Spiel kleiner wirkt.",
       "pantalla": "{@match.pantalla.entrar}",
       "pantallaQue": "Das Spiel füllt den ganzen Bildschirm, ohne Fensterrahmen.",
       "pantallaTecla": "Die Taste {0} schaltet es ein oder aus.",
@@ -5447,7 +7162,7 @@
       },
       "sinObjetos": {
         "nombre": "Ohne Items",
-        "regla": "Weder Trage-Items noch {@names.baya|plural} noch Verbrauchsitems kommen in den Kampf."
+        "regla": "Kein {@names.pokemon} darf Items tragen."
       },
       "sinEvolucionar": {
         "nombre": "Unentwickelt",
@@ -5524,8 +7239,8 @@
       "nv": "{@common.nivel}",
       "intercambio": "TAUSCH",
       "cableLink": "{@items.85|mayus}",
-      "origenLegendario": "Legendär (ein Meilenstein): {0|inicialminus} und besiege es in seiner besonderen Begegnung.",
-      "origenParadoja": "Paradox (ein Meilenstein): {0|inicialminus}. Besiege es in seiner besonderen Begegnung mit einem Team nur aus {1}: du verlierst sie.",
+      "origenLegendario": "Legendär: {0|inicialminus} und besiege es in seiner besonderen Begegnung.",
+      "origenParadoja": "Paradox: {0|inicialminus}. Besiege es in seiner besonderen Begegnung mit einem Team nur aus {1}: du verlierst sie.",
       "evolucionaPorNivel": "Entwickelt sich aus {0} auf Level {1}.",
       "evolucionaConPiedra": "Entwickelt sich aus {0} durch {1}.",
       "evolucionaPorCambio": "Entwickelt sich aus {0} durch Tausch ({@items.85}).",
@@ -5704,7 +7419,7 @@
       "noSeAbrio": "KAMPF NICHT GEÖFFNET",
       "cortado": "{@matchFlow.entrega.cortado}",
       "terminado": "KAMPF BEENDET",
-      "notaRuta": "Ob Sieg oder Niederlage, die Route zahlt: Mit Gold kaufst du {@names.caramelo|plural} im {@hub.tarjetas.market}, Tickets setzt du in der {@names.safari} ein.",
+      "notaRuta": "Ob Sieg oder Niederlage, du erhältst eine Belohnung: Gold gibst du im {@hub.tarjetas.market} aus, Tickets in der {@names.safari}.",
       "pelear": "{@hub.sigue.pelearContra}",
       "otraRuta": "ANDERE ROUTE",
       "listoPara": "BEREIT FÜR {0}!",
@@ -5875,7 +7590,7 @@
   "combatLog": {
     "titulo": "KAMPFPROTOKOLL",
     "fila": "{@combatLog.titulo}",
-    "filaQue": "Was bisher im Kampf passiert ist.",
+    "filaQue": "Treffer, Wechsel und Effekte dieses Kampfes.",
     "ver": "PROTOKOLL ANSEHEN",
     "ultimoCombate": "LETZTER KAMPF",
     "sinCombate": "Noch keiner.",
@@ -8106,7 +9821,7 @@
   "uiKeys": {
     "fila": "{@settingsTabs.pestanas.0}",
     "atras": "ZURÜCK",
-    "filaQue": "Welche Taste in Menüs und Bildschirmen was macht.",
+    "filaQue": "Ändere die Tasten für die Menüs.",
     "titulo": "STEUERUNG DER OBERFLÄCHE",
     "intro": "Drücke eine Aktion und dann die gewünschte Taste. Die unter {@uiKeys.secciones.navegacion} lassen sich nicht ändern.",
     "secciones": {

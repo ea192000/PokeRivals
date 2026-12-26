@@ -349,6 +349,9 @@ import {
 import {
   n as $r
 } from "/js/engine/canvas-renderer.js";
+import {
+  PlayerMark
+} from "/js/game/player-mark.js";
 (function() {
   let e = document.createElement(`link`).relList;
   if (e && e.supports && e.supports(`modulepreload`)) return;
@@ -841,6 +844,29 @@ function ji(e, t, n) {
   }, n, Ai)
 }
 
+// From the middle of a frame to the middle of what is drawn in it, and the size of that (px of the sprite). Measured once
+// per frame
+var drawingOffsets = new WeakMap;
+
+function drawingOffset(texture) {
+  let found = drawingOffsets.get(texture);
+  if (found) return found;
+  found = { x: 0, y: 0, width: texture.frame.width, height: texture.frame.height };
+  try {
+    let { x: e, y: t, width: n, height: r } = texture.frame,
+      canvas = document.createElement(`canvas`);
+    canvas.width = n, canvas.height = r;
+    let g = canvas.getContext(`2d`, { willReadFrequently: !0 });
+    g.drawImage(texture.source.resource, e, t, n, r, 0, 0, n, r);
+    let px = g.getImageData(0, 0, n, r).data,
+      left = n, right = -1, top = r, bottom = -1;
+    for (let y = 0; y < r; y++)
+      for (let x = 0; x < n; x++) px[(y * n + x) * 4 + 3] > 100 && (left = Math.min(left, x), right = Math.max(right, x), top = Math.min(top, y), bottom = y);
+    right >= 0 && (found = { x: (left + right + 1 - n) / 2, y: (top + bottom + 1 - r) / 2, width: right + 1 - left, height: bottom + 1 - top })
+  } catch {}
+  return drawingOffsets.set(texture, found), found
+}
+
 // HP bar just above the drawn sprite: top of the idle frame over the feet (unscaled px)
 function altoDelSprite(data, anim) {
   let s = anim?.sombra?.[0]?.[0],
@@ -865,14 +891,6 @@ var Fi = 16777215,
   Ui = 11820287,
   Wi = 16766719,
   qi = 11056383,
-  // 3×5 pixel letters of the side mark
-  MARCA_LETRAS = {
-    P: [`111`, `101`, `111`, `100`, `100`],
-    1: [`010`, `110`, `010`, `010`, `111`],
-    2: [`111`, `001`, `111`, `100`, `111`]
-  },
-  MARCA_CIAN = 1697535,
-  MARCA_ROSA = 16723349,
   // How much the mark rises over the Dynamax clock (4 over the bar + 9.2 of digits, at the clock's scale)
   MARCA_SOBRE_RELOJ = 13,
   Ji = class extends Ar {
@@ -884,8 +902,7 @@ var Fi = 16777215,
     shadowSize = [10, 4];
     bars = new $r;
     // Side mark over the bar when two of the same species are on the field (battle-scene.js marcarIguales)
-    marca = new $r;
-    ladoMarca = 0;
+    marca = new PlayerMark;
     barTop;
     // Bar height over the sprite and the size it was measured at: it follows the size while it grows (Dynamax)
     altoBarra;
@@ -901,6 +918,8 @@ var Fi = 16777215,
       y: 1
     };
     cuadro = t.EMPTY;
+    // How much its jump sheet already lifts the body in this frame (px of the sprite): the jump's height is altura, not both
+    drawnRise = 0;
     sumergido = 0;
     recortes = new Map;
     barsKey = ``;
@@ -909,7 +928,7 @@ var Fi = 16777215,
       super(e, t, r, i), this.sheets = n;
       let a = t.animaciones[this.idleName];
       this.barTop = barraSobreElSprite(this, t, a);
-      this.shadow.anchor.set(.5), this.measureShadow(), this.sprite.anchor.set(.5, .5), this.container.addChild(this.shadow, this.sprite, this.bars, this.marca), this.refreshTexture(), this.drawBars()
+      this.shadow.anchor.set(.5), this.measureShadow(), this.sprite.anchor.set(.5, .5), this.container.addChild(this.shadow, this.sprite, this.bars, this.marca.container), this.refreshTexture(), this.drawBars()
     }
     measureShadow() {
       let t = this.data;
@@ -920,40 +939,38 @@ var Fi = 16777215,
       let n = Math.max(.35, 1 - this.altura / 120);
       this.shadow.texture = shadowTexture(this.shadowSize[0] * n, this.shadowSize[1] * n)
     }
-    // The mark goes where the bar goes (a Graphics cannot hold children in PixiJS 8): same place, size and visibility.
+    // The mark goes where the bar goes (which is a Graphics and cannot hold children in PixiJS 8): same place, size and visibility.
     // With Dynamax the clock sits right on the bar (dynamax-fx.js): the mark goes above it
     seguirBarra() {
-      let b = this.bars,
-        m = this.marca;
+      let b = this.bars;
       // The clock grows with the body (it is drawn at depthScale): its height in this container's units
       let reloj = this.__dinamax && !this.__dinamax.achicando && this.__dinamax.queda > 0 ? MARCA_SOBRE_RELOJ * (this.depthScale ?? 1) / (this.container.scale.y || 1) : 0;
-      m && (m.position.set(b.x, b.y - reloj), m.scale.copyFrom(b.scale), m.visible = b.visible && this.ladoMarca > 0)
+      this.marca?.follow(b.x, b.y - reloj + this.barTop * b.scale.y, b.scale.x, b.visible)
     }
-    // 1: your side (P1, cyan), 2: the rivals (P2, pink), the colors of each side's HUD (--cian, --magenta), 0: none. Colored circle with a white edge and black letters,
-    // well over the bar, and a loose arrow down between them (like fighting games)
+    // 1: your side (P1), 2: the rivals (P2), 0: none
     ponerMarca(n) {
-      if (n === this.ladoMarca) return;
-      this.ladoMarca = n;
-      let g = this.marca;
-      if (g.clear(), this.seguirBarra(), !n) return;
-      let b = this.barTop,
-        y = b - 27,
-        color = n === 1 ? MARCA_CIAN : MARCA_ROSA;
-      g.circle(0, y, 11.5).fill(16777215), g.circle(0, y, 10).fill(color);
-      g.poly([-5.5, b - 12, 5.5, b - 12, 0, b - 4]).fill(16777215), g.poly([-3.5, b - 11, 3.5, b - 11, 0, b - 6.5]).fill(color);
-      // 3×5 letters drawn at 2 px a dot (bold)
-      let dibujar = (filas, x0) => filas.forEach((f, j) => [...f].forEach((c, i) => c === `1` && g.rect(x0 + i * 2, y - 5 + j * 2, 2, 2).fill(0)));
-      dibujar(MARCA_LETRAS.P, -7), dibujar(MARCA_LETRAS[n], 1);
-      // Drawn as one picture: its opacity (battle-scene.js, breathing) would otherwise let the white edge show through
-      g.cacheAsTexture({
-        resolution: 4
-      }), g.updateCacheTexture()
+      n !== this.marca.side && (this.marca.side = n, this.seguirBarra())
     }
     get bodyScreenPoint() {
       return {
         x: this.container.x,
         y: this.container.y + this.sprite.y * this.container.scale.y
       }
+    }
+    // The middle of its drawing. bodyScreenPoint is the middle of its frame, which has room above: in most of them it falls near
+    // the feet
+    get bodyCenter() {
+      let e = this.spriteScreenCenter,
+        t = drawingOffset(this.cuadro),
+        n = this.renderScale;
+      return {
+        x: e.x + t.x * n.x,
+        y: e.y + t.y * n.y
+      }
+    }
+    // Half the width of its drawing, on screen
+    get bodyHalfWidth() {
+      return drawingOffset(this.cuadro).width * Math.abs(this.renderScale.x) / 2
     }
     get spriteScreenCenter() {
       return {
@@ -985,6 +1002,11 @@ var Fi = 16777215,
         x: this.container.scale.x * this.sprite.scale.x,
         y: this.container.scale.y * this.sprite.scale.y
       }
+    }
+    // Standing still: the first frame of the touch bench's and the HUD's portraits
+    get stillTexture() {
+      let e = this.sheets[this.idleName];
+      return (e?.[(this.data.animaciones[this.idleName]?.filas ?? 1) > 1 ? hp.propio : 0] ?? e?.[0])?.[0] ?? this.cuadro
     }
     get currentTexture() {
       return this.cuadro
@@ -1022,7 +1044,7 @@ var Fi = 16777215,
       Or(`mostrar`, () => void(this.container.visible = e))
     }
     placeSprite() {
-      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = this.feetOffset.y * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1) - (this.altoBarra ?? 0) * (1 - (this.tamBarra ?? 1) / (this.sizeFactor || 1)), this.seguirBarra()
+      this.sprite.x = this.feetOffset.x * this.squash.x, this.sprite.y = (this.feetOffset.y + this.drawnRise) * this.squash.y - this.altura, this.bars.y = -this.altura + this.barTop * (this.squash.y - 1) - (this.altoBarra ?? 0) * (1 - (this.tamBarra ?? 1) / (this.sizeFactor || 1)), this.seguirBarra()
     }
     sumergir(e) {
       let n = Math.min(1, Math.max(0, e));
@@ -1100,6 +1122,7 @@ var Fi = 16777215,
         loop: !0,
         frame: 0,
         tick: 0,
+        turn: void 0,
         done: !1
       }, this.barsKey = ``, this.refreshTexture(), this.drawBars()
     }
@@ -1107,9 +1130,10 @@ var Fi = 16777215,
       let e = this.data.animaciones[this.anim.nombre],
         t = this.sheets[this.anim.nombre];
       if (!e || !t) return;
-      let n = Lr(e, this.direction),
+      let n = Lr(e, this.drawnDirection),
         r = t[n]?.[this.anim.frame];
       r && (this.cuadro = r);
+      this.drawnRise = r && this.playingJump ? riseOf(t[n][0], r, this.isJumping) : 0;
       let i = e.sombra?.[n]?.[this.anim.frame];
       this.feetOffset = i && i.length === 2 ? {
         x: -(i[0] ?? 0),
@@ -3749,10 +3773,10 @@ var Dc = {
       if (!r) return this.d.terminarPrueba();
       this.cortarCuenta = os(r, {
         resultado: e,
-        texto: C().contraLaCpu.finDePrueba,
+        texto: C().contraLaCpu.finDePrueba(startersCount()),
         solo: Oc,
         primario: {
-          texto: C().contraLaCpu.elegirStarters,
+          texto: C().contraLaCpu.elegirStarters(startersCount()),
           accion: () => this.d.terminarPrueba()
         }
       })
@@ -5217,8 +5241,11 @@ var Mu = class {
   },
   Nu = [`bulbasaur`, `charmander`, `squirtle`, `pikachu`, `pidgey`, `nidoran-f`, `machop`, `abra`, `geodude`, `gastly`, `sandshrew`, `eevee`];
 
+// How many starters this profile picks (its start mode, local-server.js)
+var startersCount = () => window.__PR_EQUIPO?.starters?.() ?? 1;
+
 function Pu(e, t, n = Nu) {
-  if (e.length !== 1) return `cuantos`;
+  if (e.length !== startersCount()) return `cuantos`;
   if (!e.every(e => n.includes(e))) return `fueraDelPool`;
   if (new Set(e).size !== e.length) return `repetido`;
   let r = e.map(t);
@@ -5633,7 +5660,7 @@ function ed(e) {
     hecho: e.levelUps === null ? t.some(e => e.nivel > 5) : e.levelUps > 0
   }, {
     id: `safari`,
-    hecho: e.tiradas > 0 || e.coleccion.length > 1
+    hecho: e.tiradas > 0 || e.coleccion.length > startersCount()
   }, {
     id: `medalla`,
     hecho: !1
@@ -7189,6 +7216,42 @@ function xp(e, t, n = !1) {
   }), _p.set(r, i)), i
 }
 
+// How many px higher frame b is drawn than a: by its middle, or by its feet (someone who stays on the floor)
+function riseOf(a, b, middle) {
+  let e = drawingOffset(a),
+    t = drawingOffset(b);
+  return e.y - t.y + (middle ? 0 : (e.height - t.height) / 2)
+}
+
+// The Pokédex's picture (standing, facing the front) as a texture, for the pictures drawn on the field's canvas. Null until
+// it is loaded
+var frontTextures = new Map;
+
+function frontTexture(key, shiny) {
+  key = prMissingVisto(key);
+  let id = `${key}|${!!shiny}`,
+    found = frontTextures.get(id);
+  return found === void 0 && (frontTextures.set(id, found = null), xp(key, `frente`, shiny).then(e => {
+    if (!e) return;
+    let c = document.createElement(`canvas`);
+    c.width = e.w, c.height = e.h, c.getContext(`2d`).drawImage(e.img, e.x, e.y, e.w, e.h, 0, 0, e.w, e.h);
+    let r = t.from(c);
+    r.source.scaleMode = `nearest`, frontTextures.set(id, r)
+  }).catch(() => void 0)), found
+}
+
+// When a fight starts: the pictures of the switch window and of the battle cards, also those of the forms each one can take
+function preloadPictures(actors) {
+  for (let actor of actors)
+    for (let key of new Set([prKeyHud(actor), actor.key, actor.__mega?.key, actor.__gmax?.key]))
+      if (key)
+        // A form can have its shiny turned off in the Pokédex: both are asked for
+        for (let shiny of actor.__shiny ? [!0, !1] : [!1]) {
+          frontTexture(key, shiny);
+          for (let pose of [`propio`, `rival`]) xp(prMissingVisto(key), pose, shiny).catch(() => void 0)
+        }
+}
+
 function Sp(e, t, n) {
   e.width = t.w * n, e.height = t.h * n, e.style.width = `${t.w*n}px`, e.style.height = `${t.h*n}px`;
   let r = e.getContext(`2d`);
@@ -7217,6 +7280,22 @@ function Ep(e, t, n, r, i, a, o = !1) {
   }).catch(() => void 0), s
 }
 
+// A portrait at scale k. Below 1 its px are not whole: it is drawn several times bigger and the browser brings it down, so
+// they stay even
+function drawScaled(canvas, crop, k) {
+  Sp(canvas, crop, k < 1 ? 4 : k), k < 1 && (canvas.style.width = `${crop.w*k}px`, canvas.style.height = `${crop.h*k}px`, canvas.style.imageRendering = `auto`)
+}
+
+// A portrait at its size or, if it does not fit in w × h, just as small as it takes
+function fitPortrait(e, t, w, h, shiny = !1) {
+  e = prMissingVisto(e);
+  let s = document.createElement(`canvas`);
+  return s.className = `retrato`, s.width = 1, s.height = 1, s.dataset.key = e, xp(e, t, shiny).then(e => {
+    if (!e) return;
+    drawScaled(s, e, Math.min(1, w / e.w, h / e.h))
+  }).catch(() => void 0), s
+}
+
 function Dp(e, t, n, r, i, a, alRecortar) {
   let o = document.createElement(`canvas`);
   o.className = `retrato`, o.width = 1, o.height = 1;
@@ -7227,8 +7306,8 @@ function Dp(e, t, n, r, i, a, alRecortar) {
 }
 
 function Op(e, t) {
-  let n = Math.max(1, Math.round(t.escala));
-  t.ajustar && (n = Math.min(n, t.w / e.w, (t.h - t.piso) / e.h));
+  // At its scale, or as much smaller as it takes to be seen whole. `arriba` is what it may stick out of the top
+  let n = Math.min(Math.max(1, Math.round(t.escala)), t.w / e.w, (t.h - t.piso + (t.centrar ? 0 : t.arriba ?? 0)) / e.h);
   let r = t.centrar ? Math.round((t.h - e.h * n) / 2) : t.h - t.piso - e.h * n;
   return {
     k: n,
@@ -7251,7 +7330,7 @@ function jp(e, t, n, r = !1) {
   return a.className = `retrato`, a.width = 1, a.height = 1, a.dataset.key = e, i.append(a), r && i.append(Ap(n.w >= kp ? 2 : 1)), xp(e, t, r).then(e => {
     if (!e) return;
     let t = Op(e, n);
-    Sp(a, e, t.k), a.style.left = `${t.x}px`, a.style.top = `${t.y}px`
+    drawScaled(a, e, t.k), a.style.left = `${t.x}px`, a.style.top = `${t.y}px`
   }).catch(() => void 0), i
 }
 var 
@@ -7298,7 +7377,8 @@ function Vp(e = `rojo`, t = Lp, n = !1, alCargar) {
   return Pp(i).then(e => {
     let n = e.poses.quieto[0] ?? 0,
       x0 = n * e.cuadro.ancho,
-      y0 = e.filas.conBola * e.cuadro.alto;
+      // Its original drawing: those with a Poké Ball added for the fights show the row without it (menuRow)
+      y0 = e.filas[e.menuRow ?? `conBola`] * e.cuadro.alto;
     r.append(Dp(cn(`${Kf}${i}.png`), x0, y0, e.cuadro.ancho, e.cuadro.alto, t, (c, k) => alCargar?.(e, {
       x: c.x - x0,
       y: c.y - y0,
@@ -7634,8 +7714,7 @@ var _m = () => Gp().coleccion,
     w: 84,
     h: 56,
     piso: 2,
-    escala: 2,
-    ajustar: !0
+    escala: 2
   },
   ym = 150;
 
@@ -11259,7 +11338,7 @@ function av(e, t) {
     texto: n.pelear,
     accion: null
   } : e.tipo === `empezar` ? {
-    texto: n.elegirStarters,
+    texto: n.elegirStarters(startersCount()),
     accion: `starters`
   } : t ? {
     texto: e.sigue.enRun ? n.continuar(e.sigue.proximo) : n.pelearContra((e.sigue.actual ?? e.sigue.rivales.at(-1))?.nombre ?? e.sigue.proximo),
@@ -11420,9 +11499,9 @@ function hv(e, t, n) {
     "data-forma": `/ /`
   }, r.empeza), k(`h2`, {
     class: `px24 txt-duro`
-  }, r.eligiTusStarters), k(`p`, {
+  }, r.eligiTusStarters(startersCount())), k(`p`, {
     class: `regla-heroe`
-  }, r.tresPokemon)] : e.tipo === `cargando` ? [k(`span`, {
+  }, r.tresPokemon(startersCount()))] : e.tipo === `cargando` ? [k(`span`, {
     class: `marca-ctx`,
     "data-forma": `/ /`
   }, r.sigueMarca), k(`h2`, {
@@ -16128,7 +16207,7 @@ var BS = e => `#${String(e%1e3).padStart(3,`0`)}`,
   });
 
 function HS(e, t, n, r = e => e) {
-  if (e.includes(t) || e.length >= 1) return null;
+  if (e.includes(t) || e.length >= startersCount()) return null;
   let i = n(t),
     a = e.find(e => n(e) === i);
   return a ? be().eleccion.yaTenes(r(a)) : null
@@ -16142,7 +16221,8 @@ function US(e, t, n) {
     error: null
   } : HS(e.elegidos, t, n) === null ? {
     ...e,
-    elegidos: [t],
+    // With all of them picked, the new one takes the place of the last
+    elegidos: [...e.elegidos.slice(0, startersCount() - 1), t],
     viendo: t,
     error: null
   } : {
@@ -16218,9 +16298,9 @@ var qS = {
         class: `titulo-starters`
       }, k(`h2`, {
         class: `px24 txt-duro`
-      }, r.starters.titulo), k(`p`, {
+      }, r.starters.titulo(startersCount())), k(`p`, {
         class: `nota`
-      }, r.starters.nota(5))), this.grilla, this.elegidos, this.ficha), this.pintar()
+      }, r.starters.nota(startersCount(), 5))), this.grilla, this.elegidos, this.ficha), this.pintar()
     }
     teclado(e) {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -16337,14 +16417,15 @@ var qS = {
       let e = this.estado,
         t = GS(e, this.tipo),
         n = q().starters,
-        r = D(e.enviando ? n.empezando : n.empezar, () => void this.confirmar(), {
+        total = startersCount(),
+        r = D(e.enviando ? n.empezando : n.empezar(total), () => void this.confirmar(), {
           rol: `primario`,
           grande: !0,
           tecla: `principal`
         });
       r.disabled = !t, r.dataset.foco = `primario`;
       let i = Array.from({
-          length: 1
+          length: total
         }, (t, r) => {
           let i = e.elegidos[r],
             a = i ? this.tipo(i) : void 0;
@@ -16360,11 +16441,11 @@ var qS = {
             class: `nv`
           }, n.nv(5)) : null)
         }),
-        a = 1 - e.elegidos.length,
-        o = e.error ?? (a > 0 ? n.falta : n.lista);
+        a = total - e.elegidos.length,
+        o = e.error ?? (a > 0 ? a === total ? n.falta(total) : n.faltan(a) : n.lista(total));
       this.elegidos.replaceChildren(k(`span`, {
         class: `ti`
-      }, n.tus3), k(`div`, {
+      }, n.tus3(total)), k(`div`, {
         class: `huecos-starters`
       }, ...i), k(`div`, {
         class: `pie-starters`
@@ -17138,7 +17219,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.8.3`,
+var FC = `V1.9.0`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18299,6 +18380,12 @@ function cw(e, t) {
       cambiar: e => se.fijarNotificaciones(e),
       que: w().ajustes.notificacionesQue,
       clase: `fila-notificaciones depende-sonido`
+    }), sw({
+      nombre: w().ajustes.segundoPlano,
+      prendido: se.ajustes.muteInBackground,
+      cambiar: e => se.setMuteInBackground(e),
+      que: w().ajustes.segundoPlanoQue,
+      clase: `fila-segundo-plano depende-sonido`
     }), k(`div`, {
       class: `fila-ajuste`
     }, k(`div`, {
@@ -18470,7 +18557,7 @@ var PReditorTactil = class {
       class: `banco-t`
     }, ...PRmuestraTactil.slice(0, BENCH_SLOTS).map(e => k(`div`, {
       class: `ret-t`
-    }, jp(e, `propio`, {
+    }, jp(e, `frente`, {
       w: 60,
       h: 60,
       piso: 0,
@@ -19123,7 +19210,7 @@ function Zw(e, t, PRx) {
       }, e.hecho ? A(`tilde`, 1) : k(`i`, {
         class: `por-hacer`,
         "aria-hidden": `true`
-      }), k(`span`, {}, e.texto ?? K().primerosPasos.pasos[e.id]), r ? T(r) : null)
+      }), k(`span`, {}, e.texto ?? (e.id === `starters` ? K().primerosPasos.pasos.starters(startersCount()) : K().primerosPasos.pasos[e.id])), r ? T(r) : null)
     });
   return ct({
     acento: `propio`,
@@ -21837,5 +21924,8 @@ export {
   prKeyCampo,
   prKeyHud,
   preloadTrainerSheets,
+  fitPortrait,
+  frontTexture,
+  preloadPictures,
   Em as $, lh as A, ns as At, Vm as B, na as Bt, Hm as C, Is as Ct, qm as D, Cs as Dt, uh as E, Ss as Et, Rm as F, va as Ft, dh as G, Xm as H, ki as Ht, Pm as I, sh as J, ch as K, Jm as L, ua as Lt, Km as M, _o as Mt, th as N, fo as Nt, Um as O, ls as Ot, Lm as P, co as Pt, Zm as Q, zm as R, Im as S, R as St, Gm as T, Ts as Tt, Qm as U, Oi as Ut, Mm as V, Ji as Vt, $m as W, oh as X, Ym as Y, rh as Z, _h as _, Hf as _t, IT as a, eh as b, Rc as bt, fg as c, wp as ct, wh as d, ap as dt, Om as et, xh as f, rp as ft, vh as g, Vf as gt, yh as h, Uf as ht, jm as it, fh as j, ts as jt, Bm as k, hs as kt, Ch as l, jp as lt, bh as m, ip as mt, Am as nt, iC as o, Th as p, mp as pt, ah as q, NT as r, Dm as rt, vv as s, Cp as st, km as tt, Eh as u, gh as v, Wm as w, Os as wt, Fm as x, Rs as xt, mh as y, Nm as z, la as zt
 };

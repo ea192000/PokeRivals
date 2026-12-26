@@ -380,7 +380,8 @@
   var POOL_STARTERS = ["bulbasaur","charmander","squirtle","pikachu","pidgey","nidoran-f","machop","abra","geodude","gastly","sandshrew","eevee"];
   var TOPES = [14,21,26,31,37,42,47,50,54,56,58,60,63];
   var NIVELES_HUECO = [1,1,10,16];
-  // Cap of Pokémon in the team: 2 at the start and one more every 2 badges (2nd, 4th, 6th, 8th)
+  // Cap of Pokémon in the team: 2 at the start and one more every 2 badges (2nd, 4th, 6th, 8th). The start mode chosen
+  // when creating the profile changes it (topeEquipo)
   var EQUIPO = { inicial: 2, medallasPorLugar: 2, maximo: 6 };
   // Route battles that pay gold per day (client: combatesQuePaganPorDia in resumenDeFin.js)
   var PAGOS_POR_DIA = 100;
@@ -1136,8 +1137,16 @@
     return PUBLICO.ruta + m * (PUBLICO.gimnasioUltimo - PUBLICO.ruta) / 8;
   }
   function topeActual(progreso) { return TOPES[medallasDe(progreso)] || 100; }
+  // Start modes, by how many starters you pick: 1 (CLASSIC), 2 (QUICK: one slot ahead) or 3 (DIRECT: every slot from the
+  // start). A profile from before they existed is CLASSIC
+  function startersOf(x) {
+    var n = x ? Number(x.starters) : 0;
+    return n === 2 || n === 3 ? n : 1;
+  }
   function topeEquipo(progreso) {
-    return Math.min(EQUIPO.maximo, EQUIPO.inicial + Math.floor(medallasDe(progreso) / EQUIPO.medallasPorLugar));
+    var n = startersOf(progreso);
+    if (n === 3) return EQUIPO.maximo;
+    return Math.min(EQUIPO.maximo, EQUIPO.inicial + n - 1 + Math.floor(medallasDe(progreso) / EQUIPO.medallasPorLugar));
   }
   // How many a trainer brings out. The roster in datos is not touched: only those that come out are trimmed
   // (the first N). Leaders (last of their stage): your cap, +1 on even stages (Misty, Erika,
@@ -1169,12 +1178,18 @@
   // ---------- Profile state (the "server") ----------
 
   var CLAVE_HARDCORE = "pr.hardcore";
+  // Start mode (startersOf), saved on creation like the hardcore flag
+  var STARTERS_KEY = "pr.starters";
+  function savedStarters(nombre) {
+    try { return startersOf({ starters: g0.call(real, PREFIJO + nombre + ":" + STARTERS_KEY) }); } catch (err) { return 1; }
+  }
 
-  function estadoInicial(apodo, hardcore) {
+  function estadoInicial(apodo, hardcore, starters) {
     return {
       v: 1,
       apodo: apodo,
       hardcore: !!hardcore,
+      starters: startersOf({ starters: starters }),
       marcas: [],
       progreso: null,
       coleccion: [],
@@ -1274,6 +1289,7 @@
             if (g0.call(real, PREFIJO + this.nombre + ":" + CLAVE_HARDCORE) === "1") e.hardcore = true;
           } catch (err) { /* no storage */ }
         }
+        if (!e.starters) e.starters = savedStarters(this.nombre);
         return e;
       }
     } catch (e) { /* corrupt: it is recreated */ }
@@ -1282,14 +1298,14 @@
     // The name shown starts as the one typed when the profile was created (entrar), not its key
     var apodo = null;
     try { apodo = g0.call(real, PREFIJO + this.nombre + ":poketournament.apodo"); } catch (err) { /* no storage */ }
-    return estadoInicial(apodo || this.nombre, hc);
+    return estadoInicial(apodo || this.nombre, hc, savedStarters(this.nombre));
   };
 
   // NEW GAME + (gold button in the top bar, index.js PRngPlus), as champion and outside a gym or challenge: the profile
   // starts again as a new one that skips the tutorial and the starter. It keeps only the first Pokémon of the active team
   // as it is (items, attacks, passives, nature, EV, shiny) but back at level 5, plus what is the account's: Pokédex,
   // claimed missions and achievements (the unclaimed ones and their counters start again), unlocked trainers and
-  // arenas, marks and hardcore. Everything else (badges, gold, items, the rest of the collection, events, legendaries,
+  // arenas, marks, hardcore and the start mode (its slots; it still begins with one Pokémon). Everything else (badges, gold, items, the rest of the collection, events, legendaries,
   // lab...) is lost. progreso.newGamePlus counts the rounds: +1 CPU skill each (game-rules.js), and the lab, training
   // and shop items open from the start. The other keys of the profile (network rooms, blocked players, settings) stay.
   ServidorLocal.prototype.puedeNuevaPartidaPlus = function () {
@@ -1308,7 +1324,7 @@
     if (!this.puedeNuevaPartidaPlus()) return false;
     var m = this.inicialNuevaPartidaPlus();
     if (!m) return false;
-    var nuevo = estadoInicial(e.apodo, e.hardcore);
+    var nuevo = estadoInicial(e.apodo, e.hardcore, e.starters);
     sumarJugado(e);
     ["marcas", "pokedex", "megas", "megasShiny", "shinyOculto", "reclamadas", "unlocked", "dia", "creado", "tiempoJugado", "equiposCampeones"].forEach(function (k) {
       if (e[k] !== undefined) nuevo[k] = JSON.parse(JSON.stringify(e[k]));
@@ -1317,7 +1333,7 @@
     inicial.slot = 0;
     inicial.nivel = 5;
     nuevo.progreso = { medallas: 0, caramelos: 0, oro: 0, boletos: 0, rutas: 0, caramelosComprados: 0, pagadosHoy: 0, primerasVictorias: 0,
-      newGamePlus: ((e.progreso && e.progreso.newGamePlus) || 0) + 1 };
+      newGamePlus: ((e.progreso && e.progreso.newGamePlus) || 0) + 1, starters: startersOf(e) };
     nuevo.coleccion = [inicial];
     nuevo.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().primero, lugares: [0], sets: { 0: fotoDeSet(inicial) } }], activo: 0, favoritos: [] };
     nuevo.eventos = { hechas: [] };
@@ -1328,6 +1344,8 @@
       try { r0.call(real, PREFIJO_RESPALDO_NG + this.nombre); } catch (err2) { /* no storage */ }
       return false;
     }
+    // The page reloads now: the time played must not save the old profile over the new one (pagehide)
+    jugado.servidor = null;
     return true;
   };
 
@@ -3729,17 +3747,17 @@
 
       case "historiaEmpezar": {
         if (e.progreso) { this.cola.push(this.mensajeHistoria(n, "yaEmpezo")); return true; }
-        // You start with a single starter; the second comes from the Safari
+        // As many as the start mode says, all different; the rest come from the Safari
         var dexes = msg.starters;
-        if (!Array.isArray(dexes) || dexes.length !== 1) { this.cola.push(this.mensajeHistoria(n, "starters")); return true; }
+        if (!Array.isArray(dexes) || dexes.length !== startersOf(e) || dexes.some(function (d, i) { return dexes.indexOf(d) !== i; })) { this.cola.push(this.mensajeHistoria(n, "starters")); return true; }
         var keys = dexes.map(function (d) { return self.keyDe(d); });
         var valido = keys.every(function (k) { return k && POOL_STARTERS.indexOf(k) !== -1; });
         if (!valido) { this.cola.push(this.mensajeHistoria(n, "starters")); return true; }
-        e.progreso = { medallas: 0, caramelos: 0, oro: 0, boletos: 0, rutas: 0, caramelosComprados: 0, pagadosHoy: 0, primerasVictorias: 0 };
+        e.progreso = { medallas: 0, caramelos: 0, oro: 0, boletos: 0, rutas: 0, caramelosComprados: 0, pagadosHoy: 0, primerasVictorias: 0, starters: startersOf(e) };
         e.coleccion = dexes.map(function (d, i) {
           return { slot: i, dex: d, nivel: 5, movimientos: self.movimientosNuevos(d, 5) };
         });
-        e.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().primero, lugares: [0] }], activo: 0, favoritos: [] };
+        e.equipos = { equipos: [{ nombre: TEXTOS_EQUIPO().primero, lugares: dexes.map(function (d, i) { return i; }) }], activo: 0, favoritos: [] };
         this.guardar();
         this.cola.push(this.mensajeHistoria(n));
         return true;
@@ -5104,6 +5122,8 @@
       return Math.min(EQUIPO.maximo, n + extraTutorial);
     },
     maximo: EQUIPO.maximo,
+    // How many starters this profile picks (its start mode)
+    starters: function () { return startersOf(servidorActivo && servidorActivo.estado); },
     paraTutorial: function (on) {
       extraTutorial = on ? 1 : 0;
     },
@@ -5714,7 +5734,7 @@
   }
 
   // Enters with a profile (creates it if it does not exist) and reloads. false if it could not.
-  // opts.hardcore only applies on creation (immutable afterwards).
+  // opts.hardcore and opts.starters (start mode: 1, 2 or 3) only apply on creation (immutable afterwards).
   function entrar(nombre, opts) {
     var u = normalizar(nombre);
     if (!u) return false;
@@ -5724,6 +5744,7 @@
       // The profile's key is u; the name shown is what was typed, cleaned (u if nothing is left)
       s0.call(real, PREFIJO + u + ":poketournament.apodo", nombreVisible(nombre) || u);
       if (opts && opts.hardcore) s0.call(real, PREFIJO + u + ":" + CLAVE_HARDCORE, "1");
+      if (opts && startersOf(opts) > 1) s0.call(real, PREFIJO + u + ":" + STARTERS_KEY, String(startersOf(opts)));
     }
     // New profile (or old without a language): inherits the login screen's, not the browser's.
     var claveIdioma = PREFIJO + u + ":poketournament.idioma";

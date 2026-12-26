@@ -20,18 +20,19 @@
   "conBola": 0,
   "sinBola": 1
  },
+ "menuRow": "sinBola",
  "cuadros": [
   {
    "columna": 0,
    "hoja": 1,
    "bola": false,
    "mano": {
-    "x": 11.0,
-    "y": 37.4
+    "x": 19,
+    "y": 26
    },
    "salida": {
-    "x": 11.0,
-    "y": 37.4
+    "x": 19,
+    "y": 26
    }
   }
  ],

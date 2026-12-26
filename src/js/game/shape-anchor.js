@@ -5,20 +5,23 @@ function oe(e) {
   return e === 0 ? -1 : 1
 }
 
+// Where a side can throw its Pokémon: two thirds of its half of a usual field, never past the middle of a narrow one, and
+// inside the fence that closes the field when that fence does not hurt (dojo)
 function x(e, t = n) {
-  let r = 2 * t.halfWidth / 3,
-    i = t.halfWidth - r;
-  return oe(e) < 0 ? {
-    xMin: -t.halfWidth,
-    xMax: -i,
-    zMin: 0,
-    zMax: t.depth
-  } : {
-    xMin: i,
-    xMax: t.halfWidth,
-    zMin: 0,
-    zMax: t.depth
+  let i = Math.max(0, t.halfWidth - 2 * n.halfWidth / 3),
+    a = {
+      xMin: -t.halfWidth,
+      xMax: t.halfWidth,
+      zMin: 0,
+      zMax: t.depth
+    };
+  for (let { tipo: e, dana: n, forma: r } of t.obstaculos ?? []) {
+    if (e !== `cerco` || n !== !1 || r.forma !== `rect`) continue;
+    let o = r.zMin <= 0 && r.zMax >= t.depth,
+      s = r.xMin <= -t.halfWidth && r.xMax >= t.halfWidth;
+    o && r.xMin <= -t.halfWidth && (a.xMin = Math.max(a.xMin, r.xMax)), o && r.xMax >= t.halfWidth && (a.xMax = Math.min(a.xMax, r.xMin)), s && r.zMin <= 0 && (a.zMin = Math.max(a.zMin, r.zMax)), s && r.zMax >= t.depth && (a.zMax = Math.min(a.zMax, r.zMin))
   }
+  return oe(e) < 0 ? a.xMax = -i : a.xMin = i, a
 }
 
 function C(e = 0, t = 1) {
@@ -27,9 +30,8 @@ function C(e = 0, t = 1) {
 }
 
 function w(e, t = n, r = 0, i = 1) {
-  let a = x(e, t);
   return {
-    x: (a.xMin + a.xMax) / 2,
+    x: oe(e) * 2 * t.halfWidth / 3,
     z: t.depth / 2 + C(r, i)
   }
 }

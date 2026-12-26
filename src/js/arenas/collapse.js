@@ -6,7 +6,7 @@ import { n as E } from "/js/engine/canvas-renderer.js";
 import { oo as En, ho as kn } from "/js/arenas/common/cracks.js";
 import { mt as Et, J as St, ft as Tt } from "/js/game/shape-bounds.js";
 import { Ut as PRI_ear_Ut, qt as PRI_ear_qt } from "/js/arenas/common/hole.js";
-import { gi as PR_seg_sd } from "/js/arenas/common/pieces-base.js";
+import { columnaDePiedra } from "/js/arenas/common/column.js";
 import { t as T } from "/js/game/textures.js";
 import { ja as _, ka as v } from "/js/rules/regions.js";
 import { $ as an } from "/js/game/shape-distance.js";
@@ -270,53 +270,18 @@ var PR_seg_ed = class {
 
 var PR_seg_id = [3817032, 6975616, 10002606, 13160152];
 
-function PR_seg_ld(e, t, n, r, i) {
-  let a = n / 2;
-  for (let n = Math.ceil(t - a); n < t + a; n++) PRI_emb_d(e, n, r, PRI_emb_p(PR_seg_id, i + PR_seg_sd((n + .5 - t) / a) * .5, n, r))
-}
-
-function PR_seg_cd(e, t, n, r, i, a = 0) {
-  let o = n / 2;
-  for (let n = Math.ceil(t - o); n < t + o; n++) {
-    let s = (n + .5 - t) / o,
-      c = Math.abs(Math.round(s * 4) - s * 4) < .18 ? -.16 : 0;
-    PRI_emb_d(e, n, r, PRI_emb_p(PR_seg_id, .12 + PR_seg_sd(s) * .7 + c + a + (PRI_emb_o(n, r, i) - .5) * .08, n, r))
-  }
-}
-
 var PR_seg_ad = 1974568;
 
-var PR_seg_od = 14212324;
-
-function PR_seg_ud(e, t, n, r) {
-  let i = e + 4,
-    a = PRI_emb_u(i, t),
-    o = i / 2;
-  PR_seg_ld(a, o, i, t - 1, .1), PR_seg_ld(a, o, i, t - 2, .1), PR_seg_ld(a, o, i, t - 3, .38), PR_seg_ld(a, o, i - 2, t - 4, .12), PR_seg_ld(a, o, i - 2, t - 5, .4);
-  let s = e - 2;
-  if (!r) {
-    for (let e = 7; e < t - 5; e++) PR_seg_cd(a, o, s, e, n);
-    return PR_seg_ld(a, o, i - 2, 6, .12), PR_seg_ld(a, o, i - 2, 5, .42), PR_seg_ld(a, o, i, 4, .14), PR_seg_ld(a, o, i, 3, .46), PR_seg_ld(a, o, i, 2, .5), PR_min_A(a, PR_seg_ad), {
-      lienzo: a,
-      pieX: Math.floor(o),
-      baseAncho: e
-    }
-  }
-  let c = s / 2;
-  for (let e = Math.ceil(o - c); e < o + c; e++) {
-    let r = (e + .5 - o) / c,
-      i = 2 + Math.floor(PRI_emb_o(e >> 1, 0, n) * 5) + (PRI_emb_o(e, 1, n) < .3 ? 2 : 0) + Math.round((1 - Math.abs(r)) * 1.5);
-    for (let o = i; o < t - 5; o++) {
-      let t = Math.abs(Math.round(r * 4) - r * 4) < .18 ? -.16 : 0;
-      PRI_emb_d(a, e, o, PRI_emb_p(PR_seg_id, .12 + PR_seg_sd(r) * .7 + t + (PRI_emb_o(e, o, n) - .5) * .08, e, o))
-    }
-    PRI_emb_d(a, e, i, PR_seg_od), PRI_emb_o(e, 2, n) < .5 && PRI_emb_d(a, e, i + 1, PRI_emb_p(PR_seg_id, .9, e, i + 1))
-  }
-  return PR_min_A(a, PR_seg_ad), {
-    lienzo: a,
-    pieX: Math.floor(o),
-    baseAncho: e
-  }
+function PR_seg_ud(e, t, n) {
+  let r = columnaDePiedra({
+    ancho: e,
+    alto: t,
+    paleta: PR_seg_id,
+    estrias: 11,
+    juntas: 14,
+    semilla: n
+  });
+  return PR_min_A(r.lienzo, PR_seg_ad), r
 }
 
 var PR_seg_qd = {
@@ -400,7 +365,7 @@ var PR_seg_Jd = class {
       })
     }
     e.obstaculos.forEach((r, i) => {
-      r.tipo === `muro` && r.forma.forma === `circulo` && this.columnas.push(new PR_seg_ed(`derrumbe:columna:${e.id}:${i}`, r.forma, PR_seg_ud(Math.round(r.forma.radio * 2), PR_seg_qd.alto, 3073 + i * 7, !1), t, n))
+      r.tipo === `muro` && r.forma.forma === `circulo` && this.columnas.push(new PR_seg_ed(`derrumbe:columna:${e.id}:${i}`, r.forma, PR_seg_ud(Math.round(r.forma.radio * 2), PR_seg_qd.alto, 3073 + i * 7), t, n))
     })
   }
   update(e, t, n) {

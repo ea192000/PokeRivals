@@ -2,7 +2,7 @@ import { Kc } from "/js/game/fence-hit.js";
 import { aa, oa, sa } from "/js/game/map-at-time.js";
 import { shadowTexture } from "/js/game/dotted-shadow.js";
 import { Y as rr } from "/js/arenas/common/pair-colors.js";
-import { w as Gn, C as nr } from "/js/game/shape-anchor.js";
+import { w as Gn, C as nr, x as throwZone } from "/js/game/shape-anchor.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["js/engine/web-gpu-renderer.js", "js/engine/canvas-pool.js", "js/engine/filter.js", "js/engine/render-target-system.js", "js/engine/gc-managed-hash.js", "js/engine/get-texture-batch-bind-group.js", "js/engine/get-texel-range-rects.js", "js/engine/web-gl-renderer.js", "js/engine/canvas-renderer.js", "js/engine/canvas-utils.js", "js/engine/graphics-context.js"]))) => i.map(i => d[i]);
 import {
   D as e,
@@ -123,6 +123,7 @@ import {
   Sn as xt,
   Wt as St,
   X as Ct,
+  $ as rivalsOf,
   Z as wt,
   _n as T,
   duracionSalto,
@@ -154,7 +155,8 @@ import {
   yn as qt,
   yt as O,
   z as Jt,
-  prGolpeAlcanza
+  prGolpeAlcanza,
+  prFaseHorario
 } from "/js/game/curves.js";
 import {
   a as Yt,
@@ -230,6 +232,7 @@ import {
   y as Pn,
   prKeyCampo,
   preloadTrainerSheets,
+  preloadPictures,
   zt as Fn
 } from "/js/game/index.js";
 import {
@@ -318,11 +321,6 @@ import {
 import {
   n as Ar
 } from "/js/game/electric-arcs.js";
-// P1 / P2 mark: opacity breathing between min and 1 (marcarIguales)
-var MARCA_RESPIRA = {
-  min: .25,
-  periodo: 2
-};
 var jr;
 
 function Mr(e) {
@@ -1948,7 +1946,7 @@ function Mi(e, t) {
   return t.canJump ? (At(e).add(new Wt(t)), O(e, {
     tipo: `salto`,
     quien: t
-  }), !0) : !1
+  }), !0) : (window.__PR_CLIMA?.sinSalto?.(t) && t.playGroundHop?.(), !1)
 }
 
 function Ni(e) {
@@ -2245,10 +2243,17 @@ function la(e) {
 // {cinta} = the conveyors do not push it (floating). Without r: the flags of the bot that is thinking (mirarGas),
 // so its dodge / kite / escape points also cross what does not hurt it.
 var prRiesgoBot = null;
+// Something of the arena that still hurts whoever steps on it (TORRE's electric plates, lit for 15 s): not only its warning
+function hurtsNow(map, o, pos) {
+  if (!o.golpe || !o.horario) return !1;
+  let s = prFaseHorario(o.horario, map.reloj ?? 0);
+  return s.fase === `encendido` && s.hace <= (o.golpe.dura ?? o.horario.dura ?? 0) && (o.golpe.radio === void 0 ? prPuntoEnForma(o.forma, pos, S.bodyRadius) : prGolpeAlcanza(o, pos))
+}
+
 function R(e, t, n = null, r = prRiesgoBot ?? !1) {
   let gas = r === !0 || !!r?.gas,
     lava = !!r?.lava;
-  if (!lava && be(e, t) || !gas && ge(e, t) || xe(e, t) !== null || e.avisos?.some(e => e.obstaculo.tipo !== `cerco` && (prPuntoEnForma(e.obstaculo.forma, t, S.bodyRadius) || e.obstaculo.golpe !== void 0 && prGolpeAlcanza(e.obstaculo, t))) || e.avisos && e.obstaculos.some(e => e.tipo === `geiser` && prPuntoEnForma(e.forma, t, S.bodyRadius))) return !0;
+  if (!lava && be(e, t) || !gas && ge(e, t) || xe(e, t) !== null || e.avisos?.some(e => e.obstaculo.tipo !== `cerco` && (prPuntoEnForma(e.obstaculo.forma, t, S.bodyRadius) || e.obstaculo.golpe !== void 0 && prGolpeAlcanza(e.obstaculo, t))) || e.avisos && e.obstaculos.some(o => o.tipo === `geiser` && prPuntoEnForma(o.forma, t, S.bodyRadius) || hurtsNow(e, o, t))) return !0;
   let i = r?.cinta ? null : pe(e, t);
   if (i && !da(e, i, t, n)) return !0;
   if (gas) return !1;
@@ -2976,7 +2981,13 @@ var V = {
   cercaMin: xt.cerca + 40,
   ideal: 180,
   pesoCamino: 1,
-  viaje: 160
+  viaje: 160,
+  // Without seeing any rival: how long it stays hidden, and how near a hole it has to look to be sure that nobody is there
+  // (closer than what gives away whoever hides)
+  esperaSinVer: 8,
+  mira: xt.cerca * .75,
+  // Range it keeps with a rival it has found in a hole: from further away it would lose it again
+  pegado: xt.cerca * .5
 };
 
 function $a(e) {
@@ -3004,14 +3015,45 @@ var to = class {
     sombra = null;
     ultima = null;
     desde = 0;
+    golpes = null;
+    // Without seeing any rival: since when it waits hidden, and the holes it has already looked into
+    esperaDesde = null;
+    mirados = new Set;
     constructor(e) {
       this.perilla = e
+    }
+    rivalSeen() {
+      this.esperaDesde = null, this.mirados.clear()
+    }
+    // No rival in sight in AMBUSH: hidden, it stays for a while; then it looks into the holes, first the one nearest to where it
+    // last saw a rival, and hides again if there is nobody. lastSeen: that place, or null
+    withoutRival(now, me, lastSeen) {
+      let holes = $a(me.mapa);
+      if (!holes.length) return null;
+      let hit = this.golpes !== null && me.hitsTaken > this.golpes;
+      this.golpes = me.hitsTaken;
+      if (this.activo(me) && me.hundido && !hit) {
+        this.esperaDesde ??= now;
+        if (now - this.esperaDesde < V.esperaSinVer) return {
+          x: 0,
+          z: 0
+        }
+      } else hit && (this.esperaDesde = -1 / 0);
+      holes.forEach((h, i) => C(me.pos, h.centro) < V.mira && this.mirados.add(i));
+      let from = lastSeen ?? me.pos,
+        left = holes.map((h, i) => i).filter(i => !this.mirados.has(i));
+      if (!left.length) return this.rivalSeen(), {
+        x: 0,
+        z: 0
+      };
+      let next = left.reduce((a, b) => C(from, holes[b].centro) < C(from, holes[a].centro) ? b : a);
+      return b(me.pos, holes[next].centro)
     }
     activo(e) {
       return this.perilla > 0 && e.seEscondeEnSombras && e.mapa.obstaculos.some(e => e.tipo === `sombra`)
     }
     reiniciar() {
-      this.fase = `ir`, this.sombra = null, this.ultima = null
+      this.fase = `ir`, this.sombra = null, this.ultima = null, this.golpes = null, this.rivalSeen()
     }
     tiro(e) {
       this.fase === `ir` || this.fase === `pelear` && e - this.desde < V.pelea || (this.ultima = this.sombra ?? this.ultima, this.sombra = null, this.fase = `ir`)
@@ -3021,6 +3063,9 @@ var to = class {
     }
     rumbo(e, t, n) {
       if (!this.activo(t)) return null;
+      // Hit: hiding is no use, it comes out and fights. Each new hit restarts the time it fights before hiding again
+      let g = this.golpes;
+      this.golpes = t.hitsTaken, g !== null && t.hitsTaken > g && (this.fase === `pelear` || (this.ultima = this.sombra ?? this.ultima), this.fase = `pelear`, this.desde = e);
       let r = $a(t.mapa);
       if (this.fase === `pelear`) return null;
       let i = t.hp / Math.max(1, t.maxHp);
@@ -3554,12 +3599,14 @@ var Lo = class {
       this.lavaRefugio = this.perillas.prefiereGas && this.terreno.lavaInofensiva
     }
     visto(e) {
-      this.ultimoVisto = e, this.patrulla.reiniciar()
+      this.ultimoVisto = e, this.patrulla.reiniciar(), this.acecho.rivalSeen()
     }
     pasar(e) {
       this.strafeTimer -= e, this.quietoLeft -= e, !(this.strafeTimer > 0) && (this.strafeTimer = Ro.strafeEvery * (.6 + this.azar.siguiente() * .8), this.strafeSign = this.azar.siguiente() < .5 ? -1 : 1, this.perillas.quieto > 0 && this.azar.siguiente() < this.perillas.quieto && (this.quietoLeft = this.perillas.quietoSegundos))
     }
     buscar(e, t) {
+      let hunt = this.acecho.withoutRival(this.reloj, t, this.ultimoVisto);
+      if (hunt) return this.animarPaso(t, hunt.x || hunt.z ? this.caminar(e, t, hunt) : !1);
       let n = te(t.pos, this.ultimoVisto);
       if (!n && this.perillas.sufreNiebla && (y(t).niebla || window.__PR_NIEBLA_CLIMA) && (this.ultimoVisto = null, n = this.patrulla.rumbo(y(t), t.pos)), !n) {
         y(t).superficie === `hielo` && prResbala(t) && this.caminar(e, t, {
@@ -3920,6 +3967,8 @@ var G = {
     defensa;
     areas;
     sinBlanco = !1;
+    // It does everything but attack (evadir)
+    sinAtacar = !1;
     castTimer = 1;
     supportTimer = 1.5;
     salidaLeft = 0;
@@ -3999,8 +4048,18 @@ var G = {
       let r = this.percibir(e, t, n);
       if (!r) return;
       let i = this.preparar(e, t, r);
+      if (this.sinAtacar) return this.evadir(e, t, r, n, i);
       this.reaccionar(e, t, r, n, i) || this.cuidarse(e, t, r, n, i) || (this.salirDeAreas(e, t, n) || this.moveAround(e, t, r, i, n), this.lanzar(t, r, n, i))
     }
+    // MOVERSE in training: everything it does in a fight (walking, jumping, dodging, hiding, using the arena) without
+    // any of its moves
+    evadir(e, t, n, r, i) {
+      // It never shoots: its time fighting runs out as if it had, so it goes back to hiding
+      this.pies.acecho.tiro(this.reloj);
+      if (this.defensa.esquivar(t, r) || this.pies.huirPorBaldosa(e, t, n, G.range) || this.pies.nido.cuidarse(e, t) || this.salirDeLava(e, t, n, r) || this.perillas.dashOut && this.defensa.salirConDash(t, n, r) || t.isBusy && !t.canMove) return;
+      this.salirDeAreas(e, t, r) || this.moveAround(e, t, n, i, r)
+    }
+    // The tutorial: it only walks around and dodges
     updateSinAtacar(e, t, n) {
       if (this.azar = ft(n), !t.isAlive) {
         this.vivo = !1, this.apuntado = null;
@@ -4012,10 +4071,16 @@ var G = {
       let r = this.pies.patrulla.rumbo(y(t), t.pos);
       this.pies.animarPaso(t, r ? this.pies.caminar(e, t, r) : !1)
     }
+    // Rivals on the field and none in sight (a hole of AMBUSH, Substitute, the fog): the move that reveals them, if it has one
+    lookFor(e, t) {
+      if (this.sinAtacar || t.isBusy || t.isLocked || !rivalsOf(e, t).some(r => r.isAlive && !r.isRetired)) return !1;
+      let move = t.moves.find(m => N(m.id)?.bot?.revealsHidden && t.canCast(m) && !dt(m.clase, t.isTaunted));
+      return !!move && Ai(e, t, move, t.pos)
+    }
     percibir(e, t, n) {
       this.defensa.mirar(t, n), this.areas.mirar(t, n, this.reloj), this.perillas.castigo && this.castigo.mirar(this.reloj, t.hp, t.maxHp), this.pies.mirarGas(t);
       let r = this.perillas.sufreNiebla ? qa(n, t) : Ct(n, t);
-      if (!r) this.apuntado = null, jt(`segundosSinVer`, e), !this.defensa.esquivar(t, n) && (!t.isBusy || t.canMove) && this.pies.buscar(e, t);
+      if (!r) this.apuntado = null, jt(`segundosSinVer`, e), !this.defensa.esquivar(t, n) && !this.lookFor(n, t) && (!t.isBusy || t.canMove) && this.pies.buscar(e, t);
       else return this.pies.visto(r.pos), r
     }
     preparar(e, t, n) {
@@ -4112,10 +4177,11 @@ var G = {
       })
     }
     moveAround(e, t, n, r, i) {
-      if (this.pies.acechar(e, t, n)) return;
+      let found = n.seEscondeEnSombras && Re(y(t), n.pos);
+      if (!(found && t.hp / t.maxHp >= V.vidaBaja) && this.pies.acechar(e, t, n)) return;
       let a = this.apuntado;
       this.pies.rodear(e, t, n, r, {
-        rango: this.rangoDe(t, r),
+        rango: found ? V.pegado : this.rangoDe(t, r),
         kiteaForzado: this.kiteaForzado,
         apuntado: a && !a.defensa ? a.move : null
       }, i)
@@ -4245,7 +4311,7 @@ var G = {
       if (!l) {
         let o = this.argsDe(e, t, n, r),
           // Variety among convenient support moves: the first in the list does not always win.
-          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform` || t.id === `reflect-type` || t.id === `destiny-bond` || t.id === `memento` || t.id === `healing-wish` || t.id === `lock-on` || t.id === `mind-reader`));
+          d = e.moves.filter(t => e.canCast(t) && (N(t.id)?.bot?.wants(t, o) ?? !1) && (t.id === `sunny-day` || t.id === `rain-dance` || t.id === `sandstorm` || t.id === `snowscape` || t.id === `electric-terrain` || t.id === `grassy-terrain` || t.id === `psychic-terrain` || t.id === `trick-room` || t.id === `wonder-room` || t.id === `magic-room` || t.id === `gravity` || t.id === `mist` || t.id === `defog` || t.id === `transform` || t.id === `reflect-type` || t.id === `destiny-bond` || t.id === `memento` || t.id === `healing-wish` || t.id === `lock-on` || t.id === `mind-reader` || t.id === `splash`));
         if (d.length === 1) l = d[0];
         else if (d.length > 1) l = d[Math.floor(this.azar.siguiente() * d.length)]
       }
@@ -4413,7 +4479,7 @@ var ls = class {
       // Moving whirlpools (Remolinos / Movedizas) follow this clock, not the PC's: see prRelojMapa in curvas-*.js
       window.__PR_RELOJ_MAPA = 0, window.__PR_REMOLINOS?.reiniciar?.();
       this.reglas = e, this.arena = t, this.oyente = r.oyente ?? {}, this.azar = mt(r.semilla ?? pt()), this.mapa = aa(r.mapa ?? y(e)), this.conDeriva = oa(this.mapa), this.conSombras = this.mapa.obstaculos.some(e => e.tipo === `sombra`), e.mapa = this.mapa, this.partida = $e(n.map(e => ot(e.id, e.ladoId, e.actores.map(e => it(e.key, e.moves, e.maxHp, e.nivel, e.hp))))), this.jugadores = n.map(t => {
-        for (let n of t.actores) this.ladoDeActor.set(n, t.ladoId), n.azar = this.azar, n.mapa = this.mapa, n.alPisarLava = t => O(e, {
+        for (let n of t.actores) this.ladoDeActor.set(n, t.ladoId), n.azar = this.azar, n.mapa = this.mapa, n.peleaTerminada = !1, n.alPisarLava = t => O(e, {
           tipo: `lava`,
           a: n,
           dano: t
@@ -4430,7 +4496,7 @@ var ls = class {
           a: n,
           desde: t,
           hasta: r
-        }), n.seEscondeEnSombras = ps(t), n.guardarEnBanco();
+        }), n.seEscondeEnSombras = !0, n.guardarEnBanco();
         return {
           def: t,
           bot: r.cerebroDe?.(t),
@@ -4478,13 +4544,13 @@ var ls = class {
         cerca = 80 + 120 * lejos,
         lejosDe = p => rivales.length ? Math.min(...rivales.map(r => Math.hypot(r.x - p.x, r.z - p.z))) : 1 / 0;
       if (!siempre && lejosDe(base) >= cerca) return base;
-      let medio = this.mapa.halfWidth / 3,
+      let zona = throwZone(t.def.ladoId, this.mapa),
         intentos = 2 + Math.round(lejos * 6),
         mejor = base,
         dist = siempre ? -1 : lejosDe(base);
       for (let i = 0; i < intentos; i++) {
         let p = Wn({
-            x: base.x + (this.azar.siguiente() * 2 - 1) * medio,
+            x: zona.xMin + this.azar.siguiente() * (zona.xMax - zona.xMin),
             z: 60 + this.azar.siguiente() * (this.mapa.depth - 120)
           }, t.def.ladoId, this.mapa),
           d = lejosDe(p);
@@ -4670,8 +4736,7 @@ var ls = class {
       for (let e of this.jugadores)
         for (let t of e.def.actores) {
           let n = window.__PR_MARCAS_IGUALES !== !1 && vivos.includes(t) && cuantos.get(igual(t)) > 1 ? (this.ladoDeActor.get(t) === yo ? 1 : 2) : 0;
-          // Breathes between half and fully opaque, once every 2 s
-          t.ponerMarca?.(n), n && t.marca && (t.marca.alpha = MARCA_RESPIRA.min + (1 - MARCA_RESPIRA.min) * (.5 + .5 * Math.sin(this.reloj * Math.PI * 2 / MARCA_RESPIRA.periodo)))
+          t.ponerMarca?.(n)
         }
     }
     // Battle over: 1 s after the last KO every trainer withdraws its Pokémon, standing or fainted,
@@ -4915,7 +4980,12 @@ var ls = class {
     verFin() {
       if (!this.terminada && this.resultado()) {
         this.terminada = !0;
-        for (let e of this.jugadores) e.cambio = null, e.tiroPendiente = null
+        // From here on nothing else happens to anyone (curves.js peleaTerminada): the wind, the floor, the weather...
+        for (let e of this.jugadores) {
+          e.cambio = null, e.tiroPendiente = null;
+          for (let t of e.def.actores) t.peleaTerminada = !0
+        }
+        for (let e of this.arena) e.peleaTerminada = !0
       }
     }
   };
@@ -4933,11 +5003,7 @@ function fs(e, t) {
   }), !0)
 }
 
-function ps(e) {
-  return !e.local && e.ladoId === ms
-}
-var ms = 1,
-  hs = class {
+var hs = class {
     aura = new Bn;
     caster;
     apuntando;
@@ -5972,11 +6038,14 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     accion;
     tAccion = 0;
     cuadro;
-    bolaAfuera = 0;
+    // Its Pokémon is out: no Poké Ball in the hand, from the throw until it is called back
+    ballOut = !1;
     bola = null;
     haz = null;
     tiro = null;
     destruido = !1;
+    // Saying a phrase (trainer-speech.js): its portrait stays meanwhile
+    speaking = !1;
     constructor(e, t, n, r, i = {}) {
       this.ctx = e, this.ladoId = t, this.jugadorId = n, this.lado = r, // With two on a side, the first one goes at the bottom, the second at the top (as their HP bars read; the
       // teams and their Pokémon keep their order)
@@ -5997,7 +6066,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
     retirar(e, t, n) {
       if (this.destruido) return;
       let d = n ? retiradaDe(n) : qs;
-      this.haz?.cancelar(), this.empezar(this.seq.levanta, !0, d);
+      this.ballOut = !1, this.haz?.cancelar(), this.empezar(this.seq.levanta, !0, d);
       let r = new Ks(this.ctx, e, () => this.manoEnPantalla(), d, () => {
         this.haz = null, this.accion.cuadros === this.seq.levanta && this.empezar(this.seq.quieto, !0, 1 / 0), t()
       }, n);
@@ -6010,7 +6079,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       this.destruido || (this.empezar(this.seq.lamento, !1, Y.gesto), this.gota())
     }
     update(e) {
-      this.destruido || (this.tAccion += e, this.tiro && (this.tiro.falta -= e, this.tiro.falta <= 0 && this.soltar()), this.bolaAfuera = Math.max(0, this.bolaAfuera - e), this.tAccion >= this.accion.hasta && this.empezar(this.seq.quieto, !0, 1 / 0), this.cambiarDeArte(), this.cuadro = this.cuadroActual(), this.sprite.texture = this.textura(), this.ubicar())
+      this.destruido || (this.tAccion += e, this.tiro && (this.tiro.falta -= e, this.tiro.falta <= 0 && this.soltar()), this.tAccion >= this.accion.hasta && this.empezar(this.seq.quieto, !0, 1 / 0), this.cambiarDeArte(), this.cuadro = this.cuadroActual(), this.sprite.texture = this.textura(), this.ubicar())
     }
     destroy() {
       this.destruido || (this.destruido = !0, this.bola?.cancelar(), this.haz?.cancelar(), this.container.destroy({
@@ -6038,7 +6107,8 @@ var Is = J.vuelo + J.apertura + Y.regreso,
           x: this.container.x,
           y: this.container.y
         },
-        altura: this.arte.altura
+        altura: this.arte.altura,
+        speaking: this.speaking
       }
     }
     manoEnMundo() {
@@ -6102,7 +6172,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       if (this.tiro = null, !e) return;
       this.cuadro = this.seq.tiro[this.arte.suelta];
       let t = this.enMundo(this.arte.salida);
-      this.bolaAfuera = J.vuelo + J.apertura + Y.regreso;
+      this.ballOut = !0;
       let n = new Bs(this.ctx, t.pos, e.destino, () => e.alCaer(), {
         h0: t.altura,
         alVolar: e.alVolar,
@@ -6129,7 +6199,7 @@ var Is = J.vuelo + J.apertura + Y.regreso,
       return e[e.length - 1]
     }
     textura() {
-      let e = this.bolaAfuera > 0 || this.cuadro.pose === `tira` && this.cuadro.i >= this.arte.suelta ? this.arte.sinBola : this.arte.conBola;
+      let e = this.ballOut ? this.arte.sinBola : this.arte.conBola;
       return e[this.cuadro.pose][this.cuadro.i] ?? e.quieto[0]
     }
     ubicar() {
@@ -7237,6 +7307,8 @@ var fl = class {
   lados = new Map;
   ultimaApertura = new Map;
   bots = new Map;
+  // What the trainers say (trainer-speech.js, set by arena.js); null: nothing
+  speech = null;
   pasivos = new Set;
   quietos = new Set;
   constructor(e, t, n, r, i) {
@@ -7263,7 +7335,7 @@ var fl = class {
           alejaSalida: n.perillas?.alejaSalida ?? 0,
           pensarCambio: (e, t) => s.has(t) ? null : n.pensarCambio(e, t),
           update: (i, a) => {
-            if (s.has(t.id)) return void(this.quietos.has(t.id) || n.updateSinAtacar(i, a, e));
+            if (s.has(t.id) && !n.sinAtacar) return void(this.quietos.has(t.id) || n.updateSinAtacar(i, a, e));
             n.update(i, a, e);
             let o = n.apuntando;
             o && o !== r && gt(`auraDelBot`, () => e.fx.add(new hs(e, a, () => n.apuntando === o ? o.move : null))), r = o
@@ -7272,24 +7344,27 @@ var fl = class {
       },
       oyente: {
         alAvanzarJugador: (e, t) => gt(`entrenador`, () => this.entrenadores.get(e)?.update(t)),
-        tirar: (t, n) => gt(`tiroDeLaBola`, () => this.entrenadores.get(t)?.tirar(n, () => {}, () => {
+        tirar: (t, n) => (gt(`tiroDeLaBola`, () => this.entrenadores.get(t)?.tirar(n, () => {}, () => {
           this.ultimaApertura.set(t, this.reglas.reloj), fc(e, this.reglas.actorDe(t))
-        })),
-        retirar: (e, t, n) => gt(`retiro`, () => this.entrenadores.get(e)?.retirar(() => t.pos, () => {
+        })), this.speech && gt(`frase`, () => this.speech.onSend(t, this.comingOut(t)))),
+        // n: only when nobody comes out after it (the last one fainted, or the fight is over)
+        retirar: (e, t, n) => (gt(`retiro`, () => this.entrenadores.get(e)?.retirar(() => t.pos, () => {
           n?.()
-        }, t)),
+        }, t)), this.speech && !n && t.isAlive && gt(`frase`, () => this.speech.onRecall(e, t))),
         alKo: t => gt(`ko`, () => this.festejarKo(e, t)),
         alSalir: (t, n) => gt(`estadosDelQueSale`, () => pl(e, n))
       },
       semilla: r,
       retenerSalida: i
-    }), hc(e, n.flatMap(e => e.actores))
+    });
+    let actors = n.flatMap(e => e.actores);
+    hc(e, actors), preloadPictures(actors)
   }
   // alKoPantalla (arena.js): the big screen of the stadium tells who fainted
   festejarKo(e, t) {
     mc(e, this.reglas.actorDe(t)), this.alKoPantalla?.(t);
     let n = this.lados.get(t);
-    this.entrenadores.get(t)?.lamentar();
+    this.speech && gt(`frase`, () => this.speech.onFaint(t)), this.entrenadores.get(t)?.lamentar();
     for (let [e, t] of this.entrenadores) this.lados.get(e) !== n && t.festejar()
   }
   get partida() {
@@ -7312,6 +7387,15 @@ var fl = class {
   }
   entrenadorDe(e) {
     return this.entrenadores.get(e)
+  }
+  // The fight is over and every trainer has its Pokémon back in the ball
+  allBack() {
+    return !!this.reglas.retiradosAlFinal && [...this.entrenadores.values()].every(e => !e.haz)
+  }
+  // The Pokémon a trainer is about to send out
+  comingOut(e) {
+    let t = this.reglas.estado(e);
+    return t?.def.actores[t.tiroPendiente?.a ?? t.cambio?.a]
   }
   cargarHojas() {
     return Promise.all([...this.entrenadores.values()].map(e => e.cargarHoja()))
@@ -7385,6 +7469,11 @@ var fl = class {
   ponerPasivo(e, t) {
     t ? this.pasivos.add(e) : this.pasivos.delete(e)
   }
+  // It does not switch nor attack, but moves like in a fight
+  ponerEvasivo(e) {
+    let t = this.bots.get(e);
+    this.pasivos.add(e), t && (t.sinAtacar = !0)
+  }
   ponerQuieto(e) {
     this.quietos.add(e), this.pasivos.add(e), (this.reglas.quietos ??= new Set).add(e)
   }
@@ -7392,6 +7481,7 @@ var fl = class {
     this.reglas.update(e, t)
   }
   destroy() {
+    this.speech?.destroy(), this.speech = null;
     for (let e of this.entrenadores.values()) e.destroy();
     this.reglas.soltar()
   }

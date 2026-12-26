@@ -1,6 +1,7 @@
 import { e2_splash as reglas } from "/js/rules/regions.js";
 import { gt as lista, yt as emitir } from "/js/game/curves.js";
 import { salpicar } from "/js/effects/water-lens.js";
+import { rarely } from "/js/effects/instant-kill.js";
 
 // A little hop in place: drops at the sides when it jumps and again when it lands, and the screen gets wet.
 // It does not hit. On landing: puddle on the floor + splash SFX (so it does not read as a dry hop).
@@ -48,8 +49,10 @@ var r = {
     draw() {},
     wouldHit: () => !1
   },
+  // It does nothing, so the AI only does it now and then, with the rival not too close
   bot: {
-    wants: () => !1
+    soloApoyo: !0,
+    wants: (move, { ctx, d }) => d > 60 && rarely(ctx, .02)
   }
 };
 export { r as default };

@@ -607,10 +607,6 @@ var e = {
     zoomIn: [`Period`, `NumpadAdd`],
     zoomOut: [`Comma`, `NumpadSubtract`]
   },
-  we = {
-    levels: [1, 2, 3, 4],
-    initialIndex: 0
-  },
   Te = [`dragonite`, `mewtwo`, `charizard`, `blastoise`, `venusaur`, `gengar`],
   Ee = [`dragonite`, `mewtwo`],
   De = {
@@ -628,13 +624,13 @@ var e = {
     direction: 6
   }],
   ke = `/sprites/`,
-  Ae = new Set(`charizard.butterfree.abra.pidgey.pidgeotto.pidgeot-mega.fearow.zubat.aerodactyl.articuno.zapdos.moltres.articuno-galar.moltres-galar.raichu-alola.dragonite.dragonair.seadra.kingdra.horsea.gyarados.beedrill.venomoth.gastly.haunter.gengar-mega.gengar-gmax.alakazam-mega.clefable-mega.pinsir-mega.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno-ghost.missingno-flying`.split(`.`)),
+  Ae = new Set(`charizard.butterfree.abra.pidgeot-mega.fearow.zubat.aerodactyl.articuno.zapdos.moltres.articuno-galar.moltres-galar.raichu-alola.dragonite.dragonair.seadra.kingdra.horsea.gyarados.beedrill.venomoth.gastly.haunter.gengar-mega.gengar-gmax.alakazam-mega.clefable-mega.pinsir-mega.koffing.weezing.weezing-galar.magnemite.magneton.magnezone.geodude.geodude-alola.porygon.porygon2.porygon-z.mew.mewtwo.hoothoot.noctowl.ledyba.ledian.crobat.togetic.xatu.hoppip.skiploom.jumpluff.yanma.murkrow.gligar.skarmory.lugia.ho-oh.misdreavus.unown.celebi.missingno-ghost.missingno-flying`.split(`.`)),
   je = {
     fearow: `Hover`,
     dragonite: `Special0`,
-    pidgey: `FlapAround`,
-    pidgeotto: `FlapAround`,
-    pidgeot: `FlapAround`,
+    pidgey: `Shoot`,
+    pidgeotto: `Shoot`,
+    pidgeot: `Shoot`,
     mewtwo: `Charge`
   };
 
@@ -6866,7 +6862,7 @@ export {
     wa as qn, u as qo, fi as qr, To as qt, B as ra, ai as ri, ho as rn, wt as ro, ma as rr, e as rs, _s as rt, _c as s, L as sa, ti as si,
     uo as sn, xt as so, ua as sr, ps as st, Vn as ta, oi as ti, _o as tn, ut as to, ga as tr, n as ts, ys as tt, fc as u, Gn as ua, Qr as ui,
     so as un, v as uo, sa as ur, us as ut, nc as v, Kn as va, Ur as vi, $a as vn, Oe as vo, $i as vr, ns as vt, Xs as w, ir as wa, Fr as wi, qa as wn,
-    ve as wo, qi as wr, Xo as wt, $s as x, Wn as xa, Wr as xi, Xa as xn, we as xo, Xi as xr, $o as xt, tc as y, Jn as ya, Hr as yi, Qa as yn, ke as yo,
+    ve as wo, qi as wr, Xo as wt, $s as x, Wn as xa, Wr as xi, Xa as xn, Xi as xr, $o as xt, tc as y, Jn as ya, Hr as yi, Qa as yn, ke as yo,
     Qi as yr, ts as yt, Fs as z, pt as za, H as zi, Ma as zn, re as zo, xi as zr, Fo as zt, ldn as ldn, ant as ant, e1_rock as e1_rock, e1_work as e1_work,
     e1_sharp as e1_sharp, e1_medi as e1_medi, e1_amne as e1_amne, e1_acid as e1_acid, e1_barr as e1_barr, e1_drag as e1_drag, e1_plot as e1_plot,
     e1_quiv as e1_quiv, e1_shell as e1_shell, e2_splash as e2_splash, e2_cut as e2_cut, e2_str as e2_str, e2_punch as e2_punch, e2_leaf as e2_leaf,

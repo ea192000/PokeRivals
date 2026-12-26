@@ -11,6 +11,7 @@ import { to as ge, uo as xe, mo as we, Za as ke, ro as je } from "/js/game/move-
 import { ho as ye } from "/js/game/fog-veil.js";
 import { nr as N, tr as P, Qn as fe, frameOf, placeScene } from "/js/game/camera-follow.js";
 import { drawPortraits } from "/js/game/offscreen-indicator.js";
+import { TrainerSpeech } from "/js/game/trainer-speech.js";
 import { Xa as H } from "/js/game/battle-hud.js";
 import { Io as _e } from "/js/game/touch-input.js";
 import { co as be } from "/js/game/input-state.js";
@@ -198,7 +199,7 @@ var Re = class {
       escena: i,
       ctx: a
     } = this.p;
-    ye(a, e);
+    ye(a, e, this.p.playedHere?.(combate));
     let half = fe(o(a).halfWidth),
       multi = this.p.sujetosCamara?.(combate),
       seVe = x => x?.isAlive && !x.isInvisible && x.veloDeNiebla !== `oculto`,
@@ -240,9 +241,10 @@ var Re = class {
       // The trainer stays on its spot of the floor while the camera moves (battle-scene.js places it a step behind)
       i && (i.container.x = toSceneGrid(prProy(i.pos.x, i.pos.z, this.camX).sx))
     }
-    drawPortraits(r.retratos, t => e.entrenadorDe(t), this.dioramaBase, this.zoom, n);
+    drawPortraits(r.retratos, t => e.entrenadorDe(t), this.dioramaBase, this.zoom, n), e.speech?.draw(r.retratos, r.actors, this.dioramaBase, this.zoom, n);
     let s = r.fx.shakeOffset();
-    r.diorama.position.set(this.dioramaBase.x + s.x, this.dioramaBase.y + s.y)
+    r.diorama.position.set(this.dioramaBase.x + s.x, this.dioramaBase.y + s.y);
+    for (let e of r.actors) e.marca.place(this.p.app.renderer.resolution)
   }
   // The zoom keys move the camera 1% closer or farther; held, they repeat like the keyboard does. Not with a team strip
   // open (a network guest's is P2's): the camera is in the usual view, and a key may be both (input-state.js codigosDe)
@@ -365,13 +367,18 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
         return {
           key: (act && !act.__transformado && (act.__spriteMissing || act.__gorra)) || mon.key,
           shiny: act ? prShinyHud(act, !0) : mon.shiny === !0,
+          // What it is now (mega, Dynamax, transformed...), for the touch bench: the same picture as the switch strip's
+          forma: act ? prKeyHud(act) : mon.key,
+          formaShiny: act ? prShinyHud(act) : mon.shiny === !0,
           nombre: s(mon.key),
           hp: enCampo ? act.hp : mon.hp,
           // Dynamax (or other HP buffs): the actor carries the live max; the roster stays at base
           maxHp: enCampo ? act.maxHp : mon.maxHp,
           ko: mon.ko,
           activo: n === jug.activo,
-          elegido: n === el
+          elegido: n === el,
+          // Of the lower card of its side (2v2)
+          lower: jug.id === `aliado2` || jug.id === `bot2`
         }
       })
     },
@@ -416,7 +423,8 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
     bot2 = e.jugador?.(V.bot2),
     bot2Act = bot2 ? e.actorVisibleDe(V.bot2) ?? e.actoresDe(V.bot2)[bot2.activo ?? 0] : null,
     rivalAliado = bot2 && bot2Act ? {
-      rival: prFicha(bot2Act, !0)
+      rival: prFicha(bot2Act, !0),
+      actor: bot2Act
     } : null,
     y = l.limitesDeUso,
     // Local multiplayer (max 2 humans): P2 as bot / ally2 / bot2.
@@ -431,7 +439,8 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       banco = prEquipoDe(botJ, p2Id === `bot`, gP2);
     // Human rival: HP in numbers (not %), like P1.
     bot2 && (banco = banco.concat(prEquipoDe(bot2, p2Id === `bot2`, gP2))), v = banco, bancoRivalMinis = !0, _ = prFicha(r, !1), rivalAliado = bot2 && bot2Act ? {
-      rival: prFicha(bot2Act, !1)
+      rival: prFicha(bot2Act, !1),
+      actor: bot2Act
     } : null
   }
   let prMovs = act => act.moves.map(mv => ({
@@ -784,6 +793,8 @@ function tiraDeCambio(e, t, n, r, i, {
         eligeEn: l.tiraForzada ? t.esperaTrasKo(jugId) : null,
         caida: p2 ? c || m.pos : enVuelo || c,
         arrastre: !!enVuelo,
+        mapa: t.reglas.mapa,
+        brilla: prShinyHud,
         camX: e.camX()
       };
       // P2: on the right (same margin as P1 on the left), mirrored
@@ -882,6 +893,8 @@ var at = 2,
     ensayos;
     telemetria;
     fichaEnNiebla = new ve;
+    // The second rival (2 against 2)
+    secondRivalCard = new ve;
     medir = null;
     localEsBot = !1;
     // Generic start-up map: { local|bot|aliado2|…: "teclado"|"mando" }
@@ -917,6 +930,8 @@ var at = 2,
         input: this.input,
         modoCamara: pe(new URLSearchParams(location.search).get(`camara`)),
         sujetosCamara: e => this.sujetosCamara(e),
+        // The fighters of whoever plays on this PC (two players of opposite sides may share it)
+        playedHere: e => e && (this.red ? this.red.mios : this.humanosDeEstaPc().map(h => h.id)).map(id => e.actorVisibleDe(id)),
         tramo: e => this.medir?.tramo(e)
       }), this.control = {
         ctx: this.ctx,
@@ -996,7 +1011,7 @@ var at = 2,
         if (r.entrenamiento) for (let e of s.actoresDe(`bot2`)) e.vidaConAlarma = !1;
         {
           let hu = id => this.esHumano(id);
-          r.entrenamiento?.ia === `moverse` ? (!hu(`bot`) && s.ponerPasivo(`bot`, !0), !hu(`bot2`) && s.ponerPasivo(`bot2`, !0), !hu(`aliado2`) && s.ponerPasivo(`aliado2`, !0)) : r.entrenamiento?.ia === `ninguna` && (!hu(`bot`) && s.ponerQuieto?.(`bot`), !hu(`bot2`) && s.ponerQuieto?.(`bot2`), !hu(`aliado2`) && s.ponerQuieto?.(`aliado2`))
+          r.entrenamiento?.ia === `moverse` ? (!hu(`bot`) && s.ponerEvasivo(`bot`), !hu(`bot2`) && s.ponerEvasivo(`bot2`), !hu(`aliado2`) && s.ponerEvasivo(`aliado2`)) : r.entrenamiento?.ia === `ninguna` && (!hu(`bot`) && s.ponerQuieto?.(`bot`), !hu(`bot2`) && s.ponerQuieto?.(`bot2`), !hu(`aliado2`) && s.ponerQuieto?.(`aliado2`))
         }
         // 2v2: the ally's and the second rival's moves are rehearsed too (otherwise their first use stutters)
         let prMas = l => (l ?? []).flatMap(x => x?.equipo ?? []);
@@ -1008,6 +1023,8 @@ var at = 2,
           if (o === this.tanda && this.combate === s) {
             this.asentar(s, r), await se(at);
             if (o === this.tanda && this.combate === s) {
+              // Not in the tutorial: its guide does the talking
+              r.guia === void 0 && (s.speech = new TrainerSpeech(s, this.ctx, this.manifest, this.escena.speechLayer, s.lados.get(this.red?.yo ?? L) ?? 0, this.app.renderer));
               this.alTerminar = n, this.activa = !0, this.telemetria.empezar(s, r.nivel, r.historia ? `historia` : `bot`), this.input.endFrame(), this.app.ticker.start(), (this.red || window.__PR_PAUSA_FUERA_FOCO === !1) && this.redLatido(!0), this.pantallaDelEstadio(s, r.nombres)
             }
           }
@@ -1027,6 +1044,11 @@ var at = 2,
         vivos = id => (s.reglas.partida.lados.find(l => l.id === id)?.jugadores ?? []).reduce((a, j) => a + j.equipo.filter(p => !p.ko).length, 0),
         otro = s.reglas.partida.lados.find(l => l.id !== mio)?.id;
       pantalla.empezar(vivos(mio), vivos(otro));
+      // Its live view of the field: those out now on each side (not one inside its ball, underground or invisible)
+      let enCampo = lado => [...s.lados.keys()].filter(id => s.lados.get(id) === lado).map(id => s.actorDe(id)).filter(a => a?.isAlive && a.sprite.visible && a.container.visible).map(a => {
+        return { cuadro: a.currentTexture, pies: -a.feetOffset.y, altura: a.altura }
+      });
+      pantalla.campo = () => [enCampo(mio), enCampo(otro)];
       let nombreDe = lado => {
           let red = nombres?.lados?.[lado],
             uno = red ? { texto: red } : nombres ? lado === mio ? nombres.propio : nombres.rival : null,
@@ -1120,7 +1142,7 @@ var at = 2,
           sinLanzar: [],
           ms: 0
         })),
-        a = Promise.all([...[...n.lados.keys()].flatMap(e => n.actoresDe(e)).map(e => this.escena.roster.pedirHojas(e, [...i.hojasPorEspecie.get(e.key) ?? [], st])), Le([...e, ...t].map(e => typeof e == `string` ? {
+        a = Promise.all([...[...n.lados.keys()].flatMap(e => n.actoresDe(e)).map(e => this.escena.roster.pedirHojas(e, [...i.hojasPorEspecie.get(e.key) ?? [], st, `Hop`])), Le([...e, ...t].map(e => typeof e == `string` ? {
           key: e,
           shiny: !1
         } : {
@@ -1291,7 +1313,9 @@ var at = 2,
         jugHud = combate.jugador(yo) ?? jug,
         actHud = combate.actorVisibleDe(yo) ?? combate.actoresDe(yo)[0] ?? act,
         ficha = red ? q(combate, jugHud, actHud, u, this.manifest, red.espejo ? this.gestoP2 : this.escena.gesto, red.controlesVista, this.gestoP2, red.V) : q(combate, jugHud, actHud, u, this.manifest, this.escena.gesto, this.controles, this.gestoP2);
-      red?.espejoHud && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u)), this.prHud(ficha, dt), red?.espectador || window.__PR_REPRO_ACTIVA || this.pintarTactil(ficha, jugHud, combate)
+      red?.espejoHud && (ficha.espejo = !0), ficha = this.fichaEnNiebla.ajustar(ficha, u !== void 0 && u.veloDeNiebla !== `nitido`, prKeyHud(u));
+      let second = ficha.rivalAliado;
+      second && (ficha.rivalAliado = this.secondRivalCard.ajustar(second, second.actor.veloDeNiebla !== `nitido`, prKeyHud(second.actor))), this.prHud(ficha, dt), red?.espectador || window.__PR_REPRO_ACTIVA || this.pintarTactil(ficha, jugHud, combate)
     }
     // ---- NETWORK BATTLE: battle between two PCs ----
     // Both PCs run the SAME simulation (same seed, same teams) and pass each other, tick by tick,
@@ -1590,8 +1614,10 @@ var at = 2,
       e && window.__PR_REGISTRO?.fin?.(e);
       if (!e || !this.alTerminar) return;
       this.mundo.acabo = !0;
+      // Without a last KO (time out, the other one left) the trainers still have their last word
+      this.combate?.speech?.onEnd(e.ganador);
       let r = this.alTerminar;
-      this.alTerminar = null, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.soltarGuia(), a(`resultado`);
+      this.alTerminar = null, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.soltarGuia(), a(n ? `silencio` : `resultado`);
       let i = `empate` in e ? `empate` : e.ganador === t.ladoId ? `ganaste` : `perdiste`;
       i === `ganaste` && ee(), r({
         resultado: i,
@@ -1599,6 +1625,18 @@ var at = 2,
           historia: n
         } : {}
       })
+    }
+    // The end screen (and its music) waits for this, while the trainers have their last word: the Pokémon back in their
+    // balls or, when the fight was cut without a last KO (time out, the other one left), a moment. Never too long, whatever
+    // happens (ms). With nothing said (the dialogs are off), at once
+    afterTheEnd(f) {
+      if (!this.combate?.speech?.lastWord) return f();
+      let combate = this.combate,
+        since = performance.now(),
+        clock = setInterval(() => {
+          let t = performance.now() - since;
+          t < 6e3 && this.combate === combate && combate && !(combate.termino ? combate.allBack() : t > 1500) || (clearInterval(clock), f())
+        }, 50)
     }
     // Tutorial with the guide holding the fight: the wheel or the switch strip, if the guide allows it
     entradaCongelada(combate, jug, act, crudo, dt) {

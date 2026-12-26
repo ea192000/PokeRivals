@@ -149,7 +149,9 @@ export default {
       { tipo: "cerco", forma: { forma: "rect", xMin: -380, xMax: -362, zMin: 0, zMax: 480 } },
       { tipo: "cerco", forma: { forma: "rect", xMin: 362, xMax: 380, zMin: 0, zMax: 480 } },
       { tipo: "cerco", forma: { forma: "circulo", x: -120, z: 360, radio: 18 } },
-      { tipo: "cerco", forma: { forma: "circulo", x: 120, z: 120, radio: 18 } }
+      { tipo: "cerco", forma: { forma: "circulo", x: 120, z: 120, radio: 18 } },
+      { tipo: "cerco", forma: { forma: "circulo", x: -250, z: 100, radio: 18 } },
+      { tipo: "cerco", forma: { forma: "circulo", x: 250, z: 380, radio: 18 } }
     ],
     terrenoElectrico: true
   },
@@ -164,7 +166,7 @@ export default {
     marcas: "cancha",
     lineaDelMedio: "linea",
     zonas: "zonas",
-    muros: [{ sprite: "bobina", obstaculo: 4 }, { sprite: "bobina", obstaculo: 5 }],
+    muros: [{ sprite: "bobina", obstaculo: 4 }, { sprite: "bobina", obstaculo: 5 }, { sprite: "bobina", obstaculo: 6 }, { sprite: "bobina", obstaculo: 7 }],
     fisuras: { semilla: 57836, sueltas: 0, alPie: 0 }
   },
   // Battle song (music/<name>.ogg)

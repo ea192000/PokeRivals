@@ -4,8 +4,7 @@ import { azarDePunto as Jn, punto as w, ruidoFractal as C, tono as S, azarDePunt
 import { n as E, n as E_2 } from "/js/engine/canvas-renderer.js";
 import { mt as Et } from "/js/game/shape-bounds.js";
 import { prFaseHorario as PRI_cur_prFaseHorario, prFaseHorario as PRI_cur_prFaseHorario_2 } from "/js/game/curves.js";
-import "/js/arenas/common/column.js";
-import { Zr as PR_tex_ur } from "/js/arenas/common/pieces-base.js";
+import { costado, tapa, luzRedonda, VISTA_ARRIBA, VISTA_PIE } from "/js/arenas/common/column.js";
 import { zi as PR_tex_zi } from "/js/arenas/common/trim.js";
 import { t as T, d as At, g as Mt, t as T_2, _ as kt } from "/js/game/textures.js";
 import { ja as _, ka as v, ja as __2, ka as v_2 } from "/js/rules/regions.js";
@@ -139,7 +138,6 @@ function PR_seg_gp(e) {
 
 
 
-var PR_tex_H = 8;
 
 var PR_tex_V = {
 
@@ -163,54 +161,37 @@ var PR_tex_V = {
 
 };
 
+// A steel post: a wide round foot, the tube with riveted joints and a cap
 function PR_tex_lr(e) {
-
-  let t = PRI_emb_u(e, 84),
-
-    n = Math.round(e * .16),
-
-    r = e - 1 - n;
-
-  for (let e = PR_tex_H; e < 80; e++) {
-
-    let i = (e - PR_tex_H) % 22 >= 19;
-
-    for (let a = n - +!!i; a <= r + +!!i; a++) PRI_emb_d(t, a, e, PR_tex_ur(a, e, n, r, i))
-
-  }
-
-  for (let n = 80; n < 84; n++)
-
-    for (let r = 0; r < e; r++) {
-
-      let i = (r === 3 || r === e - 4) && n === 81;
-
-      PRI_emb_d(t, r, n, i ? PR_tex_V.remache : n === 80 ? PR_tex_V.empalme : r < 2 ? PR_tex_V.biselFilo : PRI_emb_p(PR_tex_V.cara, .7, r, n))
-
+  let cx = e / 2,
+    r = e / 2,
+    t = PRI_emb_u(e, 84 + Math.round(r * VISTA_PIE)),
+    piso = 83,
+    rf = r * .7,
+    arriba = Math.round(r * VISTA_ARRIBA) + 1,
+    V = PR_tex_V,
+    acero = sube => (s, x, y) => s < -.86 ? V.biselFilo : s < -.72 ? V.filo : s < -.6 ? V.biselFilo : s > .88 ? V.lado : PRI_emb_p(V.cara, luzRedonda(s) + sube, x, y);
+  costado(t, cx, r, piso - 4, piso, acero(.1), VISTA_PIE), tapa(t, cx, r, piso - 4, (s, x, y, v) => s * s + (v * 2 - 1) ** 2 > .84 ? V.biselFilo : V.tapa, VISTA_PIE);
+  costado(t, cx, rf, arriba + 6, piso - 4, (s, x, y, v) => {
+    let d = Math.round(v * (piso - 10 - arriba)),
+      k = d % 20;
+    if (d < 4) return V.lado;
+    if (k >= 16) {
+      // The joint: a band with rivets
+      let q = (Math.asin(s) / Math.PI + .5) * 8;
+      return k === 16 ? V.biselFilo : k === 19 ? V.lado : Math.abs(q - Math.round(q)) < .16 ? V.remache : V.empalme
     }
-
-  for (let n = 0; n < PR_tex_H; n++)
-
-    for (let r = 0; r < e; r++) n < PR_tex_H / 2 ? PRI_emb_d(t, r, n, n === 1 ? PR_tex_V.cantoTapa : PR_tex_V.tapa) : PRI_emb_d(t, r, n, r === 1 ? PR_tex_V.filo : n === PR_tex_H / 2 ? PR_tex_V.biselFilo : PRI_emb_p(PR_tex_V.cara, .8, r, n));
-
-  return PR_min_A(t, PR_tex_V.contorno), {
-
+    return acero((PRI_emb_o(x, y, 41440) - .5) * .1)(s, x, y)
+  }, VISTA_ARRIBA, VISTA_PIE);
+  costado(t, cx, r, arriba, arriba + 6, acero(.12), VISTA_ARRIBA);
+  tapa(t, cx, r, arriba, () => V.cantoTapa, VISTA_ARRIBA), tapa(t, cx, r - 1.5, arriba, () => V.tapa, VISTA_ARRIBA);
+  tapa(t, cx, r * .5, arriba, (s, x, y, v) => v < .3 ? V.lado : V.empalme, VISTA_ARRIBA);
+  return PR_min_A(t, V.contorno), {
     lienzo: t,
-
-    pieX: Math.floor(e / 2),
-
+    pieX: Math.floor(cx),
     baseAncho: e
-
   }
-
 }
-
-
-
-
-
-
-
 
 var PR_tex__r = {
 
@@ -270,7 +251,7 @@ var PR_tex_Pr = new Set(Object.values(PR_tex_Nr));
 
 var PR_tex_Wr = {
 
-  alto: 30,
+  alto: 21,
 
   aro: 6
 
@@ -280,68 +261,66 @@ var PR_tex_Vr = [2106410, 3949130, 6844538, 10923704];
 
 var PR_tex_Hr = [5514770, 9587228, 13006898, 15642206];
 
-function PR_tex_Gr(e) {
-
-  let t = Math.max(12, Math.round(e) + 4),
-
-    n = PR_tex_Wr.alto + Math.round(t * .35),
-
-    r = PRI_emb_u(t, n),
-
-    i = (t - 1) / 2,
-
-    a = t * .17,
-
-    o = n - PR_tex_Wr.alto - 2;
-
-  for (let e = Math.round(o); e < n; e++)
-
-    for (let i = 0; i < t; i++) {
-
-      let a = i / (t - 1),
-
-        s = Math.abs(e - (o + PR_tex_Wr.alto * .55)) < 1 ? -.3 : 0,
-
-        c = .7 - Math.abs(a - .32) * 1.2 + s + PRI_emb_o(i, e, 59393) * .1;
-
-      e > n - 2 && (i === 0 || i === t - 1) || PRI_emb_d(r, i, e, PRI_emb_p(PR_tex_Vr, c, i, e))
-
-    }
-
-  for (let e = -Math.ceil(a); e <= Math.ceil(a); e++)
-
-    for (let n = 0; n < t; n++) {
-
-      let s = (n - i) / (t / 2),
-
-        c = e / a,
-
-        l = s * s + c * c;
-
-      if (l > 1) continue;
-
-      let u = l > .55,
-
-        f = u ? (e < 0 ? .85 : .4) - Math.abs(s) * .2 : .55 - c * .25;
-
-      PRI_emb_d(r, n, Math.round(o) + e, PRI_emb_p(u ? PR_tex_Hr : PR_tex_Vr, f, n, e))
-
-    }
-
-  for (let e = -1; e <= 1; e++)
-
-    for (let t = -1; t <= 0; t++) PRI_emb_d(r, Math.round(i) + e, Math.round(o) + t, t === -1 ? PR_tex_Vr[3] : PR_tex_Vr[1]);
-
+// A floor circle at that depth as the camera shows it: how round it is (height / width; the nearer, the rounder) and how much
+// it leans, which changes as the camera moves sideways
+function floorView(x, z, camX) {
+  let near = _(x, z - 1, camX),
+    far = _(x, z + 1, camX),
+    down = near.sy - far.sy;
   return {
-
-    lienzo: r,
-
-    pieX: Math.floor(i),
-
-    baseAncho: Math.round(e)
-
+    round: down / 2 / v(z),
+    lean: (near.sx - far.sx) / down
   }
+}
 
+// The wide axle of floor 1: the circle of its plate, raised. Its top and its foot lean like the plate at each moment, so it
+// never comes out of it. radius: in texture pixels (one per floor unit)
+function axleArt(radius, round, lean) {
+  let b = radius * round,
+    // Half width of the leaning ellipse
+    half = Math.sqrt(radius * radius + lean * lean * b * b),
+    w = Math.ceil(half) * 2,
+    cx = w / 2,
+    h = Math.ceil(PR_tex_Wr.alto + b * 2),
+    c = PRI_emb_u(w, h),
+    qa = lean * lean / (radius * radius) + 1 / (b * b);
+  for (let x = 0; x < w; x++) {
+    let u = x + .5 - cx,
+      // The back and the front edge of the ellipse in this column
+      mid = u * lean / (radius * radius) / qa,
+      disc = mid * mid - (u * u / (radius * radius) - 1) / qa;
+    if (disc < 0) continue;
+    let d = Math.sqrt(disc),
+      back = Math.round(b + mid - d),
+      front = Math.round(b + mid + d),
+      s = u / half;
+    for (let y = front; y < front + PR_tex_Wr.alto && y < h; y++) {
+      let q = (y - front) / PR_tex_Wr.alto,
+        t = .7 - Math.abs((s + 1) / 2 - .32) * 1.2 + (Math.abs(q - .55) < .035 ? -.3 : 0) + PRI_emb_o(x, y, 59393) * .1;
+      PRI_emb_d(c, x, y, PRI_emb_p(PR_tex_Vr, t, x, y))
+    }
+    for (let y = back; y < front; y++) {
+      let e = (y + .5 - b) / b,
+        a = (u - lean * e * b) / radius,
+        rim = a * a + e * e > .55,
+        t = rim ? (e < 0 ? .85 : .4) - Math.abs(a) * .2 : .55 - e * .25;
+      PRI_emb_d(c, x, y, PRI_emb_p(rim ? PR_tex_Hr : PR_tex_Vr, t, x, y))
+    }
+  }
+  for (let e = -1; e <= 1; e++)
+    for (let t = -1; t <= 0; t++) PRI_emb_d(c, Math.floor(cx) + e, Math.round(b) + t, t === -1 ? PR_tex_Vr[3] : PR_tex_Vr[1]);
+  return c
+}
+
+// Each lean is drawn once and kept (steps of about one pixel)
+var axleTextures = new Map;
+
+function axleTexture(form, camX) {
+  let view = floorView(form.x, form.z, camX),
+    lean = Math.round(view.lean * 16) / 16,
+    key = `${form.radio}|${form.z}|${lean}`,
+    t = axleTextures.get(key);
+  return t || axleTextures.set(key, t = PR_tex_Hi(axleArt(form.radio + 2, view.round, lean))), t
 }
 
 
@@ -366,10 +345,9 @@ function PR_tex_Gr(e) {
 
 
 
-// The pieces TORRE draws on its round walls (decorado.columnas: obstacle number -> piece; the rest are "pilar")
+// The pieces TORRE draws on its round walls (decorado.columnas: obstacle number -> piece; the rest are "pilar"; "eje" is Axle)
 var PR_tex_Li = {
-  pilar: e => PR_tex_lr(e),
-  eje: e => PR_tex_Gr(e)
+  pilar: e => PR_tex_lr(e)
 };
 
 function PR_tex_Ri(e, t, n) {
@@ -416,7 +394,13 @@ var PR_seg_yd = class {
   constructor(e, t, n, r, i) {
     this.forma = n, this.pieX = t, this.sprite = new w_2(e), this.sprite.anchor.set(t / e.width, 1), this.sprite.zIndex = Et(n), this.sprite.mask = this.mascara, this.mascara.zIndex = this.sprite.zIndex, i.addChild(this.mascara, this.sprite), r.addChild(this.sombra), this.mostrar(0)
   }
+  // The axle (Axle) changes its drawing with the camera
+  turn(camX) {}
+  get footScale() {
+    return v(this.forma.z - this.forma.radio)
+  }
   dibujar(e, t) {
+    t > 0 && this.turn(e);
     // Foot: the front edge of its circle, under the circle's centre as the floor shows it (the floor leans sideways)
     let n = {
         x: this.forma.x,
@@ -426,10 +410,13 @@ var PR_seg_yd = class {
         sx: _(this.forma.x, this.forma.z, e).sx,
         sy: _(n.x, n.z, e).sy
       },
-      i = v(n.z),
+      i = this.footScale,
       a = this.sprite.texture,
       o = t > 0;
     if (this.sprite.visible = o, this.mascara.visible = o, this.sombra.visible = o, !o) return;
+    // Fully up it is not cut: its foot rests on the floor
+    let entera = t >= 1;
+    (this.sprite.mask = entera ? null : this.mascara), this.mascara.visible = !entera;
     let s = a.height * i;
     this.sprite.position.set(r.sx, r.sy + s * (1 - t)), this.sprite.scale.set(i);
     let c = a.width * i + 4,
@@ -451,6 +438,17 @@ var PR_seg_yd = class {
     this.sprite.destroy(), this.mascara.destroy(), this.sombra.destroy()
   }
 };
+
+// The wide axle: the floor circle of its plate, raised (axleArt)
+class Axle extends PR_seg_yd {
+  turn(camX) {
+    let t = axleTexture(this.forma, camX);
+    this.sprite.texture = t, this.pieX = t.width / 2, this.sprite.anchor.set(.5, 1)
+  }
+  get footScale() {
+    return v(this.forma.z)
+  }
+}
 
 function PR_seg_mp(e) {
   let t = new w_2(T().glow);
@@ -561,8 +559,9 @@ var PR_seg_hp = class {
     t.addChild(this.luces), this.puntosDelBorde = PR_seg_gp(e), e.obstaculos.forEach((e, PRk) => {
       if (e.horario && e.forma.forma === `circulo`) {
         if (e.tipo === `muro`) {
-          let r = PR_tex_Ri(d?.columnas?.[PRk] ?? `pilar`, e.forma.radio * 2),
-            i = new PR_seg_yd(PR_tex_Hi(r.lienzo), r.pieX, e.forma, t, n),
+          let axle = d?.columnas?.[PRk] === `eje`,
+            r = axle ? null : PR_tex_Ri(`pilar`, e.forma.radio * 2),
+            i = axle ? new Axle(axleTexture(e.forma, 0), 0, e.forma, t, n) : new PR_seg_yd(PR_tex_Hi(r.lienzo), r.pieX, e.forma, t, n),
             a = PR_seg_mp(12577023);
           a.zIndex = i.sprite.zIndex + 5e-4, n.addChild(a), this.columnas.push({
             forma: e.forma,

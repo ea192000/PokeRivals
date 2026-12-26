@@ -60,6 +60,8 @@ var ur = class {
     marco = new E;
     sprite = new w;
     resta = 0;
+    // Where it is drawn now, null if it is not seen: what its trainer says goes next to it (trainer-speech.js)
+    box = null;
     claveMarco = ``;
     constructor() {
       this.container.label = `retrato-entrenador`, this.container.visible = !1, this.container.addChild(this.marco, this.sprite)
@@ -71,7 +73,7 @@ var ur = class {
         return null
       }
       let i = e.vista();
-      this.resta = ir(this.resta, i.pose, r);
+      this.resta = i.speaking ? rr.sigue : ir(this.resta, i.pose, r);
       // The portrait keeps its size at any camera distance (n: its zoom)
       let a = i.escala,
         alto = Math.round(i.altura * a) + 8,
@@ -96,10 +98,10 @@ var ur = class {
       let {
         vista: t
       } = e;
-      this.container.visible = e.fuera && this.resta > 0, this.container.visible && (this.dibujarMarco(e, e.ancho, e.alto), this.sprite.texture = t.textura, this.sprite.anchor.set(t.ancla.x, t.ancla.y), this.sprite.scale.set(t.mira * t.escala, t.escala), this.sprite.position.set(e.x, e.y - sr), this.container.alpha = ar(this.resta))
+      this.container.visible = e.fuera && this.resta > 0, this.box = this.container.visible ? e : null, this.container.visible && (this.dibujarMarco(e, e.ancho, e.alto), this.sprite.texture = t.textura, this.sprite.anchor.set(t.ancla.x, t.ancla.y), this.sprite.scale.set(t.mira * t.escala, t.escala), this.sprite.position.set(e.x, e.y - sr), this.container.alpha = ar(this.resta))
     }
     hide() {
-      this.resta = 0, this.container.visible = !1
+      this.resta = 0, this.box = null, this.container.visible = !1
     }
     dibujarMarco(e, t, n) {
       let r = Math.round(e.x - t / 2),

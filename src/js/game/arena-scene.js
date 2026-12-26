@@ -65,8 +65,10 @@ async function Ia(e, t, n = ne) {
   let d = [O, `bot`, `aliado2`, `bot2`, `aliado3`, `bot3`, `aliado4`, `bot4`].map(e => ({
     id: e,
     inset: new ur
-  }));
-  e.stage.addChild(u, s.overlay, ...d.map(e => e.inset.container));
+  })),
+    // What the trainers say (trainer-speech.js), over their portraits
+    speech = new C;
+  e.stage.addChild(u, s.overlay, ...d.map(e => e.inset.container), speech);
   let f = new dt;
   s.floor.addChild(f.container);
   let p = new en;
@@ -84,6 +86,7 @@ async function Ia(e, t, n = ne) {
     fx: s,
     diorama: u,
     retratos: d,
+    speechLayer: speech,
     aimIndicator: f,
     aimAura: p,
     picker: m,

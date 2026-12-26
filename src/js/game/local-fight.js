@@ -110,6 +110,8 @@ var k = class {
   relojDelAviso;
   soltarEspera = null;
   soltarTeclas = null;
+  over = !1;
+  nextBox = null;
   constructor(e, t) {
     this.o = e, this.listo = t, this.vence = Date.now() + e.arranque.plazoS * 1e3 - C
   }
@@ -187,9 +189,8 @@ var k = class {
   // HP of your Pokémon (local + own ally) for hardcore on abandoning.
   snapshotVida() {
     try {
-      let a = this.o.arena,
-        f = a?.historia && a?.combate ? a.historia.fin(a.combate) : null;
-      return Array.isArray(f?.vida) ? f.vida : void 0
+      let { historia: e, combate: t } = this.o.sesion;
+      return e && t ? e.hpLeft(t) : void 0
     } catch {
       return
     }
@@ -237,7 +238,12 @@ var k = class {
     let {
       o: n
     } = this, i = n.arranque.pelea;
-    n.historia.entregas.terminarEnCurso(i), M(A()), this.soltarEspera = n.historia.entregas.esperar(i, e => this.alResponder(t, e));
+    let free = blockInput();
+    n.historia.entregas.terminarEnCurso(i), this.over = !1, this.whenOver(() => M(A())), n.sesion.afterTheEnd(() => {
+      this.over = !0, free();
+      let e = this.nextBox;
+      this.nextBox = null, this.estado !== `cerrada` && (pedirMusica(`resultado`), e?.())
+    }), this.soltarEspera = n.historia.entregas.esperar(i, e => this.alResponder(t, e));
     let a = n.arranque.firma,
       o = {
         ticks: t.ticks,
@@ -257,7 +263,12 @@ var k = class {
     n.historia.entregas.entregar(i, this.vence, o, {
       rival: E(n.pedido, n.arranque),
       ko: t.ko
-    }), this.estado === `guardando` && (n.historia.socket?.abierto ? this.relojDelAviso = setTimeout(() => this.mostrarPendiente(t), S) : this.mostrarPendiente(t))
+    }), this.estado === `guardando` && (n.historia.socket?.abierto ? this.relojDelAviso = setTimeout(() => this.whenOver(() => this.mostrarPendiente(t)), S) : this.whenOver(() => this.mostrarPendiente(t)))
+  }
+  // The boxes of the end (saving, pending, result) wait for the Pokémon to be back in their balls (arena.js
+  // afterTheEnd); the result is sent at once. Of those that ask meanwhile, the last one shows
+  whenOver(e) {
+    this.over ? e() : this.nextBox = e
   }
   alResponder(e, t) {
     if (this.soltarEspera = null, this.estado !== `guardando` && this.estado !== `pendiente`) return;
@@ -273,7 +284,7 @@ var k = class {
       aviso: s().carga.noVerificada,
       rival: this.o.arranque.rival.entrenador
     });
-    this.mostrarFinal(e, n, t.tipo === `verificada` ? t.msg.historia ?? void 0 : void 0)
+    this.whenOver(() => this.mostrarFinal(e, n, t.tipo === `verificada` ? t.msg.historia ?? void 0 : void 0))
   }
   mostrarPendiente(e) {
     if (this.estado !== `guardando`) return;
@@ -342,6 +353,18 @@ var k = class {
     this.estado !== `cerrada` && (this.estado = `cerrada`, window.__PR_PAUSA?.fuera(), window.removeEventListener(`pagehide`, this.alCerrarLaPagina), clearTimeout(this.relojDeSalir), clearTimeout(this.relojDelAviso), this.soltarEspera?.(), this.soltarElEsc(), this.o.historia.entregas.terminarEnCurso(this.o.arranque.pelea), this.carga.soltar(), this.o.sesion.salir(), pedirMusica(`resultado`), N(), this.o.arena.el.hidden = !0, this.o.arena.app.hidden = !1, this.listo(t))
   }
 };
+
+// From the last KO until the box of the end shows, nothing answers: no key (nor the gamepad's), click or touch. Returns how
+// to undo it
+function blockInput() {
+  let stop = e => {
+      e.preventDefault(), e.stopImmediatePropagation()
+    },
+    kinds = [`keydown`, `pointerdown`, `mousedown`, `touchstart`, `click`, `contextmenu`, `wheel`],
+    how = { capture: !0, passive: !1 };
+  for (let e of kinds) window.addEventListener(e, stop, how);
+  return () => kinds.forEach(e => window.removeEventListener(e, stop, how))
+}
 
 function A() {
   return m(`div`, {
