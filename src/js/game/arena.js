@@ -1614,6 +1614,8 @@ var at = 2,
       e && window.__PR_REGISTRO?.fin?.(e);
       if (!e || !this.alTerminar) return;
       this.mundo.acabo = !0;
+      // Nobody reads the controls from here on: the aim that was being held is taken off the floor
+      this.control.aimIndicator.hide(), this.control.aimAura.hide();
       // Without a last KO (time out, the other one left) the trainers still have their last word
       this.combate?.speech?.onEnd(e.ganador);
       let r = this.alTerminar;
