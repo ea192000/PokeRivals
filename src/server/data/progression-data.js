@@ -1511,7 +1511,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "hurricane": 53,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "17": {
     "feint-attack": 1,
@@ -1558,7 +1559,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "hurricane": 53,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "18": {
     "feint-attack": 1,
@@ -1607,7 +1609,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "hurricane": 53,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "19": {
     "reversal": 1,
@@ -1672,7 +1675,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "pluck": 25
   },
   "20": {
     "reversal": 1,
@@ -1743,7 +1747,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "pluck": 25
   },
   "21": {
     "feint-attack": 1,
@@ -1792,7 +1797,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "22": {
     "feint-attack": 1,
@@ -1843,7 +1849,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "23": {
     "leer": 1,
@@ -3367,7 +3374,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "42": {
     "absorb": 1,
@@ -3433,7 +3441,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "43": {
     "absorb": 1,
@@ -6195,7 +6204,8 @@ window.__PR_NIVELMIN = {
     "leaf-blade": 55,
     "night-slash": 33,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "84": {
     "feint-attack": 1,
@@ -6249,7 +6259,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 14
   },
   "85": {
     "feint-attack": 1,
@@ -6309,7 +6320,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 14
   },
   "86": {
     "headbutt": 1,
@@ -10354,7 +10366,8 @@ window.__PR_NIVELMIN = {
     "haze": 60,
     "sheer-cold": 70,
     "sky-attack": 72,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "pluck": 25
   },
   "145": {
     "drill-peck": 1,
@@ -10417,7 +10430,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "thunder": 51,
     "sky-attack": 72,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "pluck": 15
   },
   "146": {
     "ember": 1,
@@ -10477,7 +10491,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "solar-beam": 64,
     "overheat": 65,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "pluck": 25
   },
   "147": {
     "leer": 1,
@@ -11094,7 +11109,8 @@ window.__PR_NIVELMIN = {
     "grass-knot": 25,
     "heavy-slam": 25,
     "heat-crash": 25,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "pluck": 25
   },
   "152": {
     "growl": 1,
@@ -11908,7 +11924,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "170": {
     "supersonic": 1,
@@ -19375,7 +19392,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "counter": 55,
     "close-combat": 65,
-    "reversal": 70
+    "reversal": 70,
+    "pluck": 15
   },
   "2146": {
     "gust": 1,
@@ -20228,7 +20246,8 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "pluck": 25
   },
   "7026": {
     "agility": 1,

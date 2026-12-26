@@ -1413,6 +1413,7 @@ var ra = {
   "heat-crash": () => S(() => import(`/js/attacks/heat-crash.js`).then(N), []),
   "sky-drop": () => S(() => import(`/js/attacks/sky-drop.js`).then(N), []),
   minimize: () => S(() => import(`/js/attacks/minimize.js`).then(N), []),
+  pluck: () => S(() => import(`/js/attacks/pluck.js`).then(N), []),
   "dragon-rage": () => S(() => import(`/js/attacks/dragon-rage.js`).then(N), __vite__mapDeps([373, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 42, 301, 65, 11, 12, 13, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77, 28, 30, 143, 93])),
   "dragon-breath": () => S(() => import(`/js/attacks/dragon-breath.js`).then(N), __vite__mapDeps([374, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 227, 42, 69, 24, 65, 57, 47, 33, 29, 164, 28, 30, 31, 143, 93])),
   "vacuum-wave": () => S(() => import(`/js/attacks/vacuum-wave.js`).then(N), __vite__mapDeps([375, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 42, 37, 36, 20, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
@@ -3894,7 +3895,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion.attract.captivate.grass-knot.heavy-slam.heat-crash.sky-drop.minimize`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion.attract.captivate.grass-knot.heavy-slam.heat-crash.sky-drop.minimize.pluck`.split(`.`),
   Lc = new Map(Ic.flatMap((e, t) => e ? [[e, t + 1]] : [])),
   Rc = e => Lc.get(e),
   Bc = e => {
@@ -17137,7 +17138,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.8.2`,
+var FC = `V1.8.3`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r

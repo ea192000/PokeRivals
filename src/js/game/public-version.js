@@ -8,7 +8,7 @@ function n(e) {
 var r, i = () => r ??= {
   "css/startup.css": `84c311d4`,
   "js/startup.js": `b6466894`,
-  "catalog.json": `ad3a8a49`,
+  "catalog.json": `256eac99`,
   "trainers/agatha.json": `5744de32`,
   "trainers/agatha.png": `778a842a`,
   "trainers/azul.json": `b2e256c4`,
@@ -828,7 +828,7 @@ var r, i = () => r ??= {
   "sprites/0000": `347a7c0b`,
   "sprites/2000": `318436a2`,
   "sprites/3000": `35ff006e`,
-  "sprites/manifest.json": `a7ff56ab`,
+  "sprites/manifest.json": `fa5e305e`,
   "sprites/0866": `46cd561b`,
   "music/battle-blaine.ogg": `b7de3381`,
   "music/battle-blue.ogg": `891a2676`,

@@ -56,6 +56,9 @@
      "id": "bug-bite"
     },
     {
+     "id": "pluck"
+    },
+    {
      "id": "metal-claw"
     },
     {
@@ -1727,6 +1730,9 @@
     },
     {
      "id": "bug-bite"
+    },
+    {
+     "id": "pluck"
     },
     {
      "id": "metal-claw"

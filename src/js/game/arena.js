@@ -553,14 +553,35 @@ var Ke = class {
         app: r,
         manifest: i,
         conEnsayo: a
-      } = this.fuentes, o = this.calentando.then(() => T({
-        renderer: r.renderer,
-        manifest: i,
-        local: e.map(Y),
-        rival: t.map(Y),
-        ensayados: a ? this.ensayados : new Set(Me),
-        progreso: n
-      }));
+      } = this.fuentes, o = this.calentando.then(async () => {
+        // A side of the rehearsal takes up to 6: in 2v2 with full teams there are 12, so it goes in groups
+        let local = e.map(Y),
+          rival = t.map(Y),
+          ensayados = a ? this.ensayados : new Set(Me),
+          grupos = Math.ceil(Math.max(local.length, rival.length) / 6),
+          total = {
+            hojasPorEspecie: new Map,
+            movimientos: 0,
+            sinLanzar: [],
+            ms: 0
+          },
+          grupo = (l, g) => l.length > g * 6 ? l.slice(g * 6, g * 6 + 6) : l.slice(0, 1);
+        for (let g = 0; g < grupos; g++) {
+          let hecho = await T({
+            renderer: r.renderer,
+            manifest: i,
+            local: grupo(local, g),
+            rival: grupo(rival, g),
+            ensayados,
+            // Every shader is drawn once as soon as it compiles: drawing every frame only left slow phones without time
+            rapido: !0,
+            progreso: x => n?.((g + x) / grupos)
+          });
+          for (let [k, v] of hecho.hojasPorEspecie) total.hojasPorEspecie.set(k, [...new Set([...total.hojasPorEspecie.get(k) ?? [], ...v])]);
+          total.movimientos += hecho.movimientos, total.sinLanzar.push(...hecho.sinLanzar), total.ms += hecho.ms
+        }
+        return total
+      });
       return this.calentando = o.catch(() => void 0), o
     }
   },

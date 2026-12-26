@@ -1127,15 +1127,15 @@ var me = {
       toCursor: r
     }) {
       let i = (n.radio ?? 14) + c.bodyRadius * (1 - ce.bodyShare);
-      e.flatLane(t.pos, r, k(y(n)), i);
-      let a = y(n);
-      e.target({
+      // Like Peck: the tip is how far it hits, and the circle sits 32 before it, just behind the head
+      let largo = k(y(n)), a = largo - 32;
+      e.arrow(t.pos, r, largo, i), e.target({
         x: t.x + r.x * a,
         z: t.z + r.z * a
       }, r, c.bodyRadius, {
         gap: 0,
         fill: .14
-      }), e.feetRing(t, r)
+      })
     },
     wouldHit(e) {
       let {

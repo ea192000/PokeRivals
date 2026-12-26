@@ -1763,6 +1763,7 @@
     },
     "robo": "{0} roubou {1} de você!",
     "quemo": "{1} de {0} queimou!",
+    "comio": "{0} comeu {1} de {2}!",
     "perdio": "{0} perdeu {1}!",
     "sigueTipo": "{0} continua sendo do tipo {1}!",
     "ahoraTipo": "{0} agora é do tipo {1}!",
@@ -2755,7 +2756,8 @@
     "heavy-slam": "Golpe Pesado",
     "heat-crash": "Colisão Quente",
     "sky-drop": "Queda Livre",
-    "minimize": "Minimizar"
+    "minimize": "Minimizar",
+    "pluck": "Colher"
   },
   "events": {
     "ladrones": {
@@ -6388,8 +6390,8 @@
       "cuando": "Use contra o rival que foge: se ele se virar para ir embora, dói o dobro."
     },
     "bug-bite": {
-      "que": "Você morde o rival mais próximo com uma mordida de inseto, com aviso curto. Se você não tiver consumível, fica com o do rival.",
-      "cuando": "Use de perto como golpe precoce do tipo {@types.bug}. Também serve para tirar o consumível do rival."
+      "que": "Você morde o rival mais próximo com uma mordida de inseto, com aviso curto. Se o rival tiver uma {@names.baya}, você a come e recebe o efeito na hora.",
+      "cuando": "Use de perto como golpe precoce do tipo {@types.bug}. Também serve para deixar o rival sem a {@names.baya} dele."
     },
     "metal-claw": {
       "que": "Você golpeia com garras de aço, quase sem aviso. Tem 10% de chance de aumentar seu {@stats.ataque} em 1 nível (+50%) por 4 s.",
@@ -7926,6 +7928,10 @@
     "minimize": {
       "que": "Você reduz seu tamanho pela metade por 8 s: fica mais difícil de acertar.",
       "cuando": "Use quando o rival vai atacar você."
+    },
+    "pluck": {
+      "que": "Você bica o rival mais próximo, com aviso curto. Se o rival tiver uma {@names.baya}, você a come e recebe o efeito na hora.",
+      "cuando": "Use de perto como golpe do tipo {@types.flying}. Também serve para deixar o rival sem a {@names.baya} dele."
     }
   },
   "battleEvents": {

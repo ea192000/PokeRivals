@@ -4267,6 +4267,39 @@ var ss = [`quemadura`, `veneno`, `paralisis`, `sueno`, `congelado`, `confusion`]
 function cs(e) {
   return e.isBurned || e.isPoisoned || e.isParalyzed || e.isAsleep || e.isFrozen || e.isConfused
 }
+// What eating a berry does, by the kind of its effect. The Pokémon that eats its own spends it first (`bayas`); Pluck
+// eats the rival's (battle-passives.js eatBerry). The berries that answer a hit do nothing when eaten.
+function berryEffect(ctx, e, k) {
+  let r = ht[k];
+  if (k === `zidra` || k === `aranja`) {
+    let n = e.heal(k === `zidra` ? Math.round(e.maxHp * r.cura) : r.ps);
+    n > 0 && O(ctx, {
+      tipo: `cura`,
+      a: e,
+      cuanto: n
+    })
+  } else if (k === `ziuela`) {
+    for (let t of ss) e.curarEstado(t)
+  } else {
+    // Direct changeStat: Misty Terrain must not block berries; herbs still see the raise
+    let tras = window.__PR_TRAS_ETAPA;
+    for (let t of BERRY_RAISES[k] ?? []) {
+      let n = e.changeStat(t, r.etapas, r.segundos);
+      n !== 0 && (tras ? tras(ctx, e, t, n, r.segundos) : O(ctx, {
+        tipo: `etapa`,
+        a: e,
+        stat: t,
+        cambio: n
+      }))
+    }
+  }
+}
+var BERRY_RAISES = {
+  lichi: [`ataque`, `ataqueEspecial`],
+  gonlan: [`defensa`, `defensaEspecial`],
+  aslac: [`velocidad`]
+};
+typeof window < `u` && (window.__PR_BERRY_EFFECT = berryEffect);
 var ls = class {
     reglas;
     actores;
@@ -4319,59 +4352,13 @@ var ls = class {
       let n = e.hp / e.maxHp,
         r = ht,
         u = (k, a) => P?.umbralBaya?.(e, k, a) ?? a;
-      if ((b = t.bayaSinGastar(`zidra`)) && n < u(`zidra`, r.zidra.umbral)) {
-        Jt(this.reglas, e, t, b);
-        let n = e.heal(Math.round(e.maxHp * r.zidra.cura));
-        n > 0 && O(this.reglas, {
-          tipo: `cura`,
-          a: e,
-          cuanto: n
-        })
-      } else if ((b = t.bayaSinGastar(`lichi`)) && n < u(`lichi`, r.lichi.umbral)) {
-        // Direct changeStat: Misty Terrain must not block berries; herbs still see the raise
-        Jt(this.reglas, e, t, b);
-        for (let t of [`ataque`, `ataqueEspecial`]) {
-          let n = e.changeStat(t, r.lichi.etapas, r.lichi.segundos);
-          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.lichi.segundos) : O(this.reglas, {
-            tipo: `etapa`,
-            a: e,
-            stat: t,
-            cambio: n
-          }))
+      for (let k of [`zidra`, `lichi`, `aranja`, `gonlan`, `aslac`])
+        if ((b = t.bayaSinGastar(k)) && n < u(k, r[k].umbral)) {
+          Jt(this.reglas, e, t, b), berryEffect(this.reglas, e, k);
+          return
         }
-      } else if ((b = t.bayaSinGastar(`aranja`)) && n < u(`aranja`, r.aranja.umbral)) {
-        Jt(this.reglas, e, t, b);
-        let n = e.heal(r.aranja.ps);
-        n > 0 && O(this.reglas, {
-          tipo: `cura`,
-          a: e,
-          cuanto: n
-        })
-      } else if ((b = t.bayaSinGastar(`gonlan`)) && n < u(`gonlan`, r.gonlan.umbral)) {
-        Jt(this.reglas, e, t, b);
-        for (let t of [`defensa`, `defensaEspecial`]) {
-          let n = e.changeStat(t, r.gonlan.etapas, r.gonlan.segundos);
-          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.gonlan.segundos) : O(this.reglas, {
-            tipo: `etapa`,
-            a: e,
-            stat: t,
-            cambio: n
-          }))
-        }
-      } else if ((b = t.bayaSinGastar(`aslac`)) && n < u(`aslac`, r.aslac.umbral)) {
-        Jt(this.reglas, e, t, b);
-        for (let t of [`velocidad`]) {
-          let n = e.changeStat(t, r.aslac.etapas, r.aslac.segundos);
-          n !== 0 && (tras ? tras(this.reglas, e, t, n, r.aslac.segundos) : O(this.reglas, {
-            tipo: `etapa`,
-            a: e,
-            stat: t,
-            cambio: n
-          }))
-        }
-      } else if ((b = t.bayaSinGastar(`ziuela`)) && cs(e)) {
-        Jt(this.reglas, e, t, b);
-        for (let t of ss) e.curarEstado(t)
+      if ((b = t.bayaSinGastar(`ziuela`)) && cs(e)) {
+        Jt(this.reglas, e, t, b), berryEffect(this.reglas, e, `ziuela`)
       } else if ((b = t.bayaSinGastar(`hierbaMental`)) && (e.menores.enamorado || e.menores.anulado || e.isTaunted)) {
         // Mental Herb: any move-nullifying status we have
         Jt(this.reglas, e, t, b);
@@ -7496,7 +7483,15 @@ function prMarca(e, t, n) {
   })
 }
 typeof window < `u` && (window.__PR_MARCA = prMarca);
-var ml = () => new Promise(e => requestAnimationFrame(() => e())),
+// Lets the page breathe (the loading bar) without waiting for the next frame
+var ceder = () => new Promise(e => {
+    let t = new MessageChannel;
+    t.port1.onmessage = () => {
+      t.port1.close(), e()
+    }, t.port2.postMessage(0)
+  }),
+  COLA = 2,
+  ml = () => new Promise(e => requestAnimationFrame(() => e())),
   hl = async e => {
     for (let t = 0; t < e; t++) await ml()
   }, gl = new Set,  vl = new Set, yl = null;
@@ -7535,6 +7530,18 @@ function xl(e) {
         fs: i
       }))
     },
+    // Linking is not enough: many drivers (phones above all) finish preparing a program on its first draw, and that
+    // froze the battle when the move started to charge. An empty triangle, on the screen's buffer and on a texture's
+    estrenar = (programa, datos) => {
+      if (Object.keys(datos._uniformBlockData).length) return;
+      let antes = n.getParameter(n.CURRENT_PROGRAM),
+        vao = n.getParameter(n.VERTEX_ARRAY_BINDING),
+        lienzo = n.getParameter(n.DRAW_FRAMEBUFFER_BINDING),
+        mezcla = n.isEnabled(n.BLEND);
+      n.useProgram(programa), n.bindVertexArray(null), n.enable(n.BLEND);
+      for (let e of new Set([lienzo, null])) n.bindFramebuffer(n.DRAW_FRAMEBUFFER, e), n.drawArrays(n.TRIANGLES, 0, 3);
+      n.bindFramebuffer(n.DRAW_FRAMEBUFFER, lienzo), mezcla || n.disable(n.BLEND), n.bindVertexArray(vao), n.useProgram(antes)
+    },
     s = e => {
       let {
         programa: t
@@ -7552,7 +7559,7 @@ function xl(e) {
           value: xn(a.type, a.size)
         })
       }
-      r[t._key] = new mn(e.gl, i)
+      r[t._key] = new mn(e.gl, i), estrenar(e.gl, t)
     },
     l = e => {
       try {
@@ -7612,7 +7619,7 @@ async function Ll(e) {
     sinLanzar: [],
     ms: 0
   };
-  let o = new Rl(e, r, n, a, t);
+  let o = new Rl(e, r, n, a);
   try {
     return await o.correr(), {
       hojasPorEspecie: o.hojasPedidas(),
@@ -7647,9 +7654,8 @@ var Rl = class {
   op;
   roster;
   total;
-  t0;
-  constructor(e, t, n, r, i) {
-    this.op = e, this.roster = t, this.total = r, this.t0 = i, this.compilador = xl(e.renderer), this.fx = new Ci, this.malla = new an({
+  constructor(e, t, n, r) {
+    this.op = e, this.roster = t, this.total = r, this.compilador = xl(e.renderer), this.fx = new Ci, this.malla = new an({
       geometry: new nn({
         positions: new Float32Array([0, 0, 8, 0, 8, 8, 0, 8]),
         uvs: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
@@ -7691,7 +7697,8 @@ var Rl = class {
       if (!n || !r || this.vencido()) break;
       await this.lanzarTodos(t, n, r, !0), await this.lanzarTodos(t, r, n, !1)
     }
-    await this.esperarCompilacion(), this.dibujar()
+    // The last moves' effects go on for a while (the others' went on during the next ones): their final parts count too
+    await this.avanzar(COLA), await this.esperarCompilacion(), this.dibujar()
   }
   hojasPedidas() {
     let e = new Map;
@@ -7711,8 +7718,9 @@ var Rl = class {
       children: !0
     }), this.destino.destroy(!0)
   }
+  // Every move of both teams is rehearsed, however long it takes: each one ends by itself (avanzar has a limit of ticks)
   vencido() {
-    return this.op.cancelado?.() === !0 || performance.now() - this.t0 > (this.op.topeMs ?? Ml)
+    return this.op.cancelado?.() === !0
   }
   dibujar() {
     this.escena.filters = this.fx.screenFilters, this.op.renderer.render({
@@ -7722,18 +7730,22 @@ var Rl = class {
     })
   }
   async avanzar(e, t, n) {
-    let r = Math.ceil(e / Cl);
+    // The fast rehearsal goes two ticks at a time: checked with every move, no shader is missed
+    let paso = this.op.rapido ? 2 : 1,
+      dt = Cl * paso,
+      r = Math.ceil(e / dt);
     for (let e = 0; e < r && !t?.() && this.op.cancelado?.() !== !0; e++) {
-      this.combate?.update(Cl, !1);
+      this.combate?.update(dt, !1);
       for (let e of this.actors) e.isAlive && (e.hp = e.maxHp);
-      for (let e of this.actors) e.update(1);
-      this.fx.update(Cl), n?.();
+      for (let e of this.actors) e.update(paso);
+      this.fx.update(dt), n?.();
       for (let e of this.actors) e.applyProjection(0);
-      this.compilador?.recoger(), (!this.op.rapido || ++this.pasos % Nl === 0) && (!this.compilador || this.compilador.pendientes === 0) && this.dibujar(), performance.now() - this.lote > (this.op.rapido ? Pl : wl) && (await ml(), this.lote = performance.now())
+      this.compilador?.recoger(), (!this.op.rapido || ++this.pasos % Nl === 0) && (!this.compilador || this.compilador.pendientes === 0) && this.dibujar(), performance.now() - this.lote > (this.op.rapido ? Pl : wl) && (await (this.op.rapido ? ceder() : ml()), this.lote = performance.now())
     }
   }
   async esperarCompilacion() {
-    let e = this.t0 + (this.op.topeMs ?? Ml);
+    // Only a driver that never finishes is not waited for
+    let e = performance.now() + Ml;
     for (; this.compilador && this.compilador.pendientes > 0 && performance.now() < e && this.op.cancelado?.() !== !0;) this.compilador.recoger(), this.compilador.pendientes > 0 && await ml()
   }
   reponer(e, t, n, r) {
@@ -7746,7 +7758,7 @@ var Rl = class {
           this.op.ensayados.delete(i.id);
           return
         }
-        this.op.rapido && this.fx.vaciar(), this.hechos += 1, this.op.progreso?.(this.hechos / this.total)
+        this.hechos += 1, this.op.progreso?.(this.hechos / this.total)
       }
   }
   async apuntar(e, t, n, r) {

@@ -1763,6 +1763,7 @@
     },
     "robo": "{0} hat dir {1} gestohlen!",
     "quemo": "{1} von {0} ist verbrannt!",
+    "comio": "{0} hat {1} von {2} gefressen!",
     "perdio": "{0} hat {1} verloren!",
     "sigueTipo": "{0} ist weiterhin vom Typ {1}!",
     "ahoraTipo": "{0} ist jetzt vom Typ {1}!",
@@ -2755,7 +2756,8 @@
     "heavy-slam": "Rammboss",
     "heat-crash": "Brandstempel",
     "sky-drop": "Freier Fall",
-    "minimize": "Komprimator"
+    "minimize": "Komprimator",
+    "pluck": "Pflücker"
   },
   "events": {
     "ladrones": {
@@ -6182,8 +6184,8 @@
       "cuando": "Setze sie gegen einen fliehenden Gegner ein: Dreht er sich zum Gehen um, schmerzt es doppelt."
     },
     "bug-bite": {
-      "que": "Du beißt den nächsten Gegner mit einem Käferbiss, mit kurzer Vorwarnung. Trägst du kein Verbrauchsitem, nimmst du seines.",
-      "cuando": "Setze sie aus der Nähe als frühen Treffer vom Typ {@types.bug} ein. Damit nimmst du dem Gegner auch sein Verbrauchsitem ab."
+      "que": "Du beißt den nächsten Gegner mit einem Käferbiss, mit kurzer Vorwarnung. Trägt der Gegner eine {@names.baya}, frisst du sie und erhältst sofort ihre Wirkung.",
+      "cuando": "Setze sie aus der Nähe als frühen Treffer vom Typ {@types.bug} ein. Damit nimmst du dem Gegner auch seine {@names.baya} ab."
     },
     "metal-claw": {
       "que": "Du schlägst mit Stahlklauen zu, fast ohne Vorwarnung. Erhöht mit 10% Wahrscheinlichkeit 4 s lang deinen {@stats.ataque} um 1 Stufe (+50%).",
@@ -7720,6 +7722,10 @@
     "minimize": {
       "que": "Du schrumpfst 8 s lang auf die Hälfte: Du bist schwerer zu treffen.",
       "cuando": "Setze es ein, wenn der Gegner dich gleich angreift."
+    },
+    "pluck": {
+      "que": "Du pickst den nächsten Gegner, mit kurzer Vorwarnung. Trägt der Gegner eine {@names.baya}, frisst du sie und erhältst sofort ihre Wirkung.",
+      "cuando": "Setze sie aus der Nähe als Treffer vom Typ {@types.flying} ein. Damit nimmst du dem Gegner auch seine {@names.baya} ab."
     }
   },
   "battleEvents": {

@@ -37,34 +37,38 @@ import {
   r as y,
   t as b
 } from "/js/effects/megahorn-art.js";
-var x = {
-    hondo: b.deep,
-    cuerpo: b.body,
-    lima: b.lime,
-    caliente: b.hot,
-    nucleo: b.core
-  },
+// Colors of the drawing from those of its stinger (megahorn-art.js)
+var paleta = e => ({
+    hondo: e.deep,
+    cuerpo: e.body,
+    lima: e.lime,
+    caliente: e.hot,
+    nucleo: e.core
+  }),
   S = {
     carga: .42,
     estocada: .62,
-    atras: .15,
-    adelante: .55,
-    altura: .5,
+    // Where the stinger starts, from the center of the body: share of its half size (1 = its edge)
+    atras: -.45,
+    adelante: .95,
+    altura: .7,
     golpe: .16,
     sale: .2
   },
   C = class {
     ctx;
     regla;
-    aguijon = new y;
+    aguijon;
+    colores;
+    destello;
     soltarOyente;
     time = 0;
     golpeEn = -1;
     saleEn = -1;
     grow = 0;
     acc = 0;
-    constructor(e, t) {
-      this.ctx = e, this.regla = t, e.fx.world.addChild(this.aguijon.mesh), this.soltarOyente = s(e).escuchar(e => {
+    constructor(e, t, estilo) {
+      this.ctx = e, this.regla = t, this.aguijon = new y(void 0, estilo), this.colores = paleta(estilo?.colores ?? b), this.destello = estilo?.destello ?? 15007664, e.fx.world.addChild(this.aguijon.mesh), this.soltarOyente = s(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === t.id && (e.nombre === `golpe` && e.a ? this.alPicar(e.a, (e.dano ?? 0) > 0) : (e.nombre === `fallo` || e.nombre === `ahogo` || e.nombre === `cae`) && (this.saleEn = this.time))
       })
     }
@@ -102,7 +106,10 @@ var x = {
     }
     base(e, t) {
       let n = _(this.caster),
-        r = Math.max(8, n.feet - n.top) * .5 * t * Math.max(.5, Math.min(1, e.foreshorten));
+        alto = Math.max(8, n.feet - n.top),
+        ancho = Math.max(8, (this.caster.data.anchoPx ?? 0) * this.caster.depthScale || alto),
+        // Half size of the body in the direction of the hit: wide ones need it further ahead
+        r = Math.hypot(e.x * ancho, e.y * alto) * .5 * t;
       return {
         x: n.x + e.x * r,
         y: n.top + (n.feet - n.top) * S.altura + e.y * r
@@ -155,7 +162,7 @@ var x = {
           scaleTo: .02 * t.s,
           alphaFrom: .9,
           alphaTo: 0,
-          tint: f([x.lima, x.caliente]),
+          tint: f([this.colores.lima, this.colores.caliente]),
           blend: `add`,
           faceVelocity: !0,
           stretch: 1.6,
@@ -177,7 +184,7 @@ var x = {
         scaleTo: .02 * t.s,
         alphaFrom: .8,
         alphaTo: 0,
-        tint: f([x.lima, x.cuerpo]),
+        tint: f([this.colores.lima, this.colores.cuerpo]),
         blend: `add`,
         depthScale: t.s
       })
@@ -196,7 +203,7 @@ var x = {
         scaleTo: .15 * n.s,
         alphaFrom: 1,
         alphaTo: 0,
-        tint: x.nucleo,
+        tint: this.colores.nucleo,
         blend: `add`,
         depthScale: n.s
       }), r.particles.spawn({
@@ -208,7 +215,7 @@ var x = {
         scaleTo: .3 * n.s,
         alphaFrom: 1,
         alphaTo: 0,
-        tint: x.caliente,
+        tint: this.colores.caliente,
         blend: `add`,
         rotation: p(0, 1),
         depthScale: n.s
@@ -221,7 +228,7 @@ var x = {
         scaleTo: .8 * n.s,
         alphaFrom: .9,
         alphaTo: 0,
-        tint: x.lima,
+        tint: this.colores.lima,
         blend: `add`,
         depthScale: n.s
       });
@@ -241,14 +248,14 @@ var x = {
           scaleTo: .02 * n.s,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: f([x.lima, x.caliente, x.cuerpo]),
+          tint: f([this.colores.lima, this.colores.caliente, this.colores.cuerpo]),
           blend: `add`,
           faceVelocity: !0,
           stretch: 2.2,
           depthScale: n.s
         })
       }
-      t && e.flashTint(15007664, .18), r.shake(2.4, .1)
+      t && e.flashTint(this.destello, .18), r.shake(2.4, .1)
     }
   };
 
@@ -256,38 +263,40 @@ function w(e, t, n, i, a) {
   let o = new g(e, t, n, i);
   return a?.(o), r(e).add(o), !0
 }
-var T = {
-  ...e,
-  cast: (e, t, n, r) => w(e, t, n, r),
+// estilo: another look for the stinger (megahorn-art.js); none = Bug Bite's green. Pluck uses it in sky blue
+var createBugBite = (reglas, estilo) => ({
+  ...reglas,
   bot: {
     wants: (e, {
       d: t
     }) => t <= h(c(e), e.pasoMordida) + (e.radio ?? 18)
   },
-  cast: (e, t, n, r) => w(e, t, n, r, t => e.fx.add(new C(e, t))),
+  cast: (e, t, n, r) => w(e, t, n, r, t => e.fx.add(new C(e, t, estilo))),
   indicator: {
     draw(e, {
-      caster: t,
+      caster,
       move: n,
       toCursor: r
     }) {
-      let i = h(c(n), n.pasoMordida),
-        a = u(n.radio ?? 24);
-      e.flatLane(t.pos, r, i, a), e.target({
-        x: t.x + r.x * i,
-        z: t.z + r.z * i
-      }, r, a, {
+      // The arrow of Peck: whole reach, with a faint mark where the user ends up
+      let i = n.radio ?? 24;
+      e.arrow(caster.pos, r, h(c(n), n.pasoMordida) + i, u(i)), e.target({
+        x: caster.x + r.x * n.pasoMordida,
+        z: caster.z + r.z * n.pasoMordida
+      }, r, t.bodyRadius, {
         gap: 0,
-        fill: .22
-      }), e.feetRing(t, r)
+        fill: .14
+      })
     },
     wouldHit(e) {
       let n = (e.move.radio ?? 24) + t.bodyRadius;
       return d(e, `melee`, e.caster.pos, e.toCursor, h(c(e.move), e.move.pasoMordida), () => n)
     }
   }
-};
+}),
+  T = createBugBite(e);
 export {
   T as
-  default
+  default,
+  createBugBite
 };

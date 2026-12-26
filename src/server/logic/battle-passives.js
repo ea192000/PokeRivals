@@ -942,7 +942,7 @@
   }
   // campo: what it takes, by what the item is and in whichever slot the victim holds it: "baya" (berries, herbs, seeds,
   // gems) or "equipable" (held items). If there is nothing of that it can take, a Z crystal or a policy, first the one in
-  // the slot of that name. Covet / Bug Bite / Pickup ("baya") also take a Focus Sash not used yet; the sash, like any held
+  // the slot of that name. Covet / Pickup ("baya") also take a Focus Sash not used yet; the sash, like any held
   // item, is only for this fight (never saved: it stays with its owner).
   // It goes to the thief's slot for that kind of item, which must be empty (MissingNo.: or to its other slot). Never the
   // same item twice, nor two crystals, two policies or two Tera items.
@@ -1012,21 +1012,17 @@
     if (marca && window.__PR_MARCA) window.__PR_MARCA(ctx, victima, marca);
     return true;
   }
-  // Incinerate: what gets used up is burned (a berry, herb, seed or gem in any slot; else a Z crystal, a policy or a Focus
-  // Sash, berry slot first) and erased from the save, except the Focus Sash (only lost for this fight); it does not go
-  // to the attacker (that is Bug Bite / Covet).
-  function destruirBaya(ctx, atacante, victima) {
+  // Takes out of a slot what gets used up there (campo), which is lost: Incinerate, Pluck and Bug Bite. Gives the item, or null
+  function takeConsumable(ctx, atacante, victima, campo) {
     var vo = victima && victima.objetos;
-    var vivos = ["baya", "equipable"].filter(function (c) { return consumibleVivo(vo, c); });
-    var campo = vivos.filter(function (c) { return seVa(vo[c]); })[0] || vivos[0];
-    if (!vo || !campo || atacante === victima) return false;
+    if (!vo || !campo || atacante === victima) return null;
     if (pas(victima) === "sticky-hold" && efecto(ctx, victima, atacante, "sticky-hold")) {
       cartel(ctx, victima, "pasiva", [{ pasiva: "sticky-hold" }], GRIS);
-      return false;
+      return null;
     }
     if (pas(victima) === "oblivious") {
       avisoDespiste(ctx, atacante, victima);
-      return false;
+      return null;
     }
     var cosa = vo[campo];
     vo[campo] = null;
@@ -1034,6 +1030,29 @@
     if (seGuarda(cosa)) guardarHueco(victima, campo, cosa);
     if (seVa(cosa) && pas(victima) === "unburden") victima.__liviano = true;
     if (vo.vacio || (!vo.equipable && !vo.baya)) victima.objetos = null;
+    return cosa;
+  }
+  // Pluck and Bug Bite: the rival's berry (in any slot) is eaten by the one attacking, who gets its effect at once, whatever its PS.
+  // Herbs, seeds and gems are not berries
+  function eatBerry(ctx, atacante, victima) {
+    var vo = victima && victima.objetos;
+    var campo = ["baya", "equipable"].filter(function (c) { return tieneCosa(vo, c) && vo[c].clase === "baya"; })[0];
+    if (!atacante || !atacante.isAlive) return false;
+    var cosa = takeConsumable(ctx, atacante, victima, campo);
+    if (!cosa) return false;
+    cartel(ctx, atacante, "comio", [{ poke: atacante }, { objeto: cosa }, { poke: victima }], COLOR_NEUTRO);
+    if (window.__PR_BERRY_EFFECT) window.__PR_BERRY_EFFECT(ctx, atacante, cosa.efecto.k);
+    return true;
+  }
+  // Incinerate: what gets used up is burned (a berry, herb, seed or gem in any slot; else a Z crystal, a policy or a Focus
+  // Sash, berry slot first) and erased from the save, except the Focus Sash (only lost for this fight); it does not go
+  // to the attacker (that is Covet, or Pluck / Bug Bite, which eat the berry).
+  function destruirBaya(ctx, atacante, victima) {
+    var vo = victima && victima.objetos;
+    var vivos = ["baya", "equipable"].filter(function (c) { return consumibleVivo(vo, c); });
+    var campo = vivos.filter(function (c) { return seVa(vo[c]); })[0] || vivos[0];
+    var cosa = takeConsumable(ctx, atacante, victima, campo);
+    if (!cosa) return false;
     cartel(ctx, victima, "quemo", [{ poke: victima }, { objeto: cosa }], COLOR_NEUTRO);
     return true;
   }
@@ -2163,8 +2182,9 @@
       }
       if (golpe && atacante && atacante !== defensor) {
         if (golpe.moveId === "thief") robarCampo(ctx, atacante, defensor, "equipable", "bolsa", true);
-        else if (golpe.moveId === "covet" || golpe.moveId === "bug-bite") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+        else if (golpe.moveId === "covet") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
         else if (golpe.moveId === "incinerate") destruirBaya(ctx, atacante, defensor);
+        else if (golpe.moveId === "pluck" || golpe.moveId === "bug-bite") eatBerry(ctx, atacante, defensor);
       }
       var p = pas(defensor), tipo = golpe && golpe.tipo;
       // Weak Armor: a physical hit raises its Speed and lowers its Defense
@@ -2573,14 +2593,15 @@
         else pierde(a, goteo(a));
       });
     },
-    // Thief keeps the item; Covet / Bug Bite, the berry; Incinerate burns it.
+    // Thief keeps the item; Covet, the berry; Incinerate burns it; Pluck and Bug Bite eat it.
     // Only for a hit that dealt no damage: a damaging hit already went through alRecibirGolpe
     // (running it twice showed the Sticky Hold / Oblivious banner twice).
     robarPorAtaque: function (ctx, atacante, defensor, moveId) {
       if (defensor && defensor.__golpeado) return;
       if (moveId === "thief") robarCampo(ctx, atacante, defensor, "equipable", "bolsa", true);
-      else if (moveId === "covet" || moveId === "bug-bite") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
+      else if (moveId === "covet") robarCampo(ctx, atacante, defensor, "baya", "corazon", true);
       else if (moveId === "incinerate") destruirBaya(ctx, atacante, defensor);
+      else if (moveId === "pluck" || moveId === "bug-bite") eatBerry(ctx, atacante, defensor);
     },
     quitarEquipable: function (ctx, atacante, defensor) {
       return quitarEquipable(ctx, atacante, defensor);

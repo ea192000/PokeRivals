@@ -54,7 +54,11 @@ vec3 kiRamp(float h) {
 // baja frecuencia la tuerce y uno escalonado le da quiebres
 vec2 crack(vec2 w, vec2 c, float len, float width, float seed) {
   float along = dot(w, c);
+  // outside its length it is exactly 0, and this far to the side it no longer shows: without the noise, which is what
+  // costs (14 cracks per pixel froze phones for a moment)
+  if (along < 0.0 || along >= len) return vec2(0.0);
   float across = dot(w, vec2(-c.y, c.x));
+  if (abs(across) > 10.0 + 6.0 * ((width + 0.25) * 3.5 + 1.2)) return vec2(0.0);
   float k = clamp(along / max(len, 1e-3), 0.0, 1.0);
   float steps = noise(vec2(floor(along * 0.22) + seed, seed)) - 0.5;
   float wob = (fbm(vec2(along * 0.07 + seed, seed * 1.7)) - 0.5) * 13.0 * k + steps * 3.2 * k + (noise(vec2(along * 0.4, seed)) - 0.5) * 2.0 * k;
@@ -72,46 +76,70 @@ void main() {
   float t = uTime;
 
   // ---- aviso: el área que pega late en el piso, con ondas que se cierran ----
-  float edgeN = (fbm(vec2(atan(w.y, w.x) * 2.0 + uSeed, t * 1.5)) - 0.5) * R * 0.3;
-  float disc = 1.0 - smoothstep(R * 0.55, R * 1.02, r + edgeN);
+  float disc = 0.0;
+  if (uWarn > 0.0 && r < R * 1.18) {
+    float edgeN = (fbm(vec2(atan(w.y, w.x) * 2.0 + uSeed, t * 1.5)) - 0.5) * R * 0.3;
+    disc = 1.0 - smoothstep(R * 0.55, R * 1.02, r + edgeN);
+  }
   float ripple = 0.5 + 0.5 * sin(r * 0.42 + t * 16.0);
   float warn = uWarn * disc * (0.3 + 0.45 * ripple);
 
   // ---- grietas ----
   float spread = uCrack * R * ${s.reach.toFixed(2)};
-  vec2 cr = crack(w, dir, spread, 3.8, uSeed);
-  cr = max(cr, crack(w, -dir, spread * 0.5, 3.0, uSeed + 3.1));
-  for (int i = 0; i < 6; i++) {
-    float fi = float(i);
-    float ang = atan(dir.y, dir.x) + 0.55 + fi * 0.95 + (hash(vec2(fi, uSeed)) - 0.5) * 0.5;
-    vec2 c = vec2(cos(ang), sin(ang));
-    float len = spread * (0.45 + 0.4 * hash(vec2(fi + 3.0, uSeed)));
-    cr = max(cr, crack(w, c, len, 2.5, uSeed + fi * 5.3));
-    // una rama que se abre a mitad de camino
-    float side = hash(vec2(fi + 7.0, uSeed)) < 0.5 ? -1.0 : 1.0;
-    float ba = ang + side * (0.5 + 0.4 * hash(vec2(fi + 11.0, uSeed)));
-    vec2 o = c * len * (0.35 + 0.2 * hash(vec2(fi + 5.0, uSeed)));
-    cr = max(cr, crack(w - o, vec2(cos(ba), sin(ba)), len * 0.45, 1.6, uSeed + fi * 9.1) * step(0.0, dot(w, c)));
-  }
-  // lajas en el centro: bordes entre celdas (distancia al segundo punto menos al primero)
-  vec2 g = w / (R * 0.42);
-  vec2 gi = floor(g);
-  float f1 = 9.0;
-  float f2 = 9.0;
-  for (int y = -1; y <= 1; y++) {
-    for (int x = -1; x <= 1; x++) {
-      vec2 o = vec2(float(x), float(y));
-      vec2 p = o + hash2(gi + o + uSeed) - fract(g);
-      float dd = dot(p, p);
-      if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) { f2 = dd; }
+  vec2 cr = vec2(0.0);
+  if (uCrack > 0.0 && r < spread + 100.0) {
+    // two along the hit, and six around with a branch each: a single call inside the loop compiles much faster
+    float base = atan(dir.y, dir.x);
+    for (int i = 0; i < 14; i++) {
+      vec2 o = vec2(0.0);
+      vec2 c = i == 1 ? -dir : dir;
+      float len = i == 1 ? spread * 0.5 : spread;
+      float width = i == 1 ? 3.0 : 3.8;
+      float seed = i == 1 ? uSeed + 3.1 : uSeed;
+      if (i > 1) {
+        int n = (i - 2) / 2;
+        float fi = float(n);
+        float ang = base + 0.55 + fi * 0.95 + (hash(vec2(fi, uSeed)) - 0.5) * 0.5;
+        c = vec2(cos(ang), sin(ang));
+        len = spread * (0.45 + 0.4 * hash(vec2(fi + 3.0, uSeed)));
+        width = 2.5;
+        seed = uSeed + fi * 5.3;
+        if (i - 2 - n * 2 == 1) {
+          // una rama que se abre a mitad de camino
+          if (dot(w, c) < 0.0) continue;
+          float side = hash(vec2(fi + 7.0, uSeed)) < 0.5 ? -1.0 : 1.0;
+          float ba = ang + side * (0.5 + 0.4 * hash(vec2(fi + 11.0, uSeed)));
+          o = c * len * (0.35 + 0.2 * hash(vec2(fi + 5.0, uSeed)));
+          c = vec2(cos(ba), sin(ba));
+          len *= 0.45;
+          width = 1.6;
+          seed = uSeed + fi * 9.1;
+        }
+      }
+      cr = max(cr, crack(w - o, c, len, width, seed));
     }
   }
-  float slab = sqrt(f2) - sqrt(f1);
-  float inner = (1.0 - smoothstep(R * 0.55, R * 1.05, r)) * smoothstep(0.15, 0.5, uCrack);
-  cr = max(cr, vec2(exp(-slab * slab / 0.006), exp(-slab / 0.09) * 0.6) * inner);
+  // lajas en el centro: bordes entre celdas (distancia al segundo punto menos al primero)
+  if (uCrack > 0.15 && r < R * 1.05) {
+    vec2 g = w / (R * 0.42);
+    vec2 gi = floor(g);
+    float f1 = 9.0;
+    float f2 = 9.0;
+    for (int y = -1; y <= 1; y++) {
+      for (int x = -1; x <= 1; x++) {
+        vec2 o = vec2(float(x), float(y));
+        vec2 p = o + hash2(gi + o + uSeed) - fract(g);
+        float dd = dot(p, p);
+        if (dd < f1) { f2 = f1; f1 = dd; } else if (dd < f2) { f2 = dd; }
+      }
+    }
+    float slab = sqrt(f2) - sqrt(f1);
+    float inner = (1.0 - smoothstep(R * 0.55, R * 1.05, r)) * smoothstep(0.15, 0.5, uCrack);
+    cr = max(cr, vec2(exp(-slab * slab / 0.006), exp(-slab / 0.09) * 0.6) * inner);
+  }
 
   // ---- hundimiento ----
-  float dent = (1.0 - smoothstep(R * 0.3, R * 0.85, r + (fbm(w * 0.12 + uSeed) - 0.5) * R * 0.35)) * uDent;
+  float dent = uDent <= 0.0 || r > R * 1.03 ? 0.0 : (1.0 - smoothstep(R * 0.3, R * 0.85, r + (fbm(w * 0.12 + uSeed) - 0.5) * R * 0.35)) * uDent;
 
   // composición: hundimiento oscuro, encima la grieta (al rojo o ya fría) y la luz que suma
   vec3 rgb = COLD * dent * 0.35;

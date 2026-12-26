@@ -200,7 +200,7 @@ var o = Object.fromEntries(t.map(e => [e.id, e.rules])),
     bellsprout: [`acid`, `razor-leaf`, `stun-spore`, `pounce`],
     weepinbell: [`poison-jab`, `sleep-powder`, `knock-off`, `energy-ball`],
     ponyta: [`will-o-wisp`, `agility`, `bounce`, `double-edge`],
-    doduo: [`quick-attack`, `jump-kick`, `agility`, `fury-attack`],
+    doduo: [`pluck`, `quick-attack`, `agility`, `fury-attack`],
     seel: [`ice-shard`, `aqua-jet`, `headbutt`, `icy-wind`],
     dewgong: [`sheer-cold`, `ice-beam`, `aqua-tail`, `megahorn`],
     grimer: [`memento`, `lick`, `mega-drain`, `shadow-punch`],
@@ -1268,19 +1268,19 @@ words-dance":50,"brutal-swing":20,"attract":20,"captivate":20},"16":{"feint-atta
 ":25,"steel-wing":25,"headbutt":26,"u-turn":26,"air-slash":27,"protect":30,"reflect":35,"work-up":35\
 ,"fly":36,"heat-wave":36,"take-down":36,"thief":36,"defog":40,"double-team":40,"endure":40,"substitu\
 te":40,"toxic":40,"brave-bird":44,"double-edge":44,"aerial-ace":45,"sky-attack":45,"rain-dance":50,"\
-sunny-day":50,"hurricane":53,"attract":20,"captivate":20},"17":{"feint-attack":1,"growl":1,"gust":1,"tackle":1,"sand-attack":3,"\
+sunny-day":50,"hurricane":53,"attract":20,"captivate":20,"pluck":25},"17":{"feint-attack":1,"growl":1,"gust":1,"tackle":1,"sand-attack":3,"\
 air-cutter":10,"pursuit":10,"quick-attack":11,"wing-attack":15,"roost":17,"whirlwind":17,"swift":18,\
 "mud-slap":20,"rage":20,"twister":21,"agility":23,"bide":25,"facade":25,"hidden-power":25,"rest":25,\
 "steel-wing":25,"headbutt":26,"u-turn":26,"air-slash":27,"protect":30,"reflect":35,"work-up":35,"fly\
 ":36,"heat-wave":36,"take-down":36,"thief":36,"defog":40,"double-team":40,"endure":40,"substitute":4\
 0,"toxic":40,"brave-bird":44,"double-edge":44,"aerial-ace":45,"sky-attack":45,"rain-dance":50,"sunny\
--day":50,"hurricane":53,"attract":20,"captivate":20},"18":{"feint-attack":1,"growl":1,"gust":1,"tackle":1,"sand-attack":3,"air-c\
+-day":50,"hurricane":53,"attract":20,"captivate":20,"pluck":25},"18":{"feint-attack":1,"growl":1,"gust":1,"tackle":1,"sand-attack":3,"air-c\
 utter":10,"pursuit":10,"quick-attack":11,"wing-attack":15,"roost":17,"whirlwind":17,"swift":18,"mud-\
 slap":20,"rage":20,"twister":21,"agility":23,"bide":25,"facade":25,"hidden-power":25,"rest":25,"stee\
 l-wing":25,"headbutt":26,"u-turn":26,"air-slash":27,"protect":30,"reflect":35,"work-up":35,"fly":36,\
 "giga-impact":36,"heat-wave":36,"take-down":36,"thief":36,"defog":40,"double-team":40,"endure":40,"s\
 ubstitute":40,"toxic":40,"brave-bird":44,"double-edge":44,"hyper-beam":44,"aerial-ace":45,"sky-attac\
-k":45,"rain-dance":50,"sunny-day":50,"hurricane":53,"attract":20,"captivate":20},"19":{"reversal":1,"tackle":1,"tail-whip":1,"qu\
+k":45,"rain-dance":50,"sunny-day":50,"hurricane":53,"attract":20,"captivate":20,"pluck":25},"19":{"reversal":1,"tackle":1,"tail-whip":1,"qu\
 ick-attack":4,"focus-energy":7,"bite":10,"counter":10,"final-gambit":10,"fury-swipes":10,"last-resor\
 t":10,"screech":10,"hyper-fang":13,"pursuit":13,"covet":15,"super-fang":15,"bubble-beam":18,"crunch"\
 :18,"flame-wheel":18,"icy-wind":18,"swift":18,"assurance":19,"sucker-punch":19,"defense-curl":20,"mu\
@@ -1289,7 +1289,7 @@ d-slap":20,"rage":20,"rock-smash":20,"water-gun":20,"bide":25,"charge-beam":25,"
 -headbutt":26,"protect":30,"take-down":30,"taunt":35,"thunder-wave":35,"work-up":35,"body-slam":36,"\
 ice-beam":36,"sludge-bomb":36,"thief":36,"thunderbolt":36,"wild-charge":36,"double-edge":38,"double-\
 team":40,"endure":40,"substitute":40,"toxic":40,"blizzard":44,"iron-tail":44,"thunder":44,"rain-danc\
-e":50,"sunny-day":50,"attract":20,"captivate":20,"grass-knot":25},"20":{"reversal":1,"tackle":1,"tail-whip":1,"quick-attack":4,"focus-energy":7,\
+e":50,"sunny-day":50,"attract":20,"captivate":20,"grass-knot":25,"pluck":25},"20":{"reversal":1,"tackle":1,"tail-whip":1,"quick-attack":4,"focus-energy":7,\
 "bite":10,"counter":10,"final-gambit":10,"fury-swipes":10,"last-resort":10,"screech":10,"hyper-fang"\
 :13,"pursuit":13,"covet":15,"super-fang":15,"bubble-beam":18,"crunch":18,"flame-wheel":18,"icy-wind"\
 :18,"swift":18,"assurance":19,"sucker-punch":19,"defense-curl":20,"mud-slap":20,"rage":20,"roar":20,\
@@ -1298,20 +1298,20 @@ e":50,"sunny-day":50,"attract":20,"captivate":20,"grass-knot":25},"20":{"reversa
 turn":26,"zen-headbutt":26,"protect":30,"strength":30,"take-down":30,"taunt":35,"thunder-wave":35,"w\
 ork-up":35,"body-slam":36,"ice-beam":36,"sludge-bomb":36,"thief":36,"thunderbolt":36,"wild-charge":3\
 6,"double-edge":38,"double-team":40,"endure":40,"substitute":40,"toxic":40,"blizzard":44,"hyper-beam\
-":44,"iron-tail":44,"thunder":44,"giga-impact":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"grass-knot":25},"21":{"feint-attac\
+":44,"iron-tail":44,"thunder":44,"giga-impact":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"grass-knot":25,"pluck":25},"21":{"feint-attac\
 k":1,"growl":1,"peck":1,"leer":4,"assurance":8,"pursuit":8,"fury-attack":9,"astonish":10,"quick-atta\
 ck":10,"scary-face":10,"focus-energy":11,"aerial-ace":15,"air-cutter":15,"twister":15,"swift":18,"wi\
 ng-attack":18,"mud-slap":20,"rage":20,"roost":24,"agility":25,"bide":25,"facade":25,"hidden-power":2\
 5,"rest":25,"steel-wing":25,"headbutt":26,"tri-attack":26,"u-turn":26,"drill-peck":29,"protect":30,"\
 take-down":30,"whirlwind":35,"work-up":35,"fly":36,"heat-wave":36,"thief":36,"defog":40,"double-team\
 ":40,"endure":40,"substitute":40,"toxic":40,"double-edge":44,"sky-attack":45,"rain-dance":50,"sunny-\
-day":50,"attract":20,"captivate":20},"22":{"feint-attack":1,"growl":1,"peck":1,"leer":4,"assurance":8,"pursuit":8,"fury-attack":\
+day":50,"attract":20,"captivate":20,"pluck":25},"22":{"feint-attack":1,"growl":1,"peck":1,"leer":4,"assurance":8,"pursuit":8,"fury-attack":\
 9,"astonish":10,"quick-attack":10,"scary-face":10,"focus-energy":11,"aerial-ace":15,"air-cutter":15,\
 "twister":15,"swift":18,"wing-attack":18,"mud-slap":20,"rage":20,"roost":24,"agility":25,"bide":25,"\
 facade":25,"hidden-power":25,"rest":25,"steel-wing":25,"headbutt":26,"tri-attack":26,"u-turn":26,"dr\
 ill-peck":29,"protect":30,"take-down":30,"whirlwind":35,"work-up":35,"fly":36,"heat-wave":36,"thief"\
 :36,"defog":40,"double-team":40,"endure":40,"substitute":40,"toxic":40,"double-edge":44,"hyper-beam"\
-:44,"giga-impact":45,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20},"23":{"leer":1,"poison-sting":1\
+:44,"giga-impact":45,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"pluck":25},"23":{"leer":1,"poison-sting":1\
 ,"tackle":1,"acid":8,"bite":9,"disable":10,"pursuit":10,"glare":12,"aqua-tail":15,"bind":1,"haze":16\
 ,"screech":17,"bulldoze":18,"fire-fang":18,"mud-shot":18,"rock-tomb":18,"mega-drain":20,"mud-slap":2\
 0,"rage":20,"scale-shot":20,"poison-jab":24,"bide":25,"facade":25,"hidden-power":25,"ice-fang":25,"k\
@@ -1523,7 +1523,7 @@ ower":25,"payback":25,"rest":25,"steel-wing":25,"crunch":26,"giga-drain":26,"hea
 ll":26,"u-turn":26,"zen-headbutt":26,"toxic":28,"protect":30,"air-slash":33,"agility":35,"taunt":35,\
 "whirlwind":35,"fly":36,"heat-wave":36,"sludge-bomb":36,"take-down":36,"thief":36,"venoshock":37,"de\
 fog":40,"double-team":40,"endure":40,"roost":40,"substitute":40,"brave-bird":44,"double-edge":44,"na\
-sty-plot":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20},"42":{"absorb":1,"feint-attack":1,"gust":1,"leech-life"\
+sty-plot":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"pluck":25},"42":{"absorb":1,"feint-attack":1,"gust":1,"leech-life"\
 :1,"supersonic":1,"wing-attack":4,"astonish":5,"hypnosis":6,"bite":9,"mean-look":10,"pursuit":10,"qu\
 ick-attack":10,"swift":12,"super-fang":15,"twister":15,"confuse-ray":17,"aerial-ace":18,"air-cutter"\
 :18,"assurance":18,"haze":20,"mega-drain":20,"rage":20,"giga-impact":22,"screech":22,"sky-attack":22\
@@ -1532,7 +1532,7 @@ eel-wing":25,"crunch":26,"giga-drain":26,"headbutt":26,"shadow-ball":26,"u-turn"
 6,"toxic":28,"protect":30,"air-slash":33,"agility":35,"taunt":35,"whirlwind":35,"fly":36,"heat-wave"\
 :36,"sludge-bomb":36,"take-down":36,"thief":36,"venoshock":37,"defog":40,"double-team":40,"endure":4\
 0,"roost":40,"substitute":40,"brave-bird":44,"double-edge":44,"hyper-beam":44,"nasty-plot":45,"rain-\
-dance":50,"sunny-day":50,"attract":20,"captivate":20},"43":{"absorb":1,"growth":1,"acid":4,"flail":10,"leech-seed":10,"synthesis\
+dance":50,"sunny-day":50,"attract":20,"captivate":20,"pluck":25},"43":{"absorb":1,"growth":1,"acid":4,"flail":10,"leech-seed":10,"synthesis\
 ":10,"mega-drain":12,"poison-powder":12,"stun-spore":13,"sleep-powder":14,"razor-leaf":18,"bullet-se\
 ed":20,"flash":20,"giga-drain":20,"rage":20,"toxic":24,"bide":25,"charm":25,"cut":25,"facade":25,"hi\
 dden-power":25,"magical-leaf":25,"rest":25,"venoshock":25,"dazzling-gleam":26,"headbutt":26,"moonlig\
@@ -1910,14 +1910,14 @@ s-energy":4,"fury-attack":7,"aerial-ace":9,"cut":9,"knock-off":9,"final-gambit":
 rest":25,"headbutt":26,"u-turn":26,"protect":30,"air-slash":31,"brutal-swing":24,"reflect":35,"whirl\
 wind":35,"work-up":35,"body-slam":36,"fly":36,"heat-wave":36,"take-down":36,"thief":36,"brave-bird":\
 38,"defog":40,"double-team":40,"endure":40,"roost":40,"substitute":40,"toxic":40,"close-combat":44,"\
-double-edge":44,"iron-tail":44,"sky-attack":45,"sunny-day":50,"leaf-blade":55,"night-slash":33,"attract":20,"captivate":20},"84"\
+double-edge":44,"iron-tail":44,"sky-attack":45,"sunny-day":50,"leaf-blade":55,"night-slash":33,"attract":20,"captivate":20,"pluck":25},"84"\
 :{"feint-attack":1,"growl":1,"peck":1,"quick-attack":5,"leer":8,"rage":8,"fury-attack":9,"pursuit":9\
 ,"flail":10,"haze":10,"supersonic":10,"air-cutter":15,"wing-attack":15,"aerial-ace":18,"assurance":1\
 8,"swift":18,"mud-slap":20,"tri-attack":21,"agility":22,"bide":25,"facade":25,"hidden-power":25,"kno\
 ck-off":25,"low-kick":25,"rest":25,"steel-wing":25,"headbutt":26,"drill-peck":27,"protect":30,"sword\
 s-dance":32,"reflect":35,"whirlwind":35,"work-up":35,"body-slam":36,"fly":36,"take-down":36,"thief":\
 36,"jump-kick":38,"double-team":40,"endure":40,"lunge":40,"roost":40,"substitute":40,"toxic":40,"thr\
-ash":43,"brave-bird":44,"double-edge":44,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20},"85":{"fein\
+ash":43,"brave-bird":44,"double-edge":44,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"pluck":14},"85":{"fein\
 t-attack":1,"growl":1,"peck":1,"quick-attack":5,"leer":8,"rage":8,"fury-attack":9,"pursuit":9,"flail\
 ":10,"haze":10,"supersonic":10,"air-cutter":15,"wing-attack":15,"aerial-ace":18,"assurance":18,"swif\
 t":18,"mud-slap":20,"tri-attack":21,"agility":22,"bide":25,"facade":25,"hidden-power":25,"knock-off"\
@@ -1925,7 +1925,7 @@ t":18,"mud-slap":20,"tri-attack":21,"agility":22,"bide":25,"facade":25,"hidden-p
 :31,"payback":31,"pounce":31,"scary-face":31,"taunt":31,"swords-dance":32,"reflect":35,"whirlwind":3\
 5,"work-up":35,"body-slam":36,"fly":36,"take-down":36,"thief":36,"jump-kick":38,"double-team":40,"en\
 dure":40,"lunge":40,"roost":40,"substitute":40,"toxic":40,"thrash":43,"brave-bird":44,"double-edge":\
-44,"hyper-beam":44,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20},"86":{"headbutt":1,"growl":3,"cha\
+44,"hyper-beam":44,"sky-attack":45,"rain-dance":50,"sunny-day":50,"attract":20,"captivate":20,"pluck":14},"86":{"headbutt":1,"growl":3,"cha\
 rm":7,"water-gun":7,"disable":10,"lick":10,"peck":10,"perish-song":10,"signal-beam":10,"icy-wind":11\
 ,"aqua-jet":12,"aurora-beam":16,"ice-shard":16,"bubble-beam":18,"flip-turn":18,"water-pulse":18,"ici\
 cle-spear":20,"pay-day":20,"rage":20,"rest":20,"whirlpool":20,"bide":25,"facade":25,"hidden-power":2\
@@ -2485,7 +2485,7 @@ erial-ace":18,"bubble-beam":18,"icy-wind":18,"swift":18,"water-pulse":18,"agilit
 een":35,"whirlwind":35,"fly":36,"take-down":36,"hurricane":38,"defog":40,"double-team":40,"endure":4\
 0,"substitute":40,"toxic":40,"brave-bird":44,"double-edge":44,"hyper-beam":44,"giga-impact":45,"rain\
 -dance":50,"sandstorm":50,"snowscape":50,"sunny-day":50,"blizzard":51,"haze":60,"sheer-cold":70,"sky\
--attack":72,"sky-drop":25},"145":{"drill-peck":1,"peck":1,"roost":1,"thunder-shock":1,"thunder-wave":1,"zap-cannon\
+-attack":72,"sky-drop":25,"pluck":25},"145":{"drill-peck":1,"peck":1,"roost":1,"thunder-shock":1,"thunder-wave":1,"zap-cannon\
 ":1,"light-screen":10,"signal-beam":15,"twister":15,"leer":16,"aerial-ace":18,"swift":18,"agility":2\
 0,"flash":20,"mud-slap":20,"rage":20,"roar":20,"rock-smash":20,"air-cutter":25,"ancient-power":25,"b\
 ide":25,"charge-beam":25,"facade":25,"hidden-power":25,"rest":25,"shock-wave":25,"steel-wing":25,"vo\
@@ -2493,7 +2493,7 @@ lt-switch":25,"extrasensory":26,"headbutt":26,"u-turn":26,"charge":30,"protect":
 "electric-terrain":35,"reflect":35,"whirlwind":35,"fly":36,"heat-wave":36,"take-down":36,"wild-charg\
 e":36,"defog":40,"double-team":40,"endure":40,"substitute":40,"toxic":40,"brave-bird":44,"double-edg\
 e":44,"hurricane":44,"hyper-beam":44,"supercell-slam":44,"discharge":45,"electro-ball":45,"giga-impa\
-ct":45,"rain-dance":50,"sandstorm":50,"snowscape":50,"sunny-day":50,"thunder":51,"sky-attack":72,"sky-drop":25},"1\
+ct":45,"rain-dance":50,"sandstorm":50,"snowscape":50,"sunny-day":50,"thunder":51,"sky-attack":72,"sky-drop":25,"pluck":15},"1\
 46":{"ember":1,"fire-spin":1,"gust":1,"leer":1,"peck":1,"roost":1,"sky-attack":1,"wing-attack":1,"ag\
 ility":15,"twister":15,"aerial-ace":18,"swift":18,"morning-sun":20,"mud-slap":20,"rage":20,"roar":20\
 ,"rock-smash":20,"endure":22,"air-slash":24,"air-cutter":25,"ancient-power":25,"bide":25,"facade":25\
@@ -2502,7 +2502,7 @@ ility":15,"twister":15,"aerial-ace":18,"swift":18,"morning-sun":20,"mud-slap":20
 ower":32,"reflect":35,"whirlwind":35,"fly":36,"take-down":36,"hurricane":38,"defog":40,"double-team"\
 :40,"substitute":40,"toxic":40,"will-o-wisp":40,"brave-bird":44,"double-edge":44,"fire-blast":44,"fl\
 are-blitz":44,"hyper-beam":44,"giga-impact":45,"rain-dance":50,"sandstorm":50,"sunny-day":50,"solar-\
-beam":64,"overheat":65,"sky-drop":25},"147":{"leer":1,"tackle":1,"thunder-wave":5,"twister":5,"aqua-jet":10,"mist"\
+beam":64,"overheat":65,"sky-drop":25,"pluck":25},"147":{"leer":1,"tackle":1,"thunder-wave":5,"twister":5,"aqua-jet":10,"mist"\
 :10,"supersonic":10,"dragon-rage":14,"bind":1,"dragon-tail":15,"bubble-beam":18,"dragon-breath":18,"\
 icy-wind":18,"incinerate":18,"swift":18,"water-pulse":18,"agility":20,"fire-spin":20,"rage":20,"scal\
 e-shot":20,"water-gun":20,"whirlpool":20,"slam":21,"bide":25,"facade":25,"hidden-power":25,"rest":25\
@@ -2591,7 +2591,7 @@ hurricane":44,"hyper-beam":44,"iron-tail":44,"megahorn":44,"outrage":44,"power-w
 t":45,"gyro-ball":45,"hydro-cannon":45,"leaf-storm":45,"mega-kick":45,"overheat":45,"sky-attack":45,\
 "stealth-rock":45,"steel-beam":45,"zap-cannon":45,"bulk-up":50,"fissure":50,"gravity":50,"horn-drill\
 ":50,"nasty-plot":50,"rain-dance":50,"sandstorm":50,"snowscape":50,"sunny-day":50,"swords-dance":50,\
-"magic-room":55,"trick-room":55,"wonder-room":55,"aura-sphere":90,"brutal-swing":20,"attract":20,"captivate":20,"grass-knot":25,"heavy-slam":25,"heat-crash":25,"sky-drop":25},"152":{"growl":\
+"magic-room":55,"trick-room":55,"wonder-room":55,"aura-sphere":90,"brutal-swing":20,"attract":20,"captivate":20,"grass-knot":25,"heavy-slam":25,"heat-crash":25,"sky-drop":25,"pluck":25},"152":{"growl":\
 1,"tackle":1,"razor-leaf":6,"poison-powder":9,"fury-cutter":10,"mud-slap":10,"vine-whip":10,"synthes\
 is":12,"reflect":17,"ancient-power":18,"hidden-power":18,"charm":20,"counter":20,"leech-seed":20,"pr\
 otect":20,"substitute":20,"swords-dance":20,"toxic":20,"giga-drain":26,"headbutt":26,"seed-bomb":26,\
@@ -2707,7 +2707,7 @@ ace":18,"air-cutter":18,"assurance":18,"haze":20,"mega-drain":20,"rage":20,"giga
 ,"agility":35,"taunt":35,"whirlwind":35,"fly":36,"heat-wave":36,"sludge-bomb":36,"take-down":36,"thi\
 ef":36,"venoshock":37,"defog":40,"double-team":40,"endure":40,"roost":40,"substitute":40,"brave-bird\
 ":44,"double-edge":44,"hurricane":44,"hyper-beam":44,"nasty-plot":45,"rain-dance":50,"sunny-day":50,\
-"night-slash":20,"attract":20,"captivate":20},"170":{"supersonic":1,"water-gun":1,"thunder-wave":8,"bubble":10,"charge-beam":10,\
+"night-slash":20,"attract":20,"captivate":20,"pluck":25},"170":{"supersonic":1,"water-gun":1,"thunder-wave":8,"bubble":10,"charge-beam":10,\
 "whirlpool":10,"bubble-beam":12,"confuse-ray":16,"electroweb":18,"flip-turn":18,"hidden-power":18,"i\
 cy-wind":18,"psybeam":18,"water-pulse":18,"agility":20,"protect":20,"screech":20,"spark":20,"substit\
 ute":20,"toxic":20,"dazzling-gleam":26,"dive":26,"scald":26,"sucker-punch":26,"volt-switch":26,"wate\
@@ -3761,7 +3761,7 @@ kick":25,"payback":25,"rest":25,"scary-face":25,"screech":25,"steel-wing":26,"u-
 ":30,"brick-break":30,"protect":30,"drill-peck":35,"taunt":35,"bounce":36,"fly":36,"take-down":36,"e\
 ndure":40,"substitute":40,"brave-bird":44,"double-edge":44,"hurricane":44,"hyper-beam":44,"superpowe\
 r":44,"giga-impact":45,"mega-kick":45,"bulk-up":50,"rain-dance":50,"sandstorm":50,"sunny-day":50,"co\
-unter":55,"close-combat":65,"reversal":70},"2146":{"gust":1,"leer":1,"payback":5,"wing-attack":15,"a\
+unter":55,"close-combat":65,"reversal":70,"pluck":15},"2146":{"gust":1,"leer":1,"payback":5,"wing-attack":15,"a\
 erial-ace":18,"assurance":18,"hex":18,"swift":18,"agility":20,"ancient-power":25,"facade":25,"rest":\
 25,"scary-face":25,"dark-pulse":26,"shadow-ball":26,"steel-wing":26,"u-turn":26,"protect":30,"sucker\
 -punch":30,"air-slash":35,"taunt":35,"fly":36,"hyper-voice":36,"take-down":36,"thief":36,"pain-split\
@@ -3881,7 +3881,7 @@ ief":25,"protect":30,"reflect":35,"work-up":35,"agility":36,"air-slash":36,"fein
 36,"rage":36,"roost":36,"sand-attack":36,"swift":36,"tackle":36,"take-down":36,"twister":36,"u-turn"\
 :36,"whirlwind":36,"wing-attack":36,"hurricane":38,"defog":40,"double-team":40,"endure":40,"substitu\
 te":40,"toxic":40,"brave-bird":44,"double-edge":44,"hyper-beam":44,"aerial-ace":45,"rain-dance":50,"\
-sunny-day":50,"attract":20,"captivate":20},"7026":{"agility":1,"charm":1,"discharge":1,"double-team":1,"electro-ball":1,"growl":\
+sunny-day":50,"attract":20,"captivate":20,"pluck":25},"7026":{"agility":1,"charm":1,"discharge":1,"double-team":1,"electro-ball":1,"growl":\
 1,"light-screen":1,"nasty-plot":1,"quick-attack":1,"slam":1,"spark":1,"sweet-kiss":1,"tail-whip":1,"\
 thunder-punch":1,"thunder-shock":1,"thunder-wave":1,"double-kick":9,"double-slap":10,"counter":15,"c\
 ovet":15,"flail":15,"signal-beam":15,"swift":15,"volt-tackle":15,"wish":15,"electroweb":18,"hidden-p\

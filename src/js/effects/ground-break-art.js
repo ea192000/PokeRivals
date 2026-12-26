@@ -98,20 +98,26 @@ void main() {
     // la fractura: red de celdas (bordes de Voronoi), más chicas cerca del centro, que se abre hasta
     // open con un frente roído; más dos o tres grietas mayores quebradas que salen más lejos
     float reach = open * (0.85 + 0.15 * hash1(seed * 3.3));
+    // each layer is skipped where it would come out as exactly zero: this runs per pixel and per pit
+    float net = 0.0;
+    float main_ = 0.0;
+    if (r - 0.11 < reach * 1.05) {
     float front = r + (fbm(d * 0.12 + seed) - 0.5) * 0.22;
+    if (front < reach * 0.62) {
     float cellK = R * mix(0.15, 0.32, clamp(r, 0.0, 1.0));
     vec2 cell;
     float edgeD = voronoiEdge(d / cellK, seed, cell) * cellK;
     // la red se rompe en tramos (no todas las aristas se abren) y se afina hacia afuera: grieta, no tela
     float broken = smoothstep(0.28, 0.55, noise(d * 0.16 + seed * 5.0));
     float wNet = mix(1.0, 0.3, clamp(r / max(reach * 0.75, 0.01), 0.0, 1.0)) * (0.6 + 0.6 * noise(d * 0.3 + seed));
-    float net = (1.0 - smoothstep(wNet * 0.35, wNet, edgeD)) * broken * (1.0 - smoothstep(reach * 0.62 - 0.08, reach * 0.62, front)) * smoothstep(0.04, 0.14, r);
+    net = (1.0 - smoothstep(wNet * 0.35, wNet, edgeD)) * broken * (1.0 - smoothstep(reach * 0.62 - 0.08, reach * 0.62, front)) * smoothstep(0.04, 0.14, r);
     // las placas entre grietas se levantan torcidas: unas miran a la luz, otras a la sombra
     vec2 tilt = hash2(cell + seed * 1.3) * 2.0 - 1.0;
     float plateIn = pf * (1.0 - smoothstep(reach * 0.5, reach * 0.62, front)) * smoothstep(0.3, 1.2, edgeD) * B.y;
     float plateTurn = dot(normalize(tilt + 1e-4), normalize(LUZ)) * length(tilt);
     plateLit = max(plateLit, plateIn * smoothstep(0.15, 0.8, plateTurn));
     plateDark = max(plateDark, plateIn * smoothstep(-0.15, -0.8, plateTurn));
+    }
     float n = 3.0 + floor(hash1(seed) * 3.0);
     float ang = atan(d.y, d.x);
     float f = ang / 6.2832 * n + (fbm(vec2(r * 7.0, seed * 1.7)) - 0.5) * 0.7 + seed * 0.37;
@@ -119,26 +125,31 @@ void main() {
     float len = 0.75 + 0.3 * hash1(spoke + seed * 13.0);
     float dist = abs(f - spoke) / n * 6.2832 * length(d);
     float width = mix(1.9, 0.35, clamp(r / max(len * reach, 0.01), 0.0, 1.0));
-    float main_ = (1.0 - smoothstep(width * 0.45, width, dist)) * (1.0 - smoothstep(len * reach - 0.08, len * reach, front)) * smoothstep(0.08, 0.18, r);
+    main_ = (1.0 - smoothstep(width * 0.45, width, dist)) * (1.0 - smoothstep(len * reach - 0.08, len * reach, front)) * smoothstep(0.08, 0.18, r);
+    }
     float crack = max(net, main_);
     aCrack = max(aCrack, crack * pf);
     aGlow = max(aGlow, crack * pf * B.z * (1.0 - smoothstep(0.0, reach + 0.05, r) * 0.5));
     // hundimiento del centro con borde de ruido
-    float nEdge = fbm(d * 0.11 + seed * 3.0);
     float cr = B.x * 0.42;
+    float lipR = max(cr, 0.22);
+    if ((B.x > 0.0 || B.y > 0.0) && r - 0.125 < lipR * 1.75 + 0.15) {
+    float nEdge = fbm(d * 0.11 + seed * 3.0);
     float pit = (1.0 - smoothstep(cr * 0.7, cr, r + (nEdge - 0.5) * 0.18)) * step(0.001, B.x);
     aCrater = max(aCrater, pit * 0.85 * pf);
     // labio levantado: anillo alrededor del hundimiento (o del centro si no hay), claro hacia la luz
-    float lipR = max(cr, 0.22);
     float ring = smoothstep(lipR * 0.75, lipR, r + (nEdge - 0.5) * 0.2) * (1.0 - smoothstep(lipR * 1.15, lipR * 1.75 + 0.15, r + (nEdge - 0.5) * 0.25));
     float facing = dot(normalize(d + 1e-4), normalize(LUZ));
     lipLit = max(lipLit, ring * pf * B.y * smoothstep(-0.2, 0.7, facing));
     lipDark = max(lipDark, ring * pf * B.y * smoothstep(0.2, -0.7, facing) * 0.8);
+    }
     // escombro chico: motas dentro de lo abierto
+    if (r < reach * 0.9 + 0.12) {
     float sp = noise(d * 0.55 + seed * 7.0);
     float inside = pf - pf * smoothstep(reach * 0.9, reach * 0.9 + 0.12, r);
     debris = max(debris, smoothstep(0.8, 0.9, sp) * inside * max(B.y, open));
     debrisDark = max(debrisDark, smoothstep(0.2, 0.1, sp) * inside * max(B.y, open) * 0.8);
+    }
   }
   // capas: hundimiento, sombra del labio, polvo claro del labio, grietas (con luz de polvo), escombro
   vec3 col = vec3(0.0);

@@ -1763,6 +1763,7 @@
     },
     "robo": "{0} ti ha rubato {1}!",
     "quemo": "Il fuoco ha distrutto {1} di {0}!",
+    "comio": "{0} ha mangiato {1} di {2}!",
     "perdio": "{0} ha perso {1}!",
     "sigueTipo": "{0} è ancora di tipo {1}!",
     "ahoraTipo": "{0} ora è di tipo {1}!",
@@ -2755,7 +2756,8 @@
     "heavy-slam": "Pesobomba",
     "heat-crash": "Marchiafuoco",
     "sky-drop": "Cadutalibera",
-    "minimize": "Minimizzato"
+    "minimize": "Minimizzato",
+    "pluck": "Spennata"
   },
   "events": {
     "ladrones": {
@@ -6388,8 +6390,8 @@
       "cuando": "Usala contro l'avversario in fuga: se si gira per andarsene, subisce il doppio."
     },
     "bug-bite": {
-      "que": "Morsichi l'avversario più vicino con un morso d'insetto, con breve preavviso. Se non hai un consumabile, prendi quello dell'avversario.",
-      "cuando": "Usala da vicino come colpo precoce di tipo {@types.bug}. Serve anche a togliere il consumabile all'avversario."
+      "que": "Morsichi l'avversario più vicino con un morso d'insetto, con breve preavviso. Se l'avversario ha una {@names.baya}, la mangi e ricevi subito il suo effetto.",
+      "cuando": "Usala da vicino come colpo precoce di tipo {@types.bug}. Serve anche a togliere la {@names.baya} all'avversario."
     },
     "metal-claw": {
       "que": "Colpisci con artigli d'acciaio, quasi senza preavviso. Ha il 10% di probabilità di aumentare di 1 livello (+50%) il tuo {@stats.ataque} per 4 s.",
@@ -7926,6 +7928,10 @@
     "minimize": {
       "que": "Riduci la tua taglia della metà per 8 s: è più difficile colpirti.",
       "cuando": "Usala quando l'avversario sta per attaccarti."
+    },
+    "pluck": {
+      "que": "Becchi l'avversario più vicino, con breve preavviso. Se l'avversario ha una {@names.baya}, la mangi e ricevi subito il suo effetto.",
+      "cuando": "Usala da vicino come colpo di tipo {@types.flying}. Serve anche a togliere la {@names.baya} all'avversario."
     }
   },
   "battleEvents": {

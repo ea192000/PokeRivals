@@ -329,7 +329,8 @@ function H(e, t, n, r, i, a) {
   return a?.(o), c(e).add(o), !0
 }
 
-function U(t = z) {
+// arrow: ends in an arrow head, for a single thing that flies forward (Hex); the waves end straight
+function U(t = z, { arrow = false } = {}) {
   return {
     draw(n, {
       ctx: r,
@@ -340,13 +341,14 @@ function U(t = z) {
       let c = T.inicio - T.grosor,
         l = D(i.pos, s, _(a), e(r)) - c,
         u = (a.radio ?? 46) + o.bodyRadius * C.bodyShare;
-      n.flatLane({
+      let start = {
         x: i.x + s.x * c,
         z: i.z + s.z * c
-      }, s, l, u), t.jinete && n.target(L(i.pos, s, F(l + c), e(r)), s, o.bodyRadius, {
+      };
+      arrow ? n.arrow(start, s, l, u, i.pos) : n.flatLane(start, s, l, u), t.jinete && n.target(L(i.pos, s, F(l + c), e(r)), s, o.bodyRadius, {
         gap: 0,
         fill: .14
-      }), n.feetRing(i, s)
+      }), arrow || n.feetRing(i, s)
     },
     wouldHit(t) {
       let n = D(t.caster.pos, t.toCursor, _(t.move), e(t.ctx));

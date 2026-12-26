@@ -116,6 +116,12 @@ void main() {
     taladro: !1,
     nombre: `normal-horn`
   },
+  // Pluck: Bug Bite's stinger as a sky blue beak
+  estiloPico = {
+    colores: { deep: 2054796, body: 5220576, lime: 9427199, hot: 13168895, core: 16055551 },
+    taladro: !1,
+    nombre: `beak-horn`
+  },
   u = class extends r {
     taladro;
     constructor(e = Math.random() * 50, estilo) {
@@ -152,5 +158,6 @@ export {
   u as r,
   c as t,
   estiloTaladro,
-  estiloCuernoNormal
+  estiloCuernoNormal,
+  estiloPico
 };

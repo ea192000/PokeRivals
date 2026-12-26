@@ -156,14 +156,26 @@ void main() {
   float t = uTime;
   float dens = 0.0;
   vec3 acc = vec3(0.0);
+  float n = 0.0;
+  float base = 0.0;
   for (int k = 0; k < 12; k++) {
     float f = float(k) / float(11);
     // el punto de la figura que pasó por acá hace un rato: la estela se arrastra hacia atrás
     vec2 q = p - uTrail * (f * uTrailLen);
     // lenguas que suben: se mira la figura un poco más abajo, con ruido que corre hacia arriba
-    float lift = fbm(vec2(q.x * 0.11 + uSeed, q.y * 0.05 - t * 2.4));
-    float n = fbm(q * 0.09 + vec2(uSeed, -t * 2.0) + uTrail * t * 1.6);
-    float d = min(figure(q), figure(q - vec2(0.0, lift * lift * 16.0)) + 2.0);
+    // without a trail the 12 samples fall on the same point: it is measured once
+    if (k == 0 || uTrailLen > 0.0) {
+      base = figure(q);
+      // too far for any tongue of fire to reach this pixel (16 of lift, 4.5 of noise, 2.5 of edge)
+      if (base > 21.5 + uW * 0.4 - f * 7.0) {
+        if (uTrailLen > 0.0) continue;
+        break;
+      }
+      float lift = fbm(vec2(q.x * 0.11 + uSeed, q.y * 0.05 - t * 2.4));
+      n = fbm(q * 0.09 + vec2(uSeed, -t * 2.0) + uTrail * t * 1.6);
+      base = min(base, figure(q - vec2(0.0, lift * lift * 16.0)) + 2.0);
+    }
+    float d = base;
     d += (n - 0.5) * 9.0 + f * 7.0;
     float inside = 1.0 - smoothstep(-2.5, 2.5, d);
     if (inside <= 0.0) continue;

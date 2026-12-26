@@ -404,6 +404,7 @@ window.__PR_MOVIMIENTOS = {
   "heat-crash": 398,
   "sky-drop": 399,
   "minimize": 400,
+  "pluck": 401,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {

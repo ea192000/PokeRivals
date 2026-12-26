@@ -3352,6 +3352,14 @@
       "poder": 0,
       "precision": null,
       "pp": 10
+    },
+    "pluck": {
+      "tipo": "flying",
+      "clase": "fisico",
+      "poder": 60,
+      "precision": 100,
+      "pp": 20,
+      "deContacto": true
     }
   },
   "pokemon": {
@@ -4800,7 +4808,8 @@
         "twister",
         "wing-attack",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4878,7 +4887,8 @@
         "twister",
         "wing-attack",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4958,7 +4968,8 @@
         "wing-attack",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5053,7 +5064,8 @@
         "last-resort",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5163,7 +5175,8 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5252,7 +5265,8 @@
         "twister",
         "wing-attack",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5339,7 +5353,8 @@
         "wing-attack",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -7584,7 +7599,8 @@
         "zen-headbutt",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "bite",
@@ -7687,7 +7703,8 @@
         "giga-impact",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "bite",
@@ -11873,7 +11890,8 @@
         "last-resort",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -11960,7 +11978,8 @@
         "take-down",
         "wing-attack",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -12055,7 +12074,8 @@
         "wing-attack",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -18144,7 +18164,8 @@
         "water-gun",
         "water-pulse",
         "giga-impact",
-        "sky-drop"
+        "sky-drop",
+        "pluck"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18241,7 +18262,8 @@
         "zap-cannon",
         "giga-impact",
         "electro-ball",
-        "sky-drop"
+        "sky-drop",
+        "pluck"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -18334,7 +18356,8 @@
         "wing-attack",
         "giga-impact",
         "scorching-sands",
-        "sky-drop"
+        "sky-drop",
+        "pluck"
       ],
       "movimientosBasicos": [
         "ember",
@@ -19137,7 +19160,8 @@
         "grass-knot",
         "heavy-slam",
         "heat-crash",
-        "sky-drop"
+        "sky-drop",
+        "pluck"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -19270,7 +19294,8 @@
         "venoshock",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "bite",
@@ -21571,7 +21596,8 @@
         "high-horsepower",
         "reflect-type",
         "triple-dive",
-        "boomburst"
+        "boomburst",
+        "pluck"
       ]
     },
     "magnezone": {
@@ -25837,7 +25863,8 @@
         "peck",
         "swift",
         "take-down",
-        "giga-impact"
+        "giga-impact",
+        "pluck"
       ],
       "movimientosBasicos": [
         "peck",
@@ -27265,7 +27292,8 @@
         "work-up",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "pluck"
       ],
       "movimientosBasicos": [
         "tackle",

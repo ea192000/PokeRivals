@@ -390,7 +390,7 @@ var T = {
       }) => t <= c(e) * .85
     },
     cast: (e, t, n, r) => v(e, t, n, r, b, t => e.fx.add(new D(e, t))),
-    indicator: x(b)
+    indicator: x(b, { arrow: true })
   };
 export {
   O as

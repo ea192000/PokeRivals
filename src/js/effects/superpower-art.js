@@ -415,11 +415,14 @@ void main() {
     draw(e) {
       let t = e.alpha > 0 && e.k < 1 && e.radius > 0;
       if (this.mesh.visible = t, !t) return;
-      let n = w * Math.max(1, e.stretch),
+      // Of length 1: a shorter one (aiming up or down, flattened by the perspective) draws the wave bigger than its
+      // quad, which cuts it into a square
+      let largo = Math.hypot(e.dirX, e.dirY) || 1,
+        n = w * Math.max(1, e.stretch),
         r = e.radius;
       this.geometry.positions = new Float32Array([e.x - n * r, e.y - n * r, e.x + n * r, e.y - n * r, e.x + n * r, e.y + n * r, e.x - n * r, e.y + n * r]), this.geometry.uvs = new Float32Array([-n, -n, n, -n, n, n, -n, n]);
       let i = this.u;
-      i.uK = e.k, i.uTime = e.time, i.uAlpha = e.alpha, i.uDir.set([e.dirX, e.dirY]), i.uStretch = e.stretch
+      i.uK = e.k, i.uTime = e.time, i.uAlpha = e.alpha, i.uDir.set([e.dirX / largo, e.dirY / largo]), i.uStretch = e.stretch
     }
     hide() {
       this.mesh.visible = !1

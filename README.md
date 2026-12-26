@@ -109,8 +109,8 @@ the Kanto Pokémon and their families:
   hidden. There are 148, and each one has its own effect in battle.
 - **The items that matter for battle:** the held items, the berries, the herbs,
   seeds and type gems, the Z-Crystals and policies, the Mega Stones, the
-  evolution items and the potions, plus the Dynamax and Tera items that go with
-  those two mechanics.
+  evolution items and the potions, plus the Dynamax and Terastallization items
+  that go with those two mechanics.
 - **The moves that matter:** the moves each Pokémon needs to play its role, its
   signature moves, and the moves that set weather, terrains and rooms. Moves
   that no Pokémon in the game can use are not counted or worked on.
@@ -139,10 +139,10 @@ better state than when this project started. From here on, the aim is:
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
-| Moves | 379 |
+| Moves | 380 |
 | Abilities | 148, each with its own effect |
 | Types | 18 |
-| Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Tera items |
+| Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Terastallization items |
 | Missions and achievements | 67 missions and 44 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |

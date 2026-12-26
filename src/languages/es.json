@@ -1763,6 +1763,7 @@
     },
     "robo": "¡{0} te ha robado {1}!",
     "quemo": "¡Se quemó {1} de {0}!",
+    "comio": "¡{0} se comió {1} de {2}!",
     "perdio": "¡{0} perdió {1}!",
     "sigueTipo": "¡{0} sigue siendo de tipo {1}!",
     "ahoraTipo": "¡{0} ahora es de tipo {1}!",
@@ -2755,7 +2756,8 @@
     "heavy-slam": "Cuerpo Pesado",
     "heat-crash": "Golpe Calor",
     "sky-drop": "Caída Libre",
-    "minimize": "Reducción"
+    "minimize": "Reducción",
+    "pluck": "Picoteo"
   },
   "events": {
     "ladrones": {
@@ -6388,8 +6390,8 @@
       "cuando": "Utilízalo contra el rival que huye: si se da la vuelta para irse, le duele el doble."
     },
     "bug-bite": {
-      "que": "Muerdes al rival más cercano con una mordida de bicho, con aviso corto. Si no llevas consumible, te quedas con el del rival.",
-      "cuando": "Utilízalo de cerca como golpe temprano de tipo {@types.bug}. También sirve para quitarle el consumible al rival."
+      "que": "Muerdes al rival más cercano con una mordida de bicho, con aviso corto. Si el rival lleva una {@names.baya}, te la comes y recibes su efecto al momento.",
+      "cuando": "Utilízalo de cerca como golpe temprano de tipo {@types.bug}. También sirve para dejar al rival sin su {@names.baya}."
     },
     "metal-claw": {
       "que": "Golpeas con garras de acero, casi sin aviso. Tiene un 10% de probabilidad de aumentarte 1 nivel (+50%) el {@stats.ataque} durante 4 s.",
@@ -7926,6 +7928,10 @@
     "minimize": {
       "que": "Reduces tu tamaño a la mitad durante 8 s: es más difícil acertarte.",
       "cuando": "Utilízalo cuando el rival te va a atacar."
+    },
+    "pluck": {
+      "que": "Picas al rival más cercano, con aviso corto. Si el rival lleva una {@names.baya}, te la comes y recibes su efecto al momento.",
+      "cuando": "Utilízalo de cerca como golpe de tipo {@types.flying}. También sirve para dejar al rival sin su {@names.baya}."
     }
   },
   "battleEvents": {

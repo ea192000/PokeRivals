@@ -195,6 +195,8 @@ float sdSludge(vec2 p) {
   float rr = uRatio * uSpread * (0.84 + lobes);
   float sd = (r - rr) * uWorld;
   // gotas satélite: manchitas redondas entre el cuerpo y el radio del golpe
+  // (none reaches the middle of the puddle)
+  if (r < uRatio * 0.3) return sd;
   const float CELLS = 0.17;
   vec2 cell = floor(p / CELLS);
   for (int j = -1; j <= 1; j++) {
@@ -240,9 +242,10 @@ float bubbleField(vec2 p, out float ring) {
   return best;
 }
 
-float height(vec2 p, float inside) {
-  float ring;
-  float bub = bubbleField(p, ring) * inside;
+float height(vec2 p, float inside, out float ring) {
+  ring = 0.0;
+  // bubbles only show inside the sludge
+  float bub = inside > 0.0 ? bubbleField(p, ring) * inside : 0.0;
   return fbm(p * 5.0 + uSeed + uTime * 0.04) * 0.25 + bub * 1.4;
 }
 
@@ -253,13 +256,21 @@ void main() {
   float cover = 1.0 - smoothstep(-aa, aa, sd);
   // nunca toca el borde de la grilla (no se ve el cuadrado)
   float frame = 1.0 - smoothstep(0.9, 0.98, max(abs(p.x), abs(p.y)));
+  // outside the sludge only the stain is left: nothing else is computed there
+  if (cover <= 0.0) {
+    float only = (1.0 - smoothstep(0.0, 5.0, sd)) * 0.4;
+    finalColor = vec4(STAIN * only * frame * uAlpha, only * frame * uAlpha) * uColor;
+    return;
+  }
   // espesor: el borde es un menisco (sube en las primeras unidades de mundo)
   float thick = smoothstep(0.0, 3.5, -sd);
   float inside = smoothstep(1.0, 4.0, -sd);
 
-  float h = height(p, inside);
+  float ring;
+  float unused;
+  float h = height(p, inside, ring);
   float e = 0.012;
-  vec2 g = vec2(height(p + vec2(e, 0.0), inside) - h, height(p + vec2(0.0, e), inside) - h) / e;
+  vec2 g = vec2(height(p + vec2(e, 0.0), inside, unused) - h, height(p + vec2(0.0, e), inside, unused) - h) / e;
   vec3 n = normalize(vec3(-g.x * 0.05, 1.0, -g.y * 0.05));
   vec3 view = normalize(VIEW);
   vec3 L = normalize(LIGHT);
@@ -277,8 +288,6 @@ void main() {
   float lip = (1.0 - smoothstep(0.0, 2.5, -sd)) * cover;
   col += RIM * (lip * 0.3 + fres * 0.1);
   col += SPEC * spec * (0.6 + 0.6 * thick);
-  float ring;
-  bubbleField(p, ring);
   col += RIM * ring * inside * 0.8;
   // vetas con brillo tóxico propio entre las manchas (suma luz) y que laten
   float vein = smoothstep(0.6, 0.7, blotch) * (1.0 - smoothstep(0.7, 0.82, blotch)) * inside;
