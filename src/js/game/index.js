@@ -1806,7 +1806,8 @@ var va = class {
   }
   async crearActor(e, t, n, r = !1) {
     // MissingNo. battle forms and the Substitute doll (sprites/0000) are sprite sheets only. Species data stays missingno.
-    let especie = e.startsWith(`missingno-`) || e === `sustituto` ? `missingno` : e;
+    // A child (parental-child.js) has its mother's species data
+    let especie = e.startsWith(`missingno-`) || e === `sustituto` ? `missingno` : e.replace(/-child$/, ``);
     let i = this.manifest.pokemon[this.resolveKey(especie) ?? ``];
     if (!i) throw Error(window.PR_CONSOLA.texto(`manifestSinClaveExportar`, [e]));
     // The HP extremes of the game for the jump cost (nature-data.js costoSalto)

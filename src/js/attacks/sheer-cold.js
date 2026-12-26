@@ -66,7 +66,7 @@ class Polar extends ReglaPorFases {
   afectar(dt) {
     let nieva = this.t < DURACION, rapido = dt * (window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1);
     for (let e of rivales(this.ctx, this.caster)) {
-      if (!e.isAlive || e.isRetired || e.isInvulnerable || e.estado === `subsuelo` || esDeHielo(e)) continue;
+      if (!e.isAlive || e.isRetired || e.isInvulnerable || e.estado === `subsuelo` || esDeHielo(e) || e.__dinamax) continue;
       let s = this.rivales.get(e);
       if (!s) this.rivales.set(e, s = { exp: 0, lento: 0, hielo: -1 });
       if (s.hielo >= 0) {
@@ -161,7 +161,7 @@ var SheerCold = {
   ...reglas,
   cast: (ctx, caster, move, punto) => lanzar(ctx, caster, move, punto),
   bot: {
-    wants: (move, { d, ctx, player }) => d <= (alcanceDe(move) || ALCANCE) * .85 && rarely(ctx, player?.isAsleep ? .7 : .015)
+    wants: (move, { d, ctx, player }) => !player?.__dinamax && d <= (alcanceDe(move) || ALCANCE) * .85 && rarely(ctx, player?.isAsleep ? .7 : .015)
   },
   indicator: aterrizaje(`proyectil`, RADIO, move => alcanceDe(move) || ALCANCE)
 };

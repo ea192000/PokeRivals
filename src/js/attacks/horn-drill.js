@@ -24,7 +24,7 @@ var HornDrill = {
   },
   bot: {
     ...base.bot,
-    wants: (move, args) => base.bot.wants(move, args) && rarely(args.ctx, acierta(args.self, move) ? .5 : .015)
+    wants: (move, args) => !args.player?.__dinamax && base.bot.wants(move, args) && rarely(args.ctx, acierta(args.self, move) ? .5 : .015)
   }
 };
 export { HornDrill as default };

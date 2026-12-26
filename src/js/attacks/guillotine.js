@@ -28,7 +28,7 @@ var Guillotine = {
   ...reglas,
   cast: (ctx, caster, move, aim) => lanzar(ctx, caster, move, aim, regla => ctx.fx.add(new VistaPinza(ctx, regla))),
   bot: {
-    wants: (move, { self, d, ctx }) => d <= alcanceDeMordida(alcanceDe(move)) + (move.radio ?? 30) && rarely(ctx, acierta(self, move) ? .5 : .015)
+    wants: (move, { self, d, ctx, player }) => !player?.__dinamax && d <= alcanceDeMordida(alcanceDe(move)) + (move.radio ?? 30) && rarely(ctx, acierta(self, move) ? .5 : .015)
   },
   indicator: {
     draw(g, { caster, move, toCursor }) {

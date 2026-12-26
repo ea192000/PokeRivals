@@ -7,6 +7,7 @@ import { Gt as randomOf } from "/js/game/curves.js";
 //  - Lock-On / Mind Reader: the user cannot be blinded for that class of attacks (and the attack does not miss).
 //  - No Guard (either side of the field): the attack cannot miss.
 //  - Illuminate and fog block the blindness like any other (Pt).
+// Dynamax: they do nothing to it (`instantKill`, see `Ti` in game/curves.js).
 // Sturdy: they never faint it (`noMata`, see `ki` in game/curves.js).
 var SELF_BLINDNESS = 4;
 // How much the hit deals: far above any HP (the fixed damage is later multiplied by the catalog scale)
@@ -25,6 +26,7 @@ export function killParams(target) {
   return {
     danoFijo: Math.max(1, target.maxHp) * OVERKILL,
     noMata: true,
+    instantKill: true,
     sinFallo: !!window.__PR_PASIVAS_COMBATE?.indefensoEnCampo?.()
   };
 }

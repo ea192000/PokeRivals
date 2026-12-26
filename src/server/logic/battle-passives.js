@@ -101,6 +101,25 @@
     // Fixed bursts of several impacts (they do not roll the count; Skill Link does not apply)
     "play-rough": 1, "close-combat": 1, "ice-shard": 1, "attack-order": 1
   };
+  // Parental Bond. HIJO_DANO: how hard the repeated attack hits. SIN_HIJO: damaging attacks that are not repeated, as in
+  // the originals: several hits, charge turns, delayed ones, instant kill and sacrifice; and the ones that withdraw the
+  // user, since the child leaves with it. DE_AREA: not repeated with more than one rival on the field.
+  var HIJO_DANO = 0.5;
+  var SIN_HIJO = {
+    "arm-thrust": 1, barrage: 1, "bone-rush": 1, bonemerang: 1, "bullet-seed": 1, "comet-punch": 1, "double-kick": 1,
+    "double-slap": 1, "fury-attack": 1, "fury-swipes": 1, "icicle-spear": 1, "pin-missile": 1, "rock-blast": 1,
+    "scale-shot": 1, "spike-cannon": 1, "triple-dive": 1, "triple-kick": 1, twineedle: 1,
+    bounce: 1, dig: 1, dive: 1, fly: 1, "phantom-force": 1, "shadow-force": 1, "sky-attack": 1, "sky-drop": 1, "solar-beam": 1,
+    "doom-desire": 1, "future-sight": 1, fissure: 1, guillotine: 1, "horn-drill": 1, "sheer-cold": 1,
+    explosion: 1, "self-destruct": 1, "misty-explosion": 1, "final-gambit": 1, rollout: 1,
+    "u-turn": 1, "flip-turn": 1, "volt-switch": 1
+  };
+  var DE_AREA = {
+    acid: 1, "air-cutter": 1, blizzard: 1, boomburst: 1, "brutal-swing": 1, bubble: 1, bulldoze: 1, "dazzling-gleam": 1,
+    "disarming-voice": 1, discharge: 1, earthquake: 1, electroweb: 1, eruption: 1, "heat-wave": 1, "hyper-voice": 1,
+    "icy-wind": 1, incinerate: 1, "muddy-water": 1, "powder-snow": 1, "razor-leaf": 1, "rock-slide": 1,
+    "struggle-bug": 1, surf: 1, swift: 1, twister: 1, "water-spout": 1
+  };
   // Quick Draw: how much faster the windup clock runs (2 = twice as fast)
   var QUICK_DRAW_FACTOR = 2;
   var CARGA_LENTA = {
@@ -368,6 +387,8 @@
   };
   // Synchronize and Magic Bounce return these to the direct rival
   var DEVUELVE = { quemadura: 1, paralisis: 1, veneno: 1, "veneno-grave": 1 };
+  // Magic Bounce sends back every negative status
+  var REBOTA = { quemadura: 1, paralisis: 1, veneno: 1, "veneno-grave": 1, sueno: 1, confusion: 1, congelado: 1 };
   var MUDAR_CADA = 3;
   var MUDAR_CHANCE = 0.3;
   var ALMA_CURA_CHANCE = 0.5;
@@ -2148,8 +2169,9 @@
     duracionEstado: function (ctx, actor, cual, duracion) {
       return actor && pas(actor) === "early-bird" && cual === "sueno" ? duracion / 2 : duracion;
     },
-    // The status already landed. Healer (it or its ally): 50% chance to remove it. Synchronize / Magic
-    // Bounce: returns the direct rival so PRtras gives it the same (null: nothing).
+    // The status already landed. Healer (it or its ally): 50% chance to remove it. Synchronize:
+    // returns the direct rival so PRtras gives it the same (null: nothing). Magic Bounce: the same, and it is
+    // cured on the spot.
     trasEstado: function (ctx, actor, cual, devolviendo) {
       if (!actor || !vivo(actor)) return null;
       if (conPasivaCerca(ctx, actor, "healer") && rndSim(ctx) < ALMA_CURA_CHANCE) {
@@ -2157,12 +2179,12 @@
         cartel(ctx, actor, "curo", [{ pasiva: "healer" }, { poke: actor }], COLOR_CURA);
         return null;
       }
-      if (devolviendo || !DEVUELVE[cual]) return null;
       var p = pas(actor);
-      if (p !== "synchronize" && p !== "magic-bounce") return null;
+      if (devolviendo || !(p === "synchronize" ? DEVUELVE : p === "magic-bounce" ? REBOTA : {})[cual]) return null;
       var r = rivalDirecto(ctx && ctx.__sim, actor);
       if (!r || !enCampo(r)) return null;
       cartel(ctx, actor, "pasiva", [{ pasiva: p }], COLOR_DEVUELVE);
+      if (p === "magic-bounce") actor.curarEstado(cual === "veneno-grave" ? "veneno" : cual);
       return r;
     },
     // Received a damaging hit (Ti in curvas.js): marks that last until the next frame
@@ -2304,6 +2326,7 @@
     },
     // Moxie: fainting a rival raises its Attack
     alDebilitar: function (ctx, atacante, defensor, golpe) {
+      if (defensor && defensor.__madre) return;
       if (pas(atacante) === "moxie") {
         etapa(ctx, atacante, "ataque", 1, dur("media"));
         cartel(ctx, atacante, "pasiva", [{ pasiva: "moxie" }], CARTEL_STAT);
@@ -2687,13 +2710,19 @@
     alMaximo: function (actor, maximo, sorteado) {
       return actor && pas(actor) === "skill-link" && maximo > sorteado ? maximo : sorteado;
     },
-    // Parental Bond: a single-hit physical move hits again, at half power.
+    HIJO_DANO: HIJO_DANO,
+    // Parental Bond with the child on the field (js/game/parental-child.js): whether it repeats this attack
+    hijoRepite: function (madre, mov, rivales) {
+      return !!mov && (mov.clase === "fisico" || mov.clase === "especial") && (mov.poder > 0 || mov.danoFijo > 0) &&
+        pas(madre) === "parental-bond" && !SIN_HIJO[mov.id] && !(rivales > 1 && DE_AREA[mov.id]);
+    },
+    // Parental Bond copied by one without a child: a single-hit move hits again, at half power.
     // Excludes multi-hit lists and any fractional impact (factor < 1:
     // bursts, streams, clouds), so as not to schedule an extra one for every tick.
     segundoGolpe: function (atacante, golpe) {
-      if (!atacante || !golpe || golpe.__filial || golpe.clase !== "fisico" || !(golpe.poder > 0)) return false;
-      if (pas(atacante) !== "parental-bond") return false;
-      if (VARIOS_GOLPES[golpe.moveId]) return false;
+      if (!atacante || !golpe || golpe.__filial || !(golpe.poder > 0)) return false;
+      if (pas(atacante) !== "parental-bond" || (atacante.data && atacante.data.hijoActor)) return false;
+      if (VARIOS_GOLPES[golpe.moveId] || SIN_HIJO[golpe.moveId]) return false;
       if (golpe.factor != null && golpe.factor < 1 - 1e-9) return false;
       return true;
     },

@@ -511,6 +511,9 @@ apply.
 - **An animated sheet for Pikachu wearing Ash's cap.** Holding Pikashunium Z it
   already wears the cap in its portraits; a complete set of battle animations in
   eight directions would let it wear it in battle too.
+- **Sheets drawn for the child of Mega Kangaskhan.** It fights next to its mother
+  with a smaller recolour of her sprites, made for this game; sheets of its own
+  would look better.
 - **Newer forms of Pokémon we already have** (new evolutions or Megas), if the
   next generation adds them.
 
@@ -530,7 +533,9 @@ enjoy this version, you can support it on
   Pokémon Mystery Dungeon sprites are by Spike Chunsoft. Some Mega Evolutions
   and other forms that SpriteCollab does not have yet use sprites from
   [PokéSurvivor](https://pokesurvivor.com/), which uses SpriteCollab and
-  material from Pokémon Reloaded (F3R and other artists). The per-species
+  material from Pokémon Reloaded (F3R and other artists). The child of Mega
+  Kangaskhan is a recolour of its mother's sprites, made for this game. The
+  per-species
   credits are in the legal notice (`src/static/legal-notice-en.html`). Trainer
   sprites come from [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
 - **Game data:** types, stats and moves come from

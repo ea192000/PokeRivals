@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Magic Bounce",
-      "que": "If you are {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} or {@statuses.veneno.afectado}, the rival gets the same negative status.",
-      "cuando": "Pick it against rivals that cause negative statuses."
+      "que": "If you get a negative status, it goes to the rival and is removed from you at once.",
+      "cuando": "Pick it against rivals that use status {@names.movimiento|plural}."
     },
     "magic-guard": {
       "nombre": "Magic Guard",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Parental Bond",
-      "que": "Your one-hit physical {@names.movimiento|plural} hit again, at half power.",
-      "cuando": "Pick it if you run one-hit physical {@names.movimiento|plural}."
+      "que": "Your child fights by your side and repeats your one-hit {@names.movimiento|plural}, physical and special, with 50% of the damage.",
+      "cuando": "Pick it if you run one-hit {@names.movimiento|plural}."
     },
     "pastel-veil": {
       "nombre": "Pastel Veil",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Shed Skin",
       "que": "Every few seconds, your negative status is sometimes removed.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Sheer Force",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Synchronize",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "If you are {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} or {@statuses.veneno.afectado}, the rival gets the same negative status.",
+      "cuando": "Pick it against rivals that cause negative statuses."
     },
     "tangled-feet": {
       "nombre": "Tangled Feet",
@@ -7614,6 +7614,7 @@
     "entra": "Entered the field",
     "sale": "Went back to the bench",
     "ko": "Fainted",
+    "hijo": "{0}'s child",
     "inmune": "Was immune to the hit",
     "inmuneA": "Was immune to {0}",
     "inmuneADe": "Was immune to {1}'s {0}",

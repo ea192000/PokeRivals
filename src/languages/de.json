@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Magiespiegel",
-      "que": "Wirst du {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} oder {@statuses.veneno.afectado}, erhält der Gegner dasselbe Statusproblem.",
-      "cuando": "Wähle sie gegen Gegner, die Statusprobleme verursachen."
+      "que": "Erhältst du ein Statusproblem, geht es auf den Gegner über und du verlierst es sofort.",
+      "cuando": "Wähle sie gegen Gegner, die Status-{@names.movimiento|plural} einsetzen."
     },
     "magic-guard": {
       "nombre": "Magieschild",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Familienbande",
-      "que": "Deine physischen {@names.movimiento|plural} mit einem Treffer schlagen ein zweites Mal zu, mit halber Stärke.",
-      "cuando": "Wähle sie, wenn du physische {@names.movimiento|plural} mit einem Treffer hast."
+      "que": "Dein Kind kämpft an deiner Seite und wiederholt deine physischen und speziellen {@names.movimiento|plural} mit einem Treffer, mit 50 % des Schadens.",
+      "cuando": "Wähle sie, wenn du {@names.movimiento|plural} mit einem Treffer hast."
     },
     "pastel-veil": {
       "nombre": "Pastellhülle",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Expidermis",
       "que": "Alle paar Sekunden wird dein Statusproblem manchmal geheilt.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Rohe Gewalt",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Synchro",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "Wirst du {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} oder {@statuses.veneno.afectado}, erhält der Gegner dasselbe Statusproblem.",
+      "cuando": "Wähle sie gegen Gegner, die Statusprobleme verursachen."
     },
     "tangled-feet": {
       "nombre": "Fußangel",
@@ -7614,6 +7614,7 @@
     "entra": "Betrat das Feld",
     "sale": "Zurück auf die Bank",
     "ko": "Besiegt",
+    "hijo": "Kind von {0}",
     "inmune": "Immun gegen den Treffer",
     "inmuneA": "Immun gegen {0}",
     "inmuneADe": "Immun gegen {0} von {1}",

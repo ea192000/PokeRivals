@@ -8,6 +8,7 @@ import {
 import {
   $ as rivales,
   gt as lista,
+  Gt as azarDe,
   v as golpear,
   p as confundir
 } from "/js/game/curves.js";
@@ -49,7 +50,8 @@ class Danza extends ReglaPorFases {
     super(ctx, caster, move);
     this.carga = aviso.corto;
     this.radio = move.radio ?? 50;
-    this.base = Math.random() * Math.PI * 2;
+    // The battle's own random: the angle decides whom each petal hits, so it must be the same on every device
+    this.base = azarDe(ctx).siguiente() * Math.PI * 2;
     caster.lockControl(!0), caster.playOnce(`Charge`, `Emit`, `Idle`);
   }
   posDe(i, t = this.t) {
@@ -67,7 +69,7 @@ class Danza extends ReglaPorFases {
     if (this.t < this.carga) return this.cortadoEnElAviso ? (this.ahogado = !0, this.liberar(), this.emitirFase(`ahogo`), !0) : !1;
     this.bailando || (this.bailando = !0, this.caster.playOnce(`Attack`, `Emit`, `Idle`), this.emitirFase(`baila`));
     if (this.t < this.carga + T.dura) return this.caster.isAlive ? (this.alcanzar(), !1) : !0;
-    this.liberar(), this.caster.isAlive && confundir(this.ctx, this.caster, T.confusion);
+    this.liberar(), this.caster.isAlive && confundir(this.ctx, this.caster, T.confusion, true);
     return !0;
   }
   // A petal hits when it passes through the rival's angle, if the rival is within the radius (it

@@ -1,5 +1,6 @@
 import { Kc } from "/js/game/fence-hit.js";
 import { aa, oa, sa } from "/js/game/map-at-time.js";
+import { childrenTick, childRepeats } from "/js/game/parental-child.js";
 import { shadowTexture } from "/js/game/dotted-shadow.js";
 import { Y as rr } from "/js/arenas/common/pair-colors.js";
 import { w as Gn, C as nr, x as throwZone } from "/js/game/shape-anchor.js";
@@ -1922,7 +1923,7 @@ function Ai(e, t, n, r) {
     window.__PR_Z?.cancelar?.(t);
     return !1
   }
-  return t.spend(n), t.revelarEnNiebla(he(Ge[n.id]) + S.niebla.revela), O(e, {
+  return childRepeats(e, t, n, r, (c, a, m, p) => i.cast(c, a, m, p)), t.spend(n), t.revelarEnNiebla(he(Ge[n.id]) + S.niebla.revela), O(e, {
     tipo: `lanzo`,
     quien: t,
     move: n,
@@ -1998,7 +1999,7 @@ var Bi = {
     }
     mirar(e, t, n) {
       if (this.activa)
-        for (let r of Pn(t)) r.caster !== e && !this.decisiones.has(r) && r.amenazaPara(e) && (this.decisiones.set(r, {
+        for (let r of Pn(t)) r.caster !== e && !childsSide(t, r.caster, e) && !this.decisiones.has(r) && r.amenazaPara(e) && (this.decisiones.set(r, {
           desde: n,
           sale: null,
           dir: null
@@ -2654,6 +2655,8 @@ var B = {
     escapeClose: 55,
     escapeEvery: 4
   },
+  // The attacks of a child and of its side are no threat to each other
+  childsSide = (ctx, owner, e) => !!(e.__madre || owner?.__madre) && ctx.ladoDe?.(owner) === ctx.ladoDe?.(e),
   Va = class {
     perillas;
     reloj = 0;
@@ -2709,8 +2712,9 @@ var B = {
       this.mirarProyectiles(e, t)
     }
     mirarProyectiles(e, t) {
+      let ctx = t;
       for (let n of Tn(t)) {
-        if (n.owner === e) continue;
+        if (n.owner === e || childsSide(ctx, n.owner, e)) continue;
         let t = typeof n.owner == `object` && n.owner !== null ? n.owner : null;
         if (this.vistoDesde.has(n) || this.vistoDesde.set(n, (t && this.ataqueDesde.get(t)) ?? this.reloj), this.contados.has(n)) continue;
         let r = Wa(e, n);
@@ -2720,7 +2724,7 @@ var B = {
     esquivar(e, t) {
       if (!e.canDash && !e.canJump) return !1;
       for (let n of Tn(t)) {
-        if (n.owner === e || n.contacto !== void 0 && !this.perillas.leeContacto) continue;
+        if (n.owner === e || childsSide(t, n.owner, e) || n.contacto !== void 0 && !this.perillas.leeContacto) continue;
         let r = {
             x: e.x - n.pos.x,
             z: e.z - n.pos.z
@@ -2744,11 +2748,12 @@ var B = {
       return !i || !this.amenaza(e, t, n, B.protectSoon + r) || e.canDash && this.azar.siguiente() < .5 ? null : i
     }
     amenaza(e, t, n, r = B.protectSoon) {
-      let i = this.ataqueDesde.get(t),
+      let ctx = n,
+        i = this.ataqueDesde.get(t),
         a = t.isAttacking && i !== void 0 && this.reloj - i >= this.reaccionA(t, i) && C(e.pos, t.pos) < B.protectClose && this.seProtegeDe(t, i),
         o = !1;
       for (let t of Tn(n)) {
-        if (t.owner === e || t.contacto !== void 0 && !this.seProtegeDe(t, 0) || za(e, t)) continue;
+        if (t.owner === e || childsSide(ctx, t.owner, e) || t.contacto !== void 0 && !this.seProtegeDe(t, 0) || za(e, t)) continue;
         let n = Math.hypot(t.vel.x, t.vel.z) || 1,
           {
             along: i,
@@ -4071,6 +4076,21 @@ var G = {
       let r = this.pies.patrulla.rumbo(y(t), t.pos);
       this.pies.animarPaso(t, r ? this.pies.caminar(e, t, r) : !1)
     }
+    // A child that fights next to its mother (parental-child.js): watch() dodges, jumps and gets out of the areas like any
+    // other, true if it did; walkTo() takes it to a point around the obstacles
+    watch(e, t, n) {
+      this.azar = ft(n);
+      if (!this.vivo || this.actor !== t) this.nuevaVida(t);
+      this.reloj += e, this.defensa.cuadro(this.reloj, this.azar), this.pies.cuadro(this.reloj, this.azar);
+      if (this.pies.nido.seguirSalto(e, t)) return !0;
+      this.defensa.mirar(t, n), this.areas.mirar(t, n, this.reloj), this.pies.mirarGas(t), this.defensa.pasar(e), this.pies.pasar(e);
+      return this.defensa.esquivar(t, n) || this.pies.nido.cuidarse(e, t) || this.salirDeAreas(e, t, n)
+    }
+    walkTo(e, t, n, point, speed) {
+      if (C(t.pos, point) > 60 && this.pies.cruzarAlOtroLado(e, n, t, point)) return !0;
+      let dir = this.pies.terreno.rumbo(t, b(t.pos, point), this.reloj, this.perillas.anticipa, this.pies.strafeSign);
+      return t.move(dir.x, dir.z, e, speed)
+    }
     // Rivals on the field and none in sight (a hole of AMBUSH, Substitute, the fog): the move that reveals them, if it has one
     lookFor(e, t) {
       if (this.sinAtacar || t.isBusy || t.isLocked || !rivalsOf(e, t).some(r => r.isAlive && !r.isRetired)) return !1;
@@ -4508,12 +4528,13 @@ var ls = class {
           ultimaSalida: null,
           ultimoCombate: void 0
         }
-      }), e.ladoDe = e => this.ladoDeActor.get(e), e.equipoDe = t => {
+      }), e.ladoDe = e => this.ladoDeActor.get(e?.__madre ?? e), e.equipoDe = t => {
+        t = t?.__madre ?? t;
         let n = this.ladoDeActor.get(t);
         if (n === void 0) return [t];
         let r = this.jugadores.filter(e => e.def.ladoId === n).flatMap(e => e.def.actores);
         return r.length ? r : [t]
-      }, e.sufreNiebla = e => this.jugadores.some(t => t.def.local && t.def.actores.includes(e)), e.esBot = e => this.jugadores.some(t => !t.def.local && !!t.bot && t.def.actores.includes(e)), e.reloj = () => this.reloj, e.azar = this.azar, kt();
+      }, e.sufreNiebla = e => this.jugadores.some(t => t.def.local && t.def.actores.includes(e)), e.esBot = e => !!e?.__madre || this.jugadores.some(t => !t.def.local && !!t.bot && t.def.actores.includes(e)), e.reloj = () => this.reloj, e.azar = this.azar, kt();
       // Everyone, also those who enter with nothing: if a berry is stolen mid-fight, they must be able to eat it
       let i = n.flatMap(e => e.actores);
       i.length > 0 && At(e).add(new ls(e, i, () => this.terminada));
@@ -4716,7 +4737,11 @@ var ls = class {
       }), a
     }
     update(e, t) {
-      this.reloj += e, window.__PR_RELOJ_MAPA = this.reloj, this.conDeriva && this.correrMapa(), this.conSombras && this.correrSombras(e), this.marcarCombate();
+      this.reloj += e, window.__PR_RELOJ_MAPA = this.reloj, this.conDeriva && this.correrMapa(), this.conSombras && this.correrSombras(e), this.marcarCombate(), childrenTick(this.reglas, this.arena, () => new ts({
+        ...ie(),
+        // It has nothing to save its dodge for: weak hits too
+        reservaEsquiva: 0
+      }));
       for (let n of this.jugadores) {
         this.oyente.alAvanzarJugador?.(n.def.id, e), this.avanzarTiroPendiente(n, e), n.cambio && this.avanzar(n, e), this.sincronizarActivo(n);
         let r = this.jugador(n.def.id),
@@ -4750,6 +4775,7 @@ var ls = class {
         let t = this.jugador(e.def.id),
           n = t && t.activo !== null ? e.def.actores[t.activo] : null;
         if (!n || n.isRetired) continue;
+        n.__hijo?.comeBack();
         let r = () => {
           window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(n), this.sacarDeLaArena(n)
         };
@@ -4873,7 +4899,7 @@ var ls = class {
       e.cambio = t, e.tiroLanzado = !1;
       let n = t.de === null ? void 0 : e.def.actores[t.de];
       n && (t.retirada = retiradaDe(n), t.oculto = ocultoDe(n));
-      n && (e.vidaAlRetirarse = n.hp, n.lockControl(!0), window.__PR_PASIVAS_COMBATE?.alEmpezarCambio?.(n, t.retirada), n.isWalking || n.play(`Idle`, !0), this.oyente.retirar?.(e.def.id, n))
+      n && (e.vidaAlRetirarse = n.hp, n.__hijo?.comeBack(), n.lockControl(!0), window.__PR_PASIVAS_COMBATE?.alEmpezarCambio?.(n, t.retirada), n.isWalking || n.play(`Idle`, !0), this.oyente.retirar?.(e.def.id, n))
     }
     avanzar(e, t) {
       let n = e.cambio;

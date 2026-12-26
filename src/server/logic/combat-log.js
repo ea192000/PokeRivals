@@ -28,14 +28,17 @@
     var i = indice.get(actor);
     if (i !== undefined) return i;
     var d = actor.data || {};
-    var lado = reg.sim && reg.sim.ladoDeActor ? reg.sim.ladoDeActor.get(actor) : undefined;
+    // The child of Mega Kangaskhan (js/game/parental-child.js) is not in the team: side and name come from its mother
+    var madre = actor.__madre, dueno = madre || actor;
+    if (madre) d = madre.data || d;
+    var lado = reg.sim && reg.sim.ladoDeActor ? reg.sim.ladoDeActor.get(dueno) : undefined;
     reg.actores.push({
       lado: lado === 1 ? 1 : 0,
       key: actor.key || "",
       // Key of its name (PR_IDIOMA.nombre): the text is built when the log is shown
-      n: d.clave || actor.key || "",
-      shiny: !!(actor.shiny || d.shiny),
+      n: (madre ? actor.key.replace(/(-mega)?-child$/, "") : d.clave) || actor.key || "",
     });
+    if (madre) reg.actores[reg.actores.length - 1].hijo = 1;
     i = reg.actores.length - 1;
     indice.set(actor, i);
     return i;
@@ -64,7 +67,13 @@
       var id = M.piedraDe(d.dex), p = id != null ? M.piedra(id) : null;
       if (p && p.key) return p.key;
     }
-    return actor.key || "";
+    // Pikachu's cap, like the picture of the battle card
+    return (!actor.__transformado && d.dex < 7000 && actor.__gorra) || actor.key || "";
+  }
+  // Like the picture of the battle card (arena.js prShinyHud): its own shine, unless it is hidden for the form it has
+  function brilla(actor) {
+    var oculto = window.__PR_SHINY_OCULTO, dex = actor.__transformado ? actor.__dexBase : actor.data && actor.data.dex;
+    return !!(actor.__shiny && !(oculto && oculto.has && oculto.has(dex)));
   }
   // After the end only what happened in the same instant gets in (the bus hands the last hit over later in the same
   // frame), and it goes above the end line. Anything later is left out: the battle is over (a confusion after the
@@ -84,9 +93,10 @@
     datos.a = a;
     datos.s = reloj();
     // Current picture and name (Mega, Gigamax, Ditto transformed…)
-    datos.k = claveForma(actor) || reg.actores[a].key;
+    datos.k = actor.__madre ? actor.key : claveForma(actor) || reg.actores[a].key;
+    if (brilla(actor)) datos.sh = 1;
     var d = actor.data || {}, rec = reg.actores[a];
-    if (d.clave && d.clave !== (rec.n || rec.key)) datos.nf = d.clave;
+    if (!rec.hijo && d.clave && d.clave !== (rec.n || rec.key)) datos.nf = d.clave;
     // Life left at that moment (0-100), for the bar under the picture
     if (actor.maxHp > 0) datos.v = Math.max(0, Math.min(100, Math.round(actor.hp / actor.maxHp * 100)));
     meter(datos);
@@ -437,7 +447,7 @@
       return cambio ? cambio.apply(this, arguments) : undefined;
     };
     P.alCaer = function (caido) {
-      try { if (reg && indice.has(caido)) { anotar(caido, { t: "ko" }); guardarLuego(); } } catch (e) { /* log only */ }
+      try { if (reg && (indice.has(caido) || indice.has(caido.__madre))) { anotar(caido, { t: "ko" }); guardarLuego(); } } catch (e) { /* log only */ }
       return caer ? caer.apply(this, arguments) : undefined;
     };
     return true;
@@ -493,7 +503,8 @@
   }
   function nombreActor(r, i) {
     var a = r.actores[i];
-    return a ? window.PR_IDIOMA.nombre(a.n || a.key) : "?";
+    var nombre = a ? window.PR_IDIOMA.nombre(a.n || a.key) : "?";
+    return a && a.hijo ? window.PR_IDIOMA.seccion("combatLog").hijo(nombre) : nombre;
   }
   // Name in one line: the form it had then (Mega…), if it is not the one it was first seen with
   function nombreDe(r, x) {
@@ -696,7 +707,7 @@
     var cab = el("div", "registro-cab");
     var foto = el("span", "registro-foto");
     if (ui && ui.sprite && x.k) {
-      try { foto.appendChild(ui.sprite(x.k, act.lado === 1 ? "rival" : "propio", MEDIDA, act.shiny)); } catch (e) { /* no picture */ }
+      try { foto.appendChild(ui.sprite(x.k, act.lado === 1 ? "rival" : "propio", MEDIDA, !!x.sh)); } catch (e) { /* no picture */ }
     }
     var barra = el("span", "registro-vida");
     barra.appendChild(el("span", "lleno"));

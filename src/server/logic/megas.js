@@ -168,6 +168,17 @@
         var mega = await roster.crearActor(p.key, def.movimientos, def.nivel, verShiny);
         // The game loads the sheets on demand: the mega needs all of them before entering
         await roster.pedirHojas(mega, Object.keys((mega.data && mega.data.animaciones) || {}));
+        // One that fights with its child (JSON hijo: the child's key): its sheets, used by js/game/parental-child.js
+        if (mega.data.hijo) {
+          var hijo = await roster.crearActor(mega.data.hijo, [], def.nivel, verShiny);
+          await roster.pedirHojas(hijo, Object.keys((hijo.data && hijo.data.animaciones) || {}));
+          hijo.guardarEnBanco();
+          if (hijo.container) {
+            hijo.container.visible = false;
+            if (hijo.container.parent) hijo.container.parent.removeChild(hijo.container);
+          }
+          mega.data = Object.assign({}, mega.data, { hijoActor: hijo });
+        }
         mega.guardarEnBanco();
         if (mega.container) mega.container.visible = false;
         actor.__mega = mega;
@@ -255,7 +266,7 @@
     },
 
     alSalir: function (actor) {
-      if (actor) actor.__megaAviso = null;
+      if (actor) actor.__megaAviso = actor.__hijoDe = null;
       // Copied passive (Trace, Imposter): its own comes back
       if (window.__PR_PASIVAS_COMBATE) window.__PR_PASIVAS_COMBATE.alSalir(actor);
       var antes = actor && actor.__antesDeMega;

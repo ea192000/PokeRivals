@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Magispecchio",
-      "que": "Se resti {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} o {@statuses.veneno.afectado}, l'avversario subisce lo stesso stato negativo.",
-      "cuando": "Sceglila contro avversari che causano stati negativi."
+      "que": "Se subisci uno stato negativo, passa all'avversario e a te viene tolto subito.",
+      "cuando": "Sceglila contro avversari che usano {@names.movimiento|plural} di stato."
     },
     "magic-guard": {
       "nombre": "Magicscudo",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Amorefiliale",
-      "que": "Le tue {@names.movimiento|plural} fisiche a colpo singolo colpiscono di nuovo, a metà potenza.",
-      "cuando": "Sceglila se hai {@names.movimiento|plural} fisiche a colpo singolo."
+      "que": "Il tuo piccolo lotta al tuo fianco e ripete le tue {@names.movimiento|plural} a colpo singolo, fisiche e speciali, con il 50% dei danni.",
+      "cuando": "Sceglila se hai {@names.movimiento|plural} a colpo singolo."
     },
     "pastel-veil": {
       "nombre": "Pastelvelo",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Muta",
       "que": "Ogni pochi secondi, a volte perdi lo stato negativo.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Forzabruta",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Sincronismo",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "Se resti {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} o {@statuses.veneno.afectado}, l'avversario subisce lo stesso stato negativo.",
+      "cuando": "Sceglila contro avversari che causano stati negativi."
     },
     "tangled-feet": {
       "nombre": "Intricopiedi",
@@ -7820,6 +7820,7 @@
     "entra": "È entrato in campo",
     "sale": "È tornato in panchina",
     "ko": "È esausto",
+    "hijo": "Cucciolo di {0}",
     "inmune": "Era immune al colpo",
     "inmuneA": "Era immune a {0}",
     "inmuneADe": "Era immune a {0} di {1}",

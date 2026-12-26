@@ -2845,7 +2845,17 @@ var vr = class {
   },
   U = new Map,
   W = new Map,
-  G = new Set;
+  G = new Set,
+  // mother -> child on the field (parental-child.js): hit like a decoy, but she is still there
+  prChildren = new Map;
+
+function prAddChild(e, t) {
+  prChildren.set(e, t)
+}
+
+function prDropChild(e, t) {
+  prChildren.get(e) === t && prChildren.delete(e)
+}
 
 function Sr(e, t) {
   U.set(e, t)
@@ -2878,12 +2888,13 @@ function kr(e) {
 }
 
 function Ar(e) {
-  return G.has(e)
+  return G.has(e) || e?.__madre !== void 0
 }
 
 function jr(e, t) {
   let n = [];
   for (let [r, i] of W) r !== t && e.includes(r) && i.isAlive && n.push(i);
+  for (let [r, i] of prChildren) r !== t && e.includes(r) && i.isAlive && n.push(i);
   return n
 }
 
@@ -3562,6 +3573,15 @@ function prSeguroFallo(e, actor) {
 }
 
 function Ti(e, t, n, r, i = t.pos) {
+  // The child's hits (parental-child.js) are the mother's, at half the damage
+  if (t.__madre) {
+    let k = window.__PR_PASIVAS_COMBATE?.HIJO_DANO ?? .5;
+    r = {
+      ...r,
+      __filial: !0,
+      poder: r.poder * k
+    }, r.danoFijo > 0 && (r.danoFijo *= k), t = t.__madre
+  }
   if (n) n.__golpeador = t;
   try {
     // Life Orb: the hit inherits the cast's id (current process or cast)
@@ -3595,6 +3615,17 @@ function Ti(e, t, n, r, i = t.pos) {
     // Passives that absorb the attack (Dry Skin): it does not hit and, if it heals, pasivas-combate.js shows it
     // May bring a boost for the absorber (Lightning Rod, Motor Drive): { stat, etapas }
     let PRab;
+    // Dynamax: the instant-kill attacks do nothing to it (effects/instant-kill.js)
+    if (r.instantKill && n.__dinamax) return V(e, {
+      tipo: `inmune`,
+      a: n,
+      quien: t,
+      movimiento: r.moveId
+    }), {
+      defender: n,
+      dano: 0,
+      efectividad: 0
+    };
     if ((r.poder > 0 || (r.danoFijo ?? 0) > 0) && (PRab = window.__PR_PASIVAS_COMBATE?.absorbe?.(e, n, r, t))) return PRab.stat && Ji(e, n, PRab.stat, PRab.etapas, PRab.segundos), V(e, {
       tipo: `inmune`,
       a: n,
@@ -3646,7 +3677,7 @@ function Ti(e, t, n, r, i = t.pos) {
     if (s > 0 && window.__PR_PASIVAS_COMBATE?.segundoGolpe?.(t, r)) {
       let golpe2 = Object.assign({}, r, {
         __filial: !0,
-        poder: r.poder * .5
+        poder: r.poder * window.__PR_PASIVAS_COMBATE.HIJO_DANO
       });
       // A simulation process instead of setTimeout: it follows the sim clock (pause, slow motion, lockstep).
       H(e).add({
@@ -4107,7 +4138,7 @@ function PRbloq(e, t, n) {
   return window.__PR_PASIVAS_COMBATE?.bloqueaEstado?.(e, t, n) ? (Gi(e, t), !0) : !1
 }
 
-// After a negative status lands (Synchronize, Healer…): pasivas-combate.js says whether it is
+// After a negative status lands (Synchronize, Magic Bounce, Healer…): pasivas-combate.js says whether it is
 // cured instantly and to whom it is returned. PRdev: what was returned is not returned again.
 var PRdev = !1;
 
@@ -4116,7 +4147,7 @@ function PRtras(e, t, n) {
   if (!r || PRdev) return;
   PRdev = !0;
   try {
-    n === `quemadura` ? Ri(e, r) : n === `paralisis` ? Ki(e, r) : n === `veneno-grave` ? Vi(e, r) : n === `veneno` && Bi(e, r)
+    n === `quemadura` ? Ri(e, r) : n === `paralisis` ? Ki(e, r) : n === `veneno-grave` ? Vi(e, r) : n === `veneno` ? Bi(e, r) : n === `sueno` ? Xi(e, r) : n === `confusion` ? qi(e, r) : n === `congelado` && zi(e, r)
   } finally {
     PRdev = !1
   }
@@ -4238,13 +4269,14 @@ function Ki(e, t, n) {
   }), PRtras(e, t, `paralisis`)), t.isParalyzed
 }
 
-function qi(e, t, n) {
+// own: the confusion a move leaves on its own user (Outrage): passives do not send it back
+function qi(e, t, n, own) {
   return !t.isAlive || K(t) || PRbloq(e, t, `confusion`) ? !1 : (t.confuse(L(e).siguiente(), n) && (V(e, {
     tipo: `estado`,
     a: t,
     cual: `confusion`,
     nuevo: !0
-  }), PRtras(e, t, `confusion`)), t.isConfused)
+  }), own || PRtras(e, t, `confusion`)), t.isConfused)
 }
 
 // White Herb: clears drops for a short burst (Shell Smash / Close Combat do 2 drops)
@@ -4475,6 +4507,8 @@ export {
   Li as u,
   N as un,
   Fr as ut,
+  prAddChild,
+  prDropChild,
   Ti as v,
   It as vn,
   pr as vt,

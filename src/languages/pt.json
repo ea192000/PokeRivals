@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Espelho Mágico",
-      "que": "Se você ficar {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} ou {@statuses.veneno.afectado}, o rival recebe o mesmo status negativo.",
-      "cuando": "Escolha contra rivais que causam status negativos."
+      "que": "Se você receber um status negativo, ele passa para o rival e sai de você na hora.",
+      "cuando": "Escolha contra rivais que usam {@names.movimiento|plural} de status."
     },
     "magic-guard": {
       "nombre": "Escudo Mágico",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Laços Familiares",
-      "que": "Seus {@names.movimiento|plural} físicos de um só acerto atingem de novo, com metade da força.",
-      "cuando": "Escolha se você tem {@names.movimiento|plural} físicos de um só acerto."
+      "que": "Seu filhote luta ao seu lado e repete seus {@names.movimiento|plural} de um só acerto, físicos e especiais, com 50% do dano.",
+      "cuando": "Escolha se você tem {@names.movimiento|plural} de um só acerto."
     },
     "pastel-veil": {
       "nombre": "Véu de Tons Pastéis",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Pele Vertente",
       "que": "A cada poucos segundos, às vezes seu status negativo é removido.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Força Absoluta",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Sincronia",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "Se você ficar {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} ou {@statuses.veneno.afectado}, o rival recebe o mesmo status negativo.",
+      "cuando": "Escolha contra rivais que causam status negativos."
     },
     "tangled-feet": {
       "nombre": "Pés Confusos",
@@ -7820,6 +7820,7 @@
     "entra": "Entrou em campo",
     "sale": "Voltou ao banco",
     "ko": "Desmaiou",
+    "hijo": "Filhote de {0}",
     "inmune": "Ficou imune ao golpe",
     "inmuneA": "Ficou imune a {0}",
     "inmuneADe": "Ficou imune a {0} de {1}",

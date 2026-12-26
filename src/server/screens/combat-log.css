@@ -129,6 +129,7 @@
 
 .cuadro-registro .der .registro-nombre {
   align-items: flex-end;
+  text-align: right;
 }
 
 .cuadro-registro .registro-nombre b {

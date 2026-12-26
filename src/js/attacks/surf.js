@@ -397,7 +397,7 @@ void main() {
   col *= 0.62 + 0.38 * smoothstep(0.0, S_CREST, s);
   // la cara empinada: oscura y honda abajo, se aclara hacia el labio (el agua se afina arriba)
   vec3 faceCol = mix(DEEP * 0.75, mix(WATER, SKY, 0.25), 0.08 + 0.62 * faceK * faceK);
-  float streak = noise(vec2(u * 70.0, (s + t * 0.9) * 7.0));
+  float streak = face > 0.0 ? noise(vec2(u * 70.0, (s + t * 0.9) * 7.0)) : 0.0;
   faceCol += HILITE * smoothstep(0.72, 0.95, streak) * 0.22;
   col = mix(col, faceCol, face);
   // debajo del labio, el bolsillo en sombra
@@ -406,18 +406,19 @@ void main() {
   col += SKY * fres * 0.3 * (1.0 - face);
   col += vec3(spec * 1.1) * (1.0 - under) * (1.0 - 0.6 * face);
   vec2 px = vec2(u * uSize.x, Y * uSize.y);
-  col += vec3(clamp(sparkles(px, t, back + 0.4 * face), 0.0, 1.0)) * (1.0 - under);
+  if (under < 1.0) col += vec3(clamp(sparkles(px, t, back + 0.4 * face), 0.0, 1.0)) * (1.0 - under);
 
   // cresta y labio doblado en espuma blanca, con borde irregular que corre
   float foamN = noise(vec2(u * 16.0, s * 22.0 - t * 4.0)) * 0.6 + noise(vec2(u * 34.0 + 5.0, s * 40.0 - t * 6.0)) * 0.4;
   float crestFoam = smoothstep(0.2, 0.5, crest * (0.8 + 0.2 * uCurl) + (foamN - 0.5) * 0.5);
   crestFoam = max(crestFoam, uCurl * smoothstep(S_LIP - 0.08, S_LIP - 0.01, s) * (1.0 - smoothstep(S_LIP + 0.03, S_LIP + 0.08, s)));
   // agua blanca: el pie de la cara se bate, el pie de atrás también, y la falda en el piso es espuma
-  float churnN = noise(vec2(u * 12.0, (s - t * 1.5) * 9.0)) * 0.6 + noise(vec2(u * 28.0 + 4.0, (s + t * 2.0) * 15.0)) * 0.4;
+  // (only the foot of each side has it)
+  float churnN = s > 0.07 && s < S_FOOT - 0.12 ? 0.0 : noise(vec2(u * 12.0, (s - t * 1.5) * 9.0)) * 0.6 + noise(vec2(u * 28.0 + 4.0, (s + t * 2.0) * 15.0)) * 0.4;
   float footFoam = smoothstep(S_FOOT - 0.12, S_FOOT, s) * smoothstep(0.22, 0.52, churnN);
   float backFoot = (1.0 - smoothstep(0.0, 0.07, s)) * smoothstep(0.3, 0.6, churnN);
   // las puntas del frente se deshacen en espuma
-  float ends = smoothstep(0.78, 0.97, abs(x) + (noise(vec2(s * 7.0 - t * 2.0, u * 4.0)) - 0.5) * 0.12);
+  float ends = abs(x) < 0.72 ? 0.0 : smoothstep(0.78, 0.97, abs(x) + (noise(vec2(s * 7.0 - t * 2.0, u * 4.0)) - 0.5) * 0.12);
   float foam = max(max(crestFoam, footFoam), max(backFoot, ends * 0.8));
   foam = max(foam, skirt);
   foam = max(foam, uFoam * smoothstep(0.35, 0.65, foamN));

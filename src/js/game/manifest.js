@@ -137,7 +137,9 @@ function k(e, t) {
     altoPx: c,
     anchoPx: l,
     sombraPx: u,
-    escalaDex: PRe
+    escalaDex: PRe,
+    hijo,
+    escala
   } = n;
   return {
     sombra: i,
@@ -150,6 +152,13 @@ function k(e, t) {
     },
     ...l !== void 0 && {
       anchoPx: l
+    },
+    // One that fights with its child (parental-child.js): the child's key, and in the child's own file how big it is drawn
+    ...typeof hijo == `string` && _.test(hijo) && {
+      hijo
+    },
+    ...escala > 0 && {
+      escala
     },
     ...u !== void 0 && {
       sombraPx: u

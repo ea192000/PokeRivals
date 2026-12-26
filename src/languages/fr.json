@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Miroir Magik",
-      "que": "Si tu es {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} ou {@statuses.veneno.afectado}, le rival reçoit le même statut négatif.",
-      "cuando": "Choisis-le contre des rivaux qui infligent des statuts négatifs."
+      "que": "Si tu reçois un statut négatif, il passe au rival et tu en es guéri aussitôt.",
+      "cuando": "Choisis-le contre des rivaux qui utilisent des {@names.movimiento|plural} de statut."
     },
     "magic-guard": {
       "nombre": "Garde Magik",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Amour Filial",
-      "que": "Tes {@names.movimiento|plural} physiques à un coup frappent une seconde fois, à moitié de puissance.",
-      "cuando": "Choisis-le si tu as des {@names.movimiento|plural} physiques à un coup."
+      "que": "Ton petit combat à tes côtés et répète tes {@names.movimiento|plural} à un coup, physiques et spéciales, avec 50 % des dégâts.",
+      "cuando": "Choisis-le si tu as des {@names.movimiento|plural} à un coup."
     },
     "pastel-veil": {
       "nombre": "Voile Pastel",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Mue",
       "que": "Toutes les quelques secondes, ton statut négatif disparaît parfois.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Sans Limite",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Synchro",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "Si tu es {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} ou {@statuses.veneno.afectado}, le rival reçoit le même statut négatif.",
+      "cuando": "Choisis-le contre des rivaux qui infligent des statuts négatifs."
     },
     "tangled-feet": {
       "nombre": "Pieds Confus",
@@ -7820,6 +7820,7 @@
     "entra": "Est entré sur le terrain",
     "sale": "Est retourné sur le banc",
     "ko": "Est K.O.",
+    "hijo": "Petit de {0}",
     "inmune": "Immunisé contre le coup",
     "inmuneA": "Immunisé contre {0}",
     "inmuneADe": "Immunisé contre {0} de {1}",

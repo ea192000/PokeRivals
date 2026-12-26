@@ -2702,8 +2702,8 @@
     },
     "magic-bounce": {
       "nombre": "Espejo Mágico",
-      "que": "Si quedas {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} o {@statuses.veneno.afectado}, el rival recibe el mismo estado negativo.",
-      "cuando": "Elígela contra rivales que causan estados negativos."
+      "que": "Si recibes un estado negativo, pasa al rival y se te quita al instante.",
+      "cuando": "Elígela contra rivales que usan {@names.movimiento|plural} de estado."
     },
     "magic-guard": {
       "nombre": "Muro Mágico",
@@ -2792,8 +2792,8 @@
     },
     "parental-bond": {
       "nombre": "Amor Filial",
-      "que": "Tus {@names.movimiento|plural} físicos de un golpe pegan otra vez, a la mitad de potencia.",
-      "cuando": "Elígela si llevas {@names.movimiento|plural} físicos de un golpe."
+      "que": "Tu cría pelea a tu lado y repite tus {@names.movimiento|plural} de un golpe, físicos y especiales, con el 50 % del daño.",
+      "cuando": "Elígela si llevas {@names.movimiento|plural} de un golpe."
     },
     "pastel-veil": {
       "nombre": "Velo Pastel",
@@ -2928,7 +2928,7 @@
     "shed-skin": {
       "nombre": "Mudar",
       "que": "Cada pocos segundos, a veces se te quita el estado negativo.",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "cuando": "{@passives.synchronize.cuando}"
     },
     "sheer-force": {
       "nombre": "Potencia Bruta",
@@ -3032,8 +3032,8 @@
     },
     "synchronize": {
       "nombre": "Sincronía",
-      "que": "{@passives.magic-bounce.que}",
-      "cuando": "{@passives.magic-bounce.cuando}"
+      "que": "Si quedas {@statuses.quemadura.afectado}, {@statuses.paralisis.afectado} o {@statuses.veneno.afectado}, el rival recibe el mismo estado negativo.",
+      "cuando": "Elígela contra rivales que causan estados negativos."
     },
     "tangled-feet": {
       "nombre": "Tumbos",
@@ -7820,6 +7820,7 @@
     "entra": "Entró al campo",
     "sale": "Volvió al banco",
     "ko": "Se debilitó",
+    "hijo": "Cría de {0}",
     "inmune": "Fue inmune al golpe",
     "inmuneA": "Fue inmune a {0}",
     "inmuneADe": "Fue inmune a {0} de {1}",

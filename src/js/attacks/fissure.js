@@ -186,7 +186,7 @@ var Fissure = {
   ...reglas,
   cast: (ctx, caster, move, aim) => lanzar(ctx, caster, move, aim, regla => ctx.fx.add(new Vista(ctx, regla))),
   bot: {
-    wants: (move, { self, d, ctx }) => d <= (alcanceDe(move) || 180) && rarely(ctx, acierta(self, move) ? .5 : .015)
+    wants: (move, { self, d, ctx, player }) => !player?.__dinamax && d <= (alcanceDe(move) || 180) && rarely(ctx, acierta(self, move) ? .5 : .015)
   },
   indicator: {
     draw(g, { caster, move, toCursor }) {

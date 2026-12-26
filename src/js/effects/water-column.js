@@ -66,6 +66,8 @@ float sparkles(vec2 px, float t) {
     for (int i = -1; i <= 1; i++) {
       vec2 c = cell + vec2(float(i), float(j));
       vec2 h = hash2(c);
+      // most cells have none, whatever the light
+      if (h.x > 0.27) continue;
       vec2 p = (c + 0.2 + 0.6 * hash2(c + 17.0)) * CELL;
       if (h.x > 0.02 + 0.25 * lightBand(p.x / uSize.x)) continue;
       vec2 d = px - p;
@@ -90,6 +92,7 @@ void main() {
   float edgeR = (noise(vec2(Y * 1.4 - t * 4.0, 8.1)) - 0.5) * 0.14;
   float d = u < 0.5 ? (0.5 - u) * 2.0 + edgeL : (u - 0.5) * 2.0 + edgeR;
   float mask = 1.0 - smoothstep(0.9, 1.0, d);
+  if (mask * uAlpha <= 0.0) { finalColor = vec4(0.0); return; }
 
   // normal: cilindro + relieve del agua (diferencias finitas del campo que corre)
   float H = heightAt(u, Y, t);
@@ -114,7 +117,8 @@ void main() {
   col += vec3(clamp(sparkles(px, t), 0.0, 1.0));
 
   // espuma batida en la cabeza mientras cae y en el pie cuando pega
-  float churnN = noise(vec2(u * 9.0, (Y - t * 5.0) * 2.0)) * 0.6 + noise(vec2(u * 21.0 + 4.0, (Y - t * 7.0) * 3.5)) * 0.4;
+  // (only near the tip: further up it changes nothing)
+  float churnN = v < uTip - 0.16 ? 0.5 : noise(vec2(u * 9.0, (Y - t * 5.0) * 2.0)) * 0.6 + noise(vec2(u * 21.0 + 4.0, (Y - t * 7.0) * 3.5)) * 0.4;
   float churn = smoothstep(uTip - 0.16, uTip, v) * smoothstep(0.25, 0.6, churnN);
   col = mix(col, FOAM * (0.7 + 0.3 * diff) + vec3(spec), churn * 0.85);
 

@@ -245,7 +245,7 @@ var G = .35,
       })
     }
     release(e) {
-      this.released || (this.released = !0, this.caster.setArmored(!1), this.caster.releaseHold(), this.caster.isAlive && (this.caster.lockControl(!1), this.caster.currentAnim === `Charge` && this.caster.play(`Idle`, !0), e && y(this.ctx, this.caster, L.confusionPropia)))
+      this.released || (this.released = !0, this.caster.setArmored(!1), this.caster.releaseHold(), this.caster.isAlive && (this.caster.lockControl(!1), this.caster.currentAnim === `Charge` && this.caster.play(`Idle`, !0), e && y(this.ctx, this.caster, L.confusionPropia, !0)))
     }
     emitirFase(e, t = {}) {
       ee(this.ctx, {
