@@ -1,5 +1,5 @@
-/* Potions in the gym's send-out order (pociones.js): HEAL to the right of each slot,
-   with the potion list below. Same colors as the rest of the screen */
+/* Potions in the gym's send-out order (pociones.js): HEAL in each slot, with the potion list
+   below, or above when there is no room. Same colors as the rest of the screen */
 
 .fila-lugar {
   position: relative;
@@ -7,16 +7,14 @@
   flex-direction: column;
 }
 
-.fila-lugar.con-curar .lugar-transicion {
-  padding-right: 112px;
-}
-
+/* Always in the same place, centered between the HP and the note, which stays at the right edge
+   with or without HEAL */
 .pr-curar-caja {
   position: absolute;
   top: 50%;
-  right: 16px;
+  right: 139px;
   z-index: 6;
-  transform: translateY(-50%);
+  transform: translate(50%, -50%);
 }
 
 .pr-curar-caja.abierta {
@@ -50,6 +48,11 @@
   background: var(--bloque);
   box-shadow: 0 0 0 1px var(--cian);
   filter: var(--sombra-chica);
+}
+
+.pr-pociones.up {
+  top: auto;
+  bottom: calc(100% + 4px);
 }
 
 .pr-pociones[hidden] {

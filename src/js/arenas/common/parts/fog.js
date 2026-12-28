@@ -229,9 +229,13 @@ var Ri = class {
       geo.positions = new Float32Array([x0, y0, x1, y0, x1, y1, x0, y1]);
       geo.uvs = new Float32Array([x0 / i, y0 / a, x1 / i, y0 / a, x1 / i, y1 / a, x0 / i, y1 / a]);
     }
-    update(e, t, n, r) {
+    // It opens around your fighter (r) or, with two players on this PC (shared), in the middle of the camera: nobody goes first
+    update(e, t, n, r, shared) {
       this.fitToCanvas();
-      this.tiempo = (this.tiempo + t) % 3600, r && Math.abs(r.x) <= this.mapa.halfWidth && r.z >= 0 && r.z <= this.mapa.depth && (this.ojo = r.pos), this.bruma.avanzar(t, this.ojo, e, this.entrenadoresALaVista()), this.dibujarSiluetas(n);
+      this.tiempo = (this.tiempo + t) % 3600, shared ? this.ojo = {
+        x: e,
+        z: this.mapa.depth / 2
+      } : r && Math.abs(r.x) <= this.mapa.halfWidth && r.z >= 0 && r.z <= this.mapa.depth && (this.ojo = r.pos), this.bruma.avanzar(t, this.ojo, e, this.entrenadoresALaVista()), this.dibujarSiluetas(n);
       for (let r of this.fantasmas) this.moverFantasma(r, e, t, n)
     }
     entrenadoresALaVista() {

@@ -277,14 +277,14 @@ export function fuenteDeRed(red, combate) {
 }
 
 // What this PC's humans want to do goes out for the next ticks, always D ahead of the simulation. Each copy is the one
-// this PC will also use. cola: battle-loop.js ColaDeIntenciones; cursor(): the first player's pointer.
-export function enviarIntenciones(red, cola, cursor) {
+// this PC will also use. cola: battle-loop.js ColaDeIntenciones.
+export function enviarIntenciones(red, cola) {
   let salida = {},
     desde = red.enviado,
     hubo = !1;
   for (; red.enviado < red.tick + red.D;) {
     for (let id of red.mios) {
-      let copia = JSON.parse(JSON.stringify(cola.tomar(id, cursor())));
+      let copia = JSON.parse(JSON.stringify(cola.tomar(id)));
       red.buf[id][red.enviado] = red.hist[id][red.enviado] = copia, (salida[id] ??= []).push(copia)
     }
     red.enviado++, hubo = !0

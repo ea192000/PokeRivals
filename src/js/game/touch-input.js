@@ -351,9 +351,6 @@ var Io = class {
       cursor: this.enVivo
     }
   }
-  cursor() {
-    return this.enVivo
-  }
   reiniciar() {
     this.gestos.reiniciar(), this.ultimo = null
   }

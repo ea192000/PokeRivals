@@ -161,10 +161,11 @@ var PR_seg__c = class {
       })
     }
   }
-  update(e, t) {
+  // mine: the fighters of whoever plays on this PC (the wall that covers one of them goes see-through)
+  update(e, mine) {
     this.sombra.clear();
     for (let n of this.tramos) {
-      let r = t && this.tapaA(n.forma, t.pos) ? PR_seg_G.tenue : 1;
+      let r = mine.some(a => a && this.tapaA(n.forma, a.pos)) ? PR_seg_G.tenue : 1;
       this.dibujarTramo(n, e, r), this.dibujarSombra(n.forma, e)
     }
   }

@@ -852,6 +852,29 @@ function prFactorTelaraña(a, r) {
   return r * f(a.mapa, a.pos)
 }
 
+// Obstacles on rails (rail: { speed, min, max } in the arena's fight data): the one that a step walks against, by one of its
+// ends and more along the rails than across them, which way, and the x where they touch. At the end of its rails, or for
+// who goes through walls, is under the ground or in the air: none
+function railPush(a, to) {
+  let dx = to.x - a.x;
+  if (!(Math.abs(dx) > Math.abs(to.z - a.z)) || a.estado !== `suelo` || prAtraviesa(a)) return null;
+  for (let o of a.mapa.obstaculos) {
+    if (!o.rail || !prPuntoEnForma(o.forma, to, x.bodyRadius)) continue;
+    let f = o.forma,
+      away = dx > 0 ? f.xMin - a.x : a.x - f.xMax,
+      past = Math.max(0, f.zMin - a.z, a.z - f.zMax),
+      room = dx > 0 ? o.rail.max - f.xMax : f.xMin - o.rail.min,
+      touch = Math.sqrt(Math.max(0, x.bodyRadius * x.bodyRadius - past * past)) + .01;
+    // Too far past a corner it slides around it, like with any wall
+    if (room > 0 && away > past) return {
+      rail: o.rail,
+      way: dx > 0 ? 1 : -1,
+      x: dx > 0 ? f.xMin - touch : f.xMax + touch
+    }
+  }
+  return null
+}
+
 function xn(e, t, n, r, a) {
   let o = (a && r > 0 ? i(e, t) : null)?.direccion;
   if (!o) return null;
@@ -1953,6 +1976,8 @@ var Yn = {
     caminoEsteCuadro = !1;
     trabadoSegundos = 0;
     chocando = !1;
+    // What it walked against in this tick, if it is on rails (railPush); the fight moves it (battle-scene.js pushRails)
+    pushes = null;
     lavaAcumulada = null;
     graciaDeCerco = 0;
     baldosa = yn;
@@ -2058,6 +2083,11 @@ var Yn = {
     moverMidiendo(e, t) {
       // Crossing to another platform (empujarBorde): it does not walk meanwhile
       if (this.__cruce) return this.pos;
+      // Pushing something on rails: straight up to it, without sliding off
+      this.pushes = railPush(this, e), this.pushes && (e = {
+        x: this.pushes.x,
+        z: this.z
+      });
       let n = y(this.mapa, this.pos, e, x.bodyRadius, {
           sobreHoyos: prSobreHoyos(this, this.jumping),
           atraviesa: prAtraviesa(this),
@@ -2300,8 +2330,9 @@ var Yn = {
     get isResting() {
       return Qe() && !this.fainted && this.sleepLeft <= 0 && this.anim.nombre === `Sleep`
     }
+    // A child (parental-child.js) is invisible while its mother is, or it would give her away
     get isInvisible() {
-      return (this.invisibleLeft > 0 || this.hundido) && !this.fainted && !this.retired
+      return (this.invisibleLeft > 0 || this.hundido || !!this.__madre?.isInvisible) && !this.fainted && !this.retired
     }
     get invisiblePorSustituto() {
       return this.invisibleLeft > 0 && !this.fainted && !this.retired

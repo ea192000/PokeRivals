@@ -7526,7 +7526,7 @@
       "primeraVictoria": "PRIMEIRA VITÓRIA",
       "cinta": "FITA {0}!",
       "sinRecuperacion": "Não há recuperação entre batalhas: cada {@names.pokemon} continua com os {@stats.ps} que restaram.",
-      "conRecuperacion": "Entre batalhas, cada {@names.pokemon} recupera metade dos {@stats.ps} perdidos e os desmaiados voltam com um terço.",
+      "conRecuperacion": "Entre batalhas, cada {@names.pokemon} recupera metade dos {@stats.ps} perdidos. Os desmaiados voltam com 25% dos seus {@stats.ps}.",
       "conRecuperacionExtremo": "Entre batalhas, cada {@names.pokemon} recupera metade dos {@stats.ps} perdidos.",
       "curaTorneo": "Entre batalhas sua equipe se cura por completo, inclusive os desmaiados.",
       "curaTorneoExtremo": "Entre batalhas sua equipe se cura por completo.",
@@ -7620,8 +7620,7 @@
       "saleNDicho": "{@hub.tuEquipo.sale}",
       "pelearContra": "BATALHAR CONTRA {0}",
       "alGimnasio": "AO GINÁSIO",
-      "seDebilito": "DESMAIOU",
-      "seDebilitoVuelve": "DESMAIOU · VOLTA COM 1/3",
+      "seDebilito": "DESMAIADO",
       "banco": "BANCO",
       "deVida": "{@routes.gimnasio.deVida}"
     },

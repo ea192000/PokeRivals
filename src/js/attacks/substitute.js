@@ -229,8 +229,9 @@ var b = 13483263,
         depthScale: i
       }))
     }
+    // Someone of its side plays on this PC: the same rule as the holes of AMBUSH (fog-veil.js)
     get ownerIsWatching() {
-      return this.ctx.viewer?.() === this.caster
+      return !!this.ctx.showsInvisible?.(this.caster)
     }
     drawPeel() {
       let e = d(this.regla.t, 0, r.carga);

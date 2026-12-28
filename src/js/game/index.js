@@ -180,7 +180,6 @@ import {
   rt as dt,
   st as ft,
   tt as pt,
-  ut as mt,
   v as ht,
   vt as gt,
   w as v,
@@ -12461,7 +12460,7 @@ var Sy = class {
       i = Me(r, this.d.run.modo),
       a = t < Tb.lugares,
       o = v().transicion,
-      s = i ? mt(this.d.run.modo ?? 0) ? o.seDebilito : o.seDebilitoVuelve : a ? o.saleN(t + 1) : o.banco,
+      s = i ? o.seDebilito : a ? o.saleN(t + 1) : o.banco,
       c = k(`button`, {
         class: `lugar-transicion${this.marcado===t?` marcado`:``}${a?``:` banco`}`,
         type: `button`,

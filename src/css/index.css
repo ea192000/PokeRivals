@@ -6938,8 +6938,10 @@ button {
   position: relative
 }
 
+/* Every row has the same columns, whatever its note says: only the HP bar stretches, to fill what the card leaves */
 .lugar-transicion>* {
   z-index: 4;
+  flex: none;
   position: relative
 }
 
@@ -6968,6 +6970,7 @@ button {
 }
 
 .vida-lugar {
+  flex: 1;
   align-items: center;
   gap: 6px;
   display: flex
@@ -6975,7 +6978,7 @@ button {
 
 .vida-lugar .mini {
   background: var(--fondo);
-  width: 120px;
+  flex: 1;
   height: 4px;
   position: relative
 }
@@ -6996,23 +6999,27 @@ button {
   background: var(--vida-baja)
 }
 
+/* As wide as two digits, so the bar is the same with any number. 100% goes past it: that row has no HEAL */
 .vida-lugar b {
   white-space: nowrap;
   color: var(--claro);
-  flex: none
+  flex: none;
+  width: 21px
 }
 
 .vida-lugar b.baja {
   color: var(--magenta)
 }
 
+/* Room for HEAL (potions.css) and, at the right edge, for the longest note (in German) */
 .nota-lugar {
+  width: 165px;
+  text-align: right;
   font-family: var(--dato);
   font-weight: 900;
   font-size: var(--tx-dato);
   letter-spacing: .8px;
-  color: var(--gris);
-  margin-left: auto
+  color: var(--gris)
 }
 
 .nota-lugar.sale {
@@ -11544,8 +11551,8 @@ html:root .escenario .btn-principal:focus-visible:before {
 
 .cromo[data-tam=fila] .nombre-cromo {
   font-size: var(--tx-cuerpo);
-  line-height: 10px;
-  top: 7px;
+  line-height: 14px;
+  top: 5px;
   left: 70px;
   right: 24px
 }

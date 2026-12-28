@@ -67,6 +67,10 @@
       abrir.setAttribute("aria-expanded", "true");
       menu.classList.add("abierta");
       formar(lista);
+      // It would cover the bottom buttons (and leave the screen): it opens upwards
+      lista.classList.remove("up");
+      var pie = document.querySelector(".pie-transicion");
+      if (pie && lista.getBoundingClientRect().bottom > pie.getBoundingClientRect().top) lista.classList.add("up");
       var primera = lista.querySelector("button:not([aria-disabled])") || lista.querySelector("button");
       if (primera) primera.focus({ preventScroll: true });
     });
@@ -74,7 +78,6 @@
       if (!menu.contains(e.relatedTarget)) setTimeout(function () { if (!menu.contains(document.activeElement)) cerrar(); }, 0);
     });
     caja.append(menu);
-    caja.classList.add("con-curar");
     return caja;
   }
 

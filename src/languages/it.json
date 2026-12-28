@@ -7526,7 +7526,7 @@
       "primeraVictoria": "PRIMA VITTORIA",
       "cinta": "FIOCCO {0}!",
       "sinRecuperacion": "Tra una lotta e l'altra non c'è recupero: ogni {@names.pokemon} resta con i {@stats.ps} che gli rimanevano.",
-      "conRecuperacion": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi e quelli esausti tornano con un terzo.",
+      "conRecuperacion": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi. Quelli esausti tornano con il 25% dei loro {@stats.ps}.",
       "conRecuperacionExtremo": "Tra una lotta e l'altra, ogni {@names.pokemon} recupera metà dei {@stats.ps} persi.",
       "curaTorneo": "Tra una lotta e l'altra la squadra si cura del tutto, anche chi è esausto.",
       "curaTorneoExtremo": "Tra una lotta e l'altra la squadra si cura del tutto.",
@@ -7621,7 +7621,6 @@
       "pelearContra": "LOTTA CONTRO {0}",
       "alGimnasio": "ALLA PALESTRA",
       "seDebilito": "ESAUSTO",
-      "seDebilitoVuelve": "ESAUSTO · TORNA CON 1/3",
       "banco": "PANCHINA",
       "deVida": "{@routes.gimnasio.deVida}"
     },

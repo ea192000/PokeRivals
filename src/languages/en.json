@@ -7320,7 +7320,7 @@
       "primeraVictoria": "FIRST WIN",
       "cinta": "{0} RIBBON!",
       "sinRecuperacion": "There is no recovery between battles: each {@names.pokemon} keeps the {@stats.ps} it had left.",
-      "conRecuperacion": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost, and fainted ones come back with a third.",
+      "conRecuperacion": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost. Fainted ones come back with 25% of their {@stats.ps}.",
       "conRecuperacionExtremo": "Between battles, each {@names.pokemon} recovers half of the {@stats.ps} it lost.",
       "curaTorneo": "Between battles your team heals completely, fainted ones included.",
       "curaTorneoExtremo": "Between battles your team heals completely.",
@@ -7415,7 +7415,6 @@
       "pelearContra": "FIGHT {0}",
       "alGimnasio": "TO THE GYM",
       "seDebilito": "FAINTED",
-      "seDebilitoVuelve": "FAINTED · RETURNS WITH 1/3",
       "banco": "BENCH",
       "deVida": "{@routes.gimnasio.deVida}"
     },

@@ -69,10 +69,17 @@ async function Ia(e, t, n = ne) {
     // What the trainers say (trainer-speech.js), over their portraits
     speech = new C;
   e.stage.addChild(u, s.overlay, ...d.map(e => e.inset.container), speech);
-  let f = new dt;
-  s.floor.addChild(f.container);
-  let p = new en;
-  s.world.addChild(p.container), e.stage.filterArea = stageFilterArea(e);
+  // The aim marks (the line on the floor and the charging aura) of the two people who may play on this PC: both can aim
+  // at the same time
+  let aims = [0, 1].map(() => {
+    let aimIndicator = new dt,
+      aimAura = new en;
+    return s.floor.addChild(aimIndicator.container), s.world.addChild(aimAura.container), {
+      aimIndicator,
+      aimAura
+    }
+  });
+  e.stage.filterArea = stageFilterArea(e);
   let m = new Yn,
     m2 = new Yn;
   // The switch strips go over the screen, like the HP bars: they do not shake or rise with the diorama
@@ -87,8 +94,7 @@ async function Ia(e, t, n = ne) {
     diorama: u,
     retratos: d,
     speechLayer: speech,
-    aimIndicator: f,
-    aimAura: p,
+    aims: aims,
     picker: m,
     pickerP2: m2,
     gesto: new br
@@ -124,7 +130,7 @@ function Ra(e, [t, n], r, i) {
       PRa = 0,
       PRt = 0,
       PRf = {
-        update: (c1, c2, c3, c4) => {
+        update: (c1, c2, c3, c4, c5, c6, c7) => {
           let PRon = !!window.__PR_NIEBLA_CLIMA;
           if (PRon && !PRn) PRn = new Ri(e, r, i.behind);
           if (!PRn) return;
@@ -136,7 +142,7 @@ function Ra(e, [t, n], r, i) {
           PRn.capa.visible = PRv;
           for (let PRx of PRn.capa.filters || []) "alpha" in PRx && (PRx.alpha = PRa);
           for (let PRg of PRn.fantasmas) PRg.sprite.visible = PRv;
-          if (PRv) PRn.update(c1, c2, c3, c4);
+          if (PRv) PRn.update(c1, c2, c3, c4[0], c7);
           else
             for (let PRs of PRn.siluetas) PRs && (PRs.visible = !1)
         },

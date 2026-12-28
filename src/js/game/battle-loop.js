@@ -117,15 +117,11 @@ export function intencionNeutra(apuntar) {
   }
 }
 
-// The intention of a tick in which the player sent nothing new: keeps moving the same way, without actions
-function repetirMovimiento(ultima, apuntar) {
+// The intention of a tick in which the player sent nothing new: keeps moving and aiming the same way, without actions
+function repeatIntention(ultima) {
   return {
-    mover: ultima.mover,
-    apuntar: apuntar,
-    acciones: [],
-    ...ultima.apuntaCaida ? {
-      apuntaCaida: !0
-    } : {}
+    ...ultima,
+    acciones: []
   }
 }
 
@@ -194,7 +190,7 @@ export function esfuerzoDe(a) {
 
 // What each human player wants to do, waiting for the next tick. Every human (P1, P2, the other PC) works the same
 // way: what arrives between two ticks piles up (the actions add up, up to the protocol's limit) and a tick with nothing
-// new repeats the last move without actions.
+// new repeats the last move and aim without actions.
 export class ColaDeIntenciones {
   pendiente = new Map;
   ultima = new Map;
@@ -205,10 +201,10 @@ export class ColaDeIntenciones {
       acciones: [...antes, ...intencion.acciones].slice(0, PROTOCOLO.accionesPorIntencion)
     })
   }
-  tomar(id, apuntar) {
+  tomar(id) {
     let nueva = this.pendiente.get(id);
     this.pendiente.delete(id);
-    let actual = nueva ?? repetirMovimiento(this.ultima.get(id) ?? intencionNeutra(puntoInicial(0)), apuntar);
+    let actual = nueva ?? repeatIntention(this.ultima.get(id) ?? intencionNeutra(puntoInicial(0)));
     return this.ultima.set(id, actual), actual
   }
   // The humans that have sent something at least once
@@ -222,7 +218,8 @@ export class RelojDeTicks {
   ticks = 0;
   eficaces = 0;
   tope;
-  mano = intencionNeutra(puntoInicial(0));
+  // Each human's hand, by id: a move being held keeps following the aim of whoever threw it
+  hands = new Map;
   grabador = new Grabador;
   acumulado = 0;
   leyo = !1;
@@ -239,16 +236,23 @@ export class RelojDeTicks {
   pausar() {
     this.acumulado = 0
   }
-  aimOf(propio) {
-    if (propio && this.mano.apuntaEnVivo) return this.leyo = !0, this.mano.apuntar
+  handOf(id) {
+    return this.hands.has(id) || this.hands.set(id, intencionNeutra(puntoInicial(0))), this.hands.get(id)
+  }
+  // The live aim of the human this Pokémon belongs to, if the move they threw follows it. leyo: the first player's was
+  // read in this tick (the recorders keep it only then)
+  aimOf(combate, e) {
+    for (let [id, mano] of this.hands)
+      if (mano.apuntaEnVivo && combate?.actoresDe(id).some(t => t === e || cuerpoDe(t) === e)) return id === LOCAL && (this.leyo = !0), mano.apuntar
   }
   // propia: the first player's intention; extras: the other humans' ({ id, intencion }[]); avanzar: moves the world
   paso(combate, ctx, propia, extras, avanzar) {
     let a = redondear(propia);
     this.grabador.tick(this.ticks, a), this.leyo = !1, this.lanzado = null;
     try {
-      let activo = () => combate.actorVisibleDe(LOCAL) ?? combate.actoresDe(LOCAL)[0];
-      tomarIntencion(this.mano, a, combate.actoresDe(LOCAL).length, activo()?.moves.length ?? 0), combate.update(PASO, !0), this.lanzado = aplicarMano(this.mano, {
+      let activo = () => combate.actorVisibleDe(LOCAL) ?? combate.actoresDe(LOCAL)[0],
+        propiaMano = this.handOf(LOCAL);
+      tomarIntencion(propiaMano, a, combate.actoresDe(LOCAL).length, activo()?.moves.length ?? 0), combate.update(PASO, !0), this.lanzado = aplicarMano(propiaMano, {
         ctx: ctx,
         partida: combate,
         id: LOCAL,
@@ -260,7 +264,7 @@ export class RelojDeTicks {
         let id = x && x.id,
           intencion = x && x.intencion;
         if (!id || !intencion || id === LOCAL || !combate.jugador(id)) continue;
-        let mano = intencionNeutra(puntoInicial(0));
+        let mano = this.handOf(id);
         tomarIntencion(mano, intencion, combate.actoresDe(id).length, (combate.actorVisibleDe(id) ?? combate.actoresDe(id)[0])?.moves.length ?? 0), aplicarMano(mano, {
           ctx: ctx,
           partida: combate,
@@ -409,24 +413,24 @@ export class LectorDeGrabacion {
 }
 
 // Where each tick's intentions come from. tick(k) returns { propia, extras } or null if they are not here yet (network:
-// waiting for the other PC). cursor() is where the first player's pointer is (the aim of a tick without news).
+// waiting for the other PC).
 // - The humans of this PC (and VIEW BATTLE / the tutorial): their queue
-export function fuenteLocal(cola, cursor) {
+export function fuenteLocal(cola) {
   return {
     tick: () => ({
-      propia: cola.tomar(LOCAL, cursor()),
+      propia: cola.tomar(LOCAL),
       extras: cola.ids().filter(id => id !== LOCAL).map(id => ({
         id: id,
-        intencion: cola.tomar(id, cursor())
+        intencion: cola.tomar(id)
       }))
     })
   }
 }
 // - A replay: what was recorded (if the first player has nothing recorded yet, an intention that does nothing)
-export function fuenteGrabada(lector, cola, cursor) {
+export function fuenteGrabada(lector, cola) {
   return {
     tick: k => ({
-      propia: lector.valor(LOCAL, k) ?? cola.tomar(LOCAL, cursor()),
+      propia: lector.valor(LOCAL, k) ?? cola.tomar(LOCAL),
       extras: lector.extras(k)
     })
   }
@@ -457,7 +461,8 @@ export class CapaDeProcesos {
 // One step of the world, always in this order: the arena, every fighter, the effects and the stage (its hazards see
 // every fighter). n: { dtTicks, dtSeconds, congelada } (frozen: only the world's look moves). vista: the screen's part,
 // which does not change the fight: camara(dtTicks) before (camX() is where it ends up), proyectar() and
-// encuadrar(dtSeconds) after; yoId: this PC's side (the stage knows who plays here).
+// encuadrar(dtSeconds) after; playersHere(): who plays on this PC, its first player first (the stage shows each of them
+// behind a wall); shared(): the camera frames more than that first player.
 export function avanzarMundo(escena, combate, n, vista) {
   let a = n.congelada ? 0 : n.dtSeconds;
   if (medir(`camaraYArena`, () => {
@@ -465,20 +470,19 @@ export function avanzarMundo(escena, combate, n, vista) {
     }), !n.congelada)
     for (let x of escena.actors) x.update(n.dtTicks);
   vista.tramo?.(`actores`), escena.fx.camX = vista.camX(), escena.fx.update(n.dtSeconds), vista.tramo?.(`fx`), medir(`proyeccionYEscenario`, () => {
-    vista.proyectar(), escena.escenario?.update(vista.camX(), a, escena.actors, combate.actorDe(vista.yoId ?? LOCAL), combate.reloj), vista.encuadrar(n.dtSeconds)
+    vista.proyectar(), escena.escenario?.update(vista.camX(), a, escena.actors, vista.playersHere().map(id => combate.actorDe(id)), combate.reloj, combate.reglas.mapa, vista.shared?.()), vista.encuadrar(n.dtSeconds)
   })
 }
 
-// Where a move that is still being held (wind-ups, channels, beams) aims now: the first player's live aim (reloj.aimOf,
-// what their intention of this tick says) or, for a CPU player, the closest rival.
+// Where a move that is still being held (wind-ups, channels, beams) aims now: the live aim of the human who threw it
+// (reloj.aimOf, what their intention of this tick says) or, for a CPU player, the closest rival.
 export function punteriaViva(reloj, combate, ctx, e) {
-  let r = reloj?.aimOf(combate?.actoresDe(LOCAL).some(t => t === e || cuerpoDe(t) === e) ?? !1);
-  return r ?? miraDelBot(ctx, e)
+  return reloj?.aimOf(combate, e) ?? miraDelBot(ctx, e)
 }
 
 // The AI has no live aim: during wind-ups and channels (Focus Punch, beams, flames) it kept turning to the point
 // picked at cast time, often behind it once the rival walked past. It follows the closest rival instead.
-// Only CPU players (esBot): a remote human in a network battle keeps the aim it sends.
+// Only CPU players (esBot): a human's aim is reloj.aimOf.
 function miraDelBot(c, e) {
   if (!e || !c?.ladoDe || !c.esBot?.(e)) return;
   let lado = c.ladoDe(e),

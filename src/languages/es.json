@@ -7526,7 +7526,7 @@
       "primeraVictoria": "PRIMERA VICTORIA",
       "cinta": "¡CINTA {0}!",
       "sinRecuperacion": "Entre combates no hay recuperación: cada {@names.pokemon} sigue con los {@stats.ps} que le quedaron.",
-      "conRecuperacion": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió y los debilitados vuelven con un tercio.",
+      "conRecuperacion": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió. Los debilitados vuelven con el 25% de sus {@stats.ps}.",
       "conRecuperacionExtremo": "Entre combates, cada {@names.pokemon} recupera la mitad de los {@stats.ps} que perdió.",
       "curaTorneo": "Entre combates tu equipo se cura por completo, también los debilitados.",
       "curaTorneoExtremo": "Entre combates tu equipo se cura por completo.",
@@ -7620,8 +7620,7 @@
       "saleNDicho": "{@hub.tuEquipo.sale}",
       "pelearContra": "COMBATIR CONTRA {0}",
       "alGimnasio": "AL GIMNASIO",
-      "seDebilito": "SE DEBILITÓ",
-      "seDebilitoVuelve": "SE DEBILITÓ · VUELVE CON 1/3",
+      "seDebilito": "DEBILITADO",
       "banco": "BANCO",
       "deVida": "{@routes.gimnasio.deVida}"
     },

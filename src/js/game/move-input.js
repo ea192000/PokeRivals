@@ -21,6 +21,7 @@ function no(e, t) {
   return t.slot === null ? e.selectedMove : e.moves[t.slot]
 }
 
+// Draws where a player is aiming, with their own marks (e: { ctx, aimIndicator, aimAura }); nothing while they do not aim
 function ro(e, t, n, r) {
   let i = n ? no(t, n) : void 0;
   n && i && t.isAlive && !t.isLocked ? (e.aimIndicator.draw(e.ctx, t, i, n.punto, r), p(i, y.auraDeCarga) ? e.aimAura.draw(t, i, r) : e.aimAura.hide()) : (e.aimIndicator.hide(), e.aimAura.hide())
@@ -104,9 +105,6 @@ var mo = class {
   }
   leer() {
     return po(this.input, this.alMundo())
-  }
-  cursor() {
-    return this.alMundo()
   }
 };
 

@@ -7526,7 +7526,7 @@
       "primeraVictoria": "PREMIÈRE VICTOIRE",
       "cinta": "RUBAN {0} !",
       "sinRecuperacion": "Pas de soin entre les combats : chaque {@names.pokemon} garde les {@stats.ps} qui lui restent.",
-      "conRecuperacion": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus, et ceux K.O. reviennent avec un tiers.",
+      "conRecuperacion": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus. Ceux qui sont K.O. reviennent avec 25% de leurs {@stats.ps}.",
       "conRecuperacionExtremo": "Entre les combats, chaque {@names.pokemon} récupère la moitié des {@stats.ps} perdus.",
       "curaTorneo": "Entre les combats, ton équipe est entièrement soignée, même les K.O.",
       "curaTorneoExtremo": "Entre les combats, ton équipe est entièrement soignée.",
@@ -7621,7 +7621,6 @@
       "pelearContra": "COMBATTRE {0}",
       "alGimnasio": "VERS L'ARÈNE",
       "seDebilito": "K.O.",
-      "seDebilitoVuelve": "K.O. · REVIENT AVEC 1/3",
       "banco": "BANC",
       "deVida": "{@routes.gimnasio.deVida}"
     },

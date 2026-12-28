@@ -362,8 +362,10 @@ export default {
     obstaculos: [
       { tipo: "muro", forma: { forma: "capsula", x1: -180.5, z1: 372, x2: -159.5, z2: 372, radio: 23.5 } },
       { tipo: "muro", forma: { forma: "capsula", x1: 166.2, z1: 108, x2: 173.8, z2: 108, radio: 25.2 } },
-      { tipo: "muro", forma: { forma: "rect", xMin: 20, xMax: 64, zMin: 404, zMax: 426 } },
-      { tipo: "muro", forma: { forma: "rect", xMin: -64, xMax: -20, zMin: 54, zMax: 76 } },
+      // The two carts: whoever walks against one of their ends pushes them along the rails (speed: px per second). They stop
+      // at min / max, before the edge, so that there is room to get behind and push them back
+      { tipo: "muro", rail: { speed: 24, min: -344, max: 344 }, forma: { forma: "rect", xMin: 20, xMax: 64, zMin: 404, zMax: 426 } },
+      { tipo: "muro", rail: { speed: 24, min: -344, max: 344 }, forma: { forma: "rect", xMin: -64, xMax: -20, zMin: 54, zMax: 76 } },
       { tipo: "charco", factor: 0.8, forma: { forma: "circulo", x: -120, z: 130, radio: 38 } },
       { tipo: "charco", factor: 0.8, forma: { forma: "circulo", x: 120, z: 350, radio: 38 } },
       { tipo: "charco", factor: 0.8, forma: { forma: "circulo", x: 0, z: 240, radio: 34 } },

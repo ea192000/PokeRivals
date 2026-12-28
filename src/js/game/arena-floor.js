@@ -112,7 +112,7 @@ var va = class {
           PRt = 0;
         t.capa.visible = !1;
         this.partes.push({
-          update: (e, n, r, i, a) => {
+          update: (e, n, r, i, mine, s) => {
             if (PRa < 1) {
               let PRh = performance.now(),
                 PRp = PRt ? Math.min(.1, (PRh - PRt) / 1e3) / 1.5 : 0;
@@ -126,7 +126,7 @@ var va = class {
                 return
               }
             }
-            t.update(e, n, r, a)
+            t.update(e, n, r, mine[0], s)
           },
           destroy: () => t.destroy()
         })
@@ -150,8 +150,8 @@ var va = class {
     get vacio() {
       return this.partes.length === 0
     }
-    update(e, t, n, r, i) {
-      for (let a of this.partes) a.update(e, t, n, r, i)
+    update(e, t, n, r, i, s) {
+      for (let a of this.partes) a.update(e, t, n, r, i, s)
     }
     destroy() {
       for (let e of this.partes) e.destroy?.()
@@ -288,9 +288,10 @@ var Oa = .32;
 
 var ka = class {
     muros = [];
-    silueta = new Ln;
+    // One outline per person who plays on this PC, made the first time a wall covers them
+    siluetas = [];
     constructor(e, t, n, r, i) {
-      t.forEach((t, a) => {
+      this.capa = i, t.forEach((t, a) => {
         let o = e.obstaculos[t.obstaculo];
         if (!o || o.tipo !== `muro` && o.tipo !== `cerco`) throw Error(window.PR_CONSOLA.texto(`muroNoApunta`, [t.sprite, e.id]));
         let s = k(n, t.sprite),
@@ -307,46 +308,50 @@ var ka = class {
         let p = t.brillo ? new Ta(s, t.brillo, a * .37) : null;
         p && (p.mesh.zIndex = l.zIndex + 5e-4), r.addChild(u), i.addChild(l), p && i.addChild(p.mesh), this.muros.push({
           obstaculo: o,
+          index: t.obstaculo,
           sprite: l,
           sombra: u,
           brillo: p,
           pieX: c
         })
-      }), this.silueta.mesh.zIndex = 0, i.addChild(this.silueta.mesh)
+      })
     }
-    update(e, t, n) {
-      let r = null;
+    // mine: the fighters of whoever plays on this PC. m: the fight's map now (what is on rails may have been pushed)
+    update(e, t, mine, m) {
+      let front = [];
       for (let i of this.muros) {
+        let now = m?.obstaculos[i.index];
+        now?.rail && (i.obstaculo = now);
         let a = i.obstaculo.forma,
           o = Tt(a),
           s = _(o.x, o.z, e),
           c = v(o.z);
-        i.sprite.position.set(s.sx, s.sy), i.sprite.scale.set(c);
-        let l = h(a);
-        i.sombra.position.set(s.sx, s.sy), i.sombra.scale.set(c);
+        i.sprite.position.set(s.sx, s.sy), i.sprite.scale.set(c), i.sombra.position.set(s.sx, s.sy), i.sombra.scale.set(c);
         let u = i.sprite.texture,
           d = Ct(o, u.width, u.height, i.pieX, e);
-        i.brillo?.draw(d.x0, d.y0, d.x1, d.y1, t), n && this.tapaA(i, d, n) && (!r || i.sprite.zIndex > r.orden) && (r = {
-          z: l.z,
-          orden: i.sprite.zIndex
+        i.brillo?.draw(d.x0, d.y0, d.x1, d.y1, t);
+        // Of the walls that cover each one, the order of the one in front
+        mine.forEach((n, j) => {
+          n && this.tapaA(i, d, n) && !(front[j] >= i.sprite.zIndex) && (front[j] = i.sprite.zIndex)
         })
       }
-      this.dibujarSilueta(n, r, t)
+      for (let j = 0; j < Math.max(mine.length, this.siluetas.length); j++) this.dibujarSilueta(j, mine[j], front[j], t)
     }
     tapaA(e, t, n) {
       let r = n.feetScreenPoint,
         i = Math.max(8, (r.y - n.bodyScreenPoint.y) * 2);
       return Ot(h(e.obstaculo.forma).z, t, n.z, r, i)
     }
-    dibujarSilueta(e, t, n) {
-      if (!e || !t || !e.isAlive || !e.container.visible || e.container.alpha < .99 || e.estado === `subsuelo`) {
-        this.silueta.hide();
+    dibujarSilueta(j, e, t, n) {
+      let s = this.siluetas[j];
+      if (!e || t === void 0 || !e.isAlive || !e.container.visible || e.container.alpha < .99 || e.estado === `subsuelo`) {
+        s?.hide();
         return
       }
-      this.silueta.mesh.zIndex = t.orden + .001;
+      s || (s = this.siluetas[j] = new Ln, this.capa.addChild(s.mesh)), s.mesh.zIndex = t + .001;
       let r = e.spriteScreenCenter,
         i = e.renderScale;
-      this.silueta.draw({
+      s.draw({
         cx: r.x,
         cy: r.y,
         scaleX: i.x,
@@ -360,7 +365,7 @@ var ka = class {
     }
     destroy() {
       for (let e of this.muros) e.sprite.destroy(), e.sombra.destroy(), e.brillo?.destroy();
-      this.silueta.destroy()
+      this.siluetas.forEach(s => s.destroy())
     }
   };
 
@@ -411,7 +416,8 @@ var Ma = class {
       let o = new va(e, t, n, this.piso, r, i);
       o.vacio || (this.gimnasio = o)
     }
-    update(e, t, n, r, i) {
+    // r: the fighters of whoever plays on this PC, its first player first
+    update(e, t, n, r, i, m, s) {
       this.tiempo = (this.tiempo + t) % 3600;
       for (let t of this.mallas) t.update(e);
       for (let t of this.calcos) t.update(e);
@@ -420,7 +426,7 @@ var Ma = class {
         let t = Math.sin(this.tiempo * Ra.rapida) * Math.sin(this.tiempo * Ra.lenta);
         this.brilloDeFisuras.malla.update(e), this.brilloDeFisuras.malla.mesh.alpha = Math.max(0, (t - Ra.umbral) / (1 - Ra.umbral)) * Ra.alpha
       }
-      this.muros.update(e, this.tiempo, r), this.gimnasio?.update(e, t, n, i, r)
+      this.muros.update(e, this.tiempo, r, m), this.gimnasio?.update(e, t, n, i, r, s)
     }
     destroy() {
       this.muros.destroy(), this.gimnasio?.destroy(), this.piso.destroy({

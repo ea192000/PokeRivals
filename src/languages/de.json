@@ -7320,7 +7320,7 @@
       "primeraVictoria": "ERSTER SIEG",
       "cinta": "{0}-BAND!",
       "sinRecuperacion": "Zwischen den Kämpfen gibt es keine Heilung: jedes {@names.pokemon} behält die {@stats.ps}, die ihm geblieben sind.",
-      "conRecuperacion": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück, und kampfunfähige kehren mit einem Drittel zurück.",
+      "conRecuperacion": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück. Kampfunfähige kehren mit 25% ihrer {@stats.ps} zurück.",
       "conRecuperacionExtremo": "Zwischen den Kämpfen erhält jedes {@names.pokemon} die Hälfte der verlorenen {@stats.ps} zurück.",
       "curaTorneo": "Zwischen den Kämpfen wird dein Team vollständig geheilt, auch wer kampfunfähig ist.",
       "curaTorneoExtremo": "Zwischen den Kämpfen wird dein Team vollständig geheilt.",
@@ -7415,7 +7415,6 @@
       "pelearContra": "KÄMPFE GEGEN {0}",
       "alGimnasio": "ZUR ARENA",
       "seDebilito": "BESIEGT",
-      "seDebilitoVuelve": "BESIEGT · KOMMT MIT 1/3 ZURÜCK",
       "banco": "BANK",
       "deVida": "{@routes.gimnasio.deVida}"
     },

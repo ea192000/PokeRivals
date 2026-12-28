@@ -291,15 +291,17 @@ class ChildView {
     if (c.destroyed) return;
     let k = r.fase === `sale` ? .25 + .75 * Math.min(1, r.t / OUT_S) : r.fase === `vuelve` ? 1 - .8 * Math.min(1, r.t / BACK_S) : 1;
     a.barraOculta = r.fase !== `stand`, a.applyProjection(this.ctx.fx.camX), k !== 1 && c.scale.set(c.scale.x * k, c.scale.y * k), a.bars.scale.set(BAR / a.sizeFactor);
-    // Fog and shadows hide it with her; her Substitute does not
-    let hidden = !m.invisiblePorSustituto && r.fase !== `vuelve`;
-    c.visible = !hidden || m.container.visible, c.alpha = r.fase === `gone` ? 1 - Math.min(1, r.t / GONE_S) : hidden && m.isAlive ? m.container.alpha : 1;
+    // What hides her (fog, shadows, her Substitute) hides it as much as her, or it would give her away
+    let her = m.isAlive && r.fase !== `vuelve` ? m.container : null,
+      alpha = her ? her.alpha : 1,
+      seen = !her || her.visible && her.renderable && alpha > 0;
+    c.visible = c.renderable = seen, c.alpha = r.fase === `gone` ? alpha * (1 - Math.min(1, r.t / GONE_S)) : alpha;
     if (r.fase !== this.fase) {
       this.fase = r.fase;
-      r.fase === `sale` || r.fase === `vuelve` ? this.shine() : r.fase === `gone` && this.smoke()
+      seen && (r.fase === `sale` || r.fase === `vuelve` ? this.shine() : r.fase === `gone` && this.smoke())
     }
-    r.puffs !== this.puffs && (this.puffs = r.puffs, this.shine());
-    if (r.fase === `gone` && c.visible) {
+    r.puffs !== this.puffs && (this.puffs = r.puffs, seen && this.shine());
+    if (r.fase === `gone` && seen) {
       let p = a.spriteScreenCenter,
         s = a.renderScale;
       this.ghost.draw({
@@ -309,7 +311,7 @@ class ChildView {
         scaleY: s.y,
         texture: a.currentTexture,
         time: this.time,
-        alpha: 1,
+        alpha,
         hit: 0,
         dissolve: Math.min(1, r.t / GONE_S)
       })

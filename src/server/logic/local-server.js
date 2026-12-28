@@ -3867,7 +3867,7 @@
         var curaTotal = e.run.modo === 8 && e.run.etapa !== etapaAnterior;
         if (curaTotal) e.run.roster.forEach(function (r) { r.ps = 100; });
         // HP between battles (what the gym says): each one recovers half of what they
-        // lost and the fainted come back with a third. In the "No recovery" challenge
+        // lost and the fainted come back with a quarter. In the "No recovery" challenge
         // (mode 7) they stay as they ended. vida arrives in the order of pedido.titulares.
         if (Array.isArray(msg.vida)) {
           var sinRecuperar = e.run.modo === 7;
@@ -3876,7 +3876,7 @@
             if (!(v >= 0 && v <= 1)) return;
             var r = e.run.roster.filter(function (x) { return x.slot === slot; })[0];
             if (!r) return;
-            var ps = curaTotal ? 1 : sinRecuperar ? v : v === 0 ? 1 / 3 : v + (1 - v) / 2;
+            var ps = curaTotal ? 1 : sinRecuperar ? v : v === 0 ? 1 / 4 : v + (1 - v) / 2;
             r.ps = Math.round(ps * 100);
           });
         }

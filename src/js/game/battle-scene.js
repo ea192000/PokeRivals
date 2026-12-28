@@ -4487,8 +4487,11 @@ var ls = class {
     reloj = 0;
     azar;
     mapa;
+    // The map as the fight starts: mapa changes when something on rails is pushed
+    startMap;
     conDeriva;
     conSombras;
+    withRails;
     reglas;
     arena;
     jugadores;
@@ -4500,8 +4503,8 @@ var ls = class {
     constructor(e, t, n, r = {}) {
       // Moving whirlpools (Remolinos / Movedizas) follow this clock, not the PC's: see prRelojMapa in curvas-*.js
       window.__PR_RELOJ_MAPA = 0, window.__PR_REMOLINOS?.reiniciar?.();
-      this.reglas = e, this.arena = t, this.oyente = r.oyente ?? {}, this.azar = mt(r.semilla ?? pt()), this.mapa = aa(r.mapa ?? y(e)), this.conDeriva = oa(this.mapa), this.conSombras = this.mapa.obstaculos.some(e => e.tipo === `sombra`), e.mapa = this.mapa, this.partida = $e(n.map(e => ot(e.id, e.ladoId, e.actores.map(e => it(e.key, e.moves, e.maxHp, e.nivel, e.hp))))), this.jugadores = n.map(t => {
-        for (let n of t.actores) this.ladoDeActor.set(n, t.ladoId), n.azar = this.azar, n.mapa = this.mapa, n.peleaTerminada = !1, n.alPisarLava = t => O(e, {
+      this.reglas = e, this.arena = t, this.oyente = r.oyente ?? {}, this.azar = mt(r.semilla ?? pt()), this.mapa = aa(r.mapa ?? y(e)), this.startMap = this.mapa, this.withRails = this.mapa.obstaculos.some(e => e.rail), this.conDeriva = oa(this.mapa), this.conSombras = this.mapa.obstaculos.some(e => e.tipo === `sombra`), e.mapa = this.mapa, this.partida = $e(n.map(e => ot(e.id, e.ladoId, e.actores.map(e => it(e.key, e.moves, e.maxHp, e.nivel, e.hp))))), this.jugadores = n.map(t => {
+        for (let n of t.actores) this.ladoDeActor.set(n, t.ladoId), n.azar = this.azar, n.mapa = this.mapa, n.pushes = null, n.peleaTerminada = !1, n.alPisarLava = t => O(e, {
           tipo: `lava`,
           a: n,
           dano: t
@@ -4755,7 +4758,7 @@ var ls = class {
     update(e, t) {
       // The quicksand pits only follow this clock: the ones worked out before the first tick (the rehearsal, the drawing) go away
       this.reloj === 0 && window.__PR_REMOLINOS?.reiniciar?.();
-      this.reloj += e, window.__PR_RELOJ_MAPA = this.reloj, this.conDeriva && this.correrMapa(), this.conSombras && this.correrSombras(e), this.marcarCombate(), childrenTick(this.reglas, this.arena, () => new ts({
+      this.reloj += e, window.__PR_RELOJ_MAPA = this.reloj, this.withRails && this.pushRails(e), (this.conDeriva || this.withRails) && this.correrMapa(), this.conSombras && this.correrSombras(e), this.marcarCombate(), childrenTick(this.reglas, this.arena, () => new ts({
         ...ie(),
         // It has nothing to save its dodge for: weak hits too
         reservaEsquiva: 0
@@ -4801,6 +4804,36 @@ var ls = class {
         e.koEn = null, n.isAlive ? (n.lockControl(!0), n.isWalking || n.play(`Idle`, !0)) : n.lockControl(!1), this.oyente.retirar ? this.oyente.retirar(e.def.id, n, r) : r()
       }
     }
+    // Obstacles on rails (rail in the arena's fight data): the ones walked against in the last tick (curves.js railPush) move
+    // slowly along them, unless a Pokémon is in the way, or is about to land there. Only the fight's own copy of the map
+    // changes, inside the tick: both PCs of a network battle and a replay get the same one
+    pushRails(dt) {
+      let pushes = this.arena.flatMap(a => a.pushes ?? []);
+      for (let a of this.arena) a.pushes = null;
+      if (pushes.length === 0) return;
+      let inTheWay = [
+        ...this.arena.filter(a => a.isAlive && !window.__PR_CLIMA?.atraviesaMuros?.(a)).map(a => a.pos),
+        ...this.jugadores.flatMap(j => [j.tiroPendiente, j.cambio]).flatMap(t => t?.caida ?? [])
+      ];
+      this.mapa = {
+        ...this.mapa,
+        obstaculos: this.mapa.obstaculos.map(o => {
+          let push = o.rail && pushes.find(p => p.rail === o.rail);
+          if (!push) return o;
+          let f = o.forma,
+            dx = push.way * Math.min(o.rail.speed * dt, push.way > 0 ? o.rail.max - f.xMax : f.xMin - o.rail.min),
+            forma = {
+              ...f,
+              xMin: f.xMin + dx,
+              xMax: f.xMax + dx
+            };
+          return inTheWay.some(p => prPuntoEnForma(forma, p, S.bodyRadius)) ? o : {
+            ...o,
+            forma
+          }
+        })
+      }
+    }
     correrMapa() {
       let e = sa(this.mapa, this.reloj);
       this.reglas.mapa = e;
@@ -4822,7 +4855,7 @@ var ls = class {
       }
     }
     soltar() {
-      window.__PR_RELOJ_MAPA = void 0, this.arena.splice(0), this.conDeriva && (this.reglas.mapa = this.mapa), this.reglas.ladoDe && (this.reglas.ladoDe = void 0), this.reglas.sufreNiebla && (this.reglas.sufreNiebla = void 0), this.reglas.esBot && (this.reglas.esBot = void 0), this.reglas.reloj && (this.reglas.reloj = void 0), this.reglas.azar === this.azar && (this.reglas.azar = void 0)
+      window.__PR_RELOJ_MAPA = void 0, this.arena.splice(0), (this.conDeriva || this.withRails) && (this.reglas.mapa = this.startMap), this.reglas.ladoDe && (this.reglas.ladoDe = void 0), this.reglas.sufreNiebla && (this.reglas.sufreNiebla = void 0), this.reglas.esBot && (this.reglas.esBot = void 0), this.reglas.reloj && (this.reglas.reloj = void 0), this.reglas.azar === this.azar && (this.reglas.azar = void 0)
     }
     marcarCombate() {
       for (let e of this.jugadores) {
@@ -7734,8 +7767,7 @@ var Rl = class {
       fx: this.fx,
       actors: this.actors,
       matriz: e.manifest.efectividad,
-      aimOf: () => void 0,
-      viewer: () => void 0
+      aimOf: () => void 0
     }
   }
   async correr() {

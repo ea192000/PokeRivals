@@ -599,9 +599,11 @@ function W(e, t, n = {}) {
     class: `nombre-recurso`
   }, g().recursos.visible[e][Math.abs(t) === 1 && n.de === void 0 ? 0 : 1]) : null)
 }
+// What comes back between fights (closing a fight, server/logic/local-server.js): half of the HP lost, and the % a
+// fainted one returns with
 var Et = {
     deLoPerdido: .5,
-    debilitado: 33
+    debilitado: 25
   },
   Dt = e => (1 << e) - 1;
 
@@ -954,5 +956,5 @@ function bn(e) {
 }
 
 export {
-  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, tn as _, Se as _t, E as at, Qt as b, ve as bt, k as ct, Ae as dt, Ke as et, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, x as mt, L as nt, O as ot, we as pt, ot as q, bn as r, R as rt, je as st, Ge as tt, j as ut, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
+  et as $, Kt as A, H as B, Yt as C, fe as Ct, zt as D, Ht as E, Wt as F, z as G, V as H, Ft as I, st as J, ct as K, Ct as L, Lt as M, Nt as N, Bt as O, Mt as P, Je as Q, W as R, xe as St, Gt as T, B as U, ht as V, pt as W, I as X, it as Y, tn as _, Se as _t, E as at, Qt as b, ve as bt, k as ct, Ae as dt, Ke as et, T as ft, $t as g, _e as gt, Y as h, he as ht, yn as i, qe as it, It as j, Pt as k, mn as l, Oe as lt, x as mt, L as nt, O as ot, we as pt, ot as q, bn as r, R as rt, je as st, Ge as tt, nn as v, me as vt, G as w, de as wt, Jt as x, C as xt, Zt as y, ye as yt, _t as z
 };

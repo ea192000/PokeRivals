@@ -9,7 +9,7 @@ import { Or as F, eo as V, Fo as U, $a as Ae } from "/js/game/switch-picker.js";
 import { Zn as pe, go as ve } from "/js/game/camera-target.js";
 import { Yo as he, Zo as Se } from "/js/game/gamepad-rumble.js";
 import { to as ge, uo as xe, mo as we, Za as ke, ro as je } from "/js/game/move-input.js";
-import { ho as ye } from "/js/game/fog-veil.js";
+import { ho as ye, shownInvisible } from "/js/game/fog-veil.js";
 import { nr as N, tr as P, Qn as fe, frameOf, placeScene } from "/js/game/camera-follow.js";
 import { drawPortraits } from "/js/game/offscreen-indicator.js";
 import { TrainerSpeech } from "/js/game/trainer-speech.js";
@@ -138,12 +138,13 @@ var Re = class {
   seguidos = null;
   blanco = null;
   encuadrados = null;
+  // Someone plays here and the camera frames more than your fighter: two players on this PC, or an ally once your team is out
+  shared = !1;
   // The zoom the texts of the scene are drawn for
   nitidez = 1;
   // When a held zoom key moves the camera again (ms)
   repiteTecla = 0;
-  // NETWORK BATTLE: which side I am on and who my opponent is (null = local / the usual bot)
-  yoId = null;
+  // NETWORK BATTLE: who my opponent is (null = local / the usual bot)
   rivalId = null;
   subida = 0;
   filtersKey = ``;
@@ -186,7 +187,8 @@ var Re = class {
       escena: r
     } = this.p, i = e.actorVisibleDe(this.rivalId ?? `bot`);
     return avanzarMundo(r, e, n, {
-      yoId: this.yoId,
+      playersHere: () => this.p.playersHere(),
+      shared: () => this.shared,
       camX: () => this.camX,
       camara: dtTicks => this.camara(t, i, dtTicks, e),
       tramo: x => this.p.tramo?.(x),
@@ -200,7 +202,7 @@ var Re = class {
       escena: i,
       ctx: a
     } = this.p;
-    ye(a, e, this.p.playedHere?.(combate));
+    ye(a, e, this.p.sidesHere?.(combate));
     let half = fe(o(a).halfWidth),
       multi = this.p.sujetosCamara?.(combate),
       seVe = x => x?.isAlive && !x.isInvisible && x.veloDeNiebla !== `oculto`,
@@ -208,6 +210,7 @@ var Re = class {
     // The closer camera keeps all of them in sight, also who is falling, coming in or hidden: it does not come and go
     // with each one
     this.encuadrados = multi?.lista ?? null;
+    this.shared = !!multi && !multi.aLaVista;
     if (multi) {
       let xs = multi.lista.filter(x => !multi.aLaVista || seVe(x)).map(x => x.x);
       // Nobody in sight for a moment: it waits where it is
@@ -825,8 +828,7 @@ function tiraDeCambio(e, t, n, r, i, {
 }
 
 // What a human player wants to do in this frame, from their device's reading (raw): switches, dodge, jump, the move
-// and the aim. opc.sinPicker: P2's strip (their own gesture, opc.gesto). opc.omitirAim: the aim is drawn later (a single
-// aimIndicator for every human).
+// and the aim. opc.sinPicker: P2's strip (their own gesture, opc.gesto).
 function intencionDe(e, t, n, i, a, o, s) {
   let c = tiraDeCambio(e, t, n, a, o, {
     jugId: s?.jugId || L,
@@ -849,7 +851,7 @@ function intencionDe(e, t, n, i, a, o, s) {
     a: `salida`
   }), f() && a.descansar && l.push({
     a: `descansar`
-  }), !(s && s.omitirAim) && je(e, i, a.apuntando, o), {
+  }), {
     mover: a.mover,
     apuntar: a.lanzar?.punto ?? a.cursor,
     acciones: l.slice(0, PROTOCOLO.accionesPorIntencion),
@@ -936,24 +938,27 @@ var at = 2,
         matriz: e.manifest.efectividad,
         mapa: n.mapa,
         aimOf: e => this.punteriaViva(e),
-        viewer: () => this.actorLocal()
-      }, de(this.ctx), he(this.ctx, () => this.actorLocal()), this.input = new be(k(() => this.activa)), this.input.attachPointer(t.canvas), this.teclado = new we(this.input, () => this.cursorWorld()), this.mundo = new Re({
+        // An invisible Pokémon that this screen shows see-through
+        showsInvisible: e => shownInvisible(this.ctx, this.sidesHere(this.combate), e)
+      }, de(this.ctx), he(this.ctx, () => this.padActor()), this.input = new be(k(() => this.activa)), this.input.attachPointer(t.canvas), this.teclado = new we(this.input, () => this.cursorWorld()), this.mundo = new Re({
         app: t,
         escena: n,
         ctx: this.ctx,
         input: this.input,
         modoCamara: pe(new URLSearchParams(location.search).get(`camara`)),
         sujetosCamara: e => this.sujetosCamara(e),
-        // The fighters of whoever plays on this PC (two players of opposite sides may share it)
-        playedHere: e => e && (this.red ? this.red.mios : this.humanosDeEstaPc().map(h => h.id)).map(id => e.actorVisibleDe(id)),
+        playersHere: () => this.playersHere(),
+        sidesHere: e => this.sidesHere(e),
         tramo: e => this.medir?.tramo(e)
       }), this.control = {
         ctx: this.ctx,
         gesto: n.gesto,
         picker: n.picker,
         pickerP2: n.pickerP2,
-        aimIndicator: n.aimIndicator,
-        aimAura: n.aimAura,
+        aims: n.aims.map(marks => ({
+          ctx: this.ctx,
+          ...marks
+        })),
         hud: this.hud,
         camX: () => this.mundo.camX
       }, this.guia = new qe({
@@ -1000,7 +1005,6 @@ var at = 2,
       // NETWORK BATTLE: the room (pantalla-online.js) leaves the connection ready in __PR_RED_PARTIDA
       // (a replay of one has no connection: it is played like any other replay)
       this.red = r.red && window.__PR_RED_PARTIDA?.red && !window.__PR_RED_PARTIDA.repeticion ? armarRed(r.red, !1) : null;
-      this.mundo.yoId = this.red ? this.red.yo : null;
       this.mundo.rivalId = this.red ? this.red.V.bot : null;
       // Every fight starts with the camera in the middle (not where the last one was left), at its distance
       this.mundo.camX = 0, this.mundo.mira = null, this.mundo.salieron = this.mundo.acabo = !1;
@@ -1024,8 +1028,9 @@ var at = 2,
       let s = await this.armarLaPartida(e, t, r);
       if (o !== this.tanda) X(s, this.escena, this.mundo);
       else {
-        for (let e of s.actoresDe(`bot`)) e.vidaConAlarma = !1;
-        if (r.entrenamiento) for (let e of s.actoresDe(`bot2`)) e.vidaConAlarma = !1;
+        // The small HP bar over the head turns yellow and red for whoever plays on this PC and their side, not for their rivals
+        for (let [id, side] of s.lados)
+          for (let e of s.actoresDe(id)) e.vidaConAlarma = this.sidesHere(s).includes(side);
         {
           let hu = id => this.esHumano(id);
           r.entrenamiento?.ia === `moverse` ? (!hu(`bot`) && s.ponerEvasivo(`bot`), !hu(`bot2`) && s.ponerEvasivo(`bot2`), !hu(`aliado2`) && s.ponerEvasivo(`aliado2`)) : r.entrenamiento?.ia === `ninguna` && (!hu(`bot`) && s.ponerQuieto?.(`bot`), !hu(`bot2`) && s.ponerQuieto?.(`bot2`), !hu(`aliado2`) && s.ponerQuieto?.(`aliado2`))
@@ -1114,10 +1119,10 @@ var at = 2,
       this.soltarEficaces = () => { a(), b() }
     }
     salir() {
-      window.__PR_KEEP_AWAKE?.(`battle`, !1), this.redSoltar(), this.soltarEficaces?.(), this.soltarEficaces = null, this.tanda++, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.alTerminar = null, this.historia = null, this.app.ticker.stop(), this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.hud.limpiar(), this.tactil.reiniciar(), this.capaTactil.girar(!1), this.pausadaPorGiro = !1
+      window.__PR_KEEP_AWAKE?.(`battle`, !1), this.redSoltar(), this.soltarEficaces?.(), this.soltarEficaces = null, this.tanda++, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.alTerminar = null, this.historia = null, this.app.ticker.stop(), this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.control.picker.hide(), this.control.pickerP2?.hide(), this.hideAims(), this.descartar(), this.soltarGuia(), this.hud.limpiar(), this.tactil.reiniciar(), this.capaTactil.girar(!1), this.pausadaPorGiro = !1
     }
     soltarLoAnterior() {
-      this.soltarEficaces?.(), this.soltarEficaces = null, this.activa = !1, this.alTerminar = null, this.historia = null, this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.app.ticker.stop(), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.tactil.reiniciar(), this.pausadaPorGiro = !1
+      this.soltarEficaces?.(), this.soltarEficaces = null, this.activa = !1, this.alTerminar = null, this.historia = null, this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.app.ticker.stop(), this.control.picker.hide(), this.control.pickerP2?.hide(), this.hideAims(), this.descartar(), this.soltarGuia(), this.tactil.reiniciar(), this.pausadaPorGiro = !1
     }
     armarLaPartida(e, t, n) {
       let r = n.mapa ?? this.primera ?? this.forzada ?? b(C(this.ctx));
@@ -1263,7 +1268,7 @@ var at = 2,
         let leido = this.leerHumanos(combate, dt);
         crudoP1 = leido.crudoP1;
         // VIEW BATTLE: the CPU plays your side
-        this.localEsBot && (leido.ints = leido.ints.filter(x => x.id !== L), this.cola.anotar(L, intencionNeutra(this.cursorDelMando())));
+        this.localEsBot && (leido.ints = leido.ints.filter(x => x.id !== L), this.cola.anotar(L, intencionNeutra(G(0))));
         window.__PR_REPRO_ACTIVA && this.cola.anotar(L, intencionNeutra(G(0)));
         for (let x of leido.ints) this.cola.anotar(x.id, x.intencion);
         red && !red.espectador && !red.terminada && this.redEnviar(red)
@@ -1352,7 +1357,7 @@ var at = 2,
         trans = window.__PR_RED_PARTIDA?.red;
       if (!red) return void this.elegirFuente();
       if (!trans || !this.historia) {
-        this.red = null, this.mundo.yoId = this.mundo.rivalId = null;
+        this.red = null, this.mundo.rivalId = null;
         return void this.elegirFuente()
       }
       // REPLAY: the room keeps the recording when the fight ends if it asked for it
@@ -1366,9 +1371,8 @@ var at = 2,
     }
     // Where each tick's intentions come from (battle-loop.js): the network, a recording or this PC's humans
     elegirFuente() {
-      let red = this.red,
-        cursor = () => this.cursorDelMando();
-      this.fuente = red ? fuenteDeRed(red, () => this.combate) : this.lector ? fuenteGrabada(this.lector, this.cola, cursor) : fuenteLocal(this.cola, cursor)
+      let red = this.red;
+      this.fuente = red ? fuenteDeRed(red, () => this.combate) : this.lector ? fuenteGrabada(this.lector, this.cola) : fuenteLocal(this.cola)
     }
     // REPLAYS (replay-files.js, online-screen.js). Recording: every fight that comes with a seed, except a replay.
     // Playing: window.__PR_REPRO = { tipo: `local` | `red`, semilla, ints } with this fight's seed; the recorded
@@ -1419,7 +1423,7 @@ var at = 2,
     }
     // What this PC's humans want to do goes out for the next ticks (D ahead of the simulation)
     redEnviar(red) {
-      enviarIntenciones(red, this.cola, () => this.cursorDelMando())
+      enviarIntenciones(red, this.cola)
     }
     // Notice while the other PC is missing (vigilarRed): who is waiting and how long is left
     // (the HUD's usual notice, like "no hay a quién cambiar": renewed every frame, it fades soon after they are back)
@@ -1494,7 +1498,7 @@ var at = 2,
       !red && window.__PR_RED_PARTIDA?.repeticion && (window.__PR_RED_PARTIDA = null);
       if (!red) return;
       window.__PR_REGLAS_JUEGO?.sobreescribir?.(null);
-      this.red = null, this.mundo.yoId = this.mundo.rivalId = null, cerrarRed(red);
+      this.red = null, this.mundo.rivalId = null, cerrarRed(red);
       window.__PR_RED_PARTIDA = null
     }
     // This PC's human players and their device (null = whichever is in use: keyboard, gamepad or touch). p2: their
@@ -1534,14 +1538,12 @@ var at = 2,
       }]
     }
     // Reads each human of this PC once per frame and turns it into their intention. Slow motion: the strongest reason
-    // among them (switch > aim); never in a network battle (it would stall the other player). A single aimIndicator:
-    // the last human who is charging an attack.
+    // among them (switch > aim); never in a network battle (it would stall the other player). Each one draws their aim.
     leerHumanos(combate, dt) {
       let lista = this.humanosDeEstaPc(),
         red = this.red,
         ints = [],
         motivos = [],
-        aims = [],
         crudoP1 = null;
       this.asegurarGestoP2();
       for (let h of lista) {
@@ -1554,22 +1556,17 @@ var at = 2,
           intencion: intencionDe(this.control, combate, jug, act, crudo, dt, {
             jugId: h.id,
             sinPicker: h.p2,
-            gesto: h.p2 ? this.gestoP2 : void 0,
-            omitirAim: !0
+            gesto: h.p2 ? this.gestoP2 : void 0
           })
-        }), aims.push({
-          act: act,
-          apuntando: crudo.apuntando
-        })
+        }), je(this.control.aims[+!!h.p2], act, crudo.apuntando, dt)
       }
-      red || lista.length === 0 ? this.lento = 1 : this.aplicarLento(motivos);
-      let aimAct = aims[0]?.act,
-        aim = null;
-      for (let x of aims) x.apuntando && (aimAct = x.act, aim = x.apuntando);
-      return aimAct && je(this.control, aimAct, aim, dt), {
+      return red || lista.length === 0 ? this.lento = 1 : this.aplicarLento(motivos), {
         ints,
         crudoP1
       }
+    }
+    hideAims() {
+      for (let marks of this.control.aims) marks.aimIndicator.hide(), marks.aimAura.hide()
     }
     asegurarGestoP2() {
       this.gestoP2 || (this.gestoP2 = new this.escena.gesto.constructor)
@@ -1613,9 +1610,6 @@ var at = 2,
         this.reglas.pausadas = i
       }
     }
-    cursorDelMando() {
-      return (this.enTactil() ? this.tactil : this.enMando() ? this.mando : this.teclado)?.cursor() ?? this.cursorWorld()
-    }
     // Where a held move aims now (battle-loop.js punteriaViva)
     punteriaViva(e) {
       return punteriaViva(this.historia, this.combate, this.ctx, e)
@@ -1635,7 +1629,7 @@ var at = 2,
       if (!e || !this.alTerminar) return;
       this.mundo.acabo = !0;
       // Nobody reads the controls from here on: the aim that was being held is taken off the floor
-      this.control.aimIndicator.hide(), this.control.aimAura.hide();
+      this.hideAims();
       // Without a last KO (time out, the other one left) the trainers still have their last word
       this.combate?.speech?.onEnd(e.ganador);
       let r = this.alTerminar;
@@ -1738,8 +1732,21 @@ var at = 2,
       // climaQuitar turns off the three marks and the fog flag (like Clear).
       this.combate && X(this.combate, this.escena, this.mundo), climaQuitar(this.ctx), this.combate = null
     }
+    // Whoever plays on this PC, its first player first (nobody plays, only watches: the one it follows)
+    playersHere() {
+      return [...new Set([this.red?.yo ?? L, ...this.red ? this.red.mios : this.humanosDeEstaPc().map(h => h.id)])]
+    }
+    // Their sides (two players of opposite sides may share the PC), also while their Pokémon is out
+    sidesHere(e) {
+      return this.playersHere().map(id => e?.jugador(id)?.ladoId)
+    }
     actorLocal() {
       return this.combate?.actorDe(this.red?.yo ?? L)
+    }
+    // The Pokémon of whoever holds the gamepad: with two players on this PC, the one who does not have the keyboard
+    padActor() {
+      let id = this.humanosDeEstaPc().find(h => h.disp !== `teclado`)?.id;
+      return id ? this.combate?.actorDe(id) : this.actorLocal()
     }
     prMarca() {
       try {
