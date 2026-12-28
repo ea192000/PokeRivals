@@ -1,9 +1,12 @@
 import { Er as reglas, Wa as sobreHoyo } from "/js/rules/regions.js";
 import { s as curaPropia } from "/js/rules/rules.js";
 import { t as curaVista } from "/js/effects/heal.js";
+import { gt as processes } from "/js/game/curves.js";
 
 // Roost: heals 50%. While standing still it loses Flying (Ground hits it).
 // If it is activated over a hole in the nest, it falls into the void (as with Gravity).
+// It gets Flying back with the processes of the fight, not with the drawings: those go on while the fight is stopped (waiting for
+// the other PC) and it would get it back a tick earlier only on this PC.
 
 function ponerSinVolador(c) {
   if (!c || c.__roostGrounded) return;
@@ -61,7 +64,7 @@ var d = {
       quitarSinVolador(t);
       return ok;
     }
-    e.fx.add({
+    processes(e).add({
       update() {
         if (!t.isAlive || t.isRetired || !t.isLocked) {
           quitarSinVolador(t);

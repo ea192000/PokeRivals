@@ -17,7 +17,9 @@ reused as they are (the three build scripts share them): only tauri.conf.json is
                            tauri.conf.json, tauri/loader, icons, version and the given files): only data.pkr changes
   --binary-mark <program> [<file>...]  note those sources after building <program>
   --loader                 only point tauri.conf.json to tauri/loader (to build the program alone: --binary-only)
-  --restore                point tauri.conf.json back to ../src
+  --start <script>         the first step of the build scripts: only one build at a time. If another one is running in
+                           another window it says so and fails, and the script stops there
+  --restore                point tauri.conf.json back to ../src and let the next build start
 
 The old homemade CSS minifier removed spaces that change the meaning
 (e.g. `.parent :not(...)` -> `.parent:not(...)`, `) .child` -> `).child`). That is
@@ -29,6 +31,7 @@ import json
 import os
 import shutil
 import sys
+import time
 
 import fingerprint
 import jsbeautifier
@@ -163,6 +166,117 @@ def restaurar():
     print("tauri.conf.json points back to src")
 
 
+# Only one build at a time: they all share tauri.conf.json and tauri/prebuild. The one that ended first pointed
+# tauri.conf.json back to src while the other was compiling, and that program came out with the whole game inside
+LOCK = os.path.join(TAURI, "target", "building.json")
+
+
+def windows_api():
+    import ctypes
+    from ctypes import wintypes
+
+    class Process(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("usage", wintypes.DWORD), ("pid", wintypes.DWORD),
+                    ("heap", ctypes.c_size_t), ("module", wintypes.DWORD), ("threads", wintypes.DWORD),
+                    ("parent", wintypes.DWORD), ("priority", wintypes.LONG), ("flags", wintypes.DWORD),
+                    ("program", wintypes.WCHAR * 260)]
+
+    k = ctypes.WinDLL("kernel32")
+    for name in ("OpenProcess", "CreateToolhelp32Snapshot"):
+        getattr(k, name).restype = wintypes.HANDLE
+    k.CloseHandle.argtypes = [wintypes.HANDLE]
+    k.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+    k.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.c_void_p] * 4
+    for name in ("Process32FirstW", "Process32NextW"):
+        getattr(k, name).argtypes = [wintypes.HANDLE, ctypes.c_void_p]
+    return k, ctypes, wintypes, Process
+
+
+def process_start(pid):
+    """When that process started, or None if it is not running (its number may belong to another one by now)."""
+    if os.name != "nt":
+        try:
+            with open("/proc/%d/stat" % pid) as f:
+                return f.read().rsplit(")", 1)[1].split()[19]
+        except (OSError, IndexError):
+            return None
+    k, ctypes, wintypes, _ = windows_api()
+    handle = k.OpenProcess(0x1000, False, pid)  # only to ask about it
+    if not handle:
+        return None
+    try:
+        code, times = wintypes.DWORD(), [wintypes.FILETIME() for _ in range(4)]
+        if not k.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:  # 259: still running
+            return None
+        if not k.GetProcessTimes(handle, *[ctypes.byref(t) for t in times]):
+            return None
+        return str(times[0].dwHighDateTime << 32 | times[0].dwLowDateTime)
+    finally:
+        k.CloseHandle(handle)
+
+
+def build_window():
+    """The process of the script that called this one, the same one in every step of a build."""
+    if os.environ.get("PR_BUILD_PID"):  # the .sh scripts say it
+        return int(os.environ["PR_BUILD_PID"])
+    if os.name == "nt":
+        k, ctypes, _, Process = windows_api()
+        found, process = {}, Process()
+        process.size = ctypes.sizeof(Process)
+        snapshot = k.CreateToolhelp32Snapshot(2, 0)
+        more = k.Process32FirstW(snapshot, ctypes.byref(process))
+        while more:
+            found[process.pid] = (process.parent, process.program.lower())
+            more = k.Process32NextW(snapshot, ctypes.byref(process))
+        k.CloseHandle(snapshot)
+        pid = os.getpid()
+        while pid in found:
+            parent = found.pop(pid)[0]
+            if parent in found and found[parent][1] == "cmd.exe":
+                return parent
+            pid = parent
+    return os.getppid()
+
+
+def other_build():
+    """The build running in another window, or None. What a closed window left behind does not count."""
+    try:
+        with open(LOCK, encoding="utf-8") as f:
+            build = json.load(f)
+        running = build["started"] and process_start(build["pid"]) == build["started"]
+        return build if running and build["pid"] != build_window() else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def stop_if_busy():
+    build = other_build()
+    if build:
+        sys.exit("Another build is already running in another window: %s, since %s.\n"
+                 "Nothing was touched. Wait for it to end and start this one again (if that window is not building "
+                 "anything, close it)." % (build.get("script"), build.get("since")))
+
+
+def start_build(script):
+    os.makedirs(os.path.dirname(LOCK), exist_ok=True)
+    pid = build_window()
+    while True:
+        stop_if_busy()
+        if os.path.isfile(LOCK):
+            os.remove(LOCK)
+        try:
+            with open(LOCK, "x", encoding="utf-8") as f:
+                json.dump({"script": script, "since": time.strftime("%H:%M"), "pid": pid, "started": process_start(pid)}, f)
+            return
+        except FileExistsError:  # another one started at this very moment
+            time.sleep(.5)
+
+
+def end_build():
+    if os.path.isfile(LOCK):
+        os.remove(LOCK)
+
+
 # Marks of what was generated (tauri/target, ignored by Git): what src, version and options each thing came from
 MARKS = os.path.join(TAURI, "target", "program-marks")
 COPY_MARK = os.path.join(MARKS, "prebuild.txt")
@@ -172,8 +286,8 @@ COPY_MARK = os.path.join(MARKS, "prebuild.txt")
 FORCE = "--force" in sys.argv
 
 
-def read_mark(path):
-    if FORCE:
+def read_mark(path, always=False):
+    if FORCE and not always:
         return None
     try:
         return open(path, encoding="ascii").read().strip()
@@ -266,7 +380,7 @@ def up_to_date(file):
 
 def pack_data(folder):
     import zipfile
-    if not os.path.isdir(COPIA) or not read_mark(COPY_MARK):
+    if not os.path.isdir(COPIA) or not read_mark(COPY_MARK, True):
         sys.exit("tauri\\prebuild not found: prepare it first")
     if up_to_date(os.path.join(folder, DATA_FILE)):
         print("src did not change: data.pkr is reused")
@@ -287,7 +401,7 @@ def pack_data(folder):
                 method = zipfile.ZIP_STORED if os.path.splitext(name)[1].lower() in STORED_TYPES else zipfile.ZIP_DEFLATED
                 z.write(path, inner, compress_type=method)
     os.replace(part, target)
-    write_mark(mark_of(target), read_mark(COPY_MARK))
+    write_mark(mark_of(target), read_mark(COPY_MARK, True))
     print("data.pkr: version %s, %d MB" % (version, os.path.getsize(target) // 1048576))
 
 
@@ -302,7 +416,7 @@ def pack_zip(folder, name):
     with zipfile.ZipFile(part, "w", zipfile.ZIP_STORED) as z:
         z.write(os.path.join(folder, DATA_FILE), DATA_FILE)
     os.replace(part, target)
-    write_mark(mark_of(target), read_mark(COPY_MARK))
+    write_mark(mark_of(target), read_mark(COPY_MARK, True))
     print("Zip:", target)
 
 
@@ -341,8 +455,14 @@ def program_mark(program):
 
 def main():
     sys.argv[:] = [a for a in sys.argv if a != "--force"]
+    if "--start" in sys.argv:
+        start_build((sys.argv[sys.argv.index("--start") + 1:] or ["prepare-build.py"])[0])
+        return 0
+    if "--binary-up-to-date" not in sys.argv and "--binary-mark" not in sys.argv:
+        stop_if_busy()
     if "--restore" in sys.argv or "--restaurar" in sys.argv:
         restaurar()
+        end_build()
         return 0
     if "--loader" in sys.argv:
         restaurar()

@@ -1,14 +1,8 @@
 import {
   Pi as e,
-  uo as t,
   w as n
 } from "/js/rules/regions.js";
 import {
-  i as r
-} from "/js/game/names.js";
-import {
-  D as i,
-  Gt as a,
   gt as o,
   n as s,
   o as c,
@@ -24,9 +18,6 @@ import {
 import {
   k as h
 } from "/js/rules/rules.js";
-import {
-  n as g
-} from "/js/game/charge-aura.js";
 import {
   n as _,
   t as v
@@ -62,20 +53,17 @@ var k = {
     poseCarga: [`Charge`, `Shoot`, `Attack`],
     poseSuelta: [`Shoot`, `Attack`]
   },
-  A = [`fighting`, `flying`, `poison`, `ground`, `rock`, `bug`, `ghost`, `steel`, `fire`, `water`, `grass`, `electric`, `psychic`, `ice`, `dragon`, `dark`],
+  A = [`normal`, `fighting`, `flying`, `poison`, `ground`, `rock`, `bug`, `ghost`, `steel`, `fire`, `water`, `grass`, `electric`, `psychic`, `ice`, `dragon`, `dark`, `fairy`],
   j = `tipo-`,
   M = e => A.includes(e);
 
-function N(e) {
-  return a(e).elegir(A) ?? `fighting`
-}
 var P = class extends D {
     anunciado = !1;
     delServidor;
     constructor(e, t, n, r) {
+      // Its type is the fighter's, fixed when the battle starts (battle-passives.js fixHiddenPower)
       super(e, t, {
-        ...n,
-        tipo: N(e)
+        ...n
       }, r, k)
     }
     get tipo() {
@@ -281,6 +269,16 @@ void main() {
       luz: 10130598,
       medio: 4538446,
       hondo: 920594
+    },
+    normal: {
+      luz: 15592146,
+      medio: 12104842,
+      hondo: 6183484
+    },
+    fairy: {
+      luz: 16768235,
+      medio: 15764660,
+      hondo: 9058914
     }
   },
   V = {
@@ -293,13 +291,11 @@ void main() {
     helice: 7,
     heliceHz: 3.2,
     estallido: .26,
-    apagado: .18,
-    cartel: .06
+    apagado: .18
   },
   H = class extends S {
     glifos;
     luz = this.pieza(C(B.fighting.luz, !1));
-    anunciado = null;
     fase0 = Math.random() * Math.PI * 2;
     ultimo = {
       x: 0,
@@ -311,10 +307,7 @@ void main() {
     constructor(e, n) {
       super(e, n), this.glifos = Array.from({
         length: V.glifos
-      }, (e, t) => this.pieza(new z(Math.random() * 50, .09 + t * .012))), e.fx.world.addChild(this.luz, ...this.glifos.map(e => e.mesh)), this.caster.flashTint(this.pal.medio, k.carga), t.auraDeCarga && e.fx.add(new g(e, this.caster, {
-        ...n.move,
-        tipo: n.tipo
-      }))
+      }, (e, t) => this.pieza(new z(Math.random() * 50, .09 + t * .012))), e.fx.world.addChild(this.luz, ...this.glifos.map(e => e.mesh)), this.caster.flashTint(this.pal.medio, k.carga)
     }
     get pal() {
       return B[this.regla.tipo]
@@ -349,11 +342,7 @@ void main() {
     dibujar(e) {
       let t = this.pal;
       for (let e of this.glifos) e.pintar(t);
-      return this.luz.tint = t.luz, this.cartel(), this.final ? this.despues() : (this.regla.fase === `charge` ? this.ronda() : this.vuelo(e), !1)
-    }
-    cartel() {
-      let e = this.regla.tipo;
-      e === this.anunciado || this.regla.t < V.cartel || !this.caster.isAlive || (this.anunciado = e, this.ctx.fx.floatingText(i(this.caster), r(e).toUpperCase(), this.pal.luz, this.caster.depthScale * .85))
+      return this.luz.tint = t.luz, this.final ? this.despues() : (this.regla.fase === `charge` ? this.ronda() : this.vuelo(e), !1)
     }
     ronda() {
       let e = this.ctx.fx.camX,
@@ -482,5 +471,5 @@ var W = {
 };
 export {
   W as
-  default
+  default, B as typeTones
 };

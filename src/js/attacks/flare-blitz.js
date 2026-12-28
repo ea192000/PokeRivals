@@ -56,6 +56,9 @@ import {
 import {
   t as k
 } from "/js/effects/fire-cloak.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var A = {
     embers: [16765503, 16754219, 16742938],
     smoke: 3484455,
@@ -109,7 +112,7 @@ var A = {
     fireOutAt = 0;
     hit = null;
     constructor(e, t) {
-      super(e, t), this.alcance = t.alcance, e.fx.floor.addChild(this.scorch.mesh, this.glow.mesh, this.marks), e.fx.world.addChild(this.cloak.mesh, this.torpedo.mesh, this.burst.mesh)
+      super(e, t), this.alcance = t.alcance, this.zone = zoneScale(this.caster), e.fx.floor.addChild(this.scorch.mesh, this.glow.mesh, this.marks), e.fx.world.addChild(this.cloak.mesh, this.torpedo.mesh, this.burst.mesh)
     }
     get phase() {
       return this.regla.nombreDeFase
@@ -174,7 +177,7 @@ var A = {
       let r = .25 + .2 * Math.abs(Math.sin(this.time * 18));
       this.glow.draw(this.laneFrame(this.caster.pos, 0, this.alcance), this.time, 1, r * t);
       let i = this.ctx.fx.camX;
-      u(this.marks, this.caster.pos, 16 + 6 * t, i, A.heat, .22 * t), C(this.ctx, this.caster, this.acc, M.ignite, A.embers, e)
+      u(this.marks, this.caster.pos, (16 + 6 * t) * this.zone, i, A.heat, .22 * t), C(this.ctx, this.caster, this.acc, M.ignite, A.embers, e)
     }
     updateImpact() {
       let e = a(this.t, 0, j.impact);
@@ -211,7 +214,7 @@ var A = {
         cola: 0,
         frente: n,
         alcance: n,
-        radioPunta: r.bodyRadius * 1.3,
+        radioPunta: r.bodyRadius * 1.3 * this.zone,
         camX: this.ctx.fx.camX
       }
     }
@@ -226,7 +229,7 @@ var A = {
           cola: 0,
           frente: n,
           alcance: j.glowTrail,
-          radioPunta: r.bodyRadius,
+          radioPunta: r.bodyRadius * this.zone,
           camX: this.ctx.fx.camX
         };
         this.glow.draw(e, this.time, 1, .7)
@@ -275,7 +278,7 @@ var A = {
           max: 0
         },
         alcance: this.alcance,
-        radioPunta: j.scorchRadius,
+        radioPunta: j.scorchRadius * this.zone,
         reach: this.traveled,
         camX: this.ctx.fx.camX,
         time: this.time,
@@ -297,12 +300,12 @@ var A = {
         return
       }
       let t = n(this.burstAt.x, this.burstAt.z, this.ctx.fx.camX),
-        r = j.burstRadius * t.scale * (this.hit ? 1 : .5);
+        r = j.burstRadius * this.zone * t.scale * (this.hit ? 1 : .5);
       this.burst.draw(t.sx, t.sy - this.burstAltura * t.scale, r, e)
     }
     drawShock(e) {
       let t = this.ctx.fx.camX,
-        n = 70 * o(e);
+        n = 70 * this.zone * o(e);
       u(this.marks, this.burstAt, n, t, A.heat, .25 * (1 - e)), l(this.marks, this.burstAt, n, t, {
         width: 3,
         color: A.ring,

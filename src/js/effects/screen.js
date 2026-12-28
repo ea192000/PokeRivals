@@ -106,9 +106,11 @@ void main() {
     }
   }
   // halo blando afuera de la silueta (sin contorno): crece con lo cerca que queda del corte
-  if (light == 0.0) {
+  bool solid = light > 0.0;
+  if (!solid) {
     float edge = disc < 0.0 ? -disc : c2 < 0.0 ? -c2 * 4.0 : 1.0;
-    glow = exp(-edge * 14.0) * (uFront > 0.5 ? 0.35 : 0.2);
+    // only above the floor: below it, the outline is the one of the buried half of the sphere
+    glow = exp(-edge * 14.0) * (uFront > 0.5 ? 0.35 : 0.2) * (1.0 - smoothstep(0.0, 0.05, Y));
     light = glow;
   }
   // rajado: se corta en celdas que se van apagando, con el borde de cada grieta más claro
@@ -116,7 +118,8 @@ void main() {
     float cells = noise(vec2(atan(n.z, n.x) * 4.0, n.y * 6.0) + uSeed * 2.0);
     float gone = smoothstep(cells - 0.05, cells + 0.05, uBreak * 1.15);
     float crack = exp(-pow((cells - uBreak) / 0.04, 2.0)) * (1.0 - uBreak);
-    light = light * (1.0 - gone) + crack * 0.9;
+    // the cracks only on the dome: around it, all the pixels would light up at once
+    light = light * (1.0 - gone) + (solid ? crack * 0.9 : 0.0);
   }
   float a = clamp(light * (1.0 + uFlash * 0.9), 0.0, 1.0);
   vec3 col = mix(uTint, uLight, clamp(light * 1.3 + uFlash * 0.4, 0.0, 1.0));
@@ -258,6 +261,13 @@ var v = class {
       light: [1, .97, .74],
       hex: 16759082,
       hexLight: 16774845
+    },
+    // Lapras's Gigamax (the move's `look`): Ice Beam's light blue
+    ice: {
+      tint: [.48, .82, 1],
+      light: [.87, .96, 1],
+      hex: 10477823,
+      hexLight: 14677247
     }
   },
   b = {
@@ -274,6 +284,8 @@ var v = class {
     tipo;
     radio;
     center;
+    colors;
+    silent;
     back;
     front;
     soltarOyente;
@@ -284,8 +296,9 @@ var v = class {
       z: 0
     };
     constructor(e, t) {
-      this.ctx = e, this.regla = t, this.caster = t.caster, this.tipo = t.tipo, this.radio = t.radio, this.center = t.center;
-      let n = y[this.tipo],
+      // The two domes of Lapras's Gigamax are one move: only the first one speaks
+      this.silent = !!t.look && t.tipo !== `reflect`, this.ctx = e, this.regla = t, this.caster = t.caster, this.tipo = t.tipo, this.radio = t.radio, this.center = t.center;
+      let n = this.colors = y[t.look ?? this.tipo],
         r = Math.random() * 40;
       this.back = new v(!1, n.tint, n.light, r), this.front = new v(!0, n.tint, n.light, r), (this.caster.container.parent ?? e.fx.world).addChild(this.back.mesh, this.front.mesh), this.caster.flashTint(n.hexLight, .3), this.castBurst(), this.soltarOyente = s(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === t.id && (e.nombre === `absorbe` && e.en ? this.absorb(e.en) : e.nombre === `rompe` && this.shatter())
@@ -342,10 +355,10 @@ var v = class {
       }
     }
     castBurst() {
-      let e = y[this.tipo],
+      let e = this.colors,
         t = d(),
         i = this.ctx.fx.camX;
-      this.ctx.fx.flash(e.hex, .16, .14), this.ctx.fx.shake(3, .15), this.ctx.fx.floatingText(r(this.caster), h()[this.tipo === `reflect` ? `reflejo` : `pantallaDeLuz`], e.hexLight, this.caster.depthScale);
+      this.ctx.fx.flash(e.hex, .16, .14), this.ctx.fx.shake(3, .15), this.silent || this.ctx.fx.floatingText(r(this.caster), h()[this.regla.look ? `gigamelodia` : this.tipo === `reflect` ? `reflejo` : `pantallaDeLuz`], e.hexLight, this.caster.depthScale);
       let a = n(this.center.x, this.center.z, i).scale;
       for (let r = 0; r < 28; r++) {
         let o = r / 28 * Math.PI * 2,
@@ -412,7 +425,7 @@ var v = class {
       })
     }
     absorb(e) {
-      let t = y[this.tipo],
+      let t = this.colors,
         n = d(),
         r = this.surfaceToward(e);
       this.hitAt = this.regla.t, this.hitDir = r.dir;
@@ -453,11 +466,12 @@ var v = class {
       })
     }
     shatter() {
-      let e = y[this.tipo],
+      let e = this.colors,
         t = d(),
         n = _(this.center, this.radio, b.height, this.ctx.fx.camX),
         r = this.caster.depthScale;
-      this.ctx.fx.flash(e.hexLight, .18, .12), this.ctx.fx.floatingText({
+      this.ctx.fx.flash(e.hexLight, .18, .12), this.silent || this.ctx.fx.floatingText({
+        ...this.caster.bodyScreenPoint,
         x: n.cx,
         y: n.cy - n.hs - 8 * r
       }, h().rota, e.hexLight, r), this.ctx.fx.particles.burst(60, i => {

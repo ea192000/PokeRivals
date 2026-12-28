@@ -307,6 +307,7 @@ import {
   PRpantallaSiNo
 } from "/js/game/hud-stages.js";
 import { cameraDistance, onCameraDistance, setCameraDistance, toSceneGrid } from "/js/game/camera-distance.js";
+import { cameraHeight, onCameraHeight, setCameraHeight } from "/js/game/camera-height.js";
 import {
   t as Sr
 } from "/js/game/team.js";
@@ -891,8 +892,6 @@ var Fi = 16777215,
   Ui = 11820287,
   Wi = 16766719,
   qi = 11056383,
-  // How much the mark rises over the Dynamax clock (4 over the bar + 9.2 of digits, at the clock's scale)
-  MARCA_SOBRE_RELOJ = 13,
   Ji = class extends Ar {
     container = new Br;
     sheets;
@@ -939,23 +938,25 @@ var Fi = 16777215,
       let n = Math.max(.35, 1 - this.altura / 120);
       this.shadow.texture = shadowTexture(this.shadowSize[0] * n, this.shadowSize[1] * n)
     }
-    // The mark goes where the bar goes (which is a Graphics and cannot hold children in PixiJS 8): same place, size and visibility.
-    // With Dynamax the clock sits right on the bar (dynamax-fx.js): the mark goes above it
+    // The mark goes where the bar goes (which is a Graphics and cannot hold children in PixiJS 8): same place, size and visibility
     seguirBarra() {
       let b = this.bars;
-      // The clock grows with the body (it is drawn at depthScale): its height in this container's units
-      let reloj = this.__dinamax && !this.__dinamax.achicando && this.__dinamax.queda > 0 ? MARCA_SOBRE_RELOJ * (this.depthScale ?? 1) / (this.container.scale.y || 1) : 0;
-      this.marca?.follow(b.x, b.y - reloj + this.barTop * b.scale.y, b.scale.x, b.visible)
+      this.marca?.follow(b.x, b.y + this.barTop * b.scale.y, b.scale.x, b.visible)
     }
     // 1: your side (P1), 2: the rivals (P2), 0: none
     ponerMarca(n) {
       n !== this.marca.side && (this.marca.side = n, this.seguirBarra())
     }
+    // Over the feet: unlike spriteScreenCenter, its x does not change with each frame of the animation. A shape drawn around the
+    // body or in front of it (slashes, kicks) goes here, or it would jump back at the hit
     get bodyScreenPoint() {
-      return {
-        x: this.container.x,
-        y: this.container.y + this.sprite.y * this.container.scale.y
-      }
+      let p = {
+          x: this.container.x,
+          y: this.container.y + this.sprite.y * this.container.scale.y
+        },
+        d = this.__dinamax;
+      // Dynamax: how many times bigger it is now and where its bar is, for the messages over it (floatingText, battle-scene.js)
+      return d?.sizeBase > 0 && (p.growth = this.sizeFactor / d.sizeBase, p.top = this.barScreenAnchor.y), p
     }
     // The middle of its drawing. bodyScreenPoint is the middle of its frame, which has room above: in most of them it falls near
     // the feet
@@ -1438,6 +1439,14 @@ var ra = {
   "sky-drop": () => S(() => import(`/js/attacks/sky-drop.js`).then(N), []),
   minimize: () => S(() => import(`/js/attacks/minimize.js`).then(N), []),
   pluck: () => S(() => import(`/js/attacks/pluck.js`).then(N), []),
+  "weather-ball": () => S(() => import(`/js/attacks/weather-ball.js`).then(N), []),
+  "terrain-pulse": () => S(() => import(`/js/attacks/terrain-pulse.js`).then(N), []),
+  "tera-blast": () => S(() => import(`/js/attacks/tera-blast.js`).then(N), []),
+  "return": () => S(() => import(`/js/attacks/return.js`).then(N), []),
+  frustration: () => S(() => import(`/js/attacks/frustration.js`).then(N), []),
+  "pika-papow": () => S(() => import(`/js/attacks/pika-papow.js`).then(N), []),
+  "veevee-volley": () => S(() => import(`/js/attacks/veevee-volley.js`).then(N), []),
+  "natural-gift": () => S(() => import(`/js/attacks/natural-gift.js`).then(N), []),
   "dragon-rage": () => S(() => import(`/js/attacks/dragon-rage.js`).then(N), __vite__mapDeps([373, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 42, 301, 65, 11, 12, 13, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 20, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77, 28, 30, 143, 93])),
   "dragon-breath": () => S(() => import(`/js/attacks/dragon-breath.js`).then(N), __vite__mapDeps([374, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 14, 15, 16, 19, 20, 21, 22, 17, 75, 76, 77, 227, 42, 69, 24, 65, 57, 47, 33, 29, 164, 28, 30, 31, 143, 93])),
   "vacuum-wave": () => S(() => import(`/js/attacks/vacuum-wave.js`).then(N), __vite__mapDeps([375, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 42, 37, 36, 20, 301, 65, 17, 19, 57, 47, 24, 33, 29, 176, 184, 295, 18, 14, 15, 16, 21, 22, 69, 232, 296, 178, 174, 177, 150, 157, 31, 158, 101, 273, 116, 117, 118, 77])),
@@ -3609,6 +3618,7 @@ function Tc(e, t) {
   }))
 }
 
+// t.locked: only its own buttons close it (an update being downloaded, update-notice.js), not a click outside nor its key
 function Ec(e, t) {
   let n = document.activeElement instanceof HTMLElement ? document.activeElement : null,
     r = !0,
@@ -3618,7 +3628,7 @@ function Ec(e, t) {
       }), t.alCerrar?.())
     },
     a = D(w().cerrar, i, {
-      tecla: `volver`,
+      tecla: t.locked ? null : `volver`,
       clase: `cerrar-cuadro`
     }),
     o = ct({
@@ -3650,8 +3660,11 @@ function Ec(e, t) {
         preventScroll: !0
       })
     });
-  return s.addEventListener(`pointerdown`, e => {
-    if (e.target === s) return i();
+  // (the click outside would also take the focus out of the box)
+  return t.locked && s.addEventListener(`mousedown`, e => {
+    e.target === s && e.preventDefault()
+  }), s.addEventListener(`pointerdown`, e => {
+    if (e.target === s) return t.locked ? void 0 : i();
     // The part that scrolls takes the focus of a click on it, not the box: the keys that scroll it go on working
     for (let t = e.target; t instanceof Element && t !== o; t = t.parentElement)
       if (t.scrollHeight > t.clientHeight && /auto|scroll/.test(getComputedStyle(t).overflowY)) {
@@ -3661,7 +3674,7 @@ function Ec(e, t) {
   }), o.addEventListener(`keydown`, e => {
     if (PRk().es(e, `siguienteCampo`)) return Tc(o, e);
     if (prFlechas(o, e, !0) || PRk().principal(e)) return;
-    PRk().es(e, `volver`) && (e.stopPropagation(), e.preventDefault(), i())
+    PRk().es(e, `volver`) && (e.stopPropagation(), e.preventDefault(), t.locked || i())
   }), e.append(s), E(s), (t.acciones?.[0] ?? a).focus({
     preventScroll: !0
     // (its main button turned off: the box itself)
@@ -3920,7 +3933,7 @@ wonder-room.magic-room.gravity.liquidation.wave-crash.raging-bull.air-cutter.arm
 bullet-seed.charge.crush-claw.dark-void.doom-desire.dragon-ascent.dragon-claw.draining-kiss.eruption.facade.flame-burst.\
 frenzy-plant.hydro-cannon.iron-defense.judgment.knock-off.luster-purge.magical-leaf.magma-storm.meteor-mash.mist-ball.needle-arm.\
 overheat.payback.poison-tail.pounce.psycho-boost.psycho-cut.roar-of-time.rock-wrecker.seed-flare.shadow-force.shadow-punch.\
-shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion.attract.captivate.grass-knot.heavy-slam.heat-crash.sky-drop.minimize.pluck`.split(`.`),
+shock-wave.signal-beam.sky-uppercut.spacial-rend.struggle-bug.water-spout.wood-hammer.yawn.wish.leaf-storm.draco-meteor.aqua-tail.muddy-water.steel-beam.fissure.guillotine.horn-drill.sheer-cold.destiny-bond.memento.healing-wish.final-gambit.mind-reader.lock-on.alluring-voice.scale-shot.gyro-ball.smart-strike.shadow-claw.last-resort.giga-impact.triple-dive.reflect-type.boomburst.electro-ball.scorching-sands.high-horsepower.toxic-spikes.venoshock.misty-explosion.attract.captivate.grass-knot.heavy-slam.heat-crash.sky-drop.minimize.pluck.weather-ball.terrain-pulse.tera-blast.return.frustration.pika-papow.veevee-volley.natural-gift`.split(`.`),
   Lc = new Map(Ic.flatMap((e, t) => e ? [[e, t + 1]] : [])),
   Rc = e => Lc.get(e),
   Bc = e => {
@@ -5482,6 +5495,16 @@ function prCabeJunto(o, otroId) {
     u = prUnico(o);
   return !o || !otro || o.id !== otro.id && (u === null || u !== prUnico(otro))
 }
+// Whether two items cannot be in the same team, one on each Pokémon: the two Tera items count as one (local-server.js)
+function prClashInTeam(id, otroId) {
+  return !!window.__PR_EQUIPO?.clashInTeam?.(id, otroId)
+}
+// Inventory to suggest items from: without the Tera item that clashes with a member's or, if nobody holds one, with the
+// first one of the inventory
+function prOneTera(inv, miembros) {
+  let puesto = [...miembros.flatMap(m => [m?.equipable, m?.baya]), ...inv.filter(x => x.cantidad > 0).map(x => x.objeto)].find(id => prUnico(Yt(id)) === `tera`);
+  return inv.filter(x => !prClashInTeam(x.objeto, puesto))
+}
 // Like hf, but each empty slot only takes what permite(slot, itemId) allows
 function prRepartir(vacio, lista, permite) {
   let n = lista.map(e => ({
@@ -6496,7 +6519,7 @@ function hf(e, t) {
 function gf(e, t, n) {
   let r = e.ctx.historia;
   if (!r) return;
-  let i = r.inventario().filter(e => {
+  let i = prOneTera(r.inventario(), e.equipo().miembros.map((x, k) => e.delHueco(k))).filter(e => {
       let o = Yt(e.objeto);
       // Suggested: the item slot only gets held items (a crystal or a policy is chosen by hand there)
       return n === `baya` ? prCabeEnHueco(o, `baya`) : o?.clase === n
@@ -7281,10 +7304,10 @@ function Ep(e, t, n, r, i, a, o = !1) {
   }).catch(() => void 0), s
 }
 
-// A portrait at scale k. Below 1 its px are not whole: it is drawn several times bigger and the browser brings it down, so
-// they stay even
-function drawScaled(canvas, crop, k) {
-  Sp(canvas, crop, k < 1 ? 4 : k), k < 1 && (canvas.style.width = `${crop.w*k}px`, canvas.style.height = `${crop.h*k}px`, canvas.style.imageRendering = `auto`)
+// A portrait at scale k. Below 1 (or with smooth) its px are not whole: it is drawn several times bigger and the browser
+// brings it down, so they stay even
+function drawScaled(canvas, crop, k, smooth = k < 1) {
+  Sp(canvas, crop, smooth ? 4 : k), smooth && (canvas.style.width = `${crop.w*k}px`, canvas.style.height = `${crop.h*k}px`, canvas.style.imageRendering = `auto`)
 }
 
 // A portrait at its size or, if it does not fit in w × h, just as small as it takes
@@ -7300,9 +7323,9 @@ function fitPortrait(e, t, w, h, shiny = !1) {
 function Dp(e, t, n, r, i, a, alRecortar) {
   let o = document.createElement(`canvas`);
   o.className = `retrato`, o.width = 1, o.height = 1;
-  let s = Math.max(1, Math.round(a));
+  let s = Math.max(1, a);
   return bp(e, t, n, r, i).then(e => {
-    e && (Sp(o, e, s), alRecortar?.(e, s))
+    e && (drawScaled(o, e, s, s % 1 > 0), alRecortar?.(e, s))
   }).catch(t => window.PR_CONSOLA.warn(`sinCuadro`, null, e, t)), o
 }
 
@@ -7754,6 +7777,8 @@ function prMissingVisto(e) {
   return e === `missingno` ? prFormaMissing(window.__PR_MISSING_TIPO) : e
 }
 window.__PR_SPRITE_KEY = prSpriteKey;
+// The combat log shows the same picture as the battle card (combat-log.js)
+window.__PR_HUD_KEY = prKeyHud;
 function prClaveEditor(key, puesto, miembro) {
   return prSpriteKey({ key, puesto, baya: miembro?.baya, objeto: miembro?.objeto, equipable: miembro?.equipable })
 }
@@ -8792,7 +8817,7 @@ var xh = {
   },
   Sh = new Set([`night-shade`]),
   // Variable power (it depends on the fight): the move sheets show "—" like Flail's
-  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`, `grass-knot`, `heavy-slam`, `heat-crash`, `water-spout`, `eruption`]),
+  prPoderVariable = new Set([`gyro-ball`, `electro-ball`, `low-kick`, `grass-knot`, `heavy-slam`, `heat-crash`, `water-spout`, `eruption`, `return`, `frustration`, `pika-papow`, `veevee-volley`]),
   // Moves whose power is one of several options: the editor shows the lowest one
   prPoderMinimo = new Map([[`present`, 40]]),
   Ch = {
@@ -9311,7 +9336,7 @@ function KhQuitar(e) {
       confirmando: null,
       deshacer: eq2,
       animar: { que: `movimiento`, hueco: marca.mov, sale: m2.movimientos[marca.mov] ?? null }
-    }, Ga(eq2, m2.key, marca.mov, null, e.ctx.reglas()))
+    }, Ga(eq2, m2.key, marca.mov, null, e.ctx.reglas()), mf(marca))
   }, {
     rol: `peligro`,
     chico: !0,
@@ -9527,6 +9552,15 @@ function _g(e) {
   // What the other slot holds leaves out what cannot go next to it (prCabeJunto)
   let otroHueco = i === `equipable` ? `baya` : `equipable`,
     enOtro = gg(r, otroHueco),
+    // Only Pokémon of this team: what they hold, in either slot
+    enEquipo = new Set(e.equipo().miembros.map((x, k) => e.delHueco(k)?.slot).filter(x => x != null)),
+    teamItems = n.coleccion().flatMap(e => e.slot !== r.slot && enEquipo.has(e.slot) ? [i, otroHueco].map(h => ({
+      t: e,
+      id: gg(e, h),
+      h
+    })) : []).filter(x => x.id !== void 0),
+    // The two Tera items count as one for the team: with a teammate holding one, the other one is not free either
+    bag = n.inventario().filter(x => !teamItems.some(y => prClashInTeam(x.objeto, y.id))),
     // After the slot's filter, only what does something for this Pokémon, in the order of prRangoObj (MissingNo.: its
     // own item, then the slot's usual ones, then the rest)
     cabeEnHueco = o => prCabeEnHueco(o, i, r) && prCabeJunto(o, enOtro),
@@ -9536,29 +9570,27 @@ function _g(e) {
       return n > 0 && !prCabeEnHueco(o, i) ? n + 10 : n
     },
     primeroPropios = l => l.sort((x, y) => rango(Yt(x.objeto ?? x.id)) - rango(Yt(y.objeto ?? y.id))),
-    d = e => n.inventario().filter(t => prCabeEnHueco(Yt(t.objeto), e, r)).reduce((e, t) => e + t.cantidad, 0),
+    d = e => bag.filter(t => prCabeEnHueco(Yt(t.objeto), e, r)).reduce((e, t) => e + t.cantidad, 0),
     PF = window.__PR_FILTROS,
     listaObj, pintarLista = () => {
       let ok = id => {
           let o = Yt(id);
           return !PF?.coincideObj || !!(o && PF.coincideObj(e)(an(o), pg(o)))
         },
-        o = primeroPropios(n.inventario().filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
+        o = primeroPropios(bag.filter(e => cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
         // What fits the slot but does nothing for this Pokémon goes to a last list
-        oSin = primeroPropios(n.inventario().filter(e => cabeEnHueco(Yt(e.objeto)) && !cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
-        // Only Pokémon of this team (taking it from them), each item once, and not the ones already in the inventory
-        // (those of other teams already count there)
-        enEquipo = new Set(e.equipo().miembros.map((x, k) => e.delHueco(k)?.slot).filter(x => x != null)),
+        oSin = primeroPropios(bag.filter(e => cabeEnHueco(Yt(e.objeto)) && !cabeEnPestana(Yt(e.objeto)) && e.cantidad > 0 && ok(e.objeto))),
+        // Taking it from a teammate: each item once, and not the ones already in the inventory (those of other teams
+        // already count there)
         yaVisto = new Set(o.map(x => x.objeto)),
-        // What fits this slot also comes from the other slot of a teammate (a Z crystal, a policy, or MissingNo.'s items)
-        enOtrosDeEquipo = n.coleccion().flatMap(e => e.slot !== r.slot && enEquipo.has(e.slot) ? [i, otroHueco].map(h => ({
-          t: e,
-          id: gg(e, h),
-          h
-        })) : []).filter(({
-          id,
-          h
-        }) => id !== void 0 && cabeEnHueco(Yt(id)) && ok(id)),
+        // What fits this slot also comes from the other slot of a teammate (a Z crystal, a policy, or MissingNo.'s items).
+        // The free Tera item is listed as held by the teammate that has the other one
+        enOtrosDeEquipo = teamItems.flatMap(x => [x, ...n.inventario().filter(y => y.cantidad > 0 && prClashInTeam(y.objeto, x.id)).map(y => ({
+          ...x,
+          id: y.objeto
+        }))]).filter(({
+          id
+        }) => cabeEnHueco(Yt(id)) && ok(id)),
         s = enOtrosDeEquipo.filter(({
           id
         }) => cabeEnPestana(Yt(id)) && !yaVisto.has(id) && (yaVisto.add(id), !0));
@@ -9589,7 +9621,7 @@ function _g(e) {
           t,
           id: n,
           h
-        }) => vg(e, n, `de:${t.slot}:${h}`, k(`span`, {
+        }) => vg(e, n, `de:${t.slot}:${h}:${n}`, k(`span`, {
           class: `quien`
         }, G().lleva(e.nombre(t.key).toUpperCase())), () => e.ponerObjeto(a, i, n, t.slot, h), u)));
         oSin.length > 0 && hijos.push(k(`span`, {
@@ -10980,7 +11012,19 @@ var D_ = class {
       let t = this.raiz.querySelector(`.panel .desliza`),
         n = t?.dataset.clave,
         r = t?.scrollTop ?? 0,
-        i = document.activeElement instanceof HTMLElement && this.raiz.contains(document.activeElement) ? document.activeElement.dataset.foco : void 0;
+        h = document.activeElement,
+        i = h instanceof HTMLElement && this.raiz.contains(h) ? h.dataset.foco : void 0;
+      if (i) {
+        let {
+          left: x,
+          top: y
+        } = h.getBoundingClientRect();
+        this.chosen = h.matches(`:focus-visible`) ? {
+          foco: i,
+          x,
+          y
+        } : null
+      }
       this.estadoDelChip();
       let a = this.avisoDelPie(),
         o = this.ctx.lista(),
@@ -11001,10 +11045,24 @@ var D_ = class {
       let l = e ?? i;
       l && this.raiz.querySelector(`[data-foco="${CSS.escape(l)}"]`)?.focus({
         preventScroll: !0
-      }), this.e.animar && (this.e = {
+      }), this.backToChosen(), this.e.animar && (this.e = {
         ...this.e,
         animar: null
       })
+    }
+    // Keyboard and gamepad: the button of an order (equip, remove, level up) is off while it is saved, and may be gone afterwards.
+    // The selection goes back to it, to the slot if it was REMOVE, or to the one nearest to where it was (the shop has prRecuperarFoco)
+    backToChosen() {
+      let c = this.chosen;
+      if (!c || this.u.enviando.length > 0 || this.raiz.contains(document.activeElement)) return;
+      this.chosen = null;
+      let far = e => {
+          let r = e.getBoundingClientRect();
+          return Math.hypot(r.left - c.x, r.top - c.y)
+        },
+        slot = c.foco === `quitar-objeto` ? this.focoInicial() : c.foco,
+        all = [...this.raiz.querySelectorAll(`button[data-foco]`)].filter(e => e.offsetParent !== null && !e.disabled);
+      (all.find(e => e.dataset.foco === slot) ?? all.sort((e, t) => far(e) - far(t))[0])?.focus()
     }
   },
   O_ = null;
@@ -13020,7 +13078,7 @@ function ab(e) {
     oro: t.oro,
     boletos: t.boletos,
     precioCaramelo: Se(t.caramelosComprados ?? 0),
-    inventario: rb(e.inventario),
+    inventario: rb(prOneTera(e.inventario, e.titulares)),
     pagadosHoy: t.pagadosHoy ?? 0,
     rutas: t.rutas ?? 0,
     misionesParaReclamar: e.misionesParaReclamar
@@ -15681,6 +15739,9 @@ var FS = class e {
         };
         return (o[e.id] ?? e.id) - (o[t.id] ?? t.id)
       });
+      // Exclusives: the ones of a species, the two Tera items, the Dynamax Band and the Mega Stones
+      let grupos = [`teraNatural`, `teraAstral`, `dinamax`, `mega`];
+      this.pestana === `mega` && n.sort((e, t) => grupos.indexOf(e.efecto.k) - grupos.indexOf(t.efecto.k));
       // «Training» tab: vitamins and Mochi as big cards, the 21 mints as small ones (shop-training.js)
       let ent = this.pestana === `entrenamiento` ? window.__PR_TIENDA_ENT : null;
       this.grilla.replaceChildren(k(`div`, {
@@ -17220,7 +17281,7 @@ function PC(e, t, n) {
     [i, a] = (e.entra ?? ``).split(`x`).map(Number);
   return i && a ? Tp(t, n, r, i, a) : Math.max(1, Math.round(r))
 }
-var FC = `V1.9.0`,
+var FC = `V1.9.1`,
   IC = vn({
     VITE_SERVIDOR_URL: void 0,
     defecto: _r
@@ -18298,19 +18359,19 @@ function PRsonidoSiNo() {
   return t
 }
 
-// CAMERA DISTANCE (camera-distance.js): its bar, 1% at a time like the camera keys, which move it too
-function PRdistanciaCamara() {
-  let e = hc(`camara`, w().ajustes.distanciaCamara, e => setCameraDistance(e * 100)),
+// The bar of a camera setting, 1% at a time. escuchar: what moves it from elsewhere (the camera keys)
+function PRbarraCamara(nombre, leer, poner, escuchar) {
+  let e = hc(`camara`, nombre, e => poner(e * 100)),
     g = k(`div`, {
       class: `sonido`,
       role: `group`
     }, e),
     t = () => {
       if (!g.isConnected && n) return void n();
-      e.value = String(cameraDistance())
+      e.value = String(leer())
     },
     n = null;
-  return e.step = `1`, t(), n = onCameraDistance(t), g
+  return e.step = `1`, t(), n = escuchar(t), g
 }
 
 // Rows that are the same in SETTINGS and in the pause: the name, what it does and its control
@@ -18338,7 +18399,15 @@ function PRqueDistancia() {
 }
 
 function PRfilaDistancia() {
-  return PRfilaAjuste(w().ajustes.distanciaCamara, PRqueDistancia(), PRdistanciaCamara(), `distancia-camara`)
+  let e = w().ajustes.distanciaCamara;
+  return PRfilaAjuste(e, PRqueDistancia(), PRbarraCamara(e, cameraDistance, setCameraDistance, onCameraDistance), `distancia-camara`)
+}
+
+function PRfilaAltura() {
+  let e = w().ajustes;
+  // A fight started by touch keeps that interface while it is played with the gamepad (arena.js interfazTactil)
+  let tactil = () => PRk().tactil() || !!document.getElementById(`arena`)?.classList.contains(`tactil`);
+  return PRfilaAjuste(e.alturaCamara, e.alturaCamaraQue, PRbarraCamara(e.alturaCamara, () => cameraHeight(tactil()), setCameraHeight, onCameraHeight), `altura-camara`)
 }
 
 function cw(e, t) {
@@ -18402,7 +18471,7 @@ function cw(e, t) {
       cambiar: e => localStorage.setItem(`pr.camaraLenta`, e ? `1` : `0`),
       que: w().ajustes.camaraLentaQue,
       clase: `camara-lenta`
-    }), PRfilaDistancia(), ...(window.__PR_SALIR_JUEGO?.ajuste ? (a => [k(`div`, {
+    }), PRfilaDistancia(), PRfilaAltura(), ...(window.__PR_SALIR_JUEGO?.ajuste ? (a => [k(`div`, {
       class: `fila-ajuste salir-juego`
     }, k(`div`, {
       class: `texto-ajuste`
@@ -18925,11 +18994,12 @@ function uw(e) {
     class: `texto-ajuste`
   }, k(`b`, {}, n.fila), k(`span`, {}, n.filaQue)), r)
 }
-// Battle pause: same actions as SETTINGS (sound, camera distance, slow motion, keyboard, gamepad). SOUND brings
+// Battle pause: same actions as SETTINGS (sound, camera distance and height, slow motion, keyboard, gamepad). SOUND brings
 // GENERAL's icon and bar there
 Object.assign(window.__PR_UI, {
   filaSonido: () => PRfilaSonido(PRvolumenGeneral()),
   filaDistancia: () => PRfilaDistancia(),
+  filaAltura: () => PRfilaAltura(),
   camaraLenta: () => localStorage.getItem(`pr.camaraLenta`) === `1`,
   ponerCamaraLenta: e => {
     localStorage.setItem(`pr.camaraLenta`, e ? `1` : `0`)

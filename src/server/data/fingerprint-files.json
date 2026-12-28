@@ -7,6 +7,7 @@
     "js/game/battle-sides.js",
     "js/game/catalog.js",
     "js/game/battle-scene.js",
+    "js/game/dynamax-barrier.js",
     "js/game/curves.js",
     "js/game/layers.js",
     "js/game/ai-profile.js",

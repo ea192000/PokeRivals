@@ -40,6 +40,9 @@ import {
 import {
   t as v
 } from "/js/effects/loading.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var y = {
     nariz: 24,
     cola: 15,
@@ -241,7 +244,7 @@ void main() {
     hitAt = -1;
     fadeFrom = -1;
     constructor(e, t) {
-      super(e, t), e.fx.world.addChild(this.bird.mesh), t.move.id !== `sky-attack` && this.caster.flashTint(E.casterTint, c.carga)
+      super(e, t), this.zone = zoneScale(this.caster), e.fx.world.addChild(this.bird.mesh), t.move.id !== `sky-attack` && this.caster.flashTint(E.casterTint, c.carga)
     }
     get phase() {
       return this.regla.nombreDeFase
@@ -381,7 +384,7 @@ void main() {
         cy: n.y,
         axisX: t.x,
         axisY: t.y,
-        unit: t.scale,
+        unit: t.scale * this.zone,
         foreshorten: t.foreshorten,
         grow: this.grow * (1 + .12 * i) * (.8 + .2 * e),
         spread: this.spread,

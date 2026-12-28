@@ -340,10 +340,15 @@ void main() {
   float ang = atan(e.y, e.x);
   float k = clamp(uK, 0.0, 1.0);
   float rr = 1.0 - pow(1.0 - k, 3.0);
+  // the wave has not got there: nothing shows, so without the noise, which is what costs
+  if (r > min(1.22, rr + 0.5)) {
+    finalColor = vec4(0.0);
+    return;
+  }
   float n = fbm(vec2(ang * 2.5 + uSeed, r * 3.0 - uTime * 5.0));
-  float n2 = fbm(vec2(ang * 6.0 - uSeed, r * 6.0 + uTime * 3.0));
   // cáscara con volumen: más intensa en su borde, rota por el ruido
   float th = mix(0.36, 0.08, k);
+  float n2 = abs(r - rr) < th + 0.12 ? fbm(vec2(ang * 6.0 - uSeed, r * 6.0 + uTime * 3.0)) : 0.0;
   float shell = 1.0 - smoothstep(0.0, th, abs(r - rr) + (n - 0.5) * 0.22);
   shell *= smoothstep(0.2, 0.5, n2 + 0.2) * pow(1.0 - k, 0.7);
   // adentro, un domo de ki semitransparente que se vacía
@@ -352,8 +357,8 @@ void main() {
   float core = (1.0 - smoothstep(0.0, 0.14 + rr * 0.3, r + (n - 0.5) * 0.2)) * pow(1.0 - k, 3.0);
   // rayos de ki que salen, más hacia adelante del golpe
   float fwd = 0.3 + 0.7 * smoothstep(-0.2, 0.9, cos(ang));
-  float rays = smoothstep(0.6, 0.85, noise(vec2(ang * 9.0 + uSeed, r * 1.5 - uTime * 7.0)))
-             * fwd * (1.0 - smoothstep(rr, rr + 0.35, r)) * smoothstep(0.1, 0.4, r) * pow(1.0 - k, 1.2);
+  float rays = fwd * (1.0 - smoothstep(rr, rr + 0.35, r)) * smoothstep(0.1, 0.4, r) * pow(1.0 - k, 1.2);
+  if (rays > 0.0) rays *= smoothstep(0.6, 0.85, noise(vec2(ang * 9.0 + uSeed, r * 1.5 - uTime * 7.0)));
   vec3 col = kiRamp(0.28 + 0.3 * shell + 0.5 * core + 0.2 * n);
   col = mix(col, vec3(1.0, 0.92, 0.78), clamp(core, 0.0, 1.0));
   float a = clamp(shell * 0.9 + fill + core + rays * 0.35, 0.0, 1.0);

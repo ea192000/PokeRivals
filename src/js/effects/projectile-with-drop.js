@@ -3,7 +3,7 @@ import { Ta as i, Ui as a, uo as o, Xi as s, zi as c, Vi as l } from "/js/rules/
 import { Gt as u } from "/js/game/curves.js";
 import { v as d, S as f, $ as p } from "/js/game/curves.js";
 import { n as m, t as h } from "/js/effects/projectiles.js";
-import { i as g, n as _, t as v } from "/js/effects/range.js";
+import { i as g, n as _, t as v, zoneScale } from "/js/effects/range.js";
 import { a as y } from "/js/game/stream.js";
 import { t as b } from "/js/rules/phase-rule.js";
 import { a as x } from "/js/effects/superpower-shared.js";
@@ -27,8 +27,12 @@ var C = class extends b {
   pendientes = [];
   lastAim;
   info;
+  // perfil.radio already has this attacker's size (zoneScale); zone is for the fixed pieces of its drawing
   constructor(e, t, n, r, i) {
-    super(e, t, n), this.perfil = i, this.alcance = v(n) || i.alcance, this.speed = n.velocidad ?? i.velocidad, this.dir = _(t.pos, r, s(t.direction)), this.lastAim = r, this.pos = this.mano(), this.info = {
+    super(e, t, n), this.zone = zoneScale(t), this.perfil = {
+      ...i,
+      radio: i.radio * this.zone
+    }, this.alcance = v(n) || i.alcance, this.speed = n.velocidad ?? i.velocidad, this.dir = _(t.pos, r, s(t.direction)), this.lastAim = r, this.pos = this.mano(), this.info = {
       owner: t,
       move: n,
       pos: this.pos,
@@ -36,7 +40,7 @@ var C = class extends b {
         x: 0,
         z: 0
       },
-      radio: i.radio
+      radio: this.perfil.radio
     }, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(...i.poses?.junta ?? [`Charge`, `Special`, `Shoot`])
   }
   // Quick Draw: only the windup clock runs faster

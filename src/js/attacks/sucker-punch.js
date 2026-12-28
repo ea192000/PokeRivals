@@ -331,6 +331,7 @@ var B = .5,
       this.lungeEnd = this.time, this.sink(0);
       let a = this.caster.depthScale;
       t > 0 && e.flashTint(r.castigo ? 3814982 : 6973048, r.castigo ? .32 : .16), r.castigo ? (this.ctx.fx.floatingText({
+        ...this.caster.bodyScreenPoint,
         x: i.x,
         y: i.y - i.r * 1.5
       }, O().castigo, L.cold, a * 1.3), this.ctx.fx.shake(14, .36), this.ctx.fx.flash(0, .55, .32)) : (this.ctx.fx.shake(8, .22), this.ctx.fx.flash(0, .22, .14)), this.endWith(i, !0), this.splashAt = n, this.splashStart = this.time, this.ringPose = {

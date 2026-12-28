@@ -15,7 +15,8 @@
     { id: "bloqueo", color: 0x4f6a9a, centro: 0x050507, hay: function (a) { return !!a.isTaunted || !!(a.menores && a.menores.anulado != null); } },
     { id: "enamorado", color: 0xf0399a, centro: 0xffc2e6, hay: function (a) { return !!(a.menores && a.menores.enamorado); } },
     { id: "lento", color: 0x6890f0, hay: function (a) { var S = window.__PR_STATS; return !!(S && S.factorFrenada && S.factorFrenada(a) < 1); } },
-    { id: "furia", color: 0x8c1c2c, hay: function (a) { var m = a.menores; return !!(m && (m.enfurecido || m.rachaDeRodar > 0)) || !!a.__calculoPendiente; } },
+    // Its next hit is stronger: Rage, the streak, Charge and Payback ready (menores.fury, curves.js), Analytic
+    { id: "furia", color: 0x8c1c2c, hay: function (a) { return !!(a.menores && a.menores.fury) || !!a.__calculoPendiente; } },
     { id: "foco", color: 0xff2a2a, hay: function (a) { var m = a.menores; return !!(m && (m.enfocado || (m.fijadoDe && (m.fijadoDe("fisico") || m.fijadoDe("especial"))))); } },
     { id: "revelado", color: 0xffffff, hay: function (a) { return a.__destelloHasta > (a.clock || 0); } },
     { id: "invisible", color: 0xd0d0d0, hay: function (a) { return a.invisibleLeft > 0 || !!a.hundido; } },

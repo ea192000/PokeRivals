@@ -1,6 +1,5 @@
 import {
-  Zr as e,
-  uo as t
+  Zr as e
 } from "/js/rules/regions.js";
 import {
   f as n
@@ -9,6 +8,9 @@ import {
   n as r,
   s as i
 } from "/js/game/indicator-shapes.js";
+import {
+  chargeReach
+} from "/js/effects/range.js";
 var a = {
   draw(i, {
     caster: a,
@@ -16,7 +18,7 @@ var a = {
     toCursor: s
   }) {
     let c = n(o),
-      l = t.bodyRadius * (e.choque - r.bodyShare);
+      l = chargeReach(a, e.choque, r.bodyShare);
     i.flatLane(a.pos, s, c, l), i.target({
       x: a.x + s.x * c,
       z: a.z + s.z * c
@@ -26,7 +28,7 @@ var a = {
     }), i.feetRing(a, s)
   },
   wouldHit(r) {
-    return i(r, `melee`, r.caster.pos, r.toCursor, n(r.move), () => t.bodyRadius * e.choque)
+    return i(r, `melee`, r.caster.pos, r.toCursor, n(r.move), () => chargeReach(r.caster, e.choque))
   }
 };
 export {

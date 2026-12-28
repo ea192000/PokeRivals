@@ -1,4 +1,4 @@
-import { Oa as e, zi as t } from "/js/rules/regions.js";
+import { Oa as e, zi as t, uo as body } from "/js/rules/regions.js";
 
 function n(e) {
   return e.alcance === void 0 ? e.familia === `proyectil` ? 300 : 0 : e.alcance
@@ -48,6 +48,21 @@ function a(t, n, r, i, a) {
     u = Math.max(0, Math.min(r, c));
   return e.hypot(c - u, l) <= i(u)
 }
+// How much a melee fan grows for this attacker: Dynamax, abilities and items (battle-passives.js fanScale). The rules read
+// it once, when the move is cast: the type gem is spent on the first hit
+function fanScale(actor, move) {
+  return window.__PR_PASIVAS_COMBATE?.fanScale?.(actor, move) ?? 1
+}
+// How much a hit zone with a fixed size in its attack's code grows for this attacker: only with Dynamax (battle-passives.js
+// zoneScale). The rules read it once, when the move is cast
+function zoneScale(actor) {
+  return window.__PR_PASIVAS_COMBATE?.zoneScale?.(actor) ?? 1
+}
+// How far from another body a charging one hits. touch: in body radii, both halves; its own half grows with zoneScale.
+// share: how much of the other's half counts (the guides draw only part of it)
+function chargeReach(actor, touch, share = 1) {
+  return body.bodyRadius * ((touch - 1) * zoneScale(actor) + share)
+}
 export {
-  r as i, i as n, a as r, n as t
+  r as i, i as n, a as r, n as t, fanScale, zoneScale, chargeReach
 };

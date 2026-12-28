@@ -23,7 +23,6 @@ import {
   s as _
 } from "/js/engine/filter.js";
 import {
-  f as v,
   t as y
 } from "/js/game/textures.js";
 import {
@@ -48,6 +47,21 @@ import {
   n as O,
   t as k
 } from "/js/effects/dragon-tail-art.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
+
+// The table of the tail with this attacker's length (fanScale); radio is the whole reach
+function sized(actor, move) {
+  let k = fanScale(actor, move),
+    size = {
+      ...n,
+      alcance: n.alcance * k,
+      alcanceExtra: n.alcanceExtra * k,
+      quemarropa: n.quemarropa * k
+    };
+  return size.radio = t(size), size
+}
 var A = {
   atras: .95,
   pasada: .15,
@@ -145,7 +159,7 @@ var z = {
     giroSign;
     inicio;
     fin;
-    radio = t(n);
+    radio;
     floor = new b;
     arco = new k(V, {
       escamas: 26,
@@ -172,7 +186,7 @@ var z = {
     hayGolpe = !1;
     particleAcc = 0;
     constructor(e, t) {
-      this.ctx = e, this.regla = t;
+      this.ctx = e, this.regla = t, this.radio = t.medida.radio;
       let r = t.caster;
       // Sweeps the same way as the other tails (iron-tail.js spin) and the sprite's swing
       this.caster = r, this.centro = t.centro, this.dir = t.dir, this.giroSign = this.dir.x >= 0 ? -1 : 1;
@@ -658,7 +672,7 @@ var z = {
     ctx;
     hitsAlEmpezar;
     constructor(e, t, n) {
-      this.ctx = e, this.caster = t, this.move = n, this.centro = t.pos, this.dir = i(t.direction), this.hitsAlEmpezar = t.hitsTaken, t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
+      this.ctx = e, this.caster = t, this.move = n, this.medida = sized(t, n), this.centro = t.pos, this.dir = i(t.direction), this.hitsAlEmpezar = t.hitsTaken, t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -701,7 +715,7 @@ var z = {
     strike() {
       let t = !1;
       for (let i of c(this.ctx, this.caster)) {
-        if (!s(this.centro, this.dir, i.pos, n)) continue;
+        if (!s(this.centro, this.dir, i.pos, this.medida)) continue;
         let a = i.canBeLaunched,
           o = m(this.ctx, this.caster, i, {
             moveId: this.move.id,
@@ -749,24 +763,27 @@ var q = {
   cast: (e, t, n, r) => K(e, t, n, r),
   bot: {
     wants: (e, {
-      d: t
-    }) => t <= v(e) * .75
+      d: t,
+      self: r
+    }) => t <= sized(r, e).radio * .75
   },
   cast: (e, t, n, r) => K(e, t, n, r, t => e.fx.add(new W(e, t))),
   indicator: {
     draw(e, {
       caster: r,
-      cursor: i
+      cursor: i,
+      move: a
     }) {
-      e.ring(r.pos, x(r, i), t(n), {
+      e.ring(r.pos, x(r, i), sized(r, a).radio, {
         gap: 0,
         fill: .2,
         sector: n.arco / 2
       })
     },
     wouldHit(e) {
-      let t = x(e.caster, e.cursor);
-      return S(e, `melee`).some(r => s(e.caster.pos, t, r.pos, n))
+      let t = x(e.caster, e.cursor),
+        a = sized(e.caster, e.move);
+      return S(e, `melee`).some(r => s(e.caster.pos, t, r.pos, a))
     }
   }
 };

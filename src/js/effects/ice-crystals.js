@@ -27,11 +27,16 @@ uniform float uSeed;
 uniform float uAlpha;
 uniform vec4 uColor;
 
-const vec3 LIT = vec3(0.93, 0.99, 1.00);
-const vec3 MID = vec3(0.58, 0.86, 1.00);
-const vec3 SHADE = vec3(0.30, 0.62, 0.95);
-const vec3 LINE = vec3(0.10, 0.30, 0.66);
-const vec3 HALO = vec3(0.45, 0.85, 1.00);
+uniform vec3 uLit;
+uniform vec3 uMid;
+uniform vec3 uShade;
+uniform vec3 uLine;
+uniform vec3 uHalo;
+#define LIT uLit
+#define MID uMid
+#define SHADE uShade
+#define LINE uLine
+#define HALO uHalo
 const float PI = 3.14159265;
 const int SPIKES = 9;
 
@@ -122,12 +127,24 @@ void main() {
   finalColor = vec4(col * a + HALO * (halo + glow), a * 0.92) * uColor;
 }
 `,
+  // The crystals' tones: the ice's, unless others are given ({ lit, mid, shade, line, halo }, each one [r, g, b])
+  ICE = {
+    lit: [.93, .99, 1],
+    mid: [.58, .86, 1],
+    shade: [.3, .62, .95],
+    line: [.1, .3, .66],
+    halo: [.45, .85, 1]
+  },
+  tone = e => ({
+    value: new Float32Array(e),
+    type: `vec3<f32>`
+  }),
   c = class {
     mesh;
     geometry;
     shader;
     uniforms;
-    constructor(a, o = Math.random() * 50) {
+    constructor(a, o = Math.random() * 50, colors = ICE) {
       this.geometry = new n({
         positions: new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
         uvs: new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
@@ -163,7 +180,12 @@ void main() {
             uAlpha: {
               value: 1,
               type: `f32`
-            }
+            },
+            uLit: tone(colors.lit),
+            uMid: tone(colors.mid),
+            uShade: tone(colors.shade),
+            uLine: tone(colors.line),
+            uHalo: tone(colors.halo)
           }
         }
       }), this.uniforms = this.shader.resources.crystalUniforms.uniforms, this.mesh = new i({

@@ -142,15 +142,18 @@
     }
     window.__PR_REPRO = { tipo: d.tipo, semilla: a.semilla, ints: d.ints, arranque: a };
     var R = window.__PR_REGLAS_JUEGO;
-    if (R && R.sobreescribir) R.sobreescribir(d.reglas || null);
+    var suyas = R && R.sobreescribir ? R.sobreescribir(d.reglas || null) : null;
     // Once the router has finished opening this screen: started during abrir(), its screen replaced the fight's and
     // the game took the fight as cut (at the end it did not come back to the menu)
     setTimeout(function () {
-      api.entrenarRed(api.titulares(), function () {
+      var fin = api.entrenarRed(api.titulares(), function () {
         window.__PR_REPRO = null;
         if (R && R.sobreescribir) R.sobreescribir(null);
         if (window.__PR_IR) window.__PR_IR(volverA.ruta); else api.alHub();
       }, { repeticion: true });
+      // Left halfway with the browser's Back button, it ends without calling the function above: its rules stayed on
+      // for the next fights
+      if (R && R.release) Promise.resolve(fin).then(function () { R.release(suyas); });
       // The replay belongs to the screen it was chosen from, not to the online screen it plays through: with that
       // screen's address, leaving it halfway (or reloading) goes back there too
       history.replaceState(null, "", location.pathname + location.search + volverA.hash);

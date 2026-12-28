@@ -100,7 +100,9 @@ import {
   xt as st,
   y as ct,
   yt as j,
-  zt as lt
+  zt as lt,
+  hitLands,
+  streakHit
 } from "/js/game/curves.js";
 import {
   f as M,
@@ -139,6 +141,11 @@ import {
 import {
   a as Pt
 } from "/js/game/stream.js";
+import {
+  fanScale,
+  zoneScale,
+  chargeReach
+} from "/js/effects/range.js";
 var Ft = {
     "swords-dance": {
       aviso: .62,
@@ -212,9 +219,11 @@ var Ft = {
       aviso: .5,
       total: .9
     },
+    // spins: turns in place until it gets the control back, not just once
     "quiver-dance": {
       aviso: .7,
-      total: .98
+      total: .98,
+      spins: !0
     },
     "shell-smash": {
       aviso: .33,
@@ -316,7 +325,7 @@ var Jt = {
     barrier: [`Charge`, `Pose`],
     "dragon-dance": [`Rotate`, `Pose`],
     "nasty-plot": [`Charge`, `Pose`],
-    "quiver-dance": [`Hover`, `Fly`, `Attack`],
+    "quiver-dance": [`Rotate`, `Pose`],
     "shell-smash": [`Charge`, `Pose`]
   },
   Yt = [`Rotate`, `Pose`],
@@ -334,7 +343,7 @@ var Jt = {
     ctx;
     hitsAtStart;
     constructor(e, t, n) {
-      this.ctx = e, this.caster = t, this.move = n, this.baile = Lt(n.id), this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.playOnce(...Jt[n.id] ?? Yt, `Charge`, `Attack`)
+      this.ctx = e, this.caster = t, this.move = n, this.baile = Lt(n.id), this.hitsAtStart = t.hitsTaken, t.lockControl(!0), this.baile.spins && t.play(`Rotate`, !0) || t.playOnce(...Jt[n.id] ?? Yt, `Charge`, `Attack`)
     }
     update(e) {
       return this.t += e, this.caster.isRetired ? !0 : (!this.applied && !this.aborted && (!this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart ? (this.aborted = !0, this.soltar(), this.avisar(`corta`)) : this.t >= this.baile.aviso && (this.applied = !0, this.subieron = this.subirStats(), this.enfoco = !!this.move.enfocar && this.caster.isAlive, this.enfoco && Ut(this.ctx, this.caster), this.avisar(`sube`))), this.applied && this.t >= this.baile.total && this.soltar(), this.released)
@@ -348,17 +357,18 @@ var Jt = {
         doble = this.move.dobleConSol && climaEfectivo(this.ctx) === `sol` ? 2 : 1;
       // Through Ji (Oe): White/Mirror Herb and Defiant/Competitive see these boosts
       for (let t of this.move.subir ?? []) {
-        let n = Oe(this.ctx, this.caster, t.stat, t.etapas * doble, t.segundos);
+        let n = Oe(this.ctx, this.caster, t.stat, t.etapas * doble, t.segundos, void 0, !0);
         n > 0 && e.push({
           stat: t.stat,
           etapas: n
         })
       }
-      // Defense Curl adds 1 to Rollout's streak and Minimize shrinks (curves.js)
-      return this.move.rachaRodar && this.caster.menores.subirRachaDeRodar?.(this.move.rachaRodar), this.move.encoge && window.__PR_SECRETOS?.encoger?.(this.ctx, this.caster, this.move.encoge), e
+      // Defense Curl adds 1 to the streak and Minimize shrinks (curves.js)
+      return this.move.streakUp && this.caster.menores.setStreak(this.caster.menores.streak + this.move.streakUp), this.move.encoge && window.__PR_SECRETOS?.encoger?.(this.ctx, this.caster, this.move.encoge), e
     }
     soltar() {
-      this.released || (this.released = !0, !this.caster.isRetired && this.caster.isAlive && this.caster.lockControl(!1))
+      let e = this.caster;
+      this.released || (this.released = !0, !e.isRetired && e.isAlive && (e.lockControl(!1), this.baile.spins && (e.isTurning || e.currentAnim === `Rotate`) && e.play(`Idle`, !0)))
     }
     avisar(e) {
       j(this.ctx, {
@@ -484,9 +494,9 @@ var rn = class {
         x: 0,
         z: 0
       },
-      radio: b.bodyRadius,
+      radio: b.bodyRadius * zoneScale(t),
       contacto: i.contacto
-    }, t.lockControl(!0);
+    }, this.touch = chargeReach(t, i.choque), t.lockControl(!0);
     let a = i.miraA;
     t.faceTowardWorld(a === void 0 ? r : {
       x: t.x + this.dir.x * a,
@@ -527,7 +537,7 @@ var rn = class {
       return
     }
     let i = ae(this.ctx, this.caster).filter(e => ee(r.contacto, e.estado) > 0 && !e.isInvulnerable).map(ye),
-      a = b.bodyRadius * r.choque,
+      a = this.touch,
       o, s;
     if (r.paso === `carril`) {
       let r = {
@@ -714,21 +724,21 @@ function cn(e, t, n) {
   }
 }
 
-function ln(e, t, n) {
-  return n === `suelo` && x(e, t) <= z.radio
+function ln(e, t, n, zone = 1) {
+  return n === `suelo` && x(e, t) <= z.radio * zone
 }
 
 function un(e) {
   return Math.max(1, Math.floor(e * z.estrellon.fraccion))
 }
 
-function dn(e, t, n) {
-  return n !== `subsuelo` && x(e, t) <= on.radio
+function dn(e, t, n, r = on.radio) {
+  return n !== `subsuelo` && x(e, t) <= r
 }
 
-function fn(e) {
+function fn(e, r = on.radio) {
   let t = Math.min(1, Math.max(0, e / on.frente));
-  return on.radio * (1 - (1 - t) * (1 - t))
+  return r * (1 - (1 - t) * (1 - t))
 }
 var B = {
   aviso: u.corto,
@@ -1011,16 +1021,12 @@ var wn = Cn(a),
     puntoDeRebote: gn,
     recuperaGolpe: On.recuperaGolpe,
     recuperaFallo: On.recuperaFallo,
-    factor: e => ge(e.menores.rachaDeRodar),
+    factor: e => ge(e.menores.streak),
     alPegar(e, t, n, r, i) {
-      t.menores.rodo(!!i && i.dano > 0), t.menores.rachaDeRodar > 0 && j(e, {
-        tipo: `cartel`,
-        a: t,
-        cual: `racha`
-      })
+      streakHit(e, t, hitLands(i))
     },
     trasErrar(e) {
-      e.menores.rodo(!1)
+      e.menores.setStreak(0)
     },
     animarAviso: _n,
     animarCarrera: vn,
@@ -1079,6 +1085,10 @@ var wn = Cn(a),
       recuperaGolpe: 1.5,
       recuperaFallo: 1.5
     },
+    // Return, Frustration and Veevee Volley: no recoil
+    "return": { ...Sn, alcancePorDefecto: 145, velocidadPorDefecto: 650, empuje: 60, retroceso: null },
+    frustration: { ...Sn, alcancePorDefecto: 125, velocidadPorDefecto: 710, empuje: 74, retroceso: null },
+    "veevee-volley": { ...Sn, alcancePorDefecto: 175, velocidadPorDefecto: 690, empuje: 66, retroceso: null },
     "quick-attack": wn,
     "extreme-speed": Tn,
     "brave-bird": En,
@@ -1135,8 +1145,10 @@ var In = [`Attack`, `Strike`, `Shoot`, `Idle`],
     ctx;
     pasados = new Set;
     liberada = !1;
-    constructor(e, t, n) {
-      this.ctx = e, this.caster = t, this.move = n, this.tipo = n.id === `mirror-coat` ? `mirror-coat` : `counter`, this.clase = se[this.tipo], this.origen = t.pos, this.dir = g(t.direction), t.lockControl(!0), t.playOnce(`Charge`, `Idle`), Ue(t, this)
+    // With its Z crystal it hits with power (0: its usual cast) towards the aim, without waiting to receive a hit
+    zPower;
+    constructor(e, t, n, r) {
+      this.ctx = e, this.caster = t, this.move = n, this.tipo = n.id === `mirror-coat` ? `mirror-coat` : `counter`, this.clase = se[this.tipo], this.radio = Pe[this.tipo].radio * fanScale(t, n), this.origen = t.pos, this.dir = g(t.direction), t.lockControl(!0), t.playOnce(`Charge`, `Idle`), this.zPower = window.__PR_Z?.fixedPower?.(t, n.id) ?? 0, this.zPower ? (this.dir = N(t.pos, r, this.dir), t.faceTowardWorld(r)) : Ue(t, this)
     }
     get terminada() {
       return this.fase === `fin`
@@ -1146,7 +1158,7 @@ var In = [`Attack`, `Strike`, `Shoot`, `Idle`],
       let t = this.caster;
       switch (this.liberada || t.setArmored(t.isAlive && !t.isRetired && A(this.move.id, this.fase)), this.fase !== `roto` && this.fase !== `fin` && (!t.isAlive || t.isRetired) && (E(t, this), this.soltar(), this.ir(`fin`)), this.fase) {
         case `pose`:
-          D(this.t, 0, C.pose) >= 1 && this.ir(`postura`);
+          D(this.t, 0, C.pose) >= 1 && (this.zPower ? (this.origen = this.caster.pos, this.ir(`devuelve`)) : this.ir(`postura`));
           break;
         case `postura`:
           this.t >= C.postura && (E(t, this), this.ir(`expuesto`));
@@ -1195,7 +1207,7 @@ var In = [`Attack`, `Strike`, `Shoot`, `Idle`],
     frente() {
       let e = Me[this.tipo],
         t = O(this.e / e);
-      return 14 + (Pe[this.tipo].radio - 14) * (1 - (1 - t) * (1 - t))
+      return 14 + (this.radio - 14) * (1 - (1 - t) * (1 - t))
     }
     updateDevuelve(e) {
       this.t >= C.reaccion && (this.e < 0 && (this.e = 0, this.caster.playOnce(...In), this.avisar(`suelta`)), this.e += e, this.golpearCono(this.frente())), this.t >= C.reaccion + C.devuelve && this.ir(`recupera`)
@@ -1204,15 +1216,20 @@ var In = [`Attack`, `Strike`, `Shoot`, `Idle`],
       let t = Pe[this.tipo],
         n = Ie(this.recibido, 1);
       for (let r of ae(this.ctx, this.caster)) {
-        if (this.pasados.has(r) || ee(t.contacto, r.estado) === 0 || Math.hypot(r.x - this.origen.x, r.z - this.origen.z) > e || !he(this.tipo, this.origen, this.dir, r.pos)) continue;
+        if (this.pasados.has(r) || ee(t.contacto, r.estado) === 0 || Math.hypot(r.x - this.origen.x, r.z - this.origen.z) > e || !he(this.tipo, this.origen, this.dir, r.pos, this.radio)) continue;
         this.pasados.add(r);
-        let i = Ze(this.ctx, this.caster, r, n, {
-          moveId: this.move.id,
-          tipo: this.move.tipo,
-          contacto: t.contacto,
-          knockback: C.empuje,
-          stun: C.aturdimiento
-        }, this.origen);
+        let o = {
+            moveId: this.move.id,
+            tipo: this.move.tipo,
+            contacto: t.contacto,
+            knockback: C.empuje,
+            stun: C.aturdimiento
+          },
+          i = this.zPower ? k(this.ctx, this.caster, r, {
+            ...o,
+            poder: this.zPower,
+            clase: this.move.clase
+          }, this.origen) : Ze(this.ctx, this.caster, r, n, o, this.origen);
         i && !i.bloqueado && i.dano > 0 && this.avisar(`golpe`, r, r.pos, i.dano)
       }
     }
@@ -1676,8 +1693,9 @@ var nr = class {
     acabada = !1;
     ctx;
     moveId;
+    look;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.moveId = n.id, this.tipo = r, this.radio = n.radio ?? 52, this.center = t.pos, this.barrera = {
+      this.ctx = e, this.caster = t, this.moveId = n.id, this.look = n.look, this.tipo = r, this.radio = n.radio ?? 52, this.center = t.pos, this.barrera = {
         tipo: r,
         centro: this.center,
         radio: this.radio,
@@ -1778,8 +1796,8 @@ function cr(e, t, n, r, i) {
   return Math.hypot(c - Math.max(0, Math.min(a, c)), l) <= r
 }
 
-function lr(e, t, n = Fe.segundos) {
-  return !t.isAlive || !Ne(t.tipos) || ze(t) ? !1 : (t.menores.trabar(n), j(e, {
+function lr(e, t, by, n = Fe.segundos) {
+  return !t.isAlive || !Ne(t.tipos) || ze(t) ? !1 : (t.menores.trabar(n, `moves.${by}`), j(e, {
     tipo: `cartel`,
     a: t,
     cual: `trabado`
@@ -1863,7 +1881,7 @@ var ur = {
       r ? this.golpear(r.id) : i >= this.maximo - 1e-6 && (P(this.ctx).delete(this.info), this.terminar(`disipa`))
     }
     golpear(e) {
-      P(this.ctx).delete(this.info), this.target = e, this.affected = st(this.movimiento, e.tipos, e.estado) && this.aplicar(e), st(this.movimiento, e.tipos, e.estado) || de(this.ctx, e), this.terminar(`golpe`, e)
+      P(this.ctx).delete(this.info), this.target = e, e.__statusFrom = this.caster, this.affected = st(this.movimiento, e.tipos, e.estado) && this.aplicar(e), e.__statusFrom = null, st(this.movimiento, e.tipos, e.estado) || de(this.ctx, e), this.terminar(`golpe`, e)
     }
     aplicar(e) {
       switch (this.movimiento) {
@@ -1889,9 +1907,9 @@ var ur = {
         case `sweet-kiss`:
           return et(this.ctx, e, 10);
         case `mean-look`:
-          return lr(this.ctx, e, Fe.malDeOjo);
+          return lr(this.ctx, e, this.movimiento, Fe.malDeOjo);
         case `spider-web`:
-          return lr(this.ctx, e);
+          return lr(this.ctx, e, this.movimiento);
         case `lovely-kiss`:
           return ot(this.ctx, e, void 0, this.caster);
         // Attract: infatuates by sex, like Cute Charm (battle-passives.js)
@@ -3194,7 +3212,7 @@ function Pi(e, t, n, r) {
   return r?.ver(i), w(e).add(i), !0
 }
 var Fi = (e, t, n, r, i) => {
-    let a = new Rn(e, t, n);
+    let a = new Rn(e, t, n, r);
     return i?.(a), w(e).add(a), !0
   },
   Ii = (e, t, n, r, i) => {
@@ -3278,8 +3296,9 @@ var Wi = {
     bot: {
       wants: (e, {
         d: t,
+        self: r,
         player: n
-      }) => n.isAttacking && be(e.id) && t <= Pe[e.id].radio * .85
+      }) => n.isAttacking && be(e.id) && t <= Pe[e.id].radio * fanScale(r, e) * .85
     }
   },
   Ki = {
@@ -3296,13 +3315,16 @@ var Wi = {
   Ji = {
     cast: (e, t, n, r) => Ri(e, t, n, r),
     bot: {
+      // Already aiming it (aiming), it casts it even if its ally has just put one: it would stay there waiting
       wants: (e, {
+        ctx,
         d: t,
         self: n,
-        rango: r
-      }) => t <= r * 1.3 && !pe(oe(), n, _e(e.id))
+        rango: r,
+        aiming
+      }) => t <= r * 1.3 && !pe(oe(), n, _e(e.id), aiming ? void 0 : ctx)
     }
   };
 export {
-  Er as $, vi as A, nn as At, J as B, qi as C, ln as Ct, yi as D, fn as Dt, Ei as E, sn as Et, Jr as F, Wt as Ft, Ar as G, Lr as H, Wr as I, qt as It, Pr as J, K, Ur as L, qr as M, I as Mt, Gr as N, Zt as Nt, xi as O, cn as Ot, Kr as P, Ht as Pt, G as Q, Vr as R, Si as S, R as St, Ni as T, un as Tt, Br as U, Rr as V, zr as W, Nr as X, Ir as Y, jr as Z, Li as _, V as _t, zi as a, _r as at, Ji as b, on as bt, Ui as c, sr as ct, Fi as d, Yn as dt, kr as et, Ii as f, qn as ft, ji as g, zn as gt, Ri as h, H as ht, Ti as i, Cr as it, Y as j, L as jt, bi as k, rn as kt, Ci as l, rr as lt, ki as m, Un as mt, Di as n, Tr as nt, Gi as o, W as ot, Mi as p, Hn as pt, q, wi as r, Dr as rt, Ki as s, ar as st, Bi as t, Or as tt, Oi as u, U as ut, Pi as v, On as vt, Wi as w, dn as wt, Vi as x, z as xt, Ai as y, B as yt, Hr as z, alzar, Xt as prSubida, Bt as prSubidaBot, zt as prAlgoSube, fr as prCaminaCargando
+  Er as $, vi as A, nn as At, J as B, qi as C, ln as Ct, yi as D, fn as Dt, Ei as E, sn as Et, Wt as Ft, Ar as G, Lr as H, Wr as I, qt as It, Pr as J, K, Ur as L, qr as M, I as Mt, Gr as N, Zt as Nt, xi as O, cn as Ot, Kr as P, Ht as Pt, G as Q, Vr as R, Si as S, R as St, Ni as T, un as Tt, Br as U, Rr as V, zr as W, Nr as X, Ir as Y, jr as Z, Li as _, V as _t, zi as a, _r as at, Ji as b, on as bt, Ui as c, sr as ct, Fi as d, Yn as dt, kr as et, Ii as f, qn as ft, ji as g, zn as gt, Ri as h, H as ht, Ti as i, Cr as it, Y as j, L as jt, bi as k, rn as kt, Ci as l, rr as lt, ki as m, Un as mt, Di as n, Tr as nt, Gi as o, W as ot, Mi as p, Hn as pt, q, wi as r, Dr as rt, Ki as s, ar as st, Bi as t, Or as tt, Oi as u, U as ut, Pi as v, On as vt, Wi as w, dn as wt, Vi as x, z as xt, Ai as y, B as yt, Hr as z, alzar, Xt as prSubida, Bt as prSubidaBot, zt as prAlgoSube, fr as prCaminaCargando
 };

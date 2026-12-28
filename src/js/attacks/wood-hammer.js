@@ -3,7 +3,7 @@ import { Oa as a, ja as o, Ui as s, uo as c, Xi as l, zi as u, Vi as d } from "/
 import { c as f, gt as p, l as m, n as h, o as g, t as _ } from "/js/game/curves.js";
 import { n as v, t as y, u as b } from "/js/game/textures.js";
 import { xn as x, v as S, $ as C } from "/js/game/curves.js";
-import { n as w, t as T } from "/js/effects/range.js";
+import { n as w, t as T, zoneScale } from "/js/effects/range.js";
 import { r as ee } from "/js/game/indicator-shapes.js";
 import { prCaminaCargando as E, l as D } from "/js/rules/rules.js";
 import { n as O, t as k } from "/js/game/visual-random.js";
@@ -59,8 +59,8 @@ function V(e, t, n) {
   }
 }
 
-function H(e, t, n, r = 0) {
-  return n === `suelo` && u(e, t) <= z.radio + r
+function H(e, t, n, r = 0, zone = 1) {
+  return n === `suelo` && u(e, t) <= z.radio * zone + r
 }
 var U = `
 const vec3 M_HONDA = vec3(0.13, 0.08, 0.04);
@@ -467,7 +467,7 @@ void main() {
         r = 0,
         i = 1;
       e === `alza` ? i = m(t, z.aviso * .2, z.aviso * .6) : e === `salto` ? n = h(m(t, 0, z.salto)) : this.golpeAt >= 0 ? (n = 1, r = m(this.time - this.golpeAt, 0, .3), i = 1 - r) : i = 0, i <= 0 ? this.mark.hide() : this.mark.draw({
-        ...this.elipse(z.radio),
+        ...this.elipse(z.radio * this.regla.zone),
         time: this.time,
         fall: n,
         burst: r,
@@ -479,7 +479,7 @@ void main() {
       let e = this.time - this.golpeAt,
         t = e / X.huella;
       return this.huella.draw({
-        ...this.elipse(z.radio),
+        ...this.elipse(z.radio * this.regla.zone),
         k: t,
         savia: 1 - _(e / X.saviaHuella),
         time: this.time,
@@ -521,7 +521,7 @@ void main() {
       let t = X,
         n = y(),
         r = I(),
-        i = this.elipse(z.radio),
+        i = this.elipse(z.radio * this.regla.zone),
         a = Math.max(1e-6, this.caster.depthScale),
         o = i.ry / Math.max(1e-6, i.rx),
         s = e ? t.astillas : Math.round(t.astillas * .5);
@@ -635,7 +635,7 @@ void main() {
     lastAim;
     retrocesoPendiente = 0;
     constructor(e, t, n, r, i) {
-      super(e, t, n), this.destinar = i, this.lastAim = r, this.origin = t.pos, this.destino = i(t.pos, r), t.lockControl(!0), t.allowMoveWhileLocked = !0, t.speedFactor = z.camina, t.faceTowardWorld(this.destino), t.play(`Charge`, !0)
+      super(e, t, n), this.zone = zoneScale(t), this.destinar = i, this.lastAim = r, this.origin = t.pos, this.destino = i(t.pos, r), t.lockControl(!0), t.allowMoveWhileLocked = !0, t.speedFactor = z.camina, t.faceTowardWorld(this.destino), t.play(`Charge`, !0)
     }
     update(e) {
       if (this.caster.isRetired) return this.fase = `fin`, this.liberar(), !0;
@@ -673,7 +673,7 @@ void main() {
     }
     golpear() {
       this.aterrizar(), this.fase = `golpe`, this.t = 0;
-      let t = C(this.ctx, this.caster).filter(e => !e.isInvulnerable && s(`melee`, e.estado) > 0 && H(this.destino, e.pos, e.estado, d(e))),
+      let t = C(this.ctx, this.caster).filter(e => !e.isInvulnerable && s(`melee`, e.estado) > 0 && H(this.destino, e.pos, e.estado, d(e), this.zone)),
         n = 0;
       for (let e of t) {
         let t = S(this.ctx, this.caster, e, {
@@ -727,8 +727,9 @@ var ie = {
   bot: {
     wants: (e, {
       d: t,
-      player: n
-    }) => t <= T(e) + z.radio * .5 + d(n)
+      player: n,
+      self: r
+    }) => t <= T(e) + z.radio * zoneScale(r) * .5 + d(n)
   },
   cast: (e, t, n, r) => $(e, t, n, r, t => e.fx.add(new te(e, t))),
   indicator: {
@@ -740,12 +741,12 @@ var ie = {
       toCursor: a
     }) {
       let o = T(r);
-      e.rangeCircle(n.pos, o), e.target(Q(t, n, n.pos, i, o), a, z.radio, {
+      e.rangeCircle(n.pos, o), e.target(Q(t, n, n.pos, i, o), a, z.radio * zoneScale(n), {
         gap: 0,
         fill: .22
       }), e.feetRing(n, a)
     },
-    wouldHit: e => ee(e, `melee`, Q(e.ctx, e.caster, e.caster.pos, e.cursor, T(e.move)), z.radio, !0)
+    wouldHit: e => ee(e, `melee`, Q(e.ctx, e.caster, e.caster.pos, e.cursor, T(e.move)), z.radio * zoneScale(e.caster), !0)
   }
 };
 export {

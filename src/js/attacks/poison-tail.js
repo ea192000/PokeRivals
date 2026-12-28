@@ -12,6 +12,7 @@ import { a as x, i as S, n as C, o as w } from "/js/game/toxic-fx.js";
 import { t as T } from "/js/effects/oriented-piece.js";
 import { t as E } from "/js/rules/rule-visual.js";
 import { t as D } from "/js/rules/phase-rule.js";
+import { fanScale } from "/js/effects/range.js";
 var O = {
   carga: t.instantaneo,
   giro: .24,
@@ -27,8 +28,8 @@ var O = {
   critico: n.alto
 };
 
-function k(e) {
-  let t = e.alcanceFactor;
+function k(e, move) {
+  let t = e.alcanceFactor * fanScale(e, move);
   return {
     alcance: O.alcance * t,
     alcanceExtra: O.alcanceExtra * t,
@@ -36,12 +37,13 @@ function k(e) {
   }
 }
 
+// e: the sizes k gives
 function A(e, t, n) {
   let {
     alcance: i,
     alcanceExtra: a,
     quemarropa: o
-  } = k(e);
+  } = e;
   return t > i + a ? !1 : t <= o || n >= r.cos(O.arco / 2)
 }
 var j = `#version 300 es
@@ -123,7 +125,7 @@ void main() {
     finEn = -1;
     gotas = 0;
     constructor(e, t) {
-      super(e, t), this.spin = t.dir.x >= 0 ? 1 : -1, this.factor = this.caster.alcanceFactor, this.caster.flashTint(C.gasLight, O.carga + O.giro), e.fx.world.addChild(this.hoja.mesh)
+      super(e, t), this.spin = t.dir.x >= 0 ? 1 : -1, this.factor = this.caster.alcanceFactor * (this.caster.__dinamax ? 1 : fanScale(this.caster, t.move)), this.caster.flashTint(C.gasLight, O.carga + O.giro), e.fx.world.addChild(this.hoja.mesh)
     }
     alFase(e) {
       e.nombre === `giro` ? this.salio = this.time : e.nombre === `golpe` && e.a ? this.salpica(e.a, e.dano ?? 0) : e.nombre === `aire` && this.ctx.fx.shake(1, .06)
@@ -172,7 +174,7 @@ void main() {
         r = N.radio * t * this.factor,
         i = n.x - e.x,
         a = (n.y - e.y) / N.aplastado,
-        o = k(this.caster).alcance * t * .72;
+        o = O.alcance * this.factor * t * .72;
       this.radio = Math.max(r, o, Math.min(Math.hypot(i, a), r * 1.4)), this.inicio = Math.atan2(a, i)
     }
     puntaDeLaCola(e) {
@@ -283,7 +285,7 @@ void main() {
     golpeo = !1;
     recuperaHasta = 0;
     constructor(e, t, n, r) {
-      super(e, t, n), t.faceTowardWorld(r), this.dir = a(t.direction), t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
+      super(e, t, n), this.medida = k(t, n), t.faceTowardWorld(r), this.dir = a(t.direction), t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -306,7 +308,7 @@ void main() {
       for (let t of g(this.ctx, e)) {
         if (t.isInvulnerable) continue;
         let n = o(e.pos, t.pos);
-        if (!A(e, n, ((t.x - e.x) * this.dir.x + (t.z - e.z) * this.dir.z) / (n || 1))) continue;
+        if (!A(this.medida, n, ((t.x - e.x) * this.dir.x + (t.z - e.z) * this.dir.z) / (n || 1))) continue;
         let r = this.move,
           a = h(this.ctx, e, t, {
             moveId: r.id,
@@ -342,7 +344,7 @@ void main() {
         let {
           alcance: r,
           alcanceExtra: i
-        } = k(n);
+        } = k(n, e);
         return t <= r + i
       }
     },
@@ -350,12 +352,13 @@ void main() {
     indicator: {
       draw(e, {
         caster: t,
-        cursor: n
+        cursor: n,
+        move: a
       }) {
         let {
           alcance: r,
           alcanceExtra: i
-        } = k(t);
+        } = k(t, a);
         e.ring(t.pos, _(t, n), r + i, {
           gap: 0,
           fill: .2,
@@ -365,11 +368,11 @@ void main() {
       wouldHit(e) {
         let {
           caster: t
-        } = e, n = _(t, e.cursor);
+        } = e, n = _(t, e.cursor), s = k(t, e.move);
         return v(e, `melee`).some(e => {
           let r = o(t.pos, e.pos),
             i = ((e.x - t.x) * n.x + (e.z - t.z) * n.z) / (r || 1);
-          return A(t, r, i)
+          return A(s, r, i)
         })
       }
     }

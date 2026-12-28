@@ -157,6 +157,8 @@
     "arena": "ARENA",
     "anterior": "Previous arena",
     "siguiente": "Next arena",
+    "trainerPrev": "{@onlineScreen.entrenadorAnterior}",
+    "trainerNext": "{@onlineScreen.entrenadorSiguiente}",
     "configurar": "SET UP",
     "empezar": "START {@names.entrenamiento}",
     "ver": "WATCH BATTLE",
@@ -173,13 +175,13 @@
       "atacar": "ATTACK"
     },
     "oponentes": "OPPONENTS",
-    "oponentesQue": "Single: one rival. Double: {@trainers.azul} uses the first half of the rival team and {@trainers.brock} the rest. With only one {@names.pokemon}, there is only one rival.",
+    "oponentesQue": "Single: one rival. Double: the first one uses the first half of the rival team and their partner the rest. With only one {@names.pokemon}, there is only one rival.",
     "modos": {
       "individual": "SINGLE",
       "doble": "DOUBLE"
     },
     "equipo": "{@savedTeams.prefijo|mayus}",
-    "equipoQue": "Single: you use your whole team. Double: you use the first half and {@trainers.misty}, your ally, uses the rest. With only one {@names.pokemon}, there is no ally.",
+    "equipoQue": "Single: you use your whole team. Double: you use the first half and your partner uses the rest. With only one {@names.pokemon}, there is no partner.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "jugador1": "{@names.jugador1}",
@@ -2447,8 +2449,8 @@
     },
     "cloud-nine": {
       "nombre": "Cloud Nine",
-      "que": "While you are on the field, {@fieldKinds.clima|minus} and {@fieldKinds.terreno|minus} have no effect. They stay up, but change nothing.",
-      "cuando": "Pick it against teams that depend on {@fieldKinds.clima|minus} or {@fieldKinds.terreno|minus}: you take away their advantage."
+      "que": "While you are fighting, {@fieldKinds.clima|minus} and {@fieldKinds.campo|minus} have no effect. They stay up, but change nothing.",
+      "cuando": "Pick it against teams that depend on {@fieldKinds.clima|minus} or {@fieldKinds.campo|minus}: you take away their advantage."
     },
     "competitive": {
       "nombre": "Competitive",
@@ -2522,7 +2524,7 @@
     },
     "electric-surge": {
       "nombre": "Electric Surge",
-      "que": "On entry, you charge the field with electricity for 60 s: {@types.electric}-type {@names.movimiento|plural} deal 30% more damage.",
+      "que": "On entry, you charge the field with electricity for 60 s: {@types.electric}-type {@names.movimiento|plural} deal 30% more damage if the attacker is grounded.",
       "cuando": "Pick it if your team runs many {@types.electric}-type {@names.movimiento|plural}."
     },
     "error": {
@@ -2703,7 +2705,7 @@
     "magic-bounce": {
       "nombre": "Magic Bounce",
       "que": "If you get a negative status, it goes to the rival and is removed from you at once.",
-      "cuando": "Pick it against rivals that use status {@names.movimiento|plural}."
+      "cuando": "Pick it against rivals that give negative statuses."
     },
     "magic-guard": {
       "nombre": "Magic Guard",
@@ -3417,6 +3419,10 @@
   "fieldKinds": {
     "clima": "Weather",
     "terreno": "Terrain",
+    "campo": {
+      "one": "Terrain",
+      "other": "Terrains"
+    },
     "sala": "Room"
   },
   "banners": {
@@ -3441,7 +3447,7 @@
     "ahoraTipo": "{0} became {1} type!",
     "teraCristalizo": "{0} terastallized into the {1} type!",
     "haCopiado": "{@banners.pasivaCopio}",
-    "sinCampos": "The effects of {@fieldKinds.clima|minus} and {@fieldKinds.terreno|minus} disappeared",
+    "sinCampos": "The effects of {@fieldKinds.clima|minus} and {@fieldKinds.campo|minus} disappeared",
     "presion": "{0} is exerting its pressure!",
     "gasDeshabilito": "{@passives.neutralizing-gas.nombre} disabled {0}!",
     "transformado": "{0} transformed!",
@@ -4429,7 +4435,15 @@
     "heat-crash": "Heat Crash",
     "sky-drop": "Sky Drop",
     "minimize": "Minimize",
-    "pluck": "Pluck"
+    "pluck": "Pluck",
+    "weather-ball": "Weather Ball",
+    "terrain-pulse": "Terrain Pulse",
+    "tera-blast": "Tera Blast",
+    "return": "Return",
+    "frustration": "Frustration",
+    "pika-papow": "Pika Papow",
+    "veevee-volley": "Veevee Volley",
+    "natural-gift": "Natural Gift"
   },
   "events": {
     "ladrones": {
@@ -7124,6 +7138,8 @@
       "distanciaCamara": "CAMERA DISTANCE",
       "distanciaCamaraQue": "How close the camera is in battles.",
       "distanciaCamaraTeclas": "Press {0} to zoom in and {1} to zoom out.",
+      "alturaCamara": "CAMERA HEIGHT",
+      "alturaCamaraQue": "How high the camera is in battles.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "All game audio.",
       "sonidoTecla": "Press {0} to mute or unmute.",
@@ -7639,7 +7655,7 @@
       "cegado": "{@stats.precision} fell",
       "enfocado": "Focused",
       "enfurecido": "Became enraged",
-      "trabado": "Can't escape",
+      "trabado": "{@banners.noEscapa}",
       "atrapado": "Got trapped",
       "revelados": "Revealed the foes",
       "aturdido": "Got stunned",
@@ -7766,7 +7782,7 @@
       "fairy": {
         "nombre": "Max Starfall",
         "que": "{@fields.niebla.nombre} for 60 s.",
-        "cuando": "Use it to stop negative statuses and stat changes."
+        "cuando": "{@moveInfo.mist.cuando}"
       }
     },
     "barrera": {
@@ -7795,7 +7811,7 @@
     "12": {
       "nombre": "G-Max Befuddle",
       "que": "Each foe gets a random negative status. It applies when you land a {@types.bug}-type {@names.movimiento} with your Gigantamax form.",
-      "cuando": "Use it to weaken all the foes at once."
+      "cuando": "Use it to give all the foes a negative status at once."
     },
     "25": {
       "nombre": "G-Max Volt Crash",
@@ -7824,7 +7840,7 @@
     },
     "131": {
       "nombre": "G-Max Resonance",
-      "que": "You create a fixed barrier on the floor: inside it you take half physical and special damage for 8 s. Some of the rival's hits can break it. It is created when you land an {@types.ice}-type {@names.movimiento} with your Gigantamax form.",
+      "que": "You create a fixed barrier on the floor: inside it, you and your ally take half physical and special damage for 8 s. Some of the rival's hits can break it. It is created when you land an {@types.ice}-type {@names.movimiento} with your Gigantamax form.",
       "cuando": "Your \"home\": fight from inside and step out only to punish."
     },
     "133": {
@@ -7964,7 +7980,7 @@
       "cuando": "Use it against someone hiding behind defensive screens."
     },
     "crabhammer": {
-      "que": "You strike with a giant claw, with a short 0.2 s wind-up. 1 in 4 deals 50% more.",
+      "que": "You strike with a giant claw, with a short 0.2 s wind-up. 1 in 4 is a crit (+50%).",
       "cuando": "It's a heavy {@types.water}-type hit: use it when you want to land it quickly."
     },
     "crunch": {
@@ -8012,11 +8028,11 @@
       "cuando": "Use it to finish off: this {@types.steel}-type hit goes off before the rival's {@names.movimiento}."
     },
     "cross-chop": {
-      "que": "You throw a cross-shaped karate chop, very strong but with a long wind-up and a reach of only 30.",
+      "que": "You throw a cross-shaped karate chop, very strong but with a long wind-up and a reach of only 30. 1 in 4 is a crit (+50%).",
       "cuando": "Use it against a rival that stood still or got stunned: if it sees you coming, it dodges it."
     },
     "cross-poison": {
-      "que": "You throw a poisonous cross slash with a reach of 38. It has a 10% chance to {@statuses.veneno.causar}.",
+      "que": "You throw a poisonous cross slash with a reach of 38. 1 in 4 is a crit (+50%). It has a 10% chance to {@statuses.veneno.causar}.",
       "cuando": "Use it up close: it's a {@types.poison}-type slash that can {@statuses.veneno.causar} the rival."
     },
     "dynamic-punch": {
@@ -8024,7 +8040,7 @@
       "cuando": "It's slow to use: the rival that takes it ends up with reversed controls."
     },
     "fury-cutter": {
-      "que": "You make a slash with no wind-up and a 1.1 s cooldown. Each time it lands in a row it doubles its damage, up to ×4. If you miss or more than 3 s pass between hits, it starts over.",
+      "que": "You make a slash with no wind-up. Each hit in a row within 4 s deals double the damage of the previous one, up to ×4. If you miss, the streak ends.",
       "cuando": "Use it up close and nonstop: the streak is what hits."
     },
     "iron-head": {
@@ -8044,7 +8060,7 @@
       "cuando": "Use it up close: it's the short-range hit of flyers."
     },
     "triple-kick": {
-      "que": "You do three kicks in a row, almost without a wind-up.",
+      "que": "You do three kicks in a row, almost without a wind-up, each one stronger than the last.",
       "cuando": "Use it up close: if all three land, it adds up well."
     },
     "rapid-spin": {
@@ -8084,7 +8100,7 @@
       "cuando": "Use it up close: it can {@statuses.confusion.causar} the rival."
     },
     "leech-life": {
-      "que": "You lunge with your whole body and move forward 40: it deals damage and heals you for half.",
+      "que": "You lunge with your whole body and move forward 40: it deals damage and heals you for half the damage.",
       "cuando": "Use it to sustain yourself fighting up close."
     },
     "comet-punch": {
@@ -8101,7 +8117,7 @@
     },
     "focus-punch": {
       "que": "You charge a punch for 0.9 s and strike with a reach of 58. If you get hit during the charge, it's canceled.",
-      "cuando": "Use it only when the rival can't touch you: because it's far away, {@statuses.sueno.afectado} or {@statuses.paralisis.afectado}."
+      "cuando": "Use it only when the rival can't touch you: because it's far away or {@statuses.sueno.afectado}."
     },
     "arm-thrust": {
       "que": "You strike 2 to 5 straight palm thrusts in a row, with no wind-up. Each one pushes the rival and moves you a step forward. Most often 2 or 3 land.",
@@ -8148,7 +8164,7 @@
       "cuando": "The closer you are, the more scales land."
     },
     "gyro-ball": {
-      "que": "You hit everyone within a radius of 50 around you. The power is 25 times the rival's {@stats.velocidad} divided by yours, plus 1, from 1 to 150.",
+      "que": "You hit everyone within a radius of 50 around you. The slower you are than the rival, the more damage it deals.",
       "cuando": "Use it when you are slower than the rival: the bigger the difference, the more damage it does."
     },
     "smart-strike": {
@@ -8160,7 +8176,7 @@
       "cuando": "It's the everyday {@types.ghost}-type physical hit: use it up close. If you raised the crit chance before, the crit is almost certain."
     },
     "night-slash": {
-      "que": "You take a short stride and hit in a 122° arc with a reach of 46, after a short wind-up. 1 in 4 hits is a critical hit (+50% damage).",
+      "que": "You take a short stride and hit in a 122° arc with a reach of 46, after a short wind-up. 1 in 4 is a crit (+50%).",
       "cuando": "{@moveInfo.karate-chop.cuando}"
     },
     "double-edge": {
@@ -8192,7 +8208,7 @@
       "cuando": "Use it in a straight line: when the rival can't dodge."
     },
     "rollout": {
-      "que": "You curl up and roll in a straight line with a reach of 150. Each hit in a row within 4 s deals double the damage of the previous one, up to 4 times. If you miss, the streak ends.",
+      "que": "You curl up and roll in a straight line with a reach of 150. Each hit in a row within 4 s deals double the damage of the previous one, up to ×4. If you miss, the streak ends.",
       "cuando": "The first one barely hurts: chain them without missing, the third already hits hard."
     },
     "flame-wheel": {
@@ -8228,7 +8244,7 @@
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
-      "que": "You plant toxic spikes in a radius of 100 with a reach of 240 for 10 s. Whoever steps in the zone is {@statuses.veneno.afectado}; on the third step, {@statuses.venenoGrave.afectado}. {@types.poison}-type and {@types.steel}-type {@names.pokemon} don't suffer them.",
+      "que": "You plant toxic spikes in a radius of 100 with a reach of 240 for 10 s. Whoever steps in the zone is {@statuses.veneno.afectado}; on the third step, {@statuses.venenoGrave.afectado}. {@types.poison}-, {@types.steel}- and {@types.flying}-type {@names.pokemon}, and those with {@passives.levitate.nombre}, don't suffer them.",
       "cuando": "Use it to close off part of the arena: it forces the rival to go through where you want."
     },
     "venoshock": {
@@ -8432,7 +8448,7 @@
       "cuando": "Fire it early: each one that lands makes the next ones stronger."
     },
     "electro-ball": {
-      "que": "You fire an electric ball with a reach of 220. The power is 25 times your {@stats.velocidad} divided by the rival's, plus 1, from 1 to 150.",
+      "que": "You fire an electric ball with a reach of 220. The faster you are than the rival, the more damage it deals.",
       "cuando": "Use it when you are faster than the rival: the bigger the difference, the more damage it does."
     },
     "extrasensory": {
@@ -8460,7 +8476,7 @@
       "cuando": "Use it when you don't trust your fine aim: it's a straight, reliable beam."
     },
     "solar-beam": {
-      "que": "You charge for 1 s and then fire a beam with a reach of 280 that stays active for 0.7 s. The charge can be interrupted.",
+      "que": "You charge for 1 s and then fire a beam with a reach of 280 that stays active for 0.7 s. The charge can be interrupted. In {@fields.sol.nombre|minus} it deals 50% more damage and in {@fields.lluvia.nombre|minus}, half.",
       "cuando": "Use it only when the rival is {@statuses.sueno.afectado} or far away: if they hit you while you charge, it's canceled."
     },
     "hyper-beam": {
@@ -8472,7 +8488,7 @@
       "cuando": "{@moveInfo.hyper-beam.cuando}"
     },
     "aeroblast": {
-      "que": "You fire a very long air beam with a reach of 280, extremely fast, with a long wind-up.",
+      "que": "You fire a very long air beam with a reach of 280, extremely fast, with a long wind-up. 1 in 4 is a crit (+50%).",
       "cuando": "Use it from afar, when the rival is still: it's a {@types.flying}-type beam."
     },
     "hydro-pump": {
@@ -8516,7 +8532,7 @@
       "cuando": "Use it to finish or interrupt from afar: it deals little damage, but it's safe."
     },
     "razor-leaf": {
-      "que": "You throw six leaves in a closed fan toward where you aim.",
+      "que": "You throw six leaves in a closed fan toward where you aim. 1 in 4 is a crit (+50%).",
       "cuando": "Use it well aimed: that way it's a safe shot that lands in full all the way to the end."
     },
     "water-gun": {
@@ -8636,15 +8652,15 @@
       "cuando": "Use it as a reliable {@types.fighting}-type special {@names.movimiento} for attacking from a distance."
     },
     "mega-drain": {
-      "que": "You lock onto the rival for 0.3 s, deal damage, and heal for half.",
+      "que": "You lock onto the rival for 0.3 s, deal damage, and heal for half the damage.",
       "cuando": "Use it to sustain yourself fighting from afar. It breaks if the rival moves out of range or hits you with a rush."
     },
     "absorb": {
-      "que": "You mark a point up to a reach of 150, with a radius of 18: it deals damage and heals you for half.",
+      "que": "You mark a point up to a reach of 150, with a radius of 18: it deals damage and heals you for half the damage.",
       "cuando": "It's early sustain from range: use it to recover {@stats.ps} as you go."
     },
     "giga-drain": {
-      "que": "You mark a point up to a reach of 180, with a radius of 26: it deals damage and heals you for half.",
+      "que": "You mark a point up to a reach of 180, with a radius of 26: it deals damage and heals you for half the damage.",
       "cuando": "It's strong {@types.grass}-type sustain: it deals damage and keeps you standing."
     },
     "gust": {
@@ -8660,7 +8676,7 @@
       "cuando": "It's a lob shot: it goes over whatever is in the way."
     },
     "sludge-bomb": {
-      "que": "You throw sludge in a high arc that lands in a radius of 44. It has a 30% chance to {@statuses.veneno.causar}. It leaves a puddle: whoever steps in it is left {@statuses.veneno.afectado}.",
+      "que": "You throw sludge in a high arc that lands in a radius of 44. It has a 30% chance to {@statuses.veneno.causar}. It leaves a puddle: whoever steps in it can also be left {@statuses.veneno.afectado} (30%).",
       "cuando": "Aim where the rival will be or where it has to go."
     },
     "fire-blast": {
@@ -8668,7 +8684,7 @@
       "cuando": "Use it against a rival that can't move: {@statuses.sueno.afectado}, lifted or charging a {@names.movimiento}."
     },
     "hidden-power": {
-      "que": "You fire a fast ball with a speed of 720 and a reach of 230.",
+      "que": "You fire a fast ball with a speed of 720 and a reach of 230. Its type depends on your {@names.movimiento|plural}.",
       "cuando": "Backup shot: use it if you have no other projectile."
     },
     "octazooka": {
@@ -8788,11 +8804,11 @@
       "cuando": "It's a physical {@types.rock}-type {@names.movimiento}. If you miss, you're left exposed."
     },
     "thunderbolt": {
-      "que": "You cast a lightning bolt on the chosen point, with a reach of 230 and a radius of 37. It hits at 0.4 s and has a 10% chance to {@statuses.paralisis.causar}.",
+      "que": "You cast a lightning bolt on the chosen point, with a reach of 230 and a radius of 37. It hits at 0.4 s and has a 10% chance to {@statuses.paralisis.causar}. In {@fields.lluvia.nombre|minus} it hits instantly.",
       "cuando": "Use it to punish quickly at range: there's barely time to leave the area."
     },
     "thunder": {
-      "que": "You summon a storm cloud that strikes in a radius of 85 at 0.86 s. It has a 30% chance to {@statuses.paralisis.causar}.",
+      "que": "You summon a storm cloud that strikes in a radius of 85 at 0.86 s. It has a 30% chance to {@statuses.paralisis.causar}. In {@fields.lluvia.nombre|minus} it hits instantly.",
       "cuando": "It has a long wind-up: use it against rivals that can't move."
     },
     "rock-slide": {
@@ -8836,7 +8852,7 @@
       "cuando": "{@moveInfo.sludge-bomb.cuando}"
     },
     "dream-eater": {
-      "que": "You send a shadow along the ground to the rival with a reach of 200. Only if it's {@statuses.sueno.afectado}, it holds it still for 0.6 s, damages it and you heal half. You stay still until the shadow returns.",
+      "que": "You send a shadow along the ground to the rival with a reach of 200. Only if it's {@statuses.sueno.afectado}, it holds it still for 0.6 s, damages it and you heal half the damage. You stay still until the shadow returns.",
       "cuando": "Use it after leaving the rival {@statuses.sueno.afectado}."
     },
     "nightmare": {
@@ -8908,12 +8924,12 @@
       "cuando": "It deals little damage, but it's area-based and hits several."
     },
     "stone-edge": {
-      "que": "You make pillars sprout in a line with a reach of up to 150. It deals 50% more damage if you hit the rival from behind. It can be jumped.",
+      "que": "You make pillars sprout in a line with a reach of up to 150. If you hit the rival from behind, it's a crit (+50%). It can be jumped.",
       "cuando": "Use it against whoever flees: attack from behind to deal more damage."
     },
     "blizzard": {
       "que": "You create a storm column that crosses the whole arena along the aimed line. It has a 10% chance to {@statuses.congelacion.causar}.",
-      "cuando": "It can be dodged during the wind-up (0.45 s), not after: use it when the rival can't leave the zone."
+      "cuando": "It can be dodged during the wind-up (0.45 s): use it when the rival can't leave the zone."
     },
     "hyper-voice": {
       "que": "You attack with a sound cone of 108° and a radius of 110 in front of you.",
@@ -8936,7 +8952,7 @@
       "cuando": "It's a last resort: use it with low {@stats.ps} and several rivals close by."
     },
     "misty-explosion": {
-      "que": "You explode in a radius of 115 around you: it hits everyone, also those who fly. On {@fields.niebla.nombre} it deals 50% more damage. Then you faint.",
+      "que": "You explode in a radius of 115 around you: it hits everyone, also those who fly. On {@fields.niebla.nombre} it deals 50% more damage if you're on the ground. Then you faint.",
       "cuando": "It's a last resort: best on {@fields.niebla.nombre} with the rival on top of you."
     },
     "brutal-swing": {
@@ -8988,15 +9004,15 @@
       "cuando": "Put the rival to sleep to open a window for your strongest hit."
     },
     "stun-spore": {
-      "que": "You throw a cloud on a point that leaves the rival {@statuses.paralisis.afectado} for 3 s. {@types.grass}-type and {@types.electric}-type {@names.pokemon} are immune.",
-      "cuando": "Use it to keep still a rival that can't fall {@statuses.sueno.afectado}."
+      "que": "You throw a cloud on a point that leaves the rival {@statuses.paralisis.afectado} for 5 s. {@types.grass}-type and {@types.electric}-type {@names.pokemon} are immune.",
+      "cuando": "Use it to slow down a rival that can't fall {@statuses.sueno.afectado}."
     },
     "poison-powder": {
       "que": "You throw a cloud on a point that leaves the rival {@statuses.veneno.afectado}. {@types.grass}-type, {@types.poison}-type and {@types.steel}-type {@names.pokemon} are immune.",
       "cuando": "Use it to deal damage little by little to a rival that stays in the zone."
     },
     "hypnosis": {
-      "que": "You throw slow waves with a speed of 240 that put to sleep the first one they touch; nobody is immune.",
+      "que": "You throw slow waves with a speed of 240 that put to sleep the first one they touch; no type is immune.",
       "cuando": "It can be dodged by walking: use it up close or when the rival is busy."
     },
     "scary-face": {
@@ -9036,7 +9052,7 @@
       "cuando": "{@moveInfo.tail-whip.cuando}"
     },
     "bind": {
-      "que": "You wrap the rival in a 4 s root that keeps it from walking, dodging and switching {@names.pokemon}, though it can still attack. If you use it several times in a row, each root lasts 1 s less (at least 1 s).",
+      "que": "You wrap the rival for 4 s in chains that keep it from walking, dodging and switching {@names.pokemon}, though it can still attack. If you use it several times in a row, they last 1 s less each time (at least 1 s).",
       "cuando": "Use it so the rival can't escape the hit that's coming."
     },
     "screech": {
@@ -9056,7 +9072,7 @@
       "cuando": "The rival can dodge it by walking: throw it up close."
     },
     "confuse-ray": {
-      "que": "You fire a fast orb that leaves the first one it touches {@statuses.confusion.afectado}. Nobody is immune.",
+      "que": "You fire a fast orb that leaves the first one it touches {@statuses.confusion.afectado}. No type is immune.",
       "cuando": "Use it to {@statuses.confusion.causar} reliably, from afar and whenever you want."
     },
     "disable": {
@@ -9092,7 +9108,7 @@
       "cuando": "Use it to leave the rival {@statuses.sueno.afectado} and open a window for your strongest hit."
     },
     "lovely-kiss": {
-      "que": "You throw a slow cloud with a speed of 280 that puts to sleep the first one it touches. Nobody is immune.",
+      "que": "You throw a slow cloud with a speed of 280 that puts to sleep the first one it touches. No type is immune.",
       "cuando": "The rival can dodge it by walking: throw it up close or when the rival is busy."
     },
     "smokescreen": {
@@ -9125,14 +9141,14 @@
     },
     "substitute": {
       "que": "You pay 10% of your {@stats.ps} and leave an identical decoy in your place that takes the hits for 8 s. On leaving, you are invisible to the rival for 4 s. The invisibility is cut if you attack or get hit, but not if you only move.",
-      "cuando": "Use it to vanish: the rival hits the dummy while you reposition or attack from behind."
+      "cuando": "Use it to vanish: the rival hits the decoy while you reposition or attack from behind."
     },
     "reflect": {
-      "que": "You create a fixed barrier on the floor: inside it you take half physical damage for 8 s. Some of the rival's hits can break it.",
+      "que": "You create a fixed barrier on the floor: inside it, you and your ally take half physical damage for 8 s. Some of the rival's hits can break it.",
       "cuando": "Use it as a base: fight from inside the barrier and step out only to punish the rival."
     },
     "light-screen": {
-      "que": "You create a fixed barrier on the floor: inside it you take half special damage for 8 s. Some of the rival's hits can break it.",
+      "que": "You create a fixed barrier on the floor: inside it, you and your ally take half special damage for 8 s. Some of the rival's hits can break it.",
       "cuando": "{@moveInfo.reflect.cuando}"
     },
     "roost": {
@@ -9164,15 +9180,15 @@
       "cuando": "Use it when you cannot see them: a flash shows them."
     },
     "moonlight": {
-      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or at night, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or at night, 25% in other {@fieldKinds.clima|minus}, 50% in other {@fieldKinds.clima|minus} at night) while you stay exposed.",
       "cuando": "Use it far from the rival and without pressure: you recover, but you stay exposed. It works best in {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the morning, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the morning, 25% in other {@fieldKinds.clima|minus}, 50% in other {@fieldKinds.clima|minus} in the morning) while you stay exposed.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the afternoon, 25% in {@fields.lluvia.nombre|minus}, sand or {@fields.nieve.nombre|minus}) while you stay exposed.",
+      "que": "You heal 50% of your {@stats.ps} (75% in {@fields.sol.nombre|minus} or in the afternoon, 25% in other {@fieldKinds.clima|minus}, 50% in other {@fieldKinds.clima|minus} in the afternoon) while you stay exposed.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -9180,7 +9196,7 @@
       "cuando": "Use it when you have little {@stats.ps} and the rival has a lot."
     },
     "spikes": {
-      "que": "You plant spikes in a radius of 80 with a reach of 200 for 12 s. Whoever crosses the area loses 10% of its {@stats.ps} and slows down for 1 s. If it stays there, it keeps losing {@stats.ps}.",
+      "que": "You plant spikes in a radius of 80 with a reach of 200 for 12 s. Whoever crosses the area loses 10% of its {@stats.ps} and slows down for 1 s. They don't affect {@types.flying}-type {@names.pokemon} or those with {@passives.levitate.nombre}.",
       "cuando": "{@moveInfo.toxic-spikes.cuando}"
     },
     "sunny-day": {
@@ -9209,7 +9225,7 @@
     },
     "psychic-terrain": {
       "que": "You create a psychic field for 60 s. {@types.psychic}-type {@names.movimiento|plural} deal 30% more damage if the attacker is grounded. On the ground, a hit will not interrupt your {@names.movimiento}.",
-      "cuando": "Use it when your team uses {@types.psychic}-type {@names.movimiento|plural} or you want to protect your charges."
+      "cuando": "Use it when your team uses {@types.psychic}-type {@names.movimiento|plural} or you don't want to be interrupted."
     },
     "trick-room": {
       "que": "You create {@moves.trick-room} for 30 s. It inverts movement speed and dodge cooldown: slow ones are treated as fast ones and vice versa.",
@@ -9228,8 +9244,8 @@
       "cuando": "Use it to anchor flying rivals or prevent dodges and jumps."
     },
     "defog": {
-      "que": "You remove the {@fieldKinds.clima|minus}, {@fieldKinds.terreno|minus} and {@fieldKinds.sala|minus} on the field.",
-      "cuando": "Use it when {@fieldKinds.clima|minus}, {@fieldKinds.terreno|minus} or a {@fieldKinds.sala|minus} is working against you and what remains does not help you."
+      "que": "You remove the active {@fieldKinds.clima|minus}, {@fieldKinds.campo|minus} and {@fieldKinds.sala|minus}.",
+      "cuando": "Use it when {@fieldKinds.clima|minus}, {@fieldKinds.campo|minus} or a {@fieldKinds.sala|minus} is working against you."
     },
     "transform": {
       "que": "You transform into the rival in front of you: you copy its form, its {@names.movimiento|plural}, its stats (except {@stats.ps}), its types and its ability. It lasts until you return to your Poké Ball.",
@@ -9442,6 +9458,38 @@
     "pluck": {
       "que": "You peck the nearest rival, with a short wind-up. If the rival holds a {@names.baya}, you eat it and get its effect right away.",
       "cuando": "Use it up close as a {@types.flying}-type hit. It also works to leave the rival without its {@names.baya}."
+    },
+    "weather-ball": {
+      "que": "You throw a slow ball with a speed of 440 and a reach of 195 that explodes in a radius of 65. With {@fieldKinds.clima|minus} active, it deals double damage and changes type: {@types.fire} in {@fields.sol.nombre|minus}, {@types.water} in {@fields.lluvia.nombre|minus}, {@types.rock} in a {@fields.arena.nombre|minus} and {@types.ice} in {@fields.nieve.nombre|minus}.",
+      "cuando": "Use it while there is {@fieldKinds.clima|minus} active: without it, it's a weak {@types.normal}-type hit."
+    },
+    "terrain-pulse": {
+      "que": "You attack with a wave in a radius of 95 around you. With a {@fieldKinds.campo|minus} active, it deals double damage and changes type: {@types.electric} can {@statuses.paralisis.causar} and {@types.psychic} can {@statuses.confusion.causar} (30% chance); {@types.grass} heals you for half the damage, and {@types.fairy} lowers the rival's {@stats.ataqueEspecial} by 1 stage (-33%) for 4 s.",
+      "cuando": "Use it when they surround you and there is a {@fieldKinds.campo|minus} active."
+    },
+    "tera-blast": {
+      "que": "You throw a big ball of energy with a speed of 660 and a reach of 275. Its type depends on your {@names.movimiento|plural} or on your terastallization.",
+      "cuando": "Use it while terastallized: it hits harder and reaches several at once."
+    },
+    "return": {
+      "que": "You rush in a {@types.normal}-type charge with a reach of 145. The closer you are to your Trainer, the more damage it deals.",
+      "cuando": "Use it with a {@names.pokemon} that has fought by your side many times: with little friendship it deals almost no damage."
+    },
+    "frustration": {
+      "que": "You rush in a {@types.normal}-type charge with a reach of 125. The less close you are to your Trainer, the more damage it deals.",
+      "cuando": "Use it with a {@names.pokemon} that has hardly fought by your side: that's when it deals the most damage."
+    },
+    "pika-papow": {
+      "que": "You cast a lightning bolt on the chosen point, with a reach of 235 and a radius of 60. It hits at 0.6 s, or instantly in {@fields.lluvia.nombre|minus}. The closer you are to your Trainer, the more damage it deals.",
+      "cuando": "{@moveInfo.return.cuando}"
+    },
+    "veevee-volley": {
+      "que": "You rush in a {@types.normal}-type charge with a reach of 175. The closer you are to your Trainer, the more damage it deals.",
+      "cuando": "{@moveInfo.return.cuando}"
+    },
+    "natural-gift": {
+      "que": "You fire spheres of light with a speed of 640 and a reach of 205. Their type and power depend on the {@names.baya} you hold, which isn't used up.",
+      "cuando": "Use it while you hold a {@names.baya}: without one, it's a weak hit."
     }
   },
   "battleEvents": {
@@ -9463,7 +9511,7 @@
       "cegado": "{@combatLog.menores.cegado}",
       "enfocado": "Focusing!",
       "enfurecido": "Enraged!",
-      "trabado": "Can't escape!",
+      "trabado": "{@banners.noEscapa}!",
       "atrapado": "Trapped!",
       "revelados": "{@banners.revelados}",
       "aturdido": "Stunned!",
@@ -9516,6 +9564,7 @@
     "mantoEspejo": "{@moves.mirror-coat}!",
     "reflejo": "{@moves.reflect}!",
     "pantallaDeLuz": "{@moves.light-screen}!",
+    "gigamelodia": "{@gmaxMoves.131.nombre}!",
     "recargando": "Recharging",
     "tira": {
       "eligeOtro": "pick another · auto in {0}",
@@ -9530,7 +9579,10 @@
       "enCombate": "in combat: switch in {0}",
       "cambioEn": "{@battleEvents.tira.cambioEn}",
       "nadieParaCambiar": "nobody to switch to",
-      "terminaElMovimiento": "finish the {@names.movimiento} to switch"
+      "terminaElMovimiento": "finish the {@names.movimiento} to switch",
+      "dinamax": "a Dynamax can't be switched",
+      "atado": "the {@names.pokemon} is bound and can't switch",
+      "por": "you can't switch because of {0}"
     },
     "sinPp": "{0}: no PP"
   },
@@ -9744,9 +9796,7 @@
     "registroEntrada": "[LOG] entry",
     "registroObjetos": "[LOG] item names",
     "dinamaxFx": "[dynamax] effects",
-    "dinamaxBarrera": "[dynamax] barrier",
     "gigamaxCupula": "[gigantamax] dome",
-    "gigamaxCupulas": "[gigantamax] domes",
     "gigamaxMoneda": "[gigantamax] coin",
     "referenciaCircular": "[language] circular reference: {0}",
     "megasNoPreparar": "[megas] could not prepare",
@@ -9928,7 +9978,8 @@
     "nota": "Your battles, achievements and time played.",
     "ver": "VIEW SUMMARY",
     "salon": "HALL OF FAME",
-    "liga": "{@names.liga|mayus}",
+    "campeonLiga": "{@names.pokemon|mayus} {@names.liga|mayus} {@names.campeon|mayus}",
+    "campeonTorneo": "SINGLES TOURNAMENT {@names.campeon|mayus}",
     "fotoAnterior": "Previous photo",
     "fotoSiguiente": "Next photo",
     "eliminar": "{@onlineScreen.eliminar}",

@@ -49,6 +49,7 @@ import {
 import {
   n as trazoAnillo
 } from "/js/game/floor-shapes.js";
+import { paintShader } from "/js/effects/shader-palette.js";
 
 // Timing and numbers of the move (the radius comes from the rule: `radio`).
 var T = {
@@ -241,14 +242,15 @@ function geometriaAnillo() {
 }
 
 class AnilloSonoro extends MallaShader {
-  constructor(semilla = Math.random() * 50) {
+  // colors: another palette for the shader (Terrain Pulse)
+  constructor(semilla = Math.random() * 50, colors = null) {
     let g = geometriaAnillo();
     super(new Geometria({
       positions: g.positions,
       uvs: g.uvs,
       indices: g.indices
     }), {
-      fragment: SHADER,
+      fragment: colors ? paintShader(SHADER, colors) : SHADER,
       name: `boomburst-ring`,
       grupo: `shoutUniforms`,
       uniforms: {
@@ -497,4 +499,4 @@ var o = {
     wouldHit: e => hayAlcance(e, T.contacto, e.caster.pos, e.move.radio ?? 105, !0)
   }
 };
-export { o as default };
+export { o as default, AnilloSonoro as SoundRing };

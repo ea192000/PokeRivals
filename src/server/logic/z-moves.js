@@ -9,7 +9,33 @@
     "mega-drain": 120,
     "grass-knot": 160,
     "heavy-slam": 160,
-    "heat-crash": 160
+    "heat-crash": 160,
+    "weather-ball": 160,
+    flail: 160,
+    reversal: 160,
+    "return": 160,
+    frustration: 160,
+    "pika-papow": 160,
+    "veevee-volley": 160,
+    "natural-gift": 160
+  };
+
+  // Attacks with fixed damage: with their crystal they hit with this power, like any other attack, as in the originals.
+  // 100 for those that take a fixed amount or give back what they received, 180 for those that faint in one hit
+  var FIXED_POWER = {
+    "dragon-rage": 100,
+    "night-shade": 100,
+    "sonic-boom": 100,
+    "seismic-toss": 100,
+    "super-fang": 100,
+    psywave: 100,
+    counter: 100,
+    "mirror-coat": 100,
+    bide: 100,
+    fissure: 180,
+    "sheer-cold": 180,
+    guillotine: 180,
+    "horn-drill": 180
   };
 
   var STATS5 = ["ataque", "defensa", "ataqueEspecial", "defensaEspecial", "velocidad"];
@@ -52,6 +78,7 @@
     "confuse-ray": { k: "stat", stat: "ataqueEspecial", n: 1 },
     "mind-reader": { k: "stat", stat: "ataqueEspecial", n: 1 },
     "reflect-type": { k: "stat", stat: "ataqueEspecial", n: 1 },
+    nightmare: { k: "stat", stat: "ataqueEspecial", n: 1 },
     // Sp. Def +1
     mist: { k: "stat", stat: "defensaEspecial", n: 1 },
     charge: { k: "stat", stat: "defensaEspecial", n: 1 },
@@ -171,12 +198,18 @@
     return null;
   }
 
+  // The type of the crystal an attack takes: its own one. These change type when they are used, but the crystal is still the
+  // one of their card, as in the originals
+  var CARD_CRYSTAL = { "hidden-power": "normal", "weather-ball": "normal", "terrain-pulse": "normal", "natural-gift": "normal" };
+  function crystalType(id, type) { return CARD_CRYSTAL[id] || type; }
+
   function efectoCoincide(actor, move, ef) {
     if (!ef || !move) return false;
     if (ef.k === "zExclusivo") {
       return move.id === ef.move && especieCanon(keyBase(actor)) === ef.especie;
     }
-    return ef.k === "zTipo" && move.tipo === ef.tipo;
+    // An ability that changes the attack's type does not change its crystal
+    return ef.k === "zTipo" && crystalType(move.id, move.ownType || move.tipo) === ef.tipo;
   }
 
   function match(actor, move) {
@@ -234,7 +267,7 @@
   }
 
   function factorDe(move, cristal) {
-    if (!cristal || !move) return 1;
+    if (!cristal || !move || FIXED_POWER[move.id]) return 1;
     var ef = cristal.efecto;
     // Eeveestal: normal damage + stage boosts
     if (ef && ef.k === "zExclusivo" && ef.boost) return 1;
@@ -437,6 +470,12 @@
     return z.factor || 1;
   }
 
+  // The power a fixed-damage attack has in the cast that uses its crystal (FIXED_POWER); 0 if it is its usual cast
+  function fixedPower(actor, id) {
+    var z = actor && actor.__zCast;
+    return z && z.moveId === id && FIXED_POWER[id] || 0;
+  }
+
   // Atlas cards (index.js). Type crystals: informative, no learners. Exclusives: list the species.
   function fichas() {
     var out = [];
@@ -469,24 +508,25 @@
       [154, "fairy"]
     ];
     // Status table of each type: the moves, one per row; the effect is the one BONUS_ESTADO gives (EXTRA: moves
-    // without a stat bonus). A move nobody learns yet (sinAprendiz) stays out.
+    // without a stat bonus; FIXED_POWER: the power of those with fixed damage). A move nobody learns yet (sinAprendiz)
+    // stays out.
     var F = window.__PR_FICHAS || {};
     var ESTADO_TIPO = {
-      normal: ["sharpen", "work-up", "screech", "tail-whip", "leer", "splash", "pain-split", "harden", "growl", "roar", "growth", "reflect-type", "mind-reader", "wish", "glare", "mean-look", "whirlwind", "lovely-kiss", "yawn", "sing", "scary-face", "lock-on", "supersonic", "flash", "smokescreen", "focus-energy", "defense-curl", "endure", "soft-boiled", "disable", "milk-drink", "perish-song", "swords-dance", "double-team", "protect", "recover", "slack-off", "shell-smash", "morning-sun", "substitute", "belly-drum", "transform", "self-destruct", "explosion", "attract", "captivate", "minimize"],
+      normal: ["sharpen", "work-up", "screech", "tail-whip", "leer", "splash", "pain-split", "harden", "growl", "roar", "growth", "reflect-type", "mind-reader", "wish", "glare", "mean-look", "whirlwind", "lovely-kiss", "yawn", "sing", "scary-face", "lock-on", "supersonic", "flash", "smokescreen", "focus-energy", "defense-curl", "endure", "soft-boiled", "disable", "milk-drink", "perish-song", "swords-dance", "double-team", "protect", "recover", "slack-off", "shell-smash", "morning-sun", "substitute", "belly-drum", "transform", "self-destruct", "explosion", "attract", "captivate", "minimize", "sonic-boom", "super-fang", "bide", "guillotine", "horn-drill"],
       fire: ["sunny-day", "will-o-wisp"],
       water: ["rain-dance", "withdraw"],
       grass: ["grassy-terrain", "stun-spore", "sleep-powder", "leech-seed", "cotton-spore", "synthesis"],
       electric: ["electric-terrain", "charge", "thunder-wave"],
-      ice: ["snowscape", "haze"],
-      fighting: ["bulk-up", "final-gambit"],
+      ice: ["snowscape", "haze", "sheer-cold"],
+      fighting: ["bulk-up", "final-gambit", "counter", "seismic-toss"],
       poison: ["poison-gas", "poison-powder", "toxic", "toxic-spikes", "acid-armor"],
-      ground: ["spikes", "sand-attack"],
+      ground: ["spikes", "sand-attack", "fissure"],
       flying: ["defog", "roost"],
-      psychic: ["meditate", "reflect", "psychic-terrain", "gravity", "light-screen", "wonder-room", "magic-room", "hypnosis", "kinesis", "trick-room", "agility", "amnesia", "barrier", "rest", "calm-mind", "teleport"],
+      psychic: ["meditate", "reflect", "psychic-terrain", "gravity", "light-screen", "wonder-room", "magic-room", "hypnosis", "kinesis", "trick-room", "agility", "amnesia", "barrier", "rest", "calm-mind", "teleport", "mirror-coat", "psywave"],
       bug: ["string-shot", "spider-web", "quiver-dance"],
       rock: ["sandstorm", "stealth-rock", "rock-polish"],
-      ghost: ["confuse-ray", "destiny-bond"],
-      dragon: ["dragon-dance"],
+      ghost: ["confuse-ray", "destiny-bond", "night-shade", "nightmare"],
+      dragon: ["dragon-dance", "dragon-rage"],
       dark: ["taunt", "dark-void", "nasty-plot", "memento"],
       steel: ["iron-defense"],
       fairy: ["sweet-kiss", "mist", "charm", "moonlight", "misty-explosion"]
@@ -499,6 +539,7 @@
     };
     var t = tz(), stats = window.PR_IDIOMA.seccion("stats"), tipos = window.PR_IDIOMA.seccion("types");
     function efectoDe(id) {
+      if (FIXED_POWER[id]) return t.efectos.poder(FIXED_POWER[id]);
       var ex = EXTRA[id];
       if (ex) return ex[0] === "poder" ? t.efectos.y(t.efectos.poder(ex[1]), t.efectos[ex[2]]) : t.efectos[ex[0]];
       var b = BONUS_ESTADO[id] || {};
@@ -569,10 +610,21 @@
 
   window.__PR_Z = {
     match: match,
+    crystalType: crystalType,
+    // Whether the crystal it still has makes this attack stronger (Explosion has less power with it)
+    improves: function (actor, move) {
+      var c = match(actor, move);
+      return !!c && factorDe(move, c) >= 1;
+    },
     preparar: preparar,
     cancelar: cancelar,
     alLanzar: alLanzar,
     factorDano: factorDano,
+    fixedPower: fixedPower,
+    // The Z move this one goes out as while it has its crystal (attack bar); "" if none
+    nameFor: function (actor, move) { var c = match(actor, move); return c ? nombreZ(c) : ""; },
+    // Whether the crystal it still has turns this attack into a direct hit: then the CPU does not use Bide to protect itself
+    strikes: function (actor, move) { return !!FIXED_POWER[move.id] && !!match(actor, move); },
     potenciaZ: potenciaZ,
     fichas: fichas,
     nombreZ: nombreZ

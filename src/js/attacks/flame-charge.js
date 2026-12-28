@@ -51,6 +51,9 @@ import {
 import {
   t as E
 } from "/js/effects/fire-cloak.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var D = {
     embers: [16765503, 16754219, 16742938],
     smoke: 3484455,
@@ -102,7 +105,7 @@ var D = {
     fireOutAt = -1;
     hit = null;
     constructor(e, t) {
-      super(e, t), this.alcance = t.alcance, e.fx.floor.addChild(this.trail.mesh, this.marks), e.fx.world.addChild(this.cloak.mesh, this.torpedo.mesh, this.burst.mesh)
+      super(e, t), this.alcance = t.alcance, this.zone = zoneScale(this.caster), e.fx.floor.addChild(this.trail.mesh, this.marks), e.fx.world.addChild(this.cloak.mesh, this.torpedo.mesh, this.burst.mesh)
     }
     get phase() {
       return this.regla.nombreDeFase
@@ -154,12 +157,12 @@ var D = {
           let e = O;
           this.trail.setShape({
             center: this.origin,
-            half: this.alcance + 30,
+            half: this.alcance + 30 * this.zone,
             trazos: [{
               dx: this.dir.x * this.alcance,
               dz: this.dir.z * this.alcance,
-              anchoCentro: e.estelaAncho,
-              anchoPunta: e.estelaAncho * .85
+              anchoCentro: e.estelaAncho * this.zone,
+              anchoPunta: e.estelaAncho * .85 * this.zone
             }]
           }), this.ctx.fx.flash(D.flash, .06, .08);
           break
@@ -187,7 +190,7 @@ var D = {
       let n = i(this.t, f.aviso * .3, f.aviso);
       this.drawTorpedo(0, .95 * a(n), .6 + .4 * a(n));
       let r = this.ctx.fx.camX;
-      u(this.marks, this.caster.pos, 15 + 6 * t, r, D.heat, .24 * t), y(this.ctx, this.caster, this.acc, k.ignite, D.embers, e)
+      u(this.marks, this.caster.pos, (15 + 6 * t) * this.zone, r, D.heat, .24 * t), y(this.ctx, this.caster, this.acc, k.ignite, D.embers, e)
     }
     endRush() {
       this.fadeFrom = this.time, this.fireOutAt = this.time
@@ -249,12 +252,12 @@ var D = {
         return
       }
       let t = n(this.burstAt.x, this.burstAt.z, this.ctx.fx.camX),
-        r = O.burstRadius * t.scale * (this.hit ? 1 : .5);
+        r = O.burstRadius * this.zone * t.scale * (this.hit ? 1 : .5);
       this.burst.draw(t.sx, t.sy - this.burstAltura * t.scale, r, e)
     }
     drawShock(e) {
       let t = this.ctx.fx.camX,
-        n = 56 * a(e);
+        n = 56 * this.zone * a(e);
       u(this.marks, this.burstAt, n, t, D.heat, .22 * (1 - e)), l(this.marks, this.burstAt, n, t, {
         width: 3,
         color: D.ring,
@@ -310,7 +313,7 @@ var D = {
       for (this.acc.tongues += e * o.lenguas * t * Math.min(1, r / 60); this.acc.tongues >= 1;) {
         --this.acc.tongues;
         let e = Math.random() * r,
-          s = (Math.random() - .5) * o.estelaAncho * 1.4,
+          s = (Math.random() - .5) * o.estelaAncho * 1.4 * this.zone,
           c = {
             x: this.origin.x + this.dir.x * e - this.dir.z * s,
             z: this.origin.z + this.dir.z * e + this.dir.x * s

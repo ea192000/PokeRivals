@@ -87,7 +87,7 @@
 
   // ---- Earning EV (every finished battle against the CPU) ----
   // c = what one of your Pokémon did in the fight (arena.js): f / e physical / special damaging moves used, df / de
-  // physical / special hits received, vel jumps + dodges, ps HP lost in % of its max HP (summed over the fight), ko.
+  // physical / special hits received, vel jumps + dodges + status moves used, ps HP lost in % of its max HP (summed over the fight), ko.
   // Score: Attack f, Sp. Atk e, Defense df, Sp. Def de, Speed vel, HP one per 10% lost (it was 20%) + 1 if knocked out.
   function puntaje(c) {
     var n = function (v) { return Number.isFinite(v) && v > 0 ? Math.min(Math.floor(v), 100000) : 0; };
@@ -112,6 +112,23 @@
     return empate[Math.floor(rng() * empate.length) % empate.length];
   }
 
+  // ---- Friendship ----
+  // Hidden value of each Pokémon of a collection: it starts at 1 and goes up to 100. Every finished battle against the CPU
+  // gives 1 to those that fought, takes 1 from those of the team that did nothing (the same as for the EV: participo) and
+  // takes 2 from those that fainted. Each vitamin and each Rare Candy gives 1. The Fresh-Start Mochi takes it back to 1.
+  // Return, Frustration, Pika Papow and Veevee Volley take their power from it (js/effects/move-types.js). The CPU's
+  // Pokémon have none: with them those attacks always hit the hardest
+  var FRIENDSHIP_MIN = 1, FRIENDSHIP_MAX = 100;
+  function validFriendship(v) { return Number.isInteger(v) && v >= FRIENDSHIP_MIN && v <= FRIENDSHIP_MAX; }
+  function changeFriendship(v, delta) {
+    v = validFriendship(v) ? v : FRIENDSHIP_MIN;
+    return Math.max(FRIENDSHIP_MIN, Math.min(FRIENDSHIP_MAX, v + delta));
+  }
+  // After a battle. c: what it did there, one entry of esfuerzo (battle-loop.js)
+  function nextFriendship(v, c) {
+    return changeFriendship(v, (participo(c) ? 1 : -1) - (c.ko === true ? 2 : 0));
+  }
+
   // Multipliers of a nature by stat (only the two it changes), as stats-calc.js reads them
   function multiplicadores(id) {
     var d = DATOS[id], o = {};
@@ -132,6 +149,7 @@
     actor.__ev = ev;
     actor.__naturaleza = multiplicadores(nat);
     actor.__naturalezaId = nat;
+    if (validFriendship(m.friendship)) actor.__friendship = m.friendship;
     var base = actor.stats && actor.stats.ps > 0 ? actor.stats.ps : 1;
     var n = actor.nivel > 0 ? actor.nivel : 50;
     actor.maxHp = Math.floor((2 * base + 31 + ev.ps) * n / 100) + n + 10;
@@ -280,8 +298,8 @@
   // Uses it on the member (the server, after checking it serves); returns what changed
   function aplicarTienda(it, m) {
     if (it.k === "menta") { var antes = m.naturaleza; m.naturaleza = it.naturaleza; return { antes: antes }; }
-    if (it.k === "vitamina") { var n = vitaminaEntra(m.ev, it.stat); m.ev[it.stat] += n; return { suma: n }; }
-    var tenia = total(m.ev); m.ev = vacio(); return { quito: tenia };
+    if (it.k === "vitamina") { var n = vitaminaEntra(m.ev, it.stat); m.ev[it.stat] += n; m.friendship = changeFriendship(m.friendship, 1); return { suma: n }; }
+    var tenia = total(m.ev); m.ev = vacio(); m.friendship = FRIENDSHIP_MIN; return { quito: tenia };
   }
 
   window.__PR_NATURALEZAS = {
@@ -293,6 +311,7 @@
     valida: valida, vacio: vacio, total: total, evValido: evValido, copiaEv: copiaEv, azar: azar,
     evAzar: evAzar, evMaximo: evMaximo, fijo: fijo, multiplicadores: multiplicadores,
     puntaje: puntaje, participo: participo, statGanada: statGanada,
+    FRIENDSHIP_MAX: FRIENDSHIP_MAX, validFriendship: validFriendship, changeFriendship: changeFriendship, nextFriendship: nextFriendship,
     aplicarACombatiente: aplicarACombatiente, conocerEspecies: conocerEspecies, costoSalto: costoSalto, cansancioSalto: cansancioSalto, esquivaDex: esquivaDex, ritmoEsquiva: ritmoEsquiva,
     nombre: function (id) { return valida(id) ? (window.PR_IDIOMA.seccion("natures") || {})[id] || "" : ""; },
   };

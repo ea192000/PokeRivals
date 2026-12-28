@@ -16,7 +16,6 @@ import {
   s as u
 } from "/js/engine/filter.js";
 import {
-  f as d,
   p as f,
   t as p
 } from "/js/game/textures.js";
@@ -54,6 +53,20 @@ import {
 import {
   t as j
 } from "/js/rules/phase-rule.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
+
+// The table of the whip with this attacker's length (fanScale)
+function sized(actor, move) {
+  let k = fanScale(actor, move);
+  return {
+    ...w,
+    alcance: w.alcance * k,
+    alcanceExtra: w.alcanceExtra * k,
+    quemarropa: w.quemarropa * k
+  }
+}
 var M = .07,
   N = class extends j {
     dir;
@@ -64,7 +77,7 @@ var M = .07,
     swingStarted = !1;
     cracked = !1;
     constructor(e, n, r, i) {
-      super(e, n, r), this.dir = f(n.pos, i, t(n.direction)), this.centro = n.pos, n.faceTowardWorld(i), n.playOnce(`Charge`, `Swing`, `Attack`), n.lockControl(!0)
+      super(e, n, r), this.medida = sized(n, r), this.dir = f(n.pos, i, t(n.direction)), this.centro = n.pos, n.faceTowardWorld(i), n.playOnce(`Charge`, `Swing`, `Attack`), n.lockControl(!0)
     }
     update(e) {
       let k = S(this.t) === `carga` ? window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move && this.move.id) || 1 : 1;
@@ -78,7 +91,7 @@ var M = .07,
     checkHits() {
       let t = this.t - w.carga;
       for (let n of i(this.ctx, this.caster)) {
-        if (this.hit.has(n) || n.isInvulnerable || e(`melee`, n.estado) === 0 || !y(this.centro, this.dir, n.pos, t)) continue;
+        if (this.hit.has(n) || n.isInvulnerable || e(`melee`, n.estado) === 0 || !y(this.centro, this.dir, n.pos, t, this.medida)) continue;
         this.hit.add(n);
         let r = l(this.ctx, this.caster, n, {
           moveId: this.move.id,
@@ -114,7 +127,7 @@ var M = .07,
   L = class extends _ {
     dir;
     centro;
-    largo = b();
+    largo;
     vine = this.pieza(new A(D.puntos + 1, 0));
     trail = this.pieza(new A(F, 1));
     floor = this.pieza(new k);
@@ -128,7 +141,7 @@ var M = .07,
     abortT = -1;
     endT = 0;
     constructor(e, t) {
-      super(e, t), this.dir = t.dir, this.centro = t.centro, this.flare = this.pieza(new u(p().glow)), this.flare.anchor.set(.5), this.flare.tint = v.pale, this.flare.visible = !1, e.fx.floor.addChild(this.floor.mesh), e.fx.world.addChild(this.trail.mesh, this.vine.mesh, this.flare)
+      super(e, t), this.largo = b(t.medida), this.dir = t.dir, this.centro = t.centro, this.flare = this.pieza(new u(p().glow)), this.flare.anchor.set(.5), this.flare.tint = v.pale, this.flare.visible = !1, e.fx.floor.addChild(this.floor.mesh), e.fx.world.addChild(this.trail.mesh, this.vine.mesh, this.flare)
     }
     alFase(e) {
       e.nombre === `barrido` ? this.ctx.fx.shake(2, .1) : e.nombre === `golpe` && e.a ? this.strike(e.a) : e.nombre === `restalla` && this.crack()
@@ -509,22 +522,24 @@ var z = {
   cast: (e, t, n, r) => R(e, t, n, r),
   bot: {
     wants: (e, {
-      d: t
-    }) => t <= d(e) * .75
+      d: t,
+      self: n
+    }) => t <= b(sized(n, e)) * .75
   },
   cast: (e, t, n, r) => R(e, t, n, r, t => e.fx.add(new L(e, t))),
   indicator: {
     draw(e, {
       caster: t,
+      move: r,
       toCursor: n
     }) {
-      e.ring(t.pos, n, b(), {
+      e.ring(t.pos, n, b(sized(t, r)), {
         gap: 0,
         fill: .2,
         sector: w.arco / 2
       })
     },
-    wouldHit: e => m(e, `melee`).some(t => O(e.caster.pos, e.toCursor, t.pos))
+    wouldHit: e => m(e, `melee`).some(t => O(e.caster.pos, e.toCursor, t.pos, sized(e.caster, e.move)))
   }
 };
 export {

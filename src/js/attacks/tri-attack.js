@@ -60,6 +60,9 @@ import {
 import {
   r as L
 } from "/js/effects/flame-stream.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var R = {
   carga: a.corto,
   entreOrbes: .08,
@@ -73,17 +76,17 @@ var R = {
   probEstado: .2
 };
 
-function z(e, t) {
+function z(e, t, zone) {
   if (!(t > 0)) return 0;
   let n = Math.min(1, Math.max(0, e / t));
-  return R.radioTriangulo * (1 - n)
+  return R.radioTriangulo * zone * (1 - n)
 }
 
-function B(e, t, n) {
-  return z(e, t) + R.radioOrbe + n
+function B(e, t, n, zone) {
+  return z(e, t, zone) + R.radioOrbe * zone + n
 }
 
-function V(e, t, n, i, a, o, s, c) {
+function V(e, t, n, i, a, o, s, c, zone) {
   let l = Math.min(o, n + Math.max(0, i * a)),
     u = {
       x: e.x + t.x * n,
@@ -93,7 +96,7 @@ function V(e, t, n, i, a, o, s, c) {
       x: e.x + t.x * l,
       z: e.z + t.z * l
     },
-    f = r(u, d, s, B(n, o, c));
+    f = r(u, d, s, B(n, o, c, zone));
   return f ? {
     d: n + Math.hypot(f.at.x - u.x, f.at.z - u.z),
     centro: f.at,
@@ -112,7 +115,7 @@ function U(e, t, n) {
   return t < e ? H[Math.min(2, Math.max(0, Math.floor(n * 3)))] ?? null : null
 }
 
-function W(e, t, n, r, i) {
+function W(e, t, n, r, i, zone) {
   let a = {
       x: e.x + t.x * R.salida,
       z: e.z + t.z * R.salida
@@ -122,7 +125,7 @@ function W(e, t, n, r, i) {
     c = o * t.x + s * t.z,
     l = -o * t.z + s * t.x,
     u = Math.max(0, Math.min(n, c));
-  return Math.hypot(c - u, l) <= B(u, n, r)
+  return Math.hypot(c - u, l) <= B(u, n, r, zone)
 }
 var G = .6;
 
@@ -539,7 +542,7 @@ void main() {
     }
     drawOrbs(e, t, n, r, i, a = 1) {
       let o = this.centerScreen(e),
-        s = z(e, this.regla.alcance) * o.scale * a,
+        s = z(e, this.regla.alcance, this.regla.zone) * o.scale * a,
         c = this.salidaDesde(),
         l = this.regla.dir,
         u = {
@@ -549,7 +552,7 @@ void main() {
         d = q(o, s, this.spin, this.bases(u));
       this.lastOrbs = d, this.orbs.draw({
         orbes: d,
-        radius: R.radioOrbe * o.scale * X.orbScale,
+        radius: R.radioOrbe * this.regla.zone * o.scale * X.orbScale,
         grow: t,
         link: n,
         burst: r,
@@ -562,11 +565,12 @@ void main() {
       if (!t) return;
       let n = O(),
         r = this.centerScreen(this.regla.d).scale,
+        zone = this.regla.zone,
         [i, a, o] = t;
       for (this.acc.fire += e * Z.fire; this.acc.fire >= 1;) --this.acc.fire, this.ctx.fx.particles.spawn({
         texture: n.disc,
-        x: i.x + (Math.random() - .5) * 8 * r,
-        y: i.y + (Math.random() - .5) * 8 * r,
+        x: i.x + (Math.random() - .5) * 8 * r * zone,
+        y: i.y + (Math.random() - .5) * 8 * r * zone,
         vx: (Math.random() - .5) * 30 * r,
         vy: -(40 + Math.random() * 60) * r,
         gravity: -40 * r,
@@ -605,8 +609,8 @@ void main() {
       }
       for (this.acc.ice += e * Z.ice; this.acc.ice >= 1;) --this.acc.ice, this.ctx.fx.particles.spawn({
         texture: n.spark,
-        x: o.x + (Math.random() - .5) * 10 * r,
-        y: o.y + (Math.random() - .5) * 10 * r,
+        x: o.x + (Math.random() - .5) * 10 * r * zone,
+        y: o.y + (Math.random() - .5) * 10 * r * zone,
         vx: (Math.random() - .5) * 20 * r,
         vy: (10 + Math.random() * 30) * r,
         gravity: 50 * r,
@@ -674,8 +678,8 @@ void main() {
         x: n.x,
         y: n.y,
         life: .25,
-        scaleFrom: .4 * r,
-        scaleTo: 1.1 * r,
+        scaleFrom: .4 * r * this.regla.zone,
+        scaleTo: 1.1 * r * this.regla.zone,
         alphaFrom: .6,
         alphaTo: 0,
         tint: Y.flash,
@@ -703,7 +707,7 @@ void main() {
     lastAim;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.alcance = T(n) || 230, this.velocidad = n.velocidad ?? 760, this.dir = D(t.pos, r, l(t.direction)), this.lastAim = r, this.salida = this.salidaDesde(t.pos), this.hitsAtStart = t.hitsTaken, this.info = {
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.alcance = T(n) || 230, this.velocidad = n.velocidad ?? 760, this.dir = D(t.pos, r, l(t.direction)), this.lastAim = r, this.salida = this.salidaDesde(t.pos), this.hitsAtStart = t.hitsTaken, this.info = {
         owner: t,
         move: n,
         pos: this.salida,
@@ -711,7 +715,7 @@ void main() {
           x: 0,
           z: 0
         },
-        radio: R.radioTriangulo + R.radioOrbe
+        radio: (R.radioTriangulo + R.radioOrbe) * this.zone
       }, t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Shoot`, .3) || t.playHold(`Attack`, .3)
     }
     update(e) {
@@ -738,7 +742,7 @@ void main() {
     }
     updateFlight(e) {
       let t = ee(this.ctx, this.caster).filter(e => c(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(m),
-        r = V(this.salida, this.dir, this.d, this.velocidad, e, this.alcance, t, f.bodyRadius);
+        r = V(this.salida, this.dir, this.d, this.velocidad, e, this.alcance, t, f.bodyRadius, this.zone);
       this.d = r.d;
       let i = s(n(this.ctx), r.centro),
         a = u(n(this.ctx), this.info.pos, r.centro),
@@ -827,10 +831,11 @@ var de = {
           x: t.x + r.x * R.salida,
           z: t.z + r.z * R.salida
         },
-        o = F(R.radioOrbe);
-      e.lane(N(a, r, i, z(0, i) + o, o, 1)), e.feetRing(t, r)
+        zone = zoneScale(t),
+        o = F(R.radioOrbe * zone);
+      e.lane(N(a, r, i, z(0, i, zone) + o, o, 1)), e.feetRing(t, r)
     },
-    wouldHit: e => P(e, `proyectil`).some(t => W(e.caster.pos, e.toCursor, T(e.move), t.radioDeGolpe, t.pos))
+    wouldHit: e => P(e, `proyectil`).some(t => W(e.caster.pos, e.toCursor, T(e.move), t.radioDeGolpe, t.pos, zoneScale(e.caster)))
   }
 };
 export {

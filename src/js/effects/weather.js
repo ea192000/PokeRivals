@@ -1,6 +1,7 @@
 import { t as texturas } from "/js/game/textures.js";
 import { ja as pantalla, bo as arenaMundo, Wa as isOverVoid } from "/js/rules/regions.js";
 import { currentVisualMargin } from "/js/game/visual-margin.js";
+import { changesWith, typeUnder } from "/js/effects/field-moves.js";
 
 // Size of the current battle floor (dojo narrower than the stadium, etc.).
 // If it has not yet arrived from arena-*.js, uses the ctx map or the standard one (380×480).
@@ -520,14 +521,21 @@ var PISO_TEMPLADO = { earthquake: 1, bulldoze: 1 };
 // With Gravity: Flying/Levitating count (they can fall into the void in the nest; Ground hits them).
 // Under Gravity, whoever is "in the air" (Fly/Bounce…) also counts as grounded for damage:
 // those attacks are not blocked; they receive Ground and floor hits (estadoParaGolpe).
-function enSuelo(a) {
+// types: the ones to look at, if not its own.
+function enSuelo(a, types) {
   if (!a) return false;
   if (a.estado === "subsuelo") return false;
   if (hay("gravedad")) return true;
-  if ((a.tipos || []).indexOf("flying") >= 0) return false;
+  if ((types || a.tipos || []).indexOf("flying") >= 0) return false;
   if (pasivaDe(a) === "levitate") return false;
   if (a.estado === "aire") return false;
   return true;
+}
+// Who Spikes and Toxic Spikes reach: whoever is on the ground, by the types it defends with (a terastallized
+// Flying type may no longer be one)
+function spikesReach(a) {
+  var P = window.__PR_PASIVAS_COMBATE;
+  return enSuelo(a, P && P.tiposDefensa ? P.tiposDefensa(a) : null);
 }
 
 // Their sprite hovers when idle and walks when moving (Abra and their megas are in the always-floating list)
@@ -2194,7 +2202,7 @@ var POR_CLIMA = {
   "trick-room": "raro", "wonder-room": "extrana", "magic-room": "magica", gravity: "gravedad"
 };
 var MOV_HIELO = { "ice-beam": 1, "ice-punch": 1, "ice-fang": 1, blizzard: 1, "powder-snow": 1 };
-var MOV_RAYO = { thunder: 1, thunderbolt: 1 };
+var MOV_RAYO = { thunder: 1, thunderbolt: 1, "pika-papow": 1 };
 
 function vivos(lista) {
   var out = [];
@@ -2401,8 +2409,10 @@ function enCampoMagica(ctx, self, rival) {
 
 // Optional ctx: Gravity looks at the map (never in the nest).
 function puntaje(cual, mons, rival, ctx) {
-  var fuego = contar(mons, function (m) { return m.poder > 0 && m.tipo === "fire"; });
-  var agua = contar(mons, function (m) { return m.poder > 0 && m.tipo === "water"; });
+  // Weather Ball and Terrain Pulse count with the type they would have (field-moves.js)
+  var propios = contar(mons, function (m) { return changesWith(m, cual); });
+  var fuego = contar(mons, function (m) { return m.poder > 0 && typeUnder(m, cual) === "fire"; });
+  var agua = contar(mons, function (m) { return m.poder > 0 && typeUnder(m, cual) === "water"; });
   var cura = contar(mons, function (m) { return CURAS[m.id]; });
   var solar = contar(mons, function (m) { return m.id === "solar-beam"; });
   var rayo = contar(mons, function (m) { return MOV_RAYO[m.id]; });
@@ -2412,10 +2422,10 @@ function puntaje(cual, mons, rival, ctx) {
   var fisicos, especiales, def, sdef, tierra, ellos, nosotros;
   if (cual === "sol") return fuego + cura * 2 + solar - agua;
   if (cual === "lluvia") return agua + rayo * 2 - fuego - solar;
-  if (cual === "nieve") return (esHielo ? 2 : 0) + hielo * 2 - (esHielo || hielo ? 0 : cura);
-  if (cual === "electrico") return contar(mons, function (m) { return m.poder > 0 && m.tipo === "electric"; });
-  if (cual === "templado") return contar(mons, function (m) { return m.poder > 0 && m.tipo === "grass"; });
-  if (cual === "psiquico") return contar(mons, function (m) { return m.poder > 0 && m.tipo === "psychic"; });
+  if (cual === "nieve") return (esHielo ? 2 : 0) + hielo * 2 + propios - (esHielo || hielo ? 0 : cura);
+  if (cual === "electrico") return contar(mons, function (m) { return m.poder > 0 && typeUnder(m, cual) === "electric"; });
+  if (cual === "templado") return contar(mons, function (m) { return m.poder > 0 && typeUnder(m, cual) === "grass"; });
+  if (cual === "psiquico") return contar(mons, function (m) { return m.poder > 0 && typeUnder(m, cual) === "psychic"; });
   // Trick Room: caster vs rival (if there are several, the main one).
   if (cual === "raro") {
     var rp = rivalPrincipal(rival);
@@ -2469,15 +2479,16 @@ function puntaje(cual, mons, rival, ctx) {
     }
     return r > 0 ? r : 0;
   }
-  if (cual === "niebla") return 1;
+  if (cual === "niebla") return 1 + propios;
   if (cual === "arena") {
     if (!mons.length) return 0;
     var sufre = mons.some(function (m) { return !inmuneArena(m); });
     var rivArena = listaRivales(rival);
     var rivalSufre = !rivArena.length || rivArena.some(function (m) { return !inmuneArena(m); });
     var todosASalvo = mons.every(inmuneArena);
-    if (sufre && !esRoca) return rivalSufre ? 0 : -1;
-    if ((todosASalvo && (esRoca || rivalSufre)) || (esRoca && rivalSufre)) return 2;
+    if (sufre && !esRoca) return propios + (rivalSufre ? 0 : -1);
+    if ((todosASalvo && (esRoca || rivalSufre)) || (esRoca && rivalSufre)) return 2 + propios;
+    return propios;
   }
   return 0;
 }
@@ -2577,7 +2588,7 @@ function cartel(ctx, actor, texto, color) {
   try {
     var p = actor.bodyScreenPoint || actor.feetScreenPoint || { x: 0, y: 0 };
     var s = actor.depthScale || 1;
-    ctx.fx.floatingText({ x: p.x, y: p.y - 28 * s }, texto, color, s * 0.9);
+    ctx.fx.floatingText({ ...p, y: p.y - 28 * s }, texto, color, s * 0.9);
   } catch (e) {}
 }
 
@@ -2627,7 +2638,7 @@ if (typeof window !== "undefined") window.__PR_CLIMA = {
   actual: actual, actualTerreno: actualTerreno, actualSala: actualSala,
   marcas: marcas, hay: hay,
   efectivo: efectivo, dePasiva: dePasiva, mapaDe: mapaDe,
-  enSuelo: enSuelo, pisa: pisa, flota: flota, bajoTierra: bajoTierra, sinViento: sinViento, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
+  enSuelo: enSuelo, spikesReach: spikesReach, pisa: pisa, flota: flota, bajoTierra: bajoTierra, sinViento: sinViento, resbala: resbala, estadoParaGolpe: estadoParaGolpe,
   goteo: goteo, goteoCada: function () { return GOTEO_CADA; },
   factorVelocidad: factorVelocidad,
   bloqueaEsquivaYSalto: bloqueaEsquivaYSalto, bloqueaMovimiento: bloqueaMovimiento, sinSalto: sinSalto, sinEsquiva: sinEsquiva, atraviesaMuros: atraviesaMuros, cruzaBordes: cruzaBordes, cruzar: cruzar, avisoGravedad: avisoGravedad,
@@ -2652,7 +2663,7 @@ export function ataque(id, cual, color, opts) {
       var p = caster.bodyScreenPoint || caster.feetScreenPoint || { x: 0, y: 0 };
       var s = caster.depthScale || 1;
       var msg = texto();
-      ctx.fx.floatingText({ x: p.x, y: p.y - 28 * s }, msg, color, s * 0.9);
+      ctx.fx.floatingText({ ...p, y: p.y - 28 * s }, msg, color, s * 0.9);
     } catch (e) {}
     try { caster.playOnce && caster.playOnce("Charge", "Pose", "Attack"); } catch (e) {}
     return true;

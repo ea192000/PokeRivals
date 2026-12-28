@@ -48,7 +48,8 @@ void main() {
   float z = side * sqrt(max(0.0, 1.0 - min(1.0, xs * xs)));
   float h = (z * uK * r - Y) / uH;
   // coordenadas sobre la pared: ángulo (con el giro y la espiral) y altura
-  float th = atan(xs, z);
+  // the back half goes round its far side without a jump: with atan(xs, z) the angle went from +PI to -PI in the middle and the snow looked cut there
+  float th = uFront > 0.5 ? atan(xs, z) : 3.14159265 - atan(xs, -z);
   float a = th + t * uSpin + h * 3.2;
   float bands = fbm(vec2(a * 1.6 + uSeed, h * 4.5 - t * 1.6));
   float swirl = fbm(vec2(a * 3.0 - t * 0.7, h * 9.0 + bands * 2.0));

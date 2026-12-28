@@ -76,7 +76,7 @@ class Deslumbrar extends ReglaPorFases {
     let r = frente(Math.min(this.t - CONO.carga, CONO.expansion), this.radio);
     for (let e of rivales(this.ctx, this.caster)) {
       if (e.isInvulnerable || this.afectados.has(e) || !alcanza(this.origen, this.dir, e.pos, e.estado, r)) continue;
-      this.afectados.add(e), e.__golpeador = this.caster, paralizar(this.ctx, e, this.caster), e.__golpeador = null, this.emitirFase(`paraliza`, {
+      this.afectados.add(e), e.__golpeador = e.__statusFrom = this.caster, paralizar(this.ctx, e, this.caster), e.__golpeador = e.__statusFrom = null, this.emitirFase(`paraliza`, {
         a: e,
         en: e.pos
       });

@@ -74,7 +74,7 @@ var g = {
         t = d(this.caster.pos, this.regla.dir, e, this.ctx.fx.camX);
       return this.lastPlano = {
         ...t,
-        x: this.caster.spriteScreenCenter.x
+        escala: t.escala * (this.regla.perfil.escala ?? 1)
       }, this.lastPlano
     }
     dibujarTajo(e, t) {

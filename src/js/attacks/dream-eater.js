@@ -4,8 +4,12 @@ import {
   Ui as tocaPor,
   uo as cuerpo,
   ja as pantalla,
+  zi as entre,
   Xi as dirDe
 } from "/js/rules/regions.js";
+import {
+  l as enAlcance
+} from "/js/rules/rules.js";
 import {
   $ as rivales,
   gt as lista,
@@ -15,41 +19,59 @@ import {
 import {
   p as direccion,
   f as alcanceDe,
+  m as enCarril,
   t as texturas
 } from "/js/game/textures.js";
 import {
-  n as Lienzo
-} from "/js/engine/canvas-renderer.js";
+  CreepingShadow
+} from "/js/effects/creeping-shadow.js";
 import {
-  t as discoPiso
-} from "/js/game/floor-shapes.js";
+  o as anchoDeGuia
+} from "/js/game/indicator-shapes.js";
 import {
   t as ReglaPorFases
 } from "/js/rules/phase-rule.js";
 import {
   t as VistaDeRegla
 } from "/js/rules/rule-visual.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 
 // Dream Eater: the Pokémon stays still. A shadow leaves it along the ground to the rival and
-// comes back. Only if the rival is asleep: it leaves them motionless while Astonish's shadow
-// rises behind them (dark smoke and two glowing eyes), damages them, comes back as a ghost cloud and, on arrival, heals half (drain; Sheer Force removes it and Liquid Ooze flips it, like Leech Life).
+// comes back. Only if the rival is asleep: it gets under them, grows and holds them asleep while Astonish's shadow
+// rises behind them (pink smoke and two glowing eyes), damages them, comes back as a cloud and, on arrival, heals half (drain; Sheer Force removes it and Liquid Ooze flips it, like Leech Life).
 var V = {
     ida: 420,
     vuelta: 300,
     vueltaVacia: 900,
     toca: 14,
-    asoma: .6
+    asoma: .6,
+    // The rival is held (still and asleep) this long, renewed on every tick while the shadow is under it: if the move
+    // is cut short, nobody renews it and it wakes up by itself
+    retiene: .15,
+    // The shadow under the target: how long it takes to get there, and how far it shows around it
+    meterse: .16,
+    charco: 16,
+    // What it takes to fade once it is back
+    apaga: .14
   },
   COLOR = {
-    sombra: 1907997,
-    nube: [9055202, 6044813, 12611583]
+    // The pink of the Psychic type
+    rim: 0xe02f92,
+    core: 0x8a1258,
+    nube: [0xf0509c, 0xb8347e, 0xff9ccc]
   },
-  // Colors of Astonish's smoke and eyes (F in basicos-*.js)
   HUMO = {
-    humo: 2758720,
-    claro: 5913226,
+    humo: 0x9a2468,
+    claro: 0xee68a8,
     ojo: 16763135
   };
+
+// The marked point, no farther than the range: the shadow goes up to there
+function puntoDe(ctx, caster, punto, move) {
+  return enAlcance(ctx, caster, punto, alcanceDe(move) || 200)
+}
 
 class Comesuenos extends ReglaPorFases {
   fase = `carga`;
@@ -57,7 +79,8 @@ class Comesuenos extends ReglaPorFases {
     super(ctx, caster, move);
     this.carga = aviso.corto;
     this.dir = direccion(caster.pos, punto, dirDe(caster.direction));
-    this.alcance = alcanceDe(move) || 200;
+    this.alcance = entre(caster.pos, punto);
+    this.zone = zoneScale(caster);
     this.origen = caster.pos;
     this.pos = caster.pos;
     this.recorrido = 0;
@@ -84,7 +107,7 @@ class Comesuenos extends ReglaPorFases {
     }
     if (this.fase === `asoma`) {
       let b = this.blanco;
-      b?.isAlive && b.immobilize(.15);
+      b?.isAlive && this.retener(b);
       (this.t - this.asomaDesde >= V.asoma || !b?.isAlive) && this.comer(b);
       return !1;
     }
@@ -109,7 +132,7 @@ class Comesuenos extends ReglaPorFases {
   tocado() {
     for (let e of rivales(this.ctx, this.caster)) {
       if (e.isInvulnerable || tocaPor(`proyectil`, e.estado) === 0) continue;
-      if (Math.hypot(e.x - this.pos.x, e.z - this.pos.z) <= V.toca + cuerpo.bodyRadius) return e;
+      if (Math.hypot(e.x - this.pos.x, e.z - this.pos.z) <= V.toca * this.zone + cuerpo.bodyRadius) return e;
     }
     return null;
   }
@@ -118,10 +141,15 @@ class Comesuenos extends ReglaPorFases {
       a: b,
       en: b.pos
     }), this.volver(!1);
-    this.blanco = b, this.fase = `asoma`, this.asomaDesde = this.t, b.immobilize(.15), this.emitirFase(`asoma`, {
+    this.blanco = b, this.fase = `asoma`, this.asomaDesde = this.t, this.toque = this.pos, this.retener(b), this.emitirFase(`asoma`, {
       a: b,
       en: b.pos
     });
+  }
+  // Once the shadow has reached it, the rival stays asleep until the damage: neither the end of its sleep nor
+  // somebody else's hit saves it
+  retener(b) {
+    b.immobilize(V.retiene), b.isAsleep ? b.sleepLeft = Math.max(b.sleepLeft, V.retiene) : b.sleep(V.retiene), this.pos = b.pos
   }
   comer(b) {
     if (!b?.isAlive || !b.isAsleep) return this.emitirFase(`despierto`, {
@@ -136,7 +164,7 @@ class Comesuenos extends ReglaPorFases {
       contacto: `proyectil`,
       knockback: 0,
       stun: .1
-    }, this.pos);
+    }, this.toque);
     this.dano = r?.dano ?? 0;
     this.emitirFase(`come`, {
       a: b,
@@ -152,32 +180,43 @@ class Comesuenos extends ReglaPorFases {
 
 class VistaComesuenos extends VistaDeRegla {
   acc = 0;
+  // The radius of the shadow's head, how far its edge has crawled and how long it has been fading
+  cabeza = 0;
+  corre = 0;
+  apagada = 0;
   constructor(ctx, regla) {
     super(ctx, regla);
-    this.g = this.pieza(new Lienzo());
-    ctx.fx.floor.addChild(this.g);
+    this.sombra = this.pieza(new CreepingShadow(ctx, COLOR));
   }
   dibujar(dt) {
     this.dt = dt;
     let r = this.regla,
-      g = this.g,
+      z = r.zone,
       cam = this.ctx.fx.camX;
-    if (g.clear(), r.ahogado || r.liberada && r.fase === `vuelta` && !r.pos) return !0;
-    if (r.fase === `carga`) {
-      let k = Math.min(1, r.t / r.carga);
-      return discoPiso(g, this.caster.pos, 10 + 6 * k, cam, COLOR.sombra, .35 * k), !1;
-    }
-    if (r.liberada) return !0;
-    // The shadow extends from the Pokémon and blackens the whole path; on the way back it is gathered up
-    let desde = r.fase === `vuelta` ? this.caster.pos : r.origen,
-      lat = 1 + .12 * Math.sin(this.time * 14);
-    this.banda(g, desde, r.pos, 7 * lat, cam, .5);
-    this.banda(g, desde, r.pos, 3.5 * lat, cam, .45, 0);
-    discoPiso(g, r.pos, 9 * lat, cam, COLOR.sombra, .55);
-    r.fase === `asoma` && this.silueta(r);
+    if (r.liberada && (this.apagada += dt) >= V.apaga) return !0;
+    let carga = r.fase === `carga`,
+      k = carga ? Math.min(1, r.t / r.carga) : 1,
+      b = r.fase === `asoma` ? r.blanco : null,
+      m = b ? Math.min(1, (r.t - r.asomaDesde) / V.meterse) : 1,
+      // It gathers under the Pokémon, goes out with a small head and opens under the target
+      radio = carga ? (10 + 6 * k) * z : b ? this.radioBajo(b, z) : 9 * z;
+    this.cabeza += (radio - this.cabeza) * Math.min(1, dt * 16);
+    this.corre += dt * (r.fase === `vuelta` ? -90 : 90);
+    this.sombra.draw(r.fase === `ida` || b ? r.origen : this.caster.pos, m < 1 ? {
+      // From where it touched it to right under it
+      x: r.toque.x + (r.pos.x - r.toque.x) * m,
+      z: r.toque.z + (r.pos.z - r.toque.z) * m
+    } : carga ? this.caster.pos : r.pos, {
+      tail: 6.5 * z,
+      head: this.cabeza,
+      crawl: this.corre,
+      alpha: k * (1 - this.apagada / V.apaga)
+    }, cam);
+    if (r.liberada) return !1;
+    b && this.silueta(r);
     if (r.fase === `vuelta` && r.conNube) {
       let q = pantalla(r.pos.x, r.pos.z, cam),
-        s = q.scale,
+        s = q.scale * r.zone,
         tx = texturas();
       for (this.acc += dt * 60; this.acc >= 1;) {
         --this.acc;
@@ -196,19 +235,20 @@ class VistaComesuenos extends VistaDeRegla {
           tint: COLOR.nube[Math.floor(Math.random() * COLOR.nube.length)],
           rotation: Math.random() * 6.28,
           rotationSpeed: (Math.random() - .5) * 1.4,
-          depthScale: s
+          depthScale: q.scale
         });
       }
     }
     return !1;
   }
-  // Astonish's shadow: dark smoke rising behind the sleeping rival and two glowing eyes
+  // Astonish's shadow: pink smoke rising behind the sleeping rival and two glowing eyes
   silueta(r) {
     let b = r.blanco;
     if (!b?.isAlive) return;
     let tx = texturas(),
       k = (r.t - r.asomaDesde) / V.asoma,
-      s = b.depthScale ?? 1,
+      depth = b.depthScale ?? 1,
+      s = depth * r.zone,
       p = b.feetScreenPoint,
       cuerpo = 14 + 16 * Math.min(1, k * 2);
     for (this.humo = (this.humo ?? 0) + this.dt * 70; this.humo >= 1;) {
@@ -230,7 +270,7 @@ class VistaComesuenos extends VistaDeRegla {
         tint: Math.random() < .7 ? HUMO.humo : HUMO.claro,
         rotation: Math.random() * 6.28,
         rotationSpeed: (Math.random() - .5) * 2.8,
-        depthScale: s
+        depthScale: depth
       });
     }
     if (!this.ojos && k > .25) {
@@ -246,27 +286,18 @@ class VistaComesuenos extends VistaDeRegla {
         alphaTo: 0,
         tint: HUMO.ojo,
         blend: `add`,
-        depthScale: s
+        depthScale: depth
       });
     }
   }
-  banda(g, a, b, ancho, cam, alfa, color = COLOR.sombra) {
-    let dx = b.x - a.x,
-      dz = b.z - a.z,
-      d = Math.hypot(dx, dz);
-    if (d < 1) return;
-    let nx = -dz / d * ancho,
-      nz = dx / d * ancho,
-      p = [pantalla(a.x + nx, a.z + nz, cam), pantalla(b.x + nx, b.z + nz, cam), pantalla(b.x - nx, b.z - nz, cam), pantalla(a.x - nx, a.z - nz, cam)];
-    g.poly(p.flatMap(q => [q.sx, q.sy]), !0).fill({
-      color,
-      alpha: alfa
-    });
+  // Under the target: wider than its drawing, whatever its size
+  radioBajo(b, z) {
+    return (b.data?.anchoPx ?? 28) / 2 * (b.sizeFactor || 1) + V.charco * z
   }
 }
 
 function lanzar(e, t, n, r, ver) {
-  let a = new Comesuenos(e, t, n, r);
+  let a = new Comesuenos(e, t, n, puntoDe(e, t, r, n));
   return ver?.(a), lista(e).add(a), !0;
 }
 var d = {
@@ -280,13 +311,31 @@ var d = {
   },
   indicator: {
     draw(e, {
+      ctx: t,
+      caster: n,
+      move: r,
+      cursor: i,
+      toCursor: a
+    }) {
+      let o = puntoDe(t, n, i, r),
+        s = zoneScale(n);
+      e.rangeCircle(n.pos, alcanceDe(r) || 200), e.flatLane(n.pos, a, entre(n.pos, o), 6 * s), e.target(o, a, anchoDeGuia(V.toca * s), {
+        gap: 0,
+        fill: .2
+      }), e.feetRing(n, a)
+    },
+    // The same measure the shadow touches with
+    wouldHit({
+      ctx: e,
       caster: t,
       move: n,
-      toCursor: r
+      cursor: r,
+      toCursor: i
     }) {
-      e.arrow(t.pos, r, alcanceDe(n) || 200, 10)
-    },
-    wouldHit: () => !0
+      let a = entre(t.pos, puntoDe(e, t, r, n)),
+        o = V.toca * zoneScale(t) + cuerpo.bodyRadius;
+      return rivales(e, t).some(e => !e.isInvulnerable && tocaPor(`proyectil`, e.estado) !== 0 && enCarril(t.pos, i, a, () => o, e.pos))
+    }
   }
 };
 export {

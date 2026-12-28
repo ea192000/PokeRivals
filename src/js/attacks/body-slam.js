@@ -59,6 +59,7 @@ import {
   t as V
 } from "/js/effects/headbutt-art.js";
 import { FallingGlow } from "/js/effects/falling-glow.js";
+import { zoneScale } from "/js/effects/range.js";
 
 // Heavy Slam and Heat Crash: power from how many times heavier the user is than the foe (official table)
 var POWER_BY_RATIO = [[5, 120], [4, 100], [3, 80], [2, 60]],
@@ -207,7 +208,7 @@ void main() {
     hitsAtStart;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.destino = r, this.origin = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.play(`Charge`, !0)
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.destino = r, this.origin = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.play(`Charge`, !0)
     }
     update(e) {
       if (this.caster.isRetired) return this.released = !0, this.fase = `fin`, !0;
@@ -242,7 +243,7 @@ void main() {
     }
     slam() {
       this.land(), this.fase = `aplaston`, this.t = 0;
-      let e = h(this.ctx, this.caster).filter(e => !e.isInvulnerable && i(`melee`, e.estado) > 0 && f(this.destino, e.pos, e.estado, a(e)));
+      let e = h(this.ctx, this.caster).filter(e => !e.isInvulnerable && i(`melee`, e.estado) > 0 && f(this.destino, e.pos, e.estado, a(e), this.zone));
       this.pego = !1;
       for (let t of e) {
         let e = w(this.ctx, this.caster, t, {
@@ -298,8 +299,9 @@ var Y = {
     bot: {
       wants: (e, {
         d: t,
-        player: n
-      }) => t <= M(e) + d.radio * .6 + a(n)
+        player: n,
+        self: r
+      }) => t <= M(e) + d.radio * zoneScale(r) * .6 + a(n)
     }
   },
   X = {
@@ -437,7 +439,7 @@ var Y = {
         this.mark.hide();
         return
       }
-      let n = this.floorEllipse(d.radio),
+      let n = this.floorEllipse(d.radio * this.regla.zone),
         r = 0,
         i = 0,
         a = 1;
@@ -461,7 +463,7 @@ var Y = {
         return
       }
       let e = this.time - this.slamAt,
-        t = this.floorEllipse(d.radio * Z.ringOver);
+        t = this.floorEllipse(d.radio * this.regla.zone * Z.ringOver);
       this.ring.draw({
         cx: t.cx,
         cy: t.cy,
@@ -544,7 +546,7 @@ var Y = {
     }
     emitDustRing(e) {
       let t = F(),
-        n = this.floorEllipse(d.radio * .8),
+        n = this.floorEllipse(d.radio * this.regla.zone * .8),
         r = this.pego ? 22 : 16;
       this.ctx.fx.smoke.burst(r, i => {
         let a = i / r * Math.PI * 2 + Math.random() * .3,
@@ -630,12 +632,12 @@ var Y = {
         toCursor: a
       }) {
         let o = M(r);
-        e.rangeCircle(n.pos, o), e.target(q(t, n, i, o, a), a, d.radio, {
+        e.rangeCircle(n.pos, o), e.target(q(t, n, i, o, a), a, d.radio * zoneScale(n), {
           gap: 0,
           fill: .22
         }), e.feetRing(n, a)
       },
-      wouldHit: e => L(e, `melee`, q(e.ctx, e.caster, e.cursor, M(e.move), e.toCursor), d.radio, !0)
+      wouldHit: e => L(e, `melee`, q(e.ctx, e.caster, e.cursor, M(e.move), e.toCursor), d.radio * zoneScale(e.caster), !0)
     }
   };
 return $

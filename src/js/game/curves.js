@@ -14,8 +14,8 @@ import {
   dibujarEstallido
 } from "/js/effects/burst-visual.js";
 import {
-  ajustarTipoFuriaTaurina
-} from "/js/effects/raging-bull-type.js";
+  bindMoveTypes
+} from "/js/effects/move-types.js";
 import {
   $i as n,
   $r as r,
@@ -55,7 +55,6 @@ import {
   ea as _,
   eo as be,
   fa as xe,
-  h as Se,
   ha as Ce,
   ia as we,
   io as Te,
@@ -307,41 +306,7 @@ var Ot = {
 function kt(e, t) {
   return Ot[e]?.includes(t) ?? !1
 }
-var T = {
-    duracion: 1.2,
-    dano: 1.2,
-    velocidad: 1.15
-  },
-  At = class {
-    abierto;
-    origen;
-    restante = 0;
-    lanzar(e, t) {
-      this.abierto = t ? e : void 0
-    }
-    conectar(e) {
-      return this.abierto === e && (this.abierto = void 0, this.origen = e, this.restante = T.duracion, !0)
-    }
-    tick(e) {
-      this.restante <= 0 || (this.restante = Math.max(0, this.restante - e), this.restante <= 0 && (this.origen = void 0))
-    }
-    get activo() {
-      return this.restante > 0
-    }
-    get segundos() {
-      return this.restante
-    }
-    factorDeDano(e) {
-      return this.activo && e !== this.origen ? T.dano : 1
-    }
-    factorDeVelocidad() {
-      return this.activo ? T.velocidad : 1
-    }
-    limpiar() {
-      this.abierto = void 0, this.origen = void 0, this.restante = 0
-    }
-  },
-  E = {
+var E = {
     duracion: .5,
     altura: 22,
     cooldown: .5,
@@ -1146,7 +1111,7 @@ var Dn = class {
   retired = !1;
   idleName;
   constructor(e, t, n, r = 50) {
-    this.key = e, n = ajustarTipoFuriaTaurina(this, n), this.data = t, this.sizeFactor = de(t.alturaM, t.altoPx), this.alcanceFactor = d(t.altoPx, this.sizeFactor), this.radioDeGolpe = p(t.anchoPx, this.sizeFactor), this.currentMoves = n, this.stats = t.stats, this.tipos = t.tipos, this.nivel = te(r), this.maxHp = fe(t.stats.ps, this.nivel, !0), this.hp = this.maxHp, this.recursos = new Ke(n), this.names = On(t);
+    this.key = e, n = bindMoveTypes(this, n), this.data = t, this.sizeFactor = de(t.alturaM, t.altoPx), this.alcanceFactor = d(t.altoPx, this.sizeFactor), this.radioDeGolpe = p(t.anchoPx, this.sizeFactor), this.currentMoves = n, this.stats = t.stats, this.tipos = t.tipos, this.nivel = te(r), this.maxHp = fe(t.stats.ps, this.nivel, !0), this.hp = this.maxHp, this.recursos = new Ke(n), this.names = On(t);
     let i = et(t, `Idle`),
       a = i ? t.animaciones[i] : void 0;
     if (!i || !a) throw Error(window.PR_CONSOLA.texto(`sinIdleNiAlias`, [t.nombre]));
@@ -1193,7 +1158,7 @@ var Dn = class {
     return this.currentMoves
   }
   setMoves(e) {
-    e = ajustarTipoFuriaTaurina(this, e), this.currentMoves = e, this.recursos.reiniciar(e), this.selected >= e.length && (this.selected = 0)
+    e = bindMoveTypes(this, e), this.currentMoves = e, this.recursos.reiniciar(e), this.selected >= e.length && (this.selected = 0)
   }
   get selectedMove() {
     return this.moves[this.selected]
@@ -1243,7 +1208,8 @@ var Dn = class {
     let n = et(this.data, e);
     e === `Hurt` && n === this.idleName && !this.fainted && (t = !0);
     let turns = turnsByRows(this.data, e, n);
-    return n ? (this.anim.nombre === n && this.anim.loop === t && !this.anim.done && (this.anim.turn !== void 0) === turns || (this.anim = F(n, t), turns && (this.anim.turn = 0), this.refreshTexture()), !0) : !1
+    // A new animation is not held: the frame another attack stopped at would freeze this one for good
+    return n ? (this.anim.nombre === n && this.anim.loop === t && !this.anim.done && (this.anim.turn !== void 0) === turns || (this.holdFrame = null, this.anim = F(n, t), turns && (this.anim.turn = 0), this.refreshTexture()), !0) : !1
   }
   get isTurning() {
     return this.anim.turn !== void 0
@@ -1341,7 +1307,8 @@ var R = {
     // Official: +1 Attack per hit received, up to +6 (it was +2 until the stats rework)
     subidas: 6
   },
-  // Rollout streak window: 3 → 4 s
+  // One streak for every attack that builds up (Rollout, Fury Cutter): seconds it waits for the next hit and its cap
+  // (2 doublings, ×4)
   z = {
     ventana: 4,
     racha: 2
@@ -1358,6 +1325,22 @@ function Pn(e) {
 
 function Fn(e) {
   return 2 ** Math.max(0, Math.min(z.racha, Math.trunc(e)))
+}
+
+// A hit that lands: it reaches the rival, nobody blocks it, it does not miss and it has some effect (whoever endures at
+// 1 HP loses nothing and it still landed). The one rule of the attacks with a streak
+function hitLands(e) {
+  return !!e && !e.bloqueado && !e.fallo && e.efectividad > 0
+}
+
+// An attack with a streak finished: if it landed, the streak goes up and «On a roll!» shows; if not, it is cut.
+// r: the level it was cast with
+function streakHit(e, t, n, r = t.menores.streak) {
+  t.menores.setStreak(n ? r + 1 : 0), n && V(e, {
+    tipo: `cartel`,
+    a: t,
+    cual: `racha`
+  })
 }
 
 function In(e) {
@@ -1391,10 +1374,11 @@ var zn = class {
     ultimo = null;
     furiaLeft = 0;
     furiaSubidas = 0;
-    rodarN = 0;
-    rodarLeft = 0;
+    streakN = 0;
+    streakLeft = 0;
     desdeGolpe = 1 / 0;
     trabaLeft = 0;
+    trabaPor = null;
     get ceguera() {
       return this.cegueraLeft > 0 ? this.cegueraN : 0
     }
@@ -1452,15 +1436,25 @@ var zn = class {
     subirPorFuria() {
       return this.furiaLeft <= 0 || this.furiaSubidas >= Mn.subidas ? !1 : (this.furiaSubidas++, !0)
     }
-    get rachaDeRodar() {
-      return this.rodarLeft > 0 ? this.rodarN : 0
+    // One streak for all the attacks that build up (Rollout, Fury Cutter): each hit in a row raises it (streakHit) and
+    // Defense Curl adds to it. A miss of one of them cuts it, or z.ventana seconds without another
+    get streak() {
+      return this.streakLeft > 0 ? this.streakN : 0
     }
-    rodo(e) {
-      this.rodarN = e ? Math.min(z.racha, this.rachaDeRodar + 1) : 0, this.rodarLeft = e ? z.ventana : 0
+    setStreak(e) {
+      this.streakN = Math.max(0, Math.min(z.racha, e)), this.streakLeft = this.streakN > 0 ? z.ventana : 0
     }
-    // Defense Curl: +n to Rollout's streak (up to its cap), for the streak window
-    subirRachaDeRodar(n) {
-      this.rodarN = Math.min(z.racha, this.rachaDeRodar + n), this.rodarLeft = z.ventana
+    // Its next hit is stronger («furia» chip and square, effect-icons.js): Rage, the streak, Charge waiting for its
+    // Electric hit, or an attack that hits back (revengeWindow, regions.js) while it is ready
+    get fury() {
+      return this.enfurecido || this.streakReady || prCargas.has(this.dueno) || this.revengeReady
+    }
+    // Only with an attack that uses it (buildsUp, regions.js): Defense Curl alone gives nothing
+    get streakReady() {
+      return this.streak > 0 && this.dueno.moves.some(e => e.buildsUp)
+    }
+    get revengeReady() {
+      return this.dueno.moves.some(e => e.revengeWindow > 0 && this.golpeadoHace(e.revengeWindow))
     }
     marcarGolpe() {
       this.desdeGolpe = 0
@@ -1474,14 +1468,15 @@ var zn = class {
     get trabaRestante() {
       return this.trabaLeft
     }
-    trabar(e = Nn.segundos) {
-      this.trabaLeft = Math.max(this.trabaLeft, Math.max(0, e))
+    // by: the name of what traps it, as a path of the language files
+    trabar(e, by) {
+      this.trabaLeft = Math.max(this.trabaLeft, Math.max(0, e)), this.trabaPor = by
     }
     tick(e) {
-      this.trabaLeft > 0 && (this.trabaLeft = Math.max(0, this.trabaLeft - e)), this.desdeGolpe < 1 / 0 && (this.desdeGolpe += e), this.furiaLeft > 0 && (this.furiaLeft = Math.max(0, this.furiaLeft - e)), this.rodarLeft > 0 && (this.rodarLeft = Math.max(0, this.rodarLeft - e)), this.cegueraLeft > 0 && (this.cegueraLeft = Math.max(0, this.cegueraLeft - e)), this.fijadoLeft.fisico > 0 && (this.fijadoLeft.fisico = Math.max(0, this.fijadoLeft.fisico - e)), this.fijadoLeft.especial > 0 && (this.fijadoLeft.especial = Math.max(0, this.fijadoLeft.especial - e)), this.focoLeft > 0 && (this.focoLeft = Math.max(0, this.focoLeft - e)), this.anuladoLeft > 0 && (this.anuladoLeft = Math.max(0, this.anuladoLeft - e)), this.enamoradoLeft > 0 && (this.enamoradoLeft = Math.max(0, this.enamoradoLeft - e))
+      this.trabaLeft > 0 && (this.trabaLeft = Math.max(0, this.trabaLeft - e)), this.desdeGolpe < 1 / 0 && (this.desdeGolpe += e), this.furiaLeft > 0 && (this.furiaLeft = Math.max(0, this.furiaLeft - e)), this.streakLeft > 0 && (this.streakLeft = Math.max(0, this.streakLeft - e)), this.cegueraLeft > 0 && (this.cegueraLeft = Math.max(0, this.cegueraLeft - e)), this.fijadoLeft.fisico > 0 && (this.fijadoLeft.fisico = Math.max(0, this.fijadoLeft.fisico - e)), this.fijadoLeft.especial > 0 && (this.fijadoLeft.especial = Math.max(0, this.fijadoLeft.especial - e)), this.focoLeft > 0 && (this.focoLeft = Math.max(0, this.focoLeft - e)), this.anuladoLeft > 0 && (this.anuladoLeft = Math.max(0, this.anuladoLeft - e)), this.enamoradoLeft > 0 && (this.enamoradoLeft = Math.max(0, this.enamoradoLeft - e))
     }
     limpiar() {
-      this.cegueraLeft = 0, this.cegueraN = 0, this.fijadoLeft.fisico = 0, this.fijadoLeft.especial = 0, this.focoLeft = 0, this.anuladoId = null, this.anuladoLeft = 0, this.enamoradoLeft = 0, this.ultimo = null, this.furiaLeft = 0, this.furiaSubidas = 0, this.rodarN = 0, this.rodarLeft = 0, this.desdeGolpe = 1 / 0, this.trabaLeft = 0
+      this.cegueraLeft = 0, this.cegueraN = 0, this.fijadoLeft.fisico = 0, this.fijadoLeft.especial = 0, this.focoLeft = 0, this.anuladoId = null, this.anuladoLeft = 0, this.enamoradoLeft = 0, this.ultimo = null, this.furiaLeft = 0, this.furiaSubidas = 0, this.streakN = 0, this.streakLeft = 0, this.desdeGolpe = 1 / 0, this.trabaLeft = 0
     }
   },
   Bn = class extends Dn {
@@ -2273,7 +2268,6 @@ var Yn = {
   er = 16739179,
   tr = class extends Zn {
     salidaEnCurso = null;
-    momentum = new At;
     launchGraceLeft = 0;
     lockIsAttack = !1;
     looseAttackLeft = 0;
@@ -2295,14 +2289,13 @@ var Yn = {
     objetos = null;
     get speed() {
       let e = this.isParalyzed ? b.factorVelocidad : 1,
-        t = this.momentum.factorDeVelocidad(),
         n = Ae(this.mapa, this),
         PS = window.__PR_STATS;
       // Stats rework: movement from the current Speed stat (level, stages, abilities, items, paralysis)
-      // with Trick Room; then the game's own movement layer: action speedFactor, momentum, water, Dynamax
+      // with Trick Room; then the game's own movement layer: action speedFactor, water, Dynamax
       // (passives factorVelocidad) and the strongest slow-down of a move.
-      if (PS) return PS.movimiento(this) * this.speedFactor * t * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * PS.factorFrenada(this);
-      return me(this.stats.velocidad) * De(this.stageOf(`velocidad`)) * this.speedFactor * e * t * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * (window.__PR_CLIMA?.factorVelocidad?.(this) ?? 1) * (this.objetos?.lleva(`panuelo`) && this.moves?.length === 1 ? Y.eleccion : 1) * (prExclusivoSinTransformar(this, `polvoVeloz`) ? Y.polvoVeloz : 1)
+      if (PS) return PS.movimiento(this) * this.speedFactor * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * PS.factorFrenada(this);
+      return me(this.stats.velocidad) * De(this.stageOf(`velocidad`)) * this.speedFactor * e * n * (window.__PR_PASIVAS_COMBATE?.factorVelocidad?.(this) ?? 1) * (window.__PR_CLIMA?.factorVelocidad?.(this) ?? 1) * (this.objetos?.lleva(`panuelo`) && this.moves?.length === 1 ? Y.eleccion : 1) * (prExclusivoSinTransformar(this, `polvoVeloz`) ? Y.polvoVeloz : 1)
     }
     get isResting() {
       return Qe() && !this.fainted && this.sleepLeft <= 0 && this.anim.nombre === `Sleep`
@@ -2370,16 +2363,7 @@ var Yn = {
       return !this.isBusy && this.recursos.alcanza(e) && !this.menores.estaAnulado(e.id) && !this.menores.enamorado && (e.familia !== `curacion` || this.curasQueQuedan > 0) && !window.__PR_CLIMA?.bloqueaMovimiento?.(this, e)
     }
     spend(e) {
-      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, this.momentum.lanzar(e.id, tieneFamiliaCd(e, `carga`)), e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e), window.__PR_Z?.alLanzar?.(this, e, this.__zCast?.ctx)
-    }
-    connectMomentum(e) {
-      return this.momentum.conectar(e)
-    }
-    momentumDamageFactor(e) {
-      return this.momentum.factorDeDano(e) * this.refuerzoDeDano
-    }
-    get momentumLeft() {
-      return this.momentum.segundos
+      Bt(this, e.id), this.menores.usar(e.id), _t(`lanzar`) && this.reveal(), this.locked ? this.lockIsAttack = !0 : this.looseAttackLeft = P.ventanaSuelta, e.familia === `curacion` && this.curasQueQuedan--, this.recursos.gastar(e, this.moves), window.__PR_DINAMAX?.alLanzar?.(this, e), window.__PR_Z?.alLanzar?.(this, e, this.__zCast?.ctx)
     }
     get canBeLaunched() {
       return Xt(this.launchGraceLeft)
@@ -2554,7 +2538,7 @@ var Yn = {
       }, this.direction = n, this.stunLeft = 0, this.invulnerableLeft = 1, this.recursos.rearmar(this.moves), this.dashCooldownLeft = 0, this.recursos.limpiarDevoluciones(), this.alQuitarTinte(), this.anim = F(this.idleName, !0), this.refreshTexture(), this.drawBars()
     }
     resetCombatState() {
-      this.locked = !1, this.jumping = !1, this.allowMoveWhileLocked = !1, this.speedFactor = 1, this.salidaEnCurso = null, this.enCinta = !1, this.derribadoLeft = 0, this.altura = 0, this.estado = `suelo`, this.holdFrame = null, this.invisibleLeft = 0, this.reveladoLeft = 0, this.sombraConteo = 0, this.reveladoPorGolpeLeft = 0, this.armored = !1, this.momentum.limpiar(), this.retornos.limpiar(), this.launchGraceLeft = 0, this.dashRestoredBy = null, this.limpiarAlterados(), this.setHidden(!1), this.setSquash(1)
+      this.locked = !1, this.jumping = !1, this.allowMoveWhileLocked = !1, this.speedFactor = 1, this.salidaEnCurso = null, this.enCinta = !1, this.derribadoLeft = 0, this.altura = 0, this.estado = `suelo`, this.holdFrame = null, this.invisibleLeft = 0, this.reveladoLeft = 0, this.sombraConteo = 0, this.reveladoPorGolpeLeft = 0, this.armored = !1, this.retornos.limpiar(), this.launchGraceLeft = 0, this.dashRestoredBy = null, this.limpiarAlterados(), this.setHidden(!1), this.setSquash(1)
     }
     update(e) {
       let t = e / 60;
@@ -2585,7 +2569,7 @@ var Yn = {
       this.sleepLeft > 0 && this.anim.nombre === this.idleName && this.play(`Sleep`, !0), this.refreshTexture()
     }
     tickTimers(e) {
-      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e * (window.__PR_NATURALEZAS?.ritmoEsquiva?.(this) ?? 1)), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.momentum.tick(e), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
+      this.invulnerableLeft = Math.max(0, this.invulnerableLeft - e), this.invisibleLeft = Math.max(0, this.invisibleLeft - e), this.reveladoLeft = Math.max(0, this.reveladoLeft - e), this.reveladoPorGolpeLeft = Math.max(0, this.reveladoPorGolpeLeft - e), this.stunLeft = Math.max(0, this.stunLeft - e), this.stunLargoLeft = Math.max(0, (this.stunLargoLeft || 0) - e), this.tickHielo(e), this.tickSueno(e), this.looseAttackLeft = Math.max(0, this.looseAttackLeft - e), this.dashCooldownLeft = Math.max(0, this.dashCooldownLeft - e * (window.__PR_NATURALEZAS?.ritmoEsquiva?.(this) ?? 1)), this.dashCooldownLeft <= 0 && (this.dashExtra = this.dashExtraMax), this.jumpCooldownLeft = Math.max(0, this.jumpCooldownLeft - e), this.derribadoLeft = Math.max(0, this.derribadoLeft - e), this.recursos.tick(e * (window.__PR_PASIVAS_COMBATE?.factorRecarga?.(this) || 1)), this.recursos.sincronizarEleccion?.(this.moves), this.clock += e, this.launchGraceLeft = Math.max(0, this.launchGraceLeft - e), this.tickAlterados(e)
     }
     tickEnergy(e) {
       // The bar does not refill in the air: only from the landing on
@@ -2905,6 +2889,11 @@ function Mr(e) {
 function K(e) {
   return U.has(e) || Ar(e)
 }
+
+// Statuses reach a child like any other Pokémon. Whoever is protected and a decoy, never
+function statusProof(e) {
+  return U.has(e) || G.has(e)
+}
 var q = new Map;
 
 function Nr(e, t) {
@@ -3044,9 +3033,8 @@ function $r(e, t) {
   return !(t > 0) || !(e > 0) ? 0 : Math.max(1, Math.round(e * qr.multiplicador))
 }
 
-function ei(e, t, n, r) {
-  let i = Yr[e];
-  return o(t, n, r, i.radio, i.arco)
+function ei(e, t, n, r, a = Yr[e].radio) {
+  return o(t, n, r, a, Yr[e].arco)
 }
 var Y = {
     zidra: {
@@ -3254,6 +3242,15 @@ function ni(e, t, n) {
 }
 var ri = new Set([`melee`, `picado`, `emerger`]);
 
+// Spends the gem of a type its holder still has, on the hit that uses it. Fixed damage spends it too, but it does not hit
+// harder, as in the originals
+function useGem(ctx, e, type) {
+  let n = e.objetos,
+    g = n?.bayaSinGastar(`gema`, type);
+  if (!g || window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(ctx, e)) return !1;
+  return li(ctx, e, n, g), !0
+}
+
 function ii(ctx, e, t) {
   let n = e.objetos;
   if (!n) return 1;
@@ -3267,10 +3264,7 @@ function ii(ctx, e, t) {
   n.lleva(`vidasfera`) && (f *= r.vidasfera.factor);
   n.lleva(`tipo`, t.tipo) && (f *= r.tipo);
   // Type gem: first matching-type damaging move hits harder, then consumes
-  let g = n.bayaSinGastar(`gema`, t.tipo);
-  if (g && (t.poder > 0 || (t.danoFijo ?? 0) > 0) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(ctx, e)) {
-    f *= r.gema, li(ctx, e, n, g)
-  }
+  t.poder > 0 && useGem(ctx, e, t.tipo) && (f *= r.gema);
   // Z crystal: damage × (Z power / base), once per cast (prepared in battle-scene before cast)
   f *= window.__PR_Z?.factorDano?.(e, t) ?? 1;
   return f
@@ -3315,6 +3309,7 @@ function oi(e, t, n, r, i) {
   return o && (i > 1 || o.tipo === `normal`) && !window.__PR_PASIVAS_COMBATE?.bloqueaBaya?.(e, n) && (a *= Y.resiste, li(e, n, n.objetos, o)), a
 }
 
+// Focus Sash: the damage n that would make t faint leaves it at 1 HP and spends the sash
 function si(e, t, n) {
   let r = t.objetos;
   return !r?.lleva(`banda`) || r.bandaGastada || n < t.hp || t.hp <= 1 || t.isInvulnerable ? n : (window.__PR_PASIVAS_COMBATE?.rumiaSalva?.(e, t, `bandaGastada`) || (r.bandaGastada = !0, window.__PR_PASIVAS_COMBATE?.trasGastarObjeto?.(e, t, `bandaGastada`)), V(e, {
@@ -3393,16 +3388,23 @@ function di(e) {
   return e === `light-screen` ? `light-screen` : `reflect`
 }
 
-function fi(e, t, n) {
-  return e.some(e => e.dueno === t && e.tipo === n)
+// Who a barrier covers: whoever put it and its ally (2 vs 2). When its owner leaves the field it goes away
+function covers(ctx, owner, actor) {
+  let side = ctx?.ladoDe?.(owner);
+  return owner === actor || side !== void 0 && ctx.ladoDe(actor) === side
 }
 
-function pi(e, t, n, r) {
-  return e.dueno === t && ui[e.tipo] === n && S(e.centro, r) <= e.radio
+// Whether the CPU does not need another one: its own is up, or it is inside its ally's
+function fi(e, t, n, ctx) {
+  return e.some(e => e.tipo === n && (e.dueno === t || covers(ctx, e.dueno, t) && S(e.centro, t.pos) <= e.radio))
 }
 
-function mi(e, t, n, r) {
-  let i = e.find(e => pi(e, t, n, r));
+function pi(e, t, n, r, ctx) {
+  return covers(ctx, e.dueno, t) && ui[e.tipo] === n && S(e.centro, r) <= e.radio
+}
+
+function mi(e, t, n, r, ctx) {
+  let i = e.find(e => pi(e, t, n, r, ctx));
   return i ? {
     factor: X.factor,
     barrera: i
@@ -3471,10 +3473,10 @@ function bi(e) {
   return Z.has(e)
 }
 
-function xi(e, t, n) {
+function xi(e, t, n, ctx) {
   return Z.size === 0 ? {
     factor: 1
-  } : mi([...Z], e, t, n)
+  } : mi([...Z], e, t, n, ctx)
 }
 
 function Si(e, t, n, r) {
@@ -3482,7 +3484,7 @@ function Si(e, t, n, r) {
   for (let e of i) Z.delete(e), e.alRomper?.();
   return i
 }
-// Charge: the next damaging Electric hit within 6 s does ×2 and spends it
+// Charge: the next damaging Electric hit within 4 s does ×2 and spends it
 var prCargaCfg = {
     segundos: 4,
     factor: 2
@@ -3548,7 +3550,7 @@ var Ci = 28;
 function wi(e) {
   let t = e.bodyScreenPoint;
   return {
-    x: t.x,
+    ...t,
     y: t.y - Ci * e.depthScale
   }
 }
@@ -3573,6 +3575,15 @@ function prSeguroFallo(e, actor) {
 }
 
 function Ti(e, t, n, r, i = t.pos) {
+  // A fixed-damage attack thrown with its Z crystal hits with power, like any other (server/logic/z-moves.js)
+  let zPower = r.danoFijo !== void 0 && window.__PR_Z?.fixedPower?.(t, r.moveId);
+  zPower && (r = {
+    ...r,
+    poder: zPower,
+    danoFijo: void 0,
+    noMata: !1,
+    instantKill: !1
+  });
   // The child's hits (parental-child.js) are the mother's, at half the damage
   if (t.__madre) {
     let k = window.__PR_PASIVAS_COMBATE?.HIJO_DANO ?? .5;
@@ -3643,7 +3654,8 @@ function Ti(e, t, n, r, i = t.pos) {
       o;
     PRm && (e.matriz = PRm);
     try {
-      if (r.moveId === `raging-bull` && aEfectividadFuria(e, n, r)) Si(t, n.pos, 0, [n]);
+      // Raging Bull and Brick Break break the barriers that cover whoever they hit
+      if ((r.moveId === `raging-bull` || r.moveId === `brick-break`) && aEfectividadFuria(e, n, r)) Si(t, n.pos, 0, yi().map(b => b.dueno).filter(owner => covers(e, owner, n)));
       o = Di(e, t, n, r, a.contacto)
     } finally {
       PRm && (e.matriz = PRmo)
@@ -3830,16 +3842,20 @@ function Di(e, t, n, r, i) {
   // Infiltrator: Reflect and Light Screen do not reduce its damage
   let o = window.__PR_PASIVAS_COMBATE?.sinPantalla?.(t) ? {
       factor: 1
-    } : xi(n, r.clase, n.pos),
+    } : xi(n, r.clase, n.pos, e),
     tiposDef = tiposDefDe(n);
   if (r.danoFijo !== void 0) {
-    let t = a(e.matriz, r.tipo, tiposDef) === 0;
+    // A status move that takes HP (Nightmare), as in the originals: no type is immune to it, Magic Guard stops it (it is
+    // not a direct hit) and it does not spend a gem
+    let status = r.clase === `estado`,
+      immune = status ? !!window.__PR_PASIVAS_COMBATE?.sinDanoIndirecto?.(n) : a(e.matriz, r.tipo, tiposDef) === 0;
+    immune || status || useGem(e, t, r.tipo);
     return {
       pantalla: o,
       r: {
         // Fixed damage: hits for what its text says through any REDUCE DAMAGE
-        dano: t ? 0 : r.danoFijo * (r.factor ?? 1) * i * (window.__PR_REGLAS_JUEGO?.compensaFijo?.() ?? 1),
-        efectividad: +!t
+        dano: immune ? 0 : r.danoFijo * (r.factor ?? 1) * i * (window.__PR_REGLAS_JUEGO?.compensaFijo?.() ?? 1),
+        efectividad: +!immune
       }
     }
   }
@@ -3872,7 +3888,7 @@ function Di(e, t, n, r, i) {
         nivel: n.nivel
       },
       matriz: e.matriz,
-      factor: (r.factor ?? 1) * i * o.factor * t.momentumDamageFactor(r.moveId) * ii(e, t, r) * s * factorClima(e, r, t, n) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
+      factor: (r.factor ?? 1) * i * o.factor * t.refuerzoDeDano * ii(e, t, r) * s * factorClima(e, r, t, n) * (window.__PR_PASIVAS_COMBATE?.factorDano?.(e, r, t, n, ri.has(r.contacto)) ?? 1) * prFactorCarga(e, t, tiposDef, r),
       defensaContra: r.defensaContra
     }),
     l = c.efectividad > 0 ? oi(e, t, n, r, c.efectividad) : 1;
@@ -3952,7 +3968,7 @@ function ki(e, t, n, r, i, a) {
   r.tipo === `fire` && n.isFrozen && n.thaw();
   let o = Mi(e, t, n, r),
     PRa = n.hp,
-    PRdano = si(e, n, Se(t, n.maxHp, Ue(i)));
+    PRdano = si(e, n, Ue(i));
   // Instant-kill attacks never faint who has Sturdy: they leave it at 1 HP
   r.noMata && window.__PR_PASIVAS_COMBATE?.esRobusto?.(n) && (PRdano = Math.min(PRdano, Math.max(0, n.hp - 1)));
   let s = n.takeHit(PRdano, a, prEmpuje(t, r.knockback, r), o);
@@ -3981,10 +3997,7 @@ function prDestino(e, t, n) {
 function Ai(e, t, n, r, i, a, o) {
   if (a.postura && n.isAlive && Qr(a.postura.clase, r.clase, i, a.esAgarre) && a.postura.recibir(t, i, o), i > 0 && r.moveId) {
     let i = t.refundCooldown(r.moveId, $e(r.moveId));
-    i > 0 && Ht(t, r.moveId, i), t.connectMomentum(r.moveId) && V(e, {
-      tipo: `impulso`,
-      quien: t
-    }), tieneFamiliaCd(Ge[r.moveId], `carga`) && n.restoreDash(t, r.moveId)
+    i > 0 && Ht(t, r.moveId, i), tieneFamiliaCd(Ge[r.moveId], `carga`) && n.restoreDash(t, r.moveId)
   }
   i > 0 && ci(e, t, n, r, i)
 }
@@ -4012,6 +4025,7 @@ function ji(e, t, n, r, i, a) {
     dano: o,
     efectividad: s,
     movimiento: r.moveId,
+    clase: r.clase,
     desde: a
   }), c.barrera && o > 0 && c.barrera.alAbsorber?.(a), o > 0 && n.menores.marcarGolpe(), wakeByHit(e, n, o, r.wakes), o > 0 && n.isAlive && n.menores.subirPorFuria() && Ji(e, n, `ataque`, 1, _.baja, 6)
 }
@@ -4076,6 +4090,7 @@ function Fi(e, t, n, r, i, o = t.pos) {
     dano: 0,
     efectividad: 0
   };
+  useGem(e, t, i.tipo);
   let s = Mi(e, t, n, {
       poder: 0,
       clase: `fisico`,
@@ -4154,7 +4169,7 @@ function PRtras(e, t, n) {
 }
 
 function Ri(e, t) {
-  return !t.isAlive || !s(t.tipos) || K(t) || PRbloq(e, t, `quemadura`) ? !1 : (t.burn(v.duracion) && (H(e).add(new vr(e, t)), V(e, {
+  return !t.isAlive || !s(t.tipos) || statusProof(t) || PRbloq(e, t, `quemadura`) ? !1 : (t.burn(v.duracion) && (H(e).add(new vr(e, t)), V(e, {
     tipo: `estado`,
     a: t,
     cual: `quemadura`,
@@ -4201,7 +4216,7 @@ function prGmaxMarcar(e, t, n) {
 }
 
 function zi(e, t, r) {
-  if (climaAhora(e) === `sol` || !t.isAlive || !_e(t.tipos) || K(t) || PRbloq(e, t, `congelado`)) return !1;
+  if (climaAhora(e) === `sol` || !t.isAlive || !_e(t.tipos) || statusProof(t) || PRbloq(e, t, `congelado`)) return !1;
   let i = Ii(e, t, `congelar`, n.duracion, r);
   return t.freeze(i.duracion) && (t.registerControl(`congelar`, i.duracion, i.fuente), i.reducido && Q(e, t), V(e, {
     tipo: `estado`,
@@ -4212,7 +4227,7 @@ function zi(e, t, r) {
 }
 
 function Bi(e, t) {
-  return !t.isAlive || !Be(t.tipos) || K(t) || PRbloq(e, t, `veneno`) ? !1 : (t.poison() && (H(e).add(new br(e, t)), V(e, {
+  return !t.isAlive || !Be(t.tipos) || statusProof(t) || PRbloq(e, t, `veneno`) ? !1 : (t.poison() && (H(e).add(new br(e, t)), V(e, {
     tipo: `estado`,
     a: t,
     cual: `veneno`,
@@ -4221,7 +4236,7 @@ function Bi(e, t) {
 }
 
 function Vi(e, t) {
-  if (!t.isAlive || !Be(t.tipos) || K(t) || PRbloq(e, t, `veneno`)) return !1;
+  if (!t.isAlive || !Be(t.tipos) || statusProof(t) || PRbloq(e, t, `veneno`)) return !1;
   let n = t.isPoisoned;
   return t.poison(!0), n || H(e).add(new br(e, t)), V(e, {
     tipo: `estado`,
@@ -4257,7 +4272,7 @@ function Gi(e, t) {
 }
 
 function Ki(e, t, n) {
-  if (!t.isAlive || !le(t.tipos) || K(t) || PRbloq(e, t, `paralisis`)) return !1;
+  if (!t.isAlive || !le(t.tipos) || statusProof(t) || PRbloq(e, t, `paralisis`)) return !1;
   let r = Ii(e, t, `paralizar`, b.duracion, n),
     i = t.paralysisLeft,
     a = t.paralyze(r.duracion);
@@ -4271,7 +4286,7 @@ function Ki(e, t, n) {
 
 // own: the confusion a move leaves on its own user (Outrage): passives do not send it back
 function qi(e, t, n, own) {
-  return !t.isAlive || K(t) || PRbloq(e, t, `confusion`) ? !1 : (t.confuse(L(e).siguiente(), n) && (V(e, {
+  return !t.isAlive || statusProof(t) || PRbloq(e, t, `confusion`) ? !1 : (t.confuse(L(e).siguiente(), n) && (V(e, {
     tipo: `estado`,
     a: t,
     cual: `confusion`,
@@ -4329,8 +4344,9 @@ function prTrasEtapa(e, t, n, a, i) {
 
 // Stage change: i = seconds. Every move rule may carry `segundos` (one of the standard z.alta / z.media / z.baja of
 // regions.js) and its handler passes it here; when it is missing, changeStat uses the standard default.
-function Ji(e, t, n, r, i, o) {
-  if (!t.isAlive || K(t) || window.__PR_PASIVAS_COMBATE?.bloqueaCambioStat?.(e, t, n, r) || r < 0 && window.__PR_PASIVAS_COMBATE?.bloqueaBajada?.(e, t, n)) return 0;
+// own: its own status move changes it. The Max Guard, up while it casts one, only stops what comes from others.
+function Ji(e, t, n, r, i, o, own) {
+  if (!t.isAlive || (own ? Ar(t) : K(t)) || window.__PR_PASIVAS_COMBATE?.bloqueaCambioStat?.(e, t, n, r) || r < 0 && window.__PR_PASIVAS_COMBATE?.bloqueaBajada?.(e, t, n)) return 0;
   return prTrasEtapa(e, t, n, t.changeStat(n, r, i, o), i)
 }
 
@@ -4347,7 +4363,7 @@ function Yi(e, t, n, r = ct.fraccion, o) {
 }
 
 function Xi(e, t, n = ge.duracion, r) {
-  if (!t.isAlive || K(t) || PRbloq(e, t, `sueno`)) return !1;
+  if (!t.isAlive || statusProof(t) || PRbloq(e, t, `sueno`)) return !1;
   n = window.__PR_PASIVAS_COMBATE?.duracionEstado?.(e, t, `sueno`, n) ?? n;
   let i = Ii(e, t, `dormir`, n, r);
   return t.sleep(i.duracion) && (t.registerControl(`dormir`, i.duracion, i.fuente), i.reducido && Q(e, t), V(e, {
@@ -4378,6 +4394,9 @@ function ia(e, t, n) {
 export {
   prCargaDe,
   prCargar,
+  hitLands,
+  streakHit,
+  useGem,
   prFaseHorario,
   prConHorario,
   prGolpeAlcanza,
@@ -4452,7 +4471,6 @@ export {
   tn as an,
   K as at,
   Bi as b,
-  T as bn,
   nr as bt,
   Zi as c,
   $t as cn,
@@ -4509,6 +4527,8 @@ export {
   Fr as ut,
   prAddChild,
   prDropChild,
+  statusProof,
+  si as sashSaves,
   Ti as v,
   It as vn,
   pr as vt,

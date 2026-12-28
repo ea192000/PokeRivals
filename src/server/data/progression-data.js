@@ -657,7 +657,12 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "2": {
     "growl": 1,
@@ -718,7 +723,12 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "3": {
     "growl": 1,
@@ -788,7 +798,13 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "4": {
     "belly-drum": 1,
@@ -868,7 +884,12 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "5": {
     "belly-drum": 1,
@@ -948,7 +969,12 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "6": {
     "belly-drum": 1,
@@ -1050,7 +1076,12 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heat-crash": 25,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7": {
     "tackle": 1,
@@ -1129,7 +1160,12 @@ window.__PR_NIVELMIN = {
     "mega-kick": 45,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "8": {
     "tackle": 1,
@@ -1208,7 +1244,12 @@ window.__PR_NIVELMIN = {
     "mega-kick": 45,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "9": {
     "tackle": 1,
@@ -1302,7 +1343,13 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "10": {
     "string-shot": 1,
@@ -1381,7 +1428,10 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "solar-beam": 44,
     "attract": 20,
-    "captivate": 36
+    "captivate": 36,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "13": {
     "poison-sting": 1,
@@ -1464,7 +1514,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "16": {
     "feint-attack": 1,
@@ -1512,7 +1565,10 @@ window.__PR_NIVELMIN = {
     "hurricane": 53,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "17": {
     "feint-attack": 1,
@@ -1560,7 +1616,10 @@ window.__PR_NIVELMIN = {
     "hurricane": 53,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "18": {
     "feint-attack": 1,
@@ -1610,7 +1669,10 @@ window.__PR_NIVELMIN = {
     "hurricane": 53,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "19": {
     "reversal": 1,
@@ -1676,7 +1738,10 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "20": {
     "reversal": 1,
@@ -1748,7 +1813,10 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "21": {
     "feint-attack": 1,
@@ -1798,7 +1866,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "22": {
     "feint-attack": 1,
@@ -1850,7 +1921,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "23": {
     "leer": 1,
@@ -1914,7 +1988,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 15,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "24": {
     "leer": 1,
@@ -1980,9 +2058,13 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "brutal-swing": 22,
+    "brutal-swing": 15,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "25": {
     "charm": 1,
@@ -2062,7 +2144,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "pika-papow": 35,
+    "natural-gift": 25
   },
   "26": {
     "charm": 1,
@@ -2147,7 +2234,12 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "pika-papow": 35,
+    "natural-gift": 25
   },
   "27": {
     "defense-curl": 1,
@@ -2220,7 +2312,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "28": {
     "defense-curl": 1,
@@ -2295,8 +2391,13 @@ window.__PR_NIVELMIN = {
     "stealth-rock": 45,
     "fissure": 50,
     "sunny-day": 50,
+    "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "29": {
     "growl": 1,
@@ -2355,7 +2456,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "30": {
     "growl": 1,
@@ -2417,7 +2521,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "31": {
     "growl": 1,
@@ -2521,7 +2628,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "32": {
     "leer": 1,
@@ -2581,7 +2691,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "33": {
     "leer": 1,
@@ -2643,7 +2756,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "34": {
     "leer": 1,
@@ -2748,7 +2864,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "earth-power": 55,
     "attract": 20,
-    "captivate": 43
+    "captivate": 43,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "35": {
     "charm": 1,
@@ -2856,7 +2975,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 8
+    "minimize": 8,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "36": {
     "charm": 1,
@@ -2969,7 +3092,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 8
+    "minimize": 8,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "37": {
     "ember": 1,
@@ -3027,7 +3154,12 @@ window.__PR_NIVELMIN = {
     "overheat": 45,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 37
+    "captivate": 37,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "38": {
     "ember": 1,
@@ -3094,7 +3226,12 @@ window.__PR_NIVELMIN = {
     "overheat": 45,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 37
+    "captivate": 37,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "39": {
     "charm": 1,
@@ -3201,7 +3338,11 @@ window.__PR_NIVELMIN = {
     "moonblast": 53,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "40": {
     "charm": 1,
@@ -3313,7 +3454,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 10,
     "grass-knot": 25,
-    "minimize": 1
+    "minimize": 1,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "41": {
     "absorb": 1,
@@ -3375,7 +3520,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "42": {
     "absorb": 1,
@@ -3442,7 +3590,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "43": {
     "absorb": 1,
@@ -3491,7 +3642,11 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 29
   },
   "44": {
     "absorb": 1,
@@ -3540,7 +3695,11 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 35
   },
   "45": {
     "absorb": 1,
@@ -3592,7 +3751,12 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "46": {
     "absorb": 1,
@@ -3656,7 +3820,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "47": {
     "absorb": 1,
@@ -3722,7 +3889,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "48": {
     "disable": 1,
@@ -3775,7 +3945,11 @@ window.__PR_NIVELMIN = {
     "solar-beam": 44,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "49": {
     "disable": 1,
@@ -3843,7 +4017,11 @@ window.__PR_NIVELMIN = {
     "solar-beam": 44,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "50": {
     "feint-attack": 1,
@@ -3902,7 +4080,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "51": {
     "feint-attack": 1,
@@ -3966,7 +4148,11 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "night-slash": 26,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "52": {
     "bite": 1,
@@ -4041,7 +4227,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 49,
     "attract": 20,
-    "captivate": 46
+    "captivate": 46,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "53": {
     "bite": 1,
@@ -4119,7 +4309,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 61,
     "attract": 20,
-    "captivate": 46
+    "captivate": 46,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "54": {
     "bubble": 1,
@@ -4203,7 +4397,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "55": {
     "bubble": 1,
@@ -4295,7 +4493,11 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "56": {
     "covet": 1,
@@ -4379,7 +4581,11 @@ window.__PR_NIVELMIN = {
     "dynamic-punch": 54,
     "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "57": {
     "covet": 1,
@@ -4464,9 +4670,13 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "dynamic-punch": 54,
-    "night-slash": 28,
+    "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "58": {
     "bite": 1,
@@ -4526,7 +4736,11 @@ window.__PR_NIVELMIN = {
     "overheat": 45,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "59": {
     "bite": 1,
@@ -4598,7 +4812,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "60": {
     "bubble": 1,
@@ -4654,7 +4872,12 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "double-edge": 54,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "61": {
     "bubble": 1,
@@ -4720,7 +4943,12 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "double-edge": 54,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "62": {
     "bubble": 1,
@@ -4805,7 +5033,12 @@ window.__PR_NIVELMIN = {
     "double-edge": 54,
     "superpower": 57,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "63": {
     "teleport": 1,
@@ -4867,7 +5100,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "64": {
     "teleport": 1,
@@ -4938,7 +5174,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "65": {
     "teleport": 1,
@@ -5013,7 +5252,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "66": {
     "bullet-punch": 1,
@@ -5082,7 +5324,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 14,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "67": {
     "bullet-punch": 1,
@@ -5148,10 +5393,13 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "brutal-swing": 28,
+    "brutal-swing": 14,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "68": {
     "bullet-punch": 1,
@@ -5224,10 +5472,13 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "rain-dance": 50,
     "sunny-day": 50,
-    "brutal-swing": 20,
+    "brutal-swing": 14,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "69": {
     "growth": 1,
@@ -5280,7 +5531,12 @@ window.__PR_NIVELMIN = {
     "power-whip": 52,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 15,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "70": {
     "growth": 1,
@@ -5337,7 +5593,12 @@ window.__PR_NIVELMIN = {
     "power-whip": 52,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 15,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "71": {
     "growth": 1,
@@ -5398,7 +5659,12 @@ window.__PR_NIVELMIN = {
     "power-whip": 52,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 15,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "72": {
     "acid": 1,
@@ -5464,7 +5730,11 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "73": {
     "acid": 1,
@@ -5532,9 +5802,14 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "swords-dance": 50,
-    "brutal-swing": 30,
+    "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "74": {
     "defense-curl": 1,
@@ -5598,7 +5873,11 @@ window.__PR_NIVELMIN = {
     "fissure": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "75": {
     "defense-curl": 1,
@@ -5665,7 +5944,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "76": {
     "defense-curl": 1,
@@ -5737,7 +6020,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "77": {
     "ember": 1,
@@ -5790,7 +6077,10 @@ window.__PR_NIVELMIN = {
     "horn-drill": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "78": {
     "ember": 1,
@@ -5852,7 +6142,10 @@ window.__PR_NIVELMIN = {
     "horn-drill": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "79": {
     "belly-drum": 1,
@@ -5932,7 +6225,12 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "80": {
     "belly-drum": 1,
@@ -6032,7 +6330,12 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "81": {
     "supersonic": 1,
@@ -6086,7 +6389,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "82": {
     "supersonic": 1,
@@ -6143,7 +6450,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "83": {
     "covet": 1,
@@ -6205,7 +6516,10 @@ window.__PR_NIVELMIN = {
     "night-slash": 33,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "84": {
     "feint-attack": 1,
@@ -6260,7 +6574,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 14
+    "pluck": 14,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "85": {
     "feint-attack": 1,
@@ -6321,7 +6639,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 14
+    "pluck": 14,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "86": {
     "headbutt": 1,
@@ -6375,7 +6697,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 53,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "87": {
     "headbutt": 1,
@@ -6436,7 +6763,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 53,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "88": {
     "disable": 1,
@@ -6503,7 +6835,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "minimize": 12
+    "minimize": 12,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "89": {
     "disable": 1,
@@ -6582,7 +6918,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "minimize": 12
+    "minimize": 12,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "90": {
     "rapid-spin": 1,
@@ -6637,7 +6977,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "91": {
     "icicle-crash": 1,
@@ -6703,7 +7047,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "92": {
     "astonish": 1,
@@ -6768,7 +7117,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "wonder-room": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "93": {
     "astonish": 1,
@@ -6838,7 +7191,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "wonder-room": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "94": {
     "astonish": 1,
@@ -6923,7 +7280,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "wonder-room": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "95": {
     "bind": 1,
@@ -6988,7 +7349,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "96": {
     "hypnosis": 1,
@@ -7060,7 +7424,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "97": {
     "hypnosis": 1,
@@ -7137,7 +7505,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "98": {
     "bubble": 1,
@@ -7199,7 +7571,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "99": {
     "bubble": 1,
@@ -7264,8 +7639,12 @@ window.__PR_NIVELMIN = {
     "superpower": 44,
     "rain-dance": 50,
     "snowscape": 50,
+    "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "100": {
     "charge": 1,
@@ -7314,7 +7693,11 @@ window.__PR_NIVELMIN = {
     "thunder": 44,
     "zap-cannon": 45,
     "explosion": 46,
-    "rain-dance": 50
+    "rain-dance": 50,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "101": {
     "charge": 1,
@@ -7367,7 +7750,11 @@ window.__PR_NIVELMIN = {
     "thunder": 44,
     "zap-cannon": 45,
     "explosion": 46,
-    "rain-dance": 50
+    "rain-dance": 50,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "102": {
     "absorb": 1,
@@ -7428,7 +7815,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 37
   },
   "103": {
     "absorb": 1,
@@ -7504,7 +7895,12 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "104": {
     "belly-drum": 1,
@@ -7579,7 +7975,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 29,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "105": {
     "belly-drum": 1,
@@ -7660,7 +8059,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 29,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "106": {
     "focus-energy": 1,
@@ -7729,7 +8131,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "107": {
     "focus-energy": 1,
@@ -7797,7 +8203,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "108": {
     "belly-drum": 1,
@@ -7884,7 +8294,11 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "terrain-pulse": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "109": {
     "poison-gas": 1,
@@ -7938,7 +8352,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "110": {
     "poison-gas": 1,
@@ -7995,7 +8413,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "111": {
     "horn-attack": 1,
@@ -8079,7 +8501,11 @@ window.__PR_NIVELMIN = {
     "giga-impact": 52,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "112": {
     "horn-attack": 1,
@@ -8189,7 +8615,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heavy-slam": 25,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "113": {
     "charm": 1,
@@ -8288,7 +8718,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 1
+    "minimize": 1,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "114": {
     "absorb": 1,
@@ -8344,7 +8778,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 33
   },
   "115": {
     "comet-punch": 1,
@@ -8437,7 +8874,11 @@ window.__PR_NIVELMIN = {
     "last-resort": 52,
     "dynamic-punch": 54,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "terrain-pulse": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "116": {
     "bubble": 1,
@@ -8492,7 +8933,12 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "rain-dance": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "117": {
     "bubble": 1,
@@ -8550,7 +8996,12 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "rain-dance": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "118": {
     "hydro-pump": 1,
@@ -8608,7 +9059,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "119": {
     "hydro-pump": 1,
@@ -8668,7 +9122,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "120": {
     "harden": 1,
@@ -8733,7 +9190,10 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "attract": 20,
-    "minimize": 16
+    "minimize": 16,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "121": {
     "harden": 1,
@@ -8813,7 +9273,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "grass-knot": 25,
-    "minimize": 16
+    "minimize": 16,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "122": {
     "barrier": 1,
@@ -8903,7 +9366,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "123": {
     "leer": 1,
@@ -8966,7 +9432,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 45,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "124": {
     "lick": 1,
@@ -9048,7 +9518,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "125": {
     "leer": 1,
@@ -9122,7 +9595,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "giga-impact": 64,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "126": {
     "leer": 1,
@@ -9196,7 +9673,11 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 64,
     "attract": 20,
     "captivate": 20,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "127": {
     "feint-attack": 1,
@@ -9264,7 +9745,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 16,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "128": {
     "tackle": 1,
@@ -9336,7 +9820,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "giga-impact": 55,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "129": {
     "splash": 1,
@@ -9424,7 +9912,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "131": {
     "future-sight": 1,
@@ -9505,7 +9997,12 @@ window.__PR_NIVELMIN = {
     "dragon-pulse": 52,
     "blizzard": 58,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "132": {
     "tackle": 1,
@@ -9555,7 +10052,14 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "134": {
     "bubble": 1,
@@ -9629,7 +10133,14 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "135": {
     "covet": 1,
@@ -9699,7 +10210,14 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "136": {
     "covet": 1,
@@ -9771,7 +10289,14 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "137": {
     "confuse-ray": 1,
@@ -9837,7 +10362,11 @@ window.__PR_NIVELMIN = {
     "self-destruct": 50,
     "sunny-day": 50,
     "trick-room": 55,
-    "wonder-room": 55
+    "wonder-room": 55,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "138": {
     "bind": 1,
@@ -9903,7 +10432,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "surf": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "139": {
     "bind": 1,
@@ -9977,7 +10509,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "surf": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "140": {
     "absorb": 1,
@@ -10045,7 +10580,10 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "stone-edge": 60,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "141": {
     "absorb": 1,
@@ -10130,7 +10668,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 63,
     "night-slash": 40,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "142": {
     "agility": 1,
@@ -10207,7 +10748,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "sky-drop": 49
+    "sky-drop": 49,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "143": {
     "last-resort": 1,
@@ -10304,7 +10848,12 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heavy-slam": 32,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "144": {
     "gust": 1,
@@ -10367,7 +10916,12 @@ window.__PR_NIVELMIN = {
     "sheer-cold": 70,
     "sky-attack": 72,
     "sky-drop": 25,
-    "pluck": 25
+    "pluck": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "145": {
     "drill-peck": 1,
@@ -10431,7 +10985,12 @@ window.__PR_NIVELMIN = {
     "thunder": 51,
     "sky-attack": 72,
     "sky-drop": 25,
-    "pluck": 15
+    "pluck": 15,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "146": {
     "ember": 1,
@@ -10492,7 +11051,12 @@ window.__PR_NIVELMIN = {
     "solar-beam": 64,
     "overheat": 65,
     "sky-drop": 25,
-    "pluck": 25
+    "pluck": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "147": {
     "leer": 1,
@@ -10560,7 +11124,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 25,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "148": {
     "leer": 1,
@@ -10627,9 +11195,14 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 49,
     "snowscape": 50,
     "sunny-day": 50,
-    "brutal-swing": 30,
+    "brutal-swing": 25,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "149": {
     "leer": 1,
@@ -10734,10 +11307,15 @@ window.__PR_NIVELMIN = {
     "vacuum-wave": 55,
     "whirlwind": 55,
     "wing-attack": 55,
-    "brutal-swing": 55,
+    "brutal-swing": 25,
     "attract": 20,
     "captivate": 20,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "150": {
     "barrier": 1,
@@ -10856,7 +11434,12 @@ window.__PR_NIVELMIN = {
     "agility": 88,
     "calm-mind": 99,
     "brutal-swing": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "151": {
     "confusion": 1,
@@ -11110,7 +11693,13 @@ window.__PR_NIVELMIN = {
     "heavy-slam": 25,
     "heat-crash": 25,
     "sky-drop": 25,
-    "pluck": 25
+    "pluck": 25,
+    "weather-ball": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "152": {
     "growl": 1,
@@ -11925,7 +12514,10 @@ window.__PR_NIVELMIN = {
     "night-slash": 20,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "170": {
     "supersonic": 1,
@@ -12072,7 +12664,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "173": {
     "charm": 1,
@@ -12154,7 +12750,11 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "174": {
     "charm": 1,
@@ -12232,7 +12832,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "175": {
     "growl": 1,
@@ -12601,7 +13205,12 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "183": {
     "defense-curl": 1,
@@ -12818,7 +13427,12 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "double-edge": 54,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "187": {
     "absorb": 1,
@@ -13236,7 +13850,14 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "197": {
     "covet": 1,
@@ -13309,7 +13930,14 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "wonder-room": 55,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "198": {
     "astonish": 1,
@@ -13458,7 +14086,12 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "200": {
     "growl": 1,
@@ -13829,7 +14462,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "209": {
     "charm": 1,
@@ -14078,7 +14714,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 45,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "213": {
     "withdraw": 1,
@@ -14911,7 +15551,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 55,
     "wave-crash": 72,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "231": {
     "defense-curl": 1,
@@ -15069,7 +15714,11 @@ window.__PR_NIVELMIN = {
     "self-destruct": 50,
     "sunny-day": 50,
     "trick-room": 55,
-    "wonder-room": 55
+    "wonder-room": 55,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "234": {
     "tackle": 1,
@@ -15168,7 +15817,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "237": {
     "focus-energy": 1,
@@ -15229,7 +15882,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "238": {
     "lick": 1,
@@ -15288,7 +15945,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "239": {
     "leer": 1,
@@ -15352,7 +16012,11 @@ window.__PR_NIVELMIN = {
     "thunder": 48,
     "rain-dance": 50,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "240": {
     "leer": 1,
@@ -15413,7 +16077,11 @@ window.__PR_NIVELMIN = {
     "overheat": 45,
     "fire-blast": 48,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "241": {
     "growl": 1,
@@ -15563,7 +16231,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 1
+    "minimize": 1,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "243": {
     "extreme-speed": 1,
@@ -16078,7 +16750,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "440": {
     "charm": 1,
@@ -16131,7 +16806,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 1
+    "minimize": 1,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "446": {
     "last-resort": 1,
@@ -16207,7 +16886,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "giga-impact": 57,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 44
   },
   "462": {
     "barrier": 1,
@@ -16269,7 +16952,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "463": {
     "belly-drum": 1,
@@ -16359,9 +17046,13 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "sunny-day": 50,
     "swords-dance": 50,
-    "brutal-swing": 40,
+    "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "terrain-pulse": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "464": {
     "horn-attack": 1,
@@ -16475,7 +17166,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heavy-slam": 25,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "465": {
     "absorb": 1,
@@ -16544,7 +17239,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 40,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 33
   },
   "466": {
     "leer": 1,
@@ -16624,7 +17322,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "giga-impact": 64,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "467": {
     "leer": 1,
@@ -16706,7 +17409,12 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 64,
     "attract": 20,
     "captivate": 20,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "470": {
     "covet": 1,
@@ -16778,7 +17486,14 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 10,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "471": {
     "covet": 1,
@@ -16847,7 +17562,14 @@ window.__PR_NIVELMIN = {
     "sheer-cold": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "disarming-voice": 15,
+    "natural-gift": 15
   },
   "474": {
     "confuse-ray": 1,
@@ -16916,7 +17638,11 @@ window.__PR_NIVELMIN = {
     "self-destruct": 50,
     "sunny-day": 50,
     "trick-room": 55,
-    "wonder-room": 55
+    "wonder-room": 55,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "700": {
     "covet": 1,
@@ -16980,7 +17706,13 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "captivate": 10
+    "captivate": 10,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "veevee-volley": 35,
+    "natural-gift": 15
   },
   "863": {
     "covet": 1,
@@ -17049,9 +17781,10 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "swords-dance": 50,
-    "night-slash": 28,
+    "night-slash": 20,
     "attract": 20,
-    "heavy-slam": 25
+    "heavy-slam": 25,
+    "tera-blast": 30
   },
   "865": {
     "covet": 1,
@@ -17067,7 +17800,7 @@ window.__PR_NIVELMIN = {
     "assurance": 18,
     "vacuum-wave": 20,
     "facade": 25,
-    "brutal-swing": 40,
+    "brutal-swing": 20,
     "rest": 25,
     "swift": 25,
     "u-turn": 25,
@@ -17099,7 +17832,7 @@ window.__PR_NIVELMIN = {
     "final-gambit": 60,
     "brave-bird": 65,
     "meteor-assault": 70,
-    "night-slash": 40,
+    "night-slash": 20,
     "attract": 20
   },
   "866": {
@@ -17243,7 +17976,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "948": {
     "mud-slap": 1,
@@ -17294,7 +18031,8 @@ window.__PR_NIVELMIN = {
     "power-whip": 52,
     "trick-room": 55,
     "bind": 1,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30
   },
   "949": {
     "mud-slap": 1,
@@ -17348,7 +18086,8 @@ window.__PR_NIVELMIN = {
     "power-whip": 52,
     "trick-room": 55,
     "bind": 1,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30
   },
   "960": {
     "sand-attack": 1,
@@ -17382,7 +18121,8 @@ window.__PR_NIVELMIN = {
     "blizzard": 44,
     "rain-dance": 50,
     "sandstorm": 50,
-    "bind": 8
+    "bind": 8,
+    "tera-blast": 30
   },
   "961": {
     "sand-attack": 1,
@@ -17420,7 +18160,8 @@ window.__PR_NIVELMIN = {
     "hyper-beam": 44,
     "rain-dance": 50,
     "sandstorm": 50,
-    "bind": 8
+    "bind": 8,
+    "tera-blast": 30
   },
   "979": {
     "covet": 1,
@@ -17509,9 +18250,13 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "dynamic-punch": 54,
-    "night-slash": 40,
+    "night-slash": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "985": {
     "disable": 1,
@@ -17573,7 +18318,8 @@ window.__PR_NIVELMIN = {
     "gyro-ball": 77,
     "perish-song": 84,
     "boomburst": 91,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30
   },
   "989": {
     "electric-terrain": 1,
@@ -17621,7 +18367,8 @@ window.__PR_NIVELMIN = {
     "mirror-coat": 70,
     "gravity": 77,
     "zap-cannon": 84,
-    "heavy-slam": 42
+    "heavy-slam": 42,
+    "tera-blast": 30
   },
   "1000": {},
   "1019": {
@@ -17668,7 +18415,9 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35
   },
   "1020": {
     "tackle": 1,
@@ -17722,7 +18471,9 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35
   },
   "1026": {
     "agility": 1,
@@ -17796,7 +18547,10 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "magic-room": 55,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1027": {
     "defense-curl": 1,
@@ -17866,7 +18620,10 @@ window.__PR_NIVELMIN = {
     "steel-beam": 45,
     "sunny-day": 50,
     "night-slash": 20,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1028": {
     "defense-curl": 1,
@@ -17941,7 +18698,11 @@ window.__PR_NIVELMIN = {
     "stealth-rock": 45,
     "steel-beam": 45,
     "sunny-day": 50,
-    "attract": 20
+    "night-slash": 20,
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1037": {
     "hypnosis": 1,
@@ -17999,7 +18760,11 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "snowscape": 50,
     "attract": 20,
-    "captivate": 47
+    "captivate": 47,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1038": {
     "hypnosis": 1,
@@ -18064,7 +18829,11 @@ window.__PR_NIVELMIN = {
     "snowscape": 50,
     "wonder-room": 55,
     "attract": 20,
-    "captivate": 47
+    "captivate": 47,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1050": {
     "final-gambit": 1,
@@ -18124,7 +18893,10 @@ window.__PR_NIVELMIN = {
     "steel-beam": 45,
     "sunny-day": 50,
     "swords-dance": 50,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1051": {
     "final-gambit": 1,
@@ -18190,7 +18962,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "night-slash": 26,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1052": {
     "bite": 1,
@@ -18254,7 +19029,10 @@ window.__PR_NIVELMIN = {
     "dark-pulse": 55,
     "night-slash": 22,
     "attract": 20,
-    "captivate": 46
+    "captivate": 46,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1053": {
     "bite": 1,
@@ -18321,9 +19099,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sunny-day": 50,
     "dark-pulse": 55,
-    "night-slash": 28,
+    "night-slash": 22,
     "attract": 20,
-    "captivate": 46
+    "captivate": 46,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1074": {
     "defense-curl": 1,
@@ -18389,7 +19170,10 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "sunny-day": 50,
     "brutal-swing": 20,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1075": {
     "defense-curl": 1,
@@ -18458,8 +19242,11 @@ window.__PR_NIVELMIN = {
     "gyro-ball": 45,
     "sandstorm": 50,
     "sunny-day": 50,
-    "brutal-swing": 25,
-    "attract": 20
+    "brutal-swing": 20,
+    "attract": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1076": {
     "defense-curl": 1,
@@ -18535,7 +19322,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "heavy-slam": 1
+    "heavy-slam": 1,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1088": {
     "poison-gas": 1,
@@ -18602,7 +19392,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "minimize": 12
+    "minimize": 12,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1089": {
     "poison-gas": 1,
@@ -18671,9 +19464,12 @@ window.__PR_NIVELMIN = {
     "rain-dance": 50,
     "sandstorm": 50,
     "sunny-day": 50,
-    "brutal-swing": 38,
+    "brutal-swing": 20,
     "attract": 20,
-    "minimize": 12
+    "minimize": 12,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1103": {
     "absorb": 1,
@@ -18745,7 +19541,11 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "brutal-swing": 20,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35
   },
   "1105": {
     "bone-club": 1,
@@ -18827,7 +19627,9 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "perish-song": 55,
     "brutal-swing": 29,
-    "attract": 20
+    "attract": 20,
+    "return": 35,
+    "frustration": 35
   },
   "2052": {
     "covet": 1,
@@ -18894,7 +19696,8 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "swords-dance": 50,
     "night-slash": 20,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30
   },
   "2077": {
     "growl": 1,
@@ -19046,7 +19849,9 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "wonder-room": 55,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30
   },
   "2080": {
     "tackle": 1,
@@ -19135,7 +19940,9 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "brutal-swing": 37,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30
   },
   "2083": {
     "covet": 1,
@@ -19236,7 +20043,8 @@ window.__PR_NIVELMIN = {
     "memento": 56,
     "destiny-bond": 62,
     "brutal-swing": 20,
-    "attract": 20
+    "attract": 20,
+    "tera-blast": 30
   },
   "2122": {
     "dazzling-gleam": 1,
@@ -19348,7 +20156,8 @@ window.__PR_NIVELMIN = {
     "double-team": 60,
     "mind-reader": 60,
     "future-sight": 65,
-    "trick-room": 70
+    "trick-room": 70,
+    "tera-blast": 30
   },
   "2145": {
     "focus-energy": 1,
@@ -19393,7 +20202,8 @@ window.__PR_NIVELMIN = {
     "counter": 55,
     "close-combat": 65,
     "reversal": 70,
-    "pluck": 15
+    "pluck": 15,
+    "tera-blast": 30
   },
   "2146": {
     "gust": 1,
@@ -19433,7 +20243,8 @@ window.__PR_NIVELMIN = {
     "hurricane": 55,
     "endure": 60,
     "memento": 65,
-    "sky-attack": 70
+    "sky-attack": 70,
+    "tera-blast": 30
   },
   "2199": {
     "nasty-plot": 1,
@@ -19516,7 +20327,9 @@ window.__PR_NIVELMIN = {
     "trick-room": 55,
     "wonder-room": 55,
     "attract": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30
   },
   "3058": {
     "covet": 1,
@@ -19570,7 +20383,8 @@ window.__PR_NIVELMIN = {
     "flare-blitz": 47,
     "sandstorm": 50,
     "sunny-day": 50,
-    "reversal": 52
+    "reversal": 52,
+    "tera-blast": 30
   },
   "3059": {
     "covet": 1,
@@ -19635,7 +20449,8 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "sunny-day": 50,
     "reversal": 52,
-    "heat-crash": 25
+    "heat-crash": 25,
+    "tera-blast": 30
   },
   "3100": {
     "charge": 1,
@@ -19680,7 +20495,8 @@ window.__PR_NIVELMIN = {
     "gyro-ball": 46,
     "grassy-terrain": 50,
     "rain-dance": 50,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30
   },
   "3101": {
     "charge": 1,
@@ -19729,7 +20545,8 @@ window.__PR_NIVELMIN = {
     "gyro-ball": 46,
     "grassy-terrain": 50,
     "rain-dance": 50,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30
   },
   "4128": {
     "tackle": 1,
@@ -19771,7 +20588,9 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "thrash": 50,
     "double-edge": 55,
-    "close-combat": 60
+    "close-combat": 60,
+    "tera-blast": 30,
+    "smart-strike": 25
   },
   "5128": {
     "tackle": 1,
@@ -19818,7 +20637,9 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "thrash": 50,
     "flare-blitz": 55,
-    "close-combat": 60
+    "close-combat": 60,
+    "tera-blast": 30,
+    "smart-strike": 25
   },
   "6128": {
     "tackle": 1,
@@ -19864,7 +20685,9 @@ window.__PR_NIVELMIN = {
     "sandstorm": 50,
     "thrash": 50,
     "wave-crash": 55,
-    "close-combat": 60
+    "close-combat": 60,
+    "tera-blast": 30,
+    "smart-strike": 25
   },
   "7003": {
     "amnesia": 1,
@@ -19934,7 +20757,13 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7006": {
     "dragon-claw": 1,
@@ -20036,7 +20865,12 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heat-crash": 25,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7009": {
     "hydro-pump": 1,
@@ -20130,7 +20964,13 @@ window.__PR_NIVELMIN = {
     "rain-dance": 53,
     "wave-crash": 56,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "weather-ball": 25,
+    "terrain-pulse": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7015": {
     "bug-bite": 1,
@@ -20197,7 +21037,10 @@ window.__PR_NIVELMIN = {
     "swords-dance": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7018": {
     "growl": 1,
@@ -20247,7 +21090,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "pluck": 25
+    "pluck": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7026": {
     "agility": 1,
@@ -20332,7 +21178,12 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "pika-papow": 35,
+    "natural-gift": 25
   },
   "7036": {
     "charm": 1,
@@ -20445,7 +21296,11 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "grass-knot": 25,
-    "minimize": 8
+    "minimize": 8,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7065": {
     "barrier": 1,
@@ -20520,7 +21375,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7071": {
     "acid": 1,
@@ -20581,7 +21439,12 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 15,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 15
   },
   "7080": {
     "yawn": 1,
@@ -20681,7 +21544,12 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7094": {
     "astonish": 1,
@@ -20766,7 +21634,11 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "nightmare": 61,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7115": {
     "comet-punch": 1,
@@ -20859,7 +21731,11 @@ window.__PR_NIVELMIN = {
     "last-resort": 52,
     "dynamic-punch": 54,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "terrain-pulse": 25,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7121": {
     "bubble-beam": 1,
@@ -20939,7 +21815,10 @@ window.__PR_NIVELMIN = {
     "wonder-room": 55,
     "attract": 20,
     "grass-knot": 25,
-    "minimize": 16
+    "minimize": 16,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7127": {
     "feint-attack": 1,
@@ -21007,7 +21886,10 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 16,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7130": {
     "bind": 1,
@@ -21087,7 +21969,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "brutal-swing": 20,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7142": {
     "agility": 1,
@@ -21164,7 +22050,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "sky-drop": 49
+    "sky-drop": 49,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7149": {
     "mist": 1,
@@ -21269,10 +22158,15 @@ window.__PR_NIVELMIN = {
     "waterfall": 55,
     "whirlwind": 55,
     "wing-attack": 55,
-    "brutal-swing": 55,
+    "brutal-swing": 25,
     "attract": 20,
     "captivate": 20,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7150": {
     "confuse-ray": 1,
@@ -21391,7 +22285,12 @@ window.__PR_NIVELMIN = {
     "agility": 88,
     "calm-mind": 99,
     "brutal-swing": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7208": {
     "bind": 1,
@@ -21467,7 +22366,10 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "heavy-slam": 10
+    "heavy-slam": 10,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "7212": {
     "agility": 1,
@@ -21540,7 +22442,11 @@ window.__PR_NIVELMIN = {
     "sunny-day": 50,
     "night-slash": 45,
     "attract": 20,
-    "captivate": 20
+    "captivate": 20,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "8006": {
     "dragon-claw": 1,
@@ -21642,7 +22548,12 @@ window.__PR_NIVELMIN = {
     "attract": 20,
     "captivate": 20,
     "heat-crash": 25,
-    "sky-drop": 25
+    "sky-drop": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   },
   "8026": {
     "agility": 1,
@@ -21727,7 +22638,12 @@ window.__PR_NIVELMIN = {
     "brutal-swing": 20,
     "attract": 20,
     "captivate": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "pika-papow": 35,
+    "natural-gift": 25
   },
   "8150": {
     "confuse-ray": 1,
@@ -21846,6 +22762,11 @@ window.__PR_NIVELMIN = {
     "agility": 88,
     "calm-mind": 99,
     "brutal-swing": 20,
-    "grass-knot": 25
+    "grass-knot": 25,
+    "weather-ball": 25,
+    "tera-blast": 30,
+    "return": 35,
+    "frustration": 35,
+    "natural-gift": 25
   }
 };

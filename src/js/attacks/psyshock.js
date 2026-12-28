@@ -49,6 +49,9 @@ import {
 import {
   t as M
 } from "/js/effects/energy-orb.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var N = {
   carga: r.corto,
   disparos: 3,
@@ -159,7 +162,7 @@ var I = {
       e.mesh.draw({
         x: l.x,
         y: l.y,
-        radius: R.radio * l.scale * i,
+        radius: R.radio * this.regla.zone * l.scale * i,
         power: t,
         trail: n,
         backX: (f.sx - d.sx) / p,
@@ -192,14 +195,15 @@ var I = {
     estela(e) {
       let t = T(),
         n = this.screenOf(e.rs.pos),
-        r = n.scale;
+        r = n.scale,
+        size = r * this.regla.zone;
       this.ctx.fx.particles.spawn({
         texture: t.glow,
         x: n.x,
         y: n.y,
         life: .08,
-        scaleFrom: .42 * r,
-        scaleTo: .3 * r,
+        scaleFrom: .42 * size,
+        scaleTo: .3 * size,
         alphaFrom: .45,
         alphaTo: 0,
         tint: I.halo,
@@ -208,8 +212,8 @@ var I = {
       });
       for (let i = 0; i < 2; i++) this.ctx.fx.particles.spawn({
         texture: t.streak,
-        x: n.x + (Math.random() - .5) * 10 * r,
-        y: n.y + (Math.random() - .5) * 10 * r,
+        x: n.x + (Math.random() - .5) * 10 * size,
+        y: n.y + (Math.random() - .5) * 10 * size,
         vx: -e.rs.dir.x * 60 * r,
         vy: (Math.random() - .5) * 40 * r,
         drag: 3,
@@ -265,17 +269,18 @@ var I = {
     emitHit(e, t) {
       let n = T(),
         r = this.screenOf(e.rs.pos),
-        i = r.scale;
+        i = r.scale,
+        zone = this.regla.zone;
       j(this.ctx.fx, r.x, r.y, i, {
         tinte: I.halo,
-        desde: .3,
-        hasta: 1.7 * t,
+        desde: .3 * zone,
+        hasta: 1.7 * t * zone,
         vida: .3,
         alfa: .85
       }), j(this.ctx.fx, r.x, r.y, i, {
         tinte: I.body,
-        desde: .2,
-        hasta: 1.1 * t,
+        desde: .2 * zone,
+        hasta: 1.1 * t * zone,
         vida: .24,
         alfa: .9,
         normal: !0
@@ -284,8 +289,8 @@ var I = {
         x: r.x,
         y: r.y,
         life: .16,
-        scaleFrom: .6 * i * t,
-        scaleTo: .9 * i * t,
+        scaleFrom: .6 * i * t * zone,
+        scaleTo: .9 * i * t * zone,
         alphaFrom: .8,
         alphaTo: 0,
         tint: I.core,
@@ -329,7 +334,7 @@ var I = {
     dir;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.alcance = S(n) || 220, this.speed = n.velocidad ?? 760, this.dir = w(t.pos, r, o(t.direction)), this.hitsAtStart = t.hitsTaken, this.esquirlas = Array.from({
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.alcance = S(n) || 220, this.speed = n.velocidad ?? 760, this.dir = w(t.pos, r, o(t.direction)), this.hitsAtStart = t.hitsTaken, this.esquirlas = Array.from({
         length: N.disparos
       }, (e, r) => {
         let i = t.pos;
@@ -343,7 +348,7 @@ var I = {
               x: 0,
               z: 0
             },
-            radio: N.radio
+            radio: N.radio * this.zone
           },
           dir: this.dir,
           origin: i,
@@ -389,7 +394,7 @@ var I = {
         g = l.x !== c.pos.x || l.z !== c.pos.z || p.choco;
       p.choco && m(`proyectilesEnMuro`);
       let _ = d(this.ctx, this.caster).filter(e => a(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(f),
-        v = t(n.pos, h, _, N.radio + u.bodyRadius);
+        v = t(n.pos, h, _, N.radio * this.zone + u.bodyRadius);
       if (n.pos = v ? v.at : h, n.info.pos = n.pos, n.info.vel = {
           x: n.dir.x * this.speed,
           z: n.dir.z * this.speed
@@ -446,11 +451,11 @@ var H = {
     }) {
       let i = S(n),
         a = Math.sin(N.abre) * i;
-      e.arrow(t.pos, r, i, O(N.radio) + a * .5)
+      e.arrow(t.pos, r, i, O(N.radio * zoneScale(t)) + a * .5)
     },
     wouldHit(e) {
       let t = S(e.move);
-      return [0, 1, 2].some(n => k(e, `proyectil`, e.caster.pos, P(e.toCursor, n), t, () => N.radio + u.bodyRadius))
+      return [0, 1, 2].some(n => k(e, `proyectil`, e.caster.pos, P(e.toCursor, n), t, () => N.radio * zoneScale(e.caster) + u.bodyRadius))
     }
   }
 };

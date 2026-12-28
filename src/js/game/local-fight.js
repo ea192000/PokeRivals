@@ -53,10 +53,10 @@ function E(e, t) {
   return e.t === `historiaLegendario` ? l(e.legendario, n[e.legendario].nombre) : t.rival.sinEntrenador ? t.rival.nombre : Array.isArray(t.rival.extra) && t.rival.extra.length ? window.PR_IDIOMA.unir([t.rival.entrenador, ...t.rival.extra.map(e => e.entrenador)].map(e => PRnom(e))) : PRnom(t.rival.entrenador) ?? t.rival.nombre
 }
 
-// Names of your side: your trainer (Rojo against the CPU, the chosen one in a network battle; in a replay, the name
+// Names of your side: your trainer (Rojo against the CPU, the chosen one in training and in a network battle; in a replay, the name
 // saved with it) and every ally of the fight, the same in every mode
 function PRladoPropio(t, primero) {
-  return window.PR_IDIOMA.unir([primero ?? PRnom(t.red?.skinLocal ?? `rojo`), ...(t.aliados ?? []).map(e => PRnom(e.entrenador) ?? e.entrenador)])
+  return window.PR_IDIOMA.unir([primero ?? PRnom(t.red?.skinLocal ?? t.skinLocal ?? `rojo`), ...(t.aliados ?? []).map(e => PRnom(e.entrenador) ?? e.entrenador)])
 }
 
 // yo: the names of your side (PRladoPropio)
@@ -122,7 +122,7 @@ var k = class {
     } = this, n = e.arranque;
     try {
       let l = T(e.pedido, n);
-      [l.skin, ...(l.extra ?? []).map(x => x.skin), ...(l.aliados ?? []).map(x => x.skin)].forEach(x => x && PRarte(x))
+      [l.skin, l.skinLocal, ...(l.extra ?? []).map(x => x.skin), ...(l.aliados ?? []).map(x => x.skin)].forEach(x => x && PRarte(x))
     } catch {}
     e.pedido.t === `historiaRuta` && v(`ruta`), N(), e.arena.el.hidden = !0, e.arena.app.hidden = !1, e.arena.montar(t.el), this.ponerSalir(), window.addEventListener(`pagehide`, this.alCerrarLaPagina), !n.entrenamiento && e.historia.entregas.marcarEnCurso(n.pelea, this.vence, {
       rival: E(e.pedido, n)

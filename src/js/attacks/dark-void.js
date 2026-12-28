@@ -107,10 +107,12 @@ var P = class extends w {
     cerrar() {
       for (let e of this.vigilados) {
         let t = e.quien;
+        t.__statusFrom = this.caster;
         e.salvado || t.isInvulnerable || t.isAsleep || !M(this.centro, this.radio, t.pos, t.estado) || p(this.ctx, t, void 0, this.caster) && (this.dormidos.push(t), this.emitirFase(`duerme`, {
           a: t,
           en: t.pos
-        }))
+        }));
+        t.__statusFrom = null
       }
       this.emitirFase(`cierra`, {
         en: this.centro

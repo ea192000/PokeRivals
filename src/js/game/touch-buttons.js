@@ -236,7 +236,7 @@ var Oo = class {
   }
   pintarBoton(e, t, n) {
     let r = t ? `${t.id}|${t.tipo}` : ``;
-    r !== e.clave && (e.clave = r, e.raiz.hidden = !t, t && (e.raiz.dataset.tipo = t.tipo, e.raiz.dataset.largo = Eo(t.nombre), e.nombre.textContent = t.nombre)), e.raiz.classList.toggle(`apuntado`, n), t && (e.enfriado = Do(e.velo, e.seg, e.raiz, t.cooldown, t.cooldownTotal, e.enfriado))
+    r !== e.clave && (e.clave = r, e.raiz.hidden = !t, t && (e.raiz.dataset.tipo = t.tipo, e.raiz.dataset.largo = Eo(t.nombre), e.nombre.textContent = t.nombre)), e.raiz.classList.toggle(`apuntado`, n), e.raiz.classList.toggle(`boosted`, !!t?.boosted), t && (e.enfriado = Do(e.velo, e.seg, e.raiz, t.cooldown, t.cooldownTotal, e.enfriado))
   }
   pintarBanco(e, t) {
     let n = e.map(e => `${e.forma}${e.ko?`x`:``}${e.formaShiny?`*`:``}`).join(`,`);

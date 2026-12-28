@@ -12,7 +12,7 @@ use std::sync::{Mutex, OnceLock};
 use tauri::utils::assets::{AssetKey, AssetsIter, CspHash};
 use tauri::{Assets, Runtime};
 
-use crate::update::game_folder;
+use crate::update::{game_folder, request};
 
 pub const FILE: &str = "data.pkr";
 // The release's zip with data.pkr inside
@@ -31,7 +31,7 @@ static DATA: Mutex<Data> = Mutex::new(Data::Missing);
 // The program's version (tauri.conf.json): data.pkr has to be the same one
 static VERSION: OnceLock<String> = OnceLock::new();
 
-fn version() -> String {
+pub fn version() -> String {
     VERSION.get().cloned().unwrap_or_default()
 }
 
@@ -45,6 +45,11 @@ fn open(path: &Path) -> Option<zip::ZipArchive<File>> {
     let mut text = String::new();
     zip.by_name(VERSION_FILE).ok()?.read_to_string(&mut text).ok()?;
     (text.trim() == version()).then_some(zip)
+}
+
+// Whether the data.pkr next to the program is the one of this version
+pub fn in_place() -> bool {
+    open(&path()).is_some()
 }
 
 // While it is not open it is looked for again (it may have been put by hand, or downloaded)
@@ -189,7 +194,7 @@ fn fetch() -> Result<(), String> {
     let target = path();
     let zip_part = target.with_file_name(format!("{ZIP}.part"));
     let part = target.with_file_name(format!("{FILE}.part"));
-    let response = ureq::get(&url).call().map_err(|e| e.to_string())?;
+    let response = request(&url)?;
     let total = response
         .headers()
         .get("content-length")

@@ -5,27 +5,28 @@ import { t as DobleFilo } from "/js/effects/double-edge-shared.js";
 import { n as Lienzo } from "/js/engine/canvas-renderer.js";
 import { dibujarCuernoSolido } from "/js/effects/solid-horn.js";
 
-const COLORES = {
-  normal: 0xffffff,
-  fighting: 0xe45b35,
-  fire: 0xff5722,
-  water: 0x4ab7ff,
-  electric: 0xffd633,
-  flying: 0xb9a7ff,
-  fairy: 0xff86d0
+// The comet's light, middle and deep tone by type (Normal keeps the usual gold). The hue is the type's in the menus
+// (index.css --t-*), a little more vivid so it reads over the arena
+const TONES = {
+  fighting: [0xffe0cc, 0xf26b47, 0xc03028],
+  fire: [0xffedb8, 0xff8c29, 0xf04210],
+  water: [0xdbf5ff, 0x5cadff, 0x2461eb],
+  electric: [0xfffccc, 0xffe640, 0xf7b80d],
+  flying: [0xf2f0ff, 0xbaa8ff, 0x806be6],
+  fairy: [0xffebf7, 0xff9ed1, 0xed5ca3]
 };
 
 const BRILLO = .5;
 
 class FuriaTaurina extends DobleFilo {
+  // Asked while the base class is being built (double-edge-shared.js)
+  get colors() {
+    const t = TONES[this.regla.move.tipo];
+    // Light added over the sand always turns golden: with its own tones the rays cover it
+    return t && { hot: t[0], gold: t[1], amber: t[2], flash: t[0], blend: `normal` };
+  }
   constructor(ctx, regla) {
     super(ctx, regla);
-    const golpe = window.__PR_PASIVAS_COMBATE?.tipoDelGolpe?.(
-      regla.caster, { moveId: regla.move.id, tipo: regla.move.tipo }
-    );
-    const color = COLORES[golpe?.tipo ?? regla.move.tipo] ?? COLORES.normal;
-    this.comet.mesh.tint = color;
-    this.orb.mesh.tint = color;
     // The glow at 50%, so the horns show through
     this.comet.mesh.alpha = this.orb.mesh.alpha = BRILLO;
     // Two bull horns ahead of the charge

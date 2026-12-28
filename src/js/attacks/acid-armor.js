@@ -4,7 +4,7 @@ import { n as armar } from "/js/effects/boost-aura.js";
 import { t as Base } from "/js/effects/boost-text.js";
 import { l as avance, o as curva } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
-import { sprite } from "/js/effects/rise-pieces.js";
+import { sprite, pieceScale } from "/js/effects/rise-pieces.js";
 
 var Acido = class extends Base {
   bola;
@@ -28,7 +28,7 @@ var Acido = class extends Base {
       r = this.apagado(),
       i = t.spriteScreenCenter,
       a = t.feetScreenPoint,
-      o = t.depthScale * t.sizeFactor,
+      o = pieceScale(t),
       s = 1 - n,
       c = 78 * o * (.35 + .65 * n);
     this.charco.visible = n > .05 && r > .02, this.charco.position.set(a.x, a.y), this.charco.scale.set(c / 128, c * .36 / 128), this.charco.alpha = .92 * Math.min(1, n * 1.4) * r, this.brillo.visible = this.charco.visible, this.brillo.position.set(a.x, a.y - 2 * o), this.brillo.scale.set(c * .62 / 128, c * .2 / 128), this.brillo.alpha = .55 * n * r, this.bola.visible = s > .05 && r > .02, this.bola.position.set(i.x, i.y + (a.y - i.y) * curva(n)), this.bola.scale.set((.28 + .55 * n) * o, (.42 * s + .06) * o), this.bola.alpha = s * r, this.burbujas += e * (8 + 14 * n);

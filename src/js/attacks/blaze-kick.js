@@ -38,11 +38,10 @@ var O = [16777215, 16765803, 16752938, 16734738],
     plano() {
       if (this.caster.isRetired && this.lastPlano) return this.lastPlano;
       let e = m(this.caster) * D.cadera * 2,
-        t = v(this.caster.pos, this.regla.dir, e, this.ctx.fx.camX),
-        n = this.caster.spriteScreenCenter;
+        t = v(this.caster.pos, this.regla.dir, e, this.ctx.fx.camX);
       return this.lastPlano = {
         ...t,
-        x: n.x
+        escala: t.escala * (this.regla.perfil.escala ?? 1)
       }, this.lastPlano
     }
     dibujarMedialuna(e, t) {

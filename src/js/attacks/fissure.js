@@ -36,6 +36,8 @@ class Fisura extends ReglaPorFases {
     this.dir = haciaPunto(caster.pos, aim, vectorDe(caster.direction));
     this.alcance = alcanceDe(move) || 180;
     this.radio = move.radio ?? RADIO;
+    // Kept from the cast: the user may already be throwing another attack when the crack arrives
+    this.zPower = window.__PR_Z?.fixedPower?.(caster, move.id) ?? 0;
     caster.lockControl(true);
     caster.faceTowardWorld(aim);
     caster.playOnce(`Charge`, `Attack`);
@@ -85,12 +87,12 @@ class Fisura extends ReglaPorFases {
     this.frente = Math.min(this.alcance, Math.max(0, (objetivo.pos.x - this.origen.x) * this.dir.x + (objetivo.pos.z - this.origen.z) * this.dir.z));
     let salida = golpear(this.ctx, this.caster, objetivo, {
       moveId: this.move.id,
-      poder: this.move.poder,
+      poder: this.zPower || this.move.poder,
       clase: this.move.clase,
       tipo: this.move.tipo,
       contacto: CONTACTO,
       knockback: 0,
-      ...killParams(objetivo)
+      ...this.zPower ? {} : killParams(objetivo)
     }, this.origen);
     this.emitirFase(`golpe`, { a: objetivo, en: objetivo.pos, dano: salida?.dano ?? 0 });
     this.abrir();

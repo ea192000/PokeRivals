@@ -15,7 +15,6 @@ import {
 } from "/js/rules/regions.js";
 import {
   $ as d,
-  D as f,
   Gt as p,
   a as ee,
   gt as m,
@@ -46,7 +45,6 @@ import {
   s as A
 } from "/js/game/indicator-shapes.js";
 import {
-  F as j,
   I as M,
   L as N,
   M as P,
@@ -54,9 +52,6 @@ import {
   P as I,
   j as L
 } from "/js/rules/rules.js";
-import {
-  t as R
-} from "/js/game/battle-events.js";
 import {
   n as z
 } from "/js/game/water-puddle.js";
@@ -350,7 +345,7 @@ void main() {
     golpe(e, t) {
       let n = e.bodyScreenPoint,
         r = e.depthScale;
-      e.reproject(), e.flashTint(V.dust, .14), this.ctx.fx.shake(t ? 9 : 6.5, .22), this.ctx.fx.flash(V.lip, t ? .2 : .12, .12), t && this.ctx.fx.floatingText(f(e), R().critico, 16765562, r * 1.1), this.emitHit(n.x, n.y, r, t)
+      e.reproject(), e.flashTint(V.dust, .14), this.ctx.fx.shake(t ? 9 : 6.5, .22), this.ctx.fx.flash(V.lip, t ? .2 : .12, .12), this.emitHit(n.x, n.y, r, t)
     }
     updateGround() {
       let e = this.ctx.fx.camX;
@@ -716,9 +711,11 @@ void main() {
             clase: this.move.clase,
             tipo: this.move.tipo,
             contacto: L.contacto,
-            factor: j(r),
             knockback: L.empuje,
-            stun: L.aturdimiento
+            stun: L.aturdimiento,
+            ...r ? {
+              critico: 1
+            } : {}
           }, a);
         l && !l.bloqueado && this.avisar(r ? `critico` : `golpe`, {
           a: n,

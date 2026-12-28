@@ -907,14 +907,14 @@ function en(e, t) {
   let r = B(`span`, {
       class: `cd-seg`,
       "data-forma": `/ /`
-    }, ``),
+    }, B(`span`, {})),
     i = Array.from({
       length: (e.cargas ?? 1) > 1 ? e.cargas ?? 1 : 0
     }, () => B(`i`, {
       class: `punto lleno`
     })),
     a = B(`div`, {
-      class: `hueco-mov${t?` sel`:``}`,
+      class: `hueco-mov${t?` sel`:``}${e.boosted?` boosted`:``}`,
       "data-tipo": e.tipo
     }, t ? U(B(`span`, {
       class: `pestana`,
@@ -928,7 +928,9 @@ function en(e, t) {
       class: `tecla-mov`
     }), e.tecla, e.accion), B(`span`, {
       class: `mov-txt`
-    }, B(`b`, {}, e.nombre), B(`small`, {}, V(e.tipo))), i.length > 0 ? B(`span`, {
+    }, B(`b`, {}, e.nombre), t && e.special ? B(`small`, {
+      class: `special`
+    }, e.special) : null, B(`small`, {}, V(e.tipo))), i.length > 0 ? B(`span`, {
       class: `cargas`
     }, ...i) : null, n)), r);
   return {
@@ -959,7 +961,7 @@ function nn(e, t, n, r) {
   return (o, s) => {
     let c = o > 0 ? Math.min(1, o) : 0,
       l = c > 0 ? `${Math.round(c*100)}|${G(s)}` : `0`;
-    return l !== i && (a !== c > 0 && (a = c > 0, r?.(a)), i = l, e.classList.toggle(`cd`, c > 0), t.style.height = `${Math.round(c*100)}%`, n.textContent = c > 0 ? G(s) : ``, !0)
+    return l !== i && (a !== c > 0 && (a = c > 0, r?.(a)), i = l, e.classList.toggle(`cd`, c > 0), t.style.height = `${Math.round(c*100)}%`, n.firstChild.textContent = c > 0 ? G(s) : ``, !0)
   }
 }
 
@@ -976,7 +978,7 @@ function rn(e, k = 1) {
   let n = B(`span`, {
       class: `cd-seg`,
       "data-forma": `/ /`
-    }, ``),
+    }, B(`span`, {})),
     r = B(`small`, {}, T().esquiva.lista),
     i = B(`div`, {
       class: `hueco-mov esquiva`

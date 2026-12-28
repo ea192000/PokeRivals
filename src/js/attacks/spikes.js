@@ -1,6 +1,5 @@
 import {
   $a as e,
-  Bi as t,
   Ui as n,
   X as r,
   Xi as i,
@@ -72,10 +71,6 @@ var P = {
 
 function F(e, t, r, i) {
   return n(P.contacto, i) > 0 && c(e, r) <= t
-}
-
-function I(e, n) {
-  return t(e, `ground`, n) > 0
 }
 
 function L(e) {
@@ -178,7 +173,8 @@ var W = class {
         });
         return
       }
-      if (!I(this.ctx.matriz, e.tipos)) {
+      // The official rule: neither the Flying type nor Levitate, except with Gravity
+      if (!window.__PR_CLIMA.spikesReach(e)) {
         this.avisar(`inmune`, {
           en: t,
           a: e,
@@ -542,8 +538,9 @@ var Q = {
   bot: {
     wants: (e, {
       d: t,
-      self: n
-    }) => t <= _(e) + 30 && !V(n)
+      self: n,
+      player: r
+    }) => t <= _(e) + 30 && !V(n) && window.__PR_CLIMA.spikesReach(r)
   },
   cast: (e, t, n, r) => Z(e, t, n, r, t => e.fx.add(new X(e, t))),
   indicator: {

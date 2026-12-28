@@ -170,7 +170,8 @@ var M = {
           strength: 1 - u(n / .3),
           radius: M.charco
         },
-        alpha: 1
+        // once it has gone out there is nothing to draw
+        alpha: +(n < .3)
       }), this.cracks.draw({
         center: t.destino,
         radio: t.radio,

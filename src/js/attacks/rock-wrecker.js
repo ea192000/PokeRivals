@@ -50,7 +50,8 @@ var K = {
   radio: 38,
   velocidad: 900,
   cortaAlRetirarse: !1,
-  alCuerpo: !0
+  alCuerpo: !0,
+  pushFromBall: !0
 };
 
 function q(e, t) {

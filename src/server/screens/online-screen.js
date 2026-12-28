@@ -13,6 +13,8 @@
   var CLAVE = "pr.online.cfg.v1";
   var PUERTO_BASE = 47800;
   var CLAVE_MAX = 20;
+  // How many drawn trainers the guest sends for its RANDOM ones: as many as there are in the biggest fight
+  var SORTEADOS = 4;
   // Forced level for all Pokémon, only during the network battle (does not touch the profile)
   // "estandar" = each with the level they have; 50 and 100 force it for everyone
   var NIVELES = ["estandar", 50, 100];
@@ -55,17 +57,10 @@
   }
 
 
-  // Trainer name in capitals: section "trainers"; the selector's short forms ("PROF. OAK") are in
-  // onlineScreen.entrenadorCorto. Anything missing falls back to the id.
-  function nombreEntrenador(id) {
-    var corto = window.PR_IDIOMA.t("onlineScreen.entrenadorCorto." + id);
-    if (corto) return corto;
-    return String(window.PR_IDIOMA.t("trainers." + id) || id || "").toUpperCase();
-  }
   // "azar" is a choice in the trainer selectors: it is shown as an unknown trainer (a silhouette) and the real
   // trainer is drawn by the host when the battle is built (armarPartida), so both PCs see the same one.
-  var AZAR = "azar";
-  function figuraDe(id) { return id === AZAR ? "unknown" : id; }
+  var AZAR = window.__PR_TRAINER_PICK.RANDOM;
+  var nombreEntrenador = window.__PR_TRAINER_PICK.name, figuraDe = window.__PR_TRAINER_PICK.figure;
 
   var textos = window.PR_IDIOMA.dicc("onlineScreen");
   var textosRegalo = window.PR_IDIOMA.dicc("gifts");
@@ -411,12 +406,12 @@
     return (this.api.entrenadores ? this.api.entrenadores() : []).filter(function (id) { return id !== "teamrocket"; });
   };
 
-  // RANDOM is rolled on each PC from its own unlocked trainers: the guest sends its two rolls to the host,
-  // which uses them when the battle starts (armarPartida)
+  // Who RANDOM can be: each PC's own unlocked trainers. The guest sends some of them, drawn, to the host, which chooses
+  // one for each of its RANDOM trainers when the battle starts (armarPartida): enough for them not to repeat
   Pantalla.prototype.sorteados = function () {
-    var reales = this.entrenadores();
-    var uno = function () { return reales[Math.floor(Math.random() * reales.length)]; };
-    return [uno(), uno()];
+    var reales = this.entrenadores().slice(), out = [];
+    while (reales.length && out.length < SORTEADOS) out.push(reales.splice(Math.floor(Math.random() * reales.length), 1)[0]);
+    return out;
   };
 
   // What the selectors cycle through: RANDOM first, then every trainer
@@ -509,31 +504,8 @@
     return n;
   }
 
-  // A selector with arrows: ‹ name ›
-  Pantalla.prototype.selector = function (cfg) {
-    var self = this;
-    var api = this.api;
-    var caja = el("div", "selector-online " + cfg.clase);
-    var nombre = el("span", "nombre-selector-online", cfg.nombre());
-    var flecha = function (texto, paso, foco, etiqueta) {
-      var b = api.boton(texto, function () {
-        cfg.mover(paso);
-        nombre.textContent = cfg.nombre();
-        // Changing the picture or the name repaints only part of the screen: with a non-whole scale (exe in
-        // fullscreen) that leaves 1px semi-transparent lines, so the whole background is repainted (fondo-arena.js)
-        if (window.__PR_FONDO && window.__PR_FONDO.repintar) window.__PR_FONDO.repintar();
-        var nueva = caja.querySelector('[data-foco="' + foco + '"]');
-        if (nueva && document.activeElement === document.body) nueva.focus({ focusVisible: true });
-      }, { chico: true, clase: "flecha-online", etiqueta: etiqueta });
-      b.dataset.foco = foco;
-      return b;
-    };
-    caja.append(
-      flecha("‹", -1, cfg.foco + "-antes", cfg.etiquetaAntes),
-      nombre,
-      flecha("›", 1, cfg.foco + "-despues", cfg.etiquetaDespues));
-    return caja;
-  };
+  // A selector with arrows: ‹ name › (trainer-pick.js, shared with TRAINING)
+  Pantalla.prototype.selector = function (cfg) { return window.__PR_TRAINER_PICK.selector(this.api, cfg); };
 
   // The active team's name (the selector under the trainer); it is repainted after the editor and the room
   Pantalla.prototype.nombreEquipo = function () {
@@ -599,8 +571,7 @@
       etiquetaDespues: t.entrenadorSiguiente,
       nombre: function () { return nombreDe(self.c.entrenador); },
       mover: function (paso) {
-        var i = lista.indexOf(self.c.entrenador);
-        self.c.entrenador = lista[(i + paso + lista.length) % lista.length];
+        self.c.entrenador = window.__PR_TRAINER_PICK.step(lista, self.c.entrenador, self.c.entrenador2, paso);
         guardar(self.c);
         pintarFigura();
         self.enviarPerfil();
@@ -623,8 +594,10 @@
       },
     });
 
-    // Trainer 2: whoever controls this PC's P2 (or the CPU in their place) in 2 vs 2 rooms
+    // Trainer 2: whoever controls this PC's P2 (or the CPU in their place) in 2 vs 2 rooms. Never the same as yours: the
+    // arrows of both skip the other's (trainer-pick.js)
     if (lista.indexOf(this.c.entrenador2) < 0) this.c.entrenador2 = lista[2] || lista[1];
+    this.c.entrenador2 = window.__PR_TRAINER_PICK.step(lista, this.c.entrenador2, this.c.entrenador, 0);
     var selEntrenador2 = this.selector({
       clase: "selector-entrenador selector-entrenador2",
       foco: "entrenador2",
@@ -632,8 +605,7 @@
       etiquetaDespues: t.entrenadorSiguiente,
       nombre: function () { return nombreDe(self.c.entrenador2); },
       mover: function (paso) {
-        var i = lista.indexOf(self.c.entrenador2);
-        self.c.entrenador2 = lista[(i + paso + lista.length) % lista.length];
+        self.c.entrenador2 = window.__PR_TRAINER_PICK.step(lista, self.c.entrenador2, self.c.entrenador, paso);
         guardar(self.c);
         self.enviarPerfil();
         if (self.sala && self.sala.conectado) self.pintarSala();
@@ -1698,12 +1670,12 @@
     });
   };
 
-  // The guest's two rolls, only if they are trainers that exist
+  // The guest's drawn trainers, only those that exist
   Pantalla.prototype.sorteadosValidos = function (lista) {
     var todos = this.todosLosEntrenadores();
     if (!Array.isArray(lista)) return null;
-    var ok = lista.slice(0, 2).filter(function (id) { return typeof id === "string" && todos.indexOf(id) !== -1; });
-    return ok.length === 2 ? ok : null;
+    var ok = lista.slice(0, SORTEADOS).filter(function (id) { return typeof id === "string" && todos.indexOf(id) !== -1; });
+    return ok.length ? ok : null;
   };
 
   Pantalla.prototype.perfil = function () {
@@ -1749,7 +1721,7 @@
   };
 
   // Fields a team member may carry over the network (anything else is dropped: it could be an edited copy of the game)
-  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "slot", "ev", "naturaleza"];
+  var CAMPOS_MIEMBRO = ["key", "nivel", "movimientos", "shiny", "equipable", "baya", "pasiva", "slot", "ev", "naturaleza", "friendship"];
   function soloCamposValidos(m) {
     var out = {};
     if (!m || typeof m !== "object") return out;
@@ -1773,8 +1745,9 @@
       if (!p) mal = true;
       else if (!(Number.isInteger(m.nivel) && m.nivel >= 1 && m.nivel <= 100)) mal = true;
       else if (!Array.isArray(m.movimientos) || m.movimientos.length > 4 || new Set(m.movimientos).size !== m.movimientos.length) mal = true;
-      // EV (0–63 per stat, 127 in total) and nature: every Pokémon must bring both (nature-data.js)
+      // EV (0–63 per stat, 127 in total), nature and friendship (1–100): every Pokémon must bring them (nature-data.js)
       else if (!window.__PR_NATURALEZAS || !window.__PR_NATURALEZAS.evValido(m.ev) || !window.__PR_NATURALEZAS.valida(m.naturaleza)) mal = true;
+      else if (!window.__PR_NATURALEZAS.validFriendship(m.friendship)) mal = true;
       else {
         var aprende = {};
         Object.keys(nivelmin[String(p.dex)] || {}).forEach(function (k) { aprende[k] = 1; });
@@ -1799,6 +1772,11 @@
         if (m.baya != null && !(Number.isInteger(m.baya) && (!cabe || cabe("baya", m.baya, p.dex)))) mal = true;
         var juntos = window.__PR_EQUIPO && window.__PR_EQUIPO.objetosJuntos;
         if (juntos && !juntos(m.equipable, m.baya)) mal = true;
+        // Nor two that count as one for the whole team (the two Tera items)
+        var clash = window.__PR_EQUIPO && window.__PR_EQUIPO.clashInTeam;
+        if (clash && equipo.some(function (x) {
+          return x && x !== m && [x.equipable, x.baya].some(function (id) { return clash(id, m.equipable) || clash(id, m.baya); });
+        })) mal = true;
       }
       if (mal) malos.push(t.equipoInvalido(p ? String(api.nombre(m.key)).toUpperCase() : "?"));
     });
@@ -1836,6 +1814,7 @@
       if (sinEv && host.concat(guest).some(function (m) { return N.total(m.ev) > 0; })) return t.partidaInvalida;
       for (var i = 0; i < guest.length; i++) {
         if (guest[i].key !== mios[i].key || JSON.stringify(guest[i].movimientos) !== JSON.stringify(mios[i].movimientos)) return t.partidaInvalida;
+        if (guest[i].friendship !== mios[i].friendship) return t.partidaInvalida;
         if (guest[i].naturaleza !== mios[i].naturaleza || JSON.stringify(N.copiaEv(guest[i].ev)) !== JSON.stringify(sinEv ? N.vacio() : N.copiaEv(mios[i].ev))) return t.partidaInvalida;
       }
     } catch (e) { window.PR_CONSOLA.warn("redNoComprobar", null, e); }
@@ -2252,23 +2231,20 @@
     var equipos = {}, skins = {};
     // RANDOM trainers are drawn here, once, and travel inside the battle: both PCs get the same ones
     // (the host's from its own unlocked ones; the guest's are the ones it rolled on its PC)
-    var reales = this.entrenadores();
-    var suyos = s.otro.sorteados || [];
-    var sorteo = function (id, deInvitado) {
-      if (id !== AZAR) return id;
-      return deInvitado && suyos[deInvitado - 1] ? suyos[deInvitado - 1] : reales[Math.floor(Math.random() * reales.length)];
-    };
-    equipos[as.host[0]] = h[0]; skins[as.host[0]] = sorteo(this.c.entrenador);
-    equipos[as.guest[0]] = g[0]; skins[as.guest[0]] = sorteo(s.otro.entrenador, 1);
+    var reales = this.entrenadores(), suyos = s.otro.sorteados || reales, puestos = [];
+    var sentar = function (id, elegido, de) { puestos.push({ id: id, side: id === "local" || id === "aliado2" ? 0 : 1, choice: elegido, pool: de }); };
+    equipos[as.host[0]] = h[0]; sentar(as.host[0], this.c.entrenador, reales);
+    equipos[as.guest[0]] = g[0]; sentar(as.guest[0], s.otro.entrenador, suyos);
     var p2 = { host: this.p2Local(), guest: !!s.otro.p2 };
     var humanos = [as.host[0], as.guest[0]];
     if (modo !== "1v1") {
       if (!h[1].length || !g[1].length) return null;
-      equipos[as.host[1]] = h[1]; skins[as.host[1]] = sorteo(this.c.entrenador2);
-      equipos[as.guest[1]] = g[1]; skins[as.guest[1]] = sorteo(s.otro.entrenador2 || s.otro.entrenador, 2);
+      equipos[as.host[1]] = h[1]; sentar(as.host[1], this.c.entrenador2, reales);
+      equipos[as.guest[1]] = g[1]; sentar(as.guest[1], s.otro.entrenador2 || s.otro.entrenador, suyos);
       if (p2.host) humanos.push(as.host[1]);
       if (p2.guest) humanos.push(as.guest[1]);
     }
+    window.__PR_TRAINER_PICK.draw(puestos).forEach(function (x, i) { skins[puestos[i].id] = x; });
     var lado = function (id) { return equipos[id] ? { entrenador: skins[id], equipo: equipos[id] } : null; };
     return {
       modo: modo,
@@ -2319,7 +2295,8 @@
     window.__PR_RED_GRABAR = !repro ? {
       fin: function (d) { if (self.c.guardarRep !== false) self.guardarRepeticion(cfg, quien, d); },
     } : null;
-    if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(cfg.reglas);
+    var R = window.__PR_REGLAS_JUEGO;
+    var suyas = R && R.sobreescribir ? R.sobreescribir(cfg.reglas) : null;
     // Host: the relay id of the guest who plays (any other who enters or leaves does not cut the battle)
     var rivalId = (quien === "host" && this.sala && this.sala.otro) ? String(this.sala.otro.id || "") || null : null;
     // Against someone in the friends list (the JUEGA CONTRA UN AMIGO mission; not as allies against the CPU)
@@ -2346,7 +2323,7 @@
     var nombresLados = cfg.modo === "aliado"
       ? [cfg.nombres.host + " & " + cfg.nombres.guest, textos().ladoAliados]
       : [cfg.nombres.host, cfg.nombres.guest];
-    api.entrenarRed(api.titulares(), function () {
+    var fin = api.entrenarRed(api.titulares(), function () {
       // The battle ended without ever taking the connection (it did not start): close it, so the relay tells the
       // other PC and it does not stay «waiting for the opponent» forever
       if (!repro && partida.cola) {
@@ -2357,11 +2334,13 @@
       // Replay watched to the end (if closed halfway, the battle does not call here)
       if (repro && window.__PR_MISIONES_SRV) window.__PR_MISIONES_SRV.repeticionVista();
       if (repro) window.__PR_REPRO = null;
-      if (window.__PR_REGLAS_JUEGO && window.__PR_REGLAS_JUEGO.sobreescribir) window.__PR_REGLAS_JUEGO.sobreescribir(null);
+      if (R && R.sobreescribir) R.sobreescribir(null);
       // When done, it returns to the NETWORK screen and to the same room (to play again)
       if (back) { back.at = Date.now(); roomToReturn = back; }
       if (api.alEnRed) api.alEnRed(); else api.alHub();
     }, Object.assign({}, cfg, { yo: yo, yo2: yo2, disp: disp, nombreRival: nombreRival, quien: quien, espectador: esp, nombresLados: nombresLados, rivalId: rivalId, amigo: amigo }));
+    // A replay left halfway with the browser's Back button ends without calling the function above: its rules go with it
+    if (repro && R && R.release) Promise.resolve(fin).then(function () { R.release(suyas); });
   };
 
   // Name of each side (team 0 / team 1), for the list and the final banner

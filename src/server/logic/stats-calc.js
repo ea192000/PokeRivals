@@ -8,7 +8,7 @@
 //   2. Current stat: official stage table (+1 ×1.5 … +6 ×4; −1 ×2/3 … −6 ×1/4), then the modifiers that change the
 //      stat in the originals (abilities, held items, weather, paralysis), with floor in a fixed order (lockstep).
 // Movement speed is converted from the current Speed stat, normalized by level (the same Pokémon moves the same at
-// any level), then Trick Room inverts it, and the game's own movement mechanics (terrain, water, momentum, Dynamax,
+// any level), then Trick Room inverts it, and the game's own movement mechanics (terrain, water, Dynamax,
 // slow-downs of moves) multiply it after that (getter speed in curves.js).
 (function () {
   "use strict";

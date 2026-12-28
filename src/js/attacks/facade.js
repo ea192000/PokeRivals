@@ -2,7 +2,7 @@ import { prFachadaPoder as e, prFachadaActiva as t, prFacade as n, ni as r } fro
 import { ja as i, Xi as a, Vi as o } from "/js/rules/regions.js";
 import { c as s, gt as c, l, n as u, o as d, vt as f } from "/js/game/curves.js";
 import { t as p, u as m } from "/js/game/textures.js";
-import { n as h, t as g } from "/js/effects/range.js";
+import { n as h, t as g, zoneScale } from "/js/effects/range.js";
 import { r as _ } from "/js/game/indicator-shapes.js";
 import { i as v, n as y, r as b } from "/js/game/shader-mesh.js";
 import { t as x } from "/js/effects/body-slam-art.js";
@@ -306,7 +306,7 @@ var M = class {
       this.mark.hide();
       return
     }
-    let n = this.floorEllipse(r.radio),
+    let n = this.floorEllipse(r.radio * this.regla.zone),
       i = 0,
       a = 0,
       o = 1;
@@ -321,7 +321,7 @@ var M = class {
   drawEstampido() {
     if (this.slamAt < 0) return !1;
     let e = (this.time - this.slamAt) / k.estampido,
-      t = this.floorEllipse(r.radio);
+      t = this.floorEllipse(r.radio * this.regla.zone);
     return this.estampido.draw({
       x: t.cx,
       y: t.cy,
@@ -363,7 +363,7 @@ var M = class {
   }
   emitEstampido(e) {
     let t = p(),
-      n = this.floorEllipse(r.radio * .8),
+      n = this.floorEllipse(r.radio * this.regla.zone * .8),
       i = k.sparks + (this.doble ? 14 : 0);
     for (let r = 0; r < i; r++) {
       let r = Math.random() * Math.PI * 2,
@@ -429,8 +429,9 @@ var P = {
   bot: {
     wants: (e, {
       d: t,
-      player: n
-    }) => t <= g(e) + r.radio * .6 + o(n)
+      player: n,
+      self: i
+    }) => t <= g(e) + r.radio * zoneScale(i) * .6 + o(n)
   },
   cast: (e, t, n, r) => N(e, t, n, r, t => e.fx.add(new M(e, t))),
   indicator: {
@@ -442,12 +443,12 @@ var P = {
       toCursor: o
     }) {
       let s = g(i);
-      e.rangeCircle(n.pos, s), e.target(C(t, n, a, s, o), o, r.radio, {
+      e.rangeCircle(n.pos, s), e.target(C(t, n, a, s, o), o, r.radio * zoneScale(n), {
         gap: 0,
         fill: .22
       }), e.feetRing(n, o)
     },
-    wouldHit: e => _(e, `melee`, C(e.ctx, e.caster, e.cursor, g(e.move), e.toCursor), r.radio, !0)
+    wouldHit: e => _(e, `melee`, C(e.ctx, e.caster, e.cursor, g(e.move), e.toCursor), r.radio * zoneScale(e.caster), !0)
   }
 };
 export {

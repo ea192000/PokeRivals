@@ -48,7 +48,8 @@
   var velocidad = guardado("pr.ritmo", VELOCIDADES, "normal");
 
   // NETWORK BATTLE: the room's rules (the host's) override yours for the duration of the
-  // battle, without being saved. sobreescribir({ reducir, velocidad }) sets them; sobreescribir(null) releases them.
+  // battle, without being saved. sobreescribir({ reducir, velocidad }) sets them and returns them; sobreescribir(null)
+  // releases them. release(those): the same, only if no other battle has put its own since then.
   // REPLAY of a fight against the CPU (replay-files.js): also the difficulty it was played with (dificultad).
   var pisadas = null;
   function reducirVivo() { return pisadas && NIVELES[pisadas.reducir] ? pisadas.reducir : actual; }
@@ -56,7 +57,8 @@
 
   window.__PR_REGLAS_JUEGO = {
     niveles: ["deshabilitado", "normal", "alta"],
-    sobreescribir: function (reglas) { pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad, dificultad: reglas.dificultad, newGamePlus: reglas.newGamePlus } : null; },
+    sobreescribir: function (reglas) { return pisadas = reglas ? { reducir: reglas.reducir, velocidad: reglas.velocidad, dificultad: reglas.dificultad, newGamePlus: reglas.newGamePlus } : null; },
+    release: function (reglas) { if (pisadas === reglas) pisadas = null; },
     reduce: function (id) { return (NIVELES[id || reducirVivo()] || NIVELES.normal).reduce; },
     actual: function () { return reducirVivo(); },
     poner: function (id) {

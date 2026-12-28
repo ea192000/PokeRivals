@@ -57,6 +57,10 @@ import {
 import {
   n as I
 } from "/js/effects/fire-cloak.js";
+import {
+  zoneScale,
+  chargeReach
+} from "/js/effects/range.js";
 var L = {
   aviso: a.corto,
   alcance: 180,
@@ -146,9 +150,9 @@ var G = .35,
           x: 0,
           z: 0
         },
-        radio: d.bodyRadius,
+        radio: d.bodyRadius * zoneScale(t),
         contacto: `melee`
-      }, t.lockControl(!0), t.faceTowardWorld({
+      }, this.touch = chargeReach(t, L.choque), t.lockControl(!0), t.faceTowardWorld({
         x: t.x + this.dir.x * 50,
         z: t.z + this.dir.z * 50
       }), t.play(`Charge`, !0)
@@ -185,7 +189,7 @@ var G = .35,
         return
       }
       let t = f(this.ctx, this.caster),
-        n = H(this.origin, this.pos, this.dir, this.speed, e, this.largo, t, d.bodyRadius * L.choque);
+        n = H(this.origin, this.pos, this.dir, this.speed, e, this.largo, t, this.touch);
       this.moveCaster(n.pos), n.choque ? this.startSerie(n.choque.id) : (n.agotado || this.t * this.speed >= this.largo + 1) && this.startFrenada()
     }
     startSerie(e) {
@@ -492,7 +496,7 @@ void main() {
     rage = 0;
     endedAt = -1;
     constructor(e, t) {
-      this.ctx = e, this.regla = t, this.caster = t.caster, this.glow = new C(k().glow), this.glow.anchor.set(.5, .55), this.glow.tint = X.violet, this.glow.blendMode = `add`, this.glow.alpha = 0, e.fx.behind.addChild(this.glow), e.fx.world.addChild(this.cloak.mesh), this.soltarOyente = x(e).escuchar(e => {
+      this.ctx = e, this.regla = t, this.caster = t.caster, this.zone = zoneScale(t.caster), this.glow = new C(k().glow), this.glow.anchor.set(.5, .55), this.glow.tint = X.violet, this.glow.blendMode = `add`, this.glow.alpha = 0, e.fx.behind.addChild(this.glow), e.fx.world.addChild(this.cloak.mesh), this.soltarOyente = x(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === t.id && this.alFase(e.nombre, e.a)
       })
     }
@@ -586,7 +590,7 @@ void main() {
         t.orb.draw({
           x: i.sx,
           y: i.sy - t.altura * i.scale,
-          radius: o * i.scale * (.4 + .6 * a),
+          radius: o * this.zone * i.scale * (.4 + .6 * a),
           flow: -1,
           erode: v(Math.max(0, (r - .2) / .8)),
           bright: 1 - r * .5,
@@ -632,16 +636,6 @@ void main() {
       }
     }
     drawAura(e, t, n) {
-      if (this.regla.move.id === `thrash`) {
-        if (this.cloak.hide(), !this.caster.isAlive || e <= 0) {
-          this.glow.alpha = 0;
-          return
-        }
-        let r = this.caster.spriteScreenCenter,
-          s = this.groundScale();
-        this.glow.tint = 16724530, this.glow.position.set(r.x, r.y), this.glow.scale.set(.75 * s * (1 + .3 * this.rage), .95 * s * (1 + .3 * this.rage)), this.glow.alpha = (.34 + .14 * Math.sin(this.time * 22)) * t * Math.min(1, e * 1.5);
-        return
-      }
       if (!this.caster.isAlive || e <= 0) {
         this.cloak.hide(), this.glow.alpha = 0;
         return
@@ -663,7 +657,7 @@ void main() {
         rage: this.rage,
         alpha: t
       });
-      let s = this.groundScale(),
+      let s = this.groundScale() * this.zone,
         c = .85 + .15 * Math.sin(this.time * 37) * Math.sin(this.time * 23);
       this.glow.position.set(r.x, r.y), this.glow.scale.set(.6 * s * (1 + .3 * this.rage), .8 * s * (1 + .3 * this.rage)), this.glow.alpha = (.16 + .22 * this.rage) * c * t * Math.min(1, e * 1.5)
     }
@@ -674,7 +668,7 @@ void main() {
         i = this.caster.feetScreenPoint;
       for (this.acc.smoke += e * Q.smoke * t; this.acc.smoke >= 1;) {
         --this.acc.smoke;
-        let e = (Math.random() - .5) * 34 * r;
+        let e = (Math.random() - .5) * 34 * this.zone * r;
         this.ctx.fx.smoke.spawn({
           texture: n.puff,
           x: i.x + e,
@@ -754,7 +748,7 @@ void main() {
       }
       for (this.acc.streaks += e * Q.streaks; this.acc.streaks >= 1;) {
         --this.acc.streaks;
-        let e = (Math.random() - .5) * 50 * n,
+        let e = (Math.random() - .5) * 50 * this.zone * n,
           i = (280 + Math.random() * 240) * n;
         this.ctx.fx.particles.spawn({
           texture: t.streak,
@@ -864,7 +858,7 @@ var re = {
       toCursor: a
     }) {
       let o = V(r.pos, a, E(i) || L.alcance, n(t)),
-        s = d.bodyRadius * (L.choque - N.bodyShare);
+        s = chargeReach(r, L.choque, N.bodyShare);
       e.flatLane(r.pos, a, o, s), e.target({
         x: r.x + a.x * o,
         z: r.z + a.z * o
@@ -875,11 +869,11 @@ var re = {
     },
     wouldHit(e) {
       let t = V(e.caster.pos, e.toCursor, E(e.move) || L.alcance, n(e.ctx));
-      return M(e, `melee`).some(n => U(e.caster.pos, e.toCursor, t, d.bodyRadius * L.choque + o(n), n.pos))
+      return M(e, `melee`).some(n => U(e.caster.pos, e.toCursor, t, chargeReach(e.caster, L.choque) + o(n), n.pos))
     }
   }
 };
 export {
   re as
-  default
+  default, $ as rampage, L as numbers
 };

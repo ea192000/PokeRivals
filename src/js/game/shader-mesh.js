@@ -22,7 +22,8 @@ var a = class {
           name: a.name
         },
         resources: {
-          [o]: a.uniforms
+          [o]: a.uniforms,
+          ...a.textures
         }
       }), this.u = this.shader.resources[o].uniforms, this.mesh = new i({
         geometry: n,

@@ -74,6 +74,9 @@ import {
   r as G,
   s as K
 } from "/js/effects/electric-kit.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var q = 16769354;
 
 function J(e, n, r, i, a, o) {
@@ -107,7 +110,7 @@ var X = class {
     hitsAtStart;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.destino = r, this.origen = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.tipos.includes(`electric`) && t.play(`Shock`, !0) || t.play(`Charge`, !0)
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.destino = r, this.origen = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.tipos.includes(`electric`) && t.play(`Shock`, !0) || t.play(`Charge`, !0)
     }
     update(e) {
       switch (this.released || this.caster.setArmored(this.caster.isAlive && y(this.move.id, this.fase)), this.t += e, this.tiempo += e, this.fase) {
@@ -135,7 +138,7 @@ var X = class {
     }
     aterrizar() {
       this.fase = `aplasta`, this.caster.isAlive && (this.caster.x = this.destino.x, this.caster.z = this.destino.z), D(this.caster);
-      for (let e of l(this.ctx, this.caster)) e.isInvulnerable || n(`melee`, e.estado) === 0 || A(this.destino, e.pos, e.estado) && (this.cayoSobreAlguien = !0, _(this.ctx, this.caster, e, {
+      for (let e of l(this.ctx, this.caster)) e.isInvulnerable || n(`melee`, e.estado) === 0 || A(this.destino, e.pos, e.estado, this.zone) && (this.cayoSobreAlguien = !0, _(this.ctx, this.caster, e, {
         moveId: this.move.id,
         poder: this.move.poder,
         clase: this.move.clase,
@@ -203,7 +206,7 @@ var X = class {
     landedAt = -1;
     aterrizajeAhora = !1;
     constructor(e, t) {
-      this.ctx = e, this.regla = t, this.host = t.caster.container.parent ?? e.fx.world, this.trazas = L(h(Math.floor(Math.random() * 1e9)), F.radio), this.scorch = new R(Math.random() * 50);
+      this.ctx = e, this.regla = t, this.radio = F.radio * t.zone, this.host = t.caster.container.parent ?? e.fx.world, this.trazas = L(h(Math.floor(Math.random() * 1e9)), this.radio), this.scorch = new R(Math.random() * 50);
       let n = w();
       this.halo = new x(n.glow), this.dome = new x(n.glow);
       for (let e of [this.halo, this.dome]) e.anchor.set(.5), e.blendMode = `add`, e.visible = !1;
@@ -242,9 +245,9 @@ var X = class {
       let e = this.regla;
       this.aterrizajeAhora = !0;
       let t = this.ctx.fx.camX;
-      this.halo.visible = !1, this.ground = K(this.rng, e.destino, 6, F.radio, Z.floorArcs, t);
+      this.halo.visible = !1, this.ground = K(this.rng, e.destino, 6, this.radio, Z.floorArcs, t);
       let n = o(e.destino.x, e.destino.z, t);
-      W(this.ctx, n.sx, n.sy - 6 * n.scale, F.radio * n.scale * .6, n.scale, 70, 1.5), this.emitDust(n.sx, n.sy, n.scale), this.ctx.fx.shake(e.cayoSobreAlguien ? 15 : 11, .4), this.ctx.fx.flash(U.flash, .4, .16)
+      W(this.ctx, n.sx, n.sy - 6 * n.scale, this.radio * n.scale * .6, n.scale, 70, 1.5), this.emitDust(n.sx, n.sy, n.scale), this.ctx.fx.shake(e.cayoSobreAlguien ? 15 : 11, .4), this.ctx.fx.flash(U.flash, .4, .16)
     }
     estrellar(e) {
       let t = this.caster;
@@ -270,7 +273,7 @@ var X = class {
     drawMark(e) {
       let t = this.ctx.fx.camX,
         n = .4 + .35 * Math.abs(Math.sin(this.time * 20));
-      ee(this.floorG, this.regla.destino, F.radio, t, U.glow, .06 + .16 * e), k(this.floorG, this.regla.destino, F.radio, t, {
+      ee(this.floorG, this.regla.destino, this.radio, t, U.glow, .06 + .16 * e), k(this.floorG, this.regla.destino, this.radio, t, {
         width: 2,
         color: U.ring,
         alpha: n * Math.min(1, .4 + e)
@@ -287,23 +290,23 @@ var X = class {
         l = g(1 - n / .12);
       if (this.scorch.draw({
           center: i,
-          radio: F.radio,
+          radio: this.radio,
           camX: r,
           heat: s,
           ring: g(1 - n / t.ringLive),
-          ringR: F.radio * m(n / t.ringOpen),
+          ringR: this.radio * m(n / t.ringOpen),
           flash: l,
           fade: c,
           alpha: .75
-        }), B(this.floorG, this.trazas, i, r, F.radio * g(n / t.crawl), s, Math.min(1, s * 1.6) * (1 - c)), n < t.arcs) {
-        n > t.crawl && this.rng() < e * 25 && (this.ground = K(this.rng, i, 6, F.radio, t.floorArcs, r));
+        }), B(this.floorG, this.trazas, i, r, this.radio * g(n / t.crawl), s, Math.min(1, s * 1.6) * (1 - c)), n < t.arcs) {
+        n > t.crawl && this.rng() < e * 25 && (this.ground = K(this.rng, i, 6, this.radio, t.floorArcs, r));
         let o = g(n / t.crawl),
           s = n < t.crawl ? 1 : 1 - (n - t.crawl) / (t.arcs - t.crawl);
         H(this.groundBolts, this.ground, t.halfGround * a.scale, s, o)
       }
       let u = g(1 - n / t.dome);
       if (this.dome.visible = u > .02, this.dome.visible) {
-        let e = F.radio * 2 * 1.5 * a.scale * (.6 + .4 * m(n / .08));
+        let e = this.radio * 2 * 1.5 * a.scale * (.6 + .4 * m(n / .08));
         this.dome.position.set(a.sx, a.sy), this.dome.scale.set(e / 128, e * .7 / 128), this.dome.alpha = .95 * u
       }
       return c >= 1
@@ -318,7 +321,7 @@ var X = class {
         i = Z.dust;
       for (let a = 0; a < i; a++) {
         let o = a / i * Math.PI * 2,
-          s = F.radio * .4 * n;
+          s = this.radio * .4 * n;
         this.ctx.fx.smoke.spawn({
           texture: r.puff,
           x: e + Math.cos(o) * s,
@@ -362,12 +365,12 @@ var te = {
       toCursor: o
     }) {
       let s = S(i);
-      t.rangeCircle(r.pos, s), t.target(Y(e(n), r.pos, a, N(n, r), s, o), o, F.radio, {
+      t.rangeCircle(r.pos, s), t.target(Y(e(n), r.pos, a, N(n, r), s, o), o, F.radio * zoneScale(r), {
         gap: 0,
         fill: .22
       }), t.feetRing(r, o)
     },
-    wouldHit: t => O(t, `melee`, Y(e(t.ctx), t.caster.pos, t.cursor, N(t.ctx, t.caster), S(t.move), t.toCursor), F.radio)
+    wouldHit: t => O(t, `melee`, Y(e(t.ctx), t.caster.pos, t.cursor, N(t.ctx, t.caster), S(t.move), t.toCursor), F.radio * zoneScale(t.caster))
   }
 };
 export {

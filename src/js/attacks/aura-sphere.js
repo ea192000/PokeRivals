@@ -53,6 +53,9 @@ import {
 import {
   t as R
 } from "/js/effects/ki-orb-art.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var z = {
   carga: o.corto,
   cono: .35,
@@ -221,7 +224,7 @@ var H = {
       this.orb.draw({
         x: r.x,
         y: r.y,
-        radius: U.esfera * r.scale * (.96 + .04 * Math.sin(this.t * 40)),
+        radius: U.esfera * this.regla.zone * r.scale * (.96 + .04 * Math.sin(this.t * 40)),
         power: 1,
         gather: 0,
         trail: 1,
@@ -254,7 +257,7 @@ var H = {
       return this.dome.draw({
         x: n.x,
         y: n.y,
-        radius: U.domo * n.s,
+        radius: U.domo * this.regla.zone * n.s,
         dirX: n.dx,
         dirY: n.dy,
         stretch: 1.5,
@@ -270,7 +273,7 @@ var H = {
       return this.orb.draw({
         x: n.x,
         y: n.y,
-        radius: U.esfera * n.scale * (1 + .6 * t),
+        radius: U.esfera * this.regla.zone * n.scale * (1 + .6 * t),
         power: 1 - t,
         gather: 0,
         trail: 0,
@@ -336,11 +339,12 @@ var H = {
         a = t.scale,
         o = Math.hypot(n, r) || 1,
         s = n / o,
-        c = r / o;
+        c = r / o,
+        size = a * this.regla.zone;
       for (this.acc.trail += e * W.trail; this.acc.trail >= 1;) {
         --this.acc.trail;
-        let e = (6 + Math.random() * 14) * a,
-          n = (Math.random() - .5) * 10 * a,
+        let e = (6 + Math.random() * 14) * size,
+          n = (Math.random() - .5) * 10 * size,
           r = Math.random() < .55;
         this.ctx.fx.particles.spawn({
           texture: r ? i.streak : i.spark,
@@ -363,14 +367,14 @@ var H = {
       }
       for (this.acc.rings += e * W.rings; this.acc.rings >= 1;) --this.acc.rings, this.ctx.fx.particles.spawn({
         texture: i.ring,
-        x: t.x + s * 10 * a,
-        y: t.y + c * 10 * a,
+        x: t.x + s * 10 * size,
+        y: t.y + c * 10 * size,
         vx: s * 20 * a,
         vy: c * 20 * a,
         drag: 2,
         life: .22,
-        scaleFrom: .12 * a,
-        scaleTo: .42 * a,
+        scaleFrom: .12 * size,
+        scaleTo: .42 * size,
         alphaFrom: .75,
         alphaTo: 0,
         tint: H.hot,
@@ -480,7 +484,7 @@ var H = {
     guiando = !0;
     finished = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.speed = n.velocidad ?? 600, this.alcance = D(n) || 280, this.dir = k(t.pos, r, l(t.direction)), this.hitsAtStart = t.hitsTaken, this.info = {
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.speed = n.velocidad ?? 600, this.alcance = D(n) || 280, this.dir = k(t.pos, r, l(t.direction)), this.hitsAtStart = t.hitsTaken, this.info = {
         owner: t,
         move: n,
         pos: t.pos,
@@ -488,7 +492,7 @@ var H = {
           x: 0,
           z: 0
         },
-        radio: z.radio
+        radio: z.radio * this.zone
       }, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Shoot`)
     }
     update(e) {
@@ -548,7 +552,7 @@ var H = {
       }, this.pos), this.terminar(`golpe`, e, this.pos)
     }
     findHit(e, t) {
-      let n = z.radio + f.bodyRadius,
+      let n = z.radio * this.zone + f.bodyRadius,
         r = null;
       for (let i of m(this.ctx, this.caster)) {
         if (s(z.contacto, i.estado) === 0 || i.isInvulnerable) continue;
@@ -619,7 +623,7 @@ var X = {
       toCursor: o
     }) {
       let s = D(a);
-      t.arrow(r.pos, o, i(r.pos, o, s, e(n)), N(z.radio));
+      t.arrow(r.pos, o, i(r.pos, o, s, e(n)), N(z.radio * zoneScale(r)));
       let c = Y(n, r, o, s);
       c && t.target(c.pos, o, f.bodyRadius * 1.3, {
         gap: 0,
@@ -629,7 +633,7 @@ var X = {
     wouldHit(t) {
       let n = D(t.move),
         r = Y(t.ctx, t.caster, t.toCursor, n);
-      return r && !r.isInvulnerable ? !0 : P(t, z.contacto, t.caster.pos, t.toCursor, i(t.caster.pos, t.toCursor, n, e(t.ctx)), () => z.radio + f.bodyRadius)
+      return r && !r.isInvulnerable ? !0 : P(t, z.contacto, t.caster.pos, t.toCursor, i(t.caster.pos, t.toCursor, n, e(t.ctx)), () => z.radio * zoneScale(t.caster) + f.bodyRadius)
     }
   }
 };

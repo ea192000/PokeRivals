@@ -324,7 +324,7 @@ var F = class extends A {
       for (; this.acc.motas >= 1;) {
         --this.acc.motas;
         let e = l(0, Math.PI * 2),
-          n = l(40, 70) * r,
+          n = l(40, 70) * r * this.regla.zone,
           i = l(.18, .3);
         this.ctx.fx.particles.spawn({
           texture: o().glow,
@@ -345,7 +345,7 @@ var F = class extends A {
       Math.random() < e * 10 * n && this.ctx.fx.shake(.8 + 1.2 * n, .05);
       for (let [e, i] of this.ondas.entries()) {
         let a = (this.time / M.periodoOnda * (1 + n) + e / this.ondas.length) % 1;
-        P(i, t.x, t.y, (70 - 52 * a) * r, .55 * n * Math.sin(Math.PI * a), e % 2 ? j.rosa : j.violeta)
+        P(i, t.x, t.y, (70 - 52 * a) * r * this.regla.zone, .55 * n * Math.sin(Math.PI * a), e % 2 ? j.rosa : j.violeta)
       }
     }
     volando(e, t, n) {
@@ -355,7 +355,7 @@ var F = class extends A {
       for (; this.acc.orbita >= 1;) {
         --this.acc.orbita;
         let e = l(0, Math.PI * 2),
-          n = l(14, 22) * r,
+          n = l(14, 22) * r * this.regla.zone,
           i = l(120, 200) * r;
         this.ctx.fx.particles.spawn({
           texture: o().spark,
@@ -378,8 +378,8 @@ var F = class extends A {
       let i = t.scale;
       for (; this.acc.estela >= 1;) --this.acc.estela, this.ctx.fx.particles.spawn({
         texture: o().glow,
-        x: t.x + l(-6, 6) * i,
-        y: t.y + l(-6, 6) * i,
+        x: t.x + l(-6, 6) * i * this.regla.zone,
+        y: t.y + l(-6, 6) * i * this.regla.zone,
         vx: (n.x - t.x) * l(1, 3),
         vy: (n.y - t.y) * l(1, 3) + l(-15, 15) * i,
         drag: 2.5,
@@ -426,11 +426,11 @@ var F = class extends A {
       }
       let a = n(r / .06),
         o = n((r - .06) / .4),
-        s = (30 * (1 - .5 * a) + 80 * t(o)) * i.scale;
+        s = (30 * (1 - .5 * a) + 80 * t(o)) * i.scale * this.regla.zone;
       _(this.flash, i.x, i.y, s, .7 * (1 - o));
       for (let [e, a] of this.ondas.entries()) {
         let o = n((r - .04 - e * M.escalonOnda) / M.duraOnda),
-          s = M.radioOnda * (.2 + .8 * t(o)) * (1 - .15 * e) * i.scale;
+          s = M.radioOnda * (.2 + .8 * t(o)) * (1 - .15 * e) * i.scale * this.regla.zone;
         P(a, i.x, i.y, s, o > 0 ? .7 * (1 - o) * (1 - o) : 0, e === 1 ? j.violeta : j.rosa)
       }
     }
@@ -531,7 +531,7 @@ var F = class extends A {
       for (; this.acc.junta >= 1;) {
         --this.acc.junta;
         let e = l(0, Math.PI * 2),
-          n = l(r.juntaLejos * .45, r.juntaLejos) * i,
+          n = l(r.juntaLejos * .45, r.juntaLejos) * i * this.regla.zone,
           a = l(.18, .28);
         this.ctx.fx.smoke.spawn({
           texture: o().puff,
@@ -549,10 +549,10 @@ var F = class extends A {
           depthScale: i
         })
       }
-      _(this.halo, t.x, t.y, (26 + 22 * n) * i, .25 + .35 * n);
+      _(this.halo, t.x, t.y, (26 + 22 * n) * i * this.regla.zone, .25 + .35 * n);
       for (let [e, a] of this.ondas.entries()) {
         let o = (this.time / r.periodoOnda * (1 + n) + e / this.ondas.length) % 1;
-        P(a, t.x, t.y, (76 - 56 * o) * i, .5 * n * Math.sin(Math.PI * o), e % 2 ? I.lila : I.bruma)
+        P(a, t.x, t.y, (76 - 56 * o) * i * this.regla.zone, .5 * n * Math.sin(Math.PI * o), e % 2 ? I.lila : I.bruma)
       }
       Math.random() < e * 8 * n && this.ctx.fx.shake(.5 + 1 * n, .05)
     }
@@ -560,10 +560,10 @@ var F = class extends A {
       let r = R;
       for (let e of this.ondas) e.visible = !1;
       let i = t.scale;
-      for (_(this.halo, t.x, t.y, 40 * i, .5 + .1 * Math.sin(this.time * 14)), this.acc.estela += e * r.estela; this.acc.estela >= 1;) --this.acc.estela, this.ctx.fx.smoke.spawn({
+      for (_(this.halo, t.x, t.y, 40 * i * this.regla.zone, .5 + .1 * Math.sin(this.time * 14)), this.acc.estela += e * r.estela; this.acc.estela >= 1;) --this.acc.estela, this.ctx.fx.smoke.spawn({
         texture: o().puff,
         x: t.x + (n.x - t.x) * l(.3, 1),
-        y: t.y + (n.y - t.y) * l(.3, 1) + l(-6, 6) * i,
+        y: t.y + (n.y - t.y) * l(.3, 1) + l(-6, 6) * i * this.regla.zone,
         vx: l(-14, 14) * i,
         vy: -l(5, 22) * i,
         drag: 1.5,
@@ -579,7 +579,7 @@ var F = class extends A {
       for (this.acc.plumon += e * r.plumon; this.acc.plumon >= 1;) {
         --this.acc.plumon;
         let e = l(0, Math.PI * 2),
-          n = l(16, 26) * i,
+          n = l(16, 26) * i * this.regla.zone,
           r = l(90, 150) * i;
         this.ctx.fx.smoke.spawn({
           texture: o().puff,
@@ -600,8 +600,8 @@ var F = class extends A {
       }
       for (this.acc.destellos += e * r.destellos; this.acc.destellos >= 1;) --this.acc.destellos, this.ctx.fx.particles.spawn({
         texture: o().spark,
-        x: t.x + l(-14, 14) * i,
-        y: t.y + l(-12, 12) * i,
+        x: t.x + l(-14, 14) * i * this.regla.zone,
+        y: t.y + l(-12, 12) * i * this.regla.zone,
         vx: (n.x - t.x) * l(1, 2.5),
         vy: (n.y - t.y) * l(1, 2.5) - l(10, 30) * i,
         drag: 2.5,
@@ -700,10 +700,10 @@ var F = class extends A {
       }
       let i = R,
         a = n(e / .4);
-      _(this.flash, r.x, r.y, (24 + 46 * t(a)) * r.scale, .35 * (1 - a));
+      _(this.flash, r.x, r.y, (24 + 46 * t(a)) * r.scale * this.regla.zone, .35 * (1 - a));
       for (let [a, o] of this.ondas.entries()) {
         let s = n((e - .02 - a * i.escalonOnda) / i.duraOnda),
-          c = i.radioOnda * (.2 + .8 * t(s)) * (1 - .15 * a) * r.scale;
+          c = i.radioOnda * (.2 + .8 * t(s)) * (1 - .15 * a) * r.scale * this.regla.zone;
         P(o, r.x, r.y, c, s > 0 ? .65 * (1 - s) * (1 - s) : 0, a === 1 ? I.lila : I.bruma)
       }
     }

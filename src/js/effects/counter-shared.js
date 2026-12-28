@@ -541,7 +541,7 @@ void main() {
           {
             let e = r(t);
             this.ctx.fx.floatingText({
-              x: e.x,
+              ...e,
               y: e.y - V.cartelArriba * t.depthScale
             }, b()[this.id === `mirror-coat` ? `mantoEspejo` : `contraataque`], this.pal.cartel, t.depthScale)
           }
@@ -663,7 +663,7 @@ void main() {
           origen: s,
           dir: l
         } = this.regla,
-        u = V.inicio + (o.counter.radio * .8 - V.inicio) * c(e),
+        u = V.inicio + (this.regla.radio * .8 - V.inicio) * c(e),
         d = {
           x: s.x + l.x * u,
           z: s.z + l.z * u
@@ -700,7 +700,7 @@ void main() {
           origen: e.origen,
           dir: e.dir,
           arco: n.arco,
-          radio: n.radio,
+          radio: e.radio,
           camX: this.ctx.fx.camX,
           time: this.time,
           front: i,

@@ -4,7 +4,7 @@ import { Ta as i, uo as a, Xi as o, Vi as s } from "/js/rules/regions.js";
 import { Gt as c } from "/js/game/curves.js";
 import { gt as l, o as u, t as d } from "/js/game/curves.js";
 import { Y as f, v as m, S as h } from "/js/game/curves.js";
-import { n as g } from "/js/effects/range.js";
+import { n as g, fanScale } from "/js/effects/range.js";
 import { l as _ } from "/js/game/indicator-shapes.js";
 import { r as v } from "/js/game/release.js";
 import { i as y, n as b, r as x } from "/js/effects/oriented-piece.js";
@@ -105,7 +105,6 @@ var O = e => !!window.__PR_PASIVAS_COMBATE?.huecoTirable?.(e),
   },
   N = {
     factor: 2,
-    ventana: 1.5,
     alcanceExtra: 8
   },
   P = {
@@ -119,12 +118,8 @@ function F(e) {
   return P[e] ?? j
 }
 
-function I(e, t) {
-  return e === `payback` && t(N.ventana)
-}
-
-function L(e, t) {
-  return F(e).alcance + (t ? N.alcanceExtra : 0)
+function L(e, t, actor) {
+  return (F(e.id).alcance + (t ? N.alcanceExtra : 0)) * fanScale(actor, e)
 }
 
 function R(e, t, n) {
@@ -135,8 +130,9 @@ function z(e, t, n, i, a, o) {
   return r(t, n, i, F(e).arco, a, o)
 }
 
+// It was hit a moment ago (revengeWindow, regions.js): the attack that hits back does ×2
 function B(e, t) {
-  return I(e.id, e => t.menores.golpeadoHace(e))
+  return e.revengeWindow > 0 && t.menores.golpeadoHace(e.revengeWindow)
 }
 var V = class extends C {
     fase = `carga`;
@@ -148,7 +144,7 @@ var V = class extends C {
     desarmados = new Map;
     recuperaHasta = 0;
     constructor(e, t, n, r) {
-      super(e, t, n), this.perfil = F(n.id), this.castiga = B(n, t), this.alcance = L(n.id, this.castiga), this.dir = g(t.pos, r, o(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Attack`, .1)
+      super(e, t, n), this.perfil = F(n.id), this.castiga = B(n, t), this.alcance = L(n, this.castiga, t), this.dir = g(t.pos, r, o(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Attack`, .1)
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -230,7 +226,7 @@ var V = class extends C {
         ctx: i
       }) => {
         let o = B(e, n);
-        return t > L(e.id, o) + a.bodyRadius + s(r) ? !1 : e.id !== `payback` || o || c(i).siguiente() < .34
+        return t > L(e, o, n) + a.bodyRadius + s(r) ? !1 : e.id !== `payback` || o || c(i).siguiente() < .34
       }
     }
   },
@@ -240,7 +236,7 @@ var V = class extends C {
       move: n,
       toCursor: r
     }) {
-      let i = L(n.id, B(n, t));
+      let i = L(n, B(n, t), t);
       e.ring(t.pos, r, i + a.bodyRadius, {
         gap: 0,
         fill: .22,
@@ -248,7 +244,7 @@ var V = class extends C {
       })
     },
     wouldHit(e) {
-      let t = L(e.move.id, B(e.move, e.caster));
+      let t = L(e.move, B(e.move, e.caster), e.caster);
       return _(e, `melee`).some(n => z(e.move.id, e.caster.pos, e.toCursor, t, a.bodyRadius + s(n), n.pos))
     }
   };

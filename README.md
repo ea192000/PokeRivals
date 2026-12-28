@@ -121,7 +121,7 @@ the Kanto Pokémon and their families:
 - **Kanto's world:** the eight gyms, the Elite Four and the Champion, the
   tournaments and the Champion's challenges. Route battles bring one extra
   trainer type per badge, and Professor Oak appears in the first-account
-  tutorial and as a trainer you can pick in network battles.
+  tutorial and as a trainer you can pick in Training and network battles.
 
 **What the goal is.** The game's mechanics are in place and the game is in a much
 better state than when this project started. From here on, the aim is:
@@ -139,11 +139,11 @@ better state than when this project started. From here on, the aim is:
 | Mega Evolutions | 23 |
 | Gigantamax forms | 12 |
 | Pokédex entries | 266 |
-| Moves | 380 |
+| Moves | 388 |
 | Abilities | 148, each with its own effect |
 | Types | 18 |
 | Items | 166: 26 berries, 4 herbs, 4 seeds, 18 type gems, 24 Z-Crystals, 2 policies, 23 Mega Stones, 40 held items, 19 evolution items, 3 potions, 3 Dynamax and Terastallization items |
-| Missions and achievements | 67 missions and 44 achievements |
+| Missions and achievements | 70 missions and 45 achievements |
 | Arenas | 30, plus a random option |
 | Gyms | The eight Kanto gyms, with their leaders and trainers |
 
@@ -168,6 +168,8 @@ things; they are not counted as items above.
   and some abilities are hidden.
 - **Natures and Effort Points**, as in the original games.
 - **Sex, weight and height** for each Pokémon, which affect how it moves in battle.
+- **Friendship**, a hidden value that grows as a Pokémon fights in your team. A few
+  moves take their power from it.
 - **Weather** (sun, rain, sandstorm, snow, fog and storms) and **terrains**
   (electric, grassy, psychic and misty).
 - **Start modes** (chosen when a profile is created): Classic (1 starter, 2 team
@@ -359,7 +361,8 @@ its own sources changed (the Rust code, `tauri.conf.json`, the version,
 scripts share the same `data.pkr`. `--force` makes everything again, and
 `--verbose` shows every step of the build, to find out why it fails. `--binary-only` builds
 only the program, without checking or packing the game, and `--data-only` makes
-only `data.pkr` and its zip.
+only `data.pkr` and its zip. Only one build runs at a time: if another one is
+still running in another window, the script says so and stops.
 
 Before building, `build-windows.bat` runs `tauri\check.py`, which checks the source
 (JSON files, JS syntax, that every import points to an existing module and name,
@@ -388,7 +391,7 @@ saved games when moving or backing up the game.
 
 ## Build for Linux
 
-Run `./build-linux.sh` from the project root on Ubuntu 22.04 or later (or
+Run `bash build-linux.sh` from the project root on Ubuntu 22.04 or later (or
 Debian 12 or later: older versions lack WebKitGTK 4.1). It installs
 what is missing (system packages with apt, which asks for the sudo password,
 Rust, and the Python libraries in `tauri/.venv-linux`), runs the same checks as
@@ -409,7 +412,7 @@ the `save` folder next to it.
 
 ## Build for Android
 
-Run `build-android.bat` on Windows (or `./build-android.sh` on Linux). Besides
+Run `build-android.bat` on Windows (or `bash build-android.sh` on Linux). Besides
 Python and Rust, it needs nothing installed: the first time it downloads Java 17,
 the Android SDK and NDK into `tauri\android-tools` (or uses Android Studio's, if
 it is installed). That first build takes a long time and needs several GB.

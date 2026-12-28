@@ -3,7 +3,6 @@ import {
   d as t,
   ea as n,
   f as r,
-  g as i,
   m as a,
   p as o,
   u as s
@@ -284,7 +283,7 @@ void main() {
       this.applied = !0;
       let r = this.caster;
       // Direct changeStat (Ji has no ceiling arg on older calls): still notify herbs via __PR_TRAS_ETAPA
-      r.isAlive && e(r.hp, r.maxHp, r.stageOf(t.stat)) && (this.pagado = r.takeStatusDamage(a(r.maxHp), A), this.subio = r.isAlive ? r.changeStat(t.stat, t.etapas, void 0, n.max) : 0, this.subio > 0 && (i(r), window.__PR_TRAS_ETAPA ? window.__PR_TRAS_ETAPA(this.ctx, r, t.stat, this.subio) : f(this.ctx, {
+      r.isAlive && e(r.hp, r.maxHp, r.stageOf(t.stat)) && (this.pagado = r.takeStatusDamage(a(r.maxHp), A, !0), this.subio = r.isAlive ? r.changeStat(t.stat, t.etapas, void 0, n.max) : 0, this.subio > 0 && (window.__PR_TRAS_ETAPA ? window.__PR_TRAS_ETAPA(this.ctx, r, t.stat, this.subio) : f(this.ctx, {
         tipo: `etapa`,
         a: r,
         stat: t.stat,

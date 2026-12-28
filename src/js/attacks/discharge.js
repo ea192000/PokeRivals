@@ -98,7 +98,7 @@ var F = {
     ground = [];
     releasedAt = -1;
     constructor(e, t) {
-      this.ctx = e, this.regla = t, this.caster = t.caster, this.host = t.caster.container.parent ?? e.fx.world, this.trazas = w(l(Math.floor(Math.random() * 1e9)), S.radio), this.scorch = new E(Math.random() * 50);
+      this.ctx = e, this.regla = t, this.radio = t.radio, this.caster = t.caster, this.host = t.caster.container.parent ?? e.fx.world, this.trazas = w(l(Math.floor(Math.random() * 1e9)), this.radio), this.scorch = new E(Math.random() * 50);
       let n = g();
       this.halo = new h(n.glow), this.dome = new h(n.glow);
       for (let e of [this.halo, this.dome]) e.anchor.set(.5), e.blendMode = `add`, e.visible = !1;
@@ -129,7 +129,7 @@ var F = {
       this.drawShell(.3 + .7 * n, 1.05 + .45 * n);
       let r = this.ctx.fx.camX,
         i = .35 + .4 * Math.abs(Math.sin(this.time * (14 + 16 * t)));
-      if (b(this.floorG, this.center, S.radio, r, M.glow, .05 + .12 * t), y(this.floorG, this.center, S.radio, r, {
+      if (b(this.floorG, this.center, this.radio, r, M.glow, .05 + .12 * t), y(this.floorG, this.center, this.radio, r, {
           width: 2,
           color: M.ring,
           alpha: i * (.4 + .6 * t)
@@ -160,7 +160,7 @@ var F = {
         o = this.rng() * Math.PI * 2;
       for (let s = 0; s < a; s++) {
         let c = o + s / a * Math.PI * 2 + (this.rng() - .5) * .4,
-          l = S.radio * (.82 + this.rng() * .18),
+          l = this.radio * (.82 + this.rng() * .18),
           u = n(this.center.x + Math.cos(c) * l, this.center.z + Math.sin(c) * l, r),
           d = u.sx - e.x,
           f = u.sy - e.y,
@@ -183,13 +183,13 @@ var F = {
       let t = F,
         r = this.time - this.releasedAt,
         i = this.ctx.fx.camX,
-        a = x(r),
-        o = a / S.radio,
+        a = x(r, this.radio),
+        o = a / this.radio,
         s = Math.exp(-r / t.cool),
         l = r <= t.hold ? 0 : u((r - t.hold) / t.fade);
       this.scorch.draw({
         center: this.center,
-        radio: S.radio,
+        radio: this.radio,
         camX: i,
         heat: s,
         ring: u(1 - r / .45),
@@ -212,7 +212,7 @@ var F = {
           this.bolts = this.makeBolts({
             x: e.x,
             y: e.y + e.hh * .3
-          }, e.hw), this.ground = P(this.rng, this.center, S.radio * .25, S.radio, t.floorArcs, i)
+          }, e.hw), this.ground = P(this.rng, this.center, this.radio * .25, this.radio, t.floorArcs, i)
         }
         if (j(this.bodyBolts, this.bolts, t.halfBolt * d.scale, s, o), j(this.groundBolts, this.ground, t.halfGround * d.scale, s * .9, o), this.caster.isAlive && this.drawShell(s, 1.5), this.rng() < e * 60) {
           let e = this.rng() * Math.PI * 2,
@@ -222,7 +222,7 @@ var F = {
       } else this.halo.visible = !1;
       let f = u(1 - r / t.domeLife);
       if (this.dome.visible = f > .02, this.dome.visible) {
-        let e = S.radio * 2 * t.dome * d.scale * (.5 + .5 * c(u(r / .08)));
+        let e = this.radio * 2 * t.dome * d.scale * (.5 + .5 * c(u(r / .08)));
         this.dome.position.set(d.sx, d.sy - 18 * d.scale), this.dome.scale.set(e / 128, e * .62 / 128), this.dome.alpha = .7 * f
       }
       return l >= 1
@@ -239,7 +239,7 @@ var F = {
     hitsAtStart;
     suelto = !1;
     constructor(e, t, n) {
-      this.ctx = e, this.caster = t, this.move = n, this.center = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.tipos.includes(`electric`) && t.play(`Shock`, !0) || t.play(`Charge`, !0)
+      this.ctx = e, this.caster = t, this.move = n, this.radio = n.radio ?? S.radio, this.center = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.tipos.includes(`electric`) && t.play(`Shock`, !0) || t.play(`Charge`, !0)
     }
     update(e) {
       return this.t += e, !this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart ? this.ahogar() : (this.center = this.caster.pos, s(this.t, 0, S.carga) >= 1 && (this.descargar(), !0))
@@ -250,7 +250,7 @@ var F = {
     descargar() {
       this.fase = `descarga`;
       for (let e of r(this.ctx, this.caster)) {
-        if (e.isInvulnerable || !C(this.center, e.pos, e.estado)) continue;
+        if (e.isInvulnerable || !C(this.center, e.pos, e.estado, this.radio)) continue;
         let n = d(this.ctx, this.caster, e, {
           moveId: this.move.id,
           poder: this.move.poder,
@@ -300,14 +300,15 @@ var z = {
   indicator: {
     draw(e, {
       caster: t,
+      move: r,
       facing: n
     }) {
-      e.ring(t.pos, n, S.radio, {
+      e.ring(t.pos, n, r.radio ?? S.radio, {
         gap: 0,
         fill: .2
       })
     },
-    wouldHit: e => v(e, `proyectil`, e.caster.pos, S.radio)
+    wouldHit: e => v(e, `proyectil`, e.caster.pos, e.move.radio ?? S.radio)
   }
 };
 export {

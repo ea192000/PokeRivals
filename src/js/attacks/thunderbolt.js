@@ -123,6 +123,7 @@ var R = {
     rng;
     soltarOyente;
     ahogada = !1;
+    topY = z.topY;
     trunk;
     branches;
     scorch;
@@ -148,6 +149,7 @@ var R = {
     };
     constructor(e, t) {
       this.ctx = e, this.regla = t, this.caster = t.caster, this.target = t.target, this.radio = t.radio;
+      this.thick = t.bolt?.thick ?? 1;
       let n = Math.floor(Math.random() * 1e9);
       this.rng = o(n ^ 1540483477);
       let r = b(o(n));
@@ -161,9 +163,9 @@ var R = {
     }
     update(e) {
       if (this.ahogada) return !0;
-      this.t += e;
+      this.t += this.regla.fase === `golpe` ? e : e / this.regla.slow;
       let t = n(this.target.x, this.target.z, this.ctx.fx.camX),
-        r = t.sy - z.topY;
+        r = Math.max(40, t.sy - this.topY);
       this.floorG.clear(), this.arcsG.clear(), this.flicker();
       let i = this.regla.fase;
       if (i === `carga`) return this.drawCharge(e), this.drawTelegraph(t, this.t / O.carga * .3), this.emitCloud(e, t, r, 1), !1;
@@ -172,7 +174,7 @@ var R = {
           i = F(n);
         this.drawUpBolt(n), this.drawTelegraph(t, .3 + .7 * i), this.drawStreamers(t, i), this.emitCloud(e, t, r, 1);
         let a = .75 + .25 * this.rng(),
-          o = z.halfLeader * t.scale,
+          o = z.halfLeader * t.scale * this.thick,
           s = {
             core: z.core,
             body: z.body * .75
@@ -241,7 +243,7 @@ var R = {
         o = k(e, this.golpes),
         c = e - this.finDescargas,
         l = c <= 0 ? .8 : .8 * s(1 - c / O.persistencia),
-        u = z.halfLeader * i + (z.halfStroke - z.halfLeader) * i * Math.min(1, o * 1.4);
+        u = (z.halfLeader + (z.halfStroke - z.halfLeader) * Math.min(1, o * 1.4)) * i * this.thick;
       this.trunk.draw({
         x: t.sx,
         y: t.sy,
@@ -298,7 +300,7 @@ var R = {
         },
         a = x(this.rng, i, {
           x: i.x + (this.rng() - .5) * 40,
-          y: z.topY
+          y: this.topY
         }, 10, 4);
       this.strokeArc(a, 3.4 * n.depthScale, t)
     }
@@ -577,20 +579,21 @@ var R = {
       }
     }
   },
+  // bolt ({ warning, push, stun, thick, drawing }): what changes from Thunderbolt's. slow: how much longer its warning is
   U = class extends T {
     target;
     radio;
     fase = `carga`;
     pego = !1;
-    constructor(e, t, n, r) {
-      super(e, t, n), this.target = r, this.radio = n.radio ?? 37, this.instantaneo = rayoAlInstante(e) || !!(e.fx && e.fx.climaId === `lluvia` && !e.__aclimatado), t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Emit`, `Idle`), m(e).add(this)
+    constructor(e, t, n, r, bolt) {
+      super(e, t, n), this.bolt = bolt, this.slow = bolt ? bolt.warning / A : 1, this.target = r, this.radio = n.radio ?? 37, this.instantaneo = rayoAlInstante(e) || !!(e.fx && e.fx.climaId === `lluvia` && !e.__aclimatado), t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Emit`, `Idle`), m(e).add(this)
     }
     amenazaPara(t, n = 0) {
       if (this.fase !== `lider` || !r(this.ctx, this.caster).includes(t)) return null;
       let i = p(this.target, this.radio + n, t.pos, e(this.caster.pos, this.target));
       return i ? {
         salidas: i,
-        falta: Math.max(0, A - this.t)
+        falta: Math.max(0, A - this.t) * this.slow
       } : null
     }
     destroy() {
@@ -600,13 +603,13 @@ var R = {
       if (this.fase === `golpe`) return !0;
       if (!this.caster.isAlive) return this.ahogar();
       if (this.instantaneo) return this.fase = `golpe`, this.strike(), !0;
-      return this.t += e * (this.fase === `carga` || this.fase === `lider` ? window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1 : 1), this.fase === `carga` ? (this.t >= O.carga && (this.fase = `lider`, this.caster.playOnce(`Shock`, `Shoot`, `Attack`)), !1) : this.t >= A && (this.fase = `golpe`, this.strike(), !0)
+      return this.t += e / this.slow * (this.fase === `carga` || this.fase === `lider` ? window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1 : 1), this.fase === `carga` ? (this.t >= O.carga && (this.fase = `lider`, this.caster.playOnce(`Shock`, `Shoot`, `Attack`)), !1) : this.t >= A && (this.fase = `golpe`, this.strike(), !0)
     }
     strike() {
       this.pego = D(this.ctx, this.caster, this.move, this.target, {
         alcanza: e => N(this.target, this.radio, e.pos, e.estado),
-        empuje: O.empuje,
-        aturdimiento: O.aturdimiento
+        empuje: this.bolt?.push ?? O.empuje,
+        aturdimiento: this.bolt?.stun ?? O.aturdimiento
       }), this.liberar(), this.emitirFase(`golpe`, {
         en: this.target
       })
@@ -616,23 +619,20 @@ var R = {
     }
   };
 
-function W(e, t, n, r, a) {
-  let o = new U(e, t, n, _(e, t, r, u(n)));
-  return a?.(o), i(e).add(o), !0
+function W(e, t, n, r, bolt) {
+  let o = new U(e, t, n, _(e, t, r, u(n)), bolt);
+  return e.fx.add(new(bolt?.drawing ?? H)(e, o)), i(e).add(o), !0
 }
-var G = {
-  ...t,
-  cast: (e, t, n, r) => W(e, t, n, r),
+export const lightning = (rules, bolt) => ({
+  ...rules,
   bot: {
     wants: (e, {
       d: t
     }) => t <= u(e),
     alcanzaAire: !0
   },
-  cast: (e, t, n, r) => W(e, t, n, r, t => e.fx.add(new H(e, t))),
+  cast: (e, t, n, r) => W(e, t, n, r, bolt),
   indicator: E(`proyectil`, 26, u)
-};
-export {
-  G as
-  default
-};
+});
+export { H as BoltDrawing };
+export default lightning(t);

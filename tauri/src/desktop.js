@@ -53,11 +53,26 @@
     cerrar: function () { call("relay_close", {}); },
   };
 
-  // NEW VERSION (update-notice.js, main.rs/update.rs): download the release's zip to the game folder, how much has
-  // arrived ({ bajando, listo, error, bytes }) and install it (the game closes and opens again)
+  // Android: the screen does not turn off by itself while a battle is played or watched (arena.js) or something is
+  // downloaded (update-notice.js, the loading page). Each one says when it begins and when it ends; a page that loads
+  // begins with none
+  var awake = {};
+  window.__PR_KEEP_AWAKE = function (why, on) {
+    if (window.__PR_SISTEMA !== "android" || !!awake[why] === on) return;
+    awake[why] = on;
+    call("keep_awake", { on: Object.keys(awake).some(function (k) { return awake[k]; }) });
+  };
+  if (window.__PR_SISTEMA === "android") {
+    document.addEventListener("DOMContentLoaded", function () { call("keep_awake", { on: false }); });
+  }
+
+  // NEW VERSION (update-notice.js, lib.rs/update.rs): download the release's zips ([{ url, name }]) to the game folder,
+  // how much has arrived ({ bajando, listo, error, bytes }), what is downloaded and not installed ({ version, files })
+  // and install it (the game closes and opens again)
   window.__PR_ACTUALIZAR = {
-    bajar: function (url, name) { return window.__TAURI_INTERNALS__.invoke("update_download", { url: url, name: name }); },
+    bajar: function (version, files) { return window.__TAURI_INTERNALS__.invoke("update_download", { version: version, files: files }); },
     estado: function () { return window.__TAURI_INTERNALS__.invoke("update_status", {}); },
+    waiting: function () { return window.__TAURI_INTERNALS__.invoke("update_waiting", {}); },
     instalar: function (name) { return window.__TAURI_INTERNALS__.invoke("update_install", { name: name }); },
   };
 

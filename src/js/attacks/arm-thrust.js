@@ -34,7 +34,7 @@ var A = class extends O {
     proxima = 0;
     lastAim;
     constructor(t, n, r, i) {
-      super(t, n, r), this.golpes = (sorteo => window.__PR_PASIVAS_COMBATE?.alMaximo?.(n, 5, sorteo) ?? sorteo)(e(u(t).siguiente())), this.dir = y(n.pos, i, c(n.direction)), this.lastAim = i, n.lockControl(!0), n.faceTowardWorld(i), n.playHold(`Attack`, .1)
+      super(t, n, r), this.alcance = r.alcance, this.medioAncho = r.radio, this.golpes = (sorteo => window.__PR_PASIVAS_COMBATE?.alMaximo?.(n, 5, sorteo) ?? sorteo)(e(u(t).siguiente())), this.dir = y(n.pos, i, c(n.direction)), this.lastAim = i, n.lockControl(!0), n.faceTowardWorld(i), n.playHold(`Attack`, .1)
     }
     get ventana() {
       return (this.golpes - 1) * i.intervalo
@@ -76,7 +76,7 @@ var A = class extends O {
       let o = this.caster.pos,
         c = !1;
       for (let t of _(this.ctx, this.caster)) {
-        if (!k(o, this.dir, e.alcance, e.medioAncho, s.bodyRadius + l(t), t.pos)) continue;
+        if (!k(o, this.dir, this.alcance, this.medioAncho, s.bodyRadius + l(t), t.pos)) continue;
         let n = v(this.ctx, this.caster, t.id, {
           moveId: this.move.id,
           poder: this.move.poder,
@@ -94,8 +94,8 @@ var A = class extends O {
       }
       c || this.emitirFase(`fallo`, {
         en: {
-          x: o.x + this.dir.x * e.alcance * .75,
-          z: o.z + this.dir.z * e.alcance * .75
+          x: o.x + this.dir.x * this.alcance * .75,
+          z: o.z + this.dir.z * this.alcance * .75
         }
       }), this.hechas += 1, this.proxima += e.intervalo, this.hechas >= this.golpes && (this.fase = `recupera`, this.proxima = this.t + e.recupera)
     }
@@ -259,7 +259,7 @@ void main() {
       let r = f(m(n / t.llega)),
         a = this.regla.dir,
         s = e.i % 2 == 0 ? 1 : -1,
-        c = t.desde + (i.alcance - t.desde) * r,
+        c = t.desde + (this.regla.alcance - t.desde) * r,
         l = t.lado * s,
         u = this.caster.x + a.x * c - a.z * l,
         d = this.caster.z + a.z * c + a.x * l,
@@ -340,17 +340,18 @@ var L = {
     wants: (e, {
       d: t,
       player: n
-    }) => t <= i.alcance + i.paso + s.bodyRadius + l(n)
+    }) => t <= e.alcance + i.paso + s.bodyRadius + l(n)
   },
   cast: (e, t, n, r) => I(e, t, n, r, t => e.fx.add(new F(e, t))),
   indicator: {
     draw(e, {
       caster: t,
+      move: r,
       toCursor: n
     }) {
-      e.flatLane(t.pos, n, i.paso + i.alcance + s.bodyRadius, i.medioAncho + s.bodyRadius)
+      e.flatLane(t.pos, n, i.paso + r.alcance + s.bodyRadius, r.radio + s.bodyRadius)
     },
-    wouldHit: e => x(e, `melee`).some(t => k(e.caster.pos, e.toCursor, i.alcance, i.medioAncho, s.bodyRadius + l(t), t.pos))
+    wouldHit: e => x(e, `melee`).some(t => k(e.caster.pos, e.toCursor, e.move.alcance, e.move.radio, s.bodyRadius + l(t), t.pos))
   }
 };
 export {

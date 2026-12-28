@@ -699,7 +699,8 @@
       "poder": 100,
       "precision": 90,
       "pp": 10,
-      "deContacto": true
+      "deContacto": true,
+      "conCritico": 0.25
     },
     "ice-shard": {
       "tipo": "ice",
@@ -778,7 +779,8 @@
       "clase": "fisico",
       "poder": 55,
       "precision": 95,
-      "pp": 25
+      "pp": 25,
+      "conCritico": 0.25
     },
     "dark-pulse": {
       "tipo": "dark",
@@ -2614,7 +2616,7 @@
     },
     "nightmare": {
       "tipo": "ghost",
-      "clase": "especial",
+      "clase": "estado",
       "poder": 0,
       "precision": 100,
       "pp": 15
@@ -3360,6 +3362,65 @@
       "precision": 100,
       "pp": 20,
       "deContacto": true
+    },
+    "weather-ball": {
+      "tipo": "normal",
+      "clase": "especial",
+      "poder": 50,
+      "precision": 100,
+      "pp": 10
+    },
+    "terrain-pulse": {
+      "tipo": "normal",
+      "clase": "especial",
+      "poder": 50,
+      "precision": 100,
+      "pp": 10
+    },
+    "tera-blast": {
+      "tipo": "normal",
+      "clase": "especial",
+      "poder": 80,
+      "precision": 100,
+      "pp": 10
+    },
+    "return": {
+      "tipo": "normal",
+      "clase": "fisico",
+      "poder": 100,
+      "precision": 100,
+      "pp": 20,
+      "deContacto": true
+    },
+    "frustration": {
+      "tipo": "normal",
+      "clase": "fisico",
+      "poder": 100,
+      "precision": 100,
+      "pp": 20,
+      "deContacto": true
+    },
+    "pika-papow": {
+      "tipo": "electric",
+      "clase": "especial",
+      "poder": 100,
+      "precision": null,
+      "pp": 20
+    },
+    "veevee-volley": {
+      "tipo": "normal",
+      "clase": "fisico",
+      "poder": 100,
+      "precision": null,
+      "pp": 20,
+      "deContacto": true
+    },
+    "natural-gift": {
+      "tipo": "normal",
+      "clase": "fisico",
+      "poder": 60,
+      "precision": 100,
+      "pp": 15
     }
   },
   "pokemon": {
@@ -3441,7 +3502,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3538,7 +3604,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3644,7 +3715,13 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -3759,7 +3836,12 @@
         "wing-attack",
         "shadow-claw",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -3881,7 +3963,12 @@
         "wing-attack",
         "shadow-claw",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -4026,7 +4113,12 @@
         "attract",
         "captivate",
         "heat-crash",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -4149,7 +4241,12 @@
         "zen-headbutt",
         "gyro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4266,7 +4363,12 @@
         "zen-headbutt",
         "gyro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4398,7 +4500,13 @@
         "gyro-ball",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4562,7 +4670,10 @@
         "giga-impact",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4726,7 +4837,10 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -4809,7 +4923,10 @@
         "wing-attack",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4888,7 +5005,10 @@
         "wing-attack",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -4969,7 +5089,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5065,7 +5188,10 @@
         "attract",
         "captivate",
         "grass-knot",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5176,7 +5302,10 @@
         "attract",
         "captivate",
         "grass-knot",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -5266,7 +5395,10 @@
         "wing-attack",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5354,7 +5486,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -5453,7 +5588,11 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bind",
@@ -5555,7 +5694,11 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bind",
@@ -5671,7 +5814,12 @@
         "electro-ball",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -5792,7 +5940,12 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -5901,7 +6054,11 @@
         "high-horsepower",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -6011,7 +6168,12 @@
         "scorching-sands",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "night-slash",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -6104,7 +6266,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6204,7 +6369,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6349,7 +6517,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6452,7 +6623,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6550,7 +6724,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6694,7 +6871,10 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6843,7 +7023,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -6997,7 +7181,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7096,7 +7284,12 @@
         "take-down",
         "zen-headbutt",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7201,7 +7394,12 @@
         "giga-impact",
         "scorching-sands",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -7348,7 +7546,11 @@
         "misty-explosion",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -7499,7 +7701,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -7600,7 +7806,10 @@
         "venoshock",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bite",
@@ -7704,7 +7913,10 @@
         "venoshock",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bite",
@@ -7791,7 +8003,11 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -7869,7 +8085,11 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -7950,7 +8170,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -8043,7 +8268,10 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8144,7 +8372,10 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8232,7 +8463,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -8336,7 +8571,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -8432,7 +8671,11 @@
         "shadow-claw",
         "scorching-sands",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8532,7 +8775,11 @@
         "high-horsepower",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8643,7 +8890,11 @@
         "last-resort",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8762,7 +9013,11 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -8887,7 +9142,11 @@
         "zen-headbutt",
         "shadow-claw",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9020,7 +9279,11 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9147,7 +9410,11 @@
         "shadow-claw",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9270,7 +9537,11 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -9366,7 +9637,11 @@
         "take-down",
         "thunder-fang",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "ember",
@@ -9475,7 +9750,11 @@
         "scorching-sands",
         "attract",
         "captivate",
-        "heat-crash"
+        "heat-crash",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "ember",
@@ -9568,7 +9847,12 @@
         "water-pulse",
         "whirlpool",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9669,7 +9953,12 @@
         "water-pulse",
         "whirlpool",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9790,7 +10079,12 @@
         "giga-impact",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -9888,7 +10182,10 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -9986,7 +10283,10 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -10091,7 +10391,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -10190,7 +10493,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10290,7 +10596,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10397,7 +10706,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -10483,7 +10795,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10570,7 +10887,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10663,7 +10985,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -10761,7 +11088,11 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -10868,7 +11199,12 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -10969,7 +11305,11 @@
         "gyro-ball",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11069,7 +11409,11 @@
         "high-horsepower",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11174,7 +11518,11 @@
         "high-horsepower",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11259,7 +11607,10 @@
         "take-down",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11358,7 +11709,10 @@
         "scorching-sands",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11477,7 +11831,12 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11614,7 +11973,12 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11706,7 +12070,11 @@
         "zap-cannon",
         "gyro-ball",
         "electro-ball",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11796,7 +12164,11 @@
         "gyro-ball",
         "giga-impact",
         "electro-ball",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -11891,7 +12263,10 @@
         "night-slash",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -11979,7 +12354,11 @@
         "wing-attack",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -12075,7 +12454,11 @@
         "giga-impact",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -12163,7 +12546,12 @@
         "whirlpool",
         "smart-strike",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -12257,7 +12645,12 @@
         "smart-strike",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -12356,7 +12749,11 @@
         "venoshock",
         "attract",
         "captivate",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -12472,7 +12869,11 @@
         "venoshock",
         "attract",
         "captivate",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "swift",
@@ -12565,7 +12966,11 @@
         "withdraw",
         "toxic-spikes",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -12666,7 +13071,12 @@
         "giga-impact",
         "toxic-spikes",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -12766,7 +13176,11 @@
         "reflect-type",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -12868,7 +13282,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -12985,7 +13403,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -13083,7 +13505,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13189,7 +13614,11 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13298,7 +13727,11 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13394,7 +13827,10 @@
         "whirlpool",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13496,7 +13932,11 @@
         "giga-impact",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "night-slash",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -13581,7 +14021,11 @@
         "thunder-shock",
         "zap-cannon",
         "gyro-ball",
-        "electro-ball"
+        "electro-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13664,7 +14108,11 @@
         "zap-cannon",
         "gyro-ball",
         "giga-impact",
-        "electro-ball"
+        "electro-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -13756,7 +14204,11 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13865,7 +14317,12 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -13974,7 +14431,10 @@
         "scorching-sands",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14091,7 +14551,10 @@
         "scorching-sands",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -14196,7 +14659,11 @@
         "vacuum-wave",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14295,7 +14762,11 @@
         "vacuum-wave",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14413,7 +14884,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "terrain-pulse",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14505,7 +14980,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14593,7 +15072,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14709,7 +15192,11 @@
         "high-horsepower",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14859,7 +15346,11 @@
         "attract",
         "captivate",
         "heavy-slam",
-        "heat-crash"
+        "heat-crash",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -14999,7 +15490,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15095,7 +15590,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -15220,7 +15718,11 @@
         "last-resort",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "terrain-pulse",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15313,7 +15815,12 @@
         "whirlpool",
         "scale-shot",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15406,7 +15913,12 @@
         "scale-shot",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15499,7 +16011,10 @@
         "smart-strike",
         "scale-shot",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15593,7 +16108,10 @@
         "scale-shot",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -15692,7 +16210,10 @@
         "gyro-ball",
         "reflect-type",
         "attract",
-        "minimize"
+        "minimize",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15808,7 +16329,10 @@
         "reflect-type",
         "attract",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -15937,7 +16461,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -16034,7 +16561,11 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "leer",
@@ -16150,7 +16681,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -16257,7 +16791,11 @@
         "giga-impact",
         "electro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -16363,7 +16901,11 @@
         "scorching-sands",
         "attract",
         "captivate",
-        "heat-crash"
+        "heat-crash",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16468,7 +17010,10 @@
         "high-horsepower",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bind",
@@ -16569,7 +17114,11 @@
         "giga-impact",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16714,7 +17263,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -16832,7 +17385,12 @@
         "smart-strike",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -16935,7 +17493,14 @@
         "alluring-voice",
         "last-resort",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17042,7 +17607,14 @@
         "last-resort",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17150,7 +17722,14 @@
         "giga-impact",
         "electro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17258,7 +17837,14 @@
         "giga-impact",
         "scorching-sands",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17364,7 +17950,11 @@
         "zap-cannon",
         "zen-headbutt",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -17461,7 +18051,10 @@
         "reflect-type",
         "toxic-spikes",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17575,7 +18168,10 @@
         "reflect-type",
         "toxic-spikes",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -17683,7 +18279,10 @@
         "water-pulse",
         "whirlpool",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -17810,7 +18409,10 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -17930,7 +18532,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "sky-drop"
+        "sky-drop",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bite",
@@ -18064,7 +18669,12 @@
         "attract",
         "captivate",
         "heavy-slam",
-        "heat-crash"
+        "heat-crash",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -18165,7 +18775,12 @@
         "water-pulse",
         "giga-impact",
         "sky-drop",
-        "pluck"
+        "pluck",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18263,7 +18878,12 @@
         "giga-impact",
         "electro-ball",
         "sky-drop",
-        "pluck"
+        "pluck",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -18357,7 +18977,12 @@
         "giga-impact",
         "scorching-sands",
         "sky-drop",
-        "pluck"
+        "pluck",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "ember",
@@ -18460,7 +19085,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18565,7 +19194,12 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18710,7 +19344,12 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -18868,7 +19507,12 @@
         "giga-impact",
         "electro-ball",
         "brutal-swing",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -19161,7 +19805,13 @@
         "heavy-slam",
         "heat-crash",
         "sky-drop",
-        "pluck"
+        "pluck",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -19295,7 +19945,10 @@
         "night-slash",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bite",
@@ -19399,7 +20052,11 @@
         "electro-ball",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -19513,7 +20170,11 @@
         "last-resort",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -19624,7 +20285,11 @@
         "last-resort",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "swift",
@@ -19710,7 +20375,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "poison-powder",
@@ -19813,7 +20483,12 @@
         "water-pulse",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -19923,7 +20598,14 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20033,7 +20715,14 @@
         "last-resort",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20174,7 +20863,12 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20288,7 +20982,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20399,7 +21096,11 @@
         "venoshock",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "leer",
@@ -20498,7 +21199,12 @@
         "scale-shot",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -20600,7 +21306,11 @@
         "volt-switch",
         "zen-headbutt",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20674,7 +21384,11 @@
         "take-down",
         "vacuum-wave",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20764,7 +21478,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -20855,7 +21573,10 @@
         "zen-headbutt",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -20946,7 +21667,11 @@
         "thunder-shock",
         "electro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -21038,7 +21763,11 @@
         "tackle",
         "take-down",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21175,7 +21904,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21597,7 +22330,15 @@
         "reflect-type",
         "triple-dive",
         "boomburst",
-        "pluck"
+        "pluck",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "veevee-volley",
+        "natural-gift"
       ]
     },
     "magnezone": {
@@ -21679,7 +22420,11 @@
         "gyro-ball",
         "giga-impact",
         "electro-ball",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21803,7 +22548,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "terrain-pulse",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -21956,7 +22705,11 @@
         "attract",
         "captivate",
         "heavy-slam",
-        "heat-crash"
+        "heat-crash",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22066,7 +22819,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -22178,7 +22934,12 @@
         "giga-impact",
         "electro-ball",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -22292,7 +23053,12 @@
         "scorching-sands",
         "attract",
         "captivate",
-        "heat-crash"
+        "heat-crash",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22401,7 +23167,14 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22503,7 +23276,14 @@
         "last-resort",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22605,7 +23385,11 @@
         "volt-switch",
         "zen-headbutt",
         "last-resort",
-        "giga-impact"
+        "giga-impact",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22699,7 +23483,13 @@
         "giga-impact",
         "misty-explosion",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -22804,7 +23594,11 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "leer",
@@ -22929,7 +23723,11 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23030,7 +23828,10 @@
         "smokescreen",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -23113,7 +23914,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23221,7 +24026,11 @@
         "giga-impact",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23301,7 +24110,9 @@
         "shadow-claw",
         "last-resort",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23385,7 +24196,9 @@
         "giga-impact",
         "venoshock",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23489,7 +24302,10 @@
         "giga-impact",
         "electro-ball",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -23590,7 +24406,10 @@
         "gyro-ball",
         "shadow-claw",
         "night-slash",
-        "attract"
+        "attract",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23696,7 +24515,11 @@
         "gyro-ball",
         "shadow-claw",
         "giga-impact",
-        "attract"
+        "attract",
+        "tera-blast",
+        "night-slash",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -23784,7 +24607,11 @@
         "take-down",
         "zen-headbutt",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23882,7 +24709,11 @@
         "zen-headbutt",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -23975,7 +24806,10 @@
         "take-down",
         "shadow-claw",
         "scorching-sands",
-        "attract"
+        "attract",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24077,7 +24911,10 @@
         "scorching-sands",
         "high-horsepower",
         "night-slash",
-        "attract"
+        "attract",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24176,7 +25013,10 @@
         "last-resort",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24280,7 +25120,10 @@
         "toxic-spikes",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -24382,7 +25225,10 @@
         "gyro-ball",
         "high-horsepower",
         "brutal-swing",
-        "attract"
+        "attract",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24480,7 +25326,10 @@
         "gyro-ball",
         "high-horsepower",
         "brutal-swing",
-        "attract"
+        "attract",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24584,7 +25433,10 @@
         "high-horsepower",
         "brutal-swing",
         "attract",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -24679,7 +25531,10 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -24783,7 +25638,10 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "swift",
@@ -24889,7 +25747,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -25001,7 +25863,9 @@
         "giga-impact",
         "scorching-sands",
         "brutal-swing",
-        "attract"
+        "attract",
+        "return",
+        "frustration"
       ],
       "movimientosBasicos": [
         "growl",
@@ -25098,7 +25962,8 @@
         "gyro-ball",
         "shadow-claw",
         "night-slash",
-        "attract"
+        "attract",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -25345,7 +26210,9 @@
         "water-pulse",
         "zen-headbutt",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25466,7 +26333,9 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25625,7 +26494,8 @@
         "venoshock",
         "brutal-swing",
         "misty-explosion",
-        "attract"
+        "attract",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -25794,7 +26664,8 @@
         "ancient-power",
         "swift",
         "take-down",
-        "giga-impact"
+        "giga-impact",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "swift",
@@ -25864,7 +26735,8 @@
         "swift",
         "take-down",
         "giga-impact",
-        "pluck"
+        "pluck",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "peck",
@@ -25930,7 +26802,8 @@
         "swift",
         "take-down",
         "wing-attack",
-        "giga-impact"
+        "giga-impact",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "leer",
@@ -26011,7 +26884,8 @@
         "take-down",
         "thunder-fang",
         "smart-strike",
-        "scorching-sands"
+        "scorching-sands",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "ember",
@@ -26108,7 +26982,8 @@
         "smart-strike",
         "giga-impact",
         "scorching-sands",
-        "heat-crash"
+        "heat-crash",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "ember",
@@ -26185,7 +27060,8 @@
         "thunder-shock",
         "gyro-ball",
         "electro-ball",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26264,7 +27140,8 @@
         "gyro-ball",
         "giga-impact",
         "electro-ball",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26335,7 +27212,9 @@
         "sandstorm",
         "sunny-day",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "tera-blast",
+        "smart-strike"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26409,7 +27288,9 @@
         "sandstorm",
         "sunny-day",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "tera-blast",
+        "smart-strike"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26481,7 +27362,9 @@
         "rain-dance",
         "sandstorm",
         "giga-impact",
-        "high-horsepower"
+        "high-horsepower",
+        "tera-blast",
+        "smart-strike"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26578,7 +27461,8 @@
         "giga-impact",
         "night-slash",
         "attract",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26680,7 +27564,13 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -26818,7 +27708,12 @@
         "attract",
         "captivate",
         "heat-crash",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -26965,7 +27860,12 @@
         "attract",
         "captivate",
         "heat-crash",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -27103,7 +28003,13 @@
         "gyro-ball",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27208,7 +28114,10 @@
         "venoshock",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "peck",
@@ -27293,7 +28202,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "pluck"
+        "pluck",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27398,7 +28310,10 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "confusion",
@@ -27529,7 +28444,12 @@
         "giga-impact",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -27652,7 +28572,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -27777,7 +28701,11 @@
         "last-resort",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "terrain-pulse",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -27884,7 +28812,10 @@
         "high-horsepower",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bind",
@@ -27994,7 +28925,11 @@
         "giga-impact",
         "brutal-swing",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28109,7 +29044,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "sky-drop"
+        "sky-drop",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "bite",
@@ -28266,7 +29204,12 @@
         "giga-impact",
         "electro-ball",
         "brutal-swing",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -28424,7 +29367,12 @@
         "giga-impact",
         "electro-ball",
         "brutal-swing",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -28621,7 +29569,9 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28730,7 +29680,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -28841,7 +29794,11 @@
         "venoshock",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "leer",
@@ -28960,7 +29917,12 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -29081,7 +30043,12 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -29231,7 +30198,11 @@
         "attract",
         "captivate",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29334,7 +30305,12 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "vine-whip",
@@ -29446,7 +30422,10 @@
         "reflect-type",
         "attract",
         "grass-knot",
-        "minimize"
+        "minimize",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29593,7 +30572,12 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -29803,7 +30787,13 @@
         "venoshock",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -29940,7 +30930,12 @@
         "attract",
         "captivate",
         "heat-crash",
-        "sky-drop"
+        "sky-drop",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -30077,7 +31072,13 @@
         "gyro-ball",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30180,7 +31181,10 @@
         "giga-impact",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30293,7 +31297,12 @@
         "electro-ball",
         "attract",
         "captivate",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast",
+        "return",
+        "frustration",
+        "pika-papow",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "thunder-shock",
@@ -30404,7 +31413,11 @@
         "last-resort",
         "night-slash",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "scratch",
@@ -30521,7 +31534,10 @@
         "brutal-swing",
         "attract",
         "captivate",
-        "heavy-slam"
+        "heavy-slam",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -30639,7 +31655,11 @@
         "toxic-spikes",
         "venoshock",
         "attract",
-        "captivate"
+        "captivate",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "hypnosis",
@@ -30737,7 +31757,11 @@
         "giga-impact",
         "high-horsepower",
         "attract",
-        "captivate"
+        "captivate",
+        "night-slash",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -30855,7 +31879,12 @@
         "smart-strike",
         "giga-impact",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "water-gun",
@@ -30935,7 +31964,14 @@
         "alluring-voice",
         "last-resort",
         "attract",
-        "captivate"
+        "captivate",
+        "weather-ball",
+        "tera-blast",
+        "return",
+        "frustration",
+        "veevee-volley",
+        "disarming-voice",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -31065,7 +32101,12 @@
         "attract",
         "captivate",
         "heavy-slam",
-        "heat-crash"
+        "heat-crash",
+        "terrain-pulse",
+        "tera-blast",
+        "return",
+        "frustration",
+        "natural-gift"
       ],
       "movimientosBasicos": [
         "tackle",
@@ -31137,7 +32178,8 @@
         "surf",
         "swift",
         "take-down",
-        "whirlpool"
+        "whirlpool",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "sand-attack",
@@ -31208,7 +32250,8 @@
         "hyper-beam",
         "pain-split",
         "giga-impact",
-        "triple-dive"
+        "triple-dive",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "sand-attack",
@@ -31293,7 +32336,8 @@
         "trick-room",
         "toxic-spikes",
         "venoshock",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -31387,7 +32431,8 @@
         "reflect-type",
         "toxic-spikes",
         "venoshock",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "mud-slap",
@@ -31488,7 +32533,8 @@
         "giga-impact",
         "boomburst",
         "misty-explosion",
-        "grass-knot"
+        "grass-knot",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "disable",
@@ -31570,7 +32616,8 @@
         "electro-ball",
         "scorching-sands",
         "high-horsepower",
-        "heavy-slam"
+        "heavy-slam",
+        "tera-blast"
       ],
       "movimientosBasicos": [
         "electric-terrain",

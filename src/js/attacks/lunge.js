@@ -39,6 +39,9 @@ import {
   r as C,
   t as w
 } from "/js/effects/oriented-piece.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var T = {
     aviso: t.corto,
     alcance: 120,
@@ -178,7 +181,7 @@ void main() {
     finDesde = -1;
     hitAt = -1;
     constructor(e, t) {
-      this.ctx = e, this.regla = t, this.caster = t.caster, e.fx.behind.addChild(this.caparazon.mesh), this.soltarOyente = d(e).escuchar(e => {
+      this.ctx = e, this.regla = t, this.caster = t.caster, this.zone = zoneScale(t.caster), e.fx.behind.addChild(this.caparazon.mesh), this.soltarOyente = d(e).escuchar(e => {
         e.tipo === `fase` && e.proceso === t.id ? this.pendientes.push({
           nombre: e.nombre
         }) : e.tipo === `etapa` && e.stat === `ataque` && e.cambio < 0 && this.pendientes.push({
@@ -227,7 +230,7 @@ void main() {
         r = S(this.caster),
         i = C(n, r, this.ctx.fx.camX),
         a = y(n, this.regla.dir, this.ctx.fx.camX),
-        o = Math.max(14, r * A.radio) * i.s;
+        o = Math.max(14, r * A.radio) * this.zone * i.s;
       this.caparazon.dibujar({
         cx: i.x,
         cy: i.y,
@@ -254,8 +257,8 @@ void main() {
         x: t.x,
         y: t.y,
         life: .2,
-        scaleFrom: .6 * n,
-        scaleTo: 1.5 * n,
+        scaleFrom: .6 * this.zone * n,
+        scaleTo: 1.5 * this.zone * n,
         alphaFrom: .55,
         alphaTo: 0,
         tint: 9363514,
@@ -320,11 +323,11 @@ void main() {
         n = y(this.regla.pos, this.regla.dir, this.ctx.fx.camX);
       this.ctx.fx.particles.spawn({
         texture: m().glow,
-        x: e.x - n.x * 26 * t + (Math.random() - .5) * 10 * t,
-        y: e.y - n.y * 26 * t + (Math.random() - .5) * 10 * t,
+        x: e.x - n.x * 26 * this.zone * t + (Math.random() - .5) * 10 * this.zone * t,
+        y: e.y - n.y * 26 * this.zone * t + (Math.random() - .5) * 10 * this.zone * t,
         life: .24,
-        scaleFrom: .55 * t,
-        scaleTo: .25 * t,
+        scaleFrom: .55 * this.zone * t,
+        scaleTo: .25 * this.zone * t,
         alphaFrom: .38,
         alphaTo: 0,
         tint: A.verde,
@@ -340,8 +343,8 @@ void main() {
         x: t.x,
         y: t.y - 4 * n,
         life: .26,
-        scaleFrom: .2 * n,
-        scaleTo: .6 * n,
+        scaleFrom: .2 * this.zone * n,
+        scaleTo: .6 * this.zone * n,
         stretch: 2.2,
         alphaFrom: .85,
         alphaTo: 0,
@@ -456,11 +459,11 @@ void main() {
         t = e.s,
         n = y(this.regla.pos, this.regla.dir, this.ctx.fx.camX);
       for (let r = 0; r < 3; r++) {
-        let i = (Math.random() - .5) * 44 * t;
+        let i = (Math.random() - .5) * 44 * this.zone * t;
         this.ctx.fx.particles.spawn({
           texture: m().streak,
-          x: e.x - n.y * i - n.x * 20 * t,
-          y: e.y + n.x * i - n.y * 20 * t,
+          x: e.x - n.y * i - n.x * 20 * this.zone * t,
+          y: e.y + n.x * i - n.y * 20 * this.zone * t,
           vx: -n.x * 220 * t,
           vy: -n.y * 220 * t,
           drag: 4,

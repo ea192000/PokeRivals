@@ -248,11 +248,12 @@
     if (!sonido || !efectos || !musica || [sonido, efectos, musica].indexOf(idioma) >= 0) return;
     var camara = filas.filter(function (f) { return f.classList.contains("camara-lenta"); })[0] || null;
     var distancia = filas.filter(function (f) { return f.classList.contains("distancia-camara"); })[0] || null;
-    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, tactil, mando, salir, camara, distancia];
+    var altura = filas.filter(function (f) { return f.classList.contains("altura-camara"); })[0] || null;
+    var usadas = [pixel, pantalla, idioma, sonido, efectos, musica, interfaz, teclado, tactil, mando, salir, camara, distancia, altura];
     var resto = filas.filter(function (f) { return usadas.indexOf(f) < 0; });
 
     var grupos = [
-      [pixel, pantalla, distancia, filaMarcasIguales(ui), trainerDialogsRow(ui), idioma],
+      [pixel, pantalla, distancia, altura, filaMarcasIguales(ui), trainerDialogsRow(ui), idioma],
       [sonido, avisos, segundoPlano, general, efectos, musica],
       [interfaz, teclado, tactil, mando].concat(resto, [filaMarca(ui), filaTeclas(ui)]),
       [filaDificultad(ui), filaReducir(ui), filaVelocidad(ui), camara, filaPausaFoco(ui)],

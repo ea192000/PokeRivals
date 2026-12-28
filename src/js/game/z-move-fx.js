@@ -79,7 +79,7 @@ export function avisar(ctx, actor, texto, tipo) {
       });
     }
     if (texto && fx.floatingText) {
-      fx.floatingText({ x: p.x, y: p.y - 44 * s }, texto, color, s * 1.08);
+      fx.floatingText({ ...actor.bodyScreenPoint, x: p.x, y: p.y - 44 * s }, texto, color, s * 1.08);
     }
   } catch (e) {}
   sonar(ctx);

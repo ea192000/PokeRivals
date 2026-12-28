@@ -333,8 +333,8 @@ var U = class {
       if (this.ctx.fx.shake(10, .32), !t.isAlive) return;
       let n = t.bodyScreenPoint;
       e > 0 && this.ctx.fx.floatingText({
-        x: n.x + 26 * t.depthScale,
-        y: n.y
+        ...n,
+        x: n.x + 26 * t.depthScale
       }, `${e}`, A.hot, t.depthScale * .95), t.flashTint(16777215, .25), this.ctx.fx.floatingText(d(t), k().seEstrello, A.hot, t.depthScale * .95)
     }
     updateCarga(e) {

@@ -42,21 +42,21 @@ var ANILLOS = [
   [.82, 9, -1.7],
   [1.1, 11, 1.2]
 ];
-// The body spins until this time after applying the boost
-var GIRA_TRAS = .35;
+// The feathers come off until this time after applying the boost
+var SUELTA_TRAS = .35;
 
 var Plumas = class extends Base {
   anillos = [];
   aire = [];
   giro = 0;
-  giroCuerpo = 0;
-  girando = !0;
+  lado = 0;
+  suelta = !0;
   soltadas = !1;
   accPluma = 0;
   accPolvo = 0;
   corto = -1;
   constructor(e, t, n, r) {
-    super(e, t, n, r), t.sprite && (t.sprite.rotation = 0);
+    super(e, t, n, r);
     let i = texturas(),
       a = e.fx.floor;
     ANILLOS.forEach(([radio, n, vel], k) => {
@@ -73,37 +73,25 @@ var Plumas = class extends Base {
   }
   draw(e) {
     this.aborted && this.corto < 0 && (this.corto = this.t);
-    let t = this.caster;
-    t.sprite && (t.sprite.rotation = 0);
-    let n = this.apagado(),
+    let t = this.caster,
+      n = this.apagado(),
       vivo = n > .02 && t.isAlive,
       r = t.feetScreenPoint,
       c = t.spriteScreenCenter,
       s = t.depthScale,
       h = Math.max(20 * s, r.y - c.y),
       i = Math.max(36 * s, h * .9);
-    this.giro += e * (1.8 + this.windup * 5);
-    this.girarCuerpo(e, t);
+    this.giro += e * (1.8 + this.windup * 5), this.lado += e * (6 + this.windup * 10);
+    (this.aborted || !t.isAlive || this.applied && this.sinceApply >= SUELTA_TRAS) && (this.suelta = !1);
     for (let a of this.anillos) {
       let o = this.giro * a.vel + a.fase,
         rad = i * a.radio * (.9 + .1 * Math.sin(this.t * 3 + a.fase));
       a.sprite.visible = vivo, a.sprite.position.set(r.x + Math.cos(o) * rad, r.y + Math.sin(o) * rad * .28 - (1 - a.radio) * 3 * s), a.sprite.rotation = o + Math.sign(a.vel) * Math.PI / 2, a.sprite.scale.set(rad * .5 / 96, 2.2 * s / 96), a.sprite.alpha = .65 * n * (1.15 - a.radio * .4)
     }
-    if (vivo && this.girando) {
+    if (vivo && this.suelta) {
       for (this.accPluma += e * 16; this.accPluma >= 1;) --this.accPluma, this.pluma(t, c, h, s);
       for (this.accPolvo += e * 34; this.accPolvo >= 1;) --this.accPolvo, this.polvo(r, i, s)
     }!this.soltadas && !this.aborted && this.applied && this.lanzar(t, c, h, s), this.caen(e, s)
-  }
-  // Spins on its axis: the sprite's width goes back and forth (cos), as if turning in place
-  girarCuerpo(e, t) {
-    if (!this.girando) return;
-    if (this.aborted || !t.isAlive || this.applied && this.sinceApply >= GIRA_TRAS) {
-      this.girando = !1, t.isAlive && t.setSquash(1, 1);
-      return
-    }
-    this.giroCuerpo += e * (6 + this.windup * 10);
-    let x = Math.cos(this.giroCuerpo);
-    t.setSquash(1, (x < 0 ? -1 : 1) * Math.max(.12, Math.abs(x)))
   }
   nuevaPluma(x, y, vx, vy, s, dura) {
     let p = new Sprite(texturaPluma()),
@@ -123,9 +111,9 @@ var Plumas = class extends Base {
       tam: azar(.15, .22) * s
     })
   }
-  // While spinning, feathers come off and go out to the side of the spin
+  // While it spins (rules.js), feathers come off to one side and the other
   pluma(t, c, h, s) {
-    let lado = Math.sin(this.giroCuerpo) < 0 ? -1 : 1;
+    let lado = Math.sin(this.lado) < 0 ? -1 : 1;
     this.nuevaPluma(c.x + lado * azar(4, 10) * s, c.y + azar(-.45, .3) * h, lado * azar(30, 70) * s, -azar(20, 55) * s, s, azar(1, 1.3))
   }
   // Dust raised by the wind spinning on the floor
@@ -174,14 +162,11 @@ var Plumas = class extends Base {
   onApply() {
     this.caster.flashTint(16316643, .1)
   }
-  onAbort() {
-    this.caster.sprite && (this.caster.sprite.rotation = 0), this.caster.isAlive && this.caster.setSquash(1, 1)
-  }
+  onAbort() {}
   isQuiet() {
     return this.aborted ? this.t - this.corto >= .25 : this.applied && this.sinceApply >= 1.85
   }
   dispose() {
-    this.caster.sprite && (this.caster.sprite.rotation = 0), this.caster.isAlive && this.caster.setSquash(1, 1);
     for (let e of this.anillos) e.sprite.destroy();
     for (let e of this.aire) e.sprite.destroy()
   }

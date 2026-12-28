@@ -44,13 +44,15 @@
     return window.__PR_DINAMAX && window.__PR_DINAMAX.aliados ? window.__PR_DINAMAX.aliados(ctx, a) : [];
   }
 
-  // Resonance (Lapras) needs the two existing domes: Reflect (physical half) and Light Screen (special half)
-  var cupulas = null;
-  function cargarCupulas() {
-    if (!cupulas) {
-      cupulas = Promise.all([import("/js/attacks/reflect.js"), import("/js/attacks/light-screen.js")]);
-    }
-    return cupulas;
+  // Resonance (Lapras) needs the two existing domes: Reflect (physical half) and Light Screen (special half). They are
+  // loaded when its form is prepared, so they go up in the same tick as the hit: with a promise in between, the tick
+  // depended on how many each PC ran per frame (network battles, replays)
+  var domes = null;
+  function preload(dex) {
+    if (dex !== 131 || domes) return Promise.resolve();
+    return Promise.all([import("/js/attacks/reflect.js"), import("/js/attacks/light-screen.js")]).then(function (mods) {
+      domes = mods.map(function (m) { return m.default; });
+    });
   }
 
   // ---------------------------------------------------------------- effects: once per cast
@@ -67,12 +69,13 @@
     9: marcar("water"),    // Cannonade (Blastoise)
     // Resonance (Lapras): the dome halves BOTH damages for 8 s (the one of Reflect and the one of Light Screen, together)
     131: function (ctx, a) {
-      cargarCupulas().then(function (mods) {
-        ["reflect", "light-screen"].forEach(function (id, i) {
-          var move = Object.assign({ id: id }, (window.__PR_FICHAS && window.__PR_FICHAS[id]) || {});
-          try { mods[i].default.cast(ctx, a, move, null); } catch (e) { window.PR_CONSOLA.warn("gigamaxCupula", null, id, e); }
-        });
-      }).catch(function (e) { window.PR_CONSOLA.warn("gigamaxCupulas", null, e); });
+      (domes || []).forEach(function (dome) {
+        // The id tells which half it is (curves.js)
+        var move = Object.assign({ id: dome.id, look: "ice" }, window.__PR_FICHAS && window.__PR_FICHAS[dome.id], dome.rules);
+        // The size it would have cast as one of its moves: it grows with the Dynamax
+        move.radio = window.__PR_PASIVAS_COMBATE.radiusFor(a, move);
+        try { dome.cast(ctx, a, move, null); } catch (e) { window.PR_CONSOLA.warn("gigamaxCupula", null, dome.id, e); }
+      });
     },
     // Volt Crash (Pikachu): paralyzes the rivals
     25: function (ctx, a) {
@@ -102,7 +105,7 @@
     94: function (ctx, a) {
       rivales(ctx, a).forEach(function (r) {
         if ((r.tipos || []).indexOf("ghost") >= 0 || !r.menores || !r.menores.trabar) return;
-        r.menores.trabar(TRABAR_S);
+        r.menores.trabar(TRABAR_S, "gmaxMoves.94.nombre");
         evento(ctx, r, "trabado");
       });
     },
@@ -149,6 +152,9 @@
   window.__PR_GIGAMAX = {
     tipoDe: function (dex) { return TIPO[dex] || null; },
 
+    // What the effect of this species needs loaded, by Kanto number (megas.js, when its form is prepared)
+    preload: preload,
+
     // For the Atlas: one card per G-Max effect, in the language of the page
     fichas: function () {
       // Texts: section "gmaxMoves", by Pokédex number
@@ -165,12 +171,22 @@
       });
     },
 
-    // Called when `atacante` lands a damaging hit on `defensor` (golpe: { moveId, tipo, clase })
+    // The Gigamax's own move, for an attack of its type (attack bar); "" if it does not add it
+    nameFor: function (actor, move) {
+      var D = window.__PR_DINAMAX;
+      var g = actor && actor.__gmax;
+      if (!g || !g.data || !actor.__antesDeGigamax || !move || !D.adds(actor) || D.isStatus(move)) return "";
+      var dex = g.data.dex - 9000;
+      return TIPO[dex] && move.tipo === TIPO[dex] ? window.PR_IDIOMA.seccion("gmaxMoves")[dex].nombre : "";
+    },
+
+    // Called when `atacante` lands a damaging hit on `defensor` (golpe: { moveId, tipo, clase }). A status move adds the
+    // Max Guard (dynamax-barrier.js), never this, not even if it takes HP
     alGolpear: function (ctx, atacante, defensor, golpe) {
       var D = window.__PR_DINAMAX;
       var g = atacante && atacante.__gmax;
       if (!g || !g.data || !atacante.__antesDeGigamax || !D || !D.activo(atacante)) return;
-      if (!defensor || defensor === atacante || !golpe) return;
+      if (!defensor || defensor === atacante || !golpe || D.isStatus(golpe)) return;
       var dex = g.data.dex - 9000;
       if (!TIPO[dex] || golpe.tipo !== TIPO[dex]) return;
       if (POR_GOLPE[dex]) POR_GOLPE[dex](ctx, atacante, defensor);

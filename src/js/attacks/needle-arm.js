@@ -10,7 +10,7 @@ import { Gt as s } from "/js/game/curves.js";
 import { a as c, gt as l, t as u } from "/js/game/curves.js";
 import { n as d, t as f, u as p } from "/js/game/textures.js";
 import { v as m } from "/js/game/curves.js";
-import { n as g } from "/js/effects/range.js";
+import { n as g, fanScale } from "/js/effects/range.js";
 import { l as _, v } from "/js/game/indicator-shapes.js";
 import { R as y } from "/js/rules/rules.js";
 import "/js/game/battle-events.js";
@@ -344,15 +344,15 @@ void main() {
       return !0
     }
   },
-  B = e => e.alcance ?? k.alcance;
+  B = (e, actor) => k.alcance * fanScale(actor, e);
 
 function V(e, t, n, r, i) {
-  let a = new y(e, t, n, r, F, B(n), n.radio ?? 0);
+  let a = new y(e, t, n, r, F, B(n, t), n.radio ?? 0);
   return i?.(a), l(e).add(a), !0
 }
 
-function H(e, t, n, r) {
-  return N(M(e, t), t, B(n), a.bodyRadius + o(r), r.pos)
+function H(e, t, n, r, actor) {
+  return N(M(e, t), t, B(n, actor), a.bodyRadius + o(r), r.pos)
 }
 var U = {
   ...e,
@@ -364,7 +364,7 @@ var U = {
     }) => H(t.pos, g(t.pos, n.pos, {
       x: 1,
       z: 0
-    }), e, n)
+    }), e, n, t)
   },
   cast: (e, t, n, r) => V(e, t, n, r, t => e.fx.add(new z(e, t))),
   indicator: {
@@ -373,14 +373,14 @@ var U = {
       move: n,
       toCursor: r
     }) {
-      e.ring(M(t.pos, r), r, B(n) + a.bodyRadius, {
+      e.ring(M(t.pos, r), r, B(n, t) + a.bodyRadius, {
         gap: 0,
         fill: .2,
         sector: k.arco / 2
       })
     },
     wouldHit(e) {
-      return _(e, `melee`).some(t => H(e.caster.pos, e.toCursor, e.move, t))
+      return _(e, `melee`).some(t => H(e.caster.pos, e.toCursor, e.move, t, e.caster))
     }
   }
 };

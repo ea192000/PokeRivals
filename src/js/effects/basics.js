@@ -41,7 +41,6 @@ import {
   r as le
 } from "/js/game/release.js";
 import {
-  D as ue,
   E as b,
   G as de,
   H as fe,
@@ -96,6 +95,9 @@ import {
 import {
   t as Ie
 } from "/js/effects/power-whip-art.js";
+import {
+  ChainRibbon
+} from "/js/effects/chain-ribbon.js";
 import {
   a as Le,
   i as Re,
@@ -177,6 +179,9 @@ import {
 import {
   t as planoDeArco
 } from "/js/effects/planar-arc.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
 // Cone of the stage moves: 100° (b.arco); Captivate narrower
 var CAPTIVATE_ARC = 60 / 180 * Math.PI;
 var D = {
@@ -2369,7 +2374,7 @@ var wt = 16774876,
         for (let e of this.plumas) e.cuerpo.visible = e.centro.visible = !1;
         return
       }
-      let i = r.spriteScreenCenter,
+      let i = r.bodyScreenPoint,
         a = r.depthScale,
         o = this.angulo();
       for (let r of [-1, 1]) {
@@ -2395,7 +2400,7 @@ var wt = 16774876,
     }
     soltar(e) {
       let t = this.regla.caster,
-        n = t.spriteScreenCenter,
+        n = t.bodyScreenPoint,
         r = t.depthScale,
         i = this.angulo();
       for (this.acc += e * Y.sueltas; this.acc >= 1;) {
@@ -2657,8 +2662,10 @@ void main() {
     liana: 4169274
   },
   zt = 22,
-  // Bind: each coil around the trapped one is two vines, its back half behind the sprite and its front half before it
+  // Bind: each coil around the trapped one is two pieces of chain, its back half behind the sprite and its front half before it
   VUELTA = 12,
+  // Who draws the chains of each trapped one: hit again while still held, the same chains stay until the hold ends
+  encadenados = new WeakMap,
   Bt = {
     base: 6.2,
     punta: .7,
@@ -2712,7 +2719,6 @@ void main() {
     accAura = 0;
     accAnillo = 0;
     envueltoDesde = 0;
-    envueltoPor = 0;
     altura = 14;
     finEn = null;
     acc = 0;
@@ -2721,7 +2727,7 @@ void main() {
       super(e, t), this.estilo = Rt[t.move.id] ?? `cuerpo`, this.propio = gt[t.move.id] ?? At[t.move.id], this.e = S[t.move.id] ?? x;
       let n = y();
       if (this.punta = this.pieza(T(this.estilo === `pico` ? n.streak : n.glow, this.propio?.punta ?? luzDeTipo[t.move.id]?.[0] ?? (this.estilo === `liana` ? Z.hojaClara : this.estilo === `ala` ? Z.aire : Z.crema))), this.brillo = this.pieza(T(n.spark, this.propio?.brilloPunta ?? luzDeTipo[t.move.id]?.[1] ?? Z.blanco)), this.propio?.mezcla && (this.punta.blendMode = this.brillo.blendMode = this.propio.mezcla), this.liana = this.estilo === `liana` ? this.pieza(new Ie(zt, 0)) : null, this.liana && e.fx.world.addChild(this.liana.mesh), this.mano = t.move.id === `karate-chop` ? this.pieza(new Mt(e, t, this.e.carga)) : null, this.alasDeViento = this.estilo === `ala` ? this.pieza(new Nt(e, t, this.e.carga, e.fx.world)) : null, this.bofeton = t.move.id === `assurance` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world, `siniestra`)) : t.move.id === `covet` ? this.pieza(new Lt(this.caster.container.parent ?? e.fx.world)) : null, this.estilo === `atadura`)
-        for (let e = 0; e < 6; e++) this.bandas.push(this.pieza(new Ie(VUELTA, 0, e * 7.3)));
+        for (let e = 0; e < 6; e++) this.bandas.push(this.pieza(new ChainRibbon(VUELTA)));
       // Horn Attack: the horn of Megahorn (megahorn-art.js) in Normal colors instead of the light at the tip
       t.move.id === `horn-attack` && (this.cuerno = this.pieza(new Cuerno(void 0, estiloCuernoNormal)), e.fx.world.addChild(this.cuerno.mesh));
       // Pound: Mega Punch's fist (superpower-art.js) in Normal colors and smaller, instead of the light at the tip
@@ -2729,10 +2735,7 @@ void main() {
       // Strength, Astonish and Pursuit: two open palms pushing forward instead of the light at the tip, drawn like the
       // ki fists in the type's color (Normal: the same cream as the Normal punches)
       if (PALMAS.has(t.move.id)) {
-        let tipo = window.__PR_PASIVAS_COMBATE?.tipoDelGolpe?.(t.caster, {
-            moveId: t.move.id,
-            tipo: t.move.tipo
-          })?.tipo ?? t.move.tipo,
+        let { tipo } = t.move,
           rampa = tipo === `normal` ? rampaNormal : rampaDeColor(coloresTipo[tipo] ?? coloresTipo.normal);
         this.palmas = [this.pieza(new PalmaKi(void 0, rampa)), this.pieza(new PalmaKi(void 0, rampa))], e.fx.world.addChild(...this.palmas.map(p => p.mesh))
       }
@@ -2902,6 +2905,7 @@ void main() {
       }
       this.aura.draw(this.ctx, this.caster, t.dir, {
         ...o,
+        centro: this.caster.bodyScreenPoint,
         time: this.time
       })
     }
@@ -3017,7 +3021,7 @@ void main() {
         n = this.anguloEnPantalla(),
         r = this.caster.spriteScreenCenter,
         i = C(-1, 1) * 14 * e;
-      this.estilo !== `liana` && (this.propio ? this.propio.estela(this.ctx.fx, r.x, r.y, e, n) : this.estilo === `ala` ? this.alas(r.x, r.y, e, n) : (this.ctx.fx.particles.spawn({
+      this.estilo !== `liana` && (this.propio ? this.propio.estela(this.ctx.fx, r.x, r.y, e, n) : this.estilo === `ala` ? this.alas(this.caster.bodyScreenPoint.x, r.y, e, n) : (this.ctx.fx.particles.spawn({
         texture: t.streak,
         x: r.x - Math.sin(n) * i,
         y: r.y + Math.cos(n) * i,
@@ -3118,7 +3122,7 @@ void main() {
           depthScale: o
         })
       }
-      this.estilo === `liana` && this.hojas(i, a, o, 10), this.estilo === `ala` && (this.alasDeViento?.cerrar(), this.rafagaDeAlas(i, a, o, c)), (this.estilo === `cuerpo` || this.estilo === `atadura`) && this.polvo(i, r.sy, o, 5, .5), u.shake(this.estilo === `cuerpo` ? 3 : 1.8, .1), t && t.flashTint(Z.crema, .12), this.estilo === `atadura` && t && (n ?? 0) > 0 && (this.envuelto = t, this.envueltoDesde = this.time, this.envueltoPor = t.isRooted ? t.raizRestante : ue.raiz)
+      this.estilo === `liana` && this.hojas(i, a, o, 10), this.estilo === `ala` && (this.alasDeViento?.cerrar(), this.rafagaDeAlas(i, a, o, c)), (this.estilo === `cuerpo` || this.estilo === `atadura`) && this.polvo(i, r.sy, o, 5, .5), u.shake(this.estilo === `cuerpo` ? 3 : 1.8, .1), t && t.flashTint(Z.crema, .12), this.estilo === `atadura` && t && (n ?? 0) > 0 && t.isRooted && encadenados.get(t)?.envuelto !== t && (encadenados.set(t, this), this.envuelto = t, this.envueltoDesde = this.time, (t.container.parent ?? this.ctx.fx.world).addChild(...this.bandas.map(o => o.mesh)))
     }
     alas(e, t, n, r) {
       let i = y();
@@ -3284,7 +3288,8 @@ void main() {
     dibujarEnvoltura() {
       let e = this.envuelto;
       if (!e) return;
-      if (!(e.isAlive && this.time - this.envueltoDesde < this.envueltoPor)) {
+      // What is left of the hold itself, not this drawing's own clock (it runs faster on screens of more than 60 Hz)
+      if (!(e.isAlive && !e.isRetired && e.isRooted)) {
         for (let e of this.bandas) e.hide();
         this.envuelto = null, this.finEn ??= this.time;
         return
@@ -3293,43 +3298,42 @@ void main() {
         n = e.depthScale || 1,
         r = Math.max(Ae(e) * n, (t.y - e.barScreenAnchor.y) * .85),
         i = Math.max(20 * n, r * .75),
-        pasado = this.time - this.envueltoDesde,
-        // They climb from the ground one after another (the lowest first) and, before the root ends, go back down
+        grosor = 2.8 * n,
+        // Half a turn of a full coil: the links do not change size while it grows
+        medio = Math.PI * (3 * i * .92 - Math.sqrt(i * i * (3 * .7 + .22) * (.7 + 3 * .22))) / 2,
+        // They climb from the ground one after another (the lowest first) and, before the hold ends, go back down
         // into it (the highest first): each coil's f goes 0 → 1 → 0
-        entra = Math.min(1, pasado / .7),
-        sale = Math.max(0, 1 - (this.envueltoPor - pasado) / .6),
+        entra = Math.min(1, (this.time - this.envueltoDesde) / .7),
+        sale = Math.max(0, 1 - e.raizRestante / .6),
         suave = e => e * e * (3 - 2 * e);
-      // 3 coils going up the body (slightly tilted, like a spiral)
+      // 3 turns of chain up the body
       this.bandas.forEach((o, s) => {
         let vuelta = s >> 1,
           frente = s & 1,
           f = suave(Math.min(1, Math.max(0, (entra - vuelta * .2) / .6))) * (1 - suave(Math.min(1, Math.max(0, (sale - (2 - vuelta) * .2) / .6))));
         if (f <= .01) return void o.hide();
         let c = this.time * 4 + vuelta * 2.1,
-          a = f,
-          ancho = i * .72 * (.95 + .05 * Math.cos(c)),
-          rx = ancho * (.88 + .12 * f),
+          rx = i * .72 * (.95 + .05 * Math.cos(c)) * (.88 + .12 * f),
           ry = i * .22 * (.88 + .12 * f),
-          cy = t.y - r * (.2 + .25 * vuelta) * f + Math.sin(c) * 1.2 * n * f,
-          sube = r * .14 * f,
-          desde = frente ? 0 : Math.PI,
+          // The first turn lies on the ground, around its feet
+          cy = t.y - r * (.05 + .16 * vuelta) * f + Math.sin(c) * 1.2 * n * f,
+          sube = r * .1 * f,
           p = [];
         for (let k = 0; k < VUELTA; k++) {
-          let th = desde + Math.PI * (frente ? k / (VUELTA - 1) : 1 - k / (VUELTA - 1)),
-            x = t.x + Math.cos(th) * rx,
-            y = cy + Math.sin(th) * ry - th / (2 * Math.PI) * sube;
+          // Both halves go a little past the sides, where they meet
+          let u = k / (VUELTA - 1) * 1.08 - .04,
+            th = Math.PI * (frente ? u : 2 - u);
           p.push({
-            x: x,
-            y: y,
-            hw: 2 * n,
-            u: k / (VUELTA - 1)
+            x: t.x + Math.cos(th) * rx,
+            y: cy + Math.sin(th) * ry - (1 - Math.cos(th)) / 2 * sube,
+            hw: grosor,
+            u
           })
         }
         o.draw(p, {
-          time: this.time + vuelta,
-          alpha: Math.min(1, a * 2) * (frente ? .95 : .7),
-          // The vine's pattern does not slide while it grows: its length is the one of the full coil
-          aspect: Math.PI * (3 * (ancho + i * .22) - Math.sqrt((3 * ancho + i * .22) * (ancho + 3 * i * .22))) / 2 / (6 * n)
+          alpha: Math.min(1, f * 2),
+          shade: frente ? 1 : .68,
+          length: medio / grosor
         }), o.mesh.zIndex = e.container.zIndex + (frente ? .002 : -.002)
       })
     }
@@ -3533,7 +3537,7 @@ var Yt = class extends E {
       let e = planoDeArco(this.caster.pos, this.regla.dir, Ae(this.caster) * medidasMedialuna.cadera * 2, this.ctx.fx.camX);
       return this.lastPlano = {
         ...e,
-        x: this.caster.spriteScreenCenter.x
+        escala: e.escala * (this.regla.rafaga.escala ?? 1)
       }, this.lastPlano
     }
     // One arc per kick the rule has thrown (hit or not)
@@ -3550,7 +3554,7 @@ var Yt = class extends E {
         P = tiemposArco;
       if (t >= P.llega + P.apaga || this.caster.isRetired) return e.atras.hide(), e.adelante.hide(), !1;
       let n = e.estilo,
-        r = patadaJohto(0),
+        r = { alcance: patadaJohto(0).alcance * (this.regla.rafaga.escala ?? 1) },
         a = this.ctx.fx.camX,
         o = this.caster.pos,
         d0 = this.regla.dir,
@@ -3563,7 +3567,7 @@ var Yt = class extends E {
         ang = Math.atan2((g.sy - c.sy) / p, (g.sx - c.sx) / f),
         v = _(Math.min(1, t / P.llega)),
         C = {
-          x: this.caster.spriteScreenCenter.x + (g.sx - c.sx) * adelanteArco,
+          x: c.sx + (g.sx - c.sx) * adelanteArco,
           y: h + (g.sy - c.sy) * adelanteArco,
           rx: f,
           ry: p,
@@ -3589,10 +3593,11 @@ var Yt = class extends E {
       return this.finEn === null && this.regla.fase === `fin` && (this.finEn = this.time), this.finEn !== null && this.time - this.finEn >= Wt && !t
     }
     zarpazo(e, t, n, r, i) {
+      // The marks grow with the fan (fanOf); a shorter one leaves the usual ones
       let a = s(e.x, e.z, this.ctx.fx.camX),
-        o = a.scale,
+        o = a.scale * Math.max(1, this.regla.rafaga.escala ?? 1),
         c = a.sx,
-        l = a.sy - t * o,
+        l = a.sy - t * a.scale,
         u = this.regla.hechos,
         d = this.regla.dir.x >= 0 ? 1 : -1,
         f = (u % 2 == 0 ? Math.PI * .3 : Math.PI * .7) * (d > 0 ? 1 : -1) + (d > 0 ? 0 : Math.PI);
@@ -3807,10 +3812,12 @@ function tn(e) {
     factor: 1 / be.golpes
   }
 }
-// Hyper Cutter: Cut with twice the reach and the angle (battle-passives.js cutScale)
-function cutReach(caster, id, rafaga) {
-  let k = window.__PR_PASIVAS_COMBATE?.cutScale?.(caster, id) || 1;
-  return k === 1 ? rafaga : { ...rafaga, alcance: rafaga.alcance * k, arco: Math.min(2 * Math.PI, rafaga.arco * k) }
+// The fan with this attacker's length: Dynamax, abilities and items (fanScale; escala is for its drawing). Hyper Cutter:
+// Cut with twice the reach and the angle (battle-passives.js cutScale)
+function fanOf(caster, move, rafaga) {
+  let k = window.__PR_PASIVAS_COMBATE?.cutScale?.(caster, move.id) || 1,
+    escala = fanScale(caster, move);
+  return k === 1 && escala === 1 ? rafaga : { ...rafaga, alcance: rafaga.alcance * k * escala, arco: Math.min(2 * Math.PI, rafaga.arco * k), escala }
 }
 var nn = class extends We {
   rafaga;
@@ -3824,7 +3831,7 @@ var nn = class extends We {
   constructor(e, t, n, r) {
     super(e, t, n);
     let i = tn(n.id);
-    this.rafaga = cutReach(t, n.id, i.rafaga), this.factor = i.factor, this.critico = i.critico;
+    this.rafaga = fanOf(t, n, i.rafaga), this.factor = i.factor, this.critico = i.critico;
     let cuenta = i.golpes(d(e).siguiente);
     if (i.tabla) {
       let tope = 0;
@@ -3937,8 +3944,9 @@ var an = (e, t, n, r, i) => rn(e, new Ke(e, t, n, ke(e, t, n, r)), i),
     bot: {
       wants: (e, {
         d: t,
+        self: i,
         player: n
-      }) => t <= 40 + l.bodyRadius + a(n)
+      }) => t <= 40 * fanScale(i, e) + l.bodyRadius + a(n)
     }
   },
   pn = {
@@ -4003,7 +4011,7 @@ var _n = {
         move: n,
         toCursor: r
       }) {
-        let i = cutReach(t, n.id, _e(n.id));
+        let i = fanOf(t, n, _e(n.id));
         e.ring(t.pos, r, i.alcance + l.bodyRadius, {
           gap: 0,
           fill: .22,
@@ -4011,7 +4019,7 @@ var _n = {
         })
       },
       wouldHit(e) {
-        let t = cutReach(e.caster, e.move.id, _e(e.move.id));
+        let t = fanOf(e.caster, e.move, _e(e.move.id));
         return Se(e, `melee`).some(n => me(e.caster.pos, e.toCursor, t.alcance, t.arco, l.bodyRadius + a(n), n.pos))
       }
     }

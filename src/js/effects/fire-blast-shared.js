@@ -88,7 +88,7 @@ function m(e, t, n, r, i) {
 }
 var h = 2;
 
-function g(e, t, n, i, o) {
+function g(e, t, n, i, o, zone = 1) {
   if (n.length === 0) return null;
   let l = Math.hypot(t.x - e.x, t.z - e.z),
     u = o ?? (l > 1e-9 ? {
@@ -104,7 +104,7 @@ function g(e, t, n, i, o) {
       let t = null,
         a = 1 / 0;
       for (let o of n) {
-        let n = s(e, o.pos, 1, u) - i - r(o);
+        let n = s(e, o.pos, zone, u) - i - r(o);
         n <= 0 && n < a && (t = o, a = n)
       }
       return t
@@ -120,7 +120,7 @@ function g(e, t, n, i, o) {
       a = e / d;
     for (let e = 0; e < 8; e++) {
       let e = (n + a) / 2;
-      c(f(e), t.pos, i + r(t), 1, u) ? a = e : n = e
+      c(f(e), t.pos, i + r(t), zone, u) ? a = e : n = e
     }
     return {
       id: t.id,
@@ -130,12 +130,12 @@ function g(e, t, n, i, o) {
   return null
 }
 
-function _(e, t, n, r, i) {
+function _(e, t, n, r, i, zone = 1) {
   let a = {
     x: e.x + t.x * n,
     z: e.z + t.z * n
   };
-  return g(e, a, r, i, t)?.at ?? a
+  return g(e, a, r, i, t, zone)?.at ?? a
 }
 
 function v(e) {

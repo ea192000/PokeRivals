@@ -6,7 +6,8 @@
 //    steps 1 and 2 apply normal poison, step 3 upgrades it to badly poison (and no later step resets it);
 //  - one layer only (the recharge almost never allows placing a second one).
 // A "step" is the same event Stealth Rock uses to hurt: entering the zone (at most once per 1.5 s per rival) or
-// staying inside (one more step every 1 s). Poison / Steel are immune (same rule as the poison status).
+// staying inside (one more step every 1 s). Poison / Steel are immune (same rule as the poison status), and so is whoever is
+// off the ground: Flying type or Levitate (the official rule, spikesReach in weather.js).
 import {
   $a as obtenerMapa,
   Ui as contacto,
@@ -602,7 +603,7 @@ var Trampa = class {
   // poisoned) upgrades to badly poison. Calling the badly-poison API again once it is already badly poisoned would
   // restart its escalating damage, so it is skipped.
   pisar(actor, entrada) {
-    if (actor.objetos?.lleva?.(`botas`)) {
+    if (actor.objetos?.lleva?.(`botas`) || !window.__PR_CLIMA.spikesReach(actor)) {
       this.ultimo = { a: actor, inmune: !0, grave: !1, paso: this.pasos.get(actor) ?? 0, entrada };
       this.avisar(entrada ? `entrada` : `raspon`, {
         en: actor.pos,
@@ -617,9 +618,12 @@ var Trampa = class {
     this.pasos.set(actor, n);
     let inmune = !puedeEnvenenarse(actor.tipos),
       grave = !1;
-    if (!inmune)
+    if (!inmune) {
+      actor.__statusFrom = this.caster;
       if (n >= L.pasosGrave) actor.isBadlyPoisoned || (grave = envenenarGrave(this.ctx, actor));
       else envenenar(this.ctx, actor);
+      actor.__statusFrom = null;
+    }
     this.ultimo = { a: actor, inmune, grave, paso: n, entrada };
     this.avisar(entrada ? `entrada` : `raspon`, {
       en: actor.pos,
@@ -653,7 +657,7 @@ function lanzar(ctx, lanzador, mov, objetivo, alCrear) {
 var toxicSpikes = {
   ...reglaBase,
   bot: {
-    wants: (mov, { d, self }) => d <= alcanceDe(mov) + (mov.radio ?? L.radio) * .6 && !hayPuas(self)
+    wants: (mov, { d, self, player }) => d <= alcanceDe(mov) + (mov.radio ?? L.radio) * .6 && !hayPuas(self) && window.__PR_CLIMA.spikesReach(player)
   },
   cast: (ctx, lanzador, mov, objetivo) => lanzar(ctx, lanzador, mov, objetivo, t => ctx.fx.add(new Vista(ctx, t))),
   indicator: indicador(donde, e => e.radio ?? L.radio, .2, L.contacto)

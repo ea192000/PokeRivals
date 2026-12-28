@@ -1,5 +1,5 @@
 import { Pt as blind } from "/js/rules/rules.js";
-import { Gt as randomOf } from "/js/game/curves.js";
+import { Gt as randomOf, sashSaves } from "/js/game/curves.js";
 
 // Shared by the instant-kill attacks (Fissure, Guillotine, Horn Drill, Sheer Cold).
 // They are an adaptation: they are meant to FAIL. Just before attacking, the user blinds itself to level 4 (misses 75 %),
@@ -7,6 +7,7 @@ import { Gt as randomOf } from "/js/game/curves.js";
 //  - Lock-On / Mind Reader: the user cannot be blinded for that class of attacks (and the attack does not miss).
 //  - No Guard (either side of the field): the attack cannot miss.
 //  - Illuminate and fog block the blindness like any other (Pt).
+//  - Its Z crystal: that time it hits with power, like any other attack, and it does not faint in one hit (server/logic/z-moves.js).
 // Dynamax: they do nothing to it (`instantKill`, see `Ti` in game/curves.js).
 // Sturdy: they never faint it (`noMata`, see `ki` in game/curves.js).
 var SELF_BLINDNESS = 4;
@@ -15,7 +16,7 @@ var OVERKILL = 10;
 
 // The user blinds itself right before attacking, unless Lock-On / Mind Reader protects that class
 export function blindSelf(ctx, caster, move) {
-  if (caster.menores.fijadoDe(move.clase)) return;
+  if (caster.menores.fijadoDe(move.clase) || window.__PR_Z?.fixedPower?.(caster, move.id)) return;
   caster.__golpeador = caster;
   blind(ctx, caster, SELF_BLINDNESS);
   caster.__golpeador = null;
@@ -66,9 +67,10 @@ export function contactState(target) {
   return window.__PR_CLIMA?.estadoParaGolpe?.(target) ?? target.estado;
 }
 
-// Sheer Cold: faints the target outright (Sturdy leaves it at 1 HP). Returns the damage dealt.
-export function killOutright(target) {
+// Sheer Cold: faints the target outright. Sturdy leaves it at 1 HP, and so does its Focus Sash, which is spent. Returns the
+// damage dealt.
+export function killOutright(ctx, target) {
   if (!target.isAlive) return 0;
   const sturdy = window.__PR_PASIVAS_COMBATE?.esRobusto?.(target);
-  return target.takeStatusDamage(sturdy ? Math.max(0, target.hp - 1) : target.hp, undefined, true);
+  return target.takeStatusDamage(sturdy ? Math.max(0, target.hp - 1) : sashSaves(ctx, target, target.hp), undefined, true);
 }

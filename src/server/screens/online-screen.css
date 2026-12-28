@@ -123,7 +123,8 @@
   margin-top: 0;
 }
 
-.online-pantalla .selector-online {
+/* ‹ name ›: also TRAINING's (trainer-pick.js) */
+:is(.online-pantalla, .entrenamiento-pantalla) .selector-online {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,7 +132,7 @@
   width: 100%;
 }
 
-.online-pantalla .nombre-selector-online {
+:is(.online-pantalla, .entrenamiento-pantalla) .nombre-selector-online {
   flex: 1;
   min-width: 0;
   font-family: var(--dato);
@@ -144,7 +145,7 @@
   text-shadow: 1px 1px #000;
 }
 
-.online-pantalla .flecha-online {
+:is(.online-pantalla, .entrenamiento-pantalla) .flecha-online {
   min-width: 34px;
   justify-content: center;
 }

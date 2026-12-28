@@ -53,6 +53,9 @@ var qa = e => e.map(e => `${e.key}:${+!!e.shiny}:${+!!e.ko}:${+!!e.activo}:${+!!
 
 var Ja = e => e ? `${e.key}|${+!!e.shiny}|${e.nombre}|${e.estados.join(`.`)}|${e.objeto??``}|${e.maxHp??``}|${e.tipoTera??``}|${(e.tipos||[]).join(`.`)}` : ``;
 
+// An attack's card is drawn again when any of this changes: its type too (some change it in the middle of the battle)
+var cardKey = e => `${e.id}:${e.cargasMax??1}:${e.tipo}:${+!!e.boosted}:${e.special||``}`;
+
 function Ya(e) {
   let t = Ht[e];
   return t ? Ut(t) : String(e + 1)
@@ -252,7 +255,7 @@ var Xa = class {
         n = Ja(f);
       (!this.aliado || this.aliado.clave !== n || !this.aliado.raiz.classList.contains(`rival`)) ? (this.aliado?.raiz.remove(), this.aliado = this.lado(f, !0, n, !1, !0), this.rival?.raiz.append(this.aliado.raiz)) : this.aliado.raiz.parentElement !== this.rival?.raiz && this.rival?.raiz.append(this.aliado.raiz);
       let r = this.aliado;
-      r.barra.pintar(Ye(f.hp, f.maxHp), t);
+      this.drawSeconds(r, f), r.barra.pintar(Ye(f.hp, f.maxHp), t);
       let i = String(Je(f.hp));
       r.numero.firstChild?.textContent !== i && (r.numero.firstChild.textContent = i);
       let m = `/${Je(f.maxHp)}`;
@@ -266,7 +269,7 @@ var Xa = class {
       (!this.rivalAliado || this.rivalAliado.clave !== n || !this.rivalAliado.raiz.classList.contains(`propio`)) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(f, !1, n, !0, !0), this.propio?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.propio?.raiz && this.propio?.raiz.append(this.rivalAliado.raiz);
       let r = this.rivalAliado;
       r.raiz.classList.toggle(`en-niebla`, e.rivalAliado.rival.enNiebla === !0);
-      r.barra.pintar(f.vida, t);
+      this.drawSeconds(r, f), r.barra.pintar(f.vida, t);
       let i = Xe(f.vida);
       r.numero.textContent !== i && (r.numero.textContent = i)
     } else {
@@ -281,7 +284,7 @@ var Xa = class {
     if (hay) {
       let n = Ja(e.izquierdaAliado);
       (!this.aliado || this.aliado.clave !== n) ? (this.aliado?.raiz.remove(), this.aliado = this.lado(e.izquierdaAliado, !1, n, !0, !0), this.propio?.raiz.append(this.aliado.raiz)) : this.aliado.raiz.parentElement !== this.propio?.raiz && this.propio?.raiz.append(this.aliado.raiz);
-      this.aliado.barra.pintar(e.izquierdaAliado.vida, t);
+      this.drawSeconds(this.aliado, e.izquierdaAliado), this.aliado.barra.pintar(e.izquierdaAliado.vida, t);
       let i = Xe(e.izquierdaAliado.vida);
       this.aliado.numero.textContent !== i && (this.aliado.numero.textContent = i)
     } else {
@@ -290,7 +293,7 @@ var Xa = class {
     if (hayR) {
       let n = Ja(e.derechaAliado);
       (!this.rivalAliado || this.rivalAliado.clave !== n) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(e.derechaAliado, !0, n, !0, !0), this.rival?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.rival?.raiz && this.rival?.raiz.append(this.rivalAliado.raiz);
-      this.rivalAliado.raiz.classList.toggle(`en-niebla`, e.derechaAliado.enNiebla === !0), this.rivalAliado.barra.pintar(e.derechaAliado.vida, t);
+      this.rivalAliado.raiz.classList.toggle(`en-niebla`, e.derechaAliado.enNiebla === !0), this.drawSeconds(this.rivalAliado, e.derechaAliado), this.rivalAliado.barra.pintar(e.derechaAliado.vida, t);
       let i = Xe(e.derechaAliado.vida);
       this.rivalAliado.numero.textContent !== i && (this.rivalAliado.numero.textContent = i)
     } else {
@@ -298,8 +301,14 @@ var Xa = class {
     }
     this.cerrarCuadro()
   }
+  // Dynamax: the time left, in a tag like the attacks'. Only the tag changes: the card is not drawn again
+  drawSeconds(card, e) {
+    let t = e.seconds > 0 ? S(e.seconds) : ``,
+      n = card.seconds;
+    n.firstChild.textContent !== t && (n.firstChild.textContent = t, n.hidden = !t, this.sucio = !0)
+  }
   cerrarCuadro() {
-    !this.avisoEl.hidden && performance.now() >= this.avisoHasta && (this.avisoEl.hidden = !0), !this.objetoEl.hidden && performance.now() >= this.objetoHasta && (this.objetoEl.hidden = !0), this.sucio && (this.sucio = !1, je(this.el))
+    !this.avisoEl.hidden && performance.now() >= this.avisoHasta && (this.avisoEl.hidden = !0), !this.objetoEl.hidden && performance.now() >= this.objetoHasta && (this.objetoEl.hidden = !0), this.sucio && (this.sucio = !1, this.fitMoves(), je(this.el))
   }
   renderPropio(e, t) {
     e = {
@@ -309,7 +318,7 @@ var Xa = class {
     let n = Ja(e.propio);
     (!this.propio || this.propio.clave !== n) && (this.propio?.raiz.remove(), this.propio = this.lado(e.propio, !1, n), this.propio.raiz.append(this.equipoEl), this.el.prepend(this.propio.raiz), this.claves.equipo = ``, this.claves.estructura = ``);
     let r = this.propio;
-    r.barra.pintar(Ye(e.propio.hp, e.propio.maxHp), t);
+    this.drawSeconds(r, e.propio), r.barra.pintar(Ye(e.propio.hp, e.propio.maxHp), t);
     let i = String(Je(e.propio.hp));
     r.numero.firstChild?.textContent !== i && (r.numero.firstChild.textContent = i);
     let maxTxt = `/${Je(e.propio.maxHp)}`;
@@ -343,7 +352,7 @@ var Xa = class {
       s = Ja(t),
       c = e;
     if ((!c || c.clave !== s) && (c?.raiz.remove(), c = t ? this.lado(t, !0, s, !num) : null, c && (c.raiz.append(i), this.el.prepend(c.raiz)), this.claves[a] = ``, this.claves.bancoEstructura = ``), !c || !t) return c;
-    c.raiz.classList.toggle(`en-niebla`, t.enNiebla === !0);
+    c.raiz.classList.toggle(`en-niebla`, t.enNiebla === !0), this.drawSeconds(c, t);
     if (num) {
       c.barra.pintar(Ye(t.hp, t.maxHp), o);
       let hpTxt = String(Je(t.hp));
@@ -379,14 +388,17 @@ var Xa = class {
     let s = Ja(t),
       c = e;
     if ((!c || c.clave !== s) && (c?.raiz.remove(), c = t ? this.lado(t, r, s, !0, al) : null, c && (c.raiz.append(i), al || this.el.prepend(c.raiz)), this.claves[a] = ``), !c || !t) return c;
-    c.raiz.classList.toggle(`en-niebla`, t.enNiebla === !0), c.barra.pintar(t.vida, o);
+    c.raiz.classList.toggle(`en-niebla`, t.enNiebla === !0), this.drawSeconds(c, t), c.barra.pintar(t.vida, o);
     let l = Xe(t.vida);
     c.numero.textContent !== l && (c.numero.textContent = l);
     let u = n.map(e => `${+!!e.ko}${+!!e.activo}`).join(`,`);
     return u !== this.claves[a] && (this.claves[a] = u, i.replaceChildren(...n.map(e => Ve(e, 1)))), c
   }
   lado(e, t, n, r = t, al = !1) {
-    let i = al ? t ? `/ |` : `| \\` : t ? `\\ |` : `| /`,
+    // The inner end of the card (the ally's leans the other way) and the tags of its types and states: on side 2, mirrored
+    let slant = al === t ? `/` : `\\`,
+      i = t ? `${slant} |` : `| ${slant}`,
+      tag = n => (t && (n.dataset.forma = `\\ \\`), n),
       a = _e(t, 12, 10, 10),
       o = r ? x(`span`, {
         class: `ps dato10`
@@ -396,6 +408,11 @@ var Xa = class {
       s = t ? null : x(`span`, {
         class: `etapas`
       }),
+      seconds = x(`span`, {
+        class: `cd-seg`,
+        "data-forma": `${slant} ${slant}`,
+        hidden: ``
+      }, x(`span`, {})),
       c = x(`div`, {
         class: al ? `panel-aliado ${t?`rival`:`propio`}` : `lado ${t?`rival`:`propio`}`
       }, x(`div`, {
@@ -416,15 +433,16 @@ var Xa = class {
       }, a.el, o), x(`div`, {
         class: `abajo`
       }, ...e.tipos.map(t => {
-        let n = Ue(t);
+        let n = tag(Ue(t));
         return e.tipoTera && t !== e.tipoTera && n.classList.add(`tera-tenue`), n
-      }), ...e.estados.map(Be), s)), x(`span`, {
+      }), ...e.estados.map(e => tag(Be(e))), s)), x(`span`, {
         class: `sprite-lado`
-      }, qt(e.key, t ? `rival` : `propio`, 2, e.shiny === !0)));
+      }, qt(e.key, t ? `rival` : `propio`, 2, e.shiny === !0)), seconds);
     return !r && `maxHp` in e && (o.lastChild.textContent = `/${Je(e.maxHp)}`), this.sucio = !0, {
       raiz: c,
       barra: a,
       numero: o,
+      seconds,
       clave: n,
       etapasEl: s,
       etapasClave: ``
@@ -438,7 +456,7 @@ var Xa = class {
       let n = Ja(e.aliado.propio);
       (!this.aliado || this.aliado.clave !== n) ? (this.aliado?.raiz.remove(), this.aliado = this.lado(e.aliado.propio, !1, n, !1, !0), this.propio?.raiz.append(this.aliado.raiz)) : this.aliado.raiz.parentElement !== this.propio?.raiz && this.propio?.raiz.append(this.aliado.raiz);
       let r = this.aliado;
-      r.barra.pintar(Ye(e.aliado.propio.hp, e.aliado.propio.maxHp), t);
+      this.drawSeconds(r, e.aliado.propio), r.barra.pintar(Ye(e.aliado.propio.hp, e.aliado.propio.maxHp), t);
       let i = String(Je(e.aliado.propio.hp));
       r.numero.firstChild?.textContent !== i && (r.numero.firstChild.textContent = i);
       let a = e.aliado.propio.etapas.map(e => `${e.txt}${e.n}`).join(`,`);
@@ -452,7 +470,7 @@ var Xa = class {
         n = Ja(riv);
       (!this.rivalAliado || this.rivalAliado.clave !== n) ? (this.rivalAliado?.raiz.remove(), this.rivalAliado = this.lado(riv, !0, n, !num, !0), this.rival?.raiz.append(this.rivalAliado.raiz)) : this.rivalAliado.raiz.parentElement !== this.rival?.raiz && this.rival?.raiz.append(this.rivalAliado.raiz);
       let r = this.rivalAliado;
-      r.raiz.classList.toggle(`en-niebla`, e.rivalAliado.rival.enNiebla === !0);
+      r.raiz.classList.toggle(`en-niebla`, e.rivalAliado.rival.enNiebla === !0), this.drawSeconds(r, riv);
       if (num) {
         r.barra.pintar(Ye(riv.hp, riv.maxHp), t);
         let hpTxt = String(Je(riv.hp));
@@ -471,19 +489,48 @@ var Xa = class {
   renderMovimientos(e) {
     this.el.classList.toggle(`multi`, !!e.multi);
     this.fijarDisp(this.movsEl, e.multi ? e.dispP1 : null);
-    let t = `${e.movimientos.map(e=>`${e.id}:${e.cargasMax??1}`).join(`,`)}|${e.seleccionado}|${e.esquiva?e.esquiva.cooldownTotal+`:`+(e.esquiva.cargasMax??1):``}`;
+    let t = `${e.movimientos.map(cardKey).join(`,`)}|${e.seleccionado}|${e.esquiva?e.esquiva.cooldownTotal+`:`+(e.esquiva.cargasMax??1):``}`;
     t !== this.claves.movs && (this.claves.movs = t, this.tarjetas = e.movimientos.map((t, n) => Fe({
       tecla: Ya(n),
       accion: Ee[n],
       nombre: t.nombre,
       tipo: t.tipo,
+      boosted: t.boosted,
+      special: t.special,
       cargas: t.cargasMax ?? 1
-    }, n === e.seleccionado)), this.esquiva = e.esquiva ? Ie(Ut(`esquivar`).toUpperCase(), e.esquiva.cargasMax ?? 1) : null, this.movsEl.replaceChildren(...this.tarjetas.map(e => e.el), ...this.esquiva ? [this.esquiva.el] : []), this.sucio = !0), e.movimientos.forEach((e, t) => {
+    }, n === e.seleccionado)), this.esquiva = e.esquiva ? Ie(Ut(`esquivar`).toUpperCase(), e.esquiva.cargasMax ?? 1) : null, this.movsEl.replaceChildren(...this.tarjetas.map(e => e.el), ...this.esquiva ? [this.esquiva.el] : []), this.movsEl.fittedTo = null, this.sucio = !0), e.movimientos.forEach((e, t) => {
       let n = this.tarjetas[t];
       n?.enfriar(e.cooldownTotal > 0 ? e.cooldown / e.cooldownTotal : 0, e.cooldown) && (this.sucio = !0), n?.cargar(e.cargas ?? 0)
     });
     let n = e.esquiva;
     n && this.esquiva?.enfriar(n.cooldownTotal > 0 ? n.cooldown / n.cooldownTotal : 0, n.cooldown) && (this.sucio = !0), n && this.esquiva?.cargar(n.cargas ?? 0) && (this.sucio = !0), this.renderMovimientosP2(e)
+  }
+  // Room of each move bar: with one player, up to the CAMBIO box; with two, each has its half of the screen. Only when a bar does
+  // not fit, its longest names are cut, and only by what is missing: the ones shorter than the cut stay whole
+  fitMoves() {
+    let {
+      movsEl: p1,
+      movsP2El: p2
+    } = this, box = this.cambioEl.querySelector(`.cambio`), half = this.el.offsetWidth / 2;
+    if (this.el.classList.contains(`multi`)) {
+      // The others only show their key: the chosen one's texts are the ones that can be too long
+      this.cutNames(p1, half - p1.offsetLeft, `.sel`), this.cutNames(p2, p2.offsetLeft + p2.offsetWidth - half, `.sel`)
+    } else if (box?.offsetWidth) {
+      // Both sides are slanted alike: at the top of the dodge, 30 px up, the box's is 15 px further right
+      this.cutNames(p1, box.offsetLeft + 15 - 4 - p1.offsetLeft, `:not(.sel, .esquiva)`)
+    }
+  }
+  cutNames(bar, room, which) {
+    if (!bar.offsetWidth || bar.fittedTo === room) return;
+    bar.fittedTo = room;
+    let texts = [...bar.querySelectorAll(`.hueco-mov${which} .mov-txt`)];
+    texts.forEach(t => (t.classList.remove(`cut`), t.style.maxWidth = ``));
+    let over = bar.offsetWidth - room;
+    if (over <= 0) return;
+    let widths = texts.map(t => t.offsetWidth),
+      cap = Math.max(...widths);
+    for (; cap > 0 && widths.reduce((sum, w) => sum + Math.max(0, w - cap), 0) < over;) cap--;
+    texts.forEach((t, i) => widths[i] > cap && (t.classList.add(`cut`), t.style.maxWidth = `${cap}px`))
   }
   fijarDisp(el, d) {
     let v = d === `teclado` || d === `mando` ? d : ``;
@@ -497,15 +544,18 @@ var Xa = class {
       this.movsP2El.hidden = !0, (this.movsP2El.childNodes.length || this.claves.movsP2) && (this.movsP2El.replaceChildren(), this.claves.movsP2 = ``, this.tarjetasP2 = [], this.esquivaP2 = null, this.sucio = !0);
       return
     }
-    this.movsP2El.hidden = !1, this.fijarDisp(this.movsP2El, p.disp);
-    let t = `${p.movimientos.map(mv=>`${mv.id}:${mv.cargasMax??1}`).join(`,`)}|${p.seleccionado}|${p.esquiva?p.esquiva.cooldownTotal+`:`+(p.esquiva.cargasMax??1):``}`;
+    // On the rival's side its cyan is side 2's colour
+    this.movsP2El.hidden = !1, this.movsP2El.classList.toggle(`side-2`, p.id !== `aliado2`), this.fijarDisp(this.movsP2El, p.disp);
+    let t = `${p.movimientos.map(cardKey).join(`,`)}|${p.seleccionado}|${p.esquiva?p.esquiva.cooldownTotal+`:`+(p.esquiva.cargasMax??1):``}`;
     t !== this.claves.movsP2 && (this.claves.movsP2 = t, this.tarjetasP2 = p.movimientos.map((mv, n) => Fe({
       tecla: Ya(n),
       accion: Ee[n],
       nombre: mv.nombre,
       tipo: mv.tipo,
+      boosted: mv.boosted,
+      special: mv.special,
       cargas: mv.cargasMax ?? 1
-    }, n === p.seleccionado)), this.esquivaP2 = p.esquiva ? Ie(Ut(`esquivar`).toUpperCase(), p.esquiva.cargasMax ?? 1) : null, this.movsP2El.replaceChildren(...this.tarjetasP2.map(tr => tr.el), ...this.esquivaP2 ? [this.esquivaP2.el] : []), this.sucio = !0), p.movimientos.forEach((mv, idx) => {
+    }, n === p.seleccionado)), this.esquivaP2 = p.esquiva ? Ie(Ut(`esquivar`).toUpperCase(), p.esquiva.cargasMax ?? 1) : null, this.movsP2El.replaceChildren(...this.tarjetasP2.map(tr => tr.el), ...this.esquivaP2 ? [this.esquivaP2.el] : []), this.movsP2El.fittedTo = null, this.sucio = !0), p.movimientos.forEach((mv, idx) => {
       let n = this.tarjetasP2[idx];
       n?.enfriar(mv.cooldownTotal > 0 ? mv.cooldown / mv.cooldownTotal : 0, mv.cooldown) && (this.sucio = !0), n?.cargar(mv.cargas ?? 0)
     });

@@ -62,7 +62,7 @@ var s = {
     }
     drawLabel(t) {
       let n = r(this.caster);
-      this.label.visible = !0, this.label.position.set(n.x, n.y), this.label.scale.set(this.caster.depthScale);
+      this.label.visible = !0, this.label.position.set(n.x, n.y), this.label.scale.set(this.caster.depthScale / (n.growth ?? 1));
       let i = e(this.t / .12),
         a = 1 - e((t - .88) / .12);
       this.label.alpha = i * a * (.7 + .3 * Math.abs(Math.sin(this.t * 5)))

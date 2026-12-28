@@ -14,7 +14,10 @@ import {
   o as u,
   t as d,
   v as f,
-  vt as p
+  vt as p,
+  Ht as streakFactor,
+  hitLands,
+  streakHit
 } from "/js/game/curves.js";
 import {
   n as m,
@@ -40,10 +43,11 @@ import {
   r as w,
   t as T
 } from "/js/effects/oriented-piece.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
 var E = {
   carga: n.instantaneo,
-  ventana: 3,
-  tope: 2,
   alcance: 40,
   crece: 7,
   arco: Math.PI * .72,
@@ -55,30 +59,9 @@ var E = {
   recuperaFallo: .28
 };
 
-function D(e) {
-  return 2 ** k(e)
-}
-
-function O(e) {
-  return E.alcance + E.crece * k(e)
-}
-
-function k(e) {
-  return Number.isFinite(e) ? Math.max(0, Math.min(E.tope, Math.trunc(e))) : 0
-}
-
-function A(e, t) {
-  return !e || t !== void 0 && (t < e.ultimo || t - e.ultimo > E.ventana) ? 0 : e.nivel
-}
-
-function j(e, t, n) {
-  return t ? {
-    nivel: Math.min(E.tope, k(e) + 1),
-    ultimo: n
-  } : {
-    nivel: 0,
-    ultimo: n
-  }
+// Reach: grows with the level of the shared streak (menores.streak, curves.js) and with this attacker's length (fanScale)
+function O(e, t) {
+  return (E.alcance + E.crece * e.menores.streak) * fanScale(e, t)
 }
 
 function M(e, n, r, i, a) {
@@ -86,11 +69,6 @@ function M(e, n, r, i, a) {
     s = a.z - e.z,
     c = Math.hypot(o, s);
   return c > r + i ? !1 : c <= i || (o * n.x + s * n.z) / c >= t.cos(E.arco / 2)
-}
-var N = new WeakMap;
-
-function P(e, t) {
-  return A(N.get(t), e.reloj?.())
 }
 var F = class extends b {
     fase = `carga`;
@@ -101,7 +79,7 @@ var F = class extends b {
     conecto = !1;
     recuperaHasta = 0;
     constructor(e, t, n, r) {
-      super(e, t, n), this.nivel = P(e, t), this.alcance = O(this.nivel), this.lado = this.nivel % 2 == 0 ? 1 : -1, this.dir = h(t.pos, r, a(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Attack`, .1)
+      super(e, t, n), this.nivel = t.menores.streak, this.alcance = O(t, n), this.lado = this.nivel % 2 == 0 ? 1 : -1, this.dir = h(t.pos, r, a(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(`Attack`, .1)
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -139,17 +117,17 @@ var F = class extends b {
           clase: this.move.clase,
           tipo: this.move.tipo,
           contacto: `melee`,
-          factor: D(this.nivel),
+          factor: streakFactor(this.nivel),
           knockback: E.empuje,
           stun: E.aturdimiento
         }, i);
-        t && !t.bloqueado && !t.fallo && (this.conecto = !0), this.emitirFase(`tajo`, {
+        hitLands(t) && (this.conecto = !0), this.emitirFase(`tajo`, {
           a: e.id,
           en: e.pos,
           dano: t?.dano ?? 0
         })
       }
-      N.set(this.caster, j(this.nivel, this.conecto, this.ctx.reloj?.() ?? 0)), this.conecto || this.emitirFase(`fallo`, {
+      streakHit(this.ctx, this.caster, this.conecto, this.nivel), this.conecto || this.emitirFase(`fallo`, {
         en: {
           x: i.x + this.dir.x * this.alcance * .7,
           z: i.z + this.dir.z * this.alcance * .7
@@ -341,20 +319,19 @@ void main() {
     cast: (e, t, n, r) => B(e, t, n, r),
     bot: {
       wants: (e, {
-        ctx: t,
         self: n,
         d: i,
         player: a
-      }) => i <= O(P(t, n)) + s.bodyRadius + r(a)
+      }) => i <= O(n, e) + s.bodyRadius + r(a)
     },
     cast: (e, t, n, r) => B(e, t, n, r, t => e.fx.add(new z(e, t))),
     indicator: {
       draw(e, {
-        ctx: t,
         caster: n,
+        move: a,
         toCursor: r
       }) {
-        let i = O(P(t, n));
+        let i = O(n, a);
         e.ring(n.pos, r, i + s.bodyRadius, {
           gap: 0,
           fill: .22,
@@ -362,7 +339,7 @@ void main() {
         })
       },
       wouldHit(e) {
-        let t = O(P(e.ctx, e.caster));
+        let t = O(e.caster, e.move);
         return y(e, `melee`).some(n => M(e.caster.pos, e.toCursor, t, s.bodyRadius + r(n), n.pos))
       }
     }

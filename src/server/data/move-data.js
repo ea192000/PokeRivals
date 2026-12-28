@@ -405,12 +405,23 @@ window.__PR_MOVIMIENTOS = {
   "sky-drop": 399,
   "minimize": 400,
   "pluck": 401,
+  "weather-ball": 402,
+  "terrain-pulse": 403,
+  "tera-blast": 404,
+  "return": 405,
+  "frustration": 406,
+  "pika-papow": 407,
+  "veevee-volley": 408,
+  "natural-gift": 409,
 };
 
 window.__PR_TIPOS_FURIA_TAURINA = {
   "tauros-paldea-combat": "fighting",
   "tauros-paldea-blaze": "fire",
-  "tauros-paldea-aqua": "water"
+  "tauros-paldea-aqua": "water",
+  "missingno-rock": "fighting",
+  "missingno-flying": "water",
+  "missingno-ghost": "fire"
 };
 
 (function () {

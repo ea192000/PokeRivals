@@ -1,9 +1,6 @@
 import { t as texturas } from "/js/game/textures.js";
-import { n as Lienzo } from "/js/engine/canvas-renderer.js";
-import { gt as lista } from "/js/game/curves.js";
 
 // Dynamax notice: flash + expanding rings (growth) + sparks + mega sound.
-// Countdown over the HP bar, same style as Perish Song.
 var COLORES = [16728128, 16746530, 16766522, 16777215];
 var CARTEL = 16728128;
 var azar = (a, b) => a + Math.random() * (b - a);
@@ -144,87 +141,4 @@ export function avisarSalida(ctx, actor, texto) {
   } catch (e) {}
   sonar(ctx);
   if (texto && window.__PR_CLIMA && window.__PR_CLIMA.cartel) window.__PR_CLIMA.cartel(ctx, actor, texto, CARTEL);
-}
-
-// Digital clock segments (like perish-song.js)
-var SEGMENTOS = [`abcdef`, `bc`, `abged`, `abgcd`, `fgbc`, `afgcd`, `afgedc`, `abc`, `abcdefg`, `abcdfg`];
-var DIG = { ancho: 5, alto: 4.6, trazo: 1.6, entre: 1.8 };
-
-function digito(g, x, y, s, n, color, alfa) {
-  let w = DIG.ancho * s,
-    h = DIG.alto * s,
-    t = DIG.trazo * s,
-    H = h * 2,
-    top = y - H,
-    mitad = top + (H - t) / 2,
-    seg = {
-      a: [x, top, w, t],
-      b: [x + w - t, top, t, mitad + t - top],
-      c: [x + w - t, mitad, t, y - mitad],
-      d: [x, y - t, w, t],
-      e: [x, mitad, t, y - mitad],
-      f: [x, top, t, mitad + t - top],
-      g: [x, mitad, w, t]
-    };
-  for (let k of SEGMENTOS[n]) {
-    let [a, b, c, d] = seg[k];
-    g.rect(a - .7 * s, b - .7 * s, c + 1.4 * s, d + 1.4 * s).fill({ color: 1052688, alpha: .85 * alfa });
-  }
-  for (let k of SEGMENTOS[n]) {
-    let [a, b, c, d] = seg[k];
-    g.rect(a, b, c, d).fill({ color, alpha: alfa });
-  }
-}
-
-class CuentaDinamax {
-  constructor(ctx, caster) {
-    this.ctx = ctx;
-    this.caster = caster;
-    this.g = new Lienzo();
-    (caster.container.parent ?? ctx.fx.world).addChild(this.g);
-  }
-  update(_dt) {
-    let c = this.caster,
-      d = c && c.__dinamax;
-    if (!c || c.fainted || !c.isAlive || c.isRetired || !d || d.achicando || d.queda <= 0) return !0;
-    let queda = Math.max(0, d.queda),
-      g = this.g,
-      s = c.depthScale ?? 1,
-      barra = c.barScreenAnchor,
-      pies = c.feetScreenPoint,
-      cx = pies.x,
-      // The bar rises with the body (index.js altoBarra), so the clock just sits on it
-      y = (barra ? barra.y : pies.y - 40 * s) - 4 * s,
-      n = Math.ceil(queda),
-      urge = queda <= 5,
-      color = urge ? 16729156 : 16746530,
-      latido = urge ? .75 + .25 * Math.sin((30 - queda) * 12) : 1,
-      totalDura = 30;
-    g.clear();
-    let txt = String(n),
-      paso = (DIG.ancho + DIG.entre) * s,
-      radio = 4.6 * s,
-      total = radio * 2 + 2.5 * s + txt.length * paso - DIG.entre * s,
-      x0 = cx - total / 2,
-      rx = x0 + radio,
-      ry = y - DIG.alto * s;
-    g.circle(rx, ry, radio).fill({ color: 2236962, alpha: .9 }).stroke({ width: 1.4 * s, color, alpha: latido });
-    let a = -Math.PI / 2 + (1 - queda / totalDura) * Math.PI * 2;
-    g.moveTo(rx, ry).lineTo(rx + Math.cos(a) * 3.4 * s, ry + Math.sin(a) * 3.4 * s).stroke({ width: 1.2 * s, color, alpha: latido });
-    for (let i = 0; i < txt.length; i++) digito(g, x0 + radio * 2 + 2.5 * s + i * paso, y, s, +txt[i], color, latido);
-    g.zIndex = c.container.zIndex + .02;
-    return !1;
-  }
-  destroy() {
-    this.g.destroy();
-  }
-}
-
-export function empezarCuenta(ctx, actor) {
-  if (!ctx || !actor) return;
-  try {
-    lista(ctx).add(new CuentaDinamax(ctx, actor));
-  } catch (e) {
-    window.PR_CONSOLA.warn(`dinamaxFxCuenta`, null, e);
-  }
 }

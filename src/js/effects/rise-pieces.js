@@ -10,6 +10,10 @@ import { c as aroDe } from "/js/effects/beam-shared.js";
 
 var ANILLO = 27.52;
 
+// Scale of the pieces drawn on the body. depthScale already carries the size, so in Dynamax it is counted with the
+// size from before (otherwise ×9 instead of ×3)
+var pieceScale = e => e.depthScale * (e.__dinamax?.sizeAntes ?? e.sizeFactor);
+
 function sprite(textura, tinte) {
   let s = new Sprite(textura);
   return s.anchor.set(.5), s.blendMode = `add`, s.tint = tinte, s.visible = !1, s
@@ -112,8 +116,8 @@ var Latidos = class extends Base {
     let t = this.applied ? this.sinceApply / .28 : -1;
     if (this.brillo.visible = t >= 0 && t < 1, !this.brillo.visible) return;
     let n = e.spriteScreenCenter;
-    this.brillo.position.set(n.x, n.y), this.brillo.scale.set(52 * e.depthScale * e.sizeFactor * (1 + .8 * curva(t)) / 64), this.brillo.alpha = .9 * (1 - t), this.brillo.zIndex = e.container.zIndex + .003
+    this.brillo.position.set(n.x, n.y), this.brillo.scale.set(52 * pieceScale(e) * (1 + .8 * curva(t)) / 64), this.brillo.alpha = .9 * (1 - t), this.brillo.zIndex = e.container.zIndex + .003
   }
 };
 
-export { ANILLO, sprite, Latidos };
+export { ANILLO, sprite, Latidos, pieceScale };

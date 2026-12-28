@@ -5629,7 +5629,7 @@ var R = (e, t) => Ds().min(e).max(t),
     e: L(`marca`),
     tick: R(0, z.tick),
     ...Y,
-    cual: I([`inmune`, `resiste`, `desperto`, `mofaBloquea`, `sinEfecto`, `impulso`])
+    cual: I([`inmune`, `resiste`, `desperto`, `mofaBloquea`, `sinEfecto`])
   }), F({
     e: L(`objeto`),
     tick: R(0, z.tick),

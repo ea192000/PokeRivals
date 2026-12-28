@@ -1,8 +1,10 @@
-import { vt as eventos } from "/js/game/curves.js";
+import { gt as processes, vt as eventos } from "/js/game/curves.js";
 import { t as cura } from "/js/effects/heal.js";
 
 // Recover's heal (column of light and all), and something more as soon as it heals (`cura` phase):
-// Slack Off slows down, Rest clears the statuses and falls asleep.
+// Slack Off slows down, Rest clears the statuses and falls asleep. It goes with the processes of the fight, not with the
+// drawings: those go on while the fight is stopped (waiting for the other PC, a phone
+// held upright) and it would give up before the heal.
 class AlCurar {
   constructor(ctx, caster, move, alCurar) {
     this.ctx = ctx;
@@ -25,7 +27,7 @@ function curaYDespues(alCurar) {
     ...cura,
     cast(e, t, n, r) {
       let ok = cura.cast(e, t, n, r);
-      return ok && e.fx.add(new AlCurar(e, t, n, alCurar)), ok
+      return ok && processes(e).add(new AlCurar(e, t, n, alCurar)), ok
     }
   }
 }

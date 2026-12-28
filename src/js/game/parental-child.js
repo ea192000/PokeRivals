@@ -60,6 +60,8 @@ class Child {
       k = form.data.escala ?? 1;
     a.__madre = mother, a.pasiva = null, a.stats = mother.stats, a.tipos = mother.tipos, a.__nivelStats = mother.__nivelStats, a.__shiny = mother.__shiny;
     a.sizeFactor *= k, a.radioDeGolpe *= k, a.maxHp = mother.maxHp, a.hp = a.maxHp;
+    // Its bar is smaller: at that size, just above its head
+    a.tamBarra *= BAR;
     a.mapa = mother.mapa, a.azar = mother.azar, a.x = mother.x, a.z = mother.z, a.direction = mother.direction, a.prev = mother.pos, a.play(`Idle`, !0);
     this.lado = this.freeSide(), this.startOrbit(), addChild(mother, a)
   }
@@ -261,8 +263,9 @@ class Child {
     let r = this.rival();
     r && this.actor.faceTowardWorld?.(r.pos)
   }
+  // Off the field, like any other that leaves: its statuses and their drawings end with it
   end() {
-    return this.fin = !0, !0
+    return this.actor.retire(), this.fin = !0, !0
   }
   destroy() {
     this.fin = !0, dropChild(this.mother, this.actor), this.mother.__hijo === this && (this.mother.__hijo = null)

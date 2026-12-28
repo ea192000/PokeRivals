@@ -1,3 +1,6 @@
+import {
+  w as Texture
+} from "/js/engine/canvas-pool.js";
 import "/js/game/curves.js";
 import {
   _ as e,
@@ -16,13 +19,75 @@ var o = 40,
     half: 2.5,
     reach: 2.1
   },
-  c = `#version 300 es
+  CRACKS = 14,
+  // How jagged each crack is, worked out beforehand: a row per crack, along it (perUnit columns per unit of the floor).
+  // Calculating that noise in every pixel for every crack slowed phones down
+  PROFILE = {
+    units: 256,
+    perUnit: 2,
+    rows: 32,
+    range: 18.4
+  },
+  profile = null,
+  fract = e => e - Math.floor(e),
+  hash = (e, t) => fract(Math.sin(e * 12.9898 + t * 78.233) * 43758.5453),
+  noise = (e, t) => {
+    let n = Math.floor(e),
+      r = Math.floor(t),
+      i = fract(e),
+      a = fract(t);
+    i = i * i * (3 - 2 * i), a = a * a * (3 - 2 * a);
+    let o = hash(n, r) * (1 - i) + hash(n + 1, r) * i,
+      s = hash(n, r + 1) * (1 - i) + hash(n + 1, r + 1) * i;
+    return o * (1 - a) + s * a
+  },
+  fbm = (e, t) => noise(e, t) * .5 + noise(e * 2.03 + 1.7, t * 2.03 + 1.7) * .28 + noise(e * 4.1 + 5.3, t * 4.1 + 5.3) * .15 + noise(e * 8.3 + 2.1, t * 8.3 + 2.1) * .07;
+
+function profileTexture() {
+  if (profile) return profile;
+  let e = document.createElement(`canvas`),
+    t = e.width = PROFILE.units * PROFILE.perUnit,
+    n = e.height = PROFILE.rows,
+    r = e.getContext(`2d`),
+    i = r.createImageData(t, n);
+  for (let e = 0; e < n; e++) {
+    let n = Math.random() * 50;
+    for (let r = 0; r < t; r++) {
+      let a = (r + .5) / PROFILE.perUnit,
+        // low noise bends it, a stepped one breaks it and a fine one makes it rough
+        o = (fbm(a * .07 + n, n * 1.7) - .5) * 13 + (noise(Math.floor(a * .22) + n, n) - .5) * 3.2 + (noise(a * .4, n) - .5) * 2,
+        s = (e * t + r) * 4;
+      i.data[s] = i.data[s + 1] = i.data[s + 2] = Math.round((o / PROFILE.range + .5) * 255), i.data[s + 3] = 255
+    }
+  }
+  return r.putImageData(i, 0, 0), profile = Texture.from(e), profile.source.scaleMode = `linear`, profile
+}
+// The cracks: one along the hit, a short one backwards and six around with a branch each. A: direction, length (over
+// the opening) and width; B: where it starts (over the opening) and its row of the profile
+function cracksOf(e, t, n, r) {
+  let i = Math.atan2(e.z, e.x),
+    a = Math.hypot(e.x, e.z) || 1,
+    o = (e, i, a, o, s, c, l) => {
+      n.set([i, a, o, s], e * 4), r.set([c, l, ((Math.floor(t * 7) + e * 5) % PROFILE.rows + .5) / PROFILE.rows, 0], e * 4)
+    };
+  o(0, e.x / a, e.z / a, 1, 3.8, 0, 0), o(1, -e.x / a, -e.z / a, .5, 3, 0, 0);
+  for (let e = 0; e < 6; e++) {
+    let n = i + .55 + e * .95 + (hash(e, t) - .5) * .5,
+      r = .45 + .4 * hash(e + 3, t),
+      a = Math.cos(n),
+      s = Math.sin(n),
+      // the branch opens halfway
+      c = n + (hash(e + 7, t) < .5 ? -1 : 1) * (.5 + .4 * hash(e + 11, t)),
+      l = r * (.35 + .2 * hash(e + 5, t));
+    o(2 + e * 2, a, s, r, 2.5, 0, 0), o(3 + e * 2, Math.cos(c), Math.sin(c), r * .45, 1.6, a * l, s * l)
+  }
+}
+var c = `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 finalColor;
 uniform float uHalf;
 uniform float uR;       // radio que pega
-uniform vec2 uDir;      // dirección del golpe
 uniform float uWarn;    // 0..1: aviso (el área se enciende)
 uniform float uCrack;   // 0..1: cuánto se abrieron las grietas
 uniform float uHeat;    // 1..0: ki al rojo que se enfría
@@ -31,6 +96,9 @@ uniform float uTime;
 uniform float uSeed;
 uniform float uAlpha;
 uniform vec4 uColor;
+uniform sampler2D uProfile;
+uniform vec4 uCrackA[${CRACKS}];
+uniform vec4 uCrackB[${CRACKS}];
 
 const vec3 DEEP = vec3(0.34, 0.05, 0.02);
 const vec3 RED = vec3(0.80, 0.17, 0.06);
@@ -50,29 +118,25 @@ vec3 kiRamp(float h) {
   return mix(c, CORE, smoothstep(0.86, 1.05, h));
 }
 
-// una grieta a lo largo de c desde el centro: núcleo (x) y resplandor (y). Quebrada: el ruido de
-// baja frecuencia la tuerce y uno escalonado le da quiebres
-vec2 crack(vec2 w, vec2 c, float len, float width, float seed) {
+// one crack along c from the center: core (x) and glow (y). Jagged, from its row of the profile
+vec2 crack(vec2 w, vec2 c, float len, float width, float row) {
   float along = dot(w, c);
-  // outside its length it is exactly 0, and this far to the side it no longer shows: without the noise, which is what
-  // costs (14 cracks per pixel froze phones for a moment)
+  // outside its length it is exactly 0, and this far to the side it no longer shows
   if (along < 0.0 || along >= len) return vec2(0.0);
-  float across = dot(w, vec2(-c.y, c.x));
-  if (abs(across) > 10.0 + 6.0 * ((width + 0.25) * 3.5 + 1.2)) return vec2(0.0);
-  float k = clamp(along / max(len, 1e-3), 0.0, 1.0);
-  float steps = noise(vec2(floor(along * 0.22) + seed, seed)) - 0.5;
-  float wob = (fbm(vec2(along * 0.07 + seed, seed * 1.7)) - 0.5) * 13.0 * k + steps * 3.2 * k + (noise(vec2(along * 0.4, seed)) - 0.5) * 2.0 * k;
-  float d = abs(across - wob);
+  float k = along / len;
   float wd = width * mix(1.0, 0.25, k) + 0.25;
-  float alive = step(0.0, along) * (1.0 - smoothstep(len * 0.7, len, along));
-  return vec2(exp(-d * d / (wd * wd)), exp(-d / (wd * 3.5 + 1.2))) * alive;
+  float glow = wd * 3.5 + 1.2;
+  float across = dot(w, vec2(-c.y, c.x));
+  if (abs(across) > 10.0 * k + 6.0 * glow) return vec2(0.0);
+  float wob = (textureLod(uProfile, vec2(along / ${PROFILE.units.toFixed(1)}, row), 0.0).r - 0.5) * ${PROFILE.range.toFixed(1)} * k;
+  float d = abs(across - wob);
+  return vec2(exp(-d * d / (wd * wd)), exp(-d / glow)) * (1.0 - smoothstep(len * 0.7, len, along));
 }
 
 void main() {
   vec2 w = vUV * uHalf;
   float r = length(w);
   float R = uR;
-  vec2 dir = uDir;
   float t = uTime;
 
   // ---- aviso: el área que pega late en el piso, con ondas que se cierran ----
@@ -88,35 +152,10 @@ void main() {
   float spread = uCrack * R * ${s.reach.toFixed(2)};
   vec2 cr = vec2(0.0);
   if (uCrack > 0.0 && r < spread + 100.0) {
-    // two along the hit, and six around with a branch each: a single call inside the loop compiles much faster
-    float base = atan(dir.y, dir.x);
-    for (int i = 0; i < 14; i++) {
-      vec2 o = vec2(0.0);
-      vec2 c = i == 1 ? -dir : dir;
-      float len = i == 1 ? spread * 0.5 : spread;
-      float width = i == 1 ? 3.0 : 3.8;
-      float seed = i == 1 ? uSeed + 3.1 : uSeed;
-      if (i > 1) {
-        int n = (i - 2) / 2;
-        float fi = float(n);
-        float ang = base + 0.55 + fi * 0.95 + (hash(vec2(fi, uSeed)) - 0.5) * 0.5;
-        c = vec2(cos(ang), sin(ang));
-        len = spread * (0.45 + 0.4 * hash(vec2(fi + 3.0, uSeed)));
-        width = 2.5;
-        seed = uSeed + fi * 5.3;
-        if (i - 2 - n * 2 == 1) {
-          // una rama que se abre a mitad de camino
-          if (dot(w, c) < 0.0) continue;
-          float side = hash(vec2(fi + 7.0, uSeed)) < 0.5 ? -1.0 : 1.0;
-          float ba = ang + side * (0.5 + 0.4 * hash(vec2(fi + 11.0, uSeed)));
-          o = c * len * (0.35 + 0.2 * hash(vec2(fi + 5.0, uSeed)));
-          c = vec2(cos(ba), sin(ba));
-          len *= 0.45;
-          width = 1.6;
-          seed = uSeed + fi * 9.1;
-        }
-      }
-      cr = max(cr, crack(w - o, c, len, width, seed));
+    for (int i = 0; i < ${CRACKS}; i++) {
+      vec4 a = uCrackA[i];
+      vec4 b = uCrackB[i];
+      cr = max(cr, crack(w - b.xy * spread, a.xy, a.z * spread, a.w, b.z));
     }
   }
   // lajas en el centro: bordes entre celdas (distancia al segundo punto menos al primero)
@@ -165,6 +204,7 @@ void main() {
 }
 `,
   l = class extends i {
+    layoutDir = null;
     constructor(t = Math.random() * 50) {
       let n = r({
         x: 0,
@@ -181,9 +221,15 @@ void main() {
         uniforms: {
           uHalf: a(1),
           uR: a(1),
-          uDir: {
-            value: new Float32Array([1, 0]),
-            type: `vec2<f32>`
+          uCrackA: {
+            value: new Float32Array(CRACKS * 4),
+            type: `vec4<f32>`,
+            size: CRACKS
+          },
+          uCrackB: {
+            value: new Float32Array(CRACKS * 4),
+            type: `vec4<f32>`,
+            size: CRACKS
           },
           uWarn: a(0),
           uCrack: a(0),
@@ -192,6 +238,9 @@ void main() {
           uTime: a(0),
           uSeed: a(t),
           uAlpha: a(1)
+        },
+        textures: {
+          uProfile: profileTexture().source
         }
       })
     }
@@ -200,8 +249,12 @@ void main() {
       if (this.mesh.visible = t, !t) return;
       let n = e.radio * s.half;
       this.geometry.positions = r(e.center, n, e.camX, o).positions;
-      let i = this.u;
-      i.uHalf = n, i.uR = e.radio, i.uDir[0] = e.dir.x, i.uDir[1] = e.dir.z, i.uWarn = e.warn, i.uCrack = e.crack, i.uHeat = e.heat, i.uDent = e.dent, i.uTime = e.time, i.uAlpha = e.alpha
+      let i = this.u,
+        l = this.layoutDir;
+      (!l || l.x !== e.dir.x || l.z !== e.dir.z) && (this.layoutDir = {
+        x: e.dir.x,
+        z: e.dir.z
+      }, cracksOf(e.dir, i.uSeed, i.uCrackA, i.uCrackB)), i.uHalf = n, i.uR = e.radio, i.uWarn = e.warn, i.uCrack = e.crack, i.uHeat = e.heat, i.uDent = e.dent, i.uTime = e.time, i.uAlpha = e.alpha
     }
   };
 export {

@@ -289,11 +289,11 @@
       return (lista[codigo] && lista[codigo].fechas) || codigo;
     },
     // Every date the game shows, with the language's own format (fechas), asked with two digits:
-    // que "dia" (day/month/year), "diaMes" (day/month) or "diaHora" (day/month and the time)
+    // que "dia" (day/month/year), "diaMes" (day/month), "diaHora" (day/month and the time) or "completa" (all of it)
     fecha: function (ms, que) {
       var f = { day: "2-digit", month: "2-digit" };
-      if (que === "diaHora") { f.hour = "2-digit"; f.minute = "2-digit"; }
-      else if (que !== "diaMes") f.year = "numeric";
+      if (que !== "diaMes" && que !== "diaHora") f.year = "numeric";
+      if (que === "diaHora" || que === "completa") { f.hour = "2-digit"; f.minute = "2-digit"; }
       return new Date(ms).toLocaleString(this.fechas(), f);
     },
     // A text with its values ({0}, {0#él|f:ella}…), for a text read with t

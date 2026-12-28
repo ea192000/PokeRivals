@@ -83,7 +83,7 @@ var W = class {
     radio0 = 0;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.origen = t.pos, this.dir = k(t.pos, r, a(t.direction)), this.sentido = this.dir.x >= 0 ? -1 : 1, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Idle`), this.emitirFase(`aviso`)
+      this.ctx = e, this.caster = t, this.move = n, this.alcance = n.alcance ?? c.alcance, this.radio = n.radio ?? c.radio, this.origen = t.pos, this.dir = k(t.pos, r, a(t.direction)), this.sentido = this.dir.x >= 0 ? -1 : 1, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Idle`), this.emitirFase(`aviso`)
     }
     update(e) {
       this.tFase += e, this.tiempo += e;
@@ -131,7 +131,7 @@ var W = class {
           z: this.origen.z + this.dir.z * c.paso * r
         }, f.bodyRadius);
       t.x = i.x, t.z = i.z;
-      let a = m(this.origen, this.dir, n, this.candidatos());
+      let a = m(this.origen, this.dir, n, this.candidatos(), this.alcance, this.radio);
       if (a) return this.agarrar(a.id);
       n >= 1 && this.errar()
     }
@@ -354,7 +354,7 @@ var W = class {
           t && !t.isRetired && (t.setSquash(1), t.reproject()), this.deshace = 0;
           break;
         case `fallo`:
-          this.ultimaMano = h(this.origen, this.dir, this.regla.kAgarre), this.deshace = 0, r.setSquash(.86, 1.12);
+          this.ultimaMano = h(this.origen, this.dir, this.regla.kAgarre, this.regla.alcance), this.deshace = 0, r.setSquash(.86, 1.12);
           break;
         case `corta`:
           this.aura.hide(), r.isAlive && !r.isRetired && this.burstAt(r, .4), this.deshace = 0, this.alSoltar();
@@ -367,13 +367,13 @@ var W = class {
       let e = this.caster,
         t = x(this.regla.tFase, 0, c.aviso),
         n = S(t);
-      e.setSquash(1 + G.agacha * n, 1 - G.agacha * n), this.drawAura(.35 + .45 * n, .3 * t, 0, 0), this.drawHands(h(this.origen, this.dir, .45), .25 + .55 * n, 0, .2 * t, .8 + .2 * n)
+      e.setSquash(1 + G.agacha * n, 1 - G.agacha * n), this.drawAura(.35 + .45 * n, .3 * t, 0, 0), this.drawHands(h(this.origen, this.dir, .45, this.regla.alcance), .25 + .55 * n, 0, .2 * t, .8 + .2 * n)
     }
     drawAgarre() {
       let e = this.caster,
         t = this.regla.kAgarre;
       e.setSquash(.9, 1.08), e.reproject();
-      let n = h(this.origen, this.dir, t);
+      let n = h(this.origen, this.dir, t, this.regla.alcance);
       this.ultimaMano = n, this.drawAura(.8, .5, 0, .6), this.drawHands(n, 1, .25 * (1 - t), .5, 1)
     }
     drawGiro(e) {

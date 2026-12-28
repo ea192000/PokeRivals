@@ -55,6 +55,9 @@ import {
   u as O,
   y as k
 } from "/js/effects/johto-fight.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
 var F = 14231066,
   I = 14271392,
   L = class extends T {
@@ -99,7 +102,7 @@ var F = 14231066,
       let t = this.time - e.desde;
       if (t >= P.llega + P.apaga || this.caster.isRetired) return e.atras.hide(), e.adelante.hide(), !1;
       let n = N[e.i] ?? N[0],
-        r = k(e.i),
+        r = this.regla.kick(e.i),
         a = this.ctx.fx.camX,
         o = this.caster.pos,
         s = this.regla.dir,
@@ -116,7 +119,7 @@ var F = 14231066,
         b = Math.max(.35, n.vuelta * v),
         x = t < P.llega ? 1 : 1 - l((t - P.llega) / P.apaga),
         C = {
-          x: (this.caster.isRetired ? c.sx : this.caster.spriteScreenCenter.x) + (g.sx - c.sx) * adelanteArco,
+          x: c.sx + (g.sx - c.sx) * adelanteArco,
           y: h + (g.sy - c.sy) * adelanteArco,
           rx: f,
           ry: p,
@@ -271,10 +274,15 @@ var F = 14231066,
     proxima = 0;
     lastAim;
     constructor(e, t, n, i) {
-      super(e, t, n), this.dir = f(t.pos, i, r(t.direction)), this.lastAim = i, t.lockControl(!0), t.faceTowardWorld(i), t.playHold(`Kick`, .1) || t.playHold(`Attack`, .1), this.emitirFase(`carga`)
+      super(e, t, n), this.escala = fanScale(t, n), this.dir = f(t.pos, i, r(t.direction)), this.lastAim = i, t.lockControl(!0), t.faceTowardWorld(i), t.playHold(`Kick`, .1) || t.playHold(`Attack`, .1), this.emitirFase(`carga`)
     }
     get golpes() {
       return O.patadas.length
+    }
+    // The kick i with this attacker's length (fanScale)
+    kick(i) {
+      let t = k(i);
+      return { ...t, alcance: t.alcance * this.escala }
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -311,7 +319,7 @@ var F = 14231066,
         return
       }
       let t = O,
-        r = k(this.hechas),
+        r = this.kick(this.hechas),
         i = {
           x: this.caster.x + this.dir.x * t.paso,
           z: this.caster.z + this.dir.z * t.paso
@@ -356,22 +364,24 @@ var B = {
   bot: {
     wants: (e, {
       d: t,
+      self: i,
       player: r
-    }) => t <= D() * .8 + o.bodyRadius + n(r)
+    }) => t <= D() * fanScale(i, e) * .8 + o.bodyRadius + n(r)
   },
   cast: (e, t, n, r) => z(e, t, n, r, t => e.fx.add(new L(e, t))),
   indicator: {
     draw(e, {
       caster: t,
+      move: r,
       toCursor: n
     }) {
-      e.ring(t.pos, n, D() + o.bodyRadius, {
+      e.ring(t.pos, n, D() * fanScale(t, r) + o.bodyRadius, {
         gap: 0,
         fill: .22,
         sector: O.arco / 2
       })
     },
-    wouldHit: e => v(e, `melee`).some(t => g(e.caster.pos, e.toCursor, D(), O.arco, o.bodyRadius + n(t), t.pos))
+    wouldHit: e => v(e, `melee`).some(t => g(e.caster.pos, e.toCursor, D() * fanScale(e.caster, e.move), O.arco, o.bodyRadius + n(t), t.pos))
   }
 };
 export {

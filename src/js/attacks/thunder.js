@@ -825,7 +825,7 @@ void main() {
     descargaSonada = !1;
     suelto = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.instantaneo = rayoAlInstante(e) || !!(e.fx && e.fx.climaId === `lluvia`), this.instantaneo && (this.t = U, this.fase = `golpe`), this.caster = t, this.move = n, this.target = r, this.radio = n.radio ?? 85, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Emit`, `Idle`), y(e).add(this)
+      this.ctx = e, this.instantaneo = rayoAlInstante(e) || !!(e.fx && e.fx.climaId === `lluvia` && !e.__aclimatado), this.instantaneo && (this.t = U, this.fase = `golpe`), this.caster = t, this.move = n, this.target = r, this.radio = n.radio ?? 85, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Emit`, `Idle`), y(e).add(this)
     }
     amenazaPara(e, n = 0) {
       if (this.fase === `golpe` || this.fase === `ahogo` || !r(this.ctx, this.caster).includes(e)) return null;
@@ -889,5 +889,5 @@ var ae = {
 };
 export {
   ae as
-  default
+  default, X as StormCloud
 };

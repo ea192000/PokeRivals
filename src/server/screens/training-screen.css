@@ -57,25 +57,23 @@
   --acento: color-mix(in srgb, var(--rosa, #ff2e88) 55%, var(--fondo));
 }
 
-/* Arena selector: a frame with the game's cut corners (like the team strips) holding ARENA, the preview TV
-   between the team selector's arrows (as tall as the TV) and the arena's name */
+/* Arena selector: a frame with the game's cut corners (like the team strips) holding ARENA, the preview TV and, below,
+   the arena's name between its arrows (online-screen.css), at the height of the trainers' beside it */
 .entrenamiento-pantalla .arena-entrenamiento {
   --acento: var(--linea);
   z-index: 6;
-  display: grid;
-  grid-template-columns: 24px auto 24px;
-  grid-template-rows: auto 128px auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-items: center;
-  gap: 4px 10px;
+  justify-content: space-between;
   position: absolute;
   top: 227px;
+  width: 227px;
   height: 172px;
   box-sizing: border-box;
-  align-content: center;
   left: 50%;
   transform: translateX(-50%);
-  padding: 8px 16px 6px;
+  padding: 8px 10px 6px;
 }
 
 .entrenamiento-pantalla .arena-entrenamiento>.fondo-arena-entrenamiento {
@@ -91,18 +89,12 @@
 }
 
 .entrenamiento-pantalla .arena-entrenamiento .ti {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.entrenamiento-pantalla .arena-entrenamiento .flecha-arena {
-  grid-row: 2;
-  height: 128px;
+  line-height: 14px;
 }
 
 /* Who plays: a gym-style trainer card on each side of the arena, as tall as its frame (the three centered between
    your strip, which ends at 220, and the rival's, at 406). Header: the side's mode and a
-   seal per trainer (same order as the trainers); below, the trainers at x2 standing on the card's floor */
+   seal per trainer (same order as the trainers); below, the trainers standing over their names */
 .entrenamiento-pantalla .entrenadores-entrenamiento {
   z-index: 5;
   position: absolute;
@@ -115,7 +107,7 @@
 .entrenamiento-pantalla .ficha-entreno {
   position: absolute;
   top: 227px;
-  width: 284px;
+  width: 332px;
   height: 172px;
   box-sizing: border-box;
   padding: 8px 10px 6px;
@@ -139,24 +131,48 @@
   gap: 4px;
 }
 
-/* One equal column per trainer, each centered in its own */
+/* One equal column per trainer */
 .entrenamiento-pantalla .figuras-entreno {
   flex: 1;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  justify-items: center;
-  align-items: end;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* A trainer standing over its name, which is between its arrows (online-screen.css) */
+.entrenamiento-pantalla .trainer-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.entrenamiento-pantalla .trainer-pick .figura-entrenador {
   pointer-events: none;
 }
 
-/* The TV: the 960x540 stadium at 0.23 (221x124) */
+/* ‹ name › (online-screen.css): the arena's and the trainers' the same, small enough for four trainers side by side */
+.entrenamiento-pantalla :is(.arena-entrenamiento, .trainer-pick) > .selector-online {
+  gap: 2px;
+}
+
+.entrenamiento-pantalla .selector-online > .nombre-selector-online {
+  font-size: var(--dato-10);
+  letter-spacing: 0;
+}
+
+.entrenamiento-pantalla .selector-online > .flecha-online {
+  min-width: 28px;
+}
+
+/* The TV: the 960x540 stadium at 0.2115 (203x114) */
 .entrenamiento-pantalla .tv-arena {
-  grid-column: 2;
-  grid-row: 2;
   position: relative;
-  width: 221px;
-  height: 124px;
+  width: 203px;
+  height: 114px;
   overflow: hidden;
   border: 2px solid #000;
 }
@@ -167,7 +183,7 @@
   left: 0;
   width: 960px;
   height: 540px;
-  transform: scale(.23);
+  transform: scale(.2115);
   transform-origin: 0 0;
 }
 
@@ -181,19 +197,6 @@
 
 .entrenamiento-pantalla .estatica-tv[hidden] {
   display: none;
-}
-
-.entrenamiento-pantalla .nombre-arena-entrenamiento {
-  grid-column: 2;
-  grid-row: 3;
-  min-width: 180px;
-  font-family: var(--dato);
-  font-weight: 900;
-  font-size: var(--tx-subtitulo);
-  letter-spacing: 1px;
-  text-align: center;
-  color: var(--claro);
-  text-shadow: 1px 1px #000;
 }
 
 /* Action row: like the gym's (big START, SETUP beside it) */

@@ -157,6 +157,8 @@
     "arena": "ARENA",
     "anterior": "Arena anterior",
     "siguiente": "Arena siguiente",
+    "trainerPrev": "{@onlineScreen.entrenadorAnterior}",
+    "trainerNext": "{@onlineScreen.entrenadorSiguiente}",
     "configurar": "CONFIGURAR",
     "empezar": "COMENZAR {@names.entrenamiento}",
     "ver": "VER COMBATE",
@@ -173,13 +175,13 @@
       "atacar": "ATACAR"
     },
     "oponentes": "OPONENTES",
-    "oponentesQue": "Individual: un rival. Doble: {@trainers.azul} usa la primera mitad del equipo rival y {@trainers.brock}, el resto. Si hay un solo {@names.pokemon}, hay un solo rival.",
+    "oponentesQue": "Individual: un rival. Doble: el primero usa la primera mitad del equipo rival y su compañero, el resto. Si hay un solo {@names.pokemon}, hay un solo rival.",
     "modos": {
       "individual": "INDIVIDUAL",
       "doble": "DOBLE"
     },
     "equipo": "{@savedTeams.prefijo|mayus}",
-    "equipoQue": "Individual: usas todo tu equipo. Doble: usas la primera mitad y {@trainers.misty}, tu aliada, el resto. Si llevas un solo {@names.pokemon}, no hay aliada.",
+    "equipoQue": "Individual: usas todo tu equipo. Doble: usas la primera mitad y tu compañero, el resto. Si llevas un solo {@names.pokemon}, no hay compañero.",
     "si": "{@common.si}",
     "no": "{@common.no}",
     "jugador1": "{@names.jugador1}",
@@ -2447,8 +2449,8 @@
     },
     "cloud-nine": {
       "nombre": "Aclimatación",
-      "que": "Mientras estás en el campo, el {@fieldKinds.clima|minus} y el {@fieldKinds.terreno|minus} no tienen efecto. Siguen puestos, pero no cambian nada.",
-      "cuando": "Elígela contra equipos que dependen del {@fieldKinds.clima|minus} o del {@fieldKinds.terreno|minus}: les quitas la ventaja."
+      "que": "Mientras peleas, el {@fieldKinds.clima|minus} y los {@fieldKinds.campo|plural|minus} no tienen efecto. Siguen puestos, pero no cambian nada.",
+      "cuando": "Elígela contra equipos que dependen del {@fieldKinds.clima|minus} o de los {@fieldKinds.campo|plural|minus}: les quitas la ventaja."
     },
     "competitive": {
       "nombre": "Tenacidad",
@@ -2522,7 +2524,7 @@
     },
     "electric-surge": {
       "nombre": "Electrogénesis",
-      "que": "Al entrar, cargas el campo de electricidad durante 60 s: los {@names.movimiento|plural} de tipo {@types.electric} infligen un 30% más de daño.",
+      "que": "Al entrar, cargas el campo de electricidad durante 60 s: los {@names.movimiento|plural} de tipo {@types.electric} infligen un 30% más de daño si el atacante está en el suelo.",
       "cuando": "Elígela si tu equipo usa muchos {@names.movimiento|plural} de tipo {@types.electric}."
     },
     "error": {
@@ -2703,11 +2705,11 @@
     "magic-bounce": {
       "nombre": "Espejo Mágico",
       "que": "Si recibes un estado negativo, pasa al rival y se te quita al instante.",
-      "cuando": "Elígela contra rivales que usan {@names.movimiento|plural} de estado."
+      "cuando": "Elígela contra rivales que dan estados negativos."
     },
     "magic-guard": {
       "nombre": "Muro Mágico",
-      "que": "Solo pierdes {@stats.ps} por golpes directos: el daño indirecto, como el {@statuses.veneno.nombre}, el retroceso o el escenario, no te afecta.",
+      "que": "Solo pierdes {@stats.ps} por golpes directos: el daño indirecto, como el {@statuses.veneno.nombre}, el retroceso o el de la arena, no te afecta.",
       "cuando": "Elígela si sufres daño indirecto o usas {@names.movimiento|plural} que te lastiman."
     },
     "magnet-pull": {
@@ -3417,6 +3419,10 @@
   "fieldKinds": {
     "clima": "Clima",
     "terreno": "Terreno",
+    "campo": {
+      "one": "Campo",
+      "other": "Campos"
+    },
     "sala": "Sala"
   },
   "banners": {
@@ -3441,7 +3447,7 @@
     "ahoraTipo": "¡{0} ahora es de tipo {1}!",
     "teraCristalizo": "¡{0} teracristalizó en el tipo {1}!",
     "haCopiado": "{@banners.pasivaCopio}",
-    "sinCampos": "Los efectos del {@fieldKinds.clima|minus} y del {@fieldKinds.terreno|minus} desaparecieron",
+    "sinCampos": "Los efectos del {@fieldKinds.clima|minus} y del {@fieldKinds.campo|minus} desaparecieron",
     "presion": "¡{0} ejerce presión!",
     "gasDeshabilito": "¡{@passives.neutralizing-gas.nombre} ha deshabilitado {0}!",
     "transformado": "¡{0} se ha transformado!",
@@ -4429,7 +4435,15 @@
     "heat-crash": "Golpe Calor",
     "sky-drop": "Caída Libre",
     "minimize": "Reducción",
-    "pluck": "Picoteo"
+    "pluck": "Picoteo",
+    "weather-ball": "Meteorobola",
+    "terrain-pulse": "Pulso de Campo",
+    "tera-blast": "Teraexplosión",
+    "return": "Retribución",
+    "frustration": "Frustración",
+    "pika-papow": "Pikatormenta",
+    "veevee-volley": "Eevimpacto",
+    "natural-gift": "Don Natural"
   },
   "events": {
     "ladrones": {
@@ -4559,8 +4573,8 @@
       "texto": "Vence a 10 entrenadores de Ruta."
     },
     "superEficaces": {
-      "titulo": "25 GOLPES SÚPER EFICACES",
-      "texto": "Acierta 25 golpes súper eficaces."
+      "titulo": "25 GOLPES SUPEREFICACES",
+      "texto": "Acierta 25 golpes supereficaces."
     },
     "equipo6": {
       "titulo": "ARMA UN EQUIPO DE 6",
@@ -4603,8 +4617,8 @@
       "texto": "Gana 25 {@names.combateRuta|plural} contra dos entrenadores a la vez."
     },
     "eficaces200": {
-      "titulo": "200 GOLPES SÚPER EFICACES",
-      "texto": "Acierta 200 golpes súper eficaces."
+      "titulo": "200 GOLPES SUPEREFICACES",
+      "texto": "Acierta 200 golpes supereficaces."
     },
     "intercambio1": {
       "titulo": "HAZ UN INTERCAMBIO PRODIGIOSO",
@@ -4843,8 +4857,8 @@
       "texto": "Haz evolucionar 50 {@names.pokemon} por nivel, con piedras u objetos."
     },
     "eficaces1000": {
-      "titulo": "1000 GOLPES SÚPER EFICACES",
-      "texto": "Acierta 1000 golpes súper eficaces."
+      "titulo": "1000 GOLPES SUPEREFICACES",
+      "texto": "Acierta 1000 golpes supereficaces."
     },
     "nivel100": {
       "titulo": "6 {@names.pokemon|mayus} A NIVEL 100",
@@ -6099,7 +6113,7 @@
       "rueda": "{@guide.ftue.ruedaTecla}",
       "elegir": "Elige el {@names.movimiento}",
       "botonDerecho": "{@guide.ftue.botonDerecho}",
-      "apuntar": "Manténlo apretado para apuntar y suéltalo para lanzar el {@names.movimiento} elegido",
+      "apuntar": "Mantenlo apretado para apuntar y suéltalo para lanzar el {@names.movimiento} elegido",
       "botonIzquierdo": "{@controls.fijas.botonIzquierdo}",
       "apuntarMando": "Apunta y lanza el {@names.movimiento} elegido",
       "cancelar": "Mientras apuntas, cancela el {@names.movimiento}",
@@ -6721,7 +6735,7 @@
     "aranja": "Con la mitad de los {@stats.ps} o menos, cura {0} {@stats.ps}. Se consume.",
     "gonlan": "Con un cuarto de los {@stats.ps} o menos, sube {0} la {@stats.defensa} y la {@stats.defensaEspecial} durante {1} s. Se consume.",
     "aslac": "Con un cuarto de los {@stats.ps} o menos, sube {0} la {@stats.velocidad} durante {1} s. Se consume.",
-    "resiste": "Recibe la mitad del daño del primer golpe súper eficaz de tipo {0}. Se consume.",
+    "resiste": "Recibe la mitad del daño del primer golpe supereficaz de tipo {0}. Se consume.",
     "resisteNormal": "Recibe la mitad del daño del primer golpe de tipo {@types.normal|mayus}. Se consume.",
     "zTipo": "{@zMoves.generico}: {1}. Un {@names.movimiento} físico o especial de tipo {0} aumenta su daño y uno de estado gana efectos adicionales. Una vez por combate.",
     "zExclusivo": "{@zMoves.generico}: {2}. Solo para {0} al usar {1}. Una vez por combate.",
@@ -6742,7 +6756,7 @@
     "casco": "Si lo golpea un {@names.movimiento} de contacto, el atacante recibe el {0}% del daño que hizo.",
     "tipo": "Aumenta un {1}% el daño de sus {@names.movimiento|plural} de tipo {0}.",
     "banda": "Sobrevive al primer golpe que lo debilitaría y queda con 1 {@stats.ps}. Una vez por combate.",
-    "experto": "Aumenta un {0}% el daño de sus golpes súper eficaces.",
+    "experto": "Aumenta un {0}% el daño de sus golpes supereficaces.",
     "vidasfera": "Aumenta un {0}% el daño de sus {@names.movimiento|plural}, pero pierde el {1}% de sus {@stats.ps} máximos con cada {@names.movimiento} que acierta.",
     "jaboca": "Si lo golpea un {@names.movimiento} físico, el atacante pierde el {0}% de sus {@stats.ps} máximos. Se consume.",
     "rowap": "Si lo golpea un {@names.movimiento} especial, el atacante pierde el {0}% de sus {@stats.ps} máximos. Se consume.",
@@ -6751,7 +6765,7 @@
     "lupa": "Aumenta un {0}% el alcance y el radio de sus {@names.movimiento|plural}.",
     "cascabel": "Recupera el {0}% del daño que hace con sus golpes de contacto.",
     "botas": "Las trampas que ponen los {@names.pokemon} en el suelo y las de las arenas no le afectan.",
-    "seguro": "Al recibir un golpe súper eficaz, sube {0} el {@stats.ataque} y el {@stats.ataqueEspecial} durante {1} s. Una vez por combate.",
+    "seguro": "Al recibir un golpe supereficaz, sube {0} el {@stats.ataque} y el {@stats.ataqueEspecial} durante {1} s. Una vez por combate.",
     "seguroFallo": "Si un {@names.movimiento} falla, sube {0} la {@stats.velocidad} durante {1} s. Una vez por combate.",
     "panuelo": "Si tiene un solo {@names.movimiento}, aumenta un {0}% la {@stats.velocidad} y le da una esquiva más.",
     "cintaEleccion": "Si tiene un solo {@names.movimiento}, aumenta un {0}% su {@stats.ataque} y le da una carga más a ese {@names.movimiento}.",
@@ -7330,6 +7344,8 @@
       "distanciaCamara": "DISTANCIA DE CÁMARA",
       "distanciaCamaraQue": "Qué tan cerca se ve el combate.",
       "distanciaCamaraTeclas": "La tecla {0} acerca la cámara y la tecla {1} la aleja.",
+      "alturaCamara": "ALTURA DE CÁMARA",
+      "alturaCamaraQue": "Qué tan alta está la cámara en el combate.",
       "sonido": "{@settingsTabs.pestanas.1}",
       "sonidoQue": "Todo el sonido del juego.",
       "sonidoTecla": "La tecla {0} lo activa o lo silencia.",
@@ -7814,7 +7830,7 @@
     "usa": "Usó {0}",
     "dano": "{0}: {1} de daño a {2}",
     "golpes": "{0} golpes",
-    "superEficaz": "súper eficaz",
+    "superEficaz": "supereficaz",
     "pocoEficaz": "poco eficaz",
     "dash": "Esquivó",
     "entra": "Entró al campo",
@@ -7845,7 +7861,7 @@
       "cegado": "{@stats.precision} bajó",
       "enfocado": "Se concentró",
       "enfurecido": "Se enfureció",
-      "trabado": "No puede huir",
+      "trabado": "{@banners.noEscapa}",
       "atrapado": "Quedó atrapado",
       "revelados": "Reveló a los rivales",
       "aturdido": "Quedó aturdido",
@@ -7972,7 +7988,7 @@
       "fairy": {
         "nombre": "Maxiestela",
         "que": "{@fields.niebla.nombre} durante 60 s.",
-        "cuando": "Utilízalo para impedir los estados negativos y los cambios de estadísticas."
+        "cuando": "{@moveInfo.mist.cuando}"
       }
     },
     "barrera": {
@@ -8001,7 +8017,7 @@
     "12": {
       "nombre": "Gigaestupor",
       "que": "Cada rival recibe un estado negativo al azar. Se aplica al acertar un {@names.movimiento} de tipo {@types.bug} con la forma Gigamax.",
-      "cuando": "Utilízalo para debilitar a todos los rivales a la vez."
+      "cuando": "Utilízalo para dar un estado negativo a todos los rivales a la vez."
     },
     "25": {
       "nombre": "Gigatronada",
@@ -8030,7 +8046,7 @@
     },
     "131": {
       "nombre": "Gigamelodía",
-      "que": "Creas una barrera fija en el suelo: dentro recibes la mitad del daño físico y del especial durante 8 s. Algunos golpes del rival pueden romperla. Se crea al acertar un {@names.movimiento} de tipo {@types.ice} con la forma Gigamax.",
+      "que": "Creas una barrera fija en el suelo: dentro, tú y tu aliado reciben la mitad del daño físico y del especial durante 8 s. Algunos golpes del rival pueden romperla. Se crea al acertar un {@names.movimiento} de tipo {@types.ice} con la forma Gigamax.",
       "cuando": "Es tu casa: pelea desde adentro y sal solo para castigar."
     },
     "133": {
@@ -8170,7 +8186,7 @@
       "cuando": "Utilízalo contra alguien que se esconda detrás de pantallas defensivas."
     },
     "crabhammer": {
-      "que": "Golpeas con una pinza gigante, con aviso corto de 0,2 s. 1 de cada 4 inflige un 50% más.",
+      "que": "Golpeas con una pinza gigante, con aviso corto de 0,2 s. 1 de cada 4 es crítico (+50%).",
       "cuando": "Es un golpe pesado de tipo {@types.water}: utilízalo cuando quieras conectar rápido."
     },
     "crunch": {
@@ -8218,11 +8234,11 @@
       "cuando": "Utilízalo para rematar: este golpe de tipo {@types.steel} sale antes que el {@names.movimiento} del rival."
     },
     "cross-chop": {
-      "que": "Das un golpe de karate en cruz, muy fuerte pero con aviso largo y solo 30 de alcance.",
+      "que": "Das un golpe de karate en cruz, muy fuerte pero con aviso largo y solo 30 de alcance. 1 de cada 4 es crítico (+50%).",
       "cuando": "Utilízalo contra el rival que quedó quieto o aturdido: si te ve venir, lo esquiva."
     },
     "cross-poison": {
-      "que": "Das un tajo en cruz venenoso con 38 de alcance. Tiene un 10% de probabilidad de {@statuses.veneno.causar}.",
+      "que": "Das un tajo en cruz venenoso con 38 de alcance. 1 de cada 4 es crítico (+50%). Tiene un 10% de probabilidad de {@statuses.veneno.causar}.",
       "cuando": "Utilízalo de cerca: es un corte de tipo {@types.poison} que puede {@statuses.veneno.causar} al rival."
     },
     "dynamic-punch": {
@@ -8230,7 +8246,7 @@
       "cuando": "Es lento de utilizar: el rival que lo recibe queda con los controles girados."
     },
     "fury-cutter": {
-      "que": "Das un tajo sin aviso que se recarga en 1,1 s. Cada vez que conecta seguido duplica su daño, hasta ×4. Si fallas o pasan más de 3 s entre golpes, vuelve a empezar.",
+      "que": "Das un tajo sin aviso. Cada golpe seguido antes de 4 s hace el doble de daño que el anterior, hasta ×4. Si fallas, se corta la racha.",
       "cuando": "Utilízalo cuerpo a cuerpo y sin parar: la racha es lo que golpea."
     },
     "iron-head": {
@@ -8250,7 +8266,7 @@
       "cuando": "Utilízalo de cerca: es el golpe corto de los voladores."
     },
     "triple-kick": {
-      "que": "Realizas tres patadas seguidas, casi sin aviso.",
+      "que": "Realizas tres patadas seguidas, casi sin aviso, cada una más fuerte que la anterior.",
       "cuando": "Utilízalo cuerpo a cuerpo: si conectan las tres, suma bien."
     },
     "rapid-spin": {
@@ -8290,7 +8306,7 @@
       "cuando": "Utilízalo cuerpo a cuerpo: puede {@statuses.confusion.causar} al rival."
     },
     "leech-life": {
-      "que": "Te lanzas de cuerpo entero y te adelantas 40: hace daño y te cura la mitad.",
+      "que": "Te lanzas de cuerpo entero y te adelantas 40: hace daño y te cura la mitad del daño.",
       "cuando": "Utilízalo para sostenerte combatiendo de cerca."
     },
     "comet-punch": {
@@ -8307,7 +8323,7 @@
     },
     "focus-punch": {
       "que": "Cargas un puño durante 0,9 s y golpeas con 58 de alcance. Si te golpean durante la carga, se cancela.",
-      "cuando": "Utilízalo solo cuando el rival no te puede tocar: porque está lejos, {@statuses.sueno.afectado} o {@statuses.paralisis.afectado}."
+      "cuando": "Utilízalo solo cuando el rival no te puede tocar: porque está lejos o {@statuses.sueno.afectado}."
     },
     "arm-thrust": {
       "que": "Das de 2 a 5 palmadas rectas seguidas, sin aviso. Cada una empuja al rival y te hace avanzar un paso. Lo más habitual es conectar 2 o 3.",
@@ -8354,7 +8370,7 @@
       "cuando": "Cuanto más cerca estés, más escamas aciertan."
     },
     "gyro-ball": {
-      "que": "Golpeas a todos en un radio de 50 a tu alrededor. La potencia es 25 veces la {@stats.velocidad} del rival dividida por la tuya, más 1, de 1 a 150.",
+      "que": "Golpeas a todos en un radio de 50 a tu alrededor. Cuanto más lento eres que el rival, más daño hace.",
       "cuando": "Utilízalo si eres más lento que el rival: cuanto mayor sea la diferencia, más daño hace."
     },
     "smart-strike": {
@@ -8366,7 +8382,7 @@
       "cuando": "Es el golpe físico habitual de tipo {@types.ghost}: utilízalo cuerpo a cuerpo. Si aumentaste la probabilidad de crítico antes, el crítico es casi seguro."
     },
     "night-slash": {
-      "que": "Das una zancada corta y golpeas en un abanico de 122° con 46 de alcance, tras un aviso corto. 1 de cada 4 golpes es crítico (+50% de daño).",
+      "que": "Das una zancada corta y golpeas en un abanico de 122° con 46 de alcance, tras un aviso corto. 1 de cada 4 es crítico (+50%).",
       "cuando": "{@moveInfo.karate-chop.cuando}"
     },
     "double-edge": {
@@ -8398,7 +8414,7 @@
       "cuando": "Utilízalo en línea recta: cuando el rival no puede esquivar."
     },
     "rollout": {
-      "que": "Te haces bola y ruedas en línea recta con 150 de alcance. Cada golpe seguido antes de 4 s hace el doble de daño que el anterior, hasta 4 veces. Si fallas, se corta la racha.",
+      "que": "Te haces bola y ruedas en línea recta con 150 de alcance. Cada golpe seguido antes de 4 s hace el doble de daño que el anterior, hasta ×4. Si fallas, se corta la racha.",
       "cuando": "El primero casi no duele: encadénalos sin fallar, el tercero ya golpea fuerte."
     },
     "flame-wheel": {
@@ -8434,7 +8450,7 @@
       "cuando": "{@moveInfo.take-down.cuando}"
     },
     "toxic-spikes": {
-      "que": "Siembras púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda {@statuses.veneno.afectado} y, a la tercera pisada, {@statuses.venenoGrave.afectado}. Los {@names.pokemon} de tipo {@types.poison} y {@types.steel} no las sufren.",
+      "que": "Siembras púas tóxicas en un radio de 100 con 240 de alcance durante 10 s. Quien pisa la zona queda {@statuses.veneno.afectado} y, a la tercera pisada, {@statuses.venenoGrave.afectado}. Los {@names.pokemon} de tipo {@types.poison}, {@types.steel} y {@types.flying}, y los que tienen {@passives.levitate.nombre}, no las sufren.",
       "cuando": "Utilízalo para cerrar una parte de la arena: obliga al rival a pasar por donde tú quieres."
     },
     "venoshock": {
@@ -8443,7 +8459,7 @@
     },
     "liquidation": {
       "que": "Te lanzas con una embestida de agua de 140 de alcance y un aviso de 0,4 s. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la {@stats.defensa} al rival durante 8 s.",
-      "cuando": "Utilízalo antes de tu golpe fuerte para intentar debilitar la {@stats.defensa} del rival."
+      "cuando": "Utilízalo antes de tu golpe fuerte para intentar bajarle la {@stats.defensa} al rival."
     },
     "wave-crash": {
       "que": "Te lanzas con una embestida de agua de 170 de alcance y aviso corto de 0,2 s. Recibes como retroceso un tercio del daño infligido.",
@@ -8494,7 +8510,7 @@
       "cuando": "Utilízalo contra quien esquiva todo el tiempo: es un golpe de tipo {@types.dark} que no falla."
     },
     "lunge": {
-      "que": "Te lanzas en una carrera de 120 de alcance que siempre le disminuye 1 nivel (-33%) el {@stats.ataque} al rival que golpea durante 4 s.",
+      "que": "Te lanzas en una carrera de 120 de alcance que siempre le disminuye 1 nivel (-33%) el {@stats.ataque} durante 4 s al rival que golpea.",
       "cuando": "Utilízalo para entrar y hacer que el rival golpee menos: bueno contra los que atacan fuerte de cerca."
     },
     "strength": {
@@ -8638,7 +8654,7 @@
       "cuando": "Lánzalo temprano: cada uno que entra deja más fuertes los que siguen."
     },
     "electro-ball": {
-      "que": "Lanzas una bola eléctrica de 220 de alcance. La potencia es 25 veces tu {@stats.velocidad} dividida por la del rival, más 1, de 1 a 150.",
+      "que": "Lanzas una bola eléctrica de 220 de alcance. Cuanto más rápido eres que el rival, más daño hace.",
       "cuando": "Utilízalo si eres más rápido que el rival: cuanto mayor sea la diferencia, más daño hace."
     },
     "extrasensory": {
@@ -8666,7 +8682,7 @@
       "cuando": "Utilízalo cuando no confías en tu puntería fina: es un haz recto y fiable."
     },
     "solar-beam": {
-      "que": "Cargas durante 1 s y luego lanzas un rayo de 280 de alcance que se mantiene activo durante 0,7 s. La carga se puede interrumpir.",
+      "que": "Cargas durante 1 s y luego lanzas un rayo de 280 de alcance que se mantiene activo durante 0,7 s. La carga se puede interrumpir. Con {@fields.sol.nombre|minus} hace un 50% más de daño y con {@fields.lluvia.nombre|minus}, la mitad.",
       "cuando": "Utilízalo solo cuando el rival está {@statuses.sueno.afectado} o lejos: si te golpean mientras cargas, se cancela."
     },
     "hyper-beam": {
@@ -8678,7 +8694,7 @@
       "cuando": "{@moveInfo.hyper-beam.cuando}"
     },
     "aeroblast": {
-      "que": "Lanzas un haz de aire muy largo de 280 de alcance, extremadamente rápido, con aviso largo.",
+      "que": "Lanzas un haz de aire muy largo de 280 de alcance, extremadamente rápido, con aviso largo. 1 de cada 4 es crítico (+50%).",
       "cuando": "Utilízalo desde lejos, cuando el rival está quieto: es un haz de tipo {@types.flying}."
     },
     "hydro-pump": {
@@ -8711,7 +8727,7 @@
     },
     "struggle-bug": {
       "que": "Lanzas una ráfaga entrecortada en un cono corto y ancho, con 80 de alcance y 110° de amplitud, que golpea a todos los que están delante y les disminuye 1 nivel (-33%) el {@stats.ataqueEspecial} durante 4 s.",
-      "cuando": "Utilízalo contra los atacantes especiales que se te acercan: hace poco daño, pero los debilita."
+      "cuando": "Utilízalo contra los atacantes especiales que se te acercan: hace poco daño, pero les quita fuerza."
     },
     "shadow-ball": {
       "que": "Lanzas una bola rápida de 760 de velocidad y 300 de alcance. Tiene un 20% de probabilidad de disminuirle 1 nivel (-33%) la {@stats.defensaEspecial} al rival durante 8 s.",
@@ -8722,7 +8738,7 @@
       "cuando": "Utilízalo para rematar o interrumpir desde lejos: hace poco daño, pero es seguro."
     },
     "razor-leaf": {
-      "que": "Lanzas seis hojas en abanico cerrado hacia donde apuntas.",
+      "que": "Lanzas seis hojas en abanico cerrado hacia donde apuntas. 1 de cada 4 es crítica (+50%).",
       "cuando": "Utilízalo bien apuntado: así es un disparo seguro que entra entero hasta el final."
     },
     "water-gun": {
@@ -8806,7 +8822,7 @@
       "cuando": "Utilízalo como disparo de tipo {@types.fire} seguro: además le quita el consumible al rival para que no se salve con él."
     },
     "mystical-fire": {
-      "que": "Lanzas una llama mágica recta que siempre le disminuye 1 nivel (-33%) el {@stats.ataqueEspecial} al rival que toca durante 4 s.",
+      "que": "Lanzas una llama mágica recta que siempre le disminuye 1 nivel (-33%) el {@stats.ataqueEspecial} durante 4 s al rival que toca.",
       "cuando": "Utilízalo contra rivales a distancia: cada llama que entra le quita daño al rival."
     },
     "poison-sting": {
@@ -8842,15 +8858,15 @@
       "cuando": "Utilízalo como {@names.movimiento} especial de tipo {@types.fighting} fiable para atacar a distancia."
     },
     "mega-drain": {
-      "que": "Te fijas 0,3 s en el rival, le haces daño y te curas la mitad.",
+      "que": "Te fijas 0,3 s en el rival, le haces daño y te curas la mitad del daño.",
       "cuando": "Utilízalo para sostenerte combatiendo de lejos. Se corta si el rival sale del alcance o si te golpea con una embestida."
     },
     "absorb": {
-      "que": "Marcas un punto a hasta 150 de alcance, con un radio de 18: hace daño y te cura la mitad.",
+      "que": "Marcas un punto a hasta 150 de alcance, con un radio de 18: hace daño y te cura la mitad del daño.",
       "cuando": "Es un sostén temprano a distancia: utilízalo para ir recuperando {@stats.ps}."
     },
     "giga-drain": {
-      "que": "Marcas un punto a hasta 180 de alcance, con un radio de 26: hace daño y te cura la mitad.",
+      "que": "Marcas un punto a hasta 180 de alcance, con un radio de 26: hace daño y te cura la mitad del daño.",
       "cuando": "Es un sostén fuerte de tipo {@types.grass}: hace daño y te mantiene en pie."
     },
     "gust": {
@@ -8866,7 +8882,7 @@
       "cuando": "Es un disparo por elevación: pasa por encima de lo que haya en el camino."
     },
     "sludge-bomb": {
-      "que": "Lanzas lodo en un arco alto que cae en un radio de 44. Tiene un 30% de probabilidad de {@statuses.veneno.causar}. Deja un charco: quien lo pisa queda {@statuses.veneno.afectado}.",
+      "que": "Lanzas lodo en un arco alto que cae en un radio de 44. Tiene un 30% de probabilidad de {@statuses.veneno.causar}. Deja un charco: quien lo pisa también puede quedar {@statuses.veneno.afectado} (30%).",
       "cuando": "Apunta adonde el rival va a estar o adonde tiene que pasar."
     },
     "fire-blast": {
@@ -8874,11 +8890,11 @@
       "cuando": "Utilízalo contra el rival que no puede moverse: {@statuses.sueno.afectado}, levantado o cargando un {@names.movimiento}."
     },
     "hidden-power": {
-      "que": "Lanzas una bola rápida de 720 de velocidad y 230 de alcance.",
+      "que": "Lanzas una bola rápida de 720 de velocidad y 230 de alcance. Su tipo depende de tus {@names.movimiento|plural}.",
       "cuando": "Disparo de reserva: utilízalo si no tienes otro proyectil."
     },
     "octazooka": {
-      "que": "Lanzas un chorro de tinta de 210 de alcance que explota. Tiene un 50% de probabilidad de disminuirle 1 nivel la {@stats.precision} al que lo recibe durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
+      "que": "Lanzas un chorro de tinta de 210 de alcance que explota. Tiene un 50% de probabilidad de disminuirle 1 nivel la {@stats.precision} durante 10 s al que lo recibe: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
       "cuando": "Utilízalo para que el rival falle sus próximos {@names.movimiento|plural}."
     },
     "present": {
@@ -8994,11 +9010,11 @@
       "cuando": "Es un {@names.movimiento} físico de tipo {@types.rock}. Si fallas, quedas expuesto."
     },
     "thunderbolt": {
-      "que": "Lanzas un relámpago sobre el punto elegido, con 230 de alcance y un radio de 37. Golpea a los 0,4 s y tiene un 10% de probabilidad de {@statuses.paralisis.causar}.",
+      "que": "Lanzas un relámpago sobre el punto elegido, con 230 de alcance y un radio de 37. Golpea a los 0,4 s y tiene un 10% de probabilidad de {@statuses.paralisis.causar}. Con {@fields.lluvia.nombre|minus} cae al instante.",
       "cuando": "Utilízalo para castigar rápido a distancia: casi no da tiempo a salir del área."
     },
     "thunder": {
-      "que": "Invocas una nube de tormenta que descarga en un radio de 85 a los 0,86 s. Tiene un 30% de probabilidad de {@statuses.paralisis.causar}.",
+      "que": "Invocas una nube de tormenta que descarga en un radio de 85 a los 0,86 s. Tiene un 30% de probabilidad de {@statuses.paralisis.causar}. Con {@fields.lluvia.nombre|minus} cae al instante.",
       "cuando": "Tiene mucho aviso: utilízalo contra rivales que no pueden moverse."
     },
     "rock-slide": {
@@ -9042,7 +9058,7 @@
       "cuando": "{@moveInfo.sludge-bomb.cuando}"
     },
     "dream-eater": {
-      "que": "Envías una sombra por el suelo hasta el rival con 200 de alcance. Solo si está {@statuses.sueno.afectado}, lo deja inmóvil 0,6 s, le hace daño y te curas la mitad. Te quedas quieto hasta que la sombra vuelve.",
+      "que": "Envías una sombra por el suelo hasta el rival con 200 de alcance. Solo si está {@statuses.sueno.afectado}, lo deja inmóvil 0,6 s, le hace daño y te curas la mitad del daño. Te quedas quieto hasta que la sombra vuelve.",
       "cuando": "Utilízalo después de dejar {@statuses.sueno.afectado} al rival."
     },
     "nightmare": {
@@ -9055,7 +9071,7 @@
     },
     "dark-void": {
       "que": "Creas una mancha negra en el punto elegido, con 200 de alcance y un radio de 67, a los 0,6 s. 1 s después duerme 2,5 s a quien siga dentro. Ningún tipo es inmune. Se evita esquivando, saltando o cambiando de {@names.pokemon}.",
-      "cuando": "Obliga al rival a salir o a gastar la esquiva: lánzala sobre el que está cargando un {@names.movimiento} o acorralado."
+      "cuando": "Obliga al rival a salir o a gastar la esquiva: lánzalo sobre el que está acorralado o cargando un {@names.movimiento}."
     },
     "doom-desire": {
       "que": "Colocas una mina de acero en el punto elegido, con 230 de alcance: marca un radio de 52 y explota a los 1,1 s. También golpea a quien está en el aire.",
@@ -9114,12 +9130,12 @@
       "cuando": "Hace poco daño, pero es de área y alcanza a varios."
     },
     "stone-edge": {
-      "que": "Haces brotar pilares en línea de hasta 150 de alcance. Hace un 50% más de daño si golpeas al rival de espaldas. Se puede saltar.",
+      "que": "Haces brotar pilares en línea de hasta 150 de alcance. Si golpeas al rival de espaldas, es crítico (+50%). Se puede saltar.",
       "cuando": "Utilízalo contra quien huye: ataca por detrás para hacer más daño."
     },
     "blizzard": {
       "que": "Creas una columna de tormenta que cruza toda la arena por la línea apuntada. Tiene un 10% de probabilidad de {@statuses.congelacion.causar}.",
-      "cuando": "Se esquiva en el aviso (0,45 s), después no: utilízala cuando el rival no puede salir de la zona."
+      "cuando": "Se esquiva en el aviso (0,45 s): utilízalo cuando el rival no puede salir de la zona."
     },
     "hyper-voice": {
       "que": "Atacas con un cono de sonido de 108° y un radio de 110 delante de ti.",
@@ -9142,7 +9158,7 @@
       "cuando": "Es un último recurso: utilízalo con pocos {@stats.ps} y varios rivales cerca."
     },
     "misty-explosion": {
-      "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan. Con {@fields.niebla.nombre} hace un 50% más de daño. Después quedas debilitado.",
+      "que": "Explotas en un radio de 115 a tu alrededor: golpea a todos, también a los que vuelan. Con {@fields.niebla.nombre} hace un 50% más de daño si estás en el suelo. Después quedas debilitado.",
       "cuando": "Es un último recurso: mejor con {@fields.niebla.nombre} y el rival encima."
     },
     "brutal-swing": {
@@ -9183,7 +9199,7 @@
     },
     "will-o-wisp": {
       "que": "Lanzas tres llamas lentas que dejan {@statuses.quemadura.afectado} al rival. El rival {@statuses.quemadura.afectado} hace la mitad de daño físico.",
-      "cuando": "Utilízalo contra rivales cuerpo a cuerpo: lento, apunta adonde va."
+      "cuando": "Utilízalo contra rivales cuerpo a cuerpo: es lento, apunta adonde van."
     },
     "taunt": {
       "que": "Lanzas un pulso rápido: el rival que alcanza no puede usar {@names.movimiento|plural} de estado durante 8 s.",
@@ -9194,15 +9210,15 @@
       "cuando": "Duerme al rival para abrir una ventana a tu golpe más fuerte."
     },
     "stun-spore": {
-      "que": "Lanzas una nube en un punto que deja {@statuses.paralisis.afectado} al rival 3 s. Los {@names.pokemon} de tipo {@types.grass} y {@types.electric} son inmunes.",
-      "cuando": "Utilízalo para dejar quieto al rival que no puede quedar {@statuses.sueno.afectado}."
+      "que": "Lanzas una nube en un punto que deja {@statuses.paralisis.afectado} al rival 5 s. Los {@names.pokemon} de tipo {@types.grass} y {@types.electric} son inmunes.",
+      "cuando": "Utilízalo para dejar más lento al rival que no puede quedar {@statuses.sueno.afectado}."
     },
     "poison-powder": {
       "que": "Lanzas una nube en un punto que deja {@statuses.veneno.afectado} al rival. Los {@names.pokemon} de tipo {@types.grass}, {@types.poison} y {@types.steel} son inmunes.",
       "cuando": "Utilízalo para hacerle daño poco a poco al rival que se queda en la zona."
     },
     "hypnosis": {
-      "que": "Lanzas ondas lentas de 240 de velocidad que duermen al primero que tocan. Nadie es inmune.",
+      "que": "Lanzas ondas lentas de 240 de velocidad que duermen al primero que tocan. Ningún tipo es inmune.",
       "cuando": "Se esquiva caminando: utilízalo de cerca o cuando el rival está ocupado."
     },
     "scary-face": {
@@ -9242,7 +9258,7 @@
       "cuando": "{@moveInfo.tail-whip.cuando}"
     },
     "bind": {
-      "que": "Envuelves al rival con una raíz de 4 s que le impide caminar, esquivar y cambiar de {@names.pokemon}, aunque sí puede atacar. Si lo usas varias veces seguidas, cada raíz dura 1 s menos (como mínimo 1 s).",
+      "que": "Envuelves al rival durante 4 s con cadenas que le impiden caminar, esquivar y cambiar de {@names.pokemon}, aunque sí puede atacar. Si lo usas varias veces seguidas, duran 1 s menos cada vez (como mínimo 1 s).",
       "cuando": "Utilízalo para que el rival no se escape del golpe que viene."
     },
     "screech": {
@@ -9262,7 +9278,7 @@
       "cuando": "El rival lo puede esquivar caminando: lánzalo de cerca."
     },
     "confuse-ray": {
-      "que": "Lanzas un orbe rápido que deja {@statuses.confusion.afectado} al primero que toca. Nadie es inmune.",
+      "que": "Lanzas un orbe rápido que deja {@statuses.confusion.afectado} al primero que toca. Ningún tipo es inmune.",
       "cuando": "Utilízalo para {@statuses.confusion.causar} de forma fiable, de lejos y cuando quieras."
     },
     "disable": {
@@ -9278,11 +9294,11 @@
       "cuando": "Utilízalo para ralentizar al rival rápido o al que viene a buscarte."
     },
     "mean-look": {
-      "que": "Lanzas una mirada rápida de 220 de alcance que traba al primero que toca durante 8 s: no puede cambiar ni esquivar. Los {@names.pokemon} de tipo {@types.ghost} son inmunes.",
+      "que": "Lanzas una mirada rápida de 220 de alcance que traba durante 8 s al primero que toca: no puede cambiar ni esquivar. Los {@names.pokemon} de tipo {@types.ghost} son inmunes.",
       "cuando": "Utilízalo para que el rival no se te escape del combate ni de tu golpe fuerte."
     },
     "spider-web": {
-      "que": "Lanzas una telaraña con 190 de alcance que traba al primero que toca durante 8 s: no puede cambiar ni esquivar. Los {@names.pokemon} de tipo {@types.ghost} son inmunes.",
+      "que": "Lanzas una telaraña con 190 de alcance que traba durante 8 s al primero que toca: no puede cambiar ni esquivar. Los {@names.pokemon} de tipo {@types.ghost} son inmunes.",
       "cuando": "{@moveInfo.mean-look.cuando}"
     },
     "sweet-kiss": {
@@ -9298,11 +9314,11 @@
       "cuando": "Utilízalo para dejar {@statuses.sueno.afectado} al rival y abrir una ventana a tu golpe más fuerte."
     },
     "lovely-kiss": {
-      "que": "Lanzas una nube lenta de 280 de velocidad que duerme al primero que toca. Nadie es inmune.",
-      "cuando": "El rival puede esquivarla caminando: lánzala de cerca o cuando el rival está ocupado."
+      "que": "Lanzas una nube lenta de 280 de velocidad que duerme al primero que toca. Ningún tipo es inmune.",
+      "cuando": "El rival puede esquivarlo caminando: lánzalo de cerca o cuando el rival está ocupado."
     },
     "smokescreen": {
-      "que": "Lanzas una nube lenta de 280 de velocidad que le disminuye 1 nivel la {@stats.precision} a quien toca durante 10 s: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
+      "que": "Lanzas una nube lenta de 280 de velocidad que le disminuye 1 nivel la {@stats.precision} durante 10 s a quien toca: sus golpes fallan 1 de cada 4 (25%). Se acumula hasta 4 niveles.",
       "cuando": "{@moveInfo.sand-attack.cuando}"
     },
     "kinesis": {
@@ -9331,14 +9347,14 @@
     },
     "substitute": {
       "que": "Pagas el 10% de tus {@stats.ps} y dejas en tu lugar un señuelo idéntico que recibe los golpes durante 8 s. Al salir quedas invisible para el rival 4 s. La invisibilidad se corta si atacas o si te golpean, pero no si solo te mueves.",
-      "cuando": "Utilízalo para desaparecer: el rival golpea al muñeco mientras te reubicas o atacas por la espalda."
+      "cuando": "Utilízalo para desaparecer: el rival golpea al señuelo mientras te reubicas o atacas por la espalda."
     },
     "reflect": {
-      "que": "Creas una barrera fija en el suelo: dentro recibes la mitad del daño físico durante 8 s. Algunos golpes del rival pueden romperla.",
+      "que": "Creas una barrera fija en el suelo: dentro, tú y tu aliado reciben la mitad del daño físico durante 8 s. Algunos golpes del rival pueden romperla.",
       "cuando": "Utilízalo como base: pelea desde dentro de la barrera y sal solo para castigar al rival."
     },
     "light-screen": {
-      "que": "Creas una barrera fija en el suelo: dentro recibes la mitad del daño especial durante 8 s. Algunos golpes del rival pueden romperla.",
+      "que": "Creas una barrera fija en el suelo: dentro, tú y tu aliado reciben la mitad del daño especial durante 8 s. Algunos golpes del rival pueden romperla.",
       "cuando": "{@moveInfo.reflect.cuando}"
     },
     "roost": {
@@ -9370,15 +9386,15 @@
       "cuando": "Utilízalo cuando no los ves: un destello los muestra."
     },
     "moonlight": {
-      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la noche, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la noche, 25% con otro {@fieldKinds.clima|minus}, 50% con otro {@fieldKinds.clima|minus} por la noche) mientras te quedas expuesto.",
       "cuando": "Utilízalo lejos del rival y sin presión: te recuperas, pero quedas expuesto. Funciona mejor con {@fields.sol.nombre|minus}."
     },
     "morning-sun": {
-      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la mañana, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la mañana, 25% con otro {@fieldKinds.clima|minus}, 50% con otro {@fieldKinds.clima|minus} por la mañana) mientras te quedas expuesto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "synthesis": {
-      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la tarde, 25% con {@fields.lluvia.nombre|minus}, arena o {@fields.nieve.nombre|minus}) mientras te quedas expuesto.",
+      "que": "Te curas el 50% de tus {@stats.ps} (75% con {@fields.sol.nombre|minus} o por la tarde, 25% con otro {@fieldKinds.clima|minus}, 50% con otro {@fieldKinds.clima|minus} por la tarde) mientras te quedas expuesto.",
       "cuando": "{@moveInfo.moonlight.cuando}"
     },
     "pain-split": {
@@ -9386,7 +9402,7 @@
       "cuando": "Utilízalo cuando tienes pocos {@stats.ps} y el rival tiene muchos."
     },
     "spikes": {
-      "que": "Siembras púas en un radio de 80 con 200 de alcance durante 12 s. Quien cruza la zona pierde un 10% de sus {@stats.ps} y se frena 1 s. Si permanece ahí, sigue perdiendo {@stats.ps}.",
+      "que": "Siembras púas en un radio de 80 con 200 de alcance durante 12 s. Quien cruza la zona pierde un 10% de sus {@stats.ps} y se frena 1 s. No afectan a los {@names.pokemon} de tipo {@types.flying} ni a los que tienen {@passives.levitate.nombre}.",
       "cuando": "{@moveInfo.toxic-spikes.cuando}"
     },
     "sunny-day": {
@@ -9407,7 +9423,7 @@
     },
     "electric-terrain": {
       "que": "Electrificas el campo durante 60 s. Los {@names.movimiento|plural} de tipo {@types.electric} infligen un 30% más de daño si el atacante está en el suelo.",
-      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.electric} o tiene una habilidad que se beneficia de él."
+      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.electric} o tiene una habilidad que se beneficia de este campo."
     },
     "grassy-terrain": {
       "que": "Cubres el campo de hierba durante 60 s. Los {@names.movimiento|plural} de tipo {@types.grass} infligen un 30% más de daño si el atacante está en el suelo. Los {@names.movimiento|plural} sísmicos infligen la mitad. La hierba cura a quien está en el suelo.",
@@ -9415,7 +9431,7 @@
     },
     "psychic-terrain": {
       "que": "Creas un campo psíquico durante 60 s. Los {@names.movimiento|plural} de tipo {@types.psychic} infligen un 30% más de daño si el atacante está en el suelo. En el suelo, un golpe no te corta el {@names.movimiento}.",
-      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.psychic} o quieres proteger tus cargas."
+      "cuando": "Utilízalo cuando tu equipo usa {@names.movimiento|plural} de tipo {@types.psychic} o no quieres que te interrumpan."
     },
     "trick-room": {
       "que": "Creas un {@moves.trick-room} durante 30 s. Invierte la velocidad de movimiento y la recarga de la esquiva: los lentos son tratados como rápidos y al revés.",
@@ -9434,8 +9450,8 @@
       "cuando": "Utilízalo para anclar a los rivales voladores o impedir esquivas y saltos."
     },
     "defog": {
-      "que": "Quitas el {@fieldKinds.clima|minus}, el {@fieldKinds.terreno|minus} y la {@fieldKinds.sala|minus} que haya en el campo.",
-      "cuando": "Utilízalo cuando el {@fieldKinds.clima|minus}, el {@fieldKinds.terreno|minus} o la {@fieldKinds.sala|minus} te juegan en contra y no te conviene lo que queda."
+      "que": "Quitas el {@fieldKinds.clima|minus}, el {@fieldKinds.campo|minus} y la {@fieldKinds.sala|minus} que estén activos.",
+      "cuando": "Utilízalo cuando el {@fieldKinds.clima|minus}, el {@fieldKinds.campo|minus} o la {@fieldKinds.sala|minus} te juegan en contra."
     },
     "transform": {
       "que": "Te transformas en el rival que tienes enfrente: copias su forma, sus {@names.movimiento|plural}, sus estadísticas (menos los {@stats.ps}), sus tipos y su habilidad. Dura hasta que vuelves a la Poké Ball.",
@@ -9648,6 +9664,38 @@
     "pluck": {
       "que": "Picas al rival más cercano, con aviso corto. Si el rival lleva una {@names.baya}, te la comes y recibes su efecto al momento.",
       "cuando": "Utilízalo de cerca como golpe de tipo {@types.flying}. También sirve para dejar al rival sin su {@names.baya}."
+    },
+    "weather-ball": {
+      "que": "Lanzas una bola lenta de 440 de velocidad y 195 de alcance que explota en un radio de 65. Con un {@fieldKinds.clima|minus} activo hace el doble de daño y cambia de tipo: {@types.fire} con {@fields.sol.nombre|minus}, {@types.water} con {@fields.lluvia.nombre|minus}, {@types.rock} con {@fields.arena.nombre|minus} y {@types.ice} con {@fields.nieve.nombre|minus}.",
+      "cuando": "Utilízalo cuando hay un {@fieldKinds.clima|minus} activo: sin él, es un golpe flojo de tipo {@types.normal}."
+    },
+    "terrain-pulse": {
+      "que": "Atacas con una onda en un radio de 95 a tu alrededor. Con un {@fieldKinds.campo|minus} activo hace el doble de daño y cambia de tipo: {@types.electric} puede {@statuses.paralisis.causar} y {@types.psychic}, {@statuses.confusion.causar} (30% de probabilidad); {@types.grass} te cura la mitad del daño, y {@types.fairy} le disminuye 1 nivel (-33%) el {@stats.ataqueEspecial} al rival durante 4 s.",
+      "cuando": "Utilízalo cuando te rodean y hay un {@fieldKinds.campo|minus} activo."
+    },
+    "tera-blast": {
+      "que": "Lanzas una bola grande de energía de 660 de velocidad y 275 de alcance. Su tipo depende de tus {@names.movimiento|plural} o de tu teracristalización.",
+      "cuando": "Utilízalo teracristalizado: pega más fuerte y alcanza a varios."
+    },
+    "return": {
+      "que": "Te lanzas en una embestida de tipo {@types.normal} con 145 de alcance. Cuanta más amistad tienes con tu entrenador, más daño hace.",
+      "cuando": "Utilízalo con un {@names.pokemon} que ya combatió mucho a tu lado: con poca amistad casi no hace daño."
+    },
+    "frustration": {
+      "que": "Te lanzas en una embestida de tipo {@types.normal} con 125 de alcance. Cuanta menos amistad tienes con tu entrenador, más daño hace.",
+      "cuando": "Utilízalo con un {@names.pokemon} que casi no combatió a tu lado: es cuando más daño hace."
+    },
+    "pika-papow": {
+      "que": "Lanzas un relámpago sobre el punto elegido, con 235 de alcance y un radio de 60. Golpea a los 0,6 s, o al instante con {@fields.lluvia.nombre|minus}. Cuanta más amistad tienes con tu entrenador, más daño hace.",
+      "cuando": "{@moveInfo.return.cuando}"
+    },
+    "veevee-volley": {
+      "que": "Te lanzas en una embestida de tipo {@types.normal} con 175 de alcance. Cuanta más amistad tienes con tu entrenador, más daño hace.",
+      "cuando": "{@moveInfo.return.cuando}"
+    },
+    "natural-gift": {
+      "que": "Lanzas unas esferas de luz de 640 de velocidad y 205 de alcance. Su tipo y su potencia dependen de la {@names.baya} que llevas, que no se gasta.",
+      "cuando": "Utilízalo con una {@names.baya} equipada: sin ella, es un golpe flojo."
     }
   },
   "battleEvents": {
@@ -9669,7 +9717,7 @@
       "cegado": "{@combatLog.menores.cegado}",
       "enfocado": "¡Se concentra!",
       "enfurecido": "¡Se enfurece!",
-      "trabado": "¡No puede huir!",
+      "trabado": "¡{@banners.noEscapa}!",
       "atrapado": "¡Atrapado!",
       "revelados": "{@banners.revelados}",
       "aturdido": "¡Aturdido!",
@@ -9722,6 +9770,7 @@
     "mantoEspejo": "¡{@moves.mirror-coat}!",
     "reflejo": "¡{@moves.reflect}!",
     "pantallaDeLuz": "¡{@moves.light-screen}!",
+    "gigamelodia": "¡{@gmaxMoves.131.nombre}!",
     "recargando": "Recargando",
     "tira": {
       "eligeOtro": "elige otro · sale solo en {0}",
@@ -9736,7 +9785,10 @@
       "enCombate": "en combate: cambio en {0}",
       "cambioEn": "{@battleEvents.tira.cambioEn}",
       "nadieParaCambiar": "no hay a quién cambiar",
-      "terminaElMovimiento": "termina el {@names.movimiento} para cambiar"
+      "terminaElMovimiento": "termina el {@names.movimiento} para cambiar",
+      "dinamax": "un Dinamax no puede ser cambiado",
+      "atado": "el {@names.pokemon} está atado y no puede cambiar",
+      "por": "no puedes cambiar por {0}"
     },
     "sinPp": "{0}: sin PP"
   },
@@ -9950,9 +10002,7 @@
     "registroEntrada": "[REGISTRO] entrada",
     "registroObjetos": "[REGISTRO] nombres de objetos",
     "dinamaxFx": "[dinamax] efectos",
-    "dinamaxBarrera": "[dinamax] barrera",
     "gigamaxCupula": "[gigamax] cúpula",
-    "gigamaxCupulas": "[gigamax] cúpulas",
     "gigamaxMoneda": "[gigamax] moneda",
     "referenciaCircular": "[idioma] referencia circular: {0}",
     "megasNoPreparar": "[megas] no se pudo preparar",
@@ -10134,7 +10184,8 @@
     "nota": "Tus combates, logros y tiempo jugado.",
     "ver": "VER RESUMEN",
     "salon": "SALÓN DE LA FAMA",
-    "liga": "{@names.liga|mayus}",
+    "campeonLiga": "{@names.campeon|mayus} DE LA {@names.liga|mayus} {@names.pokemon|mayus}",
+    "campeonTorneo": "{@names.campeon|mayus} DEL TORNEO INDIVIDUAL",
     "fotoAnterior": "Foto anterior",
     "fotoSiguiente": "Foto siguiente",
     "eliminar": "{@onlineScreen.eliminar}",

@@ -17,6 +17,8 @@ import { t as textosCombate } from "/js/game/battle-events.js";
 // Dynamax Barrier while you cast a status attack: same shell as Protect
 // (blocks via Sr/Cr, with VFX and the "blocked" banner), but without locking the control
 // (the status attack already has it) and without Protect's 0.5 s cap.
+// dynamax.js raises and drops it through window.__PR_MAX_GUARD: loaded with the battle, so it goes up in the same tick on
+// every PC.
 
 var PAD = 1.5;
 var FRAG = `#version 300 es
@@ -123,13 +125,6 @@ class Escudo {
   }
 }
 
-function esDano(move) {
-  if (!move) return false;
-  if (move.poder > 0 || (move.danoFijo != null && move.danoFijo !== 0)) return true;
-  var f = window.__PR_FICHAS && move.id && window.__PR_FICHAS[move.id];
-  return !!(f && (f.poder > 0 || f.danoFijo));
-}
-
 class BarreraDinamax {
   constructor(ctx, caster) {
     this.id = nuevoId();
@@ -156,8 +151,8 @@ class BarreraDinamax {
     this.hit = Math.max(0, this.hit - dt / HIT_S);
     let c = this.caster;
     if (!c || !c.isAlive || c.isRetired || !c.__dinamax) return this.terminar();
-    // Stays on while you cast a status attack (not damage)
-    let sigue = c.isLocked && c.lockIsAttack && c.__dinamaxMove && !esDano(c.__dinamaxMove);
+    // Stays on while you cast a status move
+    let sigue = c.isLocked && c.lockIsAttack && window.__PR_DINAMAX.isStatus(c.__dinamaxMove);
     if (!sigue && !this.cayendo) {
       this.cayendo = true;
       this.caeT = 0;
@@ -279,14 +274,14 @@ class BarreraDinamax {
   }
 }
 
-export function poner(ctx, actor) {
+function poner(ctx, actor) {
   if (!ctx || !actor || actor.__dinamaxBarrera) return;
   let b = new BarreraDinamax(ctx, actor);
   actor.__dinamaxBarrera = b;
   lista(ctx).add(b);
 }
 
-export function quitar(actor) {
+function quitar(actor) {
   if (!actor || !actor.__dinamaxBarrera) return;
   // The update takes care of it when it sees you are no longer casting; we force the drop
   let b = actor.__dinamaxBarrera;
@@ -297,3 +292,5 @@ export function quitar(actor) {
   }
   actor.__dinamaxBarrera = null;
 }
+
+window.__PR_MAX_GUARD = { raise: poner, drop: quitar };

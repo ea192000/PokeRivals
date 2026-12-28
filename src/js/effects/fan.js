@@ -5,7 +5,7 @@ import { Ta as a, uo as o, Xi as s, Vi as c } from "/js/rules/regions.js";
 import { Gt as l } from "/js/game/curves.js";
 import { gt as u } from "/js/game/curves.js";
 import { Y as d, v as f, f as p } from "/js/game/curves.js";
-import { n as m } from "/js/effects/range.js";
+import { n as m, fanScale } from "/js/effects/range.js";
 import { l as h } from "/js/game/indicator-shapes.js";
 import { r as g } from "/js/game/release.js";
 import { t as _ } from "/js/rules/phase-rule.js";
@@ -47,6 +47,13 @@ function x(e) {
   return b[e] ?? y
 }
 
+// The table of the move with this attacker's length (fanScale); escala is for its drawing
+function sized(actor, move) {
+  let t = x(move.id),
+    escala = fanScale(actor, move);
+  return escala === 1 ? t : { ...t, alcance: t.alcance * escala, escala }
+}
+
 function S(e) {
   return e.alcance + e.paso
 }
@@ -64,7 +71,7 @@ var w = class extends _ {
     toco = null;
     recuperaHasta = 0;
     constructor(e, t, n, r) {
-      super(e, t, n), this.perfil = x(n.id), this.dir = m(t.pos, r, s(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(n.id === `blaze-kick` ? `Kick` : `Attack`, .12) || t.playHold(`Attack`, .12)
+      super(e, t, n), this.perfil = sized(t, n), this.dir = m(t.pos, r, s(t.direction)), t.lockControl(!0), t.faceTowardWorld(r), t.playHold(n.id === `blaze-kick` ? `Kick` : `Attack`, .12) || t.playHold(`Attack`, .12)
     }
     update(e) {
       switch (this.t += e, this.fase) {
@@ -131,8 +138,9 @@ var w = class extends _ {
     bot: {
       wants: (e, {
         d: t,
+        self: r,
         player: n
-      }) => t <= S(x(e.id)) * .85 + o.bodyRadius + c(n)
+      }) => t <= S(sized(r, e)) * .85 + o.bodyRadius + c(n)
     }
   },
   D = {
@@ -141,7 +149,7 @@ var w = class extends _ {
       move: n,
       toCursor: r
     }) {
-      let i = x(n.id);
+      let i = sized(t, n);
       e.ring(C(t.pos, r, i), r, i.alcance + o.bodyRadius, {
         gap: 0,
         fill: .22,
@@ -149,7 +157,7 @@ var w = class extends _ {
       })
     },
     wouldHit(e) {
-      let t = x(e.move.id),
+      let t = sized(e.caster, e.move),
         n = C(e.caster.pos, e.toCursor, t);
       return h(e, `melee`).some(i => r(n, e.toCursor, t.alcance, t.arco, o.bodyRadius + c(i), i.pos))
     }

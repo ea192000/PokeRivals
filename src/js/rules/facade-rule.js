@@ -3,7 +3,7 @@ import { Ta as s, Ui as c, uo as l, Xi as u, Vi as d } from "/js/rules/regions.j
 import { Gt as f } from "/js/game/curves.js";
 import { gt as p, l as m, yt as h, ht as g } from "/js/game/curves.js";
 import { xn as _, v, $ as y, y as b } from "/js/game/curves.js";
-import { n as x, t as S } from "/js/effects/range.js";
+import { n as x, t as S, zoneScale } from "/js/effects/range.js";
 import { l as C } from "/js/rules/rules.js";
 var w = .45,
   T = class {
@@ -20,7 +20,7 @@ var w = .45,
     hitsAtStart;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.destino = r, this.origin = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.play(`Charge`, !0)
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.destino = r, this.origin = t.pos, this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.faceTowardWorld(r), t.play(`Charge`, !0)
     }
     update(e) {
       if (this.caster.isRetired) return this.released = !0, this.fase = `fin`, !0;
@@ -55,7 +55,7 @@ var w = .45,
     }
     slam() {
       this.land(), this.fase = `aplaston`, this.t = 0;
-      let e = y(this.ctx, this.caster).filter(e => !e.isInvulnerable && c(`melee`, e.estado) > 0 && t(this.destino, e.pos, e.estado, d(e)));
+      let e = y(this.ctx, this.caster).filter(e => !e.isInvulnerable && c(`melee`, e.estado) > 0 && t(this.destino, e.pos, e.estado, d(e), this.zone));
       this.pego = !1;
       for (let t of e) {
         let e = v(this.ctx, this.caster, t, {

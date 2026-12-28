@@ -7,7 +7,7 @@
 import { prMistBall as e, Pi as t } from "/js/rules/regions.js";
 import { uo as n } from "/js/rules/regions.js";
 import { gt as r } from "/js/game/curves.js";
-import { t as i } from "/js/effects/range.js";
+import { t as i, zoneScale } from "/js/effects/range.js";
 import { s as a, o } from "/js/game/indicator-shapes.js";
 import { O as s } from "/js/rules/rules.js";
 import { t as c } from "/js/effects/hoenn-projectiles.js";
@@ -40,10 +40,10 @@ var f = {
   cast: (e, t, n, r) => d(e, t, n, r, t => e.fx.add(new c(e, t))),
   indicator: {
     draw(e, t) {
-      e.arrow(t.caster.pos, s(t, t.facing), i(t.move), o(u.radio))
+      e.arrow(t.caster.pos, s(t, t.facing), i(t.move), o(u.radio * zoneScale(t.caster)))
     },
     wouldHit(e) {
-      return a(e, `proyectil`, e.caster.pos, s(e, e.toCursor), i(e.move), () => u.radio + n.bodyRadius)
+      return a(e, `proyectil`, e.caster.pos, s(e, e.toCursor), i(e.move), () => u.radio * zoneScale(e.caster) + n.bodyRadius)
     }
   }
 };

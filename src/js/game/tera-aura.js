@@ -34,6 +34,8 @@ var COLORES = {
   steel: 0xb8b8d0,
   fairy: 0xee99ac
 };
+// Tera Blast's crystals have the color of the crystallized body (attacks/tera-blast.js)
+export { COLORES as teraColors };
 
 var CADENCIA = 0.32;
 var azar = (a, b) => a + Math.random() * (b - a);

@@ -11,7 +11,7 @@ import { gt as m, o as h, t as g } from "/js/game/curves.js";
 import { n as _, t as v, u as y } from "/js/game/textures.js";
 import { Q as b, v as x, $ as S } from "/js/game/curves.js";
 import { n as C, t as w } from "/js/effects/projectiles.js";
-import { i as ee, n as T, t as E } from "/js/effects/range.js";
+import { i as ee, n as T, t as E, zoneScale } from "/js/effects/range.js";
 import { a as D } from "/js/game/stream.js";
 import { s as O, o as te } from "/js/game/indicator-shapes.js";
 import { n as k, t as A } from "/js/game/visual-random.js";
@@ -38,8 +38,8 @@ var K = {
   contacto: `proyectil`
 };
 
-function q() {
-  return K.radio + u.bodyRadius
+function q(zone) {
+  return K.radio * zone + u.bodyRadius
 }
 
 function J(e, t) {
@@ -189,7 +189,7 @@ void main() {
     }
     dibujar(e) {
       let t = this.regla,
-        n = W(this.ctx.fx.camX, t.pos, K.radio) * Z.nube;
+        n = W(this.ctx.fx.camX, t.pos, K.radio * t.zone) * Z.nube;
       if (this.finAt >= 0) {
         let e = g((this.time - this.finAt) / Z.dispersa);
         if (this.ultimo && e < 1) {
@@ -289,7 +289,7 @@ void main() {
       for (; this.acc.llama >= 1;) {
         --this.acc.llama;
         let e = A(0, Math.PI * 2),
-          n = A(40, 80) * r,
+          n = A(40, 80) * r * this.regla.zone,
           i = A(.16, .24);
         this.ctx.fx.particles.spawn({
           texture: v().spark,
@@ -396,7 +396,7 @@ void main() {
     presupuesto = V.presupuesto;
     guiando = !0;
     constructor(e, t, n, r) {
-      super(e, t, n), this.speed = n.velocidad ?? K.velocidad, this.alcance = E(n) || K.alcance, this.dir = T(t.pos, r, d(t.direction)), this.lastAim = r, this.pos = this.mano(), this.info = {
+      super(e, t, n), this.zone = zoneScale(t), this.speed = n.velocidad ?? K.velocidad, this.alcance = E(n) || K.alcance, this.dir = T(t.pos, r, d(t.direction)), this.lastAim = r, this.pos = this.mano(), this.info = {
         owner: t,
         move: n,
         pos: this.pos,
@@ -404,7 +404,7 @@ void main() {
           x: 0,
           z: 0
         },
-        radio: K.radio
+        radio: K.radio * this.zone
       }, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Special`, `Shoot`)
     }
     update(e) {
@@ -538,7 +538,7 @@ void main() {
             x: e.x + (t.x - e.x) * i,
             z: e.z + (t.z - e.z) * i
           };
-        f(a, r.pos) <= q() + p(r) && (!n || i < n.k) && (n = {
+        f(a, r.pos) <= q(this.zone) + p(r) && (!n || i < n.k) && (n = {
           r,
           at: a,
           k: i
@@ -582,7 +582,7 @@ var ae = {
       toCursor: a
     }) {
       let s = E(i);
-      e.arrow(r.pos, a, o(r.pos, a, s, t(n)), te(K.radio));
+      e.arrow(r.pos, a, o(r.pos, a, s, t(n)), te(K.radio * zoneScale(r)));
       let c = $(n, r, a, s);
       c && e.target(c.pos, a, u.bodyRadius * 1.3, {
         gap: 0,
@@ -592,7 +592,7 @@ var ae = {
     wouldHit(e) {
       let n = E(e.move),
         r = $(e.ctx, e.caster, e.toCursor, n);
-      return r && !r.isInvulnerable ? !0 : O(e, K.contacto, e.caster.pos, e.toCursor, o(e.caster.pos, e.toCursor, n, t(e.ctx)), q)
+      return r && !r.isInvulnerable ? !0 : O(e, K.contacto, e.caster.pos, e.toCursor, o(e.caster.pos, e.toCursor, n, t(e.ctx)), () => q(zoneScale(e.caster)))
     }
   }
 };

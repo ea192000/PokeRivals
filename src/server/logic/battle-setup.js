@@ -35,11 +35,11 @@
     var propio = o.propio, rival = o.rival, red = o.red, opciones = o.opciones, desafio = o.desafio;
     marcarPuesto(propio);
     // Training with a double TEAM: you handle the first half and the rest enters with a
-    // CPU ally (Misty) on your side. With a single Pokémon there is nobody to split.
+    // CPU ally (the one chosen in TRAINING) on your side. With a single Pokémon there is nobody to split.
     var aliados = [];
     if (o.entrenamiento && o.entrenamiento.equipo === "doble" && propio.length > 1) {
       var corteAliado = Math.ceil(propio.length / 2);
-      aliados.push({ entrenador: "misty", equipo: propio.slice(corteAliado), ia: { habilidad: 5, personalidad: "balanceado" } });
+      aliados.push({ entrenador: opciones.allyTrainer, equipo: propio.slice(corteAliado), ia: { habilidad: 5, personalidad: "balanceado" } });
       propio = propio.slice(0, corteAliado);
     }
     // Doubles tournament: your leftover starters go to the ally; if none are left, theirs

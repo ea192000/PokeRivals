@@ -12,6 +12,9 @@ import {
   Q as o,
   Y as s
 } from "/js/game/index.js";
+import {
+  powerByHp
+} from "/js/effects/move-types.js";
 var c = e => ({
   moveId: e.id,
   poder: e.poder,
@@ -113,42 +116,21 @@ var u = {
     alcance: 24,
     radio: 16
   },
-  y = [{
-    hasta: .1,
-    poder: 120
-  }, {
-    hasta: .2,
-    poder: 100
-  }, {
-    hasta: 1 / 3,
-    poder: 80
-  }, {
-    hasta: 2 / 3,
-    poder: 60
-  }, {
-    hasta: 1,
-    poder: 40
-  }];
+  // Reversal: the less HP left, the more it pushes and stuns, and the redder its drawing (its power: move-types.js)
+  y = [.1, .2, 1 / 3, 2 / 3, 1];
 
 function b(e, t) {
   let n = t > 0 ? Math.max(0, e) / t : 1,
-    r = y.findIndex(e => n <= e.hasta);
+    r = y.findIndex(e => n <= e);
   return y.length - 1 - (r < 0 ? y.length - 1 : r)
-}
-
-function x(e, t) {
-  let n = b(e, t);
-  return y[y.length - 1 - n]?.poder ?? 40
 }
 var S = y.length,
   C = e => Math.min(1, Math.max(0, e / (y.length - 1))),
   w = l(_, (e, t, n, r) => {
-    let i = x(t.hp, t.maxHp),
-      o = C(b(t.hp, t.maxHp));
+    let o = C(b(t.hp, t.maxHp));
     return {
       out: a(e, t, r, {
         ...c(n),
-        poder: i,
         knockback: _.empuje + 30 * o,
         stun: .22 + .16 * o
       }, t.pos)
@@ -212,7 +194,7 @@ function j(e, t, n, r) {
   };
   return (i.x - e.x) * t.x + (i.z - e.z) * t.z > 0 ? i : e
 }
-var M = e => x(e.hp, e.maxHp) >= 80;
+var M = e => powerByHp(e) >= 80;
 export {
   C as _, v as a, A as b, T as c, p as d, w as f, b as g, j as h, d as i, m as l, k as m, u as n, h as o, g as p, _ as r, E as s, S as t, D as u, M as v, O as y
 };

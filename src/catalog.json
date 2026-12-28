@@ -259,7 +259,7 @@
    "id": "embestidas",
    "numero": 2,
    "titulo": "Embestidas: para llegar al rival (gap closers)",
-   "frase": "Todas arrancan con un aviso cortable, después no las frenan, y al conectar dan impulso. Las usa el que pelea de cerca para entrar. Si fallas, quedas tirado al final del recorrido.",
+   "frase": "Todas arrancan con un aviso cortable, después no las frenan. Las usa el que pelea de cerca para entrar. Si fallas, quedas tirado al final del recorrido.",
    "movimientos": [
     {
      "id": "double-edge"
@@ -401,6 +401,15 @@
     },
     {
      "id": "heat-crash"
+    },
+    {
+     "id": "return"
+    },
+    {
+     "id": "frustration"
+    },
+    {
+     "id": "veevee-volley"
     }
    ]
   },
@@ -758,6 +767,21 @@
     },
     {
      "id": "rock-wrecker"
+    },
+    {
+     "id": "weather-ball"
+    },
+    {
+     "id": "tera-blast"
+    },
+    {
+     "id": "natural-gift"
+    },
+    {
+     "id": "dream-eater"
+    },
+    {
+     "id": "nightmare"
     }
    ]
   },
@@ -804,12 +828,6 @@
      "id": "egg-bomb"
     },
     {
-     "id": "dream-eater"
-    },
-    {
-     "id": "nightmare"
-    },
-    {
      "id": "blast-burn"
     },
     {
@@ -835,6 +853,9 @@
     },
     {
      "id": "sky-drop"
+    },
+    {
+     "id": "pika-papow"
     }
    ]
   },
@@ -915,6 +936,9 @@
     },
     {
      "id": "seed-flare"
+    },
+    {
+     "id": "terrain-pulse"
     }
    ]
   },
@@ -1337,6 +1361,9 @@
     },
     {
      "id": "draining-kiss"
+    },
+    {
+     "id": "terrain-pulse"
     }
    ]
   },
@@ -1384,6 +1411,12 @@
     },
     {
      "id": "gravity"
+    },
+    {
+     "id": "weather-ball"
+    },
+    {
+     "id": "terrain-pulse"
     }
    ]
   },
@@ -1451,6 +1484,9 @@
     },
     {
      "id": "super-fang"
+    },
+    {
+     "id": "nightmare"
     },
     {
      "id": "psywave"
@@ -1523,6 +1559,27 @@
     },
     {
      "id": "present"
+    },
+    {
+     "id": "weather-ball"
+    },
+    {
+     "id": "terrain-pulse"
+    },
+    {
+     "id": "return"
+    },
+    {
+     "id": "frustration"
+    },
+    {
+     "id": "pika-papow"
+    },
+    {
+     "id": "veevee-volley"
+    },
+    {
+     "id": "natural-gift"
     }
    ]
   },
@@ -1579,6 +1636,15 @@
     },
     {
      "id": "focus-energy"
+    },
+    {
+     "id": "crabhammer"
+    },
+    {
+     "id": "stone-edge"
+    },
+    {
+     "id": "razor-leaf"
     }
    ]
   },
@@ -2144,6 +2210,15 @@
     },
     {
      "id": "horn-drill"
+    },
+    {
+     "id": "return"
+    },
+    {
+     "id": "frustration"
+    },
+    {
+     "id": "veevee-volley"
     }
    ]
   }

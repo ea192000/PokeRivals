@@ -207,57 +207,38 @@
       window.__PR_FONDO.publico(false);
       window.__PR_FONDO.poner(actual);
     }
-    var mover = function (paso) {
-      var i = mapas.indexOf(self.s.config().mapa);
-      self.s.guardarConfig({ mapa: mapas[(i + paso + mapas.length) % mapas.length] });
-      self.pintarArena(true);
-    };
-    // The team selector's arrows (flecha-eq), as tall as the TV. With data-foco it is reachable with the gamepad; on
-    // changing, focus stays on the same arrow
-    var flecha = function (lado, paso, foco, etiqueta) {
-      var b = api.boton(el("span", "punta-flecha"), function () {
-        mover(paso);
-        var nueva = self.selector.querySelector('[data-foco="' + foco + '"]');
-        if (nueva && document.activeElement === document.body) nueva.focus({ focusVisible: true });
-      }, { rol: "secundario", clase: "flecha-eq flecha-arena " + lado, etiqueta: etiqueta });
-      b.querySelector(".punta-flecha").setAttribute("aria-hidden", "true");
-      b.dataset.forma = "/8 /8";
-      b.dataset.foco = foco;
-      return b;
-    };
-    var antes = flecha("izq", -1, "arena-antes", t.anterior);
-    var despues = flecha("der", 1, "arena-despues", t.siguiente);
-    // Preview: the same stadium as the background (stands, the arena's floor), small, inside a TV, with a TV static
-    // layer. Built once: __PR_FONDO changes the floor of every stadium when the arena changes
+    // Built once: on changing the arena its name changes (the arrows') and __PR_FONDO changes the floor of every stadium
     if (!this.tv) {
+      // Preview: the same stadium as the background (stands, the arena's floor), small, inside a TV, with a TV static layer
       this.estatica = el("canvas", "estatica-tv");
       this.estatica.width = 110;
       this.estatica.height = 62;
       this.tv = el("div", "tv-arena", el("div", "lienzo-tv-arena", api.fondo({ modo: "natural", quieto: true })), this.estatica);
+      var fondoMarco = el("span", "fondo-arena-entrenamiento");
+      // Same cut corners as the trainer cards beside it
+      fondoMarco.dataset.forma = "/16 /16";
+      fondoMarco.setAttribute("aria-hidden", "true");
+      this.selector.replaceChildren(
+        fondoMarco,
+        el("span", "ti", t.arena),
+        this.tv,
+        window.__PR_TRAINER_PICK.selector(api, {
+          foco: "arena",
+          etiquetaAntes: t.anterior,
+          etiquetaDespues: t.siguiente,
+          nombre: function () { return api.mapa(self.s.config().mapa); },
+          mover: function (paso) {
+            var i = mapas.indexOf(self.s.config().mapa);
+            self.s.guardarConfig({ mapa: mapas[(i + paso + mapas.length) % mapas.length] });
+            self.pintarArena(true);
+          },
+        }));
     }
-    var fondoMarco = el("span", "fondo-arena-entrenamiento");
-    // Same cut corners as the trainer cards beside it
-    fondoMarco.dataset.forma = "/16 /16";
-    fondoMarco.setAttribute("aria-hidden", "true");
-    this.selector.replaceChildren(
-      fondoMarco,
-      el("span", "ti", t.arena),
-      antes,
-      this.tv,
-      despues,
-      el("span", "nombre-arena-entrenamiento", api.mapa(actual)));
     this.colorDelPiso(actual);
     // Static: a quarter of a second on changing; always with "random"
     this.ponerEstatica(actual === "azar" ? Infinity : cambio ? 250 : 0);
-    this.mover = mover;
-    if (this.raiz) api.formar(this.selector);
   };
 
-  // Each card: the side's mode (individual or double) and who handles each trainer, with the gyms' seals: cyan for a
-  // player, magenta for the CPU. Your side: Red is player 1 and Misty (double) the CPU, or player 2 when multiplayer
-  // is on with P2 as the ally. The rival's: Blue is the CPU, or player 2 when multiplayer is on with P2 as the rival
-  // (also with P2 as the ally if your side has no Misty: multiplayer.js gives P2 to the rival then); Brock (double)
-  // is always the CPU
   // The arena frame takes the average color of the floor shown in the TV (lightened), so it works for every arena;
   // neutral with "random" or while it is not known
   Pantalla.prototype.colorDelPiso = function (mapa) {
@@ -286,8 +267,17 @@
     });
   };
 
+  // Each card: the side's mode (individual or double) and who handles each trainer, with the gyms' seals: cyan for a
+  // player, magenta for the CPU. Your side: the first one is player 1 and the ally (double) the CPU, or player 2 when
+  // multiplayer is on with P2 as the ally. The rival's: the first one is the CPU, or player 2 when multiplayer is on
+  // with P2 as the rival (also with P2 as the ally if your side has none: multiplayer.js gives P2 to the rival then);
+  // the second one (double) is always the CPU.
+  // Each trainer has its name below between its arrows, like the arena; the one beside it on its side is skipped
+  // (trainer-pick.js)
+  var TRAINER_SCALE = 1.65; // what fits between the card's header and the names
+  var PARTNER = { player: "ally", ally: "player", rival: "rivalAlly", rivalAlly: "rival" };
   Pantalla.prototype.pintarEntrenadores = function () {
-    var api = this.api, t = textos(), c = this.s.config();
+    var api = this.api, t = textos(), s = this.s, c = s.config(), PICK = window.__PR_TRAINER_PICK;
     var multi = window.__PR_MULTIJUGADOR;
     var conAliada = c.equipo === "doble";
     var p2Aliada = !!(multi && multi.activo()) && multi.bandoP2() === "aliado" && conAliada;
@@ -297,15 +287,51 @@
       s.dataset.forma = "/ /";
       return s;
     };
+    // RANDOM first, then the ones this seat can have, in the game's order
+    var options = function (seat) {
+      var can = s.trainers(seat);
+      return [PICK.RANDOM].concat(api.entrenadores().filter(function (id) { return can.indexOf(id) !== -1; }));
+    };
+    // The ally of a pair, while it is shown, is never the same trainer (it could be from before the double mode)
+    var settle = function (seat) {
+      var id = PICK.step(options(seat), c.trainers[seat], c.trainers[PARTNER[seat]], 0), change = {};
+      if (id === c.trainers[seat]) return;
+      change[seat] = c.trainers[seat] = id;
+      s.guardarConfig({ trainers: change });
+    };
+    if (conAliada) settle("ally");
+    if (c.oponentes === "doble") settle("rivalAlly");
+    // A trainer over its name. Only its drawing is made again when it changes: the focus stays on the arrow
+    var pick = function (q, withPartner) {
+      var place = el("div", "trainer-pick");
+      var draw = function () {
+        var fig = api.entrenador(PICK.figure(c.trainers[q.seat]), TRAINER_SCALE, q.espejo), now = place.querySelector(".figura-entrenador");
+        fig.setAttribute("aria-hidden", "true");
+        if (now) now.replaceWith(fig); else place.prepend(fig);
+      };
+      draw();
+      place.appendChild(PICK.selector(api, {
+        foco: "trainer-" + q.seat,
+        etiquetaAntes: t.trainerPrev,
+        etiquetaDespues: t.trainerNext,
+        nombre: function () { return PICK.name(c.trainers[q.seat]); },
+        mover: function (dir) {
+          var change = {};
+          change[q.seat] = c.trainers[q.seat] = PICK.step(options(q.seat), c.trainers[q.seat], withPartner ? c.trainers[PARTNER[q.seat]] : null, dir);
+          s.guardarConfig({ trainers: change });
+          draw();
+        },
+      }));
+      return place;
+    };
     var ficha = function (lado, modo, quienes) {
       var fondo = el("span", "fondo-ficha");
       fondo.dataset.forma = "/16 /16";
       fondo.setAttribute("aria-hidden", "true");
       var figuras = el("div", "figuras-entreno");
-      figuras.setAttribute("aria-hidden", "true");
       var sellos = el("span", "sellos-entreno");
       quienes.forEach(function (q) {
-        figuras.appendChild(api.entrenador(q.id, 2, q.espejo));
+        figuras.appendChild(pick(q, quienes.length > 1));
         sellos.appendChild(sello(q.jugador));
       });
       var f = el("div", "ficha-entreno " + lado,
@@ -315,11 +341,11 @@
       f.setAttribute("role", "group");
       return f;
     };
-    // Red and Blue nearest the arena: Misty left of Red, Brock right of Blue
-    var tuyos = [{ id: "rojo", jugador: t.jugador1 }];
-    if (conAliada) tuyos.unshift({ id: "misty", jugador: p2Aliada ? t.jugador2 : null });
-    var rivales = [{ id: "azul", espejo: true, jugador: p2Rival ? t.jugador2 : null }];
-    if (c.oponentes === "doble") rivales.push({ id: "brock", espejo: true, jugador: null });
+    // The first of each side nearest the arena
+    var tuyos = [{ seat: "player", jugador: t.jugador1 }];
+    if (conAliada) tuyos.unshift({ seat: "ally", jugador: p2Aliada ? t.jugador2 : null });
+    var rivales = [{ seat: "rival", espejo: true, jugador: p2Rival ? t.jugador2 : null }];
+    if (c.oponentes === "doble") rivales.push({ seat: "rivalAlly", espejo: true, jugador: null });
     // Seals read in the same order as the trainers
     this.entrenadores.replaceChildren(ficha("tu", c.equipo, tuyos), ficha("rival", c.oponentes, rivales));
     if (this.raiz) api.formar(this.entrenadores);

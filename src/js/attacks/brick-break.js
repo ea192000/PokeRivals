@@ -181,8 +181,10 @@ var J = .55,
       this.caster.x = r.x, this.caster.z = r.z, t >= 1 && this.land(!0)
     }
     land(e) {
-      let t = U(this.origin, this.dir, this.alcance);
-      e && u(this.caster, t, this.radio, this.ctx.actors);
+      let t = U(this.origin, this.dir, this.alcance),
+        side = this.ctx.ladoDe?.(this.caster);
+      // Only the rivals' barriers, never the ally's
+      e && u(this.caster, t, this.radio, this.ctx.actors.filter(a => side === void 0 || this.ctx.ladoDe(a) !== side));
       let n = e ? K(this.origin, this.dir, this.alcance, d(this.ctx, this.caster), this.radio + s.bodyRadius) : null;
       this.impacto = {
         at: t,

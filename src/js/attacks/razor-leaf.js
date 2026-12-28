@@ -16,6 +16,7 @@ import {
 import {
   $ as d,
   J as ee,
+  Lt as critChance,
   c as f,
   gt as p,
   hn as te,
@@ -173,7 +174,8 @@ var z = {
         contacto: `proyectil`,
         factor: this.cfg.factor,
         knockback: this.cfg.empuje,
-        stun: this.cfg.aturdimiento
+        stun: this.cfg.aturdimiento,
+        critico: this.cfg.critico
       }, n);
       this.golpes.set(t, (this.golpes.get(t) ?? 0) + 1), this.cfg.alGolpear?.(this, r), this.emitirHoja(e, `corte`, {
         a: t,
@@ -937,7 +939,11 @@ function createLeafAttack(reglas, cfg = k) {
     }
   }
 }
-var fe = createLeafAttack(l);
+// Every leaf has the high critical chance. Leaf Storm, built with the same function, does not
+var fe = createLeafAttack(l, {
+  ...k,
+  critico: critChance.alto
+});
 export {
   createLeafAttack,
   fe as

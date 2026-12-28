@@ -183,10 +183,13 @@ var D = {
         } : null;
       r && (this.recorrido = r.d);
       let i = this.at(this.recorrido);
-      return this.info.pos = i, r ? (this.explode(this.perfil.alCuerpo ? r.id.pos : r.at, r.id), !0) : this.recorrido >= this.largo && (this.explode(i, null), !0)
+      return this.info.pos = i, r ? (this.explode(this.perfil.alCuerpo ? r.id.pos : r.at, r.id, r.at), !0) : this.recorrido >= this.largo && (this.explode(i, null), !0)
     }
-    explode(e, t) {
+    // ball: where it was when it touched `t`. With pushFromBall it pushes `t` from there (from the centre of its own body, where
+    // alCuerpo opens the burst, it would not move)
+    explode(e, t, ball) {
       v(this.ctx).delete(this.info);
+      let touched = this.perfil.pushFromBall ? t : null;
       for (let t of this.blancos()) {
         if (!E(e, t.pos, this.radio)) continue;
         let n = m(this.ctx, this.caster, t.id, {
@@ -197,7 +200,7 @@ var D = {
           contacto: this.perfil.contacto,
           knockback: this.perfil.empuje,
           stun: this.perfil.aturdimiento
-        }, e);
+        }, t.id === touched ? ball : e);
         if (!n) continue;
         this.golpeados.push(t.id), this.fuerte ||= n.efectividad > 1;
         let r = this.move.bajar;

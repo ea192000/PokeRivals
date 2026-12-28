@@ -4,7 +4,7 @@ import { n as armar } from "/js/effects/boost-aura.js";
 import { t as Base } from "/js/effects/boost-text.js";
 import { l as avance } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
-import { sprite } from "/js/effects/rise-pieces.js";
+import { sprite, pieceScale } from "/js/effects/rise-pieces.js";
 
 var Coraza = class extends Base {
   mitadA;
@@ -24,7 +24,7 @@ var Coraza = class extends Base {
       return
     }
     let t = e.spriteScreenCenter,
-      n = e.depthScale * e.sizeFactor,
+      n = pieceScale(e),
       r = this.applied ? avance(this.sinceApply, 0, .28) : 0,
       i = this.apagado(),
       a = (this.applied ? 1 : .55 + .45 * this.windup) * (1 - r);

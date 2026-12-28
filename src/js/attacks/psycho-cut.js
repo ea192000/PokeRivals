@@ -3,7 +3,7 @@ import { Lt as n } from "/js/game/curves.js";
 import { ja as r, uo as i } from "/js/rules/regions.js";
 import { gt as a, o, t as s } from "/js/game/curves.js";
 import { n as c, t as l, u } from "/js/game/textures.js";
-import { t as d } from "/js/effects/range.js";
+import { t as d, zoneScale } from "/js/effects/range.js";
 import { s as f, o as p } from "/js/game/indicator-shapes.js";
 import { O as m } from "/js/rules/rules.js";
 import { n as h, t as g } from "/js/game/visual-random.js";
@@ -364,7 +364,7 @@ void main() {
       for (; this.acc.junta >= 1;) {
         --this.acc.junta;
         let e = g(0, Math.PI * 2),
-          n = g(22, 40) * r,
+          n = g(22, 40) * r * this.regla.zone,
           i = g(.14, .22);
         this.ctx.fx.particles.spawn({
           texture: l().spark,
@@ -472,10 +472,10 @@ var R = {
   cast: (e, t, n, r) => L(e, t, n, r, t => e.fx.add(new I(e, t))),
   indicator: {
     draw(e, t) {
-      e.arrow(t.caster.pos, m(t, t.facing), d(t.move), p(D.radio))
+      e.arrow(t.caster.pos, m(t, t.facing), d(t.move), p(D.radio * zoneScale(t.caster)))
     },
     wouldHit(e) {
-      return f(e, `proyectil`, e.caster.pos, m(e, e.toCursor), d(e.move), () => D.radio + i.bodyRadius)
+      return f(e, `proyectil`, e.caster.pos, m(e, e.toCursor), d(e.move), () => D.radio * zoneScale(e.caster) + i.bodyRadius)
     }
   }
 };

@@ -43,7 +43,7 @@ var p = {
     acc = 0;
     finEn = null;
     constructor(e, t) {
-      super(e, t), this.racha = this.caster.menores.rachaDeRodar, this.brillo = l(a().glow, this.calor), e.fx.world.addChild(this.brillo)
+      super(e, t), this.racha = this.caster.menores.streak, this.brillo = l(a().glow, this.calor), e.fx.world.addChild(this.brillo)
     }
     get calor() {
       return p.calor[Math.min(this.racha, p.calor.length - 1)] ?? p.piedraClara

@@ -1,5 +1,6 @@
 import {
   e5_bide as reglas,
+  Pi as aviso,
   $a as mapaDe,
   no as dentroDelMapa,
   Ui as tocaPor,
@@ -26,13 +27,19 @@ import {
 import {
   t as VistaDeRegla
 } from "/js/rules/rule-visual.js";
+import {
+  zoneScale,
+  chargeReach
+} from "/js/effects/range.js";
 
 // Bide: when cast you choose a direction. It holds for 1.2 s inside a red sphere: it takes the
 // damage, but is neither interrupted nor pushed. Then it shoots off towards where it aimed and returns
 // double what it received to the first one it touches (fixed damage: the text ÷ 0.4). If nobody is there, it fails.
+// With its Z crystal it does not wait to receive a hit: it shoots off after a short warning and hits with power.
 var T = {
     aguanta: 1.2,
     velocidad: 720,
+    choque: 2.2,
     devuelve: 2,
     recupera: .2
   },
@@ -50,6 +57,9 @@ class Venganza extends ReglaPorFases {
     this.dir = direccion(caster.pos, punto, dirDe(caster.direction));
     this.alcance = alcanceDe(move) || 180;
     this.vidaAntes = caster.hp;
+    this.touch = chargeReach(caster, T.choque);
+    this.zPower = window.__PR_Z?.fixedPower?.(caster, move.id) ?? 0;
+    this.holds = this.zPower ? aviso.corto : T.aguanta;
     caster.lockControl(!0), caster.faceTowardWorld(punto), caster.setArmored(!0), caster.playHold?.(`Charge`, 0);
     this.emitirFase(`aguanta`);
   }
@@ -61,7 +71,7 @@ class Venganza extends ReglaPorFases {
       c.setArmored(!0), c.lockControl(!0);
       c.hp < this.vidaAntes && (this.recibido += this.vidaAntes - c.hp);
       this.vidaAntes = c.hp;
-      this.t >= T.aguanta && (this.fase = `carrera`, this.t = 0, this.origen = c.pos, c.setArmored(!1), c.releaseHold?.(), c.playHold?.(`Attack`, .5), this.emitirFase(`sale`));
+      this.t >= this.holds && (this.fase = `carrera`, this.t = 0, this.origen = c.pos, c.setArmored(!1), c.releaseHold?.(), c.playHold?.(`Attack`, .5), this.emitirFase(`sale`));
       return !1;
     }
     if (this.fase === `carrera`) {
@@ -83,21 +93,21 @@ class Venganza extends ReglaPorFases {
   tocado() {
     for (let e of rivales(this.ctx, this.caster)) {
       if (e.isInvulnerable || tocaPor(`melee`, e.estado) === 0) continue;
-      if (Math.hypot(e.x - this.caster.x, e.z - this.caster.z) <= cuerpo.bodyRadius * 2.2) return e;
+      if (Math.hypot(e.x - this.caster.x, e.z - this.caster.z) <= this.touch) return e;
     }
     return null;
   }
   chocar(b) {
-    let dano = this.recibido * T.devuelve / .4;
+    let dano = this.zPower || this.recibido * T.devuelve / .4;
     let r = dano > 0 ? golpear(this.ctx, this.caster, b, {
       moveId: this.move.id,
-      poder: 0,
+      poder: this.zPower,
       clase: this.move.clase,
       tipo: this.move.tipo,
       contacto: `melee`,
       knockback: 40,
       stun: .25,
-      danoFijo: dano
+      ...this.zPower ? {} : { danoFijo: dano }
     }, this.caster.pos) : null;
     dano > 0 || emitir(this.ctx, {
       tipo: `cartel`,
@@ -127,6 +137,7 @@ class VistaVenganza extends VistaDeRegla {
   acc = 0;
   constructor(ctx, regla) {
     super(ctx, regla);
+    this.zone = zoneScale(this.caster);
     this.g = this.pieza(new Lienzo());
     (this.caster.container.parent ?? ctx.fx.world).addChild(this.g);
   }
@@ -201,8 +212,8 @@ class VistaVenganza extends VistaDeRegla {
       x: q.x,
       y: q.y,
       life: .28,
-      scaleFrom: .4 * s,
-      scaleTo: 1.4 * s,
+      scaleFrom: .4 * this.zone * s,
+      scaleTo: 1.4 * this.zone * s,
       alphaFrom: .9,
       alphaTo: 0,
       tint: COLOR.esfera,
@@ -232,7 +243,7 @@ var d = {
       move: n,
       toCursor: r
     }) {
-      e.arrow(t.pos, r, alcanceDe(n) || 180, 14)
+      e.arrow(t.pos, r, alcanceDe(n) || 180, cuerpo.bodyRadius * zoneScale(t))
     },
     wouldHit: () => !0
   }

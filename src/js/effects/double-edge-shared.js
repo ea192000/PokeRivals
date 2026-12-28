@@ -5,9 +5,12 @@ import {
 import {
   Zr as n,
   ja as r,
-  uo as i,
   zi as a
 } from "/js/rules/regions.js";
+import {
+  zoneScale,
+  chargeReach
+} from "/js/effects/range.js";
 import {
   a as o,
   c as s,
@@ -37,7 +40,9 @@ import {
 } from "/js/effects/charge-shared.js";
 import {
   i as C,
-  t as w
+  t as w,
+  warm,
+  warmUniforms
 } from "/js/effects/hyper-beam-shader.js";
 var T = {
   ancho: 2.15,
@@ -95,12 +100,10 @@ uniform float uSeed;
 uniform float uShock;
 uniform float uBoost;
 uniform float uAlpha;
+uniform float uFront;  // 1: the light of the nose; 0: only an aura around the body, its outline waves like a flame
 uniform vec4 uColor;
 
-const vec3 CORE = vec3(1.00, 1.00, 1.00);
-const vec3 HOT = vec3(1.00, 0.97, 0.86);
-const vec3 GOLD = vec3(1.00, 0.83, 0.45);
-const vec3 AMBER = vec3(1.00, 0.62, 0.24);
+${warm}
 
 ${h}
 
@@ -117,6 +120,11 @@ void main() {
   float s = vUV.x;
   float r = vUV.y;
   float t = uTime;
+  if (uFront < 0.5) {
+    vec2 wave = vec2(fbm(vec2(s, r) * 2.4 + vec2(t * 3.0, uSeed)), fbm(vec2(r, s) * 2.4 + vec2(uSeed + 5.0, t * 3.0))) - 0.5;
+    s += wave.x * 0.8;
+    r += wave.y * 0.8;
+  }
   float st = clamp(uStretch, 0.0, 1.0);
   float nose = 1.05 + 0.15 * st;
   float lt = mix(1.05, max(1.05, uTail), st);
@@ -139,16 +147,17 @@ void main() {
   float fres = y * y;
   // vetas que corren hacia atrás, a lo largo
   float streak = smoothstep(0.58, 0.9, noise(vec2(s * 0.8 + t * mix(4.0, 18.0, st), r * 5.5 + uSeed * 2.0)));
-  float noseF = smoothstep(-0.2, nose, s);
-  float core = exp(-((s - 0.45) * (s - 0.45) * 1.3 + r * r * 2.2)) * (0.85 + 0.15 * sin(t * 30.0));
+  float noseF = smoothstep(-0.2, nose, s) * uFront;
+  float core = exp(-((s - 0.45) * (s - 0.45) * 1.3 + r * r * 2.2)) * (0.85 + 0.15 * sin(t * 30.0)) * uFront;
 
-  float heat = 0.45 + 0.42 * noseF + 0.35 * core + 0.18 * streak - 0.5 * tailF + (n - 0.5) * 0.35 + 0.25 * uBoost;
+  float heat = 0.45 + 0.42 * noseF + 0.35 * core + 0.18 * streak - 0.5 * tailF + (n - 0.5) * mix(1.0, 0.35, uFront) + 0.25 * uBoost;
+  if (uFront < 0.5) heat = min(heat - 0.16, 0.5);
   vec3 col = mix(AMBER, GOLD, smoothstep(0.05, 0.4, heat));
   col = mix(col, HOT, smoothstep(0.4, 0.72, heat));
   col = mix(col, CORE, smoothstep(0.72, 1.0, heat));
 
   // traslúcido al medio, más denso hacia el borde y en la nariz; las vetas tapan un poco más
-  float a = body * (0.32 + 0.45 * fres + 0.25 * streak + 0.45 * noseF * (0.5 + 0.5 * fres) + 0.55 * core) * (1.0 - 0.3 * tailF);
+  float a = body * (mix(0.45, 0.32, uFront) + mix(0.1, 0.45, uFront) * fres + 0.25 * streak + 0.45 * noseF * (0.5 + 0.5 * fres) + 0.55 * core) * (1.0 - 0.3 * tailF);
   a = clamp(a * (1.0 + 0.4 * uBoost), 0.0, 1.0);
 
   // halo cálido afuera del caparazón (pura luz), también medido en distancia, a cero antes del borde
@@ -181,7 +190,7 @@ void main() {
     geometry;
     shader;
     uniforms;
-    constructor(n = Math.random() * 50) {
+    constructor(n = Math.random() * 50, colors) {
       let r = A({
         cx: 0,
         cy: 0,
@@ -231,7 +240,12 @@ void main() {
             uAlpha: {
               value: 1,
               type: `f32`
-            }
+            },
+            uFront: {
+              value: colors?.front ?? 1,
+              type: `f32`
+            },
+            ...warmUniforms(colors)
           }
         }
       }), this.uniforms = this.shader.resources.cometUniforms.uniforms, this.mesh = new p({
@@ -263,7 +277,8 @@ void main() {
     dust: 14271392,
     dustDark: 12098680,
     flash: 16774358,
-    recoil: 16757370
+    recoil: 16757370,
+    blend: `add`
   },
   F = {
     radiusOfFrame: .4,
@@ -271,7 +286,6 @@ void main() {
     tailMax: 4.2,
     tailGrowth: 70,
     stretchIn: .1,
-    laneHalf: i.bodyRadius * (n.choque - .5),
     burstRadius: 62,
     burstTime: .62,
     puffRadius: 30,
@@ -291,9 +305,15 @@ void main() {
   },
   L = class extends x {
     alcance;
-    comet = new N;
-    floor = new C;
-    orb = new w;
+    // colors ({ hot, gold, amber, flash, blend }, a getter of the subclass): its own tones instead of the usual gold.
+    // front: 0, without the light of the nose
+    comet = new N(void 0, this.colors);
+    floor = new C(void 0, this.colors);
+    orb = new w(void 0, this.colors);
+    palette = {
+      ...P,
+      ...this.colors
+    };
     acc = {
       gather: 0,
       dustSwirl: 0,
@@ -319,7 +339,7 @@ void main() {
     burstBig = !1;
     hit = null;
     constructor(e, t) {
-      super(e, t), this.alcance = t.alcance, e.fx.floor.addChild(this.floor.mesh), e.fx.world.addChild(this.comet.mesh, this.orb.mesh)
+      super(e, t), this.alcance = t.alcance, this.laneHalf = chargeReach(this.caster, n.choque, .5), this.zone = zoneScale(this.caster), e.fx.floor.addChild(this.floor.mesh), e.fx.world.addChild(this.comet.mesh, this.orb.mesh)
     }
     get phase() {
       return this.regla.nombreDeFase
@@ -355,14 +375,14 @@ void main() {
           this.comet.hide(), this.floor.hide(), this.ctx.fx.heat.set(this, null), this.caster.isRetired || this.caster.setSquash(1, 1), this.ahogado = !0;
           break;
         case `carrera`:
-          this.traveled = 0, this.rushStart = this.time, this.caster.setSquash(1, 1), this.ctx.fx.flash(P.flash, .1, .1), this.ctx.fx.shake(4, .12), this.emitRing(1.5, .35, .5), this.emitFloorPuff(14, 150);
+          this.traveled = 0, this.rushStart = this.time, this.caster.setSquash(1, 1), this.ctx.fx.flash(this.palette.flash, .1, .1), this.ctx.fx.shake(4, .12), this.emitRing(1.5, .35, .5), this.emitFloorPuff(14, 150);
           break;
         case `golpe`:
           if (!t) break;
           this.hit = t, this.traveled = a(this.origin, this.pos), this.endRush(), this.burstAt = {
             x: (this.pos.x + t.x) / 2,
             z: (this.pos.z + t.z) / 2
-          }, this.burstAltura = S(this.caster, this.ctx.fx.camX), this.burstStart = this.time, this.burstBig = !0, this.ctx.fx.shake(12, .4), this.ctx.fx.flash(P.flash, .32, .18), this.explode(!0, t);
+          }, this.burstAltura = S(this.caster, this.ctx.fx.camX), this.burstStart = this.time, this.burstBig = !0, this.ctx.fx.shake(12, .4), this.ctx.fx.flash(this.palette.flash, .32, .18), this.explode(!0, t);
           break;
         case `retroceso`:
           this.recoilFx(n);
@@ -392,7 +412,7 @@ void main() {
       this.rushEnd = this.time, this.fadeFrom = this.time, this.ctx.fx.heat.set(this, null)
     }
     recoilFx(e) {
-      this.caster.reproject(), this.ctx.fx.floatingText(this.caster.bodyScreenPoint, `${e}`, P.recoil, this.caster.depthScale * .9);
+      this.caster.reproject(), this.ctx.fx.floatingText(this.caster.bodyScreenPoint, `${e}`, this.palette.recoil, this.caster.depthScale * .9);
       let t = m(),
         n = this.caster.spriteScreenCenter,
         r = this.caster.depthScale,
@@ -406,8 +426,8 @@ void main() {
         scaleTo: .75 * r,
         alphaFrom: .7,
         alphaTo: 0,
-        tint: P.amber,
-        blend: `add`,
+        tint: this.palette.amber,
+        blend: this.palette.blend,
         depthScale: r
       }), this.ctx.fx.particles.burst(12, () => {
         let e = Math.atan2(-i.y, -i.x) + (Math.random() - .5) * 2.2,
@@ -424,8 +444,8 @@ void main() {
           scaleTo: .1 * r,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: Math.random() < .5 ? P.gold : P.amber,
-          blend: `add`,
+          tint: Math.random() < .5 ? this.palette.gold : this.palette.amber,
+          blend: this.palette.blend,
           faceVelocity: !0,
           stretch: 2,
           depthScale: r
@@ -480,7 +500,7 @@ void main() {
       this.floor.draw({
         boca: this.origin,
         dir: this.dir,
-        radio: F.laneHalf,
+        radio: this.laneHalf,
         largo: e ? this.alcance : this.traveled,
         reach: e ? 0 : this.traveled,
         camX: this.ctx.fx.camX,
@@ -502,7 +522,7 @@ void main() {
       let e = this.burstBig ? F.burstTime : F.puffTime,
         t = (this.time - this.burstStart) / e,
         n = r(this.burstAt.x, this.burstAt.z, this.ctx.fx.camX),
-        i = (this.burstBig ? F.burstRadius : F.puffRadius) * n.scale,
+        i = (this.burstBig ? F.burstRadius : F.puffRadius) * this.zone * n.scale,
         a = this.burstBig ? g.parada / e : 0,
         o = l(c(t, a, 1));
       this.orb.draw({
@@ -577,8 +597,8 @@ void main() {
           scaleTo: .1 * r,
           alphaFrom: .2,
           alphaTo: .95,
-          tint: Math.random() < .6 ? P.hot : P.gold,
-          blend: `add`,
+          tint: Math.random() < .6 ? this.palette.hot : this.palette.gold,
+          blend: this.palette.blend,
           faceVelocity: !0,
           stretch: 2.2,
           depthScale: r
@@ -606,7 +626,7 @@ void main() {
           scaleTo: .32 * r,
           alphaFrom: .45,
           alphaTo: 0,
-          tint: Math.random() < .5 ? P.dust : P.dustDark,
+          tint: Math.random() < .5 ? this.palette.dust : this.palette.dustDark,
           rotation: Math.random() * 6.28,
           rotationSpeed: 3,
           depthScale: r
@@ -650,7 +670,7 @@ void main() {
           scaleTo: .14 * r,
           alphaFrom: .75,
           alphaTo: 0,
-          tint: Math.random() < .7 ? P.core : P.hot,
+          tint: Math.random() < .7 ? this.palette.core : this.palette.hot,
           faceVelocity: !0,
           stretch: 3.6,
           depthScale: r
@@ -658,7 +678,7 @@ void main() {
       }
       for (this.acc.floor += e * I.floor; this.acc.floor >= 1;) {
         --this.acc.floor;
-        let e = (Math.random() - .5) * 34 * r,
+        let e = (Math.random() - .5) * 34 * this.zone * r,
           t = (220 + Math.random() * 160) * r;
         this.ctx.fx.particles.spawn({
           texture: n.streak,
@@ -672,7 +692,7 @@ void main() {
           scaleTo: .1 * r,
           alphaFrom: .35,
           alphaTo: 0,
-          tint: P.hot,
+          tint: this.palette.hot,
           faceVelocity: !0,
           stretch: 3.5,
           depthScale: r
@@ -701,7 +721,7 @@ void main() {
           scaleTo: .55 * r,
           alphaFrom: .5,
           alphaTo: 0,
-          tint: Math.random() < .6 ? P.dust : P.dustDark,
+          tint: Math.random() < .6 ? this.palette.dust : this.palette.dustDark,
           rotation: Math.random() * 6.28,
           rotationSpeed: (Math.random() - .5) * 2,
           depthScale: r
@@ -731,8 +751,8 @@ void main() {
           scaleTo: .012 * r,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: Math.random() < .5 ? P.gold : P.hot,
-          blend: `add`,
+          tint: Math.random() < .5 ? this.palette.gold : this.palette.hot,
+          blend: this.palette.blend,
           depthScale: r
         })
       }
@@ -758,7 +778,7 @@ void main() {
         scaleTo: 1.1 * c * e,
         alphaFrom: n,
         alphaTo: 0,
-        tint: P.hot,
+        tint: this.palette.hot,
         faceVelocity: !0,
         stretch: l,
         depthScale: a
@@ -784,7 +804,7 @@ void main() {
           scaleTo: .5 * r,
           alphaFrom: .55,
           alphaTo: 0,
-          tint: P.dust,
+          tint: this.palette.dust,
           rotation: Math.random() * 6.28,
           rotationSpeed: (Math.random() - .5) * 2,
           depthScale: r
@@ -837,8 +857,8 @@ void main() {
           scaleTo: .12 * n,
           alphaFrom: 1,
           alphaTo: 0,
-          tint: Math.random() < .55 ? P.core : P.gold,
-          blend: `add`,
+          tint: Math.random() < .55 ? this.palette.core : this.palette.gold,
+          blend: this.palette.blend,
           faceVelocity: !0,
           stretch: 2,
           depthScale: n
@@ -859,8 +879,8 @@ void main() {
           scaleTo: .015 * n,
           alphaFrom: 1,
           alphaTo: .1,
-          tint: Math.random() < .5 ? P.gold : P.amber,
-          blend: `add`,
+          tint: Math.random() < .5 ? this.palette.gold : this.palette.amber,
+          blend: this.palette.blend,
           depthScale: n
         }
       })
@@ -879,11 +899,11 @@ void main() {
         x: s.x,
         y: s.y,
         life: .5,
-        scaleFrom: .8 * r,
-        scaleTo: (t ? 4.2 : 2) * r,
+        scaleFrom: .8 * this.zone * r,
+        scaleTo: (t ? 4.2 : 2) * this.zone * r,
         alphaFrom: .7,
         alphaTo: 0,
-        tint: P.hot,
+        tint: this.palette.hot,
         stretch: 2.6,
         depthScale: r
       }), t && this.ctx.fx.particles.spawn({
@@ -894,11 +914,11 @@ void main() {
         vy: o.y * 120 * r,
         drag: 3,
         life: .4,
-        scaleFrom: 1 * r,
-        scaleTo: 3.6 * r,
+        scaleFrom: 1 * this.zone * r,
+        scaleTo: 3.6 * this.zone * r,
         alphaFrom: .85,
         alphaTo: 0,
-        tint: P.core,
+        tint: this.palette.core,
         faceVelocity: !0,
         stretch: .3 + .6 * (1 - Math.min(1, o.foreshorten)),
         depthScale: r
@@ -929,7 +949,7 @@ void main() {
           scaleTo: .7 * n,
           alphaFrom: .6,
           alphaTo: 0,
-          tint: Math.random() < .6 ? P.dust : P.dustDark,
+          tint: Math.random() < .6 ? this.palette.dust : this.palette.dustDark,
           rotation: Math.random() * 6.28,
           rotationSpeed: (Math.random() - .5) * 2,
           depthScale: n
@@ -964,7 +984,8 @@ class AuraEmbestida {
   }
   draw(ctx, caster, dir, o) {
     if (!caster.isAlive || !(o.alpha > 0)) return this.comet.hide();
-    let t = caster.spriteScreenCenter,
+    // o.centro: the point it is drawn around, if not the middle of the frame
+    let t = o.centro ?? caster.spriteScreenCenter,
       // o.eje: a screen axis instead of dir (Heavy Slam's glow points down while falling)
       n = o.eje ?? y(caster.pos, dir, ctx.fx.camX),
       r = b(caster, F.radiusOfFrame) * o.escala;

@@ -83,7 +83,7 @@
     sturdy: 1, "battle-armor": 1, "shell-armor": 1,
     "clear-body": 1, "big-pecks": 1, "hyper-cutter": 1, "shield-dust": 1,
     limber: 1, immunity: 1, insomnia: 1, "vital-spirit": 1, "water-veil": 1, "own-tempo": 1,
-    "leaf-guard": 1, "wonder-skin": 1, damp: 1, "sticky-hold": 1, "inner-focus": 1
+    "leaf-guard": 1, "wonder-skin": 1, "magic-bounce": 1, damp: 1, "sticky-hold": 1, "inner-focus": 1
   };
   var supresion = { gas: false };
   var ultimoCtx = null;
@@ -118,7 +118,7 @@
     acid: 1, "air-cutter": 1, blizzard: 1, boomburst: 1, "brutal-swing": 1, bubble: 1, bulldoze: 1, "dazzling-gleam": 1,
     "disarming-voice": 1, discharge: 1, earthquake: 1, electroweb: 1, eruption: 1, "heat-wave": 1, "hyper-voice": 1,
     "icy-wind": 1, incinerate: 1, "muddy-water": 1, "powder-snow": 1, "razor-leaf": 1, "rock-slide": 1,
-    "struggle-bug": 1, surf: 1, swift: 1, twister: 1, "water-spout": 1
+    "struggle-bug": 1, surf: 1, swift: 1, "terrain-pulse": 1, twister: 1, "water-spout": 1
   };
   // Quick Draw: how much faster the windup clock runs (2 = twice as fast)
   var QUICK_DRAW_FACTOR = 2;
@@ -126,7 +126,7 @@
     earthquake: 1, "ice-beam": 1, psychic: 1, superpower: 1, "power-whip": 1, blizzard: 1,
     "earth-power": 1, slam: 1, extrasensory: 1, "dynamic-punch": 1, "cross-chop": 1,
     "hydro-pump": 1, aeroblast: 1, "zap-cannon": 1, "solar-beam": 1, thunder: 1,
-    "hyper-beam": 1, thunderbolt: 1,
+    "hyper-beam": 1, thunderbolt: 1, "pika-papow": 1,
     "seismic-toss": 1, "focus-punch": 1, "mega-punch": 1, "dizzy-punch": 1, "super-fang": 1,
     "sky-attack": 1, kinesis: 1, "mega-kick": 1,
     // Moves that share a slow windup with Hyper Beam / Earthquake
@@ -149,11 +149,12 @@
     return id || null;
   }
   // Mold Breaker ignores the abilities that stop the hit. Mycelium Might does the same, only with status moves:
-  // those are the ones where no damaging hit has landed on the target in this frame (Miracle Skin tells them apart the same way)
+  // those are the ones where no damaging hit has landed on the target in this frame (Miracle Skin tells them apart the same way),
+  // or the ones it is landing right now (__statusFrom), even if somebody else's hit lands in the same frame
   function rompe(atacante, defensor) {
     var p = atacante && pas(atacante);
     if (p === "mold-breaker") return !!META["mold-breaker"];
-    return p === "mycelium-might" && !!defensor && !defensor.__golpeado;
+    return p === "mycelium-might" && !!defensor && (!defensor.__golpeado || defensor.__statusFrom === atacante);
   }
   function pasContra(defensor, atacante) {
     var id = pas(defensor);
@@ -483,13 +484,16 @@
 
   // Iron Fist ×1.2, Mega Launcher ×1.5, Sharpness ×1.5 (the ones in the game)
   var PUNOS = { "bullet-punch": 1, "dynamic-punch": 1, "fire-punch": 1, "ice-punch": 1, "mach-punch": 1, "thunder-punch": 1, "mega-punch": 1, "dizzy-punch": 1, "comet-punch": 1, "focus-punch": 1, "meteor-mash": 1, "sky-uppercut": 1, "shadow-punch": 1 };
-  var PULSOS = { "aura-sphere": 1, "dark-pulse": 1, "dragon-pulse": 1, "water-pulse": 1 };
+  var PULSOS = { "aura-sphere": 1, "dark-pulse": 1, "dragon-pulse": 1, "terrain-pulse": 1, "water-pulse": 1 };
   var CORTES = {
     "aerial-ace": 1, "air-slash": 1, "cross-poison": 1, "fury-cutter": 1, "razor-leaf": 1,
     slash: 1, "x-scissor": 1, cut: 1, "leaf-blade": 1, "night-slash": 1, "air-cutter": 1, "psycho-cut": 1,
   };
   // Aerilate, Pixilate, Galvanize: Normal attacks become this type and hit ×1.2
   var PIEL = { aerilate: "flying", pixilate: "fairy", galvanize: "electric" };
+  // Attacks with a rule of their own for their type (js/effects/move-types.js). Of these, PIEL only changes Tera Blast
+  // (typeByAbility). Raging Bull is not here: with a form that keeps it Normal it is one more Normal attack
+  var OWN_TYPE = { "hidden-power": 1, "weather-ball": 1, "terrain-pulse": 1, "tera-blast": 1, "natural-gift": 1 };
   // Sheer Force: an attack's extra effects (rules of regiones.js, copied into each
   // of the actor's attacks). "prob" is the chance of lowering a stat of the rival.
   // "alzarProb": the chance of throwing it through the air (Hyper Fang, Rolling Kick)
@@ -611,9 +615,10 @@
   var CARTEL_STAT = 16766720;
   // seg: seconds of the change. Use dur("alta" | "media" | "baja"), the standard durations of regions.js
   // (stage rebalance), instead of a loose number.
-  function etapa(ctx, actor, stat, delta, seg) {
+  // own: its own ability raises its own stat, so its Max Guard does not stop it (Ji).
+  function etapa(ctx, actor, stat, delta, seg, own) {
     if (!actor) return 0;
-    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg) || 0;
+    if (window.__PR_ETAPA) return window.__PR_ETAPA(ctx, actor, stat, delta, seg, undefined, own) || 0;
     return actor.changeStat ? actor.changeStat(stat, delta, seg) : 0;
   }
   // Standard stage duration published by regions.js (window.__PR_DURACIONES). No local fallback number:
@@ -633,12 +638,31 @@
     var f = window.__PR_FICHAS && m && m.id && window.__PR_FICHAS[m.id];
     return (f && f.tipo) || "";
   }
+  // The type PIEL gives to an attack in battle, or null if it leaves it as it is. type: the one it has without the ability.
+  // Tera Blast changes while it is not crystallized
+  function typeByAbility(actor, id, type) {
+    // (before the ability is given out, reading it would draw one)
+    if (!actor || actor.pasiva === undefined) return null;
+    var changes = id === "tera-blast" ? !tipoTera(actor) : type === "normal" && !OWN_TYPE[id];
+    return changes && PIEL[pas(actor)] || null;
+  }
+  // The type a copy of an attack has in actor's hands: the attack's own, without its owner's ability. Hidden Power's (and
+  // Tera Blast's and Natural Gift's) is the one of whoever uses it
+  function typeToCopy(m, actor) {
+    if (m.id === "natural-gift") return naturalGift(actor).type;
+    if (m.id === "tera-blast" && tipoTera(actor)) return tipoTera(actor);
+    return (m.id === "hidden-power" || m.id === "tera-blast") && actor && actor.__hiddenPowerType || m.ownType || tipoDe(m);
+  }
   function poderDe(m) {
     if (!m) return 0;
     if (m.poder > 0) return m.poder;
     var f = window.__PR_FICHAS && m.id && window.__PR_FICHAS[m.id];
     return (f && f.poder) || 0;
   }
+  // These have a power on their card, but their damage is fixed: nothing raises it (curves.js)
+  var FIXED_DAMAGE = { "dragon-rage": 1, "night-shade": 1, "sonic-boom": 1 };
+  // Whether a gem can raise this attack's damage
+  function canBeRaised(m) { return poderDe(m) > 0 && !FIXED_DAMAGE[m.id]; }
   function mejorPorPoder(lista) {
     var best = lista[0];
     for (var i = 1; i < lista.length; i++) if (poderDe(lista[i]) > poderDe(best)) best = lista[i];
@@ -667,6 +691,8 @@
       if (!desc || typeof desc.get === "function") return;
       copia[k] = m[k];
     });
+    // A live type (js/effects/move-types.js) is copied as it is now
+    if (m.tipo) copia.tipo = m.ownType || tipoDe(m);
     if (m.__medidaBase) {
       Object.keys(m.__medidaBase).forEach(function (k) { copia[k] = m.__medidaBase[k]; });
     } else {
@@ -746,7 +772,11 @@
     var elegido = null;
     if (cual === "forewarn") elegido = mejorPorPoder(ajenos.map(function (e) { return e.m; }));
     else {
-      var sup = ajenos.filter(function (e) { return poderDe(e.m) > 0 && tipoDe(e.m) && efectividad(ctx, tipoDe(e.m), e.dueno) > 1; });
+      // With the type the copy will have (clonarMov)
+      var sup = ajenos.filter(function (e) {
+        var tipo = typeToCopy(e.m, actor);
+        return poderDe(e.m) > 0 && tipo && efectividad(ctx, tipo, e.dueno) > 1;
+      });
       elegido = sup.length ? mejorPorPoder(sup.map(function (e) { return e.m; })) : null;
       if (!elegido) {
         var auto = ajenos.filter(function (e) { return AUTODESTRUYE[e.m.id]; });
@@ -763,7 +793,8 @@
     var antes = actor.moves.slice();
     var copia = clonarMov(elegido);
     actor.__movesAntesDeCopia = antes;
-    actor.currentMoves = antes.concat([copia]);
+    // A copied Weather Ball or Terrain Pulse follows the field too (js/effects/move-types.js)
+    actor.currentMoves = window.__PR_MOVE_TYPES.bind(actor, antes.concat([copia]));
     if (actor.selected >= actor.currentMoves.length) actor.selected = 0;
     var rec = actor.recursos;
     if (rec) {
@@ -818,7 +849,7 @@
     var S = window.__PR_STATS;
     var st = S ? { defensa: S.stat(r, "defensa", { sinModificadores: true }), defensaEspecial: S.stat(r, "defensaEspecial", { sinModificadores: true }) } : (r.combatStats || r.stats || {});
     var stat = (st.defensa || 0) < (st.defensaEspecial || 0) ? "ataque" : "ataqueEspecial";
-    etapa(ctx, actor, stat, 1, dur("alta"));
+    etapa(ctx, actor, stat, 1, dur("alta"), true);
     cartel(ctx, actor, "pasiva", [{ pasiva: "download" }], CARTEL_STAT);
   }
 
@@ -1115,27 +1146,24 @@
     if ((actor.tipos || []).indexOf("flying") !== -1) return true;
     return pas(actor) === "levitate";
   }
-  // The rival cannot return to the Poké Ball. Only the one in front, not the one with the passive.
-  function bloqueaCambio(sim, actor) {
+  // What does not let it return to the Poké Ball, or null: Bind's root, the trap of a move (Mean Look, Spider Web, Terror) or
+  // a passive of the one in front. by: its name, as a path of the language files
+  function trapOf(sim, actor) {
     if (sim && !sim.arena && sim.reglas && sim.reglas.arena) sim = sim.reglas;
-    if (!sim || !actor || !actor.isAlive || actor.hp <= 0) return false;
-    // Run Away: no trap keeps it from switching, not even Bind's root
-    if (pas(actor) === "run-away") return false;
-    // Bind's root (raizLeft) also keeps it from switching while it lasts
-    if (actor.raizLeft > 0) return true;
+    if (!sim || !actor || !actor.isAlive || actor.hp <= 0) return null;
+    // Run Away: no trap keeps it from switching
+    if (pas(actor) === "run-away") return null;
+    if (actor.raizLeft > 0) return { cause: "bound" };
+    if (actor.menores && actor.menores.trabado) return { cause: "held", by: actor.menores.trabaPor };
     var rivales = rivalesDe(sim, actor);
     var C = window.__PR_CLIMA;
     for (var i = 0; i < rivales.length; i++) {
       var p = pas(rivales[i]);
-      if (p === "shadow-tag") return true;
-      if (p === "magnet-pull" && (actor.tipos || []).indexOf("steel") !== -1) return true;
       // Gravity: Flying/Levitating count as grounded → Sand Tomb does trap them
-      if (p === "arena-trap") {
-        if (C && C.enSuelo) { if (C.enSuelo(actor)) return true; }
-        else if (!vuela(actor)) return true;
-      }
+      if (p === "shadow-tag" || p === "magnet-pull" && (actor.tipos || []).indexOf("steel") !== -1 ||
+        p === "arena-trap" && (C && C.enSuelo ? C.enSuelo(actor) : !vuela(actor))) return { cause: "held", by: "passives." + p + ".nombre" };
     }
-    return false;
+    return null;
   }
   function intentarRobo(ctx, sim, actor) {
     if (!actor || actor.__roboHecho) return;
@@ -1194,27 +1222,57 @@
     delete actor.__tiposAntesOrbe;
     if (actor.drawBars) { actor.barsKey = ""; actor.drawBars(); }
   }
+  // The types repeated the most that are not in "own" (several if they tie); with none, any of the others.
+  // The Tera Orb's 2nd type and Hidden Power's
+  function mostRepeatedTypes(types, own) {
+    var counts = {}, best = 0;
+    types.forEach(function (t) {
+      if (TIPOS_TERA_LISTA.indexOf(t) === -1 || own.indexOf(t) !== -1) return;
+      counts[t] = (counts[t] || 0) + 1;
+      best = Math.max(best, counts[t]);
+    });
+    var out = Object.keys(counts).filter(function (t) { return counts[t] === best; });
+    return out.length ? out : TIPOS_TERA_LISTA.filter(function (t) { return own.indexOf(t) === -1; });
+  }
   // Chooses 2nd type: more attacks of that type (≠ primary); tie or none → random.
   function elegirTipoExtraOrbe(actor, primario) {
-    var counts = {}, i, m, t, best = 0, cand = [];
-    var moves = (actor && actor.moves) || [];
-    for (i = 0; i < moves.length; i++) {
-      m = moves[i];
-      t = m && m.tipo;
-      if (!t || t === primario || TIPOS_TERA_LISTA.indexOf(t) === -1) continue;
-      counts[t] = (counts[t] || 0) + 1;
-    }
-    Object.keys(counts).forEach(function (k) {
-      if (counts[k] > best) { best = counts[k]; cand = [k]; }
-      else if (counts[k] === best) cand.push(k);
-    });
-    if (!cand.length) {
-      for (i = 0; i < TIPOS_TERA_LISTA.length; i++) {
-        if (TIPOS_TERA_LISTA[i] !== primario) cand.push(TIPOS_TERA_LISTA[i]);
-      }
-    }
-    if (!cand.length) return null;
-    return cand[(rndEstable("tera:" + (actor && actor.key) + ":" + (actor && actor.nivel)) * cand.length) | 0];
+    var types = ((actor && actor.moves) || []).filter(function (m) { return m && countsForOrb(m.id); }).map(function (m) { return m.tipo; });
+    return azar(mostRepeatedTypes(types, [primario]), "tera:" + (actor && actor.key) + ":" + (actor && actor.nivel));
+  }
+  // An attack with a rule of its own for its type does not count, except Hidden Power's (fixed for the whole battle)
+  function countsForOrb(id) { return id === "hidden-power" || !OWN_TYPE[id]; }
+  // The types Hidden Power can have (and Tera Blast's, without a Tera item): the Tera Orb's rule over the other attacks
+  function hiddenPowerTypes(form, own, ids, cards) {
+    return mostRepeatedTypes((ids || []).filter(function (id) { return id && !OWN_TYPE[id]; })
+      .map(function (id) { return typeBeforeBattle(id, form, own, ids, cards); }), own || []);
+  }
+  // The type an attack will have in battle as far as it is known before it starts, without its ability; "random" if it is
+  // drawn when the fight is set up. For the rule above and for the attacks and items the CPU gets (local-server.js), never
+  // for the menus: they show the card's. form: the key, with MissingNo.'s form; own: the Pokémon's types
+  function typeBeforeBattle(id, form, own, ids, cards) {
+    var card = (cards || window.__PR_FICHAS || {})[id] || {};
+    if (id === "raging-bull") return window.__PR_TIPOS_FURIA_TAURINA[form] || card.tipo;
+    if (id !== "hidden-power" && id !== "tera-blast") return card.tipo;
+    var options = hiddenPowerTypes(form, own, ids, cards);
+    return options.length === 1 ? options[0] : "random";
+  }
+  // Drawn once, when the fighter is ready (js/effects/move-types.js reads it): the same on both PCs and in the replay. Every
+  // fighter has its own, also without the attack: it can copy it
+  function fixHiddenPower(actor) {
+    var ids = (actor.moves || []).map(function (m) { return m && m.id; });
+    actor.__hiddenPowerType = azar(hiddenPowerTypes(actor.__spriteMissing || actor.key, actor.tipos, ids),
+      "hidden-power:" + actor.key + ":" + actor.nivel);
+  }
+  // Natural Gift takes its type and power from the berry it holds at that moment (in either slot), without spending it: 100
+  // and the berry's type with those that protect from one; 80 and its own type (the crystallized one first) with the rest.
+  // Without a berry, 60 and Normal
+  function naturalGift(actor) {
+    var o = actor && actor.objetos, C = window.__PR_CLIMA;
+    var isBerry = function (slot) { return tieneCosa(o, slot) && o[slot].clase === "baya"; };
+    var slot = C && C.ignoraObjetos && C.ignoraObjetos() ? null : isBerry("baya") ? "baya" : isBerry("equipable") ? "equipable" : null;
+    if (!slot) return { type: "normal", power: 60 };
+    var ef = o[slot].efecto || {};
+    return ef.k === "resiste" ? { type: ef.tipo, power: 100 } : { type: tipoTera(actor) || (actor.tipos || [])[0] || "normal", power: 80 };
   }
   // Injects tipos[1] on a mono-type with an Orb. Reuses __teraExtra if already chosen in this battle.
   // Without an Orb: restores base types and clears the cache.
@@ -1388,23 +1446,32 @@
   // both on physical moves. The number lives in the record each attack already reads (and the aim
   // circle): a getter, so Neutralizing Gas can turn it off without touching the attacks one by one.
   // What the attack already copied when cast continues, like the rest of what is already active.
+  // fan: the melee fans (claws, kicks, tails...), whose size is in each attack's code and not in its card (fanScale
+  // below): Compound Eyes and Keen Eye both enlarge them
   var MEDIDA = {
-    "compound-eyes": { radio: 1.5 },
-    "keen-eye": { alcance: 1.5 },
-    hustle: { alcance: 0.5, radio: 0.5, soloFisico: 1 },
+    "compound-eyes": { radio: 1.5, fan: 1.5 },
+    "keen-eye": { alcance: 1.5, fan: 1.5 },
+    hustle: { alcance: 0.5, radio: 0.5, fan: 0.5, soloFisico: 1 },
   };
+  // Dynamax / Gigamax: how much the reach and the size of an attack grow while it lasts (the ×3 body made melee moves look tiny)
+  var DYNAMAX_SIZE = 1.5;
+  // A barrier on the floor (Reflect, Light Screen, the domes of Gigamax Lapras): its radius is the zone it protects
+  function isBarrier(move) { return !!move && move.familia === "pantalla"; }
   function factorMedida(actor, move, campo) {
     var f = 1, m = MEDIDA[pas(actor)];
     if (m && m[campo] != null && !(m.soloFisico && (!move || move.clase !== "fisico"))) f = m[campo];
     // Wide Lens (item): +15% reach and radius
     if (actor && actor.objetos && actor.objetos.lleva && actor.objetos.lleva("lupa")) f *= 1.15;
-    // Dynamax / Gigamax: +50% reach and radius while it lasts (the ×3 body made melee moves look tiny)
-    if (actor && actor.__dinamax) f *= 1.5;
+    // A barrier grows as much as the Dynamax body, or the body would not fit inside
+    if (actor && actor.__dinamax) f *= isBarrier(move) ? window.__PR_DINAMAX.tam : DYNAMAX_SIZE;
     // Type gem (unspent): its type's damaging moves reach further. Same value as gemaMedida in curves.js
-    var obj = actor && actor.objetos;
-    var ficha = move && (move.poder != null || move.danoFijo != null ? move : (window.__PR_FICHAS && window.__PR_FICHAS[move.id]) || move);
-    if (obj && obj.bayaSinGastar && ficha && (ficha.poder > 0 || ficha.danoFijo > 0) && obj.bayaSinGastar("gema", move.tipo || ficha.tipo)) f *= 1.5;
+    if (gemBoosts(actor, move)) f *= 1.5;
     return f;
+  }
+  // Whether its unspent type gem is for this attack: a damaging one of its type
+  function gemBoosts(actor, move) {
+    var obj = actor && actor.objetos;
+    return !!(obj && obj.bayaSinGastar && canBeRaised(move) && obj.bayaSinGastar("gema", tipoDe(move)));
   }
   function envolverMedidas(actor) {
     if (!actor) return;
@@ -1513,6 +1580,7 @@
           else actor.moves.splice(quitar, 1);
         }
       }
+      fixHiddenPower(actor);
       envolverMedidas(actor);
       envolverDicha(actor);
       return id;
@@ -1547,6 +1615,9 @@
     },
     pesoKg: function (actor, contra) { return pesoKg(actor, contra); },
     alturaM: function (actor) { return alturaM(actor); },
+    // The radius a move has now for this Pokémon (ability, item, Dynamax): for one cast without being among its moves,
+    // which envolverMedidas does not reach (the domes of Gigamax Lapras, gigamax.js)
+    radiusFor: function (actor, move) { return move.radio * factorMedida(actor, move, "radio"); },
     alMega: function (actor, dexMega) {
       if (!actor) return;
       var id = D.megas[String(dexMega)];
@@ -1904,6 +1975,7 @@
       }
     },
     clonarMovimientos: clonarMovimientos,
+    typeBeforeBattle: typeBeforeBattle,
     // Movement layer (getter speed in curvas.js): only the Dynamax / Gigantamax slow-down, which is the game's own
     // (the Pokémon is huge). Speed abilities change the stat: multStat, read by server/logic/stats-calc.js.
     factorVelocidad: function (actor) {
@@ -2006,10 +2078,14 @@
     // Tera Orb: mono-type defense of the boosted type (Di in curvas.js)
     tiposDefensa: tiposDefensa,
     tipoTera: tipoTera,
-    // Type of the hit (at the start of Ti in curvas.js): Aerilate / Pixilate / Galvanize
+    typeByAbility: typeByAbility,
+    // Type of the hit (at the start of Ti in curvas.js): Aerilate / Pixilate / Galvanize. The attack already comes with it
+    // (js/effects/move-types.js); here the hit gets the bonus. A cast keeps the type it started with
     tipoDelGolpe: function (atacante, golpe) {
-      var nuevo = atacante && golpe && golpe.tipo === "normal" ? PIEL[pas(atacante)] : null;
-      if (!nuevo) return golpe;
+      if (!atacante || !golpe) return golpe;
+      var own = (atacante.moves || []).filter(function (m) { return m && m.id === golpe.moveId; })[0];
+      var nuevo = typeByAbility(atacante, golpe.moveId, own && own.ownType || golpe.tipo);
+      if (!nuevo || golpe.tipo !== nuevo && golpe.tipo !== "normal") return golpe;
       return Object.assign({}, golpe, { tipo: nuevo, __piel: true });
     },
     // Scrappy: Normal/Fighting hit Ghost. Gravity: Ground hits Flying (×1).
@@ -2171,7 +2247,8 @@
     },
     // The status already landed. Healer (it or its ally): 50% chance to remove it. Synchronize:
     // returns the direct rival so PRtras gives it the same (null: nothing). Magic Bounce: the same, and it is
-    // cured on the spot.
+    // cured on the spot, unless a status move of someone that ignores it brought it (Mold Breaker, Mycelium Might).
+    // __statusFrom: who launched the status move that is landing (Toxic, Thunder Wave, the powders…).
     trasEstado: function (ctx, actor, cual, devolviendo) {
       if (!actor || !vivo(actor)) return null;
       if (conPasivaCerca(ctx, actor, "healer") && rndSim(ctx) < ALMA_CURA_CHANCE) {
@@ -2183,6 +2260,7 @@
       if (devolviendo || !(p === "synchronize" ? DEVUELVE : p === "magic-bounce" ? REBOTA : {})[cual]) return null;
       var r = rivalDirecto(ctx && ctx.__sim, actor);
       if (!r || !enCampo(r)) return null;
+      if (p === "magic-bounce" && !efecto(ctx, actor, actor.__statusFrom, p)) return null;
       cartel(ctx, actor, "pasiva", [{ pasiva: p }], COLOR_DEVUELVE);
       if (p === "magic-bounce") actor.curarEstado(cual === "veneno-grave" ? "veneno" : cual);
       return r;
@@ -2317,7 +2395,7 @@
       if (!(hpAntes > actor.maxHp / 2) || !(actor.hp <= actor.maxHp / 2)) return;
       var c = ctx || ultimoCtx;
       if (c) {
-        etapa(c, actor, "ataqueEspecial", 1, dur("media"));
+        etapa(c, actor, "ataqueEspecial", 1, dur("media"), true);
         cartel(c, actor, "pasiva", [{ pasiva: "berserk" }], CARTEL_STAT);
       } else if (actor.changeStat) {
         actor.changeStat("ataqueEspecial", 1, dur("media"));
@@ -2328,7 +2406,7 @@
     alDebilitar: function (ctx, atacante, defensor, golpe) {
       if (defensor && defensor.__madre) return;
       if (pas(atacante) === "moxie") {
-        etapa(ctx, atacante, "ataque", 1, dur("media"));
+        etapa(ctx, atacante, "ataque", 1, dur("media"), true);
         cartel(ctx, atacante, "pasiva", [{ pasiva: "moxie" }], CARTEL_STAT);
       }
       // Aftermath: if it faints from contact, the one that hits loses a quarter of its HP
@@ -2407,7 +2485,7 @@
     // "cerco" (electric fence, Electrica), "rayo" (electric plates of Torre), "volcan" (Guarida del dragón), "roca"
     // (falling rocks of Cascada Meteoro: hit everyone).
     // Types: Fire and who flies/levitates do not take the lava (grounded = like Sand Tomb: with Gravity they do).
-    // Heavy-Duty Boots ignore the lava the same way. Water does not take the geysers, Electric does not take the fence
+    // Heavy-Duty Boots ignore the lava and the electric plates the same way. Water does not take the geysers, Electric does not take the fence
     // nor the electric plates (who does not touch the floor does not take the plates either, like the lava).
     sinDanoDelPiso: function (actor, causa) {
       var id = actor && pas(actor);
@@ -2422,9 +2500,11 @@
       if (causa === "geiser") return tipos.indexOf("water") !== -1;
       if (causa === "cerco") return tipos.indexOf("electric") !== -1;
       // Electric plates (Torre) and the volcano (Guarida del dragón) are on the floor: who does not touch it (flies,
-      // levitates) does not take them either; Electric does not take the plates, Fire does not take the volcano
+      // levitates) does not take them either; Electric does not take the plates, Fire does not take the volcano. The
+      // Boots cover the plates, which are the floor itself, not the volcano
       if (causa === "rayo" || causa === "volcan") {
         if (tipos.indexOf(causa === "rayo" ? "electric" : "fire") !== -1) return true;
+        if (causa === "rayo" && actor.objetos && actor.objetos.lleva && actor.objetos.lleva("botas")) return true;
         var CR = window.__PR_CLIMA;
         return CR && CR.pisa ? !CR.pisa(actor) : vuela(actor);
       }
@@ -2446,8 +2526,10 @@
         if (actor.drawBars) actor.drawBars();
       }
     },
-    // Sand Tomb, Magnet Pull and Shadow Tag. The switch asks about it before starting.
-    bloqueaCambio: function (sim, actor) { return bloqueaCambio(sim, actor); },
+    // Everything that holds a Pokémon. The switch asks about it before starting (battle-scene.js whyNoSwitch)
+    trapOf: function (sim, actor) { return trapOf(sim, actor); },
+    naturalGift: naturalGift,
+    bloqueaCambio: function (sim, actor) { return !!trapOf(sim, actor); },
     avisoTrampa: function (ctx, actor) {
       var ahora = (ctx && ctx.reloj && ctx.reloj()) || 0;
       if (actor.__trampaAviso && ahora - actor.__trampaAviso < 1) return;
@@ -2471,6 +2553,15 @@
     // Gluttony: Liechi, Ganlon and Salac are eaten at half, not at a quarter
     umbralBaya: function (actor, k, base) {
       return pas(actor) === "gluttony" && (k === "lichi" || k === "gonlan" || k === "aslac") ? 0.5 : base;
+    },
+    // Attack bar and touch buttons (arena.js prMovs): a gem or a Z crystal it still has makes this attack stronger
+    boostedByItem: function (ctx, actor, move) {
+      return gemBoosts(actor, move) && !this.bloqueaBaya(ctx, actor) || !!(window.__PR_Z && window.__PR_Z.improves(actor, move));
+    },
+    // Attack bar (arena.js prMovs): the special move this one goes out as. Only one, the first that applies: the Z one until
+    // its crystal is spent, the Gigamax's own one, the Max one of its type
+    specialName: function (actor, move) {
+      return window.__PR_Z.nameFor(actor, move) || window.__PR_GIGAMAX.nameFor(actor, move) || window.__PR_DINAMAX.nameFor(actor, move);
     },
     // Unnerve: the rival eats no berry while this one is on the field
     bloqueaBaya: function (ctx, actor) {
@@ -2673,6 +2764,11 @@
     // Power Herb: long wind-ups finish almost instantly once, then the herb is spent (bayas tick)
     // Hyper Cutter, unannounced: Cut reaches twice as far and twice as wide (in Gen 3 it cut more grass outside battle)
     cutScale: function (actor, moveId) { return moveId === "cut" && actor && pas(actor) === "hyper-cutter" ? 2 : 1; },
+    // Melee fans (claws, kicks, tails...): how much their length grows; the angle does not change. The attack reads it when
+    // it is cast (effects/range.js fanScale). The child of Mega Kangaskhan uses its mother's
+    fanScale: function (actor, move) { return actor ? factorMedida(actor.__madre || actor, move, "fan") : 1; },
+    // The hit zones with a fixed size in their attack's code (charges, Body Slam, Shadow Ball...): only Dynamax makes them grow
+    zoneScale: function (actor) { return actor && (actor.__madre || actor).__dinamax ? DYNAMAX_SIZE : 1; },
     factorCarga: function (actor, moveId) {
       var qd = actor && CARGA_LENTA[moveId] && pas(actor) === "quick-draw" ? QUICK_DRAW_FACTOR : 1;
       if (actor && CARGA_LENTA[moveId] && actor.objetos && actor.objetos.bayaSinGastar && actor.objetos.bayaSinGastar("hierbaPoder")) {

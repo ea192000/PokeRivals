@@ -1,7 +1,7 @@
 // Dynamax Band (item 134). On entering with it: ×3 size (animated growth) and HP ×2,
 // ×0.25 movement, no dodge/jump/switch, 45 s, once per battle (like the mega).
 // Damage attacks → the type's Max effect; status attacks → their effect + Protect-like
-// barrier while casting. Counter over the HP (Perish Song style).
+// barrier while casting. The seconds left go in a tag over the battle card (battle-hud.js).
 // At the end: glow + animated shrink back to normal size.
 (function () {
   "use strict";
@@ -54,6 +54,10 @@
 
   function activo(actor) {
     return !!(actor && actor.__dinamax);
+  }
+
+  function adds(actor) {
+    return activo(actor) && !actor.__dinamax.achicando;
   }
 
   // Gigamax forms that slide or float over the ground (Gengar, Lapras, Snorlax): no trembling when they walk
@@ -127,11 +131,11 @@
     d.pasoTiempo = actual;
   }
 
-  function esDano(move) {
-    if (!move) return false;
-    if (move.poder > 0 || (move.danoFijo != null && move.danoFijo !== 0)) return true;
-    var f = window.__PR_FICHAS && move.id && window.__PR_FICHAS[move.id];
-    return !!(f && (f.poder > 0 || f.danoFijo));
+  // The moves are not turned into others: each one does its own thing and Dynamax adds its effect, the Max Guard for a
+  // status move and the one of its type for an attack. By the class, not by the power: Counter, Psywave, Bide or Fissure
+  // have none on their card and they are attacks
+  function isStatus(move) {
+    return !!move && move.clase === "estado";
   }
 
   function tipoDe(move) {
@@ -181,7 +185,7 @@
   }
 
   function aplicarMax(ctx, actor, move) {
-    if (!activo(actor) || !esDano(move)) return;
+    if (!activo(actor) || !move || isStatus(move)) return;
     var tipo = tipoDe(move);
     var ef = MAX_EFECTO[tipo];
     if (!ef) return;
@@ -266,12 +270,7 @@
     actor.__dinamax = null;
     actor.__dinamaxAviso = null;
     actor.__dinamaxSalida = null;
-    if (actor.__dinamaxBarrera) {
-      try {
-        import("/js/game/dynamax-barrier.js").then(function (m) { m.quitar && m.quitar(actor); })
-          .catch(function () { actor.__dinamaxBarrera = null; });
-      } catch (e) { actor.__dinamaxBarrera = null; }
-    }
+    if (actor.__dinamaxBarrera) window.__PR_MAX_GUARD.drop(actor);
     // Always relative to the stored Dynamax ceiling (not the live maxHp, in case something overwrote it)
     var techo = d.maxHpDina > 0 ? d.maxHpDina : (actor.maxHp > 0 ? actor.maxHp : 1);
     var ratio = Math.max(0, Math.min(1, actor.hp / techo));
@@ -304,7 +303,6 @@
         else if (m.avisar) m.avisar(ctx, actor, texto);
       } else {
         if (m.avisar) m.avisar(ctx, actor, texto);
-        if (m.empezarCuenta) m.empezarCuenta(ctx, actor);
       }
     }).catch(function (e) { window.PR_CONSOLA.warn("dinamaxFx", null, e); });
   }
@@ -313,6 +311,16 @@
     id: ID,
     lleva: llevaBanda,
     activo: activo,
+    isStatus: isStatus,
+    // Whether its moves add an effect: while it lasts, but not while it shrinks back
+    adds: adds,
+    // The Max move it adds to this one (attack bar); "" if none
+    nameFor: function (actor, move) {
+      if (!adds(actor) || !move) return "";
+      var t = window.PR_IDIOMA.seccion("maxMoves");
+      var f = isStatus(move) ? t.barrera : t.tipos[tipoDe(move)];
+      return f ? f.nombre : "";
+    },
     // Size multiplier while it lasts (weight and height in battle-passives.js)
     tam: TAM,
     temblorAlCaer: temblorAlCaer,
@@ -403,21 +411,11 @@
         } else if (a.sizeFactor !== d.sizeMeta) {
           a.sizeFactor = d.sizeMeta;
         }
-        // Protect-like barrier (shell + real block) while you cast a status move
-        if (a.isLocked && a.lockIsAttack && a.__dinamaxMove && !esDano(a.__dinamaxMove)) {
-          if (!a.__dinamaxBarrera && !a.__dinamaxBarreraPendiente) {
-            a.__dinamaxBarreraPendiente = true;
-            import("/js/game/dynamax-barrier.js").then(function (m) {
-              a.__dinamaxBarreraPendiente = false;
-              if (m.poner && a.isLocked && a.__dinamaxMove && !esDano(a.__dinamaxMove)) m.poner(ctx, a);
-            }).catch(function (e) {
-              a.__dinamaxBarreraPendiente = false;
-              window.PR_CONSOLA.warn("dinamaxBarrera", null, e);
-            });
-          }
-        } else if (a.__dinamaxBarrera && (!a.isLocked || !a.__dinamaxMove || esDano(a.__dinamaxMove))) {
-          import("/js/game/dynamax-barrier.js").then(function (m) { m.quitar && m.quitar(a); })
-            .catch(function () {});
+        // Protect-like barrier (shell + real block, js/game/dynamax-barrier.js) while you cast a status move
+        if (a.isLocked && a.lockIsAttack && isStatus(a.__dinamaxMove)) {
+          window.__PR_MAX_GUARD.raise(ctx, a);
+        } else if (a.__dinamaxBarrera && (!a.isLocked || !isStatus(a.__dinamaxMove))) {
+          window.__PR_MAX_GUARD.drop(a);
         }
         if (!a.isLocked) a.__dinamaxMove = null;
         temblorAlAndar(ctx, a, d);
@@ -426,12 +424,11 @@
       });
     },
 
-    // On spending a move (spend in curvas): records the move and fires Max if it is damage
+    // On spending a move (spend in curvas): records the move and fires Max if it is an attack
     alLanzar: function (actor, move, ctx) {
-      if (!activo(actor) || !move) return;
-      if (actor.__dinamax && actor.__dinamax.achicando) return;
+      if (!adds(actor) || !move) return;
       actor.__dinamaxMove = move;
-      if (esDano(move)) aplicarMax(ctx || (actor.__dinamax && actor.__dinamax.ctx), actor, move);
+      aplicarMax(ctx || (actor.__dinamax && actor.__dinamax.ctx), actor, move);
     },
 
     factorVelocidad: function (actor) {

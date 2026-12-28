@@ -5,7 +5,7 @@ import { t as Base } from "/js/effects/boost-text.js";
 import { ja as proyectar, uo as cuerpo } from "/js/rules/regions.js";
 import { l as avance, o as curva } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
-import { ANILLO, sprite } from "/js/effects/rise-pieces.js";
+import { ANILLO, sprite, pieceScale } from "/js/effects/rise-pieces.js";
 
 var Barrera = class extends Base {
   aro;
@@ -32,7 +32,7 @@ var Barrera = class extends Base {
       o = proyectar(e.x, e.z, a),
       s = proyectar(e.x, e.z + i, a),
       c = i * o.scale;
-    this.aro.visible = n > .02, this.aro.position.set(o.sx, r.y), this.aro.scale.set(c / ANILLO, Math.max(c * .34, Math.abs(o.sy - s.sy)) / ANILLO), this.aro.alpha = (.35 + .55 * t) * n, this.aro.zIndex = e.container.zIndex + .002, this.halo.visible = n > .02, this.halo.position.set(r.x, r.y), this.halo.scale.set(46 * e.depthScale * e.sizeFactor * (0.8 + .35 * t) / 64), this.halo.alpha = (.2 + .55 * t) * n, this.halo.zIndex = e.container.zIndex + .003
+    this.aro.visible = n > .02, this.aro.position.set(o.sx, r.y), this.aro.scale.set(c / ANILLO, Math.max(c * .34, Math.abs(o.sy - s.sy)) / ANILLO), this.aro.alpha = (.35 + .55 * t) * n, this.aro.zIndex = e.container.zIndex + .002, this.halo.visible = n > .02, this.halo.position.set(r.x, r.y), this.halo.scale.set(46 * pieceScale(e) * (0.8 + .35 * t) / 64), this.halo.alpha = (.2 + .55 * t) * n, this.halo.zIndex = e.container.zIndex + .003
   }
   onApply() {
     this.caster.flashTint(16777215, .12), this.ctx.fx.flash(15532031, .06, .08)

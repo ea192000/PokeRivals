@@ -9,6 +9,7 @@ rem build goes to tauri\dist\unminified, with its own data.pkr.
 rem --binary-only builds only the exe (no check, copy or data.pkr); --data-only makes only data.pkr and its zip.
 rem Before building, tauri\check.py checks the source. --browser also starts the game in a browser (needs Playwright).
 rem --verbose shows every step of the exe build (to see why it fails: it prints a lot).
+rem Only one build at a time: if another one is running, it says so and stops.
 setlocal
 set "OPCION="
 set "SALIDA=PokeRivals.exe"
@@ -78,13 +79,16 @@ call %PYTHON% -c "%PRUEBA%" >nul 2>nul
 if errorlevel 1 call :dependencias
 if errorlevel 1 (pause & exit /b 1)
 
+rem Only one build at a time: from here on, every way out goes through --restore, which lets the next one start
+call %PYTHON% "%~dp0tauri\prepare-build.py" --start "%~nx0" || (pause & exit /b 1)
+
 if "%SOLO%"=="binary" goto :solo_programa
 
 echo Checking the source...
-call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (echo The source check failed: fix the problems above before building. & pause & exit /b 1)
+call %PYTHON% "%~dp0tauri\check.py" %CHECK_ARGS% || (call %PYTHON% "%~dp0tauri\prepare-build.py" --restore & echo The source check failed: fix the problems above before building. & pause & exit /b 1)
 
 echo Preparing the site copy...
-call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% %FORZAR% || (echo Could not prepare the copy. & pause & exit /b 1)
+call %PYTHON% "%~dp0tauri\prepare-build.py" %OPCION% %FORZAR% || (call %PYTHON% "%~dp0tauri\prepare-build.py" --restore & echo Could not prepare the copy. & pause & exit /b 1)
 
 echo Checking the prepared site...
 call %PYTHON% "%~dp0tauri\check.py" --prebuild %CHECK_ARGS%
@@ -110,7 +114,7 @@ goto :programa
 
 :solo_programa
 rem Only the program: it carries tauri\loader, the game is not checked, copied nor packed
-call %PYTHON% "%~dp0tauri\prepare-build.py" --loader || (echo Could not point tauri.conf.json to tauri\loader. & pause & exit /b 1)
+call %PYTHON% "%~dp0tauri\prepare-build.py" --loader || (call %PYTHON% "%~dp0tauri\prepare-build.py" --restore & echo Could not point tauri.conf.json to tauri\loader. & pause & exit /b 1)
 
 :programa
 

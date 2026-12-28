@@ -78,9 +78,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # The browser keeps the files and a normal refresh does not request them again.
         # no-cache forces it to ask: if the file did not change, the answer is 304 and
         # it is not downloaded again. If it was edited, the new one is sent. This
-        # includes the program (.js, .json, .css, .html), not just the music.
+        # includes the program (.js, .json, .css, .html and "/", which is index.html), not
+        # just the music.
         path = self.path.split("?", 1)[0]
-        if path.endswith((".ogg", ".js", ".json", ".css", ".html")):
+        if path.endswith(("/", ".ogg", ".js", ".json", ".css", ".html")):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 

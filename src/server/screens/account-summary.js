@@ -268,8 +268,8 @@
     if (window.__PR_MISIONES_SRV && window.__PR_MISIONES_SRV.fotoGuardada) window.__PR_MISIONES_SRV.fotoGuardada();
   }
 
-  // HALL OF FAME: what was won (the League for the story, else the challenge's name) and when, in cyan; below, the
-  // photo between two arrows like the training's arena selector (they go round; hidden with a single photo). SAVE
+  // HALL OF FAME: the title won (the League's or the singles tournament's); below, the photo between two arrows like the
+  // training's arena selector (they go round; hidden with a single photo) and, in cyan, the challenge and when. SAVE
   // (Enter) makes it a PNG; DELETE (Delete) takes it out of the profile. alCambiar: after a delete, with what is left
   function salon(lista, contenedor, alCambiar) {
     var ui = window.__PR_UI;
@@ -288,19 +288,19 @@
       b.dataset.foco = "salon-" + lado;
       return b;
     };
-    var nombreModo = function (modo) {
-      var clave = ui.claveModo ? ui.claveModo(modo) : null;
-      if (!clave || clave === "historia") return t.liga;
-      var m = (txGym().modos || {})[clave];
-      return m && m.nombre ? String(m.nombre).toUpperCase() : t.liga;
+    // The League is also won in every challenge: its name goes with the date
+    var claveDe = function (c) { return ui.claveModo ? ui.claveModo(c.modo) : null; };
+    var desafio = function (c) {
+      var clave = claveDe(c), m = clave && clave !== "historia" && clave !== "torneoIndividual" ? (txGym().modos || {})[clave] : null;
+      return m && m.nombre ? String(m.nombre).toUpperCase() : null;
     };
     // flash: opening and changing photos, the photo starts white and clears, like a camera's flash (with its shutter
     // sound); meanwhile the pictures load
     var pintar = function (flash) {
       if (armado) desarmar();
       var c = lista[i];
-      titulo.textContent = nombreModo(c.modo);
-      fecha.textContent = c.fecha ? window.PR_IDIOMA.fecha(c.fecha, "dia") : "—";
+      titulo.textContent = claveDe(c) === "torneoIndividual" ? t.campeonTorneo : t.campeonLiga;
+      fecha.textContent = [desafio(c), c.fecha ? window.PR_IDIOMA.fecha(c.fecha, "completa") : "—"].filter(Boolean).join(" · ");
       var foto = ui.fotoCampeones(c.equipo, c.mapa, c.fecha);
       marco.replaceChildren(foto);
       if (flash) {

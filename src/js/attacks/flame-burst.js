@@ -41,7 +41,8 @@ var H = {
     radio: 35,
     velocidad: 680,
     cortaAlRetirarse: !1,
-    alCuerpo: !0
+    alCuerpo: !0,
+    pushFromBall: !0
   },
   U = .3;
 
@@ -172,8 +173,9 @@ void main() {
     };
     alturaCentro = Y.alturaLlegada;
     apagadoEn = null;
-    constructor(e, t) {
-      super(e, t), e.fx.floor.addChild(this.piso.mesh), e.fx.world.addChild(this.fogonazo, this.resplandor, this.luz, this.cohete.mesh, this.estallido.mesh)
+    // Weather Ball uses this drawing in the sun, with a bigger ball
+    constructor(e, t, size = Y.cohete) {
+      super(e, t), this.size = size, e.fx.floor.addChild(this.piso.mesh), e.fx.world.addChild(this.fogonazo, this.resplandor, this.luz, this.cohete.mesh, this.estallido.mesh)
     }
     alFase(e) {
       e.nombre === `vuelo` ? this.alSalir() : e.nombre === `estalla` ? this.explotar(e.en ?? this.regla.at(this.regla.recorrido), e.a) : e.nombre === `apaga` ? (this.apagadoEn = this.enPantallaDelCohete(), this.fase = `apaga`, this.te = 0) : e.nombre === `ahogo` && (this.deshacer(), this.fase = `fin`)
@@ -195,7 +197,7 @@ void main() {
     dibujarArmado(e) {
       let t = s(u(this.regla.t, 0, B.carga), 1.3),
         n = this.boca(),
-        r = Y.cohete * n.scale * (.3 + .55 * t),
+        r = this.size * n.scale * (.3 + .55 * t),
         i = this.direccionEnPantalla(this.regla.caster.pos),
         a = n.x + i.x * 3 * n.scale,
         o = n.y + i.y * 3 * n.scale;
@@ -248,7 +250,7 @@ void main() {
     dibujarVuelo(e) {
       let t = this.enPantallaDelCohete(),
         n = this.direccionEnPantalla(this.regla.at(this.regla.recorrido)),
-        r = Y.cohete * t.scale,
+        r = this.size * t.scale,
         i = .55 + .25 * Math.sin(this.time * 31);
       this.cohete.draw({
         x: t.x,
@@ -305,7 +307,7 @@ void main() {
       let e = f(this.te / Y.apagado),
         t = this.apagadoEn;
       if (!t) return !0;
-      let n = Y.cohete * t.scale * (1 - e);
+      let n = this.size * t.scale * (1 - e);
       return this.cohete.draw({
         x: t.x,
         y: t.y,
@@ -574,5 +576,5 @@ var te = {
 };
 export {
   te as
-  default
+  default, X as FireOrbArt
 };

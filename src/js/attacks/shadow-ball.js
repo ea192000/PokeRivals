@@ -77,6 +77,9 @@ import {
 import {
   t as U
 } from "/js/effects/lightning.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 // Official secondary effect (stats rework): the move's "bajar" chance when the hit deals damage.
 // Sheer Force / Shield Dust skip it, as in the other moves.
 function PRbajaAlPegar(ctx, caster, rival, golpe, move) {
@@ -117,7 +120,7 @@ var W = {
     };
     hitsAtStart;
     constructor(e, t, n, r, i) {
-      this.ctx = e, this.caster = t, this.move = n, this.perfil = i, t.faceTowardWorld(r), t.playOnce(`Shoot`);
+      this.ctx = e, this.caster = t, this.move = n, this.perfil = i, this.zone = zoneScale(t), t.faceTowardWorld(r), t.playOnce(`Shoot`);
       let a = u(t.pos, r),
         s = n.velocidad ?? i.velocidad,
         c = a < .001 ? o(t.direction) : {
@@ -135,7 +138,7 @@ var W = {
           x: 0,
           z: 0
         },
-        radio: i.radio
+        radio: i.radio * this.zone
       }, this.hitsAtStart = t.hitsTaken
     }
     update(e) {
@@ -214,7 +217,7 @@ var W = {
       }, this.pos), this.move), this.emitirFase(e ? `golpe` : `disipa`, e ?? void 0), this.terminar()
     }
     findHit(e, t) {
-      let n = this.perfil.radio + l.bodyRadius,
+      let n = this.perfil.radio * this.zone + l.bodyRadius,
         r = null;
       for (let o of d(this.ctx, this.caster)) {
         if (i(`proyectil`, o.estado) === 0 || o.isInvulnerable) continue;
@@ -335,7 +338,7 @@ var W = {
       for (; this.trailAccumulator >= 1;) {
         --this.trailAccumulator;
         let e = Math.random() * Math.PI * 2,
-          t = (26 + Math.random() * 18) * this.size,
+          t = (26 + Math.random() * 18) * this.size * this.regla.zone,
           n = .22 + Math.random() * .1;
         this.ctx.fx.particles.spawn({
           texture: r.spark,
@@ -391,14 +394,15 @@ var W = {
       })
     }
     emitTrail(e) {
-      let t = E();
+      let t = E(),
+        size = this.size * this.regla.zone;
       this.trailAccumulator += e * 110;
       let n = Math.atan2(-this.vel.z, -this.vel.x);
       for (; this.trailAccumulator >= 1;) {
         --this.trailAccumulator;
-        let e = (Math.random() - .5) * 10 * this.size,
-          r = this.screen.x + Math.cos(n) * 6 * this.size + e,
-          i = this.screen.y - Math.sin(n) * 3 * this.size + e;
+        let e = (Math.random() - .5) * 10 * size,
+          r = this.screen.x + Math.cos(n) * 6 * size + e,
+          i = this.screen.y - Math.sin(n) * 3 * size + e;
         Math.random() < .65 ? this.ctx.fx.smoke.spawn({
           texture: t.puff,
           x: r,
@@ -407,8 +411,8 @@ var W = {
           vy: -12,
           drag: 1.5,
           life: .45 + Math.random() * .2,
-          scaleFrom: .22 * this.size,
-          scaleTo: .6 * this.size,
+          scaleFrom: .22 * size,
+          scaleTo: .6 * size,
           alphaFrom: .55,
           alphaTo: 0,
           tint: q.smoke,
@@ -433,7 +437,7 @@ var W = {
       }
     }
     drawBall(e, t, n) {
-      let r = this.size * e,
+      let r = this.size * this.regla.zone * e,
         i = 1 + .06 * Math.sin(t * 22);
       this.glow.scale.set(.5 * r * (1 + .1 * z(t, 3))), this.glow.alpha = .4, this.core.scale.set(.3 * r * i), this.drawArcs(.3 * r * i, n)
     }
@@ -514,7 +518,7 @@ var W = {
       this.syncScreen(), this.impactDone || (this.impactDone = !0, this.explode());
       let t = v(e, 0, X.impact),
         n = this.hitTarget ? 1 : .55,
-        r = this.size * n,
+        r = this.size * this.regla.zone * n,
         i = 1 - (1 - Math.min(1, t / Y.grow)) ** 4,
         a = t <= Y.grow ? 0 : (t - Y.grow) / (1 - Y.grow),
         o = m(.3, Y.voidScale, i) * (1 - y(a));
@@ -549,7 +553,7 @@ var W = {
       }
       let c = this.shock;
       if (c.clear(), this.hitTarget) {
-        let e = Y.shockRadius * n * y(t);
+        let e = Y.shockRadius * this.regla.zone * n * y(t);
         I(c, this.pos, e, this.ctx.fx.camX, q.shock, .35 * (1 - t)), P(c, this.pos, e, this.ctx.fx.camX, {
           width: 3,
           color: q.glow,
@@ -670,10 +674,10 @@ var ee = {
   cast: (e, t, n, r) => $(e, t, n, r, t => e.fx.add(new Q(e, t))),
   indicator: {
     draw(e, t) {
-      e.arrow(t.caster.pos, L(t, t.facing), w(t.move), M(Z))
+      e.arrow(t.caster.pos, L(t, t.facing), w(t.move), M(Z * zoneScale(t.caster)))
     },
     wouldHit(e) {
-      return N(e, `proyectil`, e.caster.pos, L(e, e.toCursor), w(e.move), () => Z + l.bodyRadius)
+      return N(e, `proyectil`, e.caster.pos, L(e, e.toCursor), w(e.move), () => Z * zoneScale(e.caster) + l.bodyRadius)
     }
   }
 };

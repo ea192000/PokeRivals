@@ -1,6 +1,7 @@
 import { Kc } from "/js/game/fence-hit.js";
 import { aa, oa, sa } from "/js/game/map-at-time.js";
 import { childrenTick, childRepeats } from "/js/game/parental-child.js";
+import "/js/game/dynamax-barrier.js";
 import { shadowTexture } from "/js/game/dotted-shadow.js";
 import { Y as rr } from "/js/arenas/common/pair-colors.js";
 import { w as Gn, C as nr, x as throwZone } from "/js/game/shape-anchor.js";
@@ -130,7 +131,6 @@ import {
   duracionSalto,
   RETIRADA_ALTURA,
   at as Tt,
-  bn as Et,
   c as E,
   et as Dt,
   fn as Ot,
@@ -310,9 +310,6 @@ import {
 import {
   t as Er
 } from "/js/engine/tinted-sprite.js";
-import {
-  t as Dr
-} from "/js/game/afterimage.js";
 import {
   n as Or
 } from "/js/game/stat-boost.js";
@@ -1753,7 +1750,12 @@ void main() {
         elapsed: 0
       }, this.flashRect.tint = e
     }
+    // e: a point of the fighter (bodyScreenPoint or its head); r: its depthScale
     floatingText(e, t, n, r) {
+      let y = e.y;
+      // Over a Dynamax the text does not grow with it: the usual size, from its bar down, and whole on the screen until it ends (it
+      // is 17 r tall and goes up 21 r)
+      e.growth > 1 && (r /= e.growth, y = Math.max(y, e.top + 10 * r, this.world.toLocal({ x: 0, y: 0 }).y + 48 * r));
       let i = new fn({
         text: t,
         style: {
@@ -1767,7 +1769,7 @@ void main() {
           }
         }
       });
-      i.anchor.set(.5, 1), i.position.set(e.x + (Math.random() - .5) * 10, e.y - 10 * r), i.resolution = 2, this.world.addChild(i);
+      i.anchor.set(.5, 1), i.position.set(e.x + (Math.random() - .5) * 10, y - 10 * r), i.resolution = 2, this.world.addChild(i);
       let a = Ce(e.y),
         o = 0,
         ahora = performance.now() / 1e3;
@@ -1901,7 +1903,7 @@ function Ai(e, t, n, r) {
   // (or are paired by moveId FIFO); a miss/status leaves no balance for another attack.
   let o = t.objetos,
     s = null;
-  if (o && (n.poder > 0 || (n.danoFijo ?? 0) > 0)) {
+  if (o && (n.poder > 0 || (n.danoFijo ?? 0) > 0 || window.__PR_Z?.fixedPower?.(t, n.id))) {
     o.vidasferaAbiertos || (o.vidasferaAbiertos = new Map);
     s = (o.vidasferaSeq = (o.vidasferaSeq | 0) + 1);
     o.vidasferaAbiertos.set(s, {
@@ -2744,7 +2746,7 @@ var B = {
     }
     proteccion(e, t, n, r) {
       if (e.isBusy) return null;
-      let i = e.moves.find(t => t.familia === `proteccion` && e.canCast(t) && !dt(t.clase, e.isTaunted));
+      let i = e.moves.find(t => t.familia === `proteccion` && !window.__PR_Z?.strikes?.(e, t) && e.canCast(t) && !dt(t.clase, e.isTaunted));
       return !i || !this.amenaza(e, t, n, B.protectSoon + r) || e.canDash && this.azar.siguiente() < .5 ? null : i
     }
     amenaza(e, t, n, r = B.protectSoon) {
@@ -4133,7 +4135,7 @@ var G = {
       if (!i) return;
       let a = zi(i, Ho(e, t), this.reloj, this.ultimoTiro, this.perillas.pisoEntreTiros, !e.isBusy);
       if (a === `cancela`) return this.cancelarApuntar();
-      if (a !== `suelta` || !(i.sinBlanco || i.delCombo === !0 && !N(i.move.id)?.bot) && !(N(i.move.id)?.bot?.wants(i.move, this.argsDe(e, t, n, r)) ?? !1)) return;
+      if (a !== `suelta` || !(i.sinBlanco || i.delCombo === !0 && !N(i.move.id)?.bot) && !(N(i.move.id)?.bot?.wants(i.move, { ...this.argsDe(e, t, n, r), aiming: !0 }) ?? !1)) return;
       let o = C(e.pos, t.pos);
       (i.sinBlanco || !Ra(i.move, o) || Uo(e, t, i.move, o)) && (this.apuntado = null, !e.canCast(i.move) || !Ai(n, e, i.move, this.conError(y(n), e, Vo(y(n), e, t, i.move, o))) ? this.castTimer = 0 : (this.ultimoTiro = this.reloj, i.move.poder > 0 && (this.irABuscar.reiniciar(), this.pies.acecho.tiro(this.reloj)), i.delCombo && this.piloto.avanzar(this.reloj), this.despuesDeTirar(Le(i.move.id), i.quiere, r, t), this.proximaDecision()))
     }
@@ -4535,6 +4537,8 @@ var ls = class {
         let r = this.jugadores.filter(e => e.def.ladoId === n).flatMap(e => e.def.actores);
         return r.length ? r : [t]
       }, e.sufreNiebla = e => this.jugadores.some(t => t.def.local && t.def.actores.includes(e)), e.esBot = e => !!e?.__madre || this.jugadores.some(t => !t.def.local && !!t.bot && t.def.actores.includes(e)), e.reloj = () => this.reloj, e.azar = this.azar, kt();
+      // The last sound move (Soundproof) was timed with the clock of the fight before: each one starts without it
+      e.__sonido = void 0;
       // Everyone, also those who enter with nothing: if a berry is stolen mid-fight, they must be able to eat it
       let i = n.flatMap(e => e.actores);
       i.length > 0 && At(e).add(new ls(e, i, () => this.terminada));
@@ -4606,15 +4610,28 @@ var ls = class {
       let t = this.estado(e);
       return t?.koEn == null ? 0 : Math.max(0, P.esperaTrasKo - (this.reloj - t.koEn))
     }
+    // Why the active Pokémon cannot be switched, or null. Its Dynamax goes above everything, Run Away gets it out of all the
+    // rest, and what holds it (a move or an ability) goes before its own attack
+    whyNoSwitch(e) {
+      let t = this.actorDe(e),
+        n = window.__PR_PASIVAS_COMBATE;
+      if (!t?.isAlive) return null;
+      if (window.__PR_DINAMAX?.bloqueaCambio?.(t)) return {
+        cause: `dynamax`
+      };
+      return n?.puedeCambiarAtacando?.(t) ? null : n?.trapOf?.(this, t) ?? (t.isLocked ? {
+        cause: `attacking`
+      } : null)
+    }
+    // Held by a move or an ability it can ask: the refusal (pedirCambio) is seen over the Pokémon
     puedePedir(e, t) {
       let n = this.jugador(e),
         r = this.estado(e);
       if (!n || !r || this.terminada) return !1;
-      let i = this.actorDe(e),
-        a = !!i && i.isAlive && (i.isLocked && !window.__PR_PASIVAS_COMBATE?.puedeCambiarAtacando?.(i) || i.menores.trabado);
+      let i = this.whyNoSwitch(e)?.cause;
       return Yn(n, t, this.reloj, {
         cambiando: r.cambio !== null || r.tiroPendiente !== null,
-        activoOcupado: a,
+        activoOcupado: i === `dynamax` || i === `attacking`,
         ultimoCombate: r.ultimoCombate
       })
     }
@@ -4671,7 +4688,7 @@ var ls = class {
         matriz: this.reglas.matriz,
         rivalActivo: i?.key ?? null,
         activoInutil: !!r && r.isAlive && (r.isAsleep || r.isFrozen),
-        activoOcupado: !!r && r.isAlive && (r.isLocked || r.menores.trabado),
+        activoOcupado: !!r && r.isAlive && r.isLocked,
         cambiando: t.cambio !== null || t.tiroPendiente !== null,
         ultimoCombate: t.ultimoCombate
       }
@@ -4685,8 +4702,7 @@ var ls = class {
       let i = this.jugador(e);
       if (!i) return !1;
       let a = i.activo === null ? void 0 : r.def.actores[i.activo];
-      if (a?.isAlive && window.__PR_DINAMAX?.bloqueaCambio?.(a)) return !1;
-      if (a?.isAlive && window.__PR_PASIVAS_COMBATE?.bloqueaCambio?.(this, a)) return window.__PR_PASIVAS_COMBATE.avisoTrampa?.(this.reglas, a), !1;
+      if (this.whyNoSwitch(e)) return window.__PR_PASIVAS_COMBATE?.avisoTrampa?.(this.reglas, a), !1;
       // Nobody out yet → only throw. Alive or KO'd active → withdraw first (beam), then throw.
       if (!a) return this.pedirTiro(r, t, n), !0;
       return this.empezarCambio(r, qn(i, t, n, this.mapa)), !0
@@ -4737,6 +4753,8 @@ var ls = class {
       }), a
     }
     update(e, t) {
+      // The quicksand pits only follow this clock: the ones worked out before the first tick (the rehearsal, the drawing) go away
+      this.reloj === 0 && window.__PR_REMOLINOS?.reiniciar?.();
       this.reloj += e, window.__PR_RELOJ_MAPA = this.reloj, this.conDeriva && this.correrMapa(), this.conSombras && this.correrSombras(e), this.marcarCombate(), childrenTick(this.reglas, this.arena, () => new ts({
         ...ie(),
         // It has nothing to save its dodge for: weak hits too
@@ -4853,8 +4871,13 @@ var ls = class {
       if (!a || a.isAlive || a.isRetired) return;
       // Keep the body until the beam finishes; banking it immediately made the recall look like a
       // no-op (sprite gone → beam fell back to a floating orb).
-      e.koEn = null, a.lockControl(!1), this.oyente.retirar?.(e.def.id, a, () => {
-        window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(a), this.sacarDeLaArena(a)
+      // The beam only draws it: the time is counted by the fight. The drawings advance with each screen's own frames, and
+      // the body left the field at another tick on each PC (the CPU looks at who is on it)
+      let left = retiradaDe(a);
+      e.koEn = null, a.lockControl(!1), this.oyente.retirar?.(e.def.id, a, () => {}), e.def.sinEntrenador || At(this.reglas).add({
+        // With the fight over, retirarAlFinal takes everyone out
+        update: dt => this.retiradosAlFinal || (left -= dt) <= 0 && (window.__PR_PASIVAS_COMBATE?.antesDelBanco?.(a), this.sacarDeLaArena(a), !0),
+        destroy() {}
       })
     }
     sincronizarActivo(e) {
@@ -4921,7 +4944,9 @@ var ls = class {
       for (let t of i) t === `hueco` ? this.alEmpezarHueco(e, r) : t === `salida` ? this.alSalir(e, r) : t === `listo` && this.alQuedarListo(e, r)
     }
     lanzarBola(e) {
-      this.oyente.tirar?.(e.def.id, () => e.tiroPendiente?.caida ?? e.cambio?.caida ?? this.salidaDe(e.def.id))
+      // Its drawing keeps the last point it was given: asking salidaDe for one took numbers from the fight's draws, on this PC only
+      let p = e.tiroPendiente?.caida ?? e.cambio?.caida;
+      this.oyente.tirar?.(e.def.id, () => p = e.tiroPendiente?.caida ?? e.cambio?.caida ?? p)
     }
     alEmpezarHueco(e, t) {
       let n = this.jugador(e.def.id);
@@ -6404,7 +6429,7 @@ var bdSonidosMudos = {
 // Slack Off and Rest: the Heal sound plays, together with their own
 var conCuracion = new Set([`slack-off`, `rest`]);
 // Those with a long charge: the sound starts late, so their hit lands with the drawing's.
-// Bide sounds like Protect when cast and its own at the end of the wait.
+// Bide sounds like Protect when cast and its own at the end of the wait; with its Z crystal there is no wait, only its own.
 var sonidoTarde = { bide: .85 },
   sonidoAntes = { bide: `protect` };
 var porPieza = new Set([`bone-club`, `twineedle`, `bonemerang`, `pin-missile`, `icicle-spear`, `scale-shot`, `spike-cannon`, `rock-blast`, `barrage`, `shadow-bone`, `bone-rush`]);
@@ -6497,7 +6522,7 @@ function dc(e, t, n) {
   // Bones, needles, rocks and eggs: they do not sound when cast; each piece sounds (`sonido-pieza` phase)
   if (porPieza.has(n.id)) return;
   let o = n.id === `egg-bomb` ? `proyectil` : tc(n);
-  if (sonidoTarde[n.id]) {
+  if (sonidoTarde[n.id] && !window.__PR_Z?.fixedPower?.(t, n.id)) {
     sonidoAntes[n.id] && r.salida.sonar(sonidoAntes[n.id]);
     o && setTimeout(() => r.salida.sonar(o), sonidoTarde[n.id] * 1e3);
     return;
@@ -6792,88 +6817,8 @@ var xc = {
     finish() {
       this.finished || (this.finished = !0, this.actor.setSquash(1))
     }
-  },
-  Z = {
-    color: 16757053,
-    ghostA: 16742938,
-    ghostB: 16761418,
-    pool: 1.25,
-    poolAlpha: .45,
-    ghostEvery: .04,
-    ghostLife: .24,
-    ghostAlpha: .55,
-    maxGhosts: 7,
-    emberEvery: .05
-  },
-  Oc = new WeakSet;
-
-function kc(e, t) {
-  Oc.has(t) || (Oc.add(t), e.fx.add(new Ac(e, t)))
-}
-var Ac = class {
-    ctx;
-    target;
-    pool;
-    trail;
-    t = 0;
-    emberAcc = 0;
-    constructor(e, t) {
-      this.ctx = e, this.target = t, this.pool = new A(j().glow), this.pool.anchor.set(.5), this.pool.blendMode = `add`, this.pool.tint = Z.color, e.fx.floor.addChild(this.pool);
-      let n = Z;
-      this.trail = new Dr(e, t, {
-        every: n.ghostEvery,
-        life: n.ghostLife,
-        alpha: n.ghostAlpha,
-        maxGhosts: n.maxGhosts,
-        tint: e => e % 2 == 0 ? n.ghostA : n.ghostB,
-        streak: n.color,
-        blend: `normal`
-      })
-    }
-    update(e) {
-      this.t += e;
-      let t = this.target.momentumLeft,
-        n = this.target.estado === `subsuelo`;
-      return !this.target.isAlive || t <= 0 ? (this.pool.visible = !1, this.trail.update(e, !1), this.trail.empty) : (this.drawPool(t / Et.duracion, n), this.trail.update(e, !n), n || this.emitEmbers(e), !1)
-    }
-    destroy() {
-      Oc.delete(this.target), this.pool.destroy(), this.trail.destroy()
-    }
-    emitEmbers(e) {
-      for (this.emberAcc += e; this.emberAcc >= Z.emberEvery;) {
-        this.emberAcc -= Z.emberEvery;
-        let e = this.target.spriteScreenCenter,
-          t = this.target.feetScreenPoint,
-          n = this.target.depthScale,
-          r = Math.max(6 * n, t.y - e.y);
-        this.ctx.fx.particles.spawn({
-          texture: j().spark,
-          x: e.x + (Math.random() - .5) * r * 1.3,
-          y: e.y + Math.random() * r,
-          vx: (Math.random() - .5) * 20 * n,
-          vy: -(40 + Math.random() * 30) * n,
-          drag: 1.4,
-          life: .45,
-          scaleFrom: .16 * n,
-          scaleTo: .04 * n,
-          alphaFrom: 1,
-          alphaTo: 0,
-          tint: Math.random() < .5 ? Z.color : Z.ghostA,
-          blend: `add`,
-          depthScale: n
-        })
-      }
-    }
-    drawPool(e, t) {
-      let n = x(this.target.x, this.target.z, this.ctx.fx.camX),
-        r = S.bodyRadius * Z.pool * this.target.sizeFactor * (.7 + .3 * e),
-        i = r * n.scale,
-        a = x(this.target.x, this.target.z + r, this.ctx.fx.camX),
-        o = Math.max(i * .28, Math.abs(n.sy - a.sy));
-      this.pool.visible = !t, this.pool.position.set(n.sx, n.sy), this.pool.scale.set(i / 64, o / 64), this.pool.alpha = Z.poolAlpha * (.5 + .5 * e) * (.85 + .15 * Math.sin(this.t * 12))
-    }
-  },
-  jc = 10465996,
+  };
+var jc = 10465996,
   Mc = 3,
   Nc = .9,
   Pc = new WeakMap;
@@ -7168,7 +7113,7 @@ function ol(e, t) {
           col = (t.tipoAura && prColorTipo[t.tipoAura]) || 16777215;
         a.flashTint?.(col, .4);
         n.flash?.(col, .12, .22);
-        n.floatingText({ x: p.x, y: p.y - 42 * s }, t.texto, col, s * 1.05)
+        n.floatingText({ ...p, y: p.y - 42 * s }, t.texto, col, s * 1.05)
       });
       return
     }
@@ -7227,7 +7172,7 @@ function ol(e, t) {
     case `resiste`: {
       let e = w(t.a);
       n.floatingText({
-        x: e.x,
+        ...e,
         y: e.y - 16 * t.a.depthScale
       }, F().resiste, 14086399, t.a.depthScale * .85);
       return
@@ -7241,9 +7186,6 @@ function ol(e, t) {
     case `sin-efecto`:
       n.floatingText(w(t.a), F().sinEfecto, 10466248, t.a.depthScale * .85);
       return;
-    case `impulso`:
-      kc(e, t.quien);
-      return;
     case `cartel`:
       return cl(e, t.a, t.cual);
     case `pasiva`: {
@@ -7252,7 +7194,7 @@ function ol(e, t) {
       a.reproject();
       let p = a.bodyScreenPoint || a.feetScreenPoint || { x: 0, y: 0 },
         s = a.depthScale || 1;
-      n.floatingText({ x: p.x, y: p.y - 36 * s }, t.texto, t.color || 11184810, s * .9);
+      n.floatingText({ ...p, y: p.y - 36 * s }, t.texto, t.color || 11184810, s * .9);
       return
     }
     case `objeto`:
@@ -7438,6 +7380,9 @@ var fl = class {
   puedePedir(e, t) {
     return this.reglas.puedePedir(e, t)
   }
+  whyNoSwitch(e) {
+    return this.reglas.whyNoSwitch(e)
+  }
   esperaDeCambio(e) {
     return this.reglas.esperaDeCambio(e)
   }
@@ -7500,8 +7445,9 @@ var fl = class {
     let t = this.bots.get(e);
     this.pasivos.add(e), t && (t.sinAtacar = !0)
   }
+  // Its first throw is chosen when the fight is built, before this: it is aimed again, at its usual point
   ponerQuieto(e) {
-    this.quietos.add(e), this.pasivos.add(e), (this.reglas.quietos ??= new Set).add(e)
+    this.quietos.add(e), this.pasivos.add(e), (this.reglas.quietos ??= new Set).add(e), this.apuntarCaida(e, this.salidaDe(e))
   }
   update(e, t) {
     this.reglas.update(e, t)

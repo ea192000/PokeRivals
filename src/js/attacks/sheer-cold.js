@@ -1,5 +1,5 @@
 import { prSheerCold as reglas, ja as proyectar } from "/js/rules/regions.js";
-import { $ as rivales, gt as reglasDe, _ as congelar } from "/js/game/curves.js";
+import { $ as rivales, gt as reglasDe, _ as congelar, v as golpear, useGem } from "/js/game/curves.js";
 import { f as alcanceDe, t as texturas } from "/js/game/textures.js";
 import { n as Lienzo } from "/js/engine/canvas-renderer.js";
 import { n as anillo, t as disco } from "/js/game/floor-shapes.js";
@@ -9,8 +9,8 @@ import { t as ReglaPorFases } from "/js/rules/phase-rule.js";
 import { killOutright, rarely } from "/js/effects/instant-kill.js";
 
 // Sheer Cold: a circle on the ground where it snows. Whoever stays inside is slowed down more and more and, if it stays long
-// enough, freezes. A frozen Pokémon that is not Ice type and does not thaw soon after faints (Sturdy leaves it at 1 HP),
-// which leaves a second or two to take it out. Ice types are immune.
+// enough, freezes. A frozen Pokémon that is not Ice type and does not thaw soon after faints (Sturdy or a Focus Sash leave it at 1 HP),
+// which leaves a second or two to take it out. Ice types are immune. With its Z crystal it hits with power instead of fainting.
 var CARGA = .5,
   DURACION = 8,
   RADIO = 50,
@@ -35,6 +35,8 @@ class Polar extends ReglaPorFases {
     super(ctx, caster, move);
     this.centro = centro;
     this.radio = move.radio || RADIO;
+    // Kept from the cast: the user throws other attacks while it snows
+    this.zPower = window.__PR_Z?.fixedPower?.(caster, move.id) ?? 0;
     caster.lockControl(true);
     caster.faceTowardWorld(centro);
     caster.playOnce(`Charge`, `Emit`, `Idle`);
@@ -66,9 +68,10 @@ class Polar extends ReglaPorFases {
   afectar(dt) {
     let nieva = this.t < DURACION, rapido = dt * (window.__PR_PASIVAS_COMBATE?.factorCarga?.(this.caster, this.move.id) || 1);
     for (let e of rivales(this.ctx, this.caster)) {
-      if (!e.isAlive || e.isRetired || e.isInvulnerable || e.estado === `subsuelo` || esDeHielo(e) || e.__dinamax) continue;
+      if (!e.isAlive || e.isRetired || e.isInvulnerable || e.estado === `subsuelo` || esDeHielo(e) || e.__dinamax && !this.zPower) continue;
       let s = this.rivales.get(e);
       if (!s) this.rivales.set(e, s = { exp: 0, lento: 0, hielo: -1 });
+      if (s.zHit) continue;
       if (s.hielo >= 0) {
         this.vigilar(e, s, rapido);
         continue;
@@ -93,15 +96,29 @@ class Polar extends ReglaPorFases {
       }
     }
   }
-  // Frozen: if it thaws in time it is saved; if not, it faints
+  // Frozen: if it thaws in time it is saved; if not, it faints (with the Z crystal, a hit with power, once per rival)
   vigilar(e, s, dt) {
     if (!e.isFrozen) return s.hielo = -1, s.exp = 0;
     s.hielo += dt;
     if (s.hielo < MUERE) return;
     s.hielo = -1;
     s.exp = 0;
+    if (this.zPower) {
+      s.zHit = true;
+      let salida = golpear(this.ctx, this.caster, e, {
+        moveId: this.move.id,
+        poder: this.zPower,
+        clase: this.move.clase,
+        tipo: this.move.tipo,
+        contacto: `proyectil`,
+        knockback: 0
+      }, this.centro);
+      this.emitirFase(`golpe`, { a: e, en: e.pos, dano: salida?.dano ?? 0 });
+      return;
+    }
+    useGem(this.ctx, this.caster, this.move.tipo);
     e.__golpeador = this.caster;
-    let dano = killOutright(e);
+    let dano = killOutright(this.ctx, e);
     e.__golpeador = null;
     // Moxie and Innards Out react to the faint like to any other
     !e.isAlive && window.__PR_PASIVAS_COMBATE?.alDebilitar?.(this.ctx, this.caster, e, { moveId: this.move.id, tipo: `ice`, clase: this.move.clase });

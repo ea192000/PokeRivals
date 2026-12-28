@@ -74,9 +74,9 @@ export function ladosDeLaPelea(e, t) {
   let n = {
       semilla: t.semilla,
       perfil: perfilDeIa(t.rival.ia),
-      // NETWORK BATTLE: the host's trainer (local side)
-      ...t.red?.skinLocal ? {
-        skinLocal: t.red.skinLocal
+      // Your trainer when it is not Red: the host's in a NETWORK BATTLE, the chosen one in TRAINING
+      ...t.red?.skinLocal ?? t.skinLocal ? {
+        skinLocal: t.red?.skinLocal ?? t.skinLocal
       } : {}
     },
     x = Array.isArray(t.rival.extra) && t.rival.extra.length ? {
@@ -186,10 +186,10 @@ function aplicarMano(mano, quien) {
   return !actor || !quien.ctx.actors.includes(actor) ? null : (caminar(actor, mano.mover, quien.dt), aplicarAcciones(mano, quien, actor, acciones))
 }
 
-// EV (Effort Training) counters of a fighter: physical / special moves used, physical / special hits received,
+// EV (Effort Training) counters of a fighter: physical / special / status moves used, physical / special hits received,
 // jumps, dodges and HP lost (share of the max HP)
 export function esfuerzoDe(a) {
-  return a.__esfuerzo ??= { f: 0, e: 0, df: 0, de: 0, sal: 0, esq: 0, perdido: 0, hpPrev: null, maxPrev: 0 }
+  return a.__esfuerzo ??= { f: 0, e: 0, status: 0, df: 0, de: 0, sal: 0, esq: 0, perdido: 0, hpPrev: null, maxPrev: 0 }
 }
 
 // What each human player wants to do, waiting for the next tick. Every human (P1, P2, the other PC) works the same
@@ -317,7 +317,7 @@ export class RelojDeTicks {
         // EV (Effort Training): what each of your Pokémon did, by collection slot; the server decides (route only)
         esfuerzo: e.actoresDe(yoId).filter(a => a && a.slotColeccion != null).map(a => {
           let s = esfuerzoDe(a);
-          return { slot: a.slotColeccion, f: s.f, e: s.e, df: s.df, de: s.de, vel: s.sal + s.esq, ps: Math.round(s.perdido * 100), ko: !!a.fainted }
+          return { slot: a.slotColeccion, f: s.f, e: s.e, df: s.df, de: s.de, vel: s.sal + s.esq + s.status, ps: Math.round(s.perdido * 100), ko: !!a.fainted }
         }),
         iluminacion: !!e.__iluminacion,
         // Missions: your Pokémon that dynamaxed / terastallized in this battle

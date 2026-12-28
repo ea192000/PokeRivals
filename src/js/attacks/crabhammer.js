@@ -15,8 +15,6 @@ import {
   zi as d
 } from "/js/rules/regions.js";
 import {
-  D as ee,
-  Gt as te,
   Lt as CR,
   Y as f,
   a as ne,
@@ -53,9 +51,6 @@ import {
 import {
   At as pe
 } from "/js/rules/rules.js";
-import {
-  t as me
-} from "/js/game/battle-events.js";
 import {
   n as w,
   t as T
@@ -96,8 +91,7 @@ var H = {
   parada: .12,
   recuperaGolpe: .2,
   recuperaFallo: .4,
-  critico: CR.alto,
-  factorCritico: CR.factor
+  critico: CR.alto
 };
 
 function U(e) {
@@ -151,10 +145,6 @@ function ye(e, t, n, r, i) {
   return Math.hypot(c - Math.max(0, Math.min(a, c)), l) <= r
 }
 
-function be(e) {
-  return e() < H.critico ? H.factorCritico : 1
-}
-
 function G(e, t) {
   let n = Math.min(1, Math.max(0, t));
   if (e === `carga`) {
@@ -177,7 +167,6 @@ var K = .55,
     fase = `charge`;
     t = 0;
     impacto = null;
-    critico = !1;
     cortada = !1;
     ctx;
     hitsAtStart;
@@ -234,8 +223,6 @@ var K = .55,
       }), n ? (this.strike(n.id), this.fase = `stuck`, this.t = 0) : this.enterRecover(H.recuperaFallo)
     }
     strike(e) {
-      let t = be(te(this.ctx).siguiente);
-      this.critico = t > 1;
       let n = ae(this.ctx, this.caster, e, {
         moveId: this.move.id,
         poder: this.move.poder,
@@ -244,7 +231,7 @@ var K = .55,
         contacto: `melee`,
         knockback: H.empuje,
         stun: H.aturdimiento,
-        factor: t
+        critico: H.critico
       }, this.caster.pos);
       this.emitirFase(`golpe`, {
         a: e,
@@ -621,8 +608,7 @@ void main() {
     sheet: 8374527,
     foam: 15399167,
     mist: 13231871,
-    flash: 14677247,
-    crit: 10478847
+    flash: 14677247
   },
   Z = {
     pose: K,
@@ -702,8 +688,7 @@ void main() {
       let r = this.regla.impacto;
       if (e === `cae` && r) this.land(r.at, r.hit);
       else if (e === `golpe` && t) {
-        let e = this.regla.critico;
-        (n ?? 0) > 0 && (t.flashTint(12117247, .26), e && (t.reproject(), this.ctx.fx.floatingText(ee(t), me().critico, X.crit, t.depthScale))), this.ctx.fx.shake(e ? 15 : 12, .36), this.ctx.fx.flash(X.flash, e ? .24 : .16, .14)
+        (n ?? 0) > 0 && t.flashTint(12117247, .26), this.ctx.fx.shake(12, .36), this.ctx.fx.flash(X.flash, .16, .14)
       }
     }
     updateCharge(e) {

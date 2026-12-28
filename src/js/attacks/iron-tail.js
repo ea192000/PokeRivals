@@ -37,6 +37,9 @@ import {
 import {
   t as _
 } from "/js/game/pixels.js";
+import {
+  fanScale
+} from "/js/effects/range.js";
 // Official secondary effect (stats rework): the move's "bajar" chance when the hit deals damage.
 // Sheer Force / Shield Dust skip it, as in the other moves.
 function PRbajaAlPegar(ctx, caster, rival, golpe, move) {
@@ -59,8 +62,8 @@ var v = {
   empuje: 60
 };
 
-function y(e) {
-  let t = e.alcanceFactor;
+function y(e, move) {
+  let t = e.alcanceFactor * fanScale(e, move);
   return {
     alcance: v.alcance * t,
     alcanceExtra: v.alcanceExtra * t,
@@ -80,7 +83,7 @@ var b = class {
     hitsAtStart;
     finished = !1;
     constructor(e, t, n) {
-      this.ctx = e, this.caster = t, this.move = n, this.dir = r(t.direction), this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
+      this.ctx = e, this.caster = t, this.move = n, this.medida = y(t, n), this.dir = r(t.direction), this.hitsAtStart = t.hitsTaken, t.lockControl(!0), t.playOnce(`Charge`, `Idle`)
     }
     update(e) {
       if (!this.caster.isAlive) return this.fase = `fin`, !0;
@@ -113,7 +116,7 @@ var b = class {
         alcance: t,
         alcanceExtra: n,
         quemarropa: r
-      } = y(this.caster);
+      } = this.medida;
       for (let o of a(this.ctx, this.caster)) {
         let a = i(this.caster.pos, o.pos);
         if (a > t + n) continue;
@@ -183,7 +186,7 @@ var b = class {
     constructor(e, t, pal = x) {
       this.ctx = e, this.regla = t, this.pal = pal;
       let n = t.caster;
-      this.caster = n, this.dir = t.dir, this.spin = this.dir.x >= 0 ? 1 : -1, this.alcance = n.alcanceFactor, n.flashTint(pal.steelBody, S.charge + S.swing), e.fx.world.addChild(this.gfx)
+      this.caster = n, this.dir = t.dir, this.spin = this.dir.x >= 0 ? 1 : -1, this.alcance = n.alcanceFactor * (n.__dinamax ? 1 : fanScale(n, t.move)), n.flashTint(pal.steelBody, S.charge + S.swing), e.fx.world.addChild(this.gfx)
     }
     update(e) {
       if (!this.caster.isAlive || this.regla.fase === `fin`) return !0;
@@ -408,19 +411,20 @@ function createTailAttack(reglas, pal = x) {
         let {
           alcance: r,
           alcanceExtra: i
-        } = y(n);
+        } = y(n, e);
         return t <= r + i
       }
     },
     indicator: {
       draw(e, {
         caster: t,
-        cursor: n
+        cursor: n,
+        move: a
       }) {
         let {
           alcance: r,
           alcanceExtra: i
-        } = y(t);
+        } = y(t, a);
         e.ring(t.pos, h(t, n), r + i, {
           gap: 0,
           fill: .2,
@@ -434,7 +438,7 @@ function createTailAttack(reglas, pal = x) {
           alcance: r,
           alcanceExtra: a,
           quemarropa: o
-        } = y(t);
+        } = y(t, e.move);
         return g(e, `melee`).some(e => {
           let s = i(t.pos, e.pos);
           if (s > r + a) return !1;

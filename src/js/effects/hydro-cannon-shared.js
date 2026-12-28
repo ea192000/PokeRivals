@@ -26,7 +26,8 @@ var i = {
   radio: 40,
   velocidad: 950,
   cortaAlRetirarse: !1,
-  alCuerpo: !0
+  alCuerpo: !0,
+  pushFromBall: !0
 };
 export {
   i as n, n as t

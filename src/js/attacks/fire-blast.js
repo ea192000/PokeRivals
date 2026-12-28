@@ -71,6 +71,9 @@ import {
 import {
   t as q
 } from "/js/effects/fire-floor.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var J = {
     embers: [16765503, 16754219, 16742938],
     flash: 16747069,
@@ -189,7 +192,7 @@ var J = {
         alpha: s
       }), this.drawFootprint(i, r, .9 * s);
       let c = t / n.burstTime;
-      c < 1 ? this.burst.draw(i.x, i.y - U.alto * .45 * i.scale, n.burstRadius * i.scale, c, .9) : this.burst.hide(), s > 0 ? this.publishHaze(i, s) : this.ctx.fx.heat.set(this, null), this.emitSmoke(e, i, t)
+      c < 1 ? this.burst.draw(i.x, i.y - U.alto * .45 * i.scale * this.regla.zone, n.burstRadius * i.scale * this.regla.zone, c, .9) : this.burst.hide(), s > 0 ? this.publishHaze(i, s) : this.ctx.fx.heat.set(this, null), this.emitSmoke(e, i, t)
     }
     updateFloor(e) {
       let t = Y,
@@ -200,14 +203,14 @@ var J = {
         scorch: m(h(e / .25)),
         fade: n,
         ring: e / .3,
-        ringMax: 70,
+        ringMax: 70 * this.regla.zone,
         time: this.time,
         alpha: 1
       }, this.ctx.fx.camX), n >= 1
     }
     alFrenar() {
       let e = this.pos,
-        t = L(e, this.dir, j()).map(t => ({
+        t = L(e, this.dir, j() * this.regla.zone).map(t => ({
           dx: t.punta.x - e.x,
           dz: t.punta.z - e.z,
           anchoCentro: t.anchoCentro,
@@ -215,7 +218,7 @@ var J = {
         }));
       this.floor.setShape({
         center: e,
-        half: Math.max(...t.map(e => Math.hypot(e.dx, e.dz))) + 34,
+        half: Math.max(...t.map(e => Math.hypot(e.dx, e.dz))) + 34 * this.regla.zone,
         trazos: t
       }), this.ctx.fx.shake(12, .4), this.ctx.fx.flash(J.flash, .32, .2), this.emitStop()
     }
@@ -266,7 +269,7 @@ var J = {
       this.figure.draw({
         x: e.x,
         y: e.y - 2 * e.scale,
-        scale: e.scale,
+        scale: e.scale * this.regla.zone,
         lean: e.mx * Y.lean,
         backX: -e.mx,
         backY: -e.my,
@@ -278,8 +281,8 @@ var J = {
     drawFootprint(e, t, n) {
       let r = this.ctx.fx.camX,
         i = H(this.dir),
-        o = (U.brazo + U.grosor) * t,
-        s = U.grosor * t,
+        o = (U.brazo + U.grosor) * t * this.regla.zone,
+        s = U.grosor * t * this.regla.zone,
         c = a(this.pos.x - i.x * o, this.pos.z - i.z * o, r),
         l = a(this.pos.x + i.x * o, this.pos.z + i.z * o, r),
         u = a(this.pos.x + i.z * s, this.pos.z - i.x * s, r),
@@ -289,7 +292,7 @@ var J = {
       this.footprint.visible = n > .01, this.footprint.position.set((c.sx + l.sx) / 2, (c.sy + l.sy) / 2), this.footprint.rotation = Math.atan2(l.sy - c.sy, l.sx - c.sx), this.footprint.scale.set(f * 1.25 / 128, p * 2.4 / 128), this.footprint.alpha = n
     }
     publishHaze(e, t) {
-      let n = e.scale,
+      let n = e.scale * this.regla.zone,
         r = U.alto * n,
         i = this.burst.mesh,
         a = i.toGlobal({
@@ -316,7 +319,7 @@ var J = {
       })
     }
     figurePoints(e, t) {
-      let n = e.scale * t,
+      let n = e.scale * t * this.regla.zone,
         r = U.alto,
         i = U.brazo * R(this.dir),
         a = e.mx * Y.lean,
@@ -333,7 +336,7 @@ var J = {
       for (this.acc.gather += e * Y.gather * (.5 + n); this.acc.gather >= 1;) {
         --this.acc.gather;
         let e = Math.random() * Math.PI * 2,
-          t = (40 + Math.random() * 30) * i,
+          t = (40 + Math.random() * 30) * i * this.regla.zone,
           n = .2 + Math.random() * .08;
         this.ctx.fx.particles.spawn({
           texture: r.disc,
@@ -508,7 +511,7 @@ var J = {
     lastAim;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.alcance = y(n), this.velocidad = n.velocidad ?? 560, this.dir = b(t.pos, r, i(t.direction)), this.lastAim = r, this.origin = N(t.pos, this.dir), this.pos = this.origin, this.hitsAtStart = t.hitsTaken, this.info = {
+      this.ctx = e, this.caster = t, this.move = n, this.alcance = y(n), this.zone = zoneScale(t), this.velocidad = n.velocidad ?? 560, this.dir = b(t.pos, r, i(t.direction)), this.lastAim = r, this.origin = N(t.pos, this.dir), this.pos = this.origin, this.hitsAtStart = t.hitsTaken, this.info = {
         owner: t,
         move: n,
         pos: this.pos,
@@ -516,7 +519,7 @@ var J = {
           x: 0,
           z: 0
         },
-        radio: V(this.dir)
+        radio: V(this.dir) * this.zone
       }, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Charge`, `Shoot`)
     }
     update(e) {
@@ -539,13 +542,13 @@ var J = {
       return !this.caster.isAlive || this.caster.hitsTaken > this.hitsAtStart ? (this.fase = `cancelada`, this.emitirFase(`ahogo`), this.soltar(), !0) : (this.steer(e), this.origin = N(this.caster.pos, this.dir), this.pos = this.origin, Math.min(1, Math.max(0, this.t / U.carga)) >= 1 && this.lanzar(), !1)
     }
     lanzar() {
-      this.fase = `vuelo`, this.t = 0, this.origin = N(this.caster.pos, this.dir), this.pos = this.origin, this.maximo = P(this.caster.pos, this.dir, this.lastAim, this.alcance, e(this.ctx)), this.info.radio = V(this.dir), this.caster.playHold(`Shoot`), S(this.ctx).add(this.info), this.soltar(), this.emitirFase(`suelta`)
+      this.fase = `vuelo`, this.t = 0, this.origin = N(this.caster.pos, this.dir), this.pos = this.origin, this.maximo = P(this.caster.pos, this.dir, this.lastAim, this.alcance, e(this.ctx)), this.info.radio = V(this.dir) * this.zone, this.caster.playHold(`Shoot`), S(this.ctx).add(this.info), this.soltar(), this.emitirFase(`suelta`)
     }
     updateVuelo() {
       let e = this.pos,
         t = M(this.origin, this.dir, this.velocidad, this.t, this.maximo),
         r = s(this.ctx, this.caster).filter(e => n(`proyectil`, e.estado) > 0 && !e.isInvulnerable).map(l),
-        i = F(e, t, r, o.bodyRadius, this.dir);
+        i = F(e, t, r, o.bodyRadius, this.dir, this.zone);
       this.pos = i ? i.at : t, this.info.pos = this.pos, this.info.vel = {
         x: this.dir.x * this.velocidad,
         z: this.dir.z * this.velocidad
@@ -558,7 +561,7 @@ var J = {
     }
     updateArdor() {
       let e = this.time - this.stopStart;
-      return I(e) ? (this.quemar(z(e)), !1) : (this.fase = `fin`, !0)
+      return I(e) ? (this.quemar(z(e) * this.zone), !1) : (this.fase = `fin`, !0)
     }
     quemar(e) {
       for (let r of s(this.ctx, this.caster)) {
@@ -616,12 +619,13 @@ var te = {
 function $(t, n, r) {
   let {
     caster: i
-  } = t, a = N(i.pos, n), s = P(i.pos, n, r, y(t.move), e(t.ctx)), c = w(t, `proyectil`).map(l), u = {
+  } = t, zone = zoneScale(i), a = N(i.pos, n), s = P(i.pos, n, r, y(t.move), e(t.ctx)), c = w(t, `proyectil`).map(l), u = {
     x: a.x + n.x * s,
     z: a.z + n.z * s
-  }, d = F(a, u, c, o.bodyRadius, n) !== null;
+  }, d = F(a, u, c, o.bodyRadius, n, zone) !== null;
   return {
-    centro: W(a, n, s, c, o.bodyRadius),
+    zone,
+    centro: W(a, n, s, c, o.bodyRadius, zone),
     choca: d
   }
 }
@@ -632,9 +636,9 @@ var ne = {
     draw(e, t) {
       let {
         caster: n
-      } = t, r = O(t.ctx, n, t.move, t.cursor), i = b(n.pos, r, t.facing), o = $(t, i, r), s = Math.max(1, (o.centro.x - n.x) * i.x + (o.centro.z - n.z) * i.z - U.grosor * U.crece);
-      e.arrow(n.pos, i, s, E(V(i)));
-      let c = A(o.centro, U.crece, 48, i).flatMap(t => {
+      } = t, r = O(t.ctx, n, t.move, t.cursor), i = b(n.pos, r, t.facing), o = $(t, i, r), s = Math.max(1, (o.centro.x - n.x) * i.x + (o.centro.z - n.z) * i.z - U.grosor * U.crece * o.zone);
+      e.arrow(n.pos, i, s, E(V(i) * o.zone));
+      let c = A(o.centro, U.crece * o.zone, 48, i).flatMap(t => {
           let n = a(t.x, t.z, e.cam);
           return [n.sx, n.sy]
         }),
@@ -653,7 +657,7 @@ var ne = {
       let t = O(e.ctx, e.caster, e.move, e.cursor),
         n = b(e.caster.pos, t, e.toCursor),
         r = $(e, n, t);
-      return r.choca || w(e, `proyectil`).some(e => B(r.centro, e.pos, e.radioDeGolpe, U.crece, n))
+      return r.choca || w(e, `proyectil`).some(e => B(r.centro, e.pos, e.radioDeGolpe, U.crece * r.zone, n))
     }
   }
 };

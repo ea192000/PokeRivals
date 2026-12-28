@@ -4,7 +4,7 @@ import { n as armar } from "/js/effects/boost-aura.js";
 import { t as Base } from "/js/effects/boost-text.js";
 import { l as avance } from "/js/game/curves.js";
 import { t as texturas } from "/js/game/textures.js";
-import { sprite } from "/js/effects/rise-pieces.js";
+import { sprite, pieceScale } from "/js/effects/rise-pieces.js";
 
 var TICKS = [0, .1333, .2667, .4];
 
@@ -42,7 +42,7 @@ var Reloj = class extends Base {
       i = t.y - (n.y - t.y) - r * 2.4,
       a = this.apagado(),
       o = -Math.PI / 2 + aguja(this.t) * Math.PI / 2,
-      s = e.depthScale * e.sizeFactor;
+      s = pieceScale(e);
     this.cara.visible = this.aro.visible = a > .02, this.cara.position.set(t.x, i), this.cara.scale.set(r * 2 / 128), this.cara.alpha = .94 * a, this.cara.zIndex = e.container.zIndex + .02, this.aro.position.set(t.x, i), this.aro.scale.set(r * 2.2 / 128), this.aro.alpha = a, this.aro.zIndex = e.container.zIndex + .021, this.marcas.forEach((n, o) => {
       let c = -Math.PI / 2 + o / 12 * Math.PI * 2,
         l = o % 3 === 0 ? .88 : .72;

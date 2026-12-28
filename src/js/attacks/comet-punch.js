@@ -4,6 +4,7 @@ import { vt as eventos } from "/js/game/curves.js";
 import { a as zarpazo, u as rafagaDeGolpes } from "/js/effects/basics.js";
 import { a as Puno, i as Cupula, rampaNormal } from "/js/effects/superpower-art.js";
 import { s as ejesDe, t as kiRojo } from "/js/effects/superpower-shapes.js";
+import { fanScale } from "/js/effects/range.js";
 
 // Normal type: the fighting punch's shape in cream and white (superpower-art.js rampaNormal)
 var colores = { ...kiRojo, core: 16777215, hot: 16773586, body: 14207920, deep: 11053224 };
@@ -20,6 +21,7 @@ class PunosCometa {
   constructor(ctx, caster, move) {
     this.ctx = ctx;
     this.caster = caster;
+    this.escala = fanScale(caster, move);
     this.t = 0;
     this.ultimo = -1;
     this.vivos = [];
@@ -40,7 +42,7 @@ class PunosCometa {
       dz = en.z - c.z,
       d = Math.hypot(dx, dz) || 1;
     dx /= d, dz /= d;
-    let lejos = Math.min(DELANTE, Math.max(8, d - 6)),
+    let lejos = Math.min(DELANTE * this.escala, Math.max(8, d - 6)),
       puno = this.libres.pop() ?? new Puno(void 0, rampaNormal);
     puno.mesh.parent !== this.host && this.host.addChild(puno.mesh);
     this.vivos.push({ puno, t: 0, x: c.x + dx * lejos, z: c.z + dz * lejos, dx, dz, alto: this.alto(), chispas: pego });
@@ -107,12 +109,12 @@ class PunosCometa {
       if (v.chispas && k >= .25) {
         v.chispas = !1;
         let l = Math.hypot(sx, sy) || 1;
-        this.chispas(s.sx + sx / l * RADIO * u, py + sy / l * RADIO * u, sx / l, sy / l);
+        this.chispas(s.sx + sx / l * RADIO * this.escala * u, py + sy / l * RADIO * this.escala * u, sx / l, sy / l);
       }
       v.puno.draw({
         x: s.sx,
         y: py,
-        radius: RADIO * u,
+        radius: RADIO * this.escala * u,
         ejes: ejesDe(sx, sy, s.scale, v.dz),
         mirror: sx < 0 ? -1 : 1,
         power: 1,

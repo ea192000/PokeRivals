@@ -22,11 +22,11 @@
   height: 168px
 }
 
+/* Without a layer of its own: its card and sprite go under the team strip, and the tag with the time of Dynamax over it */
 .hud-a .panel-aliado {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 0
+  pointer-events: none
 }
 
 /* The ally's sprite must not cover the leader's strip / pokéballs */
@@ -129,6 +129,30 @@
   font-size: var(--tx-cuerpo);
   letter-spacing: .2px;
   overflow: hidden
+}
+
+/* The time of Dynamax left: the tag of the attacks' times over the inner end of the card, in the other side's colour */
+.hud-a .lado > .cd-seg {
+  top: -5px
+}
+
+.hud-a .rival > .cd-seg {
+  --acento: var(--cian);
+  background: var(--cian);
+  color: var(--fondo);
+  left: 2px;
+  right: auto
+}
+
+/* The ally's card leans the other way: its upper corner is 28 px further in */
+.hud-a .panel-aliado > .cd-seg {
+  top: 97px;
+  right: 30px
+}
+
+.hud-a .panel-aliado.rival > .cd-seg {
+  left: 30px;
+  right: auto
 }
 
 .hud-a .placa .nivel {
@@ -348,9 +372,11 @@
   transform: translate(-50%) scaleY(-1)
 }
 
+/* --sep: the room between the slanted sides of two buttons, the same for all of them and for both players. The sides are
+   parallel, so each box goes into the slant of the one before: 15 px, and 23 the chosen one's, which is taller */
 .hud-a .movs {
+  --sep: 12px;
   align-items: flex-end;
-  gap: 2px;
   display: flex;
   position: absolute;
   bottom: calc(6px - var(--visual-margin-y, 0px));
@@ -371,6 +397,33 @@
   height: 46px
 }
 
+.hud-a .movs .hueco-mov + .hueco-mov {
+  margin-left: calc(var(--sep) - 15px)
+}
+
+.hud-a .movs .hueco-mov.sel + .hueco-mov {
+  margin-left: calc(var(--sep) - 23px)
+}
+
+/* P2's bar goes the other way */
+.hud-a .movs.movs-p2 .hueco-mov + .hueco-mov {
+  margin-left: 0;
+  margin-right: calc(var(--sep) - 15px)
+}
+
+.hud-a .movs.movs-p2 .hueco-mov.sel + .hueco-mov {
+  margin-right: calc(var(--sep) - 23px)
+}
+
+/* A name that battle-hud.js had to cut (cutNames). The padding keeps its outline and accents clear of the cut */
+.hud-a .movs .mov-txt.cut > * {
+  max-width: calc(100% + 2px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 1px;
+  margin: -3px -1px
+}
+
 /* Local multiplayer: unselected = key only; selected + dodge in full */
 .hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .mov-txt,
 .hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) .cargas {
@@ -383,13 +436,30 @@
   padding: 0 14px 0 15px
 }
 
-/* The chosen move's text, clear of the slanted sides */
-.hud-a.multi .movs .hueco-mov.sel .mov-in {
-  padding-left: 23px
+/* The chosen move's texts, clear of the slanted sides: the outer one (the screen's edge) and the inner one, with the charge
+   dots. With the special move's name, the first line is higher up. P2's, mirrored */
+.hud-a .movs .hueco-mov.sel .mov-in {
+  --outer: 23px;
+  --inner: 17px;
+  padding-left: var(--outer);
+  padding-right: var(--inner)
 }
 
-.hud-a.multi .movs .hueco-mov.sel .mov-in:not(:has(>.cargas)) {
-  padding-right: 17px
+.hud-a .movs .hueco-mov.sel .mov-in:has(.special) {
+  --outer: 25px
+}
+
+.hud-a .movs .hueco-mov.sel .mov-in:has(>.cargas) {
+  --inner: 48px
+}
+
+.hud-a .movs .hueco-mov.sel .mov-in:has(>.cargas>.punto:nth-child(3)) {
+  --inner: 64px
+}
+
+/* Its dots: it is taller, so its side comes further in than the others' */
+.hud-a .movs .hueco-mov.sel .cargas {
+  right: 16px
 }
 
 .hud-a.multi .movs .hueco-mov:not(.sel):not(.esquiva) {
@@ -402,7 +472,7 @@
 }
 
 .hud-a .movs.movs-p2 .hueco-mov .mov-in,
-.hud-a .movs.movs-p2 .hueco-mov .cd-seg {
+.hud-a .movs.movs-p2 .hueco-mov .cd-seg > span {
   transform: scaleX(-1)
 }
 
@@ -412,18 +482,14 @@
 }
 
 .hud-a .movs.movs-p2 .hueco-mov.sel .mov-in {
-  padding-left: 17px
+  padding-left: var(--inner);
+  padding-right: var(--outer)
 }
 
 /* P2's dodge: the key on the outer side */
 .hud-a .movs.movs-p2 .hueco-mov.esquiva .mov-in {
   flex-direction: row-reverse;
   padding: 0 12px 0 14px
-}
-
-.hud-a .movs.movs-p2 .hueco-mov.sel .mov-in,
-.hud-a .movs.movs-p2 .hueco-mov.sel .mov-in:not(:has(>.cargas)) {
-  padding-right: 23px
 }
 
 /* P2: the charge dots (moves and dodge) on the inner side, slanted as its buttons */
@@ -433,12 +499,36 @@
   transform: translateY(-50%) scaleX(-1)
 }
 
-.hud-a .movs.movs-p2 .hueco-mov:is(.sel, .esquiva) .mov-in:has(>.cargas) {
+.hud-a .movs.movs-p2 .hueco-mov.sel .cargas {
+  left: 16px
+}
+
+.hud-a .movs.movs-p2 .hueco-mov.esquiva .mov-in:has(>.cargas) {
   padding-left: 44px
 }
 
-.hud-a .movs.movs-p2 .hueco-mov:is(.sel, .esquiva) .mov-in:has(>.cargas>.punto:nth-child(3)) {
+.hud-a .movs.movs-p2 .hueco-mov.esquiva .mov-in:has(>.cargas>.punto:nth-child(3)) {
   padding-left: 60px
+}
+
+/* P2 on the rival's side: the two colours the other way round. The chosen move, its number and the dodge in side 2's; the seconds
+   in side 1's */
+.hud-a {
+  --side-1: var(--cian);
+  --side-2: var(--magenta)
+}
+
+.hud-a .movs.side-2 {
+  --cian: var(--side-2);
+  --magenta: var(--side-1)
+}
+
+.hud-a .movs.side-2 .pestana {
+  color: var(--claro)
+}
+
+.hud-a .movs.side-2 .cd-seg {
+  color: var(--fondo)
 }
 
 /* Number tab: the bevel stays mirrored (parent); the label is un-mirrored (flex: an inline label could not be) */
@@ -615,8 +705,7 @@
 }
 
 .hud-a .movs .hueco-mov.esquiva {
-  --tipo: var(--cian);
-  margin-left: 8px
+  --tipo: var(--cian)
 }
 
 .hud-a .movs .hueco-mov.esquiva .mov-in {
@@ -693,7 +782,17 @@
   font-family: var(--dato);
   font-weight: 800;
   font-size: var(--dato-10);
-  line-height: 13px
+  line-height: 13px;
+  white-space: nowrap
+}
+
+.hud-a .cd-seg > span {
+  display: inline-block
+}
+
+/* P2: the seconds of the one next to the chosen move, over it as in P1's */
+.hud-a .movs.movs-p2 .hueco-mov.cd:not(.sel) {
+  z-index: 3
 }
 
 .hud-a .hueco-mov.sel .mov-txt b {
@@ -707,11 +806,41 @@
 }
 
 .hud-a .hueco-mov.sel .mov-txt small {
-  color: var(--tipo-tinta)
+  color: var(--tipo-tinta);
+  line-height: var(--tx-etiqueta);
+  text-transform: uppercase;
+  white-space: nowrap
 }
 
 .hud-a .hueco-mov.sel .mov-txt {
   gap: 5px
+}
+
+/* The lines follow the slant of the button: half a pixel back for each one down (forward in P2's, mirrored). That way each
+   one has the same room and the longest of them sets the width */
+.hud-a .movs {
+  --back: -1px
+}
+
+.hud-a .movs.movs-p2 {
+  --back: 1px
+}
+
+.hud-a .hueco-mov.sel .mov-txt small {
+  position: relative;
+  left: calc(8 * var(--back))
+}
+
+.hud-a .hueco-mov.sel .mov-txt:has(.special) {
+  gap: 3px
+}
+
+.hud-a .hueco-mov.sel .mov-txt .special {
+  left: calc(7 * var(--back))
+}
+
+.hud-a .hueco-mov.sel .mov-txt .special + small {
+  left: calc(12.5 * var(--back))
 }
 
 .hud-a .hueco-mov.sel.cd .mov-txt b,
@@ -720,6 +849,14 @@
   text-shadow: 1px 0 var(--fondo), -1px 0 var(--fondo), 0 1px var(--fondo), 0 -1px var(--fondo)
 }
 
+/* An unspent gem or Z crystal is for this attack: its name in gold until it is used, on the bar and on the touch buttons,
+   and the special move's too. The outline makes it readable over any type's colour */
+.hud-a .movs .hueco-mov.boosted .mov-txt b,
+.hud-a .movs .hueco-mov.boosted .mov-txt .special,
+.capa-tactil .mov-t.boosted b {
+  color: #ffd23f;
+  text-shadow: 1px 0 var(--fondo), -1px 0 var(--fondo), 0 1px var(--fondo), 0 -1px var(--fondo), 1px 1px var(--fondo), -1px 1px var(--fondo), 1px -1px var(--fondo), -1px -1px var(--fondo)
+}
 
 /* Local multiplayer: each attack bar fixes its labels according to ITS device
    (keyboard: 1 2 3 4 / SHIFT; gamepad: LB RB LT RT / A), without depending on the

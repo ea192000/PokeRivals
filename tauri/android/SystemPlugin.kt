@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
+import android.view.WindowManager
 import android.webkit.WebView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResult
@@ -24,10 +25,16 @@ class FileArgs {
   lateinit var uri: String
 }
 
+@InvokeArg
+class AwakeArgs {
+  var on: Boolean = false
+}
+
 // Android's own buttons, as in other games: the system bars stay hidden (a swipe from the edge shows them for a
 // moment) and Back is the game's Escape (in a battle it opens the pause; in the menus it goes back), never leaving
-// the screen through the page's history. Also the game's data chosen by hand: picked with ACTION_OPEN_DOCUMENT (it lets
-// the app delete the file once copied, so it does not take up its space twice) and deleted afterwards.
+// the screen through the page's history. The screen stays on while the game asks for it. Also the game's data chosen by
+// hand: picked with ACTION_OPEN_DOCUMENT (it lets the app delete the file once copied, so it does not take up its space
+// twice) and deleted afterwards.
 @TauriPlugin
 class SystemPlugin(private val activity: Activity) : Plugin(activity) {
   private var webView: WebView? = null
@@ -80,6 +87,16 @@ class SystemPlugin(private val activity: Activity) : Plugin(activity) {
     val out = JSObject()
     out.put("deleted", deleted)
     invoke.resolve(out)
+  }
+
+  @Command
+  fun keepAwake(invoke: Invoke) {
+    val on = invoke.parseArgs(AwakeArgs::class.java).on
+    activity.runOnUiThread {
+      val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+      if (on) activity.window.addFlags(flag) else activity.window.clearFlags(flag)
+    }
+    invoke.resolve()
   }
 
   private fun hideBars() {

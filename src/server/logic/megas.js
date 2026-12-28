@@ -151,6 +151,7 @@
           await roster.pedirHojas(gmax, Object.keys((gmax.data && gmax.data.animaciones) || {}));
           gmax.guardarEnBanco();
           if (gmax.container) gmax.container.visible = false;
+          if (window.__PR_GIGAMAX) await window.__PR_GIGAMAX.preload(actor.data.dex);
           actor.__gmax = gmax;
           actor.__gmaxTuyo = !!esTuyo;
           actor.__gmaxShiny = !!def.shiny;

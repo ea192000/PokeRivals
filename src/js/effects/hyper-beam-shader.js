@@ -89,6 +89,25 @@ const vec3 HOT = vec3(1.00, 0.97, 0.86);
 const vec3 GOLD = vec3(1.00, 0.83, 0.45);
 const vec3 AMBER = vec3(1.00, 0.62, 0.24);
 `,
+  // The same tones as uniforms, for whoever changes them (Raging Bull, by its type); without colors, the usual gold
+  warm = `
+const vec3 CORE = vec3(1.00, 1.00, 1.00);
+uniform vec3 uHot;
+uniform vec3 uGold;
+uniform vec3 uAmber;
+#define HOT uHot
+#define GOLD uGold
+#define AMBER uAmber
+`,
+  tone = (hex, usual) => ({
+    value: new Float32Array(hex === void 0 ? usual : [hex >> 16 & 255, hex >> 8 & 255, hex & 255].map(e => e / 255)),
+    type: `vec3<f32>`
+  }),
+  warmUniforms = colors => ({
+    uHot: tone(colors?.hot, [1, .97, .86]),
+    uGold: tone(colors?.gold, [1, .83, .45]),
+    uAmber: tone(colors?.amber, [1, .62, .24])
+  }),
   y = `#version 300 es
 precision highp float;
 in vec2 vUV;
@@ -218,7 +237,7 @@ uniform float uRing;    // radio de la onda de choque (0..1), < 0: sin onda
 uniform float uRays;    // cuánto pesan los filamentos
 uniform vec4 uColor;
 
-${v}
+${warm}
 ${o}
 ${a}
 
@@ -254,7 +273,7 @@ void main() {
 `,
   S = class extends s {
     positions;
-    constructor(e = Math.random() * 50) {
+    constructor(e = Math.random() * 50, colors) {
       let t = new Float32Array(8);
       super(new i({
         positions: t,
@@ -272,7 +291,8 @@ void main() {
           uErode: c(0),
           uBright: c(1),
           uRing: c(-1),
-          uRays: c(0)
+          uRays: c(0),
+          ...warmUniforms(colors)
         }
       }), this.positions = t
     }
@@ -299,9 +319,10 @@ uniform float uWarn;    // 0..1: aviso de la carga
 uniform float uLight;   // 0..1: luz del rayo encendido
 uniform float uHeat;    // 0..1: cuánto arde la huella
 uniform float uFade;    // 0..1: cuánto se borró
+uniform float uCover;   // 0..1: how much of the ground the warning lane covers (0: only light)
 uniform vec4 uColor;
 
-${v}
+${warm}
 ${o}
 ${a}
 
@@ -338,7 +359,9 @@ void main() {
   float charA = burnt * 0.5 * (1.0 - 0.6 * uHeat);
   vec3 rgb = CHAR * charA + hot * temp * burnt * 1.15;
   rgb += GOLD * pool * 0.4 + HOT * warn * 0.4 + GOLD * warn * 0.15;
-  finalColor = vec4(rgb, charA) * uColor;
+  float veil = warn * uCover;
+  rgb = mix(rgb, GOLD * warn, uCover);
+  finalColor = vec4(rgb, max(charA, veil)) * uColor;
 }
 `,
   w = {
@@ -346,7 +369,7 @@ void main() {
     ancho: 4
   },
   T = class extends s {
-    constructor(e = Math.random() * 50) {
+    constructor(e = Math.random() * 50, colors) {
       let t = h({
         x: 0,
         z: 0
@@ -371,7 +394,9 @@ void main() {
           uWarn: c(0),
           uLight: c(0),
           uHeat: c(0),
-          uFade: c(0)
+          uFade: c(0),
+          uCover: c(colors ? .6 : 0),
+          ...warmUniforms(colors)
         }
       })
     }
@@ -385,5 +410,5 @@ void main() {
     }
   };
 export {
-  d as a, f as c, T as i, p as l, g as n, m as o, b as r, h as s, S as t
+  d as a, f as c, T as i, p as l, g as n, m as o, b as r, h as s, S as t, warm, warmUniforms
 };

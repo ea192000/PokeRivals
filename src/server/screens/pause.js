@@ -79,11 +79,16 @@
     if (ui.filaSonido) caja.appendChild(ui.filaSonido());
     // The fight behind the box is seen moving with it
     if (ui.filaDistancia) caja.appendChild(ui.filaDistancia());
+    // Only watching (arena.js soloMira): no camera height, highlight mouse nor slow motion
+    var arena = document.getElementById("arena");
+    var watching = !!arena && arena.classList.contains("solo-mira");
+    if (ui.filaAltura && !watching) caja.appendChild(ui.filaAltura());
     // What is seen on the field: the same rows as SETTINGS (settings-tabs.js)
     var rows = window.__PR_AJUSTES_PESTANAS;
-    if (rows) caja.append(rows.playerMarks(), rows.highlightMouse());
+    if (rows) caja.appendChild(rows.playerMarks());
+    if (rows && !watching) caja.appendChild(rows.highlightMouse());
     // In a network battle there is no slow motion (both PCs must run at the same pace)
-    if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA) {
+    if (A && ui.camaraLenta && ui.ponerCamaraLenta && !window.__PR_RED_PARTIDA && !watching) {
       caja.appendChild(filaSiNo(ui, A.camaraLenta, A.camaraLentaQue, ui.camaraLenta, ui.ponerCamaraLenta));
     }
     if (ui.abrirTeclado && ui.textosTeclado) {

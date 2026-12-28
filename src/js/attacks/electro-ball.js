@@ -1,5 +1,4 @@
-// Bola Voltio (electro-ball): Electric special, the mirror of Giro Bola (gyro-ball).
-// Power scales with relative Speed (FASTER user → harder hit), capped at 150.
+// Bola Voltio (electro-ball): Electric special. The faster you are than the foe, the harder it hits, from 40 to 150.
 // Look: the plasma ORB of Cambio Voltio (volt-switch): one ball of sparks that flies and bursts. It is NOT a beam.
 // It is NOT a Volt Switch clone: no retreat jump after the hit, a short wind-up, a bigger slower ball,
 // reach 220 (under Thunderbolt 230) and recharge 4 s. It only pays off against slower Pokémon.
@@ -19,12 +18,12 @@ import { n as OrbeBase, t as indicador } from "/js/effects/orb.js";
 import { t as OrbePlasma } from "/js/effects/plasma-orb.js";
 import { velDe } from "/js/effects/relative-speed.js";
 
-// Power: 25 × own Speed ÷ foe Speed, plus 1 (so it is never 0), between 1 and 150.
-// (Gyro Ball is the opposite ratio: 25 × foe Speed ÷ own Speed.)
+// Power by how many times the foe's Speed fits in yours, as in the originals: slower, once, twice, three times, four or
+// more
+var POWER = [40, 60, 80, 120, 150];
+
 function poderDe(caster, rival) {
-  let us = velDe(caster),
-    ts = velDe(rival);
-  return Math.max(1, Math.min(150, Math.floor(25 * us / ts) + 1));
+  return POWER[Math.min(4, Math.floor(velDe(caster) / velDe(rival)))];
 }
 
 // Charge profile of the orb: like Volt Switch (the ball leaves the hand), but with a short wind-up.

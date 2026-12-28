@@ -19,6 +19,7 @@ import {
   c as s
 } from "/js/effects/beam-shared.js";
 import { t as c } from "/js/effects/boost-text.js";
+import { pieceScale } from "/js/effects/rise-pieces.js";
 var l = .32,
   u = .42,
   d = .25,
@@ -117,7 +118,7 @@ var l = .32,
       if (this.destello.visible = t >= 0 && t < 1, !this.destello.visible) return;
       let n = this.caster,
         r = n.spriteScreenCenter;
-      this.destello.position.set(r.x, r.y), this.destello.scale.set(40 * n.depthScale * n.sizeFactor * (1 + .5 * t) / 64), this.destello.alpha = .75 * (1 - t), this.destello.zIndex = e + .003
+      this.destello.position.set(r.x, r.y), this.destello.scale.set(40 * pieceScale(n) * (1 + .5 * t) / 64), this.destello.alpha = .75 * (1 - t), this.destello.zIndex = e + .003
     }
     emitir(e) {
       let t = this.estilo;

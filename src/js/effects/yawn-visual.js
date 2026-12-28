@@ -1,6 +1,6 @@
 import { $a as e, Mi as t } from "/js/rules/regions.js";
 import { Oa as n, Ui as r, uo as i, Xi as a } from "/js/rules/regions.js";
-import { at as o, J as s, E as c, x as l, Dt as u, wt as d, $ as f } from "/js/game/curves.js";
+import { statusProof, J as s, E as c, x as l, Dt as u, wt as d, $ as f } from "/js/game/curves.js";
 import { n as p } from "/js/effects/projectiles.js";
 import { n as m, t as h } from "/js/effects/range.js";
 import { r as g } from "/js/game/release.js";
@@ -12,7 +12,7 @@ var y = {
 };
 
 function b(e) {
-  return e.isAlive && !v(e) && !o(e)
+  return e.isAlive && !v(e) && !statusProof(e)
 }
 
 function x(e, t) {
@@ -92,7 +92,7 @@ var S = class extends _ {
   }
   velar() {
     let e = this.blanco;
-    e && (!e.isAlive || e.isRetired || x(this.cooldownDeEsquiva, e.dashCooldown) ? this.terminar(`despabila`, e) : (this.cooldownDeEsquiva = e.dashCooldown, !(this.tSomnolencia < y.espera) && (b(e) && l(this.ctx, e, void 0, this.caster), this.terminar(e.isAsleep ? `duerme` : `sin-efecto`, e))))
+    e && (!e.isAlive || e.isRetired || x(this.cooldownDeEsquiva, e.dashCooldown) ? this.terminar(`despabila`, e) : (this.cooldownDeEsquiva = e.dashCooldown, !(this.tSomnolencia < y.espera) && (e.__statusFrom = this.caster, b(e) && l(this.ctx, e, void 0, this.caster), e.__statusFrom = null, this.terminar(e.isAsleep ? `duerme` : `sin-efecto`, e))))
   }
   terminar(e, t) {
     return this.fin = e, this.fase = `fin`, this.emitirFase(e, {

@@ -3,6 +3,7 @@ import { Tr as I } from "/js/game/shown-hp.js";
 import { Ia as A, Va as j, za as z } from "/js/game/arena-scene.js";
 import { wr as M } from "/js/game/canvas-scale.js";
 import { cameraDistance, cameraZoom, setCameraDistance, setSceneGrid, toSceneGrid } from "/js/game/camera-distance.js";
+import { cameraLift, liftWithGround, onCameraHeight } from "/js/game/camera-height.js";
 import { currentVisualMargin } from "/js/game/visual-margin.js";
 import { Or as F, eo as V, Fo as U, $a as Ae } from "/js/game/switch-picker.js";
 import { Zn as pe, go as ve } from "/js/game/camera-target.js";
@@ -294,7 +295,8 @@ var Re = class {
       x: t.x,
       y: t.y
     };
-    let o = placeScene(this.mira, this.zoom, this.subida, currentVisualMargin());
+    let margin = currentVisualMargin(),
+      o = placeScene(this.mira, this.zoom, liftWithGround(this.subida, margin.y), margin);
     // Whole px of the canvas, so everything in the scene moves together
     this.dioramaBase.x = Math.round(o.x * q) / q, this.dioramaBase.y = Math.round(o.y * q) / q, r.diorama.scale.set(this.zoom), r.diorama.position.copyFrom(this.dioramaBase), r.arena.keepEdges(this.dioramaBase, this.zoom);
     let k = Math.round(this.zoom * 20) / 20;
@@ -343,10 +345,13 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
     // Big HUD portrait: if mega, the mega's key; if transformed (Imposter,
     // Transform), the opponent's. Team thumbnails keep using the base form.
     prMK = prKeyHud,
+    // Seconds of Dynamax left, for the tag over the card (0: none)
+    dynamaxLeft = e => e.isAlive && !e.isRetired && e.__dinamax && !e.__dinamax.achicando ? Math.max(0, e.__dinamax.queda) : 0,
     u = {
       key: prMK(n),
       shiny: prShinyHud(n),
       nombre: prMN(n),
+      seconds: dynamaxLeft(n),
       nivel: n.nivel,
       tipos: prMT(n),
       tipoTera: prTera(n),
@@ -393,6 +398,7 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       key: prMK(act),
       shiny: prShinyHud(act),
       nombre: prMN(act),
+      seconds: dynamaxLeft(act),
       nivel: act.nivel,
       tipos: prMT(act),
       tipoTera: prTera(act),
@@ -443,10 +449,14 @@ function q(e, t, n, r, i, a, controles, gestoP2, V = {
       actor: bot2Act
     } : null
   }
-  let prMovs = act => act.moves.map(mv => ({
+  let prMovs = act => act.moves.map((mv, i) => ({
       id: mv.id,
       nombre: p(mv.id),
       tipo: mv.tipo,
+      // Its name in gold while an unspent gem or Z crystal is for this attack
+      boosted: window.__PR_PASIVAS_COMBATE?.boostedByItem?.(e.reglas, act, mv) === !0,
+      // Under the name of the chosen one, the Z, Gigamax or Max move it goes out as
+      special: i === act.selected ? window.__PR_PASIVAS_COMBATE?.specialName?.(act, mv) : ``,
       ...y ? d(mv, act.esperaDe(mv.id), act.cargasGuardadas(mv.id)?.n ?? act.cargasDe(mv.id)) : {
         cooldown: 0,
         cooldownTotal: 0
@@ -768,8 +778,12 @@ function tiraDeCambio(e, t, n, r, i, {
   }, n);
   Ae(g, n);
   let f = [],
+    // The notice always says why it cannot switch. Held by a move or an ability it is asked all the same: the fight also says
+    // it over the Pokémon, on both screens
     pedir = (slot, caida) => {
-      if (slot === null || !t.puedePedir(jugId, slot)) return s.avisar(F(t, n, slot));
+      let no = slot === null || !t.puedePedir(jugId, slot);
+      (no || t.whyNoSwitch(jugId)) && s.avisar(F(t, n, slot));
+      if (no) return;
       f.push({
         a: `cambiar`,
         slot: slot,
@@ -948,7 +962,7 @@ var at = 2,
         reglas: this.reglas,
         quieta: () => this.quietaAhora(),
         capaHud: e.capaHud
-      }), this.capaTactil = new De(this.tactil), e.capaHud.append(this.capaTactil.el, this.capaTactil.cartel), this.detector.alCambiar(() => this.alCambiarDeEntrada()), document.addEventListener(`visibilitychange`, () => this.tactil.reiniciar()), this.ensayos = new Ke({
+      }), this.capaTactil = new De(this.tactil), e.capaHud.append(this.capaTactil.el, this.capaTactil.cartel), this.detector.alCambiar(() => this.alCambiarDeEntrada()), onCameraHeight(() => this.ponerSubida()), document.addEventListener(`visibilitychange`, () => this.tactil.reiniciar()), this.ensayos = new Ke({
         app: t,
         manifest: e.manifest,
         escena: n,
@@ -965,7 +979,8 @@ var at = 2,
         entrada: () => Fe(this.detector.modo),
         etapaGuia: () => this.guia.etapaActual()
       }), this.tactil.gestos.oyenteDeGestos = e => this.telemetria.gesto(e), this.alCambiarDeEntrada(), this.cssScale = this.ajustar(), window.addEventListener(`resize`, () => {
-        this.activa && (this.cssScale = this.ajustar())
+        // The room for the names of the moves changes with the window
+        this.activa && (this.cssScale = this.ajustar(), this.hud.sucio = !0)
       }), t.ticker.add(e => {
         this.tRaf = performance.now();
         try {
@@ -1004,6 +1019,8 @@ var at = 2,
       this.alCambiarDeEntrada();
       let o = ++this.tanda;
       a(`pelea`), i([...e, ...t].map(e => typeof e == `string` ? e : e.key)), this.soltarLoAnterior();
+      // A phone's screen stays on in every battle, also one that is only watched (nobody touches it); not in the menus
+      window.__PR_KEEP_AWAKE?.(`battle`, !0);
       let s = await this.armarLaPartida(e, t, r);
       if (o !== this.tanda) X(s, this.escena, this.mundo);
       else {
@@ -1083,21 +1100,21 @@ var at = 2,
       let a = busPelea(this.ctx).escuchar(n => {
           n.tipo === `impacto` && n.efectividad > 1 && n.dano > 0 && e.actoresDe(`local`).some(e => e === n.quien || re(e) === n.quien) && t.eficaces++
         }),
-        // EV (Effort Training): each damaging move used counts once (not per target or per hit); each hit received
-        // with damage counts (also each hit of a multi-hit move); returned damage does not
+        // EV (Effort Training): each move used counts once (not per target or per hit), a status one for Speed; each hit
+        // received with damage counts (also each hit of a multi-hit move); returned damage does not
         mov = this.manifest?.movimientos ?? {},
         mio = x => x ? e.actoresDe(`local`).find(e => e === x || re(e) === x) : void 0,
         b = busPelea(this.ctx).escuchar(n => {
           let x;
-          n.tipo === `lanzo` ? (x = mio(n.quien)) && (n.move?.clase === `fisico` ? esfuerzoDe(x).f++ : n.move?.clase === `especial` && esfuerzoDe(x).e++)
-            : n.tipo === `impacto` ? !n.devolucion && n.dano > 0 && (x = mio(n.a)) && (mov[n.movimiento]?.clase === `fisico` ? esfuerzoDe(x).df++ : mov[n.movimiento]?.clase === `especial` && esfuerzoDe(x).de++)
+          n.tipo === `lanzo` ? (x = mio(n.quien)) && (n.move?.clase === `fisico` ? esfuerzoDe(x).f++ : n.move?.clase === `especial` ? esfuerzoDe(x).e++ : n.move?.clase === `estado` && esfuerzoDe(x).status++)
+            : n.tipo === `impacto` ? !n.devolucion && n.dano > 0 && (x = mio(n.a)) && ((n.clase ?? mov[n.movimiento]?.clase) === `fisico` ? esfuerzoDe(x).df++ : (n.clase ?? mov[n.movimiento]?.clase) === `especial` && esfuerzoDe(x).de++)
             : n.tipo === `salto` ? (x = mio(n.quien)) && esfuerzoDe(x).sal++
             : n.tipo === `esquiva` && (x = mio(n.quien)) && esfuerzoDe(x).esq++
         });
       this.soltarEficaces = () => { a(), b() }
     }
     salir() {
-      this.redSoltar(), this.soltarEficaces?.(), this.soltarEficaces = null, this.tanda++, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.alTerminar = null, this.historia = null, this.app.ticker.stop(), this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.hud.limpiar(), this.tactil.reiniciar(), this.capaTactil.girar(!1), this.pausadaPorGiro = !1
+      window.__PR_KEEP_AWAKE?.(`battle`, !1), this.redSoltar(), this.soltarEficaces?.(), this.soltarEficaces = null, this.tanda++, window.dispatchEvent(new Event(`blur`)), this.activa = !1, this.alTerminar = null, this.historia = null, this.app.ticker.stop(), this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.hud.limpiar(), this.tactil.reiniciar(), this.capaTactil.girar(!1), this.pausadaPorGiro = !1
     }
     soltarLoAnterior() {
       this.soltarEficaces?.(), this.soltarEficaces = null, this.activa = !1, this.alTerminar = null, this.historia = null, this.telemetria.cerrar(`abandono`, this.combate, `saltar`), this.app.ticker.stop(), this.control.picker.hide(), this.control.pickerP2?.hide(), this.descartar(), this.soltarGuia(), this.tactil.reiniciar(), this.pausadaPorGiro = !1
@@ -1171,6 +1188,7 @@ var at = 2,
           key: m.key,
           shiny: m.shiny,
           nombre: m.nombre,
+          seconds: m.seconds,
           nivel: m.nivel,
           tipos: m.tipos,
           tipoTera: m.tipoTera,
@@ -1238,6 +1256,8 @@ var at = 2,
       let dtLento = paso * this.lento * velocidad / 60,
         parado = reloj && red ? !1 : this.pausarPorGiro(this.guia.pausaDelCuadro(combate, dtLento)),
         crudoP1 = null;
+      // (paused, or with the battle over, the phone's screen turns off as always)
+      window.__PR_KEEP_AWAKE?.(`battle`, !!reloj && !this.pausadaPorGiro);
       if (reloj && !parado) {
         // What this PC's humans want to do (nobody, for a spectator or a replay)
         let leido = this.leerHumanos(combate, dt);
@@ -1696,11 +1716,19 @@ var at = 2,
       // it is used on. Only touch puts it and only the keyboard or the mouse take it away. The touch buttons hide while
       // P1 plays with the gamepad; when the gamepad is another player's (ally or rival), they stay.
       let e = this.interfazTactil = this.enTactil() || this.enMando() && this.interfazTactil === !0;
-      // (P1 with a fixed gamepad, local multiplayer: touch is never read, no buttons). Only for someone playing here:
-      // never in a replay, as a spectator or in WATCH BATTLE
-      let mira = !!(this.red?.espectador || this.red?.repeticion || window.__PR_REPRO_ACTIVA || this.localEsBot);
+      // (P1 with a fixed gamepad, local multiplayer: touch is never read, no buttons). Only for someone playing here
+      let mira = this.soloMira;
       this.botonesTactiles = e && !mira && !(this.enMando() && this.mandoEsDeP1()) && this.humanosDeEstaPc()[0]?.disp !== `mando`;
-      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(this.botonesTactiles), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), this.mundo.subida = e ? 28 : 0, this.control.picker.tactil = this.botonesTactiles, this.control.picker.mira = mira, this.control.pickerP2 && (this.control.pickerP2.mira = mira), this.activa && (this.cssScale = this.ajustar())
+      this.tactil.reiniciar(), this.mando?.reiniciar(), this.capaTactil.mostrar(this.botonesTactiles), this.hud.el.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`tactil`, e), document.getElementById(`arena`)?.classList.toggle(`solo-mira`, mira), this.ponerSubida(), this.control.picker.tactil = this.botonesTactiles, this.control.picker.mira = mira, this.control.pickerP2 && (this.control.pickerP2.mira = mira), this.activa && (this.cssScale = this.ajustar())
+    }
+    // Nobody plays here: a replay, a spectator or WATCH BATTLE
+    get soloMira() {
+      return !!(this.red?.espectador || this.red?.repeticion || window.__PR_REPRO_ACTIVA || this.localEsBot)
+    }
+    // How much the scene goes up (camera-height.js). Without anyone playing there are no buttons to make room for: always
+    // the usual view, which shows the whole field and what is behind it
+    ponerSubida() {
+      this.mundo.subida = this.soloMira ? 0 : cameraLift(this.interfazTactil)
     }
     soltarGuia() {
       this.guia.soltar()
@@ -1719,9 +1747,8 @@ var at = 2,
           g = this.prG;
         if (!g || g.destroyed) g = this.prG = new f.flashRect.constructor, g.label = `marca-mouse`;
         g.parent !== f.floor && f.floor.addChild(g);
-        // Only for someone playing here: never in a replay, as a spectator or in WATCH BATTLE
-        let mira = !!(this.red?.espectador || this.red?.repeticion || window.__PR_REPRO_ACTIVA || this.localEsBot),
-          ver = window.__PR_MARCA_MOUSE !== !1 && !mira && this.activa && !!this.combate && !this.enMando() && !this.enTactil();
+        // Only for someone playing here
+        let ver = window.__PR_MARCA_MOUSE !== !1 && !this.soloMira && this.activa && !!this.combate && !this.enMando() && !this.enTactil();
         if (g.visible = ver, !ver) return;
         let m = o(this.ctx),
           c = this.cursorWorld(),

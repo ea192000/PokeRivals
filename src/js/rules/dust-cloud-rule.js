@@ -145,7 +145,7 @@ var C = {
       this.soltado || (this.soltado = !0, this.caster.isAlive && (this.caster.lockControl(!1), this.fizzled || this.caster.playOnce(`Shoot`, `Attack`, `Idle`)))
     }
     afectarAQuienEntra() {
-      for (let e of r(this.ctx, this.caster)) this.tocados.has(e) || e.isInvulnerable || (this.config.inmune(e) && e.estado === `suelo` && Math.hypot(e.x - this.centro.x, e.z - this.centro.z) <= this.radio ? (this.tocados.add(e), this.emitirFase(`inmune`, e)) : this.config.alcanza(this.centro, this.radio, e) && (this.tocados.add(e), this.config.aplicar(this.ctx, e, this.caster) && this.emitirFase(`entra`, e)))
+      for (let e of r(this.ctx, this.caster)) this.tocados.has(e) || e.isInvulnerable || (this.config.inmune(e) && e.estado === `suelo` && Math.hypot(e.x - this.centro.x, e.z - this.centro.z) <= this.radio ? (this.tocados.add(e), this.emitirFase(`inmune`, e)) : this.config.alcanza(this.centro, this.radio, e) && (this.tocados.add(e), e.__statusFrom = this.caster, this.config.aplicar(this.ctx, e, this.caster) && this.emitirFase(`entra`, e), e.__statusFrom = null))
     }
     emitirFase(e, t) {
       l(this.ctx, {

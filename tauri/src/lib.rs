@@ -187,16 +187,25 @@ fn on_drop(w: &WebviewWindow, paths: &[PathBuf]) {
     let _ = w.eval(format!("window.__PR_SOLTAR && window.__PR_SOLTAR.apply(null, {args})"));
 }
 
-// New version (update.rs): download the zip, see how much has arrived and install it (closes the game, which opens
-// again)
+// New version (update.rs): download its zips, see how much has arrived, what is already downloaded and not installed,
+// and install it (closes the game, which opens again)
 #[tauri::command]
-fn update_download(state: State<update::DownloadState>, url: String, name: String) -> Result<(), String> {
-    update::download(&state, url, name)
+fn update_download(
+    state: State<update::DownloadState>,
+    version: String,
+    files: Vec<update::ReleaseFile>,
+) -> Result<(), String> {
+    update::download(&state, version, files)
 }
 
 #[tauri::command]
 fn update_status(state: State<update::DownloadState>) -> update::Download {
     update::status(&state)
+}
+
+#[tauri::command]
+fn update_waiting() -> update::Waiting {
+    update::waiting()
 }
 
 #[tauri::command]
@@ -318,6 +327,15 @@ fn quit(window: WebviewWindow) {
     window.app_handle().exit(0);
 }
 
+// Android: the screen does not turn off by itself while the game asks for it (desktop.js)
+#[tauri::command]
+async fn keep_awake(app: tauri::AppHandle, on: bool) {
+    #[cfg(desktop)]
+    let _ = (app, on);
+    #[cfg(mobile)]
+    system::keep_awake(&app, on).await;
+}
+
 // Opens http/https in the system's browser (Ko-fi, legal notice...)
 #[tauri::command]
 fn open_external(app: tauri::AppHandle, url: String) {
@@ -342,6 +360,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             set_fullscreen,
             open_external,
+            keep_awake,
             quit,
             relay_open,
             relay_close,
@@ -351,6 +370,7 @@ pub fn run() {
             delete_gift,
             update_download,
             update_status,
+            update_waiting,
             update_install,
             data_status,
             data_download,

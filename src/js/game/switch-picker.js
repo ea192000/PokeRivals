@@ -61,16 +61,25 @@ var br = class {
   }
 };
 
+// What keeps the active Pokémon out there (battle-scene.js whyNoSwitch), each with its own text
+var HELD = {
+  dynamax: e => e.dinamax,
+  bound: e => e.atado,
+  held: (e, t) => e.por(window.PR_IDIOMA.t(t.by))
+};
+
 function xr(e, t, n) {
-  let r = un().sinCambio;
-  return e.cambiando ? r.yaCambia : n !== null && !t.equipo[n] ? r.nadieAhi : n !== null && t.equipo[n]?.ko ? r.estaKo : n !== null && n === t.activo ? r.yaEnArena : e.espera > 0 ? e.enCombate ? r.enCombate(S(e.espera)) : r.cambioEn(S(e.espera)) : n === null ? r.nadieParaCambiar : r.terminaElMovimiento
+  let r = un().sinCambio,
+    held = n !== null && e.no ? HELD[e.no.cause] : null;
+  return e.cambiando ? r.yaCambia : n !== null && !t.equipo[n] ? r.nadieAhi : n !== null && t.equipo[n]?.ko ? r.estaKo : n !== null && n === t.activo ? r.yaEnArena : held ? held(r, e.no) : e.espera > 0 ? e.enCombate ? r.enCombate(S(e.espera)) : r.cambioEn(S(e.espera)) : n === null ? r.nadieParaCambiar : r.terminaElMovimiento
 }
 
 function Or(e, t, n) {
   return xr({
     espera: e.esperaDeCambio(t.id),
     cambiando: !!e.cambioDe(t.id),
-    enCombate: e.enCombate(t.id)
+    enCombate: e.enCombate(t.id),
+    no: e.whyNoSwitch(t.id)
   }, t, n)
 }
 

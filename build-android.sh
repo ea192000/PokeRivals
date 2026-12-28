@@ -88,18 +88,21 @@ if ! "$PYTHON" -c "$PRUEBA" >/dev/null 2>&1; then
   "$PYTHON" -c "$PRUEBA" || { echo "The installed libraries cannot be loaded."; exit 1; }
 fi
 
+# Only one build at a time: if another one is running, it says so and stops. On the way out, whatever happens,
+# tauri.conf.json points back to src and the next build can start
+export PR_BUILD_PID=$$
+"$PYTHON" "$RAIZ/tauri/prepare-build.py" --start "$(basename "$0")" || exit 1
+trap '"$PYTHON" "$RAIZ/tauri/prepare-build.py" --restore' EXIT
+
 if [ "$SOLO" = "binary" ]; then
   # Only the program: it carries tauri/loader, the game is not checked, copied nor packed
   "$PYTHON" "$RAIZ/tauri/prepare-build.py" --loader || { echo "Could not point tauri.conf.json to tauri/loader."; exit 1; }
-  trap '"$PYTHON" "$RAIZ/tauri/prepare-build.py" --restore' EXIT
 else
 echo "Checking the source..."
 "$PYTHON" "$RAIZ/tauri/check.py" $CHECK_ARGS || { echo "The source check failed: fix the problems above before building."; exit 1; }
 
 echo "Preparing the site copy..."
 "$PYTHON" "$RAIZ/tauri/prepare-build.py" $OPCION $FORZAR || { echo "Could not prepare the copy."; exit 1; }
-# tauri.conf.json points back to src whatever happens from here on
-trap '"$PYTHON" "$RAIZ/tauri/prepare-build.py" --restore' EXIT
 
 echo "Checking the prepared site..."
 "$PYTHON" "$RAIZ/tauri/check.py" --prebuild $CHECK_ARGS || { echo "The prepared site check failed: fix the problems above before building."; exit 1; }

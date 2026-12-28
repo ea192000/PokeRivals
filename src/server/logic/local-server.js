@@ -109,7 +109,7 @@
     "poketournament.teclado": 1, "poketournament.mando": 1, "pr.uiKeys": 1, "pr.mouseApuntar": 1, "pr.invertirEleccion": 1,
     "pr.mostrarTeclas": 1, "pr.marcaMouse": 1, "pr.multi.activo": 1, "pr.multi.controlesP2": 1, "pr.multi.bandoP2": 1,
     "poketournament.pixelExacto": 1, "pokerivals.sinAceleracion": 1, "pr.pausaFueraFoco": 1, "pr.dispositivo.v1": 1,
-    "pr.cameraDistance": 1, "pr.touchLayout": 1,
+    "pr.cameraDistance": 1, "pr.cameraHeight": 1, "pr.touchLayout": 1,
     "pr.escritorio.versionRevisada": 1, "pr.selectorArchivosFalla": 1, "pokerivals.giftPickerFails": 1,
     "arena.recargaPorVersion": 1, "arena.ultimoError": 1, "poketournament.telemetria": 1,
     "pr.amigos.chats.v1": 1, "pr.amigos.chats.cerradosMin.v1": 1,
@@ -505,6 +505,18 @@
     (Array.isArray(u.arenas) ? u.arenas : []).forEach(function (id) { if (arenas.indexOf(id) === -1) arenas.push(id); });
     return { trainers: trainers, arenas: arenas };
   }
+  // TRAINING: who each seat is until another one is chosen (estado.entrenamiento.trainers)
+  var TRAINING_TRAINERS = { player: "rojo", ally: "misty", rival: "azul", rivalAlly: "brock" };
+  // The unlocked ones that can be chosen: Jessie and James apart, never together in one drawing. Older profiles also have
+  // the legendary Pokémon they fought noted as trainers
+  function trainersToChoose(e) {
+    return unlockedOf(e).trainers.filter(function (id) { return id !== "teamrocket" && !LEGENDARIOS[id]; });
+  }
+  // The trainers a seat can have: those and its usual one
+  function trainersFor(e, seat) {
+    var usual = TRAINING_TRAINERS[seat], ids = trainersToChoose(e);
+    return ids.indexOf(usual) === -1 ? ids.concat(usual) : ids;
+  }
   // What a fight unlocks: its arena and every trainer in it (rivals, allies and the network sides)
   function unlocksOfFight(rival, aliados, mapa, red) {
     var trainers = [];
@@ -512,7 +524,7 @@
       if (typeof id !== "string" || !id) return;
       if (trainers.indexOf(id) === -1) trainers.push(id);
     };
-    if (rival && !rival.sinEntrenador) add(rival.entrenador);
+    if (rival && !rival.sinEntrenador && !LEGENDARIOS[rival.entrenador]) add(rival.entrenador);
     (rival && Array.isArray(rival.extra) ? rival.extra : []).forEach(function (x) { add(x && x.entrenador); });
     (aliados || []).forEach(function (x) { add(x && x.entrenador); });
     if (red) { add(red.skinLocal); add(red.skinBot); }
@@ -679,7 +691,8 @@
     for (var un = 137; un <= 160; un++) OBJETOS[un].unico = "cristal";
     OBJETOS[187].unico = "seguro";
     OBJETOS[188].unico = "seguro";
-    // Neither the two Tera items together (they still fit only their slot, except on MissingNo.)
+    // Neither the two Tera items together, not even on two Pokémon of a team (clashInTeam). They still fit only their slot,
+    // except on MissingNo.
     OBJETOS[135].unico = "tera";
     OBJETOS[136].unico = "tera";
     // Consumibles 161–186: herbs 50 from badge 2, seeds 50 from badge 4, gems 75 from badge 6.
@@ -741,6 +754,24 @@
     var a = OBJETOS[id], b = OBJETOS[otroId];
     return !a || !b || (a !== b && !(a.unico && a.unico === b.unico));
   }
+  // The two Tera items count as one for the whole team: whether these two cannot be in the same one. The same id twice is not
+  // a clash (there is only one of each; the training rival has more)
+  function clashInTeam(id, otherId) {
+    var a = OBJETOS[id], b = OBJETOS[otherId];
+    return !!a && !!b && a !== b && a.unico === "tera" && b.unico === "tera";
+  }
+  // Leaves one kind of Tera item in a team: the first of the list that holds one keeps it, the others lose theirs.
+  // list: objects with the two slots (fields: how they are called there), a fight's members or a team's sets
+  function dropTeamClashes(list, fields) {
+    var kept = null;
+    (list || []).forEach(function (x) {
+      if (x) fields.forEach(function (f) {
+        if (!OBJETOS[x[f]] || OBJETOS[x[f]].unico !== "tera") return;
+        if (kept === null) kept = x[f];
+        else if (clashInTeam(x[f], kept)) x[f] = null;
+      });
+    });
+  }
   // The slots of a member where this item can be, its usual one first (a crystal or a policy fits both; MissingNo.
   // holds anything in either)
   function camposDe(id) {
@@ -785,9 +816,10 @@
   function movsDitto() {
     return ["transform", "tackle"].filter(function (m) { return MOV_ID[m]; });
   }
-  // Natures and EV (nature-data.js): every Pokémon of a collection has a nature (rolled once and saved, so it does
-  // not change on reloading) and its EV (0 until it earns them). Invalid data is repaired the same way. Returns
-  // whether something changed. New Pokémon (Safari, eggs, legendaries...) get theirs on the next save.
+  // Natures, EV and friendship (nature-data.js): every Pokémon of a collection has a nature (rolled once and saved, so
+  // it does not change on reloading), its EV (0 until it earns them) and its friendship (it starts at 1). Invalid data
+  // is repaired the same way. Returns whether something changed. New Pokémon (Safari, eggs, legendaries...) get theirs
+  // on the next save.
   function completarEvNat(coleccion) {
     var N = window.__PR_NATURALEZAS;
     if (!N || !Array.isArray(coleccion)) return false;
@@ -796,6 +828,7 @@
       if (!m || typeof m !== "object") return;
       if (!N.valida(m.naturaleza)) { m.naturaleza = N.azar(); cambio = true; }
       if (!N.evValido(m.ev)) { m.ev = N.vacio(); cambio = true; }
+      if (!N.validFriendship(m.friendship)) { m.friendship = 1; cambio = true; }
     });
     return cambio;
   }
@@ -904,7 +937,7 @@
     earthquake: 1, "ice-beam": 1, psychic: 1, superpower: 1, "power-whip": 1, blizzard: 1,
     "earth-power": 1, slam: 1, extrasensory: 1, "dynamic-punch": 1, "cross-chop": 1,
     "hydro-pump": 1, aeroblast: 1, "zap-cannon": 1, "solar-beam": 1, thunder: 1,
-    "hyper-beam": 1, thunderbolt: 1, "seismic-toss": 1, "focus-punch": 1, "mega-punch": 1,
+    "hyper-beam": 1, thunderbolt: 1, "pika-papow": 1, "seismic-toss": 1, "focus-punch": 1, "mega-punch": 1,
     "dizzy-punch": 1, "super-fang": 1, "sky-attack": 1, kinesis: 1, "mega-kick": 1,
     "hydro-cannon": 1, "frenzy-plant": 1, "blast-burn": 1, "rock-wrecker": 1, "roar-of-time": 1,
     eruption: 1, "seed-flare": 1, "future-sight": 1, overheat: 1, "luster-purge": 1,
@@ -946,7 +979,12 @@
     var fichas = (manifest && manifest.movimientos) || {};
     var ef = (manifest && manifest.efectividad) || {};
     var tipos = (p && p.tipos) || [];
-    var movs = (movimientos || []).map(function (m) { return fichas[m] || {}; });
+    // Each one with the type it will have in battle (Raging Bull, Hidden Power)
+    var movs = (movimientos || []).map(function (m) {
+      return Object.assign({}, fichas[m], { tipo: window.__PR_PASIVAS_COMBATE.typeBeforeBattle(m, key, tipos, movimientos, fichas) });
+    });
+    // Natural Gift needs a real berry in the berry slot: no herb, seed, gem nor crystal
+    var onlyBerry = clase === "baya" && (movimientos || []).indexOf("natural-gift") !== -1;
     var danos = movs.filter(function (f) { return f.clase !== "estado" && f.poder > 0; });
     var fis = danos.filter(function (f) { return f.clase === "fisico"; }).length;
     var esp = danos.length - fis;
@@ -956,14 +994,14 @@
       if (!o || o.mega || o.exclusivo || !(peso > 0)) return;
       // Berry slot: berries + herbs + seeds. Gems only when opts.gemas (same sumar, they are not exclusivos).
       if (clase === "baya") {
-        if (o.clase !== "baya" && o.clase !== "consumible") return;
+        if (o.clase !== "baya" && (onlyBerry || o.clase !== "consumible")) return;
       } else if (o.clase !== clase) return;
       if (medallas != null && (o.desde || 0) > medallas) return;
       pesos[id] = (pesos[id] || 0) + peso;
     }
     function sumarCristal(id, peso) {
       var o = OBJETOS[id];
-      if (!o || o.clase !== "cristal" || !(peso > 0)) return;
+      if (!o || o.clase !== "cristal" || !(peso > 0) || onlyBerry) return;
       if (medallas != null && (o.desde || 0) > medallas) return;
       pesos[id] = (pesos[id] || 0) + peso;
     }
@@ -1023,11 +1061,11 @@
         if (exZ) sumarCristal(exZ, PESO_CRISTAL_EX);
         else {
           var cuentaT = {}, mejorT = null, nT = 0;
-          (movimientos || []).forEach(function (mid) {
-            var f = fichas[mid];
-            if (!f || !f.tipo || !CRISTAL_Z_TIPO[f.tipo]) return;
-            cuentaT[f.tipo] = (cuentaT[f.tipo] || 0) + 1;
-            if (cuentaT[f.tipo] > nT) { nT = cuentaT[f.tipo]; mejorT = f.tipo; }
+          movs.forEach(function (f, i) {
+            var tipo = window.__PR_Z.crystalType(movimientos[i], f.tipo);
+            if (!tipo || !CRISTAL_Z_TIPO[tipo]) return;
+            cuentaT[tipo] = (cuentaT[tipo] || 0) + 1;
+            if (cuentaT[tipo] > nT) { nT = cuentaT[tipo]; mejorT = tipo; }
           });
           if (mejorT) sumarCristal(CRISTAL_Z_TIPO[mejorT], PESO_CRISTAL);
         }
@@ -1537,11 +1575,14 @@
   // it is completed with those it learns soonest after its level, never with high-level
   // attacks (Abra lv 5: Teleport + Confusion from 10, not Shadow Ball). On leveling up they are not
   // learned on their own: the game shows "NEW ATTACKS" and the player decides.
+  // Attacks that need a high friendship. Frustration needs the opposite (js/effects/move-types.js)
+  var FRIENDLY = { "return": 1, "pika-papow": 1, "veevee-volley": 1 };
   ServidorLocal.prototype.movimientosAlNivel = function (dex, key, nivel) {
     if (dex === LAB.ditto) return movsDitto();
     var tabla = NIVELMIN[String(dex)] || {};
     var fichas = (this.manifest && this.manifest.movimientos) || {};
-    var pega = function (mov) { return !!(fichas[mov] && fichas[mov].poder > 0); };
+    // A Pokémon that has just arrived has no friendship: those do not count as attacks
+    var pega = function (mov) { return !!(fichas[mov] && fichas[mov].poder > 0) && !FRIENDLY[mov]; };
     var poder = function (mov) { return fichas[mov] ? fichas[mov].poder : 0; };
     var huecos = Math.max(1, huecosAbiertos(nivel));
     // Without a level table (MissingNo., which has all of Kanto's attacks): the strongest from
@@ -1635,21 +1676,67 @@
     fissure: ["lock-on"], guillotine: ["lock-on"], "horn-drill": ["lock-on"],
     "sheer-cold": (DEPENDE_DE && DEPENDE_DE["dream-eater"]) || []
   };
+  // Moves that are only worth it under a condition, on drawn rivals: whoever does not meet it gets another one (replaceUseless).
+  // Weather Ball and Terrain Pulse: someone on its side sets a weather / a field, with a move or with its ability. Tera Blast: it
+  // holds the Tera Shard or the Tera Orb. (Natural Gift, with the berry it holds: movimientosDeRuta. The CPU's friendship
+  // moves always hit the hardest.)
+  var SETTERS = {
+    "weather-ball": { moves: ["sunny-day", "rain-dance", "sandstorm", "snowscape"], abilities: ["drought", "drizzle", "snow-warning"] },
+    "terrain-pulse": { moves: ["electric-terrain", "grassy-terrain", "psychic-terrain", "mist"], abilities: ["electric-surge", "misty-surge"] }
+  };
+  function meetsCondition(server, move, m, side) {
+    if (move === "tera-blast") return m.equipable === ID_TERALITO || m.equipable === ID_ORBE_TERA;
+    var need = SETTERS[move];
+    if (!need) return true;
+    if (side.some(function (x) {
+      return need.abilities.indexOf(x.pasiva) !== -1 || x.movimientos.some(function (y) { return need.moves.indexOf(y) !== -1; });
+    })) return true;
+    // The battle rolls the ability of the ones that have none written: a species that can have one of those brings it
+    var P = window.__PR_PASIVAS;
+    return side.some(function (x) {
+      if (x.pasiva || !P || !P.deEspecie) return false;
+      var ability = P.deEspecie(server.dexDe(x.key)).filter(function (a) { return need.abilities.indexOf(a) !== -1; })[0];
+      if (ability) x.pasiva = ability;
+      return !!ability;
+    });
+  }
+  // side: every drawn Pokémon that fights on the same side, with its items already given
+  ServidorLocal.prototype.replaceUseless = function (side) {
+    var self = this;
+    var fichas = (this.manifest && this.manifest.movimientos) || {};
+    side.forEach(function (m) {
+      if (!m.movsSorteados) return;
+      m.movimientos.slice().forEach(function (move) {
+        if (meetsCondition(self, move, m, side)) return;
+        var others = [];
+        for (var n = 0; n < 12 && !others.length; n++) {
+          others = self.movimientosDeRuta(self.dexDe(m.key), m.key, m.nivel).filter(function (x) {
+            return fichas[x] && fichas[x].poder > 0 && m.movimientos.indexOf(x) === -1 && !SETTERS[x] && x !== "tera-blast" && !DEPENDE_DE[x];
+          });
+        }
+        var at = m.movimientos.indexOf(move);
+        if (others.length) m.movimientos[at] = others[(Math.random() * others.length) | 0];
+        else if (m.movimientos.length > 1) m.movimientos.splice(at, 1);
+      });
+    });
+  };
 
   // Attacks of a route rival. With 4 slots: two of its type (one of each if it has
   // two), a status or defensive move, and another of a type that covers what its types do not hit.
   // A dependent pair may take two slots. With fewer slots, coverage drops first and
   // then the second of its type. It does not touch what a player's Pokémon learns.
-  ServidorLocal.prototype.movimientosDeRuta = function (dex, key, nivel) {
+  // withBerry: it will hold a berry, so Natural Gift can come out (without one it is a weak hit).
+  ServidorLocal.prototype.movimientosDeRuta = function (dex, key, nivel, withBerry) {
     if (dex === LAB.ditto) return movsDitto();
     var tabla = NIVELMIN[String(dex)] || {};
     // Never Explosion / Self-Destruct on a drawn rival: the AI throws them and loses a Pokémon.
-    if (tabla.explosion || tabla["self-destruct"] || tabla["misty-explosion"]) {
-      tabla = Object.assign({}, tabla);
-      delete tabla.explosion;
-      delete tabla["self-destruct"];
-      delete tabla["misty-explosion"];
-    }
+    tabla = Object.assign({}, tabla);
+    delete tabla.explosion;
+    delete tabla["self-destruct"];
+    delete tabla["misty-explosion"];
+    if (!withBerry) delete tabla["natural-gift"];
+    // Splash does nothing: only for Magikarp, which learns very few moves
+    if (dex !== 129) delete tabla.splash;
     if (!Object.keys(tabla).length) return this.movimientosAlNivel(dex, key, nivel);
     var fichas = (this.manifest && this.manifest.movimientos) || {};
     var ef = (this.manifest && this.manifest.efectividad) || {};
@@ -1659,7 +1746,7 @@
     var cuentas = cuentasDeMovimiento();
     function ficha(m) { return fichas[m] || {}; }
     function tipoMovimiento(m) {
-      return m === "raging-bull" ? (window.__PR_TIPOS_FURIA_TAURINA[key] || ficha(m).tipo) : ficha(m).tipo;
+      return window.__PR_PASIVAS_COMBATE.typeBeforeBattle(m, key, tipos, [], fichas);
     }
     function pega(m) { return ficha(m).poder > 0; }
     function apoyo(m) { var f = ficha(m); return f.clase === "estado" || !(f.poder > 0); }
@@ -2394,7 +2481,7 @@
   // Every team gets its own set for each Pokémon it has (copy of the global one if it had none)
   function sembrarSets(e) {
     if (!e || !e.progreso || !e.equipos || !Array.isArray(e.equipos.equipos)) return;
-    var porSlot = {};
+    var porSlot = {}, active = equipoActivoDe(e);
     // MissingNo. no longer wears an Unown: older saves lose it
     (e.coleccion || []).forEach(function (m) { porSlot[m.slot] = m; delete m.unown; });
     e.equipos.equipos.forEach(function (eq) {
@@ -2404,8 +2491,19 @@
         // Sets made before passives were per team: they take the global one at that moment
         else if (eq.sets[s] && !eq.sets[s].pasiva && porSlot[s] && porSlot[s].pasiva) eq.sets[s].pasiva = porSlot[s].pasiva;
         if (eq.sets[s]) delete eq.sets[s].unown;
+        // An older set without one of the slots: the active team takes the global one, like activarEquipo
+        if (eq === active && eq.sets[s] && porSlot[s]) ["objeto", "baya"].forEach(function (c) {
+          if (eq.sets[s][c] === undefined) eq.sets[s][c] = porSlot[s][c] || null;
+        });
       });
       Object.keys(eq.sets).forEach(function (k) { if (!porSlot[k]) delete eq.sets[k]; });
+      // The two Tera items count as one for a team: who was already in it keeps its own before a newcomer (eq.before, from
+      // traspasarSets), then by the team's order. activarEquipo gives the other one back to the inventory
+      var before = eq.before || [];
+      delete eq.before;
+      dropTeamClashes((eq.lugares || []).slice().sort(function (a, b) {
+        return (before.indexOf(b) !== -1) - (before.indexOf(a) !== -1);
+      }).map(function (s) { return eq.sets[s]; }), ["objeto", "baya"]);
     });
   }
   // The set of the active team follows what the global Pokémon now has (after editing it)
@@ -2492,7 +2590,10 @@
       if (v && !usado[i] && !nombresNuevos[v.nombre]) { usado[i] = true; origen[i] = v; }
     });
     nuevos.forEach(function (eq, i) {
-      if (origen[i] && origen[i].sets) eq.sets = JSON.parse(JSON.stringify(origen[i].sets));
+      if (!origen[i]) return;
+      if (origen[i].sets) eq.sets = JSON.parse(JSON.stringify(origen[i].sets));
+      // Who was already in the team: sembrarSets reads it and deletes it
+      eq.before = (origen[i].lugares || []).slice();
     });
   }
   // The client sees the global sets (collection) and, per team, only what the strip needs to show the attacks, item,
@@ -2545,6 +2646,21 @@
       }
     }
     if (m[campo] === id) return this.mensajeHistoria(n, "nada");
+    // The two Tera items count as one for the team: a teammate with the other one gives it back to the inventory
+    var team = equipoActivoDe(e);
+    if (id !== undefined && team && (team.lugares || []).indexOf(slot) !== -1) {
+      team.lugares.forEach(function (s) {
+        var mate = s === slot ? null : miembroPorSlot(e, s), set = team.sets && team.sets[s];
+        if (mate) ["objeto", "baya"].forEach(function (c) {
+          // Also the one its set remembers without holding it: it would come back to it on the next fight
+          if (set && clashInTeam(id, set[c])) set[c] = null;
+          if (!clashInTeam(id, mate[c])) return;
+          invSumar(e, mate[c], 1);
+          delete mate[c];
+          espejarSet(e, s);
+        });
+      });
+    }
     if (m[campo] !== undefined) this.sumarAlInventario(m[campo], 1);
     if (id === undefined) delete m[campo];
     else {
@@ -2605,10 +2721,11 @@
     if (m.baya) out.baya = m.baya;
     if (m.pasiva) out.pasiva = m.pasiva;
     if (m.slot != null) out.slot = m.slot;
-    // Its EV and nature (a Pokémon added since the last save gets them here; they are saved on the next save)
+    // Its EV, nature and friendship (a Pokémon added since the last save gets them here; saved on the next save)
     completarEvNat([m]);
     out.ev = window.__PR_NATURALEZAS.copiaEv(m.ev);
     out.naturaleza = m.naturaleza;
+    out.friendship = m.friendship;
     return out;
   };
 
@@ -2762,15 +2879,16 @@
       if (otro) pool = pool.filter(function (x) { return x.dex !== dex; });
       var key = this.keyDe(dex);
       if (!key) continue;
-      var m = { key: key, nivel: nivelIndividual, movimientos: this.movimientosDeRuta(dex, key, nivelIndividual), movsSorteados: true };
+      var chanceObjeto = OBJETOS_DE_RUTA.chance + OBJETOS_DE_RUTA.porVuelta * ((e.progreso && e.progreso.newGamePlus) || 0);
+      var withBerry = Math.random() < chanceObjeto;
+      var m = { key: key, nivel: nivelIndividual, movimientos: this.movimientosDeRuta(dex, key, nivelIndividual, withBerry), movsSorteados: true };
       // Route: a random amount of EV (0–127) spread at random, and a random nature
       m.ev = window.__PR_NATURALEZAS.evAzar();
       m.naturaleza = window.__PR_NATURALEZAS.azar();
       if (otro) familias[familiaRival(dex)] = true;
       sortearShinyRival(m);
-      var chanceObjeto = OBJETOS_DE_RUTA.chance + OBJETOS_DE_RUTA.porVuelta * ((e.progreso && e.progreso.newGamePlus) || 0);
       var objeto = Math.random() < chanceObjeto ? objetoAcorde(this.manifest, "equipable", dex, key, m.movimientos, medallas) : null;
-      var baya = Math.random() < chanceObjeto ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
+      var baya = withBerry ? objetoAcorde(this.manifest, "baya", dex, key, m.movimientos, medallas, { pasiva: m.pasiva }) : null;
       if (objeto) m.equipable = objeto;
       if (baya) m.baya = baya;
       fijarCampoDeSemilla(m, dex);
@@ -2778,6 +2896,7 @@
       equipo.push(m);
     }
     if (equipo.length === 0) return this.equipoRival(id) || this.equipoRival("camper");
+    this.replaceUseless(equipo);
     equipo = barajar(equipo);
 
     var salida = {
@@ -2886,13 +3005,14 @@
       while (i < pool.length - 1 && r >= pool[i].peso) { r -= pool[i].peso; i++; }
       var dx = pool.splice(i, 1)[0].dex;
       var key = this.keyDe(dx);
-      var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel), movsSorteados: true };
+      var withBerry = Math.random() < DEFENSA.chanceObjeto;
+      var m = { key: key, nivel: nivel, movimientos: this.movimientosDeRuta(dx, key, nivel, withBerry), movsSorteados: true };
       // Title defense: always 127 EV maximizing its highest stats, and a random nature
       m.ev = window.__PR_NATURALEZAS.evMaximo(self.manifest && self.manifest.pokemon[key] && self.manifest.pokemon[key].stats);
       m.naturaleza = window.__PR_NATURALEZAS.azar();
       sortearShinyRival(m);
       if (Math.random() < DEFENSA.chanceObjeto) m.equipable = objetoAcorde(self.manifest, "equipable", dx, key, m.movimientos, null);
-      if (Math.random() < DEFENSA.chanceObjeto) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null, { gemas: true, cristales: true, pasiva: m.pasiva });
+      if (withBerry) m.baya = objetoAcorde(self.manifest, "baya", dx, key, m.movimientos, null, { gemas: true, cristales: true, pasiva: m.pasiva });
       fijarCampoDeSemilla(m, dx);
       if (!m.equipable) delete m.equipable;
       if (!m.baya) delete m.baya;
@@ -2908,6 +3028,7 @@
       [equipo],
       this.especialesDinamaxTeraDelJugador(titulares)
     );
+    this.replaceUseless(equipo);
     return {
       entrenador: id,
       nombre: id,
@@ -2917,7 +3038,7 @@
   };
 
   // ----- training -----
-  // Config in estado.entrenamiento: { mapa, dano, ia, oponentes, rival }. The rival is a virtual
+  // Config in estado.entrenamiento: { mapa, dano, ia, oponentes, trainers, rival }. The rival is a virtual
   // collection (all species that can be trained) with its own team and inventory,
   // edited with the game's same team editor (editarRival).
 
@@ -2930,6 +3051,10 @@
     if (IAS_ENTRENAMIENTO.indexOf(c.ia) === -1) c.ia = "ninguna";
     if (OPONENTES_ENTRENAMIENTO.indexOf(c.oponentes) === -1) c.oponentes = "individual";
     if (OPONENTES_ENTRENAMIENTO.indexOf(c.equipo) === -1) c.equipo = "individual";
+    var T = c.trainers && typeof c.trainers === "object" ? c.trainers : (c.trainers = {});
+    Object.keys(TRAINING_TRAINERS).forEach(function (seat) {
+      if (T[seat] !== window.__PR_TRAINER_PICK.RANDOM && trainersFor(base, seat).indexOf(T[seat]) === -1) T[seat] = TRAINING_TRAINERS[seat];
+    });
     return c;
   };
 
@@ -2978,8 +3103,8 @@
       if (brillan[m.dex] && ocultos.indexOf(m.dex) === -1) m.shiny = true;
       else delete m.shiny;
     });
-    // Training simulates a fight between your own Pokémon: the rival has the EV and the nature of yours of the same
-    // species. A species you no longer have keeps the last ones it copied.
+    // Training simulates a fight between your own Pokémon: the rival has the EV, the nature and the friendship of yours
+    // of the same species. A species you no longer have keeps the last ones it copied.
     var tuyos = {};
     (real.coleccion || []).forEach(function (m) { if (!tuyos[m.dex]) tuyos[m.dex] = m; });
     completarEvNat(real.coleccion);
@@ -2988,6 +3113,7 @@
       if (!t) return;
       m.ev = window.__PR_NATURALEZAS.copiaEv(t.ev);
       m.naturaleza = t.naturaleza;
+      m.friendship = t.friendship;
     });
     completarEvNat(coleccion);
     // AI inventory: 1 of each item × available Pokémon (to equip everyone when testing)
@@ -3056,25 +3182,37 @@
     return Math.max.apply(null, [5].concat(niveles));
   };
 
-  ServidorLocal.prototype.equipoDeEntrenamiento = function (nivel) {
+  // Who comes out in each seat of this training, the RANDOM ones already drawn: { player, ally?, rival, rivalAlly? }
+  ServidorLocal.prototype.trainersOfTraining = function (titulares) {
+    var c = this.configEntrenamiento(), pool = trainersToChoose(this.real || this.estado);
+    var seats = [{ id: "player", side: 0 }, { id: "rival", side: 1 }];
+    if (c.equipo === "doble" && titulares.length > 1) seats.push({ id: "ally", side: 0 });
+    if (c.oponentes === "doble") seats.push({ id: "rivalAlly", side: 1 });
+    var out = {};
+    window.__PR_TRAINER_PICK.draw(seats.map(function (s) {
+      return { side: s.side, choice: c.trainers[s.id], pool: pool };
+    })).forEach(function (id, i) { out[seats[i].id] = id; });
+    return out;
+  };
+
+  ServidorLocal.prototype.equipoDeEntrenamiento = function (nivel, trainers) {
     var c = this.configEntrenamiento();
     var equipo = this.titularesDelRival(this.rivalEntrenamiento(nivel));
     // No damage: nobody loses HP (window.__PR_SIN_DANO, set in abrirPelea); the hits still show their damage
     // No pocket: in training stolen or eaten berries are not stored (no prizes)
-    // The training rival is Blue. In doubles, the first half stays with Blue and the
-    // rest enters as Brock (same side). Your ally of the double TEAM is Misty: they are not repeated.
-    // With a single Pokémon there is nobody to split: it is still one rival.
+    // In doubles, the first half stays with the first rival and the rest enters with the second one
+    // (same side). With a single Pokémon there is nobody to split: it is still one rival.
     var ia = { habilidad: 5, personalidad: "balanceado" };
     var salida = {
-      entrenador: "azul",
-      nombre: window.PR_IDIOMA.t("trainers.azul"),
+      entrenador: trainers.rival,
+      nombre: window.PR_IDIOMA.t("trainers." + trainers.rival),
       equipo: equipo,
       ia: ia,
     };
     if (c.oponentes === "doble" && equipo.length > 1) {
       var corte = Math.ceil(equipo.length / 2);
       salida.equipo = equipo.slice(0, corte);
-      salida.extra = [{ entrenador: "brock", equipo: equipo.slice(corte), ia: ia }];
+      salida.extra = [{ entrenador: trainers.rivalAlly, equipo: equipo.slice(corte), ia: ia }];
     }
     return salida;
   };
@@ -3126,10 +3264,13 @@
     var ultimo = unoDe(finalesDe(elegido));
     return self.keyDe(ultimo) ? ultimo : fin;
   };
-  // If its final evolution is already in the team (Lance: Dragonair → Dragonite, and there is one already), another
-  // final species that shares a type with the original and is not in the team, or one from
-  // TORNEO.extras (the finals that do not come out of Last Stand). No legendaries except
-  // the extras; only Kanto, new evolutions and regional forms.
+  // The same Pokémon whatever its form: regional forms, megas and Gigamax share the last 3 digits of the number. New
+  // evolutions and convergent species have a number of their own: they are other Pokémon
+  function speciesOf(dex) { return dex % 1000; }
+  // If its final evolution is already taken (Lance: Dragonair → Dragonite, and there is one already; or the other rival
+  // of a doubles battle has it), another final species that shares a type with the original and is not taken, or one
+  // from TORNEO.extras (the finals that do not come out of Last Stand). No legendaries except
+  // the extras; only Kanto, new evolutions and regional forms. usados: the species taken, by speciesOf
   ServidorLocal.prototype.reemplazoDe = function (dex, usados) {
     var self = this;
     var p = this.manifest && this.manifest.pokemon[this.keyDe(dex)];
@@ -3137,7 +3278,7 @@
     var extras = TORNEO.extras || [];
     var formas = Object.keys(this.dexAKey).map(Number).filter(function (d) { return (d > 1000 && d < 7000) || KANTO_DE_CONVERGENTE[d]; });
     var lista = especiesDeRival().concat(formas).filter(function (d) {
-      if (!self.keyDe(d) || usados[d] || d === 132 || (EVOLUCIONA[d] || []).length) return false;
+      if (!self.keyDe(d) || usados[speciesOf(d)] || d === 132 || (EVOLUCIONA[d] || []).length) return false;
       var esExtra = extras.indexOf(d) !== -1;
       if (NO_ENTRENAN[d % 1000] && !esExtra) return false;
       if (esExtra) return true;
@@ -3236,28 +3377,30 @@
     // Rivals (random): the same Pokémon, but new attacks, passive, item and berry in every battle,
     // and the mega stone or exclusive as in the title defense. Blue (partner) does not: his
     // team stays fixed so it can be learned; only what is missing is filled in.
+    // One list of species for the two rivals of a doubles battle: the leader's team is made first and the other gives way
+    var usados = {};
     var preparar = function (lista, azar) {
-      var usados = {};
       return lista.filter(Boolean).map(function (m) {
         m.nivel = nivel;
         var p = manifest && manifest.pokemon[m.key];
         var dex = p ? p.dex : 0;
-        // Tournaments: their final evolution, Kanto or regional, without repeating species in the team
+        // Tournaments: their final evolution, Kanto or regional, without repeating species in the team nor between rivals
         if (azar && dex && m.key !== "ditto") {
           var nuevo = 0;
           for (var intento = 0; intento < 6 && !nuevo; intento++) {
             var d = self.variarEspecie(dex);
-            if (!usados[d]) nuevo = d;
+            if (!usados[speciesOf(d)]) nuevo = d;
           }
           if (!nuevo) nuevo = self.reemplazoDe(dex, usados);
           if (nuevo && self.keyDe(nuevo)) {
             m.key = self.keyDe(nuevo);
             dex = nuevo;
           }
-          usados[dex] = true;
+          usados[speciesOf(dex)] = true;
         }
         if (azar) {
-          var movs = self.movimientosDeRuta(dex, m.key, nivel);
+          // Their berry slot is always filled
+          var movs = self.movimientosDeRuta(dex, m.key, nivel, true);
           if (movs && movs.length) { m.movimientos = movs; m.movsSorteados = true; }
           delete m.equipable;
           delete m.baya;
@@ -3287,7 +3430,7 @@
     var opciones = null;
     if (run.modo === TORNEO.dobles) {
       if (paso.compa && U.entrenadores[paso.compa]) rival.extra = [{ entrenador: paso.compa, equipo: preparar(U.entrenadores[paso.compa], true), ia: ia(paso.compa) }];
-      // Blue handles your starters from the 4th on (like Misty in training). If you have 3
+      // Blue handles your starters from the 4th on (like your ally in training). If you have 3
       // or fewer, he enters with 3 from his Last Stand team
       var blue = (run.torneo.blue || []).map(function (i) { return (U.lideres.azul || [])[i]; });
       opciones = {
@@ -3308,6 +3451,7 @@
     var equiposRival = [rival.equipo];
     if (rival.extra) rival.extra.forEach(function (x) { equiposRival.push(x.equipo); });
     this.aplicarEspecialesDinamaxTera(equiposRival, especiales);
+    this.replaceUseless([].concat.apply([], equiposRival));
     paso.nivel = nivel;
     // What was really faced, to show it on the ladder after winning
     paso.vistos = rival.equipo.concat(rival.extra ? rival.extra[0].equipo : []).map(function (m) { return m.key; });
@@ -3369,6 +3513,12 @@
       if (!entrenamiento) m.bolsillo = "propio";
       propio.push(m);
     }
+    // The two Tera items count as one for each trainer's team, also for one written by hand. Not in a network battle: the
+    // room already checked both teams, and its replays play as they were recorded. Nor for an event's Pokémon without a
+    // trainer: they are nobody's team, each one keeps the item written for it
+    if (!red) [{ equipo: propio }, rival].concat(rival.extra || [], (opciones && opciones.aliados) || []).forEach(function (x) {
+      if (!x.sinEntrenador) dropTeamClashes(x.equipo, ["equipable", "baya"]);
+    });
     // Everything that changes the Pokémon that enter (slots, CPU ally, challenge rules, EV/nature): battle-setup.js
     var armado = window.__PR_ARMADO_PELEA.prepararEquipos({
       propio: propio,
@@ -3387,7 +3537,7 @@
     // Network spectators and WATCH BATTLE do not play: they unlock nothing
     var desbloquea = (red && red.espectador === true) || pedido.ver ? null : unlocksOfFight(rival, aliados, mapa, red);
     this.arranques[pelea] = { pedido: pedido, rival: rival, desbloquea: desbloquea, desde: Date.now() };
-    // Training: the chosen arena's, not the rival's (Blue has the league final's)
+    // Training: the chosen arena's, not the rival's (Blue, for one, has the league final's)
     // NETWORK BATTLE, same on BOTH sides: each one hears the music of the trainer it is facing (the main one of the
     // opposing team) if that trainer has its own (leaders, Elite Four, Blue, Team Rocket...); if not, the arena's.
     // Each PC decides from its own side (red.yo), so there is no roll and no sync needed.
@@ -3406,6 +3556,11 @@
         tieneAliado: aliados.length > 0,
       }) || null;
     }
+    // The CPU's Pokémon have no friendship: their attacks that depend on it always hit the hardest (nature-data.js). In
+    // training the rival's come with the one copied from yours, kept only if a second player handles them
+    if (!red) [controles && controles.bot ? null : rival].concat(rival.extra || []).forEach(function (x) {
+      if (x) (x.equipo || []).forEach(function (m) { delete m.friendship; });
+    });
     this.cola.push({
       t: "historiaArranque",
       pelea: pelea,
@@ -3425,6 +3580,8 @@
       musicaPelea: musicaPelea,
       // Who controls each side with which device (null = everything as usual)
       controles: controles || undefined,
+      // TRAINING: your trainer, the one chosen
+      skinLocal: opciones && opciones.skinLocal || undefined,
       // NETWORK BATTLE: which side I am on (local = host, bot = the one who joins) and how they look
       red: red ? { yo: red.yo || "local", yo2: red.yo2 || null, humanos: red.humanos, disp: red.disp, skinLocal: red.skinLocal, reglas: red.reglas, quien: red.quien, espectador: red.espectador === true, espectadores: red.espectadores, rivalId: red.rivalId, nombresLados: red.nombresLados, nombres: red.espectador === true ? red.nombres : undefined, asientos: red.espectador === true ? red.asientos : undefined } : undefined,
       semilla: red && red.semilla ? red.semilla : ((Math.random() * 0x7ffffffe) | 0) + 1,
@@ -3446,6 +3603,19 @@
     if (rival && rival.etapa >= 9 && e.progreso) e.progreso.ligaPaso = 0;
   }
 
+  // Friendship of yours after a finished battle against the CPU: up for those that fought, down for those of the team
+  // that did nothing and for those that fainted (nextFriendship, nature-data.js). The ones Blue plays in the doubles
+  // tournament are not in the list: they stay as they were
+  ServidorLocal.prototype.updateFriendship = function (pedido, esfuerzo) {
+    var N = window.__PR_NATURALEZAS, self = this, titulares = pedido.titulares || [], vistos = {};
+    if (!N || !Array.isArray(esfuerzo)) return;
+    esfuerzo.slice(0, 6).forEach(function (c) {
+      if (!c || typeof c !== "object" || titulares.indexOf(c.slot) === -1 || vistos[c.slot]) return;
+      vistos[c.slot] = true;
+      var m = self.buscarSlot(c.slot);
+      if (m) m.friendship = N.nextFriendship(m.friendship, c);
+    });
+  };
   // EV of a route battle (nature-data.js): each of your starters that fought gets 1 point in the stat it trained the
   // most (if its 127 are not full). esfuerzo comes from the fight (arena.js), one entry per Pokémon by collection
   // slot; only slots of this fight's starters count. Returns [{ slot, stat }] of what was given.
@@ -3531,6 +3701,7 @@
     // challenges, tournaments, events and legendaries. Not training nor network (they returned above);
     // abandoning never gets here (historiaAbandono). Before the branches: a paradox releases the team below.
     premioEv = this.ganarEsfuerzo(pedido, msg.esfuerzo);
+    this.updateFriendship(pedido, msg.esfuerzo);
 
     if (pedido.evento) {
       var hechasEv = misionesHechas(e);
@@ -3835,6 +4006,7 @@
           if (puede <= 0) { this.cola.push(this.mensajeHistoria(n, "nada")); return true; }
           sub.nivel += puede;
           e.progreso.caramelos -= puede;
+          sub.friendship = window.__PR_NATURALEZAS.changeFriendship(sub.friendship, puede);
           // Level ups with ▲ (the start screen's first steps)
           e.stats.levelUps = (e.stats.levelUps || 0) + 1;
         }
@@ -3979,7 +4151,8 @@
             ? mapasE[(Math.random() * (mapasE.length - 1)) | 0]
             : conf.mapa;
           fondoDePantalla("poner", mapaE, false);
-          this.abrirPelea(n, msg, this.equipoDeEntrenamiento(this.nivelDeEntrenamiento(msg.titulares)), mapaE, msg.ver ? { ia: "atacar", ver: true, equipo: conf.equipo } : { ia: conf.ia, sinDano: !conf.dano, equipo: conf.equipo }, undefined, { publico: false, cartel: "entrenamiento" });
+          var quienes = this.trainersOfTraining(msg.titulares);
+          this.abrirPelea(n, msg, this.equipoDeEntrenamiento(this.nivelDeEntrenamiento(msg.titulares), quienes), mapaE, msg.ver ? { ia: "atacar", ver: true, equipo: conf.equipo } : { ia: conf.ia, sinDano: !conf.dano, equipo: conf.equipo }, undefined, { publico: false, cartel: "entrenamiento", skinLocal: quienes.player, allyTrainer: quienes.ally });
           return true;
         }
         // Mission of an event: its fixed rival. The pending event's is played, one already won or, as
@@ -4620,7 +4793,7 @@
   // adds them. A Pokémon goes alone (its item and berry stay), with its level, attacks, EVs, nature and ability.
   // Only Pokémon in none of your teams nor in the daycare, and only items no team needs (like selling).
   var FORMATO_REGALO = "pokerivals-gift";
-  // The member fields a gifted Pokémon keeps
+  // The member fields a gifted Pokémon keeps (not its friendship: with its new trainer it starts again)
   var CAMPOS_REGALO = ["dex", "nivel", "movimientos", "shiny", "ev", "naturaleza", "pasiva", "pasivas", "pasivaDex"];
   // Signature of a gift: a hash of its content (keys in order) with a key of the game, so editing the file (another
   // Pokémon, level, amount) makes it "damaged". Not unbreakable: the key is in the code. v 2 = signed
@@ -4795,8 +4968,8 @@
     var antes = m.dex;
     var nivel = m.nivel;
     this.soltarMiembro(m);
-    // It is another Pokémon: its passives are rolled again on saving
-    delete m.pasiva; delete m.pasivas; delete m.pasivaDex;
+    // It is another Pokémon: its passives are rolled again on saving, and its friendship starts again
+    delete m.pasiva; delete m.pasivas; delete m.pasivaDex; delete m.friendship;
     m.dex = nuevo;
     m.nivel = nivel;
     m.movimientos = this.movimientosNuevos(nuevo, nivel);
@@ -5102,14 +5275,14 @@
   };
 
   // Tests / tools: the same function the route rivals are built with.
-  window.__PR_MOVS_RUTA = function (dex, key, nivel) {
+  window.__PR_MOVS_RUTA = function (dex, key, nivel, withBerry) {
     if (!servidorActivo || typeof servidorActivo.movimientosDeRuta !== "function") return null;
     var p = servidorActivo.manifest && servidorActivo.manifest.pokemon;
     var k = key;
     if (!k && p) {
       for (var id in p) if (p[id] && p[id].dex === dex) { k = id; break; }
     }
-    return servidorActivo.movimientosDeRuta(dex, k, nivel);
+    return servidorActivo.movimientosDeRuta(dex, k, nivel, withBerry);
   };
 
   // Team size for the client (editor, strips and rivals' cards)
@@ -5139,6 +5312,9 @@
     objetosJuntos: function (equipable, baya) {
       return equipable == null || baya == null || cabeJuntoA(equipable, baya);
     },
+    // Whether two items cannot be in the same team, one on each Pokémon: the network check, the team editor's item list and
+    // its suggestions
+    clashInTeam: clashInTeam,
   };
 
   // Next League rival (0 Lorelei … 4 Blue) when there is no encounter in progress: with
@@ -5532,7 +5708,11 @@
     config: function () {
       if (!servidorActivo) return null;
       var c = servidorActivo.configEntrenamiento();
-      return { mapa: c.mapa, dano: c.dano, ia: c.ia, oponentes: c.oponentes, equipo: c.equipo };
+      return { mapa: c.mapa, dano: c.dano, ia: c.ia, oponentes: c.oponentes, equipo: c.equipo, trainers: Object.assign({}, c.trainers) };
+    },
+    // The trainers a seat (player, ally, rival, rivalAlly) can have, besides RANDOM
+    trainers: function (seat) {
+      return servidorActivo ? trainersFor(servidorActivo.real || servidorActivo.estado, seat) : [];
     },
     guardarConfig: function (cambios) {
       if (!servidorActivo) return;
@@ -5542,6 +5722,7 @@
       if (cambios && IAS_ENTRENAMIENTO.indexOf(cambios.ia) !== -1) c.ia = cambios.ia;
       if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.oponentes) !== -1) c.oponentes = cambios.oponentes;
       if (cambios && OPONENTES_ENTRENAMIENTO.indexOf(cambios.equipo) !== -1) c.equipo = cambios.equipo;
+      if (cambios && cambios.trainers) Object.assign(c.trainers, cambios.trainers);
       servidorActivo.guardar();
     },
     // Rival team at the given level: [{ key, nivel, movimientos, equipable?, baya? }]

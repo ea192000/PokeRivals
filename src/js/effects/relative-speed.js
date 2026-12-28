@@ -2,7 +2,7 @@
 // (Gyro Ball: slower user = more damage; Electro Ball: faster user = more damage).
 //
 // It counts stat stages, paralysis (x0.5), speed passives (Swift Swim, Quick Feet...) and the Choice Scarf
-// (x1.5 with a single move) and Quick Powder (Ditto). Left out on purpose: Trick Room, dash momentum, terrain
+// (x1.5 with a single move) and Quick Powder (Ditto). Left out on purpose: Trick Room, terrain
 // and the Dynamax slow-down, which only change how fast Pokémon move.
 function velDe(a) {
   // Stats rework: the current Speed stat, the same one that gives the movement (server/logic/stats-calc.js)

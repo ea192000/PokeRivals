@@ -50,7 +50,7 @@ class Canto extends ReglaPorFases {
     for (let e of rivales(this.ctx, this.caster)) {
       if (e.isInvulnerable || this.dormidos.has(e) || tocaPor(`proyectil`, e.estado) === 0) continue;
       if (Math.hypot(e.x - this.origen.x, e.z - this.origen.z) > r + cuerpo.bodyRadius) continue;
-      this.dormidos.add(e), e.__golpeador = this.caster, dormir(this.ctx, e, T.duerme, this.caster), e.__golpeador = null, this.emitirFase(`duerme`, { a: e, en: e.pos });
+      this.dormidos.add(e), e.__golpeador = e.__statusFrom = this.caster, dormir(this.ctx, e, T.duerme, this.caster), e.__golpeador = e.__statusFrom = null, this.emitirFase(`duerme`, { a: e, en: e.pos });
     }
   }
 }

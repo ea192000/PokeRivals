@@ -2007,10 +2007,10 @@ function Ur(e, t, n, r = 1, i = K.alcance, a = K.radio) {
   return Math.hypot(ee, te) <= a + v.bodyRadius
 }
 
-function Wr(e, t, n, r) {
+function Wr(e, t, n, r, reach = K.alcance, radius = K.radio) {
   let i, a = 1 / 0;
   for (let o of r) {
-    if (!Ur(e, t, o.pos, n, K.alcance, K.radio + U(o))) continue;
+    if (!Ur(e, t, o.pos, n, reach, radius + U(o))) continue;
     let r = (o.pos.x - e.x) * t.x + (o.pos.z - e.z) * t.z;
     r < a && (a = r, i = o)
   }
@@ -2211,8 +2211,8 @@ function ii(e, t, n) {
   }
 }
 
-function ai(e, t, n, r = 0) {
-  return n === `suelo` && H(e, t) <= q.radio + r
+function ai(e, t, n, r = 0, zone = 1) {
+  return n === `suelo` && H(e, t) <= q.radio * zone + r
 }
 var oi = {
     id: `body-slam`,
@@ -3865,10 +3865,10 @@ var Pi = ki(`counter`),
   },
   Io = {
     id: `defense-curl`,
-    // Defense Curl: +1 to Rollout's streak (subirRachaDeRodar in curves.js)
+    // Defense Curl: +1 to the streak of the attacks that build up (setStreak, curves.js)
     rules: {
       ...Mo,
-      rachaRodar: 1
+      streakUp: 1
     },
     roles: No
   },
@@ -3930,7 +3930,9 @@ var Pi = ki(`counter`),
       cooldown: 1.4,
       ppArena: 20,
       velocidad: 560,
-      alcance: 150
+      alcance: 150,
+      // It raises the shared streak (streakHit, curves.js)
+      buildsUp: !0
     },
     roles: [`contacto`, `carga`]
   },
@@ -4538,7 +4540,9 @@ var Pi = ki(`counter`),
       familia: `zarpazo`,
       aviso: `instantaneo`,
       cooldown: 1.1,
-      ppArena: 20
+      ppArena: 20,
+      // It raises the shared streak (streakHit, curves.js)
+      buildsUp: !0
     },
     roles: [`contacto`]
   },
@@ -4801,7 +4805,6 @@ var Pi = ki(`counter`),
     rules: {
       familia: `proyectil`,
       aviso: `corto`,
-      sinAura: !0,
       cooldown: 2,
       ppArena: 15,
       velocidad: 720,
@@ -5108,7 +5111,6 @@ var Pi = ki(`counter`),
   },
   $ = {
     costo: .5,
-    topeDeGolpe: .6,
     baile: {
       aviso: .8,
       total: 1.05
@@ -5126,19 +5128,6 @@ function ic(e) {
 
 function ac(e, t, n) {
   return e > ic(t) && n < z.max
-}
-
-function oc(e, t) {
-  return Math.min(e, Math.max(1, Math.floor(Math.max(0, t) * $.topeDeGolpe)))
-}
-var sc = new WeakSet;
-
-function cc(e) {
-  sc.add(e)
-}
-
-function lc(e, t, n) {
-  return sc.has(e) ? e.stageOf(rc.stat) <= 0 ? (sc.delete(e), n) : oc(n, t) : n
 }
 var uc = {
   distanciaMinima: 110,
@@ -6204,7 +6193,8 @@ familia: `zumbido`,
   },
   prPayback = {
     id: `payback`,
-    rules: {familia:`zarpazo`,aviso:`instantaneo`,cooldown:1.8,ppArena:20},
+    // revengeWindow: ×2 if it was hit less than these seconds ago (effects/hoenn-swipe.js; its chip: menores.fury)
+    rules: {familia:`zarpazo`,aviso:`instantaneo`,cooldown:1.8,ppArena:20,revengeWindow:1.5},
     roles: [`contacto`]
   },
   prPoisonTail = {
@@ -6484,8 +6474,8 @@ familia: `zumbido`,
     roles: [`area`]
   },
 
-  // Electro Ball / Bola Voltio: Electric special, the mirror of Gyro Ball (attacks/electro-ball.js).
-  // Power from relative Speed (faster user = more damage, 1..150). Look: the plasma ORB of Volt Switch (a ball, NOT a
+  // Electro Ball / Bola Voltio: Electric special, more power the faster you are than the foe (attacks/electro-ball.js).
+  // Power from relative Speed (faster user = more damage, 40..150). Look: the plasma ORB of Volt Switch (a ball, NOT a
   // beam), but with a short wind-up, no retreat jump, a slower ball, a shorter reach and a slower recharge, so it does
   // not replace Thunderbolt / Discharge.
   // Bigger / longer plasma ball than Volt Switch (alcance 200, radio 8): reach under Thunderbolt (230).
@@ -6671,6 +6661,54 @@ familia: `zumbido`,
     rules: {familia:`mordida`,aviso:`corto`,cooldown:2,ppArena:20,alcance:22,radio:16,pasoMordida:48},
     roles: [`contacto`]
   },
+  // Their type and power follow the weather / the terrain (effects/field-moves.js). radioBola: what the ball touches on
+  // its way; radio: its burst
+  prWeatherBall = {
+    id: `weather-ball`,
+    rules: {familia:`onda-certera`,aviso:`corto`,cooldown:4.5,ppArena:6,velocidad:440,alcance:195,radio:65,radioBola:13},
+    roles: [`proyectil`]
+  },
+  // What it does in each terrain: paralizar (Electric), confundir (Psychic), drenar (Grassy) and bajar (Misty)
+  prTerrainPulse = {
+    id: `terrain-pulse`,
+    rules: {familia:`pulso`,avisoSegundos:.3,cooldown:4.5,ppArena:6,radio:95,paralizar:.3,confundir:.3,drenar:.5,bajar:{stat:`ataqueEspecial`,etapas:-1,prob:1,segundos:DURACION_ETAPA.baja}},
+    roles: [`area`, `peel`]
+  },
+  // Crystallized it bursts at the aimed point (radio); if not, it flies straight as a ball of radioBola (attacks/tera-blast.js)
+  prTeraBlast = {
+    id: `tera-blast`,
+    rules: {familia:`onda-certera`,aviso:`corto`,cooldown:3.5,ppArena:8,velocidad:660,alcance:275,radio:42,radioBola:18},
+    roles: [`proyectil`]
+  },
+  // The four of friendship: their power is in effects/move-types.js. Three dashes without recoil, each with its own
+  // drawing: Frustration the fastest and shortest, Veevee Volley the longest
+  prReturn = {
+    id: `return`,
+    rules: {familia:`doble-filo`,aviso:`corto`,familiaCd:`carga`,cooldown:3.6,ppArena:10,velocidad:650,alcance:145},
+    roles: [`contacto`, `carga`]
+  },
+  prFrustration = {
+    id: `frustration`,
+    rules: {familia:`doble-filo`,aviso:`corto`,familiaCd:`carga`,cooldown:3.8,ppArena:10,velocidad:710,alcance:125},
+    roles: [`contacto`, `carga`]
+  },
+  prVeeveeVolley = {
+    id: `veevee-volley`,
+    rules: {familia:`doble-filo`,aviso:`corto`,familiaCd:`carga`,cooldown:4,ppArena:8,velocidad:690,alcance:175},
+    roles: [`contacto`, `carga`]
+  },
+  // Spheres of light in a straight line; its type and power are the berry's it holds (attacks/natural-gift.js)
+  prNaturalGift = {
+    id: `natural-gift`,
+    rules: {familia:`proyectil`,aviso:`corto`,cooldown:4,ppArena:8,velocidad:640,alcance:205,radio:10},
+    roles: [`proyectil`]
+  },
+  // Between Thunderbolt and Thunder: its circle, its warning and its recharge (attacks/pika-papow.js)
+  prPikaPapow = {
+    id: `pika-papow`,
+    rules: {familia:`relampago`,avisoSegundos:.6,cooldown:3.8,ppArena:6,alcance:235,radio:60},
+    roles: [`area`]
+  },
   // Mind Reader and Lock-On: 10 s in which its special / physical attacks do not miss because of blindness (effects/aim-lock.js)
   prMindReader = {
     id: `mind-reader`,
@@ -6686,7 +6724,7 @@ familia: `zumbido`,
     prDragonClaw, prDrainingKiss, prEruption, prFacade, prFlameBurst, prFrenzyPlant, prHydroCannon, prIronDefense, prJudgment, prKnockOff, prLusterPurge,
     prMagicalLeaf, prMagmaStorm, prMeteorMash, prMistBall, prNeedleArm, prOverheat, prPayback, prPoisonTail, prPounce, prPsychoBoost, prPsychoCut,
     prRoarOfTime, prRockWrecker, prSeedFlare, prShadowForce, prShadowPunch, prShockWave, prSignalBeam, prSkyUppercut, prSpacialRend, prStruggleBug,
-    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prAttract, prCaptivate, prGrassKnot, prHeavySlam, prHeatCrash, prSkyDrop, prMinimize, prPluck, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMistyExplosion, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
+    prWaterSpout, prWoodHammer, prYawn, prWish, prLeafStorm, prDracoMeteor, prAquaTail, prMuddyWater, prSteelBeam, prAlluringVoice, prScaleShot, prGyroBall, prSmartStrike, prShadowClaw, prNightSlash, prLastResort, prGigaImpact, prTripleDive, prReflectType, prBoomburst, prElectroBall, prScorchingSands, prHighHorsepower, prAttract, prCaptivate, prGrassKnot, prHeavySlam, prHeatCrash, prSkyDrop, prMinimize, prPluck, prWeatherBall, prTerrainPulse, prTeraBlast, prReturn, prFrustration, prPikaPapow, prVeeveeVolley, prNaturalGift, prToxicSpikes, prVenoshock, prFissure, prGuillotine, prHornDrill, prSheerCold, prDestinyBond, prMemento, prHealingWish, prFinalGambit, prMistyExplosion, prMindReader, prLockOn, prRagingBull, prLiquidation, prWaveCrash, e, t, n, r, i, a, o, s, c, l, u, d, f, p, m, ee, te, ne,
     re, ie, ae, oe, se, ce, le, ue, de, fe, pe, me, he, ge, _e, ve, ye, be, qr, Jr, Yr, Xr, Zr, Qr, $r, ei, ti, oi, fi, pi, ni, mi, hi, gi, _i, Pi,
     Q, zi, Hi, Gi, Ki, qi, Ji, Yi, Xi, Zi, Qi, $i, ea, ta, na, ra, ia, aa, oa, sa, ca, la, ua, da, fa, pa, ma, ha, ga, _a, va, ya, ba, xa, Sa, Ca,
     wa, Ta, Ea, Da, Oa, ka, Aa, ja, Ma, Na, Pa, Fa, Ia, La, Ra, za, Ba, Va, Ha, Ua, Wa, Ga, Ka, qa, Ja, Ya, Xa, Za, Qa, $a, eo, to, no, ro, io, ao,
@@ -6854,7 +6892,7 @@ export {
     rs as _t, vc as a, rr as aa, ii as ai, po as an, mt as ao, fa as ar, hs as at, ec as b, Bn as ba, Gr as bi, Za as bn, g as bo, Zi as br, es as bt,
     mc as c, nr as ca, ei as ci, lo as cn, je as co, la as cr, fs as ct, rc as d, qn as da, Zr as di, oo as dn, Te as do,
   oa as dr, ls as dt, z as ea, ui as ei, vo as en, Ot as eo, _a as er, r as es, bs as et, $ as f, Yn as fa, Xr as fi, ao as fn, Ce as fo, aa as fr,
-    cs as ft, cc as g, F as ga, K as gi, to as gn, Ee as go, ta as gr, is as gt, lc as h, Xn as ha, qr as hi, no as hn, _ as ho, na as hr, as as ht,
+    cs as ft, F as ga, K as gi, to as gn, Ee as go, ta as gr, is as gt, Xn as ha, qr as hi, no as hn, _ as ho, na as hr, as as ht,
     bc as i, or as ia, ri as ii, mo as in, vt as io, pa as ir, gs as it, Us as j, Nt as ja, jr as ji, Ba as jn, de as jo, Z as jr, Uo as jt, Gs as k,
     w as ka, Ar as ki, Ha as kn, pe as ko, Q as kr, Go as kt, pc as l, In as la, $r as li, co as ln, Se as lo, ca as lr, ds as lt, ic as m, er as ma,
     Jr as mi, ro as mn, De as mo, ra as mr, os as mt, Cc as n, P as na, q as ni, go as nn, $e as no, ha as nr, t as ns, vs as nt, gc as o, I as oa,
@@ -6881,5 +6919,5 @@ export {
     prPoisonTail as prPoisonTail, prPounce as prPounce, prPsychoBoost as prPsychoBoost, prPsychoCut as prPsychoCut, prRoarOfTime as prRoarOfTime,
     prRockWrecker as prRockWrecker, prSeedFlare as prSeedFlare, prShadowForce as prShadowForce, prShadowPunch as prShadowPunch, prShockWave as prShockWave,
     prSignalBeam as prSignalBeam, prSkyUppercut as prSkyUppercut, prSpacialRend as prSpacialRend, prStruggleBug as prStruggleBug, prWaterSpout as prWaterSpout,
-    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prAttract as prAttract, prCaptivate as prCaptivate, prGrassKnot as prGrassKnot, prHeavySlam as prHeavySlam, prHeatCrash as prHeatCrash, prSkyDrop as prSkyDrop, prMinimize as prMinimize, prPluck as prPluck, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
+    prWoodHammer as prWoodHammer, prYawn as prYawn, prWish as prWish, prLeafStorm as prLeafStorm, prDracoMeteor as prDracoMeteor, prAquaTail as prAquaTail, prMuddyWater as prMuddyWater, prSteelBeam as prSteelBeam, prAlluringVoice as prAlluringVoice, prScaleShot as prScaleShot, prGyroBall as prGyroBall, prSmartStrike as prSmartStrike, prShadowClaw as prShadowClaw, prNightSlash as prNightSlash, prLastResort as prLastResort, prGigaImpact as prGigaImpact, prTripleDive as prTripleDive, prReflectType as prReflectType, prBoomburst as prBoomburst, prElectroBall as prElectroBall, prScorchingSands as prScorchingSands, prHighHorsepower as prHighHorsepower, prAttract as prAttract, prCaptivate as prCaptivate, prGrassKnot as prGrassKnot, prHeavySlam as prHeavySlam, prHeatCrash as prHeatCrash, prSkyDrop as prSkyDrop, prMinimize as prMinimize, prPluck as prPluck, prWeatherBall as prWeatherBall, prTerrainPulse as prTerrainPulse, prTeraBlast as prTeraBlast, prReturn as prReturn, prFrustration as prFrustration, prPikaPapow as prPikaPapow, prVeeveeVolley as prVeeveeVolley, prNaturalGift as prNaturalGift, prToxicSpikes as prToxicSpikes, prVenoshock as prVenoshock, prFissure as prFissure, prGuillotine as prGuillotine, prHornDrill as prHornDrill, prSheerCold as prSheerCold, prDestinyBond as prDestinyBond, prMemento as prMemento, prHealingWish as prHealingWish, prMindReader as prMindReader, prLockOn as prLockOn, b as prPuntoEnForma
 };

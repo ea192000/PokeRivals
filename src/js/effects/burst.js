@@ -131,7 +131,7 @@ export function estallido(id, radio, opciones = {}) {
     if (h) {
       try {
         var p = h.bodyScreenPoint || h.feetScreenPoint;
-        ctx.fx.floatingText({ x: p.x, y: p.y - 28 * (h.depthScale || 1) }, HUMEDAD(), 8908799, (h.depthScale || 1) * 0.9);
+        ctx.fx.floatingText({ ...p, y: p.y - 28 * (h.depthScale || 1) }, HUMEDAD(), 8908799, (h.depthScale || 1) * 0.9);
       } catch (e) {}
       return false;
     }

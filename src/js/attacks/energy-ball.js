@@ -52,6 +52,9 @@ import {
 import {
   n as F
 } from "/js/effects/gust-art.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var I = {
   carga: r.corto,
   radio: 12,
@@ -62,8 +65,8 @@ var I = {
   contacto: `proyectil`
 };
 
-function L(e, t, n) {
-  return o(I.contacto, n) > 0 && d(e, t) <= I.explosion
+function L(e, t, n, zone) {
+  return o(I.contacto, n) > 0 && d(e, t) <= I.explosion * zone
 }
 var R = {
     core: 15400880,
@@ -125,7 +128,7 @@ var R = {
       this.orb.draw({
         x: r.x,
         y: r.y,
-        radius: I.explosion * 1.1 * r.scale,
+        radius: I.explosion * this.regla.zone * 1.1 * r.scale,
         power: 1,
         trail: 0,
         backX: -1,
@@ -140,7 +143,7 @@ var R = {
       return this.floorLight.draw({
         x: a.sx,
         y: a.sy,
-        radius: I.explosion / .95 * a.scale,
+        radius: I.explosion * this.regla.zone / .95 * a.scale,
         power: 1 - i,
         trail: 0,
         backX: -1,
@@ -169,7 +172,7 @@ var R = {
       this.orb.draw({
         x: r.x,
         y: r.y,
-        radius: B.radio * r.scale,
+        radius: B.radio * this.regla.zone * r.scale,
         power: e,
         trail: t,
         backX: (o.sx - a.sx) / s,
@@ -187,7 +190,7 @@ var R = {
       for (this.acc.junta += e * B.junta; this.acc.junta >= 1;) {
         --this.acc.junta;
         let e = Math.random() * Math.PI * 2,
-          i = (34 + Math.random() * 22) * r,
+          i = (34 + Math.random() * 22) * r * this.regla.zone,
           a = .18 + Math.random() * .08;
         this.ctx.fx.particles.spawn({
           texture: t.disc,
@@ -213,8 +216,8 @@ var R = {
         r = n.scale;
       for (this.acc.estela += e * B.estela; this.acc.estela >= 1;) --this.acc.estela, this.ctx.fx.particles.spawn({
         texture: t.disc,
-        x: n.x + (Math.random() - .5) * 16 * r,
-        y: n.y + (Math.random() - .5) * 16 * r,
+        x: n.x + (Math.random() - .5) * 16 * r * this.regla.zone,
+        y: n.y + (Math.random() - .5) * 16 * r * this.regla.zone,
         vx: (Math.random() - .5) * 30 * r,
         vy: -(10 + Math.random() * 30) * r,
         drag: 1.2,
@@ -292,7 +295,7 @@ var R = {
     hitsAtStart;
     released = !1;
     constructor(e, t, n, r) {
-      this.ctx = e, this.caster = t, this.move = n, this.alcance = T(n) || 260, this.speed = n.velocidad ?? 620, this.dir = D(t.pos, r, s(t.direction)), this.origin = this.handPoint(), this.pos = this.origin, this.hitsAtStart = t.hitsTaken, this.info = {
+      this.ctx = e, this.caster = t, this.move = n, this.zone = zoneScale(t), this.alcance = T(n) || 260, this.speed = n.velocidad ?? 620, this.dir = D(t.pos, r, s(t.direction)), this.origin = this.handPoint(), this.pos = this.origin, this.hitsAtStart = t.hitsTaken, this.info = {
         owner: t,
         move: n,
         pos: this.pos,
@@ -300,7 +303,7 @@ var R = {
           x: 0,
           z: 0
         },
-        radio: I.radio
+        radio: I.radio * this.zone
       }, t.lockControl(!0), t.faceTowardWorld(r), t.playOnce(`Shoot`, `Attack`)
     }
     update(e) {
@@ -338,7 +341,7 @@ var R = {
         p = s.x !== i.pos.x || s.z !== i.pos.z || l.choco;
       l.choco && _(`proyectilesEnMuro`);
       let h = f(this.ctx, this.caster).filter(e => o(I.contacto, e.estado) > 0 && !e.isInvulnerable).map(m),
-        g = t(this.pos, d, h, I.radio + u.bodyRadius);
+        g = t(this.pos, d, h, I.radio * this.zone + u.bodyRadius);
       return this.pos = g ? g.at : d, this.info.pos = this.pos, this.info.vel = {
         x: this.dir.x * this.speed,
         z: this.dir.z * this.speed
@@ -348,7 +351,7 @@ var R = {
       this.fase = `fin`, k(this.ctx).delete(this.info);
       let t = this.move.bajar;
       for (let n of f(this.ctx, this.caster)) {
-        if (n !== e && !L(this.pos, n.pos, n.estado)) continue;
+        if (n !== e && !L(this.pos, n.pos, n.estado, this.zone)) continue;
         let r = S(this.ctx, this.caster, n, {
           moveId: this.move.id,
           poder: this.move.poder,
@@ -400,15 +403,15 @@ var W = {
       toCursor: r
     }) {
       let i = T(n);
-      e.arrow(t.pos, r, i, j(I.radio)), e.target({
+      e.arrow(t.pos, r, i, j(I.radio * zoneScale(t))), e.target({
         x: t.x + r.x * i,
         z: t.z + r.z * i
-      }, r, I.explosion, {
+      }, r, I.explosion * zoneScale(t), {
         gap: 0,
         fill: .16
       })
     },
-    wouldHit: e => M(e, I.contacto, e.caster.pos, e.toCursor, T(e.move), () => I.radio + u.bodyRadius)
+    wouldHit: e => M(e, I.contacto, e.caster.pos, e.toCursor, T(e.move), () => I.radio * zoneScale(e.caster) + u.bodyRadius)
   }
 };
 export {

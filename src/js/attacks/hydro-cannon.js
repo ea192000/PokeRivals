@@ -520,5 +520,5 @@ var G = {
 };
 export {
   G as
-  default
+  default, I as WaterBall
 };

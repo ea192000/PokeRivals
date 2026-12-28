@@ -43,32 +43,10 @@
     indice.set(actor, i);
     return i;
   }
-  // Picture key of the form the actor has now. actor.key never changes: transformarEn (Mega, Gigamax, Imposter,
-  // Transform) only swaps the sprite sheets. The sheets of every form it changes into are noted (hojas); a Mega
-  // done before the first hook is found by its Pokédex number.
-  var hojas = new WeakMap();
-  var envueltoTransformar = false;
-  function vigilarFormas(actor) {
-    if (envueltoTransformar || !actor) return;
-    var proto = Object.getPrototypeOf(actor);
-    if (!proto || typeof proto.transformarEn !== "function") return;
-    envueltoTransformar = true;
-    var original = proto.transformarEn;
-    proto.transformarEn = function (e) {
-      try { if (e && e.key && e.sheets) hojas.set(e.sheets, e.key); } catch (err) { /* log only */ }
-      return original.apply(this, arguments);
-    };
-  }
+  // Picture key of the form the actor has now (Mega, Gigamax, Transform, MissingNo.'s form, Pikachu's cap): the same
+  // one as its battle card (index.js prKeyHud). actor.key never changes.
   function claveForma(actor) {
-    var k = actor.sheets ? hojas.get(actor.sheets) : null;
-    if (k) return k;
-    var M = window.__PR_MEGA_COMBATE, d = actor.data || {};
-    if (M && M.piedraDe && M.piedra && d.dex >= 7000 && d.dex < 9000) {
-      var id = M.piedraDe(d.dex), p = id != null ? M.piedra(id) : null;
-      if (p && p.key) return p.key;
-    }
-    // Pikachu's cap, like the picture of the battle card
-    return (!actor.__transformado && d.dex < 7000 && actor.__gorra) || actor.key || "";
+    return window.__PR_HUD_KEY ? window.__PR_HUD_KEY(actor) : actor.key;
   }
   // Like the picture of the battle card (arena.js prShinyHud): its own shine, unless it is hidden for the form it has
   function brilla(actor) {
@@ -432,7 +410,6 @@
         if (esReal(ctx, sim)) {
           if (!reg || reg.sim !== sim) empezar(sim, ctx);
           enganchar();
-          vigilarFormas(actor);
           anotar(actor, { t: "entra" });
           // Mega Evolution happens just before (megas.js): its banner text is still waiting for the next tick
           var av = actor.__megaAviso;

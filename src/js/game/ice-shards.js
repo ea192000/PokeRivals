@@ -50,10 +50,22 @@ var r = {
       [.3, .9]
     ]
   ],
-  a = null;
+  a = null,
+  // The same pieces in white and gray, to give them any color with a tint (Tera Blast's crystals)
+  GLASS = {
+    light: 16777215,
+    mid: 13421772,
+    deep: 8421504,
+    outline: 4210752
+  },
+  glass = null;
 
 function o() {
-  return a ||= i.map(l), a
+  return a ||= i.map(e => l(e)), a
+}
+
+function glassShards() {
+  return glass ||= i.map(e => l(e, GLASS))
 }
 
 function s() {
@@ -65,7 +77,7 @@ function c(e) {
   return `#${e.toString(16).padStart(6,`0`)}`
 }
 
-function l(t) {
+function l(t, colors = r) {
   let n = document.createElement(`canvas`);
   n.width = 64, n.height = 64;
   let i = n.getContext(`2d`);
@@ -76,21 +88,21 @@ function l(t) {
     l = e => {
       i.beginPath(), e.forEach(([e, t], n) => n === 0 ? i.moveTo(e, t) : i.lineTo(e, t)), i.closePath()
     };
-  l(a), i.fillStyle = c(r.mid), i.fill();
+  l(a), i.fillStyle = c(colors.mid), i.fill();
   let u = a[a.length - 1] ?? [0, 0],
     d = a[0] ?? [0, 0],
     f = a[1] ?? [0, 0];
-  l([u, d, f, [o, s]]), i.fillStyle = c(r.light), i.fill();
+  l([u, d, f, [o, s]]), i.fillStyle = c(colors.light), i.fill();
   let p = Math.floor(a.length / 2),
     m = a[p] ?? [0, 0],
     h = a[(p + 1) % a.length] ?? [0, 0];
-  l([m, h, [o + (m[0] + h[0] - 2 * o) * .2, s + (m[1] + h[1] - 2 * s) * .2]]), i.fillStyle = c(r.deep), i.fill(), l(a), i.lineWidth = 2.6, i.strokeStyle = c(r.outline), i.lineJoin = `miter`, i.stroke(), i.beginPath(), i.moveTo(u[0], u[1]), i.lineTo(d[0], d[1]), i.lineTo(f[0], f[1]), i.lineWidth = 2, i.strokeStyle = `rgba(255,255,255,0.95)`, i.stroke();
+  l([m, h, [o + (m[0] + h[0] - 2 * o) * .2, s + (m[1] + h[1] - 2 * s) * .2]]), i.fillStyle = c(colors.deep), i.fill(), l(a), i.lineWidth = 2.6, i.strokeStyle = c(colors.outline), i.lineJoin = `miter`, i.stroke(), i.beginPath(), i.moveTo(u[0], u[1]), i.lineTo(d[0], d[1]), i.lineTo(f[0], f[1]), i.lineWidth = 2, i.strokeStyle = `rgba(255,255,255,0.95)`, i.stroke();
   let g = e.from(n);
   return g.source.scaleMode = `linear`, g
 }
 
 function u(t, n) {
-  let r = o(),
+  let r = n.textures ?? o(),
     i = n.speed ?? 150,
     a = (n.size ?? .32) * 32 / 64,
     s = n.bias ?? 0,
@@ -115,6 +127,7 @@ function u(t, n) {
       scaleTo: f * .8,
       alphaFrom: 1,
       alphaTo: .15,
+      tint: n.tint?.(t),
       rotation: Math.random() * Math.PI * 2,
       rotationSpeed: (Math.random() - .5) * 18,
       depthScale: n.s
@@ -166,5 +179,5 @@ function f(e, n, i, a, o, s = 90) {
   })
 }
 export {
-  u as a, d as i, s as n, f as o, o as r, r as t
+  u as a, d as i, s as n, f as o, o as r, r as t, glassShards
 };

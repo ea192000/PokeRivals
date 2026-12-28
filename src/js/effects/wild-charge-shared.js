@@ -40,6 +40,9 @@ import {
   n as _,
   o as v
 } from "/js/effects/electric-kit.js";
+import {
+  zoneScale
+} from "/js/effects/range.js";
 var y = {
     shellArcs: 7,
     flicker: .05,
@@ -74,7 +77,7 @@ var y = {
     recoilStart = -1;
     acc = 0;
     constructor(e, t) {
-      super(e, t), this.host = this.caster.container.parent ?? e.fx.world;
+      super(e, t), this.zone = zoneScale(this.caster), this.host = this.caster.container.parent ?? e.fx.world;
       let n = s();
       this.halo = new o(n.glow), this.burstGlow = new o(n.glow);
       for (let e of [this.halo, this.burstGlow]) e.anchor.set(.5), e.blendMode = `add`, e.tint = _.glow, e.visible = !1;
@@ -143,7 +146,7 @@ var y = {
       this.drawShell(r(t));
       let i = this.ctx.fx.camX,
         a = .3 + .3 * Math.abs(Math.sin(this.time * 24));
-      u(this.floorG, this.caster.pos, 14 + 8 * t, i, _.glow, .25 * t), l(this.floorG, this.caster.pos, 18 + 10 * t, i, {
+      u(this.floorG, this.caster.pos, (14 + 8 * t) * this.zone, i, _.glow, .25 * t), l(this.floorG, this.caster.pos, (18 + 10 * t) * this.zone, i, {
         width: 1.5,
         color: _.ring,
         alpha: a * t

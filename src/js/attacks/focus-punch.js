@@ -27,7 +27,6 @@ var v = {
     burstTime: .55,
     aura: 1,
     auraOut: .4,
-    alcanceAura: 26,
     gather: 110,
     rise: 64,
     sparks: 44
@@ -36,7 +35,7 @@ var v = {
   b = 16756848,
   x = class extends m {
     fist = new g;
-    aura = new f(Math.random() * 50, v.alcanceAura);
+    aura = new f;
     luz;
     burst = new _;
     acc = {
